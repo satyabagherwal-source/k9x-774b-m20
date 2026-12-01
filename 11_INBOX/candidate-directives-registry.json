@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T14:45:44.476Z",
+  "last_updated": "2026-12-01T15:01:33.791Z",
   "directives": [
     {
       "id": "CD-001",
@@ -89874,6 +89874,59 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3DCAA1-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-RBX9",
+      "directive_title": "bump napi-build from 2.6.0 to 2.7.0",
+      "source_repo": "fallow-rs/fallow",
+      "source_commit": "e95f838f",
+      "staged_file": "11_INBOX/candidate-directives/CD-RBX9-bump-napi-build-from-2-6-0-to-2-7-0.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-RPPB",
+      "directive_title": "add IPv6 and dual-stack support for NetworkChaos",
+      "source_repo": "chaos-mesh-chaos-mesh-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RPPB-add-ipv6-and-dual-stack-support-for-networkchaos.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-RJWS",
+      "directive_title": "ipn/ipnlocal: keep IPv4 and IPv6 Service VIPs in extraDNS",
+      "source_repo": "tailscale/tailscale",
+      "source_commit": "54a4feca",
+      "staged_file": "11_INBOX/candidate-directives/CD-RJWS-ipn-ipnlocal-keep-ipv4-and-ipv6-service-vips-in-extradns.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-RNLI",
+      "directive_title": "deps): bump napi-build from 2.6.0 to 2.7.0",
+      "source_repo": "fallow-rs-fallow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-RNLI-deps-bump-napi-build-from-2-6-0-to-2-7-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-77B815",
+      "directive_title": "add IPv6 and dual-stack support for NetworkChaos",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "chaos-mesh-chaos-mesh",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-77B815-add-ipv6-and-dual-stack-support-for-netw.md",
       "staged_date": "2026-12-01"
     }
   ]

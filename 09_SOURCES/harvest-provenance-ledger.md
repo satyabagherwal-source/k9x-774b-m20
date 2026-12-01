@@ -15051,3 +15051,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `30ad12b0` | Multi-dimensional audit evidence | 2026-12-01T14:35:58.341Z |
 | `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-12-01T14:45:25.723Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `2a1648e2` | Multi-dimensional audit evidence | 2026-12-01T14:45:38.330Z |
+| `learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-01T15:01:12.792Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `e95f838f` | Multi-dimensional audit evidence | 2026-12-01T15:01:15.557Z |
+| `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `d15bc75b` | Multi-dimensional audit evidence | 2026-12-01T15:01:24.643Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `54a4feca` | Multi-dimensional audit evidence | 2026-12-01T15:01:25.905Z |

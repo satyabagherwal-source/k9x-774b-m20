@@ -435,8 +435,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "acaa2da7db8a9ab431b58d63501f8f3a746e131b6806111ae5d6a028ec262c14",
-    "lastHarvestedAt": "2026-11-30T04:56:21.429Z",
+    "contentHash": "c7b39e4855c50a342f313dc7f13e8af233e0bebd8b99d21044d6c493e72e768d",
+    "lastHarvestedAt": "2026-12-01T15:01:12.792Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf"
   },
   "hf-orcarouter-orcasaq-2-27b": {
@@ -2343,10 +2343,10 @@
     "repository": "chaos-mesh/chaos-mesh",
     "platform": "github",
     "sourceUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "sourceVersion": "47a14782",
+    "sourceVersion": "d15bc75b",
     "license": "Apache-2.0",
-    "contentHash": "2d18ac94cda41d62b0533adbf8d9dc2690f856833fdcfc95b01baaf011f28257",
-    "lastHarvestedAt": "2026-11-28T20:28:10.079Z",
+    "contentHash": "fa946c9c3fc6fbc381f2137a7037549f643e3ac64400c2a2f1d6ef0b57c24998",
+    "lastHarvestedAt": "2026-12-01T15:01:24.643Z",
     "learningId": "learn-github-chaos-mesh-chaos-mesh"
   },
   "nolabs-ai-nono": {
@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "cf74c301",
+    "sourceVersion": "e95f838f",
     "license": "MIT",
-    "contentHash": "41a215ced2e875b16e2ae22e77652bf5a2ab5ecde5735aab1fd85fe870dab1b4",
-    "lastHarvestedAt": "2026-12-01T07:05:47.479Z",
+    "contentHash": "6667bc75e6a5607885d905ff32765dee7c330693b182aedaa72bb5b7d22dbe12",
+    "lastHarvestedAt": "2026-12-01T15:01:15.557Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "737964a7",
+    "sourceVersion": "54a4feca",
     "license": "BSD-3-Clause",
-    "contentHash": "af3eb86177c54ff5b58dd7b1c8e7d45ebcc2849fc1f27fb0221e2e2244f95f4c",
-    "lastHarvestedAt": "2026-12-01T04:58:50.059Z",
+    "contentHash": "27ee71b7c4ffcc2644ef182baa5114092404bff1732fb1c02d88ef6807a826e0",
+    "lastHarvestedAt": "2026-12-01T15:01:25.905Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {

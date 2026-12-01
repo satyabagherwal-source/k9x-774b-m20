@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source**: github ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
-> **Source Version**: `47a14782`  
+> **Source Version**: `d15bc75b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T20:28:08.470Z  
+> **Timestamp**: 2026-12-01T15:01:22.869Z  
 > **Learning ID**: `learn-github-chaos-mesh-chaos-mesh`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/chaos-mesh/chaos-mesh](https://github.com/chaos-mesh/chaos-mesh))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T20:28:08.463Z  
+> **Harvest Timestamp**: 2026-12-01T15:01:22.862Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A Chaos Engineering Platform for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 8000 stars
+- **Stars / Engagement**: 8005 stars
 
 ---
 
@@ -940,145 +940,656 @@ func init() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47a14782` (2026-11-28)
-**Commit Message**: fix(ui): improve token generator copy and close controls (#5279)
+### Incident Patch 1: `d15bc75b` (2026-12-01)
+**Commit Message**: feat: add IPv6 and dual-stack support for NetworkChaos (#4966)
 
-* fix(ui): improve token generator copy and close controls
+* feat: add full IPv6 network chaos support
+
+Signed-off-by: iGxnon <[REDACTED_EMAIL]>
+
+* fix(networkchaos): normalize IPv4-mapped targets
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
-* docs(changelog): link token generator layout fix
+* fix(networkchaos): reconcile firewall rules without route probes
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+* fix(networkchaos): use IPVersion in the Go API
+
+Use the Go initialism for address-family types and fields. Preserve the serialized ipVersion name and refresh the generated CRD descriptions.
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+* fix(networkchaos): address IPv6 review findings
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+* fix(networkchaos): share prio band for dual-stack traffic control
+
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+
+* fix(daemon): format tc handles and class IDs in hexadecimal
 
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 ---------
 
+Signed-off-by: iGxnon <[REDACTED_EMAIL]>
 Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
+Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
+Co-authored-by: Yue Yang <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -80,6 +80,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
+@@ -10,6 +10,7 @@ For more information and how-to, see [RFC: Keep A Changelog](https://github.com/
  
- ### Fixed
+ ### Added
  
-+- Keep the Copy button clear of long commands and move Close to the header in the Dashboard token generator. [#5279](https://github.com/chaos-mesh/chaos-mesh/pull/5279)
- - Fix intermittent Dashboard errors when pausing or resuming experiments and schedules during concurrent Kubernetes updates. [#5272](https://github.com/chaos-mesh/chaos-mesh/pull/5272)
- - Report target ID encoding errors before creating records for AWSChaos, AzureChaos, and GCPChaos. Go callers that used `Id()` on a cloud selector now call it on the target returned by `Select()`. [#4964](https://github.com/chaos-mesh/chaos-mesh/pull/4964)
- - Preserve existing Schedule runs after failed writes and return errors for missing experiment specs. Retain AzureChaos and BlockChaos settings in Workflow Schedule templates and retry failed Schedule creation. [#5265](https://github.com/chaos-mesh/chaos-mesh/pull/5265)
++- Add IPv6 and dual-stack support for NetworkChaos (when upgrading, update CRDs first, wait for `chaos-daemon` rollout, then upgrade `chaos-controller-manager`) [#4966](https://github.com/chaos-mesh/chaos-mesh/pull/4966)
+ - PodChaos container-kill now supports targeting init containers when container names are explicitly specified. Only init containers with `restartPolicy: Always` are eligible [#4803](https://github.com/chaos-mesh/chaos-mesh/pull/4803)
+ - Support `serviceAccountName` for Workflow Task pods [#5162](https://github.com/chaos-mesh/chaos-mesh/pull/5162)
+ - Support `nodeSelector` and `tolerations` for Workflow Task pods [#4790](https://github.com/chaos-mesh/chaos-mesh/pull/4790)
 ```
 
-**File**: `ui/app/src/components/RBACGenerator/CopyableCodeBlock.tsx` (modified, +14/-19)
+**File**: `api/v1alpha1/podnetworkchaos_types.go` (modified, +40/-6)
 ```diff
-@@ -25,40 +25,35 @@ interface CopyableCodeBlockProps {
-   singleLine?: boolean
- }
+@@ -60,9 +60,11 @@ type PodNetworkChaosSpec struct {
+ type IPSetType string
  
--const CodeBlock = styled('pre')(({ theme }) => ({
--  padding: theme.spacing(3),
-+const CodePanel = styled(Box)(({ theme }) => ({
-+  display: 'flex',
-+  gap: theme.spacing(1),
-   background: theme.palette.background.default,
-   borderRadius: 4,
- }))
- 
--interface CopyButtonProps {
--  singleLine: boolean
--}
--
--const CopyButton = styled(Box, {
--  shouldForwardProp: (prop) => prop !== 'singleLine',
--})<CopyButtonProps>(({ theme, singleLine }) => ({
--  position: 'absolute',
--  top: singleLine ? '50%' : theme.spacing(6),
--  right: singleLine ? theme.spacing(1) : theme.spacing(3),
--  transform: singleLine ? 'translateY(-50%)' : undefined,
-+const CodeBlock = styled('pre')(({ theme }) => ({
-+  flex: '1 1 0',
-+  minInlineSize: 0,
-+  margin: 0,
-+  padding: theme.spacing(3),
- }))
- 
- const CopyableCodeBlock = ({ text, copyLabel, onCopy, height, singleLine = false }: CopyableCodeBlockProps) => (
--  <Box position="relative">
-+  <CodePanel alignItems={singleLine ? 'center' : 'flex-start'}>
-     <CodeBlock
-       style={
-         singleLine
--          ? { overflowX: 'auto', whiteSpace: 'pre', paddingRight: 80 }
-+          ? { overflowX: 'auto', whiteSpace: 'pre' }
-           : { height, overflow: height ? 'auto' : undefined, whiteSpace: 'pre-wrap' }
-       }
-     >
-       {text}
-     </CodeBlock>
--    <CopyButton singleLine={singleLine}>
--      <Button onClick={() => onCopy(text)}>{copyLabel}</Button>
--    </CopyButton>
--  </Box>
-+    <Button sx={{ flex: '0 0 auto', mr: singleLine ? 1 : 3, mt: singleLine ? 0 : 3 }} onClick={() => onCopy(text)}>
-+      {copyLabel}
-+    </Button>
-+  </CodePanel>
+ const (
+-	SetIPSet     IPSetType = "list:set"
+-	NetPortIPSet IPSetType = "hash:net,port"
+-	NetIPSet     IPSetType = "hash:net"
++	SetIPSet       IPSetType = "list:set"
++	NetPortIPSet   IPSetType = "hash:net,port"
++	NetIPSet       IPSetType = "hash:net"
++	NetPortIPSetV6 IPSetType = "hash:net,port6"
++	NetIPSetV6     IPSetType = "hash:net6"
  )
  
- export default CopyableCodeBlock
+ // RawIPSet represents an ipset on specific pod
+@@ -73,12 +75,12 @@ type RawIPSet struct {
+ 	IPSetType IPSetType `json:"ipsetType"`
+ 
+ 	// The contents of ipset.
+-	// Only available when IPSetType is NetIPSet.
++	// Only available when IPSetType is NetIPSet or NetIPSetV6.
+ 	// +optional
+ 	Cidrs []string `json:"cidrs,omitempty"`
+ 
+ 	// The contents of ipset.
+-	// Only available when IPSetType is NetPortIPSet.
++	// Only available when IPSetType is NetPortIPSet or NetPortIPSetV6.
+ 	// +optional
+ 	CidrAndPorts []CidrAndPort `json:"cidrAndPorts,omitempty"`
+ 
+@@ -111,6 +113,17 @@ const (
+ 	Output ChainDirection = "output"
+ )
+ 
++// IPVersion identifies the IPv4 or IPv6 address family.
++type IPVersion string
++
++const (
++	// IPv4 means this chain is a ipv4 chain
++	IPv4 IPVersion = "ipv4"
++
++	// IPv6 means this chain is a ipv6 chain
++	IPv6 IPVersion = "ipv6"
++)
++
+ // RawIptables represents the iptables rules on specific pod
+ type RawIptables struct {
+ 	// The name of iptables chain
+@@ -135,6 +148,15 @@ type RawIptables struct {
+ 	// +optional
+ 	Device string `json:"device,omitempty"`
+ 
++	// IPVersion is the address family of the iptables chain.
++	// +optional
++	// +kubebuilder:validation:Enum=ipv4;ipv6
++	IPVersion IPVersion `json:"ipVersion,omitempty"`
++
++	// Optional allows skipping the rule when the firewall table for its IP version is unavailable.
++	// +optional
++	Optional bool `json:"optional,omitempty"`
++
+ 	RawRuleSource `json:",inline"`
+ }
+ 
+@@ -156,16 +178,28 @@ type RawTrafficControl struct {
+ 
+ 	TcParameter `json:",inline"`
+ 
+-	// The name of target ipset
++	// The name of target IPv4 ipset
+ 	// +optional
+ 	IPSet string `json:"ipset,omitempty"`
+ 
++	// The name of target IPv6 ipset
++	// +optional
++	IPSetV6 string `json:"ipsetV6,omitempty"`
++
+ 	// The name and namespace of the source network chaos
+ 	Source string `json:"source"`
+ 
+ 	// Device represents the network device to be affected.
+ 	// +optional
+ 	Device string `json:"device,omitempty"`
++
++	// IPSetOptional allows skipping the IPv4 filter when the IPv4 firewall table is unavailable.
++	// +optional
++	IPSetOptional bool `json:"ipsetOptional,omitempty"`
++
++	// IPSetV6Optional allows skipping the IPv6 filter when the IPv6 firewall table is unavailable.
++	// +optional
++	IPSetV6Optional bool `json:"ipsetV6Optional,omitempty"`
+ }
+ 
+ // TcParameter represents the parameters for a traffic control chaos
 ```
 
-**File**: `ui/app/src/components/TopContainer/Auth.tsx` (modified, +22/-14)
+**File**: `config/crd/bases/chaos-mesh.org_podnetworkchaos.yaml` (modified, +25/-3)
 ```diff
-@@ -19,7 +19,18 @@ import ConfirmDialog from '@/mui-extends/ConfirmDialog'
- import Space from '@/mui-extends/Space'
- import { useGetCommonConfig } from '@/openapi'
- import GoogleIcon from '@mui/icons-material/Google'
--import { Box, Button, Divider, IconButton, Link, Typography, createSvgIcon } from '@mui/material'
-+import {
-+  Box,
-+  Button,
-+  Dialog,
-+  DialogContent,
-+  DialogTitle,
-+  Divider,
-+  IconButton,
-+  Link,
-+  Typography,
-+  createSvgIcon,
-+} from '@mui/material'
- import { useState } from 'react'
- import { useNavigate } from 'react-router'
+@@ -47,7 +47,7 @@ spec:
+                     cidrAndPorts:
+                       description: |-
+                         The contents of ipset.
+-                        Only available when IPSetType is NetPortIPSet.
++                        Only available when IPSetType is NetPortIPSet or NetPortIPSetV6.
+                       items:
+                         description: CidrAndPort represents CIDR and port pair
+                         properties:
+@@ -65,7 +65,7 @@ spec:
+                     cidrs:
+                       description: |-
+                         The contents of ipset.
+-                        Only available when IPSetType is NetIPSet.
++                        Only available when IPSetType is NetIPSet or NetIPSetV6.
+                       items:
+                         type: string
+                       type: array
+@@ -102,6 +102,13 @@ spec:
+                     direction:
+                       description: The block direction of this iptables rule
+                       type: string
++                    ipVersion:
++                      description: IPVersion is the address family of the iptables
++                        chain.
++                      enum:
++                      - ipv4
++                      - ipv6
++                      type: string
+                     ipsets:
+                       description: The name of related ipset
+                       items:
+@@ -111,6 +118,10 @@ spec:
+                     name:
+                       description: The name of iptables chain
+                       type: string
++                    optional:
++                      description: Optional allows skipping the rule when the firewall
++                        table for its IP version is unavailable.
++                      type: boolean
+                     partitionBehavior:
+                       description: |-
+                         PartitionBehavior defines whether matching packets are dropped or rejected.
+@@ -230,8 +241,19 @@ spec:
+                       - duplicate
+                       type: object
+                     ipset:
+-                      description: The name of target ipset
++                      description: The name of target IPv4 ipset
++                      type: string
++                    ipsetOptional:
++                      description: IPSetOptional allows skipping the IPv4 filter when
++                        the IPv4 firewall table is unavailable.
++                      type: boolean
++                    ipsetV6:
++                      description: The name of target IPv6 ipset
+                       type: string
++                    ipsetV6Optional:
++                      description: IPSetV6Optional allows skipping the IPv6 filter
++                        when the IPv6 firewall table is unavailable.
++                      type: boolean
+                     loss:
+                       description: Loss represents the detail about loss action
+                       properties:
+```
+
+**File**: `controllers/chaosimpl/networkchaos/partition/impl.go` (modified, +49/-17)
+```diff
+@@ -329,14 +329,24 @@ func (impl *Impl) SetPartition(ctx context.Context, m *podnetworkchaosmanager.Po
+ 		pbChainDirection = pb.Chain_INPUT
+ 	}
+ 	if len(targets)+len(externalCidrs) == 0 {
+-		impl.Log.Info("apply traffic control", "sources", m.Source)
++		impl.Log.Info("apply traffic control catch-all", "sources", m.Source)
+ 		m.T.Append(v1alpha1.RawIptables{
+ 			Name:              iptable.GenerateName(pbChainDirection, networkchaos),
+ 			Direction:         chainDirection,
+-			IPSets:            nil,
++			Optional:          true,
+ 			PartitionBehavior: networkchaos.Spec.PartitionBehavior,
+-			Source:            m.Source,
++			RawRuleSource:     v1alpha1.RawRuleSource{Source: m.Source},
+ 			Device:            device,
++			IPVersion:         v1alpha1.IPv4,
++		})
++		m.T.Append(v1alpha1.RawIptables{
++			Name:              iptable.GenerateNameV6(pbChainDirection, networkchaos),
++			Direction:         chainDirection,
++			Optional:          true,
++			PartitionBehavior: networkchaos.Spec.PartitionBehavior,
++			RawRuleSource:     v1alpha1.RawRuleSource{Source: m.Source},
++			Device:            device,
++			IPVersion:         v1alpha1.IPv6,
+ 		})
+ 		return nil
+ 	}
+@@ -356,23 +366,45 @@ func (impl *Impl) SetPartition(ctx context.Context, m *podnetworkchaosmanager.Po
+ 		}
+ 		targetPods = append(targetPods, pod)
+ 	}
+-	dstIPSets := ipset.BuildIPSets(targetPods, externalCidrs, networkchaos, ipSetPostFix, m.Source)
+-	dstSetIPSet := ipset.BuildSetIPSet(dstIPSets, networkchaos, ipSetPostFix, m.Source)
  
-@@ -103,20 +114,17 @@ const Auth: ReactFCWithChildren<AuthProps> = ({ open }) => {
-         </>
-       )}
+-	for _, ipSet := range dstIPSets {
+-		m.T.Append(ipSet)
+-	}
++	v4IPSets, v6IPSets := ipset.BuildIPSets(targetPods, externalCidrs, networkchaos, ipSetPostFix, m.Source)
++	v4DNSOnly, v6DNSOnly := ipset.FamilyFromDNSOnly(targetPods, externalCidrs)
  
--      <ConfirmDialog
--        open={tokenGenOpen}
--        title={i18n('settings.addToken.generator')}
--        dialogProps={{
--          PaperProps: {
--            style: { width: 750, maxWidth: 'unset' }, // max-width: 600
--          },
--        }}
--      >
--        <RBACGenerator />
--        <Box mt={3} textAlign="right">
--          <Button onClick={() => setTokenGenOpen(false)}>{i18n('common.close')}</Button>
-+      <Dialog open={tokenGenOpen} PaperProps={{ style: { width: 750, maxWidth: 'unset' } }}>
-+        <Box display="flex" alignItems="center" justifyContent="space-between" pr={4}>
-+          <DialogTitle sx={{ p: 4 }}>{i18n('settings.addToken.generator')}</DialogTitle>
-+          <Button sx={{ flexShrink: 0 }} onClick={() => setTokenGenOpen(false)}>
-+            {i18n('common.close')}
-+          </Button>
-         </Box>
--      </ConfirmDialog>
-+        <DialogContent sx={{ p: 4 }}>
-+          <RBACGenerator />
-+        </DialogContent>
-+      </Dialog>
-     </ConfirmDialog>
-   )
+-	m.T.Append(dstSetIPSet)
++	if len(v4IPSets) > 0 {
++		v4SetIPSet := ipset.BuildSetIPSet(v4IPSets, networkchaos, ipSetPostFix, m.Source)
++		for _, s := range v4IPSets {
++			m.T.Append(s)
++		}
++		m.T.Append(v4SetIPSet)
++		m.T.Append(v1alpha1.RawIptables{
++			Name:              iptable.GenerateName(pbChainDirection, networkchaos),
++			Direction:         chainDirection,
++			IPSets:            []string{v4SetIPSet.Name},
++			Optional:          v4DNSOnly,
++			PartitionBehavior: networkchaos.Spec.PartitionBehavior,
++			RawRuleSource:     v1alpha1.RawRuleSource{Source: m.Source},
++			Device:            device,
++			IPVersion:         v1alpha1.IPv4,
++		})
++	}
+ 
+-	m.T.Append(v1alpha1.RawIptables{
+-		Name:              iptable.GenerateName(pbChainDirection, networkchaos),
+-		Direction:         chainDirection,
+-		IPSets:            []string{dstSetIPSet.Name},
+-		PartitionBehavior: networkchaos.Spec.PartitionBehavior,
+-		Source:            m.Source,
+-		Device:            device,
+-	})
++	if len(v6IPSets) > 0 {
++		v6SetIPSet := ipset.BuildSetIPSet(v6IPSets, networkchaos, "6_"+ipSetPostFix, m.Source)
++		for _, s := range v6IPSets {
++			m.T.Append(s)
++		}
++		m.T.Append(v6SetIPSet)
++		m.T.Append(v1alpha1.RawIptables{
++			Name:              iptable.GenerateNameV6(pbChainDirection, networkchaos),
++			Direction:         chainDirection,
++			IPSets:            []string{v6SetIPSet.Name},
++			Optional:          v6DNSOnly,
++			PartitionBehavior: networkchaos.Spec.PartitionBehavior,
++			RawRuleSource:     v1alpha1.RawRuleSource{Source: m.Source},
++			Device:            device,
++			IPVersion:         v1alpha1.IPv6,
++		})
++	}
+ 
+ 	return nil
  }
+```
+
+**File**: `controllers/chaosimpl/networkchaos/trafficcontrol/impl.go` (modified, +33/-14)
+```diff
+@@ -293,23 +293,42 @@ func (impl *Impl) ApplyTc(ctx context.Context, m *podnetworkchaosmanager.PodNetw
+ 		targetPods = append(targetPods, pod)
+ 	}
+ 	ipSetWithTcPostFix := string(tcType[0:2]) + ipSetPostFix
+-	dstIPSets := ipset.BuildIPSets(targetPods, externalCidrs, networkchaos, ipSetWithTcPostFix, m.Source)
+-	dstSetIPSet := ipset.BuildSetIPSet(dstIPSets, networkchaos, ipSetWithTcPostFix, m.Source)
+-	impl.Log.Info("apply traffic control with filter", "sources", m.Source, "setIpset", dstSetIPSet, "ipSets", dstIPSets)
+-
+-	for _, ipSet := range dstIPSets {
+-		m.T.Append(ipSet)
++	v4IPSets, v6IPSets := ipset.BuildIPSets(targetPods, externalCidrs, networkchaos, ipSetWithTcPostFix, m.Source)
++	v4DNSOnly, v6DNSOnly := ipset.FamilyFromDNSOnly(targetPods, externalCidrs)
++
++	var v4SetName, v6SetName string
++	if len(v4IPSets) > 0 {
++		v4SetIPSet := ipset.BuildSetIPSet(v4IPSets, networkchaos, ipSetWithTcPostFix, m.Source)
++		impl.Log.Info("apply traffic control with filter", "sources", m.Source, "v4SetIpset", v4SetIPSet, "v4IPSets", v4IPSets)
++		for _, s := range v4IPSets {
++			m.T.Append(s)
++		}
++		m.T.Append(v4SetIPSet)
++		v4SetName = v4SetIPSet.Name
+ 	}
+ 
+-	m.T.Append(dstSetIPSet)
++	if len(v6IPSets) > 0 {
++		v6SetIPSet := ipset.BuildSetIPSet(v6IPSets, networkchaos, "6_"+ipSetWithTcPostFix, m.Source)
++		impl.Log.Info("apply traffic control with IPv6 filter", "sources", m.Source, "v6SetIpset", v6SetIPSet, "v6IPSets", v6IPSets)
++		for _, s := range v6IPSets {
++			m.T.Append(s)
++		}
++		m.T.Append(v6SetIPSet)
++		v6SetName = v6SetIPSet.Name
++	}
+ 
+-	m.T.Append(v1alpha1.RawTrafficControl{
+-		Type:        tcType,
+-		TcParameter: spec.TcParameter,
+-		Source:      m.Source,
+-		IPSet:       dstSetIPSet.Name,
+-		Device:      device,
+-	})
++	if v4SetName != "" || v6SetName != "" {
++		m.T.Append(v1alpha1.RawTrafficControl{
++			Type:            tcType,
++			TcParameter:     spec.TcParameter,
++			Source:          m.Source,
++			IPSet:           v4SetName,
++			IPSetV6:         v6SetName,
++			Device:          device,
++			IPSetOptional:   v4DNSOnly,
++			IPSetV6Optional: v6DNSOnly,
++		})
++	}
+ 
+ 	return nil
+ }
+```
+
+**File**: `controllers/chaosimpl/networkchaos/trafficcontrol/impl_test.go` (modified, +19/-0)
+```diff
+@@ -130,6 +130,25 @@ var _ = Describe("Traffic control rules", func() {
+ 		Expect(impl.Recover(ctx, 1, records, chaos)).To(Equal(v1alpha1.NotInjected))
+ 	})
+ 
++	It("combines dual-stack targets into a single traffic control rule with both ipsets", func() {
++		target := &corev1.Pod{}
++		Expect(kube.Get(ctx, targetKey, target)).To(Succeed())
++		target.Status.PodIPs = []corev1.PodIP{{IP: "192.0.2.11"}, {IP: "2001:db8::11"}}
++		Expect(kube.Status().Update(ctx, target)).To(Succeed())
++
++		Expect(impl.Apply(ctx, 0, records, chaos)).To(Equal(waitForApplySync))
++		child := &v1alpha1.PodNetworkChaos{}
++		Expect(kube.Get(ctx, sourceKey, child)).To(Succeed())
++		Expect(child.Spec.TrafficControls).To(HaveLen(1))
++		rule := child.Spec.TrafficControls[0]
++		Expect(rule.IPSet).NotTo(BeEmpty())
++		Expect(rule.IPSetV6).NotTo(BeEmpty())
++		Expect(rule.IPSetOptional).To(BeFalse())
++		Expect(rule.IPSetV6Optional).To(BeFalse())
++		Expect(child.Spec.IPSets).To(ContainElement(HaveField("Cidrs", ContainElement("192.0.2.11/32"))))
++		Expect(child.Spec.IPSets).To(ContainElement(HaveField("Cidrs", ContainElement("2001:db8::11/128"))))
++	})
++
+ 	It("rejects unsupported actions before creating a child", func() {
+ 		chaos.Spec.Action = v1alpha1.PartitionAction
+ 		phase, err := impl.Apply(ctx, 0, records, chaos)
+```
+
+**File**: `controllers/podnetworkchaos/controller.go` (modified, +32/-8)
+```diff
+@@ -237,6 +237,11 @@ func buildIptablesChain(chain v1alpha1.RawIptables) (*pb.Chain, error) {
+ 		return nil, errors.Errorf("unknown partition behavior %s", string(chain.PartitionBehavior))
+ 	}
+ 
++	ipVersion, err := parseIPVersion(chain.IPVersion)
++	if err != nil {
++		return nil, err
++	}
++
+ 	return &pb.Chain{
+ 		Name:           chain.Name,
+ 		Ipsets:         chain.IPSets,
+@@ -245,9 +250,22 @@ func buildIptablesChain(chain v1alpha1.RawIptables) (*pb.Chain, error) {
+ 		Protocol:       protocol,
+ 		Device:         chain.Device,
+ 		FallbackTarget: fallbackTarget,
++		IpVersion:      ipVersion,
++		Optional:       chain.Optional,
+ 	}, nil
+ }
+ 
++func parseIPVersion(version v1alpha1.IPVersion) (pb.IpVersion, error) {
++	switch version {
++	case "", v1alpha1.IPv4:
++		return pb.IpVersion_IPv4, nil
++	case v1alpha1.IPv6:
++		return pb.IpVersion_IPv6, nil
++	default:
++		return pb.IpVersion_IPv4, errors.Errorf("unknown ip version %s", string(version))
++	}
++}
++
+ // SetTcs sets traffic control related chaos on pod
+ func (r *Reconciler) SetTcs(ctx context.Context, pod *corev1.Pod, chaos *v1alpha1.PodNetworkChaos, chaosdaemonClient chaosdaemonclient.ChaosDaemonClientInterface) error {
+ 	tcs := []*pb.Tc{}
+@@ -258,21 +276,27 @@ func (r *Reconciler) SetTcs(ctx context.Context, pod *corev1.Pod, chaos *v1alpha
+ 				return err
+ 			}
+ 			tcs = append(tcs, &pb.Tc{
+-				Type:   pb.Tc_BANDWIDTH,
+-				Tbf:    tbf,
+-				Ipset:  tc.IPSet,
+-				Device: tc.Device,
++				Type:            pb.Tc_BANDWIDTH,
++				Tbf:             tbf,
++				Ipset:           tc.IPSet,
++				IpsetV6:         tc.IPSetV6,
++				Device:          tc.Device,
++				IpsetOptional:   tc.IPSetOptional,
++				IpsetV6Optional: tc.IPSetV6Optional,
+ 			})
+ 		} else if tc.Type == v1alpha1.Netem {
+ 			netem, err := mergeNetem(tc.TcParameter)
+ 			if err != nil {
+ 				return err
+ 			}
+ 			tcs = append(tcs, &pb.Tc{
+-				Type:   pb.Tc_NETEM,
+-				Netem:  netem,
+-				Ipset:  tc.IPSet,
+-				Device: tc.Device,
++				Type:            pb.Tc_NETEM,
++				Netem:           netem,
++				Ipset:           tc.IPSet,
++				IpsetV6:         tc.IPSetV6,
++				Device:          tc.Device,
++				IpsetOptional:   tc.IPSetOptional,
++				IpsetV6Optional: tc.IPSetV6Optional,
+ 			})
+ 		} else {
+ 			return errors.New("unknown tc type")
+```
+
+**File**: `controllers/podnetworkchaos/ipset/ipset.go` (modified, +115/-29)
+```diff
+@@ -18,6 +18,7 @@ package ipset
+ import (
+ 	"context"
+ 	"fmt"
++	"net"
+ 
+ 	"github.com/pkg/errors"
+ 	v1 "k8s.io/api/core/v1"
+@@ -32,45 +33,130 @@ import (
+ 
+ var log = ctrl.Log.WithName("ipset")
+ 
+-// BuildIPSets builds IP sets with provided pod ip list.
+-func BuildIPSets(pods []v1.Pod, externalCidrs []v1alpha1.CidrAndPort, networkchaos *v1alpha1.NetworkChaos, namePostFix string, source string) []v1alpha1.RawIPSet {
++// BuildIPSets builds IP sets separated by address family.
++func BuildIPSets(pods []v1.Pod, externalCidrs []netutils.Target, networkchaos *v1alpha1.NetworkChaos, namePostFix string, source string) (v4Sets []v1alpha1.RawIPSet, v6Sets []v1alpha1.RawIPSet) {
+ 	netName := GenerateIPSetName(networkchaos, "net_"+namePostFix)
+ 	netPortName := GenerateIPSetName(networkchaos, "netport_"+namePostFix)
++	net6Name := GenerateIPSetName(networkchaos, "net6_"+namePostFix)
++	netPort6Name := GenerateIPSetName(networkchaos, "netport6_"+namePostFix)
+ 
+-	cidrs := []string{}
+-	cidrAndPorts := []v1alpha1.CidrAndPort{}
+-
+-	for _, cidr := range externalCidrs {
+-		if cidr.Port == 0 {
+-			cidrs = append(cidrs, cidr.Cidr)
++	type entries struct {
++		cidrs        []string
++		cidrAndPorts []v1alpha1.CidrAndPort
++	}
++	var ipv4, ipv6 entries
++	add := func(network *net.IPNet, port uint16) {
++		family := &ipv4
++		if network.IP.To4() == nil {
++			family = &ipv6
++		}
++		if port == 0 {
++			family.cidrs = append(family.cidrs, network.String())
+ 		} else {
+-			cidrAndPorts = append(cidrAndPorts, cidr)
++			family.cidrAndPorts = append(family.cidrAndPorts, v1alpha1.CidrAndPort{Cidr: network.String(), Port: port})
++		}
++	}
++
++	for _, target := range externalCidrs {
++		add(target.Network, target.Port)
++	}
++	for _, pod := range pods {
++		for _, ip := range podIPs(pod) {
++			add(netutils.IPToCidr(ip), 0)
+ 		}
+ 	}
+ 
++	if len(ipv4.cidrs) > 0 {
++		v4Sets = append(v4Sets, v1alpha1.RawIPSet{
++			Name:          netName,
++			IPSetType:     v1alpha1.NetIPSet,
++			Cidrs:         ipv4.cidrs,
++			RawRuleSource: v1alpha1.RawRuleSource{Source: source},
++		})
++	}
++	if len(ipv4.cidrAndPorts) > 0 {
++		v4Sets = append(v4Sets, v1alpha1.RawIPSet{
++			Name:          netPortName,
++			IPSetType:     v1alpha1.NetPortIPSet,
++			CidrAndPorts:  ipv4.cidrAndPorts,
++			RawRuleSource: v1alpha1.RawRuleSource{Source: source},
++		})
++	}
++
++	if len(ipv6.cidrs) > 0 {
++		v6Sets = append(v6Sets, v1alpha1.RawIPSet{
++			Name:          net6Name,
++			IPSetType:     v1alpha1.NetIPSetV6,
++			Cidrs:         ipv6.cidrs,
++			RawRuleSource: v1alpha1.RawRuleSource{Source: source},
++		})
++	}
++	if len(ipv6.cidrAndPorts) > 0 {
++		v6Sets = append(v6Sets, v1alpha1.RawIPSet{
++			Name:          netPort6Name,
++			IPSetType:     v1alpha1.NetPortIPSetV6,
++			CidrAndPorts:  ipv6.cidrAndPorts,
++			RawRuleSource: v1alpha1.RawRuleSource{Source: source},
++		})
++	}
++
++	return
++}
++
++// FamilyFromDNSOnly reports whether the IPv4 and IPv6 target entries came exclusively from DNS resolution.
++func FamilyFromDNSOnly(pods []v1.Pod, externalCidrs []netutils.Target) (v4DNSOnly bool, v6DNSOnly bool) {
++	var hasV4, hasV6 bool
++	var explicitV4, explicitV6 bool
++
+ 	for _, pod := range pods {
+-		if len(pod.Status.PodIP) > 0 {
+-			cidrs = append(cidrs, netutils.IPToCidr(pod.Status.PodIP))
++		for _, ip := range podIPs(pod) {
++			if ip.To4() != nil {
++				hasV4 = true
++				explicitV4 = true
++			} else {
++				hasV6 = true
++				explicitV6 = true
++			}
+ 		}
+ 	}
+ 
+-	return []v1alpha1.RawIPSet{
+-		{
+-			Name:      netName,
+-			IPSetType: v1alpha1.NetIPSet,
+-			Cidrs:     cidrs,
+-			Source:    source,
+-		},
+-		{
+-			Name:         netPortName,
+-			IPSetType:    v1alpha1.NetPortIPSet,
+-			CidrAndPorts: cidrAndPorts,
+-			Source:       source,
+-		},
++	for _, target := range externalCidrs {
++		if target.Network == nil {
++			continue
++		}
++		if target.Network.IP.To4() != nil {
++			hasV4 = true
++			if !target.FromDNS {
++				explicitV4 = true
++			}
++		} else {
++			hasV6 = true
++			if !target.FromDNS {
++				explicitV6 = true
++			}
++		}
++	}
++
++	return hasV4 && !explicitV4, hasV6 && !explicitV6
++}
++
++func podIPs(pod v1.Pod) []net.IP {
++	if len(pod.Status.PodIPs) > 0 {
++		ips := make([]net.IP, 0, len(pod.Status.PodIPs))
++		for _, podIP := range pod.Status.PodIPs {
++			if ip := net.ParseIP(podIP.IP); ip != nil {
++				ips = append(ips, ip)
++			}
++		}
++		return ips
++	}
++	if ip := net.ParseIP(pod.Status.PodIP); ip != nil {
++		return []net.IP{ip}
+ 	}
++	return nil
+ }
+ 
+-// BuildSetIPSet builds list:set IP set that stores given sets
++// BuildSetIPSet builds a list:set IP set that stores the names of the given sets.
+ func BuildSetIPSet(sets []v1alpha1.RawIPSet, networkchaos *v1alpha1.NetworkChaos, namePostFix string, source string) v1alpha1.RawIPSet {
+ 	name := GenerateIPSetName(networkchaos, "set_"+namePostFix)
+ 	setNames := []string{}
+@@ -80,10 +166,10 @@ func BuildSetIPSet(sets []v1alpha1.RawIPSet, networkchaos *v1alpha1.NetworkChaos
+ 	}
+ 
+ 	return v1alpha1.RawIPSet{
+-		Name:      name,
+-		IPSetType: v1alpha1.SetIPSet,
+-		SetNames:  setName
 ```
 
 #### Recent Merged Pull Requests:
@@ -1107,13 +1618,13 @@ Signed-off-by: Yue Yang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): improve token generator copy and close controls
+## X. add IPv6 and dual-stack support for NetworkChaos
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in chaos-mesh/chaos-mesh. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47a14782`: ui): improve token generator copy and close controls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d15bc75b`: add IPv6 and dual-stack support for NetworkChaos. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1121,7 +1632,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Keep the Copy button clear of long commands and move Close to the header in the Dashboard token generator. [#5279](https://github.com/chaos-mesh/chaos-mesh/pull/5279)
+- Add IPv6 and dual-stack support for NetworkChaos (when upgrading, update CRDs first, wait for `chaos-daemon` rollout, then upgrade `chaos-controller-manager`) [#4966](https://github.com/chaos-mesh/chaos-mesh/pull/4966)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1131,4 +1642,4 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47a14782` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d15bc75b` are properly handled with clean fallback behavior.

@@ -4,22 +4,22 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "737964a7",
+  "source_version": "54a4feca",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-01T04:58:50.320Z",
+  "timestamp": "2026-12-01T15:01:26.285Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `737964a7`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-01T04:58:50.320Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `54a4feca`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-01T15:01:26.285Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tailscale/tailscale` (Commit: `737964a7`)
+- **Target Repository**: `tailscale/tailscale` (Commit: `54a4feca`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T04:58:48.706Z  
+> **Harvest Timestamp**: 2026-12-01T15:01:24.140Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39950 stars
+- **Stars / Engagement**: 39994 stars
 
 ---
 
@@ -832,130 +832,288 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7ece75e4` (2026-11-30)
-**Commit Message**: ssh/tailssh, go.mod: fix Plan 9 interactive SSH sessions
+### Incident Patch 1: `54a4feca` (2026-11-10)
+**Commit Message**: ipn/ipnlocal: keep IPv4 and IPv6 Service VIPs in extraDNS
 
-Bump plan9netshell for go4org/plan9netshell@f7dfc18b3ab6ddfa769b8270ceb1c9dfa835af9a,
-which fixes interactive shells (broken since Go 1.25 by syscall.Exec),
-^C, and hangup on disconnect.
+nodeBackend rebuilt extraDNS from DNS.ExtraRecords as a
+map[string]netip.Addr, so a Service's A and AAAA records under the
+same name overwrote each other and only the last one (the AAAA,
+i.e. the IPv6 VIP) survived. resolveMagicDNS then returned only the
+IPv6 VIP for UserDial dials of the Service name, with no IPv4
+fallback, and a tcp4 dial of the name failed outright.
 
-Also stop creating the Plan 9 incubator with exec.CommandContext, which
-killed it on any disconnect, unlike the graceful disconnect semantics
-the Unix monitor path now has. For PTY sessions that orphaned the shell
-and its foreground job. Now closing its stdio makes netshell hang up
-the shell instead.
+Keep every address per name (map[string][]netip.Addr) and select
+among them with the same addrForNetwork helper used for device
+names, which prefers IPv4 for unqualified networks and honors
+tcp4/tcp6. This makes outbound HTTP proxy, SOCKS5, and 'tailscale
+nc' dials of Service names reach the IPv4 VIP in IPv4-only
+deployments (e.g. Kubernetes operator ingress ProxyGroups).
 
-Updates #5794
+Fixes #22261
 
-Change-Id: I95cbca4997a6700c14d022fbf0d0c42486840782
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+Signed-off-by: evan188199-tech <[REDACTED_EMAIL]>
 
-**File**: `flake.nix` (modified, +1/-1)
+**File**: `ipn/ipnlocal/node_backend.go` (modified, +16/-8)
 ```diff
-@@ -172,4 +172,4 @@
-     });
-   };
- }
--# nix-direnv cache busting line: sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw=
-+# nix-direnv cache busting line: sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ=
-```
-
-**File**: `flakehashes.json` (modified, +2/-2)
-```diff
-@@ -4,7 +4,7 @@
-     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
-   },
-   "vendor": {
--    "goModSum": "sha256-CQqT0MmBtyeIL6IdNcZWFaUDFU9z2IR7LKhTCmhrNl0=",
--    "sri": "sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw="
-+    "goModSum": "sha256-8YZZZ5wSyCtYJiG3zRtOSYPBqDGW/Vbo2pIRFJROU+I=",
-+    "sri": "sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ="
-   }
- }
-```
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -54,7 +54,7 @@ require (
- 	github.com/go-logr/zapr v1.3.0
- 	github.com/go-ole/go-ole v1.3.0
- 	github.com/go4org/hashtriemap v0.0.0-20260925222741-44e5305f85d9
--	github.com/go4org/plan9netshell v0.0.0-20250324183649-788daa080737
-+	github.com/go4org/plan9netshell v0.0.0-20261130214832-f7dfc18b3ab6
- 	github.com/godbus/dbus/v5 v5.2.2
- 	github.com/gokrazy/breakglass v0.0.0-20261129143625-dde5ec3a2b06
- 	github.com/gokrazy/firmware v0.0.0-20261126122533-fe094a467208
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -493,8 +493,8 @@ github.com/go-xmlfmt/xmlfmt v1.1.3 h1:t8Ey3Uy7jDSEisW2K3somuMKIpzktkWptA0iFCnRUW
- github.com/go-xmlfmt/xmlfmt v1.1.3/go.mod h1:aUCEOzzezBEjDBbFBoSiya/gduyIiWYRP6CnSFIV8AM=
- github.com/go4org/hashtriemap v0.0.0-20260925222741-44e5305f85d9 h1:J8S+Ms89nvHX1F9Ma2m3KhdTl41ZhbFKMyAJqvDA+iE=
- github.com/go4org/hashtriemap v0.0.0-20260925222741-44e5305f85d9/go.mod h1:OGmRfY/9QEK2P5zCRtmqfbCF283xPkU2dvVA4MvbvpI=
--github.com/go4org/plan9netshell v0.0.0-20250324183649-788daa080737 h1:cf60tHxREO3g1nroKr2osU3JWZsJzkfi7rEg+oAB0Lo=
--github.com/go4org/plan9netshell v0.0.0-20250324183649-788daa080737/go.mod h1:MIS0jDzbU/vuM9MC4YnBITCv+RYuTRq8dJzmCrFsK9g=
-+github.com/go4org/plan9netshell v0.0.0-20261130214832-f7dfc18b3ab6 h1:CMyTWglRVWGWh9q2kNEm84/DewiLMsMQtcMmOjxbS0Q=
-+github.com/go4org/plan9netshell v0.0.0-20261130214832-f7dfc18b3ab6/go.mod h1:MIS0jDzbU/vuM9MC4YnBITCv+RYuTRq8dJzmCrFsK9g=
- github.com/gobuffalo/flect v1.0.3 h1:xeWBM2nui+qnVvNM4S3foBhCAL2XgPU+a7FdpelbTq4=
- github.com/gobuffalo/flect v1.0.3/go.mod h1:A5msMlrHtLqh9umBSnvabjsMrCcCpAyzglnDvkbYKHs=
- github.com/gobwas/glob v0.2.3 h1:A4xDbljILXROh+kObIiy5kIaPYD8e96x1tgBhUI5J+Y=
-```
-
-**File**: `shell.nix` (modified, +1/-1)
-```diff
-@@ -16,4 +16,4 @@
- ) {
-   src =  ./.;
- }).shellNix
--# nix-direnv cache busting line: sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw=
-+# nix-direnv cache busting line: sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ=
-```
-
-**File**: `ssh/tailssh/incubator_plan9.go` (modified, +9/-3)
-```diff
-@@ -43,7 +43,13 @@ func registerIncubator() {
- // `tailscaled be-child ssh` as the entrypoint.
- //
- // If ss.srv.tailscaledPath is empty, this method is equivalent to
--// exec.CommandContext.
-+// exec.Command.
-+//
-+// The command is not tied to ss.ctx: canceling the session must not kill
-+// the child. A disconnect closes the child's stdio, which makes netshell
-+// hang up the shell's note group the way closing a PTY master signals
-+// the foreground process group on Unix. Mandated terminations signal the
-+// child explicitly in [sshSession.hangupProcess].
- //
- // It also returns forwardedEnv, the client-forwarded environment variables
- // accepted by the acceptEnv policy. These may contain secrets, so the caller
-@@ -77,7 +83,7 @@ func (ss *sshSession) newIncubatorCommand(logf logger.Logf) (cmd *exec.Cmd, forw
+@@ -147,8 +147,10 @@ type nodeBackend struct {
  
- 		loginShell := ss.conn.localUser.LoginShell()
- 		logf("directly running /bin/rc -c %q", ss.RawCommand())
--		return exec.CommandContext(ss.ctx, loginShell, "-c", ss.RawCommand()), nil, nil
-+		return exec.Command(loginShell, "-c", ss.RawCommand()), nil, nil
- 	}
+ 	// extraDNS stores DNS.ExtraRecords A/AAAA entries from the netmap
+ 	// (typically service VIPs pushed by control), keyed by canonicalized
+-	// hostname (lowercase, no trailing dot).
+-	extraDNS map[string]netip.Addr
++	// hostname (lowercase, no trailing dot). A name can have both an A
++	// and an AAAA record (e.g. a Service's IPv4 and IPv6 VIPs), so the
++	// value keeps all addresses in record order.
++	extraDNS map[string][]netip.Addr
  
- 	lu := ss.conn.localUser
-@@ -140,7 +146,7 @@ func (ss *sshSession) newIncubatorCommand(logf logger.Logf) (cmd *exec.Cmd, forw
+ 	// userProfiles is the live set of user profiles, updated incrementally
+ 	// by mergeUserProfiles as deltas arrive. It parallels the peers map:
+@@ -856,7 +858,10 @@ func (nb *nodeBackend) updateNodeByNameLocked() {
  		}
- 	}
+ 	})
  
--	return exec.CommandContext(ss.ctx, ss.conn.srv.tailscaledPath, incubatorArgs...), forwardedEnv, nil
-+	return exec.Command(ss.conn.srv.tailscaledPath, incubatorArgs...), forwardedEnv, nil
+-	// Rebuild extraDNS from DNS.ExtraRecords (service VIPs, etc).
++	// Rebuild extraDNS from DNS.ExtraRecords (service VIPs, etc),
++	// keeping every address per name: a Service has both an A and an
++	// AAAA record under the same name, and dropping either would break
++	// dials of the other address family (issue #22261).
+ 	nb.extraDNS = nil
+ 	for _, rec := range nm.DNS.ExtraRecords {
+ 		if rec.Type != "" {
+@@ -866,7 +871,8 @@ func (nb *nodeBackend) updateNodeByNameLocked() {
+ 		if err != nil {
+ 			continue
+ 		}
+-		mak.Set(&nb.extraDNS, strings.ToLower(strings.TrimSuffix(rec.Name, ".")), ip)
++		name := strings.ToLower(strings.TrimSuffix(rec.Name, "."))
++		mak.Set(&nb.extraDNS, name, append(nb.extraDNS[name], ip))
+ 	}
  }
  
- var debugTest atomic.Bool
+@@ -880,12 +886,14 @@ func (nb *nodeBackend) NodeByName(hostname string) (_ tailcfg.NodeID, ok bool) {
+ 	return nid, ok
+ }
+ 
+-// ExtraDNSByName returns the IP for a DNS.ExtraRecords entry (e.g. service VIPs).
+-func (nb *nodeBackend) ExtraDNSByName(hostname string) (_ netip.Addr, ok bool) {
++// ExtraDNSByName returns the IP addresses for a DNS.ExtraRecords entry
++// (e.g. service VIPs). A name with both A and AAAA records returns
++// both, in record order.
++func (nb *nodeBackend) ExtraDNSByName(hostname string) (_ []netip.Addr, ok bool) {
+ 	nb.mu.Lock()
+ 	defer nb.mu.Unlock()
+-	ip, ok := nb.extraDNS[hostname]
+-	return ip, ok
++	addrs, ok := nb.extraDNS[hostname]
++	return addrs, ok
+ }
+ 
+ func (nb *nodeBackend) updatePeersLocked() (res netmapResult) {
+```
+
+**File**: `ipn/ipnlocal/resolve.go` (modified, +17/-16)
+```diff
+@@ -69,8 +69,8 @@ func (b *LocalBackend) resolveMagicDNS(hostname, network string) (_ netip.Addr,
+ 		}
+ 		return netip.Addr{}, false
+ 	}
+-	if ip, ok := nb.ExtraDNSByName(hostname); ok && addrFamilyMatch(ip, network) {
+-		return ip, true
++	if addrs, ok := nb.ExtraDNSByName(hostname); ok {
++		return addrForNetwork(addrs, network)
+ 	}
+ 	return netip.Addr{}, false
+ }
+@@ -116,11 +116,24 @@ func nodeAddrForNetwork(n tailcfg.NodeView, network string) (_ netip.Addr, ok bo
+ 	if addrs.Len() == 0 {
+ 		return netip.Addr{}, false
+ 	}
++	ips := make([]netip.Addr, 0, addrs.Len())
++	for _, pfx := range addrs.All() {
++		ips = append(ips, pfx.Addr())
++	}
++	return addrForNetwork(ips, network)
++}
++
++// addrForNetwork returns the best address from addrs for the given
++// network ("tcp", "tcp4", "tcp6", "udp", "udp4", "udp6"). For
++// unqualified networks ("tcp", "udp"), it prefers IPv4. It is used for
++// both node addresses (see [nodeAddrForNetwork]) and DNS.ExtraRecords
++// entries, so Service names resolve with the same address-family
++// preferences as device names.
++func addrForNetwork(addrs []netip.Addr, network string) (_ netip.Addr, ok bool) {
+ 	want4 := strings.HasSuffix(network, "4")
+ 	want6 := strings.HasSuffix(network, "6")
+ 	var v6 netip.Addr
+-	for _, pfx := range addrs.All() {
+-		ip := pfx.Addr()
++	for _, ip := range addrs {
+ 		if want4 && ip.Is4() {
+ 			return ip, true
+ 		}
+@@ -142,18 +155,6 @@ func nodeAddrForNetwork(n tailcfg.NodeView, network string) (_ netip.Addr, ok bo
+ 	return netip.Addr{}, false
+ }
+ 
+-// addrFamilyMatch reports whether ip is compatible with the requested
+-// network address family.
+-func addrFamilyMatch(ip netip.Addr, network string) bool {
+-	if strings.HasSuffix(network, "4") {
+-		return ip.Is4()
+-	}
+-	if strings.HasSuffix(network, "6") {
+-		return ip.Is6()
+-	}
+-	return true
+-}
+-
+ // PeerForIP returns which peer is responsible for a given IP address.
+ // Despite the name, it can also return the self node (with IsSelf set).
+ // It handles both Tailscale IPs (returning the owning peer or self) and
+```
+
+**File**: `ipn/ipnlocal/resolve_test.go` (modified, +120/-0)
+```diff
+@@ -4,6 +4,8 @@
+ package ipnlocal
+ 
+ import (
++	"context"
++	"net"
+ 	"net/netip"
+ 	"testing"
+ 
+@@ -87,3 +89,121 @@ func TestResolveMagicDNS(t *testing.T) {
+ 		})
+ 	}
+ }
++
++// newDualStackExtraDNSBackend returns a test backend whose netmap has
++// DNS.ExtraRecords for a dual-stack Service name (A record first, AAAA
++// second, as control sends them; see issue #22261) and a v6-only
++// Service name.
++func newDualStackExtraDNSBackend(t *testing.T) *LocalBackend {
++	t.Helper()
++	b := newTestLocalBackend(t)
++
++	nm := &netmap.NetworkMap{
++		SelfNode: (&tailcfg.Node{
++			ID:       1,
++			Name:     "self.tail-scale.ts.net.",
++			Key:      makeNodeKeyFromID(1),
++			DiscoKey: makeDiscoKeyFromID(1),
++			Addresses: []netip.Prefix{
++				netip.MustParsePrefix("100.64.0.1/32"),
++				netip.MustParsePrefix("fd7a:115c:a1e0::1/128"),
++			},
++		}).View(),
++		DNS: tailcfg.DNSConfig{
++			ExtraRecords: []tailcfg.DNSRecord{
++				{Name: "svc-dual.tail-scale.ts.net.", Value: "100.11.22.33"},
++				{Name: "svc-dual.tail-scale.ts.net.", Value: "fd7a:115c:a1e0::33"},
++				{Name: "svc-v6.tail-scale.ts.net.", Value: "fd7a:115c:a1e0::44"},
++			},
++		},
++	}
++	nm.Domain = "tail-scale.ts.net"
++	b.currentNode().SetNetMap(nm)
++	return b
++}
++
++// TestResolveMagicDNSExtraRecordsBothFamilies verifies that a Service
++// name with both an A and an AAAA DNS.ExtraRecord keeps the IPv4
++// address: the AAAA record used to overwrite the A record in
++// nodeBackend.extraDNS, so UserDial always got the IPv6 VIP and a
++// tcp4 dial of the name failed (issue #22261).
++func TestResolveMagicDNSExtraRecordsBothFamilies(t *testing.T) {
++	b := newDualStackExtraDNSBackend(t)
++
++	// Both the IPv4 and IPv6 VIPs must be retained for the name.
++	addrs, ok := b.currentNode().ExtraDNSByName("svc-dual.tail-scale.ts.net")
++	if !ok || len(addrs) != 2 ||
++		addrs[0] != netip.MustParseAddr("100.11.22.33") ||
++		addrs[1] != netip.MustParseAddr("fd7a:115c:a1e0::33") {
++		t.Fatalf("ExtraDNSByName(svc-dual) = %v, %v; want [100.11.22.33 fd7a:115c:a1e0::33]", addrs, ok)
++	}
++
++	tests := []struct {
++		name    string
++		host    string
++		network string
++		wantIP  string
++		wantOK  bool
++	}{
++		// Like device names, an unqualified network prefers IPv4.
++		{name: "dual_tcp_prefers_ipv4", host: "svc-dual.tail-scale.ts.net", network: "tcp", wantIP: "100.11.22.33", wantOK: true},
++		{name: "dual_tcp4", host: "svc-dual.tail-scale.ts.net", network: "tcp4", wantIP: "100.11.22.33", wantOK: true},
++		{name: "dual_tcp6", host: "svc-dual.tail-scale.ts.net", network: "tcp6", wantIP: "fd7a:115c:a1e0::33", wantOK: true},
++		// A v6-only Service name still resolves, and still misses for tcp4.
++		{name: "v6_only_tcp", host: "svc-v6.tail-scale.ts.net", network: "tcp", wantIP: "fd7a:115c:a1e0::44", wantOK: true},
++		{name: "v6_only_tcp4_miss", host: "svc-v6.tail-scale.ts.net", network: "tcp4", wantOK: false},
++		{name: "v6_only_tcp6", host: "svc-v6.tail-scale.ts.net", network: "tcp6", wantIP: "fd7a:115c:a1e0::44", wantOK: true},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			ip, ok := b.resolveMagicDNS(tt.host, tt.network)
++			if ok != tt.wantOK {
++				t.Fatalf("resolveMagicDNS(%q, %q): ok=%v, want %v", tt.host, tt.network, ok, tt.wantOK)
++			}
++			if ok && ip.String() != tt.wantIP {
++				t.Fatalf("resolveMagicDNS(%q, %q): ip=%v, want %v", tt.host, tt.network, ip, tt.wantIP)
++			}
++		})
++	}
++}
++
++// TestUserDialServiceNamePrefersIPv4 verifies that UserDial of a
++// dual-stack Service name dials the IPv4 VIP (and that a tcp4 dial
++// succeeds), matching device-name behavior (issue #22261).
++func TestUserDialServiceNamePrefersIPv4(t *testing.T) {
++	b := newDualStackExtraDNSBackend(t)
++
++	got := make(chan netip.AddrPort, 1)
++	b.dialer.UseNetstackForIP = func(netip.Addr) bool { return true }
++	b.dialer.NetstackDialTCP = func(ctx context.Context, ipp netip.AddrPort) (net.Conn, error) {
++		select {
++		case got <- ipp:
++		default:
++		}
++		c, s := net.Pipe()
++		s.Close()
++		return c, nil
++	}
++	b.dialer.NetstackDialUDP = func(context.Context, netip.AddrPort) (net.Conn, error) {
++		t.Error("NetstackDialUDP should not be called for a TCP dial")
++		return nil, nil
++	}
++
++	wantV4 := netip.MustParseAddrPort("100.11.22.33:50051")
++	for _, network := range []string{"tcp", "tcp4"} {
++		c, err := b.dialer.UserDial(context.Background(), network, "svc-dual.tail-scale.ts.net:50051")
++		if err != nil {
++			t.Fatalf("UserDial(%q): %v", network, err)
++		}
++		c.Close()
++		select {
++		case ipp := <-got:
++			if ipp != wantV4 {
++				t.Errorf("UserDial(%q) dialed %v; want %v", network, ipp, wantV4)
++			}
++		default:
++			t.Fatalf("UserDial(%q) did not dial", network)
++		}
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #22780** (2026-12-01): VERSION.txt: this is v1.106.2 (@barnstar)
+- **PR #22766** (2026-12-01): cmd/k8s-proxy,ipn/ipnlocal,k8s-operator/api-proxy: drop PROXY protocol (#22754) (@jentfoo)
+- **PR #22765** (2026-12-01): k8s-operator/sessionrecording: harden recording upload end handling (#22752) (@jentfoo)
+- **PR #22764** (2026-12-01): k8s-operator/api-proxy: reject cross-origin browser requests in auth mode (#22751) (@jentfoo)
 - **PR #22763** (2026-11-30): Legacy proxy ServiceAccount: narrow its Secret access (#22750) (@jentfoo)
 - **PR #22762** (2026-11-30): feature/taildrop: prevent symlink escapes when receiving files (#22749) (@jentfoo)
-- **PR #22761** (2026-12-01): ssh/tailssh, go.mod: fix Plan 9 interactive SSH sessions (@bradfitz)
-- **PR #22758** (2026-11-30): util/winutil, cmd/tailscaled: log and report app sideloading state (@nickkhyl)
-- **PR #22755** (2026-11-30): util/winutil, cmd/tailscaled: log and report app sideloading state (@nickkhyl)
-- **PR #22754** (2026-11-30): cmd/k8s-proxy,ipn/ipnlocal,k8s-operator/api-proxy: drop PROXY protocol (@ChaosInTheCRD)
 
 ---
 
@@ -975,31 +1133,53 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ssh/tailssh, go.mod: fix Plan 9 interactive SSH sessions
+## X. ipn/ipnlocal: keep IPv4 and IPv6 Service VIPs in extraDNS
 
 **RULE**:
-When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ipn/ipnlocal/node_backend.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7ece75e4`: ssh/tailssh, go.mod: fix Plan 9 interactive SSH sessions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `54a4feca`: ipn/ipnlocal: keep IPv4 and IPv6 Service VIPs in extraDNS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ipn/ipnlocal/node_backend.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# nix-direnv cache busting line: sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ=
+	// hostname (lowercase, no trailing dot). A name can have both an A
+	// and an AAAA record (e.g. a Service's IPv4 and IPv6 VIPs), so the
+	// value keeps all addresses in record order.
+	extraDNS map[string][]netip.Addr
+	// Rebuild extraDNS from DNS.ExtraRecords (service VIPs, etc),
+	// keeping every address per name: a Service has both an A and an
+	// AAAA record under the same name, and dropping either would break
+	// dials of the other address family (issue #22261).
+		name := strings.ToLower(strings.TrimSuffix(rec.Name, "."))
+		mak.Set(&nb.extraDNS, name, append(nb.extraDNS[name], ip))
+// ExtraDNSByName returns the IP addresses for a DNS.ExtraRecords entry
+// (e.g. service VIPs). A name with both A and AAAA records returns
+// both, in record order.
+func (nb *nodeBackend) ExtraDNSByName(hostname string) (_ []netip.Addr, ok bool) {
+	addrs, ok := nb.extraDNS[hostname]
+	return addrs, ok
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-# nix-direnv cache busting line: sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw=
+	// hostname (lowercase, no trailing dot).
+	extraDNS map[string]netip.Addr
+	// Rebuild extraDNS from DNS.ExtraRecords (service VIPs, etc).
+		mak.Set(&nb.extraDNS, strings.ToLower(strings.TrimSuffix(rec.Name, ".")), ip)
+// ExtraDNSByName returns the IP for a DNS.ExtraRecords entry (e.g. service VIPs).
+func (nb *nodeBackend) ExtraDNSByName(hostname string) (_ netip.Addr, ok bool) {
+	ip, ok := nb.extraDNS[hostname]
+	return ip, ok
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7ece75e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `54a4feca` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

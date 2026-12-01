@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T14:45:44.929Z",
+  "last_updated": "2026-12-01T15:01:34.399Z",
   "total_verified_learnings": 9176,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28547,
+  "total_items": 28555,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112413,10 +112413,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "737964a7",
-      "content_hash": "a896b4f209de62ffd35860725ff6d92f44aa4114d5065b44a5e014db563e2b46",
+      "source_version": "54a4feca",
+      "content_hash": "c4ebe45768ba6018c8ff6dd3aacec119cc5ec48c8aa071258c50b7fa226a813f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T04:58:50.548Z"
+      "persisted_at": "2026-12-01T15:01:26.595Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "737964a7",
-      "content_hash": "c997816bd9a7f4c1961c5f4bced43931223260072ce46307e6e7ad928a9b1f68",
+      "source_version": "54a4feca",
+      "content_hash": "5eb03bdb9e96013a2b4aa052f5a7a467f6204e0a6a96625063cf25199a587493",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T04:58:50.767Z"
+      "persisted_at": "2026-12-01T15:01:26.896Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -113110,9 +113110,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "00cdbfcb9170cde5bcc30f54e20ebe9b16ba6a138351168c554ec16f55101856",
+      "content_hash": "da0f52ba9ca42a8a248259092d8329aa622e668dd4b6459a886da5715e4d7f92",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T04:56:21.675Z"
+      "persisted_at": "2026-12-01T15:01:13.155Z"
     },
     "candidate_directive-swift-core-drop-theme-from-a-v1-0-createsurface-in-relaxed-mode-4099": {
       "item_id": "candidate_directive-swift-core-drop-theme-from-a-v1-0-createsurface-in-relaxed-mode-4099",
@@ -113194,9 +113194,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "55e573a3f61a432c9aaa180f151589e78d7796cdba4597255e156d25cf3600fd",
+      "content_hash": "5d60806aef4e2d0fcd0b6e488325e9eb4e84bf8c70ae1a2708aae1dabb8b7f7b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T04:56:41.595Z"
+      "persisted_at": "2026-12-01T15:01:32.394Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants",
@@ -247166,8 +247166,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "cf74c301",
-      "content_hash": "41a215ced2e875b16e2ae22e77652bf5a2ab5ecde5735aab1fd85fe870dab1b4",
+      "source_version": "e95f838f",
+      "content_hash": "6667bc75e6a5607885d905ff32765dee7c330693b182aedaa72bb5b7d22dbe12",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -247220,6 +247220,11 @@
           "number": 11139,
           "title": "end a code mode snippet near its time limit in every case",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11594,
+          "title": "bump napi-build from 2.6.0 to 2.7.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247227,7 +247232,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T07:05:47.238Z",
+      "verified_at": "2026-12-01T15:01:15.192Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247267,10 +247272,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "cf74c301",
-      "content_hash": "8671492056c230c87702bd5916d4e66e2eefbfcb80a66d9019d0772f4b7c7f85",
+      "source_version": "e95f838f",
+      "content_hash": "e41ac83e1f1f13787a642e4cb00c9edfaa187cc1784516d84614faf730092358",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:05:48.368Z"
+      "persisted_at": "2026-12-01T15:01:16.577Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -247394,9 +247399,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "ebbadfc2b10f8584c836e043aea7870273a36a782053a57752ebfee0ea38f4ea",
+      "content_hash": "8f78bfe36733158db4f2a022276fdb6440e34268ce3215b445c2d7db16b54dee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:06:04.453Z"
+      "persisted_at": "2026-12-01T15:01:31.697Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -269723,10 +269728,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "cf74c301",
-      "content_hash": "1917bc1d32f9bc579625dc5d7ee5de16ea3a19fdb86feefbb08198177a701be9",
+      "source_version": "e95f838f",
+      "content_hash": "fdd27f2ce21ea780380539c021b29ef526f844b097fdfe9e4ccf0d2795a78c8c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:05:47.994Z"
+      "persisted_at": "2026-12-01T15:01:16.257Z"
     },
     "learn-github-sozercan-kaset": {
       "learning_id": "learn-github-sozercan-kaset",
@@ -269872,9 +269877,9 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5b2c9194da209f99bdd4a367428615b950a9c0be2a7a0d65e105a63291c1793",
+      "content_hash": "4ded1b105a2bdf619e43452c8059d9e600de006344edcbae008f8e1c27b59820",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:06:04.079Z"
+      "persisted_at": "2026-12-01T15:01:31.373Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -270328,8 +270333,8 @@
       "slug": "chaos-mesh-chaos-mesh",
       "platform": "github",
       "source_url": "https://github.com/chaos-mesh/chaos-mesh",
-      "source_version": "47a14782",
-      "content_hash": "2d18ac94cda41d62b0533adbf8d9dc2690f856833fdcfc95b01baaf011f28257",
+      "source_version": "d15bc75b",
+      "content_hash": "fa946c9c3fc6fbc381f2137a7037549f643e3ac64400c2a2f1d6ef0b57c24998",
       "dossier_path": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chaos-mesh-chaos-mesh-learnings.md",
       "promoted_rules": [
@@ -270377,6 +270382,11 @@
           "number": 11141,
           "title": "improve token generator copy and close controls",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11595,
+          "title": "add IPv6 and dual-stack support for NetworkChaos",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -270384,7 +270394,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T20:28:09.743Z",
+      "verified_at": "2026-12-01T15:01:24.253Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -270438,10 +270448,10 @@
       "relative_path": "08_VERIFICATION/chaos-mesh-chaos-mesh-verification-protocol-empirical-defect-shield-for-chaos-me.md",
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh/chaos-mesh",
       "repository": "chaos-mesh/chaos-mesh",
-      "source_version": "47a14782",
-      "content_hash": "818e2edc2b03f1db893cd2940bb8ed27388e174ba3288170a9576f2380b7d3b3",
+      "source_version": "d15bc75b",
+      "content_hash": "afacfcf99a6717b8373953e6a3733711a35a1b6a2c46dcc63411db81eca8f9cb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:28:10.991Z"
+      "persisted_at": "2026-12-01T15:01:25.723Z"
     },
     "rule-8813": {
       "learning_id": "rule-8813",
@@ -270537,9 +270547,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chaos-mesh-chaos-mesh-learnings",
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "source_version": "HEAD",
-      "content_hash": "421887a0ffa0f26a3f6dafe5b2f01a8b4f7cbdda9b90da57e69b7a211b5ccdfe",
+      "content_hash": "a04bba824cdc075f8ecb22f4a0fd916cd217bcf0057b03187769683c35cfd3db",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:28:17.972Z"
+      "persisted_at": "2026-12-01T15:01:34.399Z"
     },
     "learn-github-aio-libs-aiohttp": {
       "learning_id": "learn-github-aio-libs-aiohttp",
@@ -291643,7 +291653,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "acaa2da7db8a9ab431b58d63501f8f3a746e131b6806111ae5d6a028ec262c14",
+      "content_hash": "c7b39e4855c50a342f313dc7f13e8af233e0bebd8b99d21044d6c493e72e768d",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -291652,7 +291662,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T04:56:21.128Z",
+      "verified_at": "2026-12-01T15:01:12.389Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -393859,6 +393869,106 @@
       "content_hash": "31c6536fae0bcb28158962f3b2dc2b5279c09d16caf41eabb8c14ac3ebd872ff",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T14:45:43.454Z"
+    },
+    "rule-11594": {
+      "learning_id": "rule-11594",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11594,
+      "title": "bump napi-build from 2.6.0 to 2.7.0",
+      "source_url": "https://github.com/fallow-rs/fallow",
+      "source_version": "e95f838f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T15:01:15.192Z"
+    },
+    "candidate_directive-bump-napi-build-from-2-6-0-to-2-7-0": {
+      "item_id": "candidate_directive-bump-napi-build-from-2-6-0-to-2-7-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RBX9-bump-napi-build-from-2-6-0-to-2-7-0.md",
+      "title": "bump napi-build from 2.6.0 to 2.7.0",
+      "repository": "fallow-rs/fallow",
+      "source_version": "e95f838f",
+      "content_hash": "73d0017e07d3d9bd0bc857d7b19f1e27c924e4617a5da3fae5ae3fb38dfeb1f8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T15:01:15.934Z"
+    },
+    "rule-11595": {
+      "learning_id": "rule-11595",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11595,
+      "title": "add IPv6 and dual-stack support for NetworkChaos",
+      "source_url": "https://github.com/chaos-mesh/chaos-mesh",
+      "source_version": "d15bc75b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T15:01:24.253Z"
+    },
+    "candidate_directive-add-ipv6-and-dual-stack-support-for-networkchaos": {
+      "item_id": "candidate_directive-add-ipv6-and-dual-stack-support-for-networkchaos",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RPPB-add-ipv6-and-dual-stack-support-for-networkchaos.md",
+      "title": "add IPv6 and dual-stack support for NetworkChaos",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f227ab85ea972de68cd437cb2c6b39350d96d470f5ff393e7084c184c6ef4afc",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T15:01:33.791Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-chaos-mesh-chaos-mesh-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-chaos-mesh-chaos-mesh-research-knowledge-intelligence-chaos-mesh-chaos-mesh-core.md",
+      "title": "Research & Knowledge Intelligence: chaos-mesh/chaos-mesh Core Invariants",
+      "repository": "chaos-mesh/chaos-mesh",
+      "source_version": "d15bc75b",
+      "content_hash": "a12bce046f84c63a035be070d79dddf2e626e7966a1dd52cc601de0ffb62b56d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T15:01:25.411Z"
+    },
+    "candidate_directive-ipn-ipnlocal-keep-ipv4-and-ipv6-service-vips-in-extradns": {
+      "item_id": "candidate_directive-ipn-ipnlocal-keep-ipv4-and-ipv6-service-vips-in-extradns",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RJWS-ipn-ipnlocal-keep-ipv4-and-ipv6-service-vips-in-extradns.md",
+      "title": "ipn/ipnlocal: keep IPv4 and IPv6 Service VIPs in extraDNS",
+      "repository": "tailscale/tailscale",
+      "source_version": "54a4feca",
+      "content_hash": "33d60c14645a564a81228c004e0411a3545fa794ec7cf263dcdfd211ce434934",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T15:01:26.286Z"
+    },
+    "candidate_directive-deps-bump-napi-build-from-2-6-0-to-2-7-0": {
+      "item_id": "candidate_directive-deps-bump-napi-build-from-2-6-0-to-2-7-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RNLI-deps-bump-napi-build-from-2-6-0-to-2-7-0.md",
+      "title": "deps): bump napi-build from 2.6.0 to 2.7.0",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "516e23e7d29129c86de8983307941a1de022efc36fb58c63e8f17746293018e8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T15:01:31.063Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-chaos-mesh-chaos-mesh-learnings-research-knowledge-intelligence-chaos-mesh-chaos.md",
+      "title": "Research & Knowledge Intelligence: chaos-mesh-chaos-mesh-learnings Core Invariants",
+      "repository": "chaos-mesh-chaos-mesh-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e9fedc132f8e5868677ef95d13ea730720be5c5c88e9b61430de9e890f18f15c",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T15:01:34.094Z"
     }
   },
   "ai-builder-brain": {

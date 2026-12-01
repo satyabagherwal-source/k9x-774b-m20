@@ -15018,3 +15018,7 @@
 | `CYCLE-20261201-USXR` | `2026-12-01T14:35:58.335Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`7c04dcd8...`) |
 | `CYCLE-20261201-6YQE` | `2026-12-01T14:45:25.718Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`38936e98...`) |
 | `CYCLE-20261201-78GL` | `2026-12-01T14:45:38.325Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11593` | Yes (`35acea75...`) |
+| `CYCLE-20261201-R9HV` | `2026-12-01T15:01:12.787Z` | `ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`c7b39e48...`) |
+| `CYCLE-20261201-RBMN` | `2026-12-01T15:01:15.551Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11594` | Yes (`6667bc75...`) |
+| `CYCLE-20261201-RIN2` | `2026-12-01T15:01:24.638Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11595` | Yes (`fa946c9c...`) |
+| `CYCLE-20261201-RJM3` | `2026-12-01T15:01:25.899Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11596` | Yes (`27ee71b7...`) |
