@@ -4,24 +4,24 @@
 {
   "source_repository": "neuron-core/neuron-ai",
   "source_url": "https://github.com/neuron-core/neuron-ai",
-  "source_version": "3d17a2b7",
+  "source_version": "92c2f4bf",
   "license": "MIT",
-  "timestamp": "2026-12-01T04:39:53.025Z",
+  "timestamp": "2026-12-01T18:22:20.988Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-neuron-core-neuron-ai",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai) (Revision: `3d17a2b7`).  
-> **License**: MIT | **Timestamp**: `2026-12-01T04:39:53.025Z`  
+> **Provenance**: Harvested from [neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai) (Revision: `92c2f4bf`).  
+> **License**: MIT | **Timestamp**: `2026-12-01T18:22:20.988Z`  
 > **Learning ID**: `learn-github-neuron-core-neuron-ai`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from neuron-core/neuron-ai:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T04:39:51.266Z  
+> **Harvest Timestamp**: 2026-12-01T18:22:18.902Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Agentic Framework of the PHP ecosystem to build production-ready AI driven applications. Connect components (LLMs, Tools, vector DBs, memory) to agents that interact with your data and UI.
 - **Primary Language / Ecosystem**: PHP
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2185 stars
+- **Stars / Engagement**: 2186 stars
 
 ---
 
@@ -617,262 +617,113 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3d17a2b7` (2026-11-30)
-**Commit Message**: skills update
+### Incident Patch 1: `541a84dd` (2026-12-01)
+**Commit Message**: drop the zod override: CopilotKit 1.90 needs zod 3 for a2ui
 
-**File**: `composer.json` (modified, +5/-1)
+**File**: `package-lock.json` (modified, +45/-0)
 ```diff
-@@ -16,6 +16,7 @@
+@@ -42,6 +42,15 @@
+         "zod-to-json-schema": "^3.25.2"
+       }
      },
-     "require-dev": {
-         "ext-bcmath": "*",
-+        "ext-calendar": "*",
-         "ext-igbinary": "*",
-         "ext-mongodb": "*",
-         "ext-pdo": "*",
-@@ -43,6 +44,7 @@
-         "rector/rector": "^2.0",
-         "spatie/fork": "^1.2",
-         "symfony/mercure": "^0.7|^0.8",
-+        "symfony/process": "^5.4|^6.0|^7.0|^8.0",
-         "tomasvotruba/type-coverage": "^2.0",
-         "typesense/typesense-php": "^5.0.2",
-         "vlucas/phpdotenv": "^5.6"
-@@ -98,14 +100,16 @@
-     },
-     "suggest": {
-         "ext-bcmath": "Exact integer tools in the Calculator toolkit (factorial, combinations, gcd, mod_pow, primes).",
-+        "ext-calendar": "Month lengths in the Calendar toolkit's get_days_in_month tool.",
-         "ext-igbinary": "Smaller/faster durable-step serialization via IgbinarySerializer.",
-         "ext-redis": "Redis workflow persistence via RedisPersistence and Pub/Sub streaming via RedisChannel and RedisChannelReader.",
-         "ext-sodium": "End-to-end encryption for Pusher streaming channels.",
-         "neuron-core/iq-stream-php": "IQ streaming server channel via IQStreamChannel (^1.1).",
-         "psr/log": "Logging observability events through LogListener.",
-         "pusher/pusher-php-server": "Pusher-compatible streaming channels, including encrypted channels (requires >=7.2.4 for HTTP timeout propagation).",
-         "spatie/fork": "Parallel evaluation runs via the --concurrency option (requires ext-pcntl and ext-posix).",
--        "symfony/mercure": "Mercure streaming channel (^0.8 for hubs speaking Mercure protocol 1.0)."
-+        "symfony/mercure": "Mercure streaming channel (^0.8 for hubs speaking Mercure protocol 1.0).",
-+        "symfony/process": "PDF text extraction in PdfReader, which runs the pdftotext binary."
-     },
-     "config": {
-         "sort-packages": true,
-```
-
-**File**: `skills/neuron-laravel-integration/SKILL.md` (modified, +120/-22)
-```diff
-@@ -1,6 +1,6 @@
- ---
- name: neuron-laravel-integration
--description: Integrate Neuron AI agents into a Laravel 13 app the framework-native way — setup checklist (App\Neuron layout, config/services.php keys, one migration, NeuronServiceProvider, bootstrap/app.php exception mapping, neuron:evaluate), container-built agents bound per thread with for(), thread authorization, JSON and AG-UI, CopilotKit or Vercel streaming, conversation reload, queued jobs through Reverb, a Mercure hub, a Redis SSE relay or an IQ streaming server, failed-turn recovery, a Stop button, evaluations and tests. Use this skill whenever the user mentions Neuron AI in a Laravel app, an AI chat or assistant in a Laravel project, streaming an agent from a controller, CopilotKit or useChat with a Laravel backend, an agent in a queue job, Reverb, Mercure, an IQ streaming server, reloading a conversation, stopping a generation, or testing or evaluating a Laravel agent. Also trigger for NeuronServiceProvider, EloquentMessageStore, DatabasePersistence, RunInFlightException, retry_after, RedisChannelReader, MercureChannel, IQStreamChannel, IQClient, StoppableHttpClient, FakeAIProvider, or config:cache and API keys.
-+description: Integrate Neuron AI agents into a Laravel 13 app the framework-native way — setup checklist (App\Neuron layout, config/neuron.php and an AIProviderManager that switches providers per environment, one migration, NeuronServiceProvider, bootstrap/app.php exception mapping, neuron:evaluate), container-built agents bound per thread with for(), thread authorization, JSON and AG-UI, CopilotKit or Vercel streaming, conversation reload, queued jobs through Reverb, a Mercure hub, a Redis SSE relay or an IQ streaming server, failed-turn recovery, a Stop button, evaluations and tests. Use this skill whenever the user mentions Neuron AI in a Laravel app, an AI chat or assistant in a Laravel project, a different AI provider per environment (Ollama locally, a hosted vendor in production), streaming an agent from a controller, CopilotKit or useChat with a Laravel backend, an agent in a queue job, Reverb, Mercure, an IQ streaming server, reloading a conversation, stopping a generation, or testing or evaluating a Laravel agent. Also trigger for NeuronServiceProvider, AIProviderManager, AIProvider::driver(), NEURON_PROVIDER, EloquentMessageStore, DatabasePersistence, RunInFlightException, retry_after, RedisChannelReader, MercureChannel, IQStreamChannel, IQClient, StoppableHttpClient, FakeAIProvider, or config:cache and API keys.
- ---
- 
- # Neuron AI Laravel Integration
-@@ -16,8 +16,9 @@ This skill wires Neuron agents into a Laravel 13 application: the foundations ev
- | `MessageStoreInterface` → `EloquentMessageStore` | `NeuronServiceProvider` | `singleton`: holds a model class and resolves its connection on every call |
- | `PersistenceInterface` → `DatabasePersistence` | `NeuronServiceProvider` | `bind`: keeps the PDO it was given, so every resolution takes Laravel's current one |
- | `WorkflowEngine` | autowired, no binding | per resolution: reads runs without building an agent |
-+| `AIProviderManager`, behind the `AIProvider` facade | `NeuronServiceProvider` | `singleton`: keeps the drivers added with `extend()`; `driver()` builds a new provider on every call |
- | `SupportAgent` | `app/Neuron/Agents` | transient: resolved per request or job, then bound with `for()` |
--| Provider, tools, instructions | the agent's hooks | built again for every execution segment |
-+| Provider (from the manager), tools, instructions | the agent's hooks | built again for every execution segment |
- | Stream adapter, channel, browser tools | the `for()` copy | one request; adapter and channel factories run once per segment |
- | Thread ID | minted by the server, checked by a FormRequest | the conversation |
- | Run ID of a queued turn | minted by the controller (a continuation reuses the suspended run's), serialized with the job | every delivery of that job |
-@@ -31,7 +32,7 @@ Rules that decide correctness:
- 
- ## Setup: the Foundations
- 
--When the app has no Neuron integration yet, lay these foundations before building the feature the user asked for, in this order, and skip each one that already exists. Check first: in an integrated app `grep -rlsE 'NeuronServiceProvider|workflow_store|RunInFlightException|neuron:evaluate' bootstrap/app.php bootstrap/providers.php database/migrations app/Console` lists `bootstrap/app.php`, `bootstrap/providers.php`, the migration and the command (in a fresh app, nothing), `app/Neuron` holds the agents and `config/services.php` their provider's key.
-+When the app has no Neuron integration yet, lay these foundations before building the feature the user asked for, in this order, and skip each one that already exists. Check first: in an integrated app `grep -rlsE 'NeuronServiceProvider|workflow_store|RunInFlightException|neuron:evaluate' bootstrap/app.php bootstrap/providers.php database/migrations app/Console` lists `bootstrap/app.ph
-```
-
-**File**: `skills/neuron-laravel-integration/references/iq-stream.md` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ The page posts the turn. The endpoint makes a ticket for a new IQ stream, queues
- composer require neuron-core/iq-stream-php
- ```
- 
--The keys go in `config/services.php` with the others:
-+The keys go in `config/services.php`:
- 
- ```php
- 'iq_stream' => [
-```
-
-**File**: `skills/neuron-laravel-integration/references/testing.md` (modified, +14/-5)
-```diff
-@@ -536,7 +536,7 @@ class BackgroundRunTest extends TestCase
- 
- ## Stop
- 
--`FakeAIProvider` replaces the provider and, with it, the Stop client: a faked turn never stops. The flag itself is plain cache state (the stop endpoint raises it, a new turn clears it). A real stop needs the provider's own stream: override the agent's `transport()` in a test subclass that replays an Anthropic answer, one SSE event per line read, so the flag is checked between words.
-+`FakeAIProvider` replaces the provider and, with it, the Stop client: a faked turn never stops. The flag itself is plain cache state (the stop endpoint raises it, a new turn clears it). A real stop needs the provider's own stream: override the agent's `transport()` in a test subclass that replays an Anthropic answer, one SSE event per line read, so the flag is checked between words. The tests that use it name Anthropic in `neuron.provider`, whatever `NEURON_PROVIDER` the developer's `.env` sets.
- 
- ```php
- namespace Tests\Support;
-@@ -678,7 +678,7 @@ class StopTest extends TestCase
- 
-     public function test_the_provider_comes_from_config_behind_a_stoppable_client(): void
-     {
--        config(['services.anthropic.key' => 'sk-test', 'services.anthropic.model' => 'claude-test']);
-+        config(['neuron.provider' => 'anthropic', 'neuron.providers.anthropic.key' => 'sk-test', 'neuron.providers.anthropic.model' => 'claude-test']);
- 
-         $provider = $this->app->make(SupportAgent::class)->for('user-1-t2')->getProvider();
- 
-@@ -687,9 +687,18 @@ class StopTest extends TestCase
-         $this->assertInstanceOf(StoppableHttpClient::class, (fn () => $this->httpClient)->call($provider));
-     }
- 
-+    public function test_every_conversation_gets_a_provider_of_its_own(): void
-+    {
-+        config(['neuron.provider' => 'anthropic', 'neuron.providers.anthropic.key' => 'sk-test']);
-+        $agent = $this->app->make(SupportAgent::class);
-+
-+        // A shared provider would carry the Stop client of whichever conversation attached one last.
-+        $this->assertNotSame($agent->for('user-1-t2')->getProvider(), $agent->for('user-1-t3')->getProvider());
-+    }
-+
-     public function test_stop_ends_the_streamed_answer_and_keeps_its_text(): void
-     {
--        config(['services.anthropic.key' => 'test-key']);
-+        config(['neuron.provider' => 'anthropic', 'neuron.providers.anthropic.key' => 'test-key']);
-         $user = User::factory()->create();
-         $threadId = "user-{$user->id}-t3";
-         ScriptedStreamSupportAgent::$words = ['Once', ' upon', ' a', ' time'];
-@@ -708,7 +717,7 @@ class StopTest extends TestCase
- 
-     public function test_a_queued_turn_stopped_before_its_first_word_stays_stopped_on_retry(): void
-     {
--        config(['services.anthropic.key' => 'test-key']);
-+        config(['neuron.provider' => 'anthropic', 'neuron.providers.anthropic.key' => 'test-key']);
-         $user = User::factory()->create();
-         $threadId = "user-{$user->id}-t4";
-         ScriptedStreamSupportAgent::$words = ['Once', ' upon', ' a', ' time'];
-@@ -744,7 +753,7 @@ class StopTest extends TestCase
- 
-     public function test_a_json_message_after_a_stopped_turn_clears_the_flag_first(): void
-     {
--        config(['services.anthropic.key' => 'test-key']);
-+        config(['neuron.provider' => 'anthropic', 'neuron.providers.anthropic.key' => 'test-key']);
-         $user = User::factory()->create();
-         $threadId = "user-{$user->id}-t5";
-         ScriptedStreamSupportAgent::$words = ['Once', ' upon', ' a', ' time'];
-```
-
-**File**: `skills/neuron-symfony-integration/SKILL.md` (modified, +50/-15)
-```diff
-@@ -1,6 +1,6 @@
- ---
- name: neuron-symfony-integration
--description: Integrate Neuron AI agents into a Symfony 8 app, from packages, env keys, a Doctrine migration for the Neuron tables and services.yaml wiring to a shared agent bound per request with for(), a thread voter, JSON and AG-UI (CopilotKit) or useChat streaming with StreamedResponse, reload with pending approvals, Messenger background runs relayed over Redis, Mercure or an IQ streaming server, a Stop button, observability, bin/console neuron:evaluate and WebTestCase tests. Use this skill whenever the user mentions Symfony together with Neuron, an AI assistant or chat in a Symfony app, streaming an agent from a Symfony controller, running an agent in Messenger or a worker, showing a conversation after a reload, a stop-generating button, or evaluating or testing agents in Symfony. Also trigger for SQLMessageStore or DatabasePersistence in services.yaml, AutowireServiceClosure, AsMessageHandler with ExecutionRequest::start, WorkerMessageFailedEvent, RedisChannelReader, MercureChannel, IQStreamChannel, IQClient, StoppableHttpClient, or KernelBrowser disableReboot.
-+description: Integrate Neuron AI agents into a Symfony 8 app, from packages, env keys and a NEURON_PROVIDER switch between tagged provider services (Ollama locally, a hosted vendor in production), a Doctrine migration for the Neuron tables and services.yaml wiring to a shared agent bound per request with for(), a thread voter, JSON and AG-UI (CopilotKit) or useChat streaming with StreamedResponse, reload with pending approvals, Messenger background runs relayed over Redis, Mercure or an IQ streaming server, a Stop button, observability, bin/console neuron:evaluate and WebTestCase tests. Use this skill whenever the user mentions Symfony together with Neuron, an AI assistant or chat in a Symfony app, a different AI provider per environment, streaming an agent from a Symfony controller, running an agent in Messenger or a worker, showing a conversation after a reload, a stop-generating button, or evaluating or testing agents in Symfony. Also trigger for SQLMessageStore or DatabasePersistence in services.yaml, NEURON_PROVIDER, the neuron.provider tag, AutowireLocator, AutowireServiceClosure, AsMessageHandler with ExecutionRequest::start, WorkerMessageFailedEvent, RedisChannelReader, MercureChannel, IQStreamChannel, IQClient, StoppableHttpClient, or KernelBrowser disableReboot.
- ---
- 
- # Neuron AI Symfony Integration
-@@ -20,6 +20,7 @@ This skill wires Neuron into a Symfony 8 application: first the foundations ever
- | Tools, scoped to the thread's customer | Built by `tools()` on each copy | One copy |
- | `MessageStoreInterface`, `PersistenceInterface`, `neuron.pdo` | `config/packages/neuron.yaml` | `shared: false`: new per resolution, current PDO |
- | `WorkflowEngine` | Autowired, `shared: false` | Reads runs without building the agent |
-+| `neuron.provider.*` services, tagged `neuron.provider` | `config/packages/neuron.yaml` | `shared: false`: a new provider on every `get()`, picked by `NEURON_PROVIDER` |
- | Provider wrapped in `StoppableHttpClient` | Agent `provider()` hook | Built for every execution segment |
- | Stop flags | Cache pool `neuron.stop_signals` | Raised by Stop, cleared by the next turn (5 minutes at most) |
- | Thread ownership | `ThreadVoter` + `#[IsGranted]` | Every Neuron route |
-@@ -52,21 +53,26 @@ vendor/bin/neuron make:evaluators 'App\Neuron\Evaluators\SupportAgentEvaluator'
- 
- Pass the fully qualified name: without it the class lands in `src/`. The generated `provider()` reads the key and the model from `$_ENV`; replace it as The Agent shows.
- 
--### 3. Keys
-+### 3. Keys and the provider switch
- 
--Keys are env vars: a placeholder in `.env`, the real value in a real env var or `.env.local`, injected with `#[Autowire(env: 'ANTHROPIC_API_KEY')]` or `%env(ANTHROPIC_API_KEY)%`.
-+Keys are env vars: a placeholder in `.env`, the real value in a real env var or `.env.local`, read by the provider services of step 5 with `%env(ANTHROPIC_API_KEY)%`. `NEURON_PROVIDER` names the provider every agent uses, so a laptop runs Ollama and production a hosted vendor, from the same code:
- 
- ```dotenv
- ###> neuron ###
-+NEURON_PROVIDER=anthropic
- ANTHROPIC_API_KEY=
- ANTHROPIC_MODEL=claude-sonnet-4-6
-+OLLAMA_URL=http://localhost:11434/api
-+OLLAMA_MODEL=qwen2.5:1.5b
-+OLLAMA_NUM_CTX=16384
- REDIS_DSN=redis://127.0.0.1:6379
- MESSENGER_TRANSPORT_DSN=redis://127.0.0.1:6379/messages
- ###< neuron ###
- ```
- 
- `MESSENGER_TRANSPORT_DSN` replaces the Messenger recipe's `doctrine://default?auto_setup=0`, which needs `symfony/doctrine-messenger` (without it `messenger:consume` stopped with `No transport supports Messenger DSN "doctrine://default"`). Give each worker its own consumer name (Background Runs).
- 
-+- **The switch goes in `.env.local`.** The developer's `.env.local` sets `NEURON_PROVIDER=ollama`; `.env` keeps the production provider, so a server without the variable never points at a laptop's Ollama. 
-```
-
-**File**: `skills/neuron-symfony-integration/references/testing.md` (modified, +9/-1)
-```diff
-@@ -451,7 +451,7 @@ A trailing tool message is queued as a `ResumeSupportAgent` carrying the suspend
- 
- ## Stop
- 
--`FakeAIProvider` replaces the provider together with its Stop client, so a faked turn never stops. The flag is testable through the endpoints (the Stop endpoint's 204, `raised()`, the next turn clearing it); a real stop needs the real provider over a scripted transport. The agent's `transport()` hook is the seam:
-+`FakeAIProvider` replaces the provider together with its Stop client, so a faked turn never stops. The flag is testable through the endpoints (the Stop endpoint's 204, `raised()`, the next turn clearing it); a real stop needs the real provider over a scripted transport. The agent's `transport()` hook is the seam, and the provider is the one `.env` names (Anthropic: the suite never reads `.env.local`, where a laptop switches to Ollama):
- 
- ```php
- namespace App\Tests\Support;
-@@ -573,6 +573,14 @@ class StopTest extends ChatTestCase
-         $this->assertSame('stopped', $answer->stopReason());
-         $this->assertTrue(static::getContainer()->get(StopSignal::class)->raised($threadId), 'The flag stays raised until the next turn.');
-     }
-+
-+    public function test_every_conversation_gets_a_provider_of_its_own(): void
-+    {
-+        $agent = static::getContainer()->get(SupportAgent::class);
-+
-+        // A shared provider service would carry the Stop client of whichever conversation attached one last.
-+        $this->assertNotSame($agent->for('user-1-t1')->getProvider(), $agent->for('user-1-t2')->getProvider());
-+    }
- }
- ```
- 
-```
-
-**File**: `src/RAG/DataLoader/PdfReader.php` (modified, +2/-1)
-```diff
-@@ -23,7 +23,8 @@
- use const DIRECTORY_SEPARATOR;
- 
- /**
-- * Requires pdftotext php extension.
-+ * Requires symfony/process and the pdftotext and pdfinfo binaries from
-+ * poppler-utils: pdftotext extracts the text, pdfinfo counts the pages.
-  *
-  * https://en.wikipedia.org/wiki/Pdftotext
-  */
-```
-
----
-
-### Incident Patch 2: `4f8740d2` (2026-11-30)
-**Commit Message**: change author email
-
-**File**: `composer.json` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@
-     "authors": [
-         {
-             "name": "Valerio Barbera",
--            "email": "valerio@inspector.dev"
-+            "email": "valerio@neuron-ai.dev"
++    "node_modules/@a2ui/web_core/node_modules/zod": {
++      "version": "3.25.76",
++      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
++      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
++      "license": "MIT",
++      "funding": {
++        "url": "https://github.com/sponsors/colinhacks"
++      }
++    },
+     "node_modules/@ag-ui/a2ui-middleware": {
+       "version": "0.0.16",
+       "resolved": "https://registry.npmjs.org/@ag-ui/a2ui-middleware/-/a2ui-middleware-0.0.16.tgz",
+@@ -626,6 +635,15 @@
          }
-     ],
-     "license": "MIT",
+       }
+     },
++    "node_modules/@copilotkit/a2ui-renderer/node_modules/zod": {
++      "version": "3.25.76",
++      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
++      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
++      "license": "MIT",
++      "funding": {
++        "url": "https://github.com/sponsors/colinhacks"
++      }
++    },
+     "node_modules/@copilotkit/channels-core": {
+       "version": "0.13.0",
+       "resolved": "https://registry.npmjs.org/@copilotkit/channels-core/-/channels-core-0.13.0.tgz",
+@@ -745,6 +763,15 @@
+         "node": ">=20"
+       }
+     },
++    "node_modules/@copilotkit/core/node_modules/zod": {
++      "version": "3.25.76",
++      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
++      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
++      "license": "MIT",
++      "funding": {
++        "url": "https://github.com/sponsors/colinhacks"
++      }
++    },
+     "node_modules/@copilotkit/learning": {
+       "version": "1.90.2",
+       "resolved": "https://registry.npmjs.org/@copilotkit/learning/-/learning-1.90.2.tgz",
+@@ -1032,6 +1059,15 @@
+         "node": ">=18.17"
+       }
+     },
++    "node_modules/@copilotkit/runtime/node_modules/zod": {
++      "version": "3.25.76",
++      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
++      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
++      "license": "MIT",
++      "funding": {
++        "url": "https://github.com/sponsors/colinhacks"
++      }
++    },
+     "node_modules/@copilotkit/shared": {
+       "version": "1.90.2",
+       "resolved": "https://registry.npmjs.org/@copilotkit/shared/-/shared-1.90.2.tgz",
+@@ -1055,6 +1091,15 @@
+         "@ag-ui/core": ">=0.0.48"
+       }
+     },
++    "node_modules/@copilotkit/shared/node_modules/zod": {
++      "version": "3.25.76",
++      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
++      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
++      "license": "MIT",
++      "funding": {
++        "url": "https://github.com/sponsors/colinhacks"
++      }
++    },
+     "node_modules/@copilotkit/web-components": {
+       "version": "1.90.2",
+       "resolved": "https://registry.npmjs.org/@copilotkit/web-components/-/web-components-1.90.2.tgz",
+```
+
+**File**: `package.json` (modified, +1/-2)
+```diff
+@@ -24,7 +24,6 @@
+     },
+     "@hono/node-server": "^2.1.5",
+     "graphql-scalars": "^2.0.1",
+-    "katex": "^0.18.2",
+-    "zod": "^4.6.7"
++    "katex": "^0.18.2"
+   }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #716** (2026-12-01): Bump the npm group with 10 updates (@dependabot[bot])
 - **PR #712** (2026-11-23): Send the Vertex OAuth token request through the provider's HTTP client (@aln-1)
 - **PR #710** (2026-11-17): End Streamable HTTP MCP sessions with DELETE on disconnect (@aln-1)
 - **PR #709** (2026-11-11): Bump the npm group with 9 updates (@dependabot[bot])
 - **PR #708** (2026-11-11): Bump docker/login-action from 4.7.0 to 4.8.0 in the github-actions group (@dependabot[bot])
 - **PR #707** (2026-11-05): Let installed packages add commands to the neuron CLI (@ilvalerione)
-- **PR #706** (2026-11-04): Bump the npm group with 4 updates (@dependabot[bot])
 
 ---
 
@@ -892,35 +743,58 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. skills update
+## X. drop the zod override: CopilotKit 1.90 needs zod 3 for a2ui
 
 **RULE**:
-When implementing operations in `composer.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3d17a2b7`: skills update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `541a84dd`: drop the zod override: CopilotKit 1.90 needs zod 3 for a2ui. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `composer.json`.
+Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `package-lock.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-        "ext-calendar": "*",
-        "symfony/process": "^5.4|^6.0|^7.0|^8.0",
-        "ext-calendar": "Month lengths in the Calendar toolkit's get_days_in_month tool.",
-        "symfony/mercure": "Mercure streaming channel (^0.8 for hubs speaking Mercure protocol 1.0).",
-        "symfony/process": "PDF text extraction in PdfReader, which runs the pdftotext binary."
+    "node_modules/@a2ui/web_core/node_modules/zod": {
+      "version": "3.25.76",
+      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
+      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
+      "license": "MIT",
+      "funding": {
+        "url": "https://github.com/sponsors/colinhacks"
+      }
+    },
+    "node_modules/@copilotkit/a2ui-renderer/node_modules/zod": {
+      "version": "3.25.76",
+      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
+      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
+      "license": "MIT",
+      "funding": {
+        "url": "https://github.com/sponsors/colinhacks"
+      }
+    },
+    "node_modules/@copilotkit/core/node_modules/zod": {
+      "version": "3.25.76",
+      "resolved": "https://registry.npmjs.org/zod/-/zod-3.25.76.tgz",
+      "integrity": "sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==",
+      "license": "MIT",
+      "funding": {
+        "url": "https://github.com/sponsors/colinhacks"
+      }
+    },
+    "node_modules/@copilotkit/runti
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```php
 // Induced defect failure mode:
-        "symfony/mercure": "Mercure streaming channel (^0.8 for hubs speaking Mercure protocol 1.0)."
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3d17a2b7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `541a84dd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

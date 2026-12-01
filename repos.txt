@@ -5562,3 +5562,7 @@ https://huggingface.co/RightNowAI/duplex-v0
 # --- Automatically Discovered by AI Scout Engine [2026-12-01T15:10:44.175Z] ---
 # [HUGGINGFACE-AI-MODELS] Ashmotv/H3-Style-Transfer-LoRA (3030 score) - Verified Hugging Face Model: Ashmotv/H3-Style-Transfer-LoRA (103 likes, 8329 dow
 https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-01T18:21:55.181Z] ---
+# [HUGGINGFACE-AI-MODELS] ibm-granite/granite-docling-v2-500m (1563 score) - Verified Hugging Face Model: ibm-granite/granite-docling-v2-500m (114 likes, 423
+https://huggingface.co/ibm-granite/granite-docling-v2-500m

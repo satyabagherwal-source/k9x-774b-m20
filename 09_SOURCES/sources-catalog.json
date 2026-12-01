@@ -685,8 +685,8 @@
     "sourceUrl": "https://huggingface.co/Cloudflare/clef",
     "sourceVersion": "hf-cloudflare-clef",
     "license": "Open-Source",
-    "contentHash": "74a10c5ed0b0dc579b06e5218a04eee7db08761875a8b17f42bde13fb90cc9c2",
-    "lastHarvestedAt": "2026-11-30T08:08:27.181Z",
+    "contentHash": "8703166695f56bd97150fc2d9f61a77a7f2ad96f4fdbcb7ada254932f909a349",
+    "lastHarvestedAt": "2026-12-01T18:22:04.777Z",
     "learningId": "learn-huggingface-cloudflare-clef"
   },
   "hf-cloudflare-clef-flash": {
@@ -3113,10 +3113,10 @@
     "repository": "neuron-core/neuron-ai",
     "platform": "github",
     "sourceUrl": "https://github.com/neuron-core/neuron-ai",
-    "sourceVersion": "3d17a2b7",
+    "sourceVersion": "92c2f4bf",
     "license": "MIT",
-    "contentHash": "eb983e60acaafcf94b6f230f09d88e443089c50e11cd443ba5925bb0d3ec43a1",
-    "lastHarvestedAt": "2026-12-01T04:39:52.759Z",
+    "contentHash": "603e19d56b3ddd6316d372143ee5a2398da7b940788d2f9e55b735c7f42b1f1a",
+    "lastHarvestedAt": "2026-12-01T18:22:20.650Z",
     "learningId": "learn-github-neuron-core-neuron-ai"
   },
   "geekyants-nativebase": {
@@ -3463,10 +3463,10 @@
     "repository": "okteto/okteto",
     "platform": "github",
     "sourceUrl": "https://github.com/okteto/okteto",
-    "sourceVersion": "f407f2bf",
+    "sourceVersion": "cb8b0d5f",
     "license": "Apache-2.0",
-    "contentHash": "2a213be51a12dc06dcd1e72499b5467a1b11628c01f54dbe3ce53a40a35c8363",
-    "lastHarvestedAt": "2026-12-01T03:23:20.229Z",
+    "contentHash": "429570765a6f5cf3ef23b15c9d36e212e018114846c5e4fabf4707623ab7f531",
+    "lastHarvestedAt": "2026-12-01T18:22:16.503Z",
     "learningId": "learn-github-okteto-okteto"
   },
   "supervc-stack-vectorchord": {
@@ -13838,5 +13838,15 @@
     "contentHash": "96ec2f121eeb5c6cd0e7666b3a016c6045ca1a5e6e42f1daec62516a9ac7cc55",
     "lastHarvestedAt": "2026-12-01T15:10:51.098Z",
     "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora"
+  },
+  "hf-ibm-granite-granite-docling-v2-500m": {
+    "repository": "ibm-granite/granite-docling-v2-500m",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+    "sourceVersion": "hf-ibm-granite-granite-docling-v2-500m",
+    "license": "Open-Source",
+    "contentHash": "90294d32d559d9d3ce11150a1f550fb59bdc7b5d7c1c1db4963230e6e9fec742",
+    "lastHarvestedAt": "2026-12-01T18:22:01.969Z",
+    "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m"
   }
 }

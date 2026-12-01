@@ -15068,3 +15068,8 @@
 | `CYCLE-20261201-7E6X` | `2026-12-01T18:01:43.065Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md` | Yes (`fc014592...`) |
 | `CYCLE-20261201-JFRH` | `2026-12-01T18:11:04.973Z` | `DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md` | Yes (`180e7a16...`) |
 | `CYCLE-20261201-JNYC` | `2026-12-01T18:11:15.588Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11618` | Yes (`e6186325...`) |
+| `CYCLE-20261201-XIP7` | `2026-12-01T18:22:01.963Z` | `ibm-granite/granite-docling-v2-500m` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md` | Yes (`90294d32...`) |
+| `CYCLE-20261201-XKV6` | `2026-12-01T18:22:04.770Z` | `Cloudflare/clef` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md` | Yes (`87031666...`) |
+| `CYCLE-20261201-XTWW` | `2026-12-01T18:22:16.496Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 6627` | Yes (`42957076...`) |
+| `CYCLE-20261201-XX44` | `2026-12-01T18:22:20.644Z` | `neuron-core/neuron-ai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11619` | Yes (`603e19d5...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T18:23:04.843Z` | `hf-ibm-granite-granite-docling-v2-500m` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-9EC401BC` [Domain D] | Yes (`a43a158b...`) |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T18:11:15.602Z",
+  "last_updated": "2026-12-01T18:22:20.663Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -860,14 +860,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-cloudflare-clef",
-      "content_hash": "74a10c5ed0b0dc579b06e5218a04eee7db08761875a8b17f42bde13fb90cc9c2",
-      "verified_at": "2026-11-30T08:08:27.189Z",
+      "content_hash": "8703166695f56bd97150fc2d9f61a77a7f2ad96f4fdbcb7ada254932f909a349",
+      "verified_at": "2026-12-01T18:22:04.788Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T08:08:27.189Z"
+      "last_updated": "2026-12-01T18:22:04.789Z"
     },
     "Cloudflare/clef-flash": {
       "repository": "Cloudflare/clef-flash",
@@ -4791,14 +4791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-neuron-core-neuron-ai",
-      "content_hash": "eb983e60acaafcf94b6f230f09d88e443089c50e11cd443ba5925bb0d3ec43a1",
-      "verified_at": "2026-12-01T04:39:52.768Z",
+      "content_hash": "603e19d56b3ddd6316d372143ee5a2398da7b940788d2f9e55b735c7f42b1f1a",
+      "verified_at": "2026-12-01T18:22:20.662Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T04:39:52.768Z"
+      "last_updated": "2026-12-01T18:22:20.662Z"
     },
     "GeekyAnts/NativeBase": {
       "repository": "GeekyAnts/NativeBase",
@@ -5316,14 +5316,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-okteto-okteto",
-      "content_hash": "2a213be51a12dc06dcd1e72499b5467a1b11628c01f54dbe3ce53a40a35c8363",
-      "verified_at": "2026-12-01T03:23:20.285Z",
+      "content_hash": "429570765a6f5cf3ef23b15c9d36e212e018114846c5e4fabf4707623ab7f531",
+      "verified_at": "2026-12-01T18:22:16.514Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T03:23:20.285Z"
+      "last_updated": "2026-12-01T18:22:16.514Z"
     },
     "supervc-stack/VectorChord": {
       "repository": "supervc-stack/VectorChord",
@@ -20924,6 +20924,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-01T15:10:51.107Z"
+    },
+    "ibm-granite/granite-docling-v2-500m": {
+      "repository": "ibm-granite/granite-docling-v2-500m",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
+      "content_hash": "90294d32d559d9d3ce11150a1f550fb59bdc7b5d7c1c1db4963230e6e9fec742",
+      "verified_at": "2026-12-01T18:22:01.981Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-01T18:22:01.981Z"
     }
   },
   "repos": {

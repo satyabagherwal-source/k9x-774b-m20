@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-M5PJ",
-    "timestamp": "2026-11-30T05:49:41.863Z",
-    "repository": "ratatui/ratatui",
-    "learningId": "learn-github-ratatui-ratatui",
-    "contentHash": "c98774415a67421ac0aacb0486a33a935e2c938e140a3b1e3fad30d2befc9c70",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-ZHYT",
-    "timestamp": "2026-11-30T06:00:04.277Z",
-    "repository": "inclusionAI/Ming-Image-0.1-Design",
-    "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
-    "contentHash": "13b559d11e2e4bb4affd399aa240d8a41c742ef2cbaa82e61f7ce6110f639023",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-ZKB1",
-    "timestamp": "2026-11-30T06:00:07.309Z",
-    "repository": "1jehuang/jcode",
-    "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "e649644fc35232c29c168cfbe6436773acb8ba9800af2b4c0271dcdc54195fa8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-B4ST",
-    "timestamp": "2026-11-30T06:09:07.085Z",
-    "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
-    "contentHash": "1624905c4288ac6e0d608c59ee2985b13d09756def899d7212440468b4c08060",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-BGTJ",
     "timestamp": "2026-11-30T06:09:22.663Z",
     "repository": "Ontos-AI/knowhere",
@@ -7490,6 +7430,66 @@
     "repository": "skyhook-io/radar",
     "learningId": "learn-github-skyhook-io-radar",
     "contentHash": "e6186325123331eb837ede35a80f70909f2f77c17861349933eef3b5401152a6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-XIP7",
+    "timestamp": "2026-12-01T18:22:01.963Z",
+    "repository": "ibm-granite/granite-docling-v2-500m",
+    "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
+    "contentHash": "90294d32d559d9d3ce11150a1f550fb59bdc7b5d7c1c1db4963230e6e9fec742",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-XKV6",
+    "timestamp": "2026-12-01T18:22:04.770Z",
+    "repository": "Cloudflare/clef",
+    "learningId": "learn-huggingface-cloudflare-clef",
+    "contentHash": "8703166695f56bd97150fc2d9f61a77a7f2ad96f4fdbcb7ada254932f909a349",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-XTWW",
+    "timestamp": "2026-12-01T18:22:16.496Z",
+    "repository": "okteto/okteto",
+    "learningId": "learn-github-okteto-okteto",
+    "contentHash": "429570765a6f5cf3ef23b15c9d36e212e018114846c5e4fabf4707623ab7f531",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-XX44",
+    "timestamp": "2026-12-01T18:22:20.644Z",
+    "repository": "neuron-core/neuron-ai",
+    "learningId": "learn-github-neuron-core-neuron-ai",
+    "contentHash": "603e19d56b3ddd6316d372143ee5a2398da7b940788d2f9e55b735c7f42b1f1a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

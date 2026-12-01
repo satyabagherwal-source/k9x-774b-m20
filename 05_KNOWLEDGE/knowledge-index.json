@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T18:11:21.664Z",
-  "total_verified_learnings": 9177,
+  "last_updated": "2026-12-01T18:23:09.765Z",
+  "total_verified_learnings": 9178,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28611,
+  "total_items": 28617,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -102964,15 +102964,15 @@
       "learning_id": "rule-6627",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 6627,
-      "title": "update vulnerable dependencies (#5240)",
+      "title": "update vulnerable dependencies",
       "source_url": "https://github.com/okteto/okteto",
-      "source_version": "e2b40f1d",
+      "source_version": "cb8b0d5f",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-03T21:58:11.763Z"
+      "verified_at": "2026-12-01T18:22:16.101Z"
     },
     "rule-6628": {
       "learning_id": "rule-6628",
@@ -215258,7 +215258,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Cloudflare/clef",
       "source_version": "hf-cloudflare-clef",
-      "content_hash": "74a10c5ed0b0dc579b06e5218a04eee7db08761875a8b17f42bde13fb90cc9c2",
+      "content_hash": "8703166695f56bd97150fc2d9f61a77a7f2ad96f4fdbcb7ada254932f909a349",
       "dossier_path": "07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-cloudflare-clef-learnings.md",
       "promoted_rules": [],
@@ -215267,7 +215267,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T08:08:26.871Z",
+      "verified_at": "2026-12-01T18:22:04.323Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215284,9 +215284,9 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef Core Invariants",
       "repository": "Cloudflare/clef",
       "source_version": "hf-cloudflare-clef",
-      "content_hash": "0f297af948b700a1fbbaef09239109753fe83829d2b6916c5f37eb2d7120f2fa",
+      "content_hash": "703b55be59fb94fba1d9ee6fa0491d872f991d057817b9af77874acff10bb7ce",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T08:08:27.430Z"
+      "persisted_at": "2026-12-01T18:22:05.146Z"
     },
     "learn-github-linkerd-linkerd2": {
       "learning_id": "learn-github-linkerd-linkerd2",
@@ -215419,9 +215419,9 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-learnings Core Invariants",
       "repository": "hf-cloudflare-clef-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a54bb10ed3dd2ef39b122a1b3e48369bebd587c0ca3b975902103f230c4ed63",
+      "content_hash": "7e346ddd561d32b5c9828b1ebbbb4159be316f9f21422539397a7541a890a974",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T08:08:30.634Z"
+      "persisted_at": "2026-12-01T18:23:06.175Z"
     },
     "candidate_directive-proxy-v2-374-0": {
       "item_id": "candidate_directive-proxy-v2-374-0",
@@ -224380,8 +224380,8 @@
       "slug": "neuron-core-neuron-ai",
       "platform": "github",
       "source_url": "https://github.com/neuron-core/neuron-ai",
-      "source_version": "3d17a2b7",
-      "content_hash": "eb983e60acaafcf94b6f230f09d88e443089c50e11cd443ba5925bb0d3ec43a1",
+      "source_version": "92c2f4bf",
+      "content_hash": "603e19d56b3ddd6316d372143ee5a2398da7b940788d2f9e55b735c7f42b1f1a",
       "dossier_path": "07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md",
       "promoted_rules": [
@@ -224419,6 +224419,11 @@
           "number": 11510,
           "title": "skills update",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11619,
+          "title": "drop the zod override: CopilotKit 1.90 needs zod 3 for a2ui",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224426,7 +224431,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T04:39:52.482Z",
+      "verified_at": "2026-12-01T18:22:20.240Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224468,10 +224473,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuron-core-neuron-ai-technical-construction-intelligence-neuron-core-neuron-ai-.md",
       "title": "Technical Construction Intelligence: neuron-core/neuron-ai Core Invariants",
       "repository": "neuron-core/neuron-ai",
-      "source_version": "3d17a2b7",
-      "content_hash": "84bdf4d2125ccd1fdf7e403045a700f3b7fb98b217968237a1657877b8abb9cb",
+      "source_version": "92c2f4bf",
+      "content_hash": "13a39e88681ead03ad5ae36fc9754ef2228aea8565edce0c75f54c08ef3cdaf0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T04:39:53.253Z"
+      "persisted_at": "2026-12-01T18:22:21.355Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-neuron-core-neuron-ai": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-neuron-core-neuron-ai",
@@ -224480,10 +224485,10 @@
       "relative_path": "08_VERIFICATION/neuron-core-neuron-ai-verification-protocol-empirical-defect-shield-for-neuron-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for neuron-core/neuron-ai",
       "repository": "neuron-core/neuron-ai",
-      "source_version": "3d17a2b7",
-      "content_hash": "1f8afc9c7f90ea84905370b9b6a5847d66c2fb57ac297e2d467e3978a32efff1",
+      "source_version": "92c2f4bf",
+      "content_hash": "82cd9640f89071c3941178faa96b7ccae0d8003b940a073338aa57b00eda33f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T04:39:53.475Z"
+      "persisted_at": "2026-12-01T18:22:21.700Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-2-learnings-core-invariants",
@@ -232260,11 +232265,16 @@
       "slug": "okteto-okteto",
       "platform": "github",
       "source_url": "https://github.com/okteto/okteto",
-      "source_version": "f407f2bf",
-      "content_hash": "2a213be51a12dc06dcd1e72499b5467a1b11628c01f54dbe3ce53a40a35c8363",
+      "source_version": "cb8b0d5f",
+      "content_hash": "429570765a6f5cf3ef23b15c9d36e212e018114846c5e4fabf4707623ab7f531",
       "dossier_path": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "promoted_rules": [
+        {
+          "number": 6627,
+          "title": "update vulnerable dependencies",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 8481,
           "title": "build(deps): bump renovatebot/github-action from 46.3.12 to 46.3.13",
@@ -232326,7 +232336,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T03:23:19.958Z",
+      "verified_at": "2026-12-01T18:22:16.101Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232368,10 +232378,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "repository": "okteto/okteto",
-      "source_version": "f407f2bf",
-      "content_hash": "0662bafd68ae35737516eb454952f1ac25bfc4446c21b2131ae9903760411ad2",
+      "source_version": "cb8b0d5f",
+      "content_hash": "0a0cb116eafb58ff2ea72adc97013f4ea319e05dfc3585651b6c25861944f373",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T03:23:20.758Z"
+      "persisted_at": "2026-12-01T18:22:17.217Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto",
@@ -232380,10 +232390,10 @@
       "relative_path": "08_VERIFICATION/okteto-okteto-verification-protocol-empirical-defect-shield-for-okteto-okteto.md",
       "title": "Verification Protocol: Empirical Defect Shield for okteto/okteto",
       "repository": "okteto/okteto",
-      "source_version": "f407f2bf",
-      "content_hash": "87c6796d0b66db720dae0810439c8dd701a16a028a7ab9f84e719c8904b64133",
+      "source_version": "cb8b0d5f",
+      "content_hash": "9cb6975e9336c777d4923e25d57f152ecdbb8c7be8d643d8f85be5eddbd532ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:23:20.992Z"
+      "persisted_at": "2026-12-01T18:22:17.571Z"
     },
     "learn-github-slatedb-slatedb": {
       "learning_id": "learn-github-slatedb-slatedb",
@@ -233100,9 +233110,9 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c8fb7962c1e3ed8f979b6f3a871edc8342b7f5a4a3a859ab74cf9511853a623",
+      "content_hash": "63002a78c73d86459f90ac02f518e00ace99dfffd95d4a0cbf5c678e545cb6a0",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T03:23:25.348Z"
+      "persisted_at": "2026-12-01T18:23:09.388Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings",
@@ -233112,9 +233122,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for okteto-okteto-learnings",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "bdca60378b1a1dd772f08de4b08caf49a5b2cc5f0adc74307d844bea7abb207b",
+      "content_hash": "2e7a1c49d39f04522601a8cc4103e625d8c608abbbf0fcec5e3e083025b4c1ae",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:23:25.565Z"
+      "persisted_at": "2026-12-01T18:23:09.765Z"
     },
     "learn-huggingface-nomic-ai-nomic-embed-text-v1-5": {
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
@@ -394796,6 +394806,95 @@
       "content_hash": "894ddc8fed9f8aea6b304177c31fc75659b8766a70be4c14cd60bd8cd81cfb50",
       "domain_letter": "D",
       "persisted_at": "2026-12-01T18:11:20.199Z"
+    },
+    "learn-huggingface-ibm-granite-granite-docling-v2-500m": {
+      "learning_id": "learn-huggingface-ibm-granite-granite-docling-v2-500m",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "ibm-granite/granite-docling-v2-500m",
+      "repository": "ibm-granite/granite-docling-v2-500m",
+      "slug": "hf-ibm-granite-granite-docling-v2-500m",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+      "source_version": "hf-ibm-granite-granite-docling-v2-500m",
+      "content_hash": "90294d32d559d9d3ce11150a1f550fb59bdc7b5d7c1c1db4963230e6e9fec742",
+      "dossier_path": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-01T18:22:01.540Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-ibm-granite-granite-docling-v2-500m-core-invaria": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-ibm-granite-granite-docling-v2-500m-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-500m-research-knowledge-intelligence-ibm-grani.md",
+      "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-500m Core Invariants",
+      "repository": "ibm-granite/granite-docling-v2-500m",
+      "source_version": "hf-ibm-granite-granite-docling-v2-500m",
+      "content_hash": "23ec172500e94046294fcb4e5b400a3884bbd4fe3104631336f901ffb439a9bb",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T18:22:02.343Z"
+    },
+    "candidate_directive-update-vulnerable-dependencies": {
+      "item_id": "candidate_directive-update-vulnerable-dependencies",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YYEC-update-vulnerable-dependencies.md",
+      "title": "update vulnerable dependencies",
+      "repository": "okteto-okteto-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9956ea147e51d2e9dfd4603bd2a328820df1c1299e9c8f349933050d6b8bb034",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-01T18:23:08.977Z"
+    },
+    "rule-11619": {
+      "learning_id": "rule-11619",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11619,
+      "title": "drop the zod override: CopilotKit 1.90 needs zod 3 for a2ui",
+      "source_url": "https://github.com/neuron-core/neuron-ai",
+      "source_version": "92c2f4bf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T18:22:20.240Z"
+    },
+    "candidate_directive-drop-the-zod-override-copilotkit-1-90-needs-zod-3-for-a2ui": {
+      "item_id": "candidate_directive-drop-the-zod-override-copilotkit-1-90-needs-zod-3-for-a2ui",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XXDN-drop-the-zod-override-copilotkit-1-90-needs-zod-3-for-a2ui.md",
+      "title": "drop the zod override: CopilotKit 1.90 needs zod 3 for a2ui",
+      "repository": "neuron-core/neuron-ai",
+      "source_version": "92c2f4bf",
+      "content_hash": "0513198880accd9a1daa59a6b468e90b7de67c030789a28b64363eafd465edcb",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T18:22:20.989Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-500m-learnings": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-500m-learnings",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-500m-learnings-research-knowledge-intelligence.md",
+      "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-500m-learnings Core Invariants",
+      "repository": "hf-ibm-granite-granite-docling-v2-500m-learnings",
+      "source_version": "HEAD",
+      "content_hash": "749c7f05bb41527b6a975c52e246dc2be727e0b06e9dbcf9269b687253382922",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T18:23:05.368Z"
     }
   },
   "ai-builder-brain": {

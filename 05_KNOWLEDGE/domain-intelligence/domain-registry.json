@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T18:11:21.439Z",
-  "total_records": 3100,
+  "last_updated": "2026-12-01T18:23:09.388Z",
+  "total_records": 3103,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1129,
+      "total": 1132,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1211,7 +1211,10 @@
         "domain_intelligence-research-knowledge-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-ashmotv-h3-style-transfer-lora-core-invariants",
         "DOM-D-7CBB73C6",
-        "domain_intelligence-research-knowledge-intelligence-hf-ashmotv-h3-style-transfer-lora-learnings-core"
+        "domain_intelligence-research-knowledge-intelligence-hf-ashmotv-h3-style-transfer-lora-learnings-core",
+        "domain_intelligence-research-knowledge-intelligence-ibm-granite-granite-docling-v2-500m-core-invaria",
+        "DOM-D-9EC401BC",
+        "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-500m-learnings"
       ]
     },
     "E": {
@@ -11246,8 +11249,8 @@
       "title": "Research & Knowledge Intelligence: Cloudflare/clef Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-research-knowledge-intelligence-cloudflare-clef-core-invarian.md",
       "repository": "Cloudflare/clef",
-      "content_hash": "0f297af948b700a1fbbaef09239109753fe83829d2b6916c5f37eb2d7120f2fa",
-      "created_at": "2026-11-30T08:08:27.430Z"
+      "content_hash": "703b55be59fb94fba1d9ee6fa0491d872f991d057817b9af77874acff10bb7ce",
+      "created_at": "2026-12-01T18:22:05.146Z"
     },
     "domain_intelligence-research-knowledge-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -11315,8 +11318,8 @@
       "title": "Research & Knowledge Intelligence: hf-cloudflare-clef-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-cloudflare-clef-learnings-research-knowledge-intelligence-hf-cloudflare-clef-.md",
       "repository": "hf-cloudflare-clef-learnings",
-      "content_hash": "1a54bb10ed3dd2ef39b122a1b3e48369bebd587c0ca3b975902103f230c4ed63",
-      "created_at": "2026-11-30T08:08:30.634Z"
+      "content_hash": "7e346ddd561d32b5c9828b1ebbbb4159be316f9f21422539397a7541a890a974",
+      "created_at": "2026-12-01T18:23:06.175Z"
     },
     "domain_intelligence-architecture-intelligence-linkerd-linkerd2-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-linkerd-linkerd2-learnings-core-invariants",
@@ -13718,8 +13721,8 @@
       "title": "Technical Construction Intelligence: neuron-core/neuron-ai Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuron-core-neuron-ai-technical-construction-intelligence-neuron-core-neuron-ai-.md",
       "repository": "neuron-core/neuron-ai",
-      "content_hash": "84bdf4d2125ccd1fdf7e403045a700f3b7fb98b217968237a1657877b8abb9cb",
-      "created_at": "2026-12-01T04:39:53.253Z"
+      "content_hash": "13a39e88681ead03ad5ae36fc9754ef2228aea8565edce0c75f54c08ef3cdaf0",
+      "created_at": "2026-12-01T18:22:21.355Z"
     },
     "DOM-D-78E4F99B": {
       "record_id": "DOM-D-78E4F99B",
@@ -16161,8 +16164,8 @@
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "repository": "okteto/okteto",
-      "content_hash": "0662bafd68ae35737516eb454952f1ac25bfc4446c21b2131ae9903760411ad2",
-      "created_at": "2026-12-01T03:23:20.758Z"
+      "content_hash": "0a0cb116eafb58ff2ea72adc97013f4ea319e05dfc3585651b6c25861944f373",
+      "created_at": "2026-12-01T18:22:17.217Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants",
@@ -16248,8 +16251,8 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-learnings-content-information-intelligence-okteto-okteto-learnings.md",
       "repository": "okteto-okteto-learnings",
-      "content_hash": "4c8fb7962c1e3ed8f979b6f3a871edc8342b7f5a4a3a859ab74cf9511853a623",
-      "created_at": "2026-12-01T03:23:25.348Z"
+      "content_hash": "63002a78c73d86459f90ac02f518e00ace99dfffd95d4a0cbf5c678e545cb6a0",
+      "created_at": "2026-12-01T18:23:09.388Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",
@@ -53249,6 +53252,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-01T17:00:55.920Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ibm-granite-granite-docling-v2-500m-core-invaria": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ibm-granite-granite-docling-v2-500m-core-invaria",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ibm-granite/granite-docling-v2-500m Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-500m-research-knowledge-intelligence-ibm-grani.md",
+      "repository": "ibm-granite/granite-docling-v2-500m",
+      "content_hash": "23ec172500e94046294fcb4e5b400a3884bbd4fe3104631336f901ffb439a9bb",
+      "created_at": "2026-12-01T18:22:02.343Z"
+    },
+    "DOM-D-9EC401BC": {
+      "record_id": "DOM-D-9EC401BC",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): ibm-granite/granite-docling-v2-500m",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ibm-granite/granite-docling-v2-500m](https://huggingface.co/ibm-granite/granite-docling-v2-500m))  \n> **Source Version**: `hf-ibm-grani`",
+      "content_hash": "a43a158bb89bf8a04555f786fa81c068a9323a5aef7b9c33c7b39178d6606985",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md`  \n> **Source**: huggingface ([h -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md`  \n> **Source**: huggingface ([h",
+      "provenance": {
+        "source_uri": "project://hf-ibm-granite-granite-docling-v2-500m/hf-ibm-granite-granite-docling-v2-500m-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T18:22:24.752Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ibm-granite-granite-docling-v2-500m)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-ibm-granite-granite-docling-v2-500m"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T18:23:04.780Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-500m-learnings": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-500m-learnings",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ibm-granite-granite-docling-v2-500m-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ibm-granite-granite-docling-v2-500m-learnings-research-knowledge-intelligence.md",
+      "repository": "hf-ibm-granite-granite-docling-v2-500m-learnings",
+      "content_hash": "749c7f05bb41527b6a975c52e246dc2be727e0b06e9dbcf9269b687253382922",
+      "created_at": "2026-12-01T18:23:05.368Z"
     }
   }
 }

@@ -15101,3 +15101,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-qwen3-8-27b-gguf` | `https://huggingface.co/unsloth/Qwen3.8-27B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-01T18:01:43.070Z |
 | `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-01T18:11:04.978Z |
 | `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `e9c1ef9f` | Multi-dimensional audit evidence | 2026-12-01T18:11:15.593Z |
+| `learn-huggingface-ibm-granite-granite-docling-v2-500m` | `https://huggingface.co/ibm-granite/granite-docling-v2-500m` | `hf-ibm-gra` | Multi-dimensional audit evidence | 2026-12-01T18:22:01.969Z |
+| `learn-huggingface-cloudflare-clef` | `https://huggingface.co/Cloudflare/clef` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-01T18:22:04.777Z |
+| `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `cb8b0d5f` | Multi-dimensional audit evidence | 2026-12-01T18:22:16.503Z |
+| `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `92c2f4bf` | Multi-dimensional audit evidence | 2026-12-01T18:22:20.650Z |
+| `learn-dom-d-9ec401bc` | `project://hf-ibm-granite-granite-docling-v2-500m` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md` | 2026-12-01T18:23:04.843Z |

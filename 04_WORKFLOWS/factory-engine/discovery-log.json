@@ -22795,5 +22795,17 @@
     "downloads": 8329,
     "qualityScore": 3030,
     "discoveredAt": "2026-12-01T15:08:35.068Z"
+  },
+  {
+    "name": "ibm-granite/granite-docling-v2-500m",
+    "fullName": "ibm-granite/granite-docling-v2-500m",
+    "url": "https://huggingface.co/ibm-granite/granite-docling-v2-500m",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: ibm-granite/granite-docling-v2-500m (114 likes, 423 downloads)",
+    "likes": 114,
+    "downloads": 423,
+    "qualityScore": 1563,
+    "discoveredAt": "2026-12-01T18:19:46.350Z"
   }
 ]
