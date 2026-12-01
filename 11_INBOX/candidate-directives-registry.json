@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T10:44:22.850Z",
+  "last_updated": "2026-12-01T10:56:33.813Z",
   "directives": [
     {
       "id": "CD-001",
@@ -22743,14 +22743,14 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-F1W4",
+      "id": "CD-0LES",
       "directive_title": "Empirical Invariant Guard in CONTRIBUTING.md",
-      "source_repo": "etcd-io-etcd-learnings",
+      "source_repo": "rtk-ai-rtk-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-F1W4-empirical-invariant-guard-in-contributing-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-0LES-empirical-invariant-guard-in-contributing-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-17",
+      "date_staged": "2026-12-01",
       "domain_letter": "D"
     },
     {
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-UJRD",
+      "id": "CD-0N4F",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-UJRD-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-0N4F-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -88983,6 +88983,24 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-F5E9EB",
+      "directive_title": "Empirical Invariant Guard in CONTRIBUTING.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rtk-ai-rtk",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F5E9EB-empirical-invariant-guard-in-contributin.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-50585B",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-50585B-bump-version-number.md",
+      "staged_date": "2026-12-01"
     }
   ]
 }

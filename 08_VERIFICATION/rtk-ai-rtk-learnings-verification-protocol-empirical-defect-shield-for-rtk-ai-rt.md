@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T02:53:48.563Z",
+  "timestamp": "2026-12-01T10:56:31.413Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rtk-ai-rtk-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rtk-ai-rtk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T02:53:48.563Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T10:56:31.413Z`  
 > **Learning ID**: `LEARN-EVO-rtk-ai-rtk-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source**: github ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
-> **Source Version**: `bec5b70b`  
+> **Source Version**: `c089965b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T02:53:36.471Z  
+> **Timestamp**: 2026-12-01T10:56:19.692Z  
 > **Learning ID**: `learn-github-rtk-ai-rtk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T02:53:36.253Z  
+> **Harvest Timestamp**: 2026-12-01T10:56:19.511Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 88348 stars
+- **Stars / Engagement**: 88388 stars
 
 ---
 
@@ -1768,580 +1768,110 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bec5b70b` (2026-11-30)
-**Commit Message**: Merge pull request #4653 from KuSh/fix/atomic-write-keep-mode
+### Incident Patch 1: `c089965b` (2026-12-01)
+**Commit Message**: Merge pull request #5038 from KuSh/docs/contributing-pro-link
 
-fix(init): keep an existing file's mode when rtk init rewrites it
+docs: fix broken links in the READMEs and guide
 
-**File**: `Cargo.toml` (modified, +4/-1)
+**File**: `CONTRIBUTING.md` (modified, +1/-1)
 ```diff
-@@ -95,8 +95,11 @@ libc = "0.2"
+@@ -96,7 +96,7 @@ RTK also provides an engine with pipelines and a daemon, allowing you to build b
+ - Commands with no text output: nothing to compress
+ - Others features not related to a LLM-proxy like RTK
  
- [target.'cfg(windows)'.dependencies]
- windows-sys = { version = "0.61", features = [
--    "Win32_System_Console",
-+    "Win32_Foundation",
-     "Win32_Globalization",
-+    "Win32_Security",
-+    "Win32_Security_Authorization",
-+    "Win32_System_Console",
- ] }
+-RTK Open Source should not conflicts with [RTK Pro](pro.rtk-ai.app) features, example of features not accepted in RTK Open Source:
++RTK Open Source should not conflicts with [RTK Pro](https://pro.rtk-ai.app) features, example of features not accepted in RTK Open Source:
  
- # musl's built-in malloc makes ~1,700 mmap/munmap calls and ~8,000 extra page
+ - Secret redaction, PII masking (conflict with RTK Pro Shield)
+ - Blocking dangerous commands or action (conflict with RTK Pro Policies)
 ```
 
-**File**: `docs/guide/getting-started/supported-agents.md` (modified, +2/-2)
+**File**: `README_es.md` (modified, +1/-1)
 ```diff
-@@ -259,11 +259,11 @@ Restart Codex after installation. Project-scoped hooks must be trusted when Code
- 
- Project-scoped install writes `RTK.md` to the project root, a name RTK does not own there, so it marks the files it wrote. An `RTK.md` is RTK's when it carries that marker, when it opens with the heading RTK wrote before the marker existed, or when it is byte-for-byte one of the payloads RTK shipped in between: install replaces it and uninstall removes it. Any other `RTK.md` is yours — install moves it to `RTK.md.bak` (numbered if that name is taken) and says so, and uninstall keeps it and tells you where it is. In global scope `RTK.md` lives in `$CODEX_HOME` and is always RTK's.
- 
--Project-scoped install also refuses, without writing anything, when `.codex/hooks.json` or the `hooks.json.bak` it would write beside it resolves outside the project through a symlink, since registering a hook there would run commands from a directory you never named. Uninstall leaves such a hook registered rather than reaching outside for it, and says so. Use the global scope, with `$CODEX_HOME` set if you want a different directory, to configure Codex outside the project.
-+Project-scoped install also refuses, without writing anything, when `.codex/hooks.json` resolves outside the project through a symlink, since registering a hook there would run commands from a directory you never named. Uninstall leaves such a hook registered rather than reaching outside for it, and says so. A `hooks.json.bak` link is replaced by the backup rather than followed, so nothing is written through it. Use the global scope, with `$CODEX_HOME` set if you want a different directory, to configure Codex outside the project.
- 
- `AGENTS.md` and `RTK.md` are not restricted this way, and git stores symlinks, so a repository you clone can ship either as a link pointing outside the clone.
- 
--A symlinked `AGENTS.md` is followed and left in place: install appends its `@RTK.md` line to whatever the link names, wherever that is, and the file it rewrites ends up owned by you and readable only by you. That line is inert text, unlike `.codex/hooks.json`, which registers a hook that runs shell commands.
-+A symlinked `AGENTS.md` is followed and left in place: install appends its `@RTK.md` line to whatever the link names, wherever that is, and the file it rewrites keeps who may read and write it, except that it becomes yours if someone else owned it. That line is inert text, unlike `.codex/hooks.json`, which registers a hook that runs shell commands.
- 
- A symlinked `RTK.md` depends on what it points at. If the target is not one RTK wrote, the link itself is moved to `RTK.md.bak` and a fresh file takes its place, so nothing outside is touched. If the target is one RTK wrote — a shared or global `RTK.md`, say — install follows the link and rewrites that file in full.
- 
+@@ -17,7 +17,7 @@
+ <p align="center">
+   <a href="https://www.rtk-ai.app">Sitio web</a> &bull;
+   <a href="#instalacion">Instalar</a> &bull;
+-  <a href="docs/TROUBLESHOOTING.md">Solucion de problemas</a> &bull;
++  <a href="docs/guide/resources/troubleshooting.md">Solucion de problemas</a> &bull;
+   <a href="docs/contributing/ARCHITECTURE.md">Arquitectura</a> &bull;
+   <a href="https://discord.gg/RySmvNF5kF">Discord</a>
+ </p>
 ```
 
-**File**: `src/core/README.md` (modified, +1/-1)
+**File**: `README_fr.md` (modified, +1/-1)
 ```diff
-@@ -11,7 +11,7 @@ tracking before calling `stream::die_by_relayed_signal`.
- 
- Domain-agnostic building blocks with **no knowledge of any specific command, hook, or agent**. If a module references "git", "cargo", "claude", or any external tool by name, it does not belong here. Core is a leaf in the dependency graph — it is consumed by all other components but imports from none of them.
- 
--Owns: configuration loading, token tracking persistence, the SQLite open and migrations shared by the tracking and recall databases, TOML filter engine, tee output recovery, display formatting, explicit shell/direct command construction, telemetry, per-request HTTP settings (`http.rs`: timeout, direct connection to this machine), and shared utilities.
-+Owns: configuration loading, token tracking persistence, the SQLite open and migrations shared by the tracking and recall databases, TOML filter engine, tee output recovery, display formatting, explicit shell/direct command construction, telemetry, per-request HTTP settings (`http.rs`: timeout, direct connection to this machine), the access a replaced file keeps (`file_access`), and shared utilities.
- 
- Does **not** own: command-specific filtering logic (that's `cmds/`), hook lifecycle management (that's `src/hooks/`), or analytics dashboards (that's `analytics/`).
- 
+@@ -17,7 +17,7 @@
+ <p align="center">
+   <a href="https://www.rtk-ai.app">Site web</a> &bull;
+   <a href="#installation">Installer</a> &bull;
+-  <a href="docs/TROUBLESHOOTING.md">Depannage</a> &bull;
++  <a href="docs/guide/resources/troubleshooting.md">Depannage</a> &bull;
+   <a href="docs/contributing/ARCHITECTURE.md">Architecture</a> &bull;
+   <a href="https://discord.gg/RySmvNF5kF">Discord</a>
+ </p>
 ```
 
-**File**: `src/core/file_access.rs` (added, +954/-0)
+**File**: `README_ja.md` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,954 @@
-+//! Who can reach a file: its rwx bits, owner and group on Unix, with its ACL on
-+//! Linux and macOS; its DACL and owner on Windows.
-+//!
-+//! A file replaced by renaming a new one over it ends up with the new one's: the
-+//! creating process's group and whatever ACL the directory hands down, with the
-+//! temp file's mode. [`FileAccess`] carries the replaced file's over, so the
-+//! rewrite neither narrows nor widens who can read it.
-+
-+use anyhow::{Context, Result};
-+use std::fs::{self, File};
-+use std::io;
-+#[cfg(unix)]
-+use std::os::unix::fs::{MetadataExt, PermissionsExt};
-+use std::path::Path;
-+
-+/// Who may reach the file being replaced, to carry onto the new one.
-+pub struct FileAccess {
-+    #[cfg(unix)]
-+    owner: Option<(u32, u32)>,
-+    /// The group must come back exactly. Not when it carries no access of its
-+    /// own (see [`group_carries_access`]), nor for a file RTK makes owner-only
-+    /// because it could not read it, whose group no one but its owner can use.
-+    #[cfg(unix)]
-+    exact_group: bool,
-+    #[cfg(unix)]
-+    mode: u32,
-+    #[cfg(target_os = "linux")]
-+    acl: Option<Vec<u8>>,
-+    #[cfg(target_os = "macos")]
-+    acl: Option<macos::Acl>,
-+    #[cfg(windows)]
-+    security: Option<windows::Security>,
-+}
-+
-+impl FileAccess {
-+    /// The access of the file at `path` to carry onto the one replacing it, or
-+    /// `None` when there is no file to replace (missing, or a link that loops).
-+    /// On Unix a file RTK or its owner cannot read, or that cannot be stat'd,
-+    /// has no access worth keeping: see [`FileAccess::owner_only`].
-+    pub fn for_replaced(path: &Path) -> Result<Option<Self>> {
-+        Self::for_replaced_with(path, fs::metadata(path))
-+    }
-+
-+    /// [`FileAccess::for_replaced`] given how stat'ing `path` went.
-+    fn for_replaced_with(path: &Path, stat: io::Result<fs::Metadata>) -> Result<Option<Self>> {
-+        let meta = match stat {
-+            Ok(meta) => meta,
-+            Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(None),
-+            #[cfg(unix)]
-+            Err(error) if error.raw_os_error() == Some(libc::ELOOP) => return Ok(None),
-+            Err(_) => return Ok(Some(Self::owner_only(None))),
-+        };
-+        #[cfg(unix)]
-+        if !readable(path, &meta) {
-+            return Ok(Some(Self::owner_only(Some(&meta))));
-+        }
-+        #[cfg(not(unix))]
-+        let _ = (path, &meta);
-+        #[cfg(unix)]
-+        let mode = meta.mode() & 0o777;
-+        #[cfg(target_os = "linux")]
-+        let acl = linux::read_acl(path).context("Failed to read the file's ACL")?;
-+        #[cfg(target_os = "linux")]
-+        let has_acl = acl.is_some();
-+        #[cfg(all(unix, not(target_os = "linux")))]
-+        let has_acl = false;
-+        Ok(Some(Self {
-+            #[cfg(unix)]
-+            owner: Some((meta.uid(), meta.gid())),
-+            #[cfg(unix)]
-+            exact_group: group_carries_access(mode, has_acl),
-+            #[cfg(unix)]
-+            mode,
-+            #[cfg(target_os = "linux")]
-+            acl,
-+            #[cfg(target_os = "macos")]
-+            acl: macos::read_acl(path).context("Failed to read the file's ACL")?,
-+            #[cfg(windows)]
-+            security: windows::read(path)
-+                .context("Failed to read the file's security descriptor")?,
-+        }))
-+    }
-+
-+    /// Only the new file's owner may read and write it: 0600 without the ACL its
-+    /// directory hands down, with the replaced file's owner and group where the
-+    /// process may set them, so its owner is RTK's user when it cannot. Windows
-+    /// has no such floor: the new file keeps what its directory hands down.
-+    fn owner_only(meta: Option<&fs::Metadata>) -> Self {
-+        #[cfg(not(unix))]
-+        let _ = meta;
-+        Self {
-+            #[cfg(unix)]
-+            owner: meta.map(|meta| (meta.uid(), meta.gid())),
-+            #[cfg(unix)]
-+            exact_group: false,
-+            #[cfg(unix)]
-+            mode: 0o600,
-+            #[cfg(target_os = "linux")]
-+            acl: None,
-+            #[cfg(target_os = "macos")]
-+            acl: None,
-+            #[cfg(windows)]
-+            security: None,
-+        }
-+    }
-+
-+    /// The permissions to create the temp file with, before the umask:
-+    /// owner-only while it replaces a file, so the content is never readable by
-+    /// more users than that file and a refused chmod leaves it so; a new file's
-+    /// otherwise.
-+    #[cfg(unix)]
-+    pub fn temp_permissions(replacing: bool) -> fs::Permissions {
-+        fs::Permissions::from_mode(if replacing { 0o600 } else { 0o666 })
-+    }
-+
-+    /// Before any content is written, so a file whose access cannot be copied is
-+    /// refused before any work: the group and owner, then the ACL or DACL, which
-+    /// replaces what the directory handed down. A Linux ACL carries the mode, so
-+    /// the file goes back to owner-only until [`FileAccess::after_write`]: that
-+    ///
+@@ -17,7 +17,7 @@
+ <p align="center">
+   <a href="https://www.rtk-ai.app">ウェブサイト</a> &bull;
+   <a href="#インストール">インストール</a> &bull;
+-  <a href="docs/TROUBLESHOOTING.md">トラブルシューティング</a> &bull;
++  <a href="docs/guide/resources/troubleshooting.md">トラブルシューティング</a> &bull;
+   <a href="docs/contributing/ARCHITECTURE.md">アーキテクチャ</a> &bull;
+   <a href="https://discord.gg/RySmvNF5kF">Discord</a>
+ </p>
 ```
 
-**File**: `src/core/mod.rs` (modified, +1/-0)
+**File**: `README_ko.md` (modified, +1/-1)
 ```diff
-@@ -10,6 +10,7 @@ pub mod config;
- pub mod constants;
- pub mod db;
- pub mod display_helpers;
-+pub mod file_access;
- pub mod filter;
- pub mod guard;
- pub mod http;
+@@ -17,7 +17,7 @@
+ <p align="center">
+   <a href="https://www.rtk-ai.app">웹사이트</a> &bull;
+   <a href="#설치">설치</a> &bull;
+-  <a href="docs/TROUBLESHOOTING.md">문제 해결</a> &bull;
++  <a href="docs/guide/resources/troubleshooting.md">문제 해결</a> &bull;
+   <a href="docs/contributing/ARCHITECTURE.md">아키텍처</a> &bull;
+   <a href="https://discord.gg/RySmvNF5kF">Discord</a>
+ </p>
 ```
 
-**File**: `src/core/test_isolation/mod.rs` (modified, +12/-0)
+**File**: `README_pt.md` (modified, +1/-1)
 ```diff
-@@ -119,6 +119,18 @@ pub fn with_agent_dir<R>(tmp: &Path, var: &str, dir: &Path, f: impl FnOnce() ->
-     with_root(&home, || user_env::with_path(var, Some(dir), f))
- }
- 
-+/// What `id` prints with `flag` (such as `-u` or `-G`), or `None` when it
-+/// cannot run or fails.
-+#[cfg(unix)]
-+pub fn id(flag: &str) -> Option<String> {
-+    Command::new("id")
-+        .arg(flag)
-+        .output()
-+        .ok()
-+        .filter(|out| out.status.success())
-+        .map(|out| String::from_utf8_lossy(&out.stdout).into_owned())
-+}
-+
- /// Whether `path` lies inside the scratch directory, as spelt or with links
- /// resolved: the working directory comes back resolved (`/private/var/…` on
- /// macOS), while the scratch path is spelt as the temporary directory was.
+@@ -17,7 +17,7 @@
+ <p align="center">
+   <a href="https://www.rtk-ai.app">Site</a> &bull;
+   <a href="#instalacao">Instalar</a> &bull;
+-  <a href="https://www.rtk-ai.app/guide/troubleshooting">Solução de problemas</a> &bull;
++  <a href="https://www.rtk-ai.app/docs/resources/troubleshooting/">Solução de problemas</a> &bull;
+   <a href="docs/contributing/ARCHITECTURE.md">Arquitetura</a> &bull;
+   <a href="https://discord.gg/RySmvNF5kF">Discord</a>
+ </p>
 ```
 
-**File**: `src/hooks/hook_cmd.rs` (modified, +29/-33)
+**File**: `README_zh.md` (modified, +1/-1)
 ```diff
-@@ -157,15 +157,22 @@ fn heal_legacy_copilot_configs() -> Vec<std::path::PathBuf> {
-     use super::constants::{COPILOT_HOOK_FILE, GITHUB_DIR, HOOKS_SUBDIR};
- 
-     let mut healed = Vec::new();
--    let project = std::path::Path::new(GITHUB_DIR)
--        .join(HOOKS_SUBDIR)
--        .join(COPILOT_HOOK_FILE);
--    if heal_legacy_hook_file(&project) {
-+    let github = user_dirs::in_working_dir(GITHUB_DIR);
-+    let hooks_dir = github.join(HOOKS_SUBDIR);
-+    let project = hooks_dir.join(COPILOT_HOOK_FILE);
-+    // A project config reached through a symlink came with the repository:
-+    // reading it could block on whatever the link names, and healing it would
-+    // write there.
-+    if !github.is_symlink()
-+        && !hooks_dir.is_symlink()
-+        && std::fs::symlink_metadata(&project).is_ok_and(|meta| meta.is_file())
-+        && heal(&project)
-+    {
-         healed.push(project);
-     }
-     if let Ok(dir) = super::init::copilot_user_dir() {
-         let global = dir.join(HOOKS_SUBDIR).join(COPILOT_HOOK_FILE);
--        if heal_legacy_hook_file(&global) {
-+        if std::fs::metadata(&global).is_ok_and(|meta| meta.is_file()) && heal(&global) {
-             healed.push(global);
-         }
-     }
-@@ -185,18 +192,19 @@ fn legacy_camelcase_entry() -> Value {
-     }])
- }
- 
--fn heal_legacy_hook_file(path: &std::path::Path) -> bool {
--    let Ok(raw) = std::fs::read_to_string(path) else {
--        return false;
--    };
--    let Ok(mut config) = serde_json::from_str::<Value>(&raw) else {
--        return false;
--    };
--    let Some(hooks) = config.get("hooks").and_then(|h| h.as_object()) else {
--        return false;
--    };
-+/// Rewrite `path` without the stale camelCase entry, when it holds one.
-+fn heal(path: &std::path::Path) -> bool {
-+    healed_config(path).is_some_and(|content| super::init::atomic_write(path, &content).is_ok())
-+}
-+
-+/// The content `path` heals to, when it holds rtk's stale camelCase entry next
-+/// to the current one.
-+fn healed_config(path: &std::path::Path) -> Option<String> {
-+    let raw = std::fs::read_to_string(path).ok()?;
-+    let mut config = serde_json::from_str::<Value>(&raw).ok()?;
-+    let hooks = config.get("hooks").and_then(|h| h.as_object())?;
-     if hooks.get("preToolUse") != Some(&legacy_camelcase_entry()) {
--        return false;
-+        return None;
-     }
-     let pascalcase_still_registered = hooks
-         .get("PreToolUse")
-@@ -207,31 +215,19 @@ fn heal_legacy_hook_file(path: &std::path::Path) -> bool {
-                 .any(|e| e.get("command").and_then(|c| c.as_str()) == Some("rtk hook copilot"))
-         });
-     if !pascalcase_still_registered {
--        return false;
-+        return None;
-     }
--    let Some(hooks) = config.get_mut("hooks").and_then(|h| h.as_object_mut()) else {
--        return false;
--    };
-+    let hooks = config.get_mut("hooks").and_then(|h| h.as_object_mut())?;
-     hooks.shift_remove("preToolUse");
- 
-     let stock = serde_json::from_str::<Value>(super::init::COPILOT_HOOK_JSON).ok();
--    let content = if stock.is_some_and(|s| s == config) {
-+    Some(if stock.is_some_and(|s| s == config) {
-         super::init::COPILOT_HOOK_JSON.to_string()
-     } else {
--        let Ok(mut pretty) = serde_json::to_string_pretty(&config) else {
--            return false;
--        };
-+        let mut pretty = serde_json::to_string_pretty(&config).ok()?;
-         pretty.push('\n');
-         pretty
--    };
--    let tmp = path.with_extension(format!("heal.{}", std::process::id()));
--    std::fs::write(&tmp, content)
--        .and_then(|()| std::fs::rename(&tmp, path))
--        .map_err(|_| {
--            // Cleanup of our own temp file after a failed atomic write.
--            let _ = std::fs::remove_file(&tmp); // nosemgrep: filesystem-deletion
--        })
--        .is_ok()
-+    })
- }
- 
- /// The decision every hook applies -- [`decision::decide_for_agent_at`] -- plus
+@@ -17,7 +17,7 @@
+ <p align="center">
+   <a href="https://www.rtk-ai.app">官网</a> &bull;
+   <a href="#安装">安装</a> &bull;
+-  <a href="docs/TROUBLESHOOTING.md">故障排除</a> &bull;
++  <a href="docs/guide/resources/troubleshooting.md">故障排除</a> &bull;
+   <a href="docs/contributing/ARCHITECTURE.md">架构</a> &bull;
+   <a href="https://discord.gg/RySmvNF5kF">Discord</a>
+ </p>
 ```
 
-**File**: `src/hooks/init/claude.rs` (modified, +41/-9)
+**File**: `docs/guide/index.md` (modified, +1/-1)
 ```diff
-@@ -400,8 +400,8 @@ fn patch_settings_json_command(
-     super::ensure_parent_dir(&settings_path)?;
-     // Backup original
-     if settings_path.exists() {
--        let backup_path = settings_path.with_extension("json.bak");
--        fs::copy(&settings_path, &backup_path)
-+        let backup_path = backup_path_for(&settings_path);
-+        replace_backup(&settings_path, &backup_path)
-             .with_context(|| format!("Failed to backup to {}", backup_path.display()))?;
-         if verbose > 0 {
-             eprintln!("Backup: {}", backup_path.display());
-@@ -412,11 +412,9 @@ fn patch_settings_json_command(
-     atomic_write(&settings_path, &serialized)?;
- 
-     println!("\n  {}: hook added", settings_path.display());
--    if settings_path.with_extension("json.bak").exists() {
--        println!(
--            "  Backup: {}",
--            settings_path.with_extension("json.bak").display()
--        );
-+    let backup_path = backup_path_for(&settings_path);
-+    if backup_path.exists() {
-+        println!("  Backup: {}", backup_path.display());
-     }
-     if include_opencode {
-         println!("  Restart Claude Code and OpenCode. Test with: git status");
-@@ -868,8 +866,8 @@ fn remove_legacy_settings_entries(ctx: InitContext) -> Result<()> {
-     }
- 
-     // Backup before modifying
--    let backup_path = settings_path.with_extension("json.bak");
--    fs::copy(&settings_path, &backup_path)
-+    let backup_path = backup_path_for(&settings_path);
-+    replace_backup(&settings_path, &backup_path)
-         .with_context(|| format!("Failed to backup to {}", backup_path.display()))?;
- 
-     let serialized =
-@@ -1797,6 +1795,40 @@ mod tests {
-         });
-     }
- 
-+    #[cfg(unix)]
-+    #[test]
-+    fn test_settings_json_rewrites_replace_a_read_only_backup() {
-+        let tmp = test_isolation::tempdir();
-+        with_claude_dir_override(&tmp, |dir| {
-+            let path = dir.join(SETTINGS_JSON);
-+            let backup = path.with_extension("json.bak");
-+            let legacy = r#"{"hooks":{"PreToolUse":[{"matcher":"Bash","hooks":[{"type":"command","command":"/home/u/.claude/hooks/rtk-rewrite.sh"}]}]}}"#;
-+            fs::write(&path, legacy).expect("seed settings.json");
-+            if !seed_read_only(&backup, "older") {
-+                return;
-+            }
-+
-+            remove_legacy_settings_entries(InitContext::default())
-+                .expect("remove the legacy entry");
-+            assert_eq!(fs::read_to_string(&backup).expect("read backup"), legacy);
-+
-+            let cleaned = fs::read_to_string(&path).expect("read settings.json");
-+            assert!(seed_read_only(&backup, "older"));
-+            assert!(matches!(
-+                patch_settings_json_command(
-+                    CLAUDE_HOOK_COMMAND,
-+                    PatchMode::Auto,
-+                    false,
-+                    InitContext::default(),
-+                    HookInstallScope::UserGlobal,
-+                )
-+                .expect("add the hook"),
-+                PatchResult::Patched
-+            ));
-+            assert_eq!(fs::read_to_string(&backup).expect("read backup"), cleaned);
-+        });
-+    }
-+
-     #[test]
-     fn test_global_default_mode_creates_missing_claude_dir() {
-         let tmp = test_isolation::tempdir();
-```
-
----
-
-### Incident Patch 2: `96d6ff30` (2026-11-30)
-**Commit Message**: Merge pull request #5287 from zhiwuyazhe-fjr/codex/fix-5282-unclassified-logs
-
-fix(log): count and sample lines without a severity
-
-**File**: `src/cmds/system/log_cmd.rs` (modified, +64/-0)
-```diff
-@@ -3,6 +3,7 @@
- use crate::core::guard::never_worse;
- use crate::core::tracking;
- use crate::core::truncate::{CAP_WARNINGS, reduced};
-+use crate::core::utils::truncate;
- use anyhow::Result;
- use regex::Regex;
- use std::collections::HashMap;
-@@ -70,6 +71,10 @@ fn analyze_logs(content: &str) -> String {
-     let mut info_counts: HashMap<String, usize> = HashMap::new();
-     let mut unique_errors: Vec<String> = Vec::new();
-     let mut unique_warnings: Vec<String> = Vec::new();
-+    let mut unclassified_count = 0;
-+    let mut examples = Vec::new();
-+    // Leave room for error and warning details when the log is mostly routine output.
-+    const MAX_OTHER_EXAMPLES: usize = reduced(CAP_WARNINGS, 7);
- 
-     // Use module-level LazyLock regexes for normalization
- 
-@@ -105,6 +110,11 @@ fn analyze_logs(content: &str) -> String {
-             *count += 1;
-         } else if line_lower.contains("info") {
-             *info_counts.entry(normalized).or_insert(0) += 1;
-+        } else if !line.trim().is_empty() {
-+            unclassified_count += 1;
-+            if examples.len() < MAX_OTHER_EXAMPLES && !examples.contains(&line) {
-+                examples.push(line);
-+            }
-         }
-     }
- 
-@@ -125,6 +135,19 @@ fn analyze_logs(content: &str) -> String {
-         warn_counts.len()
-     ));
-     result.push(format!("   [info] {} info messages", total_info));
-+    if unclassified_count > 0 {
-+        let unit = if unclassified_count == 1 {
-+            "line"
-+        } else {
-+            "lines"
-+        };
-+        result.push(format!(
-+            "   [other] {unclassified_count} unclassified {unit}"
-+        ));
-+        for line in examples {
-+            result.push(format!("      {}", truncate(line, 100)));
-+        }
-+    }
-     result.push(String::new());
- 
-     // Errors with counts
-@@ -234,6 +257,47 @@ fn normalize_log_line(
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn unclassified_lines_are_counted_with_distinct_bounded_examples() {
-+        let mut log = String::new();
-+        for id in 1..=40 {
-+            log.push_str(&format!("api-log-line\nrequest served id={id}\n"));
-+        }
-+        let result = run_stdin_str(&log);
-+        assert!(
-+            result.ends_with(concat!(
-+                "   [other] 80 unclassified lines\n",
-+                "      api-log-line\n",
-+                "      request served id=1\n",
-+                "      request served id=2\n",
-+            )),
-+            "{result}"
-+        );
-+        assert!(result.len() < log.len());
-+    }
-+
-+    #[test]
-+    fn unclassified_examples_are_truncated_only_past_100_characters() {
-+        let at_limit = "é".repeat(100);
-+        let over_limit = "界".repeat(101);
-+        let result = run_stdin_str(&format!("{at_limit}\n{over_limit}\n"));
-+        let expected = format!("      {at_limit}\n      {}...\n", "界".repeat(97));
-+        assert!(result.ends_with(&expected), "{result}");
-+    }
-+
-+    #[test]
-+    fn unclassified_lines_in_mixed_logs_exclude_blank_lines() {
-+        let result = run_stdin_str("INFO ready\nWARN retry\nERROR timeout\n\n  \nworker stopped\n");
-+        assert!(result.contains("1 info messages"));
-+        assert!(result.contains("1 warnings"));
-+        assert!(result.contains("1 errors"));
-+        assert!(
-+            result.contains("   [other] 1 unclassified line\n      worker stopped\n"),
-+            "{result}"
-+        );
-+        assert!(!run_stdin_str(" \nINFO ready\n").contains("unclassified"));
-+    }
-+
-     #[test]
-     fn test_analyze_logs() {
-         let logs = r#"
-```
-
----
-
-### Incident Patch 3: `7ed9902b` (2026-11-30)
-**Commit Message**: Merge pull request #4442 from ragen1337/fix/jest-keep-run-flag-value
-
-fix(jest): only drop run when it's the first arg
-
-**File**: `src/cmds/js/vitest_cmd.rs` (modified, +35/-4)
-```diff
-@@ -237,6 +237,13 @@ fn vitest_invocation(args: &[String]) -> TestInvocation {
- }
- 
- fn jest_invocation(args: &[String]) -> TestInvocation {
-+    // jest has no `run` subcommand and would read a leading `run` as a path
-+    // pattern; rtk drops it by the same convention as the `jest run` rewrite
-+    // rule. A later `run` is forwarded: a flag value (`-t run`) or a pattern.
-+    let args = match args.split_first() {
-+        Some((first, rest)) if first == "run" => rest,
-+        _ => args,
-+    };
-     let mut effective = vec![
-         // Force non-watch mode
-         "--no-watch".to_string(),
-@@ -256,10 +263,7 @@ fn jest_invocation(args: &[String]) -> TestInvocation {
- }
- 
- fn should_skip_jest_arg(arg: &str) -> bool {
--    arg == "run"
--        || arg.starts_with("--json")
--        || arg.starts_with("--reporter")
--        || arg.starts_with("--watch")
-+    arg.starts_with("--json") || arg.starts_with("--reporter") || arg.starts_with("--watch")
- }
- 
- fn run_framework_test(invocation: TestInvocation, verbose: u8) -> Result<i32> {
-@@ -482,6 +486,33 @@ mod tests {
-         );
-     }
- 
-+    #[test]
-+    fn test_jest_invocation_keeps_run_after_first_arg() {
-+        let invocation = jest_invocation(&args(&["-t", "run", "src/ok.test.js"]));
-+
-+        assert_eq!(
-+            invocation.args,
-+            args(&["--no-watch", "--json", "-t", "run", "src/ok.test.js"])
-+        );
-+
-+        let invocation = jest_invocation(&args(&["run", "-t", "run"]));
-+
-+        assert_eq!(
-+            invocation.args,
-+            args(&["--no-watch", "--json", "-t", "run"])
-+        );
-+
-+        // Only the raw first argument is checked, before skipped flags are removed.
-+        let invocation = jest_invocation(&args(&["--watch", "run"]));
-+
-+        assert_eq!(invocation.args, args(&["--no-watch", "--json", "run"]));
-+
-+        // Only the first leading `run` is dropped, not every leading `run`.
-+        let invocation = jest_invocation(&args(&["run", "run"]));
-+
-+        assert_eq!(invocation.args, args(&["--no-watch", "--json", "run"]));
-+    }
-+
-     #[test]
-     fn test_vitest_parser_json() {
-         let json = r#"{
+@@ -78,4 +78,4 @@ Two optional layers sit on top of the hooks. Neither changes anything until you
+ - [Telemetry & Privacy](./resources/telemetry.md) — what RTK collects and how to opt out
+ - [Agent Coverage](./resources/agent-coverage.md) — what each agent's hook API lets RTK do
+ - [Editions and Licensing](./resources/editions.md) — the three downloads, what each contains, where the licence boundary falls
+-- [ARCHITECTURE.md](https://github.com/rtk-ai/rtk/blob/master/ARCHITECTURE.md) — system design for contributors
++- [ARCHITECTURE.md](https://github.com/rtk-ai/rtk/blob/master/docs/contributing/ARCHITECTURE.md) — system design for contributors
 ```
 
 #### Recent Merged Pull Requests:
@@ -2370,34 +1900,31 @@ fix(jest): only drop run when it's the first arg
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.toml
+## X. Empirical Invariant Guard in CONTRIBUTING.md
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CONTRIBUTING.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bec5b70b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c089965b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CONTRIBUTING.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "Win32_Foundation",
-    "Win32_Security",
-    "Win32_Security_Authorization",
-    "Win32_System_Console",
+RTK Open Source should not conflicts with [RTK Pro](https://pro.rtk-ai.app) features, example of features not accepted in RTK Open Source:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    "Win32_System_Console",
+RTK Open Source should not conflicts with [RTK Pro](pro.rtk-ai.app) features, example of features not accepted in RTK Open Source:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bec5b70b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c089965b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

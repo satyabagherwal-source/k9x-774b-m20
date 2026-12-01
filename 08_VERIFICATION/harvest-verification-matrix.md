@@ -14941,3 +14941,5 @@
 | `CYCLE-20261201-K1MM` | `2026-12-01T10:43:39.454Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11551` | Yes (`96bda96f...`) |
 | `CYCLE-20261201-K827` | `2026-12-01T10:43:47.791Z` | `dathere/qsv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dathere-qsv-learnings.md` | Yes (`2b27c298...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T10:44:22.073Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B391AF29` [Domain H] | Yes (`c078e913...`) |
+| `CYCLE-20261201-0D4Q` | `2026-12-01T10:56:20.858Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8904` | Yes (`2857a5b7...`) |
+| `CYCLE-20261201-0GBR` | `2026-12-01T10:56:24.999Z` | `Edge0/Audio8-ASR-Infinite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | Yes (`04e97ba6...`) |

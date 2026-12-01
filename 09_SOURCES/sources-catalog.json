@@ -125,8 +125,8 @@
     "sourceUrl": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
     "sourceVersion": "hf-edge0-audio8-asr-infinite",
     "license": "Open-Source",
-    "contentHash": "83bbbe1347f23930e0fdb1a08e909fc6f5b8079d2806b27606fc72871ca1bc3c",
-    "lastHarvestedAt": "2026-11-30T00:57:32.538Z",
+    "contentHash": "04e97ba6420b0beaf630b2ceda66f516885bfba5ac155eb1776e2c8023ca86b8",
+    "lastHarvestedAt": "2026-12-01T10:56:25.004Z",
     "learningId": "learn-huggingface-edge0-audio8-asr-infinite"
   },
   "hf-abenzerps-qwen-image-2.1-uncensored-gguf": {
@@ -7843,10 +7843,10 @@
     "repository": "rtk-ai/rtk",
     "platform": "github",
     "sourceUrl": "https://github.com/rtk-ai/rtk",
-    "sourceVersion": "bec5b70b",
+    "sourceVersion": "c089965b",
     "license": "Apache-2.0",
-    "contentHash": "65134dbf7ca19889629caf90e773968177778e1d4e29bf28f2a95c99708621bf",
-    "lastHarvestedAt": "2026-12-01T02:53:37.626Z",
+    "contentHash": "2857a5b708092582c216e604934742a237101957d33479c11cf6ddd160ae30c8",
+    "lastHarvestedAt": "2026-12-01T10:56:20.863Z",
     "learningId": "learn-github-rtk-ai-rtk"
   },
   "gao-sun-eul": {

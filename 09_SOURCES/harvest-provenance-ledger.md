@@ -14974,3 +14974,5 @@ Every entry in this ledger must capture:
 | `learn-github-react-react-native` | `https://github.com/react/react-native` | `03a67659` | Multi-dimensional audit evidence | 2026-12-01T10:43:39.459Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `bac7b498` | Multi-dimensional audit evidence | 2026-12-01T10:43:47.796Z |
 | `learn-dom-h-b391af29` | `project://react-react-native` | `03a67659` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-01T10:44:22.073Z |
+| `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `c089965b` | Multi-dimensional audit evidence | 2026-12-01T10:56:20.863Z |
+| `learn-huggingface-edge0-audio8-asr-infinite` | `https://huggingface.co/Edge0/Audio8-ASR-Infinite` | `hf-edge0-a` | Multi-dimensional audit evidence | 2026-12-01T10:56:25.004Z |

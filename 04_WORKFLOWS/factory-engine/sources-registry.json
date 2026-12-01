@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T10:43:50.789Z",
-    "lastVerified": "2026-12-01T10:43:50.789Z",
+    "lastChecked": "2026-12-01T10:56:30.018Z",
+    "lastVerified": "2026-12-01T10:56:30.018Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -123,5 +123,74 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "rtk-ai-rtk": {
+    "name": "rtk-ai/rtk",
+    "officialUrl": "https://github.com/rtk-ai/rtk",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T10:56:19.511Z",
+    "lastVerified": "2026-12-01T10:56:19.511Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rtk-ai-rtk",
+    "contentHash": "2857a5b708092582c216e604934742a237101957d33479c11cf6ddd160ae30c8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-edge0-audio8-asr-infinite": {
+    "name": "Edge0/Audio8-ASR-Infinite",
+    "officialUrl": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T10:56:17.770Z",
+    "lastVerified": "2026-12-01T10:56:17.770Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-edge0-audio8-asr-infinite",
+    "contentHash": "04e97ba6420b0beaf630b2ceda66f516885bfba5ac155eb1776e2c8023ca86b8",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "justjavac-free-programming-books-zh_cn": {
+    "name": "free-programming-books-zh_CN",
+    "officialUrl": "https://github.com/justjavac/free-programming-books-zh_CN",
+    "lastChecked": "2026-12-01T10:56:20.018Z",
+    "revisionIdentifier": "cc1108ac",
+    "lastVerified": "2026-12-01T10:56:20.018Z"
+  },
+  "bitnami-sealed-secrets": {
+    "name": "sealed-secrets",
+    "officialUrl": "https://github.com/bitnami/sealed-secrets",
+    "lastChecked": "2026-12-01T10:56:22.873Z",
+    "revisionIdentifier": "53625dfe",
+    "lastVerified": "2026-12-01T10:56:22.873Z"
+  },
+  "microsoft-security-101": {
+    "name": "Security-101",
+    "officialUrl": "https://github.com/microsoft/Security-101",
+    "lastChecked": "2026-12-01T10:56:25.013Z",
+    "revisionIdentifier": "b0a31ff7",
+    "lastVerified": "2026-12-01T10:56:25.013Z"
+  },
+  "meilisearch-meilisearch": {
+    "name": "meilisearch",
+    "officialUrl": "https://github.com/meilisearch/meilisearch",
+    "lastChecked": "2026-12-01T10:56:27.695Z",
+    "revisionIdentifier": "d90220d8",
+    "lastVerified": "2026-12-01T10:56:27.695Z"
+  },
+  "synalinks-synalinks-skills": {
+    "name": "synalinks-skills",
+    "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
+    "lastChecked": "2026-12-01T10:56:30.011Z",
+    "revisionIdentifier": "17532841",
+    "lastVerified": "2026-12-01T10:56:30.011Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T10:44:23.093Z",
+  "last_updated": "2026-12-01T10:56:34.126Z",
   "total_records": 3077,
   "domains": {
     "A": {
@@ -15868,8 +15868,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "b21cdab1675ee339b867db6808a8586c6e0599f02e02c041c5e187e4f940c559",
-      "created_at": "2026-12-01T10:09:14.866Z"
+      "content_hash": "669e9fc3e80b557e0cb7244952c6aed6849c0141e0c2d61be022568ad2826dc4",
+      "created_at": "2026-12-01T10:56:34.126Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -25194,8 +25194,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "repository": "rtk-ai/rtk",
-      "content_hash": "332b7ed64524f281d11de2a70a592a004273141a71cbc36267018185f31e2c70",
-      "created_at": "2026-12-01T02:53:38.336Z"
+      "content_hash": "6b22ff756d1f3f274c8381f4cf7fb922597ef0e8d7ff64bddda712e56e27b988",
+      "created_at": "2026-12-01T10:56:21.528Z"
     },
     "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rtk-ai-rtk-learnings-core-invariants",
@@ -25203,8 +25203,8 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-learnings-quality-verification-intelligence-rtk-ai-rtk-learnings-core.md",
       "repository": "rtk-ai-rtk-learnings",
-      "content_hash": "eb9210422da7f36852b07200ff305744e7417d8e9f5c4be8267fc9924dc09269",
-      "created_at": "2026-12-01T02:53:49.035Z"
+      "content_hash": "75ae2f0372799edd110b45d95d142e45768a2659a938ad88c1df9d10286c8ccc",
+      "created_at": "2026-12-01T10:56:31.896Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -29790,8 +29790,8 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-research-knowledge-intelligence-edge0-audio8-asr-in.md",
       "repository": "Edge0/Audio8-ASR-Infinite",
-      "content_hash": "7ab8dcf81fe37aceff60c47005c7972fb00cf45b6523b9bee2d5500b205a6f51",
-      "created_at": "2026-11-30T00:57:32.786Z"
+      "content_hash": "64d392b76a563e89c62710b79daaa8a337445813572baeaaeb9cf7cbad77e8ff",
+      "created_at": "2026-12-01T10:56:25.351Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-edge0-audio8-asr-infinite-learnings-core-inva",
@@ -29799,8 +29799,8 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-edge0-audio8-asr-infinite-learnings-research-knowledge-intelligence-hf-edge0-.md",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
-      "content_hash": "9c7274022bacf8b9a03f96348d957ec1feb6d20da50c975ebf36ae991aa147f4",
-      "created_at": "2026-11-30T00:57:44.717Z"
+      "content_hash": "45285ff3fbdb10663250e0cfa65fb0c34534b5b52fd8269ffe297eaf4dc58246",
+      "created_at": "2026-12-01T10:56:32.828Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-uncensored-gguf-lear",

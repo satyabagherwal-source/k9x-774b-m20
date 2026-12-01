@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T10:44:23.342Z",
+  "last_updated": "2026-12-01T10:56:34.418Z",
   "total_verified_learnings": 9175,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -231291,9 +231291,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "b21cdab1675ee339b867db6808a8586c6e0599f02e02c041c5e187e4f940c559",
+      "content_hash": "669e9fc3e80b557e0cb7244952c6aed6849c0141e0c2d61be022568ad2826dc4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T10:09:14.866Z"
+      "persisted_at": "2026-12-01T10:56:34.126Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231303,9 +231303,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f36cd8bc171992476dd4d45713f0cabac875e4c1f3197df9e2adff35ddf605c",
+      "content_hash": "6cd228169a29c67f65e50f8b2021568783059f059c4120d7379108e46212eaf9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T10:09:15.148Z"
+      "persisted_at": "2026-12-01T10:56:34.418Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -265845,8 +265845,8 @@
       "slug": "rtk-ai-rtk",
       "platform": "github",
       "source_url": "https://github.com/rtk-ai/rtk",
-      "source_version": "bec5b70b",
-      "content_hash": "65134dbf7ca19889629caf90e773968177778e1d4e29bf28f2a95c99708621bf",
+      "source_version": "c089965b",
+      "content_hash": "2857a5b708092582c216e604934742a237101957d33479c11cf6ddd160ae30c8",
       "dossier_path": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md",
       "promoted_rules": [
@@ -265859,6 +265859,11 @@
           "number": 8760,
           "title": "docs(guide): bring the embedding page in line with rtk 1.2.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 8904,
+          "title": "Empirical Invariant Guard in CONTRIBUTING.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 9085,
@@ -265926,7 +265931,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T02:53:37.271Z",
+      "verified_at": "2026-12-01T10:56:20.517Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -265968,10 +265973,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-rtk-ai-rtk-quality-verification-intelligence-rtk-ai-rtk-core-invariants.md",
       "title": "Quality & Verification Intelligence: rtk-ai/rtk Core Invariants",
       "repository": "rtk-ai/rtk",
-      "source_version": "bec5b70b",
-      "content_hash": "332b7ed64524f281d11de2a70a592a004273141a71cbc36267018185f31e2c70",
+      "source_version": "c089965b",
+      "content_hash": "6b22ff756d1f3f274c8381f4cf7fb922597ef0e8d7ff64bddda712e56e27b988",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:53:38.336Z"
+      "persisted_at": "2026-12-01T10:56:21.528Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk",
@@ -265980,10 +265985,10 @@
       "relative_path": "08_VERIFICATION/rtk-ai-rtk-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk.md",
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai/rtk",
       "repository": "rtk-ai/rtk",
-      "source_version": "bec5b70b",
-      "content_hash": "17555e1122c157072af5b49199be77377e3307a7e498779f4b2e1b9eeb639096",
+      "source_version": "c089965b",
+      "content_hash": "a0b1861a697811daf7ef8530be6e903fba8f2a718e8aced02e1f0d5908487b52",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:53:38.895Z"
+      "persisted_at": "2026-12-01T10:56:21.815Z"
     },
     "rule-8761": {
       "learning_id": "rule-8761",
@@ -266019,9 +266024,9 @@
       "title": "Quality & Verification Intelligence: rtk-ai-rtk-learnings Core Invariants",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "eb9210422da7f36852b07200ff305744e7417d8e9f5c4be8267fc9924dc09269",
+      "content_hash": "75ae2f0372799edd110b45d95d142e45768a2659a938ad88c1df9d10286c8ccc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:53:49.035Z"
+      "persisted_at": "2026-12-01T10:56:31.896Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rtk-ai-rtk-learnings",
@@ -266031,9 +266036,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rtk-ai-rtk-learnings",
       "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0635223e28e5694c8331dc3feab9a5d958f5134076c8cbe52c4d4b82abbc5bb",
+      "content_hash": "5fd714fb81b70e0225a3cb43e27e285d4148df59af3ca42be39442d218be1706",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:53:49.603Z"
+      "persisted_at": "2026-12-01T10:56:32.185Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm3-audio-2b-learnings-core-invaria",
@@ -277738,26 +277743,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8904,
       "title": "Empirical Invariant Guard in CONTRIBUTING.md",
-      "source_url": "https://github.com/etcd-io/etcd",
-      "source_version": "b32ff8a1",
+      "source_url": "https://github.com/rtk-ai/rtk",
+      "source_version": "c089965b",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-17T07:28:20.790Z"
+      "verified_at": "2026-12-01T10:56:20.517Z"
     },
     "candidate_directive-empirical-invariant-guard-in-contributing-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-contributing-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-F1W4-empirical-invariant-guard-in-contributing-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0LES-empirical-invariant-guard-in-contributing-md.md",
       "title": "Empirical Invariant Guard in CONTRIBUTING.md",
-      "repository": "etcd-io-etcd-learnings",
+      "repository": "rtk-ai-rtk-learnings",
       "source_version": "HEAD",
-      "content_hash": "db83ccce109812ba69cc559e07c788540caa4183e12f1e3f3e21595a0cc8b9dc",
+      "content_hash": "a03457e0d17992263df53af0aac46733fe75e27f806ec8970b490ff54b7327c5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-17T07:28:25.684Z"
+      "persisted_at": "2026-12-01T10:56:31.589Z"
     },
     "candidate_directive-sqlite-synchronize-transaction-depth-when-sqlite-auto-rolls-back": {
       "item_id": "candidate_directive-sqlite-synchronize-transaction-depth-when-sqlite-auto-rolls-back",
@@ -287734,7 +287739,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Edge0/Audio8-ASR-Infinite",
       "source_version": "hf-edge0-audio8-asr-infinite",
-      "content_hash": "83bbbe1347f23930e0fdb1a08e909fc6f5b8079d2806b27606fc72871ca1bc3c",
+      "content_hash": "04e97ba6420b0beaf630b2ceda66f516885bfba5ac155eb1776e2c8023ca86b8",
       "dossier_path": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md",
       "promoted_rules": [],
@@ -287743,7 +287748,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T00:57:32.251Z",
+      "verified_at": "2026-12-01T10:56:24.660Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287760,9 +287765,9 @@
       "title": "Research & Knowledge Intelligence: Edge0/Audio8-ASR-Infinite Core Invariants",
       "repository": "Edge0/Audio8-ASR-Infinite",
       "source_version": "hf-edge0-audio8-asr-infinite",
-      "content_hash": "7ab8dcf81fe37aceff60c47005c7972fb00cf45b6523b9bee2d5500b205a6f51",
+      "content_hash": "64d392b76a563e89c62710b79daaa8a337445813572baeaaeb9cf7cbad77e8ff",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T00:57:32.786Z"
+      "persisted_at": "2026-12-01T10:56:25.351Z"
     },
     "rule-9057": {
       "learning_id": "rule-9057",
@@ -287862,9 +287867,9 @@
       "title": "Research & Knowledge Intelligence: hf-edge0-audio8-asr-infinite-learnings Core Invariants",
       "repository": "hf-edge0-audio8-asr-infinite-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c7274022bacf8b9a03f96348d957ec1feb6d20da50c975ebf36ae991aa147f4",
+      "content_hash": "45285ff3fbdb10663250e0cfa65fb0c34534b5b52fd8269ffe297eaf4dc58246",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T00:57:44.717Z"
+      "persisted_at": "2026-12-01T10:56:32.828Z"
     },
     "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf": {
       "learning_id": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
@@ -353424,13 +353429,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-UJRD-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-0N4F-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac854bcd9ca1c4b15370bab2d9166ab7c6d1c8ea01f4b2785b191a83b1fc4a01",
+      "content_hash": "a7bc20a9c37bb1feea98f59184b865a8fd5dde34a0ce9f4c64184ad66fc1c990",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T10:23:49.898Z"
+      "persisted_at": "2026-12-01T10:56:33.813Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
