@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T01:53:02.862Z",
+  "last_updated": "2026-12-01T02:02:14.765Z",
   "total_records": 3049,
   "domains": {
     "A": {
@@ -12440,8 +12440,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "1b4c4d12477780adfb9a94a0d1ebd991fe0b4c49da93ca514908c4be54086b1e",
-      "created_at": "2026-12-01T00:44:55.027Z"
+      "content_hash": "c85e9a2c49e3a1f8b2993930166027458ac56179181f5110bc257fd7181d74ee",
+      "created_at": "2026-12-01T02:02:14.765Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -20869,8 +20869,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash-1017 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1017-research-knowledge-intelligence-deepseek.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "content_hash": "68c035c8409ee41a478e00b112cd2b1f5131cf71867372b9ced1b3b38e2405d6",
-      "created_at": "2026-11-27T10:16:41.239Z"
+      "content_hash": "400dda92caa7249a96452db964cabc5e1c83117270bd9fd0c226e6437a9975e3",
+      "created_at": "2026-12-01T02:02:00.967Z"
     },
     "domain_intelligence-architecture-intelligence-temporalio-temporal-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-temporalio-temporal-core-invariants",
@@ -20929,8 +20929,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-1017-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings",
-      "content_hash": "308f4fdefcdf7a4a599eb2dab32daba508803290cd10cf8318d7ab81fbf7165c",
-      "created_at": "2026-11-27T10:16:55.409Z"
+      "content_hash": "6cf031a07d9ebca0bd09952f35c55159cb0d609ce224c4d0b499448bbd323a09",
+      "created_at": "2026-12-01T02:02:13.908Z"
     },
     "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-temporalio-temporal-learnings-core-invariants",
@@ -47143,8 +47143,8 @@
       "title": "Quality & Verification Intelligence: erkamyaman/rust-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-rust-anything-quality-verification-intelligence-erkamyaman-rust-anyth.md",
       "repository": "erkamyaman/rust-anything",
-      "content_hash": "c029add7129af623bdb3c44cc259e8dff21784b133b706c9c05ecbb9576e39ce",
-      "created_at": "2026-11-27T21:11:20.396Z"
+      "content_hash": "ae62bf204c87f2f9718cd7bdcc152f4a671bcd485c2eda4eb15c3538ee0bdca9",
+      "created_at": "2026-12-01T02:02:04.460Z"
     },
     "DOM-F-1B31BB0E": {
       "record_id": "DOM-F-1B31BB0E",
@@ -47194,8 +47194,8 @@
       "title": "Quality & Verification Intelligence: erkamyaman-rust-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-erkamyaman-rust-anything-learnings-quality-verification-intelligence-erkamyaman-.md",
       "repository": "erkamyaman-rust-anything-learnings",
-      "content_hash": "617402db778225efe8712f51bc04fa10d3ac1b68be540796d6d9754bed0c02b2",
-      "created_at": "2026-11-27T21:11:31.843Z"
+      "content_hash": "f259479779e42814baec53542983476296ff93e8f83cb3df3d478d0485debf6f",
+      "created_at": "2026-12-01T02:02:13.222Z"
     },
     "domain_intelligence-architecture-intelligence-svenstaro-miniserve-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-svenstaro-miniserve-core-invariants",

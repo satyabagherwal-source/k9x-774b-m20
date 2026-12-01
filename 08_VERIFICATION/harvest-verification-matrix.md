@@ -14850,3 +14850,5 @@
 | `CYCLE-20261201-L7GG` | `2026-12-01T01:52:40.960Z` | `OpenMOSS-Team/MOSS-Image-SFT` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md` | Yes (`b0adc657...`) |
 | `CYCLE-20261201-L9A7` | `2026-12-01T01:52:43.327Z` | `Folkbench/folkbench` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11485` | Yes (`56a686d4...`) |
 | `CYCLE-20261201-LIVB` | `2026-12-01T01:52:55.751Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11486` | Yes (`2be3dab2...`) |
+| `CYCLE-20261201-X7DG` | `2026-12-01T02:02:00.724Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md` | Yes (`68693fe5...`) |
+| `CYCLE-20261201-X9VE` | `2026-12-01T02:02:03.962Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11487` | Yes (`ae121b3b...`) |

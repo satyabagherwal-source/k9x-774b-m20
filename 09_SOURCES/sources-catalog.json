@@ -1695,8 +1695,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4.1-flash-1017",
     "license": "Open-Source",
-    "contentHash": "d0067ed0c998aa3426bee92cc7086fa8a61645f605ab095e58699432061d2c21",
-    "lastHarvestedAt": "2026-11-27T10:16:41.003Z",
+    "contentHash": "68693fe500e4f392cb33cedf1d07d4bb68daabbbbc29a40e1a063d53ba0543b1",
+    "lastHarvestedAt": "2026-12-01T02:02:00.729Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017"
   },
   "tw93-pake": {
@@ -12913,10 +12913,10 @@
     "repository": "erkamyaman/rust-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/erkamyaman/rust-anything",
-    "sourceVersion": "7314757b",
+    "sourceVersion": "f449913d",
     "license": "Apache-2.0",
-    "contentHash": "7228861f287cab94141e59b6857e9327a201cc9d344d3f060364fb8154429dd8",
-    "lastHarvestedAt": "2026-11-29T00:38:07.270Z",
+    "contentHash": "ae121b3b94f2df60787b7eef15519b8f378ec52ac6729389e0a723f8b2a0df9f",
+    "lastHarvestedAt": "2026-12-01T02:02:03.967Z",
     "learningId": "learn-github-erkamyaman-rust-anything"
   },
   "hf-akhaliq-minimax-h3-image-character-swap": {

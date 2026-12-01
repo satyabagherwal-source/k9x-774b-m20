@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T01:53:03.377Z",
+  "last_updated": "2026-12-01T02:02:15.167Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-01T01:23:25.180Z",
@@ -43,7 +43,7 @@
       "staged_for_review": 0
     },
     "zoontek-react-native-permissions-learnings.md": {
-      "processed_at": "2026-12-01T00:44:54.193Z",
+      "processed_at": "2026-12-01T02:02:14.152Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2893,7 +2893,7 @@
       "staged_for_review": 0
     },
     "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md": {
-      "processed_at": "2026-11-27T10:16:55.173Z",
+      "processed_at": "2026-12-01T02:02:13.629Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3458,7 +3458,7 @@
       "staged_for_review": 0
     },
     "erkamyaman-rust-anything-learnings.md": {
-      "processed_at": "2026-11-29T00:38:17.102Z",
+      "processed_at": "2026-12-01T02:02:12.353Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4153,7 +4153,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 6288,
+  "total_dossiers_evaluated": 6291,
   "total_canonical_promoted": 646,
-  "total_staged_for_review": 4703
+  "total_staged_for_review": 4705
 }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-P9WY",
-    "timestamp": "2026-11-29T13:04:21.106Z",
-    "repository": "VideoRebirthAI/hyperflow-h3-flash",
-    "learningId": "learn-huggingface-videorebirthai-hyperflow-h3-flash",
-    "contentHash": "f683993fa2884674e8bea36b3f8c420fd8212a6706f498855cc6f567e9935e07",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-PL1G",
-    "timestamp": "2026-11-29T13:04:35.524Z",
-    "repository": "pingcap/autoflow",
-    "learningId": "learn-github-pingcap-autoflow",
-    "contentHash": "94243e44c50b8edf6929fc0ab58fa1ecaee27352fa6cc3eec9940972860ca097",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-9NJ4",
     "timestamp": "2026-11-29T13:20:11.872Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7460,36 @@
     "repository": "paradedb/paradedb",
     "learningId": "learn-github-paradedb-paradedb",
     "contentHash": "2be3dab24a88104d1f21fb9c3ce3da434b469c72468551bef4ebd1a26528616c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-X7DG",
+    "timestamp": "2026-12-01T02:02:00.724Z",
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+    "contentHash": "68693fe500e4f392cb33cedf1d07d4bb68daabbbbc29a40e1a063d53ba0543b1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-X9VE",
+    "timestamp": "2026-12-01T02:02:03.962Z",
+    "repository": "erkamyaman/rust-anything",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "ae121b3b94f2df60787b7eef15519b8f378ec52ac6729389e0a723f8b2a0df9f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

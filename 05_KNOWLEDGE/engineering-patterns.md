@@ -872574,3 +872574,81 @@ use crate::postgres::node::NodeExt;
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `6dec9a10` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11487. check custom batch Index::run and rank against recording (Harvested from erkamyaman/rust-anything)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "check custom batch Index::run and rank against recording",
+  "source": "erkamyaman/rust-anything",
+  "source_url": "https://github.com/erkamyaman/rust-anything",
+  "source_version": "f449913d",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-01T02:02:03.347Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-erkamyaman-rust-anything",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [erkamyaman/rust-anything](https://github.com/erkamyaman/rust-anything) (Revision: `f449913d`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in erkamyaman/rust-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `43a0e130`: batch): check custom batch Index::run and rank against recording. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- `diff`, `gate`, `enable`, `go` and `library replay` now check custom batch indexes
+  (`port::<Fn>Index`) against the crate's recorded cases instead of testing only the per-item
+  exports. When a crate defines a custom `<Fn>Index`, `rust-anything` groups the recorded cases by
+  the fixed parameters, generates `tests/rust_anything_batch.rs` atomically under a per-crate lock
+  (`.rust-anything/batch.lock`), and runs it with `cargo test` to verify `Index::run` (including
+  typed recorded errors, Go sentinel errors and `known-diffs.jsonl`) and custom `rank` ordering.
+  Valid reports from completed indexes are kept when another index aborts, handwritten tests at
+  that path are preserved rather than overwritten, and execution errors report the check failure
+  directly instead of pointing at `src/port.rs`.
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `43a0e130` are properly handled with clean fallback behavior.

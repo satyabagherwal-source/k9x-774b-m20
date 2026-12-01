@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T01:52:59.277Z",
-    "lastVerified": "2026-12-01T01:52:59.277Z",
+    "lastChecked": "2026-12-01T02:02:12.178Z",
+    "lastVerified": "2026-12-01T02:02:12.178Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -181,9 +181,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T01:23:24.439Z",
+    "lastChecked": "2026-12-01T02:02:12.171Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T01:23:24.439Z"
+    "lastVerified": "2026-12-01T02:02:12.171Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -564,9 +564,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-11-30T21:36:21.415Z",
+    "lastChecked": "2026-12-01T02:02:07.306Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-11-30T21:36:21.415Z"
+    "lastVerified": "2026-12-01T02:02:07.306Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant",
@@ -2029,9 +2029,9 @@
   "volcengine-minecontext": {
     "name": "MineContext",
     "officialUrl": "https://github.com/volcengine/MineContext",
-    "lastChecked": "2026-11-30T05:25:16.098Z",
+    "lastChecked": "2026-12-01T02:02:09.751Z",
     "revisionIdentifier": "171c7a9e",
-    "lastVerified": "2026-11-30T05:25:16.098Z"
+    "lastVerified": "2026-12-01T02:02:09.751Z"
   },
   "sharkdp-hyperfine": {
     "name": "hyperfine",
@@ -2470,12 +2470,12 @@
     "lastVerified": "2026-11-30T06:47:52.607Z"
   },
   "openkruise-kruise": {
-    "name": "openkruise/kruise",
+    "name": "kruise",
     "officialUrl": "https://github.com/openkruise/kruise",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-30T06:47:58.927Z",
-    "lastVerified": "2026-11-30T06:47:58.927Z",
+    "lastChecked": "2026-12-01T02:02:04.829Z",
+    "lastVerified": "2026-12-01T02:02:04.829Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-openkruise-kruise",
@@ -2484,7 +2484,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4a40f56a"
   },
   "pingcap-autoflow": {
     "name": "pingcap/autoflow",
@@ -7859,5 +7860,46 @@
     "lastChecked": "2026-12-01T01:52:42.568Z",
     "revisionIdentifier": "98098b9c",
     "lastVerified": "2026-12-01T01:52:42.568Z"
+  },
+  "erkamyaman-rust-anything": {
+    "name": "erkamyaman/rust-anything",
+    "officialUrl": "https://github.com/erkamyaman/rust-anything",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T02:02:02.712Z",
+    "lastVerified": "2026-12-01T02:02:02.712Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-erkamyaman-rust-anything",
+    "contentHash": "ae121b3b94f2df60787b7eef15519b8f378ec52ac6729389e0a723f8b2a0df9f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 18,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-deepseek-ai-deepseek-v4.1-flash-1017": {
+    "name": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T02:01:59.989Z",
+    "lastVerified": "2026-12-01T02:01:59.989Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+    "contentHash": "68693fe500e4f392cb33cedf1d07d4bb68daabbbbc29a40e1a063d53ba0543b1",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "milanvarady-applite": {
+    "name": "Applite",
+    "officialUrl": "https://github.com/milanvarady/Applite",
+    "lastChecked": "2026-12-01T02:02:02.455Z",
+    "revisionIdentifier": "cf9712ae",
+    "lastVerified": "2026-12-01T02:02:02.455Z"
   }
 }

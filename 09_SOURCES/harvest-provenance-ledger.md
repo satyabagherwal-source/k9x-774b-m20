@@ -14883,3 +14883,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-01T01:52:40.966Z |
 | `learn-github-folkbench-folkbench` | `https://github.com/Folkbench/folkbench` | `e98597ed` | Multi-dimensional audit evidence | 2026-12-01T01:52:43.331Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `e73a235b` | Multi-dimensional audit evidence | 2026-12-01T01:52:55.754Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-01T02:02:00.729Z |
+| `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `f449913d` | Multi-dimensional audit evidence | 2026-12-01T02:02:03.967Z |
