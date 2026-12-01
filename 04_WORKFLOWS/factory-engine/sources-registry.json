@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T10:09:09.931Z",
-    "lastVerified": "2026-12-01T10:09:09.931Z",
+    "lastChecked": "2026-12-01T10:23:49.328Z",
+    "lastVerified": "2026-12-01T10:23:49.328Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -97,9 +97,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-01T05:28:37.460Z",
+    "lastChecked": "2026-12-01T10:23:44.390Z",
     "revisionIdentifier": "26c04faf",
-    "lastVerified": "2026-12-01T05:28:37.460Z"
+    "lastVerified": "2026-12-01T10:23:44.390Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -201,9 +201,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T09:27:23.691Z",
+    "lastChecked": "2026-12-01T10:23:49.321Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T09:27:23.691Z"
+    "lastVerified": "2026-12-01T10:23:49.321Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -2888,9 +2888,9 @@
   "imsnif-bandwhich": {
     "name": "bandwhich",
     "officialUrl": "https://github.com/imsnif/bandwhich",
-    "lastChecked": "2026-11-30T07:34:49.761Z",
+    "lastChecked": "2026-12-01T10:23:34.365Z",
     "revisionIdentifier": "1899870c",
-    "lastVerified": "2026-11-30T07:34:49.761Z"
+    "lastVerified": "2026-12-01T10:23:34.365Z"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
     "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
@@ -4886,9 +4886,9 @@
   "cockroachdb-cockroach": {
     "name": "cockroach",
     "officialUrl": "https://github.com/cockroachdb/cockroach",
-    "lastChecked": "2026-11-30T14:50:31.604Z",
+    "lastChecked": "2026-12-01T10:23:47.106Z",
     "revisionIdentifier": "d30c905f",
-    "lastVerified": "2026-11-30T14:50:31.604Z"
+    "lastVerified": "2026-12-01T10:23:47.106Z"
   },
   "cloudwego-volo": {
     "name": "volo",
@@ -5361,9 +5361,9 @@
   "checkmarx-kics": {
     "name": "kics",
     "officialUrl": "https://github.com/Checkmarx/kics",
-    "lastChecked": "2026-11-30T16:16:14.959Z",
+    "lastChecked": "2026-12-01T10:23:41.961Z",
     "revisionIdentifier": "39fc33be",
-    "lastVerified": "2026-11-30T16:16:14.959Z"
+    "lastVerified": "2026-12-01T10:23:41.961Z"
   },
   "starrocks-starrocks": {
     "name": "StarRocks/starrocks",
@@ -9140,5 +9140,19 @@
     "lastChecked": "2026-12-01T10:08:51.440Z",
     "revisionIdentifier": "8eda4c0b",
     "lastVerified": "2026-12-01T10:08:51.440Z"
+  },
+  "aliarifsoydas-sitemap-checker": {
+    "name": "sitemap-checker",
+    "officialUrl": "https://github.com/aliarifsoydas/sitemap-checker",
+    "lastChecked": "2026-12-01T10:23:36.899Z",
+    "revisionIdentifier": "8eef8767",
+    "lastVerified": "2026-12-01T10:23:36.899Z"
+  },
+  "rickclephas-kmp-nativecoroutines": {
+    "name": "KMP-NativeCoroutines",
+    "officialUrl": "https://github.com/rickclephas/KMP-NativeCoroutines",
+    "lastChecked": "2026-12-01T10:23:39.314Z",
+    "revisionIdentifier": "5fdeeff5",
+    "lastVerified": "2026-12-01T10:23:39.314Z"
   }
 }

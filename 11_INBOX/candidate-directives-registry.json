@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T10:09:14.560Z",
+  "last_updated": "2026-12-01T10:23:52.005Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-BSCA",
+      "id": "CD-UJRD",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-bootsplash-learnings",
+      "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-BSCA-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-UJRD-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-WK9O",
+      "id": "CD-UKJ1",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-WK9O-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-UKJ1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -82548,11 +82548,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-WLCN",
+      "id": "CD-ULDW",
       "directive_title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-WLCN-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ULDW-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -88873,6 +88873,33 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D1D796-bump-version-number.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-D52061",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D52061-bump-version-number.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-4AB90E",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4AB90E-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-BBE274",
+      "directive_title": "calls: Set timeout for all \"Failed to create video call\" errors.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BBE274-calls-set-timeout-for-all-failed-to-crea.md",
       "staged_date": "2026-12-01"
     }
   ]

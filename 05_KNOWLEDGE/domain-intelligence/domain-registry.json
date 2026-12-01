@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T10:09:14.866Z",
+  "last_updated": "2026-12-01T10:23:52.220Z",
   "total_records": 3072,
   "domains": {
     "A": {
@@ -8887,8 +8887,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "073b8240e6506f937abb39621eeb889c17735a2660bdd84c22bfbf7f79e0836c",
-      "created_at": "2026-12-01T09:57:25.982Z"
+      "content_hash": "cb741a948ea51e0e8a1185bb2ffb22177949b202e55223392a966f17b6980e37",
+      "created_at": "2026-12-01T10:23:52.220Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9805,8 +9805,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "92d67ea07df1e2dd9f49ff06e3859ac4793254f978beef2c1ae1cc0eafc73647",
-      "created_at": "2026-12-01T09:57:24.549Z"
+      "content_hash": "219ee5e1a276e1fa791dc1fdd8c861ab614a9f9b17a90f3ecc6d8e864fc939a2",
+      "created_at": "2026-12-01T10:23:51.104Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12463,8 +12463,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "e90accc6474b38b830fdcf253492935bdade3857f424dcbab62b478425c0c0b3",
-      "created_at": "2026-12-01T09:57:23.302Z"
+      "content_hash": "6c975b0498a7825942e7f60a327ad88e4e611e6f8281753ef0c3b3330625c308",
+      "created_at": "2026-12-01T10:23:50.122Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
