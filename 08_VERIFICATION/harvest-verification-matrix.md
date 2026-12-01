@@ -14826,3 +14826,4 @@
 | `CYCLE-20261201-SNP8` | `2026-12-01T00:34:29.756Z` | `LiquidAI/LFM2.5-24B-A2B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | Yes (`187362a7...`) |
 | `CYCLE-20261201-SP56` | `2026-12-01T00:34:31.626Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11473` | Yes (`c65b7700...`) |
 | `CYCLE-20261201-SWHE` | `2026-12-01T00:34:41.138Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11474` | Yes (`b400cce3...`) |
+| `CYCLE-20261201-5RVW` | `2026-12-01T00:44:41.708Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`1312f6ea...`) |

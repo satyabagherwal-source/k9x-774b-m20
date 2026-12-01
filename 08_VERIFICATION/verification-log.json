@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-V9V7",
-    "timestamp": "2026-11-29T08:29:04.819Z",
-    "repository": "databendlabs/databend",
-    "learningId": "learn-github-databendlabs-databend",
-    "contentHash": "b91402fc92d864cacb1888354ababb498153b46c916384e1a8e580c13ce2cd0f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 3,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-WM2Z",
     "timestamp": "2026-11-29T08:30:07.307Z",
     "repository": "baidu/ERNIE-5.5-Flash-Base",
@@ -7492,6 +7477,21 @@
     "contentHash": "b400cce3663d88c2f8c1c7b1b4e7189b129da08a033e9cc9cf0b96395b40ac24",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-5RVW",
+    "timestamp": "2026-12-01T00:44:41.708Z",
+    "repository": "black-forest-labs/flux-3-image-klein",
+    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
+    "contentHash": "1312f6ea467275b1728c3cc58a4843d6dd5cf6f3748da9a24fef43ed2c2ba78b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -14859,3 +14859,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-01T00:34:29.761Z |
 | `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `58c01ab9` | Multi-dimensional audit evidence | 2026-12-01T00:34:31.631Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `65114d4e` | Multi-dimensional audit evidence | 2026-12-01T00:34:41.142Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-01T00:44:41.714Z |

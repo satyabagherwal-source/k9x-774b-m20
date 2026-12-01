@@ -1545,8 +1545,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
     "sourceVersion": "hf-black-forest-labs-flux-3-image-klein",
     "license": "Open-Source",
-    "contentHash": "e1eef5a45d80afe89fc78760a1e277ef2c2402863109e47088976f6194a239ed",
-    "lastHarvestedAt": "2026-11-27T08:31:51.266Z",
+    "contentHash": "1312f6ea467275b1728c3cc58a4843d6dd5cf6f3748da9a24fef43ed2c2ba78b",
+    "lastHarvestedAt": "2026-12-01T00:44:41.714Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein"
   },
   "hf-pyannote-speaker-diarization-community-1": {
