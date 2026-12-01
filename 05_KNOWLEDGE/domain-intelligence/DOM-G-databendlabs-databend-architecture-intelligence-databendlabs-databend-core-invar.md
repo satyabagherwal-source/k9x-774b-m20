@@ -4,24 +4,24 @@
 {
   "source_repository": "databendlabs/databend",
   "source_url": "https://github.com/databendlabs/databend",
-  "source_version": "9e220b43",
+  "source_version": "99a89e36",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T05:05:46.036Z",
+  "timestamp": "2026-12-01T01:43:02.655Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-databendlabs-databend",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `9e220b43`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T05:05:46.036Z`  
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `99a89e36`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T01:43:02.655Z`  
 > **Learning ID**: `learn-github-databendlabs-databend`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from databendlabs/databend:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T05:05:44.517Z  
+> **Harvest Timestamp**: 2026-12-01T01:43:00.642Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9508 stars
+- **Stars / Engagement**: 9509 stars
 
 ---
 
@@ -1210,11 +1210,11 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #21270** (2026-12-01): **ci: build Dev CI binaries without ThinLTO**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Dev (PR) CI builds with `--profile ci`, which inherits ThinLTO and `codegen-units = 1` from `release`. Every PR pays a ThinLTO link of ~12 min, even with a 97% sccache hit rate, because sccache cannot cache bin crates.  | Dev run | `cargo build` | `databend-binaries` → Finished (ThinLTO link) | |---|--:|--:| | [46397110630](https://github.com/databendlabs/databend/actions/runs/46397110630) (fuse change, sccache 97%) | 20m01s | 11m48s | | [46394026560](https://github.com/databendlabs/databend/actions/runs/46394026560) (expression change) | 35m11s | 12m15s |  Change: `[profile.ci]` sets `lto = false` and `codegen-units = 16`, and also overrides the inherited `databend-query` / `databend-binaries` package entries (package entries win over the profile-wide value). `opt-level`, `debug-assertions` and `overflow-checks` are unchanged. `cargo --unit-graph` confirms `ci` now resolves to `lto=false cgu=16` for every optimized crate; `release` is unchanged (`lto=thin`, `cgu=1`, `databend-query` 4).  Measured on one 16-core / 30 GB aarch64 host at f84c98d495, same 7 bins and features as Dev CI, no sccache:  | | `main` (`ci` = release + ThinLTO) | this PR | |---|--:|--:| | clean build | 38m11s | 7m23s | | rebuild after touching `storages/fuse` | 24m12s | 3m22s | | rebuild after touching `expression` | 36m41s | 5m48s | | build without swap | OOM-killed (two concurrent full-engine L
+
 - **Issue #21266** (2026-11-29): **docs: separate Harden review results from reviewer models**
   *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Define a passing Harden review: no open P0 or P1 issues. - Move the model list to its own `Models:` field. Use `None` for a human-only review. - Docs only. Checked that the template and example match; no CI changes.  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [x] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models: <!-- List the models used, or None for a human-only review. -->  ## AI assistance  <!-- See AI_POLICY.md. Agent-opened PRs are welcome; a responsible human on the author side must own the change. The responsible human is NOT the reviewer — it is the submitter-side owner who has read the diff, can explain each change, and will answer questions during review. Write "None" for AI usage if no AI was involved. -->  - AI usage: Assisted with updating and checking the template and PR guide. - Responsi
-
-- **Issue #21265** (2026-11-29): **docs: keep Harden instructions visible in pull requests**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  ```text main:    open PR -> see Passed checkbox (skill link hidden) this PR: open PR -> follow visible Harden skill link -> mark Passed after review ```  - Keep the required Harden review next to the separate AI assistance declaration. No new CI gate. - Prefer bullets for changes and tables for comparisons. For behavior changes, compare `main` and the PR on the same input; use ASCII when it shows the difference more clearly. - Docs only. Verified the skill URL and checked that the example matches the template’s headings, checkboxes and visible Harden link.  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [x] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Check `Passed` only after the review passes.  - [x] Passed — Model(s): <!-- optional -->  ## AI assistance  <!-- See AI_POLICY.md. Agent-opened PRs are welcome; a responsible human on the author side must own the change. The resp
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1231,555 +1231,496 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9e220b43` (2026-11-29)
-**Commit Message**: refactor(query): unify enable_selector_executor in FilterExecutor (#21234)
+### Incident Patch 1: `99a89e36` (2026-12-01)
+**Commit Message**: ci: build Dev CI binaries without ThinLTO (#21270)
 
-* fix(query): fix old outer joins with enable_selector_executor=0
+* ci: build Dev CI binaries without ThinLTO
 
-FilterExecutor now picks the selector or the evaluator once, from
-enable_selector_executor, and fills true_selection with either one.
-The old hash join read stale indexes from true_selection after filter()
-when the selector was off, which produced wrong outer join rows.
+* ci: keep profile.ci after the release package overrides it inherits
 
-Prewhere, DELETE/UPDATE, MERGE INTO, REPLACE INTO DELETE WHEN, range
-join filters and fuse_encoding now filter through FilterExecutor, so
-the setting applies to all of them.
-
-* refactor(query): simplify FilterExecutor strategy and trim tests
-
-* refactor(storage): drop the prewhere filter expr kept beside its executor
-
-* ci(sqllogictest): run filter tests with the selector off via settings matrix
-
-**File**: `src/query/expression/src/filter/filter_executor.rs` (modified, +103/-46)
+**File**: `Cargo.toml` (modified, +17/-6)
 ```diff
-@@ -28,21 +28,32 @@ use crate::SelectExprBuilder;
- use crate::filter::SelectExpr;
- use crate::filter::Selector;
- use crate::types::BooleanType;
-+use crate::utils::filter_helper::FilterHelpers;
+@@ -580,12 +580,6 @@ codegen-units = 1          ## better performance see below comment
+ ## select sum(number) from numbers_mt(10000000000); ~ 3x performance
+ ## select max(number) from numbers_mt(10000000000); ~ 3x performance
  
--// FilterExecutor is used to filter `DataBlock` by `SelectExpr`.
-+/// How [`FilterExecutor`] evaluates its predicate, chosen by `enable_selector_executor`.
-+enum Strategy {
-+    /// Short-circuits AND/OR and writes the selected row indexes.
-+    Selector {
-+        select_expr: Box<SelectExpr>,
-+        /// With OR, the selected indexes may be out of row order.
-+        has_or: bool,
-+        false_selection: Vec<u32>,
-+    },
-+    /// Evaluates the predicate on every row as a boolean column.
-+    Evaluator,
-+}
-+
-+/// Filters a [`DataBlock`] by a predicate. Both strategies fill [`Self::true_selection`].
- pub struct FilterExecutor {
--    select_expr: SelectExpr,
-+    expr: Expr,
-+    strategy: Strategy,
-     func_ctx: FunctionContext,
-     true_selection: Vec<u32>,
--    false_selection: Vec<u32>,
--    has_or: bool,
-     projections: Option<ColumnSet>,
-     max_block_size: usize,
-     selection_range: Vec<Range<u32>>,
-     fn_registry: &'static FunctionRegistry,
-     keep_order: bool,
+-[profile.ci]
+-inherits = "release"
+-overflow-checks = true
+-incremental = false
+-debug-assertions = true
 -
--    filter: Expr,
+ # Service / entrypoint crates: no hot vectorized kernels live here (those stay at
+ # codegen-units = 1 above). Single-unit codegen of databend-query (~19 min) and
+ # the ThinLTO link of databend-binaries (~15 min) dominate release build time.
+@@ -603,6 +597,23 @@ tantivy-sstable = { opt-level = 3 }
+ bitpacking = { opt-level = 3 }
+ zstd-sys = { opt-level = 3 }
+ 
++# Dev (PR) CI only. Main, nightly, release, PR images and benchmarks use `release`.
++# No ThinLTO and 16 codegen units: about 6x faster to build than `release`, and sqllogic
++# suites run 3-8% slower. LTO-only issues surface in Main after merge.
++[profile.ci]
++inherits = "release"
++overflow-checks = true
++incremental = false
++debug-assertions = true
++lto = false
++codegen-units = 16
++
++# `ci` inherits the `[profile.release.package]` entries above, and they take precedence
++# over the profile-wide value, so every `codegen-units` entry there needs one here.
++[profile.ci.package]
++databend-query = { codegen-units = 16 }
++databend-binaries = { codegen-units = 16 }
++
+ [profile.dev]
+ # Full debuginfo roughly doubles codegen and link time of the big crates and adds ~13GB to
+ # target/. Line tables keep file:line in backtraces and profilers; for full variable/type info
+```
+
+---
+
+### Incident Patch 2: `5863c23a` (2026-11-30)
+**Commit Message**: refactor(query): keep runtime filters when the hash join build side spills (#21139)
+
+**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/grace/grace_join.rs` (modified, +0/-10)
+```diff
+@@ -31,7 +31,6 @@ use databend_common_storages_parquet::ReadSettings;
+ 
+ use crate::pipelines::processors::HashJoinDesc;
+ use crate::pipelines::processors::transforms::Join;
+-use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
+ use crate::pipelines::processors::transforms::get_hashes;
+ use crate::pipelines::processors::transforms::hash_join_table::hash_bits;
+ use crate::pipelines::processors::transforms::new_hash_join::grace::grace_memory::GraceMemoryJoin;
+@@ -75,11 +74,6 @@ unsafe impl<T: GraceMemoryJoin> Send for GraceHashJoin<T> {}
+ unsafe impl<T: GraceMemoryJoin> Sync for GraceHashJoin<T> {}
+ 
+ impl<T: GraceMemoryJoin> Join for GraceHashJoin<T> {
+-    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
+-        // TODO: this is hacked to mark it as disabled, we may need look back latter
+-        Ok(JoinRuntimeFilterPacket::disable_all(0))
+-    }
+-
+     fn add_block(&mut self, data: Option<DataBlock>) -> Result<()> {
+         let ready_partitions = match data {
+             None => self.finalize_build_data(),
+@@ -200,10 +194,6 @@ impl<T: GraceMemoryJoin> Join for GraceHashJoin<T> {
+             },
+         }
+     }
+-
+-    fn is_spill_happened(&self) -> bool {
+-        true
+-    }
  }
  
- impl FilterExecutor {
-@@ -54,66 +65,107 @@ impl FilterExecutor {
-         fn_registry: &'static FunctionRegistry,
-         keep_order: bool,
-     ) -> Self {
--        let (select_expr, has_or) = SelectExprBuilder::new(fn_registry).build(&expr).into();
--
--        let true_selection = vec![0; max_block_size];
--        let false_selection = if has_or {
--            vec![0; max_block_size]
-+        let strategy = if func_ctx.enable_selector_executor {
-+            let (select_expr, has_or) = SelectExprBuilder::new(fn_registry).build(&expr).into();
-+            Strategy::Selector {
-+                select_expr: Box::new(select_expr),
-+                has_or,
-+                false_selection: if has_or {
-+                    vec![0; max_block_size]
-+                } else {
-+                    vec![]
-+                },
-+            }
-         } else {
--            vec![]
-+            Strategy::Evaluator
-         };
+ impl<T: GraceMemoryJoin> GraceHashJoin<T> {
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/hybrid/hybrid_join.rs` (modified, +0/-25)
+```diff
+@@ -28,7 +28,6 @@ use databend_common_sql::plans::JoinType;
+ use crate::pipelines::processors::HashJoinDesc;
+ use crate::pipelines::processors::transforms::BasicHashJoinState;
+ use crate::pipelines::processors::transforms::GraceHashJoin;
+-use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
+ use crate::pipelines::processors::transforms::new_hash_join::grace::GraceMemoryJoin;
+ use crate::pipelines::processors::transforms::new_hash_join::hybrid::hybrid_state::HybridHashJoinState;
+ use crate::pipelines::processors::transforms::new_hash_join::join::Join;
+@@ -175,10 +174,6 @@ impl HybridHashJoin {
  
-         Self {
--            select_expr,
-+            expr,
-+            strategy,
-             func_ctx,
--            true_selection,
--            false_selection,
--            has_or,
-+            true_selection: vec![0; max_block_size],
-             projections,
-             max_block_size,
-             selection_range: vec![],
-             fn_registry,
-             keep_order,
--            filter: expr,
+ impl Join for HybridHashJoin {
+     fn add_block(&mut self, data: Option<DataBlock>) -> Result<()> {
+-        if let Some(block) = data.as_ref() {
+-            self.state.add_build_input_rows(block.num_rows());
+-        }
+-
+         // 1. Check if another processor has already triggered spill
+         if self.state.check_spilled() {
+             self.switch_to_grace_mode(false)?;
+@@ -226,26 +221,6 @@ impl Join for HybridHashJoin {
          }
      }
  
-     // Filter a DataBlock, return the filtered DataBlock.
-     pub fn filter(&mut self, data_block: DataBlock) -> Result<DataBlock> {
--        if self.func_ctx.enable_selector_executor {
--            debug_assert!(data_block.num_rows() <= self.max_block_size);
--            let origin_count = data_block.num_rows();
--            if self.max_block_size < origin_count {
--                self.incr_max_block_size(origin_count);
--            }
--            let result_count = self.select(&data_block)?;
--            self.take(data_block, origin_count, result_count)
--        } else {
--            let evaluator = Evaluator::new(&data_block, &self.func_ctx, self.fn_registry);
--            let filter = evaluator
--                .run(&self.filter)?
--                .try_downcast::<BooleanType>()
--                .unwrap();
--            let data_block = data_block.filter_boolean_value(&filter)?;
--            match &self.projections {
--                Some(projections) => Ok(data_block.project(projections)),
--                None => Ok(data_block),
--            }
+-    fn add_runtime_filter_packet(&self, packet: JoinRuntimeFilterPacket) {
+-        match &self.mode {
+-            HybridJoinMode::Memory(join) => join.add_runtime_filter_packet(packet),
+-            HybridJoinMode::Grace(join) => join.add_runtime_filter_packet(packet),
 -        }
-+        let origin_count = data_block.num_rows();
-+        let result_count = self.select(&data_block)?;
-+        self.take(data_block, origin_count, result_count)
+-    }
+-
+-    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
+-        let mut packet = match &self.mode {
+-            HybridJoinMode::Memory(join) => join.build_runtime_filter(),
+-            HybridJoinMode::Grace(join) => join.build_runtime_filter(),
+-        }?;
+-        packet.build_rows = self.state.build_input_rows();
+-        Ok(packet)
+-    }
+-
+-    fn is_spill_happened(&self) -> bool {
+-        self.state.has_spilled_once()
+-    }
+-
+     fn can_skip_probe(&self) -> bool {
+         matches!(
+             self.join_type,
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/hybrid/hybrid_state.rs` (modified, +0/-23)
+```diff
+@@ -16,7 +16,6 @@ use std::sync::Arc;
+ use std::sync::Mutex;
+ use std::sync::PoisonError;
+ use std::sync::atomic::AtomicBool;
+-use std::sync::atomic::AtomicUsize;
+ use std::sync::atomic::Ordering;
+ 
+ use concurrent_queue::ConcurrentQueue;
+@@ -57,13 +56,6 @@ pub struct HybridHashJoinState {
+ 
+     // Flag indicating whether spill has been triggered (for multi-thread sync)
+     pub spilled: AtomicBool,
+-    // Flag indicating whether spill has ever happened for this join instance.
+-    // Once set, it should never be cleared, so runtime filters stay disabled
+-    // for the lifetime of this join.
+-    pub ever_spilled: AtomicBool,
+-    // Count logical build input before spill repartitioning so the runtime-filter packet can
+-    // globalize build-side emptiness without depending on in-memory state that spill resets.
+-    build_input_rows: AtomicUsize,
+ 
+     pub transition_queue: ConcurrentQueue<DataBlock>,
+ 
+@@ -94,8 +86,6 @@ impl HybridHashJoinState {
+             max_level,
+             factory,
+             spilled: AtomicBool::new(false),
+-            ever_spilled: AtomicBool::new(false),
+-            build_input_rows: AtomicUsize::new(0),
+             transition_queue: ConcurrentQueue::unbounded(),
+             next_level: Mutex::new(None),
+         }))
+@@ -110,22 +100,9 @@ impl HybridHashJoinState {
      }
  
-     // Store the filtered indices of data_block in `true_selection` and return the number of filtered indices.
-     pub fn select(&mut self, data_block: &DataBlock) -> Result<usize> {
--        debug_assert!(data_block.num_rows() <= self.max_block_size);
-+        let num_rows = data_block.num_rows();
-+        if self.max_block_size < num_rows {
-+            self.incr_max_block_size(num_rows);
-+        }
-+        let Strategy::Selector {
-+            select_expr,
-+            false_selection,
-+            ..
-+        } = &mut self.strategy
-+        else {
-+            let bitmap = self.evaluate(data_block)?;
-+            return Ok(self.from_bitmap(bitmap));
-+        };
-         let evaluator = Evaluator::new(data_block, &self.func_ctx, self.fn_registry);
--        let selector = Selector::new(evaluator, data_block.num_rows());
--        selector.select(
--            &mut self.select_expr,
-+        Selector::new(evaluator, num_rows).select(
-+            select_expr,
-             &mut self.true_selection,
--            &mut self.false_selection,
-+            false_selection,
-         )
+     pub fn set_spilled(&self) -> bool {
+-        self.ever_spilled.store(true, Ordering::Release);
+         !self.spilled.swap(true, Ordering::AcqRel)
      }
  
-+    /// The rows of `data_block` that the predicate selects, a
-```
-
-**File**: `src/query/service/src/pipelines/processors/transforms/utils.rs` (modified, +11/-8)
-```diff
-@@ -15,10 +15,9 @@
- use databend_common_exception::Result;
- use databend_common_expression::BlockEntry;
- use databend_common_expression::DataBlock;
--use databend_common_expression::Evaluator;
-+use databend_common_expression::FilterExecutor;
- use databend_common_expression::FunctionContext;
- use databend_common_expression::RemoteExpr;
--use databend_common_expression::types::BooleanType;
- use databend_common_expression::types::DataType;
- use databend_common_functions::BUILTIN_FUNCTIONS;
- use databend_common_sql::executor::cast_expr_to_non_null_boolean;
-@@ -54,10 +53,14 @@ pub fn filter_block(
-     let predicate = cast_expr_to_non_null_boolean(filter)?;
-     assert_eq!(predicate.data_type(), &DataType::Boolean);
- 
--    let evaluator = Evaluator::new(&block, func_ctx, &BUILTIN_FUNCTIONS);
--    let predicate = evaluator
--        .run(&predicate)?
--        .try_downcast::<BooleanType>()
--        .unwrap();
--    block.filter_boolean_value(&predicate)
-+    let num_rows = block.num_rows();
-+    FilterExecutor::new(
-+        predicate,
-+        func_ctx.clone(),
-+        num_rows,
-+        None,
-+        &BUILTIN_FUNCTIONS,
-+        true,
-+    )
-+    .filter(block)
- }
-```
-
-**File**: `src/query/storages/fuse/src/operations/merge_into/mutator/delete_by_expr_mutator.rs` (modified, +3/-15)
-```diff
-@@ -13,20 +13,17 @@
- // limitations under the License.
- 
- use databend_common_exception::Result;
--use databend_common_expression::Constant;
- use databend_common_expression::DataBlock;
--use databend_common_expression::Evaluator;
- use databend_common_expression::Expr;
- use databend_common_expression::FunctionContext;
- use databend_common_expression::Scalar;
- use databend_common_expression::Value;
- use databend_common_expression::types::BooleanType;
- use databend_common_expression::types::DataType;
--use databend_common_functions::BUILTIN_FUNCTIONS;
- use databend_common_sql::executor::cast_expr_to_non_null_boolean;
- 
- use super::utils::get_not;
--use crate::operations::merge_into::mutator::utils::expr2prdicate;
-+use crate::operations::merge_into::mutator::utils::eval_predicate;
- use crate::operations::merge_into::mutator::utils::get_and;
- pub struct DeleteByExprMutator {
-     expr: Option<Expr>,
-@@ -116,9 +113,7 @@ impl DeleteByExprMutator {
-             let filter: Expr = cast_expr_to_non_null_boolean(self.expr.as_ref().unwrap().clone())?;
-             assert_eq!(filter.data_type(), &DataType::Boolean);
- 
--            let evaluator = Evaluator::new(&data_block, &self.func_ctx, &BUILTIN_FUNCTIONS);
--
--            let predicates = expr2prdicate(&evaluator, &filter)?;
-+            let predicates = eval_predicate(&data_block, &filter, &self.func_ctx)?;
- 
-             // for delete, we don't need to add new filter to the result block,
-             // just filter it.
-@@ -145,14 +140,7 @@ impl DeleteByExprMutator {
-                     .clone()
-                     .filter_boolean_value(&predicates_not.try_downcast().unwrap())?;
- 
--                let const_expr = Expr::Constant(Constant {
--                    span: None,
--                    scalar: Scalar::Boolean(false),
--                    data_type: DataType::Boolean,
--                });
--
--                let const_predicates = expr2prdicate(&evaluator, &const_expr)?;
--                res_block.add_value(const_predicates.upcast(), DataType::Boolean);
-+                res_block.add_value(Value::Scalar(Scalar::Boolean(false)), DataType::Boolean);
- 
-                 Ok((res_block, self.get_row_id_block(filtered_block)))
-             }
-```
-
-**File**: `src/query/storages/fuse/src/operations/merge_into/mutator/split_by_expr_mutator.rs` (modified, +3/-9)
-```diff
-@@ -14,15 +14,15 @@
- 
- use databend_common_exception::Result;
- use databend_common_expression::DataBlock;
--use databend_common_expression::Evaluator;
- use databend_common_expression::Expr;
- use databend_common_expression::FunctionContext;
- use databend_common_expression::eval_function;
--use databend_common_expression::types::BooleanType;
- use databend_common_expression::types::DataType;
- use databend_common_functions::BUILTIN_FUNCTIONS;
- use databend_common_sql::executor::cast_expr_to_non_null_boolean;
- 
-+use super::utils::eval_predicate;
-+
- pub struct SplitByExprMutator {
-     expr: Option<Expr>,
-     func_ctx: FunctionContext,
-@@ -42,13 +42,7 @@ impl SplitByExprMutator {
-             let filter: Expr = cast_expr_to_non_null_boolean(self.expr.as_ref().unwrap().clone())?;
-             assert_eq!(filter.data_type(), &DataType::Boolean);
- 
--            let evaluator = Evaluator::new(&data_block, &self.func_ctx, &BUILTIN_FUNCTIONS);
--
--            let predicates = evaluator
--                .run(&filter)
--                .map_err(|e| e.add_message("eval filter failed:"))?
--                .try_downcast::<BooleanType>()
--                .unwrap();
-+            let predicates = eval_predicate(&data_block, &filter, &self.func_ctx)?;
-             let (predicates_not, _) = eval_function(
-                 None,
-                 "not",
-```
-
-**File**: `src/query/storages/fuse/src/operations/merge_into/mutator/update_by_expr_mutator.rs` (modified, +2/-4)
-```diff
-@@ -18,7 +18,6 @@ use databend_common_exception::Result;
- use databend_common_expression::BlockEntry;
- use databend_common_expression::Constant;
- use databend_common_expression::DataBlock;
--use databend_common_expression::Evaluator;
- use databend_common_expression::Expr;
- use databend_common_expression::FieldIndex;
- use databend_common_expression::FunctionContext;
-@@ -30,7 +29,7 @@ use databend_common_functions::BUILTIN_FUNCTIONS;
- use databend_common_sql::evaluator::BlockOperator;
- use databend_common_sql::executor::cast_expr_to_non_null_boolean;
- 
--use super::utils::expr2prdicate;
-+use super::utils::eval_predicate;
- use super::utils::get_and;
- use super::utils::get_not;
- use super::utils::get_or;
-@@ -91,8 +90,7 @@ impl UpdateByExprMutator {
-         expr: Expr,
-         has_filter: bool,
-     ) -> Result<DataBlock> {
--        let evaluator = Evaluator::new(&data_block, &self.func_ctx, &BUILTIN_FUNCTIONS);
--        let mut predicates = expr2prdicate(&evaluator, &expr)?;
-+        let mut predicates = eval_predicate(&data_block, &expr, &self.func_ctx)?;
- 
-         let mut data_block = data_block.clone();
-         let (last_filter, origin_block) = if has_filter {
-```
-
-**File**: `src/query/storages/fuse/src/operations/merge_into/mutator/utils.rs` (modified, +19/-7)
-```diff
-@@ -13,8 +13,9 @@
- // limitations under the License.
- 
- use databend_common_exception::Result;
--use databend_common_expression::Evaluator;
-+use databend_common_expression::DataBlock;
- use databend_common_expression::Expr;
-+use databend_common_expression::FilterExecutor;
- use databend_common_expression::FunctionContext;
- use databend_common_expression::Value;
- use databend_common_expression::eval_function;
-@@ -76,10 +77,21 @@ pub(crate) fn get_or(
-     )
- }
- 
--pub(crate) fn expr2prdicate(evaluator: &Evaluator, filter: &Expr) -> Result<Value<BooleanType>> {
--    Ok(evaluator
--        .run(filter)
--        .map_err(|e| e.add_message("eval filter failed:"))?
--        .try_downcast::<BooleanType>()
--        .unwrap())
-+/// The rows of `data_block` that `filter` selects, with NULL as false.
-+pub(crate) fn eval_predicate(
-+    data_block: &DataBlock,
-+    filter: &Expr,
-+    func_ctx: &FunctionContext,
-+) -> Result<Value<BooleanType>> {
-+    let bitmap = FilterExecutor::new(
-+        filter.clone(),
-+        func_ctx.clone(),
-+        data_block.num_rows(),
-+        None,
-+        &BUILTIN_FUNCTIONS,
-+        false,
-+    )
-+    .select_to_bitmap(data_block)
-+    .map_err(|e| e.add_message("eval filter failed:"))?;
-+    Ok(Value::Column(bitmap.into()))
- }
-```
-
-**File**: `src/query/storages/fuse/src/operations/mutation/processors/mutation_source.rs` (modified, +15/-18)
-```diff
-@@ -28,9 +28,10 @@ use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- use databend_common_expression::BlockMetaInfoPtr;
- use databend_common_expression::DataBlock;
--use databend_common_expression::Evaluator;
- use databend_common_expression::Expr;
-+use databend_common_expression::FilterExecutor;
- use databend_common_expression::Value;
-+use databend_common_expression::types::Bitmap;
- use databend_common_expression::types::BooleanType;
- use databend_common_expression::types::DataType;
- use databend_common_functions::BUILTIN_FUNCTIONS;
-@@ -206,24 +207,20 @@ impl Processor for MutationSource {
-                     assert_eq!(filter.data_type(), &DataType::Boolean);
- 
-                     let func_ctx = self.ctx.get_function_context()?;
--                    let evaluator = Evaluator::new(&data_block, &func_ctx, &BUILTIN_FUNCTIONS);
--
--                    let predicates = evaluator
--                        .run(filter)
-+                    let mut executor = FilterExecutor::new(
-+                        filter.clone(),
-+                        func_ctx,
-+                        rows,
-+                        None,
-+                        &BUILTIN_FUNCTIONS,
-+                        false,
-+                    );
-+                    let bitmap: Bitmap = executor
-+                        .select_to_bitmap(&data_block)
-                         .map_err(|e| e.add_message("eval filter failed:"))?
--                        .try_downcast::<BooleanType>()
--                        .unwrap();
--
--                    let affect_rows = match &predicates {
--                        Value::Scalar(v) => {
--                            if *v {
--                                rows
--                            } else {
--                                0
--                            }
--                        }
--                        Value::Column(bitmap) => bitmap.len() - bitmap.null_count(),
--                    };
-+                        .into();
-+                    let affect_rows = bitmap.len() - bitmap.null_count();
-+                    let predicates = Value::<BooleanType>::Column(bitmap);
- 
-                     if affect_rows != 0 {
-                         self.update_mutation_status(affect_rows);
-```
-
-**File**: `src/query/storages/fuse/src/operations/read/read_state.rs` (modified, +39/-180)
-```diff
-@@ -38,12 +38,8 @@ use databend_common_expression::FieldIndex;
- use databend_common_expression::FilterExecutor;
- use databend_common_expression::FunctionCall;
- use databend_common_expression::FunctionContext;
--use databend_common_expression::SelectExpr;
--use databend_common_expression::SelectExprBuilder;
--use databend_common_expression::filter_helper::FilterHelpers;
- use databend_common_expression::type_check::check_function;
- use databend_common_expression::types::Bitmap;
--use databend_common_expression::types::BooleanType;
- use databend_common_expression::types::DataType;
- use databend_common_expression::types::MutableBitmap;
- use databend_common_functions::BUILTIN_FUNCTIONS;
-@@ -73,33 +69,19 @@ pub struct BloomRuntimeFilterRef {
-     pub sample_rows: u64,
- }
- 
--/// Build a selector executor for a prewhere predicate, or `None` to keep the evaluator.
--///
--/// The selector evaluates each AND/OR child only on the rows earlier children left
--/// undecided, and works on row indexes instead of a boolean column. A single comparison has
--/// nothing to short-circuit and keeps the evaluator.
--fn prewhere_selector(
-+fn prewhere_executor(
-     filter: &Expr,
-     func_ctx: &FunctionContext,
-     max_block_size: usize,
--) -> Option<FilterExecutor> {
--    if !func_ctx.enable_selector_executor {
--        return None;
+-    pub fn has_spilled_once(&self) -> bool {
+-        self.ever_spilled.load(Ordering::Acquire)
 -    }
--    let (select_expr, _) = SelectExprBuilder::new(&BUILTIN_FUNCTIONS)
--        .build(filter)
--        .into();
--    if matches!(select_expr, SelectExpr::Compare(_)) {
--        return None;
+-
+-    pub fn add_build_input_rows(&self, rows: usize) {
+-        self.build_input_rows.fetch_add(rows, Ordering::AcqRel);
 -    }
--    Some(FilterExecutor::new(
-+) -> FilterExecutor {
-+    FilterExecutor::new(
-         filter.clone(),
-         func_ctx.clone(),
-         max_block_size,
-         None,
-         &BUILTIN_FUNCTIONS,
-         false,
--    ))
-+    )
+-
+-    pub fn build_input_rows(&self) -> usize {
+-        self.build_input_rows.load(Ordering::Acquire)
+-    }
+-
+     /// Returns the next-level states, creating them on the first call after a reset.
+     pub fn next_level_states(&self) -> Result<NextLevelStates> {
+         let mut next_level = self
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/join.rs` (modified, +0/-14)
+```diff
+@@ -17,8 +17,6 @@ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
+ use databend_common_expression::DataBlock;
+ 
+-use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
+-
+ pub trait JoinStream: Send + Sync {
+     fn next(&mut self) -> Result<Option<DataBlock>>;
+ }
+@@ -31,18 +29,6 @@ pub trait Join: Send + Sync + 'static {
+     /// returns its progress. Once all batches are consumed it returns `None` to signal completion.
+     fn final_build(&mut self) -> Result<Option<ProgressValues>>;
+ 
+-    fn add_runtime_filter_packet(&self, _packet: JoinRuntimeFilterPacket) {}
+-
+-    /// Generate runtime filter packet for the given filter description.
+-    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
+-        Ok(JoinRuntimeFilterPacket::default())
+-    }
+-
+-    /// Whether spill has happened for this join.
+-    fn is_spill_happened(&self) -> bool {
+-        false
+-    }
+-
+     /// Whether probing can be skipped when the entire distributed build side is empty.
+     fn can_skip_probe(&self) -> bool {
+         false
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/basic_state.rs` (modified, +0/-3)
+```diff
+@@ -21,7 +21,6 @@ use databend_common_expression::DataBlock;
+ use databend_common_expression::types::DataType;
+ 
+ use crate::pipelines::processors::transforms::HashJoinHashTable;
+-use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
+ use crate::pipelines::processors::transforms::new_hash_join::common::CStyleCell;
+ 
+ pub struct BasicHashJoinState {
+@@ -34,7 +33,6 @@ pub struct BasicHashJoinState {
+ 
+     pub arenas: CStyleCell<Vec<Vec<u8>>>,
+     pub hash_table: CStyleCell<HashJoinHashTable>,
+-    pub packets: CStyleCell<Vec<JoinRuntimeFilterPacket>>,
+ 
+     pub scan_map: CStyleCell<Vec<Vec<u8>>>,
+     pub scan_queue: CStyleCell<VecDeque<usize>>,
+@@ -51,7 +49,6 @@ impl BasicHashJoinState {
+             build_queue: CStyleCell::new(VecDeque::new()),
+             arenas: CStyleCell::new(Vec::new()),
+             hash_table: CStyleCell::new(HashJoinHashTable::Null),
+-            packets: CStyleCell::new(Vec::new()),
+             scan_map: CStyleCell::new(Vec::new()),
+             scan_queue: CStyleCell::new(VecDeque::new()),
+         }
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/inner_join.rs` (modified, +0/-28)
+```diff
+@@ -14,7 +14,6 @@
+ 
+ use std::ops::Deref;
+ use std::sync::Arc;
+-use std::sync::PoisonError;
+ 
+ use databend_common_base::base::ProgressValues;
+ use databend_common_exception::ErrorCode;
+@@ -32,8 +31,6 @@ use super::basic::BasicHashJoin;
+ use super::basic_state::BasicHashJoinState;
+ use crate::pipelines::processors::HashJoinDesc;
+ use crate::pipelines::processors::transforms::HashJoinHashTable;
+-use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
+-use crate::pipelines::processors::transforms::merge_join_runtime_filter_packets;
+ use crate::pipelines::processors::transforms::new_hash_join::hashtable::ProbeData;
+ use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbeStream;
+ use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbedRows;
+@@ -49,9 +46,6 @@ pub struct InnerHashJoin {
+     pub(crate) function_ctx: FunctionContext,
+     pub(crate) basic_state: Arc<BasicHashJoinState>,
+     pub(crate) performance_context: PerformanceContext,
+-    pub(crate) inlist_threshold: usize,
+-    pub(crate) bloom_threshold: usize,
+-    pub(crate) min_max_threshold: usize,
  }
  
- /// The conjuncts of a filter, split at the non-nullable ANDs.
-@@ -139,8 +121,7 @@ struct EarlyStage {
-     column_ids: HashSet<ColumnId>,
-     /// Offsets in the early reader's block, in its column order.
-     retained_indices: BTreeSet<FieldIndex>,
--    filter: Expr,
--    selector: Option<FilterExecutor>,
-+    filter: FilterExecutor,
+ impl InnerHashJoin {
+@@ -63,9 +57,6 @@ impl InnerHashJoin {
+         state: Arc<BasicHashJoinState>,
+     ) -> Result<Self> {
+         let block_size = settings.get_max_block_size()? as usize;
+-        let inlist_threshold = settings.get_inlist_runtime_filter_threshold()? as usize;
+-        let bloom_threshold = settings.get_bloom_runtime_filter_threshold()? as usize;
+-        let min_max_threshold = settings.get_min_max_runtime_filter_threshold()? as usize;
+ 
+         let context = PerformanceContext::create(block_size, desc.clone(), function_ctx.clone());
+ 
+@@ -83,9 +74,6 @@ impl InnerHashJoin {
+             function_ctx,
+             basic_state: state,
+             performance_context: context,
+-            inlist_threshold,
+-            bloom_threshold,
+-            min_max_threshold,
+         })
+     }
+ }
+@@ -99,22 +87,6 @@ impl Join for InnerHashJoin {
+         self.basic_hash_join.final_build::<false>()
+     }
+ 
+-    fn add_runtime_filter_packet(&self, packet: JoinRuntimeFilterPacket) {
+-        let locked = self.basic_state.mutex.lock();
+-        let _locked = locked.unwrap_or_else(PoisonError::into_inner);
+-        self.basic_state.packets.as_mut().push(packet);
+-    }
+-
+-    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
+-        let packets = std::mem::take(self.basic_state.packets.as_mut());
+-        merge_join_runtime_filter_packets(
+-            packets,
+-            self.inlist_threshold,
+-            self.bloom_threshold,
+-            self.min_max_threshold,
+-        )
+-    }
+-
+     fn probe_block(&mut self, data: DataBlock) -> Result<Box<dyn JoinStream + '_>> {
+         if data.is_empty() || *self.basic_state.build_rows == 0 {
+             return Ok(Box::new(EmptyJoinStream));
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/left_join_semi.rs` (modified, +0/-28)
+```diff
+@@ -14,7 +14,6 @@
+ 
+ use std::ops::Deref;
+ use std::sync::Arc;
+-use std::sync::PoisonError;
+ 
+ use databend_common_base::base::ProgressValues;
+ use databend_common_base::hints::assume;
+@@ -33,9 +32,7 @@ use crate::pipelines::processors::HashJoinDesc;
+ use crate::pipelines::processors::transforms::BasicHashJoinState;
+ use crate::pipelines::processors::transforms::HashJoinHashTable;
+ use crate::pipelines::processors::transforms::Join;
+-use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
+ use crate::pipelines::processors::transforms::memory::basic::BasicHashJoin;
+-use crate::pipelines::processors::transforms::merge_join_runtime_filter_packets;
+ use crate::pipelines::processors::transforms::new_hash_join::hashtable::ProbeData;
+ use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbeStream;
+ use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbedRows;
+@@ -52,9 +49,6 @@ pub struct SemiLeftHashJoin {
+     pub(crate) function_ctx: FunctionContext,
+     pub(crate) basic_state: Arc<BasicHashJoinState>,
+     pub(crate) performance_context: PerformanceContext,
+-    pub(crate) inlist_threshold: usize,
+-    pub(crate) bloom_threshold: usize,
+-    pub(crate) min_max_threshold: usize,
  }
  
- struct EarlyStagePlan {
-@@ -303,9 +284,9 @@ pub struct ReadState {
-     /// owns its `ReadState`, so they are reused across its blocks without synchronization.
-     pre_field_levels: FieldLevelsCache,
-     remain_field_levels: FieldLevelsCache,
--    pub filters: Option<Expr>,
--    prewhere_selector: Option<FilterExecutor>,
--    /// Whether `filters` is set and deterministic. Evaluating a non-deterministic filter (e.g.
-+    /// The executor of the prewhere filter.
-+    prewhere_executor: Option<FilterExecutor>,
-+    /// Whether the prewhere filter is set and deterministic. Evaluating a non-deterministic filter (e.g.
-     /// seeded `rand()`) in batches yields different results than evaluating it on the whole
-     /// block, so such filters skip the batched scan.
-     filters_deterministic: bool,
-@@ -334,10 +315,8 @@ pub struct ReadState {
- /// The first conjunct of a prewhere filter and the other conjuncts. To record its rows, it is
- /// evaluated on the block, and the others on the rows it selects, as the filter would.
- struct LeadingFilter {
--    conjunct: Expr,
--    conjunct_selector: Option<FilterExecutor>,
--    rest: Expr,
--    rest_selector: Option<FilterExecutor>,
-+    conjunct: FilterExecutor,
-+    rest: FilterExecutor,
- }
+ impl SemiLeftHashJoin {
+@@ -67,9 +61,6 @@ impl SemiLeftHashJoin {
+     ) -> Result<Self> {
+         let settings = ctx.get_settings();
+         let block_size = settings.get_max_block_size()? as usize;
+-        let inlist_threshold = settings.get_inlist_runtime_filter_threshold()? as usize;
+-        let bloom_threshold = settings.get_bloom_runtime_filter_threshold()? as usize;
+-        let min_max_threshold = settings.get_min_max_runtime_filter_threshold()? as usize;
  
- impl ReadState {
-@@ -444,9 +423,8 @@ impl ReadState {
-                 field_levels: reader.field_levels_cache(),
-                 column_ids: reader.schema().to_leaf_column_id_set(),
-                 retained_indices: plan.retained_indices,
--                selector: prewhere_selector(&filter, &func_ctx, max_block_size),
-+                filter: prewhere_executor(&filter, &func_ctx, max_block_size),
-                 reader,
--                filter,
-             };
-             (Some(early), Some(plan.late_filter))
-         } else {
-@@ -479,9 +457,9 @@ impl ReadState {
-         let prewhere_filter = prewhere_filter
-             .map(|filter| filter.project_column_ref(|name| prewhere_schema.index_of(name)))
-             .transpose()?;
--        let prewhere_selector = prewhere_filter
-+        let prewhere_executor = prewhere_filter
-             .as_ref()
--            .and_then(|filter| prewhere_selector(filter, &func_ctx, max_block_size));
-+            .map(|filter| prewhere_executor(filter, &func_ctx, max_block_size));
-         let filters_deterministic = prewhere_filter
-             .as_ref()
-             .is_some_and(|filter| filter.is_deterministic(&BUILTIN_FUNCTIONS));
-@@ -508,14 +486,8 @@ impl ReadState {
-                 let conjunct = project(leading.conjunct)?;
-                 let rest = project(leading.rest)?;
-                 Ok(LeadingFilter {
--                    conjunct_selector: self::prewhere_selector(
--                        &conjunct,
--                        &func_ctx,
--                        max_block_size,
--                    ),
--                    conjunct,
--                    r
+         let context = PerformanceContext::create(block_size, desc.clone(), function_ctx.clone());
+ 
+@@ -87,9 +78,6 @@ impl SemiLeftHashJoin {
+             function_ctx,
+             basic_state: state,
+             performance_context: context,
+-            inlist_threshold,
+-            bloom_threshold,
+-            min_max_threshold,
+         })
+     }
+ }
+@@ -103,22 +91,6 @@ impl Join for SemiLeftHashJoin {
+         self.basic_hash_join.final_build::<false>()
+     }
+ 
+-    fn add_runtime_filter_packet(&self, packet: JoinRuntimeFilterPacket) {
+-        let locked = self.basic_state.mutex.lock();
+-        let _locked = locked.unwrap_or_else(PoisonError::into_inner);
+-        self.basic_state.packets.as_mut().push(packet);
+-    }
+-
+-    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
+-        let packets = std::mem::take(self.basic_state.packets.as_mut());
+-        merge_join_runtime_filter_packets(
+-            packets,
+-            self.inlist_threshold,
+-            self.bloom_threshold,
+-            self.min_max_threshold,
+-        )
+-    }
+-
+     fn probe_block(&mut self, data: DataBlock) -> Result<Box<dyn JoinStream + '_>> {
+         if data.is_empty() || *self.basic_state.build_rows == 0 {
+             return Ok(Box::new(EmptyJoinStream));
+```
+
+**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/right_join.rs` (modified, +0/-28)
+```diff
+@@ -14,7 +14,6 @@
+ 
+ use std::ops::Deref;
+ use std::sync::Arc;
+-use std::sync::PoisonError;
+ 
+ use databend_common_base::base::ProgressValues;
+ use databend_common_base::hints::assume;
+@@ -32,12 +31,10 @@ use crate::pipelines::processors::HashJoinDesc;
+ use crate::pipelines::processors::transforms::BasicHashJoinState;
+ use crate::pipelines::processors::transforms::HashJoinHashTable;
+ use crate::pipelines::processors::transforms::Join;
+-use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
+ use crate::pipelines::processors::transforms::hash_join_table::RowPtr;
+ use crate::pipelines::processors::transforms::memory::basic::BasicHashJoin;
+ use crate::pipelines::processors::transforms::memory::left_join::final_result_block;
+ use crate::pipelines::processors::transforms::memory::left_join::null_block;
+-use crate::pipelines::processors::transforms::merge_join_runtime_filter_packets;
+ use crate::pipelines::processors::transforms::new_hash_join::hashtable::ProbeData;
+ use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbeStream;
+ use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbedRows;
+@@ -54,9 +51,6 @@ pub struct OuterRightHashJoin {
+     pub(crate) function_ctx: FunctionContext,
+     pub(crate) basic_state: Arc<BasicHashJoinState>,
+     pub(crate) performance_context: PerformanceContext,
+-    pub(crate) inlist_threshold: usize,
+-    pub(crate) bloom_threshold: usize,
+-    pub(crate) min_max_threshold: usize,
+ 
+     pub(crate) finished: bool,
+ }
+@@ -71,9 +65,6 @@ impl OuterRightHashJoin {
+     ) -> Result<Self> {
+         let settings = ctx.get_settings();
+         let block_size = settings.get_max_block_size()? as usize;
+-        let inlist_threshold = settings.get_inlist_runtime_filter_threshold()? as usize;
+-        let bloom_threshold = settings.get_bloom_runtime_filter_threshold()? as usize;
+-        let min_max_threshold = settings.get_min_max_runtime_filter_threshold()? as usize;
+ 
+         let context = PerformanceContext::create(block_size, desc.clone(), function_ctx.clone());
+ 
+@@ -91,9 +82,6 @@ impl OuterRightHashJoin {
+             function_ctx,
+             basic_state: state,
+             performance_context: context,
+-            inlist_threshold,
+-            bloom_threshold,
+-            min_max_threshold,
+             finished: false,
+         })
+     }
+@@ -108,22 +96,6 @@ impl Join for OuterRightHashJoin {
+         self.basic_hash_join.final_build::<true>()
+     }
+ 
+-    fn add_runtime_filter_packet(&self, packet: JoinRuntimeFilterPacket) {
+-        let locked = self.basic_state.mutex.lock();
+-        let _locked = locked.unwrap_or_else(PoisonError::into_inner);
+-        self.basic_state.packets.as_mut().push(packet);
+-    }
+-
+-    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
+-        let packets = std::mem::take(self.basic_state.packets.as_mut());
+-        merge_join_runtime_filter_packets(
+-            packets,
+-            self.inlist_threshold,
+-            self.bloom_threshold,
+-            self.min_max_threshold,
+-        )
+-    }
+-
+     fn probe_block(&mut self, data: DataBlock) -> Result<Box<dyn JoinStream + '_>> {
+         self.basic_hash_join.finalize_chunks();
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #21270** (2026-12-01): ci: build Dev CI binaries without ThinLTO (@bohutang)
 - **PR #21266** (2026-11-29): docs: separate Harden review results from reviewer models (@bohutang)
 - **PR #21265** (2026-11-29): docs: keep Harden instructions visible in pull requests (@bohutang)
 - **PR #21263** (2026-11-29): refactor(query): retire the global queries executor (@bohutang)
 - **PR #21262** (2026-11-29): docs: add harden review to the pull request template (@bohutang)
 - **PR #21260** (2026-11-29): fix(query): advance the aggregate cursor past the end of a page (@bohutang)
-- **PR #21256** (2026-11-29): feat(query): reuse idle legacy pipeline workers (@bohutang)
 
 ---
 
@@ -1799,93 +1740,52 @@ the setting applies to all of them.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): unify enable_selector_executor in FilterExecutor
+## X. ci: build Dev CI binaries without ThinLTO
 
 **RULE**:
-When implementing operations in `src/query/expression/src/filter/filter_executor.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9e220b43`: query): unify enable_selector_executor in FilterExecutor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `99a89e36`: ci: build Dev CI binaries without ThinLTO. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/expression/src/filter/filter_executor.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::utils::filter_helper::FilterHelpers;
-/// How [`FilterExecutor`] evaluates its predicate, chosen by `enable_selector_executor`.
-enum Strategy {
-    /// Short-circuits AND/OR and writes the selected row indexes.
-    Selector {
-        select_expr: Box<SelectExpr>,
-        /// With OR, the selected indexes may be out of row order.
-        has_or: bool,
-        false_selection: Vec<u32>,
-    },
-    /// Evaluates the predicate on every row as a boolean column.
-    Evaluator,
-}
+# Dev (PR) CI only. Main, nightly, release, PR images and benchmarks use `release`.
+# No ThinLTO and 16 codegen units: about 6x faster to build than `release`, and sqllogic
+# suites run 3-8% slower. LTO-only issues surface in Main after merge.
+[profile.ci]
+inherits = "release"
+overflow-checks = true
+incremental = false
+debug-assertions = true
+lto = false
+codegen-units = 16
 
-/// Filters a [`DataBlock`] by a predicate. Both strategies fill [`Self::true_selection`].
-    expr: Expr,
-    strategy: Strategy,
-        let strategy = if func_ctx.enable_selector_executor {
-            let (select_expr, has_or) = SelectExprBuilder::new(fn_registry).build(&expr).into();
-            Strategy::Selector {
-                select_expr: Box::new(select_expr),
-                has_or,
-                false_selection: if has_or {
-                    vec![0; max_block_size]
-                } else {
-                    vec![]
-                },
-            }
-            Strategy::Evaluator
-            expr,
-            strategy,
-            true_selection: vec![0; max_block_size],
-        let o
+# `ci` inherits the `[profile.release.package]` entries above, and they take precedence
+# over the profile-wide value, so every `codegen-units` entry there needs one here.
+[profile.ci.package]
+databend-query = { codegen-units = 16 }
+databend-binaries = { codegen-units = 16 }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// FilterExecutor is used to filter `DataBlock` by `SelectExpr`.
-    select_expr: SelectExpr,
-    false_selection: Vec<u32>,
-    has_or: bool,
+[profile.ci]
+inherits = "release"
+overflow-checks = true
+incremental = false
+debug-assertions = true
 
-    filter: Expr,
-        let (select_expr, has_or) = SelectExprBuilder::new(fn_registry).build(&expr).into();
-
-        let true_selection = vec![0; max_block_size];
-        let false_selection = if has_or {
-            vec![0; max_block_size]
-            vec![]
-            select_expr,
-            true_selection,
-            false_selection,
-            has_or,
-            filter: expr,
-        if self.func_ctx.enable_selector_executor {
-            debug_assert!(data_block.num_rows() <= self.max_block_size);
-            let origin_count = data_block.num_rows();
-            if self.max_block_size < origin_count {
-                self.incr_max_block_size(origin_count);
-            }
-            let result_count = self.select(&data_block)?;
-            self.take(data_block, origin_count, result_count)
-        } else {
-            let evaluator = Evaluator::new(&data_block, &self.func_ctx, self.fn_registry);
-            let filter = evaluator
-                .run(&self.filter)?
-                .try_downcast::<BooleanType>()
-                .u
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9e220b43` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `99a89e36` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

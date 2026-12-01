@@ -14842,3 +14842,8 @@
 | `CYCLE-20261201-V56R` | `2026-12-01T01:32:24.963Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11479` | Yes (`c589e84a...`) |
 | `CYCLE-20261201-VCHH` | `2026-12-01T01:32:34.421Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11480` | Yes (`f2427888...`) |
 | `CYCLE-20261201-VGCI` | `2026-12-01T01:32:39.426Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11481` | Yes (`548a1fe9...`) |
+| `CYCLE-20261201-8HUP` | `2026-12-01T01:42:47.905Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`966b480c...`) |
+| `CYCLE-20261201-8K9O` | `2026-12-01T01:42:51.036Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11482` | Yes (`b5a1c132...`) |
+| `CYCLE-20261201-8PAJ` | `2026-12-01T01:42:57.547Z` | `kgateway-dev/kgateway` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11483` | Yes (`8acf2861...`) |
+| `CYCLE-20261201-8SY6` | `2026-12-01T01:43:02.286Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11484` | Yes (`3e2b7860...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T01:43:47.682Z` | `kgateway-dev-kgateway` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-60179838` [Domain K] | Yes (`0f594908...`) |

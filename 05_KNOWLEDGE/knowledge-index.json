@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T01:32:47.949Z",
+  "last_updated": "2026-12-01T01:43:50.411Z",
   "total_verified_learnings": 9168,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28218,
+  "total_items": 28225,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218470,8 +218470,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "9e220b43",
-      "content_hash": "be9bb7d379acbc37f3f35bd958ae63e2c13d4b64405162312a416a358157930a",
+      "source_version": "99a89e36",
+      "content_hash": "3e2b78601f7a97c894c6429539a8d9fba690ee695d1ab613e7e7bc2a05511851",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -218564,6 +218564,11 @@
           "number": 11330,
           "title": "unify enable_selector_executor in FilterExecutor",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11484,
+          "title": "build Dev CI binaries without ThinLTO",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218571,7 +218576,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T05:05:45.515Z",
+      "verified_at": "2026-12-01T01:43:01.939Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218625,10 +218630,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "9e220b43",
-      "content_hash": "d96af91c0c7ac8e0ea59568a60f47a24c619354a14d102c10712b867875d4b50",
+      "source_version": "99a89e36",
+      "content_hash": "a52128ef9c343f6abaa2c2ecc94eaffe0f9673dcc14c3c2c9d788bcfbf0e1110",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T05:05:46.459Z"
+      "persisted_at": "2026-12-01T01:43:03.259Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -229276,8 +229281,8 @@
       "slug": "kgateway-dev-kgateway",
       "platform": "github",
       "source_url": "https://github.com/kgateway-dev/kgateway",
-      "source_version": "34e314f5",
-      "content_hash": "cc651574c505f20d41bd2897def891a9f8ef66b7ebf9359df6e619422df99d40",
+      "source_version": "0ca84669",
+      "content_hash": "8acf2861c3f72b86a42df9b09713ee636a617d4ac9dd7ef356d287a871b4d692",
       "dossier_path": "07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md",
       "promoted_rules": [
@@ -229305,6 +229310,11 @@
           "number": 10331,
           "title": "match verify-subject-alt-names against the right SAN type",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11483,
+          "title": "ci(e2e): retry the shared e2e image download when the artifact service lags",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229312,7 +229322,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T18:43:32.423Z",
+      "verified_at": "2026-12-01T01:42:57.204Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229354,10 +229364,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kgateway-dev-kgateway-quality-verification-intelligence-kgateway-dev-kgateway-co.md",
       "title": "Quality & Verification Intelligence: kgateway-dev/kgateway Core Invariants",
       "repository": "kgateway-dev/kgateway",
-      "source_version": "2cd623a3",
-      "content_hash": "e90499bdea6a159ea8a3e5c0919bc9f5e6708ec8d7b85272a66d743bc9a232de",
+      "source_version": "0ca84669",
+      "content_hash": "87c1a497e7297623ccc06eaf9b790677f19e4c1038c0399544aa8cdd03301f8f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-19T18:20:00.870Z"
+      "persisted_at": "2026-12-01T01:42:58.229Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway",
@@ -229366,10 +229376,10 @@
       "relative_path": "08_VERIFICATION/kgateway-dev-kgateway-verification-protocol-empirical-defect-shield-for-kgateway.md",
       "title": "Verification Protocol: Empirical Defect Shield for kgateway-dev/kgateway",
       "repository": "kgateway-dev/kgateway",
-      "source_version": "34e314f5",
-      "content_hash": "f5e96e479ea9795538ed40c414da97b57b150d9fce68671a702ce27e1a8d9847",
+      "source_version": "0ca84669",
+      "content_hash": "393e1615e6332b2f063f9b7455a84fa833d66cc13a80436596b6d23fe0ce57d1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T18:43:33.333Z"
+      "persisted_at": "2026-12-01T01:42:58.523Z"
     },
     "learn-github-materializeinc-materialize": {
       "learning_id": "learn-github-materializeinc-materialize",
@@ -229609,9 +229619,9 @@
       "title": "Quality & Verification Intelligence: kgateway-dev-kgateway-learnings Core Invariants",
       "repository": "kgateway-dev-kgateway-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3f4251149dc13ff5e722337159e82d45cf16f78380f0569fd40fb7a09098423",
+      "content_hash": "c33f5970c46a450178b81979202b3c473b423e603f1b9bb417463912d2ee2ec9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-19T18:20:39.471Z"
+      "persisted_at": "2026-12-01T01:43:50.078Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kgateway-dev-kgateway-learning",
@@ -229621,9 +229631,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kgateway-dev-kgateway-learnings",
       "repository": "kgateway-dev-kgateway-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4c725dccb6f176728afa2128f59cb24b28ddf50ec39e068357e467274ce7297",
+      "content_hash": "732c011c6a8a6576131392d90958467e72a37f1c88af2819d37d61eb98cf9a8d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T18:43:42.056Z"
+      "persisted_at": "2026-12-01T01:43:50.411Z"
     },
     "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf": {
       "learning_id": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
@@ -248764,7 +248774,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
       "source_version": "hf-openmoss-team-moss-image-base",
-      "content_hash": "2cba1916f12396231bd98aa0b22527dba59ae53f05aa215b45d056b7ee9f2668",
+      "content_hash": "966b480c12ef66ac8188ff992b01abe36a534018efde54171c5a20cf83b5df06",
       "dossier_path": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md",
       "promoted_rules": [],
@@ -248773,7 +248783,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T09:44:38.013Z",
+      "verified_at": "2026-12-01T01:42:47.516Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248790,9 +248800,9 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-Base Core Invariants",
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
       "source_version": "hf-openmoss-team-moss-image-base",
-      "content_hash": "efba1a48d11ae9da12c9468fc80237368226af7778233505a9a02a9cbd578468",
+      "content_hash": "58f68967e036cd2ad37eb82e572fd95aaa993e716ff8e1e995f32069a94aebfc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T09:44:38.564Z"
+      "persisted_at": "2026-12-01T01:42:48.303Z"
     },
     "learn-github-crosspaste-crosspaste-desktop": {
       "learning_id": "learn-github-crosspaste-crosspaste-desktop",
@@ -248927,9 +248937,9 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-base-learnings Core Invariants",
       "repository": "hf-openmoss-team-moss-image-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ba282ba215512cb7826640978b96e93c961efd5a56bf36790d83aa223a35abc",
+      "content_hash": "b8087a4787175c53cd8da8583ee8ed40827e275989f11ef6d6aba5e157741c16",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T09:44:59.849Z"
+      "persisted_at": "2026-12-01T01:43:08.472Z"
     },
     "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants": {
       "item_id": "domain_intelligence-design-intelligence-crosspaste-crosspaste-desktop-learnings-core-invariants",
@@ -250371,8 +250381,8 @@
       "slug": "tuist-tuist",
       "platform": "github",
       "source_url": "https://github.com/tuist/tuist",
-      "source_version": "34f194c6",
-      "content_hash": "fd564ce3b1e6e8835d3a69c65a5eb4e01756fcf382c7974973a05df62952dc35",
+      "source_version": "8411e4a1",
+      "content_hash": "b5a1c132335a3b67eaed653497577957ac2f7021ec096f6e56e4436c54a98bb4",
       "dossier_path": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tuist-tuist-learnings.md",
       "promoted_rules": [
@@ -250435,6 +250445,11 @@
           "number": 11271,
           "title": "stop Kata guests waiting on flushes the host discards",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11482,
+          "title": "keep running tuist setup in mise install on Tuist macOS sandboxes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250442,7 +250457,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T20:13:53.359Z",
+      "verified_at": "2026-12-01T01:42:50.682Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250484,10 +250499,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tuist-tuist-architecture-intelligence-tuist-tuist-core-invariants.md",
       "title": "Architecture Intelligence: tuist/tuist Core Invariants",
       "repository": "tuist/tuist",
-      "source_version": "34f194c6",
-      "content_hash": "18de9121bd629341088e145d5bcf089746a9706e136ee3b11146a6cf77b9438d",
+      "source_version": "8411e4a1",
+      "content_hash": "4be730609873a80e07ddccd86995712c782dfa123a8974f5f9390224246d78ec",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T20:13:54.216Z"
+      "persisted_at": "2026-12-01T01:42:51.744Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist",
@@ -250496,10 +250511,10 @@
       "relative_path": "08_VERIFICATION/tuist-tuist-verification-protocol-empirical-defect-shield-for-tuist-tuist.md",
       "title": "Verification Protocol: Empirical Defect Shield for tuist/tuist",
       "repository": "tuist/tuist",
-      "source_version": "34f194c6",
-      "content_hash": "54d4604be21258eef5752b586b4e9eb3ca29bd616b35ada741e4cd2e84572104",
+      "source_version": "8411e4a1",
+      "content_hash": "66eabbe1a039a2e68a3bff47075453aaa0f0f1be0139e5a15570d9753e16a740",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T20:13:54.575Z"
+      "persisted_at": "2026-12-01T01:42:52.077Z"
     },
     "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated": {
       "learning_id": "learn-huggingface-obliteratus-deepseek-v4-1-flash-1017-obliterated",
@@ -250807,9 +250822,9 @@
       "title": "Architecture Intelligence: tuist-tuist-learnings Core Invariants",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8eaca7b2ac94b95af677cabe405411b078bc7414183e11fd2a668bc27824081",
+      "content_hash": "94c06046a35a43e549162d62948eaf2d0856e226db0d6bb73583a09328ba86f5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T20:13:58.641Z"
+      "persisted_at": "2026-12-01T01:43:07.504Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tuist-tuist-learnings",
@@ -250819,9 +250834,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tuist-tuist-learnings",
       "repository": "tuist-tuist-learnings",
       "source_version": "HEAD",
-      "content_hash": "8101fbd75211ec3e8151ab55ed4c8a906cfbb337580a5f56cd42c43eacdb5e37",
+      "content_hash": "299925856184f9b954f163a7f0a1467ad6651f11f3f326d47e0f9e73ba3fe48d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T20:13:58.998Z"
+      "persisted_at": "2026-12-01T01:43:07.807Z"
     },
     "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation": {
       "item_id": "candidate_directive-orthogonal-weight-projection-invariant-for-activation-ablation",
@@ -268314,10 +268329,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "9e220b43",
-      "content_hash": "c4a5b4ba32d4a3219dafc90fbad6f9e37d2e849318ad2d431659411acddf08be",
+      "source_version": "99a89e36",
+      "content_hash": "94f190e3f1579f41eb134036dc06c4d39a794980ed8d01ab5e63958b107df9b4",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T05:05:46.249Z"
+      "persisted_at": "2026-12-01T01:43:02.961Z"
     },
     "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id": {
       "item_id": "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id",
@@ -388986,6 +389001,96 @@
       "content_hash": "0fa8c8bbfa6096fd6d560867a927e5d01ffd09039649bd41d2525b5cd3e5c883",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T01:32:43.976Z"
+    },
+    "rule-11482": {
+      "learning_id": "rule-11482",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11482,
+      "title": "keep running tuist setup in mise install on Tuist macOS sandboxes",
+      "source_url": "https://github.com/tuist/tuist",
+      "source_version": "8411e4a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T01:42:50.682Z"
+    },
+    "candidate_directive-keep-running-tuist-setup-in-mise-install-on-tuist-macos-sandboxes": {
+      "item_id": "candidate_directive-keep-running-tuist-setup-in-mise-install-on-tuist-macos-sandboxes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8KK3-keep-running-tuist-setup-in-mise-install-on-tuist-macos-sandboxes.md",
+      "title": "keep running tuist setup in mise install on Tuist macOS sandboxes",
+      "repository": "tuist/tuist",
+      "source_version": "8411e4a1",
+      "content_hash": "ee2589b19be840bdeb74f4845a06424dd45ce12d76edf44c27030e44a22d807b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T01:42:51.412Z"
+    },
+    "rule-11483": {
+      "learning_id": "rule-11483",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11483,
+      "title": "ci(e2e): retry the shared e2e image download when the artifact service lags",
+      "source_url": "https://github.com/kgateway-dev/kgateway",
+      "source_version": "0ca84669",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T01:42:57.204Z"
+    },
+    "candidate_directive-ci-e2e-retry-the-shared-e2e-image-download-when-the-artifact-service-lags": {
+      "item_id": "candidate_directive-ci-e2e-retry-the-shared-e2e-image-download-when-the-artifact-service-lags",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9TKA-ci-e2e-retry-the-shared-e2e-image-download-when-the-artifact-service-lags.md",
+      "title": "ci(e2e): retry the shared e2e image download when the artifact service lags",
+      "repository": "kgateway-dev-kgateway-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1f4877c4bfe4132f2e2e25032ba04306324a027eda0337efa60954dd43bf0c78",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T01:43:49.753Z"
+    },
+    "rule-11484": {
+      "learning_id": "rule-11484",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11484,
+      "title": "build Dev CI binaries without ThinLTO",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "99a89e36",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T01:43:01.939Z"
+    },
+    "candidate_directive-build-dev-ci-binaries-without-thinlto": {
+      "item_id": "candidate_directive-build-dev-ci-binaries-without-thinlto",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8T8E-build-dev-ci-binaries-without-thinlto.md",
+      "title": "build Dev CI binaries without ThinLTO",
+      "repository": "databendlabs/databend",
+      "source_version": "99a89e36",
+      "content_hash": "b9a555edfbf15d388aeb2aedad27b51eec4bc420fae9b48f4a6373cccf393e1d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T01:43:02.662Z"
+    },
+    "candidate_directive-cli-keep-running-tuist-setup-in-mise-install-on-tuist-macos-sandboxes": {
+      "item_id": "candidate_directive-cli-keep-running-tuist-setup-in-mise-install-on-tuist-macos-sandboxes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8WQ5-cli-keep-running-tuist-setup-in-mise-install-on-tuist-macos-sandboxes.md",
+      "title": "cli): keep running tuist setup in mise install on Tuist macOS sandboxes",
+      "repository": "tuist-tuist-learnings",
+      "source_version": "HEAD",
+      "content_hash": "62d270965e1135307bc9b2c4dae7dbd88132bdacb4b819036d406cc8f109fe38",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T01:43:07.182Z"
     }
   },
   "ai-builder-brain": {

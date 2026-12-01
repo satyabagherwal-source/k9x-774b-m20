@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T01:32:48.136Z",
+  "last_updated": "2026-12-01T01:43:50.716Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-01T01:23:25.180Z",
@@ -638,9 +638,9 @@
       "staged_for_review": 1
     },
     "kgateway-dev-kgateway-learnings.md": {
-      "processed_at": "2026-11-24T18:43:41.399Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-01T01:43:47.683Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "gitoxidelabs-gitoxide-learnings.md": {
       "processed_at": "2026-11-30T07:16:36.008Z",
@@ -1853,7 +1853,7 @@
       "staged_for_review": 1
     },
     "tuist-tuist-learnings.md": {
-      "processed_at": "2026-11-29T20:13:57.702Z",
+      "processed_at": "2026-12-01T01:43:06.332Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2883,7 +2883,7 @@
       "staged_for_review": 0
     },
     "hf-openmoss-team-moss-image-base-learnings.md": {
-      "processed_at": "2026-11-27T09:44:59.602Z",
+      "processed_at": "2026-12-01T01:43:08.102Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4153,7 +4153,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 6282,
-  "total_canonical_promoted": 645,
-  "total_staged_for_review": 4700
+  "total_dossiers_evaluated": 6285,
+  "total_canonical_promoted": 646,
+  "total_staged_for_review": 4701
 }

@@ -14875,3 +14875,8 @@ Every entry in this ledger must capture:
 | `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `5fe966e3` | Multi-dimensional audit evidence | 2026-12-01T01:32:24.968Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `ee38cb6e` | Multi-dimensional audit evidence | 2026-12-01T01:32:34.427Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fbdfcd00` | Multi-dimensional audit evidence | 2026-12-01T01:32:39.431Z |
+| `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-01T01:42:47.913Z |
+| `learn-github-tuist-tuist` | `https://github.com/tuist/tuist` | `8411e4a1` | Multi-dimensional audit evidence | 2026-12-01T01:42:51.042Z |
+| `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `0ca84669` | Multi-dimensional audit evidence | 2026-12-01T01:42:57.554Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `99a89e36` | Multi-dimensional audit evidence | 2026-12-01T01:43:02.291Z |
+| `learn-dom-k-60179838` | `project://kgateway-dev-kgateway` | `0ca84669` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | 2026-12-01T01:43:47.682Z |

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T01:32:39.440Z",
+  "last_updated": "2026-12-01T01:43:02.303Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2646,14 +2646,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openmoss-team-moss-image-base",
-      "content_hash": "2cba1916f12396231bd98aa0b22527dba59ae53f05aa215b45d056b7ee9f2668",
-      "verified_at": "2026-11-27T09:44:38.336Z",
+      "content_hash": "966b480c12ef66ac8188ff992b01abe36a534018efde54171c5a20cf83b5df06",
+      "verified_at": "2026-12-01T01:42:47.928Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T09:44:38.336Z"
+      "last_updated": "2026-12-01T01:42:47.928Z"
     },
     "OpenMOSS-Team/MOSS-Image-SFT": {
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
@@ -4401,14 +4401,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kgateway-dev-kgateway",
-      "content_hash": "cc651574c505f20d41bd2897def891a9f8ef66b7ebf9359df6e619422df99d40",
-      "verified_at": "2026-11-24T18:43:32.668Z",
+      "content_hash": "8acf2861c3f72b86a42df9b09713ee636a617d4ac9dd7ef356d287a871b4d692",
+      "verified_at": "2026-12-01T01:42:57.565Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-24T18:43:32.668Z"
+      "last_updated": "2026-12-01T01:42:57.565Z"
     },
     "freenet/freenet-core": {
       "repository": "freenet/freenet-core",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "be9bb7d379acbc37f3f35bd958ae63e2c13d4b64405162312a416a358157930a",
-      "verified_at": "2026-11-30T05:05:45.791Z",
+      "content_hash": "3e2b78601f7a97c894c6429539a8d9fba690ee695d1ab613e7e7bc2a05511851",
+      "verified_at": "2026-12-01T01:43:02.302Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T05:05:45.791Z"
+      "last_updated": "2026-12-01T01:43:02.302Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",
@@ -18741,14 +18741,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tuist-tuist",
-      "content_hash": "fd564ce3b1e6e8835d3a69c65a5eb4e01756fcf382c7974973a05df62952dc35",
-      "verified_at": "2026-11-29T20:13:53.722Z",
+      "content_hash": "b5a1c132335a3b67eaed653497577957ac2f7021ec096f6e56e4436c54a98bb4",
+      "verified_at": "2026-12-01T01:42:51.054Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T20:13:53.722Z"
+      "last_updated": "2026-12-01T01:42:51.054Z"
     },
     "mixelpixx/KiCAD-MCP-Server": {
       "repository": "mixelpixx/KiCAD-MCP-Server",

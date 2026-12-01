@@ -1675,8 +1675,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base",
     "sourceVersion": "hf-openmoss-team-moss-image-base",
     "license": "Open-Source",
-    "contentHash": "2cba1916f12396231bd98aa0b22527dba59ae53f05aa215b45d056b7ee9f2668",
-    "lastHarvestedAt": "2026-11-27T09:44:38.320Z",
+    "contentHash": "966b480c12ef66ac8188ff992b01abe36a534018efde54171c5a20cf83b5df06",
+    "lastHarvestedAt": "2026-12-01T01:42:47.913Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-base"
   },
   "hf-openmoss-team-moss-image-sft": {
@@ -2843,10 +2843,10 @@
     "repository": "kgateway-dev/kgateway",
     "platform": "github",
     "sourceUrl": "https://github.com/kgateway-dev/kgateway",
-    "sourceVersion": "34e314f5",
+    "sourceVersion": "0ca84669",
     "license": "Apache-2.0",
-    "contentHash": "cc651574c505f20d41bd2897def891a9f8ef66b7ebf9359df6e619422df99d40",
-    "lastHarvestedAt": "2026-11-24T18:43:32.651Z",
+    "contentHash": "8acf2861c3f72b86a42df9b09713ee636a617d4ac9dd7ef356d287a871b4d692",
+    "lastHarvestedAt": "2026-12-01T01:42:57.554Z",
     "learningId": "learn-github-kgateway-dev-kgateway"
   },
   "freenet-freenet-core": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "9e220b43",
+    "sourceVersion": "99a89e36",
     "license": "Apache-2.0",
-    "contentHash": "be9bb7d379acbc37f3f35bd958ae63e2c13d4b64405162312a416a358157930a",
-    "lastHarvestedAt": "2026-11-30T05:05:45.783Z",
+    "contentHash": "3e2b78601f7a97c894c6429539a8d9fba690ee695d1ab613e7e7bc2a05511851",
+    "lastHarvestedAt": "2026-12-01T01:43:02.291Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "34f194c6",
+    "sourceVersion": "8411e4a1",
     "license": "NOASSERTION",
-    "contentHash": "fd564ce3b1e6e8835d3a69c65a5eb4e01756fcf382c7974973a05df62952dc35",
-    "lastHarvestedAt": "2026-11-29T20:13:53.715Z",
+    "contentHash": "b5a1c132335a3b67eaed653497577957ac2f7021ec096f6e56e4436c54a98bb4",
+    "lastHarvestedAt": "2026-12-01T01:42:51.042Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {

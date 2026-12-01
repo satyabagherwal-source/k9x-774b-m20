@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T18:43:41.559Z",
+  "timestamp": "2026-12-01T01:43:49.566Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kgateway-dev-kgateway-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kgateway-dev-kgateway-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T18:43:41.559Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T01:43:49.566Z`  
 > **Learning ID**: `LEARN-EVO-kgateway-dev-kgateway-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source**: github ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
-> **Source Version**: `34e314f5`  
+> **Source Version**: `0ca84669`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T18:43:31.525Z  
+> **Timestamp**: 2026-12-01T01:42:55.913Z  
 > **Learning ID**: `learn-github-kgateway-dev-kgateway`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kgateway-dev/kgateway](https://github.com/kgateway-dev/kgateway))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T18:43:31.332Z  
+> **Harvest Timestamp**: 2026-12-01T01:42:55.906Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Cloud-Native API Gateway and AI Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5752 stars
+- **Stars / Engagement**: 5759 stars
 
 ---
 
@@ -1145,11 +1145,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #15121** (2026-11-30): **ci(e2e): retry the shared e2e image download when the artifact service lags**
+  *Symptoms*: # Description  **Motivation:** Since #15007, e2e shards start preparing their clusters while the image build is still running. `hack/ci/wait-for-e2e-images.sh` waits until the build job's "Upload shared e2e images" step reports success, and then the shard downloads the artifact right away. GitHub's artifact service can be a few seconds behind that success. When it is, the download fails and the whole shard fails before any test runs.  Seen in merge-queue run [46437773607](https://github.com/kgateway-dev/kgateway/actions/runs/46437773607): the upload step finished at 14:24:36Z, and two shards started downloading 1–2 seconds later: - cluster-four: `Artifact not found for name: e2e-shared-images` - cluster-two: `No artifacts found for ID: 15388337250`. The action found the artifact's ID, then the next call said that ID didn't exist.  Because cluster-two failed even after the artifact was listed, making the waiter also poll the artifact listing would not close the race. Retrying the download does.  **What changed:** - `.github/workflows/e2e.yaml`: the first download attempt may fail without failing the job (`continue-on-error`). If it fails, the job waits 30s and tries once more. If the retry also fails, the shard fails as before. The digest check still runs on both attempts. - `hack/ci/wait-for-e2e-images.sh`: corrected the comment that said the artifact is always downloadable as soon as the upload step succeeds.  # Change Type  /kind flake  # Changelog  ```release-note NONE ```
+
 - **Issue #15098** (2026-11-24): **fix(sslutils): format IPv4-compatible IPv6 SANs the way Envoy does**
   *Symptoms*: # Description  `verifySubjectAltNames` (BackendConfigPolicy) and the `kgateway.dev/verify-subject-alt-names` listener TLS option build an exact `IP_ADDRESS` SAN matcher for each IP address entry (#14760, #15044). Envoy compares that matcher against the certificate's IP SAN as it prints it with `inet_ntop`. The matcher used `netip.Addr.String()`, which prints the same addresses except for IPv4-compatible IPv6 addresses (`::/96` with an IPv4 address in the last 32 bits): `::192.0.2.1` is printed by `inet_ntop` as `::192.0.2.1` and by Go as `::c000:201`. A certificate carrying only such an IP SAN never matched, and the DNS matcher kept alongside the IP matcher cannot match an IP SAN.  **What changed:** the IP matcher's value is now formatted like glibc's `inet_ntop`: an address whose first 96 bits are zero and whose next 16 bits are not is printed as `::` followed by its last 32 bits in dotted IPv4. All other addresses, including IPv4-mapped (`::ffff:192.0.2.1`), `::`, `::1` and NAT64 (`64:ff9b::192.0.2.1`), keep the `netip` form, which already matches `inet_ntop`.  Tests: a `TestVerifySanListToTypedMatchSanList` case for `::c000:201`, and `TestEnvoyIPString`, whose expected values were checked against glibc `inet_ntop` output.  Reported by review on #15096.  # Change Type  /kind fix  # Changelog  ```release-note Fixed BackendConfigPolicy verifySubjectAltNames and listener kgateway.dev/verify-subject-alt-names entries that are IPv4-compatible IPv6 addresses (such as ::192.0.2.1)
-
-- **Issue #15095** (2026-11-24): **feat(trafficpolicy): add grpcWeb to enable gRPC-Web to gRPC conversion**
-  *Symptoms*: # Description  Adds `TrafficPolicy.grpcWeb`, which enables Envoy's `grpc_web` filter so browser gRPC-Web requests reach backends that only speak gRPC. This closes a feature gap with Gloo, which enabled gRPC-Web on every HTTP listener.  It is opt-in, as discussed on the issue:  ```yaml grpcWeb: {}                 # enable on the targeted Gateway / ListenerSet / route grpcWeb: { disable: {} }    # turn it off for routes covered by a broader policy that enables it ```  **What changed** - The filter is added to a filter chain, disabled, only when a policy on that chain enables gRPC-Web. Routes enable it through `typed_per_filter_config`, the same pattern as buffer and CSRF. - A disable-only policy emits an optional per-route disable (`isOptional: true`) and adds nothing to the chain. - The filter sits after CORS, so preflight requests are answered first. It also sits after the compression filters: a request is decompressed before it is converted, and a response is converted before it is compressed. It stays ahead of WAF and the auth filters, so they see the converted gRPC request. - It is configured only on TrafficPolicy, not ListenerPolicy, since a TrafficPolicy can already target a Gateway or listener for gateway-wide use. - `appProtocol: grpc-web` does not enable it. That value means the backend itself already speaks gRPC-Web.  Fixes #14412  # Change Type  /kind feature  # Changelog  ```release-note Added the `grpcWeb` field to TrafficPolicy to convert browser gRPC-Web request
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1166,563 +1166,861 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d8ec65e` (2026-11-24)
-**Commit Message**: fix(listener): match verify-subject-alt-names against the right SAN type (#15044)
+### Incident Patch 1: `0ca84669` (2026-11-30)
+**Commit Message**: ci(e2e): retry the shared e2e image download when the artifact service lags (#15121)
 
-Signed-off-by: omar <[REDACTED_EMAIL]>
+Signed-off-by: David L. Chandler <[REDACTED_EMAIL]>
 
-**File**: `api/annotations/gateway.go` (modified, +3/-0)
+**File**: `.github/workflows/e2e.yaml` (modified, +15/-0)
 ```diff
-@@ -57,6 +57,9 @@ const (
- 	// VerifySubjectAltNames is the annotation key used to set the verify subject alt names for a
- 	// TLS listener or a BackendTLSPolicy.
- 	// The value is a comma separated list of subject alt names, e.g "example.com,www.example.com".
-+	// Each entry is matched against the SAN type its value implies: a value with a scheme (such as
-+	// the SPIFFE ID "spiffe://example.org/ns/default/sa/client") as a URI SAN, a value with an "@"
-+	// as an email SAN, an IP address as both an IP SAN and a DNS SAN, and anything else as a DNS SAN.
- 	// Use in the TLS options field of a TLS listener, or the options field of a BackendTLSPolicy.
- 	// Note: This annotation requires a trusted CA to be configured
- 	VerifySubjectAltNames gwv1.AnnotationKey = "kgateway.dev/verify-subject-alt-names"
+@@ -213,7 +213,22 @@ jobs:
+           BUILD_JOB_NAME: Build End-to-End Images
+           UPLOAD_STEP_NAME: Upload shared e2e images
+         run: bash hack/ci/wait-for-e2e-images.sh
++      # The artifact service can lag the upload step's success by a few seconds,
++      # reporting the artifact as missing by name or by ID. The waiter cannot see
++      # that lag, so retry the download once after a pause.
+       - name: Download shared e2e images
++        id: download_images
++        continue-on-error: true
++        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
++        with:
++          name: e2e-shared-images
++          path: _output/e2e-images
++      - name: Pause before retrying the shared e2e image download
++        if: ${{ steps.download_images.outcome == 'failure' }}
++        shell: bash
++        run: sleep 30
++      - name: Retry shared e2e image download
++        if: ${{ steps.download_images.outcome == 'failure' }}
+         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+         with:
+           name: e2e-shared-images
 ```
 
-**File**: `pkg/kgateway/extensions2/plugins/backendconfigpolicy/tls.go` (modified, +3/-47)
+**File**: `hack/ci/wait-for-e2e-images.sh` (modified, +4/-2)
 ```diff
-@@ -3,12 +3,9 @@ package backendconfigpolicy
- import (
- 	"errors"
- 	"fmt"
--	"net/netip"
--	"strings"
- 
- 	envoycorev3 "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
- 	envoytlsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/transport_sockets/tls/v3"
--	envoymatcher "github.com/envoyproxy/go-control-plane/envoy/type/matcher/v3"
- 	"istio.io/istio/pkg/kube/krt"
- 	corev1 "k8s.io/api/core/v1"
- 	"k8s.io/utils/ptr"
-@@ -17,6 +14,7 @@ import (
- 	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
- 	eiutils "github.com/kgateway-dev/kgateway/v2/internal/envoyinit/pkg/utils"
- 	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/extensions2/pluginutils"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/translator/sslutils"
- 	"github.com/kgateway-dev/kgateway/v2/pkg/krtcollections"
- 	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
- )
-@@ -144,7 +142,7 @@ func buildCertificateContext(tlsData *tlsData, tlsContext *envoytlsv3.CommonTlsC
+@@ -33,8 +33,10 @@ deadline=$((SECONDS + 2700))
+ while (( SECONDS < deadline )); do
+   # Inspect the latest execution of the build job in this run. This also supports
+   # rerunning only failed shards, which reuse the successful build and its artifact.
+-  # The artifact can be downloaded as soon as its upload step succeeds, about a
+-  # minute before the job's post-job cache saves finish, so that is enough.
++  # The artifact is usually downloadable as soon as its upload step succeeds,
++  # about a minute before the job's post-job cache saves finish, so that is
++  # enough. The artifact service can lag by a few seconds; the workflow's
++  # download step retries to cover that.
+   if ! state=$(gh api --paginate \
+     "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=latest&per_page=100" \
+     --jq '.jobs[] | select(.name == env.BUILD_JOB_NAME)
+```
+
+---
+
+### Incident Patch 2: `6ba68bf8` (2026-11-30)
+**Commit Message**: feat(otel): support OTLP/HTTP for tracing and access logs (#14636)
+
+Signed-off-by: Kasun Talwatta <[REDACTED_EMAIL]>
+
+**File**: `api/v1alpha1/kgateway/listener_policy_types.go` (modified, +60/-4)
+```diff
+@@ -604,10 +604,52 @@ type CommonGrpcService struct {
+ 	RetryPolicy *RetryPolicy `json:"retryPolicy,omitempty"`
  }
  
- func buildValidationContext(tlsData *tlsData, tlsConfig *kgateway.TLS, tlsContext *envoytlsv3.CommonTlsContext) error {
--	sanMatchers := verifySanListToTypedMatchSanList(tlsConfig.VerifySubjectAltNames)
-+	sanMatchers := sslutils.VerifySanListToTypedMatchSanList(tlsConfig.VerifySubjectAltNames)
++// Common HTTP service configuration created by setting `http_service` as the OTLP exporter transport.
++// Ref: https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/core/v3/http_service.proto
++type CommonHttpService struct {
++	// The backend HTTP service. Must have a resolvable hostname: a Kubernetes Service, or, for
++	// an external endpoint not fronted by a Kubernetes Service (e.g. a SaaS OTLP collector), a
++	// kgateway Backend of type Static.
++	// To send the request over TLS with custom CA/SAN/mTLS settings, attach a BackendTLSPolicy
++	// or BackendConfigPolicy.
++	// +required
++	BackendRef gwv1.BackendRef `json:"backendRef"`
++
++	// The path to use for the OTLP/HTTP request.
++	// Defaults to the standard OTLP path (`/v1/logs` for access logs, `/v1/traces` for tracing).
++	// Override this if the collector endpoint is exposed at a different path.
++	// +optional
++	// +kubebuilder:validation:MaxLength=2048
++	// +kubebuilder:validation:Pattern="^/[-a-zA-Z0-9@:%.+~#?&/=_]+$"
++	Path *string `json:"path,omitempty"`
++
++	// The timeout for the HTTP request. Defaults to 2s if not set.
++	// +optional
++	// +kubebuilder:validation:Type=string
++	// +kubebuilder:validation:MaxLength=32
++	// +kubebuilder:validation:XValidation:rule="matches(self, '^([0-9]{1,5}(h|m|s|ms)){1,4}$')",message="invalid duration value"
++	Timeout *metav1.Duration `json:"timeout,omitempty"`
++
++	// Additional request headers to add to each request sent to the HTTP service.
++	// +optional
++	RequestHeadersToAdd []HeaderValue `json:"requestHeadersToAdd,omitempty"`
++}
++
++// Common configuration for HTTP access logs.
++// Ref: https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/core/v3/http_service.proto
++type CommonAccessLogHttpService struct {
++	CommonHttpService `json:",inline"`
++
++	// name of log stream
++	// +required
++	LogName string `json:"logName"`
++}
++
+ // Header name/value pair.
+ // Ref: https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/core/v3/base.proto#envoy-v3-api-msg-config-core-v3-headervalue
+ type HeaderValue struct {
+ 	// Header name.
++	// +kubebuilder:validation:MinLength=1
+ 	// +required
+ 	Key string `json:"key"`
  
- 	// If the user opted to use the system CA bundle, or named no trust source at all,
- 	// configure a CombinedValidationContext that references the SDS secret for the
-@@ -155,7 +153,7 @@ func buildValidationContext(tlsData *tlsData, tlsConfig *kgateway.TLS, tlsContex
- 			// A public CA vouches for every hostname it has issued for, so without an
- 			// explicit SAN list, pin the certificate to the SNI we are sending.
- 			if len(sanMatchers) == 0 && tlsConfig.Sni != nil {
--				sanMatchers = verifySanListToTypedMatchSanList([]string{*tlsConfig.Sni})
-+				sanMatchers = sslutils.VerifySanListToTypedMatchSanList([]string{*tlsConfig.Sni})
- 			}
- 			combined := &envoytlsv3.CommonTlsContext_CombinedValidationContext{
- 				CombinedValidationContext: &envoytlsv3.CommonTlsContext_CombinedCertificateValidationContext{
-@@ -297,45 +295,3 @@ func parseTLSVersion(tlsVersion *kgateway.TLSVersion) (envoytlsv3.TlsParameters_
- 		return 0, fmt.Errorf("invalid TLS version: %s", *tlsVersion)
- 	}
+@@ -651,10 +693,17 @@ type BackoffStrategy struct {
+ 
+ // OpenTelemetryAccessLogService represents the OTel configuration for access logs.
+ // Ref: https://www.envoyproxy.io/docs/envoy/latest/api-v3/extensions/access_loggers/open_telemetry/v3/logs_service.proto
++// +kubebuilder:validation:ExactlyOneOf=grpcService;httpService
+ type OpenTelemetryAccessLogService struct {
+ 	// Send access logs to gRPC service
+-	// +required
+-	GrpcService CommonAccessLogGrpcService `json:"grpcService"`
++	// Mutually exclusive with HttpService.
++	// +optional
++	GrpcService *CommonAccessLogGrpcService `json:"grpcService,omitempty"`
++
++	// Send access logs to HTTP service
++	// Mutually exclusive with GrpcService.
++	// +optional
++	HttpService *CommonAccessLogHttpService `json:"httpService,omitempty"`
+ 
+ 	// OpenTelemetry LogResource fields, following Envoy access logging formatting.
+ 	// +optional
+@@ -1047,10 +1096,17 @@ type TracingProvider struct {
+ 
+ // OpenTelemetryTracingConfig represents the top-level Envoy's OpenTelemetry tracer.
+ // See here for more information: https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/trace/v3/opentelemetry.proto.html
++// +kubebuilder:validation:ExactlyOneOf=grpcService;httpService
+ type OpenTelemetryTracingConfig struct {
+ 	// Send traces to the gRPC service
+-	// +required
+-	GrpcService CommonGrpcService `json:"grpcService"`
++	// Mutually exclusive with HttpService.
++	// +optional
++	GrpcService *CommonGrpcService `json:"grpcService,omitempty"`
++
++	// Send traces to the HTTP service
++	// Mutually exclusive with GrpcService.
++	// +optional
++	HttpService *CommonHttpService `json:"httpService,omitempty"`
+ 
+ 	// The name for the service. This will be populated in the ResourceSpan Resource attributes
+ 	// Defaults to the envoy cluster name. Ie: `<gateway-name>.<gateway-namespace>`
+```
+
+**File**: `api/v1alpha1/kgateway/zz_generated.deepcopy.go` (modified, +69/-2)
+```diff
+@@ -956,6 +956,22 @@ func (in *CommonAccessLogGrpcService) DeepCopy() *CommonAccessLogGrpcService {
+ 	return out
  }
--
--func verifySanListToTypedMatchSanList(sanList []string) []*envoytlsv3.SubjectAltNameMatcher {
--	var matchSanList []*envoytlsv3.SubjectAltNameMatcher
--	for _, san := range sanList {
--		if ip, err := netip.ParseAddr(san); err == nil {
--			// A certificate can carry an IP address as an IP SAN or as a DNS SAN. Match both, so
--			// certificates that matched the DNS-only matcher before still match. The IP matcher
--			// uses the canonical form of the address, which is the form Envoy compares IP SANs in.
--			matchSanList = append(matchSanList,
--				exactSanMatcher(envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS, ip.String()),
--				exactSanMatcher(envoytlsv3.SubjectAltNameMatcher_DNS, san),
--			)
--			continue
--		}
--		matchSanList = append(matchSanList, exactSanMatcher(sanTypeOf(san), san))
--	}
--	return matchSanList
--}
--
--func exactSanMatcher(sanType envoytlsv3.SubjectAltNameMatcher_SanType, san string) *envoytlsv3.SubjectAltNameMatcher {
--	return &envoytlsv3.SubjectAltNameMatcher{
--		SanType: sanType,
--		Matcher: &envoymatcher.StringMatcher{
--			MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: san},
--		},
--	}
--}
--
--// sanTypeOf picks the SAN type to match a verifySubjectAltNames entry that is not an IP address
--// against. Typed matchers only compare against a single SAN type, so a DNS-only matcher never
--// matches a certificate that carries its identity as a URI (such as a SPIFFE ID) or an email
--// address.
--func sanTypeOf(san string) envoytlsv3.SubjectAltNameMatcher_SanType {
--	switch {
--	case strings.Contains(san, ":"):
--		return envoytlsv3.SubjectAltNameMatcher_URI
--	case strings.Contains(san, "@"):
--		return envoytlsv3.SubjectAltNameMatcher_EMAIL
--	default:
--		return envoytlsv3.SubjectAltNameMatcher_DNS
--	}
--}
-```
-
-**File**: `pkg/kgateway/extensions2/plugins/backendconfigpolicy/tls_test.go` (modified, +2/-154)
-```diff
-@@ -16,6 +16,7 @@ import (
  
- 	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
- 	eiutils "github.com/kgateway-dev/kgateway/v2/internal/envoyinit/pkg/utils"
-+	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/translator/sslutils"
- 	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
- )
- 
-@@ -562,163 +563,10 @@ func systemCAContext(sans ...string) *envoytlsv3.CommonTlsContext {
- 		ValidationContextType: &envoytlsv3.CommonTlsContext_CombinedValidationContext{
- 			CombinedValidationContext: &envoytlsv3.CommonTlsContext_CombinedCertificateValidationContext{
- 				DefaultValidationContext: &envoytlsv3.CertificateValidationContext{
--					MatchTypedSubjectAltNames: verifySanListToTypedMatchSanList(sans),
-+					MatchTypedSubjectAltNames: sslutils.VerifySanListToTypedMatchSanList(sans),
- 				},
- 				ValidationContextSdsSecretConfig: &envoytlsv3.SdsSecretConfig{Name: eiutils.SystemCaSecretName},
- 			},
- 		},
- 	}
++// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
++func (in *CommonAccessLogHttpService) DeepCopyInto(out *CommonAccessLogHttpService) {
++	*out = *in
++	in.CommonHttpService.DeepCopyInto(&out.CommonHttpService)
++}
++
++// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new CommonAccessLogHttpService.
++func (in *CommonAccessLogHttpService) DeepCopy() *CommonAccessLogHttpService {
++	if in == nil {
++		return nil
++	}
++	out := new(CommonAccessLogHttpService)
++	in.DeepCopyInto(out)
++	return out
++}
++
+ // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+ func (in *CommonGrpcService) DeepCopyInto(out *CommonGrpcService) {
+ 	*out = *in
+@@ -1044,6 +1060,39 @@ func (in *CommonHttpProtocolOptions) DeepCopy() *CommonHttpProtocolOptions {
+ 	return out
  }
--
--func TestVerifySanListToTypedMatchSanList(t *testing.T) {
--	tests := []struct {
--		name     string
--		sanList  []string
--		expected []*envoytlsv3.SubjectAltNameMatcher
--	}{
--		{
--			name:     "empty SAN list",
--			sanList:  []string{},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{},
--		},
--		{
--			name:    "single SAN",
--			sanList: []string{"example.com"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "example.com"},
--					},
--				},
--			},
--		},
--		{
--			name:    "multiple SANs",
--			sanList: []string{"example.com", "api.example.com", "www.example.com"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "example.com"},
--					},
--				},
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "api.example.com"},
--					},
--				},
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "www.example.com"},
--					},
--				},
--			},
--		},
--		{
--			name:    "SPIFFE ID is matched as a URI SAN",
--			sanList: []string{"spiffe://example.org/ns/default/sa/backend"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_URI,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "spiffe://example.org/ns/default/sa/backend"},
--					},
--				},
--			},
--		},
--		{
--			name:    "IPv4 address is matched as an IP SAN and as a DNS SAN",
--			sanList: []string{"10.0.0.1"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "10.0.0.1"},
--					},
--				},
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "10.0.0.1"},
--					},
--				},
--			},
--		},
--		{
--			name:    "IPv6 address is matched as an IP SAN and as a DNS SAN",
--			sanList: []string{"fd00::1"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00::1"},
--					},
--				},
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00::1"},
--					},
--				},
--			},
--		},
--		{
--			name:    "IPv6 address in long form is matched in canonical form as an IP SAN",
--			sanList: []string{"fd00:0:0:0:0:0:0:1"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00::1"},
--					},
--				},
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00:0:0:0:0:0:0:1"},
--					},
--				},
--			},
--		},
--		{
--			name:    "email address is matched as an email SAN",
--			sanList: []string{"svc@example.org"},
--			expected: []*envoytlsv3.SubjectAltNameMatcher{
--				{
--					SanType: envoytlsv3.SubjectAltNameMatcher_EMAIL,
--					Matcher: &envoymatcher.StringMatcher{
--						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "svc@example.org"},
--					},
--				},
--			},
--		},
--		{
--			name:    "wildcard hostname stays a DNS SAN",
--			sanList: []string{"*.example.com"},
--			expected: []*envoy
+ 
++// DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
++func (in *CommonHttpService) DeepCopyInto(out *CommonHttpService) {
++	*out = *in
++	in.BackendRef.DeepCopyInto(&out.BackendRef)
++	if in.Path != nil {
++		in, out := &in.Path, &out.Path
++		*out = new(string)
++		**out = **in
++	}
++	if in.Timeout != nil {
++		in, out := &in.Timeout, &out.Timeout
++		*out = new(v1.Duration)
++		**out = **in
++	}
++	if in.RequestHeadersToAdd != nil {
++		in, out := &in.RequestHeadersToAdd, &out.RequestHeadersToAdd
++		*out = make([]HeaderValue, len(*in))
++		for i := range *in {
++			(*in)[i].DeepCopyInto(&(*out)[i])
++		}
++	}
++}
++
++// DeepCopy is an autogenerated deepcopy function, copying the receiver, creating a new CommonHttpService.
++func (in *CommonHttpService) DeepCopy() *CommonHttpService {
++	if in == nil {
++		return nil
++	}
++	out := new(CommonHttpService)
++	in.DeepCopyInto(out)
++	return out
++}
++
+ // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+ func (in *ComparisonFilter) DeepCopyInto(out *ComparisonFilter) {
+ 	*out = *in
+@@ -4470,7 +4519,16 @@ func (in *OAuth2Provider) DeepCopy() *OAuth2Provider {
+ // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+ func (in *OpenTelemetryAccessLogService) DeepCopyInto(out *OpenTelemetryAccessLogService) {
+ 	*out = *in
+-	in.GrpcService.DeepCopyInto(&out.GrpcService)
++	if in.GrpcService != nil {
++		in, out := &in.GrpcService, &out.GrpcService
++		*out = new(CommonAccessLogGrpcService)
++		(*in).DeepCopyInto(*out)
++	}
++	if in.HttpService != nil {
++		in, out := &in.HttpService, &out.HttpService
++		*out = new(CommonAccessLogHttpService)
++		(*in).DeepCopyInto(*out)
++	}
+ 	if in.Body != nil {
+ 		in, out := &in.Body, &out.Body
+ 		*out = new(string)
+@@ -4506,7 +4564,16 @@ func (in *OpenTelemetryAccessLogService) DeepCopy() *OpenTelemetryAccessLogServi
+ // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+ func (in *OpenTelemetryTracingConfig) DeepCopyInto(out *OpenTelemetryTracingConfig) {
+ 	*out = *in
+-	in.GrpcService.DeepCopyInto(&out.GrpcService)
++	if in.GrpcService != nil {
++		in, out := &in.GrpcService, &out.GrpcService
++		*out = new(CommonGrpcService)
++		(*in).DeepCopyInto(*out)
++	}
++	if in.HttpService != nil {
++		in, out := &in.HttpService, &out.HttpService
++		*out = new(CommonHttpService)
++		(*in).DeepCopyInto(*out)
++	}
+ 	if in.ServiceName != nil {
+ 		in, out := &in.ServiceName, &out.ServiceName
+ 		*out = new(string)
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/inputs/frontendtlsconfig/basic.yaml` (modified, +1/-1)
+**File**: `install/helm/kgateway-crds/templates/gateway.kgateway.dev_listenerpolicies.yaml` (modified, +993/-97)
 ```diff
-@@ -52,7 +52,7 @@ spec:
-           kind: Secret
-       options:
-         kgateway.dev/verify-certificate-hash: "59:CF:81:16:72:71:C7:17:23:4E:CE:4F:F9:B9:68:B5:B0:40:2A:00:BB:14:64:E0:42:B9:AD:DA:61:C7:03:F0"
--        kgateway.dev/verify-subject-alt-names: "alt.example.com, alt2.example.com"
-+        kgateway.dev/verify-subject-alt-names: "alt.example.com, alt2.example.com, spiffe://example.org/ns/default/sa/client, 10.0.0.1"
-   - name: https-insecure-fallback
-     protocol: HTTPS
-     port: 9443
+@@ -1038,6 +1038,7 @@ spec:
+                                     properties:
+                                       key:
+                                         description: Header name.
++                                        minLength: 1
+                                         type: string
+                                       value:
+                                         description: Header value.
+@@ -1175,7 +1176,9 @@ spec:
+                                     cluster_name, node_name.
+                                   type: boolean
+                                 grpcService:
+-                                  description: Send access logs to gRPC service
++                                  description: |-
++                                    Send access logs to gRPC service
++                                    Mutually exclusive with HttpService.
+                                   properties:
+                                     authority:
+                                       description: |-
+@@ -1285,6 +1288,7 @@ spec:
+                                         properties:
+                                           key:
+                                             description: Header name.
++                                            minLength: 1
+                                             type: string
+                                           value:
+                                             description: Header value.
+@@ -1368,6 +1372,148 @@ spec:
+                                   - backendRef
+                                   - logName
+                                   type: object
++                                httpService:
++                                  description: |-
++                                    Send access logs to HTTP service
++                                    Mutually exclusive with GrpcService.
++                                  properties:
++                                    backendRef:
++                                      description: |-
++                                        The backend HTTP service. Must have a resolvable hostname: a Kubernetes Service, or, for
++                                        an external endpoint not fronted by a Kubernetes Service (e.g. a SaaS OTLP collector), a
++                                        kgateway Backend of type Static.
++                                        To send the request over TLS with custom CA/SAN/mTLS settings, attach a BackendTLSPolicy
++                                        or BackendConfigPolicy.
++                                      properties:
++                                        group:
++                                          default: ""
++                                          description: |-
++                                            Group is the group of the referent. For example, "gateway.networking.k8s.io".
++                                            When unspecified or empty string, core API group is inferred.
++                                          maxLength: 253
++                                          pattern: ^$|^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
++                                          type: string
++                                        kind:
++                                          default: Service
++                                          description: |-
++                                            Kind is the Kubernetes resource kind of the referent. For example
++                                            "Service".
++
++                                            Defaults to "Service" when not specified.
++
++                                            ExternalName services can refer to CNAME DNS records that may live
++                                            outside of the cluster and as such are difficult to reason about in
++                                            terms of conformance. They also may not be safe to forward to (see
++                                            CVE-2021-25740 for more information). Implementations SHOULD NOT
++                                            support ExternalName Services.
++
++                                            Support: Core (Services with a type other than ExternalName)
++
++                                            Support: Implementation-specific (Services with type ExternalName)
++                                          maxLength: 63
++                                          minLength: 1
++                                          pattern: ^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])?$
++                                          type: string
++                                        name:
++                                          description: Name is the name of the referent.
++                                          maxLength: 253
++                                          minLength: 1
++                                          type: string
++                                   
 ```
 
-**File**: `pkg/kgateway/translator/gateway/testutils/outputs/frontendtlsconfig/basic.yaml` (modified, +9/-0)
+**File**: `pkg/kgateway/extensions2/plugins/listenerpolicy/access_logging_converter.go` (modified, +67/-38)
 ```diff
-@@ -88,6 +88,15 @@ Listeners:
-             - matcher:
-                 exact: alt2.example.com
-               sanType: DNS
-+            - matcher:
-+                exact: spiffe://example.org/ns/default/sa/client
-+              sanType: URI
-+            - matcher:
-+                exact: 10.0.0.1
-+              sanType: IP_ADDRESS
-+            - matcher:
-+                exact: 10.0.0.1
-+              sanType: DNS
-             trustedCa:
-               inlineBytes: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURLekNDQWhPZ0F3SUJBZ0lVVWU5UkFsSzNhUW02dUF3SzZFdmxISWVSU1RJd0RRWUpLb1pJaHZjTkFRRUwKQlFBd0pURVFNQTRHQTFVRUF3d0hWR1Z6ZENCRFFURVJNQThHQTFVRUNnd0lWR1Z6ZENCUGNtY3dIaGNOTWpVeApNakF6TVRreU1EQXdXaGNOTWpZeE1qQXpNVGt5TURBd1dqQWxNUkF3RGdZRFZRUUREQWRVWlhOMElFTkJNUkV3CkR3WURWUVFLREFoVVpYTjBJRTl5WnpDQ0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUIKQUxLZExjSGxXMXBxY3RmdTJQVk51dVVTZlgxOFFmbktzUFprNldIbHBScHpQaXVkVDkwc2xlSFl0L21JV3prMgorN0R4M0RyakNuTmo4YlVMa3JZQVJwNmM2ZE81cjRrOEJCdXp4RTB3ZTdSUG9SVmtCeklHa3pLMjJaMnl6L2NzCkxJT3FLZ1NWWGJuZXFZeUpCbFZZYUpZUFozdUpIMVFUY0c5Yk9zbGNrTlZZUER0WnVEMFBHRzhKemllTklUU1kKc21tNXB4NjhwL0VWSXIzT1A1ZWNVTWhDY0VnV0lvKzk5Mmg1dGVJbE9NcFhwWmIyV20xQUJwcjhqYUdKVmd0Twp2bjY3bXpSYzdQQmw1aVQ2Y2RVbkc5OUxVTUloajczY0t5MVcrOWkzZWxGOHc0U0VXLzd1TXZOSzBXd2tGYUZsCmw4SHppOHlmc1YzRUMwV1BSdXFwM2pjQ0F3RUFBYU5UTUZFd0hRWURWUjBPQkJZRUZOWnJveTNTaUZSK2wzSEkKdHcrbnBQUGw1TTVtTUI4R0ExVWRJd1FZTUJhQUZOWnJveTNTaUZSK2wzSEl0dytucFBQbDVNNW1NQThHQTFVZApFd0VCL3dRRk1BTUJBZjh3RFFZSktvWklodmNOQVFFTEJRQURnZ0VCQUlwbmV4MGlXOWp0YllKaGZ4ekU0V21tCmZORzNuMTN3WmFlL2JyT25qNjlWa0s2WkozNU9nanY5ZXliSklhaWNZQ3BrUWhhaUE1WDdCVTZjQWM5MElXZHYKYjd0dXJ5OHFUMXp3YlR4enhlR3B2Y3Q2ODc3T3RjQ2xrMUJOYjlPcWRCZFpuY0RnK1dlUzlaa1FtL2FxRWFwQQpRdUpjaTcwWW5rcmUwdWRRdGVuYXpGOG5qbHZuZ2F3M0dKZFE2b2daMW01VzBQUFZhQU1DL0llODhlb2xIMHg4CkVIaytXSTdPUEZSWXJqN21nbC9uM1pTRS9HVDNFci9pejZLU0JSaVIzTU84b1gwRXBCSW9Bb2xpcXpOM2NtWVgKWVZpWXhhWGVSMHAzZEloZ0hJOXRvTlhjMEF0NTc1WlBtakpjaExkV3pralBkVGh5N1ZZS2FLNnl4aWNZVkxJPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
-             verifyCertificateHash:
-```
-
-**File**: `pkg/kgateway/translator/irtranslator/fc.go` (modified, +1/-9)
-```diff
-@@ -12,7 +12,6 @@ import (
- 	envoyhttp "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/network/http_connection_manager/v3"
- 	envoytcp "github.com/envoyproxy/go-control-plane/envoy/extensions/filters/network/tcp_proxy/v3"
- 	envoytlsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/transport_sockets/tls/v3"
--	envoymatcher "github.com/envoyproxy/go-control-plane/envoy/type/matcher/v3"
- 	"github.com/envoyproxy/go-control-plane/pkg/wellknown"
+@@ -15,6 +15,7 @@ import (
+ 	otelv1 "go.opentelemetry.io/proto/otlp/common/v1"
  	"google.golang.org/protobuf/proto"
- 	"google.golang.org/protobuf/types/known/wrapperspb"
-@@ -639,14 +638,7 @@ func buildValidationContext(tlsConfig *ir.TLSConfig) *envoytlsv3.CertificateVali
- 		if validationContext == nil {
- 			validationContext = &envoytlsv3.CertificateValidationContext{}
- 		}
--		for _, name := range tlsConfig.VerifySubjectAltNames {
--			validationContext.MatchTypedSubjectAltNames = append(validationContext.MatchTypedSubjectAltNames, &envoytlsv3.SubjectAltNameMatcher{
--				SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
--				Matcher: &envoymatcher.StringMatcher{
--					MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: name},
--				},
--			})
--		}
-+		validationContext.MatchTypedSubjectAltNames = sslutils.VerifySanListToTypedMatchSanList(tlsConfig.VerifySubjectAltNames)
+ 	"istio.io/istio/pkg/kube/krt"
++	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
+ 
+ 	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
+ 	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/utils"
+@@ -69,39 +70,46 @@ func convertAccessLogConfig(
+ 		return nil, nil
  	}
  
- 	// Handle client certificate validation (mTLS) - merge with existing ValidationContext if present
+-	grpcBackends := make(map[string]*ir.BackendObjectIR, len(configs))
++	logBackends := make(map[string]*ir.BackendObjectIR, len(configs))
+ 	for idx, log := range configs {
+-		if log.GrpcService != nil {
+-			backend, err := commoncol.BackendIndex.GetBackendFromRef(krtctx, parentSrc, log.GrpcService.BackendRef.BackendObjectReference)
+-			// TODO: what is the correct behavior? maybe route to static blackhole?
+-			if err != nil {
+-				return nil, fmt.Errorf("%w: %w", ErrUnresolvedBackendRef, err)
+-			}
+-			grpcBackends[getLogId(log.GrpcService.LogName, idx)] = backend
++		var (
++			backendRef gwv1.BackendObjectReference
++			logName    string
++		)
++		switch {
++		case log.GrpcService != nil:
++			backendRef = log.GrpcService.BackendRef.BackendObjectReference
++			logName = log.GrpcService.LogName
++		case log.OpenTelemetry != nil && log.OpenTelemetry.GrpcService != nil:
++			backendRef = log.OpenTelemetry.GrpcService.BackendRef.BackendObjectReference
++			logName = log.OpenTelemetry.GrpcService.LogName
++		case log.OpenTelemetry != nil && log.OpenTelemetry.HttpService != nil:
++			backendRef = log.OpenTelemetry.HttpService.BackendRef.BackendObjectReference
++			logName = log.OpenTelemetry.HttpService.LogName
++		default:
+ 			continue
+ 		}
+-		if log.OpenTelemetry != nil {
+-			backend, err := commoncol.BackendIndex.GetBackendFromRef(krtctx, parentSrc, log.OpenTelemetry.GrpcService.BackendRef.BackendObjectReference)
+-			// TODO: what is the correct behavior? maybe route to static blackhole?
+-			if err != nil {
+-				return nil, fmt.Errorf("%w: %w", ErrUnresolvedBackendRef, err)
+-			}
+-			grpcBackends[getLogId(log.OpenTelemetry.GrpcService.LogName, idx)] = backend
++
++		backend, err := commoncol.BackendIndex.GetBackendFromRef(krtctx, parentSrc, backendRef)
++		// TODO: what is the correct behavior? maybe route to static blackhole?
++		if err != nil {
++			return nil, fmt.Errorf("%w: %w", ErrUnresolvedBackendRef, err)
+ 		}
++		logBackends[getLogId(logName, idx)] = backend
+ 	}
+ 
+-	return translateAccessLogs(configs, target, grpcBackends)
++	return translateAccessLogs(configs, target, logBackends)
+ }
+ 
+ func getLogId(logName string, idx int) string {
+ 	return fmt.Sprintf("%s-%d", logName, idx)
+ }
+ 
+-func translateAccessLogs(configs []kgateway.AccessLog, target accessLogTarget, grpcBackends map[string]*ir.BackendObjectIR) ([]proto.Message, error) {
++func translateAccessLogs(configs []kgateway.AccessLog, target accessLogTarget, logBackends map[string]*ir.BackendObjectIR) ([]proto.Message, error) {
+ 	var results []proto.Message
+ 
+ 	for idx, logConfig := range configs {
+-		accessLogCfg, err := translateAccessLog(logConfig, target, grpcBackends, idx)
++		accessLogCfg, err := translateAccessLog(logConfig, target, logBackends, idx)
+ 		if err != nil {
+ 			return nil, err
+ 		}
+@@ -112,7 +120,7 @@ func translateAccessLogs(configs []kgateway.AccessLog, target accessLogTarget, g
+ }
+ 
+ // translateAccessLog creates an Envoy AccessLog configuration for a single log config
+-func translateAccessLog(logConfig kgateway.AccessLog, target accessLogTarget, grpcBackends map[string]*ir.BackendObjectIR, accessLogId int) (proto.Message, error) {
++func translateAccessLog(logConfig kgateway.AccessLog, target accessLogTarget, logBackends map[string]*ir.BackendObjectIR, accessLogId int) (proto.Message, error) {
+ 	// Validate mutual exclusivity of sink types
+ 	if logConfig.FileSink != nil && logConfig.GrpcService != nil {
+ 		return nil, errors.New("access log config cannot have both file sink and grpc service")
+@@ -127,9 +135,9 @@ func translateAccessLog(logConfig kgateway.AccessLog, target accessLogTarget, gr
+ 	case logConfig.FileSink != nil:
+ 		accessLogCfg, err = createFileAccessLog(logConfig.FileSink)
+ 	case logConfig.GrpcService != nil:
+-		accessLogCfg, err = createGrpcAccessLog(logConfig.GrpcService, target, grpcBackends, accessLogId)
++		accessLogCfg, err = createGrpcAccessLog(logConfig.GrpcService, target, logBackends, accessLogId)
+ 	case logConfig.OpenTelemetry != nil:
+-		accessLogCfg, err = createOTelAccessLog(logConfig.OpenTelemetry, grpcBackends, accessLogId)
++		accessLogCfg, err = createOTelAccessLog(logConfig.OpenTelemetry, logBackends, accessLogId)
+ 	default:
+ 		return nil, errors.New("no access log sink specified")
+ 	}
+@@ -182,9 +190,9 @@ func createFileAccessLog(fileSink *kgateway.FileSink) (proto.Message, error) {
+ }
+ 
+ // createGrpcAccessLog generates a gRPC-based access log configuration
+-func createGrpcAccessLog(grpcService *kgateway.AccessLogGrpcService, target accessLogTarget, grpcBackends map[string]*ir.BackendObjectIR, accessLogId int) (proto.Message, error) {
++func
 ```
 
-**File**: `pkg/kgateway/translator/sslutils/san.go` (added, +55/-0)
+**File**: `pkg/kgateway/extensions2/plugins/listenerpolicy/access_logging_listener_plugin_test.go` (modified, +94/-3)
 ```diff
-@@ -0,0 +1,55 @@
-+package sslutils
-+
-+import (
-+	"net/netip"
-+	"strings"
-+
-+	envoytlsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/transport_sockets/tls/v3"
-+	envoymatcher "github.com/envoyproxy/go-control-plane/envoy/type/matcher/v3"
+@@ -767,7 +767,7 @@ func TestConvertJsonFormat_EdgeCases(t *testing.T) {
+ 				config: []kgateway.AccessLog{
+ 					{
+ 						OpenTelemetry: &kgateway.OpenTelemetryAccessLogService{
+-							GrpcService: kgateway.CommonAccessLogGrpcService{
++							GrpcService: &kgateway.CommonAccessLogGrpcService{
+ 								CommonGrpcService: kgateway.CommonGrpcService{
+ 									BackendRef: gwv1.BackendRef{
+ 										BackendObjectReference: gwv1.BackendObjectReference{
+@@ -842,12 +842,94 @@ func TestConvertJsonFormat_EdgeCases(t *testing.T) {
+ 					},
+ 				},
+ 			},
++			{
++				name: "OTel Sink (HTTP)",
++				config: []kgateway.AccessLog{
++					{
++						OpenTelemetry: &kgateway.OpenTelemetryAccessLogService{
++							HttpService: &kgateway.CommonAccessLogHttpService{
++								CommonHttpService: kgateway.CommonHttpService{
++									BackendRef: gwv1.BackendRef{
++										BackendObjectReference: gwv1.BackendObjectReference{
++											Name: "test-service",
++										},
++									},
++								},
++								LogName: "otel-http-log",
++							},
++						},
++					},
++				},
++				expected: []*envoyaccesslogv3.AccessLog{
++					{
++						Name: "envoy.access_loggers.open_telemetry",
++						ConfigType: &envoyaccesslogv3.AccessLog_TypedConfig{
++							TypedConfig: mustMessageToAny(t, &envoy_open_telemetry.OpenTelemetryAccessLogConfig{
++								HttpService: &envoycorev3.HttpService{
++									HttpUri: &envoycorev3.HttpUri{
++										Uri: "http://otel-collector.default.svc.cluster.local:4317/v1/logs",
++										HttpUpstreamType: &envoycorev3.HttpUri_Cluster{
++											Cluster: "backend_default_test-service_4317",
++										},
++										Timeout: &durationpb.Duration{Seconds: 2},
++									},
++								},
++								LogName: "otel-http-log",
++								ResourceAttributes: &otelv1.KeyValueList{
++									Values: []*otelv1.KeyValue{
++										{
++											Key: "service.name",
++											Value: &otelv1.AnyValue{
++												Value: &otelv1.AnyValue_StringValue{
++													StringValue: "gw.default",
++												},
++											},
++										},
++										{
++											Key: "service.namespace",
++											Value: &otelv1.AnyValue{
++												Value: &otelv1.AnyValue_StringValue{
++													StringValue: "default",
++												},
++											},
++										},
++										{
++											Key: "service.version",
++											Value: &otelv1.AnyValue{
++												Value: &otelv1.AnyValue_StringValue{
++													StringValue: "v1.0.0-test",
++												},
++											},
++										},
++										{
++											Key: "k8s.namespace.name",
++											Value: &otelv1.AnyValue{
++												Value: &otelv1.AnyValue_StringValue{
++													StringValue: "default",
++												},
++											},
++										},
++										{
++											Key: "k8s.container.name",
++											Value: &otelv1.AnyValue{
++												Value: &otelv1.AnyValue_StringValue{
++													StringValue: "kgateway-proxy",
++												},
++											},
++										},
++									},
++								},
++							}),
++						},
++					},
++				},
++			},
+ 			{
+ 				name: "OTel Sink with all the options",
+ 				config: []kgateway.AccessLog{
+ 					{
+ 						OpenTelemetry: &kgateway.OpenTelemetryAccessLogService{
+-							GrpcService: kgateway.CommonAccessLogGrpcService{
++							GrpcService: &kgateway.CommonAccessLogGrpcService{
+ 								CommonGrpcService: kgateway.CommonGrpcService{
+ 									BackendRef: gwv1.BackendRef{
+ 										BackendObjectReference: gwv1.BackendObjectReference{
+@@ -1285,7 +1367,7 @@ func TestConvertJsonFormat_EdgeCases(t *testing.T) {
+ 				configs, err := translateAccessLogs(
+ 					tc.config,
+ 					hcmAccessLog,
+-					// Example grpcBackends map for upstreams
++					// Example logBackends map for upstreams
+ 					map[string]*ir.BackendObjectIR{
+ 						"grpc-log-0": func() *ir.BackendObjectIR {
+ 							backend := ir.NewBackendObjectIR(ir.ObjectSource{
+@@ -1303,6 +1385,15 @@ func TestConvertJsonFormat_EdgeCases(t *testing.T) {
+ 							}, 0, "", "")
+ 							return &backend
+ 						}(),
++						"otel-http-log-0": func() *ir.BackendObjectIR {
++							backend := ir.NewBackendObjectIR(ir.ObjectSource{
++								Kind:      "Backend",
++								Name:      "test-service",
++								Namespace: "default",
++							}, 4317, "", "")
++							backend.CanonicalHostname = "otel-collector.default.svc.cluster.local"
++							return &backend
++						}(),
+ 					},
+ 				)
+ 				require.NoError(t, err, "failed to convert access log config")
+```
+
+**File**: `pkg/kgateway/extensions2/plugins/listenerpolicy/common.go` (modified, +72/-0)
+```diff
+@@ -75,6 +75,78 @@ func ToEnvoyGrpc(in kgateway.CommonGrpcService, backend *ir.BackendObjectIR) (*e
+ 	return grpcService, nil
+ }
+ 
++// OTLP/HTTP paths per spec (https://opentelemetry.io/docs/specs/otlp/#otlphttp).
++const (
++	OTLPHTTPLogsPath   = "/v1/logs"
++	OTLPHTTPTracesPath = "/v1/traces"
 +)
 +
-+// VerifySanListToTypedMatchSanList builds exact SAN matchers for a list of subject alt names,
-+// picking the SAN type to match each entry against from its value. It is used for both
-+// upstream (BackendConfigPolicy verifySubjectAltNames) and downstream (the
-+// kgateway.dev/verify-subject-alt-names listener TLS option) certificate verification.
-+func VerifySanListToTypedMatchSanList(sanList []string) []*envoytlsv3.SubjectAltNameMatcher {
-+	var matchSanList []*envoytlsv3.SubjectAltNameMatcher
-+	for _, san := range sanList {
-+		if ip, err := netip.ParseAddr(san); err == nil {
-+			// A certificate can carry an IP address as an IP SAN or as a DNS SAN. Match both, so
-+			// certificates that matched the DNS-only matcher before still match. The IP matcher
-+			// uses the canonical form of the address, which is the form Envoy compares IP SANs in.
-+			matchSanList = append(matchSanList,
-+				exactSanMatcher(envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS, ip.String()),
-+				exactSanMatcher(envoytlsv3.SubjectAltNameMatcher_DNS, san),
-+			)
-+			continue
-+		}
-+		matchSanList = append(matchSanList, exactSanMatcher(sanTypeOf(san), san))
++// ToEnvoyHttp builds the HttpService used by OTLP/HTTP access log and tracing exporters.
++// CommonHttpService has no literal URL of its own: Envoy derives the outgoing request's
++// :path and Host header by parsing HttpUri.uri (see Http::Utility::prepareHeaders), so Uri
++// is built here from the backend's own host/port rather than its (internal, non-resolvable)
++// cluster name. The scheme is a fixed "http://" prefix: Envoy doesn't read it from here, and
++// whether the connection actually uses TLS is decided entirely by the transport socket on the
++// referenced cluster (configured via BackendTLSPolicy/BackendConfigPolicy).
++// This requires the backend to have a real, known hostname - a Kubernetes Service
++// or a kgateway Backend of type Static - which rules out backend kinds with no
++// inherent network address (e.g. AWS Lambda, DynamicForwardProxy).
++func ToEnvoyHttp(in kgateway.CommonHttpService, backend *ir.BackendObjectIR, defaultPath string) (*envoycorev3.HttpService, error) {
++	if backend.CanonicalHostname == "" {
++		return nil, fmt.Errorf("backend %q has no resolvable hostname for an OTLP/HTTP service; use a Kubernetes Service or a kgateway Backend of type Static", backend.ResourceName())
 +	}
-+	return matchSanList
-+}
 +
-+func exactSanMatcher(sanType envoytlsv3.SubjectAltNameMatcher_SanType, san string) *envoytlsv3.SubjectAltNameMatcher {
-+	return &envoytlsv3.SubjectAltNameMatcher{
-+		SanType: sanType,
-+		Matcher: &envoymatcher.StringMatcher{
-+			MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: san},
++	path := defaultPath
++	if in.Path != nil {
++		path = *in.Path
++	}
++
++	port := backend.GetPort()
++	if port == 0 {
++		port = staticBackendPort(backend)
++	}
++
++	// HttpUri.Timeout is required by Envoy's proto validation, so fall back to the same
++	// default used for ext_authz/ext_proc HTTP services when the user hasn't set one.
++	timeout := kgateway.HTTPDefaultTimeout
++	if in.Timeout != nil {
++		timeout = in.Timeout.Duration
++	}
++
++	httpService := &envoycorev3.HttpService{
++		HttpUri: &envoycorev3.HttpUri{
++			Uri: fmt.Sprintf("http://%s:%d%s", backend.CanonicalHostname, port, path),
++			HttpUpstreamType: &envoycorev3.HttpUri_Cluster{
++				Cluster: backend.ClusterName(),
++			},
++			Timeout: utils.DurationToProto(timeout),
 +		},
 +	}
++	if in.RequestHeadersToAdd != nil {
++		httpService.RequestHeadersToAdd = make([]*envoycorev3.HeaderValueOption, len(in.RequestHeadersToAdd))
++		for i, header := range in.RequestHeadersToAdd {
++			httpService.RequestHeadersToAdd[i] = &envoycorev3.HeaderValueOption{
++				Header: &envoycorev3.HeaderValue{
++					Key:   header.Key,
++					Value: ptr.Deref(header.Value, ""),
++				},
++			}
++		}
++	}
++	return httpService, nil
 +}
 +
-+// sanTypeOf picks the SAN type to match a verifySubjectAltNames entry that is not an IP address
-+// against. Typed matchers only compare against a single SAN type, so a DNS-only matcher never
-+// matches a certificate that carries its identity as a URI (such as a SPIFFE ID) or an email
-+// address.
-+func sanTypeOf(san string) envoytlsv3.SubjectAltNameMatcher_SanType {
-+	switch {
-+	case strings.Contains(san, ":"):
-+		return envoytlsv3.SubjectAltNameMatcher_URI
-+	case strings.Contains(san, "@"):
-+		return envoytlsv3.SubjectAltNameMatcher_EMAIL
-+	default:
-+		return envoytlsv3.SubjectAltNameMatcher_DNS
++// staticBackendPort returns the port of a kgateway Backend of type Static. A static backend's
++// BackendObjectIR always reports port 0 (the Backend CRD has no single port the way a
++// Kubernetes Service does), so callers needing a real port for the first host fall back here.
++func staticBackendPort(backend *ir.BackendObjectIR) int32 {
++	kgwBackend, ok := backend.Obj.(*kgateway.Backend)
++	if !ok || kgwBackend.Spec.Static == nil || len(kgwBackend.Spec.Static.Hosts) == 0 {
++		return 0
 +	}
++	return kgwBackend.Spec.Static.Hosts[0].Port
 +}
++
+ // convertAccessLogFilter translates filtering logic to Envoy filter
+ func convertAccessLogFilter(filter *kgateway.AccessLogFilter) (*envoyaccesslogv3.AccessLogFilter, error) {
+ 	var (
 ```
 
-**File**: `pkg/kgateway/translator/sslutils/san_test.go` (added, +162/-0)
+**File**: `pkg/kgateway/extensions2/plugins/listenerpolicy/common_test.go` (added, +112/-0)
 ```diff
-@@ -0,0 +1,162 @@
-+package sslutils
+@@ -0,0 +1,112 @@
++package listenerpolicy
 +
 +import (
 +	"testing"
 +
-+	envoytlsv3 "github.com/envoyproxy/go-control-plane/envoy/extensions/transport_sockets/tls/v3"
-+	envoymatcher "github.com/envoyproxy/go-control-plane/envoy/type/matcher/v3"
++	envoycorev3 "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
 +	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"k8s.io/apimachinery/pkg/runtime/schema"
++
++	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
++	kwellknown "github.com/kgateway-dev/kgateway/v2/pkg/kgateway/wellknown"
++	"github.com/kgateway-dev/kgateway/v2/pkg/pluginsdk/ir"
 +)
 +
-+func TestVerifySanListToTypedMatchSanList(t *testing.T) {
-+	tests := []struct {
++func TestToEnvoyHttp(t *testing.T) {
++	backend := ir.NewBackendObjectIR(ir.ObjectSource{
++		Kind:      "Backend",
++		Name:      "test-service",
++		Namespace: "default",
++	}, 4317, "", "")
++	backend.CanonicalHostname = "otel-collector.default.svc.cluster.local"
++
++	customPath := "/custom/otlp/logs"
++	testCases := []struct {
 +		name     string
-+		sanList  []string
-+		expected []*envoytlsv3.SubjectAltNameMatcher
++		in       kgateway.CommonHttpService
++		expected string
 +	}{
 +		{
-+			name:     "empty SAN list",
-+			sanList:  []string{},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{},
++			name:     "defaults to the signal's OTLP path when unset",
++			in:       kgateway.CommonHttpService{},
++			expected: "http://otel-collector.default.svc.cluster.local:4317/v1/logs",
 +		},
 +		{
-+			name:    "single SAN",
-+			sanList: []string{"example.com"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "example.com"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "multiple SANs",
-+			sanList: []string{"example.com", "api.example.com", "www.example.com"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "example.com"},
-+					},
-+				},
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "api.example.com"},
-+					},
-+				},
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "www.example.com"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "SPIFFE ID is matched as a URI SAN",
-+			sanList: []string{"spiffe://example.org/ns/default/sa/backend"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_URI,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "spiffe://example.org/ns/default/sa/backend"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "IPv4 address is matched as an IP SAN and as a DNS SAN",
-+			sanList: []string{"10.0.0.1"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "10.0.0.1"},
-+					},
-+				},
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "10.0.0.1"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "IPv6 address is matched as an IP SAN and as a DNS SAN",
-+			sanList: []string{"fd00::1"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00::1"},
-+					},
-+				},
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00::1"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "IPv6 address in long form is matched in canonical form as an IP SAN",
-+			sanList: []string{"fd00:0:0:0:0:0:0:1"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_IP_ADDRESS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00::1"},
-+					},
-+				},
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "fd00:0:0:0:0:0:0:1"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "email address is matched as an email SAN",
-+			sanList: []string{"svc@example.org"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_EMAIL,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "svc@example.org"},
-+					},
-+				},
-+			},
-+		},
-+		{
-+			name:    "wildcard hostname stays a DNS SAN",
-+			sanList: []string{"*.example.com"},
-+			expected: []*envoytlsv3.SubjectAltNameMatcher{
-+				{
-+					SanType: envoytlsv3.SubjectAltNameMatcher_DNS,
-+					Matcher: &envoymatcher.StringMatcher{
-+						MatchPattern: &envoymatcher.StringMatcher_Exact{Exact: "*.example.com"},
-+					},
-+				},
-+			},
++			name:     "uses the user-provided path when set",
++			in:       kgateway.CommonHttpService{Path: &customPath},
++			expected: "http://otel-collector.default.svc.cluster.local:4317/custom/otlp/logs",
 +		},
 +	}
 +
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			result := VerifySanListToTypedMatchSanList(tt.sanList)
++	for _, tc := range testCases {
++		t.Run(tc.name, func(t *testing.T) {
++			httpService, err := ToEnvoyHttp(tc.in, &backend, OTLPHTTPLogsPath)
++			require.NoError(t, err)
 +
-+			assert.Len(t, result, len(tt.expected))
-+
-+			for i, expected := range tt.expected {
-+				assert.Equal(t, expected.SanType, result[i].SanType)
-+				assert.Equal(t, expected.Matcher.GetExact(), result[i].Matcher.GetExact())
-+			}
++			// Uri is built from the backend's own hostname/port plus the path, since
++			// CommonHttpService has no literal URL of its own. Cluster is resolved independently.
++			assert.Equal(t, tc.expected, httpService.GetHttpUri().GetUri())
++			assert.Equal(t, "backend_default_test-service_4317", httpService.GetHttpUri().GetCluster())
++			assert.IsType(t, &envoycorev3.HttpUri_Cluster{}, httpService.GetHttpUri().GetHttpUpstreamType())
 +		})
 +	}
 +}
++
++func TestToEnvoyHttp_SchemeIsFixedRegardlessOfTLS(t *testing.T) {
++	backend := ir.NewBackendObjectIR(ir.ObjectSource{
++		Kind:      "Backend",
++		Name:      "otel-collector",
++		Namespace: "default",
++	}, 4318, "", "")
++	backend.CanonicalHostname = "otel.example.com"
++	backend.AttachedPolicies = ir.AttachedPolicies{
++		Policies: map[schema.GroupKind][]ir.PolicyAtt{
++			kwellknown.BackendTLSPolicyGVK.GroupKind(): {{}},
++		},
++	}
++
++	httpService, err := ToEnvoyHttp(kgateway.CommonHttpService{}, &backend, OTLPHTTPTracesPath)
++	require.NoError(t, err)
++
++	// Scheme is always "http": Envoy's OTLP/HTTP exporters only read :path and Host from this
++	// URI, not the scheme, so whether the backend has a BackendTLSPolicy attached is irrelevant
++	// here - TLS is applied to the cluster separately.
++	assert.Equal(t, "http://otel.example.com:4318/v1/traces", httpService.GetHttpUri().GetUri())
++}
++
++func TestToEnvoyHttp_StaticBackendPortFallback(t *testing.T) {
++	backend := ir.NewBackendObjectIR(ir.ObjectSource{
++		Kind:      "Backend",
++		Name:      "otel-collector",
++		Namespace: "default",
++	}, 0, "", "")
++	backend.CanonicalHostname = "otel.example.com"
++	backend.Obj = &kgateway.Backend{
++		Spec: kgateway.BackendSpec{
++			Static: &kgateway.StaticBackend{
++				Hosts: []kgateway.Host{{Host: "otel.example.com", Port: 4318}},
++			},
++		},
++	}
++
++	// A kgateway Backend of type Static always reports port 0 from BackendObjectIR.GetPort(),
++	// since the Backend CRD has no single port the way a Kubernetes Service does. ToEnvoyHttp
++	// falls back to the first host's port so the URI doesn't end up with a bogus ":0".
++	httpService, err := ToEnvoyHttp(kgateway.CommonHttpService{}, &backend, OTLPHTTPTracesPath)
++	require.NoError(t, err)
++	assert.Equal(t, "http://otel.example.com:4318/v1/traces", httpService.GetHttpUri().GetUri())
++}
++
++func TestToEnvoyHttp_NoResolvableHostname(t *testing.T) {
++	backend := ir.NewBackendObjectIR(ir.ObjectSource{
++		Kind:      "Backend",
++		Name:      "lambda-backend",
++		Namespace: "default",
++	}, 0, "", "")
++	// CanonicalHostname left unset, as is the case for backend kinds with no inherent
++	// network address (e.g. AWS Lambda, DynamicForwardProxy).
++
++	_, err := ToEnvoyHttp(kgateway.CommonHttpService{}, &backend, OTLPHTTPLogsPath)
++	assert.Error(t, err)
++}
+```
+
+**File**: `pkg/kgateway/extensions2/plugins/listenerpolicy/tracing_converter.go` (modified, +30/-7)
+```diff
+@@ -1,6 +1,7 @@
+ package listenerpolicy
+ 
+ import (
++	"errors"
+ 	"fmt"
+ 
+ 	envoycorev3 "github.com/envoyproxy/go-control-plane/envoy/config/core/v3"
+@@ -13,6 +14,7 @@ import (
+ 	typev3 "github.com/envoyproxy/go-control-plane/envoy/type/v3"
+ 	"google.golang.org/protobuf/types/known/wrapperspb"
+ 	"istio.io/istio/pkg/kube/krt"
++	gwv1 "sigs.k8s.io/gateway-api/apis/v1"
+ 
+ 	"github.com/kgateway-dev/kgateway/v2/api/v1alpha1/kgateway"
+ 	"github.com/kgateway-dev/kgateway/v2/pkg/kgateway/utils"
+@@ -37,7 +39,18 @@ func convertTracingConfig(
+ 		return nil, nil, nil
+ 	}
+ 
+-	backend, err := commoncol.BackendIndex.GetBackendFromRef(krtctx, parentSrc, config.Provider.OpenTelemetry.GrpcService.BackendRef.BackendObjectReference)
++	otelConfig := config.Provider.OpenTelemetry
++	var backendRef gwv1.BackendObjectReference
++	switch {
++	case otelConfig.GrpcService != nil:
++		backendRef = otelConfig.GrpcService.BackendRef.BackendObjectReference
++	case otelConfig.HttpService != nil:
++		backendRef = otelConfig.HttpService.BackendRef.BackendObjectReference
++	default:
++		return nil, nil, errors.New("either grpcService or httpService must be configured for OpenTelemetry tracing")
++	}
++
++	backend, err := commoncol.BackendIndex.GetBackendFromRef(krtctx, parentSrc, backendRef)
+ 	if err != nil {
+ 		return nil, nil, fmt.Errorf("%w: %w", ErrUnresolvedBackendRef, err)
+ 	}
+@@ -102,14 +115,24 @@ func convertOTelTracingConfig(
+ 		return nil, nil
+ 	}
+ 
+-	envoyGrpcService, err := ToEnvoyGrpc(config.GrpcService, backend)
+-	if err != nil {
+-		return nil, err
++	tracingCfg := &envoytracev3.OpenTelemetryConfig{}
++	switch {
++	case config.GrpcService != nil:
++		envoyGrpcService, err := ToEnvoyGrpc(*config.GrpcService, backend)
++		if err != nil {
++			return nil, err
++		}
++		tracingCfg.GrpcService = envoyGrpcService
++	case config.HttpService != nil:
++		envoyHttpService, err := ToEnvoyHttp(*config.HttpService, backend, OTLPHTTPTracesPath)
++		if err != nil {
++			return nil, err
++		}
++		tracingCfg.HttpService = envoyHttpService
++	default:
++		return nil, errors.New("either grpcService or httpService must be configured for OpenTelemetry tracing")
+ 	}
+ 
+-	tracingCfg := &envoytracev3.OpenTelemetryConfig{
+-		GrpcService: envoyGrpcService,
+-	}
+ 	if config.ServiceName != nil {
+ 		tracingCfg.ServiceName = *config.ServiceName
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15121** (2026-11-30): ci(e2e): retry the shared e2e image download when the artifact service lags (@chandler-solo)
 - **PR #15098** (closed): fix(sslutils): format IPv4-compatible IPv6 SANs the way Envoy does (@puertomontt)
+- **PR #15097** (2026-11-24): [2.4] fix(listener): match verify-subject-alt-names against the right SAN type (#14760, #15044) (@puertomontt)
+- **PR #15096** (2026-11-24): [2.5] fix(listener): match verify-subject-alt-names against the right SAN type (#14760, #15044) (@puertomontt)
 - **PR #15095** (2026-11-24): feat(trafficpolicy): add grpcWeb to enable gRPC-Web to gRPC conversion (@puertomontt)
 - **PR #15094** (2026-11-24): [2.4] fix(listener): accept a ListenerPolicy client CA for verify-subject-alt-names (#14916) (@puertomontt)
-- **PR #15093** (2026-11-24): [2.4] fix(delegation): scope delegated children to each backendRef (#14914) (@puertomontt)
-- **PR #15092** (2026-11-24): [2.4] fix(grpcroute): check mirror ReferenceGrants against GRPCRoute (#14915) (@puertomontt)
-- **PR #15091** (2026-11-24): [2.4] fix(krtcollections): require selected labels to be present in apiKeyAuth secretSelector (#15050) (@puertomontt)
 
 ---
 
@@ -1742,23 +2040,35 @@ Signed-off-by: omar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. listener): match verify-subject-alt-names against the right SAN type
+## X. ci(e2e): retry the shared e2e image download when the artifact service lags
 
 **RULE**:
-When implementing operations in `api/annotations/gateway.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/e2e.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kgateway-dev/kgateway. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d8ec65e`: listener): match verify-subject-alt-names against the right SAN type. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ca84669`: ci(e2e): retry the shared e2e image download when the artifact service lags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/annotations/gateway.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/e2e.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Each entry is matched against the SAN type its value implies: a value with a scheme (such as
-	// the SPIFFE ID "spiffe://example.org/ns/default/sa/client") as a URI SAN, a value with an "@"
-	// as an email SAN, an IP address as both an IP SAN and a DNS SAN, and anything else as a DNS SAN.
+      # The artifact service can lag the upload step's success by a few seconds,
+      # reporting the artifact as missing by name or by ID. The waiter cannot see
+      # that lag, so retry the download once after a pause.
+        id: download_images
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: e2e-shared-images
+          path: _output/e2e-images
+      - name: Pause before retrying the shared e2e image download
+        if: ${{ steps.download_images.outcome == 'failure' }}
+        shell: bash
+        run: sleep 30
+      - name: Retry shared e2e image download
+        if: ${{ steps.download_images.outcome == 'failure' }}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1768,7 +2078,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d8ec65e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ca84669` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
