@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T06:26:16.154Z",
-    "lastVerified": "2026-12-01T06:26:16.154Z",
+    "lastChecked": "2026-12-01T06:35:35.890Z",
+    "lastVerified": "2026-12-01T06:35:35.890Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -201,9 +201,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T05:56:29.890Z",
+    "lastChecked": "2026-12-01T06:35:35.882Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T05:56:29.890Z"
+    "lastVerified": "2026-12-01T06:35:35.882Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -677,9 +677,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-12-01T02:11:18.104Z",
+    "lastChecked": "2026-12-01T06:35:30.889Z",
     "revisionIdentifier": "ba842b46",
-    "lastVerified": "2026-12-01T02:11:18.104Z"
+    "lastVerified": "2026-12-01T06:35:30.889Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -1505,9 +1505,9 @@
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
     "officialUrl": "https://github.com/Michael-A-Kuykendall/shimmy",
-    "lastChecked": "2026-11-30T04:07:40.144Z",
+    "lastChecked": "2026-12-01T06:35:20.874Z",
     "revisionIdentifier": "9f6d996e",
-    "lastVerified": "2026-11-30T04:07:40.144Z"
+    "lastVerified": "2026-12-01T06:35:20.874Z"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {
     "name": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -3707,9 +3707,9 @@
   "spacejam-sled": {
     "name": "sled",
     "officialUrl": "https://github.com/spacejam/sled",
-    "lastChecked": "2026-11-30T11:06:37.632Z",
+    "lastChecked": "2026-12-01T06:35:33.390Z",
     "revisionIdentifier": "e449d171",
-    "lastVerified": "2026-11-30T11:06:37.632Z"
+    "lastVerified": "2026-12-01T06:35:33.390Z"
   },
   "aome510-spotify-player": {
     "name": "spotify-player",
@@ -4111,9 +4111,9 @@
   "vinceanalytics-vince": {
     "name": "vince",
     "officialUrl": "https://github.com/vinceanalytics/vince",
-    "lastChecked": "2026-11-30T12:44:51.917Z",
+    "lastChecked": "2026-12-01T06:35:28.395Z",
     "revisionIdentifier": "fc06f7a2",
-    "lastVerified": "2026-11-30T12:44:51.917Z"
+    "lastVerified": "2026-12-01T06:35:28.395Z"
   },
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
@@ -8700,5 +8700,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kaiopiola-seocheck": {
+    "name": "SEOCheck",
+    "officialUrl": "https://github.com/kaiopiola/SEOCheck",
+    "lastChecked": "2026-12-01T06:35:23.364Z",
+    "revisionIdentifier": "a1e13f715f",
+    "lastVerified": "2026-12-01T06:35:23.364Z"
+  },
+  "sventiigi-whatsnewkit": {
+    "name": "WhatsNewKit",
+    "officialUrl": "https://github.com/SvenTiigi/WhatsNewKit",
+    "lastChecked": "2026-12-01T06:35:25.838Z",
+    "revisionIdentifier": "6157c77e",
+    "lastVerified": "2026-12-01T06:35:25.838Z"
   }
 }
