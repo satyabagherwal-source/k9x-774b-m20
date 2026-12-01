@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T18:22:20.658Z",
-  "total_cycles_completed": 14284,
-  "total_learnings_persisted": 14284,
-  "total_rules_promoted": 12588,
+  "last_updated": "2026-12-01T18:32:45.989Z",
+  "total_cycles_completed": 14287,
+  "total_learnings_persisted": 14287,
+  "total_rules_promoted": 12590,
   "history": [
-    {
-      "timestamp": "2026-12-01T02:21:21.595Z",
-      "repository": "tencent/Hy-Memory-30B-A3B",
-      "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T02:21:24.038Z",
-      "repository": "apache/maka",
-      "learningId": "learn-github-apache-maka",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T02:30:39.908Z",
-      "repository": "EL4CTEO/fast-anything",
-      "learningId": "learn-github-el4cteo-fast-anything",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T02:30:51.156Z",
       "repository": "crate/crate",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-01T18:22:20.658Z",
       "repository": "neuron-core/neuron-ai",
       "learningId": "learn-github-neuron-core-neuron-ai",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T18:32:30.506Z",
+      "repository": "Cloudflare/clef-flash",
+      "learningId": "learn-huggingface-cloudflare-clef-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T18:32:37.732Z",
+      "repository": "aws-amplify/amplify-js",
+      "learningId": "learn-github-aws-amplify-amplify-js",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T18:32:45.989Z",
+      "repository": "matrixorigin/matrixone",
+      "learningId": "learn-github-matrixorigin-matrixone",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -15073,3 +15073,6 @@
 | `CYCLE-20261201-XTWW` | `2026-12-01T18:22:16.496Z` | `okteto/okteto` | Commit diff / Patch analysis | `VERIFIED` | `Rule 6627` | Yes (`42957076...`) |
 | `CYCLE-20261201-XX44` | `2026-12-01T18:22:20.644Z` | `neuron-core/neuron-ai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11619` | Yes (`603e19d5...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T18:23:04.843Z` | `hf-ibm-granite-granite-docling-v2-500m` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-9EC401BC` [Domain D] | Yes (`a43a158b...`) |
+| `CYCLE-20261201-AZOG` | `2026-12-01T18:32:30.496Z` | `Cloudflare/clef-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md` | Yes (`58b04db3...`) |
+| `CYCLE-20261201-B595` | `2026-12-01T18:32:37.721Z` | `aws-amplify/amplify-js` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11620` | Yes (`f98de2a8...`) |
+| `CYCLE-20261201-BBMJ` | `2026-12-01T18:32:45.979Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11621` | Yes (`39499da7...`) |

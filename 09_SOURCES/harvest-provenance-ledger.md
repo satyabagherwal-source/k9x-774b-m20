@@ -15106,3 +15106,6 @@ Every entry in this ledger must capture:
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `cb8b0d5f` | Multi-dimensional audit evidence | 2026-12-01T18:22:16.503Z |
 | `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `92c2f4bf` | Multi-dimensional audit evidence | 2026-12-01T18:22:20.650Z |
 | `learn-dom-d-9ec401bc` | `project://hf-ibm-granite-granite-docling-v2-500m` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ibm-granite-granite-docling-v2-500m-learnings.md` | 2026-12-01T18:23:04.843Z |
+| `learn-huggingface-cloudflare-clef-flash` | `https://huggingface.co/Cloudflare/clef-flash` | `hf-cloudfl` | Multi-dimensional audit evidence | 2026-12-01T18:32:30.501Z |
+| `learn-github-aws-amplify-amplify-js` | `https://github.com/aws-amplify/amplify-js` | `86769432` | Multi-dimensional audit evidence | 2026-12-01T18:32:37.726Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `914470d7` | Multi-dimensional audit evidence | 2026-12-01T18:32:45.984Z |
