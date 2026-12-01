@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T17:32:05.232Z",
+  "last_updated": "2026-12-01T17:41:34.522Z",
   "total_verified_learnings": 9177,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28604,
+  "total_items": 28606,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -66187,14 +66187,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 3992,
       "title": "Bump crates with security advisories",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "ffead11c",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "869b8d64",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-23T15:45:54.754Z"
+      "verified_at": "2026-12-01T17:41:24.295Z"
     },
     "rule-3993": {
       "learning_id": "rule-3993",
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "d1034f83",
-      "content_hash": "940cf65cccb12255385fb19d6fe78aae9781506aa4dad0449f27b56c1460620f",
+      "source_version": "869b8d64",
+      "content_hash": "e893f8c24598b68eb084e7c6321a02e649f0d0e952ca353d13e772857e86b99a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T05:19:18.529Z"
+      "persisted_at": "2026-12-01T17:41:25.133Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "d1034f83",
-      "content_hash": "fa13ad8d340b8b989a5d22171d91300cf311e89afbb940069fe53f5fab38c4e0",
+      "source_version": "869b8d64",
+      "content_hash": "4763442ff759d2c0003457879f4214e4854ddf839f281915731b768a4c5e13a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:19:18.750Z"
+      "persisted_at": "2026-12-01T17:41:25.355Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114598,9 +114598,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d77d39a61c71c68201bcfc83c1a3b90235af0afbb9ea377e9546754a6543397",
+      "content_hash": "9e0520cad17b51253f22f85d69683a218a15299ba0853d970133b9fe47e7481b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T03:03:45.301Z"
+      "persisted_at": "2026-12-01T17:41:33.301Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -212581,7 +212581,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "b5a5845c3b3cb28b8e0c230b2d71f6793fb332b1bca66129202cb05569005f2c",
+      "content_hash": "3a8a8f1935b5228c9402d9fefd14df1f51927d21fe57cf2b91c852e851064f15",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md",
       "promoted_rules": [],
@@ -212590,7 +212590,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T07:26:25.360Z",
+      "verified_at": "2026-12-01T17:41:10.693Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212607,9 +212607,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
-      "content_hash": "14dceccebe59e36b39480f8f04eccb364b2b50b5060f8389bc01f812103007e4",
+      "content_hash": "55afa8a4a5572a4361b7839e8eee8a995d001d2c723800dc57262cf64acf263f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T07:26:26.050Z"
+      "persisted_at": "2026-12-01T17:41:11.264Z"
     },
     "learn-github-grpc-grpc-rust": {
       "learning_id": "learn-github-grpc-grpc-rust",
@@ -213172,9 +213172,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "a421d6595362d7103825950deec5dcdeea3a21bd2cc16187563141a060b02d7c",
+      "content_hash": "b3b43da735e75d6567e7700dbf11779d1eb012bfff1e2ea677d8f39ad9af1e22",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T07:26:46.499Z"
+      "persisted_at": "2026-12-01T17:41:31.935Z"
     },
     "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -216593,13 +216593,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "d1034f83",
-      "content_hash": "9605fd9a09ee75d74a5379e7fd0091036ecb249bdc62dfb533ce77bdd2dc4564",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "869b8d64",
+      "content_hash": "4d675f34eaf8281b84e49e35787755475975333b2bf972db28869df15ca25046",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216752,7 +216752,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T05:19:17.741Z",
+      "verified_at": "2026-12-01T17:41:24.295Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221707,9 +221707,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb47c0178295c38c12e603a7912ea84da183c7ee811687b2ee6d00941d015c5c",
+      "content_hash": "7da7370c6489d4a0ad2bff70bea334c9f82f3d71a0ad725e21c83078458d150b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:03:45.548Z"
+      "persisted_at": "2026-12-01T17:41:33.528Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -223579,8 +223579,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "9de9efee",
-      "content_hash": "56c58d0080648107efcc84eaa3f4f51e71a0e7f0ac41fb07e7d480402a427d53",
+      "source_version": "81d82d7a",
+      "content_hash": "36c4af399f31557b0e508125fe22b8749a76daea626645844fe6ad82040b833b",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -223663,6 +223663,11 @@
           "number": 11504,
           "title": "Empirical Invariant Guard in AgentAssistant.js",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11616,
+          "title": "docs(TVStxt): 优化 VchatRendering 色彩与主题双轨指引，恢复 Agent 独立专色比重并与昼夜自适应正交闭环",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223670,7 +223675,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T04:01:35.208Z",
+      "verified_at": "2026-12-01T17:41:27.675Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223724,10 +223729,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "9de9efee",
-      "content_hash": "b9cb46fddc21d18c2975b3ff9c47c1c8c5c062461712b709f9c3012e9812b246",
+      "source_version": "81d82d7a",
+      "content_hash": "4eb67498bda9aba304b4b4dfa91236cb80a5b0fbc6f874f82074f2e3e5bc3ab9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T04:01:36.184Z"
+      "persisted_at": "2026-12-01T17:41:28.725Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -254171,9 +254176,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "80ce1c1a463514297514ac954d95de1480d20d98b4c298a5fde07cfe787d26b2",
+      "content_hash": "5337550f15300c88b7099a40b745ca396c35aa2238219fe04469ceb68dcbe3a0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T04:01:41.201Z"
+      "persisted_at": "2026-12-01T17:41:34.522Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -307577,10 +307582,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lioensky-vcptoolbox-architecture-intelligence-lioensky-vcptoolbox-core-invariant.md",
       "title": "Architecture Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "e03ef4b2",
-      "content_hash": "825f406ac560698f92ebc17c22518e58d5eb3ec824147330fbd19fb2e5401290",
+      "source_version": "81d82d7a",
+      "content_hash": "656cb857835b48772c4973c894301476f9ec61420a7db77f3a789932a23565fa",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T21:52:55.172Z"
+      "persisted_at": "2026-12-01T17:41:28.498Z"
     },
     "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-lapce-lapce-learnings-core-invariants",
@@ -307626,9 +307631,9 @@
       "title": "Architecture Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "e4e90cf2760440d153195fe94982bcd67a5e37aadfc1b06a9482982e97188273",
+      "content_hash": "1a36abbd005f783bacb9d7552f64f40929028d3da7c8f31052c654e7b77c82a0",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T21:53:00.605Z"
+      "persisted_at": "2026-12-01T17:41:34.295Z"
     },
     "rule-9449": {
       "learning_id": "rule-9449",
@@ -333146,13 +333151,13 @@
       "item_id": "candidate_directive-bump-crates-with-security-advisories",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-U0S6-bump-crates-with-security-advisories.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HGJG-bump-crates-with-security-advisories.md",
       "title": "Bump crates with security advisories",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "23a384a96247bb6d1d35d847550aa47a8b9aea81aefb1391cf64d4c3d6223fd0",
+      "content_hash": "a852b711d431023b1dc861907ecd397b79f2df73fa22f87df2ccf71860d939a5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T15:45:58.907Z"
+      "persisted_at": "2026-12-01T17:41:33.056Z"
     },
     "rule-10034": {
       "learning_id": "rule-10034",
@@ -394691,6 +394696,32 @@
       "content_hash": "206e0c24b1f0773f34b9a1b7033326c676d2c5dad0b2c327782a86326de04787",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T17:22:31.239Z"
+    },
+    "rule-11616": {
+      "learning_id": "rule-11616",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11616,
+      "title": "docs(TVStxt): 优化 VchatRendering 色彩与主题双轨指引，恢复 Agent 独立专色比重并与昼夜自适应正交闭环",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "81d82d7a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T17:41:27.675Z"
+    },
+    "candidate_directive-docs-tvstxt-vchatrendering-agent": {
+      "item_id": "candidate_directive-docs-tvstxt-vchatrendering-agent",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HHAZ-docs-tvstxt-vchatrendering-agent.md",
+      "title": "docs(TVStxt): 优化 VchatRendering 色彩与主题双轨指引，恢复 Agent 独立专色比重并与昼夜自适应正交闭环",
+      "repository": "lioensky-vcptoolbox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5304d3798f2aa8a7d723b1987a6b8501fb7524c0e97e467c386b9a0bd28bd779",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T17:41:34.046Z"
     }
   },
   "ai-builder-brain": {

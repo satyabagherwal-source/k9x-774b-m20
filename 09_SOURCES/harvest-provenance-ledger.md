@@ -15093,3 +15093,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-01T17:22:08.315Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `4925adde` | Multi-dimensional audit evidence | 2026-12-01T17:22:24.386Z |
 | `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-01T17:31:50.522Z |
+| `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-01T17:41:11.002Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `869b8d64` | Multi-dimensional audit evidence | 2026-12-01T17:41:24.609Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `81d82d7a` | Multi-dimensional audit evidence | 2026-12-01T17:41:27.964Z |

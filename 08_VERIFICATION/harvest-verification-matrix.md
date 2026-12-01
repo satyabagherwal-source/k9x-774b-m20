@@ -15060,3 +15060,6 @@
 | `CYCLE-20261201-SHTG` | `2026-12-01T17:22:08.308Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`f5d46a46...`) |
 | `CYCLE-20261201-SU7T` | `2026-12-01T17:22:24.377Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11615` | Yes (`a78d3974...`) |
 | `CYCLE-20261201-4Z1X` | `2026-12-01T17:31:50.517Z` | `PSRben/VisionHOPE` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-psrben-visionhope-learnings.md` | Yes (`15fcabc5...`) |
+| `CYCLE-20261201-GZIT` | `2026-12-01T17:41:10.997Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md` | Yes (`3a8a8f19...`) |
+| `CYCLE-20261201-HA0R` | `2026-12-01T17:41:24.603Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`4d675f34...`) |
+| `CYCLE-20261201-HCLY` | `2026-12-01T17:41:27.958Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11616` | Yes (`36c4af39...`) |

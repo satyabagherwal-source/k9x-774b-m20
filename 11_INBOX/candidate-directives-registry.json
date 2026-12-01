@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T17:32:04.588Z",
+  "last_updated": "2026-12-01T17:41:34.046Z",
   "directives": [
     {
       "id": "CD-001",
@@ -48757,14 +48757,14 @@
       "staged_date": "2026-11-23"
     },
     {
-      "id": "CD-U0S6",
+      "id": "CD-HGJG",
       "directive_title": "Bump crates with security advisories",
-      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_repo": "provablehq-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-U0S6-bump-crates-with-security-advisories.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-HGJG-bump-crates-with-security-advisories.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-23",
+      "date_staged": "2026-12-01",
       "domain_letter": "G"
     },
     {
@@ -90384,6 +90384,44 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-987C87-ci-cache-the-pdfium-sdk-alongside-cargo-.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-HHAZ",
+      "directive_title": "docs(TVStxt): 优化 VchatRendering 色彩与主题双轨指引，恢复 Agent 独立专色比重并与昼夜自适应正交闭环",
+      "source_repo": "lioensky-vcptoolbox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HHAZ-docs-tvstxt-vchatrendering-agent.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-62C182",
+      "directive_title": "Forensic Learning Record (Deep Inspection): ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-62C182-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-8C5157",
+      "directive_title": "Bump crates with security advisories",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "provablehq-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8C5157-bump-crates-with-security-advisories.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-D5A576",
+      "directive_title": "docs(TVStxt): 优化 VchatRendering 色彩与主题双轨指引，恢复 Agent 独立专色比重并与昼夜自适应正交闭环",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lioensky-vcptoolbox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D5A576-docs-tvstxt-vchatrendering-agent-.md",
       "staged_date": "2026-12-01"
     }
   ]

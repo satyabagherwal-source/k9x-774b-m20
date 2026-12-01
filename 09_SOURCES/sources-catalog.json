@@ -605,8 +605,8 @@
     "sourceUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
     "sourceVersion": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf",
     "license": "Open-Source",
-    "contentHash": "b5a5845c3b3cb28b8e0c230b2d71f6793fb332b1bca66129202cb05569005f2c",
-    "lastHarvestedAt": "2026-11-30T07:26:25.721Z",
+    "contentHash": "3a8a8f1935b5228c9402d9fefd14df1f51927d21fe57cf2b91c852e851064f15",
+    "lastHarvestedAt": "2026-12-01T17:41:11.002Z",
     "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf"
   },
   "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "d1034f83",
+    "sourceVersion": "869b8d64",
     "license": "Apache-2.0",
-    "contentHash": "94cb3abad217242c4476524996bfa2b77ca91546b05786316f2ef519ee7e90ef",
-    "lastHarvestedAt": "2026-12-01T03:03:07.386Z",
+    "contentHash": "4d675f34eaf8281b84e49e35787755475975333b2bf972db28869df15ca25046",
+    "lastHarvestedAt": "2026-12-01T17:41:24.609Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -2993,10 +2993,10 @@
     "repository": "lioensky/VCPToolBox",
     "platform": "github",
     "sourceUrl": "https://github.com/lioensky/VCPToolBox",
-    "sourceVersion": "9de9efee",
+    "sourceVersion": "81d82d7a",
     "license": "NOASSERTION",
-    "contentHash": "56c58d0080648107efcc84eaa3f4f51e71a0e7f0ac41fb07e7d480402a427d53",
-    "lastHarvestedAt": "2026-12-01T04:01:35.480Z",
+    "contentHash": "36c4af399f31557b0e508125fe22b8749a76daea626645844fe6ad82040b833b",
+    "lastHarvestedAt": "2026-12-01T17:41:27.964Z",
     "learningId": "learn-github-lioensky-vcptoolbox"
   },
   "megabit-blazorise": {

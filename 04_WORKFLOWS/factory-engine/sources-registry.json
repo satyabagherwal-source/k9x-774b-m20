@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-01T16:59:44.320Z",
+    "lastChecked": "2026-12-01T17:41:22.507Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-01T16:59:44.320Z"
+    "lastVerified": "2026-12-01T17:41:22.507Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T17:32:01.984Z",
-    "lastVerified": "2026-12-01T17:32:01.984Z",
+    "lastChecked": "2026-12-01T17:41:31.442Z",
+    "lastVerified": "2026-12-01T17:41:31.442Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -971,11 +971,21 @@
     "lastVerified": "2026-12-01T12:53:22.506Z"
   },
   "provablehq-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
-    "lastChecked": "2026-12-01T12:53:25.153Z",
-    "revisionIdentifier": "d1034f83",
-    "lastVerified": "2026-12-01T12:53:25.153Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T17:41:23.611Z",
+    "lastVerified": "2026-12-01T17:41:23.611Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "4d675f34eaf8281b84e49e35787755475975333b2bf972db28869df15ca25046",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "clockworklabs-spacetimedb": {
     "name": "clockworklabs/SpacetimeDB",
@@ -2711,5 +2721,60 @@
     "lastChecked": "2026-12-01T17:31:59.476Z",
     "revisionIdentifier": "b2be8cc8",
     "lastVerified": "2026-12-01T17:31:59.476Z"
+  },
+  "orf-gping": {
+    "name": "gping",
+    "officialUrl": "https://github.com/orf/gping",
+    "lastChecked": "2026-12-01T17:41:07.439Z",
+    "revisionIdentifier": "fad1ee3c",
+    "lastVerified": "2026-12-01T17:41:07.439Z"
+  },
+  "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf": {
+    "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T17:41:10.226Z",
+    "lastVerified": "2026-12-01T17:41:10.226Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
+    "contentHash": "3a8a8f1935b5228c9402d9fefd14df1f51927d21fe57cf2b91c852e851064f15",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "runanywhereai-runanywhere-sdks": {
+    "name": "runanywhere-sdks",
+    "officialUrl": "https://github.com/RunanywhereAI/runanywhere-sdks",
+    "lastChecked": "2026-12-01T17:41:12.644Z",
+    "revisionIdentifier": "87865ea8",
+    "lastVerified": "2026-12-01T17:41:12.644Z"
+  },
+  "cdk-team-cdk": {
+    "name": "CDK",
+    "officialUrl": "https://github.com/cdk-team/CDK",
+    "lastChecked": "2026-12-01T17:41:14.937Z",
+    "revisionIdentifier": "69da22ad",
+    "lastVerified": "2026-12-01T17:41:14.937Z"
+  },
+  "lioensky-vcptoolbox": {
+    "name": "lioensky/VCPToolBox",
+    "officialUrl": "https://github.com/lioensky/VCPToolBox",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-01T17:41:26.599Z",
+    "lastVerified": "2026-12-01T17:41:26.599Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-lioensky-vcptoolbox",
+    "contentHash": "36c4af399f31557b0e508125fe22b8749a76daea626645844fe6ad82040b833b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

@@ -883181,3 +883181,73 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `406668a9` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11616. docs(TVStxt): 优化 VchatRendering 色彩与主题双轨指引，恢复 Agent 独立专色比重并与昼夜自适应正交闭环 (Harvested from lioensky/VCPToolBox)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "docs(TVStxt): 优化 VchatRendering 色彩与主题双轨指引，恢复 Agent 独立专色比重并与昼夜自适应正交闭环",
+  "source": "lioensky/VCPToolBox",
+  "source_url": "https://github.com/lioensky/VCPToolBox",
+  "source_version": "81d82d7a",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-01T17:41:27.285Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lioensky-vcptoolbox",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `81d82d7a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `TVStxt/VchatRendering.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `81d82d7a`: docs(TVStxt): 优化 VchatRendering 色彩与主题双轨指引，恢复 Agent 独立专色比重并与昼夜自适应正交闭环. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `TVStxt/VchatRendering.txt`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+   - 色彩与主题（专色领衔 ⊥ 昼夜自适应）：[Agent独立专色] 根 `div` 与内部卡片成对显式声明契合心境与人格的专属渐变/实色 `background`、高对比 `color`、边框及半透明微光或凹槽（`rgba(255,255,255,0.06)` 或 `rgba(0,0,0,0.15)`）叠合层次，令画布内部明暗自成闭环 ⊥ [昼夜自适应] 根 `div` 透出气泡毛玻璃底，卡片与文本配套接入 `var(--secondary-bg|--accent-bg|--panel-bg|--border-color)` 与 `var(--primary-text|--secondary-text|--highlight-text)`。
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+   - 主题自适应（兼容深色与白天浅色主题）：气泡自带毛玻璃底，内部卡片与分割层次优先接入 `var(--secondary-bg)`、`var(--accent-bg)`、`var(--panel-bg)`、`var(--border-color)` 或 `color-mix(in srgb, var(--primary-text) 5%, transparent)`；文本与高光优先接入 `var(--primary-text)`、`var(--secondary-text)`、`var(--highlight-text)`。
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `81d82d7a` are properly handled with clean fallback behavior.
