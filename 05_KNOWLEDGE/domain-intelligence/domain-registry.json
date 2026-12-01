@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T11:07:43.307Z",
-  "total_records": 3078,
+  "last_updated": "2026-12-01T11:20:41.112Z",
+  "total_records": 3079,
   "domains": {
     "A": {
       "total": 29,
@@ -1871,7 +1871,7 @@
       ]
     },
     "H": {
-      "total": 757,
+      "total": 758,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2629,7 +2629,8 @@
         "domain_intelligence-technical-construction-intelligence-netease-youdao-lobsterai-core-invariants",
         "domain_intelligence-technical-construction-intelligence-netease-youdao-lobsterai-learnings-core-inva",
         "DOM-H-B391AF29",
-        "DOM-H-C0C8C455"
+        "DOM-H-C0C8C455",
+        "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-learnings-core-invaria"
       ]
     },
     "I": {
@@ -9811,8 +9812,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "219ee5e1a276e1fa791dc1fdd8c861ab614a9f9b17a90f3ecc6d8e864fc939a2",
-      "created_at": "2026-12-01T10:23:51.104Z"
+      "content_hash": "2b4b38016bc8be0181d0569056a3e9902fec837445344d1484af580a6746cbbb",
+      "created_at": "2026-12-01T11:20:41.112Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -20076,8 +20077,8 @@
       "title": "Technical Construction Intelligence: run-llama/llama_index Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-run-llama-llama_index-technical-construction-intelligence-run-llama-llama_index-.md",
       "repository": "run-llama/llama_index",
-      "content_hash": "dabb4b7bf775712e0955d2447637368a98dbb93492ce6f234bb068ebb17255a8",
-      "created_at": "2026-11-26T16:10:58.826Z"
+      "content_hash": "07c13b169f89ff992f5610a5dc46d791d6a4bf513b100c0304c422e543b92af4",
+      "created_at": "2026-12-01T11:20:07.251Z"
     },
     "domain_intelligence-design-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-core-invariants",
@@ -29818,8 +29819,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-MiniLM-L6-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-research-knowledge-intelligence-senten.md",
       "repository": "sentence-transformers/all-MiniLM-L6-v2",
-      "content_hash": "df521eed185164fa34e4d821aa0e84799c4a1556800c317ac9180d3181a59ffd",
-      "created_at": "2026-11-30T01:20:22.655Z"
+      "content_hash": "32e89f24b083f2786e5ed95e884eafa67d0dff2cf687ba8a91acf16681b79593",
+      "created_at": "2026-12-01T11:20:31.271Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-core-invariants",
@@ -29836,8 +29837,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-minilm-l6-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-minilm-l6-v2-learnings-research-knowledge-intellige.md",
       "repository": "hf-sentence-transformers-all-minilm-l6-v2-learnings",
-      "content_hash": "3d67ef0b3880b28161ca9a3a313e03e6a3d2f8b0abd52272d9f92ebefd72e686",
-      "created_at": "2026-11-30T01:20:34.347Z"
+      "content_hash": "751d9fcf1065a09f2175c9ee5ca166ffcaa6b659b890136264fc0e8b68bd7cd2",
+      "created_at": "2026-12-01T11:20:34.717Z"
     },
     "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kubeedge-kubeedge-learnings-core-invariants",
@@ -52753,6 +52754,15 @@
       "confidence": 0.71,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-01T11:07:40.300Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-learnings-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-learnings-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: run-llama-llama_index-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-run-llama-llama_index-learnings-technical-construction-intelligence-run-llama-ll.md",
+      "repository": "run-llama-llama_index-learnings",
+      "content_hash": "da8a1591f9791b652370de0376fb3290bd88f01200d0851b1604c52f0d1797e6",
+      "created_at": "2026-12-01T11:20:39.628Z"
     }
   }
 }

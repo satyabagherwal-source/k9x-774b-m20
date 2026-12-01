@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-01T10:32:41.854Z",
+    "lastChecked": "2026-12-01T11:20:01.114Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-01T10:32:41.854Z"
+    "lastVerified": "2026-12-01T11:20:01.114Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T11:07:08.081Z",
-    "lastVerified": "2026-12-01T11:07:08.081Z",
+    "lastChecked": "2026-12-01T11:20:34.112Z",
+    "lastVerified": "2026-12-01T11:20:34.112Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -271,5 +271,67 @@
     "lastChecked": "2026-12-01T11:07:03.216Z",
     "revisionIdentifier": "fbdfcd00",
     "lastVerified": "2026-12-01T11:07:03.216Z"
+  },
+  "herdrdev-herdr": {
+    "name": "herdr",
+    "officialUrl": "https://github.com/herdrdev/herdr",
+    "lastChecked": "2026-12-01T11:19:46.165Z",
+    "revisionIdentifier": "e8d7d970",
+    "lastVerified": "2026-12-01T11:19:46.165Z"
+  },
+  "hf-sentence-transformers-all-minilm-l6-v2": {
+    "name": "sentence-transformers/all-MiniLM-L6-v2",
+    "officialUrl": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T11:19:48.738Z",
+    "lastVerified": "2026-12-01T11:19:48.738Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+    "contentHash": "1cdd28bc5e4afb6f35d99c4ab1d627bdf62af02ad5c75c1c5eb53ed8e4ed684e",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "enaqx-awesome-react": {
+    "name": "awesome-react",
+    "officialUrl": "https://github.com/enaqx/awesome-react",
+    "lastChecked": "2026-12-01T11:19:51.218Z",
+    "revisionIdentifier": "e6fd973e",
+    "lastVerified": "2026-12-01T11:19:51.218Z"
+  },
+  "nginx-kubernetes-ingress": {
+    "name": "kubernetes-ingress",
+    "officialUrl": "https://github.com/nginx/kubernetes-ingress",
+    "lastChecked": "2026-12-01T11:19:53.732Z",
+    "revisionIdentifier": "c3d6774a",
+    "lastVerified": "2026-12-01T11:19:53.732Z"
+  },
+  "openziti-zrok": {
+    "name": "zrok",
+    "officialUrl": "https://github.com/openziti/zrok",
+    "lastChecked": "2026-12-01T11:19:56.106Z",
+    "revisionIdentifier": "d8e5316d",
+    "lastVerified": "2026-12-01T11:19:56.106Z"
+  },
+  "run-llama-llama_index": {
+    "name": "run-llama/llama_index",
+    "officialUrl": "https://github.com/run-llama/llama_index",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-01T11:20:04.647Z",
+    "lastVerified": "2026-12-01T11:20:04.647Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-run-llama-llama_index",
+    "contentHash": "0a9c710714aee401d64eab89fa8018f6850178f8fc919bcebfb3e9c02e78518c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

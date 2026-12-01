@@ -14980,3 +14980,5 @@ Every entry in this ledger must capture:
 | `learn-github-storybookjs-storybook` | `https://github.com/storybookjs/storybook` | `a325b337` | Multi-dimensional audit evidence | 2026-12-01T11:07:03.550Z |
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `585856a8` | Multi-dimensional audit evidence | 2026-12-01T11:07:04.408Z |
 | `learn-dom-h-c0c8c455` | `project://storybookjs-storybook` | `a325b337` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md` | 2026-12-01T11:07:40.350Z |
+| `learn-github-run-llama-llama_index` | `https://github.com/run-llama/llama_index` | `cc0d8ed3` | Multi-dimensional audit evidence | 2026-12-01T11:20:06.543Z |
+| `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-01T11:20:30.947Z |

@@ -14947,3 +14947,5 @@
 | `CYCLE-20261201-E515` | `2026-12-01T11:07:03.545Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11552` | Yes (`df96fe45...`) |
 | `CYCLE-20261201-E5OZ` | `2026-12-01T11:07:04.403Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`78f9212a...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T11:07:40.350Z` | `storybookjs-storybook` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C0C8C455` [Domain H] | Yes (`575bf738...`) |
+| `CYCLE-20261201-UX6X` | `2026-12-01T11:20:06.537Z` | `run-llama/llama_index` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11553` | Yes (`0a9c7107...`) |
+| `CYCLE-20261201-VG0T` | `2026-12-01T11:20:30.941Z` | `sentence-transformers/all-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md` | Yes (`1cdd28bc...`) |

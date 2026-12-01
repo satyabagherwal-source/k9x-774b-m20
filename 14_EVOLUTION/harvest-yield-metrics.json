@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T11:07:04.414Z",
-  "total_cycles_completed": 14167,
-  "total_learnings_persisted": 14167,
-  "total_rules_promoted": 12516,
+  "last_updated": "2026-12-01T11:20:30.954Z",
+  "total_cycles_completed": 14169,
+  "total_learnings_persisted": 14169,
+  "total_rules_promoted": 12517,
   "history": [
-    {
-      "timestamp": "2026-11-30T19:53:04.919Z",
-      "repository": "tursodatabase/turso",
-      "learningId": "learn-github-tursodatabase-turso",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T19:53:24.742Z",
-      "repository": "google/embeddinggemma-2",
-      "learningId": "learn-huggingface-google-embeddinggemma-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T20:03:40.489Z",
       "repository": "canberkkkkkk/ema-lightning",
@@ -1403,6 +1389,20 @@
       "repository": "microsoft/agent-governance-toolkit",
       "learningId": "learn-github-microsoft-agent-governance-toolkit",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T11:20:06.550Z",
+      "repository": "run-llama/llama_index",
+      "learningId": "learn-github-run-llama-llama_index",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T11:20:30.954Z",
+      "repository": "sentence-transformers/all-MiniLM-L6-v2",
+      "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

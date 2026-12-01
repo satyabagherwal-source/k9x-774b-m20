@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T11:07:04.417Z",
+  "last_updated": "2026-12-01T11:20:30.959Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -81,14 +81,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-      "content_hash": "62ebf4d93ccd7d2284a4b79ac75838acbc93530904f8df965f722e46eec5283d",
-      "verified_at": "2026-11-30T01:20:22.427Z",
+      "content_hash": "1cdd28bc5e4afb6f35d99c4ab1d627bdf62af02ad5c75c1c5eb53ed8e4ed684e",
+      "verified_at": "2026-12-01T11:20:30.958Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T01:20:22.427Z"
+      "last_updated": "2026-12-01T11:20:30.958Z"
     },
     "cross-encoder/ms-marco-MiniLM-L6-v2": {
       "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -9906,14 +9906,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-run-llama-llama_index",
-      "content_hash": "47ca01ea511b9e196133e03640f8776e166fdb9379551e635e3f6ae7a7db8de4",
-      "verified_at": "2026-11-26T16:10:58.227Z",
+      "content_hash": "0a9c710714aee401d64eab89fa8018f6850178f8fc919bcebfb3e9c02e78518c",
+      "verified_at": "2026-12-01T11:20:06.554Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T16:10:58.227Z"
+      "last_updated": "2026-12-01T11:20:06.554Z"
     },
     "vercel-labs/opensrc": {
       "repository": "vercel-labs/opensrc",

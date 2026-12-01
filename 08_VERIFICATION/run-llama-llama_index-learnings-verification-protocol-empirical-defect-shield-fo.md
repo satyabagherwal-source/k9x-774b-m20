@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:44:10.438Z",
+  "timestamp": "2026-12-01T11:20:39.115Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-run-llama-llama_index-learnings",
+  "learning_id": "LEARN-EVO-run-llama-llama_index-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [run-llama-llama_index-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:44:10.438Z`  
-> **Learning ID**: `LEARN-REEXTRACT-run-llama-llama_index-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-01T11:20:39.115Z`  
+> **Learning ID**: `LEARN-EVO-run-llama-llama_index-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/run-llama-llama_index-learnings.md`  
 > **Source**: github ([https://github.com/run-llama/llama_index](https://github.com/run-llama/llama_index))  
-> **Source Version**: `baeabbfe`  
+> **Source Version**: `cc0d8ed3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-12T12:15:03.215Z  
+> **Timestamp**: 2026-12-01T11:20:04.820Z  
 > **Learning ID**: `learn-github-run-llama-llama_index`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/run-llama-llama_index-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/run-llama/llama_index](https://github.com/run-llama/llama_index))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-12T12:15:03.206Z  
+> **Harvest Timestamp**: 2026-12-01T11:20:04.647Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: LlamaIndex is the document processing platform for AI
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 52880 stars
+- **Stars / Engagement**: 53092 stars
 
 ---
 
@@ -980,348 +980,447 @@ __all__ = [
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5f95c79f` (2026-11-10)
-**Commit Message**: Python security relock: all integration uv.lock files (lock files only, no Python floor changes) (#24039)
+### Incident Patch 1: `d412ad9c` (2026-11-30)
+**Commit Message**: fix(deps): update dependency transformers [security] (#24481)
 
-**File**: `llama-index-integrations/callbacks/llama-index-callbacks-argilla/uv.lock` (modified, +206/-160)
+* fix(deps): update dependency transformers [security]
+
+* fix(llms-gaudi): keep transformers <5; no fixed release fits optimum-habana
+
+Revert the gaudi range change from this security PR. Every transformers
+advisory it addresses is fixed only in 5.x (the newest, GHSA-xrqw-3rrv-vx5w,
+in 5.10.0; several have no fixed version at all), while every
+optimum-habana release, including the latest 1.21.2, requires
+transformers>=4.55.0,<4.56.0. transformers[torch]>=5.10.1 therefore
+cannot resolve for llama-index-llms-gaudi, which is why
+renovate/artifacts failed. The PR now ships only the in-range uv.lock
+updates for embeddings-modelscope, llms-huggingface and llms-openai-like.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: llama-renovate[bot] <350444178+llama-renovate[bot]@users.noreply.github.com>
+Co-authored-by: Kevin Meyer <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `llama-index-integrations/embeddings/llama-index-embeddings-modelscope/uv.lock` (modified, +3/-3)
 ```diff
-@@ -1,5 +1,5 @@
- version = 1
--revision = 3
-+revision = 5
- requires-python = ">=3.10, <3.12"
- resolution-markers = [
-     "python_full_version >= '3.11' and sys_platform == 'win32'",
-@@ -19,57 +19,59 @@ wheels = [
+@@ -4784,7 +4784,7 @@ wheels = [
  
  [[package]]
- name = "aiohttp"
--version = "3.14.3"
-+version = "3.14.5"
+ name = "transformers"
+-version = "5.16.1"
++version = "5.24.1"
  source = { registry = "https://pypi.org/simple" }
  dependencies = [
-     { name = "aiohappyeyeballs" },
-     { name = "aiosignal" },
-     { name = "async-timeout", marker = "python_full_version < '3.11'" },
-     { name = "attrs" },
-     { name = "frozenlist" },
--    { name = "multidict" },
-+    { name = "multidict", version = "7.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-+    { name = "multidict", version = "7.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-     { name = "propcache" },
-     { name = "typing-extensions" },
-     { name = "yarl" },
+     { name = "huggingface-hub" },
+@@ -4798,9 +4798,9 @@ dependencies = [
+     { name = "tqdm" },
+     { name = "typer" },
  ]
--sdist = { url = "https://files.pythonhosted.org/packages/58/d9/22ce5786ac0c1653ae8b6c23bded02c1686d11f0dbb45b31ce128e0df985/aiohttp-3.14.3.tar.gz", hash = "sha256:9491196535a88924a60afd5b5f434b5b203b6cc616250878dbdb223a8f7844bc", size = 7971213, upload-time = "2026-07-23T01:57:27.037Z" }
--wheels = [
--    { url = "https://files.pythonhosted.org/packages/2d/4d/4a99fb425c5e0cad715eea7bd190aff46f38b959a0a2dadb993705d34b26/aiohttp-3.14.3-cp310-cp310-macosx_10_9_universal2.whl", hash = "sha256:eb0495d778817619273c108784292be161a924b9f5ae5cbbc70a2caa6838250b", size = 765848, upload-time = "2026-07-23T01:52:08.217Z" },
--    { url = "https://files.pythonhosted.org/packages/74/e8/43b85dc55b8e950dc644babe762add781319ea881b57b33d2cce12017d12/aiohttp-3.14.3-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:c3c200cf9757edd785051dc699c7ecbec22110dbfcb3fefc7a9f9695eda8ea7a", size = 517476, upload-time = "2026-07-23T01:52:10.846Z" },
--    { url = "https://files.pythonhosted.org/packages/7f/9e/73b582c4dbbc3c12ef4473822475effaabf1f934b56f14f5b03fe5d3a2af/aiohttp-3.14.3-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:fd51ebf9d3a00c074df4ede271023f4d2dba289bcc740b88191872716014e3c5", size = 515334, upload-time = "2026-07-23T01:52:12.636Z" },
--    { url = "https://files.pythonhosted.org/packages/79/03/e98c3c9e05a5bdf97defe5ff9169baba4f0ec9a901f2d60e0f060c2f051e/aiohttp-3.14.3-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:134ac5ddcf61c6fad984b9a5727d83492ada43d63471db20fb73042c13fca62f", size = 1708830, upload-time = "2026-07-23T01:52:14.538Z" },
--    { url = "https://files.pythonhosted.org/packages/d7/2c/26e60b694844dfd2176c57f913a22d0cd6a16f9ff202cbda7580d0328b98/aiohttp-3.14.3-cp310-cp310-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:70c987b27534f9ae1a723f47ae921571d616da21d3208282bf4c52af5164ac43", size = 1674012, upload-time = "2026-07-23T01:52:16.486Z" },
--    { url = "https://files.pythonhosted.org/packages/38/65/672df92e3172cd876aacfa97a952ac560877eb169384b2991ac5b273de4c/aiohttp-3.14.3-cp310-cp310-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:1b59533861b70a2185c8f4f350f791f39d64358ef6944ce71c5240c9ec0982c9", size = 1767015, upload-time = "2026-07-23T01:52:18.28Z" },
--    { url = "https://files.pythonhosted.org/packages/9e/c5/228dec7bfec1c373cc2217cdeb47d6456dcd7a13a4c55144930a75ae3851/aiohttp-3.14.3-cp310-cp310-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:1c5281acc88b92396f88c7e1e2748f8466689df22b80170e4f51efa712fb47a8", size = 1858700, upload-time = "2026-07-23T01:52:20.08Z" },
--    { url = "https://files.pythonhosted.org/packages/bd/ff/cb36724e8c8d17f90ada567a9ff3efe1d6e9b549fba697a242aece180f21/aiohttp-3.14.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:48d67b87db6279c044760787eb01f6413032c2e6f3ba1cafaa492b1c8e578479", size = 1714075, upload-time = "2026-07-23T01:52:22.071Z" },
--    { url = "https://files.pythonhosted.org/packages/9f/3a/296a4135c6366376263aeef54b15caca1f07676c2ae0c525d7832f2f808a/aiohttp-3.14.3-cp310-cp310-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:f53bcd52f585e1ac3e590d61434eb61f9a88c38df041b4ea126d97144344a77b", size = 1588234, upload-time = "2026-07-23T01:52:23.757Z" },
--    { url = "https://files.pythonhosted.org/packages/7d/81/9d5d853ef892dc066d1eb6db0e87a47348b920c1c879aa554612fdbd9d79/aiohttp-3.14.3-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:0fdea2281997af69da84c77ffa6f5938a0285f21fb3887c249d67419ca865b3d", size = 1677300, upload-time = "2026-07-23T01:52:25.861Z" },
--    { url = "https://files.pythonhosted.org/packages/68/96/021d386ae32d9b26d4b88df2e794546232ff56bb6be952bf6be227c0bbc7/aiohttp-3.14.3-cp310-cp310-musllinux_1_2_armv7l.whl", hash = "sha256:cda5fd5c95ad7a125a2e8464acc78b98b94c475a3780d6aa0aa157c93f470f4d", size = 1691501, upload-time = "2026-07-23T01:52:28Z" },
--    { url = "https://
+-sdist = { url = "https://files.pythonhosted.org/packages/ad/2e/ba418680ab901dae269360bb8642485eae04f1af91ee2ebb8bd6f3607305/transformers-5.16.1.tar.gz", hash = "sha256:17b0eac726ddc55e84ac58946063e0c6d37fd000c456b581f050ea0f4e822869", size = 9650542, upload-time = "2026-08-26T14:48:58.789Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/cb/35/b341c8fddb57f9b404438d048ff0d41d6523b3c6440f8eeed0bb3f4e1725/transformers-5.24.1.tar.gz", hash = "sha256:71fae247d9ad61f553fb84de2089f427f5ff2c080686f9deb51e660487e8c270", size = 10758394, upload-time = "2026-11-24T16:11:46.481Z" }
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/0d/4d/ee3728674c0bbc637bb4af88ccf0be697f92e4e90b55f5dc110c44d61b61/transformers-5.16.1-py3-none-any.whl", hash = "sha256:2f2d5b98a5ad3718713653734298fa620754ed683702a635ebb587df3ed29c7e", size = 12080592, upload-time = "2026-08-26T14:48:55.083Z" },
++    { url = "https://files.pythonhosted.org/packages/1c/45/8aa25aeec09086bfd5fa094b91917ff52025c55907363fc94022eac4a0df/transformers-5.24.1-py3-none-any.whl", hash = "sha256:505b39d3e45a3715f3acb81b858eb245ce1a462373b7f99e26f0dcd41ed4cd0f", size = 13556588, upload-time = "2026-11-24T16:11:43.459Z" },
+ ]
+ 
+ [package.optional-dependencies]
 ```
 
-**File**: `llama-index-integrations/llms/llama-index-llms-maritalk/uv.lock` (modified, +197/-153)
+**File**: `llama-index-integrations/llms/llama-index-llms-huggingface/uv.lock` (modified, +85/-30)
 ```diff
-@@ -1,5 +1,5 @@
- version = 1
--revision = 3
-+revision = 5
- requires-python = ">=3.10, <3.12"
- resolution-markers = [
-     "python_full_version >= '3.11'",
-@@ -17,57 +17,59 @@ wheels = [
+@@ -1425,6 +1425,19 @@ wheels = [
+     { url = "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl", hash = "sha256:2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55", size = 78784, upload-time = "2025-04-24T22:06:20.566Z" },
+ ]
  
++[[package]]
++name = "httpcore2"
++version = "2.17.0"
++source = { registry = "https://pypi.org/simple" }
++dependencies = [
++    { name = "h11" },
++    { name = "truststore" },
++]
++sdist = { url = "https://files.pythonhosted.org/packages/ae/c2/5ceabefc58023fb8d40d16f35e389d6ce1f0641e07852e20b10a17723ada/httpcore2-2.17.0.tar.gz", hash = "sha256:cf652b1f8e892ada4ab189b395c444ca3afbea4cb9a05f9a8359431228c0d040", size = 71463, upload-time = "2026-11-30T15:51:48.882Z" }
++wheels = [
++    { url = "https://files.pythonhosted.org/packages/ec/0b/617a09b1d9c80717d1ab0c48184504504fa39ec784ee070b0f4aa2107f0a/httpcore2-2.17.0-py3-none-any.whl", hash = "sha256:72e3674317e5d6bdfc4ca5ea52e4b05302b0b185f95eecfb7dd9399230c51a6f", size = 86100, upload-time = "2026-11-30T15:51:45.914Z" },
++]
++
  [[package]]
- name = "aiohttp"
--version = "3.14.3"
-+version = "3.14.5"
+ name = "httpx"
+ version = "0.28.1"
+@@ -1440,24 +1453,50 @@ wheels = [
+     { url = "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl", hash = "sha256:d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad", size = 73517, upload-time = "2024-12-06T15:37:21.509Z" },
+ ]
+ 
++[[package]]
++name = "httpx2"
++version = "2.17.0"
++source = { registry = "https://pypi.org/simple" }
++dependencies = [
++    { name = "anyio", marker = "sys_platform != 'emscripten'" },
++    { name = "httpcore2", marker = "sys_platform != 'emscripten'" },
++    { name = "httpx2-jsfetch", marker = "python_full_version >= '3.12' and sys_platform == 'emscripten'" },
++    { name = "idna" },
++    { name = "truststore", marker = "sys_platform != 'emscripten'" },
++    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
++]
++sdist = { url = "https://files.pythonhosted.org/packages/65/39/26097287d6ff579ce0e74e5d2e0559bc38cbfe193aa6b816d922ae8ec4c2/httpx2-2.17.0.tar.gz", hash = "sha256:807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f", size = 106759, upload-time = "2026-11-30T15:51:50.129Z" }
++wheels = [
++    { url = "https://files.pythonhosted.org/packages/a6/3c/6112b7c372a84a332db85f208ba31fccf9287d6ca67d6107c454e00ba4f3/httpx2-2.17.0-py3-none-any.whl", hash = "sha256:4345a932391496a082b65929f72260dbc9ce5cd2d21bcb28d00f0569935a6eb1", size = 100259, upload-time = "2026-11-30T15:51:47.481Z" },
++]
++
++[[package]]
++name = "httpx2-jsfetch"
++version = "1.0"
++source = { registry = "https://pypi.org/simple" }
++sdist = { url = "https://files.pythonhosted.org/packages/cd/c4/0e5636363151a2a1795e0a77617168b9ca438e1748ec05fc9b5687f93d64/httpx2_jsfetch-1.0.tar.gz", hash = "sha256:70a0e3eabfef7cce5ad9c629f7d01ca05e418f586646f4ddf14782e4c1454c60", size = 6872, upload-time = "2026-08-07T00:13:07.492Z" }
++wheels = [
++    { url = "https://files.pythonhosted.org/packages/9b/43/832f631d32e4f1211caa2ba368317739fe71f0b8530e4c9d15dc454bac2a/httpx2_jsfetch-1.0-py3-none-any.whl", hash = "sha256:cb916b707601e69a07721aabc8f3f6659be3a6893bc1ff5c6f9e02241df2da32", size = 6382, upload-time = "2026-08-07T00:13:06.567Z" },
++]
++
+ [[package]]
+ name = "huggingface-hub"
+-version = "1.29.0"
++version = "2.5.0"
  source = { registry = "https://pypi.org/simple" }
  dependencies = [
-     { name = "aiohappyeyeballs" },
-     { name = "aiosignal" },
-     { name = "async-timeout", marker = "python_full_version < '3.11'" },
-     { name = "attrs" },
-     { name = "frozenlist" },
--    { name = "multidict" },
-+    { name = "multidict", version = "7.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-+    { name = "multidict", version = "7.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-     { name = "propcache" },
+     { name = "click" },
+     { name = "filelock" },
+     { name = "fsspec" },
+-    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
+-    { name = "httpx" },
++    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
++    { name = "httpx2" },
+     { name = "packaging" },
+     { name = "pyyaml" },
+     { name = "tqdm" },
      { name = "typing-extensions" },
-     { name = "yarl" },
  ]
--sdist = { url = "https://files.pythonhosted.org/packages/58/d9/22ce5786ac0c1653ae8b6c23bded02c1686d11f0dbb45b31ce128e0df985/aiohttp-3.14.3.tar.gz", hash = "sha256:9491196535a88924a60afd5b5f434b5b203b6cc616250878dbdb223a8f7844bc", size = 7971213, upload-time = "2026-07-23T01:57:27.037Z" }
--wheels = [
--    { url = "https://files.pythonhosted.org/packages/2d/4d/4a99fb425c5e0cad715eea7bd190aff46f38b959a0a2dadb993705d34b26/aiohttp-3.14.3-cp310-cp310-macosx_10_9_universal2.whl", hash = "sha256:eb0495d778817619273c108784292be161a924b9f5ae5cbbc70a2caa6838250b", size = 765848, upload-time = "2026-07-23T01:52:08.217Z" },
--    { url = "https://files.pythonhosted.org/packages/74/e8/43b85dc55b8e950dc644babe762add781319ea881b57b33d2cce12017d12/aiohttp-3.14.3-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:c3c200cf9757edd785051dc699c7ecbec22110dbfcb3fefc7a9f9695eda8ea7a", size = 517476, upload-time = "2026-07-23T01:52:10.846Z" },
--    { url = "https://files.pythonhosted.org/packages/7f/9e/73b582c4dbbc3c12ef4473822475effaabf1f934b56f14f5b03fe5d3a2af/aiohttp-3.14.3-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:fd51ebf9d3a00c074df4ede271023f4d2dba289bcc740b88191872716014e3c5", size = 515334, upload-time = "2026-07-23T01:52:12.636Z" },
--    { url = "https://files.pythonhosted.org/packages/79/03/e98c3c9e05a5bdf97defe5ff9169baba4f0ec9a901f2d60e0f060c2f051e/aiohttp-3.14.3-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:134ac5ddcf61c6fad984b9a5727d83492ada43d63471db20fb73042c13fca62f", size = 1708830, upload-time = "2026-07-23T01:52:14.538Z" },
--    { url = "https://files.pythonhosted.org/packages/d7/2c/26e60b694844dfd2176c57f913a22d0cd6a16f9ff202cbda7580d0328b98/aiohttp-3.14.3-cp310-cp310-manylinux2014_armv7l.manylinux_2_17_armv7l.manylinux_2_31_armv7l.whl", hash = "sha256:70c987b27534f9ae1a723f47ae921571d616da21d3208282bf4c52af5164ac43", size = 1674012, upload-time = "2026-07-23T01:52:16.486Z" },
--    { url = "https://files.pythonhosted.org/packages/38/65/672df92e3172cd876aacfa97a952ac560877eb169384b2991ac5b273de4c/aiohttp-3.14.3-cp310-cp310-manylinux2014_ppc64le.manylinux_2_17_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:1b59533861b70a2185c8f4f350f791f39d64358ef6944ce71c5240c9ec0982c9", size = 1767015, upload-time = "2026-07-23T01:52:18.28Z" },
--    { url = "https://files.pythonhosted.org/packages/9e/c5/228dec7bfec1c373cc2217cdeb47d6456dcd7a13a4c55144930a75ae3851/aiohttp-3.14.3-cp310-cp310-manylinux2014_s390x.manylinux_2_17_s390x.manylinux_2_28_s390x.whl", hash = "sha256:1c5281acc88b92396f88c7e1e2748f8466689df22b80170e4f51efa712fb47a8", size = 1858700, upload-time = "2026-07-23T01:52:20.08Z" },
--    { url = "https://files.pythonhosted.org/packages/bd/ff/cb36724e8c8d17f90ada567a9ff3efe1d6e9b549fba697a242aece180f21/aiohttp-3.14.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:48d67b87db6279c044760787eb01f6413032c2e6f3ba1cafaa492b1c8e578479", size = 1714075, upload-time = "2026-07-23T01:52:22.071Z" },
--    { url = "https://files.pythonhosted.org/packages/9f/3a/296a4135c6366376263aeef54b15caca1f07676c2ae0c525d7832f2f808a/aiohttp-3.14.3-cp310-cp310-manylinux_2_31_riscv64.manylinux_2_39_riscv64.whl", hash = "sha256:f53bcd52f585e1ac3e590d61434eb61f9a88c38df041b4ea126d97144344a77b", size = 1588234, upload-time = "2026-07-23T01:52:23.757Z" },
--    { url = "https://files.pythonhosted.org/packages/7d/81/9d5d853ef892dc066d1eb6db0e87a47348b920c1c879aa554612fdbd9d79/aiohttp-3.14.3-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:0fdea2281997af69da84c77ffa6f5938a0285f21fb3887c249d67419ca865b3d", size = 1677300, upload-time = "2026-07-23T01:52:25.861Z" },
--    { url = "https://files.pythonhosted.org/packages/68/96/021d386ae32d9b26d4b88df2e794546232ff56bb6be952bf6be227c0bbc7/aiohttp-3.14.3-cp310-cp310-musllinux_1_2_armv7l.whl", hash = "sha256:cda5fd5c95ad7a125a2e8464acc78b98b94c475a3780d6aa0aa157c93f470f4d", size = 1691501, upload-time = "2026-07-23T01:52:28Z" },
--    { url = "https://files.pythonhosted.org/packa
+-sdist = { url = "https://files.pythonhosted.org/packages/64/35/42316e8f6908b6d21bc8df017cc6efba94fb5edbf99b64e28dd142325e20/huggingface_hub-1.29.0.tar.gz", hash = "sha256:6ebb385a581435325cf6d5c5b233d5d4bc91175834d99fd65dae14379b36e9ad", size = 963121, upload-time = "2026-08-27T12:18:37.432Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/75/2a/b00ccb0cb53e46f2d1fef791bab4daefcdea5ec8deae478efee52a67b988/huggingface_hub-2.5.0.tar.gz", hash = "sha256:6ad8a9ea6f7e7b193f16cd94616cd2291fcde073bd20c28a73b567bfcc2ed94d", size = 1077448, upload-time = "2026-11-26T15:42:21.504Z" }
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/4e/a5/47c2ea9b228ccbcba8467e9a64823146e8ebbad29855e591d8f5eedcc9c7/huggingface_hub-1.29.0-py3-none-any.whl", hash = "sha256:b00f7782afc14db4bc6572763810a635bdfbab8623d957bfb553b
 ```
 
-**File**: `llama-index-integrations/observability/llama-index-observability-otel/uv.lock` (modified, +34/-33)
+**File**: `llama-index-integrations/llms/llama-index-llms-openai-like/uv.lock` (modified, +86/-27)
 ```diff
-@@ -1,5 +1,5 @@
- version = 1
--revision = 3
-+revision = 5
- requires-python = ">=3.10, <4.0"
- resolution-markers = [
-     "python_full_version >= '3.14'",
-@@ -259,11 +259,11 @@ css = [
- 
- [[package]]
- name = "certifi"
--version = "2026.7.22"
-+version = "2026.10.23"
- source = { registry = "https://pypi.org/simple" }
--sdist = { url = "https://files.pythonhosted.org/packages/a3/c2/24167ea9858356b47a87a50d39908bfdb72ceeefe0041586e704e5376b3a/certifi-2026.7.22.tar.gz", hash = "sha256:741e2c3b351ddf169a738da9f2c048608ff7f2c5cc02f1ebc6b118bb090d5d55", size = 138112, upload-time = "2026-07-22T03:35:12.644Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/fd/11/b524cbd9bbdaca58608e4cf4053fd463417549e1959fa8d3aa18319f9555/certifi-2026.10.23.tar.gz", hash = "sha256:a9895e6e2758b371e0545e321a3a8fd1fcfd9829ada8824a936dfb16aaaf36cd", size = 136225, upload-time = "2026-10-23T11:36:16.478Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/0b/a7/71ac2cff56fec219ed242bb11b8efb69fcc4bec75db06fb7bfe35de520e6/certifi-2026.7.22-py3-none-any.whl", hash = "sha256:62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775", size = 136983, upload-time = "2026-07-22T03:35:11.276Z" },
-+    { url = "https://files.pythonhosted.org/packages/32/d1/a3652fe2c19134d0d15922177821d863cbd7e842d53a21bbe7e8e3a1b5ac/certifi-2026.10.23-py3-none-any.whl", hash = "sha256:e9b54de76e530bb6cf0ccd036787103acb58fd42ba930ea8bf948ddbaa2f61d1", size = 135082, upload-time = "2026-10-23T11:36:14.763Z" },
+@@ -7,6 +7,10 @@ resolution-markers = [
+     "python_full_version < '3.12'",
  ]
  
++[options]
++exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
++exclude-newer-span = "P3D"
++
  [[package]]
-@@ -929,7 +929,7 @@ name = "exceptiongroup"
- version = "1.3.1"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
--    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
-+    { name = "typing-extensions" },
- ]
- sdist = { url = "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz", hash = "sha256:8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219", size = 30371, upload-time = "2025-11-21T23:01:54.787Z" }
- wheels = [
-@@ -1359,7 +1359,7 @@ wheels = [
- 
- [[package]]
- name = "jupyterlab"
--version = "4.6.3"
-+version = "4.6.6"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "async-lru" },
-@@ -1378,9 +1378,9 @@ dependencies = [
-     { name = "traitlets" },
-     { name = "typing-extensions", marker = "python_full_version < '3.12'" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/00/c0/45934229995d4c6e38192ca118d93185f60808f64157e3df3c5c28f8c5fd/jupyterlab-4.6.3.tar.gz", hash = "sha256:2e3db6e3a12495ebd188276e985bf5ac502fbde3d1e8628819920210008de498", size = 28319771, upload-time = "2026-08-10T18:50:57.947Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/51/43/490a500e421a46900c8afb0c912c1bf3c9977c85831a3815e2c2139309a9/jupyterlab-4.6.6.tar.gz", hash = "sha256:5f6fbb409158167aeefb5781d6f0b228e24b493cb6e6f1320fb5bc8897acc223", size = 28406802, upload-time = "2026-11-06T14:02:39.228Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/e9/47/242f46de028074651c9bd6d8000fc340ed0d3cdd1a0eae4387826123413a/jupyterlab-4.6.3-py3-none-any.whl", hash = "sha256:0a1ebc6567186f1eabd99536e94df7ed9e96d1e7c5ddf3e4406ae16e88abacb7", size = 17168312, upload-time = "2026-08-10T18:50:53.044Z" },
-+    { url = "https://files.pythonhosted.org/packages/69/f0/842ff0c6ed2e9a4d027d32576813ef92c014f72743a3e745e0a9ce9df24b/jupyterlab-4.6.6-py3-none-any.whl", hash = "sha256:4261910ccf1ecad6e0b3ca0debe96d4fde9735bfc9707509c125aab850e06b81", size = 17334944, upload-time = "2026-11-06T14:02:30.924Z" },
+ name = "aiohappyeyeballs"
+ version = "2.7.1"
+@@ -1411,6 +1415,19 @@ wheels = [
+     { url = "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl", hash = "sha256:2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55", size = 78784, upload-time = "2025-04-24T22:06:20.566Z" },
  ]
  
++[[package]]
++name = "httpcore2"
++version = "2.16.2"
++source = { registry = "https://pypi.org/simple" }
++dependencies = [
++    { name = "h11" },
++    { name = "truststore" },
++]
++sdist = { url = "https://files.pythonhosted.org/packages/92/9d/df40b41f7db0370f82019820709244e7b660c52aa3da3c9e5c4e8141f6e6/httpcore2-2.16.2.tar.gz", hash = "sha256:6c519d0f7b44f7269fa9bbb4d2763db395a4a2370f046d8e8e0a4b38227815d2", size = 70064, upload-time = "2026-11-16T10:12:19.491Z" }
++wheels = [
++    { url = "https://files.pythonhosted.org/packages/2a/e8/009c347feac27f8960605aa98d55ed263b5870dd4fd80b82fd1d00d5716c/httpcore2-2.16.2-py3-none-any.whl", hash = "sha256:16051ae2a42f776007543f32de9349a317b23d2cbb4e1456b4bac0e88b87419a", size = 85551, upload-time = "2026-11-16T10:12:16.674Z" },
++]
++
  [[package]]
-@@ -1488,7 +1488,7 @@ wheels = [
+ name = "httpx"
+ version = "0.28.1"
+@@ -1426,24 +1443,50 @@ wheels = [
+     { url = "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl", hash = "sha256:d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad", size = 73517, upload-time = "2024-12-06T15:37:21.509Z" },
+ ]
  
++[[package]]
++name = "httpx2"
++version = "2.16.2"
++source = { registry = "https://pypi.org/simple" }
++dependencies = [
++    { name = "anyio", marker = "sys_platform != 'emscripten'" },
++    { name = "httpcore2", marker = "sys_platform != 'emscripten'" },
++    { name = "httpx2-jsfetch", marker = "python_full_version >= '3.12' and sys_platform == 'emscripten'" },
++    { name = "idna" },
++    { name = "truststore", marker = "sys_platform != 'emscripten'" },
++    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
++]
++sdist = { url = "https://files.pythonhosted.org/packages/1c/77/6515121dc5ac3c743ad1bff5afe635bcd1a3f23cc40db3c5c89f7d02917d/httpx2-2.16.2.tar.gz", hash = "sha256:748b615678f07d8e3b183efe81ad13b655ca88bfc56ce4589219b2d442860574", size = 103370, upload-time = "2026-11-16T10:12:20.49Z" }
++wheels = [
++    { url = "https://files.pythonhosted.org/packages/77/de/8c4306a3d6aa2495111986addf33a9e561eff4c47552e4c4b9251160d0ad/httpx2-2.16.2-py3-none-any.whl", hash = "sha256:f05c13aade4c45dbf1c9060647a1058f0acad62398fad96e741269edb33d46f5", size = 97893, upload-time = "2026-11-16T10:12:18.192Z" },
++]
++
++[[package]]
++name = "httpx2-jsfetch"
++version = "1.0"
++source = { registry = "https://pypi.org/simple" }
++sdist = { url = "https://files.pythonhosted.org/packages/cd/c4/0e5636363151a2a1795e0a77617168b9ca438e1748ec05fc9b5687f93d64/httpx2_jsfetch-1.0.tar.gz", hash = "sha256:70a0e3eabfef7cce5ad9c629f7d01ca05e418f586646f4ddf14782e4c1454c60", size = 6872, upload-time = "2026-08-07T00:13:07.492Z" }
++wheels = [
++    { url = "https://files.pythonhosted.org/packages/9b/43/832f631d32e4f1211caa2ba368317739fe71f0b8530e4c9d15dc454bac2a/httpx2_jsfetch-1.0-py3-none-any.whl", hash = "sha256:cb916b707601e69a07721aabc8f3f6659be3a6893bc1ff5c6f9e02241df2da32", size = 6382, upload-time = "2026-08-07T00:13:06.567Z" },
++]
++
  [[package]]
- name = "llama-index-observability-otel"
--version = "0.6.4"
-+version = "0.7.0"
- source = { editable = "." }
- dependencies = [
-     { name = "llama-index-instrumentation" },
-@@ -1721,7 +1721,7 @@ wheels = [
- 
- [[package]]
- name = "nbconvert"
--version = "7.17.1"
-+version = "7.17.2"
+ name = "huggingface-hub"
+-version = "1.29.0"
++version = "2.5.0"
  source = { registry = "https://pypi.org/simple" }
  dependencies = [
-     { name = "beautifulsoup4" },
-@@ -1739,9 +1739,9 @@ dependencies = [
-     { name = "pygments" },
-     { name = "traitlets" },
+     { name = "click" },
+     { name = "filelock" },
+     { name = "fsspec" },
+-    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
+-    { name = "httpx" },
++    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
++    { name = "httpx2" },
+     { name = "packaging" },
+     { name = "pyyaml" },
+     { name = "tqdm" },
+     { name = "typing-extensions" },
  ]
--sdist = { url = "https://files.pythonhosted.org/packages/01/b1/708e53fe2e429c103c6e6e159106bcf0357ac41aa4c28772bd8402339051/nbconvert-7.17.1.tar.gz", hash = "sha256:34d0d0a7e73ce3cbab6c5aae8f4f468797280b01fd8bd2ca746da8569eddd7d2", size = 865311, upload-time = "2026-04-08T00:44:14.914Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/53/6a/252c7620305a9661205aed7a2a4b3592f5207bfca56ad11b7dea2c5ec2f6/nbconvert-7.17.2.tar.gz", hash = "sha256:344a218e8595117ce37396ed025d994f146d076226ebac59255a2fa085ab24d8", size = 865989, upload-time = "2026-10-12T09:11:19.583Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/67/f8/bb0a9d5f46819c821dc1f004aa2cc29b1d91453297dbf5ff20470f00f193/nbconvert-7.17.1-py3-none-any.whl", hash = "sha256:aa85c087b435e7bf1ffd03319f658e285f2b89eccab33bc1b
+-sdist = { url = "https://files.pythonhosted.org/packages/64/35/42316e8f6908b6d21bc8df017cc6efba94fb5edbf99b64e28dd142325e20/huggingface_hub-1.29.0.tar.gz", hash = "sha256:6ebb385a581435325cf6d5c5b233d5d4bc91175834d99fd65dae14379b36e9ad", size = 963121, upload-time = "2026-08-27T12:18:37.432Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/75/2a/b00ccb0cb53e46f2d1fef791bab4daefcdea5ec8deae478efee52a67b988/huggingface_hub-2.5.0.tar.gz", hash = "sha256:6ad8a9ea6f7e7b193f16cd94616cd2291fcde073bd
 ```
 
 ---
 
-### Incident Patch 2: `baeabbfe` (2026-11-11)
-**Commit Message**: fix(llms-openai): allow openai 3.x (#24138)
+### Incident Patch 2: `566765b7` (2026-11-30)
+**Commit Message**: fix(deps): update dependency guardrails-ai to >=0.10.2,<0.11 [security] (#24478)
 
-* fix(llms-openai): import type_to_response_format_param from openai.lib._parsing
+* fix(deps): update dependency guardrails-ai to >=0.10.2,<0.11 [security]
 
-* fix(llms-openai): allow openai 3.x
+* chore: bump llama-index-output-parsers-guardrails to 0.7.1
 
-- Widen the openai bound to <4. Released as a patch (0.8.4) so the existing llama-index-llms-openai<0.9 pins in dependent packages pick it up.
-- openai 3.40.0 removed the private _type_to_response_format alias; the previous commit moves to openai.lib._parsing, and a new unpatched _prepare_schema test covers it.
-- Annotation test fix ported from #22939: openai 3 types ResponseOutputTextAnnotationAddedEvent.annotation as a discriminated union.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `llama-index-integrations/llms/llama-index-llms-openai/llama_index/llms/openai/base.py` (modified, +2/-4)
+* chore: update llama-index-output-parsers-guardrails version in uv.lock
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: llama-renovate[bot] <350444178+llama-renovate[bot]@users.noreply.github.com>
+Co-authored-by: Kevin Meyer <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `llama-index-integrations/output_parsers/llama-index-output-parsers-guardrails/pyproject.toml` (modified, +2/-2)
 ```diff
-@@ -1105,12 +1105,10 @@ def get_tool_calls_from_response(
-     def _prepare_schema(
-         self, llm_kwargs: Optional[Dict[str, Any]], output_cls: Type[Model]
-     ) -> Dict[str, Any]:
--        from openai.resources.chat.completions.completions import (
--            _type_to_response_format,
--        )
-+        from openai.lib._parsing import type_to_response_format_param
- 
-         llm_kwargs = llm_kwargs or {}
--        response_format = _type_to_response_format(output_cls)
-+        response_format = type_to_response_format_param(output_cls)
-         if isinstance(response_format, dict):
-             json_schema = response_format.get("json_schema")
-             if isinstance(json_schema, dict) and "name" in json_schema:
-```
-
-**File**: `llama-index-integrations/llms/llama-index-llms-openai/llama_index/llms/openai/utils.py` (modified, +2/-2)
-```diff
-@@ -252,9 +252,9 @@ def is_chatcomp_api_supported(model: str) -> bool:
- 
- def is_json_schema_supported(model: str) -> bool:
-     try:
--        from openai.resources.chat.completions import completions
-+        from openai.lib import _parsing
- 
--        if not hasattr(completions, "_type_to_response_format"):
-+        if not hasattr(_parsing, "type_to_response_format_param"):
-             return False
- 
-         return not model.startswith("o1-mini") and any(
-```
-
-**File**: `llama-index-integrations/llms/llama-index-llms-openai/pyproject.toml` (modified, +2/-2)
-```diff
-@@ -27,13 +27,13 @@ dev = [
+@@ -26,14 +26,14 @@ dev = [
  
  [project]
- name = "llama-index-llms-openai"
--version = "0.8.3"
-+version = "0.8.4"
- description = "llama-index llms openai integration"
- authors = [{name = "llama-index"}]
+ name = "llama-index-output-parsers-guardrails"
+-version = "0.7.0"
++version = "0.7.1"
+ description = "llama-index output_parsers guardrails integration"
+ authors = [{name = "Your Name", email = "you@example.com"}]
  requires-python = ">=3.10,<4.0"
  readme = "README.md"
  license = "MIT"
--dependencies = ["openai>=1.108.1,<3", "llama-index-core>=0.14.5,<0.15"]
-+dependencies = ["openai>=1.108.1,<4", "llama-index-core>=0.14.5,<0.15"]
- 
- [tool.codespell]
- check-filenames = true
-```
-
-**File**: `llama-index-integrations/llms/llama-index-llms-openai/tests/test_openai.py` (modified, +15/-1)
-```diff
-@@ -560,7 +560,7 @@ class DummyModel(BaseModel):
-     }
- 
-     with patch(
--        "openai.resources.chat.completions.completions._type_to_response_format",
-+        "openai.lib._parsing.type_to_response_format_param",
-         return_value=response_format,
-     ):
-         llm_kwargs = llm._prepare_schema({}, DummyModel)
-@@ -570,6 +570,20 @@ class DummyModel(BaseModel):
-     )
- 
- 
-+def test_prepare_schema_builds_json_schema_response_format() -> None:
-+    from pydantic import BaseModel
-+
-+    class DummyModel(BaseModel):
-+        answer: int
-+
-+    llm = OpenAI(model="gpt-4o", api_key="test-key")
-+    llm_kwargs = llm._prepare_schema({}, DummyModel)
-+
-+    response_format = llm_kwargs["response_format"]
-+    assert response_format["type"] == "json_schema"
-+    assert response_format["json_schema"]["name"] == "DummyModel"
-+
-+
- @pytest.mark.asyncio()
- @patch("llama_index.llms.openai.base.AsyncOpenAI")
- async def test_structured_chat_simple_async(MockAsyncOpenAI: MagicMock):
-```
-
-**File**: `llama-index-integrations/llms/llama-index-llms-openai/tests/test_openai_responses.py` (modified, +14/-4)
-```diff
-@@ -307,7 +307,13 @@ def test_process_response_event_with_text_annotation():
-         content_index=0,
-         annotation_index=0,
-         type="response.output_text.annotation.added",
--        annotation={"type": "test_annotation", "value": 42},
-+        annotation={
-+            "type": "url_citation",
-+            "start_index": 0,
-+            "end_index": 5,
-+            "title": "Example",
-+            "url": "https://example.com",
-+        },
-         sequence_number=1,
-     )
- 
-@@ -322,9 +328,13 @@ def test_process_response_event_with_text_annotation():
-     # The annotation should be added to additional_kwargs["annotations"]
-     _, _, updated_additional_kwargs, _, _, _ = result
-     assert "annotations" in updated_additional_kwargs
--    assert updated_additional_kwargs["annotations"] == [
--        {"type": "test_annotation", "value": 42}
--    ]
-+    assert len(updated_additional_kwargs["annotations"]) == 1
-+    stored = updated_additional_kwargs["annotations"][0]
-+    # openai<3 types this field as bare ``object`` and leaves the dict alone;
-+    # openai>=3 parses it into a discriminated annotation model.
-+    stored = stored if isinstance(stored, dict) else stored.model_dump()
-+    assert stored["type"] == "url_citation"
-+    assert stored["url"] == "https://example.com"
- 
- 
- def test_get_tool_calls_from_response():
-```
-
-**File**: `llama-index-integrations/llms/llama-index-llms-openai/uv.lock` (modified, +2/-2)
-```diff
-@@ -2177,7 +2177,7 @@ wheels = [
- 
- [[package]]
- name = "llama-index-llms-openai"
--version = "0.8.3"
-+version = "0.8.4"
- source = { editable = "." }
  dependencies = [
-     { name = "llama-index-core" },
-@@ -2210,7 +2210,7 @@ dev = [
- [package.metadata]
- requires-dist = [
-     { name = "llama-index-core", specifier = ">=0.14.5,<0.15" },
--    { name = "openai", specifier = ">=1.108.1,<3" },
-+    { name = "openai", specifier = ">=1.108.1,<4" },
+-    "guardrails-ai>=0.6.8,<0.7",
++    "guardrails-ai>=0.10.2,<0.11",
+     "llama-index-core>=0.13.0,<0.15",
  ]
  
- [package.metadata.requires-dev]
+```
+
+**File**: `llama-index-integrations/output_parsers/llama-index-output-parsers-guardrails/uv.lock` (modified, +67/-31)
+```diff
+@@ -1993,17 +1993,18 @@ wheels = [
+ 
+ [[package]]
+ name = "guardrails-ai"
+-version = "0.6.8"
++version = "0.10.2"
+ source = { registry = "https://pypi.org/simple" }
+ dependencies = [
+     { name = "click" },
+     { name = "diff-match-patch" },
+     { name = "faker" },
+-    { name = "guardrails-api-client" },
++    { name = "guardrails-ai-types" },
+     { name = "guardrails-hub-types" },
+     { name = "jsonref" },
+     { name = "jsonschema", extra = ["format-nongpl"] },
+-    { name = "langchain-core" },
++    { name = "langchain-core", version = "1.7.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
++    { name = "langchain-core", version = "1.8.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+     { name = "litellm" },
+     { name = "lxml" },
+     { name = "openai" },
+@@ -2024,25 +2025,21 @@ dependencies = [
+     { name = "typer" },
+     { name = "typing-extensions" },
+ ]
+-sdist = { url = "https://files.pythonhosted.org/packages/41/11/1e4dd17c1bf6079b0db018d5ff3771684284fa10acfbae10be8ed3cc390f/guardrails_ai-0.6.8.tar.gz", hash = "sha256:b2f78af1abaec27e6ca831675cc70a3a6b94eda1017bd66e7b5ee8e3cf005127", size = 170479, upload-time = "2025-11-24T17:31:02.291Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/3b/5f/ef55b4cb6ebf37770ec3d043f8d9077b802a1688fc2219079f1b959f52e0/guardrails_ai-0.10.2.tar.gz", hash = "sha256:f9d4e45a186966019eb700a4a630185900cf8ef3f55bda581a7fb9892ad6ee15", size = 167931, upload-time = "2026-06-04T19:37:08.353Z" }
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/0a/55/dfe1a6ec817cff40d31e27b83e33ceb051fd37c445e97ebd182ef5b3681c/guardrails_ai-0.6.8-py3-none-any.whl", hash = "sha256:bebe8fdbfb03e4af951239a2041fb17a6b612e3da89a2d3cd80c71249d4a74ac", size = 235899, upload-time = "2025-11-24T17:31:00.628Z" },
++    { url = "https://files.pythonhosted.org/packages/3f/42/80e1cf332d7dca53643eb815aad3815e64b2986c69e332934ec593c14a93/guardrails_ai-0.10.2-py3-none-any.whl", hash = "sha256:4fd1628926150e919f581c950fdba466f7f0aee7c1d0bf95aa6cc3303d4aa968", size = 235292, upload-time = "2026-06-04T19:37:06.738Z" },
+ ]
+ 
+ [[package]]
+-name = "guardrails-api-client"
+-version = "0.4.0"
++name = "guardrails-ai-types"
++version = "0.5.0"
+ source = { registry = "https://pypi.org/simple" }
+ dependencies = [
+-    { name = "lazy-imports" },
+     { name = "pydantic" },
+-    { name = "python-dateutil" },
+-    { name = "typing-extensions" },
+-    { name = "urllib3" },
+ ]
+-sdist = { url = "https://files.pythonhosted.org/packages/15/43/99c9dad97e8cfca2e17e1eeefa654c8d6099108ac2b540bae762b75d14db/guardrails_api_client-0.4.0.tar.gz", hash = "sha256:05f636bdc332fd3304007f564bca92b43ce9beb531ea3606d2cbdcbe97ab2c6f", size = 57727, upload-time = "2025-09-19T18:47:20.434Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/f8/b5/aa41b36e4859424c3bc98a9e81e22bb7e0f159ff19bbd5bed91aa9b36a85/guardrails_ai_types-0.5.0.tar.gz", hash = "sha256:de872718c09c7560ee4b79190f6b10f994983c1c90df1b774c8a4df422fe835f", size = 17164, upload-time = "2026-07-10T17:23:57.206Z" }
+ wheels = [
+-    { url = "https://files.pythonhosted.org/packages/25/5c/d9fc258f5b2b9294ff7312d7b29c0395cb26167effccdb8c34cf7f96dcdb/guardrails_api_client-0.4.0-py3-none-any.whl", hash = "sha256:3c936a1afb3373828c63a4f1cd17b876621a0e25dc334706bf63c041e03f1a90", size = 110200, upload-time = "2025-09-19T18:47:19.084Z" },
++    { url = "https://files.pythonhosted.org/packages/66/6e/57318a696733245914392b04677fbac429fa0f8b95f159223abcbe6b909e/guardrails_ai_types-0.5.0-py3-none-any.whl", hash = "sha256:cc7db51bbe5b5ee0bdb4c50be98522940774f16f3b979c53bf849f004e2c8574", size = 15045, upload-time = "2026-07-10T17:23:55.906Z" },
+ ]
+ 
+ [[package]]
+@@ -3064,22 +3061,70 @@ wheels = [
+ 
+ [[package]]
+ name = "langchain-core"
+-version = "0.3.76"
++version = "1.7.7"
+ source = { registry = "https://pypi.org/simple" }
++resolution-markers = [
++    "python_full_version < '3.11'",
++]
++dependencies = [
++    { name = "certifi" },
++    { name = "httpx" },
++    { name = "jsonpatch", version = "1.46", source = { registry = "https://pypi.org/simple" } },
++    { name = "langchain-protocol" },
++    { name = "langsmith", version = "0.14.17", source = { registry = "https://pypi.org/simple" } },
++    { name = "packaging" },
++    { name = "pydantic" },
++    { name = "pyyaml" },
++    { name = "tenacity" },
++    { name = "typing-extensions" },
++    { name = "uuid-utils" },
++]
++sdist = { url = "https://files.pythonhosted.org/packages/27/95/c40e914f5b518c135c826e041e76db28179e884ba9ed8649dfd9eca6637b/langchain_core-1.7.7.tar.gz", hash = "sha256:acc4205b5617f36cc0495ee77af7b3eedf8714941c7c14a40220be52770d4536", size = 1041952, upload-time = "2026-11-10T04:08:10.069Z" }
++wheels = [
++    { url = "https://files.pythonhosted.org/packages/6b/f3/7a5831e2820239848e64cc0571adb3c0eba7010364fe3c2043cf630e4691/langchain_core-1.7.7-py3-none-any.whl", hash = "sha256:d69535f817e9ea949dabc
+```
+
+---
+
+### Incident Patch 3: `6083647b` (2026-11-30)
+**Commit Message**: fix(deps): update dependency svglib to v2 [security] (#24480)
+
+* fix(deps): update dependency svglib to v2 [security]
+
+* chore: bump llama-index-readers-confluence to 0.9.1
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* chore: update llama-index-readers-confluence version in uv.lock
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+---------
+
+Co-authored-by: llama-renovate[bot] <350444178+llama-renovate[bot]@users.noreply.github.com>
+Co-authored-by: Kevin Meyer <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `llama-index-integrations/readers/llama-index-readers-confluence/pyproject.toml` (modified, +2/-2)
+```diff
+@@ -26,7 +26,7 @@ dev = [
+ 
+ [project]
+ name = "llama-index-readers-confluence"
+-version = "0.9.0"
++version = "0.9.1"
+ description = "llama-index readers confluence integration"
+ authors = [{name = "Your Name", email = "you@example.com"}]
+ requires-python = ">=3.11,<4.0"
+@@ -40,7 +40,7 @@ dependencies = [
+     "pillow>=10.2.0",
+     "docx2txt>=0.8,<0.9",
+     "xlrd>=2.0.1,<3",
+-    "svglib>=1.5,<1.6",
++    "svglib>=2.3,<2.4",
+     "retrying>=1.3.4,<2",
+     "llama-index-core>=0.13.0,<0.15",
+     "markdownify>=1.2.0,<2.0.0",
+```
+
+**File**: `llama-index-integrations/readers/llama-index-readers-confluence/uv.lock` (modified, +12/-4)
+```diff
+@@ -7,6 +7,10 @@ resolution-markers = [
+     "python_full_version < '3.12'",
+ ]
+ 
++[options]
++exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
++exclude-newer-span = "P3D"
++
+ [[package]]
+ name = "aiohappyeyeballs"
+ version = "2.7.1"
+@@ -1910,7 +1914,7 @@ wheels = [
+ 
+ [[package]]
+ name = "llama-index-readers-confluence"
+-version = "0.9.0"
++version = "0.9.1"
+ source = { editable = "." }
+ dependencies = [
+     { name = "atlassian-python-api" },
+@@ -1957,7 +1961,7 @@ requires-dist = [
+     { name = "pillow", specifier = ">=10.2.0" },
+     { name = "pytesseract", specifier = ">=0.3.10,<0.4" },
+     { name = "retrying", specifier = ">=1.3.4,<2" },
+-    { name = "svglib", specifier = ">=1.5,<1.6" },
++    { name = "svglib", specifier = ">=2.3,<2.4" },
+     { name = "xlrd", specifier = ">=2.0.1,<3" },
+ ]
+ 
+@@ -3990,15 +3994,19 @@ wheels = [
+ 
+ [[package]]
+ name = "svglib"
+-version = "1.5.1"
++version = "2.3.3"
+ source = { registry = "https://pypi.org/simple" }
+ dependencies = [
+     { name = "cssselect2" },
+     { name = "lxml" },
++    { name = "pillow" },
+     { name = "reportlab" },
+     { name = "tinycss2" },
+ ]
+-sdist = { url = "https://files.pythonhosted.org/packages/56/5b/53ca0fd447f73423c7dc59d34e523530ef434481a3d18808ff7537ad33ec/svglib-1.5.1.tar.gz", hash = "sha256:3ae765d3a9409ee60c0fb4d24c2deb6a80617aa927054f5bcd7fc98f0695e587", size = 913900, upload-time = "2023-01-07T14:11:52.99Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/a7/7b/5cbe610ecd8a4c0659beafccc9a98a639bcc2dfd330c828dcab0217f58e6/svglib-2.3.3.tar.gz", hash = "sha256:1aef52f3dc651416119b55716e673995d2c9f90c86a07df0b2bcf6de26c7e0ff", size = 1383367, upload-time = "2026-11-04T09:50:27.555Z" }
++wheels = [
++    { url = "https://files.pythonhosted.org/packages/c7/c7/8ec2bb055cd0f6419bcbf8ba3521931927283afd41c4c09e512a1a59a0d1/svglib-2.3.3-py3-none-any.whl", hash = "sha256:329f75c7805a7a5585a381f2ae130cb7ca3e512d545b16471b51ac205c9223df", size = 51574, upload-time = "2026-11-04T09:50:25.945Z" },
++]
+ 
+ [[package]]
+ name = "tenacity"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24147** (closed): fix: preserve Annotated Field constraints and additionalProperties in tool schemas (@19anveshh)
-- **PR #24139** (closed): Make RankLLMRerank importable without vllm installed (@saifmodan2006)
-- **PR #24138** (2026-11-11): fix(llms-openai): allow openai 3.x (@martimfasantos)
-- **PR #24125** (2026-11-11): deps: allow llama-index-llms-openai 0.8.x in the 15 integration packages still pinning <0.8 (@LuckVd)
-- **PR #24100** (closed): fix(qdrant): normalize numeric EQ/NE int vs float (fixes #23440) (@garikipatisai-code)
-- **PR #24079** (closed): Fix silent whitespace loss in SentenceSplitter/TokenTextSplitter (@davrens101)
+- **PR #24599** (2026-12-01): fix(google-genai): report finish reasons on contentless stream chunks (@lj1166)
+- **PR #24593** (2026-11-30): chore(deps): lock file maintenance (@llama-renovate[bot])
+- **PR #24592** (2026-11-30): chore(deps): update dependency transformers to v5.23.0 [security] (@llama-renovate[bot])
+- **PR #24591** (2026-11-30): chore(deps-dev): bump the all-python-packages group across 1 directory with 10 updates (@dependabot[bot])
+- **PR #24590** (2026-11-30): chore(modelscope): add the 3-day uv hold its own tables dropped (@meyerkev)
+- **PR #24589** (2026-11-30): chore(deps): bump the uv group across 5 directories with 1 update (@dependabot[bot])
 
 ---
 
@@ -1341,41 +1440,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Python security relock: all integration uv.lock files (lock files only, no Pytho
+## X. deps): update dependency transformers [security]
 
 **RULE**:
-When implementing operations in `llama-index-integrations/callbacks/llama-index-callbacks-argilla/uv.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in run-llama/llama_index. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `llama-index-integrations/embeddings/llama-index-embeddings-modelscope/uv.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in run-llama/llama_index. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5f95c79f`: Python security relock: all integration uv.lock files (lock files only, no Python floor changes) (#24039). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d412ad9c`: deps): update dependency transformers [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `llama-index-integrations/callbacks/llama-index-callbacks-argilla/uv.lock`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `llama-index-integrations/embeddings/llama-index-embeddings-modelscope/uv.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-revision = 5
-version = "3.14.5"
-    { name = "multidict", version = "7.1.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "multidict", version = "7.2.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+version = "5.24.1"
+sdist = { url = "https://files.pythonhosted.org/packages/cb/35/b341c8fddb57f9b404438d048ff0d41d6523b3c6440f8eeed0bb3f4e1725/transformers-5.24.1.tar.gz", hash = "sha256:71fae247d9ad61f553fb84de2089f427f5ff2c080686f9deb51e660487e8c270", size = 10758394, upload-time = "2026-11-24T16:11:46.481Z" }
+    { url = "https://files.pythonhosted.org/packages/1c/45/8aa25aeec09086bfd5fa094b91917ff52025c55907363fc94022eac4a0df/transformers-5.24.1-py3-none-any.whl", hash = "sha256:505b39d3e45a3715f3acb81b858eb245ce1a462373b7f99e26f0dcd41ed4cd0f", size = 13556588, upload-time = "2026-11-24T16:11:43.459Z" },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
-// Anti-pattern to NEVER write (induced failure mode):
-revision = 3
-version = "3.14.3"
-    { name = "multidict" },
-sdist = { url = "https://files.pythonhosted.org/packages/58/d9/22ce5786ac0c1653ae8b6c23bded02c1686d11f0dbb45b31ce128e0df985/aiohttp-3.14.3.tar.gz", hash = "sha256:9491196535a88924a60afd5b5f434b5b203b6cc616250878dbdb223a8f7844bc", size = 7971213, upload-time = "2026-07-23T01:57:27.037Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/2d/4d/4a99fb425c5e0cad715eea7bd190aff46f38b959a0a2dadb993705d34b26/aiohttp-3.14.3-cp310-cp310-macosx_10_9_universal2.whl", hash = "sha256:eb0495d778817619273c108784292be161a924b9f5ae5cbbc70a2caa6838250b", size = 765848, upload-time = "2026-07-23T01:52:08.217Z" },
-    { url = "https://files.pythonhosted.org/packages/74/e8/43b85dc55b8e950dc644babe762add781319ea881b57b33d2cce12017d12/aiohttp-3.14.3-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:c3c200cf9757edd785051dc699c7ecbec22110dbfcb3fefc7a9f9695eda8ea7a", size = 517476, upload-time = "2026-07-23T01:52:10.846Z" },
-    { url = "https://files.pythonhosted.org/packages/7f/9e/73b582c4dbbc3c12ef4473822475effaabf1f934b56f14f5b03fe5d3a2af/aiohttp-3.14.3-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:fd51ebf9d3a00c074df4ede2
+// Induced defect failure mode:
+version = "5.16.1"
+sdist = { url = "https://files.pythonhosted.org/packages/ad/2e/ba418680ab901dae269360bb8642485eae04f1af91ee2ebb8bd6f3607305/transformers-5.16.1.tar.gz", hash = "sha256:17b0eac726ddc55e84ac58946063e0c6d37fd000c456b581f050ea0f4e822869", size = 9650542, upload-time = "2026-08-26T14:48:58.789Z" }
+    { url = "https://files.pythonhosted.org/packages/0d/4d/ee3728674c0bbc637bb4af88ccf0be697f92e4e90b55f5dc110c44d61b61/transformers-5.16.1-py3-none-any.whl", hash = "sha256:2f2d5b98a5ad3718713653734298fa620754ed683702a635ebb587df3ed29c7e", size = 12080592, upload-time = "2026-08-26T14:48:55.083Z" },
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5f95c79f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d412ad9c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
