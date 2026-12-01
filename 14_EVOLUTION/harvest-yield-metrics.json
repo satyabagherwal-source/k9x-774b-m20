@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T22:42:08.968Z",
-  "total_cycles_completed": 14347,
-  "total_learnings_persisted": 14347,
+  "last_updated": "2026-12-01T22:52:35.625Z",
+  "total_cycles_completed": 14348,
+  "total_learnings_persisted": 14348,
   "total_rules_promoted": 12623,
   "history": [
-    {
-      "timestamp": "2026-12-01T08:54:54.351Z",
-      "repository": "Orange-OpenSource/hurl",
-      "learningId": "learn-github-orange-opensource-hurl",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T08:55:00.708Z",
       "repository": "gocd/gocd",
@@ -1403,6 +1396,13 @@
       "repository": "aws/aws-cdk",
       "learningId": "learn-github-aws-aws-cdk",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T22:52:35.625Z",
+      "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+      "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
