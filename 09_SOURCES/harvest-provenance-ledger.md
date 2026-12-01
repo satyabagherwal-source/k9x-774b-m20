@@ -14939,3 +14939,5 @@ Every entry in this ledger must capture:
 | `learn-github-buresdv-cork` | `https://github.com/buresdv/Cork` | `e20ffaec` | Multi-dimensional audit evidence | 2026-12-01T06:26:03.951Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `32611bb1` | Multi-dimensional audit evidence | 2026-12-01T06:26:12.779Z |
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `12f4c628` | Multi-dimensional audit evidence | 2026-12-01T06:44:44.783Z |
+| `learn-github-unhappychoice-gitlogue` | `https://github.com/unhappychoice/gitlogue` | `41347bb7` | Multi-dimensional audit evidence | 2026-12-01T06:56:12.415Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `65d0a67a` | Multi-dimensional audit evidence | 2026-12-01T06:56:26.558Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T06:44:58.086Z",
+  "last_updated": "2026-12-01T06:56:36.188Z",
   "total_verified_learnings": 9173,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28351,
+  "total_items": 28354,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216727,25 +216727,25 @@
       "rule_number": 8012,
       "title": "Empirical Invariant Guard in Cargo.lock",
       "source_url": "https://github.com/unhappychoice/gitlogue",
-      "source_version": "96b6ef53",
+      "source_version": "41347bb7",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-28T20:05:30.506Z"
+      "verified_at": "2026-12-01T06:56:12.056Z"
     },
     "candidate_directive-empirical-invariant-guard-in-cargo-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-cargo-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-BFYW-empirical-invariant-guard-in-cargo-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-FYLL-empirical-invariant-guard-in-cargo-lock.md",
       "title": "Empirical Invariant Guard in Cargo.lock",
       "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "2e04e6f646a45ab327ee183c3d7358229cef6cf99ff2063ad533a7380fa9463e",
+      "content_hash": "9d2f0907d1c03215db2fb3d46db93c125fef4d93b534cdd01291bb202caf1a76",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T20:05:49.598Z"
+      "persisted_at": "2026-12-01T06:56:31.983Z"
     },
     "learn-github-langchain4j-langchain4j": {
       "learning_id": "learn-github-langchain4j-langchain4j",
@@ -220127,9 +220127,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e63569dce98370a4fd1b8f5c5694906edb5be4a107f8b397e7f2f88282f0e56",
+      "content_hash": "92a391964be2cb2174d148622f726f74aa6cae6ad1251f14ca7e62ce23168614",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T06:44:57.874Z"
+      "persisted_at": "2026-12-01T06:56:35.901Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220139,9 +220139,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "daa12752def40dc6debff74ab46650b3225d03b1d80de03dad0fb351c07dafde",
+      "content_hash": "6f44ca9b240d831267ab8a234b49b006af7a3ec6a44d812a7a52d933c95a3ed5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T06:44:58.086Z"
+      "persisted_at": "2026-12-01T06:56:36.188Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -229449,8 +229449,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "bdc127dc",
-      "content_hash": "453350f713130e4027baff6ee0c4c2c35f7ee291c77c041c55e5d1e0bc69306e",
+      "source_version": "65d0a67a",
+      "content_hash": "4bbe7038eeee6210ef6ff54d2497ece73a8a36c180dcc338301f446333af9826",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -229533,6 +229533,11 @@
           "number": 11359,
           "title": "norms for agent-authored PRs and reviews",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11524,
+          "title": "halt, not panic, when a raw read finds its lease lost",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229540,7 +229545,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T11:31:01.939Z",
+      "verified_at": "2026-12-01T06:56:26.201Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229594,10 +229599,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "bdc127dc",
-      "content_hash": "457ff3cb9104a3fe6af677be74ad567d1b4d10753a2b31e0c400345432c161e4",
-      "domain_letter": "G",
-      "persisted_at": "2026-11-30T11:31:03.225Z"
+      "source_version": "65d0a67a",
+      "content_hash": "0856eec7106d9d5bb9c429e20c8b6b4d0f8f1b95a6cd5d7ba392b25b587e7853",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T06:56:27.549Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -229606,10 +229611,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "bdc127dc",
-      "content_hash": "689dffc50d241932b46938257027c7692543abf79b45699530c23519dca1af70",
+      "source_version": "65d0a67a",
+      "content_hash": "7c1c44a8f2b94e1429c6046e58006b992141c56a81d0c07df220ab5194acf1fd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T11:31:03.497Z"
+      "persisted_at": "2026-12-01T06:56:27.807Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -256282,9 +256287,9 @@
       "title": "Agent Contract: materializeinc-materialize-learnings Autonomous Specialist Persona",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "7f1b29b4b5db1a4795a9c1fae47d0057e1f4ed5d99ce8761179f7989749c3757",
-      "domain_letter": "G",
-      "persisted_at": "2026-11-30T11:31:08.199Z"
+      "content_hash": "d5d994a65983352664cd4c9b96de3fcf340f3960a2a9a205f465422791c3906a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T06:56:34.457Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea",
@@ -256294,9 +256299,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for materializeinc-materialize-learnings",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e16f1483b104e822ed47030768c4ae7f64efe4020d573f59753d7c7e5b6f291",
+      "content_hash": "e397b35a05e0287177ede15b85f6edc3c994fc1f80702afd8c9f7336a2f29079",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T11:31:08.415Z"
+      "persisted_at": "2026-12-01T06:56:34.710Z"
     },
     "learn-github-mlua-rs-mlua": {
       "learning_id": "learn-github-mlua-rs-mlua",
@@ -292073,8 +292078,8 @@
       "slug": "unhappychoice-gitlogue",
       "platform": "github",
       "source_url": "https://github.com/unhappychoice/gitlogue",
-      "source_version": "96b6ef53",
-      "content_hash": "a3763fa3e6052740537a833a4c2bec66afe65d3dc18560de53a5b5d58a638642",
+      "source_version": "41347bb7",
+      "content_hash": "c62cf5d0f98d19bb50f62abd98c187ef6d89504420ceac5393e27a21d1a2d661",
       "dossier_path": "07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md",
       "promoted_rules": [
@@ -292089,7 +292094,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T20:05:30.506Z",
+      "verified_at": "2026-12-01T06:56:12.056Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292105,10 +292110,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-unhappychoice-gitlogue-design-intelligence-unhappychoice-gitlogue-core-invariant.md",
       "title": "Design Intelligence: unhappychoice/gitlogue Core Invariants",
       "repository": "unhappychoice/gitlogue",
-      "source_version": "96b6ef53",
-      "content_hash": "6d0fbdafff295bf67674ce019942971d17d8bdd2ec649db06ef4f6943511e9a8",
+      "source_version": "41347bb7",
+      "content_hash": "6d4ee4b0901d84dd54a6b9238ca97f758a320b622efc3bc68d3d945112bcaed0",
       "domain_letter": "F",
-      "persisted_at": "2026-11-28T20:05:31.222Z"
+      "persisted_at": "2026-12-01T06:56:13.098Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue",
@@ -292117,10 +292122,10 @@
       "relative_path": "08_VERIFICATION/unhappychoice-gitlogue-verification-protocol-empirical-defect-shield-for-unhappy.md",
       "title": "Verification Protocol: Empirical Defect Shield for unhappychoice/gitlogue",
       "repository": "unhappychoice/gitlogue",
-      "source_version": "96b6ef53",
-      "content_hash": "aa7671494d334064bf0e9296421c5365bc08a3d001678d2c8f1992e43c66c034",
+      "source_version": "41347bb7",
+      "content_hash": "64c97cd9aa2b630bdfe4ccbed44db522187177caf68f5e23765b81441bdcd696",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:05:31.409Z"
+      "persisted_at": "2026-12-01T06:56:13.391Z"
     },
     "rule-9126": {
       "learning_id": "rule-9126",
@@ -292182,9 +292187,9 @@
       "title": "Design Intelligence: unhappychoice-gitlogue-learnings Core Invariants",
       "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e9a1373a65b9ddbbeb8660888d30c82b98eb47c588b57fcc0f9858dcbc07bf7",
+      "content_hash": "51706b501fedae1528e91becc5a2b0446f3c52acce0f8aeee150d5dae4303ed7",
       "domain_letter": "F",
-      "persisted_at": "2026-11-28T20:05:49.820Z"
+      "persisted_at": "2026-12-01T06:56:32.302Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-unhappychoice-gitlogue-learnin",
@@ -292194,9 +292199,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for unhappychoice-gitlogue-learnings",
       "repository": "unhappychoice-gitlogue-learnings",
       "source_version": "HEAD",
-      "content_hash": "75589df84f0757e48510f758a5b46801a57c40517b8814757f91131090fecc65",
+      "content_hash": "8cb273ecf974720c822e0b2550892414c212df4631f01eff945479102224b806",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:05:50.026Z"
+      "persisted_at": "2026-12-01T06:56:32.593Z"
     },
     "learn-huggingface-efficient-large-model-open-h3-regenerate-2k": {
       "learning_id": "learn-huggingface-efficient-large-model-open-h3-regenerate-2k",
@@ -319443,10 +319448,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-materializeinc-materialize-technical-construction-intelligence-materializeinc-ma.md",
       "title": "Technical Construction Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "f89b086a",
-      "content_hash": "500f1bb3f8a90ac95e6bcbd740ffb57742ad6cdefa865c492f193342967eaa75",
+      "source_version": "65d0a67a",
+      "content_hash": "ecae3037a516eff86b98068fdc12b409b7c0829efd6474b7da3279da84cd3e21",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T18:45:26.497Z"
+      "persisted_at": "2026-12-01T06:56:27.258Z"
     },
     "candidate_directive-deps-update-dependency-faker-js-faker-to-v10-security": {
       "item_id": "candidate_directive-deps-update-dependency-faker-js-faker-to-v10-security",
@@ -319468,9 +319473,9 @@
       "title": "Technical Construction Intelligence: materializeinc-materialize-learnings Core Invariants",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "3353fb0ef179b4e119417cf7f89d237d30d19d4958df1d8f108030bee59d4123",
+      "content_hash": "2438570555b3d9e4efb34e3375fa1848f56911701d894adeef39ca9b8d3710a8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T18:45:31.106Z"
+      "persisted_at": "2026-12-01T06:56:34.175Z"
     },
     "rule-9716": {
       "learning_id": "rule-9716",
@@ -353289,13 +353294,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-12V9-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-G1DC-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "557a870f079935fb33c261f867bb22d6de69dbbfd3c57832dfbddaccccd3f895",
+      "content_hash": "7255051bbb6a8040c9949c2f185639ffe036ea3414143614d43ae62935218f79",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T06:44:57.669Z"
+      "persisted_at": "2026-12-01T06:56:35.569Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -390968,6 +390973,44 @@
       "content_hash": "e52dc0e13f09d7befc416fc25b678f8ae447ffe7b36672db5553b9da3cf9db92",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T06:44:55.516Z"
+    },
+    "rule-11524": {
+      "learning_id": "rule-11524",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11524,
+      "title": "halt, not panic, when a raw read finds its lease lost",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "65d0a67a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T06:56:26.201Z"
+    },
+    "candidate_directive-halt-not-panic-when-a-raw-read-finds-its-lease-lost": {
+      "item_id": "candidate_directive-halt-not-panic-when-a-raw-read-finds-its-lease-lost",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FUP3-halt-not-panic-when-a-raw-read-finds-its-lease-lost.md",
+      "title": "halt, not panic, when a raw read finds its lease lost",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "65d0a67a",
+      "content_hash": "ac8e8e839837398e0830d81aa60f8f4d2cd84a2adb73b20eee40bdc9e3917b21",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T06:56:26.920Z"
+    },
+    "candidate_directive-persist-halt-not-panic-when-a-raw-read-finds-its-lease-lost": {
+      "item_id": "candidate_directive-persist-halt-not-panic-when-a-raw-read-finds-its-lease-lost",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G022-persist-halt-not-panic-when-a-raw-read-finds-its-lease-lost.md",
+      "title": "persist: halt, not panic, when a raw read finds its lease lost",
+      "repository": "materializeinc-materialize-learnings",
+      "source_version": "HEAD",
+      "content_hash": "99c7ce296764e697a7e3402d2dfd2774cbd7b7a5cc43114ebd45ff35f94cfe52",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T06:56:33.867Z"
     }
   },
   "ai-builder-brain": {

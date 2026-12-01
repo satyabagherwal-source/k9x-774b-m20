@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T20:05:49.477Z",
+  "timestamp": "2026-12-01T06:56:31.773Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-unhappychoice-gitlogue-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [unhappychoice-gitlogue-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T20:05:49.477Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T06:56:31.773Z`  
 > **Learning ID**: `LEARN-EVO-unhappychoice-gitlogue-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md`  
 > **Source**: github ([https://github.com/unhappychoice/gitlogue](https://github.com/unhappychoice/gitlogue))  
-> **Source Version**: `96b6ef53`  
+> **Source Version**: `41347bb7`  
 > **License**: ISC  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T20:05:29.979Z  
+> **Timestamp**: 2026-12-01T06:56:11.181Z  
 > **Learning ID**: `learn-github-unhappychoice-gitlogue`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/unhappychoice-gitlogue-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/unhappychoice/gitlogue](https://github.com/unhappychoice/gitlogue))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T20:05:29.975Z  
+> **Harvest Timestamp**: 2026-12-01T06:56:11.000Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2530,40 +2530,40 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `96b6ef53` (2026-11-28)
-**Commit Message**: Merge pull request #269 from unhappychoice/dependabot/cargo/anyhow-1.0.105
+### Incident Patch 1: `41347bb7` (2026-11-30)
+**Commit Message**: Merge pull request #270 from unhappychoice/dependabot/cargo/tree-sitter-scala-0.26.14
 
-chore(deps): bump anyhow from 1.0.104 to 1.0.105
+chore(deps): bump tree-sitter-scala from 0.26.13 to 0.26.14
 
 **File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -78,9 +78,9 @@ dependencies = [
+@@ -2308,9 +2308,9 @@ dependencies = [
  
  [[package]]
- name = "anyhow"
--version = "1.0.104"
-+version = "1.0.105"
+ name = "tree-sitter-scala"
+-version = "0.26.13"
++version = "0.26.14"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
-+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
- 
- [[package]]
- name = "approx"
+-checksum = "3a50564a8d499f956174da3bdff36b32d99c3cf713cd8e44337a61f8fc46b60d"
++checksum = "1221e084be69d1a111bdfbe272395fb980d94703334ef0aafb178477a0f040a3"
+ dependencies = [
+  "cc",
+  "tree-sitter-language",
 ```
 
 ---
 
-### Incident Patch 2: `9f692fc7` (2026-11-27)
-**Commit Message**: chore(deps): bump anyhow from 1.0.104 to 1.0.105
+### Incident Patch 2: `7962bd6f` (2026-11-30)
+**Commit Message**: chore(deps): bump tree-sitter-scala from 0.26.13 to 0.26.14
 
-Bumps [anyhow](https://github.com/dtolnay/anyhow) from 1.0.104 to 1.0.105.
-- [Release notes](https://github.com/dtolnay/anyhow/releases)
-- [Commits](https://github.com/dtolnay/anyhow/compare/1.0.104...1.0.105)
+Bumps [tree-sitter-scala](https://github.com/tree-sitter/tree-sitter-scala) from 0.26.13 to 0.26.14.
+- [Release notes](https://github.com/tree-sitter/tree-sitter-scala/releases)
+- [Commits](https://github.com/tree-sitter/tree-sitter-scala/compare/v0.26.13...v0.26.14)
 
 ---
 updated-dependencies:
-- dependency-name: anyhow
-  dependency-version: 1.0.105
+- dependency-name: tree-sitter-scala
+  dependency-version: 0.26.14
   dependency-type: direct:production
   update-type: version-update:semver-patch
 ...
@@ -2572,27 +2572,27 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 **File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -78,9 +78,9 @@ dependencies = [
+@@ -2308,9 +2308,9 @@ dependencies = [
  
  [[package]]
- name = "anyhow"
--version = "1.0.104"
-+version = "1.0.105"
+ name = "tree-sitter-scala"
+-version = "0.26.13"
++version = "0.26.14"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
-+checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
- 
- [[package]]
- name = "approx"
+-checksum = "3a50564a8d499f956174da3bdff36b32d99c3cf713cd8e44337a61f8fc46b60d"
++checksum = "1221e084be69d1a111bdfbe272395fb980d94703334ef0aafb178477a0f040a3"
+ dependencies = [
+  "cc",
+  "tree-sitter-language",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #270** (2026-11-30): chore(deps): bump tree-sitter-scala from 0.26.13 to 0.26.14 (@dependabot[bot])
 - **PR #269** (2026-11-28): chore(deps): bump anyhow from 1.0.104 to 1.0.105 (@dependabot[bot])
 - **PR #268** (2026-11-26): chore(deps): bump globset from 0.4.21 to 0.4.22 (@dependabot[bot])
 - **PR #267** (2026-11-23): chore(deps): bump ctrlc from 3.5.2 to 3.5.3 (@dependabot[bot])
 - **PR #266** (2026-11-23): chore(deps): bump tree-sitter-php from 0.25.1 to 0.25.2 (@dependabot[bot])
 - **PR #265** (2026-11-23): chore(deps): bump tree-sitter-erlang from 0.21.0 to 0.22.0 (@dependabot[bot])
-- **PR #264** (2026-11-23): chore(deps): bump tree-sitter-c-sharp from 0.23.5 to 0.24.0 (@dependabot[bot])
 
 ---
 
@@ -2618,7 +2618,7 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in unhappychoice/gitlogue. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `96b6ef53`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41347bb7`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2626,19 +2626,19 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "1.0.105"
-checksum = "2cb931c189b85683d69a5cfad41d4d418671e1ac413dd209f3f2fc31e3cfd902"
+version = "0.26.14"
+checksum = "1221e084be69d1a111bdfbe272395fb980d94703334ef0aafb178477a0f040a3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "1.0.104"
-checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
+version = "0.26.13"
+checksum = "3a50564a8d499f956174da3bdff36b32d99c3cf713cd8e44337a61f8fc46b60d"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `96b6ef53` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41347bb7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

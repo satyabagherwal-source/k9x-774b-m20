@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T06:44:44.792Z",
+  "last_updated": "2026-12-01T06:56:26.572Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4731,14 +4731,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-unhappychoice-gitlogue",
-      "content_hash": "a3763fa3e6052740537a833a4c2bec66afe65d3dc18560de53a5b5d58a638642",
-      "verified_at": "2026-11-28T20:05:30.740Z",
+      "content_hash": "c62cf5d0f98d19bb50f62abd98c187ef6d89504420ceac5393e27a21d1a2d661",
+      "verified_at": "2026-12-01T06:56:12.426Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:05:30.740Z"
+      "last_updated": "2026-12-01T06:56:12.426Z"
     },
     "FaridSafi/react-native-gifted-chat": {
       "repository": "FaridSafi/react-native-gifted-chat",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "453350f713130e4027baff6ee0c4c2c35f7ee291c77c041c55e5d1e0bc69306e",
-      "verified_at": "2026-11-30T11:31:02.398Z",
+      "content_hash": "4bbe7038eeee6210ef6ff54d2497ece73a8a36c180dcc338301f446333af9826",
+      "verified_at": "2026-12-01T06:56:26.571Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T11:31:02.398Z"
+      "last_updated": "2026-12-01T06:56:26.571Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",

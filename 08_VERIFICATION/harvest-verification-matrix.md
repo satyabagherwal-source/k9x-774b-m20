@@ -14906,3 +14906,5 @@
 | `CYCLE-20261201-CS2Z` | `2026-12-01T06:26:03.947Z` | `buresdv/Cork` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3495` | Yes (`9ea8cd1e...`) |
 | `CYCLE-20261201-CYW6` | `2026-12-01T06:26:12.774Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11522` | Yes (`d237c80e...`) |
 | `CYCLE-20261201-0SX6` | `2026-12-01T06:44:44.778Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11523` | Yes (`dc35ed72...`) |
+| `CYCLE-20261201-FJI1` | `2026-12-01T06:56:12.409Z` | `unhappychoice/gitlogue` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`c62cf5d0...`) |
+| `CYCLE-20261201-FUEX` | `2026-12-01T06:56:26.553Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11524` | Yes (`4bbe7038...`) |

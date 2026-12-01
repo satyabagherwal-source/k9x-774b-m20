@@ -4,24 +4,24 @@
 {
   "source_repository": "MaterializeInc/materialize",
   "source_url": "https://github.com/MaterializeInc/materialize",
-  "source_version": "f89b086a",
+  "source_version": "65d0a67a",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-28T18:45:26.288Z",
+  "timestamp": "2026-12-01T06:56:26.919Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-materializeinc-materialize",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `f89b086a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-28T18:45:26.288Z`  
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `65d0a67a`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-01T06:56:26.919Z`  
 > **Learning ID**: `learn-github-materializeinc-materialize`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from MaterializeInc/materialize:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T18:45:24.759Z  
+> **Harvest Timestamp**: 2026-12-01T06:56:24.776Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The live data layer for apps and AI agents. Create up-to-the-second views into your business, just using SQL
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 6416 stars
+- **Stars / Engagement**: 6417 stars
 
 ---
 
@@ -1095,14 +1095,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41115** (2026-11-27): **compute: Shrink grouped Top-K batches from 664 to 104 bytes**
-  *Symptoms*: **Grouped monotonic Top-K took 7.9% less time at two rows per group and 9.1% less at three** (196,608 rows, `LIMIT 2`, ten alternating pairs). Replica cache misses fell 42% at two rows per group.  Keep two updates inline per pending group and timestamp. This shrinks the batch from 664 to 104 bytes on x86-64. At 16 rows per group and `LIMIT 8`, query time fell 1.6%, while the isolated operator used 2.8% more cycles. 
+- **Issue #41275** (2026-12-01): **Treat MZ_EAT_MY_DATA=0 as off in environmentd and clusterd images**
+  *Symptoms*: The environmentd and clusterd entrypoints enabled libeatmydata whenever `MZ_EAT_MY_DATA` was non-empty. So `MZ_EAT_MY_DATA=0`, `no` or `false`, the values someone would write to make sure it is off, actually disabled fsync. The `materialized` entrypoint already treats those values as off through `is_truthy`. This change gives both distroless entrypoints the same falsy set (`0`, `no`, `false`, empty, unset).  This matters beyond CI because the production base image (`misc/images/distroless-prod-base`) ships `libeatmydata.so`, and these entrypoints decide whether it is preloaded. Nothing in orchestratord sets the variable today, so no deployment is affected.  Verified on the `clusterd` and `environmentd` images of a recent main commit by mounting the patched entrypoint and running with `LD_DEBUG=libs`. The loader initializes `libeatmydata.so` as follows:  | `MZ_EAT_MY_DATA` | unset | `""` | `0` | `no` | `false` | `1` | `true` | `yes` | |---|---|---|---|---|---|---|---|---| | before | off | off | **on** | **on** | **on** | on | on | on | | after | off | off | off | off | off | on | on | on |  mzcompose sets `MZ_EAT_MY_DATA=1`, so CI behaviour is unchanged.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  https://claude.ai/code/session_01Ca97tpUyv4ixdwkHJBrzTw 
 
-- **Issue #41113** (2026-11-27): **ci: Nightly fixes (2026-11-27)**
-  *Symptoms*: Based on https://buildkite.com/materialize/nightly/builds/18840  The annotation contained some terminal escape sequence noise, so cutting that down further.  The database-issues bug was closed since we already have it on Linear.  Test run: https://buildkite.com/materialize/nightly/builds/18854
-  **Post-Mortem & Fix Analysis**:
-  > ## QA LLM Review  ### 1. MEDIUM -- Log searches miss the targets of labeled links and images  `misc/python/materialize/buildkite_insights/buildkite_api/logs_api.py:53`  When a link has `content` or an image has `alt`, the downloader discards its URL before `buildkite-artifact-search --search-logs-instead-of-artifacts` sees it. A search for an exact artifact URL can now return zero matches for a job that emitted it.  <details> <summary>Details</summary>  For example, `test/parallel-benchmark/mzcompose.py:287` emits distinct plot URLs with the same label for a scenario and variant. The log search scans the downloaded text at `misc/python/materialize/buildkite_insights/artifact_search/artifact_search.py:248`. A cached copy from before this change still matches the URL, while refreshing the same job loses the match. Preserve the URL in the searchable text or apply label-only rendering in the annotation writer.  </details>  ### 2. MEDIUM -- Carriage-return cleanup can take quadratic time  `
-  > ^ Seems ok, merging.
+- **Issue #41260** (2026-11-30): **ci: Nightly fixes (2026-11-30)**
+  *Symptoms*: See individual commits. dbt-materialize was caused by me bumping the version without running the dbt nightly, addressing in https://github.com/MaterializeInc/materialize/pull/41259  Test run: https://buildkite.com/materialize/nightly/builds/18894
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1119,244 +1116,549 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f89b086a` (2026-11-28)
-**Commit Message**: persist: Buffer a full tick of pushes in the PubSub channels (#41100)
+### Incident Patch 1: `32c833c9` (2026-11-30)
+**Commit Message**: persist: halt, not panic, when a raw read finds its lease lost (#40865)
 
-Raise the three Persist PubSub queue capacities from 25 to 1,024
-messages to handle bursts of diffs from `mz_catalog_server`.
-A reader that misses a diff can’t apply later diffs for that shard until
-it catches up from consensus.
+Problem:
 
-- In kind (writes, indexed reads, `SUBSCRIBE`), full queues dropped 240
-→ 0 diffs by minute 13. Subscription requests fell from 6,121 to 293
-over 19 minutes.
-- In 3 minutes, emulator `environmentd` applied 6.7% more pushed diffs.
-Waits needing a consensus poll fell from 2.40% to 0.016%.
+fetch_leased_part which backs Listen/Subscribe and snapshot_and_stream,
+panicked on any missing blob. But if a reader misses heartbeats and gets
+expired out of state, GC is free to delete its blobs, and the next fetch
+panics.
 
-I didn't try other values than 25 and 1024. It just seems surprising
-that we were always above the queue capacity for so many messages? Is
-that expected?
+Separately, StorageCollections::snapshot_and_stream dropped its
+ReadHandle as soon as it returned the stream. That expires the reader,
+so GC could delete parts the stream hadn't fetched yet
 
----------
+Solution:
 
-Co-authored-by: Claude Mythos 5.2 <[REDACTED_EMAIL]>
+MissingBlobDiagnosis::exit to decide how the process ends, and both
+fetch_leased_part and shard_source use it.
 
-**File**: `src/persist-client/src/rpc.rs` (modified, +18/-3)
+A lost lease halts with READER_LEASE_EXPIRED_EXIT_CODE (168) and bumps
+expired_live_read, while a tombstoned shard halts. A live lease or a
+state we can't diagnose still panics, since that points at a GC or lease
+bug.
+
+StorageCollections::snapshot_and_stream now moves the read handle into
+the stream, the same way SnapshotCursor does, so the reader lives as
+long as the stream.
+
+Testing:
+two txn-wal tests run a TxnsCache in a child process.
+
+- First expires the cache's reader with a test only hook to expire the
+lease. We expect a specific error code 168.
+- Second keeps th
+
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -107,25 +107,40 @@ pub(crate) const PUBSUB_CONNECT_MAX_BACKOFF: Config<Duration> = Config::new(
- );
- 
- /// Size of channel used to buffer send messages to PubSub service.
-+///
-+/// When the connection task falls more than this many messages behind, the oldest ones are dropped
-+/// and the task sends every subscription again. A process pushes one diff per shard it appends to,
-+/// and the appends of one tick finish within milliseconds of each other, so the channel has to
-+/// hold such a burst.
-+///
-+/// NOTE: The channel is created in `GrpcPubSubClient::connect`. `clusterd` calls that at startup,
-+/// before it has synced any configuration, so there only the default takes effect.
- pub(crate) const PUBSUB_CLIENT_SENDER_CHANNEL_SIZE: Config<usize> = Config::new(
-     "persist_pubsub_client_sender_channel_size",
--    25,
-+    1024,
-     "Size of channel used to buffer send messages to PubSub service.",
-     ParameterScope::Environment,
- );
- 
- /// Size of channel used to buffer received messages from PubSub service.
-+///
-+/// The server also sends to its own process through a channel of this size, and drops a diff when
-+/// that channel is full. It has to hold the burst described at
-+/// [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
- pub(crate) const PUBSUB_CLIENT_RECEIVER_CHANNEL_SIZE: Config<usize> = Config::new(
-     "persist_pubsub_client_receiver_channel_size",
--    25,
-+    1024,
-     "Size of channel used to buffer received messages from PubSub service.",
-     ParameterScope::Environment,
- );
- 
- /// Size of channel used per connection to buffer broadcasted messages from PubSub server.
-+///
-+/// The server drops a diff for a connection whose channel is full. It has to hold the burst
-+/// described at [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
- pub(crate) const PUBSUB_SERVER_CONNECTION_CHANNEL_SIZE: Config<usize> = Config::new(
-     "persist_pubsub_server_connection_channel_size",
--    25,
-+    1024,
-     "Size of channel used per connection to buffer broadcasted messages from PubSub server.",
-     ParameterScope::Environment,
- );
+@@ -9389,6 +9389,7 @@ dependencies = [
+  "prost-build",
+  "rand 0.10.4",
+  "serde",
++ "tempfile",
+  "timely",
+  "tokio",
+  "tracing",
 ```
 
-**File**: `src/sql/system-parameters.json` (modified, +3/-3)
+**File**: `src/persist-client/src/fetch.rs` (modified, +44/-6)
 ```diff
-@@ -3345,7 +3345,7 @@
-     {
-       "name": "persist_pubsub_client_receiver_channel_size",
-       "typeName": "unsigned integer",
--      "default": "25",
-+      "default": "1024",
-       "description": "Size of channel used to buffer received messages from PubSub service.",
-       "scope": "environment",
-       "userVisible": false,
-@@ -3354,7 +3354,7 @@
-     {
-       "name": "persist_pubsub_client_sender_channel_size",
-       "typeName": "unsigned integer",
--      "default": "25",
-+      "default": "1024",
-       "description": "Size of channel used to buffer send messages to PubSub service.",
-       "scope": "environment",
-       "userVisible": false,
-@@ -3417,7 +3417,7 @@
-     {
-       "name": "persist_pubsub_server_connection_channel_size",
-       "typeName": "unsigned integer",
--      "default": "25",
-+      "default": "1024",
-       "description": "Size of channel used per connection to buffer broadcasted messages from PubSub server.",
-       "scope": "environment",
-       "userVisible": false,
+@@ -24,6 +24,9 @@ use itertools::EitherOrBoth;
+ use mz_dyncfg::{Config, ConfigSet, ConfigValHandle, ParameterScope};
+ use mz_ore::bytes::SegmentedBytes;
+ use mz_ore::cast::CastFrom;
++use mz_ore::halt;
++use mz_ore::metrics::IntCounter;
++use mz_ore::process::halt_with_code;
+ use mz_ore::{soft_assert_or_log, soft_panic_no_log, soft_panic_or_log};
+ use mz_persist::indexed::columnar::arrow::{realloc_any, realloc_array};
+ use mz_persist::indexed::columnar::parquet::BlobTraceBatchPartReader;
+@@ -55,7 +58,7 @@ use crate::internal::paths::BlobKey;
+ use crate::internal::state::{
+     BatchPart, HollowBatchPart, ProtoHollowBatchPart, ProtoInlineBatchPart,
+ };
+-use crate::read::LeasedReaderId;
++use crate::read::{LeasedReaderId, READER_LEASE_EXPIRED_EXIT_CODE};
+ use crate::schema::{PartMigration, SchemaCache};
+ 
+ pub(crate) const FETCH_SEMAPHORE_COST_ADJUSTMENT: Config<f64> = Config::new(
+@@ -354,6 +357,36 @@ pub enum MissingBlobDiagnosis {
+     },
+ }
+ 
++/// How a fetch that found its part's blob missing should fail.
++#[derive(Debug)]
++pub(crate) enum MissingBlobExit {
++    /// Halt with [READER_LEASE_EXPIRED_EXIT_CODE].
++    LeaseExpired,
++    /// Halt: the shard was tombstoned.
++    Halt,
++    /// Panic: a GC or lease bug, so it reaches Sentry.
++    Panic,
++}
++
++impl MissingBlobDiagnosis {
++    /// Classifies this diagnosis. Counts a lost lease in `expired_live_read`.
++    pub(crate) fn exit(&self, expired_live_read: &IntCounter) -> MissingBlobExit {
++        match self {
++            MissingBlobDiagnosis::LeaseExpired { .. } => {
++                expired_live_read.inc();
++                MissingBlobExit::LeaseExpired
++            }
++            MissingBlobDiagnosis::ShardTombstoned { .. } => MissingBlobExit::Halt,
++            // `Unknown` means the state refresh timed out, for example because this
++            // process is partitioned from consensus. That can also cost the lease,
++            // but we can't confirm it here, so it is classed as a bug.
++            MissingBlobDiagnosis::LeasePresent { .. } | MissingBlobDiagnosis::Unknown { .. } => {
++                MissingBlobExit::Panic
++            }
++        }
++    }
++}
++
+ impl fmt::Display for MissingBlobDiagnosis {
+     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+         match self {
+@@ -537,12 +570,17 @@ where
+             // from being deleted by garbage collection, and all blob implementations are
+             // linearizable so there should be no possibility of stale reads.
+             //
+-            // If we do have a bug and a reader does encounter a missing blob, the state
+-            // cannot be recovered, and our best option is to panic and retry the whole
+-            // process.
+-            let diagnostics =
++            // So a missing blob means a lost lease or a bug. Callers have no error channel, so exit.
++            let diagnosis =
+                 missing_blob_diagnostics(schema_cache.applier(), reader_id.clone()).await;
+-            panic!("could not fetch batch part {}: {}", blob_key, diagnostics)
++            let message = format_args!("could not fetch batch part {blob_key}: {diagnosis}");
++            match diagnosis.exit(&metrics.lease.expired_live_read) {
++                MissingBlobExit::LeaseExpired => {
++                    halt_with_code(READER_LEASE_EXPIRED_EXIT_CODE, message)
++                }
++                MissingBlobExit::Halt => halt!("{message}"),
++                MissingBlobExit::Panic => panic!("{message}"),
++            }
+         }
+     };
+     let part_cfg = BatchFetcherConfig::new(cfg);
+```
+
+**File**: `src/persist-client/src/internal/metrics.rs` (modified, +2/-2)
+```diff
+@@ -1096,8 +1096,8 @@ impl GcMetrics {
+ #[derive(Debug)]
+ pub struct LeaseMetrics {
+     pub(crate) timeout_read: IntCounter,
+-    /// Counted where `shard_source` reports a lost lease. Only observable where
+-    /// the error handler survives it (storage); compute halts right after.
++    /// Counted by `MissingBlobDiagnosis::exit` on a lost lease. Every reader but
++    /// storage's `shard_source` halts right after, so only storage exports it.
+     pub(crate) expired_live_read: IntCounter,
+     pub(crate) dropped_part: IntCounter,
+ }
+```
+
+**File**: `src/persist-client/src/operators/shard_source.rs` (modified, +8/-7)
+```diff
+@@ -53,7 +53,9 @@ use crate::cfg::{
+     RetryParameters, SOURCE_FETCH_CONCURRENCY, SOURCE_HYDRATION_FRONTIER_COALESCE_BYTES,
+     USE_CRITICAL_SINCE_SOURCE,
+ };
+-use crate::fetch::{ExchangeableBatchPart, FetchedBlob, Lease, MissingBlobDiagnosis};
++use crate::fetch::{
++    ExchangeableBatchPart, FetchedBlob, Lease, MissingBlobDiagnosis, MissingBlobExit,
++};
+ use crate::internal::state::BatchPart;
+ use crate::read::READER_LEASE_EXPIRED_EXIT_CODE;
+ use crate::stats::{STATS_AUDIT_PERCENT, STATS_FILTER_ENABLED};
+@@ -161,12 +163,11 @@ fn missing_blob_error(
+         "batch fetcher could not fetch batch part {}: {}",
+         blob_key, diagnosis
+     );
+-    match diagnosis {
+-        MissingBlobDiagnosis::LeaseExpired { .. } => {
+-            expired_live_read.inc();
+-            anyhow::Error::new(ReaderLeaseExpired(message))
+-        }
+-        _ => anyhow!(message),
++    // The `ErrorHandler` decides what the error does to the process, so only
++    // a lost lease is tagged here. `Halt` and `Panic` are reported untagged.
++    match diagnosis.exit(expired_live_read) {
++        MissingBlobExit::LeaseExpired => anyhow::Error::new(ReaderLeaseExpired(message)),
++        MissingBlobExit::Halt | MissingBlobExit::Panic => anyhow!(message),
+     }
+ }
+ 
+```
+
+**File**: `src/persist-client/src/read.rs` (modified, +8/-0)
+```diff
+@@ -199,6 +199,14 @@ where
+     pub async fn fetch_batch_part(&mut self, part: LeasedBatchPart<T>) -> FetchedPart<K, V, T, D> {
+         self.listen.fetch_batch_part(part).await
+     }
++
++    /// Expires this subscribe's reader out of state but keeps the handle, as a
++    /// missed heartbeat would. Tests only: GC no longer protects its parts.
++    #[doc(hidden)]
++    pub async fn expire_lease_for_tests(&self) {
++        let handle = &self.listen.handle;
++        let _ = handle.machine.expire_leased_reader(&handle.reader_id).await;
++    }
+ }
+ 
+ impl<K, V, T, D> Subscribe<K, V, T, D>
+```
+
+**File**: `src/storage-client/src/storage_collections.rs` (modified, +92/-3)
+```diff
+@@ -1100,8 +1100,6 @@ impl StorageCollectionsImpl {
+         as_of: Timestamp,
+         txns_read: &TxnsRead<Timestamp>,
+     ) -> BoxFuture<'static, Result<SourceDataStream, StorageError>> {
+-        use futures::stream::StreamExt;
+-
+         let metadata = match self.collection_metadata(id) {
+             Ok(metadata) => metadata.clone(),
+             Err(e) => return async { Err(e.into()) }.boxed(),
+@@ -1111,6 +1109,18 @@ impl StorageCollectionsImpl {
+             txns_read.clone()
+         });
+         let persist = Arc::clone(&self.persist);
++        Self::snapshot_and_stream_inner(persist, metadata, id, as_of, txns_read)
++    }
++
++    /// [Self::snapshot_and_stream] without `self`, so tests can call it.
++    fn snapshot_and_stream_inner(
++        persist: Arc<PersistClientCache>,
++        metadata: CollectionMetadata,
++        id: GlobalId,
++        as_of: Timestamp,
++        txns_read: Option<TxnsRead<Timestamp>>,
++    ) -> BoxFuture<'static, Result<SourceDataStream, StorageError>> {
++        use futures::stream::StreamExt;
+ 
+         async move {
+             let mut read_handle = Self::read_handle_for_snapshot(persist, &metadata, id).await?;
+@@ -1135,7 +1145,19 @@ impl StorageCollectionsImpl {
+             };
+ 
+             // Map our stream, unwrapping Persist internal errors.
+-            let stream = stream.map(|((data, _v), t, d)| (data, t, d)).boxed();
++            //
++            // The stream fetches parts lazily, after this function returns, so it
++            // must own `read_handle`. Dropping the handle expires the reader, which
++            // releases its seqno hold, and GC can then delete parts the stream has
++            // yet to fetch. That fetch finds the reader gone and halts as a lost
++            // lease. The closure only references `read_handle` to move it into the
++            // stream: don't remove it as unused.
++            let stream = stream
++                .map(move |((data, _v), t, d)| {
++                    let _read_handle = &read_handle;
++                    (data, t, d)
++                })
++                .boxed();
+             Ok(stream)
+         }
+         .boxed()
+@@ -3535,6 +3557,73 @@ mod tests {
+         drop(background_task);
+     }
+ 
++    // The snapshot's reader must outlive the call, or GC can delete parts the
++    // stream has yet to read.
++    #[mz_ore::test(tokio::test)]
++    #[cfg_attr(miri, ignore)] // unsupported operation: integer-to-pointer casts and `ptr::from_exposed_addr`
++    async fn test_snapshot_and_stream_keeps_reader() {
++        let persist_clients = Arc::new(PersistClientCache::new_no_metrics());
++        let location = PersistLocation::new_in_mem();
++        let persist = persist_clients.open(location.clone()).await.unwrap();
++        let metadata = CollectionMetadata {
++            persist_location: location,
++            data_shard: ShardId::new(),
++            relation_desc: RelationDesc::empty(),
++            txns_shard: None,
++        };
++
++        let mut write_handle = persist
++            .open_writer::<SourceData, (), mz_repr::Timestamp, StorageDiff>(
++                metadata.data_shard,
++                Arc::new(metadata.relation_desc.clone()),
++                Arc::new(UnitSchema),
++                Diagnostics::for_tests(),
++            )
++            .await
++            .unwrap();
++        let data = ((SourceData(Ok(Row::default())), ()), Timestamp::MIN, 1i64);
++        let () = write_handle
++            .compare_and_append(
++                &[data],
++                Antichain::from_elem(0.into()),
++                Antichain::from_elem(1.into()),
++            )
++            .await
++            .unwrap()
++            .unwrap();
++
++        let readers = || async {
++            let state = persist
++                .inspect_shard::<mz_repr::Timestamp>(&metadata.data_shard)
++                .await
++                .unwrap();
++            let state = serde_json::to_value(state).unwrap();
++            state["leased_readers"].as_object().unwrap().len()
++        };
++
++        let stream = StorageCollectionsImpl::snapshot_and_stream_inner(
++            Arc::clone(&persist_clients),
++            metadata.clone(),
++            GlobalId::User(1),
++            0.into(),
++            None,
++        )
++        .await
++        .unwrap();
++        // A dropped handle's reader would be gone by now.
++        tokio::time::sleep(Duration::from_secs(1)).await;
++        assert_eq!(readers().await, 1);
++
++        assert_eq!(stream.collect::<Vec<_>>().await.len(), 1);
++        tokio::time::timeout(Duration::from_secs(30), async {
++            while readers().await > 0 {
++                tokio::time::sleep(Duration::from_millis(100)).await;
++            }
++        })
++        .await
++        .expect("reader expires with the stream");
++    }
++
+     async fn snapshot_stats(
+         cmds_tx: &mpsc::UnboundedSender<BackgroundCmd>,
+         id: GlobalId,
+```
+
+**File**: `src/txn-wal/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -30,6 +30,7 @@ uuid = { workspace = true, features = ["v4"] }
+ [dev-dependencies]
+ crossbeam-channel.workspace = true
+ rand.workspace = true
++tempfile.workspace = true
+ 
+ [build-dependencies]
+ mz-build-tools = { path = "../build-tools", default-features = false, features = ["protobuf-src"] }
+```
+
+**File**: `src/txn-wal/src/txn_cache.rs` (modified, +101/-1)
+```diff
+@@ -1124,8 +1124,11 @@ pub(crate) enum Unapplied<'a> {
+ #[cfg(test)]
+ mod tests {
+     use DataListenNext::*;
++    use mz_dyncfg::{ConfigUpdates, ConfigVal};
+     use mz_ore::assert_err;
+-    use mz_persist_client::PersistClient;
++    use mz_persist_client::cache::PersistClientCache;
++    use mz_persist_client::read::READER_LEASE_EXPIRED_EXIT_CODE;
++    use mz_persist_client::{PersistClient, PersistLocation};
+     use mz_persist_types::codec_impls::{ShardIdSchema, VecU8Schema};
+ 
+     use crate::operator::DataSubscribe;
+@@ -1504,4 +1507,101 @@ mod tests {
+             }
+         );
+     }
++
++    /// The child's blob directory. Set only in the re-executed child.
++    const LEASE_CHILD_BLOB_DIR: &str = "MZ_TXN_WAL_TEST_LEASE_CHILD_BLOB_DIR";
++
++    /// Re-runs `test_name` in a child, which runs `lose_txns_part`, and returns
++    /// the child's exit code and output. Only a parent can observe a `halt!`.
++    fn run_lease_child(test_name: &str, expire_lease: bool) -> (Option<i32>, String) {
++        if let Some(dir) = std::env::var_os(LEASE_CHILD_BLOB_DIR) {
++            let rt = tokio::runtime::Runtime::new().expect("runtime");
++            rt.block_on(lose_txns_part(dir.as_ref(), expire_lease));
++        }
++        let blob_dir = tempfile::tempdir().expect("tempdir");
++        let test_path = format!("txn_cache::tests::{test_name}");
++        let output = std::process::Command::new(std::env::current_exe().expect("current exe"))
++            .args(["--exact", &test_path, "--nocapture"])
++            .env(LEASE_CHILD_BLOB_DIR, blob_dir.path())
++            .output()
++            .expect("spawn child");
++        let log = format!(
++            "{}{}",
++            String::from_utf8_lossy(&output.stdout),
++            String::from_utf8_lossy(&output.stderr)
++        );
++        (output.status.code(), log)
++    }
++
++    /// PER-68: a `TxnsCache` fetches a txns part whose blob is gone, after
++    /// losing its lease if `expire_lease`. Never returns normally.
++    async fn lose_txns_part(blob_dir: &std::path::Path, expire_lease: bool) {
++        let mut clients = PersistClientCache::new_no_metrics();
++        // Compaction could rewrite the parts we delete into new blobs.
++        clients.cfg.compaction_enabled = false;
++        let mut updates = ConfigUpdates::default();
++        // Inline parts have no blob to delete.
++        updates.add_dynamic(
++            "persist_inline_writes_single_max_bytes",
++            ConfigVal::Usize(0),
++        );
++        // A cached blob would still be served after its file is deleted.
++        updates.add_dynamic("persist_blob_cache_mem_limit_bytes", ConfigVal::Usize(0));
++        updates.apply(clients.cfg());
++        let location = PersistLocation {
++            blob_uri: format!("file://{}", blob_dir.display())
++                .parse()
++                .expect("valid uri"),
++            consensus_uri: "mem://".parse().expect("valid uri"),
++        };
++        let client = clients.open(location).await.expect("valid location");
++
++        let mut txns = TxnsHandle::expect_open(client.clone()).await;
++        let log = txns.new_log();
++        let d0 = txns.expect_register(1).await;
++        txns.expect_commit_at(2, d0, &["a"], &log).await;
++        let mut cache = TxnsCache::expect_open(2, &txns).await;
++        // Parts past the cache's frontier, for its subscribe to fetch.
++        for ts in 3..6 {
++            txns.expect_commit_at(ts, d0, &["b"], &log).await;
++        }
++
++        if expire_lease {
++            cache.txns_subscribe.expire_lease_for_tests().await;
++        }
++        for entry in std::fs::read_dir(blob_dir).expect("read blob dir") {
++            let path = entry.expect("dir entry").path();
++            let name = path.file_name().expect("file name").to_string_lossy();
++            // Batch part keys end in a `p<uuid>` part id, rollups in `r<uuid>`.
++            let last = name
++                .rsplit(|c: char| !c.is_ascii_alphanumeric() && c != '-')
++                .next()
++                .expect("non-empty");
++            if last.starts_with('p') {
++                std::fs::remove_file(&path).expect("delete part");
++            }
++        }
++
++        let _ = cache.update_gt(&5).await;
++        panic!("fetched every txns part despite deleting their blobs");
++    }
++
++    #[mz_ore::test]
++    #[cfg_attr(miri, ignore)] // spawns a process
++    fn txns_cache_lost_lease_halts() {
++        let (code, log) = run_lease_child("txns_cache_lost_lease_halts", true);
++        assert_eq!(code, Some(READER_LEASE_EXPIRED_EXIT_CODE), "{log}");
++        assert!(log.contains("could not fetch batch part"), "{log}");
++        assert!(log.contains("expired out of state"), "{log}");
++    }
++
++    #[mz_ore::test]
++    #[cfg_attr(miri, ignore)] // spawns a process
++    fn txns_cache_missing_blob_with_live_lease_panics() {
++        let (code, log) = run_lease_child("txns_cache_missing_blob_with_live_lease_panics", false);
++        // libtest exits 101 when a test panics.
++    
 ```
 
 ---
 
-### Incident Patch 2: `8dba070f` (2026-11-28)
-**Commit Message**: ci-ledger: derive status from fields, clear claims, find recurrences (#41082)
+### Incident Patch 2: `3be8c8f6` (2026-11-30)
+**Commit Message**: ci: Nightly fixes (2026-11-30) (#41260)
 
-The dashboard derives an entry's status from its fields, so `update
---status` reported success for transitions it discarded. Drop the option
-and document which fields set each status
-([QAR-315](https://linear.app/materializeinc/issue/QAR-315)).
+See individual commits. dbt-materialize was caused by me bumping the
+version without running the dbt nightly, addressing in
+https://github.com/MaterializeInc/materialize/pull/41259
 
-`list --status` filters by exact status, and a fixed entry that fails
-again stays fixed. Correct the help that pointed reviewers at the
-unreviewed queue, and show new_since_status in the summary so `list
---status fixed` reveals fixes that did not hold
-([QAR-316](https://linear.app/materializeinc/issue/QAR-316)). The help
-defines the count as the dashboard computes it: failures in builds after
-the status was last set, and 0 while the entry is unreviewed or reviewed
-only by default as a known issue.
+Test run: https://buildkite.com/materialize/nightly/builds/18894
 
-Giving the fix again restarts the count. Nothing else does, so a
-reviewed entry keeps counting from its review. The only other handle is
-sending a status, which on a claimed entry replaces who claimed it and
-on a known issue stores the default bug as a set one. An acknowledgement
-without those effects needs its own operation in the dashboard.
+---------
 
-Accept `--type ''` and se
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `misc/python/materialize/cli/ci_ledger.py` (modified, +20/-18)
+**File**: `misc/dbt-materialize/CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -48,6 +48,7 @@
-     "title",
-     "tests",
-     "failures",
-+    "new_since_status",
-     "last_seen",
-     "updated_by",
- )
-@@ -126,10 +127,9 @@ def summary(entry: dict[str, Any]) -> dict[str, Any]:
+@@ -2,6 +2,10 @@
  
+ ## Unreleased
  
- def update_changes(args: argparse.Namespace) -> dict[str, Any]:
--    """The fields `update` sets: only those given. A fix implies `fixed`."""
-+    """The fields `update` sets: only those given."""
-     changes: dict[str, Any] = {}
-     for field, value in (
--        ("status", args.status),
-         ("failure_type", args.type),
-         ("cause", args.cause),
-         ("bug", args.bug),
-@@ -138,8 +138,9 @@ def update_changes(args: argparse.Namespace) -> dict[str, Any]:
-     ):
-         if value is not None:
-             changes[field] = value
--    if args.fix and args.status is None:
--        changes["status"] = "fixed"
-+    if changes.get("failure_type") == "":
-+        # The API takes null, not "", to clear the type.
-+        changes["failure_type"] = None
-     return changes
++* Fix `deploy_init` for a cluster whose query policy name contains a double
++  quote when dbt-adapters 1.24.6 or later is installed. The quote was escaped
++  twice, so creating the deployment cluster failed with `unknown query policy`.
++
+ ## 1.9.14 - 2026-11-17
  
+ * Fix installing with pip 26.3 or later, which failed with `Distributions
+```
+
+**File**: `misc/dbt-materialize/dbt/adapters/materialize/impl.py` (modified, +5/-0)
+```diff
+@@ -135,6 +135,11 @@ class MaterializeAdapter(PostgresAdapter, SQLAdapter):
+     def is_cancelable(cls) -> bool:
+         return True
  
-@@ -160,7 +161,9 @@ def main(argv: list[str] | None = None) -> int:
-     list_parser.add_argument(
-         "--status",
-         choices=("unreviewed", "claimed", "reviewed", "fixed"),
--        help="unreviewed includes fixed entries that failed again",
-+        help="exact status. new_since_status counts an entry's failures in "
-+        "builds after its status was last set, and stays 0 while it is "
-+        "unreviewed or reviewed only by default as a known issue",
-     )
-     list_parser.add_argument("--search", help="text in titles, errors, tests, causes")
-     list_parser.add_argument("--job", help="only what this Buildkite job failed with")
-@@ -179,25 +182,26 @@ def main(argv: list[str] | None = None) -> int:
- 
-     update_parser = commands.add_parser(
-         "update",
--        help="set the review of entries: status, type, cause, bug, fix",
-+        help="set the review of entries: type, cause, bug, fix",
-         description="Set the review of entries. Fields not given stay as they "
--        'are, "" clears one. A fixed entry that fails again in a later build of '
--        "its release (or main) counts as unreviewed there.",
-+        'are, "" clears one. The status follows the fields: fixed with a fix, '
-+        "reviewed with a cause or bug, claimed with type claimed, unreviewed "
-+        'otherwise. A known issue is the bug by default: "" does not clear it, '
-+        "and it does not make a potential regression (the CI annotation linked "
-+        "a closed issue) reviewed. A fixed entry that fails again stays fixed, "
-+        "find these with a positive new_since_status in `list --status fixed`. "
-+        "Giving the fix again restarts that count, for every entry sharing the "
-+        "review.",
-     )
-     update_parser.add_argument(
-         "refs",
-         nargs="+",
-         metavar="ENTRY",
-         help="entry id, or Buildkite job id or URL for every entry the job failed with",
-     )
--    update_parser.add_argument(
--        "--status",
--        choices=("unreviewed", "reviewed", "fixed"),
--        help="fixed needs a fix, given now or before",
--    )
-     update_parser.add_argument(
-         "--type",
--        choices=("claimed", "deterministic", "flaky", "infrastructure"),
-+        choices=("claimed", "deterministic", "flaky", "infrastructure", ""),
-         help="claimed: you are working on it, set before you start; "
-         "flaky: fails sometimes; infrastructure: A system outside of our immediate control failed (GitHub, npm, AWS, ...)",
-     )
-@@ -207,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
-     )
-     update_parser.add_argument(
-         "--fix",
--        help="the PR that fixes it, e.g. its GitHub URL; implies --status fixed",
-+        help="the PR that fixes it, e.g. its GitHub URL",
-     )
-     link = update_parser.add_mutually_exclusive_group()
-     link.add_argument(
-@@ -253,9 +257,7 @@ def main(argv: list[str] | None = None) -> int:
-         else:
-             changes = update_changes(args)
-             if not changes:
--                parser.error(
--                    "nothing to update: give --status, --type, --cause, --bug or --fix"
--                )
-+                parser.error("nothing to update: give --type, --cause, --bug or --fix")
-             ids = list(
-                 dict.fromkeys(i for ref in args.refs for i in ledger.resolve(ref))
-             )
++    @classmethod
++    def quote(cls, identifier: str) -> str:
++        # Workaround for dbt-adapters < 1.24.6, which doesn't double embedded quotes.
++        return '"{}"'.format(str(identifier).replace('"', '""'))
++
+     def _link_cached_relations(self, manifest):
+         # NOTE(benesch): this *should* reimplement the parent class's method
+         # for Materialize, but presently none of our tests care if we just
+```
+
+**File**: `misc/dbt-materialize/dbt/include/materialize/macros/ci/create_cluster.sql` (modified, +1/-1)
+```diff
+@@ -73,7 +73,7 @@ This macro creates a cluster with the specified properties.
+             CREATE CLUSTER {{ adapter.quote(deploy_cluster) }} (
+                 SIZE = {{ dbt.string_literal(size) }}
+                 {% if query_policy is not none %}
+-                    , QUERY POLICY = {{ adapter.quote(query_policy | replace('"', '""')) }}
++                    , QUERY POLICY = {{ adapter.quote(query_policy) }}
+                 {% endif %}
+                 {% if replication_factor is not none and ( schedule_type == 'manual' or schedule_type is none ) %}
+                     , REPLICATION FACTOR = {{ replication_factor }}
+```
+
+**File**: `misc/dbt-materialize/dbt/include/materialize/macros/ci/create_unmanaged_cluster.sql` (modified, +1/-1)
+```diff
+@@ -97,7 +97,7 @@ cloned and produce a compiler error.
+                     {{ replica_clauses | join(",\n                    ") }}
+                 )
+                 {% if query_policy is not none %}
+-                    , QUERY POLICY = {{ adapter.quote(query_policy | replace('"', '""')) }}
++                    , QUERY POLICY = {{ adapter.quote(query_policy) }}
+                 {% endif %}
+             {% endset %}
+             {{ run_query(create_cluster_ddl) }}
+```
+
+**File**: `src/environmentd/tests/server.rs` (modified, +1/-1)
+```diff
+@@ -4219,7 +4219,7 @@ fn webhook_concurrency_limit() {
+         .execute(
+             "CREATE SOURCE webhook_text IN CLUSTER webhook_cluster FROM WEBHOOK \
+              BODY FORMAT TEXT \
+-             CHECK ( WITH(BODY) body IS NOT NULL AND mz_unsafe.mz_sleep(5) IS NULL )",
++             CHECK ( WITH(BODY) mz_unsafe.mz_sleep(length(body) * 5) IS NULL )",
+             &[],
+         )
+         .expect("failed to create source");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41115** (closed): compute: Shrink grouped Top-K batches from 664 to 104 bytes (@def-)
-- **PR #41113** (2026-11-27): ci: Nightly fixes (2026-11-27) (@def-)
-- **PR #41111** (2026-11-27): fix(deps): update dependency org.postgresql:postgresql to v42.7.15 (@renovate[bot])
-- **PR #41110** (2026-11-27): release: bump to version v26.54.0-dev.0 and create its doc file (@materialize-bot)
-- **PR #41109** (closed): service: Buffer CTP reads (@def-)
-- **PR #41108** (closed): environmentd: Don't read the listeners config one byte at a time (@def-)
+- **PR #41275** (2026-12-01): Treat MZ_EAT_MY_DATA=0 as off in environmentd and clusterd images (@def-)
+- **PR #41260** (2026-11-30): ci: Nightly fixes (2026-11-30) (@def-)
+- **PR #41258** (closed): test/antithesis: Lengthen the fault windows (@def-)
+- **PR #41257** (2026-11-30): chore(deps): update nginx/nginx-unprivileged:alpine docker digest to 2f67b75 (@renovate[bot])
+- **PR #41252** (2026-11-30): chore(deps): update dependency @codemirror/view to v6.44.2 (@renovate[bot])
+- **PR #41251** (2026-11-30): chore(deps): update dependency tar to v7.5.24 (@renovate[bot])
 
 ---
 
@@ -1376,50 +1678,31 @@ Accept `--type ''` and se
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. persist: Buffer a full tick of pushes in the PubSub channels
+## X. persist: halt, not panic, when a raw read finds its lease lost
 
 **RULE**:
-When implementing operations in `src/persist-client/src/rpc.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f89b086a`: persist: Buffer a full tick of pushes in the PubSub channels. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `32c833c9`: persist: halt, not panic, when a raw read finds its lease lost. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/persist-client/src/rpc.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-///
-/// When the connection task falls more than this many messages behind, the oldest ones are dropped
-/// and the task sends every subscription again. A process pushes one diff per shard it appends to,
-/// and the appends of one tick finish within milliseconds of each other, so the channel has to
-/// hold such a burst.
-///
-/// NOTE: The channel is created in `GrpcPubSubClient::connect`. `clusterd` calls that at startup,
-/// before it has synced any configuration, so there only the default takes effect.
-    1024,
-///
-/// The server also sends to its own process through a channel of this size, and drops a diff when
-/// that channel is full. It has to hold the burst described at
-/// [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
-    1024,
-///
-/// The server drops a diff for a connection whose channel is full. It has to hold the burst
-/// described at [`PUBSUB_CLIENT_SENDER_CHANNEL_SIZE`].
-    1024,
+ "tempfile",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    25,
-    25,
-    25,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f89b086a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `32c833c9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
