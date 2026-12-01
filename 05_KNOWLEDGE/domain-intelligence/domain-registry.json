@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T21:52:29.115Z",
-  "total_records": 3108,
+  "last_updated": "2026-12-01T22:02:23.256Z",
+  "total_records": 3109,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1135,
+      "total": 1136,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1217,7 +1217,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-500m-learnings",
         "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants",
         "DOM-D-FC46EB35",
-        "domain_intelligence-research-knowledge-intelligence-hf-amazon-fmr-ergo-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-amazon-fmr-ergo-learnings-core-invariants",
+        "DOM-D-B9B5E9BA"
       ]
     },
     "E": {
@@ -13708,8 +13709,8 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-2-research-knowledge-intelligence-zai-org-glm-5-2-core-invarian.md",
       "repository": "zai-org/GLM-5.2",
-      "content_hash": "34a982da115fb0b3abe97625bb07ed2964efed0659ca0f97f4b7021855009cef",
-      "created_at": "2026-11-30T13:04:20.220Z"
+      "content_hash": "1798c2529ef5e02e5fc19ab8d8e68e188aaa778627e36d09b2d261e471562d1d",
+      "created_at": "2026-12-01T22:01:36.219Z"
     },
     "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-core-invariants",
@@ -13777,8 +13778,8 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-2-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-2-.md",
       "repository": "hf-zai-org-glm-5.2-learnings",
-      "content_hash": "e923a5846f7a4b6169625b2b6815284eed54a63befaa624f53214008d591506d",
-      "created_at": "2026-11-30T13:04:33.115Z"
+      "content_hash": "86508072d2726aa53093380f24e1c5b153ab82ffd489b3cad641bdd227060fbd",
+      "created_at": "2026-12-01T22:01:48.953Z"
     },
     "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-learnings-core-invariants",
@@ -18383,8 +18384,8 @@
       "title": "Architecture Intelligence: hashicorp/terraform Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hashicorp-terraform-architecture-intelligence-hashicorp-terraform-core-invariant.md",
       "repository": "hashicorp/terraform",
-      "content_hash": "c329b45aa9e319c578f5ced019c94a93196d4b6445b2c06cfc9526d9449ad4c0",
-      "created_at": "2026-11-27T11:54:25.877Z"
+      "content_hash": "46b45be0891e558ed89994c89d10ae20f4b4ed08e203521f318e5fe047d7f9eb",
+      "created_at": "2026-12-01T22:01:45.537Z"
     },
     "DOM-D-666917A5": {
       "record_id": "DOM-D-666917A5",
@@ -18443,8 +18444,8 @@
       "title": "Architecture Intelligence: hashicorp-terraform-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hashicorp-terraform-learnings-architecture-intelligence-hashicorp-terraform-lear.md",
       "repository": "hashicorp-terraform-learnings",
-      "content_hash": "f8d74cea25eb349dea73db41f2d463a364b8996244b4a67df45795eafe05a930",
-      "created_at": "2026-11-27T11:54:29.940Z"
+      "content_hash": "06dafe46fc33a9b9c7a04c46cddd1be666bf5089873450d476fddbb367e4466c",
+      "created_at": "2026-12-01T22:02:23.256Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-qwen3-8-flash-next-uncensored-gguf-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-qwen3-8-flash-next-uncensored-gguf-co",
@@ -50293,8 +50294,8 @@
       "title": "Architecture Intelligence: czy0729/Bangumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-czy0729-bangumi-architecture-intelligence-czy0729-bangumi-core-invariants.md",
       "repository": "czy0729/Bangumi",
-      "content_hash": "640e0bc6e415cc8a27830b91a754bef3a81f4335e5e8450eadd417d3ccd25c8d",
-      "created_at": "2026-11-30T13:04:28.707Z"
+      "content_hash": "d4b4ac9ba6396c337678674f3864aef01a81a6f802ce50316e69ab63fd163708",
+      "created_at": "2026-12-01T22:01:43.203Z"
     },
     "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -50302,8 +50303,8 @@
       "title": "Architecture Intelligence: czy0729-bangumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-czy0729-bangumi-learnings-architecture-intelligence-czy0729-bangumi-learnings-co.md",
       "repository": "czy0729-bangumi-learnings",
-      "content_hash": "923da577a45d76f7f9e6451ba4276eeb6d327c6d1460ac04274738bdc2765e05",
-      "created_at": "2026-11-30T13:04:33.989Z"
+      "content_hash": "48605ae8c1a1b57aef1ab29e96041c78a9c8858684e7b4dc19b7d7a892fe2358",
+      "created_at": "2026-12-01T22:02:22.029Z"
     },
     "domain_intelligence-technical-construction-intelligence-baidu-ernie-5-5-flash-base-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-baidu-ernie-5-5-flash-base-core-invariants",
@@ -53467,6 +53468,48 @@
       "confidence": 0.71,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-01T20:54:53.793Z"
+    },
+    "DOM-D-B9B5E9BA": {
+      "record_id": "DOM-D-B9B5E9BA",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): czy0729/Bangumi",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  \n> **Source**: github ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  \n> **Source Version**: `efb779c5`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synthesizer",
+      "content_hash": "0d5b119ebce2fe0e1f4135d918f8282922188dd6e3b2130f42440c3c341e6112",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  \n> **Source**: github ([https://github.com/czy0729/Ba -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  \n> **Source**: github ([https://github.com/czy0729/Ba",
+      "provenance": {
+        "source_uri": "project://czy0729-bangumi/czy0729-bangumi-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T22:01:49.176Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (czy0729-bangumi)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of czy0729-bangumi"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T22:02:20.340Z"
     }
   }
 }

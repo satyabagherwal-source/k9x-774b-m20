@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T21:52:15.026Z",
+  "last_updated": "2026-12-01T22:01:45.013Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1205,14 +1205,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zai-org-glm-5-2",
-      "content_hash": "ed8106e8a05590b3f06a84cfcb6807c4f2233c75e7884b3dcdf23bcb4587c0c0",
-      "verified_at": "2026-11-30T13:04:19.987Z",
+      "content_hash": "93cc6317e87dc6d640ad4363ef249125f3e3d77fc856b4882103163c727c67f8",
+      "verified_at": "2026-12-01T22:01:35.960Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T13:04:19.988Z"
+      "last_updated": "2026-12-01T22:01:35.960Z"
     },
     "stabilityai/stable-diffusion-3-medium": {
       "repository": "stabilityai/stable-diffusion-3-medium",
@@ -7041,14 +7041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-hashicorp-terraform",
-      "content_hash": "b0ac7a1cc71b4a631058a573010d19830a847768a15e5fd4d245e92500c2b9ce",
-      "verified_at": "2026-11-27T11:54:25.297Z",
+      "content_hash": "850356eb7e8ec2498bf8d2edbb0eccff307325d9f8bd4b70ec1459390c57441e",
+      "verified_at": "2026-12-01T22:01:45.012Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T11:54:25.297Z"
+      "last_updated": "2026-12-01T22:01:45.012Z"
     },
     "TaKO8Ki/gobang": {
       "repository": "TaKO8Ki/gobang",
@@ -8076,14 +8076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-czy0729-bangumi",
-      "content_hash": "512cece218fb84c9149012a2b76c3e9bd04a9fcf3063b8ee6c584a77d0921b0c",
-      "verified_at": "2026-11-30T13:04:28.262Z",
+      "content_hash": "26e774f7f91e0e37659830eae665d108b88efc949f46990e26481c67afe9a3dd",
+      "verified_at": "2026-12-01T22:01:42.935Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T13:04:28.262Z"
+      "last_updated": "2026-12-01T22:01:42.935Z"
     },
     "aquasecurity/tfsec": {
       "repository": "aquasecurity/tfsec",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T21:52:29.348Z",
+  "last_updated": "2026-12-01T22:02:23.507Z",
   "total_verified_learnings": 9179,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28676,
+  "total_items": 28678,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224229,7 +224229,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/zai-org/GLM-5.2",
       "source_version": "hf-zai-org-glm-5.2",
-      "content_hash": "ed8106e8a05590b3f06a84cfcb6807c4f2233c75e7884b3dcdf23bcb4587c0c0",
+      "content_hash": "93cc6317e87dc6d640ad4363ef249125f3e3d77fc856b4882103163c727c67f8",
       "dossier_path": "07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md",
       "promoted_rules": [],
@@ -224238,7 +224238,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T13:04:19.704Z",
+      "verified_at": "2026-12-01T22:01:35.644Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224255,9 +224255,9 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.2 Core Invariants",
       "repository": "zai-org/GLM-5.2",
       "source_version": "hf-zai-org-glm-5.2",
-      "content_hash": "34a982da115fb0b3abe97625bb07ed2964efed0659ca0f97f4b7021855009cef",
+      "content_hash": "1798c2529ef5e02e5fc19ab8d8e68e188aaa778627e36d09b2d261e471562d1d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T13:04:20.220Z"
+      "persisted_at": "2026-12-01T22:01:36.219Z"
     },
     "learn-github-loft-sh-vcluster": {
       "learning_id": "learn-github-loft-sh-vcluster",
@@ -224508,9 +224508,9 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.2-learnings Core Invariants",
       "repository": "hf-zai-org-glm-5.2-learnings",
       "source_version": "HEAD",
-      "content_hash": "e923a5846f7a4b6169625b2b6815284eed54a63befaa624f53214008d591506d",
+      "content_hash": "86508072d2726aa53093380f24e1c5b153ab82ffd489b3cad641bdd227060fbd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T13:04:33.115Z"
+      "persisted_at": "2026-12-01T22:01:48.953Z"
     },
     "candidate_directive-cli-deprecate-docker-login-instead-of-reading-image-pull-secrets": {
       "item_id": "candidate_directive-cli-deprecate-docker-login-instead-of-reading-image-pull-secrets",
@@ -233400,8 +233400,8 @@
       "slug": "czy0729-bangumi",
       "platform": "github",
       "source_url": "https://github.com/czy0729/Bangumi",
-      "source_version": "f393ce2b",
-      "content_hash": "512cece218fb84c9149012a2b76c3e9bd04a9fcf3063b8ee6c584a77d0921b0c",
+      "source_version": "efb779c5",
+      "content_hash": "26e774f7f91e0e37659830eae665d108b88efc949f46990e26481c67afe9a3dd",
       "dossier_path": "07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
       "promoted_rules": [
@@ -233431,7 +233431,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T13:04:28.005Z",
+      "verified_at": "2026-12-01T22:01:42.641Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240385,8 +240385,8 @@
       "slug": "hashicorp-terraform",
       "platform": "github",
       "source_url": "https://github.com/hashicorp/terraform",
-      "source_version": "8fe14014",
-      "content_hash": "b0ac7a1cc71b4a631058a573010d19830a847768a15e5fd4d245e92500c2b9ce",
+      "source_version": "443ebd73",
+      "content_hash": "850356eb7e8ec2498bf8d2edbb0eccff307325d9f8bd4b70ec1459390c57441e",
       "dossier_path": "07_PROJECT_LEARNING/hashicorp-terraform-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hashicorp-terraform-learnings.md",
       "promoted_rules": [
@@ -240449,6 +240449,11 @@
           "number": 10890,
           "title": "command/state migrate: Enable using providers not managed by Terraform.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": "EXISTING",
+          "title": "Bump actions/setup-go",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240456,7 +240461,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T11:54:24.945Z",
+      "verified_at": "2026-12-01T22:01:44.701Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240498,10 +240503,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hashicorp-terraform-architecture-intelligence-hashicorp-terraform-core-invariant.md",
       "title": "Architecture Intelligence: hashicorp/terraform Core Invariants",
       "repository": "hashicorp/terraform",
-      "source_version": "8fe14014",
-      "content_hash": "c329b45aa9e319c578f5ced019c94a93196d4b6445b2c06cfc9526d9449ad4c0",
+      "source_version": "443ebd73",
+      "content_hash": "46b45be0891e558ed89994c89d10ae20f4b4ed08e203521f318e5fe047d7f9eb",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T11:54:25.877Z"
+      "persisted_at": "2026-12-01T22:01:45.537Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hashicorp-terraform": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hashicorp-terraform",
@@ -240510,10 +240515,10 @@
       "relative_path": "08_VERIFICATION/hashicorp-terraform-verification-protocol-empirical-defect-shield-for-hashicorp-.md",
       "title": "Verification Protocol: Empirical Defect Shield for hashicorp/terraform",
       "repository": "hashicorp/terraform",
-      "source_version": "8fe14014",
-      "content_hash": "78b70eed98dba04296e730e09664c8679b8ea4677e8f6e8e0d1134ad72345bab",
+      "source_version": "443ebd73",
+      "content_hash": "6012d97779f74a9ea8d2621ea1aacd35e88fc2699041dc459bc17c44236f588c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T11:54:26.139Z"
+      "persisted_at": "2026-12-01T22:01:45.763Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-whistle-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cactus-compute-whistle-learnings-core-invaria",
@@ -240535,9 +240540,9 @@
       "title": "Architecture Intelligence: hashicorp-terraform-learnings Core Invariants",
       "repository": "hashicorp-terraform-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8d74cea25eb349dea73db41f2d463a364b8996244b4a67df45795eafe05a930",
+      "content_hash": "06dafe46fc33a9b9c7a04c46cddd1be666bf5089873450d476fddbb367e4466c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T11:54:29.940Z"
+      "persisted_at": "2026-12-01T22:02:23.256Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hashicorp-terraform-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hashicorp-terraform-learnings",
@@ -240547,9 +240552,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hashicorp-terraform-learnings",
       "repository": "hashicorp-terraform-learnings",
       "source_version": "HEAD",
-      "content_hash": "897d878265efe5f6cb152732e4b4f765058243e7a828dc87d9a8fda8ec7fb2d8",
+      "content_hash": "fe1c5d2ae8c25eaf1b2e351b582ed27cdb68869d3a9c2242711f189e40507092",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T11:54:30.208Z"
+      "persisted_at": "2026-12-01T22:02:23.507Z"
     },
     "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "learning_id": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -379948,10 +379953,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-czy0729-bangumi-architecture-intelligence-czy0729-bangumi-core-invariants.md",
       "title": "Architecture Intelligence: czy0729/Bangumi Core Invariants",
       "repository": "czy0729/Bangumi",
-      "source_version": "f393ce2b",
-      "content_hash": "640e0bc6e415cc8a27830b91a754bef3a81f4335e5e8450eadd417d3ccd25c8d",
+      "source_version": "efb779c5",
+      "content_hash": "d4b4ac9ba6396c337678674f3864aef01a81a6f802ce50316e69ab63fd163708",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T13:04:28.707Z"
+      "persisted_at": "2026-12-01T22:01:43.203Z"
     },
     "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -379961,9 +379966,9 @@
       "title": "Architecture Intelligence: czy0729-bangumi-learnings Core Invariants",
       "repository": "czy0729-bangumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "923da577a45d76f7f9e6451ba4276eeb6d327c6d1460ac04274738bdc2765e05",
+      "content_hash": "48605ae8c1a1b57aef1ab29e96041c78a9c8858684e7b4dc19b7d7a892fe2358",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T13:04:33.989Z"
+      "persisted_at": "2026-12-01T22:02:22.029Z"
     },
     "rule-11217": {
       "learning_id": "rule-11217",
@@ -395779,6 +395784,30 @@
       "content_hash": "1beac7fa28a35145538b5249b84bed5bd27816097762d17a45a08662db4dfd53",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T21:43:01.633Z"
+    },
+    "candidate_directive-bump-actions-setup-go": {
+      "item_id": "candidate_directive-bump-actions-setup-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S30Z-bump-actions-setup-go.md",
+      "title": "Bump actions/setup-go",
+      "repository": "hashicorp/terraform",
+      "source_version": "443ebd73",
+      "content_hash": "0b87c3dacacd9af51323158c7b7fbe4bb6b16dee2d57925fe9dd1963220382a1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T22:01:45.303Z"
+    },
+    "candidate_directive-deps-bump-actions-setup-go": {
+      "item_id": "candidate_directive-deps-bump-actions-setup-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SW44-deps-bump-actions-setup-go.md",
+      "title": "deps): Bump actions/setup-go",
+      "repository": "hashicorp-terraform-learnings",
+      "source_version": "HEAD",
+      "content_hash": "078c5a0615fe5cfe05be932629b4227136b13228fb4f3c33c9c64b87b0342d6c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T22:02:23.007Z"
     }
   },
   "ai-builder-brain": {

@@ -925,8 +925,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.2",
     "sourceVersion": "hf-zai-org-glm-5.2",
     "license": "Open-Source",
-    "contentHash": "ed8106e8a05590b3f06a84cfcb6807c4f2233c75e7884b3dcdf23bcb4587c0c0",
-    "lastHarvestedAt": "2026-11-30T13:04:19.980Z",
+    "contentHash": "93cc6317e87dc6d640ad4363ef249125f3e3d77fc856b4882103163c727c67f8",
+    "lastHarvestedAt": "2026-12-01T22:01:35.951Z",
     "learningId": "learn-huggingface-zai-org-glm-5-2"
   },
   "hf-stabilityai-stable-diffusion-3-medium": {
@@ -4613,10 +4613,10 @@
     "repository": "hashicorp/terraform",
     "platform": "github",
     "sourceUrl": "https://github.com/hashicorp/terraform",
-    "sourceVersion": "8fe14014",
+    "sourceVersion": "443ebd73",
     "license": "NOASSERTION",
-    "contentHash": "b0ac7a1cc71b4a631058a573010d19830a847768a15e5fd4d245e92500c2b9ce",
-    "lastHarvestedAt": "2026-11-27T11:54:25.279Z",
+    "contentHash": "850356eb7e8ec2498bf8d2edbb0eccff307325d9f8bd4b70ec1459390c57441e",
+    "lastHarvestedAt": "2026-12-01T22:01:45.004Z",
     "learningId": "learn-github-hashicorp-terraform"
   },
   "tako8ki-gobang": {
@@ -5303,10 +5303,10 @@
     "repository": "czy0729/Bangumi",
     "platform": "github",
     "sourceUrl": "https://github.com/czy0729/Bangumi",
-    "sourceVersion": "f393ce2b",
+    "sourceVersion": "efb779c5",
     "license": "MIT",
-    "contentHash": "512cece218fb84c9149012a2b76c3e9bd04a9fcf3063b8ee6c584a77d0921b0c",
-    "lastHarvestedAt": "2026-11-30T13:04:28.255Z",
+    "contentHash": "26e774f7f91e0e37659830eae665d108b88efc949f46990e26481c67afe9a3dd",
+    "lastHarvestedAt": "2026-12-01T22:01:42.926Z",
     "learningId": "learn-github-czy0729-bangumi"
   },
   "aquasecurity-tfsec": {

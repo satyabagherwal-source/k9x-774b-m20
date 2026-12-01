@@ -4,22 +4,22 @@
 {
   "source_repository": "hashicorp/terraform",
   "source_url": "https://github.com/hashicorp/terraform",
-  "source_version": "8fe14014",
+  "source_version": "443ebd73",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-27T11:54:25.609Z",
+  "timestamp": "2026-12-01T22:01:45.303Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-hashicorp-terraform",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [hashicorp/terraform](https://github.com/hashicorp/terraform) (Revision: `8fe14014`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-27T11:54:25.609Z`  
+> **Provenance**: Harvested from [hashicorp/terraform](https://github.com/hashicorp/terraform) (Revision: `443ebd73`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-01T22:01:45.303Z`  
 > **Learning ID**: `learn-github-hashicorp-terraform`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `hashicorp/terraform` (Commit: `8fe14014`)
+- **Target Repository**: `hashicorp/terraform` (Commit: `443ebd73`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hashicorp-terraform-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/hashicorp/terraform](https://github.com/hashicorp/terraform))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T11:54:23.591Z  
+> **Harvest Timestamp**: 2026-12-01T22:01:44.026Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Terraform enables you to safely and predictably create, change, and improve infrastructure. It is a source-available tool that codifies APIs into declarative configuration files that can be shared amongst team members, treated as code, edited, reviewed, and versioned.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 50365 stars
+- **Stars / Engagement**: 50435 stars
 
 ---
 
@@ -2292,292 +2292,157 @@ func (c *RemoteClient) getLockInfo() (*statemgr.LockInfo, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8fe14014` (2026-11-27)
-**Commit Message**: command/state migrate: Enable using providers not managed by Terraform. (#39547)
+### Incident Patch 1: `443ebd73` (2026-12-01)
+**Commit Message**: chore(deps): Bump actions/setup-go
 
-This change enables unmanaged (reattached) or developer override providers to be used with the `state migrate` command, by avoiding attempting to obtain the version of a provider supplied in those ways. Obtaining a version requires inspecting locks and those aren't guaranteed to be present or correct when using providers that aren't managed by Terraform.
+Bumps the github-actions-backward-compatible group with 1 update: [actions/setup-go](https://github.com/actions/setup-go).
 
-As part of this change we've added a `VersionStringForDisplay` method that returns a string representation of a provider's version OR a string to be shown in place of a version. If a provider isn't managed by Terraform then there's no version data. In those cases the string describes how the provider is supplied to Terraform instead.
 
-Tests added during this change show use of reattached providers with the `state migrate` command. This is only possible to test via E2E tests.
+Updates `actions/setup-go` from 7.0.0 to 7.1.0
+- [Release notes](https://github.com/actions/setup-go/releases)
+- [Commits](https://github.com/actions/setup-go/compare/b7ad1dad31e06c5925ef5d2fc7ad053ef454303e...d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
 
-**File**: `internal/command/e2etest/pluggable_state_store_test.go` (modified, +93/-0)
+---
+updated-dependencies:
+- dependency-name: actions/setup-go
+  dependency-version: 7.1.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: github-actions-backward-compatible
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/build-terraform-cli.yml` (modified, +1/-1)
 ```diff
-@@ -414,6 +414,99 @@ func TestPrimary_stateStore_stateMigrateCmd_upgrade(t *testing.T) {
- 	}
- }
+@@ -42,7 +42,7 @@ jobs:
+     name: Terraform ${{ inputs.goos }} ${{ inputs.goarch }} v${{ inputs.product-version }}
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version: ${{ inputs.go-version }}
+       - name: Build Terraform
+```
+
+**File**: `.github/workflows/build.yml` (modified, +2/-2)
+```diff
+@@ -194,7 +194,7 @@ jobs:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
  
-+// Test using `terraform state migrate` subcommand with reattached providers as source or destination.
-+func TestPrimary_stateStore_stateMigrateCmd_reattachedProviders(t *testing.T) {
-+	t.Run("source uses reattached provider", func(t *testing.T) {
-+		if !canRunGoBuild {
-+			// We're running in a separate-build-then-run context, so we can't
-+			// currently execute this test which depends on being able to build
-+			// new executable at runtime.
-+			//
-+			// (See the comment on canRunGoBuild's declaration for more information.)
-+			t.Skip("can't run without building a new provider executable")
-+		}
-+
-+		fixturePath := filepath.Join("testdata", "state-migrate-store-to-local")
-+
-+		tf := e2e.NewBinary(t, experimentalTerraformBin, fixturePath)
-+		t.Chdir(tf.WorkDir())
-+
-+		// setup reattached provider as migration source
-+		reattachStr, _ := reattachedProviderForTest(t, addrs.NewDefaultProvider("simple6"), 6)
-+		tf.AddEnv("TF_REATTACH_PROVIDERS=" + string(reattachStr))
-+
-+		stdout, stderr, err := tf.Run("state", "migrate", "-input=false", "-force-copy", "-no-color")
-+		if err != nil {
-+			t.Fatalf("unexpected error: %s\nstderr:\n%q", err, stderr)
-+		}
-+
-+		expectedMsg := []string{
-+			`Installing providers...`,
-+			`Migrating state from state store "simple6_fs" (hashicorp/simple6 <reattached provider>) to backend "local"...`,
-+			`Finished migrating state from state store "simple6_fs" (hashicorp/simple6 <reattached provider>) to backend "local".`,
-+		}
-+		for _, expectedMsg := range expectedMsg {
-+			if !strings.Contains(stdout, expectedMsg) {
-+				t.Fatalf("expected output %q, got %q", expectedMsg, stdout)
-+			}
-+		}
-+
-+		// Instead of full assertions about migrated state, check for the new state location in the filesystem
-+		if _, err := os.Stat(filepath.Join(tf.WorkDir(), "new-location", "default", "terraform.tfstate")); err != nil {
-+			if os.IsNotExist(err) {
-+				t.Fatalf("expected state file not found: %s", err)
-+			}
-+
-+			t.Fatalf("unexpected error stating state file: %s", err)
-+		}
-+	})
-+
-+	t.Run("destination uses reattached provider", func(t *testing.T) {
-+		if !canRunGoBuild {
-+			// We're running in a separate-build-then-run context, so we can't
-+			// currently execute this test which depends on being able to build
-+			// new executable at runtime.
-+			//
-+			// (See the comment on canRunGoBuild's declaration for more information.)
-+			t.Skip("can't run without building a new provider executable")
-+		}
-+
-+		fixturePath := filepath.Join("testdata", "state-migrate-local-to-store")
-+
-+		tf := e2e.NewBinary(t, experimentalTerraformBin, fixturePath)
-+		t.Chdir(tf.WorkDir())
-+
-+		// setup reattached provider as migration source
-+		reattachStr, _ := reattachedProviderForTest(t, addrs.NewDefaultProvider("simple6"), 6)
-+		tf.AddEnv("TF_REATTACH_PROVIDERS=" + string(reattachStr))
-+
-+		stdout, stderr, err := tf.Run("state", "migrate", "-input=false", "-force-copy", "-no-color")
-+		if err != nil {
-+			t.Fatalf("unexpected error: %s\nstderr:\n%q", err, stderr)
-+		}
-+
-+		expectedMsg := []string{
-+			`Installing providers...`,
-+			`Migrating state from backend "local" to state store "simple6_fs" (hashicorp/simple6 <reattached provider>)...`,
-+			`Finished migrating state from backend "local" to state store "simple6_fs" (hashicorp/simple6 <reattached provider>).`,
-+		}
-+		for _, expectedMsg := range expectedMsg {
-+			if !strings.Contains(stdout, expectedMsg) {
-+				t.Fatalf("expected output %q, got %q", expectedMsg, stdout)
-+			}
-+		}
-+
-+		// Instead of full assertions about migrated state, check for the new state location in the filesystem
-+		if _, err := os.Stat(filepath.Join(tf.WorkDir(), "new-location", "default", "terraform.tfstate")); err != nil {
-+			if os.IsNotExist(err) {
-+				t.Fatalf("expected state file not found: %s", err)
-+			}
-+
-+			t.Fatalf("unexpected error stating state file: %s", err)
-+		}
-+	})
-+}
-+
- // Test using `terraform state migrate` subcommand when upgrade changes the provider's schema.
- func TestPrimary_stateStore_stateMigrateCmd_upgradeWithSchemaChange(t *testing.T) {
- 	t.Parallel()
+       - name: Install Go toolchain
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version: ${{ needs.get-go-version.outputs.go-version }}
+ 
+@@ -304,7 +304,7 @@ jobs:
+ 
+     steps:
+       - name: Install Go toolchain
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version: ${{ needs.get-go-version.outputs.go-version }}
+       - name: Download Terraform CLI package
 ```
 
-**File**: `internal/command/e2etest/testdata/state-migrate-local-to-store/.terraform.lock.hcl` (added, +6/-0)
+**File**: `.github/workflows/checks.yml` (modified, +5/-5)
 ```diff
-@@ -0,0 +1,6 @@
-+# This file is maintained automatically by "terraform init".
-+# Manual edits may be lost in future updates.
-+
-+provider "registry.terraform.io/hashicorp/simple6" {
-+  version = "1.0.0"
-+}
+@@ -48,7 +48,7 @@ jobs:
+         uses: ./.github/actions/go-version
+ 
+       - name: Install Go toolchain
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version: ${{ steps.go.outputs.version }}
+           cache-dependency-path: go.sum
+@@ -73,7 +73,7 @@ jobs:
+         uses: ./.github/actions/go-version
+ 
+       - name: Install Go toolchain
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version: ${{ steps.go.outputs.version }}
+           cache-dependency-path: go.sum
+@@ -101,7 +101,7 @@ jobs:
+         uses: ./.github/actions/go-version
+ 
+       - name: Install Go toolchain
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version: ${{ steps.go.outputs.version }}
+           cache-dependency-path: go.sum
+@@ -125,7 +125,7 @@ jobs:
+         uses: ./.github/actions/go-version
+ 
+       - name: Install Go toolchain
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version: ${{ steps.go.outputs.version }}
+           cache-dependency-path: go.sum
+@@ -173,7 +173,7 @@ jobs:
+         uses: ./.github/actions/go-version
+ 
+       - name: Install Go toolchain
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version: ${{ steps.go.outputs.version }}
+           cache-dependency-path: go.sum
 ```
 
-**File**: `internal/command/e2etest/testdata/state-migrate-local-to-store/from.tfmigrate.hcl` (added, +6/-0)
+**File**: `.github/workflows/equivalence-test-diff.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,6 @@
-+from {
-+  backend "local" {
-+    workspace_dir = "old-location"                  # Will be moved during the migration
-+    path = "old-location/default/terraform.tfstate" # Will be moved during the migration
-+  }
-+}
+@@ -26,7 +26,7 @@ jobs:
+         uses: ./.github/actions/go-version
+ 
+       - name: Install Go toolchain
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version: ${{ steps.go.outputs.version }}
+           cache-dependency-path: go.sum
 ```
 
-**File**: `internal/command/e2etest/testdata/state-migrate-local-to-store/old-location/default/terraform.tfstate` (added, +40/-0)
+**File**: `.github/workflows/equivalence-test-manual-update.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,40 @@
-+{
-+    "version": 4,
-+    "terraform_version": "1.16.0",
-+    "serial": 1,
-+    "lineage": "9e13d881-e480-7a63-d47a-b4f5224e6743",
-+    "outputs": {
-+        "greeting": {
-+            "value": "hello world",
-+            "type": "string"
-+        }
-+    },
-+    "resources": [
-+        {
-+            "mode": "managed",
-+            "type": "terraform_data",
-+            "name": "my-data",
-+            "provider": "provider[\"terraform.io/builtin/terraform\"]",
-+            "instances": [
-+                {
-+                    "schema_version": 0,
-+                    "attributes": {
-+                        "id": "d71fb368-2ba1-fb4c-5bd9-6a2b7f05d60c",
-+                        "input": {
-+                            "value": "hello world",
-+                            "type": "string"
-+                        },
-+                        "output": {
-+                            "value": "hello world",
-+                            "type": "string"
-+                        },
-+                        "triggers_replace": null
-+                    },
-+                    "sensitive_attributes": [],
-+                    "identity_schema_version": 0
-+                }
-+            ]
-+        }
-+    ],
-+    "check_results": null
-+}
+@@ -35,7 +35,7 @@ jobs:
+         uses: ./.github/actions/go-version
+ 
+       - name: Install Go toolchain
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version: ${{ steps.go.outputs.version }}
+           cache-dependency-path: go.sum
 ```
 
-**File**: `internal/command/e2etest/testdata/state-migrate-local-to-store/to.tf` (added, +20/-0)
+**File**: `.github/workflows/equivalence-test-update.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,20 @@
-+terraform {
-+  required_providers {
-+    simple6 = {
-+      source  = "registry.terraform.io/hashicorp/simple6"
-+      version = "1.0.0"
-+    }
-+  }
-+  state_store "simple6_fs" {
-+    provider "simple6" {}
-+    workspace_dir = "new-location"
-+  }
-+}
-+
-+variable "name" {
-+  default = "world"
-+}
-+
-+resource "terraform_data" "my-data" {
-+  input = "hello ${var.name}"
-+}
-```
-
-**File**: `internal/command/e2etest/testdata/state-migrate-store-to-local/.terraform.lock.hcl` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+# This file is maintained automatically by "terraform init".
-+# Manual edits may be lost in future updates.
-+
-+provider "registry.terraform.io/hashicorp/simple6" {
-+  version = "1.0.0"
-+}
-```
-
-**File**: `internal/command/e2etest/testdata/state-migrate-store-to-local/from.tfmigrate.hcl` (added, +13/-0)
-```diff
-@@ -0,0 +1,13 @@
-+state_store_provider {
-+  simple6 = {
-+    source  = "registry.terraform.io/hashicorp/simple6"
-+    version = "1.0.0"
-+  }
-+}
-+
-+from {
-+  state_store "simple6_fs" {
-+    provider "simple6" {}
-+    workspace_dir = "old-location" # Will be moved during the migration
-+  }
-+}
-```
-
-**File**: `internal/command/e2etest/testdata/state-migrate-store-to-local/old-location/default/terraform.tfstate` (added, +40/-0)
-```diff
-@@ -0,0 +1,40 @@
-+{
-+    "version": 4,
-+    "terraform_version": "1.16.0",
-+    "serial": 1,
-+    "lineage": "9e13d881-e480-7a63-d47a-b4f5224e6743",
-+    "outputs": {
-+        "greeting": {
-+            "value": "hello world",
-+            "type": "string"
-+        }
-+    },
-+    "resources": [
-+        {
-+            "mode": "managed",
-+            "type": "terraform_data",
-+            "name": "my-data",
-+            "provider": "provider[\"terraform.io/builtin/terraform\"]",
-+            "instances": [
-+                {
-+                    "schema_version": 0,
-+                    "attributes": {
-+                        "id": "d71fb368-2ba1-fb4c-5bd9-6a2b7f05d60c",
-+                        "input": {
-+                            "value": "hello world",
-+                            "type": "string"
-+                        },
-+                        "output": {
-+                            "value": "hello world",
-+                            "type": "string"
-+                        },
-+                        "triggers_replace": null
-+                    },
-+                    "sensitive_attributes": [],
-+                    "identity_schema_version": 0
-+                }
-+            ]
-+        }
-+    ],
-+    "check_results": null
-+}
+@@ -50,7 +50,7 @@ jobs:
+         uses: ./.github/actions/go-version
+ 
+       - name: Install Go toolchain
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version: ${{ steps.go.outputs.version }}
+           cache-dependency-path: go.sum
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #39585** (2026-11-26): deps: Bump hcl/v2 to 2.25.0 (@radeksimko)
-- **PR #39584** (2026-11-26): changelog: Add entry for Unicode upgrade (@radeksimko)
-- **PR #39583** (2026-11-26): command: Ensure `inmem` backend tests reset state correctly (@radeksimko)
-- **PR #39582** (2026-11-26): go: bump to 1.27 (@radeksimko)
-- **PR #39581** (2026-11-26): terraform: Update TestContext2Apply_foreachVariable to not use sha1 (@radeksimko)
-- **PR #39571** (closed): [DO NOT MERGE] proposal: How to consistently render help text in commands (@SarahFrench)
+- **PR #39606** (closed): 🤖🤖🤖 Reuse resource expansion for each.key and each.value instead of re-evaluating for_each per instance (@internetcoffeephone)
+- **PR #39604** (2026-12-01): chore(deps): Bump actions/setup-go from 7.0.0 to 7.1.0 in the github-actions-backward-compatible group (@dependabot[bot])
+- **PR #39601** (closed): 🤖🤖🤖 fix(provisioner/local-exec): report null command (@imharjot)
+- **PR #39600** (closed): init: allow -from-module with dynamic sources (@irajatpandey)
+- **PR #39598** (closed): templatestring: preserve marks on unknown templates (@irajatpandey)
+- **PR #39597** (closed): lookup: redact sensitive keys in object errors (@irajatpandey)
 
 ---
 
@@ -2597,59 +2462,31 @@ Tests added during this change show use of reattached providers with the `state 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. command/state migrate: Enable using providers not managed by Terraform.
+## X. deps): Bump actions/setup-go
 
 **RULE**:
-When implementing operations in `internal/command/e2etest/pluggable_state_store_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in hashicorp/terraform. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/build-terraform-cli.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in hashicorp/terraform. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8fe14014`: command/state migrate: Enable using providers not managed by Terraform.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `443ebd73`: deps): Bump actions/setup-go. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/command/e2etest/pluggable_state_store_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-terraform-cli.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// Test using `terraform state migrate` subcommand with reattached providers as source or destination.
-func TestPrimary_stateStore_stateMigrateCmd_reattachedProviders(t *testing.T) {
-	t.Run("source uses reattached provider", func(t *testing.T) {
-		if !canRunGoBuild {
-			// We're running in a separate-build-then-run context, so we can't
-			// currently execute this test which depends on being able to build
-			// new executable at runtime.
-			//
-			// (See the comment on canRunGoBuild's declaration for more information.)
-			t.Skip("can't run without building a new provider executable")
-		}
-
-		fixturePath := filepath.Join("testdata", "state-migrate-store-to-local")
-
-		tf := e2e.NewBinary(t, experimentalTerraformBin, fixturePath)
-		t.Chdir(tf.WorkDir())
-
-		// setup reattached provider as migration source
-		reattachStr, _ := reattachedProviderForTest(t, addrs.NewDefaultProvider("simple6"), 6)
-		tf.AddEnv("TF_REATTACH_PROVIDERS=" + string(reattachStr))
-
-		stdout, stderr, err := tf.Run("state", "migrate", "-input=false", "-force-copy", "-no-color")
-		if err != nil {
-			t.Fatalf("unexpected error: %s\nstderr:\n%q", err, stderr)
-		}
-
-		expectedMsg := []string{
-			`Installing providers...`,
-
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8fe14014` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `443ebd73` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

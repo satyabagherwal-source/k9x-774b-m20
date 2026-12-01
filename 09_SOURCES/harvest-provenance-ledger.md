@@ -15156,3 +15156,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-gpt-oss-120b` | `https://huggingface.co/openai/gpt-oss-120b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-01T21:42:49.692Z |
 | `learn-github-actix-actix-web` | `https://github.com/actix/actix-web` | `187946d7` | Multi-dimensional audit evidence | 2026-12-01T21:42:52.187Z |
 | `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-01T21:52:15.016Z |
+| `learn-huggingface-zai-org-glm-5-2` | `https://huggingface.co/zai-org/GLM-5.2` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-01T22:01:35.951Z |
+| `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `efb779c5` | Multi-dimensional audit evidence | 2026-12-01T22:01:42.926Z |
+| `learn-github-hashicorp-terraform` | `https://github.com/hashicorp/terraform` | `443ebd73` | Multi-dimensional audit evidence | 2026-12-01T22:01:45.004Z |
+| `learn-dom-d-b9b5e9ba` | `project://czy0729-bangumi` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md` | 2026-12-01T22:02:20.378Z |

@@ -15123,3 +15123,7 @@
 | `CYCLE-20261201-3QS8` | `2026-12-01T21:42:49.688Z` | `openai/gpt-oss-120b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md` | Yes (`ee6c686c...`) |
 | `CYCLE-20261201-3SPJ` | `2026-12-01T21:42:52.183Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11642` | Yes (`a01efe09...`) |
 | `CYCLE-20261201-FUZN` | `2026-12-01T21:52:15.011Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md` | Yes (`2ef37d09...`) |
+| `CYCLE-20261201-RVT6` | `2026-12-01T22:01:35.946Z` | `zai-org/GLM-5.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md` | Yes (`93cc6317...`) |
+| `CYCLE-20261201-S16X` | `2026-12-01T22:01:42.921Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md` | Yes (`26e774f7...`) |
+| `CYCLE-20261201-S2SM` | `2026-12-01T22:01:44.998Z` | `hashicorp/terraform` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`850356eb...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T22:02:20.378Z` | `czy0729-bangumi` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B9B5E9BA` [Domain D] | Yes (`0d5b119e...`) |

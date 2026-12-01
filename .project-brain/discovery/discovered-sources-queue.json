@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T20:44:34.091Z",
+  "updated_at": "2026-12-01T22:02:21.697Z",
   "stats": {
-    "total_discovered": 12453,
-    "approved_pending_harvest": 11821,
+    "total_discovered": 12465,
+    "approved_pending_harvest": 11833,
     "harvested_count": 0,
     "rejected_count": 632,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11848,
+      "COMMUNITY_AND_EXPERT": 11860,
       "OFFICIAL_DOCUMENTATION": 340,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -269572,6 +269572,270 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
         "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-BC1CDF6FF3B7": {
+      "id": "SRC-BC1CDF6FF3B7",
+      "url": "https://www.yuque.com/chenzhenyu-k0epm/znygb4/uymn10kytroups5m?singleDoc=",
+      "title": "https://www.yuque.com/chenzhenyu-k0epm/znygb4/uymn10kytroups5m?singleDoc=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T22:02:20.598Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-AAECB5929222": {
+      "id": "SRC-AAECB5929222",
+      "url": "https://czy0729.lanzouf.com/iyyUz0mshy5c",
+      "title": "https://czy0729.lanzouf.com/iyyUz0mshy5c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T22:02:20.707Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-809A53630BF5": {
+      "id": "SRC-809A53630BF5",
+      "url": "https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_arm64-v8a.apk",
+      "title": "https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_arm64-v8a.apk",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T22:02:20.810Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-BBFBC58844B5": {
+      "id": "SRC-BBFBC58844B5",
+      "url": "https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_armeabi-v7a.apk",
+      "title": "https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_armeabi-v7a.apk",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T22:02:20.910Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-4E6F2EBF7F5E": {
+      "id": "SRC-4E6F2EBF7F5E",
+      "url": "https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_x86_64.apk",
+      "title": "https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_x86_64.apk",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T22:02:21.009Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-54B31321C5A2": {
+      "id": "SRC-54B31321C5A2",
+      "url": "https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_archive.ipa",
+      "title": "https://github.com/czy0729/Bangumi/releases/download/7.7.0/bangumi_v7.7.0_archive.ipa",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T22:02:21.108Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-2DAFB9C527D3": {
+      "id": "SRC-2DAFB9C527D3",
+      "url": "https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_archive.ipa",
+      "title": "https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_archive.ipa",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T22:02:21.207Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-473195CA7533": {
+      "id": "SRC-473195CA7533",
+      "url": "https://www.yuque.com/chenzhenyu-k0epm/znygb4/csleloiptpy496h8?singleDoc=",
+      "title": "https://www.yuque.com/chenzhenyu-k0epm/znygb4/csleloiptpy496h8?singleDoc=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T22:02:21.306Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-CE870FFE4361": {
+      "id": "SRC-CE870FFE4361",
+      "url": "https://czy0729.lanzouf.com/i4sk80l0blcb",
+      "title": "https://czy0729.lanzouf.com/i4sk80l0blcb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T22:02:21.404Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-14F909D5FB2D": {
+      "id": "SRC-14F909D5FB2D",
+      "url": "https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_arm64-v8a.apk",
+      "title": "https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_arm64-v8a.apk",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T22:02:21.503Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-DE5E7A8ACC0C": {
+      "id": "SRC-DE5E7A8ACC0C",
+      "url": "https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_armeabi-v7a.apk",
+      "title": "https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_armeabi-v7a.apk",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T22:02:21.600Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
+      }
+    },
+    "SRC-BDDE901F9F71": {
+      "id": "SRC-BDDE901F9F71",
+      "url": "https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_x86_64.apk",
+      "title": "https://github.com/czy0729/Bangumi/releases/download/7.6.0/bangumi_v7.6.0_x86_64.apk",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T22:02:21.697Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md",
+        "fileName": "czy0729-bangumi-learnings.md"
       }
     }
   }
