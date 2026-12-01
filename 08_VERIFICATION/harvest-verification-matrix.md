@@ -14982,3 +14982,7 @@
 | `CYCLE-20261201-JZNZ` | `2026-12-01T13:03:34.991Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11573` | Yes (`55d6e965...`) |
 | `CYCLE-20261201-K0DM` | `2026-12-01T13:03:35.914Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11574` | Yes (`dce4182e...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T13:04:13.780Z` | `hf-rightnowai-duplex-v0` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-4858871D` [Domain D] | Yes (`9fea5572...`) |
+| `CYCLE-20261201-WV7H` | `2026-12-01T13:13:35.741Z` | `Contrastive-LM/CLM-v0.1-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md` | Yes (`0e400f53...`) |
+| `CYCLE-20261201-X3M5` | `2026-12-01T13:13:46.637Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`976747ad...`) |
+| `CYCLE-20261201-X8PN` | `2026-12-01T13:13:53.243Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`3f3b12a0...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T13:14:27.179Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8631E2BD` [Domain D] | Yes (`8fd0e3ea...`) |

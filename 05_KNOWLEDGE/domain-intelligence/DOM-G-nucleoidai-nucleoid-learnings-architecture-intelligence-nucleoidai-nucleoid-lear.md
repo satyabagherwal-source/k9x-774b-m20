@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T16:03:42.496Z",
+  "timestamp": "2026-12-01T13:14:27.860Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T16:03:42.496Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T13:14:27.860Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `23cac451`  
+> **Source Version**: `8ad29bfa`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T16:03:05.821Z  
+> **Timestamp**: 2026-12-01T13:13:52.596Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T16:03:05.815Z  
+> **Harvest Timestamp**: 2026-12-01T13:13:52.591Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1737,16 +1737,17 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23cac451` (2026-11-30)
-**Commit Message**: Resume NUC 173 Atomic Compiled Program Batches
+### Incident Patch 1: `87c13ceb` (2026-12-01)
+**Commit Message**: Resume NUC 181 Optional F-String Prefix
 
-Resume the allocated NUC after its r1 integration was blocked by accepted NUC 178.
-Allocation: c94fc0d656da049bf36c6d326fcc3cd231f62c52. Own prior claim: 972a0bbca7f2119e018b4101816ca4f9be4fe07b.
-Accepted revision now ab1c43f997265f11935f69f70e2f1d2defd1d93d includes ab1c43f9 NUC 178 Interpolated Lists and Objects as JSON, which changed runtime and executable corpus. Keep its changes intact.
-The r1 frozen candidate and evaluation stay isolated with no integration or outcome. Pin this empty claim for a fresh r2 baseline, worktree, proposer, Rust pass and independent evaluator; preserve the same continuous Runtime features/new_feature request.
-This records no source change, NUC outcome or version change.
+Renews this session's claim on NUC 181, allocated by 057ef9f1 on
+2026-11-30 at 14:23 -0500, 17 hours before this claim. Its
+user-requested single-proposal preparation is still running: the
+candidate is being finalized after the Rust improvement pass, and the
+independent evaluation follows. The commit changes no file.
 
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8g7Coqd6DufgGJRkjN
 
 
 

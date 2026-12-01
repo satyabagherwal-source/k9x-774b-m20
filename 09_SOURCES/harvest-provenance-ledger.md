@@ -15015,3 +15015,7 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `5c52ebd5` | Multi-dimensional audit evidence | 2026-12-01T13:03:34.996Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `afafa879` | Multi-dimensional audit evidence | 2026-12-01T13:03:35.919Z |
 | `learn-dom-d-4858871d` | `project://hf-rightnowai-duplex-v0` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md` | 2026-12-01T13:04:13.780Z |
+| `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-12-01T13:13:35.746Z |
+| `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `2dfffdfa` | Multi-dimensional audit evidence | 2026-12-01T13:13:46.642Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8ad29bfa` | Multi-dimensional audit evidence | 2026-12-01T13:13:53.248Z |
+| `learn-dom-d-8631e2bd` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-01T13:14:27.179Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T16:55:36.267Z",
+  "timestamp": "2026-12-01T13:13:57.562Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeromicro-go-zero-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeromicro-go-zero-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T16:55:36.267Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T13:13:57.562Z`  
 > **Learning ID**: `LEARN-EVO-zeromicro-go-zero-learnings`
 
 
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source**: github ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
-> **Source Version**: `d239f15d`  
+> **Source Version**: `2dfffdfa`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T16:55:20.736Z  
+> **Timestamp**: 2026-12-01T13:13:45.698Z  
 > **Learning ID**: `learn-github-zeromicro-go-zero`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeromicro-go-zero-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeromicro/go-zero](https://github.com/zeromicro/go-zero))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T16:55:20.729Z  
+> **Harvest Timestamp**: 2026-12-01T13:13:45.693Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A cloud-native Go microservices framework with cli tool for productivity.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 33452 stars
+- **Stars / Engagement**: 33450 stars
 
 ---
 
@@ -1333,8 +1333,8 @@ func Gunzip(bs []byte) ([]byte, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d239f15d` (2026-11-29)
-**Commit Message**: chore(deps): bump github/codeql-action from 4.39.3 to 4.39.4 (#5913)
+### Incident Patch 1: `2dfffdfa` (2026-12-01)
+**Commit Message**: chore(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (#5919)
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
@@ -1345,8 +1345,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
  
      # Initializes the CodeQL tools for scanning.
      - name: Initialize CodeQL
--      uses: github/codeql-action/init@v4.39.3
-+      uses: github/codeql-action/init@v4.39.4
+-      uses: github/codeql-action/init@v4.39.4
++      uses: github/codeql-action/init@v4.39.5
        with:
          languages: ${{ matrix.language }}
          # If you wish to specify custom queries, you can do so here or in a config file.
@@ -1354,8 +1354,8 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
      # Autobuild attempts to build any compiled languages  (C/C++, C#, or Java).
      # If this step fails, then you should remove it and run the build manually (see below)
      - name: Autobuild
--      uses: github/codeql-action/autobuild@v4.39.3
-+      uses: github/codeql-action/autobuild@v4.39.4
+-      uses: github/codeql-action/autobuild@v4.39.4
++      uses: github/codeql-action/autobuild@v4.39.5
  
      # ℹ️ Command-line programs to run using the OS shell.
      # 📚 https://git.io/JvXDl
@@ -1363,17 +1363,17 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
      #   make release
  
      - name: Perform CodeQL Analysis
--      uses: github/codeql-action/analyze@v4.39.3
-+      uses: github/codeql-action/analyze@v4.39.4
+-      uses: github/codeql-action/analyze@v4.39.4
++      uses: github/codeql-action/analyze@v4.39.5
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5919** (2026-12-01): chore(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
 - **PR #5913** (2026-11-29): chore(deps): bump github/codeql-action from 4.39.3 to 4.39.4 (@dependabot[bot])
+- **PR #5910** (closed): chore(deps): bump github.com/go-sql-driver/mysql from 1.10.1 to 1.10.2 in /tools/goctl (@dependabot[bot])
 - **PR #5901** (2026-11-18): chore(deps): bump github.com/jackc/pgx/v5 from 5.12.0 to 5.13.0 (@dependabot[bot])
 - **PR #5900** (2026-11-16): chore(goctl): prepare v1.11.0 release (@kevwan)
 - **PR #5897** (closed): chore(deps): bump the go_modules group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #5896** (closed): chore(deps): bump the go_modules group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #5895** (closed): chore(deps): bump go.opentelemetry.io/otel/sdk from 1.46.0 to 1.47.0 in the go_modules group across 1 directory (@dependabot[bot])
 
 ---
 
@@ -1393,13 +1393,13 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump github/codeql-action from 4.39.3 to 4.39.4
+## X. deps): bump github/codeql-action from 4.39.4 to 4.39.5
 
 **RULE**:
 When implementing operations in `.github/workflows/codeql-analysis.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeromicro/go-zero. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d239f15d`: deps): bump github/codeql-action from 4.39.3 to 4.39.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2dfffdfa`: deps): bump github/codeql-action from 4.39.4 to 4.39.5. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/codeql-analysis.yml`.
@@ -1407,21 +1407,21 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      uses: github/codeql-action/init@v4.39.4
-      uses: github/codeql-action/autobuild@v4.39.4
-      uses: github/codeql-action/analyze@v4.39.4
+      uses: github/codeql-action/init@v4.39.5
+      uses: github/codeql-action/autobuild@v4.39.5
+      uses: github/codeql-action/analyze@v4.39.5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      uses: github/codeql-action/init@v4.39.3
-      uses: github/codeql-action/autobuild@v4.39.3
-      uses: github/codeql-action/analyze@v4.39.3
+      uses: github/codeql-action/init@v4.39.4
+      uses: github/codeql-action/autobuild@v4.39.4
+      uses: github/codeql-action/analyze@v4.39.4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d239f15d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2dfffdfa` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

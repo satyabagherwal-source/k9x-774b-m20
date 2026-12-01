@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "fbdfcd00",
+  "source_version": "8ad29bfa",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T01:32:39.692Z",
+  "timestamp": "2026-12-01T13:13:53.504Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `fbdfcd00`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T01:32:39.692Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `8ad29bfa`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T13:13:53.504Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), B (Product Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T01:32:38.134Z  
+> **Harvest Timestamp**: 2026-12-01T13:13:52.591Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1723,141 +1723,19 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fbdfcd00` (2026-12-01)
-**Commit Message**: Draft NUC 182 Destructured List Parameters
+### Incident Patch 1: `87c13ceb` (2026-12-01)
+**Commit Message**: Resume NUC 181 Optional F-String Prefix
 
-Category: Syntax enhancement, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 0 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, at 19:54 on 30-Nov. The token comparison
-therefore runs. No stale Draft was found first: the only allocated Draft
-on main, NUC 181, was allocated 5.5 hours earlier by another session.
+Renews this session's claim on NUC 181, allocated by 057ef9f1 on
+2026-11-30 at 14:23 -0500, 17 hours before this claim. Its
+user-requested single-proposal preparation is still running: the
+candidate is being finalized after the Rust improvement pass, and the
+independent evaluation follows. The commit changes no file.
 
-Requested change: list patterns as parameters. A parameter written
-[NAME, NAME, ...] takes one argument and binds each name to the
-argument's item at its position, as NUC 67's a, b = pair binds
-a = pair[0] and b = pair[1]. It may appear:
-- in parenthesized parameter lists, ([input, node]) -> ... and
-  ([a, b], i) -> ...;
-- as the bare single parameter of an arrow,
-  pairs.map([a, b] -> a * 10 + b);
-- in named functions, def score([a, b]) = a * 10 + b.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01AJtz8g7Coqd6DufgGJRkjN
 
-The names are ordinary parameters.
 
-Accepted Nucleoid reads the items of the pairs that zip, partition,
-|> entries and |> edges give by position (e -> e[0]), or destructures
-them in a braced body (p -> { a, b = p; return a * 10 + b }). NUC 67
-listed destructured parameters among what it did not add.
-
-No keyword or token kind is added. At
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
-```diff
-@@ -78,6 +78,7 @@ Created: 31-Jul-2026
- | [175](nuc-0175.md) | Comma-Free Named Arguments | Accepted |
- | [180](nuc-0180.md) | Multi-Axis Subscripts | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
- | [181](nuc-0181.md) | Optional F-String Prefix | Draft |
-+| [182](nuc-0182.md) | Destructured List Parameters | Draft |
- 
- ### Runtime features
- 
-@@ -417,6 +418,7 @@ Created: 31-Jul-2026
- | [179](nuc-0179.md) | Transitive Property Paths | Standards Track | Reasoning enhancement | Accepted |
- | [180](nuc-0180.md) | Multi-Axis Subscripts | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
- | [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Draft |
-+| [182](nuc-0182.md) | Destructured List Parameters | Standards Track | Syntax enhancement | Draft |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0182.md` (added, +83/-0)
-```diff
-@@ -0,0 +1,83 @@
-+# NUC 182 -- Destructured List Parameters
-+
-+```
-+NUC: 182
-+Title: Destructured List Parameters
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Syntax enhancement
-+Created: 30-Nov-2026
-+```
-+
-+## Abstract
-+
-+- Add list patterns as parameters. A parameter written `[NAME, NAME, ...]`
-+  takes one argument and binds each name to the argument's item at its
-+  position, as [NUC 67](nuc-0067.md)'s `a, b = pair` binds `a = pair[0]` and
-+  `b = pair[1]`:
-+  - in a parenthesized parameter list, alone or beside other parameters:
-+    `([input, node]) -> input + " > " + node` and `([a, b], i) -> a + i`;
-+  - as the bare single parameter of an arrow, as `x -> ...` is written:
-+    `pairs.map([a, b] -> a * 10 + b)`;
-+  - in named functions: `def score([a, b]) = a * 10 + b`.
-+- The names are ordinary parameters of the function: the body reads them,
-+  they shadow outer names, and each call binds them afresh. An item that the
-+  argument does not have reads as the same index read would.
-+- No keyword or token kind is added. At the accepted revision a `[` where a
-+  parameter is expected is a `SyntaxError`, such as
-+  `Expected a parameter but found '['`, so only inputs that failed to parse
-+  change. Inputs that tests pin as errors keep their errors: among them
-+  `def f({x, y}) => x`, so object patterns stay out, and `for [values]:`.
-+- This continuous Syntax enhancement proposal replaces positional reads of a
-+  pair's items by named parameters, so the token comparison runs: each new
-+  case is paired with its most compact accepted spelling.
-+
-+## Motivation
-+
-+- Pairs are a basic shape of accepted Nucleoid's data:
-+  - `xs.zip(ys)` pairs items position by position
-+    ([NUC 129](nuc-0129.md));
-+  - `xs.partition(p)` returns the kept and the dropped items
-+    ([NUC 108](nuc-0108.md));
-+  - `SELECTION |> entries` lists `[NODE, HOLDS]` pairs
-+    ([NUC 169](nuc-0169.md)), and `SELECTION |> edges` lists the
-+    `[INPUT, NODE]` dependency edges of an explanation
-+    ([NUC 133](nuc-0133.md));
-+  - a world model stores coordinates `[r, c]`, spans `[start, end]` and
-+    relations between two objects as two-item lists.
-+- A callback over such pairs reads their items by position.
-+  `(total |> why |> edges).filter(e -> e[1] == "subtotal").map(e -> e[0])`
-+  lists the inputs of `subtotal`, and the numbers `0` and `1` carry the
-+  meaning that the names `input` and `node` would. The other accepted
-+  spelling, a braced body with a destructuring statement such as
-+  `p -> { a, b = p; return a * 10 + b }`, costs more than the reads it
-+  replaces.
-+- [NUC 67](nuc-0067.md) added destructuring declarations and listed
-+  destructured parameters and lambda parameters among what it does not add.
-+  JavaScript's `([a, b]) => a + b`, Kotlin's `{ (a, b) -> a + b }`, Rust's
-+  `|(a, b)| a + b` and Python 2's `lambda (a, b): a + b` destructure a
-+  parameter where it is declared.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
-```
 
 #### Recent Merged Pull Requests:
 - **PR #72** (closed): Bump the npm_and_yarn group with 2 updates (@dependabot[bot])
@@ -1879,38 +1757,6 @@ No keyword or token kind is added. At
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Draft NUC 182 Destructured List Parameters
-
-**RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `fbdfcd00`: Draft NUC 182 Destructured List Parameters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-| [182](nuc-0182.md) | Destructured List Parameters | Draft |
-| [182](nuc-0182.md) | Destructured List Parameters | Standards Track | Syntax enhancement | Draft |
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fbdfcd00` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -325,8 +325,8 @@
     "sourceUrl": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
     "sourceVersion": "hf-contrastive-lm-clm-v0.1-8b",
     "license": "Open-Source",
-    "contentHash": "0621049fac3a7054073c748f30246d64f9d72c6c4300956468ba2c6d80d9926b",
-    "lastHarvestedAt": "2026-11-30T03:09:54.890Z",
+    "contentHash": "0e400f538021c843a82af6d7cf6531e5a60333b3fdfa9290bc49cd19b75db619",
+    "lastHarvestedAt": "2026-12-01T13:13:35.746Z",
     "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b"
   },
   "hf-nvidia-nemotron-3-diarization": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "fbdfcd00",
+    "sourceVersion": "8ad29bfa",
     "license": "Apache-2.0",
-    "contentHash": "548a1fe9500f026a8c141492ce38d2db34d69fddc44b3f5d9229fd7e57c1a4ce",
-    "lastHarvestedAt": "2026-12-01T01:32:39.431Z",
+    "contentHash": "3f3b12a010b2c7cfb5aa925a5fea7c68876ddd5ec375af3a2696b5846c116c47",
+    "lastHarvestedAt": "2026-12-01T13:13:53.248Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7153,10 +7153,10 @@
     "repository": "zeromicro/go-zero",
     "platform": "github",
     "sourceUrl": "https://github.com/zeromicro/go-zero",
-    "sourceVersion": "d239f15d",
+    "sourceVersion": "2dfffdfa",
     "license": "MIT",
-    "contentHash": "0878f4d8e21735b4446651577fe4b3fda2f00d54df9b1fe52df27fb4acc8d6e5",
-    "lastHarvestedAt": "2026-11-29T16:55:21.860Z",
+    "contentHash": "976747ad4e7a2bb59e1ed473d06887e2807e55b8fcc2bb3e1814f0b870231dc4",
+    "lastHarvestedAt": "2026-12-01T13:13:46.642Z",
     "learningId": "learn-github-zeromicro-go-zero"
   },
   "t8y2-dbx": {
