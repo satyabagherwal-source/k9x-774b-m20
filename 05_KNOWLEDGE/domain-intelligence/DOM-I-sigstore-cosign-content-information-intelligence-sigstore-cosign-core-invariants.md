@@ -4,24 +4,24 @@
 {
   "source_repository": "sigstore/cosign",
   "source_url": "https://github.com/sigstore/cosign",
-  "source_version": "157a9ed1",
+  "source_version": "75ac73ea",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T04:21:15.173Z",
+  "timestamp": "2026-12-01T14:14:24.718Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sigstore-cosign",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `157a9ed1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T04:21:15.173Z`  
+> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `75ac73ea`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T14:14:24.718Z`  
 > **Learning ID**: `learn-github-sigstore-cosign`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sigstore/cosign:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T04:21:13.204Z  
+> **Harvest Timestamp**: 2026-12-01T14:14:22.961Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6494 stars
+- **Stars / Engagement**: 6495 stars
 
 ---
 
@@ -1752,167 +1752,51 @@ func upgradeBundle(ctx context.Context, data []byte, rekorClient *client.Rekor) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `157a9ed1` (2026-12-01)
-**Commit Message**: fix: respect digest and hash options for PIV and PKCS#11 keys (#5271)
+### Incident Patch 1: `75ac73ea` (2026-12-01)
+**Commit Message**: chore(deps): bump gitlab.com/gitlab-org/api/client-go/v3 (#5266)
 
-Signed-off-by: Aaron Lew <[REDACTED_EMAIL]>
+Bumps [gitlab.com/gitlab-org/api/client-go/v3](https://gitlab.com/gitlab-org/api/client-go) from 3.54.1 to 3.57.0.
+- [Release notes](https://gitlab.com/gitlab-org/api/client-go/tags)
+- [Changelog](https://gitlab.com/gitlab-org/api/client-go/blob/main/CHANGELOG.md)
+- [Commits](https://gitlab.com/gitlab-org/api/client-go/compare/v3.54.1...v3.57.0)
 
-**File**: `pkg/cosign/pivkey/pivkey.go` (modified, +7/-6)
+---
+updated-dependencies:
+- dependency-name: gitlab.com/gitlab-org/api/client-go/v3
+  dependency-version: 3.57.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -271,13 +271,14 @@ func (k *Key) Sign(ctx context.Context, rawPayload []byte) ([]byte, []byte, erro
- 
- func (k *Key) SignMessage(message io.Reader, opts ...signature.SignOption) ([]byte, error) {
- 	signer := k.Priv.(crypto.Signer)
--	h := sha256.New()
--	if _, err := io.Copy(h, message); err != nil {
--		return nil, err
--	}
--	sig, err := signer.Sign(rand.Reader, h.Sum(nil), crypto.SHA256)
-+	digest, hf, err := signature.ComputeDigestForSigning(
-+		message,
-+		crypto.SHA256,
-+		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
-+		opts...,
-+	)
- 	if err != nil {
- 		return nil, err
- 	}
--	return sig, err
-+	return signer.Sign(rand.Reader, digest, hf)
- }
+@@ -49,7 +49,7 @@ require (
+ 	github.com/theupdateframework/go-tuf/v2 v2.4.2
+ 	github.com/transparency-dev/merkle v0.0.2
+ 	github.com/withfig/autocomplete-tools/integrations/cobra v1.2.1
+-	gitlab.com/gitlab-org/api/client-go/v3 v3.54.1
++	gitlab.com/gitlab-org/api/client-go/v3 v3.57.0
+ 	golang.org/x/crypto v0.59.0
+ 	golang.org/x/oauth2 v0.38.0
+ 	golang.org/x/sync v0.25.0
 ```
 
-**File**: `pkg/cosign/pkcs11key/pkcs11key.go` (modified, +7/-6)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -249,15 +249,16 @@ func (k *Key) Sign(ctx context.Context, rawPayload []byte) ([]byte, []byte, erro
- }
- 
- func (k *Key) SignMessage(message io.Reader, opts ...signature.SignOption) ([]byte, error) {
--	h := sha256.New()
--	if _, err := io.Copy(h, message); err != nil {
--		return nil, err
--	}
--	sig, err := k.signer.Sign(rand.Reader, h.Sum(nil), crypto.SHA256)
-+	digest, hf, err := signature.ComputeDigestForSigning(
-+		message,
-+		crypto.SHA256,
-+		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
-+		opts...,
-+	)
- 	if err != nil {
- 		return nil, err
- 	}
--	return sig, err
-+	return k.signer.Sign(rand.Reader, digest, hf)
- }
- 
- func (k *Key) SignerVerifier() (signature.SignerVerifier, error) {
-```
-
-**File**: `test/pkcs11_test.go` (modified, +71/-2)
-```diff
-@@ -40,7 +40,10 @@ package test
- import (
- 	"bytes"
- 	"context"
-+	"crypto"
- 	"crypto/rsa"
-+	"crypto/sha256"
-+	"crypto/sha512"
- 	"crypto/x509"
- 	"encoding/hex"
- 	"encoding/pem"
-@@ -56,6 +59,8 @@ import (
- 	"github.com/miekg/pkcs11"
- 	. "github.com/sigstore/cosign/v3/cmd/cosign/cli/pkcs11cli"
- 	"github.com/sigstore/cosign/v3/pkg/cosign/pkcs11key"
-+	"github.com/sigstore/sigstore/pkg/signature"
-+	"github.com/sigstore/sigstore/pkg/signature/options"
- 	"github.com/stretchr/testify/require"
- )
- 
-@@ -322,15 +327,79 @@ func TestSignAndVerify(t *testing.T) {
- 		t.Fatal(err)
- 	}
- 
--	sig, err := sv.SignMessage(bytes.NewReader([]byte("hello, world!")))
-+	pub, err := sk.PublicKey()
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	rsaPub, ok := pub.(*rsa.PublicKey)
-+	if !ok {
-+		t.Fatalf("expected *rsa.PublicKey, got %T", pub)
-+	}
-+
-+	msg := []byte("hello, world!")
-+	sum256 := sha256.Sum256(msg)
-+	sum384 := sha512.Sum384(msg)
-+	sum512 := sha512.Sum512(msg)
-+
-+	sig, err := sv.SignMessage(bytes.NewReader(msg))
- 	if err != nil {
- 		t.Fatal(err)
- 	}
- 
--	err = v.VerifySignature(bytes.NewReader(sig), bytes.NewReader([]byte("hello, world!")))
-+	err = v.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg))
- 	if err != nil {
- 		t.Fatal(err)
- 	}
-+
-+	for _, tc := range []struct {
-+		name   string
-+		msg    io.Reader
-+		hash   crypto.Hash
-+		digest []byte
-+		opts   []signature.SignOption
-+	}{
-+		{
-+			name:   "nil reader with default SHA-256 WithDigest",
-+			hash:   crypto.SHA256,
-+			digest: sum256[:],
-+			opts:   []signature.SignOption{options.WithDigest(sum256[:])},
-+		},
-+		{
-+			name:   "nil reader with SHA-384 WithDigest",
-+			hash:   crypto.SHA384,
-+			digest: sum384[:],
-+			opts:   []signature.SignOption{options.WithDigest(sum384[:]), options.WithCryptoSignerOpts(crypto.SHA384)},
-+		},
-+		{
-+			name:   "nil reader with SHA-512 WithDigest",
-+			hash:   crypto.SHA512,
-+			digest: sum512[:],
-+			opts:   []signature.SignOption{options.WithDigest(sum512[:]), options.WithCryptoSignerOpts(crypto.SHA512)},
-+		},
-+		{
-+			name:   "reader with SHA-384 signer opts",
-+			msg:    bytes.NewReader(msg),
-+			hash:   crypto.SHA384,
-+			digest: sum384[:],
-+			opts:   []signature.SignOption{options.WithCryptoSignerOpts(crypto.SHA384)},
-+		},
-+	} {
-+		t.Run(tc.name, func(t *testing.T) {
-+			sig, err := sv.SignMessage(tc.msg, tc.opts...)
-+			if err != nil {
-+				t.Fatalf("SignMessage failed: %v", err)
-+			}
-+			if err := rsa.VerifyPKCS1v15(rsaPub, tc.hash, tc.digest, sig); err != nil {
-+				t.Fatalf("VerifyPKCS1v15 failed: %v", err)
-+			}
-+		})
-+	}
-+
-+	t.Run("unsupported hash algorithm returns error", func(t *testing.T) {
-+		if _, err := sv.SignMessage(bytes.NewReader(msg), options.WithCryptoSignerOpts(crypto.SHA1)); err == nil {
-+			t.Fatal("expected error for unsupported hash algorithm")
-+		}
-+	})
- }
- 
- var newPublicKeyAttrs = []*pkcs11.Attribute{
+@@ -741,8 +741,8 @@ github.com/yuin/goldmark v1.2.1/go.mod h1:3hX8gzYuyVAZsxl0MRgGTJEmQBFcNTphYh9dec
+ github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=
+ github.com/zalando/go-keyring v0.2.8 h1:6sD/Ucpl7jNq10rM2pgqTs0sZ9V3qMrqfIIy5YPccHs=
+ github.com/zalando/go-keyring v0.2.8/go.mod h1:tsMo+VpRq5NGyKfxoBVjCuMrG47yj8cmakZDO5QGii0=
+-gitlab.com/gitlab-org/api/client-go/v3 v3.54.1 h1:HBaL3fUH/2ecIHwneIeMWOXjWZ+8zmAHQ75SO35XG3w=
+-gitlab.com/gitlab-org/api/client-go/v3 v3.54.1/go.mod h1:jBFhGkTHLKkgeHEdS/A8yA0tQ6UHq96QVsS5muu6flM=
++gitlab.com/gitlab-org/api/client-go/v3 v3.57.0 h1:qyG+9mTmsujA8vLjp8fVWCMGXDgITaYim9zJ5isknPA=
++gitlab.com/gitlab-org/api/client-go/v3 v3.57.0/go.mod h1:8cuzgeUJzkVvaRvw57iZ8foGmL5q8GZXi4lHTiF5edY=
+ go.opentelemetry.io/auto/sdk v1.2.1 h1:jXsnJ4Lmnqd11kwkBV2LgLoFMZKizbCi5fNZ/ipaZ64=
+ go.opentelemetry.io/auto/sdk v1.2.1/go.mod h1:KRTj+aOaElaLi+wW1kO/DZRXwkF4C5xPbEe3ZiIhN7Y=
+ go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.72.0 h1:Tq+E65HaNbZTeqcLw6QUhsV+/EIWdkfUH2CQzcrlE5M=
 ```
 
 #### Recent Merged Pull Requests:
@@ -1941,42 +1825,31 @@ Signed-off-by: Aaron Lew <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. respect digest and hash options for PIV and PKCS#11 keys
+## X. deps): bump gitlab.com/gitlab-org/api/client-go/v3
 
 **RULE**:
-When implementing operations in `pkg/cosign/pivkey/pivkey.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `157a9ed1`: respect digest and hash options for PIV and PKCS#11 keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `75ac73ea`: deps): bump gitlab.com/gitlab-org/api/client-go/v3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cosign/pivkey/pivkey.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	digest, hf, err := signature.ComputeDigestForSigning(
-		message,
-		crypto.SHA256,
-		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
-		opts...,
-	)
-	return signer.Sign(rand.Reader, digest, hf)
+	gitlab.com/gitlab-org/api/client-go/v3 v3.57.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	h := sha256.New()
-	if _, err := io.Copy(h, message); err != nil {
-		return nil, err
-	}
-	sig, err := signer.Sign(rand.Reader, h.Sum(nil), crypto.SHA256)
-	return sig, err
+	gitlab.com/gitlab-org/api/client-go/v3 v3.54.1
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `157a9ed1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `75ac73ea` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

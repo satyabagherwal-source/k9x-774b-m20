@@ -15034,3 +15034,9 @@ Every entry in this ledger must capture:
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `b6dee459` | Multi-dimensional audit evidence | 2026-12-01T14:06:17.158Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `19dd7e1a` | Multi-dimensional audit evidence | 2026-12-01T14:06:21.271Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `5f63cc20` | Multi-dimensional audit evidence | 2026-12-01T14:06:22.720Z |
+| `learn-huggingface-supersoniclabs-julia-1` | `https://huggingface.co/SupersonicLabs/Julia-1` | `hf-superso` | Multi-dimensional audit evidence | 2026-12-01T14:14:10.460Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `7c3163d0` | Multi-dimensional audit evidence | 2026-12-01T14:14:13.995Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `4732870d` | Multi-dimensional audit evidence | 2026-12-01T14:14:22.162Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `75ac73ea` | Multi-dimensional audit evidence | 2026-12-01T14:14:24.403Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `d3028248` | Multi-dimensional audit evidence | 2026-12-01T14:14:26.768Z |
+| `learn-dom-d-710f0a10` | `project://siderolabs-talos` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md` | 2026-12-01T14:15:03.718Z |

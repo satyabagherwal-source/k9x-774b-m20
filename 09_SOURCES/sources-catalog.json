@@ -395,8 +395,8 @@
     "sourceUrl": "https://huggingface.co/SupersonicLabs/Julia-1",
     "sourceVersion": "hf-supersoniclabs-julia-1",
     "license": "Open-Source",
-    "contentHash": "575b304cb4a6f920ac131f0195f236e9639eb8eeb083f09d6410bfd1053ea30b",
-    "lastHarvestedAt": "2026-11-30T04:16:38.679Z",
+    "contentHash": "57b197fa2c245c91b8774dc0a979a363410f6051f410de1fe83526b31dcc5732",
+    "lastHarvestedAt": "2026-12-01T14:14:10.460Z",
     "learningId": "learn-huggingface-supersoniclabs-julia-1"
   },
   "hf-apple-lensvlm-9b": {
@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "da6fc169",
+    "sourceVersion": "7c3163d0",
     "license": "NOASSERTION",
-    "contentHash": "e57952bee80f3c6e73d9e3534757a8181996c3bd2cdbe859d97731816d2808b4",
-    "lastHarvestedAt": "2026-12-01T06:26:00.128Z",
+    "contentHash": "366290153c6287f18d089a3ee3f0b90275cf61ec1695d42a43e3a7c02069459d",
+    "lastHarvestedAt": "2026-12-01T14:14:13.995Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {
@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "157a9ed1",
+    "sourceVersion": "75ac73ea",
     "license": "Apache-2.0",
-    "contentHash": "32be6baa92a9628d485d2405600892000993d0296cd7e6b5f56e6d291f265dd9",
-    "lastHarvestedAt": "2026-12-01T04:21:14.814Z",
+    "contentHash": "80fd827ce1050f859c9362f80a3a55bd1c4a8a633242e62cc469c568fa2f5270",
+    "lastHarvestedAt": "2026-12-01T14:14:24.403Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "e8e608f8",
+    "sourceVersion": "d3028248",
     "license": "Apache-2.0",
-    "contentHash": "aeb9b5c4fd3a99a5749ad42ee5cfacefb4c0de86f39869a3b6be0303bda502e4",
-    "lastHarvestedAt": "2026-12-01T00:54:05.341Z",
+    "contentHash": "251780b7932f9138ff9186aa3a745c9081bc84d6480a75fbf7dcf4f042c70959",
+    "lastHarvestedAt": "2026-12-01T14:14:26.768Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "07fbc3e1",
+    "sourceVersion": "4732870d",
     "license": "MPL-2.0",
-    "contentHash": "99eb9b208cce5b392a7441bc7ceae1c5d3b901b34dd765a824f6528f37c80b22",
-    "lastHarvestedAt": "2026-11-30T23:34:46.365Z",
+    "contentHash": "89c359a508bc9d2dbeb7563c6d996f79e940cedf474e284ef939ff9f8901cb52",
+    "lastHarvestedAt": "2026-12-01T14:14:22.162Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {

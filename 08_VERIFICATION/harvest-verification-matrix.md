@@ -15001,3 +15001,9 @@
 | `CYCLE-20261201-SMKH` | `2026-12-01T14:06:17.153Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11581` | Yes (`cadbce49...`) |
 | `CYCLE-20261201-SPQP` | `2026-12-01T14:06:21.265Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11582` | Yes (`9a062bb3...`) |
 | `CYCLE-20261201-SQUY` | `2026-12-01T14:06:22.714Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11583` | Yes (`753a635f...`) |
+| `CYCLE-20261201-2RRR` | `2026-12-01T14:14:10.455Z` | `SupersonicLabs/Julia-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-supersoniclabs-julia-1-learnings.md` | Yes (`57b197fa...`) |
+| `CYCLE-20261201-2UHY` | `2026-12-01T14:14:13.990Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11584` | Yes (`36629015...`) |
+| `CYCLE-20261201-30ST` | `2026-12-01T14:14:22.157Z` | `siderolabs/talos` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/siderolabs-talos-learnings.md` | Yes (`89c359a5...`) |
+| `CYCLE-20261201-32J2` | `2026-12-01T14:14:24.398Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11585` | Yes (`80fd827c...`) |
+| `CYCLE-20261201-34CS` | `2026-12-01T14:14:26.764Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11586` | Yes (`251780b7...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T14:15:03.718Z` | `siderolabs-talos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-710F0A10` [Domain D] | Yes (`ab295292...`) |

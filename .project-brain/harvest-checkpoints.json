@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T14:06:22.731Z",
+  "last_updated": "2026-12-01T14:14:26.778Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -470,14 +470,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-supersoniclabs-julia-1",
-      "content_hash": "575b304cb4a6f920ac131f0195f236e9639eb8eeb083f09d6410bfd1053ea30b",
-      "verified_at": "2026-11-30T04:16:38.686Z",
+      "content_hash": "57b197fa2c245c91b8774dc0a979a363410f6051f410de1fe83526b31dcc5732",
+      "verified_at": "2026-12-01T14:14:10.469Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T04:16:38.686Z"
+      "last_updated": "2026-12-01T14:14:10.469Z"
     },
     "apple/LensVLM-9B": {
       "repository": "apple/LensVLM-9B",
@@ -4476,14 +4476,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-falkordb-falkordb",
-      "content_hash": "e57952bee80f3c6e73d9e3534757a8181996c3bd2cdbe859d97731816d2808b4",
-      "verified_at": "2026-12-01T06:26:00.136Z",
+      "content_hash": "366290153c6287f18d089a3ee3f0b90275cf61ec1695d42a43e3a7c02069459d",
+      "verified_at": "2026-12-01T14:14:14.008Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T06:26:00.136Z"
+      "last_updated": "2026-12-01T14:14:14.008Z"
     },
     "feathersjs/feathers": {
       "repository": "feathersjs/feathers",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "32be6baa92a9628d485d2405600892000993d0296cd7e6b5f56e6d291f265dd9",
-      "verified_at": "2026-12-01T04:21:14.825Z",
+      "content_hash": "80fd827ce1050f859c9362f80a3a55bd1c4a8a633242e62cc469c568fa2f5270",
+      "verified_at": "2026-12-01T14:14:24.412Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T04:21:14.825Z"
+      "last_updated": "2026-12-01T14:14:24.412Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",
@@ -11076,14 +11076,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-langchain4j-langchain4j",
-      "content_hash": "aeb9b5c4fd3a99a5749ad42ee5cfacefb4c0de86f39869a3b6be0303bda502e4",
-      "verified_at": "2026-12-01T00:54:05.349Z",
+      "content_hash": "251780b7932f9138ff9186aa3a745c9081bc84d6480a75fbf7dcf4f042c70959",
+      "verified_at": "2026-12-01T14:14:26.777Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T00:54:05.349Z"
+      "last_updated": "2026-12-01T14:14:26.777Z"
     },
     "railwayapp/nixpacks": {
       "repository": "railwayapp/nixpacks",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "99eb9b208cce5b392a7441bc7ceae1c5d3b901b34dd765a824f6528f37c80b22",
-      "verified_at": "2026-11-30T23:34:46.374Z",
+      "content_hash": "89c359a508bc9d2dbeb7563c6d996f79e940cedf474e284ef939ff9f8901cb52",
+      "verified_at": "2026-12-01T14:14:22.171Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:34:46.374Z"
+      "last_updated": "2026-12-01T14:14:22.171Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",

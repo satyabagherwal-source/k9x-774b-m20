@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-01T13:14:27.176Z",
+  "updated_at": "2026-12-01T14:15:03.714Z",
   "statistics": {
-    "total_nodes": 662,
+    "total_nodes": 663,
     "total_edges": 255,
     "domain_distribution": {
-      "D": 386,
+      "D": 387,
       "M": 1,
       "H": 138,
       "J": 23,
@@ -14765,6 +14765,28 @@
       ],
       "created_at": "2026-12-01T13:14:27.175Z",
       "updated_at": "2026-12-01T13:14:27.175Z"
+    },
+    "DOM-D-710F0A10": {
+      "id": "DOM-D-710F0A10",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): siderolabs/talos",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  \n> **Source**: github ([https://github.com/siderolab -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  \n> **Source**: github ([https://github.com/siderolab",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://siderolabs-talos/siderolabs-talos-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T14:14:32.313Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (siderolabs-talos)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-01T14:15:03.714Z",
+      "updated_at": "2026-12-01T14:15:03.714Z"
     }
   },
   "edges": [

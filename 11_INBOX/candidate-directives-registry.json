@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T14:06:29.904Z",
+  "last_updated": "2026-12-01T14:14:30.962Z",
   "directives": [
     {
       "id": "CD-001",
@@ -89696,6 +89696,50 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-2URL",
+      "directive_title": "reuse one traverser across passes, skip a no-op rebuild",
+      "source_repo": "FalkorDB/FalkorDB",
+      "source_commit": "7c3163d0",
+      "staged_file": "11_INBOX/candidate-directives/CD-2URL-reuse-one-traverser-across-passes-skip-a-no-op-rebuild.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-32RX",
+      "directive_title": "bump gitlab.com/gitlab-org/api/client-go/v3",
+      "source_repo": "sigstore/cosign",
+      "source_commit": "75ac73ea",
+      "staged_file": "11_INBOX/candidate-directives/CD-32RX-bump-gitlab-com-gitlab-org-api-client-go-v3.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-34LD",
+      "directive_title": "Group navbar links into dropdowns to fix overflow",
+      "source_repo": "langchain4j/langchain4j",
+      "source_commit": "d3028248",
+      "staged_file": "11_INBOX/candidate-directives/CD-34LD-group-navbar-links-into-dropdowns-to-fix-overflow.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-37L7",
+      "directive_title": "optimizer): reuse one traverser across passes, skip a no-op rebuild",
+      "source_repo": "falkordb-falkordb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-37L7-optimizer-reuse-one-traverser-across-passes-skip-a-no-op-rebuild.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
     }
   ]
 }

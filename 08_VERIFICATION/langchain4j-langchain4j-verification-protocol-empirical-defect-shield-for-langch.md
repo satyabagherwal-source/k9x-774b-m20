@@ -4,22 +4,22 @@
 {
   "source_repository": "langchain4j/langchain4j",
   "source_url": "https://github.com/langchain4j/langchain4j",
-  "source_version": "e8e608f8",
+  "source_version": "d3028248",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T00:54:05.618Z",
+  "timestamp": "2026-12-01T14:14:27.074Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-langchain4j-langchain4j",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `e8e608f8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T00:54:05.618Z`  
+> **Provenance**: Harvested from [langchain4j/langchain4j](https://github.com/langchain4j/langchain4j) (Revision: `d3028248`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T14:14:27.074Z`  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `langchain4j/langchain4j` (Commit: `e8e608f8`)
+- **Target Repository**: `langchain4j/langchain4j` (Commit: `d3028248`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T00:54:04.020Z  
+> **Harvest Timestamp**: 2026-12-01T14:14:25.333Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13459 stars
+- **Stars / Engagement**: 13463 stars
 
 ---
 
@@ -849,424 +849,279 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f69470e0` (2026-11-30)
-**Commit Message**: ci(nightly): run the latest-frameworks build on JDK 21 (#7345)
+### Incident Patch 1: `d3028248` (2026-12-01)
+**Commit Message**: Group navbar links into dropdowns to fix overflow (#6687)
 
-Fixes #7344
+<!--
+Thank you so much for your contribution!
+
+Please fill in all the sections below.
+Please open the PR as ready for review (not as a draft), with tests and
+documentation already included.
+Please note that PRs with breaking changes, or without tests and
+documentation, will be rejected.
+
+Please note that PRs will be reviewed based on the priority of the
+issues they address.
+We ask for your patience. We are doing our best to review your PR as
+quickly as possible.
+Please refrain from pinging and asking when it will be reviewed. Thank
+you for understanding!
+-->
+
+## Issue
+Closes #6694
 
 ## Change
+The docs navbar has 11 items and wraps/overflows on narrower screens
+(see "Before").
 
-The `latest-frameworks` job of `nightly_jdk17.yaml` picks the latest
-released quarkiverse-langchain4j from Maven Central. Since
-**quarkiverse-langchain4j 2.0.0** was released on 2026-11-28 07:05 UTC
-pinning `<quarkus.version>4.0.0</quarkus.version>`, the job fails
-deterministically on JDK 17: `quarkus-maven-plugin:4.0.0:generate-code`
-requires Java 21 (`PluginIncompatibleException: Required Java version 21
-is not met by current version: 17.0.21`). The job has been red since the
-2026-11-28 22:02 UTC nightly run (the 2026-11-27 run was still green on
-quarkiverse-langchain4j 1.x / Quarkus 3.x).
+- Group Useful Materials, Examples and Javadoc under a "Resources"
+dropdown; "Ask AI" (the documentation chatbot) stays a top-level item
+- Group X, Bluesky and Discord under a "Community" dropdown (the same
+links as the footer)
+- Add a small CSS rule so the navbar stays on one line between 997px and
+1280px
 
-This PR adds a `Set up JDK 21` step (same `actions/setup-java@v5` pin as
-the existing steps) before the `Test with the latest releases` step, so
-the released-framework build — including Quarkus 4.0.0's
-`quarkus-maven-plugin` — runs on JDK 21.
+All links are unchanged. The "After" screenshot below shows the first
+version of the grouping. Verified locally with `npm start` at full
+width, aro
 
-- The `Set up JDK 17` step stays: it keeps the Maven cache configuration
-and the job's original setup intact.
-- The LangChain4j modules (`langchain4j-core`, `langchain4j`,
-`langchain4j-test`) keep compiling with their usual `--release 17`
-settings — only the build JVM
-
-**File**: `.github/workflows/nightly_jdk17.yaml` (modified, +11/-0)
+**File**: `docs/docusaurus.config.js` (modified, +27/-15)
 ```diff
-@@ -97,6 +97,17 @@ jobs:
-             echo "quarkus=$QUARKUS"
-           } >> "$GITHUB_OUTPUT"
- 
-+      - name: Set up JDK 21
-+        # The latest released quarkus-langchain4j (2.0.0, released on 2026-11-28) pins Quarkus 4.0.0, whose build
-+        # plugins require Java 21: quarkus-maven-plugin:generate-code fails on JDK 17 with PluginIncompatibleException
-+        # ("Required Java version 21 is not met by current version: 17.0.21"). The LangChain4j modules in the step
-+        # below still compile with their usual --release 17 settings, so the job keeps verifying that the released
-+        # frameworks work with a Java-17-targeting LangChain4j build; only the build JVM moves to 21.
-+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
-+        with:
-+          java-version: 21
-+          distribution: 'temurin'
+@@ -95,36 +95,48 @@ const config = {
+                     { to: '/get-started', label: 'Get Started', position: 'left' },
+                     { to: '/category/tutorials', label: 'Tutorials', position: 'left' },
+                     { to: '/category/integrations', label: 'Integrations', position: 'left' },
+-                    { to: '/useful-materials', label: 'Useful Materials', position: 'left' },
+                     {
+-                        href: 'https://github.com/langchain4j/langchain4j-examples',
+-                        label: 'Examples',
++                        label: 'Resources',
+                         position: 'left',
++                        items: [
++                            { to: '/useful-materials', label: 'Useful Materials' },
++                            {
++                                href: 'https://github.com/langchain4j/langchain4j-examples',
++                                label: 'Examples',
++                            },
++                            {
++                                href: 'https://docs.langchain4j.dev/apidocs/index.html',
++                                label: 'Javadoc',
++                            },
++                        ],
+                     },
+                     {
+                         href: 'https://chat.langchain4j.dev/',
+                         label: 'Ask AI',
+                         position: 'left',
+                     },
+-                    {
+-                        href: 'https://docs.langchain4j.dev/apidocs/index.html',
+-                        label: 'Javadoc',
+-                        position: 'left'
+-                    },
+                     {
+                         href: 'https://github.com/langchain4j/langchain4j',
+                         label: 'GitHub',
+                         position: 'right',
+                     },
+                     {
+-                        href: 'https://x.com/langchain4j',
+-                        label: 'X',
+-                        position: 'right',
+-                    },
+-                    {
+-                        href: 'https://discord.com/invite/JzTFvyjG6R',
+-                        label: 'Discord',
++                        label: 'Community',
+                         position: 'right',
++                        items: [
++                            {
++                                href: 'https://x.com/langchain4j',
++                                label: 'X',
++                            },
++                            {
++                                href: 'https://bsky.app/profile/langchain4j.dev',
++                                label: 'Bluesky',
++                            },
++                            {
++                                href: 'https://discord.com/invite/JzTFvyjG6R',
++                                label: 'Discord',
++                            },
++                        ],
+                     },
+                 ],
+             },
+```
+
+**File**: `docs/src/css/custom.css` (modified, +15/-1)
+```diff
+@@ -37,4 +37,18 @@ div > h1,
+ header > h1,
+ h2 > a {
+     font-size: 2rem !important;
+-}
+\ No newline at end of file
++}
 +
-       - name: Test with the latest releases
-         env:
-           SPRING: ${{ steps.latest.outputs.spring }}
++/* Keep navbar on one line between desktop and mobile breakpoints */
++@media (min-width: 997px) and (max-width: 1280px) {
++    .navbar__link {
++        white-space: nowrap;
++        padding-left: 0.4rem;
++        padding-right: 0.4rem;
++        font-size: 0.9rem;
++    }
++
++    .navbar__search-input {
++        width: 8rem;
++    }
++}
 ```
 
 ---
 
-### Incident Patch 2: `d54e1c1a` (2026-11-30)
-**Commit Message**: Docs: fix comparison tables, broken links, site metadata and text overwritten by version updates (#7355)
+### Incident Patch 2: `ce1625ca` (2026-12-01)
+**Commit Message**: Docs: fix the SNAPSHOT version, the HTTP client column and the chat memory store table; remove the Codacy badge (#7371)
 
 ## Issue
 No issue.
 
 ## Change
-Fixes in the documentation site, each checked against the code:
+- **Get Started, SNAPSHOT dependency:** shows the version `main`
+actually has (`1.25.0-SNAPSHOT`) instead of the last release plus
+`-SNAPSHOT`. `docs-update-version.yaml` now sets it to the next minor
+snapshot on each release (for a new stable X.Y.Z: X.(Y+1).0-SNAPSHOT),
+so it stays correct.
+- **Language model comparison table, "Customizable HTTP Client":** one
+meaning for every row: ✅ = the integration accepts a LangChain4j
+`HttpClientBuilder`; ✅ (SDK) = SDK-based, and you can pass your own SDK
+client or HTTP client. Each row was checked against the chat model
+builders; a sentence under the legend explains the marks.
+- **Chat memory store table:** the "Default" column, empty since it was
+added, is replaced by a sentence: without a store, a chat memory keeps
+one conversation in memory; use `InMemoryChatMemoryStore` for several
+conversations, or a persistent store from the table.
+- **README:** the Codacy badge is removed. Codacy no longer analyses
+this repository, and the CI does not use it.
 
-- **Site metadata:** a LangChain4j share image replaces the template
-image, the unused blog and the template demo page are removed,
-`robots.txt` points to the sitemap, and 16 pages get a description for
-search results.
-- **Comparison tables:**
-- Chat models: rows for Google Gen AI, Google Vertex AI Anthropic and
-Xinference; deprecated providers are marked; wrong or missing cells are
-corrected (partial tool calls, JSON schema and JSON mode, thinking,
-input modalities, observability).
-- Embedding stores: Valkey added; filtering and removal cells corrected
-for Redis, Neo4j and Azure Cosmos DB NoSQL.
-- Chat memory stores: CockroachDB, DuckDB, MongoDB, SQL and YugabyteDB
-added.
-- **Broken links and anchors:** fixed, including links into the examples
-repository. The docs build now fails on broken links and anchors
-(`onBrokenLinks` / `onBrokenAnchors: 'throw'`); this is safe once the
-docs build check on pull requests (#7354) is merged, so please merge
-#7354 first.
-- **Pages that open with de
+## General checklist
+- [X] There are no br
 
-**File**: `docs/docs/integrations/chat-memory-stores/index.md` (modified, +5/-0)
+**File**: `.github/workflows/docs-update-version.yaml` (modified, +10/-2)
 ```diff
-@@ -9,11 +9,16 @@ sidebar_position: 0
- | [In-memory](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/test/java/dev/langchain4j/store/memory/chat/InMemoryChatMemoryStoreTest.java)                     |             |         |
- | [Azure CosmosDB NoSQL](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-azure-cosmos-nosql/src/test/java/dev/langchain4j/store/memory/azure/cosmos/nosql/AzureCosmosDBNoSqlMemoryStoreIT.java) | ✅            |         |
- | [Cassandra](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-cassandra/src/test/java/dev/langchain4j/store/memory/chat/cassandra/CassandraChatMemoryStoreDockerIT.java)                     | ✅           |         |
-+| [CockroachDB](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-cockroachdb/src/test/java/dev/langchain4j/community/store/memory/chat/cockroachdb/CockroachDbChatMemoryStoreIT.java) | ✅           |         |
- | [Coherence](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-coherence/src/test/java/dev/langchain4j/store/memory/chat/coherence/CoherenceChatMemoryStoreIT.java)                     | ✅           |         |
-+| [DuckDB](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-duckdb/src/test/java/dev/langchain4j/community/store/memory/chat/duckdb/DuckDBChatMemoryStoreIT.java) | ✅           |         |
- | [Hazelcast (IMap)](https://github.com/langchain4j/langchain4j-community/blob/main/chat-memory-stores/langchain4j-community-hazelcast/src/test/java/dev/langchain4j/community/store/memory/chat/hazelcast/HazelcastChatMemoryStoreIT.java)                     | ✅           |         |
- | [Hazelcast (CPMap)](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-hazelcast-enterprise/src/test/java/dev/langchain4j/community/store/memory/chat/hazelcast/HazelcastCPMapChatMemoryStoreIT.java)                     | ✅           |         |
- | [Infinispan](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-infinispan/src/test/java/dev/langchain4j/store/memory/chat/infinispan/InfinispanChatMemoryStoreIT.java)                     | ✅           |         |
-+| [MongoDB](https://github.com/langchain4j/langchain4j-community/blob/main/chat-memory-stores/langchain4j-community-mongodb/src/test/java/dev/langchain4j/community/store/memory/chat/mongodb/MongoDbChatMemoryStoreIT.java) | ✅           |         |
- | [Neo4j](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-neo4j/src/test/java/dev/langchain4j/community/store/memory/chat/neo4j/Neo4jChatMemoryStoreIT.java)                             | ✅           |         |
- | [Oracle](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-oracle/src/test/java/dev/langchain4j/store/memory/chat/oracle/OracleChatMemoryStoreIT.java) | ✅            |         |
- | [Redis](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-redis/src/test/java/dev/langchain4j/community/store/memory/chat/redis/RedisChatMemoryStoreIT.java)                             | ✅           |         |
-+| [SQL (H2, MySQL, PostgreSQL)](https://github.com/langchain4j/langchain4j-community/blob/main/chat-memory-stores/langchain4j-community-sql/src/test/java/dev/langchain4j/community/store/memory/chat/sql/SQLChatMemoryStoreIT.java) | ✅           |         |
- | [Tablestore](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-tablestore/src/test/java/dev/langchain4j/store/memory/chat/tablestore/TablestoreChatMemoryStoreIT.java)                   | ✅           |         |
-+| [YugabyteDB](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-yugabytedb/src/test/java/dev/langchain4j/community/store/memory/chat/yugabytedb/YugabyteDBChatMemoryStoreIT.java) | ✅           |         |
+@@ -62,6 +62,8 @@ jobs:
+ 
+       # Only version coordinates and the few sentences that name the current release are replaced.
+       # Other mentions of a version (for example "since 1.20.0") describe history and must stay as they are.
++      # The SNAPSHOT example in Get Started shows the next minor version (the version main is on after the release),
++      # e.g. 1.26.0-SNAPSHOT after 1.25.0 and 1.25.0-SNAPSHOT after 1.24.2.
+       - name: Replace the version coordinates in the docs and the README
+         env:
+           STABLE_CURRENT: ${{ steps.versions.outputs.stableCurrent }}
+@@ -71,8 +73,8 @@ jobs:
+           B_OLD=${BETA_CURRENT//./\\.}
+           coordinate_rules() {
+             printf '%s\n' \
+-              "s#(<[A-Za-z0-9._-]*[Vv]ersion[A-Za-z0-9._-]*>)$1(-SNAPSHOT)?(</)#\\1$2\\2\\3#g" \
+-              "s#(dev\\.langchain4j:[A-Za-z0-9._-]+:)$1(-SNAPSHOT)?(['\"])#\\1$2\\2\\3#g" \
++              "s#(<[A-Za-z0-9._-]*[Vv]ersion[A-Za-z0-9._-]*>)$1(</)#\\1$2\\2#g" \
++              "s#(dev\\.langchain4j:[A-Za-z0-9._-]+:)$1(['\"])#\\1$2\\2#g" \
+               "s#(-)$1(\\.jar)#\\1$2\\2#g"
+           }
+           {
+@@ -88,6 +90,12 @@ jobs:
+           } > "$RUNNER_TEMP/versions.sed"
+           grep -rlZE -- "$S_OLD|$B_OLD" docs/docs README.md > "$RUNNER_TEMP/files" || [ $? -eq 1 ]
+           xargs -0 -r sed -E -i -f "$RUNNER_TEMP/versions.sed" < "$RUNNER_TEMP/files"
++          IFS=. read -r MAJOR MINOR _ <<< "$STABLE_VERSION"
++          NEXT_SNAPSHOT="$MAJOR.$((MINOR + 1)).0-SNAPSHOT"
++          sed -E -i "s#(<version>)[0-9]+\.[0-9]+\.[0-9]+-SNAPSHOT(</version>)#\1$NEXT_SNAPSHOT\2#g" docs/docs/get-started.md
++          if ! grep -qF "<version>$NEXT_SNAPSHOT</version>" docs/docs/get-started.md; then
++            echo "::warning file=docs/docs/get-started.md::The SNAPSHOT example does not show <version>$NEXT_SNAPSHOT</version>"
++          fi
+           { grep -rnE -- "(^|[^0-9.])($S_OLD|$B_OLD)([^0-9]|$)" docs/docs README.md || [ $? -eq 1 ]; } |
+             while IFS= read -r line; do
+               echo "::notice::Left as it is (not a version coordinate): $line"
 ```
 
-**File**: `docs/docs/integrations/embedding-stores/cockroachdb.md` (modified, +3/-3)
+**File**: `README.md` (modified, +0/-1)
 ```diff
-@@ -36,7 +36,7 @@ SET CLUSTER SETTING feature.vector_index.enabled = true;
+@@ -3,7 +3,6 @@
+ [![Build Status](https://img.shields.io/github/actions/workflow/status/langchain4j/langchain4j/main.yaml?branch=main&style=for-the-badge&label=CI%20BUILD&logo=github)](https://github.com/langchain4j/langchain4j/actions/workflows/main.yaml)
+ [![Maven Version](https://img.shields.io/maven-central/v/dev.langchain4j/langchain4j?logo=apachemaven&style=for-the-badge)](https://central.sonatype.com/artifact/dev.langchain4j/langchain4j)
+ [![License](https://img.shields.io/github/license/langchain4j/langchain4j?style=for-the-badge)](https://github.com/langchain4j/langchain4j/blob/main/LICENSE)
+-[![CODACY](https://img.shields.io/badge/Codacy-Dashboard-blue?style=for-the-badge&logo=codacy)](https://app.codacy.com/gh/langchain4j/langchain4j/dashboard)
  
- :::note
- Since CockroachDB support is part of `langchain4j-community`, it will be
--available starting from version `1.24.1-beta34` or later.
-+available starting from version `1.16.0-beta26` or later.
- :::
- 
- ```xml
-@@ -472,8 +472,8 @@ per cluster and pass `CSpannIndex.builder().build()` to the store via
- SET CLUSTER SETTING feature.vector_index.enabled = true;
+ [![Discord](https://img.shields.io/discord/1156626270772269217?logo=discord&style=for-the-badge)](https://discord.gg/JzTFvyjG6R)
+ [![BlueSky](https://img.shields.io/badge/@langchain4j-follow-blue?logo=bluesky&style=for-the-badge)](https://bsky.app/profile/langchain4j.dev)
+```
+
+**File**: `docs/docs/get-started.md` (modified, +1/-1)
+```diff
+@@ -133,7 +133,7 @@ you can use the most recent `SNAPSHOT` dependency:
+     <dependency>
+         <groupId>dev.langchain4j</groupId>
+         <artifactId>langchain4j</artifactId>
+-        <version>1.24.1-SNAPSHOT</version>
++        <version>1.25.0-SNAPSHOT</version>
+     </dependency>
+ </dependencies>
  ```
- 
--A more complete runnable version lives under
--[langchain4j-examples/cockroachdb-example](https://github.com/langchain4j/langchain4j-examples/blob/main/cockroachdb-example/src/main/java/CockroachDbEmbeddingStoreExample.java).
-+For complete, runnable code against a real CockroachDB, see
-+[CockroachDbEmbeddingStoreIT](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-cockroachdb/src/test/java/dev/langchain4j/community/store/embedding/cockroachdb/CockroachDbEmbeddingStoreIT.java).
- 
- ## Known Limitations
- 
 ```
 
-**File**: `docs/docs/integrations/embedding-stores/coherence.md` (modified, +1/-1)
+**File**: `docs/docs/integrations/chat-memory-stores/index.md` (modified, +20/-18)
 ```diff
-@@ -55,4 +55,4 @@ For example, to use Community Edition (CE), add the Coherence BOM to the depende
- 
- ## Examples
- 
--- [CoherenceEmbeddingStoreExample](https://github.com/langchain4j/langchain4j-examples/blob/main/oracle-coherence-example/src/main/java/CoherenceEmbeddingStoreExample.java)
-+- [CoherenceEmbeddingStoreIT](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-coherence/src/test/java/dev/langchain4j/store/embedding/coherence/CoherenceEmbeddingStoreIT.java)
-```
-
-**File**: `docs/docs/integrations/embedding-stores/couchbase.md` (modified, +1/-1)
-```diff
-@@ -24,7 +24,7 @@ https://www.couchbase.com/
- 
- ## Examples
- 
--- [CouchbaseEmbeddingStoreExample](https://github.com/langchain4j/langchain4j-examples/blob/main/couchbase-example/src/main/java/CouchbaseEmbeddingStoreExample.java)
-+- [CouchbaseEmbeddingSearchExample](https://github.com/langchain4j/langchain4j-examples/blob/main/couchbase-example/src/main/java/CouchbaseEmbeddingSearchExample.java)
- 
- ## Couchbase Embedding Store
- Couchbase langchain4j integration stores each embedding in a separate document and uses an FTS vector index to perform
-```
-
-**File**: `docs/docs/integrations/embedding-stores/hazelcast.md` (modified, +3/-3)
-```diff
-@@ -176,6 +176,6 @@ returned by `search(...)` is Hazelcast's already-normalised COSINE score, used d
- 
- ## Examples
- 
--- [HazelcastChatMemoryStoreExample](https://github.com/langchain4j/langchain4j-examples/blob/main/hazelcast-example/src/main/java/HazelcastChatMemoryStoreExample.java)
--- [HazelcastCPMapChatMemoryStoreExample](https://github.com/langchain4j/langchain4j-examples/blob/main/hazelcast-example/src/main/java/HazelcastCPMapChatMemoryStoreExample.java)
--- [HazelcastEmbeddingStoreExample](https://github.com/langchain4j/langchain4j-examples/blob/main/hazelcast-example/src/main/java/HazelcastEmbeddingStoreExample.java)
-+- [HazelcastChatMemoryStoreIT](https://github.com/langchain4j/langchain4j-community/blob/main/chat-memory-stores/langchain4j-community-hazelcast/src/test/java/dev/langchain4j/community/store/memory/chat/hazelcast/HazelcastChatMemoryStoreIT.java)
-+- [HazelcastCPMapChatMemoryStoreIT](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-hazelcast-enterprise/src/test/java/dev/langchain4j/community/store/memory/chat/hazelcast/HazelcastCPMapChatMemoryStoreIT.java)
-+- [HazelcastEmbeddingStoreIT](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-hazelcast-enterprise/src/test/java/dev/langchain4j/community/store/embedding/hazelcast/HazelcastEmbeddingStoreIT.java)
-```
-
-**File**: `docs/docs/integrations/embedding-stores/index.md` (modified, +5/-3)
-```diff
-@@ -2,6 +2,7 @@
- title: Comparison table of all supported Embedding Stores
- hide_title: false
+@@ -4,21 +4,23 @@ hide_title: false
  sidebar_position: 0
-+description: "Compare the embedding (vector) stores LangChain4j supports: storing metadata, filtering by metadata and removing embeddings, per store."
  ---
  
- | Embedding Store                                                                       | Storing Metadata | Filtering by Metadata | Removing Embeddings |
-@@ -13,7 +14,7 @@ sidebar_position: 0
- | [Astra DB](/integrations/embedding-stores/astra-db)                                   | ✅                |                       |                     |
- | [Azure AI Search](/integrations/embedding-stores/azure-ai-search)                     | ✅                | ✅                     | ✅                   |
- | [Azure CosmosDB Mongo vCore (deprecated)](/integrations/embedding-stores/azure-cosmos-mongo-vcore) | ✅                |                       |                     |
--| [Azure CosmosDB NoSQL](/integrations/embedding-stores/azure-cosmos-nosql)             | ✅                |                       |                     |
-+| [Azure CosmosDB NoSQL](/integrations/embedding-stores/azure-cosmos-nosql)             | ✅                | ✅                     | ✅                   |
- | [Azure DocumentDB](/integrations/embedding-stores/azure-documentdb)                    | ✅                |                       |                     |
- | [Cassandra](/integrations/embedding-stores/cassandra)                                 | ✅                |                       |                     |
- | [Chroma](/integrations/embedding-stores/chroma)                                       | ✅                | ✅                     | ✅                   |
-@@ -31,16 +32,17 @@ sidebar_position: 0
- | [Mariadb](/integrations/embedding-stores/mariadb)                                     | ✅                | ✅                     | ✅                   |
- | [Milvus](/integrations/embedding-stores/milvus)                                       | ✅                | ✅                     | ✅                   |
- | [MongoDB Atlas](/integrations/embedding-stores/mongodb-atlas)                         | ✅                | ✅                     | ✅                   |
--| [Neo4j](/integrations/embedding-stores/neo4j)                                         | ✅                |                       |                     |
-+| [Neo4j](/integrations/embedding-stores/neo4j)                                         | ✅                | ✅                     | ✅                   |
- | [OceanBase](/integrations/embedding-stores/oceanbase)                                 | ✅                | ✅                     | ✅                   |
- | [OpenSearch](/integrations/embedding-stores/opensearch)                               | ✅                | ✅                     | ✅                   |
- | [Oracle](/integrations/embedding-stores/oracle)                                       | ✅                | ✅                     | ✅                   |
- | [PGVector](/integrations/embedding-stores/pgvector)                                   | ✅                | ✅                     | ✅                   |
- | [Pinecone](/integrations/embedding-stores/pinecone)                                   | ✅                | ✅                     | ✅                   |
- | [Qdrant](/integrations/embedding-stores/qdrant)                                       | ✅                | ✅                     | ✅                   |
--| [Redis](/integrations/embedding-stores/redis)                                         | ✅                |                       | ✅                   |
-+| [Redis](/integrations/embedding-stores/redis)                                         | ✅                | ✅                     | ✅                   |
- | [SQL Server](/integrations/embedding-stores/sqlserver)                                | ✅                | ✅                     | ✅                   |
- | [Tablestore](/integrations/embedding-stores/tablestore)                               | ✅                | ✅                     | ✅                   |
-+| [Valkey](/integrations/embedding-stores/valkey)                                       | ✅                | ✅                     | ✅                   |
- | [Vearch](/integrations/embedding-stores/vearch)                                       | ✅                |                       |                     |
- | [Vespa](/integrations/embedding-stores/vespa)                                         |                  |                       |                     |
- | [Weaviate](/integrations/embedding-stores/weaviate)                                   | ✅                |                       | ✅                   |
+-| Chat Memory Stores                                                        | Persistence | Default |
+-|---------------------------------------------------------------------------|-------------|---------|
+-| [In-memory](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/test/java/dev/langchain4j/store/memory/chat/InMemoryChatMemoryStoreTest.java)                     |             |         |
+-| [Azure CosmosDB NoSQL](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-azure-cosmos-nosql/src/test/java/dev/langchain4j/store/memory/azure/cosmos/nosql/AzureCosmosDBNoSqlMemoryStoreIT.java) | ✅            |         |
+-| [Cassandra](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-cassandra/src/test/java/dev/langchain4j/store/memory/chat/cassandra/CassandraChatMemoryStoreDockerIT.java)                     | ✅           |         |
+-| [CockroachDB](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-cockroachdb/src/test/java/dev/langchain4j/community/store/memory/chat/cockroachdb/CockroachDbChatMemoryStoreIT.java) | ✅           |         |
+-| [Coherence](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-coherence/src/test/java/dev/langchain4j/store/memory/chat/coherence/CoherenceChatMemoryStoreIT.java)                     | ✅           |         |
+-| [DuckDB](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-duckdb/src/test/java/dev/langchain4j/community/store/memory/chat/duckdb/DuckDBChatMemoryStoreIT.java) | ✅           |         |
+-| [Hazelcast (IMap)](https://github.com/langchain4j/langchain4j-community/blob/main/chat-memory-stores/langchain4j-community-hazelcast/src/test/java/dev/langchain4j/community/store/memory/chat/hazelcast/HazelcastChatMemoryStoreIT.java)                     | ✅           |         |
+-| [Hazelcast (CPMap)](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-hazelcast-enterprise/src/test/java/dev/langchain4j/community/store/memory/chat/hazelcast/HazelcastCPMapChatMemoryStoreIT.java)                     | ✅           |         |
+-| [Infinispan](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-infinispan/src/test/java/dev/langchain4j/store/memory/chat/infinispan/InfinispanChatMemoryStoreIT.java)                     | ✅           |         |
+-| [MongoDB](https://github.com/langchain4j/langchain4j-community/blob/main/chat-memory-stores/langchain4j-community-mongodb/src/test/java/dev/langchain4j/community/store/memory/chat/mongodb/MongoDbChatMemoryStoreIT.java) | ✅           |         |
+-| [Neo4j](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-neo4j/src/test/java/dev/langchain4j/community/store/memory/chat/neo4j/Neo4jChatMemoryStoreIT.java)                             | ✅           |         |
+-| [Oracle](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-oracle/src/test/java/dev/langchain4j/store/memory/chat/oracle/OracleChatMemoryStoreIT.java) | ✅            |         |
+-| [Redis](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-redis/src/test/java/dev/langchain4j/community/store/memory/chat/redis/RedisChatMemoryStoreIT.java)                             | ✅           |         |
+-| [SQL (H2, MySQL, PostgreSQL)](https://github.com/langchain4j/langchain4j-community/blob/main/chat-memory-stores/langchain4j-community-sql/src/test/java/dev/langchain4j/community/store/memory/chat/sql/SQLChatMemoryStoreIT.java) | ✅           |         |
+-| [Tablestore](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-tablestore/src/test/java/dev/langchain4j/store/memory/chat/tablestore/TablestoreChatMemoryStoreIT.java)                   | ✅           |         |
+-| [YugabyteDB](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-yugabytedb/src/test/java/dev/langchain4j/community/store/memory/chat/yugabytedb/YugabyteDBChatMemoryStoreIT.java) | ✅           |         |
++| Chat Memory Stores                                                        | Persistence |
++|---------------------------------------------------------------------------|-------------|
++| [In-memory](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/test/java/dev/langchain4j/store/memory/chat/InMemoryChatMemoryStoreTest.java)                     |             |
++| [Azure CosmosDB NoSQL](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-azure-cosmos-nosql/src/test/java/dev/langchain4j/store/memory/azure/cosmos/nosql/AzureCosmosDBNoSqlMemoryStoreIT.java) | ✅            |
++| [Cassandra](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-cassandra/src/test/java/dev/langchain4j/store/memory/chat/cassandra/CassandraChatMemorySt
 ```
 
-**File**: `docs/docs/integrations/embedding-stores/pgvector.md` (modified, +2/-11)
+**File**: `docs/docs/integrations/language-models/index.md` (modified, +13/-8)
 ```diff
-@@ -412,15 +412,6 @@ Adjust the `rrfK` parameter to control ranking sensitivity:
- - **Higher k (80-100)**: More balanced ranking distribution
- - **Default (60)**: Good balance for most use cases
+@@ -7,29 +7,29 @@ description: "Compare the chat models LangChain4j supports: streaming, tool call
  
--### Spring Boot Integration
--
--For a complete production-ready example integrating pgvector with Spring Boot microservices,
--see the [pgvector RAG Spring Boot example](https://github.com/langchain4j/langchain4j-examples/tree/main/pgvector-rag-springboot).
--
--This example demonstrates:
--- Spring Boot autoconfiguration for PgVectorEmbeddingStore
--- REST API endpoints for document ingestion and querying
--- Proper connection pooling and error handling
--- Docker Compose setup for local development
-+## Examples
- 
--- [More Examples](https://github.com/langchain4j/langchain4j-examples/tree/main/pgvector-example/src/main/java)
-+- [PgVectorEmbeddingStore examples](https://github.com/langchain4j/langchain4j-examples/tree/main/pgvector-example/src/main/java)
-```
-
-**File**: `docs/docs/integrations/embedding-stores/vearch.md` (modified, +2/-2)
-```diff
-@@ -19,7 +19,7 @@ Since `1.0.0-alpha1`, `langchain4j-vearch` has migrated to `langchain4j-communit
- <dependency>
-     <groupId>dev.langchain4j</groupId>
-     <artifactId>langchain4j-vearch</artifactId>
--    <version>1.24.1-beta34</version>
-+    <version>0.36.2</version>
- </dependency>
- ```
- 
-@@ -165,4 +165,4 @@ VearchEmbeddingStore embeddingStore = VearchEmbeddingStore.builder()
- 
- ## Examples
- 
--- [VearchEmbeddingStoreIT](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-vearch/src/test/java/dev/langchain4j/store/embedding/vearch/VearchEmbeddingStoreIT.java)
-+- [VearchEmbeddingStoreIT](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-vearch/src/test/java/dev/langchain4j/community/store/embedding/vearch/VearchEmbeddingStoreIT.java)
-```
-
----
-
-### Incident Patch 3: `0a211e1e` (2026-11-30)
-**Commit Message**: Docs CI: check the docs build on pull requests and limit the docs workflow's permissions (#7354)
-
-## Issue
-No issue.
-
-## Change
-- New workflow "Documentation: build check" (`docs-pr-check.yaml`):
-builds the documentation site on pull requests that change `docs/**`, so
-broken links and anchors are found before the merge instead of stopping
-the next deployment. It needs no secrets, so it also runs for pull
-requests from forks. When the llms.txt plugin is present, it also checks
-that `llms.txt` and `llms-full.txt` are not empty.
-- `docs.yaml` (build and deploy):
-- Each job gets only the permissions it needs: `pages: write` and
-`id-token: write` only on `deploy`.
-- `deploy` runs only on `main`, so a manual run on another branch builds
-the site but never publishes it.
-- The checkout token is not kept in the workspace (`persist-credentials:
-false`).
-  - `npm ci --ignore-scripts`.
-- The Maven repository is restored from the cache that `main.yaml`
-saves, and never saved from this job: the job also runs npm packages,
-which must not be able to change a cache that other workflows restore.
-- `docs/README.md`: run `npm run build` before opening a pull request,
-because `npm start` does not check
-
-**File**: `.github/workflows/docs-pr-check.yaml` (added, +41/-0)
-```diff
-@@ -0,0 +1,41 @@
-+name: "Documentation: build check"
-+
-+on:
-+  pull_request:
-+    branches:
-+      - main
-+    paths:
-+      - 'docs/**'
-+      - '.github/workflows/docs-pr-check.yaml'
-+
-+permissions:
-+  contents: read
-+
-+concurrency:
-+  group: docs-pr-check-${{ github.event.pull_request.number }}
-+  cancel-in-progress: true
-+
-+jobs:
-+  build:
-+    runs-on: ubuntu-latest
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        with:
-+          persist-credentials: false
-+
-+      - name: Set up Node.js
-+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
-+        with:
-+          node-version: '20.x'
-+
-+      # Checks links and anchors (onBrokenLinks and onBrokenAnchors in docs/docusaurus.config.js decide whether they fail the build).
-+      # Javadoc is not needed: the documentation links to it with absolute URLs.
-+      - run: cd docs && npm ci --ignore-scripts
-+      - run: cd docs && npm run build
-+
-+      - name: Check the documentation files for coding agents
-+        run: |
-+          if grep -q '"docusaurus-plugin-llms"' docs/package.json; then
-+            test -s docs/build/llms.txt
-+            test -s docs/build/llms-full.txt
-+          fi
-```
-
-**File**: `.github/workflows/docs.yaml` (modified, +32/-5)
-```diff
-@@ -11,24 +11,38 @@ on:
-     types: [ trigger-docs-build-and-deploy ]
-   workflow_dispatch:
- 
--# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
- permissions:
-   contents: read
--  pages: write
--  id-token: write
- 
- jobs:
-   build:
-     runs-on: ubuntu-latest
-+    permissions:
-+      contents: read
-+      pages: read # configure-pages reads the Pages site configuration
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-+        with:
-+          persist-credentials: false
- 
-       - name: Set up JDK 25
-         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
-         with:
-           java-version: '25'
-           distribution: 'temurin'
--          cache: 'maven'
-+
-+      - name: Get the month for the Maven cache key
-+        id: maven-cache-month
-+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
-+
-+      - name: Restore the Maven repository
-+        # Restore only, never save: this job also runs npm packages, which must not be able to change a Maven cache
-+        # that other workflows restore. The cache is saved by main.yaml.
-+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-+        with:
-+          path: ~/.m2/repository
-+          key: maven-build-${{ steps.maven-cache-month.outputs.month }}-${{ hashFiles('**/pom.xml') }}
-+          restore-keys: maven-build-${{ steps.maven-cache-month.outputs.month }}-
- 
-       - name: Generate Javadoc
-         run: mvn -B -DskipTests -DembeddingsSkipDownload -T8C test-compile javadoc:aggregate
-@@ -38,8 +52,16 @@ jobs:
-         with:
-           node-version: '20.x'
- 
--      - run: cd docs && npm ci
-+      - run: cd docs && npm ci --ignore-scripts
-       - run: cd docs && npm run build
-+
-+      - name: Check the documentation files for coding agents
-+        run: |
-+          if grep -q '"docusaurus-plugin-llms"' docs/package.json; then
-+            test -s docs/build/llms.txt
-+            test -s docs/build/llms-full.txt
-+          fi
-+
-       - run: cp -R target/reports/apidocs docs/build/
- 
-       - name: Setup Pages
-@@ -54,7 +76,12 @@ jobs:
-   # and a failed deployment can be re-run without rebuilding or uploading a second artifact
-   deploy:
-     needs: build
-+    # A manual run on another branch builds the site but never publishes it
-+    if: github.ref == 'refs/heads/main'
-     runs-on: ubuntu-latest
-+    permissions:
-+      pages: write
-+      id-token: write
-     environment:
-       name: github-pages
-       url: ${{ steps.deployment.outputs.page_url }}
-```
-
-**File**: `docs/README.md` (modified, +2/-0)
-```diff
-@@ -32,6 +32,8 @@ This command builds the deployable static artifacts (i.e., html, js, css, etc) u
- npm run build
- ```
- 
-+Run it before you open a pull request: it checks links and anchors, and `npm run start` does not.
-+
- ### Local Development
- 
- This command starts a local development server and opens up a browser window. Most changes are reflected live without
+ | Provider                                                                         | [Streaming](/tutorials/response-streaming) | [Tools](/tutorials/tools) (sync/[streaming/partial/complete](/tutorials/tools#using-streamingchatmodel)) | [JSON Schema](/tutorials/structured-outputs#json-schema) | [JSON Mode](/tutorials/ai-services#json-mode) | Thinking (Reasoning) | Supported [Modalities](/tutorials/chat-and-language-models/#multimodality) (Input) | [Observability](/tutorials/observability) | [Customizable HTTP Client](/tutorials/customizable-http-client) | Local Deployment                                                                                                        | Supports Native Image | Comments                                                                   |
+ |----------------------------------------------------------------------------------|--------------------------------------------|----------------------------------------------------------------------------------------------------------|----------------------------------------------------------|-----------------------------------------------|----------------------|------------------------------------------------------------------------------------|-------------------------------------------|-----------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|-----------------------|----------------------------------------------------------------------------|
+-| [Amazon Bedrock](/integrations/language-models/amazon-bedrock)                   | ✅                                          | ✅/✅/🆘/✅                                                                                                  | ✅                                                        |                                               | ✅                    | text, image, PDF                                                                   | ✅                                         |                                                                 |                                                                                                                         |                       |                                                                            |
++| [Amazon Bedrock](/integrations/language-models/amazon-bedrock)                   | ✅                                          | ✅/✅/🆘/✅                                                                                                  | ✅                                                        |                                               | ✅                    | text, image, PDF                                                                   | ✅                                         | ✅ (SDK)                                                         |                                                                                                                         |                       |                                                                            |
+ | [Anthropic](/integrations/language-models/anthropic)                             | ✅                                          | ✅/✅/✅/✅                                                                                                  | ✅                                                        |                                               | ✅                    | text, image, PDF                                                                   | ✅                                         | ✅                                                               |                                                                                                                         | ✅                     |                                                                            |
+-| [Azure OpenAI](/integrations/language-models/azure-open-ai)                      | ✅                                          | ✅/✅/✅/✅                                                                                                  | ✅                                                        | ✅                                             |                      | text, image                                                                        | ✅                                         |                                                                 |                                                                                                                         |                       |                                                                            |
++| [Azure OpenAI](/integrations/language-models/azure-open-ai)                      | ✅                                          | ✅/✅/✅/✅                                           
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7371** (2026-12-01): Docs: fix the SNAPSHOT version, the HTTP client column and the chat memory store table; remove the Codacy badge (@dliubarskyi)
 - **PR #7361** (2026-11-30): Docs: redraw the diagrams in one style and replace outdated graphics (@dliubarskyi)
 - **PR #7357** (2026-11-30): Docs: rewrite the README, docs homepage, Introduction and Get Started (@dliubarskyi)
 - **PR #7356** (2026-11-30): Docs: publish llms.txt, llms-full.txt and a Markdown copy of each page for coding agents (@dliubarskyi)
 - **PR #7355** (2026-11-30): Docs: fix comparison tables, broken links, site metadata and text overwritten by version updates (@dliubarskyi)
 - **PR #7354** (2026-11-30): Docs CI: check the docs build on pull requests and limit the docs workflow's permissions (@dliubarskyi)
-- **PR #7353** (2026-11-30): Anthropic: remove retired CLAUDE_SONNET_4_5_20250929, deprecate CLAUDE_OPUS_4_5_20251101 (@dliubarskyi)
 
 ---
 
@@ -1286,41 +1141,70 @@ because `npm start` does not check
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci(nightly): run the latest-frameworks build on JDK 21
+## X. Group navbar links into dropdowns to fix overflow
 
 **RULE**:
-When implementing operations in `.github/workflows/nightly_jdk17.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/docusaurus.config.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f69470e0`: ci(nightly): run the latest-frameworks build on JDK 21. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d3028248`: Group navbar links into dropdowns to fix overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/nightly_jdk17.yaml`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docusaurus.config.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-      - name: Set up JDK 21
-        # The latest released quarkus-langchain4j (2.0.0, released on 2026-11-28) pins Quarkus 4.0.0, whose build
-        # plugins require Java 21: quarkus-maven-plugin:generate-code fails on JDK 17 with PluginIncompatibleException
-        # ("Required Java version 21 is not met by current version: 17.0.21"). The LangChain4j modules in the step
-        # below still compile with their usual --release 17 settings, so the job keeps verifying that the released
-        # frameworks work with a Java-17-targeting LangChain4j build; only the build JVM moves to 21.
-        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
-        with:
-          java-version: 21
-          distribution: 'temurin'
-
+                        label: 'Resources',
+                        items: [
+                            { to: '/useful-materials', label: 'Useful Materials' },
+                            {
+                                href: 'https://github.com/langchain4j/langchain4j-examples',
+                                label: 'Examples',
+                            },
+                            {
+                                href: 'https://docs.langchain4j.dev/apidocs/index.html',
+                                label: 'Javadoc',
+                            },
+                        ],
+                        label: 'Community',
+                        items: [
+                            {
+                                href: 'https://x.com/langchain4j',
+                                label: 'X',
+                            },
+                            {
+                                href: 'https://bsky.app/profile/langchain4j.dev',
+                                label: 'Bluesky',
+                            },
+                            {
+                                href: 'https://discord.com/invite/JzTFvyjG6R',
+                                label: 'Discord',
+      
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                    { to: '/useful-materials', label: 'Useful Materials', position: 'left' },
+                        href: 'https://github.com/langchain4j/langchain4j-examples',
+                        label: 'Examples',
+                    {
+                        href: 'https://docs.langchain4j.dev/apidocs/index.html',
+                        label: 'Javadoc',
+                        position: 'left'
+                    },
+                        href: 'https://x.com/langchain4j',
+                        label: 'X',
+                        position: 'right',
+                    },
+                    {
+                        href: 'https://discord.com/invite/JzTFvyjG6R',
+                        label: 'Discord',
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f69470e0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d3028248` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

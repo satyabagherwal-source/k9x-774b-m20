@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source**: github ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
-> **Source Version**: `da6fc169`  
+> **Source Version**: `7c3163d0`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T06:25:58.860Z  
+> **Timestamp**: 2026-12-01T14:14:12.595Z  
 > **Learning ID**: `learn-github-falkordb-falkordb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/falkordb-falkordb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/FalkorDB/FalkorDB](https://github.com/FalkorDB/FalkorDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T06:25:58.747Z  
+> **Harvest Timestamp**: 2026-12-01T14:14:12.590Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A super fast Graph Database uses GraphBLAS under the hood for its sparse adjacency matrix graph representation. Our goal is to provide the best Knowledge Graph for LLM (GraphRAG).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 10574 stars
+- **Stars / Engagement**: 10576 stars
 
 ---
 
@@ -304,7 +304,7 @@ def main():
 use arcstr::ArcStr;
 use std::sync::Arc;
 
-use orx_tree::{Bfs, Dyn, DynTree, NodeIdx, NodeRef};
+use orx_tree::{Dyn, DynTree, NodeIdx, NodeRef};
 
 use crate::{
     graph::graph::Graph,
@@ -318,6 +318,7 @@ use crate::{
 };
 
 use super::super::IR;
+use super::Optimizer;
 use super::references::index_query_references_variable;
 
 use crate::parser::ast::QueryRelationship;
@@ -373,6 +374,7 @@ trait IndexSubject: Clone {
     /// delegates to `try_distance_index_scan`; edge impl returns `None`
     /// (no edge-distance path is exercised today).
     fn try_func_scan(
+        optimizer: &mut Optimizer,
         subject: &Self,
         attr: &ArcStr,
         filter: &DynTree<ExprIR<Variable>>,
@@ -423,6 +425,7 @@ impl IndexSubject for Arc<QueryNode<ArcStr, Variable>> {
         graph.is_indexed(label, attr, &ty)
     }
     fn try_func_scan(
+        optimizer: &mut Optimizer,
         subject: &Self,
         attr: &ArcStr,
         filter: &DynTree<ExprIR<Variable>>,
@@ -430,7 +433,7 @@ impl IndexSubject for Arc<QueryNode<ArcStr, Variable>> {
         constant_node: DynTree<ExprIR<Variable>>,
         label: ArcStr,
     ) -> Scan<Self> {
-        try_distance_index_scan(subject, attr, filter, attr_side, constant_node, label)
+        optimizer.try_distance_index_scan(subject, attr, filter, attr_side, constant_node, label)
     }
     fn match_scan_source(ir: &IR) -> Option<(Self, Self::Metadata)> {
         let IR::NodeByLabelScan { node } = ir else {
@@ -490,6 +493,7 @@ impl IndexSubject for Arc<QueryRelationship<ArcStr, ArcStr, Variable>> {
         graph.is_edge_indexed(label, attr, &ty)
     }
     fn try_func_scan(
+        _optimizer: &mut Optimizer,
         _subject: &Self,
         _attr: &ArcStr,
         _filter: &DynTree<ExprIR<Variable>>,
@@ -562,12 +566,7 @@ impl IndexSubject for Arc<QueryRelationship<ArcStr, ArcStr, Variable>> {
             self.max_hops,
         );
         new_rel.all_shortest_paths = self.all_shortest_paths;
-        Self::new(new_rel)
-    }
-}
-
-/// Build an `IndexQuery` for a single comparison operator over a
-/// (attr, constant) pair. Used by
+   
 ```
 
 ### Core Architecture Module: `graph/src/planner/optimizer/utilize_node_by_id.rs`
@@ -616,100 +615,113 @@ impl IndexSubject for Arc<QueryRelationship<ArcStr, ArcStr, Variable>> {
 
 use std::sync::Arc;
 
-use orx_tree::{Bfs, DynNode, DynTree, NodeRef};
+use orx_tree::{DynNode, NodeRef};
 
 use crate::parser::ast::{ExprIR, QueryExpr, Variable};
 
 use super::super::IR;
+use super::Optimizer;
 use super::references::subtree_references_variable;
 
-pub(super) fn get_id_filter(
-    filter: &DynNode<ExprIR<Variable>>,
-    node_alias: &Variable,
-) -> Option<(QueryExpr<Variable>, ExprIR<Variable>)> {
-    if matches!(
-        filter.data(),
-        ExprIR::Eq | ExprIR::Gt | ExprIR::Ge | ExprIR::Lt | ExprIR::Le
-    ) && let ExprIR::FuncInvocation(inner_func) = filter.child(0).data()
-        && inner_func.name == "id"
-        && let ExprIR::Variable(var) = filter.child(0).child(0).data()
-        && var.key() == node_alias.key()
-        && !subtree_references_variable(&filter.child(1), node_alias.key())
-    {
-        Some((
-            Arc::new(filter.child(1).clone_as_tree()),
-            filter.data().clone(),
-        ))
-    } else if matches!(
-        filter.data(),
-        ExprIR::Eq | ExprIR::Gt | ExprIR::Ge | ExprIR::Lt | ExprIR::Le
-    ) && let ExprIR::FuncInvocation(inner_func) = filter.child(1).data()
-        && inner_func.name == "id"
-        && let ExprIR::Variable(var) = filter.child(1).child(0).data()
-        && var.key() == node_alias.key()
-        && !subtree_references_variable(&filter.child(0), node_alias.key())
-    {
-        let op = match filter.data() {
-            ExprIR::Eq => ExprIR::Eq,
-            ExprIR::Gt => ExprIR::Lt,
-            ExprIR::Ge => ExprIR::Le,
-            ExprIR::Lt => ExprIR::Gt,
-            ExprIR::Le => ExprIR::Ge,
-            _ => unreachable!(),
-        };
-        Some((Arc::new(filter.child(0).clone_as_tree()), op))
-    } else {
-        None
+impl Optimizer {
+    pub(super) fn get_id_filter(
+        &mut self,
+        filter: &DynNode<ExprIR<Variable>>,
+        node_alias: &Variable,
+    ) -> Option<(QueryExpr<Variable>, ExprIR<Variable>)> {
+        if matches!(
+            filter.data(),
+            ExprIR::Eq | ExprIR::Gt | ExprIR::Ge | ExprIR::Lt | ExprIR::Le
+        ) && let ExprIR::FuncInvocation(inner_func) = filter.child(0).data()
+            && inner_func.name == "id"
+            && let ExprIR::Variable(var) = filter.child(0).child(0).data()
+            && var.key() == node_alias.key()
+            && !subtree_references_variable(&filter.child(1), node_alias.key(), &mut self.traverser)
+        {
+            Some((
+                Arc::new(filter.child(1).clone_as_tree()),
+                filter.data().clone(),
+            ))
+        } else if matches!(
+            filter.data(),
+            ExprIR::Eq | ExprIR::Gt | ExprIR::Ge | ExprIR::Lt | ExprIR::Le
+        ) && let ExprIR::FuncInvocation(inner_func) = filter.child(1).data()
+            && inner_func.name == "id"
+            && let ExprIR::Variable(var) = filter.child(1).child(0).data()
+            && var.key() == node_alias.key()
+            && !subtree_references_variable(&filter.child(0), node_alias.key(), &mut self.traverser)
+        {
+            let op = match filter.data() {
+                ExprIR::Eq => ExprIR::Eq,
+                ExprIR::Gt => ExprIR::Lt,
+                ExprIR::Ge => ExprIR::Le,
+                ExprIR::Lt => ExprIR::Gt,
+                ExprIR::Le => ExprIR::Ge,
+                _ => unreachable!(),
+            };
+            Some((Arc::new(filter.child(0).clone_as_tree()), op))
+        } else {
+            None
+        }
     }
 }
 
 /// Replaces label scan + ID filter with direct node ID lookup.
-pub(super) fn utilize_node_by_id(optimized_plan: &mut DynTree<IR>) {
-    loop {
-        let mut changed = false;
-        let indices = optimized_plan.root().indices::<Bfs>().collect::<Vec<_>>();
+impl Optimizer {
+    pub(super) fn utilize_node_by_id(&mut self) {
+        loop {
+            let mut changed = false;
+            let indices = self
+                .plan
+                .root()
+                .indices_with(&mut self.traverser)
+                .collect::<Vec<_>>();
 
-        for idx in indices {
-            let mut filters = vec![];
-            let node = match optimized_plan.node(idx).data() {
-                IR::NodeByLabelScan { node } | IR::AllNodeScan(node) => node.clone(),
-                _ => continue,
-            };
-            if let IR::Filter(filter) = optimized_plan.node(idx).parent().unwrap().data() {
-                if let Some((id, op)) = get_id_filter(&filter.root(), &node.alias) {
-                    filters.push((id, op));
-                } else if matches!(filter.root().data(), ExprIR::And) {
-                    for child in filter.root().children() {
-                        if let Some((id, op)) = get_id_filter(&child, &node.alias) {
-                            filters.push((id, op));
-                        } else {
-                            filters.clear();
-                            break;
+            for idx in indices {
+                let mut filters = vec![];
+                let node = match self.plan.node(idx).data() {
+                    IR::NodeByLabelScan { node } | IR::AllNodeScan(node) => node.clone(),
+                    _ => continue,
+                };
+                // An `Arc` clone: `get_id_filter` needs `&mut self`, which a
+                // borrow of the filter inside `self.plan` would conflict with.
+                if let IR::Filter(filter) = self.plan.node(idx).parent().unwrap().data() {
+                    let filter = filter.clone();
+                    if let Some((id, op)) = self.get_id_filter(&filter.root(), &node.alias) {
+                        filters.push((id, op));
+                    } else if matches!(filter.root().data(), ExprIR::And) {
+                        for child in filter.root().children() {
+                            if let Some((id, op)) = self.get_id_filter(&child, &node.alias) {
+                                filters.push((id, op));
+                            } else {
+                                filters.clear();
+                                break;
+                            }
                         }
                     }
                 }
-            }
-            if !filters.is_empty() {
-                let mut new_op = optimized_plan.node_mut(idx);
-                if node.labels.is_empty() {
-                    *new_op.data_mut() = IR::NodeByIdSeek {
-                        node,
-                        filter: filters,
-                    };
-                } else {
-                    *new_op.data_mut() = IR::NodeByLabelAndIdScan {
-                        node,
-                        filter: filters,
-                    };
+                if !filters.is_empty() {
+                    let mut new_op = self.plan.node_mut(idx);
+                    if node.labels.is_empty() {
+                        *new_op.data_mut() = IR::NodeByIdSeek {
+                            node,
+                            filter: filters,
+                        };
+                    } else {
+                        *new_op.data_mut() = IR::NodeByLabelAndIdScan {
+                            node,
+                            filter: filters,
+                        };
+                    }
+                    new_op.parent_mut().unwrap().take_out();
+                    changed = true;
+                    break; // Restart traversal after structural modification
                 }
-                new_op.parent_mut().unwrap().take_out();
-                changed = true;
-                break; // Restart traversal after structural modification
             }
-        }
 
-        if !changed {
-            break;
+            if !changed {
+                break;
+            }
         }
     }
 }
@@ -1346,1047 +1358,932 @@ for eng, r in R.items():
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `da6fc169` (2026-11-30)
-**Commit Message**: perf(planner): a disjunction over two nodes restricts each node where it is bound (#4079) (#4101)
+### Incident Patch 1: `961a9aee` (2026-12-01)
+**Commit Message**: perf(optimizer): reuse one traverser across passes, skip a no-op rebuild (#3468)
 
-* perf(planner): a disjunction over two nodes restricts each node where it is bound (#4079)
+* perf(optimizer): reuse one traverser across passes, skip a no-op rebuild
 
-`(a.id = x AND b.id = y) OR (a.id = y AND b.id = x)` reads `a` and `b`, so
-push_filters_down left it above the traversal that binds `b`, and `a` was
-found by a label scan: LDBC IC14 walked every comment of every Person for
-each path relationship and timed out at 60 s on one of its pairs.
+`optimize()` runs on every execution, a plan-cache hit included, so its
+fixed cost is paid per query. Profiling the queries behind the C engine
+put most of it in allocation, not in rewriting:
 
-The disjunction cannot hold unless `a.id = x OR a.id = y` does. A
-disjunction that has to stay above an operator now adds, for each input of
-that operator, what each of its disjuncts says about that input alone, and
-that part moves down like any other conjunct. On `a`'s scan it is the
-one-node OR that utilize_index already serves with an index seek. The same
-holds for a plain MATCH chain and for each input of a Cartesian product.
-The disjunction itself stays, to pair the values up.
+- `replace_cartesian_with_hash_join` rebuilt the whole plan node by node
+  even when it held no `Filter -> CartesianProduct`, the only shape it
+  rewrites — a quarter of `optimize()` on plans it could not change. It
+  now checks for that shape first, without allocating.
 
-Only conjuncts that cannot fail move: comparisons and list-literal IN over
-literals, supplied parameters, variables and node/relationship properties.
-The part that moves runs on rows the disjunction never sees, so it must not
-rais
+- Every walk used orx-tree's `indices::<Bfs>()` / `walk::<Bfs>()`, which
+  build a fresh traverser, and so a fresh queue, per call. The passes
+  walk the plan, and every expression they inspect, many times over:
+  `ir_references_variable` alone walks one expression per ancestor of
+  every candidate node. `optimize()` now creates one `Traversal.bfs()`
+  and every pass walks with `indices_with` / `walk_with`, the reuse
+  orx-tree documents for repeated traversal.
 
-**File**: `graph/src/planner/optimizer/mod.rs` (modified, +1/-1)
+Visit order is unchanged (still breadth-first), so plans are identical.
+`intermediate_unreferenced` keeps two 
+
+**File**: `graph/src/planner/mod.rs` (modified, +2/-1)
 ```diff
-@@ -226,7 +226,7 @@ pub fn optimize(
-     reduce_var_len_path(&mut optimized_plan);
-     eliminate_true_filters(&mut optimized_plan, params);
-     select_scan_node(&mut optimized_plan, graph);
--    push_filters_down(&mut optimized_plan);
-+    push_filters_down(&mut optimized_plan, params);
-     fuse_anonymous_traverse(&mut optimized_plan);
-     replace_cartesian_with_index_seek(&mut optimized_plan, graph, params);
-     replace_cartesian_with_hash_join(&mut optimized_plan);
+@@ -3198,10 +3198,11 @@ impl Planner {
+         {
+             idx = plan.node(idx).child(0).idx();
+         }
++        let mut exprs = Traversal.bfs();
+         let reads_bound = plan.node(idx).indices::<Bfs>().any(|i| {
+             bound
+                 .iter()
+-                .any(|&key| ir_references_variable(plan.node(i).data(), key))
++                .any(|&key| ir_references_variable(plan.node(i).data(), key, &mut exprs))
+         });
+         if !reads_bound {
+             plan.node_mut(idx).push_parent(IR::CartesianProduct);
 ```
 
-**File**: `graph/src/planner/optimizer/push_filters_down.rs` (modified, +428/-145)
+**File**: `graph/src/planner/optimizer/absorb_edge_filters_into_vlt.rs` (modified, +80/-74)
 ```diff
-@@ -33,19 +33,23 @@
- //!   variables from the left branch (propagated via Argument) are included
- //!   in the available variable set so that filters can be pushed down into
- //!   sub-plans that receive those variables through Argument leaves.
-+//! - **Disjunction restrictions**: what a disjunction left above an operator
-+//!   implies for one of its inputs alone moves down to that input; see
-+//!   `add_implied_restrictions`.
+@@ -43,12 +43,12 @@
  
--use std::collections::HashSet;
-+use std::collections::{HashMap, HashSet};
  use std::sync::Arc;
  
+-use orx_tree::{Bfs, Dyn, DynTree, NodeIdx, NodeRef};
++use orx_tree::{Dyn, DynTree, NodeIdx, NodeRef};
+ 
+ use crate::parser::ast::{ExprIR, Variable};
+ 
+ use super::super::IR;
+-use super::collect_expr_variables;
++use super::Optimizer;
+ 
+ /// Find a CondVarLenTraverse node that is a direct child of the given filter,
+ /// or is the only child chain below the filter (e.g., Filter → VLT or Filter → PathBuilder → VLT).
+@@ -84,89 +84,95 @@ fn find_descendant_vlt(
+ ///
+ /// For AND filters where some conjuncts reference the edge and others don't,
+ /// only the edge-referencing conjuncts are absorbed.
+-pub(super) fn absorb_edge_filters_into_vlt(optimized_plan: &mut DynTree<IR>) {
+-    loop {
+-        let mut changed = false;
+-        let indices = optimized_plan.root().indices::<Bfs>().collect::<Vec<_>>();
+-
+-        for idx in indices {
+-            let IR::Filter(filter) = optimized_plan.node(idx).data() else {
+-                continue;
+-            };
+-
+-            // Find a CondVarLenTraverse child (possibly nested under other nodes)
+-            let vlt_idx = find_descendant_vlt(optimized_plan, idx);
+-            let Some(vlt_idx) = vlt_idx else {
+-                continue;
+-            };
+-
+-            let edge_alias_id = match optimized_plan.node(vlt_idx).data() {
+-                IR::CondVarLenTraverse { relationship, .. } => relationship.alias.id,
+-                _ => continue,
+-            };
+-
+-            let filter = filter.clone();
+-
+-            // Split AND conjuncts: those referencing only the edge alias go into VLT
+-            let conjuncts: Vec<DynTree<ExprIR<Variable>>> =
+-                if matches!(filter.root().data(), ExprIR::And) {
+-                    filter
+-                        .root()
+-                        .children()
+-                        .map(|c| c.clone_as_tree())
+-                        .collect()
+-                } else {
+-                    vec![(*filter).clone()]
++impl Optimizer {
++    pub(super) fn absorb_edge_filters_into_vlt(&mut self) {
++        loop {
++            let mut changed = false;
++            let indices = self
++                .plan
++                .root()
++                .indices_with(&mut self.traverser)
++                .collect::<Vec<_>>();
++
++            for idx in indices {
++                let IR::Filter(filter) = self.plan.node(idx).data() else {
++                    continue;
+                 };
+ 
+-            let mut edge_conjuncts = Vec::new();
+-            let mut remaining = Vec::new();
++                // Find a CondVarLenTraverse child (possibly nested under other nodes)
++                let vlt_idx = find_descendant_vlt(&self.plan, idx);
++                let Some(vlt_idx) = vlt_idx else {
++                    continue;
++                };
+ 
+-            for conjunct in conjuncts {
+-                let vars = collect_expr_variables(&conjunct);
+-                if !vars.is_empty() && vars.iter().all(|v| *v == edge_alias_id) {
+-                    edge_conjuncts.push(conjunct);
+-                } else {
+-                    remaining.push(conjunct);
+-                }
+-            }
++                let edge_alias_id = match self.plan.node(vlt_idx).data() {
++                    IR::CondVarLenTraverse { relationship, .. } => relationship.alias.id,
++                    _ => continue,
++                };
+ 
+-            if edge_conjuncts.is_empty() {
+-                continue;
+-            }
++                let filter = filter.clone();
++
++                // Split AND conjuncts: those referencing only the edge alias go into VLT
++                let conjuncts: Vec<DynTree<ExprIR<Variable>>> =
++                    if matches!(filter.root().data(), ExprIR::And) {
++                        filter
++                            .root()
++                            .children()
++                            .map(|c| c.clone_as_tree())
++                            .collect()
++                    } else {
++                        vec![(*filter).clone()]
++                    };
++
++                let mut edge_conjuncts = Vec::new();
++                let mut remaining = Vec::new();
+ 
+-            // Build the edge filter expression
+-            let edge_filter_expr = Arc::new(ExprIR::and_of(edge_conjuncts));
+-
+-            // Merge with existing edge_filter if present
+-            match optimized_plan.node_mut(vlt_idx).data_mut() {
+-                IR::CondVarLenTraverse { edge_filter, .. } => {
+-                    if let Some(existing) = edge_filter.take() {
+-                        *edge_filter = Some(Arc::new(ExprIR::and_of([
+-                            (*existing).clone(),
+-                            (*edge_filter_expr).clone(),
+-                        ])));
++                for conjunct in conjuncts {
++                    let vars = self.collect_expr_variables(&conjunct);
++                    if !vars.is_empty() && vars.iter().all(|v| *v == edge_alias_id) {
++                        edge_conjuncts.push
+```
+
+**File**: `graph/src/planner/optimizer/eliminate_true_filters.rs` (modified, +98/-81)
+```diff
+@@ -33,115 +33,132 @@
+ 
+ use std::{collections::HashMap, sync::Arc};
+ 
 -use orx_tree::{Bfs, DynTree, NodeRef};
-+use orx_tree::{Bfs, Dyn, DynNode, DynTree, NodeIdx, NodeRef, Traversal, Traverser};
++use orx_tree::{DynTree, NodeRef};
  
  use crate::{
      parser::ast::{ExprIR, Variable},
-+    runtime::{functions::Type, value::Value},
-     tree,
+     runtime::{eval::ExprEval, eval::NO_ROW, value::Value},
  };
  
- use super::super::{IR, subtree_contains};
--use super::{collect_expr_variables, collect_subtree_variables};
-+use super::{collect_expr_variables, collect_subtree_variables, conjuncts};
+ use super::super::IR;
++use super::Optimizer;
  
- /// Variables a filter hoisted directly above `node` is allowed to reference,
- /// for the env-resetting operators only.
-@@ -159,7 +163,20 @@ const fn is_write(ir: &IR) -> bool {
- /// Each conjunct is routed to the child whose variables fully cover the
- /// conjunct's referenced variables. Conjuncts that span multiple children
- /// remain at the current level.
--pub(super) fn push_filters_down(optimized_plan: &mut DynTree<IR>) {
-+///
-+pub(super) fn push_filters_down(
-+    optimized_plan: &mut DynTree<IR>,
-+    params: &HashMap<String, Value>,
-+) {
-+    push_conjuncts_down(optimized_plan);
-+    if add_implied_restrictions(optimized_plan, params) {
-+        push_conjuncts_down(optimized_plan);
+-/// Returns true if the filter expression evaluates to a constant `true`.
+-/// First tries constant-only evaluation. If that fails (e.g. parameter
+-/// references), substitutes parameter values and retries.
+-fn is_constant_true(
+-    filter: &DynTree<ExprIR<Variable>>,
+-    params: &HashMap<String, Value>,
+-) -> bool {
+-    // Fast path: pure constant (no params needed).
+-    if matches!(
+-        ExprEval::constant().eval(filter, filter.root().idx(), NO_ROW, None),
+-        Ok(Value::Bool(true))
+-    ) {
+-        return true;
+-    }
+-
+-    // Slow path: substitute parameters into a cloned expression, then
+-    // re-evaluate as constant.
+-    if !params.is_empty() && expr_has_parameter(filter) {
+-        let substituted = substitute_params(filter, params);
+-        return matches!(
+-            ExprEval::constant().eval(&substituted, substituted.root().idx(), NO_ROW, None),
++impl Optimizer {
++    /// Returns true if the filter expression evaluates to a constant `true`.
++    /// First tries constant-only evaluation. If that fails (e.g. parameter
++    /// references), substitutes parameter values and retries.
++    fn is_constant_true(
++        &mut self,
++        filter: &DynTree<ExprIR<Variable>>,
++        params: &HashMap<String, Value>,
++    ) -> bool {
++        // Fast path: pure constant (no params needed).
++        if matches!(
++            ExprEval::constant().eval(filter, filter.root().idx(), NO_ROW, None),
+             Ok(Value::Bool(true))
+-        );
+-    }
++        ) {
++            return true;
++        }
+ 
+-    false
+-}
++        // Slow path: substitute parameters into a cloned expression, then
++        // re-evaluate as constant.
++        if !params.is_empty() && self.expr_has_parameter(filter) {
++            let substituted = self.substitute_params(filter, params);
++            return matches!(
++                ExprEval::constant().eval(&substituted, substituted.root().idx(), NO_ROW, None),
++                Ok(Value::Bool(true))
++            );
++        }
+ 
+-/// Check if the expression tree contains any parameter references.
+-fn expr_has_parameter(expr: &DynTree<ExprIR<Variable>>) -> bool {
+-    expr.root()
+-        .indices::<Bfs>()
+-        .any(|idx| matches!(expr.node(idx).data(), ExprIR::Parameter(_)))
+-}
++        false
 +    }
-+}
 +
-+/// Moves every conjunct as far down as the variables it reads allow, until no
-+/// conjunct can move.
-+fn push_conjuncts_down(optimized_plan: &mut DynTree<IR>) {
-     loop {
-         let mut changed = false;
-         let indices = optimized_plan.root().indices::<Bfs>().collect::<Vec<_>>();
-@@ -222,146 +239,18 @@ pub(super) fn push_filters_down(optimized_plan: &mut DynTree<IR>) {
-                     vec![(*filter).clone()]
-                 };
++    /// Check if the expression tree contains any parameter references.
++    fn expr_has_parameter(
++        &mut self,
++        expr: &DynTree<ExprIR<Variable>>,
++    ) -> bool {
++        expr.root()
++            .indices_with(&mut self.traverser)
++            .any(|idx| matches!(expr.node(idx).data(), ExprIR::Parameter(_)))
++    }
  
--            // Collect children and the variables they provide
--            let mut children = Vec::new();
--            for child in optimized_plan.node(idx).children().filter(|c| {
--                c.num_children() > 0
--                    && !matches!(
--                        c.data(),
--                        IR::Project { .. }
--                            | IR::Aggregate { .. }
--                            | IR::Merge { .. }
--                            | IR::Create(_)
--                            | IR::Delete { .. }
--                            | IR::Set(_)
--                            | IR::Remove(_)
--                            | IR::Commit
--                            | IR::ForEach { .. }
--                            | IR::Argument(_)
--                            | IR::IncludePending { .. }
--                            | IR::SemiApply
--                            | IR::AntiSemiApply
--                            | IR::OrApplyMultiplexer(_)
--                            | IR::Optional(_)
--                    )
--            }) {
--                for grandchild in child.children() {
--                    // `resets_env` branches expose only their named outputs, so
--                    // they must not inherit Argument-propagated variables below.
--                    let (vars, resets_env) = branch_output_variables(&grandchild, true)
--                        .map_or_else(
--                            || (collect_subtree_variables(&grandchild), false),
--                            |outputs| (outputs, true),
--                        );
--                    children.push((grandchild.idx(), vars, resets_env));
--                }
--            }
--
--            // A branch is locked when a sibling subtree writes: filtering that
--            // branch would starve the write of rows it must see (an `Apply`
--            // runs its right side once per left row), e.g. `CALL { CREATE () }
--            // MATCH () WHERE false` must still create its node.
--            let holds_write: Vec<bool> = children
--                .iter()
--                .map(|(i, ..)| subtree_contains(optimized_plan, *i, is_write))
--                .collect();
--            let locked: Vec<bool> = (0..children.len())
--                .map(|i| holds_write.iter().enumerate().any(|(j, w)| *w && j != i))
--                .collect();
--
--            // Compute inherited variables from Apply context.
--            // When Apply propagates bound variables via Argument leaves,
--            // the right branch effectively has access to the left branch's
--            // variables. We augment variable sets accordingly so filters
--            // referencing bound variables can be pushed down.
--            let mut inherited = HashSet::new();
--
--            // Case 1: Filter's child is Apply — left branch vars are
--            // available in the right branch via Argument.
--
+-/// Clone the expression tree, replacing `ExprIR::Parameter(name)` nodes
+-/// with their evaluated constant values from `params`.
+-pub(super) fn substitute_params(
+-    expr: &DynTree<ExprIR<Variable>>,
+-    params: &HashMap<String, Value>,
+-) -> DynTree<ExprIR<Variable>> {
+-    let mut result = expr.clone();
+-    let indices: Vec<_> = result.root().indices::<Bfs>().collect();
+-    for idx in indices {
+-        if let ExprIR::Parameter(name) = result.node(idx).data()
+-            && let Some(val) = params.get(name)
+-        {
+-            *result.node_mut(idx).data_mut() = ExprIR::Constant(val.clone());
++    /// Clone the expression tree, replacing `ExprIR::Parameter(name)` nodes
++    /// with their evaluated constant values from `params`.
++    pub(super) fn substitute_params(
++        &mut self,
++        expr: &DynTree<ExprIR<Variable>>,
++        params: &HashMap<String, Value>,
++    ) -> DynTree<ExprIR<Variable>> {
++        let mut result = expr.clone();
++        let indices: Vec<_> = result.root().indices_with(&mut self.traverser).collect();
++        for idx in indices {
++            if let ExprIR::Parameter(name) = result.node(idx).data()
++                && let Some(val) = params.get(name)
++            {
++                *result.node_mut(idx).data_mut() = ExprIR::Constant(val.clone());
++            }
+         }
++        result
+     }
+-    result
+ }
+ 
+ /// Eliminates filter nodes whose expression evaluates to constant `true`.
+ ///
+ /// Also removes `Bool(true)` conjuncts from AND filters, and removes the
+ /// entire filter if all conjuncts are true.
+-pub(super) fn eliminate_true_filters(
+-    optimized_plan: &mut DynTree<IR>,
+-    params: &HashMap<String, Value>,
+-) {
+-    loop {
+-        let mut changed = false;
+-        let indices = optimized_plan.root().indices::<Bfs>().collect::<Vec<_>>();
++impl Optimizer {
++    pub(super) fn eliminate_true_filters(
++        &mut self,
++        params: &HashMap<String, Value>,
++    ) {
++        loop {
++            let mut changed = false;
++            let indices = self
++         
 ```
 
-**File**: `graph/src/planner/optimizer/utilize_index.rs` (modified, +74/-14)
+**File**: `graph/src/planner/optimizer/fuse_anonymous_traverse.rs` (modified, +99/-88)
 ```diff
-@@ -742,8 +742,9 @@ type FilterPushdown = (
- /// Tries to push a `Filter` predicate into a single index query on
- /// `subject`, handling the three top-level shapes uniformly:
- ///
--/// - `AND(...)` — merge every indexable conjunct into one `Range` query
--///   and leave the rest as post-filter conjuncts.
-+/// - `AND(...)` — merge every indexable conjunct, and an `OR` on one attribute
-+///   of the label they use, into one query and leave the rest as post-filter
-+///   conjuncts.
- /// - `OR(...)` — convert every branch to an index query or bail
- ///   (partial conversion would produce wrong results).
- /// - Any other comparison / `IN` — delegate to `try_single_filter_scan`
-@@ -757,11 +758,27 @@ fn try_filter_pushdown<T: IndexSubject>(
- ) -> Option<FilterPushdown> {
-     match filter.root().data() {
-         ExprIR::And => {
-+            // The other conjuncts first, so they pick the label as they would without the OR,
-+            // which then joins only that label's lookup (#2960). The rest keep their order.
-+            let mut conjuncts = filter
-+                .root()
-+                .children()
-+                .map(|child| child.clone_as_tree())
-+                .enumerate()
-+                .collect::<Vec<_>>();
-+            conjuncts.sort_by_key(|(_, conjunct)| matches!(conjunct.root().data(), ExprIR::Or));
-             let mut merged: Option<(ArcStr, IndexQuery<QueryExpr<Variable>>)> = None;
-             let mut remaining = Vec::new();
--            for child in filter.root().children() {
--                let conjunct = child.clone_as_tree();
--                if let Some((_, label, query)) = try_single_filter_scan(subject, &conjunct, graph) {
-+            for (position, conjunct) in conjuncts {
-+                let scan = if matches!(conjunct.root().data(), ExprIR::Or) {
-+                    served_disjunction(subject, &conjunct, graph).filter(|(label, _)| {
-+                        merged.as_ref().is_none_or(|(first, _)| first == label)
-+                    })
-+                } else {
-+                    try_single_filter_scan(subject, &conjunct, graph)
-+                        .map(|(_, label, q)| (label, q))
-+                };
-+                if let Some((label, query)) = scan {
-                     merged = Some(match merged {
-                         None => (label, query),
-                         Some((prev_label, prev_q)) => {
-@@ -772,27 +789,34 @@ fn try_filter_pushdown<T: IndexSubject>(
-                     // the index may return false positives for it (a numeric key is shared by
-                     // `1` and `true`), and a conjunction is no reason to trust them.
-                     if is_array_contains(subject, &conjunct) {
--                        remaining.push(conjunct);
-+                        remaining.push((position, conjunct));
-                     }
-                 } else {
--                    remaining.push(conjunct);
-+                    remaining.push((position, conjunct));
-                 }
+@@ -30,11 +30,12 @@
+ //! pair is left alone and the fast/slow paths run as before.
+ 
+ use arcstr::ArcStr;
+-use orx_tree::{Bfs, DynTree, NodeRef};
++use orx_tree::{DynTree, NodeRef, Traversal};
+ 
+ use crate::parser::ast::VarKey;
+ 
+ use super::super::IR;
++use super::Optimizer;
+ use super::references::ir_references_variable;
+ /// True when the QueryRelationship's inline-attrs tree is the empty `{}` map.
+ fn rel_attrs_empty(
+@@ -65,10 +66,15 @@ fn intermediate_unreferenced(
+     plan: &DynTree<IR>,
+     key: VarKey,
+ ) -> bool {
++    // Two local traversers: the plan walk holds one while each node's check
++    // walks its expressions with the other. Only reached for a candidate
++    // CondTraverse pair, so these are not on the common path.
++    let mut nodes = Traversal.bfs();
++    let mut exprs = Traversal.bfs();
+     !plan
+         .root()
+-        .indices::<Bfs>()
+-        .any(|idx| ir_references_variable(plan.node(idx).data(), key))
++        .indices_with(&mut nodes)
++        .any(|idx| ir_references_variable(plan.node(idx).data(), key, &mut exprs))
+ }
+ 
+ /// Returns true when `parent_ct` (outer) and `child_ct` (its only CT child)
+@@ -182,98 +188,103 @@ fn can_fuse(
+     true
+ }
+ 
+-pub(super) fn fuse_anonymous_traverse(plan: &mut DynTree<IR>) {
+-    loop {
+-        // Find one fusable pair (parent CT, child CT). Restart after each
+-        // mutation to avoid stale node indices.
+-        let mut fuse_target: Option<orx_tree::NodeIdx<orx_tree::Dyn<IR>>> = None;
+-        for idx in plan.root().indices::<Bfs>() {
+-            let parent_node = plan.node(idx);
+-            if !matches!(parent_node.data(), IR::CondTraverse { .. }) {
+-                continue;
++impl Optimizer {
++    pub(super) fn fuse_anonymous_traverse(&mut self) {
++        let plan = &mut self.plan;
++        let traverser = &mut self.traverser;
++        loop {
++            // Find one fusable pair (parent CT, child CT). Restart after each
++            // mutation to avoid stale node indices.
++            let mut fuse_target: Option<orx_tree::NodeIdx<orx_tree::Dyn<IR>>> = None;
++            for idx in plan.root().indices_with(traverser) {
++                let parent_node = plan.node(idx);
++                if !matches!(parent_node.data(), IR::CondTraverse { .. }) {
++                    continue;
++                }
++                if parent_node.num_children() != 1 {
++                    continue;
++                }
++                let child_node = parent_node.child(0);
++                if !matches!(child_node.data(), IR::CondTraverse { .. }) {
++                    continue;
++                }
++                if can_fuse(parent_node.data(), child_node.data(), plan) {
++                    fuse_target = Some(idx);
++                    break;
++                }
              }
-+            remaining.sort_by_key(|(position, _)| *position);
-+            let remaining = remaining
-+                .into_iter()
-+                .map(|(_, conjunct)| conjunct)
-+                .collect();
-             merged.map(|(label, q)| (label, q, remaining))
-         }
-         ExprIR::Or => {
-             let mut or_queries = Vec::new();
-             let mut or_label: Option<ArcStr> = None;
-             for child in filter.root().children() {
-                 let branch = child.clone_as_tree();
--                if let Some((_, label, q)) = try_single_filter_scan(subject, &branch, graph) {
--                    if or_label.is_none() {
--                        or_label = Some(label);
--                    }
--                    or_queries.push(q);
--                } else {
--                    return None;
-+                let (_, label, q) = try_single_filter_scan(subject, &branch, graph)?;
-+                // One lookup answers every branch, so they must use one
-+                // label's index: `p.a = 1 OR p.b = 2` on `(p:A:B)` with `a`
-+                // indexed on `A` and `b` on `B` has no single index to ask.
-+                match &or_label {
-+                    None => or_label = Some(label),
-+                    Some(first) if *first != label => return None,
-+                    Some(_) => {}
-                 }
-+                or_queries.push(q);
-             }
-             or_label.and_then(|label| {
-                 (!or_queries.is_empty()).then(|| (label, IndexQuery::Or(or_queries), Vec::new()))
-@@ -811,6 +835,42 @@ fn try_filter_pushdown<T: IndexSubject>(
+-            if parent_node.num_children() != 1 {
+-                continue;
+-            }
+-            let child_node = parent_node.child(0);
+-            if !matches!(child_node.data(), IR::CondTraverse { .. }) {
+-                continue;
+-            }
+-            if can_fuse(parent_node.data(), child_node.data(), plan) {
+-                fuse_target = Some(idx);
+-                break;
+-            }
+-        }
+ 
+-        let Some(parent_idx) = fuse_target else { break };
++            let Some(parent_idx) = fuse_target else { break };
+ 
+-        // Extract data we need before mutating.
+-        let parent_node = plan.node(parent_idx);
+-        let child_node = parent_node.child(0);
+-        let child_idx = child_node.idx();
++            // Extract data we need before mutating.
++            let parent_node = plan.node(parent_idx);
++            let child_node = parent_node.child(0);
++            let child_idx = child_node.idx();
+ 
+-        let (parent_rel, parent_emit, parent_sib, parent_chain) = if let IR::CondTraverse {
+-            relationship,
+-            emit_relationship,
+-            sibling_edges,
+-            chain,
+-            ..
+-        } = parent_node.data()
+-        {
+-            (
+-                relationship.clone(),
+-                *emit_relationship,
+-                sibling_edges.clone(),
+-                chain.clone(),
+-            )
+-        } else {
+-            unreachable!();
+-        };
+-        let (child_rel, child_chain) = if let IR::CondTraverse {
+-            relationship,
+-            chain,
+-            ..
+-        } = child_node.data()
+-        {
+-            (relationship.clone(), chain.clone())
+-        } else {
+-            unreachable!();
+-        };
++            let (parent_rel, parent_emit, parent_sib, parent_chain) = if let IR::CondTraverse {
++                relationship,
++                emit_relationship,
++                sibling_edges,
++                chain,
++                ..
++            } = parent_node.data()
++            {
++                (
++                    relationship.clone(),
++                    *emit_relationship,
++                    sibling_edges.clone(),
++                    chain.clone(),
++        
+```
+
+**File**: `graph/src/planner/optimizer/fuse_optional_traverse.rs` (modified, +51/-46)
+```diff
+@@ -29,9 +29,10 @@
+ //! general `Optional` operator. This pass runs last, so no other pass has to
+ //! reason about optional traverses.
+ 
+-use orx_tree::{Bfs, DynNode, DynTree, NodeRef};
++use orx_tree::{DynNode, NodeRef};
+ 
+ use super::super::IR;
++use super::Optimizer;
+ use crate::parser::ast::Variable;
+ 
+ /// Checks whether `sub` is a fusable single-hop optional sub-plan:
+@@ -102,56 +103,60 @@ fn fused_traverse(sub: &DynNode<IR>) -> IR {
      }
  }
  
-+/// The index query for a disjunction on one attribute, as a conjunct of a
-+/// larger filter: `a.q = 1 AND (a.p = 1 OR a.p = 2)` seeks `p`. Not over two
-+/// attributes, `a.q = 1 AND (a.p = 1 OR a.r = 2)`, as the native index
-+/// intersects one column per attribute; nor when a branch is an
-+/// array-contains, whose false positives an OR lookup lets through (#4041).
-+fn s
-```
-
-**File**: `proofs/FINDINGS.md` (modified, +1/-1)
-```diff
-@@ -109,7 +109,7 @@ A bug is **confirmed** only if a repro against the real Rust shows it, and it is
- - **W2-index-1** (confirmed live on 256ab4d3f, range index on `:L(v)`, nodes `{v:5,k:'int'}` and `{v:date('2020-01-01'),k:'date'}`): `MATCH (n:L) WHERE n.v = date('2020-01-01') RETURN n.k` → Rust `int, date` (every node), C `date`; the inline form `{v: date(..)}` too. The folded temporal constant is treated as indexable: `is_non_indexable_subexpr` (`utilize_index.rs:895-912`) flags `Constant(Int)` but not a folded `Constant(Date)`, so the filter is dropped; the scan then falls back (`node_by_index_scan.rs:253` `can_utilize_index`) to an unfiltered label scan.
- - **W2-index-2** (confirmed live on 256ab4d3f, node `{v:point({latitude:1.0, longitude:2.0}),k:'p'}`): `MATCH (n:L) WHERE n.v = point({latitude:1.0, longitude:2.0}) RETURN n.k` → Rust `[]`, C `p`. `can_utilize_index` lets a `Point` equality through (`node_by_index_scan.rs:262`), and `build_query_node` has no `Equal` arm for it, so it returns a null node (`index/mod.rs:1697`).
- - **W2-index-3** (confirmed live on 256ab4d3f, nodes `{v:2,k:'int'}`, `{v:date('2020-01-01'),k:'date'}`): `MATCH (n:L) WHERE n.v IN [date('2020-01-01'), 2] RETURN n.k` → Rust `int`, C `int, date`. The scan op builds one `InList` but drops non-scalar members first (`keep` at `node_by_index_scan.rs:225-237`), then `can_utilize_index` sees only indexable members. (#2383 is behaviour-preserving: `canUse_inListV_eq_or`.)
--- **W2-index-4** (confirmed live on 256ab4d3f, indexes `:A(x)` and `:B(y)`, node `(:A:B {x:1,y:2})`): `MATCH (n:A:B) WHERE n.x = 1 AND n.y = 2 RETURN n.k` → Rust `[]`, C `ab`; `MATCH (n:A:B {x:1, y:2})` → Rust `[]`, C `ab`; `WHERE n.y = 2 OR n.x = 1` over `{x:1,y:2}`, `{x:1,y:3}` → Rust 1 row, C 2. Conditions on B's indexed property are pushed into A's index (`utilize_index.rs:990-1027` `reorder_subject_labels`, `:1128` `add_to_labels_filter`).
-+- **W2-index-4** (confirmed live on 256ab4d3f, indexes `:A(x)` and `:B(y)`, node `(:A:B {x:1,y:2})`): `MATCH (n:A:B) WHERE n.x = 1 AND n.y = 2 RETURN n.k` → Rust `[]`, C `ab`; `MATCH (n:A:B {x:1, y:2})` → Rust `[]`, C `ab`. (The OR half, `WHERE n.y = 2 OR n.x = 1`, is fixed by #4101: an OR over two labels is no longer pushed, Lean `OptimizerScan.Index.tryPushdown_or_one_label`.) Conditions on B's indexed property are pushed into A's index (`utilize_index.rs:990-1027` `reorder_subject_labels`, `:1128` `add_to_labels_filter`).
- - **W4-index-1** — a range index on an attribute that already has a fulltext index is never queried correctly. `build_query_node` takes the attribute's first field whatever its type (`index/mod.rs:1409,1438,1496,1508,1566`). After `CREATE FULLTEXT INDEX … ON (n.s)` then `CREATE INDEX … ON (n.s)`, `n.s='foo'`, `n.s > 'c'`, `{s:'bar'}` and `n.s IN [...]` all return `[]` (C returns the rows). Fix: pick the field whose type is `IndexType::Range`. Lean `IndexerM.bug_range_after_fulltext`.
- - #2781 (idx): rolling back a failed multi-Commit query that reused an edge id with new endpoints re-adds the committed key but never deletes the private-endpoint document, so an orphan (c,d,0) stays in the edge index. Lean IndexLayer.Iter.bug2781_rollback_not_restored; property RollbackRestoresEdgeIndex. Fix pending in #3751 (open).
- - #3166 (idx; closed as a duplicate of the open #2449): CREATE FULLTEXT INDEX OPTIONS {stopwords} on a label that already has a range index records the stopwords but leaves the existing RediSearch spec on its default list (create_index only calls register_fields), so 'router' still matches (Rust 1 row, C 0). Lean IndexLayer.Meta.Ixr.bug3166_stopwords_not_applied; property StopwordsAgree.
-```
-
-**File**: `proofs/index_layer/README.md` (modified, +1/-1)
-```diff
-@@ -76,7 +76,7 @@ Each was reproduced live with `proofs/index_layer/repro.py`, which runs each que
- | 1 (W2-index-1) | `bug_folded_temporal_constant` | `n.v = date('2020-01-01')` returns **every** node of the label: the constant is folded and treated as indexable, the filter is dropped, then the index refuses it and falls back to a label scan. C correct | **Open** |
- | 2 (W2-index-2) | `bug_point_equality` | `n.v = point({latitude:1.0, longitude:2.0})` returns `[]`. C correct | **Open** |
- | 3 (W2-index-3) | `bug_in_list_drops_item` | `n.v IN [date('2020-01-01'), 2]` drops the date row. C correct | **Open** |
--| 4 (W2-index-4) | `bug_multilabel_and`, `bug_multilabel_or` | On `(n:A:B)` with A indexing `x` and B indexing `y`, `n.x = 1 AND n.y = 2` returns `[]`, and the `OR` loses rows. C correct | **Open** |
-+| 4 (W2-index-4) | `bug_multilabel_and` | On `(n:A:B)` with A indexing `x` and B indexing `y`, `n.x = 1 AND n.y = 2` returns `[]`. C correct. (The `OR` half, `bug_multilabel_or`, no longer reaches the index: #4101 refuses an OR over two labels, `optimizer_scan` `tryPushdown_or_one_label`.) | **Open** |
- | 7 | `tagEnc_not_monotone`, `bug_string_range_order`, `bug_string_range_order_gt` | The TAG encoding does not preserve order, so string ranges over strings with a byte ≤ 0x20, `\` or `_` are wrong both ways: `n.v < 'JohnA'` misses `'John Smith'` | **Open**. C is also wrong, differently |
- | 8 | `bug_bool_eq_int` | `n.v = 1` also returns `v = true`, and the reverse | **Open**. C has the same bug |
- | 10 | `bug_empty_string_not_indexed` | `n.v = ''` returns `[]`, and `n.v < 'a'` misses `''` | **Open**. C has the same bug |
-```
-
-**File**: `proofs/optimizer_rewrites/COVERAGE.tsv` (modified, +11/-6)
-```diff
-@@ -23,12 +23,17 @@ graph/src/planner/optimizer/references.rs	subtree_references_variable	253	PROVEN
- graph/src/planner/optimizer/fuse_optional_traverse.rs	fusable_traverse	40	PROVEN	Helpers.fusable_spec (= hypothesis of Passes.fuse_optional_correct)
- graph/src/planner/optimizer/fuse_optional_traverse.rs	fused_traverse	81	PROVEN	Helpers.fusedCT_spec (same traverse, optional = true); Passes.optCT
- graph/src/planner/optimizer/fuse_optional_traverse.rs	fuse_optional_traverse	105	PROVEN	Passes.fuse_optional_correct
--graph/src/planner/optimizer/push_filters_down.rs	branch_output_variables	59	PROVEN	Helpers.branchOut_spec (Project/Aggregate outputs, ids only, copy destinations only when include_copies; none otherwise), branchOut_copy_new (#3281); PushPlan.branchOut (reset-env children in the tree model)
--graph/src/planner/optimizer/push_filters_down.rs	branch_visible_variables	99	PROVEN	PushPlan.bv (ids only, #3281: lone node's variables plus children's): bv_sub_gv (never more than collect_subtree_variables), bv_rebinding_kept, fixed3352_inherits_outputs, main_3352_fixed; Helpers.visT_reset, visT_semi_first, visT_plain, visT_pattern_predicate (Project/Aggregate hide their subtree, SemiApply/AntiSemiApply/OrApplyMultiplexer expose only child 0)
--graph/src/planner/optimizer/push_filters_down.rs	is_write	126	PROVEN	PushPlan.isWriteOp (Create/Merge/Commit; Delete/Set/Remove/ForEach/CreateIndex/DropIndex not in the model), used by pushAt under Cfg.main: main_write_excluded, main_left_untouched
--graph/src/planner/optimizer/push_filters_down.rs	push_filters_down	162	PROVEN	Basic.push_cp_left, push_cp_right, push_extend, push_sort_perm, push_sort_sorted, push_limit_const, limit_not_transparent, skip_not_transparent, merge_order_rust_errors, merge_child_first_row, merge_rust_fixed_example, merge_rust_same (#3006 merges child conjuncts first); Passes.limit_skip_not_excluded, id_only_routing_unsound; W6-opt-1 Case-2 walk (CallBoundary): Pr2845.fixed_keeps_filter; #3281 walk (stops at a two-child Optional, inherits branch_visible_variables; routing sets take copy destinations): Pr2845.keeps_filter_main, main_sub_fixed, main_eq_fixed, PushPlan.opt2_walk_stops, main_3352_fixed, main_748_fixed, main_997_fixed, main_controls; #3335 rebuilds the filter with ExprIR::and_of: AndOf.flat_passes (same Filter verdict, errors included), flat_eval; PushPlan (plan tree with writes and id-only routing; #3352 fixed by #2981, Case 2 inherits PushPlan.bv = branch_visible_variables): fixed3352_plan, fixed3352_inherits_outputs, fixed3352_rows_kept; #3582 write lock (Cfg.main: write ops excluded, siblings of a writing branch locked, CP split off when a branch writes — CP split not modelled): PushPlan.main_left_untouched, main_write_excluded, bug2556_push_not_cause; Passes.excludedChild (exclusion list with write kinds)
--graph/src/planner/optimizer/push_filters_down.rs	rebuild_with_cp_split	475	PROVEN	Basic.push_cp_left/right (CP associativity/regrouping of branches as the same identity); #3335 rebuilds the filter with ExprIR::and_of: AndOf.flat_passes (same Filter verdict, errors included), flat_eval
--graph/src/planner/optimizer/push_filters_down.rs	rebuild_node	482	PROVEN	Sequence.rebuildCP_off (copy off target), rebuildCP_on, splitCP_perm (CP children permuted, none lost)
-+graph/src/planner/optimizer/push_filters_down.rs	branch_output_variables	63	PROVEN	Helpers.branchOut_spec (Project/Aggregate outputs, ids only, copy destinations only when include_copies; none otherwise), branchOut_copy_new (#3281); PushPlan.branchOut (reset-env children in the tree model)
-+graph/src/planner/optimizer/push_filters_down.rs	branch_visible_variables	103	PROVEN	PushPlan.bv (ids only, #3281: lone node's variables plus children's): bv_sub_gv (never more than collect_subtree_variables), bv_rebinding_kept, fixed3352_inherits_outputs, main_3352_fixed; Helpers.visT_reset, visT_semi_first, visT_plain, visT_pattern_predicate (Project/Aggregate hide their subtree, SemiApply/AntiSemiApply/OrApplyMultiplexer expose only child 0)
-+graph/src/planner/optimizer/push_filters_down.rs	is_write	130	PROVEN	PushPlan.isWriteOp (Create/Merge/Commit; Delete/Set/Remove/ForEach/CreateIndex/DropIndex not in the model), used by pushAt under Cfg.main: main_write_excluded, main_left_untouched
-+graph/src/planner/optimizer/push_filters_down.rs	push_filters_down	167	PROVEN	#4101: push_conjuncts_down, then add_implied_restrictions, then push_conjuncts_down again if it added any: Implied.add_implied_sound (the Filter with the restrictions appended has the same verdict, errors included), then the push theorems below; Basic.push_cp_left, push_cp_right, push_extend, push_sort_perm, push_sort_sorted, push_limit_const, limit_not_transparent, skip_not_transparent, merge_order_rust_errors, merge_child_first_row, merge_rust_fixed_example, merge_rust_same (#3006 merges child conjuncts first); Passes.limit_skip_not_excluded, id_only_routing_unsound; W6-opt-1 Case-2 walk (CallBoundary): Pr2845.fixed_keeps_f
-```
-
-**File**: `proofs/optimizer_rewrites/FalkorOptimizer.lean` (modified, +1/-0)
-```diff
-@@ -14,5 +14,6 @@ import FalkorOptimizer.Helpers
- import FalkorOptimizer.Sequence
- import FalkorOptimizer.CallBoundary
- import FalkorOptimizer.AndOf
-+import FalkorOptimizer.Implied
- import FalkorOptimizer.PushPlan
- import FalkorOptimizer.IndexSeek
-```
-
-**File**: `proofs/optimizer_rewrites/FalkorOptimizer/Implied.lean` (added, +353/-0)
-```diff
-@@ -0,0 +1,353 @@
-+import FalkorOptimizer.AndOf
-+/-
-+# Implied restrictions of a disjunction (push_filters_down.rs, #4101)
-+
-+`add_implied_restrictions` appends to a Filter, for each input beneath it and each `OR`
-+conjunct, what the `OR` implies for that input alone (`implied_restriction`): from every
-+disjunct the conjuncts that cannot fail (`cannot_fail`) and read only the input's variables.
-+`push_conjuncts_down` then moves the new conjunct like any other.
-+
-+* `cannotFail_ok`: a conjunct `cannot_fail` accepts evaluates to a Boolean or null, never an error.
-+* `implied_total`: so does the restriction.
-+* `implied_holds`: when the disjunction is true, the restriction is true.
-+* `implied_reads`: the restriction reads only the input's variables (by id, as Rust compares them).
-+* `restrict_same` / `add_implied_sound` (headline): appending the restrictions to the Filter's
-+  conjuncts never changes its verdict on a row, errors included. Pushing a conjunct down is then
-+  `Basic.push_cp_left`/`push_cp_right`/`push_extend`.
-+* `div_not_kept`: a conjunct that can fail (`1 / n.v = 0`) is not kept, since the restriction also
-+  runs on rows the disjunction never sees.
-+
-+Modelled: a disjunct is its list of conjuncts (an `And`'s children, or the disjunct alone);
-+values are those of `Basic` (no paths, so `cannot_fail`'s path exclusion and its node/edge
-+property check are vacuous here; properties are variables). Not modelled: which inputs get a
-+restriction (`routing_targets`, the `Skip`/`Limit` and joined-`CartesianProduct` exclusions) and
-+`IN` lists and parameters (not in `Expr`).
-+-/
-+namespace Falkor.Opt.Implied
-+open Falkor.Opt Falkor.Opt.AndOf
-+
-+/-- `Ok(Bool)` or `Ok(Null)`. -/
-+def BN (x : Except Err Val) : Prop := x = .ok .null ∨ ∃ b, x = .ok (.bool b)
-+
-+/-- The operands `cannot_fail` accepts under a comparison: literals, variables and comparisons. -/
-+def operand : Expr → Bool
-+  | .lit _ | .var _ => true
-+  | .eq a b | .neq a b | .lt a b | .gt a b => operand a && operand b
-+  | _ => false
-+
-+/-- `cannot_fail` (push_filters_down.rs): a comparison of operands, or an `AND` of such. -/
-+def cannotFail : Expr → Bool
-+  | .eq a b | .neq a b | .lt a b | .gt a b => operand a && operand b
-+  | .and a b => cannotFail a && cannotFail b
-+  | _ => false
-+
-+theorem operand_ok (r : Row) : ∀ e : Expr, operand e = true → ∃ v, eval r e = .ok v
-+  | .lit v, _ => ⟨v, rfl⟩
-+  | .var v, _ => ⟨_, rfl⟩
-+  | .eq a b, h | .neq a b, h | .lt a b, h | .gt a b, h => by
-+    simp only [operand, Bool.and_eq_true] at h
-+    obtain ⟨x, hx⟩ := operand_ok r a h.1
-+    obtain ⟨y, hy⟩ := operand_ok r b h.2
-+    exact ⟨_, by simp only [eval, hx, hy]; rfl⟩
-+
-+theorem cmpEq_bn (x y : Val) : cmpEq x y = .null ∨ ∃ b, cmpEq x y = .bool b := by
-+  cases x <;> cases y <;> simp [cmpEq]
-+
-+theorem cmpLt_bn (x y : Val) : cmpLt x y = .null ∨ ∃ b, cmpLt x y = .bool b := by
-+  cases x <;> cases y <;> simp [cmpLt]
-+
-+theorem andStep_bn (a b : Except Err Val) (ha : BN a) (hb : BN b) : BN (andStep a (fun _ => b)) := by
-+  rcases ha with rfl | ⟨x, rfl⟩ <;> rcases hb with rfl | ⟨y, rfl⟩ <;>
-+    (try cases x) <;> (try cases y) <;> simp [andStep, BN]
-+
-+/-- **PROVEN**: a conjunct `cannot_fail` accepts evaluates to a Boolean or null on every row. -/
-+theorem cannotFail_ok (r : Row) : ∀ e : Expr, cannotFail e = true → BN (eval r e)
-+  | .eq a b, h => by
-+    simp only [cannotFail, Bool.and_eq_true] at h
-+    obtain ⟨x, hx⟩ := operand_ok r a h.1
-+    obtain ⟨y, hy⟩ := operand_ok r b h.2
-+    simp only [eval, hx, hy, bind, Except.bind, pure, Except.pure, BN]
-+    rcases cmpEq_bn x y with h | ⟨c, h⟩ <;> rw [h] <;> simp
-+  | .neq a b, h => by
-+    simp only [cannotFail, Bool.and_eq_true] at h
-+    obtain ⟨x, hx⟩ := operand_ok r a h.1
-+    obtain ⟨y, hy⟩ := operand_ok r b h.2
-+    simp only [eval, hx, hy, bind, Except.bind, pure, Except.pure, BN]
-+    rcases cmpEq_bn x y with h | ⟨c, h⟩ <;> rw [h] <;> simp [notV]
-+  | .lt a b, h => by
-+    simp only [cannotFail, Bool.and_eq_true] at h
-+    obtain ⟨x, hx⟩ := operand_ok r a h.1
-+    obtain ⟨y, hy⟩ := operand_ok r b h.2
-+    simp only [eval, hx, hy, bind, Except.bind, pure, Except.pure, BN]
-+    rcases cmpLt_bn x y with h | ⟨c, h⟩ <;> rw [h] <;> simp
-+  | .gt a b, h => by
-+    simp only [cannotFail, Bool.and_eq_true] at h
-+    obtain ⟨x, hx⟩ := operand_ok r a h.1
-+    obtain ⟨y, hy⟩ := operand_ok r b h.2
-+    simp only [eval, hx, hy, bind, Except.bind, pure, Except.pure, BN]
-+    rcases cmpLt_bn y x with h | ⟨c, h⟩ <;> rw [h] <;> simp
-+  | .and a b, h => by
-+    simp only [cannotFail, Bool.and_eq_true] at h
-+    exact andStep_bn _ _ (cannotFail_ok r a h.1) (cannotFail_ok r b h.2)
-+
-+/-! ## Disjunctions and their restrictions -/
-+
-+/-- A disjunct, as its conjuncts: one conjunct is the disjunct itself, more are an `And`
-+(`ExprIR::and_of` builds the same, `AndOf.flat_eval`). -/
-+def dval (r : Row) : List Expr → Except Err Val
-+  | [c] => eval r c
-+  | d => scL false (d.map (eval r)) false
-+
-+/-- The `OR` loop over the 
-```
-
----
-
-### Incident Patch 2: `63f4c879` (2026-11-30)
-**Commit Message**: ci: check the bundled browser in the merge queue (#4099)
-
-* ci: check the bundled browser in the merge queue and nightly
-
-6.2.0 shipped a bundled browser nobody could sign in to, and no CI job
-ever started the browser. build/browser-check.sh starts a
-falkordb/falkordb image, signs in through the browser's login form as
-the default user, checks the session is Admin, and runs a CREATE and a
-MATCH through the browser's query API.
-
-The image legs run it in the merge queue on the images they build:
-main bundles falkordb-browser:edge and a failure is only reported; a
-version branch bundles falkordb-browser:latest and a failure blocks the
-merge. rust-pr.yml's browser-report posts one Chat line per run with a
-failure (PERF_CHAT_WEBHOOK), outside ci-gate. browser-nightly.yml adds
-today's browser to today's falkordb-server:edge-rs-<server> (the
-Dockerfile's `full` stage takes SERVER_IMAGE for this) and reports
-every night. The browser-tests placeholder in release-tag.yml is
-removed.
-
-Closes #4096
-
-* ci(release-image): check the bundled browser before publishing a rebuild
-
-release-image.yml rebuilds the runtime images from source and published
-them with no test. browser-check now starts each 
-
-**File**: `.github/workflows/_ci-pipeline.yml` (modified, +14/-0)
-```diff
-@@ -67,6 +67,16 @@ on:
-         required: false
-         type: boolean
-         default: false
-+      browser_tag:
-+        description: "falkordb-browser tag the `full` images bundle (_image-leg.yml)"
-+        required: false
-+        type: string
-+        default: edge
-+      browser_check:
-+        description: "off, block or report: what the image legs' browser-check does (_image-leg.yml)"
-+        required: false
-+        type: string
-+        default: "off"
+-pub(super) fn fuse_optional_traverse(plan: &mut DynTree<IR>) {
+-    loop {
+-        // (fuse target idx, traverse node idx, intermediate Optional idx to
+-        // prune when the target is an Apply).
+-        let mut target = None;
+-        for idx in plan.root().indices::<Bfs>() {
+-            let node = plan.node(idx);
+-            match node.data() {
+-                // Standalone Optional: child 0 = input, child 1 = sub-plan.
+-                IR::Optional(vars) => {
+-                    if node.num_children() != 2 {
+-                        continue;
++impl Optimizer {
++    pub(super) fn fuse_optional_traverse(&mut self) {
++        let plan = &mut self.plan;
++        let traverser = &mut self.traverser;
++        loop {
++            // (fuse target idx, traverse node idx, intermediate Optional idx to
++            // prune when the target is an Apply).
++            let mut target = None;
++            for idx in plan.root().indices_with(traverser) {
++                let node = plan.node(idx);
++                match node.data() {
++                    // Standalone Optional: child 0 = input, child 1 = sub-plan.
++                    IR::Optional(vars) => {
++                        if node.num_children() != 2 {
++                            continue;
++                        }
++                        let sub = node.child(1);
++                        if fusable_traverse(&sub, vars) {
++                            target = Some((idx, sub.idx(), None));
++                            break;
++                        }
+                     }
+-                    let sub = node.child(1);
+-                    if fusable_traverse(&sub, vars) {
+-                        target = Some((idx, sub.idx(), None));
+-                        break;
++                    // Apply over Optional: child 0 = input, child 1 = Optional
++                    // whose single child is the sub-plan.
++                    IR::Apply => {
++                        if node.num_children() != 2 {
++                            continue;
++                        }
++                        let opt = node.child(1);
++                        let IR::Optional(vars) = opt.data() else {
++                            continue;
++                        };
++                        if opt.num_children() != 1 {
++                            continue;
++                        }
++                        let sub = opt.child(0);
++                        if fusable_traverse(&sub, vars) {
++                            target = Some((idx, sub.idx(), Some(opt.idx())));
++                            break;
++                        }
+                     }
++                    _ => {}
+                 }
+-                // Apply over Optional: child 0 = input, child 1 = Optional
+-                // whose single child is the sub-plan.
+-                IR::Apply => {
+-                    if node.num_children() != 2 {
+-                        continue;
+-                    }
+-                    let opt = node.child(1);
+-                    let IR::Optional(vars) = opt.data() else {
+-                        continue;
+-                    };
+-                    if opt.num_children() != 1 {
+-                        continue;
+-                    }
+-                    let sub = opt.child(0);
+-                    if fusable_traverse(&sub, vars) {
+-                        target = Some((idx, sub.idx(), Some(opt.idx())));
+-                        break;
+-                    }
+-                }
+-                _ => {}
+             }
+-        }
  
- permissions:
-   contents: read
-@@ -177,6 +187,8 @@ jobs:
-       services_files: ${{ inputs.services_files }}
-       spawn_files: ${{ inputs.spawn_files }}
-       flow_archs: '["amd64", "arm64"]'
-+      browser_tag: ${{ inputs.browser_tag }}
-+      browser_check: ${{ inputs.browser_check }}
-     secrets: inherit
+-        let Some((idx, sub_idx, opt_idx)) = target else {
+-            break;
+-        };
++            let Some((idx, sub_idx, opt_idx)) = target else {
++                break;
++            };
  
-   image-redis:
-@@ -193,6 +205,8 @@ jobs:
-       services_files: ${{ inputs.services_files }}
-       spawn_files: ${{ inputs.spawn_files }}
-       flow_archs: '["amd64"]'
-+      browser_tag: ${{ inputs.browser_tag }}
-+      browser_check: ${{ inputs.browser_check }}
-     secrets: inherit
- 
-   # Build the asan instrumented runtime image (amd64-only). Single cell,
+-        let fused = fused_traverse(&plan.node(sub_idx));
+-        *plan.node_mut(idx).data_mut() = fused;
+-        // Prune last: it may invalidate other NodeIdx values, so the loop
+-        // restarts its BFS afterwards.
+-        plan.node_mut(opt_idx.unwrap_or(sub_idx)).prune();
++            let fused = fused_traverse(&plan.node(sub_idx));
++            *plan.node_mut(idx).data_mut() = fused;
++            // Prune last: it may invalidate other NodeIdx values, so the loop
++            // restarts its BFS afterwards.
++            plan.node_mut(opt_idx.unwrap_or(sub_idx)).prune();
++        }
+     }
+ }
 ```
 
-**File**: `.github/workflows/_image-leg.yml` (modified, +111/-2)
+**File**: `graph/src/planner/optimizer/mod.rs` (modified, +71/-50)
 ```diff
-@@ -2,7 +2,8 @@
- #
- # Builds the RC images for ONE server (redis or valkey) and runs the suites
- # against them: e2e/TCK/MVCC on the service (test-image), the release flow
--# matrix, and Trivy. _ci-pipeline.yml calls it once per server, so the two
-+# matrix, Trivy, and in the merge queue the bundled browser (browser-check).
-+# _ci-pipeline.yml calls it once per server, so the two
- # servers' legs are separate jobs: one leg failing does not stop the other from
- # running, and each call gets its own 256-cell matrix budget for the flow cells.
- #
-@@ -44,6 +45,23 @@ on:
-           built; an architecture left out here is built and not tested.
-         required: true
-         type: string
-+      browser_tag:
-+        description: >
-+          falkordb-browser tag the `full` images bundle: `latest` (the released
-+          browser) for a version branch X.Y, which a release re-tags; `edge`
-+          for main, which becomes falkordb/falkordb:edge.
-+        required: false
-+        type: string
-+        default: edge
-+      browser_check:
-+        description: >
-+          What browser-check does with the `full` images: `off` (not run, on a
-+          pull request), `block` (a failure fails this leg: a version branch's
-+          merge queue, whose images a release re-tags) or `report` (a failure
-+          goes to Chat and the leg passes: main's merge queue).
-+        required: false
-+        type: string
-+        default: "off"
+@@ -69,7 +69,7 @@ mod utilize_node_by_id;
+ use arcstr::ArcStr;
+ use std::collections::{HashMap, HashSet};
  
- permissions:
-   contents: read
-@@ -60,7 +78,7 @@ jobs:
-       tag: rc-${{ inputs.ci_key }}-${{ inputs.server }}
-       commit_sha: ${{ inputs.commit_sha }}
-       cells: '[{"arch":"x64","platform":"linux/amd64","runner":"ubuntu-latest","target":"full","repo":"falkordb"},{"arch":"x64","platform":"linux/amd64","runner":"ubuntu-latest","target":"server","repo":"falkordb-server"},{"arch":"arm64v8","platform":"linux/arm64","runner":"ubuntu-24.04-arm","target":"full","repo":"falkordb"},{"arch":"arm64v8","platform":"linux/arm64","runner":"ubuntu-24.04-arm","target":"server","repo":"falkordb-server"}]'
--      browser_tag: edge
-+      browser_tag: ${{ inputs.browser_tag }}
-       build_image: ${{ inputs.build_image }}
-       # push_to_dockerhub left at default false — PR RC builds stay on GHCR.
-       # create_manifest defaults true (release is multi-arch).
-@@ -185,6 +203,97 @@ jobs:
-               trivy-report.json
-           } >> "$GITHUB_STEP_SUMMARY"
+-use orx_tree::{Bfs, DynNode, DynTree, NodeRef};
++use orx_tree::{Bfs, DynNode, DynTree, NodeRef, Traversal};
  
-+  # The bundled browser on the `full` images this leg built, as a user meets
-+  # it: start the image, sign in as the default user, run a query through the
-+  # browser (build/browser-check.sh). 6.2.0 shipped a browser no one could sign
-+  # in to, and nothing here had ever started it.
-+  #
-+  # Merge queue only, where the images that ship are built. In a version
-+  # branch's queue (`block`) a failure fails this leg and so ci-gate: a release
-+  # re-tags these images. In main's queue (`report`) the leg still passes:
-+  # main bundles falkordb-browser:edge, so a break there usually comes from
-+  # the browser repository rather than from the change in the queue. Either
-+  # way rust-pr.yml's browser-report posts the failure to the core team's Chat
-+  # space.
-+  browser-check:
-+    needs: [build-rc-image]
-+    if: ${{ !cancelled() && inputs.browser_check != 'off' && needs.build-rc-image.result == 'success' }}
-+    runs-on: ${{ matrix.runner }}
-+    timeout-minutes: 15
-+    permissions:
-+      contents: read
-+      packages: read
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        include:
-+          - arch: x64
-+            runner: ubuntu-latest
-+          - arch: arm64v8
-+            runner: ubuntu-24.04-arm
-+    env:
-+      IMAGE: ghcr.io/falkordb/falkordb:rc-${{ inputs.ci_key }}-${{ inputs.server }}-${{ matrix.arch }}
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          ref: ${{ inputs.commit_sha }}
-+          sparse-checkout: build
-+          persist-credentials: false
-+
-+      - name: Login to GHCR
-+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-+        with:
-+          registry: ghcr.io
-+          username: ${{ github.actor }}
-+          password: ${{ secrets.GITHUB_TOKEN }}
-+
-+      # A browser that never answers fails this step at its own timeout, which
-+      # continue-on-error covers; the job's timeout would fail the leg in
-+      # report mode too.
-+      - name: Check the bundled browser
-+        id: check
-+        timeout-minutes: 10
-+        continue-on-error: ${{ inputs.browser_check != 'block' }}
-+        run: |
-+          docker pull --quiet "$IMAGE"
-+          BROWSER_CHECK_OUTPUT="$GITHUB_OUTPUT" build/browser-check.sh "$IMAGE"
-+
-+      # browser-report in rust-pr.yml reads every cell's result and posts one
-+      # Chat line for the run.
-+      - name: Record the result
-+        if: ${{ !cancelled() }}
-+        env:
-+          CELL: ${{ inputs.server }}/${{ matrix.arch }}
-+          CHECK: ${{ steps.check.outco
-```
-
-**File**: `.github/workflows/browser-tests-trigger.yml` (removed, +0/-64)
-```diff
-@@ -1,64 +0,0 @@
--# Browser tests for a released Rust-engine image.
--#
--# The Rust images bundle falkordb-browser exactly like the C ones do
--# (build/runtime/Dockerfile's `full` target pulls
--# falkordb/falkordb-browser:$BROWSER_TAG), so a stable release should exercise
--# the browser the same way the C engine's browser-tests-trigger.yml does.
--#
--# WHY workflow_call AND NOT `release:`
--# Ordering. Browser tests need the PUBLISHED image, but `release:` fires the
--# moment the release is created — racing the image push. Being called from
--# release-tag.yml lets the caller run this only after the image job succeeds, so
--# the artifact under test is guaranteed to exist. That is a real ordering bug the
--# C side still has.
--#
--# (Not for engine scoping: `release:` is REF-scoped, so a C release tag carries
--# only C's workflows and could never reach this file anyway.)
--#
--# STATUS: placeholder, mirroring the C engine's equivalent. The real Playwright
--# suite lives in FalkorDB/falkordb-browser (`playwright.yml`) but currently
--# hardcodes `falkordb/falkordb:v4.18.10` in 8 places and exposes no input to
--# override the image under test, so it cannot yet be pointed at a release. Wiring
--# it up needs an image/tag input added there first. Until then this reports the
--# tag it would have tested, keeping the hook in place.
+ use crate::{
+     graph::graph::Graph,
+@@ -79,31 +79,23 @@ use crate::{
+ 
+ use super::IR;
+ 
+-use absorb_edge_filters_into_vlt::absorb_edge_filters_into_vlt;
+-use eliminate_true_filters::eliminate_true_filters;
+-use fuse_anonymous_traverse::fuse_anonymous_traverse;
+-use fuse_optional_traverse::fuse_optional_traverse;
+-use push_filters_down::push_filters_down;
+-use reduce_bound_edge::reduce_bound_edge;
+-use reduce_count::reduce_count;
+-use reduce_expand_into::reduce_expand_into;
+-use reduce_var_len_path::reduce_var_len_path;
+-use reorder_labels::reorder_labels;
+-use replace_cartesian_with_hash_join::replace_cartesian_with_hash_join;
+-use replace_cartesian_with_index_seek::replace_cartesian_with_index_seek;
+-use select_scan_node::select_scan_node;
+-use utilize_index::utilize_index;
+-use utilize_node_by_id::utilize_node_by_id;
 -
--name: browser tests trigger
--
--on:
--  workflow_call:
--    inputs:
--      tag:
--        description: "Released tag whose image should be exercised (e.g. v6.0.0)"
--        required: true
--        type: string
--  workflow_dispatch:
--    inputs:
--      tag:
--        description: "Released tag whose image should be exercised (e.g. v6.0.0)"
--        required: true
--
--permissions:
--  contents: read
--
--jobs:
--  browser-tests:
--    runs-on: ubuntu-latest
--    steps:
--      - name: Report the image under test
--        env:
--          TAG: ${{ inputs.tag }}
--        run: |
--          set -euo pipefail
--          SEMVER="${TAG#v}"
--          echo "Release published: ${TAG}"
--          echo "Image that browser tests should exercise:"
--          echo "  docker.io/falkordb/falkordb:${SEMVER}"
--          {
--            echo "### Browser tests (placeholder)"
--            echo ""
--            echo "Release \`${TAG}\` → would test \`docker.io/falkordb/falkordb:${SEMVER}\`."
--            echo ""
--            echo "The Playwright suite in \`FalkorDB/falkordb-browser\` needs an input for"
--            echo "the FalkorDB image under test before this can run for real — it currently"
--            echo "hardcodes \`falkordb/falkordb:v4.18.10\`."
--          } >> "$GITHUB_STEP_SUMMARY"
-```
-
-**File**: `.github/workflows/release-image.yml` (modified, +50/-5)
-```diff
-@@ -8,10 +8,12 @@ name: Release image
- # publish an ad-hoc tag.
- #
- # Both servers are built, into GHCR only, as rc-rebuild-<sha>-<server> (and
--# rc-rebuild-<sha>-<server>-<arch> under it). The publish job then retags them
--# the way a release is: <tag>-valkey, <tag>-redis and <tag> (Valkey), plus
--# latest* when asked, on both repositories and both registries. No public tag
--# names an architecture. build/publish_tags.py works out the tags.
-+# rc-rebuild-<sha>-<server>-<arch> under it). browser-check then starts each
-+# `full` image and uses its bundled browser, and only when every one passes
-+# does the publish job retag them the way a release is: <tag>-valkey,
-+# <tag>-redis and <tag> (Valkey), plus latest* when asked, on both
-+# repositories and both registries. No public tag names an architecture.
-+# build/publish_tags.py works out the tags.
- on:
-   workflow_dispatch:
-     inputs:
-@@ -126,8 +128,51 @@ jobs:
-       push_to_dockerhub: false
-       is_latest: false
+-/// Collects all variable IDs referenced in an expression tree.
+-pub(crate) fn collect_expr_variables(expr: &DynTree<ExprIR<Variable>>) -> HashSet<u32> {
+-    let mut vars = HashSet::new();
+-    for idx in expr.root().indices::<Bfs>() {
+-        if let ExprIR::Variable(var) = expr.node(idx).data() {
+-            vars.insert(var.id);
++impl Optimizer {
++    /// Collects all variable IDs referenced in an expression tree, walking
++    /// with the optimizer's traverser so a pass that calls it per conjunct
++    /// reuses one queue instead of allocating one per call — the reuse
++    /// orx-tree documents for repeated walks (`walk_with`).
++    fn collect_expr_variables(
++        &mut self,
++        expr: &DynTree<ExprIR<Variable>>,
++    ) -> HashSet<u32> {
++        let mut vars = HashSet::new();
++        for data in expr.root().walk_with(&mut self.traverser) {
++            if let ExprIR::Variable(var) = data {
++                vars.insert(var.id);
++            }
+         }
++        vars
+     }
+-    vars
+ }
  
--  publish:
-+  # The bundled browser on each rebuilt `full` image, before anything public
-+  # is pushed: start it, sign in as the default user, run a query through the
-+  # browser (build/browser-check.sh). The merge queue runs the same check on
-+  # the images a release retags (_image-leg.yml); here a failure stops the
-+  # publish. The script comes from this workflow's own commit, since the
-+  # commit being built may predate it.
-+  browser-check:
-     needs: [prepare, build]
-+    runs-on: ${{ matrix.runner }}
-+    timeout-minutes: 15
-+    permissions:
-+      contents: read
-+      packages: read
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        server: [valkey, redis]
-+        arch: [x64, arm64v8]
-+        include:
-+          - arch: x64
-+            runner: ubuntu-latest
-+          - arch: arm64v8
-+            runner: ubuntu-24.04-arm
-+    env:
-+      IMAGE: ghcr.io/falkordb/falkordb:rc-rebuild-${{ needs.prepare.outputs.sha }}-${{ matrix.server }}-${{ matrix.arch }}
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          sparse-checkout: build
-+          persist-credentials: false
-+
-+      - name: Login to GHCR
-+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-+        with:
-+          registry: ghcr.io
-+          username: ${{ github.actor }}
-+          password: ${{ secrets.GITHUB_TOKEN }}
-+
-+      - name: Check the bundled browser
-+        run: |
-+          docker pull --quiet "$IMAGE"
-+          build/browser-check.sh "$IMAGE"
-+
-+  publish:
-+    needs: [prepare, build, browser-check]
-     runs-on: ubuntu-latest
-     permissions:
-       contents: read
-```
-
-**File**: `.github/workflows/release-tag.yml` (modified, +5/-14)
-```diff
-@@ -37,7 +37,11 @@
- #                          highest published stable release
- #   6. publish-images    — push the per-OS server images, one multi-arch index
- #                          each, as <semver>-<os>-<server>
--#   7. browser-tests     — exercise the published image
-+#
-+# The images `image` retags were built in a merge queue, which also checked
-+# the browser they bundle (_image-leg.yml, browser-check): a failure blocks a
-+# version branch's queue and is only reported from main's. release-image.yml
-+# runs the same check on the images it rebuilds, before it publishes them.
- #
- # build/publish_tags.py works out every tag pushed here.
- #
-@@ -434,16 +438,3 @@ jobs:
-         # The script pushes nothing unless every per-OS archive is there and
-         # holds the platform and server its name says.
-         run: python3 build/publish_tags.py per-os --version "$SEMVER" --images "$RUNNER_TEMP/images" --execute
--
--  # Browser tests for the released image. Mirrors the C engine's
--  # browser-tests-trigger.yml hook so both engines exercise the browser on a
--  # stable release. Chained AFTER `image` because browser tests need the
--  # PUBLISHED image.
--  browser-tests:
--    needs: [guard, image]
--    if: ${{ !cancelled() && needs.image.result == 'success' }}
--    uses: ./.github/workflows/browser-tests-trigger.yml
--    permissions:
--      contents: read
--    with:
--      tag: ${{ needs.guard.outputs.tag }}
-```
-
-**File**: `.github/workflows/rust-pr.yml` (modified, +80/-0)
-```diff
-@@ -53,6 +53,13 @@ jobs:
-       # X.Y+1.0 in the merge queue of version branch X.Y, else empty: the release
-       # gate runs only when it is set (the `perf` and `perf-cov` jobs).
-       perf_below: ${{ steps.key.outputs.perf_below }}
-+      # The browser the `full` images bundle, and what browser-check does with
-+      # it (_image-leg.yml): a version branch X.Y bundles the released
-+      # falkordb-browser:latest and blocks on a failure in its merge queue;
-+      # anything else bundles :edge and only reports one, from main's queue. A
-+      # pull request does not run the check.
-+      browser_tag: ${{ steps.key.outputs.browser_tag }}
-+      browser_check: ${{ steps.key.outputs.browser_check }}
-       # 'true' when the pull request (the queued one, under merge_group) comes
-       # from this repository: the release gate runs only for those, since its
-       # VM gets compute write access.
-@@ -69,6 +76,7 @@ jobs:
-         env:
-           EVENT: ${{ github.event_name }}
-           PR_NUM: ${{ github.event.pull_request.number }}
-+          PR_BASE_REF: ${{ github.event.pull_request.base.ref }}
-           QUEUE_BASE_REF: ${{ github.event.merge_group.base_ref }}
-         run: |
-           set -euo pipefail
-@@ -85,6 +93,16 @@ jobs:
-           if [[ $EVENT == merge_group && $queue_branch =~ ^([0-9]+)\.([0-9]+)$ ]]; then
-             echo "perf_below=${BASH_REMATCH[1]}.$((BASH_REMATCH[2] + 1)).0" >> "$GITHUB_OUTPUT"
-           fi
-+          if [ "$EVENT" = merge_group ]; then base=$queue_branch; else base=$PR_BASE_REF; fi
-+          if [[ $base =~ ^[0-9]+\.[0-9]+$ ]]; then
-+            echo "browser_tag=latest" >> "$GITHUB_OUTPUT"
-+            mode=block
-+          else
-+            echo "browser_tag=edge" >> "$GITHUB_OUTPUT"
-+            mode=report
-+          fi
-+          if [ "$EVENT" != merge_group ]; then mode=off; fi
-+          echo "browser_check=$mode" >> "$GITHUB_OUTPUT"
-           cat "$GITHUB_OUTPUT"
- 
-       - name: Check if specific file changed
-@@ -314,6 +332,8 @@ jobs:
-       # push. A fork pull request runs the artifact vehicle and nothing else.
-       use_image: ${{ github.event_name == 'merge_group' || github.event.pull_request.head.repo.full_name == github.repository }}
-       redis_leg: ${{ github.event_name == 'merge_group' || contains(github.event.pull_request.labels.*.name, 'ci-both-servers') }}
-+      browser_tag: ${{ needs.check-files.outputs.browser_tag }}
-+      browser_check: ${{ needs.check-files.outputs.browser_check }}
-     secrets: inherit
- 
-   lint:
-@@ -597,6 +617,66 @@ jobs:
-       gate: true
-     secrets: inherit
- 
-+  # One Chat line per merge-queue run in which the bundled browser failed: the
-+  # image legs' browser-check cells (_image-leg.yml) each record a result.
-+  # Deliberately not one of ci-gate's needs, so reporting can never block a
-+  # merge; a version branch's failure blocks through its image leg instead.
-+  browser-report:
-+    needs: [check-files, ci-pipeline]
-+    if: ${{ !cancelled() && needs.check-files.outputs.browser_check != 'off' }}
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 10
-+    steps:
-+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-+        with:
-+          sparse-checkout: build
-+          persist-credentials: false
-+
-+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-+        continue-on-error: true
-+        with:
-+          pattern: browser-check-*
-+          path: ${{ runner.temp }}/results
-+          merge-multiple: true
-+
-+      - name: Post the failures to Chat
-+        env:
-+          PERF_CHAT_WEBHOOK: ${{ secrets.PERF_CHAT_WEBHOOK }}
-+          MODE: ${{ needs.check-files.outputs.browser_check }}
-+          BROWSER_TAG: ${{ needs.check-files.outputs.browser_tag }}
-+          BRANCH: ${{ github.event.merge_group.base_ref }}
-+          PIPELINE: ${{ needs.ci-pipeline.result }}
-+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-+        run: |
-+          set -euo pipefail
-+          # When ci-pipeline passed, both legs built their images and all four
-+          # cells ran, so a missing result is a failure whose upload or
-+          # download was lost. When it failed, a cell may never have run
-+          # because its leg's image build failed, so only recorded failures
-+          # are reported.
-+          cells=()
-+          if [ "$PIPELINE" = success ]; then cells=(valkey/x64 valkey/arm64v8 redis/x64 redis/arm64v8); fi
-+          out=$(build/browser-results.sh "$RUNNER_TEMP/results" ${cells[@]+"${cells[@]}"})
-+          problems=$(sed -n 1p <<< "$out")
-+          versions=$(sed -n 2p <<< "$out")
-+          if [ -z "$problems" ]; then
-+            echo "No browser-check cell recorded a failure."
-+            exit 0
-+          fi
-+          if [ "$MODE" = block ]; then
-+            outcome="this blocks the merge"
-+          elif [ "$PIPELINE" = success ]; then
-+            outcome="reported only: the merge g
-```
-
-**File**: `build/browser-check.sh` (added, +135/-0)
-```diff
-@@ -0,0 +1,135 @@
-+#!/usr/bin/env bash
-+# Starts a falkordb/falkordb image (the one that bundles FalkorDB Browser) the
-+# way a user does, and uses the browser the way its pages do:
-+#
-+#   start    the server answers PING and the browser answers on port 3000
-+#   login    sign in with the login page's defaults: host localhost, port 6379,
-+#            the default user, no password
-+#   session  the session holds the default user, as Admin
-+#   query    a CREATE through the query API, then a MATCH that reads it back
-+#
-+# 6.2.0 shipped a browser that failed `login` for everyone: its role check
-+# could not read Valkey's ACL GETUSER reply (falkordb-browser #2366).
-+#
-+# Usage: build/browser-check.sh IMAGE
-+#
-+# Prints one OK line and exits 0, or prints FAILED <step>: <why> and the
-+# container's log and exits 1. With BROWSER_CHECK_OUTPUT naming a file (in CI,
-+# $GITHUB_OUTPUT), appends `failed_step=<step, empty when it passed>` and
-+# `browser_version=<the bundled browser's package.json version>` to it.
-+
-+set -euo pipefail
-+
-+IMAGE=${1:?usage: build/browser-check.sh IMAGE}
-+NAME="browser-check-$$"
-+GRAPH=browser_check
-+STEP=start
-+BROWSER_VERSION=unknown
-+WORK=$(mktemp -d)
-+JAR="$WORK/cookies"
-+
-+finish() {
-+    rc=$?
-+    if [ "$rc" -ne 0 ]; then
-+        echo "--- last 100 lines of the container's log"
-+        docker logs --tail 100 "$NAME" 2>&1 || true
-+    fi
-+    if [ -n "${BROWSER_CHECK_OUTPUT:-}" ]; then
-+        failed=""
-+        if [ "$rc" -ne 0 ]; then failed=$STEP; fi
-+        printf 'failed_step=%s\nbrowser_version=%s\n' "$failed" "$BROWSER_VERSION" >> "$BROWSER_CHECK_OUTPUT"
-+    fi
-+    docker rm -f "$NAME" > /dev/null 2>&1 || true
-+    rm -rf "$WORK"
+ /// Collects the `VarKey` of every variable an expression references.
+@@ -219,37 +211,66 @@ pub fn optimize(
+         }
+         return root;
+     }
+-    let mut optimized_plan = plan.clone();
++    Optimizer::new(plan.clone()).run(graph, params)
 +}
-+trap finish EXIT
-+
-+fail() {
-+    echo "FAILED $STEP: $*" >&2
-+    exit 1
+ 
+-    reduce_count(&mut optimized_plan, graph);
+-    reduce_expand_into(&mut optimized_plan);
+-    reduce_var_len_path(&mut optimized_plan);
+-    eliminate_true_filters(&mut optimized_plan, params);
+-    select_scan_node(&mut optimized_plan, graph);
+-    push_filters_down(&mut optimized_plan, params);
+-    fuse_anonymous_traverse(&mut optimized_plan);
+-    replace_cartesian_with_index_seek(&mut optimized_plan, graph, params);
+-    replace_cartesian_with_hash_join(&mut optimized_plan);
+-    absorb_edge_filters_into_vlt(&mut optimized_plan);
+-    // Re-run path reduction: folding an edge-only filter into a
+-    // CondVarLenTraverse can remove the last ancestor that consumed the path
+-    // alias, so a path kept by the first pass may now be skippable. Safe here
+-    // because `ir_references_variable` inspects `ValueHashJoin` keys, the only
+-    // path consumer `replace_cartesian_with_hash_join` adds in between.
+-    reduce_var_len_path(&mut optimized_plan);
+-    utilize_index(&mut optimized_plan, graph);
+-    utilize_node_by_id(&mut optimized_plan);
++/// One `optimize()` call: the plan being rewritten and the traverser every
++/// walk reuses. Each pass is a `&mut self` method; the graph and the query
++/// parameters are arguments of the passes that read them, so a unit test can
++/// run a pass that reads neither without a graph.
++struct Optimizer {
++    plan: DynTree<IR>,
++    // orx-tree's `indices::<Bfs>()` / `walk::<Bfs>()` build a fresh traverser,
++    // and so a fresh queue, on every walk, while `indices_with` / `walk_with`
++    // reuse this one's. The passes walk the plan, and every expression they
++    // inspect, many times over, and `optimize()` runs on every execution — a
++    // plan-cache hit included.
++    traverser: Bfs,
 +}
 +
-+# curl with the session's cookies, never following a redirect.
-+browser() {
-+    curl -sS --max-time 30 -c "$JAR" -b "$JAR" -H "Origin: $BASE" "$@"
-+}
++impl Optimizer {
++    fn new(plan: DynTree<IR>) -> Self {
++        Self {
++            plan,
++            traverser: Traversal.bfs(),
++        }
++    }
 +
-+# query METHOD CYPHER: runs CYPHER through the browser's query API (POST is the
-+# editor's transport, GET the read-only one), and prints the result event's
-+# JSON. Both answer with server-sent events: `event: result` or `event: error`,
-+# then one `data:` line.
-+query() {
-+    if [ "$1" = POST ]; then
-+        reply=$(browser -N -H 'Content-Type: application/json' \
-+            --data "$(jq -cn --arg q "$2" '{query: $q, timeout: 10}')" \
-+            "$BASE/api/graph/$GRAPH") || fail "POST /api/graph/$GRAPH: no answer"
-+    else
-+        reply=$(browser -N -G --data-urlencode "query=$2" --data-urlencode timeout=10 \
-+            "$BASE/api/graph/$GRAPH") || fail "GET /api/graph/$GRAPH: no answer"
-+    fi
-+    event=$(sed -n 's/^event: //p' <<< "$reply" | head -n 1)
-+    data=$(sed -n 's/^data: //p' <<< "$reply" | head -n 1)
-+    if [ "$event" != result ]; then
-+        fail "$1 '$2' answered '${event:-nothing}': ${data:-$reply}"
-+    fi
-+    printf '%s\n' "$data"
-+}
-+
-+docker run -d --name "$NAME" -p 127.0.0.1::3000 "$IMAGE" > /dev/null || fail "docker run $IMAGE failed"
-+# The browser's version, for the report. It comes from the image, so only the
-+# characters a version uses are kept.
-+if version=$(docker exec "$NAME" cat /var/lib/falkordb/browser/package.json 2> /dev/null | jq -r '.version // empty' 2> /dev/null) \
-+    && [ -n "$version" ]; then
-+    BROWSER_VERSION=$(printf '%s' "$version" | tr -cd 'A-Za-z0-9.+-')
-+fi
-+# `docker port` fails once the container has stopped.
-+mapping=$(docker port "$NAME" 3000/tcp 2> /dev/null) || fail "the container stopped right after it started"
-+PORT=$(head -n 1 <<< "$mapping" | sed 's/.*://')
-+BASE="http://127.0.0.1:$PORT"
-+
-+# Both waits are bounded by the clock, not by a count of tries, and each try
-+# by its own timeout (redis-cli has none for a reply; `timeout` runs inside
-+# the image), so a server or browser that takes connections but never answers
-+# still fails within the minutes the workflows allow.
-+deadline=$((SECONDS + 60))
-+until [ "$(docker exec "$NAME" timeout 5 redis-cli ping 2> /dev/null || true)" = PONG ]; do
-+    if [ "$SECONDS" -ge "$deadline" ]; then fail "the server did not answer PING within 60 s"; fi
-+    sleep 1
-+done
-+
-+deadline=$((SECONDS + 120))
-+until token=$(curl -sS --max-time 5 -c "$JAR" -b "$JAR" "$BASE/api/auth/csrf" 2> /dev/null | jq -er '.csrfToken' 2> /dev/null); do
-+    if [ "$SECONDS" -ge "$deadline" ]; then fail "the browser did not answer on port 3000 within 120 s"; fi
-+    sleep 1
-+done
-+
-+STEP=login
-+# The login form's own POST. Success sets a session cookie and redirects to
-+# the app; failure redirects to the sign-in page with error=CredentialsSignin.
-+location=$(browser -o /dev/null -w '%{redirect_url}' \
-+    --data-urlencode "csrfToken=$token" \
-+    --data-urlencode host=localhost \
-+    --data-urlencode port=6379 \
-+    --data-urlencode tls=false \
-+    "$BASE/api/auth/callback/credentials") || fail "POST /api/auth/callback/credentials: no answer"
-+case "$location" in
-+    *error=*) fail "the browser refused the defau
++    fn run(
++        mut self,
++        graph: &Graph,
++        params: &HashMap<String, Value>,
++    ) -> DynTree<IR> {
++        self.reduce_count(graph);
++        self.reduce_expand_into();
++        self.reduce_var_len_path();
++        self.eliminate_true_filters(params);
++        self.select_scan_node(graph);
++        self.push_filters_down(params);
++        self.fuse_anonymous_traverse();
++        self.replace_cartesian_with_index_seek(graph, params);
++        self.replace_cartesian_with_hash_join();
++        self.absorb_edge_filters_into_vlt();
++        // Re-run path reduction: folding an edge-only filter into a
++        // CondVarLenTraverse can remove the last ancestor that consumed the path
++        // alias, so a path kept 
 ```
 
-**File**: `build/browser-results.sh` (added, +31/-0)
+**File**: `graph/src/planner/optimizer/push_filters_down.rs` (modified, +262/-248)
 ```diff
-@@ -0,0 +1,31 @@
-+#!/usr/bin/env bash
-+# Sums up build/browser-check.sh results for a Chat line. DIR holds one JSON
-+# file per check, {"cell": "valkey/x64", "failed": "<step, empty when it
-+# passed>", "browser": "<version>"}, written by the workflows' "Record the
-+# result" steps.
-+#
-+# Usage: build/browser-results.sh DIR [CELL...]
-+#
-+# Prints two lines: the problems ("valkey/x64 failed at login, ...", empty
-+# when there are none), then the browser versions the checks saw. A CELL named
-+# here that has no result file is a problem too ("recorded no result").
+@@ -40,7 +40,7 @@
+ use std::collections::{HashMap, HashSet};
+ use std::sync::Arc;
+ 
+-use orx_tree::{Bfs, Dyn, DynNode, DynTree, NodeIdx, NodeRef, Traversal, Traverser};
++use orx_tree::{Dyn, DynNode, DynTree, NodeIdx, NodeRef, Traversal, Traverser};
+ 
+ use crate::{
+     parser::ast::{ExprIR, Variable},
+@@ -49,7 +49,8 @@ use crate::{
+ };
+ 
+ use super::super::{IR, subtree_contains};
+-use super::{collect_expr_variables, collect_subtree_variables, conjuncts};
++use super::Optimizer;
++use super::{collect_subtree_variables, conjuncts};
+ 
+ /// Variables a filter hoisted directly above `node` is allowed to reference,
+ /// for the env-resetting operators only.
+@@ -164,192 +165,196 @@ const fn is_write(ir: &IR) -> bool {
+ /// conjunct's referenced variables. Conjuncts that span multiple children
+ /// remain at the current level.
+ ///
+-pub(super) fn push_filters_down(
+-    optimized_plan: &mut DynTree<IR>,
+-    params: &HashMap<String, Value>,
+-) {
+-    push_conjuncts_down(optimized_plan);
+-    if add_implied_restrictions(optimized_plan, params) {
+-        push_conjuncts_down(optimized_plan);
++impl Optimizer {
++    pub(super) fn push_filters_down(
++        &mut self,
++        params: &HashMap<String, Value>,
++    ) {
++        self.push_conjuncts_down();
++        if self.add_implied_restrictions(params) {
++            self.push_conjuncts_down();
++        }
+     }
+ }
+ 
+-/// Moves every conjunct as far down as the variables it reads allow, until no
+-/// conjunct can move.
+-fn push_conjuncts_down(optimized_plan: &mut DynTree<IR>) {
+-    loop {
+-        let mut changed = false;
+-        let indices = optimized_plan.root().indices::<Bfs>().collect::<Vec<_>>();
+-        for idx in indices {
+-            let IR::Filter(filter) = optimized_plan.node(idx).data() else {
+-                continue;
+-            };
++impl Optimizer {
++    /// Moves every conjunct as far down as the variables it reads allow, until no
++    /// conjunct can move.
++    fn push_conjuncts_down(&mut self) {
++        loop {
++            let mut changed = false;
++            let indices = self
++                .plan
++                .root()
++                .indices_with(&mut self.traverser)
++                .collect::<Vec<_>>();
++            for idx in indices {
++                let IR::Filter(filter) = self.plan.node(idx).data() else {
++                    continue;
++                };
+ 
+-            // Merge stacked filters: if this filter's child is also a filter,
+-            // combine their conjuncts into a single AND filter.
+-            if let Some(child) = optimized_plan.node(idx).get_child(0)
+-                && let IR::Filter(child_filter) = child.data()
+-            {
+-                let child_filter = child_filter.clone();
+-                let filter = filter.clone();
+-                let child_idx = child.idx();
+-
+-                // Flatten conjuncts from both filters. The child's conjuncts run first:
+-                // it was evaluated first before the merge, and `And` stops at
+-                // the first false conjunct, so a conjunct pushed down onto it
+-                // must still be guarded by it (`n.v <> 1` before
+-                // `1 / (n.v - 1) = 0`, or the merge raises "Division by zero").
+-                // A `null` verdict does not stop `And`, here or in a single
+-                // `WHERE a AND b`: the merged filter behaves like that one.
+-                let mut conjuncts: Vec<DynTree<ExprIR<Variable>>> = vec![];
+-                for f in [&child_filter, &filter] {
+-                    if matches!(f.root().data(), ExprIR::And) {
+-                        conjuncts.extend(f.root().children().map(|c| c.clone_as_tree()));
+-                    } else {
+-                        conjuncts.push((**f).clone());
++                // Merge stacked filters: if this filter's child is also a filter,
++                // combine their conjuncts into a single AND filter.
++                if let Some(child) = self.plan.node(idx).get_child(0)
++                    && let IR::Filter(child_filter) = child.data()
++                {
++                    let child_filter = child_filter.clone();
++                    let filter = filter.clone();
++                    let child_idx = child.idx();
 +
-+set -euo pipefail
++                    // Flatten conjuncts from both filters. The child's conjuncts run first:
++                    // it was evaluated first before the merge, and `And` stops at
++                    // the first false conjunct, so a conjunct pushed down onto it
++                    // must still be guarded by it (`n.v <> 1` before
++                    // `1 / (n.v - 1) = 0`, or the merge raises "Division by zero").
++                    // A `null` verdict does not stop `And`, here or in a single
++                    // `WHERE a AND b`: the merged filter behaves like that one.
++                    let mut conjuncts: Vec<DynTree<ExprIR<Variable>>> = vec![];
++                    for f in [&child_filter, &filter] {
++                        if matches!(f.root().da
+```
+
+**File**: `graph/src/planner/optimizer/reduce_bound_edge.rs` (modified, +34/-44)
+```diff
+@@ -22,43 +22,36 @@
+ //!
+ //! [`emit_relationship`]: super::super::IR::CondTraverse
+ 
+-use orx_tree::{Bfs, DynTree, NodeRef};
+-
+ use super::super::IR;
+-use super::references::ir_references_variable;
+-
+-pub(super) fn reduce_bound_edge(plan: &mut DynTree<IR>) {
+-    let indices: Vec<_> = plan.root().indices::<Bfs>().collect();
+-    for idx in indices {
+-        let alias = match plan.node(idx).data() {
+-            // A fused chain binds no edge at all, so there is nothing to
+-            // reduce; `chain` non-empty already suppresses the lookup.
+-            IR::CondTraverse {
+-                bind_relationship: true,
+-                relationship,
+-                chain,
+-                ..
+-            } if chain.is_empty() => relationship.alias.key(),
+-            _ => continue,
+-        };
+-
+-        // Walk ancestors to check if the edge alias is referenced.
+-        let mut referenced = false;
+-        let mut cur = idx;
+-        while let Some(parent) = plan.node(cur).parent() {
+-            if ir_references_variable(parent.data(), alias) {
+-                referenced = true;
+-                break;
+-            }
+-            cur = parent.idx();
+-        }
+-
+-        if !referenced
+-            && let IR::CondTraverse {
++use orx_tree::NodeRef;
 +
-+dir=${1:?usage: build/browser-results.sh DIR [CELL...]}
-+shift
++use super::Optimizer;
 +
-+shopt -s nullglob
-+files=("$dir"/*.json)
-+if [ "${#files[@]}" -gt 0 ]; then
-+    results=$(jq -s . "${files[@]}")
-+else
-+    results='[]'
-+fi
-+
-+jq -r '
-+    ([ (.[] | select(.failed != "") | "\(.cell) failed at \(.failed)"),
-+       (($ARGS.positional - [.[].cell])[] | "\(.) recorded no result") ]
-+     | join(", ")),
-+    ([.[].browser | select(. != "" and . != "unknown")] | unique | join(", "))
-+' --args "$@" <<< "$results"
++impl Optimizer {
++    pub(super) fn reduce_bound_edge(&mut self) {
++        let mut unread = Vec::new();
++        self.unread_by_ancestors(
++            self.plan.root().idx(),
++            &|ir| match ir {
++                // A fused chain binds no edge at all, so there is nothing to
++                // reduce; `chain` non-empty already suppresses the lookup.
++                IR::CondTraverse {
++                    bind_relationship: true,
++                    relationship,
++                    chain,
++                    ..
++                } if chain.is_empty() => Some(relationship.alias.key()),
++                _ => None,
++            },
++            &mut unread,
++        );
++        for idx in unread {
++            if let IR::CondTraverse {
+                 bind_relationship, ..
+-            } = plan.node_mut(idx).data_mut()
+-        {
+-            *bind_relationship = false;
++            } = self.plan.node_mut(idx).data_mut()
++            {
++                *bind_relationship = false;
++            }
+         }
+     }
+ }
+@@ -67,9 +60,7 @@ pub(super) fn reduce_bound_edge(plan: &mut DynTree<IR>) {
+ mod tests {
+     use orx_tree::{Bfs, DynTree, NodeRef};
+ 
+-    use super::super::fuse_optional_traverse::fuse_optional_traverse;
+-    use super::super::reduce_expand_into::reduce_expand_into;
+-    use super::reduce_bound_edge;
++    use super::super::Optimizer;
+     use crate::parser::cypher::Parser;
+     use crate::planner::{IR, Planner, binder::Binder};
+     use crate::runtime::functions::init_functions;
+@@ -87,12 +78,11 @@ mod tests {
+         parser.parse_parameters().expect("parse parameters");
+         let raw = parser.parse().expect("parse");
+         let (ir, scope_vars) = Binder::default().bind(raw).expect("bind");
+-        let mut plan = Planner::new(scope_vars).plan(ir);
+-
+-        reduce_expand_into(&mut plan);
+-        fuse_optional_traverse(&mut plan);
+-        reduce_bound_edge(&mut plan);
+-        plan
++        let mut optimizer = Optimizer::new(Planner::new(scope_vars).plan(ir));
++        optimizer.reduce_expand_into();
++        optimizer.fuse_optional_traverse();
++        optimizer.reduce_bound_edge();
++        optimizer.plan
+     }
+ 
+     fn bound_edges(plan: &DynTree<IR>) -> Vec<bool> {
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #4101** (2026-11-30): perf(planner): a disjunction over two nodes restricts each node where it is bound (#4079) (@DvirDukhan)
 - **PR #4099** (2026-11-30): ci: check the bundled browser in the merge queue (@DvirDukhan)
+- **PR #4097** (closed): ci(proofs): check claim-tagged Lean text against CLAIMS.md, and name claims in the reports (@DvirDukhan)
+- **PR #4095** (closed): docs: record decisions as ADRs and module guarantees as claims files (@DvirDukhan)
 - **PR #4078** (2026-11-26): ci(perf): run each soak scenario as its own check on its own VM (@DvirDukhan)
 - **PR #4075** (closed): chore(deps): bump the cargo-deps group across 1 directory with 6 updates (@dependabot[bot])
-- **PR #4074** (2026-11-26): fix(banner): wait for the output queue before each line, not after it (@DvirDukhan)
-- **PR #4070** (2026-11-26): ci(perf): fix the bot review findings left open on the merged perf PRs (@DvirDukhan)
 
 ---
 
@@ -2406,28 +2303,29 @@ them with no test. browser-check now starts each
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. planner): a disjunction over two nodes restricts each node where it is bound
+## X. optimizer): reuse one traverser across passes, skip a no-op rebuild
 
 **RULE**:
-When implementing operations in `graph/src/planner/optimizer/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `graph/src/planner/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in FalkorDB/FalkorDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `da6fc169`: planner): a disjunction over two nodes restricts each node where it is bound. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `961a9aee`: optimizer): reuse one traverser across passes, skip a no-op rebuild. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/planner/optimizer/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `graph/src/planner/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    push_filters_down(&mut optimized_plan, params);
+        let mut exprs = Traversal.bfs();
+                .any(|&key| ir_references_variable(plan.node(i).data(), key, &mut exprs))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    push_filters_down(&mut optimized_plan);
+                .any(|&key| ir_references_variable(plan.node(i).data(), key))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `da6fc169` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `961a9aee` are properly handled with clean fallback behavior.

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T14:06:30.210Z",
-  "total_records": 3089,
+  "last_updated": "2026-12-01T14:15:04.464Z",
+  "total_records": 3090,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1123,
+      "total": 1124,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1205,7 +1205,8 @@
         "domain_intelligence-research-knowledge-intelligence-rightnowai-duplex-v0-core-invariants",
         "DOM-D-4858871D",
         "domain_intelligence-research-knowledge-intelligence-hf-rightnowai-duplex-v0-learnings-core-invariant",
-        "DOM-D-8631E2BD"
+        "DOM-D-8631E2BD",
+        "DOM-D-710F0A10"
       ]
     },
     "E": {
@@ -8913,8 +8914,8 @@
       "title": "Research & Knowledge Intelligence: SupersonicLabs/Julia-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-research-knowledge-intelligence-supersoniclabs-julia-1.md",
       "repository": "SupersonicLabs/Julia-1",
-      "content_hash": "b741efea263f02f7246a3e643b0ebd472d3faf3241b0a08a3435e3e83fc6d4ba",
-      "created_at": "2026-11-30T04:16:38.911Z"
+      "content_hash": "3c754f8aa50c6b49636dd4e21babaae30d65acaa49c01c0f9e073e3531d42ab2",
+      "created_at": "2026-12-01T14:14:10.765Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-core-invariants",
@@ -8931,8 +8932,8 @@
       "title": "Research & Knowledge Intelligence: hf-supersoniclabs-julia-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-supersoniclabs-julia-1-learnings-research-knowledge-intelligence-hf-supersoni.md",
       "repository": "hf-supersoniclabs-julia-1-learnings",
-      "content_hash": "1385124fa372058f885da080c7c0bf7d4a26336e9014e139ea659b8c515b0986",
-      "created_at": "2026-11-30T04:17:00.430Z"
+      "content_hash": "aabc7d1d0486d4d2a2253670780bd086bc3c2c89dded1608d5bfd92692ae9841",
+      "created_at": "2026-12-01T14:14:32.072Z"
     },
     "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dragonflydb-dragonfly-learnings-core-invaria",
@@ -11550,8 +11551,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "16104994da004598b693799d14812a76df47dbcca9e4b5c5b0cb61415eced56c",
-      "created_at": "2026-12-01T00:54:05.860Z"
+      "content_hash": "d20230f0a5bc114cfe42d9eca294140057e198d9602f80728efee9bd8935ddcd",
+      "created_at": "2026-12-01T14:14:27.414Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -13794,8 +13795,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "ae8c266241f9db57acf70c5b9dd897c90939a3145be98fa62082517465972bd3",
-      "created_at": "2026-11-30T23:34:46.921Z"
+      "content_hash": "3362f1e80498c2fa8092dc9903d11f37e3043903e9ebe4e412c4db03773e4877",
+      "created_at": "2026-12-01T14:14:22.481Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -13916,8 +13917,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "7650bcf1cb3c9b425f144625e1b18256a7135b6f870fbe506a55c3120ebc0a89",
-      "created_at": "2026-11-30T23:35:30.603Z"
+      "content_hash": "7465682e420a8d5992ddcc36f270b3b0883f640762006147a430f867c1b594b2",
+      "created_at": "2026-12-01T14:15:04.464Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -19913,8 +19914,8 @@
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "ec1984a1958c632a0104ce2f0c4e62c026b6212b9e2c954c7ae937c3983823ea",
-      "created_at": "2026-12-01T06:26:00.598Z"
+      "content_hash": "f7ad8ffeb8514e9d35fe1b975d07fe5441aaf67700e70acaeeaea5a4b4cb75f2",
+      "created_at": "2026-12-01T14:14:14.662Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -19931,8 +19932,8 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-learnings-technical-construction-intelligence-falkordb-falkord.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "993753e96e7ec0400a1680b028d0ed60d47e0c7c69832c05dae93732eae9047e",
-      "created_at": "2026-12-01T06:26:16.913Z"
+      "content_hash": "e53d6fb17fc312aff04119b70ff8dbf85505892e1c8bcfa912f98153749a1d95",
+      "created_at": "2026-12-01T14:14:31.261Z"
     },
     "DOM-D-04368044": {
       "record_id": "DOM-D-04368044",
@@ -25875,8 +25876,8 @@
       "title": "Content & Information Intelligence: sigstore/cosign Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-sigstore-cosign-content-information-intelligence-sigstore-cosign-core-invariants.md",
       "repository": "sigstore/cosign",
-      "content_hash": "919c7628382fa585f6da271fc6ed535de0a499886ed0fad09781953e795cfd5f",
-      "created_at": "2026-12-01T04:21:15.472Z"
+      "content_hash": "3d93739c659e7ff860208905c50c96092dcb795244416eb36eee3965221b35d2",
+      "created_at": "2026-12-01T14:14:24.973Z"
     },
     "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-urllib3-urllib3-learnings-core-invariants",
@@ -53001,6 +53002,48 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-01T13:14:27.144Z"
+    },
+    "DOM-D-710F0A10": {
+      "record_id": "DOM-D-710F0A10",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): siderolabs/talos",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  \n> **Source**: github ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  \n> **Source Version**: `4732870d`  \n> **License**: MPL-2.0  \n> **Synthesized By**: zero-clone-structural-synthes",
+      "content_hash": "ab2952926e10d60ffe1b1e7895dc18fd8791ca077c328c664a1f8f0424bce852",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  \n> **Source**: github ([https://github.com/siderolab -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  \n> **Source**: github ([https://github.com/siderolab",
+      "provenance": {
+        "source_uri": "project://siderolabs-talos/siderolabs-talos-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T14:14:32.313Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (siderolabs-talos)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of siderolabs-talos"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T14:15:03.658Z"
     }
   }
 }
