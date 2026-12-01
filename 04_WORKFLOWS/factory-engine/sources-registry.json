@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T05:10:01.041Z",
-    "lastVerified": "2026-12-01T05:10:01.041Z",
+    "lastChecked": "2026-12-01T05:19:21.475Z",
+    "lastVerified": "2026-12-01T05:19:21.475Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -201,9 +201,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T04:39:49.640Z",
+    "lastChecked": "2026-12-01T05:19:17.755Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T04:39:49.640Z"
+    "lastVerified": "2026-12-01T05:19:17.755Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -970,9 +970,9 @@
   "sharkdp-fd": {
     "name": "fd",
     "officialUrl": "https://github.com/sharkdp/fd",
-    "lastChecked": "2026-11-30T02:45:20.650Z",
+    "lastChecked": "2026-12-01T05:19:02.783Z",
     "revisionIdentifier": "c74413f5",
-    "lastVerified": "2026-11-30T02:45:20.650Z"
+    "lastVerified": "2026-12-01T05:19:02.783Z"
   },
   "hf-xingchen-agi-teleocr": {
     "name": "XingChen-AGI/TeleOCR",
@@ -2002,14 +2002,14 @@
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T00:54:01.546Z",
-    "lastVerified": "2026-12-01T00:54:01.546Z",
+    "lastChecked": "2026-12-01T05:19:17.087Z",
+    "lastVerified": "2026-12-01T05:19:17.087Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "743b02c69f56e6ece2038fe0f2fa8e0f22b34c0dad3f7a5ec7b24779b8fca96e",
+    "contentHash": "9605fd9a09ee75d74a5379e7fd0091036ecb249bdc62dfb533ce77bdd2dc4564",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3247,9 +3247,9 @@
   "seekstorm-seekstorm": {
     "name": "SeekStorm",
     "officialUrl": "https://github.com/SeekStorm/SeekStorm",
-    "lastChecked": "2026-11-30T09:20:37.310Z",
+    "lastChecked": "2026-12-01T05:19:15.402Z",
     "revisionIdentifier": "4bb74f4c",
-    "lastVerified": "2026-11-30T09:20:37.310Z"
+    "lastVerified": "2026-12-01T05:19:15.402Z"
   },
   "hf-baai-bge-m3": {
     "name": "BAAI/bge-m3",
@@ -3650,9 +3650,9 @@
   "agent-field-agentfield": {
     "name": "agentfield",
     "officialUrl": "https://github.com/Agent-Field/agentfield",
-    "lastChecked": "2026-11-30T11:06:32.539Z",
+    "lastChecked": "2026-12-01T05:19:10.372Z",
     "revisionIdentifier": "1d83dbb9",
-    "lastVerified": "2026-11-30T11:06:32.539Z"
+    "lastVerified": "2026-12-01T05:19:10.372Z"
   },
   "spacejam-sled": {
     "name": "sled",
@@ -8470,5 +8470,29 @@
     "lastChecked": "2026-12-01T05:09:43.590Z",
     "revisionIdentifier": "b1f3c7f0",
     "lastVerified": "2026-12-01T05:09:43.590Z"
+  },
+  "booltools-booltools-seo-crawler": {
+    "name": "booltools-seo-crawler",
+    "officialUrl": "https://github.com/booltools/booltools-seo-crawler",
+    "lastChecked": "2026-12-01T05:19:05.286Z",
+    "revisionIdentifier": "e5394ed024",
+    "lastVerified": "2026-12-01T05:19:05.286Z"
+  },
+  "nsh07-tomato": {
+    "name": "nsh07/Tomato",
+    "officialUrl": "https://github.com/nsh07/Tomato",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-01T05:19:11.649Z",
+    "lastVerified": "2026-12-01T05:19:11.649Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nsh07-tomato",
+    "contentHash": "aa1fc163ef64e97728427beed5bab8d8e3598393d71aec884772c7d2e3708330",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

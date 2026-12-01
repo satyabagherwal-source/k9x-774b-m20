@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T05:10:06.742Z",
+  "last_updated": "2026-12-01T05:19:25.141Z",
   "total_verified_learnings": 9172,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28317,
+  "total_items": 28322,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b7a53f0e175d1dbf07633486aaa31b1aa211fbe2c9bee58553848fe98c91236",
+      "content_hash": "cb5edad49a5a27700d3cbf69110d711bd58e4195287ea877a6cab994db97dc3c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T04:39:58.523Z"
+      "persisted_at": "2026-12-01T05:19:24.917Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9832a291f1e16a3d7b43f5e672925ba1e9a093628860a06f5a61f92ba08660df",
+      "content_hash": "0f696dc1a138d23e4789220bf8c52703da163406fd9affb477e9cc0e355f734a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T04:39:58.754Z"
+      "persisted_at": "2026-12-01T05:19:25.141Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "d1034f83",
-      "content_hash": "eecd9dc486fbf995318989ecde010c04f5217c6e0dac79ff20e9dfcca60aca7b",
+      "content_hash": "940cf65cccb12255385fb19d6fe78aae9781506aa4dad0449f27b56c1460620f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T03:03:07.885Z"
+      "persisted_at": "2026-12-01T05:19:18.529Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "d1034f83",
-      "content_hash": "1084e5c5f6f526dea10231d99025314465011525fcaa0cdb8acb575cd260937f",
+      "content_hash": "fa13ad8d340b8b989a5d22171d91300cf311e89afbb940069fe53f5fab38c4e0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:03:08.107Z"
+      "persisted_at": "2026-12-01T05:19:18.750Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -216553,13 +216553,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "d1034f83",
-      "content_hash": "94cb3abad217242c4476524996bfa2b77ca91546b05786316f2ef519ee7e90ef",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "content_hash": "9605fd9a09ee75d74a5379e7fd0091036ecb249bdc62dfb533ce77bdd2dc4564",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216704,7 +216704,7 @@
         {
           "number": 11496,
           "title": "Empirical Invariant Guard in start.rs",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216712,7 +216712,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T03:03:07.115Z",
+      "verified_at": "2026-12-01T05:19:17.741Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255896,8 +255896,8 @@
       "slug": "nsh07-tomato",
       "platform": "github",
       "source_url": "https://github.com/nsh07/Tomato",
-      "source_version": "394dfd20",
-      "content_hash": "bd2bd1bf2571e69e4e1a3d4830709ef8bf1ea91a818f64f4f67040a5dd3a8bed",
+      "source_version": "719a5800",
+      "content_hash": "aa1fc163ef64e97728427beed5bab8d8e3598393d71aec884772c7d2e3708330",
       "dossier_path": "07_PROJECT_LEARNING/nsh07-tomato-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nsh07-tomato-learnings.md",
       "promoted_rules": [
@@ -255915,6 +255915,11 @@
           "number": 10947,
           "title": "improve widget fonts performance",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11514,
+          "title": "drive timer at fixed 1Hz tick rate, run animation in UI",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255922,7 +255927,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T18:34:59.324Z",
+      "verified_at": "2026-12-01T05:19:12.796Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255976,10 +255981,10 @@
       "relative_path": "08_VERIFICATION/nsh07-tomato-verification-protocol-empirical-defect-shield-for-nsh07-tomato.md",
       "title": "Verification Protocol: Empirical Defect Shield for nsh07/Tomato",
       "repository": "nsh07/Tomato",
-      "source_version": "394dfd20",
-      "content_hash": "5b23345bcef35bb8b73a36d368787cf015a05899d98e4c50fac9680cb86b4f22",
+      "source_version": "719a5800",
+      "content_hash": "a705ae8394411548d51789df192fa8ebeba55dcd6264b6db12c62b41c64306c5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T18:35:00.266Z"
+      "persisted_at": "2026-12-01T05:19:13.786Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-videorebirthai-hyperflow-h3-flash-learnings-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-videorebirthai-hyperflow-h3-flash-learnings-c",
@@ -256025,9 +256030,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nsh07-tomato-learnings",
       "repository": "nsh07-tomato-learnings",
       "source_version": "HEAD",
-      "content_hash": "f56fd753ee24f14e7c1caced2995fcedb34a4fa0548737460bb21e420f428da8",
+      "content_hash": "2143db959368df6be7f8f2cea2a42b96b6ba892949ba4d78d41a76e036c4a058",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T18:35:09.625Z"
+      "persisted_at": "2026-12-01T05:19:22.677Z"
     },
     "rule-8645": {
       "learning_id": "rule-8645",
@@ -262154,9 +262159,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "3305978dff0c5d82e380281c0243a44dc67e6b77a22f6df6a177f86cf0964e5b",
+      "content_hash": "92bb535c35725ea081e3fa993f1f5854bc7e8c8720af04fc7661fd2a8cd70feb",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T15:44:25.496Z"
+      "persisted_at": "2026-12-01T05:19:23.801Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -262166,9 +262171,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b2bc1ae58596a2bce7bc17b603e89b18401899d60e4b3cf0e445c2a01da82ac",
+      "content_hash": "a110d68bddc02d9be00ceebaddae1775e6bc5cdbdd5f42120bb0c0e0b31bed7a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T15:44:25.803Z"
+      "persisted_at": "2026-12-01T05:19:24.020Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -383196,13 +383201,13 @@
       "item_id": "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KCBD-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z28X-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "05b7236ee0e482102075fd34138364ab5b3fa6e2156b2434d571f3458c6427dd",
+      "content_hash": "eaf161b3ca3a583fefcd7bbe7d7b98a96d54284dfb891e8b0622230c85c5d323",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T04:39:58.298Z"
+      "persisted_at": "2026-12-01T05:19:24.705Z"
     },
     "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
       "item_id": "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",
@@ -389699,26 +389704,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11496,
       "title": "Empirical Invariant Guard in start.rs",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
       "source_version": "d1034f83",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T03:03:07.115Z"
+      "verified_at": "2026-12-01T05:19:17.741Z"
     },
     "candidate_directive-empirical-invariant-guard-in-start-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-start-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4LN9-empirical-invariant-guard-in-start-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z1DU-empirical-invariant-guard-in-start-rs.md",
       "title": "Empirical Invariant Guard in start.rs",
-      "repository": "provablehq-snarkos-learnings",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "50b054ea877718fa1b01a68083c4af5bf778e0414cb84ff4c9c749caf549b5f1",
+      "content_hash": "43694c5d4426a7ab016a4e16413c8db99fad4aaa724d7a8a0d6b77d1337d814d",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T03:03:45.056Z"
+      "persisted_at": "2026-12-01T05:19:23.589Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-poseljacob-inkling-2-mini-tweet-v5-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-poseljacob-inkling-2-mini-tweet-v5-learnings-",
@@ -390470,6 +390475,68 @@
       "content_hash": "fce4dd8facfbc7272e15ea9c93a22ce247c6a814d33c0b626c86356ef160a8c8",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T05:10:03.895Z"
+    },
+    "rule-11514": {
+      "learning_id": "rule-11514",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11514,
+      "title": "drive timer at fixed 1Hz tick rate, run animation in UI",
+      "source_url": "https://github.com/nsh07/Tomato",
+      "source_version": "719a5800",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T05:19:12.796Z"
+    },
+    "candidate_directive-drive-timer-at-fixed-1hz-tick-rate-run-animation-in-ui": {
+      "item_id": "candidate_directive-drive-timer-at-fixed-1hz-tick-rate-run-animation-in-ui",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YTHI-drive-timer-at-fixed-1hz-tick-rate-run-animation-in-ui.md",
+      "title": "drive timer at fixed 1Hz tick rate, run animation in UI",
+      "repository": "nsh07/Tomato",
+      "source_version": "719a5800",
+      "content_hash": "1d9e8109e11c66355f5cd5b65b699f7fabe458981fd646ab51b886dc3e8b1cb9",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-01T05:19:13.354Z"
+    },
+    "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nsh07-tomato-design-intelligence-nsh07-tomato-core-invariants.md",
+      "title": "Design Intelligence: nsh07/Tomato Core Invariants",
+      "repository": "nsh07/Tomato",
+      "source_version": "719a5800",
+      "content_hash": "7fa4e02c6f6bf03faaed55b7f39cdb9fa983a66b5d36da02ec4ae612a064b84d",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-01T05:19:13.568Z"
+    },
+    "candidate_directive-perf-drive-timer-at-fixed-1hz-tick-rate-run-animation-in-ui": {
+      "item_id": "candidate_directive-perf-drive-timer-at-fixed-1hz-tick-rate-run-animation-in-ui",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z0C8-perf-drive-timer-at-fixed-1hz-tick-rate-run-animation-in-ui.md",
+      "title": "perf): drive timer at fixed 1Hz tick rate, run animation in UI",
+      "repository": "nsh07-tomato-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9c157b8f80f8a5ab63366b8605158101afc8369de2a0af707d8492fc2b8d4bda",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-01T05:19:22.234Z"
+    },
+    "domain_intelligence-design-intelligence-nsh07-tomato-learnings-core-invariants": {
+      "item_id": "domain_intelligence-design-intelligence-nsh07-tomato-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nsh07-tomato-learnings-design-intelligence-nsh07-tomato-learnings-core-invariant.md",
+      "title": "Design Intelligence: nsh07-tomato-learnings Core Invariants",
+      "repository": "nsh07-tomato-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d5548491e06a1e572509712ba591d4737e2cb983fdd49de05e3b958f75426a17",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-01T05:19:22.457Z"
     }
   },
   "ai-builder-brain": {

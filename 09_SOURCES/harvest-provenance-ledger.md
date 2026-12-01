@@ -14924,3 +14924,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-76b1ea89` | `project://hf-baidu-unlimited-svg` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md` | 2026-12-01T04:59:23.750Z |
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `7b5debf2` | Multi-dimensional audit evidence | 2026-12-01T05:09:44.182Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `a1491d50` | Multi-dimensional audit evidence | 2026-12-01T05:09:56.970Z |
+| `learn-github-nsh07-tomato` | `https://github.com/nsh07/Tomato` | `719a5800` | Multi-dimensional audit evidence | 2026-12-01T05:19:13.097Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `d1034f83` | Multi-dimensional audit evidence | 2026-12-01T05:19:18.021Z |

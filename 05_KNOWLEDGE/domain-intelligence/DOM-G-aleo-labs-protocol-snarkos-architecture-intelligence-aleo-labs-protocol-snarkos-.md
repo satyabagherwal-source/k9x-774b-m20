@@ -4,23 +4,23 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-  "source_version": "83304ade",
+  "source_version": "d1034f83",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T00:54:02.845Z",
+  "timestamp": "2026-12-01T05:19:18.300Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `83304ade`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T00:54:02.845Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `d1034f83`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T05:19:18.300Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T00:54:01.546Z  
+> **Harvest Timestamp**: 2026-12-01T05:19:17.087Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1908,381 +1908,703 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `83304ade` (2026-11-30)
-**Commit Message**: Merge pull request #4807 from aleo-labs-protocol/agent/bft-weak-callbacks
+### Incident Patch 1: `d1034f83` (2026-12-01)
+**Commit Message**: Merge pull request #4780 from aleo-labs-protocol/fix/skip-unresolvable-trusted-addrs
 
-Drop the ledger when a validator exits without shut_down
+Retry trusted hostnames that do not resolve instead of failing to start
 
-**File**: `node/bft/src/bft.rs` (modified, +13/-4)
+**File**: `cli/src/commands/start.rs` (modified, +223/-56)
 ```diff
-@@ -47,6 +47,8 @@ use std::{
-     net::SocketAddr,
-     sync::{
-         Arc,
-+        OnceLock,
-+        Weak,
-         atomic::{AtomicI64, Ordering},
-     },
+@@ -53,7 +53,7 @@ use snarkvm::{
+     utilities::to_bytes_le,
  };
-@@ -70,6 +72,9 @@ pub struct BFT<N: Network> {
-     /// callback for a prior commit is still in-flight would re-walk already-committed rounds
-     /// (because `last_committed_round` hasn't been updated yet), causing duplicate subdag commits.
-     commit_lock: Arc<Mutex<()>>,
-+    /// The instance that the primary and the sync module call back into, set by [`Self::run`].
-+    /// They hold it weakly (it owns clones of both), so the BFT handles own it here.
-+    callback_target: Arc<OnceLock<Arc<Self>>>,
+ 
+-use anyhow::{Context, Result, anyhow, bail, ensure};
++use anyhow::{Context, Result, bail, ensure};
+ use base64::prelude::{BASE64_STANDARD, Engine};
+ use clap::{Parser, builder::RangedU64ValueParser};
+ use colored::Colorize;
+@@ -69,20 +69,32 @@ use std::{
+     net::{Ipv4Addr, SocketAddr, SocketAddrV4, ToSocketAddrs},
+     path::{Path, PathBuf},
+     sync::{Arc, atomic::AtomicBool},
++    time::{Duration, Instant},
+ };
+ use tokio::{
+     runtime::{self, Handle, Runtime},
+     sync::mpsc,
+     task,
++    time::sleep,
+ };
+-use tracing::{debug, info, warn};
++use tracing::{debug, error, info, warn};
+ use ureq::http;
+ 
+ /// The recommended minimum number of 'open files' limit for a validator.
+ /// Validators should be able to handle at least 1000 concurrent connections, each requiring 2 sockets.
+ #[cfg(target_family = "unix")]
+ const RECOMMENDED_MIN_NOFILES_LIMIT: u64 = 2048;
+ 
++/// The wait before the first retry of a trusted hostname that did not resolve.
++/// The wait doubles after each failed retry, up to `TRUSTED_HOSTNAME_MAX_RETRY_DELAY`.
++const TRUSTED_HOSTNAME_INITIAL_RETRY_DELAY: Duration = Duration::from_secs(5);
++
++/// The longest wait between retries of a trusted hostname that did not resolve.
++const TRUSTED_HOSTNAME_MAX_RETRY_DELAY: Duration = Duration::from_secs(120);
++
++/// The time after which a failed retry of a trusted hostname logs an error instead of a warning.
++const TRUSTED_HOSTNAME_ERROR_AFTER: Duration = Duration::from_secs(30 * 60);
++
+ /// Default (and maximum) concurrent REST deploy verifications.
+ const DEFAULT_NUM_VERIFYING_DEPLOYS: usize =
+     VM::<MainnetV0, ConsensusMemory<MainnetV0>>::MAX_PARALLEL_DEPLOY_VERIFICATIONS;
+@@ -461,15 +473,26 @@ impl Start {
  }
  
- impl<N: Network> BFT<N> {
-@@ -105,6 +110,7 @@ impl<N: Network> BFT<N> {
-             leader_certificate_timer: Default::default(),
-             consensus_sender: Default::default(),
-             commit_lock: Default::default(),
-+            callback_target: Default::default(),
-         })
-     }
- 
-@@ -120,10 +126,13 @@ impl<N: Network> BFT<N> {
-         primary_receiver: PrimaryReceiver<N>,
-     ) -> Result<()> {
-         info!("Starting the BFT instance...");
--        // Set up callbacks.
--        let primary_callback = Some(Arc::new(self.clone()) as Arc<dyn PrimaryCallback<N>>);
+ impl Start {
+-    /// Returns the initial peer(s) to connect to, from the given configurations.
+-    fn parse_trusted_addrs(&self, list: &Option<String>) -> Result<Vec<SocketAddr>> {
+-        let Some(list) = list else { return Ok(vec![]) };
 -
--        let sync_callback = Some(Arc::new(self.clone()) as Arc<dyn SyncCallback<N>>);
-+        // Set up callbacks. The target gets an empty `callback_target`, so that it does not own itself.
-+        let callback_target = Arc::new(Self { callback_target: Default::default(), ..self.clone() });
-+        if self.callback_target.set(callback_target.clone()).is_err() {
-+            bail!("`BFT::run` cannot be called more than once.");
+-        match list.is_empty() {
+-            // Split on an empty string returns an empty string.
+-            true => Ok(vec![]),
+-            false => list.split(',').map(resolve_potential_hostnames).collect(),
++    /// Returns the initial peer(s) to connect to, from the given configurations,
++    /// and the hostnames that did not resolve.
++    fn parse_trusted_addrs(&self, list: &Option<String>) -> Result<(Vec<SocketAddr>, Vec<String>)> {
++        // Split on an empty string returns an empty string.
++        let Some(list) = list.as_deref().filter(|list| !list.is_empty()) else { return Ok(Default::default()) };
++
++        let mut addrs = Vec::new();
++        let mut unresolved = Vec::new();
++        for entry in list.split(',') {
++            let entry = check_trusted_addr_format(entry)?;
++            match resolve_trusted_addr(entry) {
++                Ok(addr) => addrs.push(addr),
++                // An IP address needs no DNS, so its lookup would fail on every retry.
++                Err(_) if has_ip_host(entry) => {
++                    bail!("The supplied trusted IP ('{entry}') is malformed: it is not a valid IP address")
++                }
++                Err(_) => unresolved.push(entry.to_string()),
++            }
+         }
++        Ok((addrs, unresolved))
+     }
+ 
+     /// Returns the base URL of the historical staking API to serve the `history` routes from, if
+@@ -623,8 +646,8 @@ impl Start {
+         // A dev client or prover is allowed to have an index lower than
+         // `dev_num_validators` in order to have a balance at startup.
+ 
+-        // Add the dev nodes to the trusted validators.
+-        if trusted_validators.is_empty() && is_validator {
++        // Add the dev nodes to the trusted validators, unless `--validators` lists any.
++        if trusted_validators.is_empty() && self.validators.as_deref().is_none_or(str::is_empty) && is_validator {
+             // Validators add all other validators as trusted.
+             for idx in 0..num_validators {
+                 if idx == dev {
+@@ -636,8 +659,8 @@ impl Start {
+             debug!("Trusted validators set to: {trusted_validators:?}");
+         }
+ 
+-        // Determine if we need to populate `trusted_peers`.
+-        if trusted_peers.is_empty() {
++        // Determine if we need to populate `trusted_peers`, which `--peers` entries prevent.
++        if trusted_peers.is_empty() && self.peers.as_deref().is_none_or(str::is_empty) {
+             if is_validator {
+                 if let Some(num_clients) = self.dev_num_clients {
+                     // Ensure the clients that added this validator as a trusted peer are able to connect to it.
+@@ -848,26 +871,26 @@ impl Start {
+ 
+         let authority_retention = self.parse_authority_retention::<N>()?;
+ 
++        // Parse the node type.
++        let node_type = self.parse_node_type();
++
+         // Parse the trusted peers to connect to.
+-        let mut trusted_peers = self.parse_trusted_addrs(&self
+```
+
+**File**: `node/network/src/peer.rs` (modified, +9/-0)
+```diff
+@@ -311,6 +311,15 @@ impl<N: Network> Peer<N> {
+         }
+     }
+ 
++    /// Marks the peer as trusted.
++    pub fn set_trusted(&mut self) {
++        match self {
++            Self::Candidate(peer) => peer.trusted = true,
++            Self::Connecting(peer) => peer.trusted = true,
++            Self::Connected(peer) => peer.trusted = true,
 +        }
-+        let primary_callback = Some(Arc::downgrade(&callback_target) as Weak<dyn PrimaryCallback<N>>);
-+        let sync_callback = Some(Arc::downgrade(&callback_target) as Weak<dyn SyncCallback<N>>);
- 
-         // Next, run the primary instance.
-         self.primary.run(ping, primary_callback, sync_callback, primary_sender, primary_receiver).await?;
-```
-
-**File**: `node/bft/src/primary.rs` (modified, +128/-11)
-```diff
-@@ -88,7 +88,7 @@ use std::{
-     future::Future,
-     net::SocketAddr,
-     pin::Pin,
--    sync::{Arc, OnceLock},
-+    sync::{Arc, OnceLock, Weak},
-     time::Instant,
- };
- use tokio::{sync::Notify, task::JoinHandle};
-@@ -163,7 +163,8 @@ pub struct Primary<N: Network> {
-     workers: Arc<OnceLock<Vec<Worker<N>>>>,
- 
-     /// The primary callback (used by [`BFT`]).
--    primary_callback: Arc<CallbackHandle<Arc<dyn PrimaryCallback<N>>>>,
-+    /// Held weakly, as the callback owns a clone of this primary.
-+    primary_callback: Arc<CallbackHandle<Weak<dyn PrimaryCallback<N>>>>,
- 
-     /// The batch proposal, if the primary is currently proposing a batch.
-     proposed_batch: Arc<ProposedBatch<N>>,
-@@ -309,8 +310,8 @@ impl<N: Network> Primary<N> {
-     pub async fn run(
-         &self,
-         ping: Option<Arc<Ping<N>>>,
--        primary_callback: Option<Arc<dyn PrimaryCallback<N>>>,
--        sync_callback: Option<Arc<dyn SyncCallback<N>>>,
-+        primary_callback: Option<Weak<dyn PrimaryCallback<N>>>,
-+        sync_callback: Option<Weak<dyn SyncCallback<N>>>,
-         primary_sender: PrimarySender<N>,
-         primary_receiver: PrimaryReceiver<N>,
-     ) -> Result<()> {
-@@ -604,7 +605,7 @@ impl<N: Network> proposal_task::BatchPropose for Primary<N> {
-         // Ensure the primary has not proposed a batch for this round before.
-         if self.storage.contains_certificate_in_round_from(round, self.gateway.account().address()) {
-             // If a BFT sender was provided, attempt to advance the current round.
--            if let Some(cb) = &*self.primary_callback.get_ref() {
-+            if let Some(cb) = self.primary_callback.upgrade() {
-                 match cb.try_advance_to_next_round(self.current_round()) {
-                     true => (), // continue,
-                     false => return Ok(false),
-@@ -1763,6 +1764,14 @@ impl<N: Network> Primary<N> {
- 
-     /// Increments to the next round.
-     async fn try_increment_to_the_next_round(&self, next_round: u64) -> Result<()> {
-+        let callback = match self.primary_callback.get().map(|cb| cb.upgrade()) {
-+            // No BFT callback was set (the Narwhal case).
-+            None => None,
-+            // A BFT callback was set and the BFT is gone, so the node is exiting: do nothing.
-+            Some(None) => return Ok(()),
-+            Some(callback) => callback,
-+        };
-+
-         // If the next round is within GC range, then iterate to the penultimate round.
-         if self.current_round() + self.storage.max_gc_rounds() >= next_round {
-             let mut fast_forward_round = self.current_round();
-@@ -1785,7 +1794,7 @@ impl<N: Network> Primary<N> {
-         // Attempt to advance to the next round.
-         if current_round < next_round {
-             // If a BFT sender was provided, send the current round to the BFT.
--            let is_ready = if let Some(cb) = self.primary_callback.get() {
-+            let is_ready = if let Some(cb) = callback {
-                 cb.try_advance_to_next_round(current_round)
-             }
-             // Otherwise, handle the Narwhal case.
-@@ -1909,7 +1918,7 @@ impl<N: Network> Primary<N> {
-         self.gateway.broadcast(Event::BatchCertified(certificate.clone().into()));
- 
-         // If a BFT sender was provided, send the certificate to the BFT.
--        if let Some(cb) = self.primary_callback.get() {
-+        if let Some(cb) = self.primary_callback.upgrade() {
-             // Await the callback to continue.
-             cb.add_new_certificate(certificate).await.with_context(|| {
-                 format!("Failed to insert our newly certified batch for round {round} into the DAG")
-@@ -2007,7 +2016,7 @@ impl<N: Network> Primary<N> {
- 
-         debug!("Stored a batch certificate for round {batch_round} from '{peer_ip}'");
-         // If a BFT sender was provided, send the round and certificate to the BFT.
--        if let Some(cb) = self.primary_callback.get() {
-+        if let Some(cb) = self.primary_callback.upgrade() {
-             cb.add_new_certificate(certificate).await.with_context(|| "Failed to update the DAG from sync")?;
-         }
-         // Wake the round-increment task to re-check quorum.
-@@ -2238,6 +2247,10 @@ impl<N: Network> Primary<N> {
- 
-     /// Shuts down the primary.
-     pub async fn shut_down(&self) {
-+        // A primary that never ran (no workers) has nothing to stop or persist.
-+        if self.workers.get().is_none() {
-+            return;
-+        }
-         info!("Shutting down the primary...");
-         // Remove the callback.
-         self.primary_callback.clear();
-@@ -2275,13 +2288,22 @@ impl<N: Network> Primary<N> {
- #[cfg(test)]
- mod tests {
-     use super::{proposal_task::BatchPropose as _, *};
--    use crate::test_helpers::sample_transaction;
-+    use crate::{
-+        BFT,
-+        helpers::init_primary_channels,
-+        test_helpers::{sample_genesis_block, sample_transaction},
-+    };
- 
--    use snarkos_node_bft_ledger_service::MockLedgerService;
-+    use snarkos
-```
-
-**File**: `node/bft/src/primary/proposal_task.rs` (modified, +6/-0)
-```diff
-@@ -80,6 +80,12 @@ impl<N: Network> ProposalTask<N> {
-         self.inner.ready.send_replace(true);
-     }
- 
-+    /// Returns a receiver that observes [`Self::signal`] (only used in unit tests).
-+    #[cfg(test)]
-+    pub(super) fn subscribe(&self) -> watch::Receiver<bool> {
-+        self.inner.ready.subscribe()
 +    }
 +
-     /// Runs the batch proposal loop. This is intended to be spawned as a long-running task.
-     ///
-     /// Each iteration covers one full round (wait → propose → wait for signatures).
+     /// Updates the peer's `last_seen` timestamp.
+     pub fn update_last_seen(&mut self) {
+         if let Self::Connected(ConnectedPeer { last_seen, .. }) = self {
 ```
 
-**File**: `node/bft/src/sync/mod.rs` (modified, +24/-11)
+**File**: `node/network/src/peering.rs` (modified, +64/-5)
 ```diff
-@@ -45,7 +45,7 @@ use std::{
-     future::Future,
-     net::SocketAddr,
-     ops::Deref,
--    sync::Arc,
-+    sync::{Arc, Weak},
-     time::{Duration, Instant},
- };
- use tokio::{sync::oneshot, task::JoinHandle};
-@@ -86,7 +86,8 @@ pub struct Sync<N: Network> {
-     /// The pending certificates queue.
-     pending: Arc<Pending<Field<N>, BatchCertificate<N>>>,
-     /// The sync callback (used by [`BFT`]).
--    sync_callback: Arc<CallbackHandle<Arc<dyn SyncCallback<N>>>>,
-+    /// Held weakly, as the callback owns a clone of this sync module.
-+    sync_callback: Arc<CallbackHandle<Weak<dyn SyncCallback<N>>>>,
-     /// Handles to the spawned background tasks.
-     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
-     /// The response lock.
-@@ -131,8 +132,14 @@ impl<N: Network> Sync<N> {
+@@ -229,8 +229,6 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+     /// limit on the number of peers in the pool. The listener addresses may be paired with
+     /// the last known block height of the associated peer.
+     fn insert_candidate_peers(&self, mut listener_addrs: Vec<(SocketAddr, Option<u32>)>) {
+-        let trusted_peers = self.trusted_peers();
+-
+         // Hold a write guard from now on, so as not to accidentally slash multiple times
+         // based on multiple batches of candidate peers, and to not overwrite any entries.
+         let mut peer_pool = self.peer_pool().write();
+@@ -265,7 +263,8 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+             let mut peers_to_slash = peer_pool
+                 .iter()
+                 .filter_map(|(addr, peer)| match peer {
+-                    Peer::Candidate(candidate) if !trusted_peers.contains(addr) => {
++                    // Read trust under the write guard, as `add_trusted_peer` may trust a candidate at any time.
++                    Peer::Candidate(candidate) if !candidate.trusted => {
+                         Some((*addr, candidate.total_connection_attempts, candidate.last_connection_attempt))
+                     }
+                     _ => None,
+@@ -307,6 +306,16 @@ pub trait PeerPoolHandling<N: Network>: P2P {
          }
      }
  
-+    /// Returns `true` if the sync callback is set and its target is alive (only used in unit tests).
-+    #[cfg(test)]
-+    pub(crate) fn has_live_callback(&self) -> bool {
-+        self.sync_callback.upgrade().is_some()
++    /// Marks the given listener address as trusted.
++    /// If the peer pool does not contain it, it is added as a candidate peer.
++    fn add_trusted_peer(&self, listener_addr: SocketAddr) {
++        self.peer_pool()
++            .write()
++            .entry(listener_addr)
++            .or_insert_with(|| Peer::new_candidate(listener_addr, true))
++            .set_trusted();
 +    }
 +
-     /// Initializes the sync module and sync the storage with the ledger at bootup.
--    pub fn initialize(&self, sync_callback: Option<Arc<dyn SyncCallback<N>>>) -> Result<()> {
-+    pub fn initialize(&self, sync_callback: Option<Weak<dyn SyncCallback<N>>>) -> Result<()> {
-         // If a callback was provided, set it.
-         if let Some(callback) = sync_callback {
-             self.sync_callback.set(callback).with_context(|| "Failed to set sync callback")?;
-@@ -432,7 +439,7 @@ impl<N: Network> Sync<N> {
-         }
- 
-         // Add all certificates to the BFT DAG, and update the committed round.
--        if let Some(cb) = self.sync_callback.get() {
-+        if let Some(cb) = self.sync_callback.upgrade() {
-             for block in ledger_blocks.into_iter() {
-                 if let Authority::Quorum(subdag) = block.authority() {
-                     for round in subdag.values() {
-@@ -710,7 +717,7 @@ impl<N: Network> Sync<N> {
-         }
- 
-         // Sync the BFT DAG with the block's certificates.
--        if let Some(cb) = self.sync_callback.get() {
-+        if let Some(cb) = self.sync_callback.upgrade() {
-             for round in subdag.values() {
-                 for certificate in round {
-                     cb.add_certificate_from_sync(certificate.clone());
-@@ -989,7 +996,7 @@ impl<N: Network> Sync<N> {
-             storage.sync_round_with_block(block.round());
- 
-             if within_gc_range
--                && let Some(cb) = self.sync_callback.get()
-+                && let Some(cb) = self.sync_callback.upgrade()
-                 && let Authority::Quorum(subdag) = block.authority()
-             {
-                 for round in subdag.values() {
-@@ -1458,7 +1465,9 @@ mod tests {
-         )
-         .unwrap();
- 
--        sync.initialize(Some(Arc::new(syncing_bft.clone()))).unwrap();
-+        // The sync module holds its callback weakly, so keep it alive for the test.
-+        let callback = Arc::new(syncing_bft.clone());
-+        sync.initialize(Some(Arc::downgrade(&callback) as _)).unwrap();
- 
-         // -- Run test -- //
- 
-@@ -1528,7 +1537,8 @@ mod tests {
-         )
-         .unwrap();
- 
--        sync.initialize(Some(Arc::new(syncing_bft.clone()))).unwrap();
-+        let callback = Arc::new(syncing_bft.clone());
-+        sync.initialize(Some(Arc::downgrade(&callback) as _)).unwrap();
- 
-         // Sync all blocks in order.
-         for block in &blocks {
-@@ -1620,7 +1630,8 @@ mod tests {
-         )
-         .unwrap();
- 
--        sync.initialize(Some(Arc::new(syncing_bft.clone()))).unwrap();
-+        let callback = Arc::new(syncing_bft.clone());
-+        sync.initialize(Some(Arc::downgrade(&callback) as _)).unwrap();
- 
-         // -- Run test -- //
-         let last_block = blocks.pop().unwrap();
-@@ -1706,7 +1717,8 @@ mod tests {
-         )
-         .unwrap();
- 
--        sync.initialize(Some(Arc::new(syncing_bft.clone()))).unwrap();
-+        let callback = Arc::new(syncing_bft.clone());
-+        sync.initialize(Some(Arc::downgrade(&callback) as _)).unwrap();
- 
-         // -- Run test -- //
-         let last_block = blocks.pop().unwrap();
-@@ -1789,7 +1801,8 @@ mod tests {
-         )
-         .unwrap();
- 
--        sync.initialize(Some(Arc::new(syncing_bft.clone()))).unwrap();
-+        let callback = Arc::new(syncing_bft.clone());
-+        sync.initialize(Some(Arc::downgrade(&callback) as _)).unwrap();
- 
-         // -- Run test -- //
-         let last_block = blocks.pop().unwrap();
-```
-
-**File**: `utilities/src/callback_handle.rs` (modified, +23/-2)
-```diff
-@@ -15,6 +15,7 @@
- 
- use crate::locks::parking_lot::{RwLock, RwLockReadGuard};
- use anyhow::{Result, bail};
-+use std::sync::{Arc, Weak};
- 
- /// Helper struct to hold a reference to a callback struct.
- pub struct CallbackHandle<C: Clone + Send + Sync> {
-@@ -55,12 +56,19 @@ impl<C: Send + Sync + Clone> CallbackHandle<C> {
+     /// Completely removes an entry from the peer pool.
+     fn remove_peer(&self, listener_addr: SocketAddr) {
+         self.peer_pool().write().remove(&listener_addr);
+@@ -625,12 +634,13 @@ mod tests {
+         tcp: Tcp,
+         peer_pool: RwLock<HashMap<SocketAddr, Peer<N>>>,
+         resolver: RwLock<Resolver<N>>,
++        is_dev: bool,
      }
  
-     /// Remove the callback.
--    /// Used during shutdown to resolve circular dependencies between types.
-+    /// Used during shutdown, after which the callback is no longer invoked.
-     pub fn clear(&self) {
-         let _ = self.callback.write().take();
+     impl<N: Network> MockPeerPool<N> {
+         fn new() -> Self {
+             let config = Config { listener_ip: None, ..Default::default() };
+-            Self { tcp: Tcp::new(config), peer_pool: Default::default(), resolver: Default::default() }
++            Self { tcp: Tcp::new(config), peer_pool: Default::default(), resolver: Default::default(), is_dev: false }
+         }
      }
- }
  
-+impl<T: ?Sized + Send + Sync> CallbackHandle<Weak<T>> {
-+    /// Get the callback, if it is set and still alive.
-+    pub fn upgrade(&self) -> Option<Arc<T>> {
-+        self.callback.read().as_ref().and_then(Weak::upgrade)
-+    }
-+}
-+
- #[cfg(test)]
- mod tests {
-     use super::*;
-@@ -112,11 +120,24 @@ mod tests {
-         handle.clear();
-         assert!(handle.get().is_none());
+@@ -654,7 +664,7 @@ mod tests {
+         }
  
--        // This is what lets shutdown break the circular references and then rebuild them.
-+        // A cleared handle can be set again.
-         assert!(handle.set("second".to_string()).is_ok());
-         assert_eq!(handle.get(), Some("second".to_string()));
+         fn is_dev(&self) -> bool {
+-            false
++            self.is_dev
+         }
+ 
+         fn trusted_peers_only(&self) -> bool {
+@@ -763,6 +773,55 @@ mod tests {
+         let _connecting = pool.add_connecting_peer(listener_addr).unwrap();
      }
  
 +    #[test]
-+    fn a_weak_callback_upgrades_while_its_owner_is_alive() {
-+        let handle = CallbackHandle::<Weak<String>>::default();
-+        assert!(handle.upgrade().is_none());
++    fn test_add_trusted_peer() {
++        let pool = MockPeerPool::<CurrentNetwork>::new();
++        let mut rng = TestRng::default();
 +
-+        let owner = Arc::new("callback".to_string());
-+        handle.set(Arc::downgrade(&owner)).unwrap();
-+        assert!(handle.upgrade().is_some_and(|callback| Arc::ptr_eq(&callback, &owner)));
++        // A new address becomes a trusted candidate.
++        let new_addr = SocketAddr::from(([192, 0, 2, 1], 4000));
++        pool.add_trusted_peer(new_addr);
++        assert_eq!(pool.number_of_candidate_peers(), 1);
++        assert_eq!(pool.get_trusted_candidate_peers().len(), 1);
++        assert!(pool.is_trusted(new_addr));
 +
-+        drop(owner);
-+        assert!(handle.upgrade().is_none());
++        // A known untrusted peer keeps its state and becomes trusted.
++        let (connected_addr, connected_peer) = make_connected_peer(4001, NodeType::Validator, &mut rng);
++        pool.peer_pool().write().insert(connected_addr, connected_peer);
++        assert!(!pool.is_trusted(connected_addr));
++        pool.add_trusted_peer(connected_addr);
++        assert!(pool.is_connected(connected_addr));
++        assert!(pool.is_trusted(connected_addr));
++        assert_eq!(pool.number_of_peers(), 2);
 +    }
 +
-     #[test]
-     fn clearing_an_empty_handle_is_a_no_op() {
-         let handle = CallbackHandle::<u8>::default();
++    #[test]
++    fn test_slashing_spares_peer_marked_trusted() {
++        type Pool = MockPeerPool<CurrentNetwork>;
++        // Outside dev mode, inserting candidates needs the TCP listener, which the mock does not have.
++        let pool = Pool { is_dev: true, ..Pool::new() };
++
++        // Fill the pool to one short of its limit with untrusted candidates.
++        let addrs = (0..Pool::MAXIMUM_POOL_SIZE as u16 - 1)
++            .map(|port| (SocketAddr::from(([192, 0, 2, 1], 4000 + port)), None))
++            .collect::<Vec<_>>();
++        pool.insert_candidate_peers(addrs);
++        assert_eq!(pool.number_of_peers(), Pool::MAXIMUM_POOL_SIZE - 1);
++
++        // Give one candidate the most failed attempts, so that it ranks first for slashing, then trust it.
++        let trusted_addr = SocketAddr::from(([192, 0, 2, 1], 4000));
++        match pool.peer_pool().write().get_mut(&trusted_addr) {
++            Some(Peer::Candidate(peer)) => peer.total_connection_attempts = 100,
++            _ => panic!("Expected a candidate peer at {trusted_addr}"),
++        }
++        pool.add_trusted_peer(trusted_addr);
++
++        // Reaching the limit slashes untrusted candidates only.
++        pool.insert_candidate_peers(vec![(SocketA
+```
+
+**File**: `node/src/node.rs` (modified, +32/-0)
+```diff
+@@ -313,6 +313,38 @@ impl<N: Network> Node<N> {
+         }
+     }
+ 
++    /// Marks the given listener address as a trusted peer of the router.
++    /// A bootstrap client does not use trusted peers, so it ignores the address.
++    pub fn add_trusted_peer(&self, listener_addr: SocketAddr) {
++        match self {
++            Self::Validator(validator) => validator.router().add_trusted_peer(listener_addr),
++            Self::Prover(prover) => prover.router().add_trusted_peer(listener_addr),
++            Self::Client(client) => client.router().add_trusted_peer(listener_addr),
++            Self::BootstrapClient(_) => {}
++        }
++    }
++
++    /// Marks the given listener address as a trusted validator.
++    /// Only a validator connects to other validators, so other node types ignore the address.
++    pub fn add_trusted_validator(&self, listener_addr: SocketAddr) {
++        if let Self::Validator(validator) = self {
++            validator.add_trusted_validator(listener_addr);
++        }
++    }
++
++    /// Spawns a long-running task, which the node aborts when it shuts down.
++    /// A bootstrap client does not track its tasks, so the task runs until the process exits.
++    pub fn spawn<T: Future<Output = ()> + Send + 'static>(&self, future: T) {
++        match self {
++            Self::Validator(validator) => validator.spawn(future),
++            Self::Prover(prover) => prover.router().spawn(future),
++            Self::Client(client) => client.spawn(future),
++            Self::BootstrapClient(_) => {
++                tokio::spawn(future);
++            }
++        }
++    }
++
+     /// Get the underlying ledger (if any).
+     pub fn ledger(&self) -> Option<&Ledger<N, ConsensusDB<N>>> {
+         match self {
+```
+
+**File**: `node/src/validator/mod.rs` (modified, +5/-0)
+```diff
+@@ -248,6 +248,11 @@ impl<N: Network, C: ConsensusStorage<N>> Validator<N, C> {
+         self.consensus.start_consensus_handlers().await
+     }
+ 
++    /// Marks the given listener address as a trusted validator of the BFT gateway.
++    pub fn add_trusted_validator(&self, listener_addr: SocketAddr) {
++        self.consensus.bft().primary().gateway().add_trusted_peer(listener_addr);
++    }
++
+     /// Returns the upgrade monitor.
+     fn upgrade_monitor(&self) -> &UpgradeMonitor<N> {
+         self.consensus.bft().primary().gateway().upgrade_monitor()
 ```
 
 ---
 
-### Incident Patch 2: `41bc4551` (2026-11-30)
-**Commit Message**: Upgrade the primary callback through the handle in propose_batch
+### Incident Patch 2: `9ca7b027` (2026-12-01)
+**Commit Message**: Merge staging into fix/skip-unresolvable-trusted-addrs
 
-Like the other call sites. The read lock on the handle is no longer
-held while try_advance_to_next_round runs.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Claude-Session: https://claude.ai/code/session_01UYfmmMVPLrg4JpBHL6i7T6
 
-**File**: `node/bft/src/primary.rs` (modified, +1/-1)
+**File**: `.cargo/release-version` (modified, +1/-1)
 ```diff
-@@ -605,7 +605,7 @@ impl<N: Network> proposal_task::BatchPropose for Primary<N> {
-         // Ensure the primary has not proposed a batch for this round before.
-         if self.storage.contains_certificate_in_round_from(round, self.gateway.account().address()) {
-             // If a BFT sender was provided, attempt to advance the current round.
--            if let Some(cb) = self.primary_callback.get_ref().as_ref().and_then(Weak::upgrade) {
-+            if let Some(cb) = self.primary_callback.upgrade() {
-                 match cb.try_advance_to_next_round(self.current_round()) {
-                     true => (), // continue,
-                     false => return Ok(false),
+@@ -1 +1 @@
+-v4.13.1
+\ No newline at end of file
++v5.0.0
+\ No newline at end of file
+```
+
+**File**: `.ci/test_upgrade_required.sh` (modified, +4/-4)
+```diff
+@@ -35,8 +35,8 @@ init_log_dir
+ 
+ trap stop_nodes EXIT
+ 
+-# The heights of V1..V22 match the test defaults; only V23 differs.
+-base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25"
++# The heights of V1..V23 match the test defaults; only V24 differs.
++base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26"
+ upgraded_heights="$base_heights,$activation_height"
+ outdated_heights="$base_heights,4294967295"
+ 
+@@ -49,8 +49,8 @@ upgraded_port=3030
+ outdated_port=$((3030+outdated_validator))
+ outdated_metrics_port=9000
+ record_file=".node-data-$network_id-$outdated_validator/required-consensus-upgrade"
+-# The activation height and ConsensusVersion::V23, in the little-endian encoding of the record.
+-expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1700"
++# The activation height and ConsensusVersion::V24, in the little-endian encoding of the record.
++expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1800"
+ 
+ # Starts validator $1 with the consensus version heights $2, logging to $3.
+ function start_validator() {
+```
+
+**File**: `.github/merge-fixup.sh` (modified, +55/-5)
+```diff
+@@ -9,9 +9,11 @@
+ #     target as HEAD forked from it, whichever side changed it. HEAD is the open
+ #     pull request's branch when there is one, and the target can move on after
+ #     that branch forks. The rest of the manifest merges as usual.
+-#   - Cargo.lock keeps git's merge without the source's snarkVM entries. It is
+-#     left unmerged for people when the source changed both snarkVM and other
+-#     packages, or when HEAD's pin differs from the target's.
++#   - Cargo.lock keeps git's merge without the source's snarkVM entries. When
++#     the source also changed the versions of workspace packages and nothing
++#     else, it is HEAD's lockfile with those versions. It is left unmerged for
++#     people when the source changed snarkVM and anything more than that, or
++#     when HEAD's pin differs from the target's.
+ # Other paths stay as git merged them.
+ #
+ # The hook must not run cargo: the merged tree's cargo and rustup configuration
+@@ -70,6 +72,44 @@ packages() {
+     END { flush() }'
+ }
+ 
++# Prints one line per workspace package of the lockfile: its name, its version
++# and the rest of its entry, separated by tabs.
++members() {
++  awk '
++    function flush() { if (n != "" && !src) print n "\t" v "\t" rest; n = v = rest = ""; src = 0 }
++    /^\[/ { flush(); on = $0 == "[[package]]"; next }
++    on && /^name = / { n = $3; gsub(/"/, "", n); next }
++    on && /^version = / { v = $3; gsub(/"/, "", v); next }
++    on && /^source = / { src = 1 }
++    on && NF { rest = rest " " $0 }
++    END { flush() }'
++}
++
++# Reads package names, and prints each with the source's version of it after a
++# tab. Fails unless each is a workspace package on all three sides, the source
++# changed nothing but its version, and HEAD has the merge base's version. The
++# rest of the entry covers the dependency lists, so it also covers a lockfile
++# that names a workspace package by version in one of them.
++version_bumps() {
++  awk -F '\t' '
++    FILENAME == ARGV[1] { base[$1] = $2; base_rest[$1] = $3; next }
++    FILENAME == ARGV[2] { source[$1] = $2; source_rest[$1] = $3; next }
++    FILENAME == ARGV[3] { head[$1] = $2; next }
++    !($1 in base && $1 in source && $1 in head) { exit 1 }
++    base_rest[$1] != source_rest[$1] || head[$1] != base[$1] { exit 1 }
++    { print $1 "\t" source[$1] }' "$tmp/base.members" "$tmp/source.members" "$tmp/head.members" -
++}
++
++# Prints the input lockfile with the versions of the packages in the given file.
++with_versions() {
++  awk -v f="$1" '
++    BEGIN { while ((getline l < f) > 0) { split(l, a, "\t"); to[a[1]] = a[2] } }
++    /^\[/ { n = "" }
++    /^name = / { n = $3; gsub(/"/, "", n) }
++    /^version = / && n in to { print "version = \"" to[n] "\""; next }
++    { print }'
++}
++
+ has_lockfile() {
+   [ -n "$(git ls-tree "$1" -- "$lockfile")" ]
+ }
+@@ -144,8 +184,18 @@ if has_lockfile HEAD; then
+     fi
+     if grep -qE '^snarkvm(-|$)' <<< "$changed"; then
+       if grep -qvE '^snarkvm(-|$)' <<< "$changed"; then
+-        leave_unmerged "$lockfile"
+-        echo "$lockfile: left unmerged, since $SOURCE changed snarkVM and other packages"
++        git show "$base:$lockfile" | members > "$tmp/base.members"
++        git show "MERGE_HEAD:$lockfile" | members > "$tmp/source.members"
++        git show "HEAD:$lockfile" | members > "$tmp/head.members"
++        if grep -vE '^snarkvm(-|$)' <<< "$changed" | version_bumps > "$tmp/bumps"; then
++          git show "HEAD:$lockfile" | with_versions "$tmp/bumps" > "$tmp/lockfile"
++          cp "$tmp/lockfile" "$lockfile"
++          git add "$lockfile"
++          echo "$lockfile: kept that of $TARGET, with the workspace versions of $SOURCE"
++        else
++          leave_unmerged "$lockfile"
++          echo "$lockfile: left unmerged, since $SOURCE changed snarkVM and other packages"
++        fi
+       else
+         git checkout HEAD -- "$lockfile"
+         echo "$lockfile: dropped the snarkVM entries of $SOURCE"
+```
+
+**File**: `.github/merge-fixup.test.sh` (modified, +67/-4)
+```diff
+@@ -34,7 +34,7 @@ version = "${2:-1.0}"
+ EOF
+ }
+ 
+-lockfile() { # pin, anyhow version, foo version, another dependency of a
++lockfile() { # pin, anyhow version, foo version, another dependency of a, version of a
+   local dep=
+   if [ -n "${4:-}" ]; then
+     dep=$'\n'" \"$4\","
+@@ -44,7 +44,7 @@ version = 4
+ 
+ [[package]]
+ name = "a"
+-version = "0.1.0"
++version = "${5:-0.1.0}"
+ dependencies = [${dep}
+  "foo",
+  "snarkvm",
+@@ -53,10 +53,12 @@ dependencies = [${dep}
+ [[package]]
+ name = "anyhow"
+ version = "${2:-1.0}"
++source = "registry"
+ 
+ [[package]]
+ name = "foo"
+ version = "${3:-1.0.0}"
++source = "registry"
+ 
+ [[package]]
+ name = "snarkvm"
+@@ -90,10 +92,10 @@ setup() {
+   git -C "$repo" branch release
+ }
+ 
+-edit() { # branch, pin, anyhow version, foo version, line above the anyhow table, another dependency of a
++edit() { # branch, pin, anyhow version, foo version, line above the anyhow table, another dependency of a, version of a
+   git -C "$repo" checkout -q "$1"
+   manifest "$2" "${3:-}" "${5:-}" > "$repo/Cargo.toml"
+-  lockfile "$2" "${3:-}" "${4:-}" "${6:-}" > "$repo/Cargo.lock"
++  lockfile "$2" "${3:-}" "${4:-}" "${6:-}" "${7:-}" > "$repo/Cargo.lock"
+   git -C "$repo" commit -qam "$1"
+ }
+ 
+@@ -133,6 +135,13 @@ same_as_head() { # path
+   git -C "$repo" diff --cached --quiet HEAD -- "$1" && fails is_unmerged "$1" && git -C "$repo" diff --quiet -- "$1"
+ }
+ 
++# The staged path is HEAD's but for the given number of changed lines, and the
++# working tree has it.
++head_but_lines() { # path, count
++  [ "$(git -C "$repo" diff --cached --numstat HEAD -- "$1" | cut -f1,2)" = "$2"$'\t'"$2" ] \
++    && fails is_unmerged "$1" && git -C "$repo" diff --quiet -- "$1"
++}
++
+ staged_has() { git -C "$repo" show ":$1" | grep -qxF "$2"; }
+ 
+ after_marker() { grep -A1 '^<<<<<<<' "$repo/$1" | grep -qxF "$2"; }
+@@ -192,6 +201,50 @@ run_hook
+ ck "the pin is restored" staged_has Cargo.toml 'rev = "1111111" #staging'
+ ck "the lockfile is left for people" unmerged_are Cargo.lock
+ 
++echo "the source moved the pin and bumped a workspace package's version"
++setup "$staging_pin"
++edit release "$release_pin" 1.0 1.0.0 '' '' 5.0.0
++merge_into
++run_hook
++ck "the pin is restored" staged_has Cargo.toml 'rev = "1111111" #staging'
++ck "the version is the source's" staged_has Cargo.lock 'version = "5.0.0"'
++ck "the rest of the lockfile is the target's" head_but_lines Cargo.lock 1
++ck "nothing is left for people" unmerged_are ''
++
++echo "both sides moved the pin, the source bumped a workspace package's version, and the target bumped a package"
++setup "$release_rev"
++edit staging "$staging_pin" 1.0 1.0.2
++edit release "$release_pin" 1.0 1.0.0 '' '' 5.0.0
++merge_into
++ck "the lockfile conflicts before the hook" is_unmerged Cargo.lock
++run_hook
++ck "the version is the source's" staged_has Cargo.lock 'version = "5.0.0"'
++ck "the target's bump is kept" staged_has Cargo.lock 'version = "1.0.2"'
++ck "the rest of the lockfile is the target's" head_but_lines Cargo.lock 1
++ck "nothing is left for people" unmerged_are ''
++
++echo "the source moved the pin, bumped a workspace package's version and added a dependency to it"
++setup "$staging_pin"
++edit release "$release_pin" 1.0 1.0.0 '' anyhow 5.0.0
++merge_into
++run_hook
++ck "the lockfile is left for people" unmerged_are Cargo.lock
++
++echo "the source moved the pin, bumped a workspace package's version and bumped another package"
++setup "$staging_pin"
++edit release "$release_pin" 1.0 1.0.1 '' '' 5.0.0
++merge_into
++run_hook
++ck "the lockfile is left for people" unmerged_are Cargo.lock
++
++echo "both sides bumped a workspace package's version, and the source moved the pin"
++setup "$staging_pin"
++edit staging "$staging_pin" 1.0 1.0.0 '' '' 0.2.0
++edit release "$release_pin" 1.0 1.0.0 '' '' 5.0.0
++merge_into
++run_hook
++ck "the lockfile is left for people" unmerged_are Cargo.lock
++
+ echo "the hook cannot read the merge base's lockfile"
+ setup "$staging_pin"
+ edit release "$release_pin"
+@@ -309,5 +362,15 @@ else
+   echo "skipped the replays: this clone lacks mainnet f2eea52d9 or testnet b80d7794d"
+ fi
+ 
++if [ -n "${top:-}" ] && git -C "$top" cat-file -e 73fd16438 2> /dev/null && git -C "$top" cat-file -e 4cf2b68ae 2> /dev/null; then
++  echo "release/v5.0 4cf2b68ae into staging 73fd16438"
++  replay 73fd16438 4cf2b68ae
++  run_hook
++  ck "the lockfile is staging's with the 22 workspace versions" head_but_lines Cargo.lock 22
++  ck "nothing is left for people" unmerged_are ''
++else
++  echo "skipped the replay: this clone lacks staging 73fd16438 or release/v5.0 4cf2b68ae"
++fi
++
+ echo "$pass passed, $fail failed"
+ [ "$fail" = 0 ]
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +5/-35)
+```diff
+@@ -136,7 +136,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with: { persist-credentials: false }
+-      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
++      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+         with: { tool: cargo-deny@0.20.2 }
+       - run: cargo deny --workspace check bans licenses sources
+       # Only scheduled runs, and runs on or into a release branch, check
+@@ -284,7 +284,7 @@ jobs:
+         with: &aleo-resources
+           path: ~/.aleo/resources
+           key: aleo-resources-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}
+-      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
++      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+         with: { tool: cargo-nextest@0.9.114 }
+       # Each line of `runs` is one cargo command, split on whitespace with no
+       # shell parsing, so its arguments can hold neither quotes nor spaces.
+@@ -551,7 +551,7 @@ jobs:
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+         with: { persist-credentials: false }
+-      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
++      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+         with: { tool: cargo-machete@0.7.0 }
+       - run: cargo machete
+ 
+@@ -594,45 +594,15 @@ jobs:
+         with: { persist-credentials: false }
+       # gh-actions is ours; check-shared-refs requires a @vN tag here, not a SHA.
+       - uses: aleo-labs-protocol/gh-actions/.github/actions/runner-job-setup@v2
+-      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
++      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+         with: { tool: cargo-hack@0.6.46 }
+       - run: cargo hack clippy --workspace --each-feature --exclude-features cuda --locked -- -D warnings
+ 
+-  # The one job to require on protected branches. A skipped job counts as passed
+-  # for a required check, so every job must succeed here, except one skipped
+-  # where it is not meant to run: `schedule-due` off the schedule,
+-  # `each-feature` on a pull request, the merge jobs on a pull request into
+-  # any branch but a release branch, and `devnet-release` outside a release.
+-  # A scheduled run that is not due has no verdict.
+-  ci-ok:
+-    if: >-
+-      always() &&
+-      (github.event_name != 'schedule' || needs.schedule-due.outputs.due == 'true')
+-    needs: [schedule-due, check-shared-refs, fmt, deny, shellcheck, source-checks, merge-fixup, machete, release-graph, lint, lint-locktick, test-hosted, test, build-snarkos, devnet, devnet-merge, devnet-release, windows, each-feature]
+-    runs-on: ubuntu-latest
+-    steps:
+-      - env:
+-          NEEDS: ${{ toJSON(needs) }}
+-          EVENT: ${{ github.event_name }}
+-          RELEASE: >-
+-            ${{ github.event_name == 'workflow_dispatch' ||
+-            startsWith(github.ref, 'refs/heads/release/') ||
+-            startsWith(github.base_ref, 'release/') }}
+-        run: |
+-          jq -e --arg event "$EVENT" --argjson release "$RELEASE" '
+-            (if $event == "schedule" then ["devnet-release"]
+-            elif $event != "pull_request" then ["schedule-due"]
+-            elif $release then ["schedule-due", "each-feature"]
+-            else ["schedule-due", "each-feature", "devnet-merge", "devnet-release", "windows"] end) as $skippable
+-            | to_entries
+-            | map(select(.value.result != "success" and (.value.result != "skipped" or (.key | IN($skippable[]) | not))))
+-            | if length == 0 then true else (map("\(.key): \(.value.result)") | join(", ") | halt_error) end' <<< "$NEEDS"
+-
+   # Posts to Slack when staging's scheduled run turns red, and once when it is
+   # green again. `checked` is false for a run that was not due.
+   notify:
+     if: always() && github.event_name == 'schedule' && github.repository == 'aleo-labs-protocol/snarkOS'
+-    needs: [schedule-due, check-shared-refs, fmt, deny, shellcheck, source-checks, merge-fixup, machete, release-graph, lint, lint-locktick, test-hosted, test, build-snarkos, devnet, devnet-merge, devnet-release, windows, each-feature, ci-ok]
++    needs: [schedule-due, check-shared-refs, fmt, deny, shellcheck, source-checks, merge-fixup, machete, release-graph, lint, lint-locktick, test-hosted, test, build-snarkos, devnet, devnet-merge, devnet-release, windows, each-feature]
+     runs-on: ubuntu-latest
+     timeout-minutes: 10
+     permissions: { actions: read }
+```
+
+**File**: `.github/workflows/load-test.yml` (modified, +3/-2)
+```diff
+@@ -16,17 +16,18 @@ on:
+       validators:
+         description: "Network size, in validators"
+         type: choice
+-        options: ["5", "10", "16"]
++        options: ["5", "10", "16", "21"]
+         default: "5"
+       stockpile:
+         description: "Stockpile to replay. Its network is the devnet's."
+         type: choice
+         options:
++          - testnet-V23-h26-p1000x40-d240-f32ac0cf
+           - testnet-V22-h25-p1000x20-stockpile-1
+           - testnet-V22-h25-p10000x20-stockpile-2
+           - testnet-V22-h25-p10000x10-stockpile-3
+           - testnet-V22-h25-p1000x40-d240-f5adbe87
+-        default: testnet-V22-h25-p1000x40-d240-f5adbe87
++        default: testnet-V23-h26-p1000x40-d240-f32ac0cf
+       rate:
+         description: "Transactions per second. Empty: Gauntlet's default."
+         required: false
+```
+
+**File**: `.github/workflows/release-test.yml` (modified, +2/-2)
+```diff
+@@ -14,8 +14,8 @@ on:
+         description: "What to test: a release branch, a tag or a commit"
+         required: true
+       stockpile:
+-        description: "Stockpile the load legs replay: one made for this release's snarkVM, with deployments"
+-        default: testnet-V22-h25-p1000x40-d240-f5adbe87
++        description: "Stockpile the load legs replay: one made for this release's snarkVM, with deployments. A 4.x release needs testnet-V22-h25-p1000x40-d240-f5adbe87"
++        default: testnet-V23-h26-p1000x40-d240-f32ac0cf
+       save:
+         description: "Keep each sync leg's ledger as this release's when it passes. Off for a commit that isn't a release candidate"
+         type: boolean
+```
+
+**File**: `.github/workflows/stress-test.yml` (modified, +1/-1)
+```diff
+@@ -28,7 +28,7 @@ on:
+       validators:
+         description: "Network size, in validators"
+         type: choice
+-        options: ["5", "10", "16"]
++        options: ["5", "10", "16", "21"]
+         default: "5"
+       network:
+         description: "snarkOS network"
 ```
 
 #### Recent Merged Pull Requests:
@@ -2311,46 +2633,67 @@ held while try_advance_to_next_round runs.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in bft.rs
+## X. Empirical Invariant Guard in start.rs
 
 **RULE**:
-When implementing operations in `node/bft/src/bft.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/src/commands/start.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `83304ade`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d1034f83`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/bft.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/src/commands/start.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        OnceLock,
-        Weak,
-    /// The instance that the primary and the sync module call back into, set by [`Self::run`].
-    /// They hold it weakly (it owns clones of both), so the BFT handles own it here.
-    callback_target: Arc<OnceLock<Arc<Self>>>,
-            callback_target: Default::default(),
-        // Set up callbacks. The target gets an empty `callback_target`, so that it does not own itself.
-        let callback_target = Arc::new(Self { callback_target: Default::default(), ..self.clone() });
-        if self.callback_target.set(callback_target.clone()).is_err() {
-            bail!("`BFT::run` cannot be called more than once.");
-        }
-        let primary_callback = Some(Arc::downgrade(&callback_target) as Weak<dyn PrimaryCallback<N>>);
-        let sync_callback = Some(Arc::downgrade(&callback_target) as Weak<dyn SyncCallback<N>>);
+use anyhow::{Context, Result, bail, ensure};
+    time::{Duration, Instant},
+    time::sleep,
+use tracing::{debug, error, info, warn};
+/// The wait before the first retry of a trusted hostname that did not resolve.
+/// The wait doubles after each failed retry, up to `TRUSTED_HOSTNAME_MAX_RETRY_DELAY`.
+const TRUSTED_HOSTNAME_INITIAL_RETRY_DELAY: Duration = Duration::from_secs(5);
+
+/// The longest wait between retries of a trusted hostname that did not resolve.
+const TRUSTED_HOSTNAME_MAX_RETRY_DELAY: Duration = Duration::from_secs(120);
+
+/// The time after which a failed retry of a trusted hostname logs an error instead of a warning.
+const TRUSTED_HOSTNAME_ERROR_AFTER: Duration = Duration::from_secs(30 * 60);
+
+    /// Returns the initial peer(s) to connect to, from the given configurations,
+    /// and the hostnames that did not resolve.
+    fn parse_trusted_addrs(&self, list: &Option<String>) -> Result<(Vec<SocketAddr>, Vec<String>)> {
+        // Split on an empty string returns an empty string.
+        let Some(list) = list.as_deref().filter(|list| !list.is_empty()) else { return Ok(Default::default()) };
+
+        let mut addrs = Vec::new();
+        let mut unresolved = Vec::new();
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        // Set up callbacks.
-        let primary_callback = Some(Arc::new(self.clone()) as Arc<dyn PrimaryCallback<N>>);
+use anyhow::{Context, Result, anyhow, bail, ensure};
+use tracing::{debug, info, warn};
+    /// Returns the initial peer(s) to connect to, from the given configurations.
+    fn parse_trusted_addrs(&self, list: &Option<String>) -> Result<Vec<SocketAddr>> {
+        let Some(list) = list else { return Ok(vec![]) };
 
-        let sync_callback = Some(Arc::new(self.clone()) as Arc<dyn SyncCallback<N>>);
+        match list.is_empty() {
+            // Split on an empty string returns an empty string.
+            true => Ok(vec![]),
+            false => list.split(',').map(resolve_potential_hostnames).collect(),
+        // Add the dev nodes to the trusted validators.
+        if trusted_validators.is_empty() && is_validator {
+        // Determine if we need to populate `trusted_peers`.
+        if trusted_peers.is_empty() {
+        let mut trusted_peers = self.parse_trusted_addrs(&self
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `83304ade` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d1034f83` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

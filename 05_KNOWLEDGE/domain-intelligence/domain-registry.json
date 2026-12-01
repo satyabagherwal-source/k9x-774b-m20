@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T05:10:06.742Z",
-  "total_records": 3063,
+  "last_updated": "2026-12-01T05:19:24.917Z",
+  "total_records": 3065,
   "domains": {
     "A": {
       "total": 29,
@@ -1210,7 +1210,7 @@
       ]
     },
     "F": {
-      "total": 132,
+      "total": 134,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1343,7 +1343,9 @@
         "DOM-F-FB431A41",
         "domain_intelligence-design-intelligence-nativescript-nativescript-core-invariants",
         "domain_intelligence-design-intelligence-nativescript-nativescript-learnings-core-invariants",
-        "DOM-F-FF6C8BD3"
+        "DOM-F-FF6C8BD3",
+        "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants",
+        "domain_intelligence-design-intelligence-nsh07-tomato-learnings-core-invariants"
       ]
     },
     "G": {
@@ -8878,8 +8880,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "8b7a53f0e175d1dbf07633486aaa31b1aa211fbe2c9bee58553848fe98c91236",
-      "created_at": "2026-12-01T04:39:58.523Z"
+      "content_hash": "cb5edad49a5a27700d3cbf69110d711bd58e4195287ea877a6cab994db97dc3c",
+      "created_at": "2026-12-01T05:19:24.917Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9167,10 +9169,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "eecd9dc486fbf995318989ecde010c04f5217c6e0dac79ff20e9dfcca60aca7b",
-      "created_at": "2026-12-01T03:03:07.885Z"
+      "content_hash": "940cf65cccb12255385fb19d6fe78aae9781506aa4dad0449f27b56c1460620f",
+      "created_at": "2026-12-01T05:19:18.529Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -24585,8 +24587,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "3305978dff0c5d82e380281c0243a44dc67e6b77a22f6df6a177f86cf0964e5b",
-      "created_at": "2026-11-30T15:44:25.496Z"
+      "content_hash": "92bb535c35725ea081e3fa993f1f5854bc7e8c8720af04fc7661fd2a8cd70feb",
+      "created_at": "2026-12-01T05:19:23.801Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -52448,6 +52450,24 @@
       "repository": "hf-baidu-unlimited-svg-learnings",
       "content_hash": "5f802b67f4e77333559f1f4eaac483f9fb22cc5b66afead46322ea00286c6dd5",
       "created_at": "2026-12-01T04:59:24.134Z"
+    },
+    "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: nsh07/Tomato Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nsh07-tomato-design-intelligence-nsh07-tomato-core-invariants.md",
+      "repository": "nsh07/Tomato",
+      "content_hash": "7fa4e02c6f6bf03faaed55b7f39cdb9fa983a66b5d36da02ec4ae612a064b84d",
+      "created_at": "2026-12-01T05:19:13.568Z"
+    },
+    "domain_intelligence-design-intelligence-nsh07-tomato-learnings-core-invariants": {
+      "record_id": "domain_intelligence-design-intelligence-nsh07-tomato-learnings-core-invariants",
+      "domain_letter": "F",
+      "title": "Design Intelligence: nsh07-tomato-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-nsh07-tomato-learnings-design-intelligence-nsh07-tomato-learnings-core-invariant.md",
+      "repository": "nsh07-tomato-learnings",
+      "content_hash": "d5548491e06a1e572509712ba591d4737e2cb983fdd49de05e3b958f75426a17",
+      "created_at": "2026-12-01T05:19:22.457Z"
     }
   }
 }
