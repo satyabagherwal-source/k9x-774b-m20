@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-Q545",
-    "timestamp": "2026-11-30T10:04:44.261Z",
-    "repository": "liftbridge-io/liftbridge",
-    "learningId": "learn-github-liftbridge-io-liftbridge",
-    "contentHash": "a65a321ec1ca4accac584be2620c01d6fe9a3891d09ea478f9b3c25fed4b7727",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-QABY",
     "timestamp": "2026-11-30T10:04:51.022Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7492,6 +7477,21 @@
     "contentHash": "14f8c3310e30cbbf6bba8fd3fce7852b63ce2704d3d30cb20f7e4d16cc394024",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-SI9O",
+    "timestamp": "2026-12-01T21:34:05.436Z",
+    "repository": "Tongyi-MAI/Z-Image-Turbo",
+    "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
+    "contentHash": "8df863367b6c38961c5aa489d7a236834e71cc846516c3749e63f3fd974990e9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

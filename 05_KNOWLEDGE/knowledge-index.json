@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T21:24:43.946Z",
+  "last_updated": "2026-12-01T21:34:19.919Z",
   "total_verified_learnings": 9179,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "29189c039e230cdd69c43587e1fbbf455cd9ab3234619ead1d90a7f7d026ade2",
+      "content_hash": "4c8333adcabb817c297c0a2d082b59be5541a2646d41e8509b2a98c86d4fa56d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T21:05:40.597Z"
+      "persisted_at": "2026-12-01T21:34:19.679Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ecec18535cb0fe644d5f7341fb27f4d3639ba9fdcda9e543a65b472d85dc4ae2",
+      "content_hash": "a36cf4bdefdb253c18bedf466b8bd87dc2ab68a81cd652ad6104ec39d1e20073",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T21:05:40.892Z"
+      "persisted_at": "2026-12-01T21:34:19.919Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "285e3c0224da6258c3ec05c7976892496453a06b42c0af9dd3713b760e6c0351",
+      "content_hash": "66d55350dd78f15ac56d4ccd853e05b61b05b058882d7610440bf82a2572415c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T21:15:06.220Z"
+      "persisted_at": "2026-12-01T21:34:18.222Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fcfb607fcdb9a825cffd1cbc9c110718513a5d523f468bc693f6fa24c43db9a",
+      "content_hash": "ace71b7a1c7171c3be0e97c88fc827c8d85357f36e1cb424e606d4ca8bf200e6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T21:15:06.457Z"
+      "persisted_at": "2026-12-01T21:34:18.482Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -223842,7 +223842,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Tongyi-MAI/Z-Image-Turbo",
       "source_version": "hf-tongyi-mai-z-image-turbo",
-      "content_hash": "3a0f9bbba699b8cb06cb73ac7974064117736fd0308ab746a44c261279bc54a2",
+      "content_hash": "8df863367b6c38961c5aa489d7a236834e71cc846516c3749e63f3fd974990e9",
       "dossier_path": "07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md",
       "promoted_rules": [],
@@ -223851,7 +223851,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T12:34:30.935Z",
+      "verified_at": "2026-12-01T21:34:05.084Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223868,9 +223868,9 @@
       "title": "Research & Knowledge Intelligence: Tongyi-MAI/Z-Image-Turbo Core Invariants",
       "repository": "Tongyi-MAI/Z-Image-Turbo",
       "source_version": "hf-tongyi-mai-z-image-turbo",
-      "content_hash": "5446ede130b66df0d4f770adbb6380b7b83a6d5e60c2b6fd9dc9e157695b270d",
+      "content_hash": "613daf4b2d6ca2d659ceb93fcffca67c79abccf8aaaae617bcabf87982d5909e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T12:34:31.648Z"
+      "persisted_at": "2026-12-01T21:34:05.740Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tongyi-mai-z-image-turbo-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-tongyi-mai-z-image-turbo-learnings-core-invar",
@@ -223880,9 +223880,9 @@
       "title": "Research & Knowledge Intelligence: hf-tongyi-mai-z-image-turbo-learnings Core Invariants",
       "repository": "hf-tongyi-mai-z-image-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "302faa0d0ac5b73a1666fdf128ec237a12345ac3d28048fc603286b94a7b8991",
+      "content_hash": "e8fae67e0cd77ca9aaf1d5c5c588fd8d14360ab2fab97ecfe8f27deda2280a64",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T12:34:43.201Z"
+      "persisted_at": "2026-12-01T21:34:17.182Z"
     },
     "learn-huggingface-meituan-longcat-longcat-2-5": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-2-5",
@@ -364793,13 +364793,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-432J-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-SRW9-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c1a874cf7b71c58aea0e9d60d651a7144fde50767f8f7cef56348a254132907a",
+      "content_hash": "aed9fdb284e039909e70de53a8ecb98b230d5d9a5b793ddcfdf50815edfc2b5b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T21:15:05.998Z"
+      "persisted_at": "2026-12-01T21:34:17.918Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -393620,13 +393620,13 @@
       "item_id": "candidate_directive-send_custom_email-fix-crash-when-sending-to-remote-servers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RYK0-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ST1I-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "title": "send_custom_email: Fix crash when sending to remote servers.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ed47f5e306bbbd958ae7a45eb5028eb0c62800503fa37c9682b1687bea9f5b3",
+      "content_hash": "c6b7c92448cbeeb3b46047bfc48ff0cae016726427856dc5ad9be200b1ba1d1d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T21:05:40.273Z"
+      "persisted_at": "2026-12-01T21:34:19.398Z"
     },
     "rule-11578": {
       "learning_id": "rule-11578",

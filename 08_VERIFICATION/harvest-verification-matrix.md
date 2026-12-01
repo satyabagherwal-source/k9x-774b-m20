@@ -15119,3 +15119,4 @@
 | `CYCLE-20261201-G0SB` | `2026-12-01T21:24:22.907Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`8e04ed7f...`) |
 | `CYCLE-20261201-G67L` | `2026-12-01T21:24:29.937Z` | `software-mansion/react-native-gesture-handler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11640` | Yes (`97ef66c6...`) |
 | `CYCLE-20261201-GCAE` | `2026-12-01T21:24:37.814Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11641` | Yes (`14f8c331...`) |
+| `CYCLE-20261201-SI9O` | `2026-12-01T21:34:05.436Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`8df86336...`) |

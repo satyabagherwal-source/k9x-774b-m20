@@ -15152,3 +15152,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-01T21:24:22.913Z |
 | `learn-github-software-mansion-react-native-gesture-handler` | `https://github.com/software-mansion/react-native-gesture-handler` | `8771eb9e` | Multi-dimensional audit evidence | 2026-12-01T21:24:29.941Z |
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `2a75caa1` | Multi-dimensional audit evidence | 2026-12-01T21:24:37.819Z |
+| `learn-huggingface-tongyi-mai-z-image-turbo` | `https://huggingface.co/Tongyi-MAI/Z-Image-Turbo` | `hf-tongyi-` | Multi-dimensional audit evidence | 2026-12-01T21:34:05.441Z |
