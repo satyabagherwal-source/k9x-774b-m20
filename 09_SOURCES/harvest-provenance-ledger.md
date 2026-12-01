@@ -14963,3 +14963,5 @@ Every entry in this ledger must capture:
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `1a4ac332` | Multi-dimensional audit evidence | 2026-12-01T09:06:05.669Z |
 | `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `f9528b7c` | Multi-dimensional audit evidence | 2026-12-01T09:17:34.464Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `39720911` | Multi-dimensional audit evidence | 2026-12-01T09:27:25.005Z |
+| `learn-github-crawlcove-hreflang-checker` | `https://github.com/CrawlCove/crawlcove-hreflang-checker` | `a836b0c9` | Multi-dimensional audit evidence | 2026-12-01T09:43:33.130Z |
+| `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `df5ccf38` | Multi-dimensional audit evidence | 2026-12-01T09:43:40.416Z |

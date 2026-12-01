@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source**: github ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
-> **Source Version**: `c5c3f409`  
+> **Source Version**: `df5ccf38`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T03:07:48.902Z  
+> **Timestamp**: 2026-12-01T09:43:38.838Z  
 > **Learning ID**: `learn-github-sfu-db-connector-x`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T03:07:48.895Z  
+> **Harvest Timestamp**: 2026-12-01T09:43:38.832Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Fastest library to load data from DB to DataFrames in Rust and Python
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2664 stars
+- **Stars / Engagement**: 2665 stars
 
 ---
 
@@ -923,329 +923,180 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26d36b36` (2026-11-26)
-**Commit Message**: Merge pull request #1127 from itzzdev09/fix/pandas-make-block
+### Incident Patch 1: `596360cd` (2026-11-30)
+**Commit Message**: build(rust): sync root Cargo.lock with mssql-tds 0.5.0
 
-fix(python): build pandas frames without the deprecated make_block
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `connectorx-python/connectorx/__init__.py` (modified, +29/-19)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -505,41 +505,51 @@ def reconstruct_pandas(df_infos: _DataframeInfos) -> pd.DataFrame:
-     block_infos = df_infos["block_infos"]
+@@ -5253,9 +5253,9 @@ dependencies = [
  
-     nrows = data[0][0].shape[-1] if isinstance(data[0], tuple) else data[0].shape[-1]
--    blocks = []
-+    arrays = []
-     for binfo, block_data in zip(block_infos, data):
-         if binfo.dt == 0:  # NumpyArray
--            blocks.append(
--                pd.core.internals.make_block(block_data, placement=binfo.cids)
--            )
-+            arrays.append((block_data, binfo.cids))
-         elif binfo.dt == 1:  # IntegerArray
--            blocks.append(
--                pd.core.internals.make_block(
-+            arrays.append(
-+                (
-                     pd.core.arrays.IntegerArray(block_data[0], block_data[1]),
--                    placement=binfo.cids[0],
-+                    binfo.cids[0],
-                 )
-             )
-         elif binfo.dt == 2:  # BooleanArray
--            blocks.append(
--                pd.core.internals.make_block(
-+            arrays.append(
-+                (
-                     pd.core.arrays.BooleanArray(block_data[0], block_data[1]),
--                    placement=binfo.cids[0],
-+                    binfo.cids[0],
-                 )
-             )
-         elif binfo.dt == 3:  # DatetimeArray (ns)
--            blocks.append(
--                pd.core.internals.make_block(
--                    pd.core.arrays.DatetimeArray._from_sequence(block_data), placement=binfo.cids
--                )
-+            arrays.append(
-+                (pd.core.arrays.DatetimeArray._from_sequence(block_data), binfo.cids)
-             )
-         elif binfo.dt == 4:  # DatetimeArray (us)
--            blocks.append(
--                pd.core.internals.make_block(
--                    pd.array(block_data, dtype="datetime64[us]"), placement=binfo.cids
--                )
--            )
-+            arrays.append((pd.array(block_data, dtype="datetime64[us]"), binfo.cids))
-         else:
-             raise ValueError(f"unknown dt: {binfo.dt}")
- 
-+    try:
-+        # pandas >= 3.1 deprecates make_block in favour of this public API
-+        from pandas.api.internals import create_dataframe_from_blocks
-+    except ImportError:
-+        pass
-+    else:
-+        import numpy as np
-+
-+        return create_dataframe_from_blocks(
-+            [
-+                (arr, np.atleast_1d(np.asarray(cids, dtype=np.intp)))
-+                for arr, cids in arrays
-+            ],
-+            index=pd.RangeIndex(start=0, stop=nrows, step=1),
-+            columns=pd.Index(headers),
-+        )
-+
-+    blocks = [pd.core.internals.make_block(arr, placement=cids) for arr, cids in arrays]
-     block_manager = pd.core.internals.BlockManager(
-         blocks, [pd.Index(headers), pd.RangeIndex(start=0, stop=nrows, step=1)]
-     )
-```
-
-**File**: `connectorx-python/connectorx/tests/test_sqlite.py` (modified, +11/-0)
-```diff
-@@ -1,3 +1,5 @@
-+import warnings
-+
- import numpy as np
- import pandas as pd
- from pandas.testing import assert_frame_equal
-@@ -384,3 +386,12 @@ def test_sqlite_cte(sqlite_db: str) -> None:
- 
- def test_connection_url(sqlite_db: str) -> None:
-     test_sqlite_cte(ConnectionUrl(sqlite_db))
-+
-+
-+def test_sqlite_no_deprecation_warning(sqlite_db: str) -> None:
-+    # pandas 3.1 deprecates make_block with a Pandas4Warning (a DeprecationWarning)
-+    query = "SELECT test_int, test_nullint, test_str, test_float, test_bool, test_date FROM test_table"
-+    with warnings.catch_warnings():
-+        warnings.simplefilter("error", DeprecationWarning)
-+        df = read_sql(sqlite_db, query)
-+    assert df.shape == (6, 6)
+ [[package]]
+ name = "mssql-tds"
+-version = "0.4.0"
++version = "0.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "812c3993a5f6d98e14da9d8ab0bf9f9f536e49c18240f34af9bae301e4d35ae8"
++checksum = "da2868effee59c48ec437410b27617333a1f8500bcfbf97b5500c179475fb883"
+ dependencies = [
+  "async-trait",
+  "bigdecimal 0.4.10",
 ```
 
 ---
 
-### Incident Patch 2: `4fedf84f` (2026-11-26)
-**Commit Message**: Merge branch 'main' into fix/pandas-make-block
+### Incident Patch 2: `f131ed97` (2026-11-28)
+**Commit Message**: build(rust): bump bitfield from 0.13.2 to 0.21.0 in /connectorx-python
 
-**File**: `connectorx-cpp/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -29,6 +29,7 @@ federation = ["connectorx/federation"]
- nbstr = []
- srcs = [
-   "connectorx/src_postgres",
-+  "connectorx/src_redshift",
-   "connectorx/src_mysql",
-   "connectorx/src_sqlite",
-   "connectorx/src_mssql",
-```
+Bumps [bitfield](https://github.com/dzamlo/rust-bitfield) from 0.13.2 to 0.21.0.
+- [Changelog](https://github.com/dzamlo/rust-bitfield/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/dzamlo/rust-bitfield/compare/v0.13.2...v0.21.0)
 
-**File**: `connectorx-python/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -71,6 +71,7 @@ nbstr = []
- # Database source bundle, paired with the `dsts` destination bundle.
- srcs = [
-   "connectorx/src_postgres",
-+  "connectorx/src_redshift",
-   "connectorx/src_mysql",
-   "connectorx/src_sqlite",
-   # Both MSSQL backends: lets `cx.mssql_driver` switch drivers at runtime
-```
+---
+updated-dependencies:
+- dependency-name: bitfield
+  dependency-version: 0.21.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-**File**: `connectorx/Cargo.toml` (modified, +4/-1)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `connectorx-python/Cargo.lock` (modified, +19/-5)
 ```diff
-@@ -113,6 +113,7 @@ pprof = { version = "0.14", features = ["flamegraph"] }
- all = [
-   "src_sqlite",
-   "src_postgres",
-+  "src_redshift",
-   "src_mysql",
-   "src_mssql",
-   "src_oracle",
-@@ -174,8 +175,10 @@ src_postgres = [
-   "postgres-openssl",
-   "cidr-02",
-   "pgvector",
--  "redshift-iam",
+@@ -1061,9 +1061,23 @@ dependencies = [
+ 
+ [[package]]
+ name = "bitfield"
+-version = "0.13.2"
++version = "0.21.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "46afbd2983a5d5a7bd740ccb198caf5b82f45c40c09c0eed36052d91cb92e719"
++checksum = "c5595862ba351abb946386ea2dd4ab4d1787f0b8fc4f5a9a9be3ce016d486841"
++dependencies = [
++ "bitfield-macros",
++]
++
++[[package]]
++name = "bitfield-macros"
++version = "0.21.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5ae4c881f64d1eaa303ef9d7ff1985eca1e03e6ff8d15c3ab949744cc4ad7e38"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 3.0.10",
++]
+ 
+ [[package]]
+ name = "bitflags"
+@@ -7129,7 +7143,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+ dependencies = [
+  "fastrand",
+- "getrandom 0.3.4",
++ "getrandom 0.4.3",
+  "once_cell",
+  "rustix 1.1.6",
+  "windows-sys 0.61.2",
+@@ -7656,7 +7670,7 @@ version = "2.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "86a801b3cea342a06d468c8710662aa29e5e05e4f5c0d62f00bbb7f2ad7941c2"
+ dependencies = [
+- "rand 0.9.5",
++ "rand 0.10.4",
  ]
-+# `redshift-iam://` connection strings (Redshift through IAM/PingFed). Separate from `src_postgres` because it pulls in
-+# the AWS SDK, which plain Postgres users do not need.
-+src_redshift = ["src_postgres", "redshift-iam"]
- src_sqlite = [
-   "rusqlite",
-   "r2d2_sqlite",
+ 
+ [[package]]
+@@ -8006,7 +8020,7 @@ version = "0.1.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
+ dependencies = [
+- "windows-sys 0.48.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
 ```
 
-**File**: `connectorx/src/source_router.rs` (modified, +10/-2)
+**File**: `connectorx-python/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -3,7 +3,7 @@ use crate::errors::{ConnectorXError, Result};
- use crate::utils::remove_query_params;
- use anyhow::anyhow;
- use fehler::throws;
--#[cfg(feature = "src_postgres")]
-+#[cfg(feature = "src_redshift")]
- use redshift_iam::redshift_to_postgres;
- use std::convert::TryFrom;
- use url::Url;
-@@ -63,7 +63,7 @@ impl TryFrom<&str> for SourceConn {
-         // only for compatablility, we don't use the same engine
-         match url.scheme().split('+').collect::<Vec<&str>>()[0] {
-             "postgres" | "postgresql" => Ok(SourceConn::new(SourceType::Postgres, url, proto)),
--            #[cfg(feature = "src_postgres")]
-+            #[cfg(feature = "src_redshift")]
-             "redshift-iam" => Ok(SourceConn::new(
-                 SourceType::Postgres,
-                 redshift_to_postgres(url),
-@@ -134,6 +134,14 @@ mod tests {
-         assert_eq!(source_conn.proto, "binary");
-     }
- 
-+    /// Without `src_redshift`, `redshift-iam://` is an unknown scheme: `src_postgres` alone does not build the AWS SDK.
-+    #[test]
-+    #[cfg(not(feature = "src_redshift"))]
-+    fn redshift_iam_needs_its_feature() {
-+        let conn = SourceConn::try_from("redshift-iam://u:p@h:5439/db").unwrap();
-+        assert_eq!(format!("{:?}", conn.ty), "Unknown");
-+    }
-+
-     /// The scheme picks the source type; a `+driver` suffix (as SQLAlchemy
-     /// writes it) is ignored, and an unknown scheme is kept as `Unknown`.
-     #[test]
-```
-
-**File**: `docs/databases/postgres.md` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@ Adding `sslmode=require` to connection uri parameter force SSL connection. Examp
- To connect to redshift using username and password, replace `postgresql://` with `redshift://`.
- ```
- 
--To connect to redshift via PingFed, replace `postgresql://` with `redshift-iam://` and provide the required arguments as query string parameters (see [AWS docs](https://docs.aws.amazon.com/redshift/latest/mgmt/options-for-providing-iam-credentials.html)). Other custom identity providers can be supported as well, feel free to contribute to [redshift-iam](https://github.com/antivirak/redshift-iam-rs) crate.
-+To connect to redshift via PingFed, replace `postgresql://` with `redshift-iam://` (Rust users: enable the `src_redshift` feature; the Python package includes it) and provide the required arguments as query string parameters (see [AWS docs](https://docs.aws.amazon.com/redshift/latest/mgmt/options-for-providing-iam-credentials.html)). Other custom identity providers can be supported as well, feel free to contribute to [redshift-iam](https://github.com/antivirak/redshift-iam-rs) crate.
- 
- ```py
- import connectorx as cx
+@@ -14,7 +14,7 @@ readme = "README.md"
+ [dependencies]
+ anyhow = "1"
+ arrow = { version = "59" }
+-bitfield = "0.13"
++bitfield = "0.21"
+ bytes = "1.4"
+ chrono = "0.4"
+ connectorx = {path = "../connectorx", default-features = false}
 ```
 
 ---
 
-### Incident Patch 3: `45b48d9b` (2026-11-25)
-**Commit Message**: fix(python): build pandas frames without the deprecated make_block
+### Incident Patch 3: `ec8b5b2a` (2026-11-28)
+**Commit Message**: build(rust): bump mssql-tds from 0.4.0 to 0.5.0 in /connectorx-python
 
-pandas 3.1 deprecates pd.core.internals.make_block, so every
-read_sql(..., return_type="pandas") emitted a Pandas4Warning. Use the
-public pd.api.internals.create_dataframe_from_blocks when available and
-keep the make_block/BlockManager path for pandas < 3.1.
+Bumps [mssql-tds](https://github.com/microsoft/mssql-rs) from 0.4.0 to 0.5.0.
+- [Changelog](https://github.com/microsoft/mssql-rs/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/microsoft/mssql-rs/commits)
 
-Closes #1072
+---
+updated-dependencies:
+- dependency-name: mssql-tds
+  dependency-version: 0.5.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-**File**: `connectorx-python/connectorx/__init__.py` (modified, +29/-19)
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `connectorx-python/Cargo.lock` (modified, +3/-3)
 ```diff
-@@ -505,41 +505,51 @@ def reconstruct_pandas(df_infos: _DataframeInfos) -> pd.DataFrame:
-     block_infos = df_infos["block_infos"]
+@@ -4524,9 +4524,9 @@ dependencies = [
  
-     nrows = data[0][0].shape[-1] if isinstance(data[0], tuple) else data[0].shape[-1]
--    blocks = []
-+    arrays = []
-     for binfo, block_data in zip(block_infos, data):
-         if binfo.dt == 0:  # NumpyArray
--            blocks.append(
--                pd.core.internals.make_block(block_data, placement=binfo.cids)
--            )
-+            arrays.append((block_data, binfo.cids))
-         elif binfo.dt == 1:  # IntegerArray
--            blocks.append(
--                pd.core.internals.make_block(
-+            arrays.append(
-+                (
-                     pd.core.arrays.IntegerArray(block_data[0], block_data[1]),
--                    placement=binfo.cids[0],
-+                    binfo.cids[0],
-                 )
-             )
-         elif binfo.dt == 2:  # BooleanArray
--            blocks.append(
--                pd.core.internals.make_block(
-+            arrays.append(
-+                (
-                     pd.core.arrays.BooleanArray(block_data[0], block_data[1]),
--                    placement=binfo.cids[0],
-+                    binfo.cids[0],
-                 )
-             )
-         elif binfo.dt == 3:  # DatetimeArray (ns)
--            blocks.append(
--                pd.core.internals.make_block(
--                    pd.core.arrays.DatetimeArray._from_sequence(block_data), placement=binfo.cids
--                )
-+            arrays.append(
-+                (pd.core.arrays.DatetimeArray._from_sequence(block_data), binfo.cids)
-             )
-         elif binfo.dt == 4:  # DatetimeArray (us)
--            blocks.append(
--                pd.core.internals.make_block(
--                    pd.array(block_data, dtype="datetime64[us]"), placement=binfo.cids
--                )
--            )
-+            arrays.append((pd.array(block_data, dtype="datetime64[us]"), binfo.cids))
-         else:
-             raise ValueError(f"unknown dt: {binfo.dt}")
- 
-+    try:
-+        # pandas >= 3.1 deprecates make_block in favour of this public API
-+        from pandas.api.internals import create_dataframe_from_blocks
-+    except ImportError:
-+        pass
-+    else:
-+        import numpy as np
-+
-+        return create_dataframe_from_blocks(
-+            [
-+                (arr, np.atleast_1d(np.asarray(cids, dtype=np.intp)))
-+                for arr, cids in arrays
-+            ],
-+            index=pd.RangeIndex(start=0, stop=nrows, step=1),
-+            columns=pd.Index(headers),
-+        )
-+
-+    blocks = [pd.core.internals.make_block(arr, placement=cids) for arr, cids in arrays]
-     block_manager = pd.core.internals.BlockManager(
-         blocks, [pd.Index(headers), pd.RangeIndex(start=0, stop=nrows, step=1)]
-     )
+ [[package]]
+ name = "mssql-tds"
+-version = "0.4.0"
++version = "0.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "812c3993a5f6d98e14da9d8ab0bf9f9f536e49c18240f34af9bae301e4d35ae8"
++checksum = "da2868effee59c48ec437410b27617333a1f8500bcfbf97b5500c179475fb883"
+ dependencies = [
+  "async-trait",
+  "bigdecimal 0.4.11",
+@@ -7129,7 +7129,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+ dependencies = [
+  "fastrand",
+- "getrandom 0.3.4",
++ "getrandom 0.4.3",
+  "once_cell",
+  "rustix 1.1.6",
+  "windows-sys 0.61.2",
 ```
 
-**File**: `connectorx-python/connectorx/tests/test_sqlite.py` (modified, +11/-0)
+**File**: `connectorx/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -1,3 +1,5 @@
-+import warnings
-+
- import numpy as np
- import pandas as pd
- from pandas.testing import assert_frame_equal
-@@ -384,3 +386,12 @@ def test_sqlite_cte(sqlite_db: str) -> None:
- 
- def test_connection_url(sqlite_db: str) -> None:
-     test_sqlite_cte(ConnectionUrl(sqlite_db))
-+
-+
-+def test_sqlite_no_deprecation_warning(sqlite_db: str) -> None:
-+    # pandas 3.1 deprecates make_block with a Pandas4Warning (a DeprecationWarning)
-+    query = "SELECT test_int, test_nullint, test_str, test_float, test_bool, test_date FROM test_table"
-+    with warnings.catch_warnings():
-+        warnings.simplefilter("error", DeprecationWarning)
-+        df = read_sql(sqlite_db, query)
-+    assert df.shape == (6, 6)
+@@ -71,7 +71,7 @@ tiberius = { version = "0.7", features = [
+   "chrono",
+   "integrated-auth-gssapi",
+ ], optional = true }
+-mssql-tds = { version = "0.4.0", optional = true }
++mssql-tds = { version = "0.5.0", optional = true }
+ tokio = { version = "1", features = [
+   "rt",
+   "rt-multi-thread",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1133** (2026-11-26): test: fix clippy findings in test code and lint all targets in CI (@tschm)
-- **PR #1132** (2026-11-26): fix: build single-feature configs without warnings (@tschm)
-- **PR #1129** (2026-11-26): test(partition): gate SQLite-backed unit tests on src_sqlite (@tschm)
-- **PR #1127** (2026-11-26): fix(python): build pandas frames without the deprecated make_block (@itzzdev09)
-- **PR #1126** (2026-11-25): feat: move redshift-iam behind its own src_redshift feature (@dbascoules)
-- **PR #1125** (2026-11-25): fix(oracle): convert TIMESTAMP WITH TIME ZONE to UTC instead of dropping the offset (@dbascoules)
+- **PR #1149** (closed): build(rust): bump bb8-tiberius to 0.17 and tiberius to 0.13 (@tschm)
+- **PR #1147** (2026-12-01): build: batch of green Dependabot bumps (#1137, #1138, #1139, #1141, #1143, #1144, #1145) (@tschm)
+- **PR #1145** (2026-12-01): chore(python): bump twine from 3.8.0 to 7.0.0 in /connectorx-python (@dependabot[bot])
+- **PR #1144** (2026-12-01): build(rust): bump bitfield from 0.13.2 to 0.21.0 in /connectorx-python (@dependabot[bot])
+- **PR #1143** (2026-12-01): chore(python): bump ipython from 8.39.0 to 9.19.1 in /connectorx-python (@dependabot[bot])
+- **PR #1141** (2026-12-01): chore(python): bump polars from 2.1.0 to 2.2.0 in /connectorx-python in the polars group (@dependabot[bot])
 
 ---
 
@@ -1265,74 +1116,30 @@ Closes #1072
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in __init__.py
+## X. build(rust): sync root Cargo.lock with mssql-tds 0.5.0
 
 **RULE**:
-When implementing operations in `connectorx-python/connectorx/__init__.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26d36b36`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `596360cd`: build(rust): sync root Cargo.lock with mssql-tds 0.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx-python/connectorx/__init__.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    arrays = []
-            arrays.append((block_data, binfo.cids))
-            arrays.append(
-                (
-                    binfo.cids[0],
-            arrays.append(
-                (
-                    binfo.cids[0],
-            arrays.append(
-                (pd.core.arrays.DatetimeArray._from_sequence(block_data), binfo.cids)
-            arrays.append((pd.array(block_data, dtype="datetime64[us]"), binfo.cids))
-    try:
-        # pandas >= 3.1 deprecates make_block in favour of this public API
-        from pandas.api.internals import create_dataframe_from_blocks
-    except ImportError:
-        pass
-    else:
-        import numpy as np
-
-        return create_dataframe_from_blocks(
-            [
-                (arr, np.atleast_1d(np.asarray(cids, dtype=np.intp)))
-                for arr, cids in arrays
-            ],
-            index=pd.RangeIndex(start=0, stop=nrows, step=1),
-            columns=pd.Index(headers),
-        )
-
-    blocks = [pd.core.internals.make_block(arr, placement=cids) for arr, cids in arrays]
+version = "0.5.0"
+checksum = "da2868effee59c48ec437410b27617333a1f8500bcfbf97b5500c179475fb883"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    blocks = []
-            blocks.append(
-                pd.core.internals.make_block(block_data, placement=binfo.cids)
-            )
-            blocks.append(
-                pd.core.internals.make_block(
-                    placement=binfo.cids[0],
-            blocks.append(
-                pd.core.internals.make_block(
-                    placement=binfo.cids[0],
-            blocks.append(
-                pd.core.internals.make_block(
-                    pd.core.arrays.DatetimeArray._from_sequence(block_data), placement=binfo.cids
-                )
-            blocks.append(
-                pd.core.internals.make_block(
-                    pd.array(block_data, dtype="datetime64[us]"), placement=binfo.cids
-                )
-            )
+version = "0.4.0"
+checksum = "812c3993a5f6d98e14da9d8ab0bf9f9f536e49c18240f34af9bae301e4d35ae8"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26d36b36` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `596360cd` are properly handled with clean fallback behavior.

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T09:27:32.530Z",
+  "last_updated": "2026-12-01T09:43:49.871Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-01T09:27:31.411Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-01T09:27:30.383Z",
+      "processed_at": "2026-12-01T09:43:48.532Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3088,7 +3088,7 @@
       "staged_for_review": 0
     },
     "sfu-db-connector-x-learnings.md": {
-      "processed_at": "2026-11-27T03:07:56.675Z",
+      "processed_at": "2026-12-01T09:43:46.322Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3123,8 +3123,8 @@
       "staged_for_review": 1
     },
     "crawlcove-crawlcove-hreflang-checker-learnings.md": {
-      "processed_at": "2026-11-20T05:08:24.441Z",
-      "promoted_canonical": 1,
+      "processed_at": "2026-12-01T09:43:44.447Z",
+      "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "shifthackz-stable-diffusion-kmp-learnings.md": {
@@ -4178,7 +4178,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 6423,
+  "total_dossiers_evaluated": 6426,
   "total_canonical_promoted": 652,
-  "total_staged_for_review": 4829
+  "total_staged_for_review": 4832
 }

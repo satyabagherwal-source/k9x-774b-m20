@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T09:27:32.338Z",
+  "last_updated": "2026-12-01T09:43:49.615Z",
   "total_verified_learnings": 9173,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28408,
+  "total_items": 28412,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c090b8f9fa9508ed7725c19e0622d4e969d9039493f9d023c4fa4e0cd7f945dd",
+      "content_hash": "26aba4c4e0f409c0531972a255a4b2153ff5ab4a0c8477ec950a98c69f647eae",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T09:27:30.973Z"
+      "persisted_at": "2026-12-01T09:43:49.328Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec8b579ac50ca14aef1a2c570a18b1adac96f0a9ce9db28337b9a1cbc67900dd",
+      "content_hash": "3e81b90fd3e367761e11f92b31f140b49516b953ce0d8b0f2c08c2013c8f922e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T09:27:31.188Z"
+      "persisted_at": "2026-12-01T09:43:49.615Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -257994,8 +257994,8 @@
       "slug": "sfu-db-connector-x",
       "platform": "github",
       "source_url": "https://github.com/sfu-db/connector-x",
-      "source_version": "c5c3f409",
-      "content_hash": "f072771fc5dafcb1f09a896ab909de98640e3076e376bfdf892be29bf26e526c",
+      "source_version": "df5ccf38",
+      "content_hash": "efefd3468f1b5e4fea2a7dc80f812ff669965e62d50f919a37fb7f6ce2c45822",
       "dossier_path": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
       "promoted_rules": [
@@ -258033,6 +258033,11 @@
           "number": 10816,
           "title": "Empirical Invariant Guard in __init__.py",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11545,
+          "title": "build(rust): sync root Cargo.lock with mssql-tds 0.5.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258040,7 +258045,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T03:07:50.099Z",
+      "verified_at": "2026-12-01T09:43:40.078Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258144,10 +258149,10 @@
       "relative_path": "08_VERIFICATION/sfu-db-connector-x-verification-protocol-empirical-defect-shield-for-sfu-db-conn.md",
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db/connector-x",
       "repository": "sfu-db/connector-x",
-      "source_version": "c5c3f409",
-      "content_hash": "12fcea1388d9ce2655cf1fe716693628154c2d0443b189bdd2edf239086bf849",
+      "source_version": "df5ccf38",
+      "content_hash": "f05ef8dc8f2e53e533a19169b5cd7af6f95ab03d98088af023bdaea39d02f597",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T03:07:51.311Z"
+      "persisted_at": "2026-12-01T09:43:41.356Z"
     },
     "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -258193,9 +258198,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sfu-db-connector-x-learnings",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "30cacd1011205144e44433bbf57ec6838313b9fc47f02055cae01284007d277a",
+      "content_hash": "51ad3f9b4d870226de74c4d9548eed8e06ea4ed7e95b3e3ee480ff4347752c8f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T03:07:57.880Z"
+      "persisted_at": "2026-12-01T09:43:48.237Z"
     },
     "learn-huggingface-webai-official-twil-8b": {
       "learning_id": "learn-huggingface-webai-official-twil-8b",
@@ -260204,14 +260209,19 @@
       "slug": "crawlcove-crawlcove-hreflang-checker",
       "platform": "github",
       "source_url": "https://github.com/CrawlCove/crawlcove-hreflang-checker",
-      "source_version": "e5c444d2",
-      "content_hash": "f1e63dd159add14564ae0660b1d4fac600bd2f2104fbfff7cc5b9239981b9e6c",
+      "source_version": "a836b0c9",
+      "content_hash": "ec6f8fc2cd5e2fc0b275ba30e9bd8885ee585029f2899c97e22ec282b954adb9",
       "dossier_path": "07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crawlcove-crawlcove-hreflang-checker-learnings.md",
       "promoted_rules": [
         {
           "number": 8690,
           "title": "Crawl Cove banner",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11544,
+          "title": "Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -260220,7 +260230,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-20T05:07:43.472Z",
+      "verified_at": "2026-12-01T09:43:32.787Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -260274,10 +260284,10 @@
       "relative_path": "08_VERIFICATION/crawlcove-crawlcove-hreflang-checker-verification-protocol-empirical-defect-shie.md",
       "title": "Verification Protocol: Empirical Defect Shield for CrawlCove/hreflang-checker",
       "repository": "CrawlCove/hreflang-checker",
-      "source_version": "e5c444d2",
-      "content_hash": "7561ceccc633d9295ae62b8b2fa09b22bf93e25baeb1a729f8b45d79c9309ad0",
+      "source_version": "a836b0c9",
+      "content_hash": "131def621b9486b06a63cb3b449767818206c9c0d2fb73510ac54f75153420ec",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T05:07:44.402Z"
+      "persisted_at": "2026-12-01T09:43:34.115Z"
     },
     "candidate_directive-readme-crawl-cove-banner": {
       "item_id": "candidate_directive-readme-crawl-cove-banner",
@@ -260311,9 +260321,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crawlcove-crawlcove-hreflang-checker-learnings",
       "repository": "crawlcove-crawlcove-hreflang-checker-learnings",
       "source_version": "HEAD",
-      "content_hash": "131929c59295789b8836f26ea7e3258ac24e8b9e2eb3605cb2f513316e2bf619",
+      "content_hash": "cf318e43e8f3c7454c4aa3db3ea1933aba1589b1151cfa3df01d35d36433d45f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-20T05:08:25.591Z"
+      "persisted_at": "2026-12-01T09:43:46.024Z"
     },
     "learn-github-crate-ci-typos": {
       "learning_id": "learn-github-crate-ci-typos",
@@ -309961,10 +309971,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-crawlcove-crawlcove-hreflang-checker-search-distribution-intelligence-crawlcove-.md",
       "title": "Search & Distribution Intelligence: CrawlCove/hreflang-checker Core Invariants",
       "repository": "CrawlCove/hreflang-checker",
-      "source_version": "e5c444d2",
-      "content_hash": "79698588d8e90c8a0db6159a05beee6074209be0e972096a95df9fedc555df5c",
+      "source_version": "a836b0c9",
+      "content_hash": "81706eaed94a1d226886b39ca737a3d6627fe825064c42dcb8be6a24247b2093",
       "domain_letter": "J",
-      "persisted_at": "2026-11-20T05:07:44.190Z"
+      "persisted_at": "2026-12-01T09:43:33.805Z"
     },
     "candidate_directive-readme-keyword-led-first-screen-animated-demo-recorded-against-seo-test-site": {
       "item_id": "candidate_directive-readme-keyword-led-first-screen-animated-demo-recorded-against-seo-test-site",
@@ -309986,9 +309996,9 @@
       "title": "Search & Distribution Intelligence: crawlcove-crawlcove-hreflang-checker-learnings Core Invariants",
       "repository": "crawlcove-crawlcove-hreflang-checker-learnings",
       "source_version": "HEAD",
-      "content_hash": "8cee0cd05bd9b946b1d2a943445a5bd7196e1aa055a8f6646bd77478402ff66c",
+      "content_hash": "fa63bd8175975e9931ef0a9e8bd3bfb3f20bd459a400bb38a64c1b49dbae465c",
       "domain_letter": "J",
-      "persisted_at": "2026-11-20T05:08:25.392Z"
+      "persisted_at": "2026-12-01T09:43:45.739Z"
     },
     "rule-9515": {
       "learning_id": "rule-9515",
@@ -328366,10 +328376,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sfu-db-connector-x-architecture-intelligence-sfu-db-connector-x-core-invariants.md",
       "title": "Architecture Intelligence: sfu-db/connector-x Core Invariants",
       "repository": "sfu-db/connector-x",
-      "source_version": "68c2c3ad",
-      "content_hash": "512d3705dc8f2f7c58848bf59bd3335be669016a81016bd668b5381c43f144d3",
+      "source_version": "df5ccf38",
+      "content_hash": "24fd5957a0f92d8950fade9c996f8d3390612936e3ffe0383ea4b4897a5f4595",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T08:22:45.245Z"
+      "persisted_at": "2026-12-01T09:43:41.071Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-sfu-db-connector-x-learnings-core-invariants",
@@ -357283,9 +357293,9 @@
       "title": "Architecture Intelligence: sfu-db-connector-x-learnings Core Invariants",
       "repository": "sfu-db-connector-x-learnings",
       "source_version": "HEAD",
-      "content_hash": "03312db8574a8259145eb19ffbec76eb72a5c6d65ad283504c4b6249c6e2148e",
+      "content_hash": "d4b846fa1fea3521b7d79a54c1e2515753bb96683a478e48f849bf18d917eca3",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T08:26:42.111Z"
+      "persisted_at": "2026-12-01T09:43:47.940Z"
     },
     "rule-10632": {
       "learning_id": "rule-10632",
@@ -364327,13 +364337,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-U4E3-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-F383-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f275680eb49074220b5d85fde0b7904c6a106fb96835fd79f9efffdafff697b1",
+      "content_hash": "1dbdd21842c28c2ec09527b86348c02f0a210f6b727a4f7a9e5880791eda6c3f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T09:27:30.750Z"
+      "persisted_at": "2026-12-01T09:43:49.017Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -391797,6 +391807,58 @@
       "content_hash": "058817fa82a55810a6304beea8f5242c37d4a996f3f57f845f6042ab72f4229b",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T09:27:29.701Z"
+    },
+    "rule-11544": {
+      "learning_id": "rule-11544",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11544,
+      "title": "Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign",
+      "source_url": "https://github.com/CrawlCove/crawlcove-hreflang-checker",
+      "source_version": "a836b0c9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T09:43:32.787Z"
+    },
+    "candidate_directive-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign": {
+      "item_id": "candidate_directive-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F0GE-links-to-crawlcove-com-utm_medium-referral-repo-name-in-utm_campaign.md",
+      "title": "Links to crawlcove.com: utm_medium=referral, repo name in utm_campaign",
+      "repository": "crawlcove-crawlcove-hreflang-checker-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e9516d7ca910225e84ffc7a22c513f2f151e442f686bf1bd74e09b986c27437f",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-01T09:43:45.423Z"
+    },
+    "rule-11545": {
+      "learning_id": "rule-11545",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11545,
+      "title": "build(rust): sync root Cargo.lock with mssql-tds 0.5.0",
+      "source_url": "https://github.com/sfu-db/connector-x",
+      "source_version": "df5ccf38",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T09:43:40.078Z"
+    },
+    "candidate_directive-build-rust-sync-root-cargo-lock-with-mssql-tds-0-5-0": {
+      "item_id": "candidate_directive-build-rust-sync-root-cargo-lock-with-mssql-tds-0-5-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-F261-build-rust-sync-root-cargo-lock-with-mssql-tds-0-5-0.md",
+      "title": "build(rust): sync root Cargo.lock with mssql-tds 0.5.0",
+      "repository": "sfu-db-connector-x-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ea4ce612bda953c6f6757542305696966d38523cd1ee8bac59da8ba417ece86c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T09:43:47.650Z"
     }
   },
   "ai-builder-brain": {

@@ -1873,10 +1873,10 @@
     "repository": "CrawlCove/hreflang-checker",
     "platform": "github",
     "sourceUrl": "https://github.com/CrawlCove/crawlcove-hreflang-checker",
-    "sourceVersion": "e5c444d2",
+    "sourceVersion": "a836b0c9",
     "license": "MIT",
-    "contentHash": "f1e63dd159add14564ae0660b1d4fac600bd2f2104fbfff7cc5b9239981b9e6c",
-    "lastHarvestedAt": "2026-11-20T05:07:43.706Z",
+    "contentHash": "ec6f8fc2cd5e2fc0b275ba30e9bd8885ee585029f2899c97e22ec282b954adb9",
+    "lastHarvestedAt": "2026-12-01T09:43:33.130Z",
     "learningId": "learn-github-crawlcove-hreflang-checker"
   },
   "alecxe-scrapy-fake-useragent": {
@@ -4673,10 +4673,10 @@
     "repository": "sfu-db/connector-x",
     "platform": "github",
     "sourceUrl": "https://github.com/sfu-db/connector-x",
-    "sourceVersion": "c5c3f409",
+    "sourceVersion": "df5ccf38",
     "license": "MIT",
-    "contentHash": "f072771fc5dafcb1f09a896ab909de98640e3076e376bfdf892be29bf26e526c",
-    "lastHarvestedAt": "2026-11-27T03:07:50.439Z",
+    "contentHash": "efefd3468f1b5e4fea2a7dc80f812ff669965e62d50f919a37fb7f6ce2c45822",
+    "lastHarvestedAt": "2026-12-01T09:43:40.416Z",
     "learningId": "learn-github-sfu-db-connector-x"
   },
   "stenciljs-core": {

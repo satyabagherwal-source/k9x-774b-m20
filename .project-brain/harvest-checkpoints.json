@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T09:27:25.014Z",
+  "last_updated": "2026-12-01T09:43:40.427Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2946,14 +2946,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crawlcove-hreflang-checker",
-      "content_hash": "f1e63dd159add14564ae0660b1d4fac600bd2f2104fbfff7cc5b9239981b9e6c",
-      "verified_at": "2026-11-20T05:07:43.748Z",
+      "content_hash": "ec6f8fc2cd5e2fc0b275ba30e9bd8885ee585029f2899c97e22ec282b954adb9",
+      "verified_at": "2026-12-01T09:43:33.141Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-20T05:07:43.748Z"
+      "last_updated": "2026-12-01T09:43:33.141Z"
     },
     "alecxe/scrapy-fake-useragent": {
       "repository": "alecxe/scrapy-fake-useragent",
@@ -7131,14 +7131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sfu-db-connector-x",
-      "content_hash": "f072771fc5dafcb1f09a896ab909de98640e3076e376bfdf892be29bf26e526c",
-      "verified_at": "2026-11-27T03:07:50.458Z",
+      "content_hash": "efefd3468f1b5e4fea2a7dc80f812ff669965e62d50f919a37fb7f6ce2c45822",
+      "verified_at": "2026-12-01T09:43:40.426Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T03:07:50.458Z"
+      "last_updated": "2026-12-01T09:43:40.426Z"
     },
     "stenciljs/core": {
       "repository": "stenciljs/core",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T09:27:25.011Z",
-  "total_cycles_completed": 14152,
-  "total_learnings_persisted": 14152,
-  "total_rules_promoted": 12505,
+  "last_updated": "2026-12-01T09:43:40.422Z",
+  "total_cycles_completed": 14154,
+  "total_learnings_persisted": 14154,
+  "total_rules_promoted": 12507,
   "history": [
-    {
-      "timestamp": "2026-11-30T19:05:49.824Z",
-      "repository": "restatedev/restate",
-      "learningId": "learn-github-restatedev-restate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T19:05:54.525Z",
-      "repository": "mikepenz/AboutLibraries",
-      "learningId": "learn-github-mikepenz-aboutlibraries",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T19:05:58.758Z",
       "repository": "envoyproxy/envoy",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T09:27:25.011Z",
       "repository": "trufflesecurity/trufflehog",
       "learningId": "learn-github-trufflesecurity-trufflehog",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T09:43:33.137Z",
+      "repository": "CrawlCove/hreflang-checker",
+      "learningId": "learn-github-crawlcove-hreflang-checker",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T09:43:40.422Z",
+      "repository": "sfu-db/connector-x",
+      "learningId": "learn-github-sfu-db-connector-x",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -14930,3 +14930,5 @@
 | `CYCLE-20261201-2KTC` | `2026-12-01T09:06:05.664Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11541` | Yes (`8dd428d8...`) |
 | `CYCLE-20261201-HCAI` | `2026-12-01T09:17:34.458Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11542` | Yes (`28763e6d...`) |
 | `CYCLE-20261201-TZYG` | `2026-12-01T09:27:25.000Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11543` | Yes (`96affa0d...`) |
+| `CYCLE-20261201-EQYT` | `2026-12-01T09:43:33.125Z` | `CrawlCove/hreflang-checker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11544` | Yes (`ec6f8fc2...`) |
+| `CYCLE-20261201-EWL7` | `2026-12-01T09:43:40.411Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11545` | Yes (`efefd346...`) |

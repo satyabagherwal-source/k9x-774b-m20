@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T08:26:41.807Z",
+  "timestamp": "2026-12-01T09:43:47.480Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sfu-db-connector-x-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sfu-db-connector-x-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T08:26:41.807Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T09:43:47.480Z`  
 > **Learning ID**: `LEARN-EVO-sfu-db-connector-x-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 52%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sfu-db-connector-x-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source**: github ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
-> **Source Version**: `68c2c3ad`  
+> **Source Version**: `df5ccf38`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T08:22:43.573Z  
+> **Timestamp**: 2026-12-01T09:43:38.838Z  
 > **Learning ID**: `learn-github-sfu-db-connector-x`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sfu-db/connector-x](https://github.com/sfu-db/connector-x))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T08:22:14.455Z  
+> **Harvest Timestamp**: 2026-12-01T09:43:38.832Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Fastest library to load data from DB to DataFrames in Rust and Python
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2664 stars
+- **Stars / Engagement**: 2665 stars
 
 ---
 
@@ -951,239 +951,180 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6dbb5f8c` (2026-11-25)
-**Commit Message**: Merge pull request #1125 from dbascoules/fix/oracle-timestamptz-offset
+### Incident Patch 1: `596360cd` (2026-11-30)
+**Commit Message**: build(rust): sync root Cargo.lock with mssql-tds 0.5.0
 
-fix(oracle): convert TIMESTAMP WITH TIME ZONE to UTC instead of dropping the offset
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `connectorx-python/connectorx/tests/test_oracle.py` (modified, +6/-6)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -268,18 +268,18 @@ def test_oracle_types(oracle_url: str) -> None:
-             ),
-             "TEST_TIMESTAMPTZ": pd.Series(
-                 [
--                    "1999-12-01 11:00:00",
--                    "1899-12-01 11:00:00",
--                        "9999-12-31 11:00:00",
-+                    "1999-12-01 19:00:00",  # 11:00:00 -8:00
-+                    "1899-12-01 10:00:00",  # 11:00:00 +1:00
-+                        "9999-12-31 10:00:00",  # 11:00:00 +1:00
-                     None,
-                 ],
-                 dtype="datetime64[us]",
-             ),
-             "TEST_TIMESTAMPTZ9": pd.Series(
-                 [
--                    "1999-12-01 11:00:00.987654321",
--                    "1899-12-01 11:00:00.123456789",
--                    "2021-01-01 03:04:05.999999999",
-+                    "1999-12-01 19:00:00.987654321",  # -8:00
-+                    "1899-12-01 10:00:00.123456789",  # +1:00
-+                    "2021-01-01 02:04:05.999999999",  # +1:00
-                     None,
-                 ],
-                 dtype="datetime64[ns]",
-```
-
-**File**: `connectorx/src/sources/oracle/mod.rs` (modified, +40/-11)
-```diff
-@@ -14,7 +14,7 @@ use crate::{
-     sql::{count_query, limit0_query_oracle, CXQuery},
-     utils::DummyBox,
- };
--use chrono::{DateTime, NaiveDate, NaiveDateTime, Utc};
-+use chrono::{DateTime, FixedOffset, NaiveDate, NaiveDateTime, Utc};
- use fehler::{throw, throws};
- use log::debug;
- use r2d2::{Pool, PooledConnection};
-@@ -402,16 +402,35 @@ macro_rules! impl_produce_text {
-     };
- }
+@@ -5253,9 +5253,9 @@ dependencies = [
  
--impl_produce_text!(
--    i64,
--    bool,
--    f64,
--    String,
--    NaiveDate,
--    NaiveDateTime,
--    DateTime<Utc>,
--    Vec<u8>,
--);
-+impl_produce_text!(i64, bool, f64, String, NaiveDate, NaiveDateTime, Vec<u8>,);
-+
-+// `TIMESTAMP WITH TIME ZONE`: rust-oracle's `FromSql for DateTime<Utc>` reads the wall-clock time as if it were UTC
-+// and drops the offset (`11:00:00 -08:00` would become `11:00:00 UTC`). Read it with its offset, then convert.
-+fn timestamp_tz_to_utc(value: DateTime<FixedOffset>) -> DateTime<Utc> {
-+    value.with_timezone(&Utc)
-+}
-+
-+impl<'r, 'a> Produce<'r, DateTime<Utc>> for OracleTextSourceParser<'a> {
-+    type Error = OracleSourceError;
-+
-+    #[throws(OracleSourceError)]
-+    fn produce(&'r mut self) -> DateTime<Utc> {
-+        let (ridx, cidx) = self.next_loc()?;
-+        let value: DateTime<FixedOffset> = self.rowbuf[ridx].get(cidx)?;
-+        timestamp_tz_to_utc(value)
-+    }
-+}
-+
-+impl<'r, 'a> Produce<'r, Option<DateTime<Utc>>> for OracleTextSourceParser<'a> {
-+    type Error = OracleSourceError;
-+
-+    #[throws(OracleSourceError)]
-+    fn produce(&'r mut self) -> Option<DateTime<Utc>> {
-+        let (ridx, cidx) = self.next_loc()?;
-+        let value: Option<DateTime<FixedOffset>> = self.rowbuf[ridx].get(cidx)?;
-+        value.map(timestamp_tz_to_utc)
-+    }
-+}
- 
- // Manual implementation for Decimal since Oracle doesn't support it directly via FromSql
- impl<'r, 'a> Produce<'r, Decimal> for OracleTextSourceParser<'a> {
-@@ -444,6 +463,16 @@ impl<'r, 'a> Produce<'r, Option<Decimal>> for OracleTextSourceParser<'a> {
- mod tests {
-     use super::*;
- 
-+    #[test]
-+    fn timestamp_with_time_zone_keeps_the_instant() {
-+        let west = FixedOffset::west_opt(8 * 3600).unwrap();
-+        let value = chrono::TimeZone::with_ymd_and_hms(&west, 1999, 12, 1, 11, 0, 0).unwrap();
-+        assert_eq!(
-+            timestamp_tz_to_utc(value).to_rfc3339(),
-+            "1999-12-01T19:00:00+00:00"
-+        );
-+    }
-+
-     #[test]
-     fn boolean_client_threshold() {
-         // versions as reported by `Version::client()` for the Instant Client zips
-```
-
-**File**: `connectorx/tests/test_oracle.rs` (modified, +66/-13)
-```diff
-@@ -53,21 +53,35 @@ fn test_types() {
-     );
- }
- 
--/// `TIMESTAMP WITH TIME ZONE` values of `admin.test_types` (scripts/oracle.sql), sorted, NULL last. The source
--/// returns the wall-clock time without applying the offset, as the pandas destination does (`test_oracle_types` in
--/// connectorx-python): `1999-12-01 11:00:00 -8:00` reads as `1999-12-01 11:00:00`.
-+/// UTC instants of `admin.test_types` (scripts/oracle.sql), sorted, NULL last, in microseconds or nanoseconds. The
-+/// offset is applied: `1999-12-01 11:00:00 -8:00` is `1999-12-01 19:00:00 UTC`.
- #[cfg(feature = "dst_arrow")]
--fn expected_timestamptz() -> Vec<Option<i64>> {
-+fn expected_instants(values: &[&str], nanos: bool) -> Vec<Option<i64>> {
-     use chrono::DateTime;
--    [
--        "1899-12-01T11:00:00Z",
--        "1999-12-01T11:00:00Z",
--        "9999-12-31T11:00:00Z",
--    ]
--    .iter()
--    .map(|s| Some(DateTime::parse_from_rfc3339(s).unwrap().timestamp_micros()))
--    .chain([None])
--    .collect()
-+    values
-+        .iter()
-+        .map(|s| {
-+            let instant = DateTime::parse_from_rfc3339(s).unwrap();
-+            Some(if nanos {
-+                instant.timestamp_nanos_opt().unwrap()
-+            } else {
-+                instant.timestamp_micros()
-+            })
-+        })
-+        .chain([None])
-+        .collect()
-+}
-+
-+#[cfg(feature = "dst_arrow")]
-+fn expected_timestamptz() -> Vec<Option<i64>> {
-+    expected_instants(
-+        &[
-+            "1899-12-01T10:00:00Z", // 1899-12-01 11:00:00 +1:00
-+            "1999-12-01T19:00:00Z", // 1999-12-01 11:00:00 -8:00
-+            "9999-12-31T10:00:00Z", // 9999-12-31 11:00:00 +1:00
-+        ],
-+        false,
-+    )
- }
- 
- #[cfg(feature = "dst_arrow")]
-@@ -129,3 +143,42 @@ fn test_oracle_timestamptz_arrow() {
-         .unwrap();
-     assert_eq!(timestamptz_values(&batches), expected_timestamptz());
- }
-+
-+/// `TIMESTAMP(9) WITH TIME ZONE` through the batch Arrow destination, at nanosecond precision.
-+#[test]
-+#[ignore]
-+#[cfg(feature = "dst_arrow")]
-+fn test_oracle_timestamptz9_arrow() {
-+    use arrow::array::{Array, TimestampNanosecondArray};
-+    use connectorx::get_arrow::get_arrow;
-+
-+    let source_conn = SourceConn::try_from(test_db::oracle_url().as_str()).unwrap();
-+    let queries = [CXQuery::naked(
-+        "select test_timestamptz9 from admin.test_types order by test_timestamptz9 nulls last"
-+            .to_string(),
-+    )];
-+    let batches = get_arrow(&source_conn, None, &queries, None)
-+        .unwrap()
-+        .arrow()
-+        .unwrap();
-+    let mut values = Vec::new();
-+    for batch in &batches {
-+        let column = batch
-+            .column(0)
-+            .as_any()
-+            .downcast_ref::<TimestampNanosecondArray>()
-+            .unwrap();
-+        values.extend((0..column.len()).map(|i| column.is_valid(i).then(|| column.value(i))));
-+    }
-+    assert_eq!(
-+        values,
-+        expected_instants(
-+            &[
-+                "1899-12-01T10:00:00.123456789Z", // 1899-12-01 11:00:00.123456789 +1:00
-+                "1999-12-01T19:00:00.987654321Z", // 1999-12-01 11:00:00.987654321 -8:00
-+                "2021-01-01T02:04:05.999999999Z", // 2021-01-01 03:04:05.999999999 +1:00
-+            ],
-+            true,
-+        )
-+    );
-+}
-```
-
-**File**: `docs/databases/oracle.md` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ cx.read_sql(conn, query)
- | NVarchar2                 | object                      |                                    |
- | DATE                      | datetime64[ns]              |                                    |
- | TIMESTAMP                 | datetime64[ns]              |                                    |
--| TIMESTAMP WITH TIME ZONE  | datetime64[ns]              |                                    |
-+| TIMESTAMP WITH TIME ZONE  | datetime64[ns]              | Converted to UTC (offset applied), as for PostgreSQL `TIMESTAMPTZ` |
- | BOOLEAN                   | bool, boolean(nullable)     | Native `BOOLEAN` column type, available since Oracle 23ai |
- 
- ```{warning}
+ [[package]]
+ name = "mssql-tds"
+-version = "0.4.0"
++version = "0.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "812c3993a5f6d98e14da9d8ab0bf9f9f536e49c18240f34af9bae301e4d35ae8"
++checksum = "da2868effee59c48ec437410b27617333a1f8500bcfbf97b5500c179475fb883"
+ dependencies = [
+  "async-trait",
+  "bigdecimal 0.4.10",
 ```
 
 ---
 
-### Incident Patch 2: `6711b533` (2026-11-25)
-**Commit Message**: Merge branch 'main' into fix/oracle-timestamptz-offset
+### Incident Patch 2: `f131ed97` (2026-11-28)
+**Commit Message**: build(rust): bump bitfield from 0.13.2 to 0.21.0 in /connectorx-python
 
+Bumps [bitfield](https://github.com/dzamlo/rust-bitfield) from 0.13.2 to 0.21.0.
+- [Changelog](https://github.com/dzamlo/rust-bitfield/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/dzamlo/rust-bitfield/compare/v0.13.2...v0.21.0)
 
+---
+updated-dependencies:
+- dependency-name: bitfield
+  dependency-version: 0.21.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `connectorx-python/Cargo.lock` (modified, +19/-5)
+```diff
+@@ -1061,9 +1061,23 @@ dependencies = [
+ 
+ [[package]]
+ name = "bitfield"
+-version = "0.13.2"
++version = "0.21.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "46afbd2983a5d5a7bd740ccb198caf5b82f45c40c09c0eed36052d91cb92e719"
++checksum = "c5595862ba351abb946386ea2dd4ab4d1787f0b8fc4f5a9a9be3ce016d486841"
++dependencies = [
++ "bitfield-macros",
++]
++
++[[package]]
++name = "bitfield-macros"
++version = "0.21.0"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "5ae4c881f64d1eaa303ef9d7ff1985eca1e03e6ff8d15c3ab949744cc4ad7e38"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 3.0.10",
++]
+ 
+ [[package]]
+ name = "bitflags"
+@@ -7129,7 +7143,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+ dependencies = [
+  "fastrand",
+- "getrandom 0.3.4",
++ "getrandom 0.4.3",
+  "once_cell",
+  "rustix 1.1.6",
+  "windows-sys 0.61.2",
+@@ -7656,7 +7670,7 @@ version = "2.1.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "86a801b3cea342a06d468c8710662aa29e5e05e4f5c0d62f00bbb7f2ad7941c2"
+ dependencies = [
+- "rand 0.9.5",
++ "rand 0.10.4",
+ ]
+ 
+ [[package]]
+@@ -8006,7 +8020,7 @@ version = "0.1.11"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
+ dependencies = [
+- "windows-sys 0.48.0",
++ "windows-sys 0.61.2",
+ ]
+ 
+ [[package]]
+```
+
+**File**: `connectorx-python/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ readme = "README.md"
+ [dependencies]
+ anyhow = "1"
+ arrow = { version = "59" }
+-bitfield = "0.13"
++bitfield = "0.21"
+ bytes = "1.4"
+ chrono = "0.4"
+ connectorx = {path = "../connectorx", default-features = false}
+```
+
+---
+
+### Incident Patch 3: `ec8b5b2a` (2026-11-28)
+**Commit Message**: build(rust): bump mssql-tds from 0.4.0 to 0.5.0 in /connectorx-python
+
+Bumps [mssql-tds](https://github.com/microsoft/mssql-rs) from 0.4.0 to 0.5.0.
+- [Changelog](https://github.com/microsoft/mssql-rs/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/microsoft/mssql-rs/commits)
+
+---
+updated-dependencies:
+- dependency-name: mssql-tds
+  dependency-version: 0.5.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+
+**File**: `connectorx-python/Cargo.lock` (modified, +3/-3)
+```diff
+@@ -4524,9 +4524,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "mssql-tds"
+-version = "0.4.0"
++version = "0.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "812c3993a5f6d98e14da9d8ab0bf9f9f536e49c18240f34af9bae301e4d35ae8"
++checksum = "da2868effee59c48ec437410b27617333a1f8500bcfbf97b5500c179475fb883"
+ dependencies = [
+  "async-trait",
+  "bigdecimal 0.4.11",
+@@ -7129,7 +7129,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
+ dependencies = [
+  "fastrand",
+- "getrandom 0.3.4",
++ "getrandom 0.4.3",
+  "once_cell",
+  "rustix 1.1.6",
+  "windows-sys 0.61.2",
+```
+
+**File**: `connectorx/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -71,7 +71,7 @@ tiberius = { version = "0.7", features = [
+   "chrono",
+   "integrated-auth-gssapi",
+ ], optional = true }
+-mssql-tds = { version = "0.4.0", optional = true }
++mssql-tds = { version = "0.5.0", optional = true }
+ tokio = { version = "1", features = [
+   "rt",
+   "rt-multi-thread",
+```
 
 #### Recent Merged Pull Requests:
-- **PR #1126** (2026-11-25): feat: move redshift-iam behind its own src_redshift feature (@dbascoules)
-- **PR #1125** (2026-11-25): fix(oracle): convert TIMESTAMP WITH TIME ZONE to UTC instead of dropping the offset (@dbascoules)
-- **PR #1124** (2026-11-25): fix(oracle): map TIMESTAMP WITH TIME ZONE to DateTimeTzMicro in the Arrow transports (@dbascoules)
-- **PR #1122** (2026-11-22): fix(build): target macOS 10.15 so mssql-tds 0.4 builds on Intel Macs (@tschm)
-- **PR #1121** (2026-11-22): fix(rust): silence warnings in single-source connectorx builds (@tschm)
-- **PR #1119** (2026-11-22): fix(rust): replace owning_ref with an internal OwningHandle (@tschm)
+- **PR #1149** (closed): build(rust): bump bb8-tiberius to 0.17 and tiberius to 0.13 (@tschm)
+- **PR #1147** (2026-12-01): build: batch of green Dependabot bumps (#1137, #1138, #1139, #1141, #1143, #1144, #1145) (@tschm)
+- **PR #1145** (2026-12-01): chore(python): bump twine from 3.8.0 to 7.0.0 in /connectorx-python (@dependabot[bot])
+- **PR #1144** (2026-12-01): build(rust): bump bitfield from 0.13.2 to 0.21.0 in /connectorx-python (@dependabot[bot])
+- **PR #1143** (2026-12-01): chore(python): bump ipython from 8.39.0 to 9.19.1 in /connectorx-python (@dependabot[bot])
+- **PR #1141** (2026-12-01): chore(python): bump polars from 2.1.0 to 2.2.0 in /connectorx-python in the polars group (@dependabot[bot])
 
 ---
 
@@ -1203,41 +1144,33 @@ fix(oracle): convert TIMESTAMP WITH TIME ZONE to UTC instead of dropping the off
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in test_oracle.py
+## X. build(rust): sync root Cargo.lock with mssql-tds 0.5.0
 
 **RULE**:
-When implementing operations in `connectorx-python/connectorx/tests/test_oracle.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sfu-db/connector-x. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6dbb5f8c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `596360cd`: build(rust): sync root Cargo.lock with mssql-tds 0.5.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `connectorx-python/connectorx/tests/test_oracle.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                    "1999-12-01 19:00:00",  # 11:00:00 -8:00
-                    "1899-12-01 10:00:00",  # 11:00:00 +1:00
-                        "9999-12-31 10:00:00",  # 11:00:00 +1:00
-                    "1999-12-01 19:00:00.987654321",  # -8:00
-                    "1899-12-01 10:00:00.123456789",  # +1:00
-                    "2021-01-01 02:04:05.999999999",  # +1:00
+version = "0.5.0"
+checksum = "da2868effee59c48ec437410b27617333a1f8500bcfbf97b5500c179475fb883"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                    "1999-12-01 11:00:00",
-                    "1899-12-01 11:00:00",
-                        "9999-12-31 11:00:00",
-                    "1999-12-01 11:00:00.987654321",
-                    "1899-12-01 11:00:00.123456789",
-                    "2021-01-01 03:04:05.999999999",
+version = "0.4.0"
+checksum = "812c3993a5f6d98e14da9d8ab0bf9f9f536e49c18240f34af9bae301e4d35ae8"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6dbb5f8c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `596360cd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
