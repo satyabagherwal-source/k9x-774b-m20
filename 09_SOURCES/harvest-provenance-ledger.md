@@ -15024,3 +15024,4 @@ Every entry in this ledger must capture:
 | `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `4b6fbb1a` | Multi-dimensional audit evidence | 2026-12-01T13:23:34.431Z |
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `13ef7915` | Multi-dimensional audit evidence | 2026-12-01T13:23:37.982Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `e546a047` | Multi-dimensional audit evidence | 2026-12-01T13:23:41.271Z |
+| `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-01T13:35:38.036Z |

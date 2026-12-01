@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-F862",
-    "timestamp": "2026-11-30T00:08:23.066Z",
-    "repository": "Qwen/Qwen-Image-2.1",
-    "learningId": "learn-huggingface-qwen-qwen-image-2-1",
-    "contentHash": "c48e7b6b2c53e96fa91ef71a98050cc60fa988aee57b47ab9c733f474b573e1e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-RY4P",
     "timestamp": "2026-11-30T00:18:16.585Z",
     "repository": "ai-sage/GigaAM-v4",
@@ -7492,6 +7477,21 @@
     "contentHash": "a2e5ecf37e7b75b6950ffcf28e7b8d7d3358f784daaa976f55414c09fbd7b433",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-P7HR",
+    "timestamp": "2026-12-01T13:35:38.031Z",
+    "repository": "Lightricks/LTX-2.5",
+    "learningId": "learn-huggingface-lightricks-ltx-2-5",
+    "contentHash": "8c4ac845dd92b8aba2797252147483643cd6e7d3c9247ebfefa075084bb87dd8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
