@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T12:04:01.860Z",
+  "updated_at": "2026-12-01T12:14:23.563Z",
   "stats": {
-    "total_discovered": 12316,
-    "approved_pending_harvest": 11686,
+    "total_discovered": 12318,
+    "approved_pending_harvest": 11688,
     "harvested_count": 0,
     "rejected_count": 630,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11720,
+      "COMMUNITY_AND_EXPERT": 11722,
       "OFFICIAL_DOCUMENTATION": 337,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -266572,6 +266572,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
         "fileName": "dkhamsing-open-source-ios-apps-learnings.md"
+      }
+    },
+    "SRC-D432F48C2586": {
+      "id": "SRC-D432F48C2586",
+      "url": "https://www.collinsdictionary.com/dictionary/english/basketful",
+      "title": "https://www.collinsdictionary.com/dictionary/english/basketful",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T12:14:23.479Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md",
+        "fileName": "automattic-harper-learnings.md"
+      }
+    },
+    "SRC-4725FD7C5A9D": {
+      "id": "SRC-4725FD7C5A9D",
+      "url": "https://dictionary.cambridge.org/dictionary/english/basketful",
+      "title": "https://dictionary.cambridge.org/dictionary/english/basketful",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T12:14:23.563Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md",
+        "fileName": "automattic-harper-learnings.md"
       }
     }
   }

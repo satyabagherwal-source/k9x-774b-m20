@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T12:04:03.708Z",
+  "last_updated": "2026-12-01T12:14:25.603Z",
   "total_records": 3081,
   "domains": {
     "A": {
@@ -12670,8 +12670,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "be195c8b25449621284c8d209c216cc6715641a6c1f59758fec2199a65e03db3",
-      "created_at": "2026-11-30T21:36:25.736Z"
+      "content_hash": "17766c9537eafc12257826d25c5f9bbab5ba1bd003136cc6cb2fe5199319cb5b",
+      "created_at": "2026-12-01T12:14:20.313Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -12765,8 +12765,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "36eb2a519493add279751e86210ffdd9ddfc99efa02cddb3c8cf9f77f000fc2e",
-      "created_at": "2026-11-30T21:36:35.826Z"
+      "content_hash": "11641d67afbd9152ef6c14d4dad3e30e9dc52fa214adbad6ffc56bc2e4a15b46",
+      "created_at": "2026-12-01T12:14:25.603Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -30085,8 +30085,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-R1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-research-knowledge-intelligence-deepseek-ai-deepseek-.md",
       "repository": "deepseek-ai/DeepSeek-R1",
-      "content_hash": "89e3f94a0a29ad6f0f56c3dd1337e7ca4fab6ab302c2626f3fae9e13a9e374db",
-      "created_at": "2026-11-30T02:07:43.368Z"
+      "content_hash": "a0e4d0cbb067f16e1fe6d7980c905f502cae2d933092da95ff690794e3fdfdd3",
+      "created_at": "2026-12-01T12:14:10.666Z"
     },
     "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-xerj-org-xerj-core-invariants",
@@ -30103,8 +30103,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-r1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-r1-learnings-research-knowledge-intelligence-hf-deepseek.md",
       "repository": "hf-deepseek-ai-deepseek-r1-learnings",
-      "content_hash": "508a0a4254c6ab876dde2dcbe945bee6d9eaf71c35f0ea6cbaef062b525da474",
-      "created_at": "2026-11-30T02:08:04.902Z"
+      "content_hash": "17069a5d43024f4f8ccc758a90642a033f959924e358d4c48085c2d6c7647886",
+      "created_at": "2026-12-01T12:14:24.827Z"
     },
     "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-jithin-sabu-purge-app-core-invariants",
@@ -31946,8 +31946,8 @@
       "title": "Research & Knowledge Intelligence: Automattic/harper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-research-knowledge-intelligence-automattic-harper-core-invaria.md",
       "repository": "Automattic/harper",
-      "content_hash": "e98e7da81659c794a9d2398c6ed1b9cef855054585a887db2bc54892bcdd3be7",
-      "created_at": "2026-12-01T04:21:05.397Z"
+      "content_hash": "3a92f50ce98e504c215409659ab9de36890e2b1756bbc938bd80fdd422c0543f",
+      "created_at": "2026-12-01T12:14:12.522Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -31964,8 +31964,8 @@
       "title": "Research & Knowledge Intelligence: automattic-harper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-learnings-research-knowledge-intelligence-automattic-harper-le.md",
       "repository": "automattic-harper-learnings",
-      "content_hash": "7326c966a84020857aaa0428a11528f2ac29bbca34e4f73452cb502d264d4723",
-      "created_at": "2026-12-01T04:21:19.934Z"
+      "content_hash": "5a3848e6751ea834b7d815850ea5102b4cdabba2de0afc147248dc583b64d05d",
+      "created_at": "2026-12-01T12:14:24.137Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in",

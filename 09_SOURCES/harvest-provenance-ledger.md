@@ -14995,3 +14995,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flux-1-dev` | `https://huggingface.co/black-forest-labs/FLUX.1-dev` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-01T12:03:45.585Z |
 | `learn-github-dkhamsing-open-source-ios-apps` | `https://github.com/dkhamsing/open-source-ios-apps` | `0b9d8e92` | Multi-dimensional audit evidence | 2026-12-01T12:03:53.589Z |
 | `learn-github-kube-rs-kube` | `https://github.com/kube-rs/kube` | `e4fac1b5` | Multi-dimensional audit evidence | 2026-12-01T12:03:57.048Z |
+| `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-01T12:14:10.416Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `d556d714` | Multi-dimensional audit evidence | 2026-12-01T12:14:12.019Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `e5bfd9a8` | Multi-dimensional audit evidence | 2026-12-01T12:14:19.841Z |

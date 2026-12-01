@@ -14962,3 +14962,6 @@
 | `CYCLE-20261201-F224` | `2026-12-01T12:03:45.580Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md` | Yes (`7eac3a40...`) |
 | `CYCLE-20261201-F88G` | `2026-12-01T12:03:53.584Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11563` | Yes (`ac9cca57...`) |
 | `CYCLE-20261201-FAWJ` | `2026-12-01T12:03:57.043Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11564` | Yes (`71cd20a1...`) |
+| `CYCLE-20261201-SG6J` | `2026-12-01T12:14:10.411Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md` | Yes (`c3fa51e8...`) |
+| `CYCLE-20261201-SHF3` | `2026-12-01T12:14:12.015Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11565` | Yes (`04245ba1...`) |
+| `CYCLE-20261201-SNGC` | `2026-12-01T12:14:19.836Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11566` | Yes (`1df547a7...`) |
