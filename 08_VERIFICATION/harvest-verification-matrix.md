@@ -15131,3 +15131,7 @@
 | `CYCLE-20261201-5HT2` | `2026-12-01T22:12:10.982Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11643` | Yes (`e485aa08...`) |
 | `CYCLE-20261201-5N1K` | `2026-12-01T22:12:17.768Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11644` | Yes (`8df95ae6...`) |
 | `CYCLE-20261201-5RS6` | `2026-12-01T22:12:23.910Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11645` | Yes (`2757c307...`) |
+| `CYCLE-20261201-I7VW` | `2026-12-01T22:22:04.652Z` | `bigscience/bloom` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md` | Yes (`16b2ebbe...`) |
+| `CYCLE-20261201-IB2U` | `2026-12-01T22:22:08.790Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11646` | Yes (`70c19d81...`) |
+| `CYCLE-20261201-IH2T` | `2026-12-01T22:22:16.565Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11647` | Yes (`7a83b8f5...`) |
+| `CYCLE-20261201-IHN0` | `2026-12-01T22:22:17.292Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11648` | Yes (`aef44ea0...`) |

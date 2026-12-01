@@ -15164,3 +15164,7 @@ Every entry in this ledger must capture:
 | `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `cb8916a0` | Multi-dimensional audit evidence | 2026-12-01T22:12:10.986Z |
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `c0c0dd27` | Multi-dimensional audit evidence | 2026-12-01T22:12:17.773Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `16aba5e9` | Multi-dimensional audit evidence | 2026-12-01T22:12:23.915Z |
+| `learn-huggingface-bigscience-bloom` | `https://huggingface.co/bigscience/bloom` | `hf-bigscie` | Multi-dimensional audit evidence | 2026-12-01T22:22:04.657Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `e6b95f7f` | Multi-dimensional audit evidence | 2026-12-01T22:22:08.795Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `b73f82f4` | Multi-dimensional audit evidence | 2026-12-01T22:22:16.570Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `cff37854` | Multi-dimensional audit evidence | 2026-12-01T22:22:17.296Z |

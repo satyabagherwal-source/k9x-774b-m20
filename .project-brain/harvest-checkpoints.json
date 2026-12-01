@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T22:12:23.924Z",
+  "last_updated": "2026-12-01T22:22:17.305Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1235,14 +1235,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-bigscience-bloom",
-      "content_hash": "e57ddcb84f4f74b1e6c553eba219f6c1b423ee5567a00a253774ff229bbb50b3",
-      "verified_at": "2026-11-30T13:24:38.695Z",
+      "content_hash": "16b2ebbe3e8a84045e19eeb566111c2b7b8844654c95bfaea59f0237a9773006",
+      "verified_at": "2026-12-01T22:22:04.665Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T13:24:38.695Z"
+      "last_updated": "2026-12-01T22:22:04.665Z"
     },
     "openai/gpt-oss-20b": {
       "repository": "openai/gpt-oss-20b",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "b3bef32101b2a3ede932c7317dfcfc9bce5ca3652e1d0beab40903ea99236264",
-      "verified_at": "2026-12-01T17:51:15.600Z",
+      "content_hash": "aef44ea06fff1c1e6bb1a7b704afec90cdb7ae6fd39ab10693a8b8c957ca6a22",
+      "verified_at": "2026-12-01T22:22:17.305Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T17:51:15.600Z"
+      "last_updated": "2026-12-01T22:22:17.305Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -7191,14 +7191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pulumi-pulumi",
-      "content_hash": "01aea2d397cde948eeda108cff80d9f1567fa3d9fba5bb8290eb1d69d281e2bc",
-      "verified_at": "2026-12-01T07:16:03.628Z",
+      "content_hash": "7a83b8f5ad4f166402cc6d8cd12c57a783a02e335f0c3ab27ea7d686edda0d4d",
+      "verified_at": "2026-12-01T22:22:16.579Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T07:16:03.628Z"
+      "last_updated": "2026-12-01T22:22:16.579Z"
     },
     "sqlpage/SQLPage": {
       "repository": "sqlpage/SQLPage",
@@ -8136,14 +8136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-embassy-rs-embassy",
-      "content_hash": "2dd20b06cce0b0c3f0f7ebe5b0723897046203eca9e281557e5619fa695b6b1b",
-      "verified_at": "2026-11-30T13:04:22.625Z",
+      "content_hash": "70c19d812804e232e8310775936f5438b1a5d424fe39337902b9a0bf1e97d128",
+      "verified_at": "2026-12-01T22:22:08.807Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T13:04:22.625Z"
+      "last_updated": "2026-12-01T22:22:08.808Z"
     },
     "jpush/aurora-imui": {
       "repository": "jpush/aurora-imui",

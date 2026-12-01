@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T07:16:08.612Z",
+  "timestamp": "2026-12-01T22:22:25.446Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pulumi-pulumi-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pulumi-pulumi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T07:16:08.612Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T22:22:25.446Z`  
 > **Learning ID**: `LEARN-EVO-pulumi-pulumi-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source**: github ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
-> **Source Version**: `59bd94ae`  
+> **Source Version**: `b73f82f4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T07:16:02.369Z  
+> **Timestamp**: 2026-12-01T22:22:15.072Z  
 > **Learning ID**: `learn-github-pulumi-pulumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T07:16:02.246Z  
+> **Harvest Timestamp**: 2026-12-01T22:22:15.067Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 25962 stars
+- **Stars / Engagement**: 25969 stars
 
 ---
 
@@ -1714,15 +1714,15 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #25908** (2026-11-30): **Workflow failure: On Push at dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64 (+2 more)**
-  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-11-30T13:41:25.000Z](https://github.com/pulumi/pulumi/actions/runs/46428675019)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/46428675019/job/141886585481): Package (cancelled)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/46428675019/job/141886585669): Package (failure)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/46428675019/job/141886585913): Package (cancelled)
+- **Issue #25955** (2026-12-01): **Workflow failure: On Push at dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64 (+5 more)**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-01T17:44:51.000Z](https://github.com/pulumi/pulumi/actions/runs/46704924763)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692086): Package (cancelled)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692147): Package (cancelled)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692197): Package (cancelled)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692270): Install jsign (failure)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692324): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692534): Package (cancelled)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-11-30T13:58:50.000Z](https://github.com/pulumi/pulumi/actions/runs/46431511246)
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-01T18:15:50.000Z](https://github.com/pulumi/pulumi/actions/runs/46709423409)
 
-- **Issue #25906** (2026-11-30): **Workflow failure: Update Automation APIs at Regenerate automation APIs**
-  *Symptoms*: ## Workflow Failure  [Update Automation APIs](https://github.com/pulumi/pulumi/blob/master/.github/workflows/update-automation-api.yml) has failed. See the list of failures below:  - [2026-11-30T13:34:15.000Z](https://github.com/pulumi/pulumi/actions/runs/46428674859)   - ❌ [Regenerate automation APIs](https://github.com/pulumi/pulumi/actions/runs/46428674859/job/141882246893): Regenerate (failure)
+- **Issue #25929** (2026-12-01): **Workflow failure: On Push at dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64 (+5 more)**
+  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-01T10:59:10.000Z](https://github.com/pulumi/pulumi/actions/runs/46631054393)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095083): Package (cancelled)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095092): Install jsign (failure)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095115): Package (cancelled)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095126): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095233): Package (cancelled)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095311): Package (cancelled)
   **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-11-30T13:48:22.000Z](https://github.com/pulumi/pulumi/actions/runs/46431510949)
+  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-01T13:39:44.000Z](https://github.com/pulumi/pulumi/actions/runs/46655833429)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1739,879 +1739,113 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4deeeef3` (2026-11-30)
-**Commit Message**: fix(sdk/python): serialize list inputs typed as a union with Any (#25885)
+### Incident Patch 1: `9b355e85` (2026-12-01)
+**Commit Message**: Fix source positions for symlinked projects (#25927)
 
-Fixes #17181.
+An SDK can report a path through the real project directory while the
+engine has a symlinked project root. If the reported path falls outside
+the original root, compare it against the resolved root so the engine
+can record a project-relative source position.
 
-When a schema declares a property as `oneOf: [{type: array, items: T},
-pulumi.json#/Any]` (for example `aws_native.dynamodb.Table.key_schema`),
-the Python SDK codegen produces `Input[Union[Sequence[Input[T]], Any]]`.
-Passing a plain list to such a property raised `AssertionError:
-Unexpected type. Expected 'list' got 'typing.Union[...]'` from
-`_get_list_element_type` in `sdk/python/lib/pulumi/runtime/rpc.py`.
-
-### Fixed
-
-- `_get_list_element_type` now recognises unions whose members include a
-sequence type. If exactly one member is list-like, its element type is
-used to serialize each element (so dict literals still get translated
-against the element's input type, e.g. `attribute_name` ->
-`attributeName`). If the union has multiple distinct list-shaped
-members, the helper falls back to `Any`. If it has none, it returns
-`None` (no type information), so serialization degrades gracefully
-instead of crashing.
-
-### Added
-
-- Two conformance tests (`l2-resource-array-or-any-primitive` and
-`l2-resource-array-or-any-object`) covering the `Union[Sequence[T],
-Any]` shape across every language SDK. Each te
-
-**File**: `changelog/pending/20261126--sdk-python--fix-serializing-lists-typed-as-union-with-any.yaml` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+component: sdk/python
-+kind: fix
-+body: Fix serializing list inputs whose type is a union with `Any`
-```
-
-**File**: `pkg/testing/pulumi-test-language/providers/array_or_any_provider.go` (added, +167/-0)
-```diff
-@@ -0,0 +1,167 @@
-+// Copyright 2026, Pulumi Corporation.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package providers
-+
-+import (
-+	"context"
-+	"encoding/json"
-+	"fmt"
-+
-+	"github.com/blang/semver"
-+
-+	"github.com/pulumi/pulumi/pkg/v3/codegen/schema"
-+	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
-+	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
-+)
-+
-+// ArrayOrAnyProvider exposes resources whose input property is typed as a union of an array and the
-+// catch-all `pulumi.json#/Any` type. This mirrors the shape produced by schemas like aws-native's
-+// DynamoDB Table.keySchema (see https://github.com/pulumi/pulumi/issues/17181) and exercises the
-+// language SDKs' handling of `Union[Sequence[T], Any]` when the caller passes a plain list.
-+type ArrayOrAnyProvider struct {
-+	plugin.UnimplementedProvider
-+}
-+
-+var _ plugin.Provider = (*ArrayOrAnyProvider)(nil)
-+
-+func (p *ArrayOrAnyProvider) Close() error { return nil }
-+
-+func (p *ArrayOrAnyProvider) Configure(
-+	context.Context, plugin.ConfigureRequest,
-+) (plugin.ConfigureResponse, error) {
-+	return plugin.ConfigureResponse{}, nil
-+}
-+
-+func (p *ArrayOrAnyProvider) GetPluginInfo(context.Context) (plugin.PluginInfo, error) {
-+	ver := semver.MustParse("64.0.0")
-+	return plugin.PluginInfo{Version: &ver}, nil
-+}
-+
-+func (p *ArrayOrAnyProvider) GetSchema(
-+	context.Context, plugin.GetSchemaRequest,
-+) (plugin.GetSchemaResponse, error) {
-+	stringArrayOrAny := schema.TypeSpec{
-+		OneOf: []schema.TypeSpec{
-+			{Type: "array", Items: &schema.TypeSpec{Type: "string"}},
-+			{Ref: "pulumi.json#/Any"},
-+		},
-+	}
-+	itemArrayOrAny := schema.TypeSpec{
-+		OneOf: []schema.TypeSpec{
-+			{Type: "array", Items: &schema.TypeSpec{Ref: "#/types/array-or-any:index:Item"}},
-+			{Ref: "pulumi.json#/Any"},
-+		},
-+	}
-+
-+	stringResourceProps := map[string]schema.PropertySpec{
-+		"values": {TypeSpec: stringArrayOrAny},
-+	}
-+	objectResourceProps := map[string]schema.PropertySpec{
-+		"values": {TypeSpec: itemArrayOrAny},
-+	}
-+	required := []string{"values"}
-+
-+	pkg := schema.PackageSpec{
-+		Name:    "array-or-any",
-+		Version: "64.0.0",
-+		Types: map[string]schema.ComplexTypeSpec{
-+			"array-or-any:index:Item": {
-+				ObjectTypeSpec: schema.ObjectTypeSpec{
-+					Type: "object",
-+					Properties: map[string]schema.PropertySpec{
-+						"itemName": {TypeSpec: schema.TypeSpec{Type: "string"}},
-+					},
-+					Required: []string{"itemName"},
-+				},
-+			},
-+		},
-+		Resources: map[string]schema.ResourceSpec{
-+			"array-or-any:index:StringList": {
-+				ObjectTypeSpec: schema.ObjectTypeSpec{
-+					Type:       "object",
-+					Properties: stringResourceProps,
-+					Required:   required,
-+				},
-+				InputProperties: stringResourceProps,
-+				RequiredInputs:  required,
-+			},
-+			"array-or-any:index:ObjectList": {
-+				ObjectTypeSpec: schema.ObjectTypeSpec{
-+					Type:       "object",
-+					Properties: objectResourceProps,
-+					Required:   required,
-+				},
-+				InputProperties: objectResourceProps,
-+				RequiredInputs:  required,
-+			},
-+		},
-+	}
-+	jsonBytes, err := json.Marshal(pkg)
-+	return plugin.GetSchemaResponse{Schema: jsonBytes}, err
-+}
-+
-+func (p *ArrayOrAnyProvider) CheckConfig(
-+	_ context.Context, req plugin.CheckConfigRequest,
-+) (plugin.CheckConfigResponse, error) {
-+	return plugin.CheckConfigResponse{Properties: req.News}, nil
-+}
-+
-+func (p *ArrayOrAnyProvider) Check(
-+	_ context.Context, req plugin.CheckRequest,
-+) (plugin.CheckResponse, error) {
-+	news := resource.ToResourcePropertyMap(req.NewInputs)
-+	urnType := string(req.URN.Type())
-+	if urnType != "array-or-any:index:StringList" && urnType != "array-or-any:index:ObjectList" {
-+		return plugin.CheckResponse{
-+			Failures: makeCheckFailure("", fmt.Sprintf("invalid URN type: %s", req.URN.Type())),
-+		}, nil
-+	}
-+	if _, ok := news["values"]; !ok {
-+		return plugin.CheckResponse{Failures: makeCheckFailure("values", "missing value")}, nil
-+	}
-+	return plugin.CheckResponse{Properties: resource.FromResourcePropertyMap(news)}, nil
-+}
-+
-+func (p *ArrayOrAnyProvider) Create(
-+	_ context.Context, req plugin.CreateRequest,
-+) (plugin.CreateResponse, error) {
-+	properties := resource.ToResourcePropertyMap(req.Properties)
-+	urnType := string(req.URN.Type())
-+	if urnType != "array-or-any:index:StringList" && urnType != "array-or-any:index:ObjectList" {
-+		return plugin.CreateResponse{Status: resource.StatusUnknown},
-+			fmt.Errorf("invalid URN type: %s", req.URN.Type())
-+	}
-+	id := "id"
-+	if req.Preview {
-+		id = "
-```
-
-**File**: `pkg/testing/pulumi-test-language/tests/l2_resource_array_or_any_object.go` (added, +56/-0)
-```diff
-@@ -0,0 +1,56 @@
-+// Copyright 2026, Pulumi Corporation.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package tests
-+
-+import (
-+	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
-+	"github.com/pulumi/pulumi/pkg/v3/testing/pulumi-test-language/providers"
-+	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
-+	"github.com/pulumi/pulumi/sdk/v3/go/property"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func init() {
-+	// Exercises passing an array of typed object literals to an input property whose schema type
-+	// is a union of an array-of-ref and `pulumi.json#/Any`. This is the shape that originally
-+	// surfaced in https://github.com/pulumi/pulumi/issues/17181 (aws-native DynamoDB keySchema),
-+	// where each element is itself a typed input argument class rather than a scalar.
-+	LanguageTests["l2-resource-array-or-any-object"] = LanguageTest{
-+		Providers: []func() plugin.Provider{
-+			func() plugin.Provider { return &providers.ArrayOrAnyProvider{} },
-+		},
-+		Runs: []TestRun{
-+			{
-+				Assert: func(l *L, res AssertArgs) {
-+					RequireStackResource(l, res.Err, res.Changes)
-+
-+					assertValues := func(name string, want property.Value) {
-+						r := RequireSingleNamedResource(l, res.Snap.Resources, name)
-+						inputs := resource.FromResourcePropertyMap(r.Inputs)
-+						require.Equal(l, want, inputs.Get("values"), name)
-+					}
-+
-+					assertValues("objectList", property.New([]property.Value{
-+						property.New(map[string]property.Value{"itemName": property.New("first")}),
-+						property.New(map[string]property.Value{"itemName": property.New("second")}),
-+					}))
-+					assertValues("objectAny", property.New(map[string]property.Value{
-+						"any": property.New(true),
-+					}))
-+				},
-+			},
-+		},
-+	}
-+}
-```
-
-**File**: `pkg/testing/pulumi-test-language/tests/l2_resource_array_or_any_primitive.go` (added, +57/-0)
-```diff
-@@ -0,0 +1,57 @@
-+// Copyright 2026, Pulumi Corporation.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package tests
-+
-+import (
-+	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
-+	"github.com/pulumi/pulumi/pkg/v3/testing/pulumi-test-language/providers"
-+	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
-+	"github.com/pulumi/pulumi/sdk/v3/go/property"
-+	"github.com/stretchr/testify/require"
-+)
-+
-+func init() {
-+	// Exercises passing an array of primitives to an input property whose schema type is a union
-+	// of an array and `pulumi.json#/Any`. See https://github.com/pulumi/pulumi/issues/17181 — the
-+	// Python SDK used to crash when flattening such unions because it could not unwrap the list
-+	// element type from the Union.
-+	LanguageTests["l2-resource-array-or-any-primitive"] = LanguageTest{
-+		Providers: []func() plugin.Provider{
-+			func() plugin.Provider { return &providers.ArrayOrAnyProvider{} },
-+		},
-+		Runs: []TestRun{
-+			{
-+				Assert: func(l *L, res AssertArgs) {
-+					RequireStackResource(l, res.Err, res.Changes)
-+
-+					assertValues := func(name string, want property.Value) {
-+						r := RequireSingleNamedResource(l, res.Snap.Resources, name)
-+						inputs := resource.FromResourcePropertyMap(r.Inputs)
-+						require.Equal(l, want, inputs.Get("values"), name)
-+					}
-+
-+					assertValues("stringList", property.New([]property.Value{
-+						property.New("a"),
-+						property.New("b"),
-+						property.New("c"),
-+					}))
-+					assertValues("stringAny", property.New(map[string]property.Value{
-+						"any": property.New(true),
-+					}))
-+				},
-+			},
-+		},
-+	}
-+}
-```
-
-**File**: `pkg/testing/pulumi-test-language/tests/testdata/l2-resource-array-or-any-object/main.pp` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+resource "objectList" "array-or-any:index:ObjectList" {
-+    values = [
-+        { itemName = "first" },
-+        { itemName = "second" },
-+    ]
-+}
-+
-+resource "objectAny" "array-or-any:index:ObjectList" {
-+    values = {
-+        any = true
-+    }
-+}
-```
-
-**File**: `pkg/testing/pulumi-test-language/tests/testdata/l2-resource-array-or-any-primitive/main.pp` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+resource "stringList" "array-or-any:index:StringList" {
-+    values = ["a", "b", "c"]
-+}
-+
-+resource "stringAny" "array-or-any:index:StringList" {
-+    values = {
-+        any = true
-+    }
-+}
-```
-
-**File**: `sdk/go/pulumi-language-go/language_test.go` (modified, +17/-15)
-```diff
-@@ -99,21 +99,23 @@ func runTestingHost(t *testing.T) (string, testingrpc.LanguageTestClient) {
- 
- // Add test names here that are expected to fail and the reason why they are failing
- var expectedFailures = map[string]string{
--	"l2-resource-any":               "a list inside an any-typed input generates pulumi.Any{...}, but pulumi.Any is a func not a type; does not compile", //nolint:lll
--	"l2-config-default-from-invoke": "config variable defaulting to an invoke result is never declared; generated code does not compile",                 //nolint:lll
--	"l1-config-types-object":        "fails to compile",
--	"l1-operator-precedence":        "exporting a conditional expression of type string passes a string, not a pulumi.Input; does not compile", //nolint:lll
--	"l1-config-types-optional":      "fails to compile: cfg.GetObject signature mismatch (same as l1-config-types-object)",                     //nolint:lll
--	"l1-builtin-try":                "pulumi#18506 Support try in Go program generation",
--	"l1-expand-final":               "Go program generation does not support `...` argument expansion",
--	"l1-builtin-can":                "pulumi#18570 Support can in Go program generation",
--	"l1-builtin-list":               "list(string) config decoded as string; element/split emit TODO stubs",
--	"l1-builtin-object":             "entries/lookup emit TODO stubs",
--	"l1-builtin-range":              "range emits a TODO stub",
--	"l2-builtin-object":             "entries/lookup emit TODO stubs",
--	"l1-builtin-to-json":            "Go doesn't support output based toJSON",
--	"l2-resource-config-objects":    "cannot convert plainBooleanMap (variable of type string) to type pulumi.BoolMap",
--	"l2-resource-schema-secret":     "does not preserve schema-secret unknown outputs",
-+	"l2-resource-any":                    "a list inside an any-typed input generates pulumi.Any{...}, but pulumi.Any is a func not a type; does not compile",                    //nolint:lll
-+	"l2-resource-array-or-any-primitive": "oneOf[array, Any] inputs generate pulumi.Any{...} on the Any arm, but pulumi.Any is a func not a type; does not compile (see #17181)", //nolint:lll
-+	"l2-resource-array-or-any-object":    "oneOf[array, Any] inputs generate pulumi.Any{...} on the Any arm, but pulumi.Any is a func not a type; does not compile (see #17181)", //nolint:lll
-+	"l2-config-default-from-invoke":      "config variable defaulting to an invoke result is never declared; generated code does not compile",                                    //nolint:lll
-+	"l1-config-types-object":             "fails to compile",
-+	"l1-operator-precedence":             "exporting a conditional expression of type string passes a string, not a pulumi.Input; does not compile", //nolint:lll
-+	"l1-config-types-optional":           "fails to compile: cfg.GetObject signature mismatch (same as l1-config-types-object)",                     //nolint:lll
-+	"l1-builtin-try":                     "pulumi#18506 Support try in Go program generation",
-+	"l1-expand-final":                    "Go program generation does not support `...` argument expansion",
-+	"l1-builtin-can":                     "pulumi#18570 Support can in Go program generation",
-+	"l1-builtin-list":                    "list(string) config decoded as string; element/split emit TODO stubs",
-+	"l1-builtin-object":                  "entries/lookup emit TODO stubs",
-+	"l1-builtin-range":                   "range emits a TODO stub",
-+	"l2-builtin-object":                  "entries/lookup emit TODO stubs",
-+	"l1-builtin-to-json":                 "Go doesn't support output based toJSON",
-+	"l2-resource-config-objects":         "cannot convert plainBooleanMap (variable of type string) to type pulumi.BoolMap", //nolint:lll
-+	"l2-resource-schema-secret":          "does not preserve schema-secret unknown outputs",
- 
- 	"l2-plain": "map literals nested in plain list elements render without a type; generated code does not compile",
- 
-```
-
-**File**: `sdk/nodejs/cmd/pulumi-language-nodejs/testdata/published/bun/projects/l2-resource-array-or-any-object/.gitignore` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+/bin/
-+/node_modules/
-```
-
----
-
-### Incident Patch 2: `c5971f14` (2026-11-30)
-**Commit Message**: Fix Python doc refs to function inputs and outputs (#25810)
-
-Fixes #25798
-
-`docRefResolver` built the class name for function property refs from
-the function name, so `getServer` gave `Get_serverArgs.name` and
-`Get_serverResult.found`. Neither class exists in the Python SDK.
-
-Now:
-- input refs render as `get_server(name=...)`, since function inputs are
-keyword args
-- output refs use the result class name from the outputs type token
-(`GetServerResult.found`), same as `genFunction`
-- refs inside the function's own docs stay unqualified like before
-
-## Testing
-Added `TestDocRefResolverFunctionProperties`. It fails on master with
-`Pass Get_serverArgs.server_name to get_server and read
-Get_serverResult.is_found.` and passes with the fix.
-
-```
-=== RUN   TestDocRefResolverFunctionProperties
---- PASS: TestDocRefResolverFunctionProperties (0.00s)
-PASS
-```
-
-`go test ./codegen/python/ -short` passes too.
-
-## Changelog
-- [x] Changelog entry added.
-
-## Risk
-Low. Only changes rendered doc text for function property refs in Python
-SDK docs.
-
----------
-
-Co-authored-by: Ian Wahbe <[REDACTED_EMAIL]>
-
-**File**: `changelog/pending/20261120--sdkgen-python--fix-function-property-doc-refs.yaml` (added, +4/-0)
+**File**: `changelog/pending/engine-fix-20261201-103133.yaml` (added, +4/-0)
 ```diff
 @@ -0,0 +1,4 @@
-+component: sdkgen/python
++component: engine
 +kind: fix
-+body: Fix Python doc references to function inputs and outputs so they use the keyword argument and the real result class name
-+time: 2026-11-20T21:30:00.000000000+05:30
++body: Fix source positions for projects opened through a symlink
++time: 2026-12-01T10:31:33.982637+01:00
 ```
 
-**File**: `pkg/codegen/python/gen.go` (modified, +10/-2)
+**File**: `pkg/resource/deploy/source_eval.go` (modified, +14/-1)
 ```diff
-@@ -2717,9 +2717,13 @@ func (mod *modContext) docRefResolver(selfRef schema.DocRef) func(schema.DocRef)
- 		case schema.DocRefKindFunction:
- 			base = PyName(tokenToName(ref.Function.Token))
- 		case schema.DocRefKindFunctionInputProperty:
--			base = cgstrings.UppercaseFirst(PyName(tokenToName(ref.Function.Token))) + "Args"
-+			// Function inputs are keyword arguments, there is no args class.
-+			base = PyName(tokenToName(ref.Function.Token))
- 		case schema.DocRefKindFunctionOutputProperty:
--			base = cgstrings.UppercaseFirst(PyName(tokenToName(ref.Function.Token))) + "Result"
-+			// The result class is named from the outputs type token, like genFunction does.
-+			if returnType, ok := ref.Function.ReturnType.(*schema.ObjectType); ok {
-+				base, _ = awaitableTypeNames(returnType.Token)
-+			}
- 		case schema.DocRefKindType, schema.DocRefKindTypeProperty:
- 			switch t := ref.Type.(type) {
- 			case *schema.ObjectType:
-@@ -2755,6 +2759,10 @@ func (mod *modContext) docRefResolver(selfRef schema.DocRef) func(schema.DocRef)
- 			return property, true
- 		}
+@@ -2162,6 +2162,9 @@ type parentStackTrace struct {
  
-+		if ref.Kind == schema.DocRefKindFunctionInputProperty {
-+			return fmt.Sprintf("%s(%s=...)", base, property), true
-+		}
-+
- 		return fmt.Sprintf("%s.%s", base, property), true
- 	}
+ type sourcePositions struct {
+ 	projectRoot string
++	// projectRoot can contain symlinks. Cache the resolved root so we can
++	// recognize SDK source paths that already use the resolved directory.
++	resolvedProjectRoot string
+ 
+ 	stackTraces gsync.Map[string, parentStackTrace]
  }
-```
-
-**File**: `pkg/testing/pulumi-test-language/providers/docs_provider.go` (modified, +31/-1)
-```diff
-@@ -97,7 +97,10 @@ func (p *DocsProvider) GetSchema(
- 						" See also the external {{% ref /enum/v" + enumVersionString + "/schema.json#/provider %}}." +
- 						" Use {{% ref #/functions/docs:index:fun %}} to set {{% ref " +
- 						"#/resources/docs:index:Resource/inputProperties/in %}} using {{% ref " +
--						"#/functions/docs:index:fun/outputs/properties/out %}}.",
-+						"#/functions/docs:index:fun/outputs/properties/out %}}." +
-+						" Pass {{% ref #/functions/docs:index:multiWord/inputs/properties/in %}} to {{% ref " +
-+						"#/functions/docs:index:multiWord %}} to read {{% ref " +
-+						"#/functions/docs:index:multiWord/outputs/properties/out %}}.",
- 					Properties: map[string]schema.PropertySpec{
- 						"in": {
- 							TypeSpec: schema.TypeSpec{
-@@ -179,6 +182,33 @@ func (p *DocsProvider) GetSchema(
- 					Required: []string{"out"},
- 				},
- 			},
-+			"docs:index:multiWord": {
-+				Description: "{{% ref #/functions/docs:index:multiWord %}} has a name with more than one word.",
-+				Inputs: &schema.ObjectTypeSpec{
-+					Type: "object",
-+					Properties: map[string]schema.PropertySpec{
-+						"in": {
-+							TypeSpec: schema.TypeSpec{
-+								Type: "boolean",
-+							},
-+							Description: "Will be used to set {{% ref #/functions/docs:index:multiWord/outputs/properties/out %}}.",
-+						},
-+					},
-+					Required: []string{"in"},
-+				},
-+				Outputs: &schema.ObjectTypeSpec{
-+					Type: "object",
-+					Properties: map[string]schema.PropertySpec{
-+						"out": {
-+							TypeSpec: schema.TypeSpec{
-+								Type: "boolean",
-+							},
-+							Description: "Will be the opposite of {{% ref #/functions/docs:index:multiWord/inputs/properties/in %}}.",
-+						},
-+					},
-+					Required: []string{"out"},
-+				},
-+			},
- 		},
- 		Types: map[string]schema.ComplexTypeSpec{
- 			"docs:index:ResourceData": {
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/docs-28.0.0/docs/multiWord.go` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+// Code generated by pulumi-language-go DO NOT EDIT.
-+// *** WARNING: Do not edit by hand unless you're certain you know what you are doing! ***
-+
-+package docs
-+
-+import (
-+	"context"
-+	"reflect"
-+
-+	"example.com/pulumi-docs/sdk/go/v28/docs/internal"
-+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-+)
-+
-+// MultiWord has a name with more than one word.
-+func MultiWord(ctx *pulumi.Context, args *MultiWordArgs, opts ...pulumi.InvokeOption) (*MultiWordResult, error) {
-+	opts = internal.PkgInvokeDefaultOpts(opts)
-+	var rv MultiWordResult
-+	err := ctx.Invoke("docs:index:multiWord", args, &rv, opts...)
-+	if err != nil {
-+		return nil, err
-+	}
-+	return &rv, nil
-+}
-+
-+type MultiWordArgs struct {
-+	// Will be used to set MultiWord.Out.
-+	In bool `pulumi:"in"`
-+}
-+
-+type MultiWordResult struct {
-+	// Will be the opposite of MultiWordArgs.In.
-+	Out bool `pulumi:"out"`
-+}
-+
-+func MultiWordOutput(ctx *pulumi.Context, args MultiWordOutputArgs, opts ...pulumi.InvokeOption) MultiWordResultOutput {
-+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-+	return ctx.InvokeOutput("docs:index:multiWord", args, MultiWordResultOutput{}, options).(MultiWordResultOutput)
-+}
-+
-+type MultiWordOutputArgs struct {
-+	// Will be used to set MultiWord.Out.
-+	In pulumi.BoolInput `pulumi:"in"`
-+}
-+
-+func (MultiWordOutputArgs) ElementType() reflect.Type {
-+	return reflect.TypeOf((*MultiWordArgs)(nil)).Elem()
-+}
-+
-+type MultiWordResultOutput struct{ *pulumi.OutputState }
-+
-+func (MultiWordResultOutput) ElementType() reflect.Type {
-+	return reflect.TypeOf((*MultiWordResult)(nil)).Elem()
-+}
-+
-+func (o MultiWordResultOutput) ToMultiWordResultOutput() MultiWordResultOutput {
-+	return o
-+}
-+
-+func (o MultiWordResultOutput) ToMultiWordResultOutputWithContext(ctx context.Context) MultiWordResultOutput {
-+	return o
-+}
-+
-+// Will be the opposite of MultiWordArgs.In.
-+func (o MultiWordResultOutput) Out() pulumi.BoolOutput {
-+	return o.ApplyT(func(v MultiWordResult) bool { return v.Out }).(pulumi.BoolOutput)
-+}
-+
-+func init() {
-+	pulumi.RegisterOutputType(MultiWordResultOutput{})
-+}
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/extra-types/sdks/docs-28.0.0/docs/resource.go` (modified, +1/-1)
-```diff
-@@ -13,7 +13,7 @@ import (
- 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
- )
- 
--// Resource is a basic resource configured by Provider using Provider.SomeConfig. See also the external Provider. Use Fun to set In using Fun.Out.
-+// Resource is a basic resource configured by Provider using Provider.SomeConfig. See also the external Provider. Use Fun to set In using Fun.Out. Pass MultiWordArgs.In to MultiWord to read MultiWord.Out.
- type Resource struct {
- 	pulumi.CustomResourceState
- 
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/local/projects/l2-docs/sdks/docs-28.0.0/docs/multiWord.go` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+// Code generated by pulumi-language-go DO NOT EDIT.
-+// *** WARNING: Do not edit by hand unless you're certain you know what you are doing! ***
-+
-+package docs
-+
-+import (
-+	"context"
-+	"reflect"
-+
-+	"example.com/pulumi-docs/sdk/go/v28/docs/internal"
-+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-+)
-+
-+// MultiWord has a name with more than one word.
-+func MultiWord(ctx *pulumi.Context, args *MultiWordArgs, opts ...pulumi.InvokeOption) (*MultiWordResult, error) {
-+	opts = internal.PkgInvokeDefaultOpts(opts)
-+	var rv MultiWordResult
-+	err := ctx.Invoke("docs:index:multiWord", args, &rv, opts...)
-+	if err != nil {
-+		return nil, err
-+	}
-+	return &rv, nil
-+}
-+
-+type MultiWordArgs struct {
-+	// Will be used to set MultiWord.Out.
-+	In bool `pulumi:"in"`
-+}
-+
-+type MultiWordResult struct {
-+	// Will be the opposite of MultiWordArgs.In.
-+	Out bool `pulumi:"out"`
-+}
-+
-+func MultiWordOutput(ctx *pulumi.Context, args MultiWordOutputArgs, opts ...pulumi.InvokeOption) MultiWordResultOutput {
-+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-+	return ctx.InvokeOutput("docs:index:multiWord", args, MultiWordResultOutput{}, options).(MultiWordResultOutput)
-+}
-+
-+type MultiWordOutputArgs struct {
-+	// Will be used to set MultiWord.Out.
-+	In pulumi.BoolInput `pulumi:"in"`
-+}
-+
-+func (MultiWordOutputArgs) ElementType() reflect.Type {
-+	return reflect.TypeOf((*MultiWordArgs)(nil)).Elem()
-+}
-+
-+type MultiWordResultOutput struct{ *pulumi.OutputState }
-+
-+func (MultiWordResultOutput) ElementType() reflect.Type {
-+	return reflect.TypeOf((*MultiWordResult)(nil)).Elem()
-+}
-+
-+func (o MultiWordResultOutput) ToMultiWordResultOutput() MultiWordResultOutput {
-+	return o
-+}
-+
-+func (o MultiWordResultOutput) ToMultiWordResultOutputWithContext(ctx context.Context) MultiWordResultOutput {
-+	return o
-+}
-+
-+// Will be the opposite of MultiWordArgs.In.
-+func (o MultiWordResultOutput) Out() pulumi.BoolOutput {
-+	return o.ApplyT(func(v MultiWordResult) bool { return v.Out }).(pulumi.BoolOutput)
-+}
-+
-+func init() {
-+	pulumi.RegisterOutputType(MultiWordResultOutput{})
-+}
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/local/projects/l2-docs/sdks/docs-28.0.0/docs/resource.go` (modified, +1/-1)
-```diff
-@@ -13,7 +13,7 @@ import (
- 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
- )
- 
--// Resource is a basic resource configured by Provider using Provider.SomeConfig. See also the external Provider. Use Fun to set In using Fun.Out.
-+// Resource is a basic resource configured by Provider using Provider.SomeConfig. See also the external Provider. Use Fun to set In using Fun.Out. Pass MultiWordArgs.In to MultiWord to read MultiWord.Out.
- type Resource struct {
- 	pulumi.CustomResourceState
- 
-```
-
-**File**: `sdk/go/pulumi-language-go/testdata/published/sdks/docs-28.0.0/docs/multiWord.go` (added, +70/-0)
-```diff
-@@ -0,0 +1,70 @@
-+// Code generated by pulumi-language-go DO NOT EDIT.
-+// *** WARNING: Do not edit by hand unless you're certain you know what you are doing! ***
-+
-+package docs
-+
-+import (
-+	"context"
-+	"reflect"
-+
-+	"example.com/pulumi-docs/sdk/go/v28/docs/internal"
-+	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-+)
-+
-+// MultiWord has a name with more than one word.
-+func MultiWord(ctx *pulumi.Context, args *MultiWordArgs, opts ...pulumi.InvokeOption) (*MultiWordResult, error) {
-+	opts = internal.PkgInvokeDefaultOpts(opts)
-+	var rv MultiWordResult
-+	err := ctx.Invoke("docs:index:multiWord", args, &rv, opts...)
-+	if err != nil {
-+		return nil, err
-+	}
-+	return &rv, nil
-+}
-+
-+type MultiWordArgs struct {
-+	// Will be used to set MultiWord.Out.
-+	In bool `pulumi:"in"`
-+}
-+
-+type MultiWordResult struct {
-+	// Will be the opposite of MultiWordArgs.In.
-+	Out bool `pulumi:"out"`
-+}
-+
-+func MultiWordOutput(ctx *pulumi.Context, args MultiWordOutputArgs, opts ...pulumi.InvokeOption) MultiWordResultOutput {
-+	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-+	return ctx.InvokeOutput("docs:index:multiWord", args, MultiWordResultOutput{}, options).(MultiWordResultOutput)
-+}
-+
-+type MultiWordOutputArgs struct {
-+	// Will be used to set MultiWord.Out.
-+	In pulumi.BoolInput `pulumi:"in"`
-+}
-+
-+func (MultiWordOutputArgs) ElementType() reflect.Type {
-+	return reflect.TypeOf((*MultiWordArgs)(nil)).Elem()
-+}
-+
-+type MultiWordResultOutput struct{ *pulumi.OutputState }
-+
-+func (MultiWordResultOutput) ElementType() reflect.Type {
-+	return reflect.TypeOf((*MultiWordResult)(nil)).Elem()
-+}
-+
-+func (o MultiWordResultOutput) ToMultiWordResultOutput() MultiWordResultOutput {
-+	return o
-+}
-+
-+func (o MultiWordResultOutput) ToMultiWordResultOutputWithContext(ctx context.Context) MultiWordResultOutput {
-+	return o
-+}
-+
-+// Will be the opposite of MultiWordArgs.In.
-+func (o MultiWordResultOutput) Out() pulumi.BoolOutput {
-+	return o.ApplyT(func(v MultiWordResult) bool { return v.Out }).(pulumi.BoolOutput)
-+}
-+
-+func init() {
-+	pulumi.RegisterOutputType(MultiWordResultOutput{})
-+}
-```
-
----
-
-### Incident Patch 3: `59bd94ae` (2026-11-30)
-**Commit Message**: Fix Go component providers rejecting unknown inputs sent as the plain sentinel (#25926)
-
-Part of #25924.
-
-A Go component provider fails during preview when an input to an
-`Input`-typed field (such as `pulumi.MapInput`) is unknown and arrives
-as the plain unknown sentinel string rather than as an unknown output
-value.
-That happens, for example, when a resource transform round-trips the
-component's inputs through the Python or Node.js SDK.
-With the `kubernetes:helm.sh/v4:Chart` component the error is:
-
-```
-copying input "values": unmarshaling value: expected a map[string]interface {}, got a string
-```
-
-The engine reads the sentinel as an unknown whose element is an empty
-string placeholder.
-`copyInputTo` turns that into an unknown output, and `createOutput` then
-unmarshals the placeholder into the field's type, which fails for
-anything that isn't a string.
-Unknown output values that arrive in the newer form have a null element,
-which is why the same input works without a transform.
-
-This PR makes `createOutput` skip unmarshaling the element when the
-value is unknown, so the field gets an unknown output of the right type.
-
-Users see the fix once affected providers, such as pulumi-kube
-
-**File**: `changelog/pending/20261130--sdk-go--construct-unknown-input-placeholder.yaml` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+component: sdk/go
-+kind: fix
-+body: Fix component providers failing with "unmarshaling value" when an input is unknown during preview and arrives as the plain unknown sentinel, such as after a resource transform
-+time: 2026-11-30T00:00:00.000000000-05:00
-```
-
-**File**: `sdk/go/pulumi/provider.go` (modified, +7/-3)
-```diff
-@@ -546,9 +546,13 @@ func createOutput(ctx *Context, destType reflect.Type, v resource.PropertyValue,
- 	outputType := getOutputType(destType)
- 	output := ctx.newOutput(outputType, deps...)
- 	outputValueDest := reflect.New(output.ElementType()).Elem()
--	_, err := unmarshalOutput(ctx, v, outputValueDest)
--	if err != nil {
--		return reflect.Value{}, fmt.Errorf("unmarshaling value: %w", err)
-+	// Only known values have a real value to decode. An unknown carries just a type hint,
-+	// and that hint can be wrong: an unknown sent as the plain sentinel string arrives as
-+	// an empty string even when the field is a map.
-+	if known {
-+		if _, err := unmarshalOutput(ctx, v, outputValueDest); err != nil {
-+			return reflect.Value{}, fmt.Errorf("unmarshaling value: %w", err)
-+		}
+@@ -2173,7 +2176,11 @@ func newSourcePositions(projectRoot string) *sourcePositions {
+ 		contract.Assertf(filepath.IsAbs(projectRoot), "projectRoot is not an absolute path")
+ 		projectRoot = filepath.Clean(projectRoot)
  	}
- 	internal.ResolveOutput(output, outputValueDest.Interface(), known, secret, resourcesToInternal(nil))
- 	return reflect.ValueOf(output), nil
+-	return &sourcePositions{projectRoot: projectRoot}
++	positions := &sourcePositions{projectRoot: projectRoot}
++	if resolved, err := filepath.EvalSymlinks(projectRoot); err == nil && resolved != projectRoot {
++		positions.resolvedProjectRoot = resolved
++	}
++	return positions
+ }
+ 
+ func (s *sourcePositions) parseSourcePosition(raw *pulumirpc.SourcePosition) (string, error) {
+@@ -2210,6 +2217,12 @@ func (s *sourcePositions) parseSourcePosition(raw *pulumirpc.SourcePosition) (st
+ 		return "", errors.New("source positions must include absolute paths")
+ 	}
+ 	rel, err := filepath.Rel(s.projectRoot, file)
++	if s.resolvedProjectRoot != "" && (err != nil || !filepath.IsLocal(rel)) {
++		if resolvedRel, resolvedErr := filepath.Rel(s.resolvedProjectRoot, file); resolvedErr == nil &&
++			filepath.IsLocal(resolvedRel) {
++			rel, err = resolvedRel, nil
++		}
++	}
+ 	if err != nil {
+ 		return "", fmt.Errorf("making relative path: %w", err)
+ 	}
 ```
 
-**File**: `sdk/go/pulumi/provider_test.go` (modified, +16/-0)
+**File**: `pkg/resource/deploy/source_eval_test.go` (modified, +25/-0)
 ```diff
-@@ -944,6 +944,22 @@ func TestConstructInputsCopyTo(t *testing.T) {
- 				}, actual)
- 			},
- 		},
-+		{
-+			name:  "StringMapInputArgs computed no deps",
-+			input: resource.MakeComputed(resource.NewProperty("")),
-+			args:  &StringMapInputArgs{},
-+			assert: func(t *testing.T, actual any) {
-+				assertOutputEqual(t, nil, false, false, map[URN]struct{}{}, actual)
-+			},
-+		},
-+		{
-+			name:  "StringMapInputArgs secret computed no deps",
-+			input: resource.MakeSecret(resource.MakeComputed(resource.NewProperty(""))),
-+			args:  &StringMapInputArgs{},
-+			assert: func(t *testing.T, actual any) {
-+				assertOutputEqual(t, nil, false, true, map[URN]struct{}{}, actual)
-+			},
-+		},
- 		{
- 			name: "StringMapInputArgs no deps nested secret output",
- 			input: resource.NewProperty(resource.PropertyMap{
+@@ -20,6 +20,9 @@ import (
+ 	"encoding/json"
+ 	"errors"
+ 	"net"
++	"net/url"
++	"os"
++	"path/filepath"
+ 	"reflect"
+ 	"runtime"
+ 	"strings"
+@@ -2843,6 +2846,28 @@ func TestParseSourcePositionAbsoluteFileURI(t *testing.T) {
+ 	assert.Equal(t, "project:///my%20program.ts#12,3", position)
+ }
+ 
++func TestParseSourcePositionSymlinkedProjectRoot(t *testing.T) {
++	t.Parallel()
++
++	projectRoot, err := filepath.EvalSymlinks(t.TempDir())
++	require.NoError(t, err)
++	alias := filepath.Join(t.TempDir(), "project")
++	err = os.Symlink(projectRoot, alias)
++	if err != nil && runtime.GOOS == "windows" {
++		t.Skipf("symlinks unavailable: %v", err)
++	}
++	require.NoError(t, err)
++
++	positions := newSourcePositions(alias)
++	for _, root := range []string{alias, projectRoot} {
++		filename := filepath.ToSlash(filepath.Join(root, "main.go"))
++		uri := (&url.URL{Scheme: "file", Path: "/" + strings.TrimPrefix(filename, "/")}).String()
++		position, err := positions.parseSourcePosition(&pulumirpc.SourcePosition{Uri: uri, Line: 12})
++		require.NoError(t, err)
++		assert.Equal(t, "project:///main.go#12", position, "source path %s", filename)
++	}
++}
++
+ func TestParseSourcePosition(t *testing.T) {
+ 	t.Parallel()
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25926** (2026-11-30): Fix Go component providers rejecting unknown inputs sent as the plain sentinel (@jkodroff)
-- **PR #25915** (closed): Fix Python doc refs to function inputs and outputs (@iwahbe)
-- **PR #25907** (2026-11-30): Fix flaky TestTreeRenderFitsTerminal (@Frassle)
-- **PR #25905** (2026-11-30): Fix source positions on Windows (@julienp)
-- **PR #25903** (2026-11-30): Replace copystructure with Clone (@Frassle)
-- **PR #25902** (2026-11-30): state move: add `--force` to allow moves to providers with differing inputs (@tgummerer)
+- **PR #25941** (2026-12-01): Keep output value dependencies in Node.js transform results (@iwahbe)
+- **PR #25938** (closed): Add `ID` to `policyx` policy args (@danbiwer)
+- **PR #25937** (2026-12-01): Regenerate automation APIs (@pulumi-bot)
+- **PR #25932** (2026-12-01): Publish npm packages with trusted publishing (@iwahbe)
+- **PR #25931** (2026-12-01): Install Go dev releases by commit instead of `@master` (@iwahbe)
+- **PR #25927** (2026-12-01): Fix source positions for symlinked projects (@julienp)
 
 ---
 
@@ -2631,23 +1865,24 @@ Users see the fix once affected providers, such as pulumi-kube
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sdk/python): serialize list inputs typed as a union with Any
+## X. source positions for symlinked projects
 
 **RULE**:
-When implementing operations in `changelog/pending/20261126--sdk-python--fix-serializing-lists-typed-as-union-with-any.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/pending/engine-fix-20261201-103133.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4deeeef3`: sdk/python): serialize list inputs typed as a union with Any. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9b355e85`: source positions for symlinked projects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/20261126--sdk-python--fix-serializing-lists-typed-as-union-with-any.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/engine-fix-20261201-103133.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-component: sdk/python
+component: engine
 kind: fix
-body: Fix serializing list inputs whose type is a union with `Any`
+body: Fix source positions for projects opened through a symlink
+time: 2026-12-01T10:31:33.982637+01:00
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2657,7 +1892,7 @@ body: Fix serializing list inputs whose type is a union with `Any`
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4deeeef3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9b355e85` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

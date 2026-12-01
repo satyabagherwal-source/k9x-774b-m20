@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T22:12:35.479Z",
+  "last_updated": "2026-12-01T22:22:26.099Z",
   "total_verified_learnings": 9179,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28684,
+  "total_items": 28690,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "88bea1dc",
-      "content_hash": "a4d9a43a783d46b2a460a1a762a5d75d4a1cbefa104657902948cb4367635d42",
+      "source_version": "cff37854",
+      "content_hash": "9f89d0a8e6ad2cc7edc52adb032d9ca4233b557a33490d2d5b07ee95a20a156e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T17:51:16.164Z"
+      "persisted_at": "2026-12-01T22:22:17.905Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "88bea1dc",
-      "content_hash": "59aa15620310c3f40cc35bf716713f147fca6543c61533777ebdcee87d4257a3",
+      "source_version": "cff37854",
+      "content_hash": "3782f42a0c1f8094bd7d3712a61374190fb45ba6091f31d2893166bc79aa3f78",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T17:51:16.410Z"
+      "persisted_at": "2026-12-01T22:22:18.144Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -213225,8 +213225,8 @@
       "slug": "embassy-rs-embassy",
       "platform": "github",
       "source_url": "https://github.com/embassy-rs/embassy",
-      "source_version": "6c336dce",
-      "content_hash": "2dd20b06cce0b0c3f0f7ebe5b0723897046203eca9e281557e5619fa695b6b1b",
+      "source_version": "e6b95f7f",
+      "content_hash": "70c19d812804e232e8310775936f5438b1a5d424fe39337902b9a0bf1e97d128",
       "dossier_path": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md",
       "promoted_rules": [
@@ -213299,6 +213299,11 @@
           "number": 11367,
           "title": "note USART Stop-clock pairing fix",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11646,
+          "title": "fix ISO OUT frame parity",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213306,7 +213311,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T13:04:22.365Z",
+      "verified_at": "2026-12-01T22:22:08.490Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213348,10 +213353,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "repository": "embassy-rs/embassy",
-      "source_version": "6c336dce",
-      "content_hash": "901fb6abfd8968551dee6f49a9bdfdf2189a83fbd397edb035b8d6c3af6fe6ba",
+      "source_version": "e6b95f7f",
+      "content_hash": "1dd49bbf43de83c010b44af1643bb130ae6654428dd13f21a72acc6fa0441931",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T13:04:23.083Z"
+      "persisted_at": "2026-12-01T22:22:09.416Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy",
@@ -213360,10 +213365,10 @@
       "relative_path": "08_VERIFICATION/embassy-rs-embassy-verification-protocol-empirical-defect-shield-for-embassy-rs-.md",
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs/embassy",
       "repository": "embassy-rs/embassy",
-      "source_version": "6c336dce",
-      "content_hash": "05d62dc1d95cfaece74c9a5c1b616963eb9271541ab30625964859d85e593dd0",
+      "source_version": "e6b95f7f",
+      "content_hash": "2e0e63318c5c7b7cc8115b1babaf9d4660bb40a780363cc0e2a89b210bf8b349",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T13:04:23.276Z"
+      "persisted_at": "2026-12-01T22:22:09.659Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
@@ -214048,9 +214053,9 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f51d2bc7fd4670558fb2e86851c4e5338838511c716899a5557459a787257c6",
+      "content_hash": "a9d528b55991a7936770461116d4ac9e4dc428cb49514f516cd68823e990ecae",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T13:04:32.477Z"
+      "persisted_at": "2026-12-01T22:22:22.003Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-embassy-rs-embassy-learnings",
@@ -214060,9 +214065,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for embassy-rs-embassy-learnings",
       "repository": "embassy-rs-embassy-learnings",
       "source_version": "HEAD",
-      "content_hash": "c217196ce8a5c3f7972a6d2f00dc9b730bdbc19bbb1044f47a3ae3c4ec94399e",
+      "content_hash": "f5ccebb0c946d744eb712074355a5c634289f7e33c3ab696846f69a007c4dcf0",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T13:04:32.675Z"
+      "persisted_at": "2026-12-01T22:22:22.313Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-l",
@@ -225374,7 +225379,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/bigscience/bloom",
       "source_version": "hf-bigscience-bloom",
-      "content_hash": "e57ddcb84f4f74b1e6c553eba219f6c1b423ee5567a00a253774ff229bbb50b3",
+      "content_hash": "16b2ebbe3e8a84045e19eeb566111c2b7b8844654c95bfaea59f0237a9773006",
       "dossier_path": "07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bigscience-bloom-learnings.md",
       "promoted_rules": [],
@@ -225383,7 +225388,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T13:24:38.413Z",
+      "verified_at": "2026-12-01T22:22:04.327Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225400,9 +225405,9 @@
       "title": "Research & Knowledge Intelligence: bigscience/bloom Core Invariants",
       "repository": "bigscience/bloom",
       "source_version": "hf-bigscience-bloom",
-      "content_hash": "a5db0e9e77cec28c9dc3499a9f6312e9ef032657a833e2b5f7e041533dc46b46",
+      "content_hash": "5ff7d2b04dc2b651f77d35f85f5112f4d41b1eca893ea9fdd688962310410aec",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T13:24:38.924Z"
+      "persisted_at": "2026-12-01T22:22:04.953Z"
     },
     "learn-github-moby-buildkit": {
       "learning_id": "learn-github-moby-buildkit",
@@ -225804,9 +225809,9 @@
       "title": "Research & Knowledge Intelligence: hf-bigscience-bloom-learnings Core Invariants",
       "repository": "hf-bigscience-bloom-learnings",
       "source_version": "HEAD",
-      "content_hash": "a60d5b2da5d759219e104d518450c63d1fca9ba065b5eab1b9e9024919bf2118",
+      "content_hash": "829b1c3e71ad7e04f95a616f56d49855ccb052e5edb60fa6dafda9998317fc7c",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T13:24:56.865Z"
+      "persisted_at": "2026-12-01T22:22:22.876Z"
     },
     "candidate_directive-session-allow-large-filesync-pattern-lists": {
       "item_id": "candidate_directive-session-allow-large-filesync-pattern-lists",
@@ -241038,8 +241043,8 @@
       "slug": "pulumi-pulumi",
       "platform": "github",
       "source_url": "https://github.com/pulumi/pulumi",
-      "source_version": "59bd94ae",
-      "content_hash": "01aea2d397cde948eeda108cff80d9f1567fa3d9fba5bb8290eb1d69d281e2bc",
+      "source_version": "b73f82f4",
+      "content_hash": "7a83b8f5ad4f166402cc6d8cd12c57a783a02e335f0c3ab27ea7d686edda0d4d",
       "dossier_path": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
       "promoted_rules": [
@@ -241102,6 +241107,11 @@
           "number": 11527,
           "title": "sdk/python): serialize list inputs typed as a union with Any",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11647,
+          "title": "source positions for symlinked projects",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241109,7 +241119,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T07:16:03.360Z",
+      "verified_at": "2026-12-01T22:22:16.253Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241151,10 +241161,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pulumi-pulumi-content-information-intelligence-pulumi-pulumi-core-invariants.md",
       "title": "Content & Information Intelligence: pulumi/pulumi Core Invariants",
       "repository": "pulumi/pulumi",
-      "source_version": "59bd94ae",
-      "content_hash": "95142d279f130ace5effd9871787e4e190326cdc13ed113cfbd6978f19e7ebb5",
+      "source_version": "b73f82f4",
+      "content_hash": "0ed2a9bd9ad8c6ccfd743c263d98e5a4be10fa1ba21365021003986981c0b7f3",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T07:16:04.079Z"
+      "persisted_at": "2026-12-01T22:22:17.234Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi",
@@ -241341,9 +241351,9 @@
       "title": "Content & Information Intelligence: pulumi-pulumi-learnings Core Invariants",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ac06902e2bc8c4df266fece3fd01ae5c41093a809a0211de0d5d928cd6a66f9",
+      "content_hash": "458886563fe711be53c5de9dc2449ab81b34bf7397f7b35d59859ef7fb9f2889",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T07:16:08.977Z"
+      "persisted_at": "2026-12-01T22:22:25.856Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pulumi-pulumi-learnings",
@@ -241353,9 +241363,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pulumi-pulumi-learnings",
       "repository": "pulumi-pulumi-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b6757ae7f823b2127229fad5a6d5509a8ebb627484033ea284ce98eef49984b",
+      "content_hash": "92e7c20e537faeb493fa034724af4ba35e6ae2662f1be74b764d8ec1256e4e13",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:16:09.177Z"
+      "persisted_at": "2026-12-01T22:22:26.099Z"
     },
     "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-ytsaurus-ytsaurus-learnings-core-invariants",
@@ -395901,6 +395911,82 @@
       "content_hash": "e142482398c99eab75a9615245d56cc212adac95f53a41fef84cedff7d8e4f18",
       "domain_letter": "K",
       "persisted_at": "2026-12-01T22:12:24.238Z"
+    },
+    "rule-11646": {
+      "learning_id": "rule-11646",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11646,
+      "title": "fix ISO OUT frame parity",
+      "source_url": "https://github.com/embassy-rs/embassy",
+      "source_version": "e6b95f7f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T22:22:08.490Z"
+    },
+    "candidate_directive-fix-iso-out-frame-parity": {
+      "item_id": "candidate_directive-fix-iso-out-frame-parity",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IBC3-fix-iso-out-frame-parity.md",
+      "title": "fix ISO OUT frame parity",
+      "repository": "embassy-rs/embassy",
+      "source_version": "e6b95f7f",
+      "content_hash": "574fbf3344be59db0b135fb77437ce0111f569637b605823e84b6ff89506edc6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T22:22:09.124Z"
+    },
+    "rule-11647": {
+      "learning_id": "rule-11647",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11647,
+      "title": "source positions for symlinked projects",
+      "source_url": "https://github.com/pulumi/pulumi",
+      "source_version": "b73f82f4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T22:22:16.253Z"
+    },
+    "candidate_directive-source-positions-for-symlinked-projects": {
+      "item_id": "candidate_directive-source-positions-for-symlinked-projects",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IO1F-source-positions-for-symlinked-projects.md",
+      "title": "source positions for symlinked projects",
+      "repository": "pulumi-pulumi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "37734f6d8f5319dbd5d069f6b12c0e99485c08c16dcf67182634875bdb97d398",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T22:22:25.593Z"
+    },
+    "candidate_directive-apply-the-gateway-restart-join-ramp-to-native-joins": {
+      "item_id": "candidate_directive-apply-the-gateway-restart-join-ramp-to-native-joins",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IHW0-apply-the-gateway-restart-join-ramp-to-native-joins.md",
+      "title": "apply the gateway restart join ramp to native joins",
+      "repository": "freenet/freenet-core",
+      "source_version": "cff37854",
+      "content_hash": "177568280db69c84d61344e766b74831ed9172e48700db418005c80d1596f3b5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T22:22:17.622Z"
+    },
+    "candidate_directive-usb-synopsys-otg-fix-iso-out-frame-parity": {
+      "item_id": "candidate_directive-usb-synopsys-otg-fix-iso-out-frame-parity",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IL29-usb-synopsys-otg-fix-iso-out-frame-parity.md",
+      "title": "usb-synopsys-otg: fix ISO OUT frame parity",
+      "repository": "embassy-rs-embassy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "57f36d6323f209c23a6a719415dd03ab47d7d5fc0e38fdb4f2c16397706424b2",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T22:22:21.730Z"
     }
   },
   "ai-builder-brain": {

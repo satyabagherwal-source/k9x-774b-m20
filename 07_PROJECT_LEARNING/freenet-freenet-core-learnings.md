@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `88bea1dc`  
+> **Source Version**: `cff37854`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T17:51:14.152Z  
+> **Timestamp**: 2026-12-01T22:22:15.769Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T17:51:14.146Z  
+> **Harvest Timestamp**: 2026-12-01T22:22:15.762Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1759,1274 +1759,410 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e562bf21` (2026-12-01)
-**Commit Message**: fix(update): require release signatures and fail closed in Docker and installers (#6482)
+### Incident Patch 1: `cff37854` (2026-12-01)
+**Commit Message**: fix(transport): apply the gateway restart join ramp to native joins (#6460)
 
-**File**: `.github/workflows/ci.yml` (modified, +8/-0)
+**File**: `.claude/rules/transport.md` (modified, +3/-2)
 ```diff
-@@ -987,6 +987,14 @@ jobs:
-     steps:
-       - uses: actions/checkout@v7
+@@ -216,7 +216,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § Shadow deman
  
-+      - name: Test install.ps1 (Windows PowerShell 5.1)
-+        shell: cmd
-+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-install-ps1.ps1
-+
-+      - name: Test install.ps1 (PowerShell 7)
-+        shell: cmd
-+        run: pwsh -NoProfile -File scripts/test-install-ps1.ps1
-+
-       - uses: dtolnay/rust-toolchain@stable
-         with:
-           toolchain: 1.95.0
-```
-
-**File**: `.github/workflows/cross-compile.yml` (modified, +11/-19)
-```diff
-@@ -748,12 +748,11 @@ jobs:
-             exit 1
-           fi
-           if [ -z "${FREENET_RELEASE_SIGNING_KEY:-}" ]; then
--            # Refuse. Every release since #4587 is signed, so an unsigned one is
--            # a regression, not a transition state: clients still accept it
--            # (REQUIRE_RELEASE_SIGNATURE=false) but verify nothing, and
--            # docker-publish.yml requires a verified signature, so it would fail
--            # only after the release is public. The release is still a draft
--            # here; restore the secret and re-run the job.
-+            # Refuse. Every release since #4587 is signed, and clients require
-+            # signatures (REQUIRE_RELEASE_SIGNATURE=true) alongside Docker image
-+            # builds and installers, so an unsigned release would be refused
-+            # everywhere. The release is still a draft here; restore the secret
-+            # and re-run the job.
-             echo "::error::FREENET_RELEASE_SIGNING_KEY is not set; refusing to publish an UNSIGNED release. Restore the secret and re-run this job."
-             exit 1
-           fi
-@@ -803,20 +802,13 @@ jobs:
-             [ -f "$f" ] && ASSETS="$ASSETS $f"
-           done
-           ASSETS="$ASSETS SHA256SUMS.txt"
--          # Attach the detached signature. The signing step now refuses without
--          # a key, so the unsigned branch below is a backstop for a run that
--          # somehow skipped it.
--          if [ -f SHA256SUMS.txt.sig ]; then
--            ASSETS="$ASSETS SHA256SUMS.txt.sig"
--          else
--            # No signature this run. `--clobber` only replaces the assets we
--            # list, so a stale SHA256SUMS.txt.sig from a prior signed run for
--            # this tag would survive and be verified against the (possibly
--            # changed) manifest — making the release uninstallable instead of
--            # gracefully unsigned. Proactively delete any leftover signature.
--            gh release delete-asset "$TAG_NAME" SHA256SUMS.txt.sig \
--              --repo ${{ github.repository }} --yes 2>/dev/null || true
-+          # Attach the detached signature. Clients, Docker builds, and installers
-+          # require a signed manifest, so refuse to upload if the signature is missing.
-+          if [ ! -s SHA256SUMS.txt.sig ]; then
-+            echo "::error::SHA256SUMS.txt.sig is missing or empty; refusing to upload unsigned release assets."
-+            exit 1
-           fi
-+          ASSETS="$ASSETS SHA256SUMS.txt.sig"
+ ### WHEN establishing connections
  
-           # Upload all available archives and checksums to the release
-           gh release upload "$TAG_NAME" $ASSETS \
-```
-
-**File**: `.github/workflows/docker-publish.yml` (modified, +2/-3)
-```diff
-@@ -287,9 +287,8 @@ jobs:
-           docker volume rm freenet-verify-data >/dev/null
- 
-       # Verification must be a POSITIVE signal, not the absence of a warning in
--      # a build log nobody reads. The build records whether the release manifest
--      # signature was verified or genuinely absent; a release image must never
--      # ship unverified.
-+      # a build log nobody reads. The build records `verified` after verifying
-+      # the release manifest signature; a release image must never ship unverified.
-       - name: The release manifest signature was verified
-         if: ${{ github.event.release.tag_name || inputs.tag }}
-         run: |
-```
-
-**File**: `AGENTS.md` (modified, +16/-13)
-```diff
-@@ -288,19 +288,22 @@ cascade to fire automatically.
- 
- `cross-compile.yml` signs the release `SHA256SUMS.txt` with an ed25519 key
- (`FREENET_RELEASE_SIGNING_KEY` repo secret) and uploads `SHA256SUMS.txt.sig`.
--The auto-updater (`crates/core/src/bin/commands/update.rs`) verifies that
--signature against the public key baked into the binary (`FREENET_RELEASE_PUBKEY`)
--before trusting the checksum manifest. Rotating the key means updating the
--secret AND every copy of the public key: the baked-in `FREENET_RELEASE_PUBKEY`,
--`docker/freenet-node/release-signing-key.der`, and `RELEASE_PUBKEY_HEX` in
--`scripts/gateway-auto-update.sh` (which refuses to install a gateway update
--whose manifest does not verify). A mismatch makes every client, image build or
--gateway update refuse the release; tests in `update.rs` and
--`scripts/release-agent/gateway-auto-update_test.sh` fail if the copies drift.
--To verify the secret matches the baked-in key without cutting a release, run
--`cross-compile.yml` via `workflow_dispatch` and check the `verify-signing-key`
--job. The full prerequisites table (including the
--two-release `REQUIRE_RELEASE_SIGNATURE` transition) is in `docs/RELEASING.md`.
-+The auto-updater (`crates/core/src/bin/commands/update.rs`, with
-+`REQUIRE_RELEASE_SIGNATURE = true`) verifies that signature against the public
-+key baked into the binary (`FREENET_RELEASE_PUBKEY`) before trusting the
-+checksum manifest. Rotating the key means updating the secret AND every copy of
-+the public key: the baked-in `FREENET_RELEASE_PUBKEY`,
-+`docker/freenet-node/release-signing-key.der`, `RELEASE_PUBKEY_HEX` in
-+`scripts/gateway-auto-update.sh`, `RELEASE_PUBKEY_HEX` in `scripts/install.sh`,
-+`$releasePubkeyHex` in `scripts/install.ps1`, and `EXPECTED_PUBKEY_HEX` in
-+`.github/workflows/cross-compile.yml` (plus syncing the mirrored copies of
-+`install.sh` and `install.ps1` in `freenet/web` under `hugo-site/static/`). A
-+mismatch makes clients, image builds, installers, or gateway updates refuse the
-+release; tests in `update.rs`, `scripts/test-install-sh.sh`, and
-+`scripts/release-agent/gateway-auto-update_test.sh` fail if the in-repo copies
-+drift. To verify the secret matches the baked-in key without cutting a release,
-+run `cross-compile.yml` via `workflow_dispatch` and check the
-+`verify-signing-key` job. The full prerequisites table is in `docs/RELEASING.md`.
- 
- ### Reserved offline revocation key (`FREENET_REVOCATION_PUBKEY`)
- 
-```
-
-**File**: `crates/core/src/bin/commands/update.rs` (modified, +218/-94)
-```diff
-@@ -111,36 +111,25 @@ static FREENET_REVOCATION_PUBKEY: [u8; 32] = [
- /// Whether a release MUST carry a valid `SHA256SUMS.txt.sig` for the install
- /// to proceed.
- ///
--/// Two-release transition (do NOT flip this in the same release that first
--/// ships signing):
--///   * **false (now):** when the signature asset is PRESENT it is always
--///     verified and an invalid/mismatched signature refuses the install
--///     (fail-closed); when it is ABSENT the install is still allowed (with a
--///     warning) so a node can keep updating to/from older, unsigned release
--///     lineages that predate signing.
--///   * **true (a later release):** an absent signature ALSO refuses the
--///     install. Only flip this once every release a live node could be
--///     updating from publishes a signature — i.e. after the signed floor is
--///     established — otherwise nodes on the unsigned lineage brick their own
--///     auto-update.
-+/// The two-release transition is complete: every release from `v0.2.116`
-+/// onward publishes `SHA256SUMS.txt.sig` (well below
-+/// `min-compatible-version = "0.2.122"`), so every live node updating along a
-+/// compatible lineage has a signed release manifest. An absent, malformed, or
-+/// mismatched signature now refuses the install (fail-closed).
- ///
--/// While this is false, update fetches must trust only the bundled webpki
--/// roots, so they fail behind TLS-intercepting proxies. Once it is true they
--/// may be able to opt in to the OS trust store via `freenet::util::os_trust`
--/// (see #5815 for what else that decision depends on).
--const REQUIRE_RELEASE_SIGNATURE: bool = false;
--
--// Tripwire for the two-release rollout, checked at compile time so flipping
--// the constant fails the build immediately rather than only when the test
--// suite happens to run. Flipping this to `true` makes an ABSENT signature
--// refuse the install, which bricks auto-update for any node still updating
--// from an unsigned older release. Only flip it (and then update this
--// assertion) once every release a live node could be updating from publishes
--// SHA256SUMS.txt.sig. See REQUIRE_RELEASE_SIGNATURE's doc comment above.
-+/// Update fetches still trust only the bundled webpki roots for now; whether
-+/// to opt them in to the OS trust store via `freenet::util::os_trust` is
-+/// tracked in #5815.
-+const REQUIRE_RELEASE_SIGNATURE: bool = true;
-+
-+// Compile-time tripwire preventing regression back to unsigned releases.
-+// Every release since v0.2.116 (below min-compatible-version = "0.2.122")
-+// publishes SHA256SUMS.txt.sig, so an absent signature must always refuse
-+// the install.
- const _: () = assert!(
--    !REQUIRE_RELEASE_SIGNATURE,
--    "do not require signatures until the signed floor is established; \
--     see the two-release transition note on REQUIRE_RELEASE_SIGNATURE"
-+    REQUIRE_RELEASE_SIGNATURE,
-+    "release signatures are mandatory once the signed floor is established; \
-+     do not flip REQUIRE_RELEASE_SIGNATURE back to false"
- );
- 
- /// Exit code returned when the binary is already up to date (no update performed).
-@@ -1186,22 +1175,23 @@ impl UpdateCommand {
-         Ok(InstallOutcome::Installed)
-     }
- 
--    /// Download `SHA256SUMS.txt` and, when the release published it,
--    /// `SHA256SUMS.txt.sig`, returning the parsed checksums only after the
--    /// manifest has been authenticated against [`FREENET_RELEASE_PUBKEY`].
-+    /// Download `SHA256SUMS.txt` and `SHA256SUMS.txt.sig`, returning the parsed
-+    /// checksums only after the manifest has been authenticated against
-+    /// [`FREENET_RELEASE_PUBKEY`] (`REQUIRE_RELEASE_SIGNATURE = true`).
-     ///
-     /// Returns:
--    ///   * `Ok(Some(checksums))` — manifest downloaded and (per the
--    ///     transition policy) authenticated; callers feed this into the
--    ///     fail-closed `required_checksum` gate.
--    ///   * `Ok(None)` — the manifest asset is absent, or its download failed.
-+    ///   * `Ok(Some(checksums))` when the manifest and signature were downloaded
-+    ///     and authenticated; callers feed this into the fail-closed
-+    ///     `required_checksum` gate.
-+    ///   * `Ok(None)` when the manifest asset is absent, or its download failed.
-     ///     The caller's `required_checksum` gate turns this into a fail-closed
-     ///     refusal for the freenet binary (and a skip for best-effort fdev).
--    ///   * `Err` — a signature was present but INVALID (tampering / wrong
--    ///     key), the signature asset existed but could not be downloaded, or
--    ///     a signature was required ([`REQUIRE_RELEASE_SIGNATURE`]) but
--    ///     absent. All are fail-closed refusals; because this runs before
--    ///     `replace_binary`, they are retryable `OtherFailure`s, not lockouts.
-+    ///   * `Err` when the signature is invalid (tampering / wrong key), the
-+    ///     signature asset could not be downloaded, or `SHA256SUMS.txt.sig` is
-+    ///     absent. All are fail-closed refusals; a missing si
-```
-
-**File**: `crates/core/src/bin/commands/update/staged.rs` (modified, +15/-7)
-```diff
-@@ -1727,9 +1727,9 @@ fn verify_staged(
-     anyhow::ensure!(listed(&freenet), "release does not publish {freenet}");
- 
-     let manifest = fs::read(dir.join(MANIFEST)).context("Failed to read staged manifest")?;
--    // Whether a signature is required is decided by what the release
--    // publishes, not by what happens to be in the cache: deleting the cached
--    // signature must not downgrade a signed release to an unsigned install.
-+    // Production always requires a signature (`REQUIRE_RELEASE_SIGNATURE = true`);
-+    // checking `listed(SIGNATURE)` first keeps a missing cached signature for a
-+    // signed release distinct from a release missing the asset altogether.
-     let signature = if listed(SIGNATURE) {
-         Some(
-             fs::read(dir.join(SIGNATURE))
-@@ -1782,8 +1782,9 @@ mod tests {
-             .collect()
-     }
- 
--    /// Verifier for an unsigned test release under a policy that does not
--    /// require signatures, as `REQUIRE_RELEASE_SIGNATURE` currently is.
-+    /// Verifier for an unsigned test release under a permissive policy
-+    /// (`require_signature = false`), used by staging tests that do not need
-+    /// to sign fixtures. Production always enforces `REQUIRE_RELEASE_SIGNATURE = true`.
-     fn unsigned(manifest: &[u8], signature: Option<&[u8]>) -> Result<()> {
-         super::super::verify_manifest_signature_with(manifest, signature, &[0u8; 32], false, true)
-     }
-@@ -2690,8 +2691,15 @@ mod tests {
-         let clock = (env.clock)();
-         let skew = clock.duration_since(wall).unwrap_or_else(|e| e.duration());
-         assert!(skew < Duration::from_secs(60), "the wall clock");
--        // The real signature check: a forged signature is refused.
--        assert!((env.verify)(b"manifest", Some(&[0u8; 64])).is_err());
-+        // The real signature check: forged signatures are permanent verification
-+        // failures, while absent signatures fail closed as retryable errors so
-+        // release-propagation lag retries instead of gating the version.
-+        let forged_err = (env.verify)(b"manifest", Some(&[0u8; 64]))
-+            .expect_err("forged signature must be refused");
-+        assert!(is_permanent(&forged_err) && !worth_retrying(&forged_err));
-+        let absent_err =
-+            (env.verify)(b"manifest", None).expect_err("absent signature must be refused");
-+        assert!(!is_permanent(&absent_err) && worth_retrying(&absent_err));
-         // The #4073 block list the node passes reads the state directory.
-         assert!(!version_blocked("9.9.9"));
-         pin_known_bad_at(state.path(), "9.9.9").unwrap();
-```
-
-**File**: `crates/core/src/util/os_trust.rs` (modified, +6/-5)
-```diff
-@@ -3,15 +3,16 @@
- //! The workspace reqwest trusts only the bundled webpki (Mozilla) roots, and
- //! that is deliberate. Update downloads and other fetches whose integrity rests
- //! on TLS must not accept a CA merely because something installed it in the OS
--//! store: release signatures are not yet mandatory (`REQUIRE_RELEASE_SIGNATURE`
--//! in `bin/commands/update.rs`), and OS stores can hold adware or local
--//! development roots whose keys are not private.
-+//! store: OS stores can hold adware or local development roots whose keys are
-+//! not private.
- //!
- //! Requests with nothing integrity-critical opt in here, so they also work
- //! behind TLS-intercepting proxies, whose CA the administrator installs in the
- //! OS store. Their contents are then readable by any CA in that store. Today
--//! that is only `freenet service report`; `freenet update` and auto-update
--//! still fail behind such proxies until signatures are mandatory.
-+//! that is only `freenet service report`; even though release signatures are
-+//! now mandatory (`REQUIRE_RELEASE_SIGNATURE = true` in
-+//! `bin/commands/update.rs`), `freenet update` and auto-update still use
-+//! bundled webpki roots until #5815 opts them in.
- 
- use std::ffi::OsString;
- 
-```
-
-**File**: `docker/freenet-node/Dockerfile` (modified, +14/-24)
-```diff
-@@ -54,17 +54,11 @@ RUN set -eu; \
-     curl -fsSL --retry 5 --retry-delay 2 -o "${asset}" "${base}/${asset}"; \
-     curl -fsSL --retry 5 --retry-delay 2 -o SHA256SUMS.txt "${base}/SHA256SUMS.txt"; \
-     # Signature handling mirrors the node's own updater, which sets
--    # REQUIRE_RELEASE_SIGNATURE = false during the two-release signing
--    # transition: a signature that is PRESENT must verify, an ABSENT one warns
--    # and proceeds so older unsigned release lineages remain buildable.
--    #
--    # The distinction that matters is 404 versus everything else. Treating any
--    # curl failure as "absent" would skip verification entirely on a GitHub 403
--    # secondary rate limit, a proxy error, a TLS failure or a DNS blip, and the
--    # resulting image would be indistinguishable from a verified one. The
--    # manifest is the whole trust root here, since `sha256sum -c` is only as
--    # good as the SHA256SUMS.txt it reads. So only a real 404 is tolerated; any
--    # other status aborts the build.
-+    # REQUIRE_RELEASE_SIGNATURE = true: every release must publish a valid
-+    # SHA256SUMS.txt.sig. The manifest is the trust root here, since
-+    # `sha256sum -c` is only as good as the SHA256SUMS.txt it reads. Any
-+    # non-200 status (including 404, 403 rate limits, proxy/TLS errors, or DNS
-+    # blips) aborts the build so no unverified image can be produced.
-     sig_status="$(curl -sSL --retry 3 --retry-delay 2 \
-         -o SHA256SUMS.txt.sig -w '%{http_code}' \
-         "${base}/SHA256SUMS.txt.sig" || echo 000)"; \
-@@ -75,20 +69,16 @@ RUN set -eu; \
-                 -rawin -in SHA256SUMS.txt -sigfile SHA256SUMS.txt.sig; \
-             echo "Release manifest signature verified"; \
-             echo verified > /tmp/signature-status ;; \
--        404) \
--            echo "WARNING: ${FREENET_VERSION} publishes no SHA256SUMS.txt.sig; manifest is unsigned" >&2; \
--            echo absent > /tmp/signature-status ;; \
-         *) \
-             echo "ERROR: could not fetch SHA256SUMS.txt.sig (HTTP ${sig_status}); refusing to build an unverified image" >&2; \
-             exit 1 ;; \
-     esac; \
--    # Reduce the manifest to our one asset. `grep` exiting 1 on no match already
--    # aborts under `set -eu`, and `sha256sum -c` rejects empty input, so the
--    # emptiness check below is belt and braces rather than the thing that makes
--    # this fail closed. Kept because it states the requirement locally and costs
--    # nothing.
--    grep -E "[[:space:]]\\*?${asset}\$" SHA256SUMS.txt > asset.sha256; \
--    test -s asset.sha256; \
-+    # Reduce the manifest to our one asset with an exact filename match on $2
-+    # (stripping optional binary-mode '*'), asserting exactly one line matches
-+    # before running sha256sum -c.
-+    awk -v f="${asset}" 'NF == 2 { n = $2; sub(/^\*/, "", n); if (n == f) print }' \
-+        SHA256SUMS.txt > asset.sha256; \
-+    test "$(wc -l < asset.sha256)" -eq 1; \
-     sha256sum -c asset.sha256; \
-     tar xzf "${asset}"; \
-     test -f freenet; \
-@@ -125,9 +115,9 @@ RUN apt-get update \
- # writable to install to and so an applied update survives container recreation.
- # Nothing ever writes to this path, which keeps the image layer immutable.
- COPY --from=fetch /tmp/freenet /usr/local/lib/freenet/freenet
--# Records whether the release manifest signature was verified or genuinely
--# absent. Asserted by the publish workflow so a release image can never ship
--# unverified.
-+# Records that the release manifest signature was verified at build time.
-+# Asserted by the publish workflow as a positive signal so a release image can
-+# never ship unverified.
- COPY --from=fetch /tmp/signature-status /etc/freenet/signature-status
- COPY freenet-node-startup.sh /usr/local/bin/freenet-node-startup
- COPY healthcheck.sh /usr/local/bin/freenet-healthcheck
-```
-
----
-
-### Incident Patch 2: `88bea1dc` (2026-12-01)
-**Commit Message**: fix(transport): enforce QUIC permits on native setups, avoid listener stall, retry piped streams (#6489)
-
-**File**: `.claude/rules/channel-safety.md` (modified, +6/-1)
-```diff
-@@ -31,6 +31,11 @@ stalling the entire event loop. This has caused 6+ production deadlocks:
-   offline (#3959). #3960 replaced it with `tokio::sync::mpsc` so
-   `try_send` is guaranteed non-blocking. #3961 closed the remaining
-   `.send().await` site on the listener path (`send_nat_traversal`).
-+  `new_connection_notifier` in `UdpPacketsListener::listen` also uses
-+  non-blocking `try_reserve()` (with capacity 64, matching `NATIVE_JOIN_HANDOFF`)
-+  before `complete_gateway_handshake`, calling `fail_gateway_handshake` on
-+  `Full` or `Closed` so a slow inbound acceptor cannot stall the UDP/QUIC
-+  listener loop.
-   The recv-loop forwarding from `PeerConnection::recv` into the
-   per-stream `inbound_streams` channel was investigated and *kept* as
-   `.send().await`: the receiver there is the freenet-spawned
-@@ -156,7 +161,7 @@ guards against *new* offenders.
- 
- Watched senders (the identifier allowlist): `ev_listener_tx`,
- `bridge_sender`, `handshake_cmd_sender`, `handshake_commands`,
--`events_tx`, `result_router_tx`. It also matches the **wrapper form**
-+`events_tx`, `result_router_tx`, `new_connection_notifier`. It also matches the **wrapper form**
- `bridge.send(...).await` (`P2pBridge::send`, which enqueues onto the
- bounded `ev_listener_tx` — the most common way an on-loop caller hits
- the channel). These are the senders that are drained by — or feed — the
-```
-
-**File**: `.claude/rules/transport.md` (modified, +4/-4)
-```diff
-@@ -303,7 +303,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § WHEN using t
- 
- ### WHEN admitting native joiners at a gateway (#5940, A7b; on since the floor release, `GATEWAY_NATIVE_ADMISSION`)
- 
--- A joiner is charged against the QUIC path cap from admission (`JoinerCharge`). Do not add a parallel joiner counter: paths and joiners share ONE unit total in `QuicPathPermits`.
-+- A joiner is charged against the QUIC path cap from admission (`JoinerCharge`), and outbound/peer-to-peer native setups acquire a `QuicPathPermit` via `QuicPolicy::admit_native`. Do not add a parallel counter: upgraded paths, native setups, and gateway joiners share ONE unit total in `QuicPathPermits`.
+-- Intro rate limit 1 packet/second per source IP; gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after.
++- Intro rate limit 1 packet/second per source IP; gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
+ - Send multiple intro packets (`NAT_TRAVERSAL_MAX_ATTEMPTS`, 3 s overall deadline), backoff 50ms->300ms->1s->5s; the first relay observes our address (`ObservedAddress`).
+ - A failed intro `send_to` counts as a lost datagram, NOT an abort; one-shot acks fail via `SendFailed` (#5871). NEVER map a send error to `ChannelClosed`.
+ - Hole-punch completion (`traverse_nat` RemoteInbound) only on a packet under this attempt's inbound session key; drop others (`handshake_unauthenticated_dropped`) WITHOUT sending.
+@@ -306,7 +306,8 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § WHEN using t
+ - A joiner is charged against the QUIC path cap from admission (`JoinerCharge`), and outbound/peer-to-peer native setups acquire a `QuicPathPermit` via `QuicPolicy::admit_native`. Do not add a parallel counter: upgraded paths, native setups, and gateway joiners share ONE unit total in `QuicPathPermits`.
  - Joiners together hold at most 1/`JOINER_SHARE_DIVISOR` of the units; the join window counts from the hub queueing the join.
  - Until the hub attaches the cap (`attach_joiner_cap`) every attempt is ignored: fails closed.
- - Order in `EndpointCore::accept_attempt` and `admit`: an attempt with an active `QuicPeerPermit` routes to `Allowed`, while any other source (including allow-set entries without an active `QuicPeerPermit`, such as rejoins, overlapping join dials, outbound peers, or established server connections whose `QuicPeerPermit` already dropped) falls through to `admit` when admission is on; inside `admit`: Retry, per-address, global, THEN cap charge, THEN allow-set; a refusal drops the ticket and charge (`with_admission_off_no_joiner_is_charged`).
-@@ -508,7 +508,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § QUIC identit
- 
- #### QUIC-native setup (`quic/native/`, #5940 QUIC-native connect, A4)
- 
--- `setup::connect_native`/`accept_native`/`join_native` are `pub(in crate::transport)`, called only by `QuicUpgrades::setup_native`; the endpoint's native side stays `pub(in crate::transport::quic::native)`. Since the floor release the connect op asks for a setup for every ready pair (`QUIC_NATIVE_PERCENT` 100; 25 in A+ step 1), gated on `NATIVE_DIAL_READY` (true), and every join to a gateway marked native tries native first (`GATEWAY_NATIVE_JOIN_PERCENT` 100). There is no runtime kill switch: the acceptor decides on `min(offered, own)`, so a reversal reaches a pair only once either side has updated.
-+- `setup::connect_native`/`accept_native`/`join_native` are `pub(in crate::transport)`, called only by `QuicUpgrades::setup_native`; the endpoint's native side stays `pub(in crate::transport::quic::native)`. `QuicUpgrades::setup_native` enforces `QuicPolicy::admit_native` before touching `native_setups` or `punch_budget` (refusing non-`prefer` mode, tripped breaker, `quic-max-paths = 0`, or down endpoint as `disabled`, and a full path cap as `paths_full`), holding the acquired `QuicPathPermit` until setup fails or the returned `NativePeerConnection` drops (kept separate from `joiner`, so `native_joiner_key()` stays `None`). Since the floor release the connect op asks for a setup for every ready pair (`QUIC_NATIVE_PERCENT` 100; 25 in A+ step 1), gated on `NATIVE_DIAL_READY` (true), and every join to a gateway marked native tries native first (`GATEWAY_NATIVE_JOIN_PERCENT` 100). There is no runtime kill switch: the acceptor decides on `min(offered, own)`, so a reversal reaches a pair only once either side has updated.
- - ALPN: native-allowed addresses get `freenet-quic/2` only, others `/1`; one kind per address. Attempts from a native-allowed address go only to `native::waiters`, never an upgrade session; the only registration is in `accept_native`.
- - Hello layout (`native/hello.rs`) is frozen. Malformed closes HELLO_REFUSED; incompatible version closes VERSION_INCOMPATIBLE with this node's 8 version bytes; rules are `connection_handler::native_version`.
- - Every punch/Initial is charged to `PunchBudget` BEFORE it is sent; a destination slot is replaced only once refilled, so forgetting never refunds early.
-@@ -518,7 +518,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § QUIC identit
- - `breaker::UDP_FALLBACK` (D-3, dark, true today) is read through `breaker::udp_fallback()` (with every path reading it via `QuicPathLimits::effective_udp_fallback`; a source-scan pin in `breaker.rs` fails on any unregistered reader). With it false: an upgraded path gives up what it cannot carry, never turns suspect, a route whose path ended drops its queue, and a short the queue cannot take (full or closed) is dropped and counted instead of overflowing to UDP; gateway native joins (`handshake.rs`, `operations/connect/native.rs`) skip legacy UDP fallback and never enter cooldown. A connection with no route still sends on its UDP session and P2P connect-time UDP fallback still runs until D-8 deletes UDP, so a sim or soak with the constant false is a partial check and cannot show what a no-UDP network costs.
- - `queue_native_short` returns `SendQueueFull` (Transient, connection survives, no ShortOverflowUdp, counted `quic_data_event_native_short_queue_full`, not Dropped) on a full queue. A
-```
-
-**File**: `.github/scripts/check_blocking_sends.py` (modified, +5/-0)
-```diff
-@@ -74,6 +74,7 @@
-     "handshake_commands",
-     "events_tx",
-     "result_router_tx",
-+    "new_connection_notifier",
- ]
- 
- # Wrapper receivers whose enqueue methods ultimately put a message onto a watched
-@@ -394,11 +395,15 @@ def find_violations(added):
-     "+        let b = self.bridge.clone();",
-     # the non-blocking wrapper variant must NOT trip
-     "+        if let Err(e) = self.bridge.try_send(target, msg) {",
-+    # non-blocking reserve on new_connection_notifier must NOT trip
-+    "+        if let Ok(permit) = self.new_connection_notifier.try_reserve() { permit.send(conn); }",
- ]
- 
- BAD = [
-     # direct blocking send on a watched sender
-     "+        ctx.bridge.ev_listener_tx.send(P2pBridgeEvent::Message(t, m)).await?;",
-+    # blocking send on new_connection_notifier inside the UDP listener loop
-+    "+        self.new_connection_notifier.send(conn).await?;",
-     # multi-line blocking send (the blind spot)
-     "+        handshake_commands\n+            .send(HandshakeCommand::Connect { peer })\n+            .await;",
-     # wrapper form: bridge.send(...).await inline
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +1/-4)
-```diff
-@@ -1854,10 +1854,7 @@ impl P2pConnManager {
-             .ring
-             .connection_manager
-             .native_connect()
--            .set_endpoint(
--                quic_availability,
--                quic_policy.mode() == crate::transport::quic::QuicMode::Prefer,
--            );
-+            .set_endpoint(quic_availability, quic_policy.allows_native());
- 
-         tracing::info!(
-             listening_port,
-```
-
-**File**: `crates/core/src/operations/connect/native.rs` (modified, +12/-10)
-```diff
-@@ -965,23 +965,25 @@ impl NativeConnectState {
-     }
- 
-     fn endpoint_up(&self) -> bool {
--        self.endpoint
--            .get()
--            .is_some_and(|(e, prefer)| *prefer && e.get() == crate::transport::QuicAvailability::Up)
-+        self.endpoint.get().is_some_and(|(e, allows_native)| {
-+            *allows_native && e.get() == crate::transport::QuicAvailability::Up
-+        })
-     }
- 
-     /// The node's transport opened with this QUIC endpoint. Only the first
--    /// call counts: a node opens one transport. `prefer` is whether the
--    /// configured `transport-quic` mode is `prefer`: a native connection
--    /// carries application data, which `shadow` promises to keep on UDP, so a
--    /// node in any other mode is never ready, as joiner, acceptor or gateway
--    /// joiner, however up its endpoint is.
-+    /// call counts: a node opens one transport. `allows_native` is
-+    /// `QuicPolicyConfig::allows_native()` (`transport-quic` is `prefer`,
-+    /// `quic-max-paths > 0`, and the crash-loop breaker is not suppressing
-+    /// QUIC): a native connection carries application data, which `shadow`
-+    /// promises to keep on UDP, so a node whose policy disallows native
-+    /// connections is never ready, as joiner, acceptor or gateway joiner,
-+    /// however up its endpoint is.
-     pub(crate) fn set_endpoint(
-         &self,
-         endpoint: crate::transport::QuicAvailabilityWatch,
--        prefer: bool,
-+        allows_native: bool,
-     ) {
--        self.endpoint.get_or_init(|| (endpoint, prefer));
-+        self.endpoint.get_or_init(|| (endpoint, allows_native));
-     }
- 
-     /// This node's readiness now, as joiner: the offer it sends and whether
-```
-
-**File**: `crates/core/src/transport/connection_handler.rs` (modified, +109/-45)
-```diff
-@@ -480,12 +480,12 @@ pub(super) async fn bind_udp_listener<S: Socket>(
-     }
- 
-     // Native joins carry application data at once, which `shadow` promises to
--    // keep on UDP, so only a node whose configured mode is `prefer` admits
--    // them (a shadow or off node is never native-ready, gateway joins included).
-+    // keep on UDP, and respect `quic-max-paths` and the crash-loop breaker.
-+    // Only a node whose policy allows native connections admits them.
-     let admits_native = config
-         .quic_policy
-         .as_ref()
--        .is_some_and(|policy| policy.mode() == super::quic::QuicMode::Prefer);
-+        .is_some_and(|policy| policy.allows_native());
-     // Gateway admission of native joins from sources nobody named (#5940
-     // A7b), on the endpoint's clock. On for every gateway since the floor
-     // release (`admission::enabled_at`; a test can turn it off or on for one
-@@ -552,17 +552,17 @@ pub(super) async fn bind_udp_listener<S: Socket>(
- }
- 
- /// Admit native joins from sources nobody named on `endpoint`, on the
--/// endpoint's clock, when this gateway does (`quic::admission`) and its mode is
--/// `prefer` (`prefer`): native joins carry application data, which `shadow`
--/// keeps on UDP.
-+/// endpoint's clock, when this gateway does (`quic::admission`) and its policy
-+/// allows native connections (`allows_native`: `prefer` mode,
-+/// `quic-max-paths > 0`, and unsuppressed breaker).
- fn admit_native_joins_if_on(
-     endpoint: Option<&super::quic::QuicEndpoint>,
-     is_gateway: bool,
--    prefer: bool,
-+    allows_native: bool,
-     bind_addr: SocketAddr,
-     quic_virtual_time: Option<VirtualTime>,
- ) {
--    if let Some(endpoint) = endpoint.filter(|_| prefer) {
-+    if let Some(endpoint) = endpoint.filter(|_| allows_native) {
-         if super::quic::admission::enabled_at(is_gateway, bind_addr) {
-             let enabled = match quic_virtual_time {
-                 Some(time) => endpoint.enable_gateway_admission(time),
-@@ -584,7 +584,7 @@ fn endpoint_rebuilder<S: Socket>(
-     bind_addr: SocketAddr,
-     keypair: TransportKeypair,
-     is_gateway: bool,
--    prefer: bool,
-+    allows_native: bool,
-     settings: super::quic::QuicSettings,
-     quic_virtual_time: Option<VirtualTime>,
- ) -> super::quic::rebuild::EndpointFactory {
-@@ -612,7 +612,7 @@ fn endpoint_rebuilder<S: Socket>(
-         admit_native_joins_if_on(
-             Some(&endpoint),
-             is_gateway,
--            prefer,
-+            allows_native,
-             bind_addr,
-             quic_virtual_time.clone(),
-         );
-@@ -1178,6 +1178,10 @@ pub struct InboundConnectionHandler<S = UdpSocket, TS: TimeSource = RealTime> {
- /// upgrades close one that finds the queue full (`handoff_full`).
- const NATIVE_JOIN_HANDOFF: usize = 64;
- 
-+/// Completed inbound UDP gateway handshakes waiting for the node to take them;
-+/// the listener drops one that finds the queue full without stalling.
-+const INBOUND_CONNECTION_HANDOFF: usize = 64;
-+
- impl<S: Send + Sync, TS: TimeSource> InboundConnectionHandler<S, TS> {
-     pub async fn next_connection(&mut self) -> Option<PeerConnection<S, TS>> {
-         self.new_connection_notifier.recv().await
-@@ -1360,7 +1364,8 @@ impl<S: Socket> OutboundConnectionHandler<S> {
-             task_registrar,
-         } = config;
-         let (conn_handler_sender, conn_handler_receiver) = mpsc::channel(100);
--        let (new_connection_sender, new_connection_notifier) = mpsc::channel(10);
-+        let (new_connection_sender, new_connection_notifier) =
-+            mpsc::channel(INBOUND_CONNECTION_HANDOFF);
-         let expected_non_gateway = Arc::new(DashSet::new());
-         let endpoint_availability = quic_endpoint.as_ref().map_or_else(
-             super::quic::QuicAvailabilityWatch::disabled,
-@@ -1753,12 +1758,9 @@ impl super::InboundExpectations for ExpectedInboundTracker {
- #[cfg(any(test, feature = "bench"))]
- #[allow(private_bounds)]
- impl<S: Socket> OutboundConnectionHandler<S, crate::simulation::VirtualTime> {
--    /// Configure listener with VirtualTime for instant benchmark execution.
--    ///
--    /// The time_source is passed through to UdpPacketsListener, RemoteConnection,
--    /// and PeerConnection so all timing operations use the same source.
--    #[allow(clippy::too_many_arguments)]
--    fn config_listener_with_virtual_time(
-+    /// Build the VirtualTime listener (not yet running) and its handles.
-+    #[allow(clippy::too_many_arguments, clippy::type_complexity)]
-+    fn new_listener_with_virtual_time(
-         socket: Arc<S>,
-         keypair: TransportKeypair,
-         is_gateway: bool,
-@@ -1768,18 +1770,17 @@ impl<S: Socket> OutboundConnectionHandler<S, crate::simulation::VirtualTime> {
-         ledbat_min_ssthresh: Option<usize>,
-         time_source: crate::simulation::VirtualTime,
-         congestion_config: Option<CongestionControlConfig>,
--    ) -> Result<
--        (
--            Self,
--            mpsc::Receiver<PeerConnection<S, crate::simulation::VirtualTime>
-```
-
-**File**: `crates/core/src/transport/connection_handler/tests/inbound_acceptor.rs` (modified, +277/-1)
-```diff
-@@ -1,4 +1,6 @@
--use super::super::mock_transport::{MockSocket, create_mock_gateway, create_mock_peer};
-+use super::super::mock_transport::{
-+    MockSocket, PacketDelayPolicy, PacketDropPolicy, create_mock_gateway, create_mock_peer,
-+};
- use super::super::*;
- use crate::transport::InboundAcceptor;
- use dashmap::DashMap;
-@@ -102,3 +104,277 @@ async fn acceptor_keeps_a_connection_that_arrives_while_a_dropped_call_waited()
-     assert_eq!(conn.remote_addr(), peer_addr);
-     Ok(())
- }
-+
-+/// Both the RealTime (`new_listener`) and VirtualTime
-+/// (`new_listener_with_virtual_time`) listener constructors size
-+/// `new_connection_notifier` to 64 pending inbound connections (matching
-+/// `NATIVE_JOIN_HANDOFF`), not 10.
-+#[tokio::test]
-+async fn default_new_connection_notifier_capacity_is_64() {
-+    let channels = Arc::new(DashMap::new());
-+    let gw_addr: SocketAddr = "192.0.2.20:31337".parse().unwrap();
-+    let socket = Arc::new(
-+        MockSocket::new(
-+            PacketDropPolicy::ReceiveAll,
-+            PacketDelayPolicy::NoDelay,
-+            gw_addr,
-+            channels.clone(),
-+        )
-+        .await,
-+    );
-+    let (transport, _outbound, _inbound) = OutboundConnectionHandler::new_listener(
-+        socket,
-+        TransportKeypair::new(),
-+        true,
-+        gw_addr,
-+        UdpTransportConfig::default(),
-+        None,
-+        None,
-+    );
-+    assert_eq!(transport.new_connection_notifier.max_capacity(), 64);
-+
-+    let vt_addr: SocketAddr = "192.0.2.21:31337".parse().unwrap();
-+    let vt_time = crate::simulation::VirtualTime::new();
-+    let vt_socket = Arc::new(
-+        MockSocket::with_time_source(
-+            PacketDropPolicy::ReceiveAll,
-+            PacketDelayPolicy::NoDelay,
-+            vt_addr,
-+            channels,
-+            Some(vt_time.clone()),
-+        )
-+        .await,
-+    );
-+    let (vt_transport, _vt_out, _vt_inbound) =
-+        OutboundConnectionHandler::new_listener_with_virtual_time(
-+            vt_socket,
-+            TransportKeypair::new(),
-+            true,
-+            vt_addr,
-+            None,
-+            None,
-+            None,
-+            vt_time,
-+            None,
-+        );
-+    assert_eq!(vt_transport.new_connection_notifier.max_capacity(), 64);
-+}
-+
-+/// Saturating `new_connection_notifier` must not stall `UdpPacketsListener::listen`:
-+/// an already-established peer continues exchanging packets while the notifier
-+/// queue is full, and the dropped handshake's `ConnectionState` is cleaned up
-+/// via `fail_gateway_handshake` (not left as `GatewayHandshake`, `Established`,
-+/// or `RecentlyClosed`) so that peer can reconnect cleanly once the queue drains.
-+#[tokio::test]
-+async fn saturated_new_connection_notifier_does_not_stall_listener_and_cleans_up_state()
-+-> anyhow::Result<()> {
-+    let (logs, _log_guard) = crate::util::test_log_capture::install();
-+    let time = crate::simulation::VirtualTime::new();
-+    let channels = Arc::new(DashMap::new());
-+    let gw_addr: SocketAddr = "192.0.2.30:31337".parse().unwrap();
-+    let gw_keys = TransportKeypair::new();
-+    let gw_pub = gw_keys.public().clone();
-+    let gw_socket = Arc::new(
-+        MockSocket::with_time_source(
-+            PacketDropPolicy::ReceiveAll,
-+            PacketDelayPolicy::NoDelay,
-+            gw_addr,
-+            channels.clone(),
-+            Some(time.clone()),
-+        )
-+        .await,
-+    );
-+    let (mut transport, _gw_out, _default_inbound) =
-+        OutboundConnectionHandler::new_listener_with_virtual_time(
-+            gw_socket,
-+            gw_keys,
-+            true,
-+            gw_addr,
-+            None,
-+            None,
-+            None,
-+            time.clone(),
-+            None,
-+        );
-+    // Replace the notifier with capacity 1 so one unread connection fills it.
-+    let (notifier_tx, mut notifier_rx) = mpsc::channel(1);
-+    transport.new_connection_notifier = notifier_tx;
-+    transport.accepted_keys = AcceptedKeys::for_new_listener();
-+    let listen_handle = GlobalExecutor::spawn(transport.listen());
-+
-+    let spawn_vt_peer = |addr: SocketAddr| {
-+        let channels = channels.clone();
-+        let time = time.clone();
-+        async move {
-+            let socket = Arc::new(
-+                MockSocket::with_time_source(
-+                    PacketDropPolicy::ReceiveAll,
-+                    PacketDelayPolicy::NoDelay,
-+                    addr,
-+                    channels,
-+                    Some(time.clone()),
-+                )
-+                .await,
-+            );
-+            let (out, _inbound) = OutboundConnectionHandler::new_test_with_congestion_config(
-+                addr,
-+                socket,
-+                TransportKeypair::new(),
-+                false,
-+                None,
-+                time,
-+                None,
-+            )?;
-+            Ok::<_, anyhow::Error>(out)
-+        }
-+    };
-+
-+    // Distinct peer IPs avoid per-IP intro rate-limit interference between peers.
-+ 
-```
-
-**File**: `crates/core/src/transport/metrics.rs` (modified, +11/-4)
-```diff
-@@ -696,6 +696,11 @@ labelled_counters! {
-         /// The node has no QUIC upgrades hub (no endpoint, policy or task
-         /// registrar), so it cannot set one up.
-         Unavailable => "unavailable",
-+        /// QUIC-native connections are disabled by local policy (mode,
-+        /// breaker, `quic-max-paths = 0`, or endpoint unavailable).
-+        Disabled => "disabled",
-+        /// Every QUIC path permit (`quic-max-paths`) is held.
-+        PathsFull => "paths_full",
-     }
- }
- 
-@@ -853,9 +858,9 @@ labelled_counters! {
- impl NativeSetupOutcome {
-     /// Whether this end says native does not work on the path to that peer,
-     /// so a UDP connection to the same peer after it is a rescue. A refusal
--    /// by this node's own limits (budget, setup cap, allow-set, window left,
--    /// no hub) says nothing about the path, nor does a Hello the peer
--    /// answered: the connection worked.
-+    /// by this node's own limits or policy (disabled, path cap, budget, setup
-+    /// cap, allow-set, window left, no hub) says nothing about the path, nor
-+    /// does a Hello the peer answered: the connection worked.
-     pub(crate) fn says_native_failed_on_path(self) -> bool {
-         match self {
-             Self::TimedOut | Self::HandshakeFailed | Self::HelloLost => true,
-@@ -871,7 +876,9 @@ impl NativeSetupOutcome {
-             | Self::UnusableKey
-             | Self::HelloRefused
-             | Self::HelloVersion
--            | Self::Unavailable => false,
-+            | Self::Unavailable
-+            | Self::Disabled
-+            | Self::PathsFull => false,
-         }
-     }
- }
-```
-
----
-
-### Incident Patch 3: `8495ca59` (2026-12-01)
-**Commit Message**: fix(transport): admit native gateway rejoins over existing sources and gate cooldown on UDP fallback (#6486)
-
-**File**: `.claude/rules/transport.md` (modified, +6/-5)
-```diff
-@@ -306,16 +306,16 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § WHEN using t
- - A joiner is charged against the QUIC path cap from admission (`JoinerCharge`). Do not add a parallel joiner counter: paths and joiners share ONE unit total in `QuicPathPermits`.
- - Joiners together hold at most 1/`JOINER_SHARE_DIVISOR` of the units; the join window counts from the hub queueing the join.
- - Until the hub attaches the cap (`attach_joiner_cap`) every attempt is ignored: fails closed.
--- Order in `EndpointCore::admit`: Retry, per-address, global, THEN cap charge, THEN allow-set; a refusal drops the ticket and charge (`with_admission_off_no_joiner_is_charged`).
--- Unpromoted joiners share one slice of the ingress queue (`QUIC_INGRESS_JOINER_DATAGRAMS`), not per-source or per-IP; record the slot per datagram (`joiner_slot`).
-+- Order in `EndpointCore::accept_attempt` and `admit`: an attempt with an active `QuicPeerPermit` routes to `Allowed`, while any other source (including allow-set entries without an active `QuicPeerPermit`, such as rejoins, overlapping join dials, outbound peers, or established server connections whose `QuicPeerPermit` already dropped) falls through to `admit` when admission is on; inside `admit`: Retry, per-address, global, THEN cap charge, THEN allow-set; a refusal drops the ticket and charge (`with_admission_off_no_joiner_is_charged`).
-+- Unpromoted joiners share one slice of the ingress queue (`QUIC_INGRESS_JOINER_DATAGRAMS`), not per-source or per-IP; record the slot per datagram (`joiner_slot`). When an address holds both a joiner mark and an established (non-joiner) source permit (`permits > marks`), it keeps its established share so established traffic is not throttled to the joiner pool or charged to `joiner_queued`.
+-- Order in `EndpointCore::accept_attempt` and `admit`: an attempt with an active `QuicPeerPermit` routes to `Allowed`, while any other source (including allow-set entries without an active `QuicPeerPermit`, such as rejoins, overlapping join dials, outbound peers, or established server connections whose `QuicPeerPermit` already dropped) falls through to `admit` when admission is on; inside `admit`: Retry, per-address, global, THEN cap charge, THEN allow-set; a refusal drops the ticket and charge (`with_admission_off_no_joiner_is_charged`).
++- Order in `EndpointCore::accept_attempt` and `admit`: an attempt with an active `QuicPeerPermit` routes to `Allowed`, while any other source (including allow-set entries without an active `QuicPeerPermit`, such as rejoins, overlapping join dials, outbound peers, or established server connections whose `QuicPeerPermit` already dropped) falls through to `admit` when admission is on; inside `admit`: Retry, per-address, global bucket, native restart ramp, THEN cap charge, THEN allow-set; a refusal drops the ticket and charge (`with_admission_off_no_joiner_is_charged`).
++- Gateway restart join ramp (`transport::ramp`, 5/s for 30 s, 20/s to 2 min, then none): in `admit` the native ramp is checked after the global bucket and the bucket is charged only once it accepts (`the_ramp_is_checked_after_the_bucket`); the UDP path and native admission each have their OWN `RestartRamp`, not a shared budget, because UDP intros are not validated when they take a slot and would starve validated native joins. UDP's starts when its listener is built; native's starts at bind and is reused by every rebuilt endpoint (never build a new one per endpoint). A gateway admitting on both paths can admit up to 2x the ramp (10/s, then 40/s). A native ramp refusal is `Refusal::ThrottledRamp` (`quic_gateway_admission_throttled_ramp`) and starts the joiner's 600 s native cooldown (`GATEWAY_NATIVE_FAILURE_COOLDOWN`), so native adoption can be delayed by up to 10 min after a restart; the fallback UDP join spends UDP's ramp.
+ - Unpromoted joiners share one slice of the ingress queue (`QUIC_INGRESS_JOINER_DATAGRAMS`), not per-source or per-IP; record the slot per datagram (`joiner_slot`). When an address holds both a joiner mark and an established (non-joiner) source permit (`permits > marks`), it keeps its established share so established traffic is not throttled to the joiner pool or charged to `joiner_queued`.
  - Never `std::mem::forget` a charge or a mark: a leaked charge shrinks the cap for the process life.
  
- Mechanism detail: docs/architecture/transport/rules-reference.md § WHEN admitting native joiners at a gateway (#5940, A7b; on since the floor release, `GATEWAY_NATIVE_ADMISSION`)
- 
- ### WHEN a joiner dials a gateway natively (#5940, phase B; on since the floor release, `GATEWAY_NATIVE_JOIN_PERCENT`)
- 
- - The joiner alone decides, in the handshake driver (`plan_gateway_join`); not in the connect op or event loop.
--- Fallback to the ordinary UDP dial is unconditional and immediate; nothing is sticky. Gateway join failures only start that gateway's own cooldown.
-+- Fallback and cooldown are gated on `breaker::udp_fallback()`: while `true`, a failed native join falls back immediately to the ordinary UDP dial and starts that gateway's own cooldown (`GATEWAY_NATIVE_FAILURE_COOLDOWN`, 600 s) ONLY when UDP fallback succeeds (if UDP also fails, no cooldown is recorded and any stale cooldown is cleared), and a failed UDP dial during `LegacyCoolingDown` clears the cooldown so the next join retries QUIC native immediately; when `breaker::udp_fallback()` is `false`, `plan_gateway_join` never returns `LegacyCoolingDown`, `record_gateway_join` (and `gateway_link_closed`) never enter cooldown, and a failed native gateway join fails directly without dialling UDP.
- - `setup::join_native` is always the client and never punches; count its ends as `gateway_native_join_*`, never `connect_native_setup_*`.
- - A gateway hands a completed native join to the node (`QuicUpgrades::hand_off_join`): a full queue or no node closes it (`quic_gateway_admission_handoff_full`), and so does a join that finished after an endpoint rebuild replaced its stack (`stack_gone`). Every stack the listener builds, the first and each rebuilt one, gets the same hand-off. The handed-over connection holds the joiner's charge until the node promotes it under the proven key (`set_peer_identity` calls `JoinerCharge::promote`) and drops it with the connection; never leak it. Do not mark a gateway in the index before it runs a release with this hand-off: an older gateway closes a completed join after the Hello, and a joiner whose setup succeeded has no fallback.
- - The zombie sweep keeps an unpromoted transport its remote still uses (a request within 90 s), up to `link_use_exempt_global_cap` = `max_connections / 2` across all remotes and 2 per IP. A transport whose remote sent a ConnectRequest in the last 120 s (`CONNECT_REQUEST_PROTECTION`) is spared from the global cap, bounded to half the cap so links in use keep the rest. The cap applies to every node, not only gateways. A cap eviction closes a native transport with CONNECTION_CLOSE; a legacy UDP transport has no close message.
-@@ -407,7 +407,7 @@ update this section.
- - Queue only allow-set sources (`allow_quic_source`) so probers get no QUIC reply; per-source cap and `QUIC_INGRESS_QUIET_RESERVE` keep one source from starving others; native joiners use `QUIC_INGRESS_JOINER_DATAGRAMS`, never the reserve.
- - `QuicSourcePermit` keeps an address allowed; set capped at `QUIC_ALLOWED_SOURCES_MAX`; `allow_existing_quic_source` only for an address allowed 
 ```
 
-**File**: `crates/core/src/node/network_bridge/handshake.rs` (modified, +228/-18)
+**File**: `crates/core/src/operations/connect/native.rs` (modified, +4/-0)
 ```diff
-@@ -647,11 +647,11 @@ impl GatewayJoinPolicy {
- 
- /// A native join to the gateway `peer` at `addr`, within the native setup's
- /// own window (8 s). Every end is counted as `gateway_native_join_<label>`
--/// (and a failure's cause as `gateway_native_join_failure_<label>`), and
--/// starts or ends the gateway's failure cooldown.
-+/// (and a failure's cause as `gateway_native_join_failure_<label>`). Cooldown
-+/// updates happen in `connect_outbound` once the join (and any UDP fallback)
-+/// finishes.
- async fn join_gateway_native(
-     outbound: &dyn OutboundConnector,
--    policy: &GatewayJoinPolicy,
-     peer: &PeerKeyLocation,
-     addr: SocketAddr,
- ) -> Result<Box<dyn PeerConnectionApi>, crate::transport::NativeSetupOutcome> {
-@@ -668,7 +668,6 @@ async fn join_gateway_native(
-             Ok(result) => result,
-             Err(_) => Err(crate::transport::NativeSetupOutcome::TimedOut),
-         };
--    policy.native.record_gateway_join(addr, result.is_ok());
-     #[cfg(any(test, feature = "testing"))]
-     crate::operations::connect::native_wire_trace::record_at(
-         addr,
-@@ -683,7 +682,7 @@ async fn join_gateway_native(
-             tracing::debug!(
-                 %addr,
-                 label = outcome.label(),
--                "native gateway join gave no connection; joining over UDP"
-+                "native gateway join gave no connection"
-             );
-             crate::transport::TRANSPORT_METRICS
-                 .record_gateway_native_join(GatewayNativeJoin::Failed, addr);
-@@ -697,10 +696,12 @@ async fn join_gateway_native(
- /// emits. Sets `peer_ready` only on success.
- ///
- /// A UDP dial to a gateway may first try a native join
--/// ([`GatewayJoinPolicy`]); however that attempt ends, a failure runs the
--/// UDP dial at once, as if the native attempt had not happened. The event
--/// names the transport that connected, so a native join reaches the event
--/// loop as a native connection.
-+/// ([`GatewayJoinPolicy`]). While `breaker::udp_fallback()` is true, a native
-+/// failure runs the UDP dial at once and cools the gateway down only if that
-+/// UDP fallback succeeds; a failed UDP dial during cooldown clears the stale
-+/// cooldown. With `breaker::udp_fallback()` false, a failed native join fails
-+/// directly without dialling UDP. The event names the transport that
-+/// connected, so a native join reaches the event loop as a native connection.
- async fn connect_outbound(
-     outbound: &dyn OutboundConnector,
-     dial: OutboundDial,
-@@ -721,22 +722,37 @@ async fn connect_outbound(
-     let mut native_outcome = None;
-     let result: Result<Box<dyn PeerConnectionApi>, ConnectionError> = match transport {
-         crate::operations::connect::native::DialTransport::Udp => {
--            let native_first = gateway_join.filter(|policy| {
--                join && policy.plan(origin, addr, peer.pub_key())
--                    == crate::operations::connect::native::GatewayJoinPlan::NativeFirst
--            });
-+            use crate::operations::connect::native::GatewayJoinPlan;
-+            let plan = match gateway_join {
-+                Some(policy) if join => Some((policy, policy.plan(origin, addr, peer.pub_key()))),
-+                _ => None,
-+            };
-             let started = tokio::time::Instant::now();
--            let joined = match native_first {
--                Some(policy) => Some(join_gateway_native(outbound, policy, &peer, addr).await),
--                None => None,
-+            let joined = match plan {
-+                Some((_, GatewayJoinPlan::NativeFirst)) => {
-+                    Some(join_gateway_native(outbound, &peer, addr).await)
-+                }
-+                Some((_, GatewayJoinPlan::Legacy | GatewayJoinPlan::LegacyCoolingDown)) | None => {
-+                    None
-+                }
-             };
-             match joined {
-                 Some(Ok(connection)) => {
-+                    if let Some((policy, _)) = plan {
-+                        policy.native.record_gateway_join(addr, true);
-+                    }
-                     crate::transport::TRANSPORT_METRICS
-                         .record_gateway_native_join_time(started.elapsed(), addr);
-                     transport = crate::operations::connect::native::DialTransport::native_now();
-                     Ok(connection)
-                 }
-+                Some(Err(outcome)) if !crate::transport::quic::breaker::udp_fallback() => {
-+                    if outcome == crate::transport::NativeSetupOutcome::TimedOut {
-+                        Err(ConnectionError::Timeout)
-+                    } else {
-+                        Err(ConnectionError::FailedConnectOp)
-+                    }
-+                }
-                 joined => {
-                     let connect_future = outbound.connect(peer.pub_key.clone(), addr, origin).await;
-                     // After a native attempt the fallback shares the join's
-@@ -753,8 +769,13 @@ async fn connect_outbound(
-                     if join
-```
-
-**File**: `crates/core/src/operations/connect/native.rs` (modified, +109/-35)
-```diff
-@@ -52,20 +52,25 @@ pub(crate) const QUIC_NATIVE_PERCENT: u8 = 100;
- /// This release's share, 0 to 100, of (joiner, gateway) pairs whose join
- /// tries a native connection to the gateway first (#5940, phase B), when the
- /// gateway is marked native in the gateway index and this node can dial
--/// native. Any failure falls back at once to today's join. The joiner alone
--/// decides (there is no connection to the gateway yet to ask it), so the
--/// joiner's release governs. At 0 no join tries native. 100 is the floor
--/// release: every join to a gateway marked native tries native first. There is
--/// no runtime kill switch; a reversal takes effect as joiners update, and the
--/// gateway index mark is what a gateway operator controls.
-+/// native. While `breaker::udp_fallback()` is true, a failure falls back at
-+/// once to today's join; with `breaker::udp_fallback()` false, a failure ends
-+/// the join directly without dialling UDP. The joiner alone decides (there is
-+/// no connection to the gateway yet to ask it), so the joiner's release
-+/// governs. At 0 no join tries native. 100 is the floor release: every join to
-+/// a gateway marked native tries native first. There is no runtime kill
-+/// switch; a reversal takes effect as joiners update, and the gateway index
-+/// mark is what a gateway operator controls.
- pub(crate) const GATEWAY_NATIVE_JOIN_PERCENT: u8 = 100;
- 
--/// After a native join with a gateway fails, joins to that gateway go
--/// straight to today's join for this long (provisional). The gateway index
--/// is read at startup, so a running joiner keeps a mark that was taken away;
--/// without this, a marked gateway that stops answering native joins would
--/// cost every join to it a whole native window before the fallback. Only
--/// lowers: it never makes a join try native.
-+/// While `breaker::udp_fallback()` is true, after a failed native join with a
-+/// gateway is rescued by UDP (or a native link closes before carrying a frame),
-+/// joins to that gateway go straight to today's join for this long
-+/// (provisional). The gateway index is read at startup, so a running joiner
-+/// keeps a mark that was taken away; without this, a marked gateway that stops
-+/// answering native joins would cost every join to it a whole native window
-+/// before the fallback. Cleared immediately if a UDP dial during cooldown
-+/// fails, and disabled when `breaker::udp_fallback()` is false. Only lowers:
-+/// it never makes a join try native.
+@@ -71,6 +71,10 @@ pub(crate) const GATEWAY_NATIVE_JOIN_PERCENT: u8 = 100;
+ /// before the fallback. Cleared immediately if a UDP dial during cooldown
+ /// fails, and disabled when `breaker::udp_fallback()` is false. Only lowers:
+ /// it never makes a join try native.
++///
++/// A gateway's native restart-ramp refusal (`transport::ramp`) is a native
++/// failure like any other and starts this cooldown, so after a gateway restart
++/// native adoption can be delayed by up to this long.
  pub(crate) const GATEWAY_NATIVE_FAILURE_COOLDOWN: Duration = Duration::from_secs(600);
  
  /// Whether a join to a gateway tries a native connection first: this node
-@@ -81,10 +86,12 @@ pub(crate) fn gateway_join_native(ready: bool, marked: bool, bucket: u8, percent
- pub(crate) enum GatewayJoinPlan {
-     /// Today's join only.
-     Legacy,
--    /// A native connection first, then today's join if it gives none.
-+    /// A native connection first, then today's join if `breaker::udp_fallback()`
-+    /// is true and native gives none.
-     NativeFirst,
--    /// Would be [`Self::NativeFirst`], but a native join with this gateway
--    /// failed within [`GATEWAY_NATIVE_FAILURE_COOLDOWN`]: today's join only.
-+    /// Would be [`Self::NativeFirst`], but `breaker::udp_fallback()` is true
-+    /// and the gateway is within [`GATEWAY_NATIVE_FAILURE_COOLDOWN`]: today's
-+    /// join only.
-     LegacyCoolingDown,
- }
- 
-@@ -840,8 +847,10 @@ impl NativeConnectState {
-     /// connects. Never [`GatewayJoinPlan::NativeFirst`] unless the node can
-     /// dial native now, the gateway is marked native, and the pair is in the
-     /// slice ([`gateway_join_native`]); counted
--    /// `gateway_native_join_skipped_cooldown` when a recent failure with the
--    /// gateway holds it back.
-+    /// `gateway_native_join_skipped_cooldown` when UDP fallback is still
-+    /// enabled and a recent failure with the gateway holds it back. With no
-+    /// UDP fallback (`breaker::udp_fallback()` false), never returns
-+    /// [`GatewayJoinPlan::LegacyCoolingDown`].
-     pub(crate) fn plan_gateway_join(
-         &self,
-         own: &TransportPublicKey,
-@@ -853,7 +862,6 @@ impl NativeConnectState {
-             Some(percent) => (true, percent),
-             None => (NATIVE_DIAL_READY, GATEWAY_NATIVE_JOIN_PERCENT),
-         };
--        let now = Instant::now();
-         let ready = dial_ready && self.endpoint_up();
-         let marked = self
-             .native_gateways
-@@ -862,6 +870,10 @@ impl NativeConnectState {
-         if !gateway_join_native(ready, marked, native_bucket(own, gateway), percent) {
-             return GatewayJoinPlan::Legacy;
-         }
-+        if !crate::transport::quic::breaker::udp_fallback() {
-+            return GatewayJoinPlan::NativeFirst;
-+        }
-+        let now = Instant::now();
-         let mut failures = self.gateway_failures.lock();
-         match failures.get(&addr) {
-             Some(failed)
-@@ -887,41 +899,51 @@ impl NativeConnectState {
-     }
- 
-     /// A native
 ```
 
-**File**: `crates/core/src/transport/demux.rs` (modified, +54/-1)
+**File**: `crates/core/src/transport.rs` (modified, +1/-0)
 ```diff
-@@ -704,7 +704,17 @@ impl QuicIngress {
-     /// The listener is the only sender, so the free slots read here cannot
-     /// shrink before the `try_reserve` below; the receiver can only add some.
-     fn queue_from(&self, datagram: &[u8], from: SocketAddr) -> QuicIngressOutcome {
--        let joiner = self.shared.joiners.contains_key(&from);
-+        // Count a source against the shared joiner pool only while it holds no
-+        // non-joiner (established) source permits: an overlapping or rejoining
-+        // attempt from an address with an already-established connection keeps
-+        // its established tier and cannot drain `joiner_queued`.
-+        let marks = self.shared.joiners.get(&from).map_or(0, |n| *n);
-+        let joiner = marks > 0
-+            && self
-+                .shared
-+                .allowed
-+                .get(&from)
-+                .is_some_and(|permits| *permits <= marks);
-         {
-             let mut queued = self.shared.queued.entry(from).or_insert(0);
-             if *queued >= QUIC_INGRESS_PER_SOURCE_DATAGRAMS {
-@@ -1764,6 +1774,49 @@ mod tests {
-         assert!(!shared.queued.contains_key(&joiner), "no share leaked");
-     }
+@@ -212,6 +212,7 @@ pub(crate) mod join_versions;
+ /// A NAT for the in-memory network (filtering only), used by NAT simulations.
+ pub mod nat_model;
+ pub(crate) mod quic;
++pub(crate) mod ramp;
+ #[cfg(test)]
+ pub(crate) mod test_net;
  
-+    /// When an address already holds an established (non-joiner) source permit
-+    /// and a concurrent native join also marks it via `allow_quic_joiner`
-+    /// (`permits > marks`), its datagrams stay on the established share rather
-+    /// than being capped at `QUIC_INGRESS_JOINER_DATAGRAMS` or draining
-+    /// `joiner_queued`. Once the established permit drops (`permits <= marks`),
-+    /// the joiner share re-engages.
-+    #[tokio::test]
-+    async fn a_joiner_mark_beside_an_established_permit_keeps_the_established_share() {
-+        let addr: SocketAddr = "10.252.2.1:8300".parse().unwrap();
-+        let burst = QUIC_INGRESS_JOINER_DATAGRAMS + 10;
-+        let script: Vec<Step> = (0..=burst)
-+            .map(|i| Step::Packet(addr, quic((i & 0xff) as u8)))
-+            .collect();
-+        let socket = DemuxSocket::wrap(ScriptedSocket::new(script), None);
-+        let mut queue = socket.enable_quic_ingress().expect("first enable");
-+        let established = socket.allow_quic_source(addr).expect("established permit");
-+        let _joiner = socket.allow_quic_joiner(addr).expect("joiner permit");
-+        let mut buf = [0u8; 64];
-+        for _ in 0..burst {
-+            socket.recv_classified(&mut buf).await.unwrap();
-+        }
-+        assert_eq!(
-+            outcomes(&socket)[0],
-+            burst as u64,
-+            "all burst datagrams forwarded on established share, above joiner cap"
-+        );
-+        assert_eq!(
-+            socket.joiner_queued_for_test(),
-+            0,
-+            "established traffic must not drain the global joiner pool"
-+        );
-+
-+        // Drain the burst and drop the established permit; now `permits == marks == 1`.
-+        while queue.try_recv().is_ok() {}
-+        drop(established);
-+        socket.recv_classified(&mut buf).await.unwrap();
-+        assert_eq!(
-+            socket.joiner_queued_for_test(),
-+            1,
-+            "once only the joiner permit remains, datagrams take the joiner share"
-+        );
-+    }
-+
-     /// While one joiner keeps the joiners' share full, an honest joiner's
-     /// datagram is dropped (and the QUIC handshake retransmits it), and is
-     /// admitted as soon as the endpoint reads a slot free. The honest join is
 ```
 
-**File**: `crates/core/src/transport/metrics.rs` (modified, +2/-1)
+**File**: `crates/core/src/transport/connection_handler.rs` (modified, +22/-25)
 ```diff
-@@ -710,7 +710,8 @@ labelled_counters! {
-     pub(crate) enum GatewayNativeJoin {
-         /// The native attempt gave a connection, after the Hello exchange.
-         Established => "established",
--        /// The native attempt gave no connection, so the legacy join ran.
-+        /// The native attempt gave no connection (the legacy join runs next
-+        /// while `breaker::udp_fallback()` is true).
-         Failed => "failed",
-         /// The legacy join after a failed native attempt connected: a join
-         /// that would be lost once there is no legacy join.
-```
-
-**File**: `crates/core/src/transport/quic.rs` (modified, +30/-18)
-```diff
-@@ -367,7 +367,8 @@ pub(crate) struct QuicPeerPermit {
-     expected: Arc<ExpectedClients>,
-     addr: SocketAddr,
-     // Declared last so it is dropped after the key entry: between the two,
--    // an attempt from the address finds no key and is ignored.
-+    // an attempt from the address finds no expected key (ignored when gateway
-+    // admission is off, or routed to gateway admission when enabled).
-     _source: QuicSourcePermit,
- }
+@@ -182,6 +182,7 @@ use super::{
+ use crate::simulation::{RealTime, TimeSource, VirtualTime};
+ use crate::transport::in_memory_socket::get_socket_virtual_time;
+ use crate::transport::metrics::NatAttemptOrigin;
++use crate::transport::ramp::{RestartRamp, gw_ramp_rate};
+ use stray_intro::RecentTraversalFailures;
  
-@@ -1153,36 +1154,46 @@ impl EndpointCore {
+ // Constants for interval increase
+@@ -206,21 +207,8 @@ const RATE_LIMIT_CLEANUP_INTERVAL: Duration = Duration::from_secs(60);
+ /// Allows in-flight packets to drain without triggering asymmetric decryption.
+ const RECENTLY_CLOSED_DURATION: Duration = Duration::from_secs(2);
  
-     /// The next attempt: from an allowed source as [`Self::accept`] gives
-     /// it, or, with gateway admission on, an admitted joiner from a source
--    /// nobody named ([`admission`]). The admission decision runs here,
--    /// synchronously: an attempt without a Retry token gets a Retry, one over
--    /// a limit is ignored, and an admitted one is accepted with the proven-key
--    /// verifier and its address put on the allow-set. `None` once the
--    /// endpoint is closed.
-+    /// without an active expected-client permit ([`admission`]). The admission
-+    /// decision runs here, synchronously: an attempt without a Retry token
-+    /// gets a Retry, one over a limit is ignored, and an admitted one is
-+    /// accepted with the proven-key verifier and its address put on the
-+    /// allow-set. `None` once the endpoint is closed.
-     pub(crate) async fn accept_attempt(&self) -> Option<EndpointAttempt> {
-         loop {
-             let incoming = self.endpoint.accept().await?;
-             let remote = incoming.remote_address();
--            // One step under the allow-set entry's lock, so a permit dropped
--            // concurrently is not brought back.
--            let Some(permit) = self.sources.allow_existing(remote) else {
-+            // Check for an active expected-client permit before taking a
-+            // source permit: a joiner attempt (including rejoins, overlapping
-+            // dials, outbound peers, or established server connections whose
-+            // `QuicPeerPermit` has already dropped) has no active permit in
-+            // `expected_clients` and falls through to gateway admission when
-+            // enabled without transiently bumping `sources.allowed`. If a
-+            // `QuicPeerPermit` drops concurrently between `hold` and
-+            // `allow_existing`, `KeyHold` drops cleanly without resurrecting
-+            // the allow-set entry.
-+            let normalized = crate::transport::normalize_mapped_addr(remote);
-+            let allowed = self.expected_clients.hold(normalized).and_then(|held| {
-+                let permit = self.sources.allow_existing(normalized)?;
-+                Some((permit, held))
-+            });
-+            let Some((permit, (expected, alpn, hold))) = allowed else {
-                 match self.admission.get() {
-                     Some(admission) => {
-                         if let Some(joiner) = self.admit(admission, incoming) {
-                             return Some(EndpointAttempt::Joiner(joiner));
-                         }
-                     }
-                     None => {
--                        tracing::debug!(%remote, "Ignoring a QUIC connection attempt from a source not allowed");
-+                        tracing::debug!(
-+                            %remote,
-+                            "Ignoring a QUIC connection attempt from a source not allowed or with no expected key"
-+                        );
-                         incoming.ignore();
-                     }
-                 }
-                 continue;
+-/// Gateway connection acceptance rate limiting after restart.
+-///
+-/// When a gateway restarts, all connected peers detect their connections are dead
+-/// and attempt to reconnect simultaneously ("thundering herd"). This overwhelms
+-/// the inbound channel buffers for inter-gateway links, triggering packet drops
+-/// that can cascade into a non-recovering overflow loop.
+-///
+-/// The rate limiter gradually increases the connection acceptance rate:
+-/// - Phase 1 (0-30s):   max 5 new connections/second
+-/// - Phase 2 (30s-2m):  max 20 new connections/second
+-/// - Phase 3 (>2m):     unlimited
+-const GW_RAMP_PHASE1_DURATION: Duration = Duration::from_secs(30);
+-const GW_RAMP_PHASE2_DURATION: Duration = Duration::from_secs(120);
+-const GW_RAMP_PHASE1_RATE: u64 = 5;
+-const GW_RAMP_PHASE2_RATE: u64 = 20;
++// Gateway restart join ramp: the constants, `gw_ramp_rate` and the native
++// path's own ramp are in `super::ramp`.
+ 
+ /// Duration to keep outdated peer entries before cleanup.
+ /// Peers with incompatible protocol versions are ignored for this duration.
+@@ -492,12 +480,19 @@ pub(super) async fn bind_udp_listener<S: Socket>(
+     // listener). On a non-gateway, or with admission off, the only additions
+     // are an idle queue and its poll, one atomic load per datagram from a
+     // source not on the allow-set, and counters that stay 0.
++    // The native path's restart join ramp starts here, at bind, and is the
++    // one every rebuilt endpoint uses (`ramp::RestartRamp`).
++    let native_ramp = match quic_virtual_time.clone() {
++        Some(clock) => RestartRamp::on(clock),
++        None => RestartRamp::on(RealTime::new()),
++    };
+     admit_native_joins_if_on(
+         quic_endpoint.as_ref(),
+         is_gateway,
+         admits_native,
+         bind_addr,
+         quic_virtual_time.clone(),
++        &native_ramp,
+     );
+     // What a node that rebuilds its endpoint when it dies (`quic::rebuild`)
+     // builds in place of the dead one: the same build, on this socket.
+@@ -513,6 +508,7 @@ pub(super) async fn bind_udp_listener<S: Socket>(
+                 admits_native,
+                 settings,
+                 quic_virtual_time.clone(),
++                native_ramp.clone(),
+             )
+         });
+ 
+@@ -561,12 +557,13 @@ fn admit_native_joins_if_on(
+     allows_native: bool,
+     bind_addr: SocketAddr,
+     quic_virtual_time: Option<VirtualTime>,
++    ramp: &Arc<RestartRamp>,
+ ) {
+     if let Some(endpoint) = endpoint.filter(|_| allows_native) {
+         if super::quic::admission::enabled_at(is_gateway, bind_addr) {
+             let enabled = match quic_virtual_time {
+-                Some(time) => endpoint.enable_gateway_admission(time),
+-                None => endpoint.enable_gateway_admission(RealTime::new()),
++                Some(time) => endpoint.enable_gateway_admission(time, ramp.clone()),
++                None => endpoint.enable_gateway_admission(RealTime::new(), ramp.clone()),
              };
--            let Some((expected, alpn, hold)) = self.expected_clients.hold(permit.addr()) else {
--                tracing::debug!(%remote, "Ignoring a QUIC connection attempt from a source with no expected key");
--                incoming.ignore();
--                continue;
--            };
-             let tls = match self.identity.server_tls_for(&expected, alpn) {
-                 Ok(tls) => tls,
-                 Err(error) => {
-@@ -1206,9 +1217,10 @@ impl EndpointCore {
+             tracing::info!(enabled, "QUIC gateway admission of native joins");
          }
+@@ -579,6 +576,8 @@ fn admit_native_joins_if_on(
+ /// key, with the same admission, replacing the socket's QUIC ingress
+ /// (`QuicEndpoint::rebuild`). The test-only faults of the first build (the
+ /// endpoint-down variable, the trace's `fail_endpoint_at`) are not set again.
++// Each argument is something a rebuilt endpoint needs from the first build.
++#[allow(clippy::too_many_arguments)]
+ fn endpoint_rebuilder<S: Socket>(
+     socket: Arc<DemuxSocket<S>>,
+     bind_addr: SocketAddr,
+@@ -587,6 +586,7 @@ fn endpoint_rebuilder<S: Socket>(
+     allows_native: bool,
+     settings: super::quic::QuicSettings,
+     quic_virtual_time: Option<VirtualTime>,
++    native_ramp: Arc<RestartRamp>,
+ ) -> super::quic::rebuild::EndpointFactory {
+     use super::quic::QuicEndpoint;
+     Box::new(move || {
+@@ -615,6 +615,7 @@ fn endpoint_rebuilder<S: Socket>(
+             allows_native,
+             bind_addr,
+             quic_virtual_time.clone(),
++            &native_ramp,
+         );
+         Some(endpoint)
+     })
+@@ -2591,6 +2592,9 @@ impl<S, T: TimeSource> ConnectionStateManager<S, T> {
+ 
+ /// Rate limiter for gateway connection acceptance after restart.
+ ///
++/// Removed in phase D with the UDP path; native admission has its own ramp
++/// (`super::ramp`).
++///
+ /// Prevents thundering herd when a gateway restarts and all peers reconne
+```
+
+**File**: `crates/core/src/transport/connection_handler/version_cmp.rs` (modified, +5/-4)
+```diff
+@@ -1525,11 +1525,11 @@ async fn test_try_send_nat_traversal_never_blocks_when_full() {
+ 
+ #[test]
+ fn test_gateway_connection_rate_limiter() {
+-    use super::{
++    use super::GatewayConnectionRateLimiter;
++    use crate::simulation::VirtualTime;
++    use crate::transport::ramp::{
+         GW_RAMP_PHASE1_DURATION, GW_RAMP_PHASE1_RATE, GW_RAMP_PHASE2_DURATION, GW_RAMP_PHASE2_RATE,
+-        GatewayConnectionRateLimiter,
+     };
+-    use crate::simulation::VirtualTime;
+     use std::time::Duration;
+ 
+     let time = VirtualTime::new();
+@@ -1606,8 +1606,9 @@ fn test_gateway_connection_rate_limiter() {
+ /// real-driven half, pure-real fails the virtual-driven half.
+ #[test]
+ fn test_gateway_rate_limiter_admission_clock_is_max_of_real_and_virtual() {
+-    use super::{GW_RAMP_PHASE1_RATE, GW_RAMP_PHASE2_RATE, GatewayConnectionRateLimiter};
++    use super::GatewayConnectionRateLimiter;
+     use crate::simulation::VirtualTime;
++    use crate::transport::ramp::{GW_RAMP_PHASE1_RATE, GW_RAMP_PHASE2_RATE};
+     use std::time::Duration;
+ 
+     // Drives the ramp through phase 1 -> reset -> phase 2 by advancing only the
+```
+
+**File**: `crates/core/src/transport/metrics.rs` (modified, +15/-0)
+```diff
+@@ -796,6 +796,9 @@ labelled_counters! {
+         ThrottledAddress => "throttled_address",
+         /// An attempt was ignored: the node's rate was spent.
+         ThrottledGlobal => "throttled_global",
++        /// An attempt was ignored: the gateway restart join ramp
++        /// (`transport::ramp`) had no slot left this second.
++        ThrottledRamp => "throttled_ramp",
+         /// An attempt was ignored: the allow-set was full.
+         AllowSetFull => "allow_set_full",
+         /// An attempt was admitted: recorded against both limits.
+@@ -1666,6 +1669,12 @@ thread_local! {
+     pub(crate) static CONNECT_ARM_ON_THIS_THREAD: std::cell::Cell<[u64; ConnectArmCounter::COUNT]> =
+         const { std::cell::Cell::new([0; ConnectArmCounter::COUNT]) };
+ 
++    /// Test-only: gateway admission outcomes counted per [`GatewayAdmission`]
++    /// on this thread, so a test reads its own run's outcomes, not other
++    /// tests' in the process-wide counters.
++    pub(crate) static GATEWAY_ADMISSION_ON_THIS_THREAD: std::cell::Cell<[u64; GatewayAdmission::COUNT]> =
++        const { std::cell::Cell::new([0; GatewayAdmission::COUNT]) };
++
+     /// Test-only: control pairs dropped for lack of setup room on this thread.
+     pub(crate) static NATIVE_CONTROL_DROPPED_ON_THIS_THREAD: std::cell::Cell<u64> =
+         const { std::cell::Cell::new(0) };
+@@ -2634,6 +2643,12 @@ impl TransportMetrics {
+     /// A gateway's admission of a native join did `outcome`.
+     pub(crate) fn record_gateway_admission(&self, outcome: GatewayAdmission) {
+         self.quic_gateway_admission[outcome as usize].fetch_add(1, Ordering::Relaxed);
++        #[cfg(test)]
++        GATEWAY_ADMISSION_ON_THIS_THREAD.with(|count| {
++            let mut counts = count.get();
++            counts[outcome as usize] += 1;
++            count.set(counts);
++        });
      }
  
--    /// Decide an attempt from a source nobody named, in order: Retry, the
--    /// per-address and global limits, the allow-set, the TLS configuration.
--    /// Every outcome is counted; `Some` only for an admitted joiner.
-+    /// Decide a gateway native-join attempt (from a source without an active
-+    /// expected-client permit), in order: Retry, the per-address and global
-+    /// limits, the joiner cap charge, and the allow-set. Every outcome is
-+    /// counted; `Some` only for an admitted joiner.
+     /// The connection evaluator did `event`.
+```
+
+**File**: `crates/core/src/transport/quic.rs` (modified, +9/-4)
+```diff
+@@ -769,7 +769,11 @@ impl QuicEndpoint {
+     /// joiners' server configuration once ([`QuicIdentity::server_tls_proven`],
+     /// stateless, so one serves every join). Whether it took effect (once per
+     /// endpoint; not if that configuration cannot be built).
+-    pub(crate) fn enable_gateway_admission<T: TimeSource>(&self, time: T) -> bool {
++    pub(crate) fn enable_gateway_admission<T: TimeSource>(
++        &self,
++        time: T,
++        ramp: Arc<super::ramp::RestartRamp>,
++    ) -> bool {
+         let tls = match self.identity.server_tls_proven() {
+             Ok(tls) => tls,
+             Err(error) => {
+@@ -780,7 +784,7 @@ impl QuicEndpoint {
+         let mut config = (*self.server).clone();
+         config.crypto = Arc::new(tls);
+         let gate = GatewayAdmission {
+-            decisions: admission::Admission::new(move || time.now_nanos()),
++            decisions: admission::Admission::new(move || time.now_nanos(), ramp),
+             config: Arc::new(config),
+         };
+         self.admission.set(gate).is_ok() && self.sources.enable_unknown_source_lane()
+@@ -1219,7 +1223,7 @@ impl EndpointCore {
+ 
+     /// Decide a gateway native-join attempt (from a source without an active
+     /// expected-client permit), in order: Retry, the per-address and global
+-    /// limits, the joiner cap charge, and the allow-set. Every outcome is
++    /// limits, the native restart ramp, the joiner cap charge, and the allow-set. Every outcome is
+     /// counted; `Some` only for an admitted joiner.
      fn admit(&self, gate: &GatewayAdmission, incoming: quinn::Incoming) -> Option<JoinerIncoming> {
          use crate::transport::metrics::GatewayAdmission as Outcome;
-         let remote = incoming.remote_address();
+@@ -1240,7 +1244,8 @@ impl EndpointCore {
+             }
+             Err(
+                 refusal @ (admission::Refusal::ThrottledAddress
+-                | admission::Refusal::ThrottledGlobal),
++                | admission::Refusal::ThrottledGlobal
++                | admission::Refusal::ThrottledRamp),
+             ) => {
+                 super::TRANSPORT_METRICS.record_gateway_admission(refusal.outcome());
+                 incoming.ignore();
 ```
 
-**File**: `crates/core/src/transport/quic/breaker.rs` (modified, +18/-11)
+**File**: `crates/core/src/transport/quic/admission.rs` (modified, +263/-11)
 ```diff
-@@ -254,12 +254,14 @@ pub(crate) use short_runs::QuicCode;
- /// QUIC path (`path::QuicPathLimits::effective_udp_fallback`): a send the path
- /// cannot carry is given up for the operation layer to retry, a quiet path is
- /// never suspect, and a route whose path ended or whose queue is full drops
--/// what it cannot take. It does
--/// not remove the connection's own UDP session: a connection with no route
--/// (no path, or the path closed) still sends on UDP, and so does the
--/// connect-time UDP dial (`udp_fallback_dial`). Those go with the UDP deletion
--/// (D-8), so a simulation or soak with this constant false is a partial check
--/// and cannot show what a network with no UDP costs.
-+/// what it cannot take. It also disables legacy UDP fallback and failure
-+/// cooldown for gateway native joins (`handshake::connect_outbound` and
-+/// `operations::connect::native::NativeConnectState`). It does not remove the
-+/// connection's own UDP session: a connection with no route (no path, or the
-+/// path closed) still sends on UDP, and so does the peer-to-peer connect-time
-+/// UDP dial (`udp_fallback_dial`). Those go with the UDP deletion (D-8), so a
-+/// simulation or soak with this constant false is a partial check and cannot
-+/// show what a network with no UDP costs.
- ///
- /// Flipping it also turns on `fatal_exit` (the update check before a
- /// transport-fatal exit, and a failed bind ending the process). That check
-@@ -275,8 +277,9 @@ pub const UDP_FALLBACK: bool = true;
- /// [`run_with_no_udp_fallback`]) or `FREENET_TEST_BREAKER_NO_UDP_FALLBACK` (the
- /// `quic-panic-injection` feature, which cannot be built without debug
- /// assertions), so a real-process test can run the post-UDP path. The one
--/// reader of the constant outside this module: every path, the breaker and the
--/// fatal-exit rules take the value from here (D-3). Each variable is read once
-+/// reader of the constant outside this module: every path, the breaker, the
-+/// fatal-exit rules, and gateway native-join fallback/cooldown take the value
-+/// from here (D-3). Each variable is read once
- /// per process, and nothing in a process sets it, so a test cannot change what
- /// another test in the same process sees. No simulation harness sets either
- /// variable: a run that wants the false value starts the process with it. Any
-@@ -2350,9 +2353,11 @@ mod tests {
+@@ -34,8 +34,13 @@
+ //!    (`connection_handler::ASYM_DECRYPTION_RATE_LIMIT`).
+ //! 4. At most [`GLOBAL_RATE_PER_SEC`] validated attempts per second for the
+ //!    node, a token bucket of one second's worth.
++//! 5. In the first two minutes after bind, at most
++//!    the gateway restart join ramp's rate (5 a second for 30 s, then 20;
++//!    [`crate::transport::ramp`], which also says how it relates to the UDP
++//!    path's own ramp). Checked last, and the bucket is charged only once it
++//!    accepts ([`Refusal::ThrottledRamp`]).
+ //!
+-//! 5. A joiner takes a handshake-phase charge against the node's connection
++//! 6. A joiner takes a handshake-phase charge against the node's connection
+ //!    cap ([`super::upgrade::policy::QuicPathPermits`]) from its admission,
+ //!    released when its join ends or re-charged at the full rate at
+ //!    promotion; with no room, or no cap attached yet, the attempt is
+@@ -62,6 +67,7 @@ use std::time::Duration;
  
-     /// Every read of the UDP-fallback constant in production code, by file and
-     /// kind, with exact counts (D-3: one constant, one accessor):
--    /// - `accessor`: `breaker::udp_fallback()`, called by `fatal_exit` (2),
--    ///   `liveness` (2) and `path.rs` (1, `QuicPathLimits::effective_udp_fallback`,
--    ///   through which every path reads it);
-+    /// - `accessor`: `breaker::udp_fallback()`, called by `handshake.rs` (1,
-+    ///   gateway native-join fallback), `operations/connect/native.rs` (2,
-+    ///   gateway native-join cooldown), `fatal_exit` (2), `liveness` (2) and
-+    ///   `path.rs` (1, `QuicPathLimits::effective_udp_fallback`, through which
-+    ///   every path reads it);
-     /// - `bare`: a call of the accessor after a `use`, only in `breaker.rs`;
-     /// - `effective`: `effective_udp_fallback()`, the two build sites in `path.rs`;
-     /// - `path method`: a path's own value, `.udp_fallback()`, in `data_route.rs`;
-@@ -2478,6 +2483,8 @@ mod tests {
+ use crate::transport::metrics::GatewayAdmission;
+ use crate::transport::normalize_mapped_addr;
++use crate::transport::ramp::{RampSlot, RestartRamp};
  
-     const EXPECTED_READERS: &[(&str, &str, usize)] = &[
-         ("lib.rs", "constant", 1),
-+        ("node/network_bridge/handshake.rs", "accessor", 1),
-+        ("operations/connect/native.rs", "accessor", 2),
-         ("transport/peer_connection.rs", "queue_short caller", 1),
-         ("transport/quic/breaker.rs", "bare", 3),
-         ("transport/quic/breaker.rs", "constant", 2),
-```
-
-**File**: `crates/core/src/transport/quic/native/setup.rs` (modified, +4/-2)
-```diff
-@@ -394,8 +394,9 @@ pub(in crate::transport) async fn accept_native<T: TimeSource>(
-     let mut waiter = waiters
-         .register(peer.addr)
-         .ok_or(NativeSetupError::AlreadyWaiting)?;
--    // Held until the handshake ends; the connection then keeps its own.
--    let _permit = endpoint.allow_native_peer(peer.addr, peer.key)?;
-+    // Held until the handshake ends; the connection then keeps its own
-+    // `QuicSourcePermit` and `KeyHold`.
-+    let permit = endpoint.allow_native_peer(peer.addr, peer.key)?;
-     budget
-         .charge_dial(peer.addr, peer.key, PUNCH_BYTES_PER_DIAL, clock.now(), true)
-         .map_err(NativeSetupError::OverBudget)?;
-@@ -444,6 +445,7 @@ pub(in crate::transport) async fn accept_native<T: TimeSource>(
-         never = punch_until(endpoint, peer.addr, clock, end) => match never {},
-     };
-     drop(waiter);
-+    drop(permit);
-     finish(connection, peer, caps, clock, end).await
+ /// Whether a gateway admits native joins from sources it was not told
+ /// about. True since the floor release. Turning it on waited for:
+@@ -245,6 +251,9 @@ pub(crate) enum Refusal {
+     ThrottledAddress,
+     /// Ignore: the node's rate is spent.
+     ThrottledGlobal,
++    /// Ignore: the native restart join ramp has no slot left this second
++    /// (only in the first two minutes after bind).
++    ThrottledRamp,
  }
  
+ impl Refusal {
+@@ -254,6 +263,7 @@ impl Refusal {
+             Self::Retry => GatewayAdmission::Retried,
+             Self::ThrottledAddress => GatewayAdmission::ThrottledAddress,
+             Self::ThrottledGlobal => GatewayAdmission::ThrottledGlobal,
++            Self::ThrottledRamp => GatewayAdmission::ThrottledRamp,
+         }
+     }
+ }
+@@ -262,6 +272,10 @@ impl Refusal {
+ pub(crate) struct Admission {
+     /// Nanoseconds on the endpoint's clock.
+     now: Box<dyn Fn() -> u64 + Send + Sync>,
++    /// The native path's gateway restart join ramp ([`crate::transport::ramp`]),
++    /// owned by the code that enables admission so that an endpoint rebuild
++    /// keeps it. Its clock is its own, not `now`.
++    ramp: Arc<RestartRamp>,
+     state: parking_lot::Mutex<State>,
+ }
+ 
+@@ -293,6 +307,7 @@ pub(crate) struct AdmissionTicket {
+     from: SocketAddr,
+     at: u64,
+     previous: Option<u64>,
++    slot: RampSlot,
+     kept: bool,
+ }
+ 
+@@ -316,18 +331,23 @@ impl Drop for AdmissionTicket {
+         if self.kept {
+             return;
+         }
+-        self.admission.give_back(self.from, self.at, self.previous);
++        self.admission
++            .give_back(self.from, self.at, self.previous, self.slot);
+         crate::transport::TRANSPORT_METRICS.record_gateway_admission(GatewayAdmission::Refunded);
+     }
+ }
+ 
+ impl Admission {
+     /// Admission on the clock `now` (nanoseconds), starting with a full
+-    /// bucket.
+-    pub(crate) fn new(now: impl Fn() -> u64 + Send + Sync + 'static) -> Arc<Self> {
++    /// bucket, inside the native path's restart join `ramp`.
++    pub(crate) fn new(
++        now: impl Fn() -> u64 + Send + Sync + 'static,
++        ramp: Arc<RestartRamp>,
++    ) -> Arc<Self> {
+         let at = now();
+         Arc::new(Self {
+             now: Box::new(now),
++            ramp,
+             state: parking_lot::Mutex::new(State {
+                 last_admitted: HashMap::new(),
+                 credit: CREDIT_CAP,
+@@ -338,9 +358,11 @@ impl Admission {
+ 
+     /// Decide an attempt from `from` (an address not on the allow-set).
+     /// `validated` is whether it returned a Retry token. The checks run in
+-    /// order, Retry, address, global. A refusal records nothing; an
+-    /// admission is recorded against both limits and returned as a ticket,
+-    /// which gives it back unless kept.
++    /// order: Retry, address, the node's bucket, then the restart ramp. The
++    /// ramp runs last so that a refusal by an earlier check never uses up a
++    /// ramp slot, and a ramp refusal charges nothing to the bucket. A refusal
++    /// records nothing; an admission is recorded against all the limits and
++    /// returned as a ticket, which gives it back unless kept.
+     pub(crate) fn decide(
+         self: &Arc<Self>,
+         from: SocketAddr,
+@@ -369,6 +391,7 @@ impl Admission {
+         if state.credit < NANOS_PER_TOKEN {
+             return Err(Refusal::ThrottledGlobal);
+         }
++        let slot = self.ramp.try_admit().map_err(|()| Refusal::ThrottledRamp)?;
+         state.credit -= NANOS_PER_TOKEN;
+         if state.last_admitted.len() >= PER_ADDRESS_PRUNE_AT {
+             state
+@@ -381,16 +404,22 @@ impl Admission {
+             from,
+             at: now,
+             previous,
++            slot,
+             kept: false,
+         })
+     }
+ 
+     /// Undo an admission at `at` for `from`: the token goes back, and the
+     /// address's record goes back to `previous` 
 ```
 
 #### Recent Merged Pull Requests:
@@ -3055,35 +2191,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update): require release signatures and fail closed in Docker and installers
+## X. transport): apply the gateway restart join ramp to native joins
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/transport.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e562bf21`: update): require release signatures and fail closed in Docker and installers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cff37854`: transport): apply the gateway restart join ramp to native joins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/transport.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - name: Test install.ps1 (Windows PowerShell 5.1)
-        shell: cmd
-        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/test-install-ps1.ps1
-
-      - name: Test install.ps1 (PowerShell 7)
-        shell: cmd
-        run: pwsh -NoProfile -File scripts/test-install-ps1.ps1
-
+- Intro rate limit 1 packet/second per source IP; gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after, per path (native admission has its own ramp, see the native admission rules below).
+- Order in `EndpointCore::accept_attempt` and `admit`: an attempt with an active `QuicPeerPermit` routes to `Allowed`, while any other source (including allow-set entries without an active `QuicPeerPermit`, such as rejoins, overlapping join dials, outbound peers, or established server connections whose `QuicPeerPermit` already dropped) falls through to `admit` when admission is on; inside `admit`: Retry, per-address, global bucket, native restart ramp, THEN cap charge, THEN allow-set; a refusal drops the ticket and charge (`with_admission_off_no_joiner_is_charged`).
+- Gateway restart join ramp (`transport::ramp`, 5/s for 30 s, 20/s to 2 min, then none): in `admit` the native ramp is checked after the global bucket and the bucket is charged only once it accepts (`the_ramp_is_checked_after_the_bucket`); the UDP path and native admission each have their OWN `RestartRamp`, not a shared budget, because UDP intros are not validated when they take a slot and would starve validated native joins. UD
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- Intro rate limit 1 packet/second per source IP; gateway ramp-up 5/s for 30s, 20/s for 2min, unlimited after.
+- Order in `EndpointCore::accept_attempt` and `admit`: an attempt with an active `QuicPeerPermit` routes to `Allowed`, while any other source (including allow-set entries without an active `QuicPeerPermit`, such as rejoins, overlapping join dials, outbound peers, or established server connections whose `QuicPeerPermit` already dropped) falls through to `admit` when admission is on; inside `admit`: Retry, per-address, global, THEN cap charge, THEN allow-set; a refusal drops the ticket and charge (`with_admission_off_no_joiner_is_charged`).
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e562bf21` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cff37854` are properly handled with clean fallback behavior.
