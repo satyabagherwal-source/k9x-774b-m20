@@ -4463,10 +4463,10 @@
     "repository": "zarf-dev/zarf",
     "platform": "github",
     "sourceUrl": "https://github.com/zarf-dev/zarf",
-    "sourceVersion": "458cd2b5",
+    "sourceVersion": "0b586928",
     "license": "Apache-2.0",
-    "contentHash": "3ef16bbe5b1adfc5c23a9c90c3c0ffecfbb67d0c29029f88acbea8c6175e8fa8",
-    "lastHarvestedAt": "2026-11-24T03:58:37.177Z",
+    "contentHash": "5a1e06aad9a92cfcfa8a7b3b485c9ab8015a7f2ba9f6f6310e053b991a03b7b8",
+    "lastHarvestedAt": "2026-12-01T05:56:29.375Z",
     "learningId": "learn-github-zarf-dev-zarf"
   },
   "vlcn-io-cr-sqlite": {
@@ -8233,10 +8233,10 @@
     "repository": "maziyarpanahi/openmed",
     "platform": "github",
     "sourceUrl": "https://github.com/maziyarpanahi/openmed",
-    "sourceVersion": "5b79cae5",
+    "sourceVersion": "337ae15b",
     "license": "Apache-2.0",
-    "contentHash": "56bef338b475cc90fef6f068732ea5b845f1fdfbceec630bb74b06b3d89faff8",
-    "lastHarvestedAt": "2026-11-27T19:18:15.473Z",
+    "contentHash": "493786c44faee746eaa693f8989003d0625ecac332dd3f9062a4269390170ca1",
+    "lastHarvestedAt": "2026-12-01T05:56:25.024Z",
     "learningId": "learn-github-maziyarpanahi-openmed"
   },
   "bernaferrari-figmatocode": {
@@ -13798,5 +13798,15 @@
     "contentHash": "f16f48c6bf73d49a96efcc0ddcfcf06e83e802761f54b136a02fa5349ec756a1",
     "lastHarvestedAt": "2026-12-01T04:58:34.866Z",
     "learningId": "learn-huggingface-baidu-unlimited-svg"
+  },
+  "hf-harness-hub-inkling-2-mini-pi-adapted": {
+    "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
+    "sourceVersion": "hf-harness-hub-inkling-2-mini-pi-adapted",
+    "license": "Open-Source",
+    "contentHash": "cac17bb66182f1a28ec8aa2a6d611a7d539e28f3ad7627af9004a1b4d98f75bb",
+    "lastHarvestedAt": "2026-12-01T05:56:15.491Z",
+    "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted"
   }
 }

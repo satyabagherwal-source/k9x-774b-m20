@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-N6NF",
-    "timestamp": "2026-11-29T17:42:39.723Z",
-    "repository": "astral-sh/ruff",
-    "learningId": "learn-github-astral-sh-ruff",
-    "contentHash": "cfdd3952078a93acd20e125889dffbadda6bfc4cc804e4ab9c9b52df1f91d5b2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-5C9I",
-    "timestamp": "2026-11-29T17:56:46.806Z",
-    "repository": "adventists-ai/Sophon-Realtime-v1",
-    "learningId": "learn-huggingface-adventists-ai-sophon-realtime-v1",
-    "contentHash": "1dff9696242b0b50262c57323e9173294e2050e464e992defb3d34731bcd46f1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-NME7",
-    "timestamp": "2026-11-29T18:10:59.743Z",
-    "repository": "deepseek-ai/DeepSeek-V3.2",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3-2",
-    "contentHash": "d80182b2207ec4d00f1e1623c89573b33729d34bab558f4cc7e8abbad56bc834",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-NOIB",
     "timestamp": "2026-11-29T18:11:02.483Z",
     "repository": "oven-sh/bun",
@@ -7492,6 +7447,51 @@
     "contentHash": "02bde1e6935fb3b50221893fc02d838b760c61767ac2c00d7ac42f62a4f5e468",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-AG3I",
+    "timestamp": "2026-12-01T05:56:15.486Z",
+    "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
+    "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
+    "contentHash": "cac17bb66182f1a28ec8aa2a6d611a7d539e28f3ad7627af9004a1b4d98f75bb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-ANGB",
+    "timestamp": "2026-12-01T05:56:25.019Z",
+    "repository": "maziyarpanahi/openmed",
+    "learningId": "learn-github-maziyarpanahi-openmed",
+    "contentHash": "493786c44faee746eaa693f8989003d0625ecac332dd3f9062a4269390170ca1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-AQT7",
+    "timestamp": "2026-12-01T05:56:29.371Z",
+    "repository": "zarf-dev/zarf",
+    "learningId": "learn-github-zarf-dev-zarf",
+    "contentHash": "5a1e06aad9a92cfcfa8a7b3b485c9ab8015a7f2ba9f6f6310e053b991a03b7b8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

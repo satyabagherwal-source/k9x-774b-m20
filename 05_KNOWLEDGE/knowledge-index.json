@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T05:47:24.356Z",
-  "total_verified_learnings": 9172,
+  "last_updated": "2026-12-01T05:57:06.041Z",
+  "total_verified_learnings": 9173,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28328,
+  "total_items": 28336,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -256553,8 +256553,8 @@
       "slug": "maziyarpanahi-openmed",
       "platform": "github",
       "source_url": "https://github.com/maziyarpanahi/openmed",
-      "source_version": "5b79cae5",
-      "content_hash": "56bef338b475cc90fef6f068732ea5b845f1fdfbceec630bb74b06b3d89faff8",
+      "source_version": "337ae15b",
+      "content_hash": "493786c44faee746eaa693f8989003d0625ecac332dd3f9062a4269390170ca1",
       "dossier_path": "07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md",
       "promoted_rules": [
@@ -256587,6 +256587,11 @@
           "number": 10953,
           "title": "Windows webhook lock initialization under contention",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11517,
+          "title": "Add the contract-gate fixture registration to the changelog",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256594,7 +256599,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T19:18:15.148Z",
+      "verified_at": "2026-12-01T05:56:24.750Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256648,10 +256653,10 @@
       "relative_path": "08_VERIFICATION/maziyarpanahi-openmed-verification-protocol-empirical-defect-shield-for-maziyarp.md",
       "title": "Verification Protocol: Empirical Defect Shield for maziyarpanahi/openmed",
       "repository": "maziyarpanahi/openmed",
-      "source_version": "5b79cae5",
-      "content_hash": "0e3cd2e5cabe7dbfb4d0cc8f1a824cc93374288ba60092f87fc5d5f5e26222c3",
+      "source_version": "337ae15b",
+      "content_hash": "7ea75df8d3cf488ee10245b81ec8941b8823e0a7160939d5490ab9cb5746397c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T19:18:16.352Z"
+      "persisted_at": "2026-12-01T05:56:25.731Z"
     },
     "rule-8654": {
       "learning_id": "rule-8654",
@@ -256723,9 +256728,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for maziyarpanahi-openmed-learnings",
       "repository": "maziyarpanahi-openmed-learnings",
       "source_version": "HEAD",
-      "content_hash": "5556a3a4dbeedf16bb8b05af308878abed5cb98e1787c55c5d7d851a611bffea",
+      "content_hash": "4a79c5a04015a7d7e3676e496d5bfda8ba34a39412e58b7bde4c3377ca4c4eeb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T19:18:22.026Z"
+      "persisted_at": "2026-12-01T05:57:04.054Z"
     },
     "learn-huggingface-comfy-org-minimax-h3-image": {
       "learning_id": "learn-huggingface-comfy-org-minimax-h3-image",
@@ -277064,8 +277069,8 @@
       "slug": "zarf-dev-zarf",
       "platform": "github",
       "source_url": "https://github.com/zarf-dev/zarf",
-      "source_version": "458cd2b5",
-      "content_hash": "3ef16bbe5b1adfc5c23a9c90c3c0ffecfbb67d0c29029f88acbea8c6175e8fa8",
+      "source_version": "0b586928",
+      "content_hash": "5a1e06aad9a92cfcfa8a7b3b485c9ab8015a7f2ba9f6f6310e053b991a03b7b8",
       "dossier_path": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "promoted_rules": [
@@ -277093,6 +277098,11 @@
           "number": 10194,
           "title": "avoid re-tagging package pushes on publish",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11518,
+          "title": "bump the actions-organization group across 1 directory with 3 updates",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -277100,7 +277110,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T03:58:36.941Z",
+      "verified_at": "2026-12-01T05:56:29.100Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277142,10 +277152,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "repository": "zarf-dev/zarf",
-      "source_version": "458cd2b5",
-      "content_hash": "f340ef7c7736c89b7d86864989848f6c257af76543fc530485c3301bcc87ff83",
+      "source_version": "0b586928",
+      "content_hash": "a4c46d42cf61b59560b0ac36fe4bf345b606cdd1b977ee9ed288b02e8982ff60",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T03:58:37.650Z"
+      "persisted_at": "2026-12-01T05:56:29.891Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf",
@@ -277154,10 +277164,10 @@
       "relative_path": "08_VERIFICATION/zarf-dev-zarf-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf.md",
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev/zarf",
       "repository": "zarf-dev/zarf",
-      "source_version": "458cd2b5",
-      "content_hash": "e23693172fb3b38c233b3f582620ce745a353612ffe8e6bbfc6609a2a07f359d",
+      "source_version": "0b586928",
+      "content_hash": "c86c727a70f75b42a0c08913b6267de085e4c60d60d1d9edcf916feb542caa3a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T03:58:37.863Z"
+      "persisted_at": "2026-12-01T05:56:30.107Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -277241,9 +277251,9 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c9f56420d9a20cb5919d32a7a25658dd9665dee4948221ad10eecaf7ce75843",
+      "content_hash": "870cb6112f39fc4159626e4995082e8bfdb1ef3a7a2d30823350be37d5bc95de",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T03:58:46.514Z"
+      "persisted_at": "2026-12-01T05:57:05.792Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings",
@@ -277253,9 +277263,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev-zarf-learnings",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "e443e8a14b0ec4e504c9fe145a8b1c165ad1e9e98043e09ad5aed059e0f7c1f8",
+      "content_hash": "c5bddb89141f92c4c7d69c13242155701153ff2f940309b0391cc224fdf34488",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T03:58:46.697Z"
+      "persisted_at": "2026-12-01T05:57:06.041Z"
     },
     "learn-huggingface-facebook-sam-3d-body-dinov3": {
       "learning_id": "learn-huggingface-facebook-sam-3d-body-dinov3",
@@ -369712,10 +369722,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-maziyarpanahi-openmed-quality-verification-intelligence-maziyarpanahi-openmed-co.md",
       "title": "Quality & Verification Intelligence: maziyarpanahi/openmed Core Invariants",
       "repository": "maziyarpanahi/openmed",
-      "source_version": "5b79cae5",
-      "content_hash": "b418ed95b632416ed9ac573bef6c9e2454dbba41fe9ca7a0eb2b43cb836adf14",
+      "source_version": "337ae15b",
+      "content_hash": "aea406b3d00acc35223138f20168f994324181f88c74dd9918d82c583bed3082",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T19:18:16.090Z"
+      "persisted_at": "2026-12-01T05:56:25.509Z"
     },
     "rule-10954": {
       "learning_id": "rule-10954",
@@ -369751,9 +369761,9 @@
       "title": "Quality & Verification Intelligence: maziyarpanahi-openmed-learnings Core Invariants",
       "repository": "maziyarpanahi-openmed-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b2179faad897de494580ed515abed55c21e900762fdf3c405a3898612cf2ad6",
+      "content_hash": "4016732bbebef2beb2d03f72a61180f1097af03c0c7c2125241781d060027433",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T19:18:21.766Z"
+      "persisted_at": "2026-12-01T05:57:03.803Z"
     },
     "rule-10955": {
       "learning_id": "rule-10955",
@@ -390623,6 +390633,121 @@
       "content_hash": "27778209bf8195bdd4b47d9711c73351a3b811ac68a1892e0d71a974de76a433",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T05:37:10.213Z"
+    },
+    "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted": {
+      "learning_id": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "harness-hub/Inkling-2-Mini-pi-adapted",
+      "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
+      "slug": "hf-harness-hub-inkling-2-mini-pi-adapted",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
+      "source_version": "hf-harness-hub-inkling-2-mini-pi-adapted",
+      "content_hash": "cac17bb66182f1a28ec8aa2a6d611a7d539e28f3ad7627af9004a1b4d98f75bb",
+      "dossier_path": "07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-01T05:56:15.194Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-harness-hub-inkling-2-mini-pi-adapted-core-invar": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-harness-hub-inkling-2-mini-pi-adapted-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-inkling-2-mini-pi-adapted-research-knowledge-intelligence-harness.md",
+      "title": "Research & Knowledge Intelligence: harness-hub/Inkling-2-Mini-pi-adapted Core Invariants",
+      "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
+      "source_version": "hf-harness-hub-inkling-2-mini-pi-adapted",
+      "content_hash": "fc35b54cee32c5f2793a4756e8879d1ea72888acb4edc12315f4d23b2f3095b7",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T05:56:15.747Z"
+    },
+    "rule-11517": {
+      "learning_id": "rule-11517",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11517,
+      "title": "Add the contract-gate fixture registration to the changelog",
+      "source_url": "https://github.com/maziyarpanahi/openmed",
+      "source_version": "337ae15b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T05:56:24.750Z"
+    },
+    "candidate_directive-add-the-contract-gate-fixture-registration-to-the-changelog": {
+      "item_id": "candidate_directive-add-the-contract-gate-fixture-registration-to-the-changelog",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BH6M-add-the-contract-gate-fixture-registration-to-the-changelog.md",
+      "title": "Add the contract-gate fixture registration to the changelog",
+      "repository": "maziyarpanahi-openmed-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c5a541503ca1cdac81c1c25897a7986510b452299ddbe2e59f0c471141629808",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T05:57:03.560Z"
+    },
+    "rule-11518": {
+      "learning_id": "rule-11518",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11518,
+      "title": "bump the actions-organization group across 1 directory with 3 updates",
+      "source_url": "https://github.com/zarf-dev/zarf",
+      "source_version": "0b586928",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T05:56:29.100Z"
+    },
+    "candidate_directive-bump-the-actions-organization-group-across-1-directory-with-3-updates": {
+      "item_id": "candidate_directive-bump-the-actions-organization-group-across-1-directory-with-3-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AR15-bump-the-actions-organization-group-across-1-directory-with-3-updates.md",
+      "title": "bump the actions-organization group across 1 directory with 3 updates",
+      "repository": "zarf-dev/zarf",
+      "source_version": "0b586928",
+      "content_hash": "5db692a8541b2189b188c61b5abd10e1fcfb58e5f81a6b7936e8f589252dceb3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T05:56:29.658Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-harness-hub-inkling-2-mini-pi-adapted-learnin": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-harness-hub-inkling-2-mini-pi-adapted-learnin",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-inkling-2-mini-pi-adapted-learnings-research-knowledge-intelligen.md",
+      "title": "Research & Knowledge Intelligence: hf-harness-hub-inkling-2-mini-pi-adapted-learnings Core Invariants",
+      "repository": "hf-harness-hub-inkling-2-mini-pi-adapted-learnings",
+      "source_version": "HEAD",
+      "content_hash": "062b3bf5b9f8399d0462eeae2a594fa80afca422c70e9c592484fec4f185dd85",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T05:57:02.678Z"
+    },
+    "candidate_directive-deps-bump-the-actions-organization-group-across-1-directory-with-3-updates": {
+      "item_id": "candidate_directive-deps-bump-the-actions-organization-group-across-1-directory-with-3-updates",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BIQ5-deps-bump-the-actions-organization-group-across-1-directory-with-3-updates.md",
+      "title": "deps): bump the actions-organization group across 1 directory with 3 updates",
+      "repository": "zarf-dev-zarf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "75cee2ccb0fca93ffa83b925944f031a2ba724b47f40fbe54f3beefd95c01fcf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T05:57:05.550Z"
     }
   },
   "ai-builder-brain": {

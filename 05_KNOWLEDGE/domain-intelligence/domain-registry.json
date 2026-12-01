@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T05:47:24.046Z",
-  "total_records": 3065,
+  "last_updated": "2026-12-01T05:57:05.792Z",
+  "total_records": 3068,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1116,
+      "total": 1119,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1198,7 +1198,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-poseljacob-inkling-2-mini-tweet-v5-learnings-",
         "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-svg-core-invariants",
         "DOM-D-76B1EA89",
-        "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-svg-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-svg-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-harness-hub-inkling-2-mini-pi-adapted-core-invar",
+        "DOM-D-41170248",
+        "domain_intelligence-research-knowledge-intelligence-hf-harness-hub-inkling-2-mini-pi-adapted-learnin"
       ]
     },
     "E": {
@@ -27159,8 +27162,8 @@
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "repository": "zarf-dev/zarf",
-      "content_hash": "f340ef7c7736c89b7d86864989848f6c257af76543fc530485c3301bcc87ff83",
-      "created_at": "2026-11-24T03:58:37.650Z"
+      "content_hash": "a4c46d42cf61b59560b0ac36fe4bf345b606cdd1b977ee9ed288b02e8982ff60",
+      "created_at": "2026-12-01T05:56:29.891Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -27186,8 +27189,8 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-learnings-architecture-intelligence-zarf-dev-zarf-learnings-core-i.md",
       "repository": "zarf-dev-zarf-learnings",
-      "content_hash": "9c9f56420d9a20cb5919d32a7a25658dd9665dee4948221ad10eecaf7ce75843",
-      "created_at": "2026-11-24T03:58:46.514Z"
+      "content_hash": "870cb6112f39fc4159626e4995082e8bfdb1ef3a7a2d30823350be37d5bc95de",
+      "created_at": "2026-12-01T05:57:05.792Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants",
@@ -48418,8 +48421,8 @@
       "title": "Quality & Verification Intelligence: maziyarpanahi/openmed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-maziyarpanahi-openmed-quality-verification-intelligence-maziyarpanahi-openmed-co.md",
       "repository": "maziyarpanahi/openmed",
-      "content_hash": "b418ed95b632416ed9ac573bef6c9e2454dbba41fe9ca7a0eb2b43cb836adf14",
-      "created_at": "2026-11-27T19:18:16.090Z"
+      "content_hash": "aea406b3d00acc35223138f20168f994324181f88c74dd9918d82c583bed3082",
+      "created_at": "2026-12-01T05:56:25.509Z"
     },
     "domain_intelligence-quality-verification-intelligence-maziyarpanahi-openmed-learnings-core-invariant": {
       "record_id": "domain_intelligence-quality-verification-intelligence-maziyarpanahi-openmed-learnings-core-invariant",
@@ -48427,8 +48430,8 @@
       "title": "Quality & Verification Intelligence: maziyarpanahi-openmed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-maziyarpanahi-openmed-learnings-quality-verification-intelligence-maziyarpanahi-.md",
       "repository": "maziyarpanahi-openmed-learnings",
-      "content_hash": "8b2179faad897de494580ed515abed55c21e900762fdf3c405a3898612cf2ad6",
-      "created_at": "2026-11-27T19:18:21.766Z"
+      "content_hash": "4016732bbebef2beb2d03f72a61180f1097af03c0c7c2125241781d060027433",
+      "created_at": "2026-12-01T05:57:03.803Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openuncensored-inkling-2-mini-uncensored-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openuncensored-inkling-2-mini-uncensored-core-in",
@@ -52468,6 +52471,66 @@
       "repository": "nsh07-tomato-learnings",
       "content_hash": "d5548491e06a1e572509712ba591d4737e2cb983fdd49de05e3b958f75426a17",
       "created_at": "2026-12-01T05:19:22.457Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-harness-hub-inkling-2-mini-pi-adapted-core-invar": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-harness-hub-inkling-2-mini-pi-adapted-core-invar",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: harness-hub/Inkling-2-Mini-pi-adapted Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-inkling-2-mini-pi-adapted-research-knowledge-intelligence-harness.md",
+      "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
+      "content_hash": "fc35b54cee32c5f2793a4756e8879d1ea72888acb4edc12315f4d23b2f3095b7",
+      "created_at": "2026-12-01T05:56:15.747Z"
+    },
+    "DOM-D-41170248": {
+      "record_id": "DOM-D-41170248",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): harness-hub/Inkling-2-Mini-pi-adapted",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted](https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted))  \n> **Source Version**: `hf-harnes",
+      "content_hash": "1290afbda123af83a27ec460ff22a2324f6fd5da3b3a1423f204b838f2682132",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md`  \n> **Source**: huggingface ( -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md`  \n> **Source**: huggingface (",
+      "provenance": {
+        "source_uri": "project://hf-harness-hub-inkling-2-mini-pi-adapted/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T05:56:32.986Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-harness-hub-inkling-2-mini-pi-adapted)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-harness-hub-inkling-2-mini-pi-adapted"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T05:57:02.248Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-harness-hub-inkling-2-mini-pi-adapted-learnin": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-harness-hub-inkling-2-mini-pi-adapted-learnin",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-harness-hub-inkling-2-mini-pi-adapted-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-harness-hub-inkling-2-mini-pi-adapted-learnings-research-knowledge-intelligen.md",
+      "repository": "hf-harness-hub-inkling-2-mini-pi-adapted-learnings",
+      "content_hash": "062b3bf5b9f8399d0462eeae2a594fa80afca422c70e9c592484fec4f185dd85",
+      "created_at": "2026-12-01T05:57:02.678Z"
     }
   }
 }

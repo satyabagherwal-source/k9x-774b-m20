@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T05:47:23.749Z",
+  "last_updated": "2026-12-01T05:57:05.550Z",
   "directives": [
     {
       "id": "CD-001",
@@ -87827,6 +87827,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D21EDC-calls-set-timeout-for-all-failed-to-crea.md",
       "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-BH6M",
+      "directive_title": "Add the contract-gate fixture registration to the changelog",
+      "source_repo": "maziyarpanahi-openmed-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BH6M-add-the-contract-gate-fixture-registration-to-the-changelog.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-AR15",
+      "directive_title": "bump the actions-organization group across 1 directory with 3 updates",
+      "source_repo": "zarf-dev/zarf",
+      "source_commit": "0b586928",
+      "staged_file": "11_INBOX/candidate-directives/CD-AR15-bump-the-actions-organization-group-across-1-directory-with-3-updates.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-1E5A65",
+      "directive_title": "Add the contract-gate fixture registration to the changelog",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "maziyarpanahi-openmed",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1E5A65-add-the-contract-gate-fixture-registrati.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-BIQ5",
+      "directive_title": "deps): bump the actions-organization group across 1 directory with 3 updates",
+      "source_repo": "zarf-dev-zarf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BIQ5-deps-bump-the-actions-organization-group-across-1-directory-with-3-updates.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
     }
   ]
 }

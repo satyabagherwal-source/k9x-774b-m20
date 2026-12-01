@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T05:36:59.530Z",
-  "total_cycles_completed": 14121,
-  "total_learnings_persisted": 14121,
-  "total_rules_promoted": 12475,
+  "last_updated": "2026-12-01T05:56:29.381Z",
+  "total_cycles_completed": 14124,
+  "total_learnings_persisted": 14124,
+  "total_rules_promoted": 12477,
   "history": [
-    {
-      "timestamp": "2026-11-30T17:17:55.176Z",
-      "repository": "intfloat/multilingual-e5-small",
-      "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T17:27:03.450Z",
-      "repository": "argmaxinc/whisperkit-coreml",
-      "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T17:27:03.743Z",
-      "repository": "graphprotocol/graph-node",
-      "learningId": "learn-github-graphprotocol-graph-node",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T17:27:08.791Z",
       "repository": "amir1376/ab-download-manager",
@@ -1403,6 +1382,27 @@
       "repository": "ajeetdsouza/zoxide",
       "learningId": "learn-github-ajeetdsouza-zoxide",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T05:56:15.497Z",
+      "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
+      "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T05:56:25.029Z",
+      "repository": "maziyarpanahi/openmed",
+      "learningId": "learn-github-maziyarpanahi-openmed",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T05:56:29.381Z",
+      "repository": "zarf-dev/zarf",
+      "learningId": "learn-github-zarf-dev-zarf",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

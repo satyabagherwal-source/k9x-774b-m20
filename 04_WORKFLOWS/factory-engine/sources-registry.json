@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T05:47:19.945Z",
-    "lastVerified": "2026-12-01T05:47:19.945Z",
+    "lastChecked": "2026-12-01T05:56:32.838Z",
+    "lastVerified": "2026-12-01T05:56:32.838Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -201,9 +201,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T05:19:17.755Z",
+    "lastChecked": "2026-12-01T05:56:29.890Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T05:19:17.755Z"
+    "lastVerified": "2026-12-01T05:56:29.890Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -347,9 +347,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-01T01:32:29.168Z",
+    "lastChecked": "2026-12-01T05:56:24.730Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-01T01:32:29.168Z"
+    "lastVerified": "2026-12-01T05:56:24.730Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -3477,9 +3477,9 @@
   "dingodb-dingo": {
     "name": "dingo",
     "officialUrl": "https://github.com/dingodb/dingo",
-    "lastChecked": "2026-11-30T10:21:03.925Z",
+    "lastChecked": "2026-12-01T05:56:27.364Z",
     "revisionIdentifier": "bb96a741",
-    "lastVerified": "2026-11-30T10:21:03.925Z"
+    "lastVerified": "2026-12-01T05:56:27.364Z"
   },
   "timvisee-ffsend": {
     "name": "ffsend",
@@ -3868,11 +3868,21 @@
     "lastVerified": "2026-11-30T11:56:36.383Z"
   },
   "zarf-dev-zarf": {
-    "name": "zarf",
+    "name": "zarf-dev/zarf",
     "officialUrl": "https://github.com/zarf-dev/zarf",
-    "lastChecked": "2026-11-30T11:56:38.804Z",
-    "revisionIdentifier": "458cd2b5",
-    "lastVerified": "2026-11-30T11:56:38.804Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-01T05:56:28.055Z",
+    "lastVerified": "2026-12-01T05:56:28.055Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zarf-dev-zarf",
+    "contentHash": "5a1e06aad9a92cfcfa8a7b3b485c9ab8015a7f2ba9f6f6310e053b991a03b7b8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "trailbaseio-trailbase": {
     "name": "trailbase",
@@ -8566,5 +8576,46 @@
     "lastChecked": "2026-12-01T05:47:09.926Z",
     "revisionIdentifier": "d8192c12",
     "lastVerified": "2026-12-01T05:47:09.926Z"
+  },
+  "hf-harness-hub-inkling-2-mini-pi-adapted": {
+    "name": "harness-hub/Inkling-2-Mini-pi-adapted",
+    "officialUrl": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T05:56:14.731Z",
+    "lastVerified": "2026-12-01T05:56:14.731Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
+    "contentHash": "cac17bb66182f1a28ec8aa2a6d611a7d539e28f3ad7627af9004a1b4d98f75bb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "magnetoid-seo-crawler": {
+    "name": "SEO-Crawler",
+    "officialUrl": "https://github.com/magnetoid/SEO-Crawler",
+    "lastChecked": "2026-12-01T05:56:17.402Z",
+    "revisionIdentifier": "ebce8aa942",
+    "lastVerified": "2026-12-01T05:56:17.402Z"
+  },
+  "maziyarpanahi-openmed": {
+    "name": "maziyarpanahi/openmed",
+    "officialUrl": "https://github.com/maziyarpanahi/openmed",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-01T05:56:23.698Z",
+    "lastVerified": "2026-12-01T05:56:23.698Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-maziyarpanahi-openmed",
+    "contentHash": "493786c44faee746eaa693f8989003d0625ecac332dd3f9062a4269390170ca1",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

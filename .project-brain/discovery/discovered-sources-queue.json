@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T05:10:01.840Z",
+  "updated_at": "2026-12-01T05:57:04.840Z",
   "stats": {
-    "total_discovered": 12115,
-    "approved_pending_harvest": 11497,
+    "total_discovered": 12118,
+    "approved_pending_harvest": 11500,
     "harvested_count": 0,
     "rejected_count": 618,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11533,
+      "COMMUNITY_AND_EXPERT": 11536,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -262233,6 +262233,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
         "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-DFBFBCB52E0C": {
+      "id": "SRC-DFBFBCB52E0C",
+      "url": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
+      "title": "https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T05:57:02.350Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md",
+        "fileName": "hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md"
+      }
+    },
+    "SRC-FB3FEA03D664": {
+      "id": "SRC-FB3FEA03D664",
+      "url": "https://github.com/maziyarpanahi/openmed/blob/master/CHANGELOG.md",
+      "title": "https://github.com/maziyarpanahi/openmed/blob/master/CHANGELOG.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T05:57:03.213Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md",
+        "fileName": "maziyarpanahi-openmed-learnings.md"
+      }
+    },
+    "SRC-0CCA1C613C8C": {
+      "id": "SRC-0CCA1C613C8C",
+      "url": "https://app.codecov.io/gh/zarf-dev/zarf/pull/5715?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/zarf-dev/zarf/pull/5715?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T05:57:04.840Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
       }
     }
   }

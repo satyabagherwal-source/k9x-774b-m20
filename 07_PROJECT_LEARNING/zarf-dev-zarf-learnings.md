@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md`  
 > **Source**: github ([https://github.com/zarf-dev/zarf](https://github.com/zarf-dev/zarf))  
-> **Source Version**: `458cd2b5`  
+> **Source Version**: `0b586928`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T03:58:36.034Z  
+> **Timestamp**: 2026-12-01T05:56:28.060Z  
 > **Learning ID**: `learn-github-zarf-dev-zarf`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zarf-dev/zarf](https://github.com/zarf-dev/zarf))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T03:58:36.029Z  
+> **Harvest Timestamp**: 2026-12-01T05:56:28.055Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Airgap Native Package Manager for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2106 stars
+- **Stars / Engagement**: 2112 stars
 
 ---
 
@@ -1459,11 +1459,14 @@ func mutateEphemeralContainers(ctx context.Context, cluster *cluster.Cluster, po
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5697** (2026-11-22): **chore(deps): bump github.com/containerd/containerd/v2 from 2.3.6 to 2.3.7**
-  *Symptoms*: Bumps [github.com/containerd/containerd/v2](https://github.com/containerd/containerd) from 2.3.6 to 2.3.7. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/containerd/containerd/releases">github.com/containerd/containerd/v2's releases</a>.</em></p> <blockquote> <h2>containerd 2.3.7</h2> <p>Welcome to the v2.3.7 release of containerd!</p> <p>The seventh patch release for containerd 2.3 contains various fixes and updates including security patches.</p> <h3>Security Updates</h3> <ul> <li><strong>containerd</strong> <ul> <li><a href="https://github.com/containerd/containerd/security/advisories/GHSA-vwhp-8p66-mq4f"><strong>CVE-2026-95839</strong></a></li> <li><a href="https://github.com/containerd/containerd/security/advisories/GHSA-5p7c-hggf-c748"><strong>GHSA-5p7c-hggf-c748</strong></a></li> <li><a href="https://github.com/containerd/containerd/security/advisories/GHSA-8647-2jxj-p2rc"><strong>GHSA-8647-2jxj-p2rc</strong></a></li> <li><a href="https://github.com/containerd/containerd/security/advisories/GHSA-hc94-p972-ch66"><strong>GHSA-hc94-p972-ch66</strong></a></li> </ul> </li> </ul> <h3>Highlights</h3> <h4>Container Runtime Interface (CRI)</h4> <ul> <li>Apply hardening to not follow symlinks for container log files (<a href="https://redirect.github.com/containerd/containerd/pull/14301">#14301</a>)</li> </ul> <h4>Image Distribution</h4> <ul> <li>Apply hardening to reject image references with &quot;..&quot; path components (<a href="ht
+- **Issue #5715** (2026-11-30): **ci: group related Go dependencies in Dependabot**
+  *Symptoms*: ## Description  Dependabot currently opens separate PRs for related OpenTelemetry Go modules. Add groups for OpenTelemetry, AWS SDK v2, OpenAPI Swag, and Kustomize so eligible updates within each family can be reviewed together. Extend the existing Docker group to include the Moby API and client modules.  ## Related Issue  Fixes #5678  ## Checklist before merging  - [x] Test, docs, adr added or updated as needed - [x] [Contributor Guide Steps](https://github.com/zarf-dev/zarf/blob/main/CONTRIBUTING.md#developer-workflow) followed
+  **Post-Mortem & Fix Analysis**:
+  > ### <span aria-hidden="true">👷</span> Deploy request for *zarf-docs* pending review. [Visit the deploys page to approve it](https://app.netlify.com/projects/zarf-docs/deploys)  |  Name | Link | |:-:|------------------------| |<span aria-hidden="true">🔨</span> Latest commit | 5e5a185691a20be91baf927a3585ffda45fb2709 |
+  > ## [Codecov](https://app.codecov.io/gh/zarf-dev/zarf/pull/5715?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=zarf-dev) Report :white_check_mark: All modified and coverable lines are covered by tests. <details><summary> :rocket: New features to boost your workflow: </summary>  - :snowflake: [Test Analytics](https://docs.codecov.com/docs/test-analytics): Detect flaky tests, report on failures, and find test suite problems. - :package: [JS Bundle Analysis](https://docs.codecov.com/docs/javascript-bundle-analysis): Save yourself from yourself by tracking and limiting bundle sizes in JS merges. </details>
 
-- **Issue #5695** (2026-11-23): **fix: avoid re-tagging package pushes on publish**
-  *Symptoms*: ## Description  Fixes a flake on publish. Multiple things were fixed here:  1. Conversion to the progress tracker was making some objects lose the ability to upload and tag the manifest in one step.  2. In the publish case, we actually don't need `oras.Copy` to tag the package, we only need to copy the bytes since we tag every package as an index.  3. When we call SignManifest, we don't need another call to get the descriptor if we already have the digest, might as well avoid the possibility of this flake as well.   ## Related Issue  Fixes #5692  ## Checklist before merging  - [ ] Test, docs, adr added or updated as needed - [ ] [Contributor Guide Steps](https://github.com/zarf-dev/zarf/blob/main/CONTRIBUTING.md#developer-workflow) followed 
+- **Issue #5710** (2026-11-30): **chore(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0**
+  *Symptoms*: Bumps [ossf/scorecard-action](https://github.com/ossf/scorecard-action) from 2.5.0 to 2.6.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/ossf/scorecard-action/releases">ossf/scorecard-action's releases</a>.</em></p> <blockquote> <h2>v2.6.0</h2> <p>This release moves the action to Scorecard v5.7.0, built with Go 1.27.4. For changes to checks and results, and the security fixes in this Scorecard release, see the <a href="https://github.com/ossf/scorecard/releases/tag/v5.7.0">Scorecard v5.7.0 release notes</a>.</p> <h2>Getting started</h2> <p>This is the first release with ready-to-use workflows in this repository. To add Scorecard to a repository, copy one into <code>.github/workflows/scorecard.yml</code>:</p> <ul> <li><a href="https://github.com/ossf/scorecard-action/blob/main/examples/scorecard.yml"><code>examples/scorecard.yml</code></a> for public repositories. It publishes results to the Scorecard API, which enables the badge and the REST API, and fails the step if the API rejects them.</li> <li><a href="https://github.com/ossf/scorecard-action/blob/main/examples/scorecard-private.yml"><code>examples/scorecard-private.yml</code></a> for private repositories. It doesn't publish.</li> </ul> <p>Both pin every action to a full commit SHA, set <code>cache-mode: none</code>, and upload results even when an earlier step fails. CI lints them with zizmor, actionlint and yamllint. If your linter reports <code>cache-mode</code> as unknow
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1480,247 +1483,159 @@ func mutateEphemeralContainers(ctx context.Context, cluster *cluster.Cluster, po
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `001952ca` (2026-11-23)
-**Commit Message**: fix: avoid re-tagging package pushes on publish (#5695)
+### Incident Patch 1: `0b586928` (2026-11-30)
+**Commit Message**: chore(deps): bump the actions-organization group across 1 directory with 3 updates (#5709)
 
-Signed-off-by: Austin Abro <[REDACTED_EMAIL]>
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `src/pkg/component/publish.go` (modified, +1/-1)
+**File**: `.github/workflows/check-go-mod.yml` (modified, +1/-1)
 ```diff
-@@ -206,7 +206,7 @@ func pushComponentArtifact(ctx context.Context, store oras.ReadOnlyTarget, sourc
- 			defer trackedRemote.StopReporting()
+@@ -14,7 +14,7 @@ jobs:
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
  
- 			var copyErr error
--			published, copyErr = oras.Copy(ctx, store, sourceRef, trackedRemote, "", copyOpts)
-+			published, copyErr = oras.Copy(ctx, store, sourceRef, trackedRemote.CopyTarget(), "", copyOpts)
- 			if copyErr != nil {
- 				return copyErr
- 			}
+       - name: Setup golang
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+ 
 ```
 
-**File**: `src/pkg/images/progress.go` (modified, +24/-1)
+**File**: `.github/workflows/dependency-review.yml` (modified, +1/-1)
 ```diff
-@@ -16,6 +16,7 @@ import (
- 	ocispec "github.com/opencontainers/image-spec/specs-go/v1"
- 	"github.com/zarf-dev/zarf/src/pkg/utils"
- 	"oras.land/oras-go/v2"
-+	"oras.land/oras-go/v2/registry"
- )
- 
- // Report defines a function to log progress
-@@ -130,8 +131,30 @@ func NewTrackedTarget(target oras.Target, totalBytes int64, reporter Report) *Tr
- 	}
- }
- 
-+// CopyTarget returns a progress-tracked target for oras.Copy, preserving direct
-+// reference uploads when the underlying target supports them.
-+func (tt *TrackedTarget) CopyTarget() oras.Target {
-+	if pusher, ok := tt.Target.(registry.ReferencePusher); ok {
-+		return &trackedReferenceTarget{TrackedTarget: tt, pusher: pusher}
-+	}
-+	return tt
-+}
-+
- // Push wraps the target push method with an appropriate tracked reader.
- func (tt *TrackedTarget) Push(ctx context.Context, desc ocispec.Descriptor, content io.Reader) error {
-+	return tt.Target.Push(ctx, desc, tt.trackReader(content))
-+}
-+
-+type trackedReferenceTarget struct {
-+	*TrackedTarget
-+	pusher registry.ReferencePusher
-+}
-+
-+func (tt *trackedReferenceTarget) PushReference(ctx context.Context, desc ocispec.Descriptor, content io.Reader, reference string) error {
-+	return tt.pusher.PushReference(ctx, desc, tt.trackReader(content), reference)
-+}
-+
-+func (tt *TrackedTarget) trackReader(content io.Reader) io.Reader {
- 	tReader := &trackedReader{
- 		reader:    content,
- 		bytesRead: tt.bytesRead,
-@@ -146,5 +169,5 @@ func (tt *TrackedTarget) Push(ctx context.Context, desc ocispec.Descriptor, cont
- 		}
- 	}
- 
--	return tt.Target.Push(ctx, desc, trackedReader)
-+	return trackedReader
- }
+@@ -12,4 +12,4 @@ jobs:
+       - name: Checkout
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+       - name: Dependency Review
+-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
++        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
 ```
 
-**File**: `src/pkg/images/pull.go` (modified, +1/-1)
+**File**: `.github/workflows/nightly-ecr.yml` (modified, +1/-1)
 ```diff
-@@ -461,7 +461,7 @@ func orasSave(ctx context.Context, imageInfo imagePullInfo, index, count int, op
- 			trackedDst.StartReporting(ctx)
- 			defer trackedDst.StopReporting()
- 			var copyErr error
--			desc, copyErr = oras.Copy(ctx, pullSrc, imageInfo.registryOverrideRef, trackedDst, imageInfo.ref, copyOpts)
-+			desc, copyErr = oras.Copy(ctx, pullSrc, imageInfo.registryOverrideRef, trackedDst.CopyTarget(), imageInfo.ref, copyOpts)
- 			return copyErr
- 		},
- 		retry.Attempts(uint(config.ZarfDefaultRetries)),
+@@ -30,7 +30,7 @@ jobs:
+           role-duration-seconds: 3600
+ 
+       - name: Setup golang
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+ 
 ```
 
-**File**: `src/pkg/images/push.go` (modified, +1/-1)
+**File**: `.github/workflows/nightly-eks.yml` (modified, +1/-1)
 ```diff
-@@ -269,7 +269,7 @@ func copyImage(ctx context.Context, src *oci.Store, remote oras.Target, srcName
- 	trackedRemote := NewTrackedTarget(remote, size, DefaultReport(logger.From(ctx), "image push in progress", srcName))
- 	trackedRemote.StartReporting(ctx)
- 	defer trackedRemote.StopReporting()
--	_, err = oras.Copy(ctx, src, srcName, trackedRemote, dstName, copyOpts)
-+	_, err = oras.Copy(ctx, src, srcName, trackedRemote.CopyTarget(), dstName, copyOpts)
- 	if err != nil {
- 		return fmt.Errorf("failed to push image %s: %w", srcName, err)
- 	}
+@@ -31,7 +31,7 @@ jobs:
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+ 
+       - name: Setup golang
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+ 
 ```
 
-**File**: `src/pkg/signing/cosign.go` (modified, +9/-4)
+**File**: `.github/workflows/nightly-release.yaml` (modified, +3/-3)
 ```diff
-@@ -322,11 +322,16 @@ func SignManifest(ctx context.Context, manifestRef string, opts SignManifestOpti
- 	if err != nil {
- 		return fmt.Errorf("parsing OCI manifest reference: %w", err)
- 	}
--	descriptor, err := remote.Head(ref, registryOptions.GetRegistryClientOpts(ctx)...)
--	if err != nil {
--		return fmt.Errorf("resolving OCI manifest: %w", err)
-+	// Cosign looks up the subject when publishing the referrer. Resolve here
-+	// only when needed to pin a mutable reference before signing.
-+	if _, pinned := ref.(name.Digest); !pinned {
-+		descriptor, err := remote.Head(ref, registryOptions.GetRegistryClientOpts(ctx)...)
-+		if err != nil {
-+			return fmt.Errorf("resolving OCI manifest: %w", err)
-+		}
-+		ref = ref.Context().Digest(descriptor.Digest.String())
- 	}
--	manifestRef = ref.Context().Digest(descriptor.Digest.String()).String()
-+	manifestRef = ref.String()
+@@ -73,7 +73,7 @@ jobs:
+           echo "CLI_VERSION=${NEW_TAG}" >> "$GITHUB_ENV"
  
- 	l.Debug("signing OCI manifest with cosign referrer", "reference", manifestRef, "key", opts.Key)
- 	rootOpts := &options.RootOptions{Timeout: opts.Timeout}
+       - name: Setup golang
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+ 
+@@ -173,7 +173,7 @@ jobs:
+           path: build/
+ 
+       - name: Setup golang
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+ 
+@@ -199,7 +199,7 @@ jobs:
+           fetch-depth: 0
+ 
+       - name: Setup golang
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+ 
 ```
 
-**File**: `src/pkg/signing/cosign_test.go` (modified, +41/-0)
+**File**: `.github/workflows/nightly-scan-cve.yml` (modified, +1/-1)
 ```diff
-@@ -4,11 +4,16 @@
- package signing
+@@ -25,7 +25,7 @@ jobs:
+         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
  
- import (
-+	"net/http"
-+	"net/http/httptest"
- 	"os"
- 	"path/filepath"
-+	"strings"
-+	"sync/atomic"
- 	"testing"
+       - name: Setup golang
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
  
- 	"github.com/google/go-containerregistry/pkg/name"
-+	"github.com/google/go-containerregistry/pkg/registry"
- 	"github.com/google/go-containerregistry/pkg/v1/empty"
- 	"github.com/google/go-containerregistry/pkg/v1/remote"
- 	"github.com/stretchr/testify/require"
-@@ -52,6 +57,42 @@ func TestCosignSignManifestPublishesOCIReferrer(t *testing.T) {
- 	require.Len(t, manifest.Manifests, 1)
- }
- 
-+func TestCosignSignManifestByDigest(t *testing.T) {
-+	t.Parallel()
-+
-+	ctx := t.Context()
-+	digest, err := empty.Image.Digest()
-+	require.NoError(t, err)
-+	const repository = "components/example"
-+	subjectPath := "/v2/" + repository + "/manifests/" + digest.String()
-+	var subjectHeads atomic.Int32
-+	handler := registry.New(registry.WithReferrersSupport(true))
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		if r.Method == http.MethodHead && r.URL.Path == subjectPath {
-+			subjectHeads.Add(1)
-+		}
-+		handler.ServeHTTP(w, r)
-+	}))
-+	t.Cleanup(server.Close)
-+
-+	tag, err := name.NewTag(strings.TrimPrefix(server.URL, "http://")+"/"+repository+":1.0", name.Insecure)
-+	require.NoError(t, err)
-+	require.NoError(t, remote.Write(tag, empty.Image, remote.WithContext(ctx)))
-+	subject := tag.Context().Digest(digest.String())
-+	beforeSigning := subjectHeads.Load()
-+
-+	registryOpts := types.RemoteOptions{PlainHTTP: true}
-+	signOpts := DefaultSignManifestOptions()
-+	signOpts.Key = "./testdata/cosign.key"
-+	signOpts.Password = "test"
-+	require.NoError(t, SignManifest(ctx, subject.String(), signOpts, registryOpts))
-+	require.LessOrEqual(t, subjectHeads.Load()-beforeSigning, int32(1), "signing by digest should avoid a separate resolution request")
-+
-+	verifyOpts := DefaultVerifyManifestOptions()
-+	verifyOpts.Key = "./testdata/cosign.pub"
-+	require.NoError(t, VerifyManifest(ctx, subject.String(), verifyOpts, registryOpts))
-+}
-+
- // TestCosignSignVerifyRoundTrip exercises CosignSignBlobWithOptions and
- // CosignVerifyBlobWithOptions for both the bundle format (cosign v3.1.1+ default)
- // and the legacy .sig format.
 ```
 
-**File**: `src/pkg/zoci/pull.go` (modified, +1/-1)
+**File**: `.github/workflows/publish-v1beta1-init-package.yml` (modified, +1/-1)
 ```diff
-@@ -68,7 +68,7 @@ func (r *Remote) PullPackage(ctx context.Context, destinationDir string, concurr
- 	trackedDst.StartReporting(ctx)
- 	defer trackedDst.StopReporting()
+@@ -42,7 +42,7 @@ jobs:
+           fetch-depth: 0
  
--	err = r.CopyToTarget(ctx, layersToPull, trackedDst, copyOpts)
-+	err = r.CopyToTarget(ctx, layersToPull, trackedDst.CopyTarget(), copyOpts)
- 	if err != nil {
- 		return nil, err
- 	}
+       - name: Setup golang
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+         with:
+           go-version-file: go.mod
+ 
 ```
 
-**File**: `src/pkg/zoci/push.go` (modified, +6/-7)
+**File**: `.github/workflows/release-please.yml` (modified, +1/-1)
 ```diff
-@@ -44,7 +44,6 @@ func (r *Remote) PushPackage(ctx context.Context, pkgLayout *layout.PackageLayou
- 		"size", utils.ByteFormat(float64(totalSize), 2),
- 		"manifestSize", utils.ByteFormat(float64(manifestDesc.Size), 2))
+@@ -21,7 +21,7 @@ jobs:
+     steps:
+       - name: Get Release Please token
+         id: app-token
+-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
++        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+         with:
+           app-id: ${{ secrets.RELEASE_PLEASE_GITHUB_APP_ID }}
+           private-key: ${{ secrets.RELEASE_PLEASE_GITHUB_APP_SECRET }}
+```
+
+---
+
+### Incident Patch 2: `56b0a288` (2026-11-30)
+**Commit Message**: chore(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#5710)
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/scorecard.yaml` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ jobs:
+           persist-credentials: false
  
--	var publishedDesc ocispec.Descriptor
- 	err = Retry(ctx, opts.Retries, func() error {
- 		trackedRemote := images.NewTrackedTarget(
- 			r.Repo(),
-@@ -54,13 +53,13 @@ func (r *Remote) PushPackage(ctx context.Context, pkgLayout *layout.PackageLayou
- 		trackedRemote.StartReporting(ctx)
- 		defer trackedRemote.StopReporting()
- 
--		var copyErr error
--		publishedDesc, copyErr = oras.Copy(ctx, pkgLayout, pkgLayout.Digest(), trackedRemote, "", copyOpts)
--		if copyErr != nil {
--			return copyErr
-+		// Copy the manifest and its dependencies without tagging
-+		// UpdateIndex publishes the index under the destination tag
-+		if err := oras.CopyGraph(ctx, pkgLayout, trackedRemote, manifestDesc, copyOpts.CopyGraphOptions); err != nil {
-+			return err
- 		}
- 
--		return r.OrasRemote.UpdateIndex(ctx, r.Repo().Reference.Reference, publishedDesc)
-+		return r.OrasRemote.UpdateIndex(ctx, r.Repo().Reference.Reference, manifestDesc)
- 	},
- 	)
- 	if err != nil {
-@@ -70,5 +69,5 @@ func (r *Remote) PushPackage(ctx context.Context, pkgLayout *layout.PackageLayou
- 	l.Info("completed package publish", "destination", r.Repo().Reference.String(),
- 		"duration", time.Since(start).Round(100*time.Millisecond))
- 
--	return publishedDesc, nil
-+	return manifestDesc, nil
- }
+       - name: "Run analysis"
+-        uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
++        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+         with:
+           results_file: results.sarif
+           results_format: sarif
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5697** (2026-11-22): chore(deps): bump github.com/containerd/containerd/v2 from 2.3.6 to 2.3.7 (@dependabot[bot])
-- **PR #5695** (2026-11-23): fix: avoid re-tagging package pushes on publish (@AustinAbro321)
-- **PR #5694** (2026-11-19): chore(adrs): remove all ADR documents, which were moved to proposals/archived/adr (@soltysh)
-- **PR #5685** (2026-11-17): chore(docs): update AirGap link to IBM's website (@BraedenOlney)
-- **PR #5683** (2026-11-17): docs: remove variables example (@AustinAbro321)
-- **PR #5680** (2026-11-19): docs: contribution workflow changes (@AustinAbro321)
+- **PR #5715** (2026-11-30): ci: group related Go dependencies in Dependabot (@dwertent)
+- **PR #5710** (2026-11-30): chore(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0 (@dependabot[bot])
+- **PR #5709** (2026-11-30): chore(deps): bump the actions-organization group across 1 directory with 3 updates (@dependabot[bot])
+- **PR #5708** (2026-11-30): chore(deps): bump the codeql group across 1 directory with 3 updates (@dependabot[bot])
+- **PR #5707** (closed): feat: add --digests flag to zarf package inspect images (@realRoronoa)
+- **PR #5703** (closed): chore(deps): bump github/codeql-action/upload-sarif from 4.39.1 to 4.39.3 in the codeql group (@dependabot[bot])
 
 ---
 
@@ -1740,28 +1655,28 @@ Signed-off-by: Austin Abro <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. avoid re-tagging package pushes on publish
+## X. deps): bump the actions-organization group across 1 directory with 3 updates
 
 **RULE**:
-When implementing operations in `src/pkg/component/publish.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zarf-dev/zarf. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/check-go-mod.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zarf-dev/zarf. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `001952ca`: avoid re-tagging package pushes on publish. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b586928`: deps): bump the actions-organization group across 1 directory with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/pkg/component/publish.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/check-go-mod.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			published, copyErr = oras.Copy(ctx, store, sourceRef, trackedRemote.CopyTarget(), "", copyOpts)
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			published, copyErr = oras.Copy(ctx, store, sourceRef, trackedRemote, "", copyOpts)
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `001952ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b586928` are properly handled with clean fallback behavior.

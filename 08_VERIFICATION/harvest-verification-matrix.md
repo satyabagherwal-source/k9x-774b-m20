@@ -14896,3 +14896,7 @@
 | `CYCLE-20261201-AUU4` | `2026-12-01T05:28:34.972Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11515` | Yes (`f9431520...`) |
 | `CYCLE-20261201-AWP5` | `2026-12-01T05:28:37.385Z` | `modelcontextprotocol/kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11516` | Yes (`5ac1cd43...`) |
 | `CYCLE-20261201-LO4A` | `2026-12-01T05:36:59.482Z` | `ajeetdsouza/zoxide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md` | Yes (`02bde1e6...`) |
+| `CYCLE-20261201-AG3I` | `2026-12-01T05:56:15.486Z` | `harness-hub/Inkling-2-Mini-pi-adapted` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md` | Yes (`cac17bb6...`) |
+| `CYCLE-20261201-ANGB` | `2026-12-01T05:56:25.019Z` | `maziyarpanahi/openmed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11517` | Yes (`493786c4...`) |
+| `CYCLE-20261201-AQT7` | `2026-12-01T05:56:29.371Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11518` | Yes (`5a1e06aa...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T05:57:02.293Z` | `hf-harness-hub-inkling-2-mini-pi-adapted` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-41170248` [Domain D] | Yes (`1290afbd...`) |

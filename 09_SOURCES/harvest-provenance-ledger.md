@@ -14929,3 +14929,7 @@ Every entry in this ledger must capture:
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `fe4d29f1` | Multi-dimensional audit evidence | 2026-12-01T05:28:34.976Z |
 | `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `8a70f583` | Multi-dimensional audit evidence | 2026-12-01T05:28:37.390Z |
 | `learn-github-ajeetdsouza-zoxide` | `https://github.com/ajeetdsouza/zoxide` | `65a74b3a` | Multi-dimensional audit evidence | 2026-12-01T05:36:59.485Z |
+| `learn-huggingface-harness-hub-inkling-2-mini-pi-adapted` | `https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted` | `hf-harness` | Multi-dimensional audit evidence | 2026-12-01T05:56:15.491Z |
+| `learn-github-maziyarpanahi-openmed` | `https://github.com/maziyarpanahi/openmed` | `337ae15b` | Multi-dimensional audit evidence | 2026-12-01T05:56:25.024Z |
+| `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `0b586928` | Multi-dimensional audit evidence | 2026-12-01T05:56:29.375Z |
+| `learn-dom-d-41170248` | `project://hf-harness-hub-inkling-2-mini-pi-adapted` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md` | 2026-12-01T05:57:02.293Z |

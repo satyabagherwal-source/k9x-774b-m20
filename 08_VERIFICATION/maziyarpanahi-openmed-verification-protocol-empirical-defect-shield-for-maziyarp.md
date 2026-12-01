@@ -4,22 +4,22 @@
 {
   "source_repository": "maziyarpanahi/openmed",
   "source_url": "https://github.com/maziyarpanahi/openmed",
-  "source_version": "5b79cae5",
+  "source_version": "337ae15b",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T19:18:15.798Z",
+  "timestamp": "2026-12-01T05:56:25.287Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-maziyarpanahi-openmed",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) (Revision: `5b79cae5`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T19:18:15.798Z`  
+> **Provenance**: Harvested from [maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed) (Revision: `337ae15b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T05:56:25.287Z`  
 > **Learning ID**: `learn-github-maziyarpanahi-openmed`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `maziyarpanahi/openmed` (Commit: `5b79cae5`)
+- **Target Repository**: `maziyarpanahi/openmed` (Commit: `337ae15b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/maziyarpanahi-openmed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/maziyarpanahi/openmed](https://github.com/maziyarpanahi/openmed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T19:18:13.819Z  
+> **Harvest Timestamp**: 2026-12-01T05:56:23.698Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Local-first healthcare AI: clinical NER and HIPAA PII de-identification on hardware you control. 2,200+ medical models, 35 model-backed PII languages, and Python, MLX, Android and browser runtimes. Apache-2.0 SDK.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5854 stars
+- **Stars / Engagement**: 5868 stars
 
 ---
 
@@ -456,6 +456,8 @@ class OpenMedTrimMemorySource(context: Context) : OpenMedLifecycleSource {
 ```
 package com.openmed.openmedkit.deid
 
+import com.openmed.openmedkit.OpenMedArgumentException
+import com.openmed.openmedkit.OpenMedErrorCode
 import com.openmed.openmedkit.secrets.OpenMedSecretException
 import com.openmed.openmedkit.secrets.OpenMedSecretFailure
 import com.openmed.openmedkit.secrets.OpenMedSecretPolicy
@@ -725,10 +727,92 @@ class DeidentifyEngine private constructor(
             method: DeidentifyMethod,
             label: String,
             surface: String,
-            format: (String, Int) -> String,
-        ): String {
-            val key = ReplacementKey(method, label, surface)
-            r
+            format: (String, Int) -> 
+```
+
+### Core Architecture Module: `android/openmedkit/src/main/kotlin/com/openmed/openmedkit/download/ModelLifecycleEvent.kt`
+```
+package com.openmed.openmedkit.download
+
+/**
+ * One value-free `openmed.model.lifecycle.v1` event body, as described by
+ * `model_lifecycle_event.schema.json` and shared with Python and the other kits.
+ *
+ * Unknown values are `null`. Identifiers that do not match the schema shapes
+ * (a `namespace/name` repository id, a 40- or 64-hex commit, a
+ * `sha256:`/`git-sha1:` digest, a snake_case reason) are recorded as `null`, so
+ * an event never carries a URL, filename, path, token or exception text.
+ *
+ * @property event One of `requested`, `fetching`, `verified`,
+ *   `integrity_failed`, `ready`, `activated`, `rolled_back`, `evicted`, `failed`.
+ */
+class ModelLifecycleEvent internal constructor(
+    val event: String,
+    repoId: String?,
+    revisionSha: String?,
+    val fileCount: Int?,
+    val byteCount: Long?,
+    digest: String?,
+    reason: String?,
+) {
+    val schemaVersion: String get() = SCHEMA_VERSION
+    val repoId: String? = repoId?.takeIf(REPO_ID::matches)
+    val revisionSha: String? = revisionSha?.takeIf(REVISION::matches)
+    val digest: String? = digest?.takeIf(DIGEST::matches)
+    val reason: String? = reason?.takeIf(REASON::matches)
+
+    /** The event body as compact JSON with the schema's field order. */
+    fun toJson(): String =
+        "{\"schema_version\":\"$SCHEMA_VERSION\",\"event\":\"$event\",\"repo_id\":${quoted(repoId)}," +
+            "\"revision_sha\":${quoted(revisionSha)},\"file_count\":$fileCount,\"byte_count\":$byteCount," +
+            "\"digest\":${quoted(digest)},\"reason\":${quoted(reason)}}"
+
+    override fun toString(): String = toJson()
+
+    companion object {
+        const val SCHEMA_VERSION: String = "openmed.model.lifecycle.v1"
+
+        private val REPO_ID = Regex("[A-Za-z0-9][A-Za-z0-9._-]{0,95}/[A-Za-z0-9][A-Za-z0-9._-]{0,95}")
+        private val REVISION = Regex("[0-9a-f]{40}|[0-9a-f]{64}")
+        private val DIGEST = Regex("sha256:[0-9a-f]{64}|git-sha1:[0-9a-f]{40}")
+        private val REASON = Regex("[a-z][a-z0-9_]{0,63}")
+
+        private fun quoted(value: String?): String = if (value == null) "null" else "\"$value\""
+    }
+}
+
+/**
+ * Receives [ModelLifecycleEvent]s from [ModelDownloader]. An exception thrown by
+ * the sink is ignored and never changes the download outcome.
+ */
+fun interface ModelLifecycleSink {
+    fun emit(event: ModelLifecycleEvent)
+
+    companion object {
+        /** Drops every event. */
+        val NONE: ModelLifecycleSink = ModelLifecycleSink {}
+    }
+}
+
+/**
+ * Byte progress of one file of a [ModelDownloader.download]. Values for a file
+ * only grow and end at the file's size; files are identified by index only.
+ */
+fun interface ModelDownloadProgressListener {
+    /**
+     * @param fileIndex Zero-based index of the file in download order.
+     * @param fileCount Number of files being downloaded.
+     * @param bytesTransferred Bytes of this file written so far.
+     * @param fileSizeBytes The published size of the file, or `null`.
+     */
+    fun onProgress(fileIndex: Int, fileCount: Int, bytesTransferred: Long, fileSizeBytes: Long?)
+
+    companion object {
+        /** Ignores progress. */
+        val NONE: ModelDownloadProgressListener = ModelDownloadProgressListener { _, _, _, _ -> }
+    }
+}
+
 ```
 
 ### Core Architecture Module: `android/openmedkit/src/main/kotlin/com/openmed/openmedkit/intake/PdfPageRenderer.kt`
@@ -1594,42 +1678,6 @@ if (parentPort) {
 
 ```
 
-### Core Architecture Module: `js/openmedkit-electron/src/utility-process.ts`
-```
-/**
- * Default OpenMed utility-process entrypoint.
- *
- * Bundle this module as the app's utility-process script. When it runs inside
- * an Electron utility process it starts the OpenMed loop with the default
- * `openmed` loaders. Apps that need a custom pipeline loader should build
- * their own entrypoint around `startUtilityProcess` from
- * `@openmed/openmedkit-electron/utility-runtime` instead, so only one loop
- * starts.
- */
-import { startUtilityProcess, type UtilityParentPortLike } from "./utility-runtime";
-
-export {
-  createUtilityDeidentifyHandler,
-  installOfflineNetworkGuard,
-  loadVerifiedBundlePipeline,
-  startUtilityProcess,
-  type UtilityHandlerOptions,
-  type UtilityMessageEvent,
-  type UtilityMessageHandler,
-  type UtilityParentPortLike,
-  type VerifiedBundleRuntime,
-  type VerifiedElectronBundle,
-} from "./utility-runtime";
-
-const electronProcess = process as NodeJS.Process & {
-  parentPort?: UtilityParentPortLike | null;
-};
-if (electronProcess.parentPort) {
-  startUtilityProcess(electronProcess.parentPort);
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1657,270 +1705,345 @@ if (electronProcess.parentPort) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5b79cae5` (2026-11-27)
-**Commit Message**: Fix Windows webhook lock initialization under contention (#5823)
+### Incident Patch 1: `7475102b` (2026-11-28)
+**Commit Message**: Add the contract-gate fixture registration to the changelog
 
-**File**: `openmed/service/_state_files.py` (modified, +2/-2)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -93,8 +93,8 @@ def exclusive_lock(lock_path: Path) -> Iterator[None]:
-         if sys.platform == "win32":  # pragma: no cover - exercised on Windows only
-             import msvcrt
+@@ -152,6 +152,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ - Write contract-gate result files from the Android parity tests: a `ContractGateRule` JUnit rule in every Kotlin consumer records per-case outcomes and the digest of the fixture bytes it loaded into a value-free `kotlin.json` when `-PopenmedContractGateResultsDir` is set, the manifest marks the Kotlin reporter active, and the `Contract gate` workflow uploads `contract-gate-result-kotlin` (#5328).
+ - Add the web contract-gate reporter: `npm --prefix js/openmedkit-web run contract-gate` checks every web-required parity fixture case against the web package and writes a schema-valid, value-free `web.json`; the `web-results` job uploads it to the gate, which shows the web package's current `offset_contract` failures (no grapheme snapping, UTF-16 offsets) as failed cases with reason codes. The web reporter stays pending, so those failures do not block the gate until the web offset fix tracked in #5825 (#5329).
+ - Write contract-gate result files from the OpenMedKit Swift parity tests: a `ContractGateReporter` XCTest helper records the digest of each fixture the tests read and per-case outcomes as value-free case ids and reason codes, `scripts/release/contract_gate_swift.py` runs the Swift consumers and checks `swift.json`, the Swift reporter is active in the manifest, and the `Contract gate` workflow gains a macOS `swift-results` job (#5327).
++- Register the twelve parity fixtures that v4.1 added (catalog filters, clinical assertion and cues, clinical entity pack, date shift, error codes, identifier validators, model lifecycle and reproducibility hash, receipt verification, SDK config and session lifecycle) with the contract gate, report them from the Python, Swift and Kotlin consumers and the web reporter, and skip directory `README.md` files under the gate roots (#5836).
  
--            if os.fstat(descriptor).st_size == 0:
--                os.write(descriptor, b"0")
-+            # Windows can lock a range past EOF. Writing a marker here races
-+            # with other descriptors that have already locked byte zero.
-             os.lseek(descriptor, 0, os.SEEK_SET)
-             msvcrt.locking(descriptor, msvcrt.LK_LOCK, 1)
-         else:
-```
-
-**File**: `tests/unit/service/test_webhook_replay.py` (modified, +12/-0)
-```diff
-@@ -12,6 +12,7 @@
- import httpx
- import pytest
+ ### Changed
  
-+from openmed.service._state_files import exclusive_lock
- from openmed.service.egress import EGRESS_RULES_ENV_VAR
- from openmed.service.signing import (
-     NONCE_HEADER,
-@@ -248,6 +249,17 @@ def test_replay_stays_rejected_after_a_receiver_restart(tmp_path: Path) -> None:
-     assert retry.reason == "delivery_applied"
- 
- 
-+@pytest.mark.parametrize("original", [b"", b"0"])
-+def test_lock_acquisition_preserves_empty_and_existing_files(
-+    tmp_path: Path, original: bytes
-+) -> None:
-+    path = tmp_path / "ledger.lock"
-+    path.write_bytes(original)
-+    with exclusive_lock(path):
-+        assert path.stat().st_size == len(original)
-+    assert path.read_bytes() == original
-+
-+
- def test_concurrent_receivers_cannot_both_claim_one_delivery(tmp_path: Path) -> None:
-     # Separate receiver and ledger objects share one file, as separate worker
-     # processes would; the file lock serializes their claims.
 ```
 
 ---
 
-### Incident Patch 2: `bbec8495` (2026-11-26)
-**Commit Message**: Fix Windows failures in the full regression suite (#5821)
+### Incident Patch 2: `45ce30e9` (2026-11-28)
+**Commit Message**: Note the generated GraphQL span type in the 4.0-to-4.1 guide
 
-**File**: `.gitattributes` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+# Preserve the bytes of digest-pinned assets and reproducible artifacts on every OS.
-+* text=auto eol=lf
-```
+OpenMedSpanType keeps its 4.0 fields, keyword-only constructor and
+from_mapping, but it is now built at import time, so the source-level API
+diff reports the class and its members as changed. The release gate requires
+the guide to name each of them.
 
-**File**: `docs/testing.md` (modified, +4/-0)
+**File**: `docs/migration/4.0-to-4.1.md` (modified, +12/-0)
 ```diff
-@@ -59,6 +59,10 @@ Configure these markers via `pytest.ini` entries in `pyproject.toml`.
+@@ -5,6 +5,18 @@ needs a migration note as it lands. The
+ [changelog](https://github.com/maziyarpanahi/openmed/blob/master/CHANGELOG.md#unreleased)
+ lists every change since 4.0.
  
- ## Running the suite
- 
-+Git preserves LF line endings for text files on every platform through
-+`.gitattributes`. This keeps digest-pinned assets and generated test fixtures
-+byte-identical in Windows source checkouts.
++## Python
 +
- ```bash
- uv pip install ".[dev,hf]"
- make lint
-```
-
-**File**: `examples/federated_round_walkthrough.py` (modified, +2/-0)
-```diff
-@@ -10,6 +10,7 @@
- 
- import argparse
- import json
-+import sys
- from datetime import datetime, timedelta, timezone
- from typing import Any
- 
-@@ -189,4 +190,5 @@ def main(argv: list[str] | None = None) -> int:
- 
- 
- if __name__ == "__main__":
-+    sys.stdout.reconfigure(encoding="utf-8", newline="\n")
-     raise SystemExit(main())
-```
-
-**File**: `openmed/core/export_provenance.py` (modified, +25/-3)
-```diff
-@@ -444,6 +444,25 @@ def write_observation_report(
-             handle.write(content)
- 
- 
-+def _create_observation(path: Path) -> int:
-+    if os.name != "nt":
-+        return os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o666)
++### GraphQL span type
 +
-+    import _winapi
-+    import msvcrt
++`openmed.service.graphql_schema.OpenMedSpanType` is now built from the
++canonical span schema when the module loads, so its fields cannot drift from
++`span.schema.json`. The GraphQL type is still named `OpenMedSpan`, and the
++Python class keeps the 4.0 fields, keyword-only constructor and `from_mapping`.
++No migration is needed. Tools that read the source without importing it no
++longer see a class statement, so they report the class and these members as
++changed: `openmed.service.graphql_schema.OpenMedSpanType.action`, `openmed.service.graphql_schema.OpenMedSpanType.canonical_label`, `openmed.service.graphql_schema.OpenMedSpanType.detector`, `openmed.service.graphql_schema.OpenMedSpanType.doc_id`, `openmed.service.graphql_schema.OpenMedSpanType.end`, `openmed.service.graphql_schema.OpenMedSpanType.entity_type`, `openmed.service.graphql_schema.OpenMedSpanType.evidence`, `openmed.service.graphql_schema.OpenMedSpanType.from_mapping`, `openmed.service.graphql_schema.OpenMedSpanType.label`, `openmed.service.graphql_schema.OpenMedSpanType.metadata`, `openmed.service.graphql_schema.OpenMedSpanType.policy_label`, `openmed.service.graphql_schema.OpenMedSpanType.regulatory_tags`, `openmed.service.graphql_schema.OpenMedSpanType.replacement`, `openmed.service.graphql_schema.OpenMedSpanType.reversible_id`, `openmed.service.graphql_schema.OpenMedSpanType.schema_version`, `openmed.service.graphql_schema.OpenMedSpanType.score`, `openmed.service.graphql_schema.OpenMedSpanType.section`, `openmed.service.graphql_schema.OpenMedSpanType.start`, `openmed.service.graphql_schema.OpenMedSpanType.text`, `openmed.service.graphql_schema.OpenMedSpanType.text_hash`.
 +
-+    # CREATE_NEW on the reparse point itself also refuses dangling symlinks.
-+    # Inherit the directory ACL and permit the same read/write sharing as os.open.
-+    handle = _winapi.CreateFile(
-+        str(path), _winapi.GENERIC_WRITE, 3, 0, 1, 0x00200080, 0
-+    )
-+    try:
-+        return msvcrt.open_osfhandle(handle, os.O_WRONLY | os.O_BINARY)
-+    except BaseException:
-+        _winapi.CloseHandle(handle)
-+        raise
-+
-+
- @contextmanager
- def _observation_descriptor(
-     path: Path, *, create: bool = False
-@@ -460,10 +479,13 @@ def _observation_descriptor(
-         not stat.S_ISREG(expected.st_mode) or expected.st_nlink != 1
-     ):
-         raise ValueError(error)
--    flags = os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
-     if expected is None:
--        flags |= os.O_CREAT | os.O_EXCL
--    descriptor = os.open(path, flags, 0o666)
-+        descriptor = _create_observation(path)
-+    else:
-+        flags = (
-+            os.O_WRONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
-+        )
-+        descriptor = os.open(path, flags)
-     created = expected is None
-     opened: os.stat_result | None = None
-     succeeded = False
-```
-
-**File**: `openmed/eval/leaderboard.py` (modified, +5/-3)
-```diff
-@@ -411,13 +411,15 @@ def write_leaderboard(
-     for archive in archives:
-         report_output = reports_output / archive.relative_path
-         report_output.parent.mkdir(parents=True, exist_ok=True)
--        report_output.write_text(_json_text(archive.payload), encoding="utf-8")
-+        report_output.write_text(
-+            _json_text(archive.payload), encoding="utf-8", newline="\n"
-+        )
-         copied_reports.append(report_output)
+ ## OpenMedKit for Android
  
-     html_path = destination / "index.html"
-     json_path = destination / "leaderboard.json"
--    html_path.write_text(render_leaderboard_html(rows), encoding="utf-8")
--    json_path.write_text(render_leaderboard_json(rows), encoding="utf-8")
-+    html_path.write_text(render_leaderboard_html(rows), encoding="utf-8", newline="\n")
-+    json_path.write_text(render_leaderboard_json(rows), encoding="utf-8", newline="\n")
-     return LeaderboardArtifacts(
-         html_path=html_path,
-         json_path=json_path,
-```
-
-**File**: `openmed/service/diagnostics.py` (modified, +13/-2)
-```diff
-@@ -889,9 +889,17 @@ def read_bytes(self, path: Path) -> bytes:
-         limits = shared.limits
-         shared.open_file()
-         try:
--            descriptor = os.open(path, os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
-+            descriptor = os.open(
-+                path,
-+                os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NONBLOCK", 0),
-+            )
-         except FileNotFoundError:
-             raise _SourceProblem("source_absent") from None
-+        except PermissionError:
-+            # Windows refuses a directory at open, before fstat can classify it.
-+            if path.is_dir():
-+                raise _SourceProblem("source_unsafe") from None
-+            raise _SourceProblem("source_unreadable") from None
-         except OSError:
-             raise _SourceProblem("source_unreadable") from None
-         try:
-@@ -2896,7 +2904,10 @@ def read_diagnostic_bundle(path: str | Path) -> bytes:
-         OSError: If the file cannot be opened or is not a regular file.
-     """
- 
--    descriptor = os.open(Path(path), os.O_RDONLY | getattr(os, "O_NONBLOCK", 0))
-+    descriptor = os.open(
-+        Path(path),
-+        os.O_RDONLY | getattr(os, "O_BINARY", 0) | getattr(os, "O_NONBLOCK", 0),
-+    )
-     try:
-         if not stat.S_ISREG(os.fstat(descriptor).st_mode):
-             raise OSError("bundle source is not a regular file")
-```
-
-**File**: `openmed/service/secret_files.py` (modified, +7/-1)
-```diff
-@@ -62,6 +62,7 @@
- _READ_CHUNK_BYTES = 64 * 1024
- _OPEN_FLAGS = (
-     os.O_RDONLY
-+    | getattr(os, "O_BINARY", 0)
-     | getattr(os, "O_CLOEXEC", 0)
-     | getattr(os, "O_NOCTTY", 0)
-     # A FIFO would otherwise block the open until a writer appears.
-@@ -221,12 +222,17 @@ def read_secret_file(
-     # Errors are raised outside ``except`` blocks so that no OSError (which
-     # carries the path) is chained to, or kept as context of, the failure.
-     descriptor: Optional[int]
-+    open_error = SECRET_FILE_UNREADABLE
-     try:
-         descriptor = os.open(path, _OPEN_FLAGS)
-+    except PermissionError:
-+        descriptor = None
-+        if os.path.isdir(path):
-+            open_error = SECRET_FILE_NOT_REGULAR
-     except (OSError, TypeError, ValueError):
-         descriptor = None
-     if descriptor is None:
--        raise SecretSourceError(setting, SECRET_FILE_UNREADABLE)
-+        raise SecretSourceError(setting, open_error)
-     try:
-         data, code = _read_descriptor(
-             descriptor,
-```
-
-**File**: `scripts/generate_grpc_stubs.py` (modified, +2/-1)
-```diff
-@@ -100,6 +100,7 @@ def _generate_into(output_dir: Path) -> None:
-         "from . import kserve_v2_pb2, openmed_pb2, openmed_pb2_grpc\n\n"
-         '__all__ = ["kserve_v2_pb2", "openmed_pb2", "openmed_pb2_grpc"]\n',
-         encoding="utf-8",
-+        newline="\n",
-     )
- 
- 
-@@ -109,7 +110,7 @@ def _patch_relative_import(path: Path) -> None:
-         "import openmed_pb2 as openmed__pb2",
-         "from . import openmed_pb2 as openmed__pb2",
-     )
--    path.write_text(text, encoding="utf-8")
-+    path.write_text(text, encoding="utf-8", newline="\n")
- 
- 
- def _diff_generated_files(expected_dir: Path, actual_dir: Path) -> list[str]:
+ OpenMedKit Android commits its public API baseline at
 ```
 
 ---
 
-### Incident Patch 3: `64c1746f` (2026-11-25)
-**Commit Message**: Refresh documentation snapshots for the 4.0 upgrade guidance
+### Incident Patch 3: `e2f7edcb` (2026-11-28)
+**Commit Message**: Register the v4.1 parity fixtures with the contract gate
 
+Adds manifest entries for the twelve parity fixtures that v4.1 changes added,
+with case groups and a required or justified not_applicable cell per runtime,
+and skips directory README.md files under the gate roots. The Python
+consumers map onto the case ids as they are.
 
+**File**: `docs/contract-gate.md` (modified, +1/-1)
+```diff
+@@ -156,7 +156,7 @@ python scripts/release/contract_gate.py refresh
+ example `digest_mismatch fixture=offset_contract
+ path=tests/fixtures/parity/offset_contract.json` or `unlisted_file
+ path=tests/fixtures/parity/new_vectors.json`. Hidden files such as `.DS_Store`
+-are ignored.
++and directory `README.md` files, which document the fixtures, are ignored.
+ 
+ `run-python` runs every declared Python consumer once in a pytest subprocess
+ and maps the outcomes onto case ids. A test whose parameter id equals a case's
+```
+
+**File**: `scripts/release/contract_gate.py` (modified, +5/-0)
+```diff
+@@ -113,6 +113,8 @@
+ _CELL_KEYS = frozenset({"status", "consumers", "reason"})
+ _FILE_KEYS = frozenset({"path", "sha256"})
+ _GROUP_KEYS = frozenset({"key", "id_field"})
++# Documentation files under a root that the manifest does not list.
++README_NAME = "README.md"
+ 
+ 
+ class ContractGateError(ValueError):
+@@ -1576,6 +1578,9 @@ def _files_under_roots(root: Path, roots: Sequence[str]) -> set[str]:
+                 continue
+             if "__pycache__" in relative.parts or not candidate.is_file():
+                 continue
++            # A directory README documents the fixtures; it is not one.
++            if candidate.name == README_NAME:
++                continue
+             files.add(relative.as_posix())
+     return files
+ 
+```
+
+**File**: `tests/fixtures/parity/contract_gate.json` (modified, +486/-0)
+```diff
+@@ -31,6 +31,214 @@
+     }
+   },
+   "fixtures": [
++    {
++      "id": "catalog_filters_v1",
++      "path": "tests/fixtures/parity/catalog_filters_v1.json",
++      "sha256": "f1d8cf5681189aac698e0af10f5b53a4d772030315f3bbb32b61a8f4d8dfd2b5",
++      "version": 1,
++      "case_groups": [
++        {
++          "key": "cases",
++          "id_field": "id"
++        },
++        {
++          "key": "lookups"
++        }
++      ],
++      "companions": [],
++      "runtimes": {
++        "python": {
++          "status": "required",
++          "consumers": [
++            "tests/unit/parity/test_catalog_filter_vectors.py"
++          ]
++        },
++        "swift": {
++          "status": "required",
++          "consumers": [
++            "swift/OpenMedKit/Tests/OpenMedKitTests/OpenMedModelCatalogTests.swift"
++          ]
++        },
++        "kotlin": {
++          "status": "required",
++          "consumers": [
++            "android/openmedkit/src/test/kotlin/com/openmed/openmedkit/parity/CatalogFilterParityTest.kt"
++          ]
++        },
++        "web": {
++          "status": "required",
++          "consumers": [
++            "tests/web/test_contract_gate.spec.ts"
++          ]
++        }
++      }
++    },
++    {
++      "id": "clinical_assertion_v1",
++      "path": "tests/fixtures/parity/clinical_assertion_v1.json",
++      "sha256": "078607e4cdf1744c3f4d2533b61a937f2082bb3a6d3351e992d04f351f654fe5",
++      "version": 1,
++      "case_groups": [
++        {
++          "key": "cases",
++          "id_field": "id"
++        }
++      ],
++      "companions": [],
++      "runtimes": {
++        "python": {
++          "status": "required",
++          "consumers": [
++            "tests/unit/clinical/test_clinical_assertion_vectors.py"
++          ]
++        },
++        "swift": {
++          "status": "required",
++          "consumers": [
++            "swift/OpenMedKit/Tests/OpenMedKitTests/ClinicalAssertionParityTests.swift"
++          ]
++        },
++        "kotlin": {
++          "status": "required",
++          "consumers": [
++            "android/openmedkit/src/test/kotlin/com/openmed/openmedkit/parity/ClinicalAssertionParityTest.kt"
++          ]
++        },
++        "web": {
++          "status": "not_applicable",
++          "reason": "The web package has no clinical assertion (ConText) implementation."
++        }
++      }
++    },
++    {
++      "id": "clinical_entity_pack_v1",
++      "path": "tests/fixtures/parity/clinical_entity_pack_v1.json",
++      "sha256": "4db364f909dd894e2bda43fc6b38aa0b556b1e6853b8b3584b03a7b6cfaf41be",
++      "version": 1,
++      "case_groups": [
++        {
++          "key": "cases",
++          "id_field": "id"
++        }
++      ],
++      "companions": [],
++      "runtimes": {
++        "python": {
++          "status": "required",
++          "consumers": [
++            "tests/unit/parity/test_clinical_entity_pack_vectors.py"
++          ]
++        },
++        "swift": {
++          "status": "not_applicable",
++          "reason": "The Swift clinical entity pack runs only on MLX models and has no fake-backend parity harness in v4.1."
++        },
++        "kotlin": {
++          "status": "required",
++          "consumers": [
++            "android/openmedkit/src/test/kotlin/com/openmed/openmedkit/packs/ClinicalEntityPackTest.kt"
++          ]
++        },
++        "web": {
++          "status": "not_applicable",
++          "reason": "The web package has no clinical entity pack."
++        }
++      }
++    },
++    {
++      "id": "context_cues_en_v1",
++      "path": "tests/fixtures/parity/context_cues_en_v1.json",
++      "sha256": "d89fba60716e6e57f28d04ed410401535fee1745193c5b68727a520fc43d0642",
++      "version": 1,
++      "case_groups": [
++        {
++          "key": "lexicon",
++          "id_field": "id"
++        },
++        {
++          "key": "experiencer",
++          "id_field": "id"
++        }
++      ],
++      "companions": [],
++      "runtimes": {
++        "python": {
++          "status": "required",
++          "consumers": [
++            "tests/unit/clinical/test_clinical_assertion_vectors.py",
++            "tests/unit/clinical/test_swift_context_cue_resource.py"
++          ]
++        },
++        "swift": {
++          "status": "required",
++          "consumers": [
++            "swift/OpenMedKit/Tests/OpenMedKitTests/ClinicalAssertionParityTests.swift"
++          ]
++        },
++        "kotlin": {
++          "status": "required",
++          "consumers": [
++            "android/openmedkit/src/test/kotlin/com/openmed/openmedkit/parity/ClinicalAssertionParityTest.kt"
++          ]
++        },
++        "web": {
++          "status": "not_applicable",
++          "reason": "The web package has no clinical assertion (ConText) implementation."
++        }
++      }
++    },
++    {
++      "id": "date_shift_v1",
++      "path": "tests/fixtures/parity/date_shift_v1.json",
++      "sha256": "10cba3879707ebd05bafe32120f6184fb67dee5dc4d93360986f2c8f3feeae1a",
++      "version": 1,
++      "case_groups": [
++        {
++          "key": 
+```
+
+**File**: `tests/unit/release/test_contract_gate.py` (modified, +16/-7)
+```diff
+@@ -238,6 +238,7 @@ def test_manifest_lists_every_file_under_both_parity_roots() -> None:
+         for path in base.rglob("*")
+         if path.is_file()
+         and not path.name.startswith(".")
++        and path.name != gate.README_NAME
+         and "__pycache__" not in path.parts
+     }
+ 
+@@ -309,11 +310,15 @@ def test_synthetic_manifest_verifies(mini_repo: Path) -> None:
+ def test_unlisted_file_fails_verify(mini_repo: Path) -> None:
+     _write_json(mini_repo / "fx" / "nested" / "gamma.json", {"version": 1})
+     (mini_repo / "fx" / ".DS_Store").write_bytes(b"\0")
++    (mini_repo / "fx" / "README.md").write_text("# Fixtures\n", "utf-8")
++    (mini_repo / "fx" / "nested" / "README.txt").write_text("notes\n", "utf-8")
+ 
+     findings = gate.verify(mini_repo, MINI_MANIFEST)
+ 
++    # Only a file named exactly README.md is documentation the gate skips.
+     assert [(f.code, f.path) for f in findings] == [
+-        ("unlisted_file", "fx/nested/gamma.json")
++        ("unlisted_file", "fx/nested/README.txt"),
++        ("unlisted_file", "fx/nested/gamma.json"),
+     ]
+ 
+ 
+@@ -1238,8 +1243,12 @@ def test_committed_web_results_are_shown_but_do_not_block_while_pending(
+     # The web package fails offset_contract cases until the web offset fix in
+     # #5825, so its reporter stays pending: the gate evaluates and shows the
+     # uploaded web result, but neither its failures nor its absence block.
+-    python = tmp_path / "python.json"
+-    _write_json(python, _passing_result(ROOT, "python", gate.DEFAULT_MANIFEST))
++    active = []
++    for runtime, declaration in gate.load_manifest().runtimes.items():
++        if declaration.reporter == gate.REPORTER_ACTIVE:
++            path = tmp_path / f"{runtime}.json"
++            _write_json(path, _passing_result(ROOT, runtime, gate.DEFAULT_MANIFEST))
++            active.append(path)
+     web_result = _passing_result(ROOT, "web", gate.DEFAULT_MANIFEST)
+     offsets = next(
+         item
+@@ -1256,7 +1265,7 @@ def test_committed_web_results_are_shown_but_do_not_block_while_pending(
+     web = tmp_path / "web.json"
+     _write_json(web, web_result)
+ 
+-    report = gate.aggregate(results=[python, web])
++    report = gate.aggregate(results=[*active, web])
+     cell = _cell(report, "offset_contract", "web")
+ 
+     assert report.passed
+@@ -1268,9 +1277,9 @@ def test_committed_web_results_are_shown_but_do_not_block_while_pending(
+     )
+     assert _cell(report, "kit_parity_vectors", "web").state == "passed"
+     assert "| `offset_contract` | web | failed | no |" in report.to_markdown()
+-    python_only = gate.aggregate(results=[python])
+-    assert python_only.passed
+-    assert {cell.state for cell in python_only.cells if cell.runtime == "web"} == {
++    active_only = gate.aggregate(results=active)
++    assert active_only.passed
++    assert {cell.state for cell in active_only.cells if cell.runtime == "web"} == {
+         "pending",
+         "not_applicable",
+     }
+```
 
 #### Recent Merged Pull Requests:
+- **PR #5839** (2026-11-29): Integrate the v4.1 contract gate (@maziyarpanahi)
+- **PR #5837** (2026-11-29): Integrate the v4.1 pull requests (@maziyarpanahi)
 - **PR #5823** (2026-11-27): Fix Windows webhook lock initialization under contention (@maziyarpanahi)
 - **PR #5822** (2026-11-27): Authenticate ephemeral service load tests (@maziyarpanahi)
 - **PR #5821** (2026-11-26): Fix Windows failures in the full regression suite (@maziyarpanahi)
 - **PR #5820** (2026-11-26): Prepare OpenMed v4.0.0 release candidate (@maziyarpanahi)
-- **PR #5703** (2026-11-20): test: expect canonical [PERSON] mask in malformed ISCII fuzz case (@alirezarezvani)
-- **PR #5701** (2026-11-20): docs: record license provenance for body-signal model candidates (@alirezarezvani)
 
 ---
 
@@ -1940,33 +2063,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Windows webhook lock initialization under contention
+## X. Add the contract-gate fixture registration to the changelog
 
 **RULE**:
-When implementing operations in `openmed/service/_state_files.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maziyarpanahi/openmed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in maziyarpanahi/openmed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5b79cae5`: Windows webhook lock initialization under contention. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7475102b`: Add the contract-gate fixture registration to the changelog. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `openmed/service/_state_files.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-            # Windows can lock a range past EOF. Writing a marker here races
-            # with other descriptors that have already locked byte zero.
+- Register the twelve parity fixtures that v4.1 added (catalog filters, clinical assertion and cues, clinical entity pack, date shift, error codes, identifier validators, model lifecycle and reproducibility hash, receipt verification, SDK config and session lifecycle) with the contract gate, report them from the Python, Swift and Kotlin consumers and the web reporter, and skip directory `README.md` files under the gate roots (#5836).
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-            if os.fstat(descriptor).st_size == 0:
-                os.write(descriptor, b"0")
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5b79cae5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7475102b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

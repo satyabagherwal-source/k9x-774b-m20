@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-01T04:59:23.747Z",
+  "updated_at": "2026-12-01T05:57:02.290Z",
   "statistics": {
-    "total_nodes": 653,
+    "total_nodes": 654,
     "total_edges": 248,
     "domain_distribution": {
-      "D": 383,
+      "D": 384,
       "M": 1,
       "H": 134,
       "J": 23,
@@ -14560,6 +14560,28 @@
       ],
       "created_at": "2026-12-01T04:59:23.747Z",
       "updated_at": "2026-12-01T04:59:23.747Z"
+    },
+    "DOM-D-41170248": {
+      "id": "DOM-D-41170248",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): harness-hub/Inkling-2-Mini-pi-adapted",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md`  \n> **Source**: huggingface ( -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md`  \n> **Source**: huggingface (",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-harness-hub-inkling-2-mini-pi-adapted/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T05:56:32.986Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-harness-hub-inkling-2-mini-pi-adapted)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-01T05:57:02.290Z",
+      "updated_at": "2026-12-01T05:57:02.290Z"
     }
   },
   "edges": [
