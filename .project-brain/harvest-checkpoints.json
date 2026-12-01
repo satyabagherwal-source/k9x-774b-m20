@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T23:44:44.627Z",
+  "last_updated": "2026-12-01T23:55:23.827Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1385,14 +1385,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-      "content_hash": "9bb3465e6b90149945d984e9e3100c314fc4a37ffc8fd2974c2230db34451f49",
-      "verified_at": "2026-11-30T14:59:02.728Z",
+      "content_hash": "9a77822f807f0f392def99fee40d8bacb3b0312aa7a5ba413b640058bf688ed4",
+      "verified_at": "2026-12-01T23:55:09.027Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T14:59:02.728Z"
+      "last_updated": "2026-12-01T23:55:09.027Z"
     },
     "pablodawson/MiniMax-H3-360-Orbit-LoRA": {
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "3a401754fbb40c45bd2e92841f1ace2a42828f520a38a91a9bbbed855f76a0b7",
-      "verified_at": "2026-12-01T19:20:55.176Z",
+      "content_hash": "e638e0c6b38af07629c5521197a19aada5164ff3e1d72bd3ee5dd186a2315417",
+      "verified_at": "2026-12-01T23:55:21.415Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T19:20:55.176Z"
+      "last_updated": "2026-12-01T23:55:21.415Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "23aadeacdd180a94eaf37acfeb87cf1ae6d9a923a8ce25560d2179a0e89d7cc8",
-      "verified_at": "2026-11-30T15:09:33.576Z",
+      "content_hash": "c7d14fe4580f2e5b4ef6841b39204a58ab6a9ec5c0d8a0b8ed7aafb35e5307c5",
+      "verified_at": "2026-12-01T23:55:23.826Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T15:09:33.576Z"
+      "last_updated": "2026-12-01T23:55:23.826Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "3c2e7f6e4a4fc61a3543d9870d8fa80fa08a5604c8eb114b0bae3a691f439cc5",
-      "verified_at": "2026-12-01T08:55:00.711Z",
+      "content_hash": "91226adedd98a5ecf81f32558f3e5bc8d6f8a39f653e2a39eeb3db74e310a453",
+      "verified_at": "2026-12-01T23:55:19.591Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T08:55:00.711Z"
+      "last_updated": "2026-12-01T23:55:19.591Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",

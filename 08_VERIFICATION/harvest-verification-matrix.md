@@ -15157,3 +15157,7 @@
 | `CYCLE-20261201-4D7S` | `2026-12-01T23:35:17.224Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`7bc358fd...`) |
 | `CYCLE-20261201-G95K` | `2026-12-01T23:44:31.832Z` | `FermionResearch/Phonon-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md` | Yes (`d33c242b...`) |
 | `CYCLE-20261201-GJ0L` | `2026-12-01T23:44:44.613Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11656` | Yes (`813d940d...`) |
+| `CYCLE-20261201-TWSZ` | `2026-12-01T23:55:09.011Z` | `Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md` | Yes (`9a77822f...`) |
+| `CYCLE-20261201-U4Y9` | `2026-12-01T23:55:19.569Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11657` | Yes (`91226ade...`) |
+| `CYCLE-20261201-U6D3` | `2026-12-01T23:55:21.399Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11658` | Yes (`e638e0c6...`) |
+| `CYCLE-20261201-U882` | `2026-12-01T23:55:23.810Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`c7d14fe4...`) |

@@ -15190,3 +15190,7 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `068903cc` | Multi-dimensional audit evidence | 2026-12-01T23:35:17.229Z |
 | `learn-huggingface-fermionresearch-phonon-2` | `https://huggingface.co/FermionResearch/Phonon-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-12-01T23:44:31.837Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `9224ce71` | Multi-dimensional audit evidence | 2026-12-01T23:44:44.618Z |
+| `learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw` | `https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw` | `hf-infatos` | Multi-dimensional audit evidence | 2026-12-01T23:55:09.016Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `b307aa69` | Multi-dimensional audit evidence | 2026-12-01T23:55:19.575Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `69ff1b78` | Multi-dimensional audit evidence | 2026-12-01T23:55:21.404Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `5d5bfe40` | Multi-dimensional audit evidence | 2026-12-01T23:55:23.816Z |

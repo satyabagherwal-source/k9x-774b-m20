@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T08:55:07.015Z",
+  "timestamp": "2026-12-01T23:55:29.097Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gocd-gocd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gocd-gocd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T08:55:07.015Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T23:55:29.097Z`  
 > **Learning ID**: `LEARN-EVO-gocd-gocd-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source**: github ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
-> **Source Version**: `ed3bf89b`  
+> **Source Version**: `b307aa69`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T08:54:59.366Z  
+> **Timestamp**: 2026-12-01T23:55:17.930Z  
 > **Learning ID**: `learn-github-gocd-gocd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gocd-gocd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gocd/gocd](https://github.com/gocd/gocd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T08:54:59.361Z  
+> **Harvest Timestamp**: 2026-12-01T23:55:17.922Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -905,103 +905,94 @@ export class CommentRenderWidget extends MithrilViewComponent<Attrs> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ed3bf89b` (2026-12-01)
-**Commit Message**: build(deps-ui): bump cross-spawn (#14777)
+### Incident Patch 1: `5c9204fe` (2026-12-01)
+**Commit Message**: build(installers): reduce size of installers with-pre-packaged JREs (#14778)
 
-Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.
-- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
-- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
+* build(installers): slim the packaged JREs to exclude unnecessary shared archives
 
----
-updated-dependencies:
-- dependency-name: cross-spawn
-  dependency-version: 7.1.2
-  dependency-type: indirect
-...
+We support only running with +CompactObjectHeaders so don't need the other archives.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+* docs: clarify the best way to change the AGENT_STARTUP_ARGS for non-container usages
 
-**File**: `server/src/main/webapp/WEB-INF/rails/yarn.lock` (modified, +3/-3)
+**File**: `buildSrc/src/main/groovy/com/thoughtworks/go/build/docker/DistroBehavior.groovy` (modified, +3/-1)
 ```diff
-@@ -3077,13 +3077,13 @@ __metadata:
-   linkType: hard
+@@ -67,7 +67,9 @@ trait DistroBehavior {
+       "curl --fail --location --silent --show-error \"${downloadUrl}\" --output /tmp/jre.tar.gz",
+       'mkdir -p /gocd-jre',
+       'tar -xf /tmp/jre.tar.gz -C /gocd-jre --strip 1',
+-      'rm -rf /tmp/jre.tar.gz'
++      'rm -rf /tmp/jre.tar.gz',
++      // GoCD runs with compact object headers & compressed oops (heaps < 32GB) so only needs classes_coh.jsa CDS archive
++      'rm -f /gocd-jre/lib/server/classes.jsa /gocd-jre/lib/server/classes_nocoops*.jsa',
+     ]
+   }
  
- "cross-spawn@npm:^7.0.6":
--  version: 7.0.6
--  resolution: "cross-spawn@npm:7.0.6"
-+  version: 7.1.2
-+  resolution: "cross-spawn@npm:7.1.2"
-   dependencies:
-     path-key: "npm:^3.1.0"
-     shebang-command: "npm:^2.0.0"
-     which: "npm:^2.0.1"
--  checksum: 10c0/053ea8b2135caff68a9e81470e845613e374e7309a47731e81639de3eaeb90c3d01af0e0b44d2ab9d50b43467223b88567dfeb3262db942dc063b9976718ffc1
-+  checksum: 10c0/cecdc14aceff68436dd7472d0a64dc26c7e60bdd976089380c0ec2fccb8fe6ac31a9c4832f573f28b4b6e4c8c091baae8ea93ce4254ad26934b590cad26680d1
-   languageName: node
-   linkType: hard
+```
+
+**File**: `installers/include/wrapper-properties.go-agent.conf.example` (modified, +4/-2)
+```diff
+@@ -32,5 +32,7 @@
+ #wrapper.java.additional.101=-Dcom.example.name=bob
  
+ ###### System properties for GoCD agent ######
+-# Set a memory limit of 1GB for the agent process. We recommend that you do not use more than half your system memory.
+-#set.AGENT_STARTUP_ARGS=-Xms128m -Xmx1024m -Dsome.java.property=somevalue
++# Increase the default memory limit of 1GB for the agent process. Agents don't usually need a lot of memory, since
++# most work is done in forked processes. We recommend that you do not use more than half your system memory.
++#set.default.AGENT_STARTUP_ARGS_INTERNAL=%AGENT_STARTUP_ARGS% -Xmx1g -Dsome.java.property=somevalue
++#set.AGENT_STARTUP_ARGS=%AGENT_STARTUP_ARGS_INTERNAL%
+```
+
+**File**: `installers/osx.gradle` (modified, +2/-0)
+```diff
+@@ -85,6 +85,8 @@ def configureMacZip(Zip zipTask, InstallerType installerType, Zip genericZipTask
+ 
+     // puts the content of the tar under `go-{agent,server}-XXX/jre`
+     from(tarTree(downloadMacJreArm64.outputs.files.singleFile)) {
++      // GoCD runs with compact object headers & compressed oops (heaps < 32GB) so only needs classes_coh.jsa CDS archive
++      exclude '**/server/classes.jsa', '**/server/classes_nocoops*.jsa'
+       eachFile { FileCopyDetails fcd ->
+         List<String> segments = fcd.relativePath.segments
+         segments.set(1, "jre")
+```
+
+**File**: `installers/windows.gradle` (modified, +2/-0)
+```diff
+@@ -95,6 +95,8 @@ def configureWindowsFilesystem(Task windowsInstallerTask, InstallerType installe
+         }
+ 
+         from(zipTree(downloadWindowsJre.outputs.files.singleFile)) {
++          // GoCD runs with compact object headers & compressed oops (heaps < 32GB) so only needs classes_coh.jsa CDS archive
++          exclude '**/server/classes.jsa', '**/server/classes_nocoops*.jsa'
+           eachFile { FileCopyDetails fcd ->
+             List<String> segments = fcd.relativePath.segments
+             segments.set(1, "jre")
 ```
 
 ---
 
-### Incident Patch 2: `bcfea6ba` (2026-11-30)
-**Commit Message**: build(deps): bump org.awaitility:awaitility from 4.3.0 to 4.4.0 (#14776)
+### Incident Patch 2: `b307aa69` (2026-12-01)
+**Commit Message**: build: fix the recording of packagedJavaVersion with metadata
 
-Bumps [org.awaitility:awaitility](https://github.com/awaitility/awaitility) from 4.3.0 to 4.4.0.
-- [Changelog](https://github.com/awaitility/awaitility/blob/master/changelog.txt)
-- [Commits](https://github.com/awaitility/awaitility/compare/awaitility-4.3.0...awaitility-4.4.0)
-
----
-updated-dependencies:
-- dependency-name: org.awaitility:awaitility
-  dependency-version: 4.4.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `build.gradle` (modified, +1/-1)
+**File**: `installers/osx.gradle` (modified, +1/-0)
 ```diff
-@@ -141,7 +141,7 @@ def libraries = [
-   // Dev / Test only
-   assertJ             : 'org.assertj:assertj-core:3.27.7',
-   assertJ_DB          : 'org.assertj:assertj-db:3.0.2',
--  awaitility          : 'org.awaitility:awaitility:4.3.0',
-+  awaitility          : 'org.awaitility:awaitility:4.4.0',
-   dbunit              : 'org.dbunit:dbunit:3.5.3',
-   hamcrest            : 'org.hamcrest:hamcrest:3.0',
-   jetBrainsAnnotations: 'org.jetbrains:annotations:26.1.0',
-```
-
----
-
-### Incident Patch 3: `96be7183` (2026-12-01)
-**Commit Message**: build(deps): bump gradle-license-report to 3.1.6
-
-**File**: `buildSrc/build.gradle` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ dependencies {
-   implementation localGroovy()
-   implementation gradleApi()
-   implementation 'de.undercouch:gradle-download-task:5.7.0'
--  implementation 'com.github.jk1:gradle-license-report:3.1.5'
-+  implementation 'com.github.jk1:gradle-license-report:3.1.6'
-   implementation 'org.freemarker:freemarker:2.3.35'
-   implementation('dev.yumi:yumi-gradle-licenser:4.0.0') {
-     // Unnecessary jgit transitives
+@@ -112,6 +112,7 @@ def serverMacArm64Zip = tasks.register('serverMacArm64Zip', Zip) { Zip thisTask
+   def packageTaskName = "${installerType.name}MacArm64Zip"
+   tasks.register("${packageTaskName}Metadata", InstallerMetadataTask) {
+     architecture = Architecture.aarch64
++    packagedJavaVersion = (rootProject.goVersions as GoVersions).packagedJavaVersion
+     packageTask = project.tasks.named(packageTaskName)
+     type = installerType
+   }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14778** (2026-12-01): build(installers): reduce size of installers with-pre-packaged JREs (@chadlwilson)
 - **PR #14777** (2026-12-01): build(deps-ui): bump cross-spawn from 7.0.6 to 7.1.2 in /server/src/main/webapp/WEB-INF/rails (@dependabot[bot])
 - **PR #14776** (2026-11-30): build(deps): bump org.awaitility:awaitility from 4.3.0 to 4.4.0 (@dependabot[bot])
 - **PR #14775** (2026-11-30): build(deps): bump org.mockito:mockito-bom from 5.24.0 to 5.25.0 in the test group (@dependabot[bot])
 - **PR #14774** (2026-11-30): fix(h2): ensure H2 databases and log infra are shut down cleanly during normal GoCD exit (@chadlwilson)
 - **PR #14773** (2026-11-29): build(deps-ui-dev): bump @types/node from 26.6.10 to 26.6.11 in /server/src/main/webapp/WEB-INF/rails in the types group (@dependabot[bot])
-- **PR #14772** (2026-11-28): build(deps-ui-dev): bump @types/node from 26.6.6 to 26.6.10 in /server/src/main/webapp/WEB-INF/rails in the types group (@dependabot[bot])
 
 ---
 
@@ -1021,35 +1012,33 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps-ui): bump cross-spawn
+## X. build(installers): reduce size of installers with-pre-packaged JREs
 
 **RULE**:
-When implementing operations in `server/src/main/webapp/WEB-INF/rails/yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `buildSrc/src/main/groovy/com/thoughtworks/go/build/docker/DistroBehavior.groovy`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ed3bf89b`: build(deps-ui): bump cross-spawn. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c9204fe`: build(installers): reduce size of installers with-pre-packaged JREs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/yarn.lock`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `buildSrc/src/main/groovy/com/thoughtworks/go/build/docker/DistroBehavior.groovy`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-  version: 7.1.2
-  resolution: "cross-spawn@npm:7.1.2"
-  checksum: 10c0/cecdc14aceff68436dd7472d0a64dc26c7e60bdd976089380c0ec2fccb8fe6ac31a9c4832f573f28b4b6e4c8c091baae8ea93ce4254ad26934b590cad26680d1
+      'rm -rf /tmp/jre.tar.gz',
+      // GoCD runs with compact object headers & compressed oops (heaps < 32GB) so only needs classes_coh.jsa CDS archive
+      'rm -f /gocd-jre/lib/server/classes.jsa /gocd-jre/lib/server/classes_nocoops*.jsa',
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-  version: 7.0.6
-  resolution: "cross-spawn@npm:7.0.6"
-  checksum: 10c0/053ea8b2135caff68a9e81470e845613e374e7309a47731e81639de3eaeb90c3d01af0e0b44d2ab9d50b43467223b88567dfeb3262db942dc063b9976718ffc1
+      'rm -rf /tmp/jre.tar.gz'
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ed3bf89b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c9204fe` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

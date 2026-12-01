@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T23:44:51.058Z",
+  "last_updated": "2026-12-01T23:55:31.286Z",
   "total_verified_learnings": 9181,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28719,
+  "total_items": 28724,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113289,10 +113289,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "ed3bf89b",
-      "content_hash": "70572a0bbceb607e46a0a9e2a30972ba75df35453646559d58015c10a37095ec",
+      "source_version": "b307aa69",
+      "content_hash": "cbc573b4810684968e9ff5fff37048841b382e833a3d911a24df9b42da2623ae",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T08:55:01.210Z"
+      "persisted_at": "2026-12-01T23:55:20.459Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113362,9 +113362,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "dc0867b9b624359e95a01502b7435d63c84bb8e7fac809c609c66bc0914c60e4",
+      "content_hash": "253f7646cac3ad0f648b49ae0c1eae9f03375cda6185529e62df58411e2ebd01",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T08:55:07.381Z"
+      "persisted_at": "2026-12-01T23:55:29.597Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113374,9 +113374,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d174d62bce6a9040236d884b6859c9b84c8a485a0fb8fb6655f7376be2d7c05",
+      "content_hash": "1dc490ae2f12f05b8917fc85aa1de5e7024a9e2a78fd611a59c97f276f707098",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T08:55:07.582Z"
+      "persisted_at": "2026-12-01T23:55:29.890Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -221861,13 +221861,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-N09K-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-U8ID-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "sharkdp-bat-learnings",
-      "source_version": "HEAD",
-      "content_hash": "cd227ceab454635d39cbe4cc71ac26820f58c3d42eda1d262441089cd171ed62",
+      "repository": "rqlite/rqlite",
+      "source_version": "5d5bfe40",
+      "content_hash": "79611c8ac70994c57591bf3bca5342cc34ca36a291594caf4482d20c2e2a016a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T05:10:02.266Z"
+      "persisted_at": "2026-12-01T23:55:24.182Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -229184,7 +229184,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "9bb3465e6b90149945d984e9e3100c314fc4a37ffc8fd2974c2230db34451f49",
+      "content_hash": "9a77822f807f0f392def99fee40d8bacb3b0312aa7a5ba413b640058bf688ed4",
       "dossier_path": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings.md",
       "promoted_rules": [],
@@ -229193,7 +229193,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T14:59:02.444Z",
+      "verified_at": "2026-12-01T23:55:08.644Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229210,9 +229210,9 @@
       "title": "Research & Knowledge Intelligence: Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw Core Invariants",
       "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
       "source_version": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
-      "content_hash": "43b147d05c7aa7297a358c100dae7dc087e43e174412158edf1bd750acb9c2d3",
+      "content_hash": "1acfa4e2b50ac00ccf62487a316c12687cf2eab268c64729a1a9d93e69f3097b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T14:59:02.962Z"
+      "persisted_at": "2026-12-01T23:55:09.372Z"
     },
     "learn-huggingface-edge0-edge0-145b-nvfp4": {
       "learning_id": "learn-huggingface-edge0-edge0-145b-nvfp4",
@@ -229381,9 +229381,9 @@
       "title": "Research & Knowledge Intelligence: hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings Core Invariants",
       "repository": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw-learnings",
       "source_version": "HEAD",
-      "content_hash": "56dbbe530f75117f5b1d6a0835d812fb0c9c5033223b859f84f5960d9961f07e",
+      "content_hash": "9f5877d5104489afc17f249139d0747dd887a9424980b926b5c4aca707e8b8f7",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T14:59:24.639Z"
+      "persisted_at": "2026-12-01T23:55:28.220Z"
     },
     "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv": {
       "item_id": "domain_intelligence-technical-construction-intelligence-shopify-react-native-skia-learnings-core-inv",
@@ -234065,8 +234065,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "223c5340",
-      "content_hash": "3a401754fbb40c45bd2e92841f1ace2a42828f520a38a91a9bbbed855f76a0b7",
+      "source_version": "69ff1b78",
+      "content_hash": "e638e0c6b38af07629c5521197a19aada5164ff3e1d72bd3ee5dd186a2315417",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -234174,6 +234174,11 @@
           "number": 11628,
           "title": "return mongo insert errors instead of exiting the process",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11658,
+          "title": "check all inputs in variadic variable validators",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234181,7 +234186,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T19:20:54.872Z",
+      "verified_at": "2026-12-01T23:55:21.053Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234223,10 +234228,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "223c5340",
-      "content_hash": "544cdba37aea2fcda8aba0e46e0af63db0aa596319dc3092cca4416c13b74317",
+      "source_version": "69ff1b78",
+      "content_hash": "e65565d1857b64f1ac8720284176202b8a4e12e5d705e27c53c809ed0220a393",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T19:20:55.639Z"
+      "persisted_at": "2026-12-01T23:55:22.071Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -234235,10 +234240,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "223c5340",
-      "content_hash": "9a6c38eeddf3938d6f2eaaa2be2cd53d88ddddebdd5d795e3975f364e05e8e66",
+      "source_version": "69ff1b78",
+      "content_hash": "5c23438522ec55a6b916d951b95192af1427bd98b12b977469ffd2bea3ac684e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T19:20:55.840Z"
+      "persisted_at": "2026-12-01T23:55:22.365Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -235446,8 +235451,8 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "7733cc6d",
-      "content_hash": "23aadeacdd180a94eaf37acfeb87cf1ae6d9a923a8ce25560d2179a0e89d7cc8",
+      "source_version": "5d5bfe40",
+      "content_hash": "c7d14fe4580f2e5b4ef6841b39204a58ab6a9ec5c0d8a0b8ed7aafb35e5307c5",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
@@ -235465,6 +235470,11 @@
           "number": 8494,
           "title": "Shorten Raft timeouts for system test nodes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 8545,
+          "title": "Empirical Invariant Guard in CHANGELOG.md",
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 8674,
@@ -235512,7 +235522,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T15:09:33.224Z",
+      "verified_at": "2026-12-01T23:55:23.456Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235554,10 +235564,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "7733cc6d",
-      "content_hash": "c054807a3a92b96d1f923d849d0c31865ef06e6793f9b616b62e71d025262f7d",
+      "source_version": "5d5bfe40",
+      "content_hash": "a44da081ef39f2a2fef57e35bbf9106385b57ed0bece4fb98d1585890415b033",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T15:09:34.228Z"
+      "persisted_at": "2026-12-01T23:55:24.479Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -235566,10 +235576,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "7733cc6d",
-      "content_hash": "417fe379571574c87ae1dd70d90af6ec105fa8d67c666f592d01662cea7418cb",
+      "source_version": "5d5bfe40",
+      "content_hash": "6c493bd0086beba5bf1447465eb65d8615dce0683ee66c559b684b524159d315",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T15:09:34.514Z"
+      "persisted_at": "2026-12-01T23:55:24.773Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -243500,8 +243510,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "ed3bf89b",
-      "content_hash": "3c2e7f6e4a4fc61a3543d9870d8fa80fa08a5604c8eb114b0bae3a691f439cc5",
+      "source_version": "b307aa69",
+      "content_hash": "91226adedd98a5ecf81f32558f3e5bc8d6f8a39f653e2a39eeb3db74e310a453",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -243589,6 +243599,11 @@
           "number": 11540,
           "title": "build(deps-ui): bump cross-spawn",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11657,
+          "title": "build(installers): reduce size of installers with-pre-packaged JREs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243596,7 +243611,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T08:55:00.431Z",
+      "verified_at": "2026-12-01T23:55:19.222Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244431,14 +244446,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "7b5debf2",
+      "source_url": "https://github.com/rqlite/rqlite",
+      "source_version": "5d5bfe40",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T05:09:43.838Z"
+      "verified_at": "2026-12-01T23:55:23.456Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -249930,9 +249945,9 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "144a3703b7adef6c5c4331a5af3582f0f59840528b8ced6658b283b652573cdc",
+      "content_hash": "7fed60f33adee959d4af9b6f27d086d334d8db110ef810db1eca4a294996375b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T19:21:01.035Z"
+      "persisted_at": "2026-12-01T23:55:30.959Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei-learni",
@@ -249942,9 +249957,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery-nuclei-learnings",
       "repository": "projectdiscovery-nuclei-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bc689880b96330c71b62d53d14d9aefc89ab4b43d93fb7016a3cbf44fde5d77",
+      "content_hash": "3122aba7f0cf5f9a14d36e430f6af0194ac46dd3d56afb545ce3467dc69eba23",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T19:21:01.273Z"
+      "persisted_at": "2026-12-01T23:55:31.286Z"
     },
     "learn-huggingface-liquidai-lfm3-omni-2b": {
       "learning_id": "learn-huggingface-liquidai-lfm3-omni-2b",
@@ -396422,6 +396437,70 @@
       "content_hash": "fe7e8b554329f5fd3d4e7ddc7bad4259843951ec88e20df4a5ee88f204686539",
       "domain_letter": "B",
       "persisted_at": "2026-12-01T23:44:49.540Z"
+    },
+    "rule-11657": {
+      "learning_id": "rule-11657",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11657,
+      "title": "build(installers): reduce size of installers with-pre-packaged JREs",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "b307aa69",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T23:55:19.222Z"
+    },
+    "candidate_directive-build-installers-reduce-size-of-installers-with-pre-packaged-jres": {
+      "item_id": "candidate_directive-build-installers-reduce-size-of-installers-with-pre-packaged-jres",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UCFE-build-installers-reduce-size-of-installers-with-pre-packaged-jres.md",
+      "title": "build(installers): reduce size of installers with-pre-packaged JREs",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "447babff6ee57f87c7b3b0cd38a00e5afc18d5a3a2d6a11fb1c07d5f2fbbfeec",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T23:55:29.258Z"
+    },
+    "rule-11658": {
+      "learning_id": "rule-11658",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11658,
+      "title": "check all inputs in variadic variable validators",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "69ff1b78",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T23:55:21.053Z"
+    },
+    "candidate_directive-check-all-inputs-in-variadic-variable-validators": {
+      "item_id": "candidate_directive-check-all-inputs-in-variadic-variable-validators",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U6NI-check-all-inputs-in-variadic-variable-validators.md",
+      "title": "check all inputs in variadic variable validators",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "69ff1b78",
+      "content_hash": "bb2ddacc665e7cfc2c013bba3e16a676fad34310c1e56f587ff32206fff56392",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T23:55:21.775Z"
+    },
+    "candidate_directive-expressions-check-all-inputs-in-variadic-variable-validators": {
+      "item_id": "candidate_directive-expressions-check-all-inputs-in-variadic-variable-validators",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UDI5-expressions-check-all-inputs-in-variadic-variable-validators.md",
+      "title": "expressions): check all inputs in variadic variable validators",
+      "repository": "projectdiscovery-nuclei-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e655df7a05e9f1ca29c5cd87bfc1c0a924179ea37c8574ec512a41d0b5fbf46d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T23:55:30.654Z"
     }
   },
   "ai-builder-brain": {

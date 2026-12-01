@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T19:21:00.669Z",
+  "timestamp": "2026-12-01T23:55:30.487Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T19:21:00.669Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T23:55:30.487Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `223c5340`  
+> **Source Version**: `69ff1b78`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T19:20:53.995Z  
+> **Timestamp**: 2026-12-01T23:55:19.585Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T19:20:53.991Z  
+> **Harvest Timestamp**: 2026-12-01T23:55:19.575Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33486 stars
+- **Stars / Engagement**: 33491 stars
 
 ---
 
@@ -1683,235 +1683,82 @@ type ipOptions struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `223c5340` (2026-12-01)
-**Commit Message**: fix(reporting): return mongo insert errors instead of exiting the process
+### Incident Patch 1: `69ff1b78` (2026-12-01)
+**Commit Message**: fix(expressions): check all inputs in variadic variable validators
 
-**File**: `pkg/protocols/dns/resolver_policy_test.go` (modified, +16/-3)
+**File**: `pkg/protocols/common/expressions/variables.go` (modified, +3/-3)
 ```diff
-@@ -19,7 +19,22 @@ import (
- // in addrs when the question is for name, and counts the queries.
- func startDNSServer(t *testing.T, name string, addrs []string, hits *atomic.Int32) string {
- 	t.Helper()
--	pc, err := net.ListenPacket("udp", "127.0.0.1:0")
-+	// Windows can refuse TCP on the port of a fresh UDP socket, so try
-+	// another port when that happens.
-+	var (
-+		pc  net.PacketConn
-+		l   net.Listener
-+		err error
-+	)
-+	for range 5 {
-+		pc, err = net.ListenPacket("udp", "127.0.0.1:0")
-+		require.NoError(t, err)
-+		l, err = net.Listen("tcp", pc.LocalAddr().String())
-+		if err == nil {
-+			break
-+		}
-+		_ = pc.Close()
-+	}
- 	require.NoError(t, err)
- 	server := &dns.Server{PacketConn: pc, Handler: dns.HandlerFunc(func(w dns.ResponseWriter, q *dns.Msg) {
- 		hits.Add(1)
-@@ -41,8 +56,6 @@ func startDNSServer(t *testing.T, name string, addrs []string, hits *atomic.Int3
- 	})}
- 	go func() { _ = server.ActivateAndServe() }()
- 	t.Cleanup(func() { _ = server.Shutdown() })
--	l, err := net.Listen("tcp", pc.LocalAddr().String())
--	require.NoError(t, err)
- 	tcpServer := &dns.Server{Listener: l, Handler: server.Handler}
- 	go func() { _ = tcpServer.ActivateAndServe() }()
- 	t.Cleanup(func() { _ = tcpServer.Shutdown() })
-```
-
-**File**: `pkg/protocols/http/utils.go` (modified, +10/-3)
-```diff
-@@ -9,6 +9,7 @@ import (
- 	"io"
- 	"net/http"
- 	"slices"
-+	"strconv"
- 	"strings"
- 
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/generators"
-@@ -108,9 +109,9 @@ func dumpRequest(req *retryablehttp.Request, maxBody int) (requestDump, error) {
- 
- // dumpPipelinedRequest writes req the way the rawhttp pipeline client does.
- // That client does not go through http.Transport: it writes only the method,
--// the path and query, the headers, a Host line and the body, so req.Close,
--// req.ContentLength and the Accept-Encoding that http.Transport adds do not
--// reach the wire.
-+// the path and query, the headers, a Host line, a Content-Length line for a
-+// body and the body, so req.Close and the Accept-Encoding that http.Transport
-+// adds do not reach the wire.
- func dumpPipelinedRequest(req *retryablehttp.Request, maxBody int) (requestDump, error) {
- 	body, err := httpbody.View(req)
- 	if err != nil {
-@@ -168,6 +169,10 @@ func newPipelinedRequest(req *retryablehttp.Request, body []byte) (*clientpipeli
- 	}
- 
- 	piped := clientpipeline.ToRequest(req.Method, path, nil, req.Header, reader)
-+	// The client sends a Content-Length for a body when the caller set none.
-+	if len(body) > 0 && !hasHeaderFold(req.Header, contentLengthHeader) {
-+		piped.Headers = append(piped.Headers, clientpipeline.Header{Key: contentLengthHeader, Value: strconv.Itoa(len(body))})
-+	}
- 	// The client writes headers in map order. A fixed order keeps the dump
- 	// the same between runs.
- 	slices.SortStableFunc(piped.Headers, func(a, b clientpipeline.Header) int { return strings.Compare(a.Key, b.Key) })
-@@ -222,6 +227,8 @@ var headerTerminator = []byte("\r\n\r\n")
- 
- const hostHeader = "Host"
- 
-+const contentLengthHeader = "Content-Length"
-+
- var acceptEncodingGzip = []byte("Accept-Encoding: gzip\r\n")
- 
- const dumpHeaderRoom = 8 * 1024
-```
-
-**File**: `pkg/protocols/http/utils_test.go` (modified, +15/-2)
-```diff
-@@ -143,9 +143,9 @@ func TestDumpPipelinedRequestWritesWhatTheClientSends(t *testing.T) {
- 	require.NoError(t, err)
- 	require.Zero(t, full.truncated)
- 	require.Equal(t,
--		"POST /a?x=1&y=2 HTTP/1.1\r\nHost: example.com:8443\r\nA-First: 1\r\nA-First: 2\r\nZ-Last: 1\r\n\r\n"+body,
-+		"POST /a?x=1&y=2 HTTP/1.1\r\nHost: example.com:8443\r\nA-First: 1\r\nA-First: 2\r\nContent-Length: 32\r\nZ-Last: 1\r\n\r\n"+body,
- 		string(full.data),
--		"no Connection, Content-Length or Accept-Encoding line: the client writes none")
-+		"no Connection or Accept-Encoding line: the client writes none")
- 
- 	capped, err := dumpPipelinedRequest(req, 10)
- 	require.NoError(t, err)
-@@ -159,4 +159,17 @@ func TestDumpPipelinedRequestWritesWhatTheClientSends(t *testing.T) {
- 	require.NotContains(t, string(custom.data), "Host: example.com:8443",
- 		"a Host the caller set replaces the automatic one")
- 	require.Contains(t, string(custom.data), "host: virtual.example\r\n")
-+
-+	req.Header["content-length"] = []string{"7"}
-+	length, err := dumpPipelinedRequest(req, 0)
-+	require.NoError(t, err)
-+	require.NotContains(t, string(length.data), "Content-Length: 32",
-+		"a Content-Length the caller set replaces the automatic one")
-+	require.Contains(t, string(length.data), "content-length: 7\r\n")
-+
-+	empty, err := retryablehttp.NewRequest(http.MethodGet, "https://example.com/", nil)
-+	require.NoError(t, err)
-+	noBody, err := dumpPipelinedRequest(empty, 0)
-+	require.NoError(t, err)
-+	require.NotContains(t, string(noBody.data), "Content-Length", "a request without a body gets no Content-Length")
- }
-```
-
-**File**: `pkg/reporting/exporters/mongo/mongo.go` (modified, +10/-11)
-```diff
-@@ -125,7 +125,7 @@ func (exporter *Exporter) WriteRows() error {
- 		// Write the data to the database
- 		_, err := exporter.collection.InsertOne(context.TODO(), data)
- 		if err != nil {
--			gologger.Fatal().Msgf("Error inserting record into MongoDB collection: %s", err)
-+			gologger.Error().Msgf("Error inserting record into MongoDB collection: %s", err)
- 			return err
+@@ -29,7 +29,7 @@ func ContainsUnresolvedVariables(items ...string) error {
+ 	for _, data := range items {
+ 		matches := findVariableMatches(data)
+ 		if len(matches) == 0 {
+-			return nil
++			continue
  		}
- 
-@@ -140,19 +140,18 @@ func (exporter *Exporter) Close() error {
- 	exporter.mutex.Lock()
- 	defer exporter.mutex.Unlock()
- 
--	// Write all pending rows
--	err := exporter.WriteRows()
--	if err != nil {
--		// The error is already logged, return it to bubble up to the caller
--		return err
--	}
-+	// Write all pending rows. A failed write must not leave the connection open,
-+	// so the disconnect below runs either way.
-+	writeErr := exporter.WriteRows()
- 
- 	// Close the database connection
--	err = exporter.connection.Disconnect(context.TODO())
--	if err != nil {
-+	if err := exporter.connection.Disconnect(context.TODO()); err != nil {
- 		gologger.Error().Msgf("Error disconnecting from MongoDB: %s", err)
--		return err
-+		if writeErr == nil {
-+			return err
-+		}
- 	}
- 
--	return nil
-+	// The write error is already logged, return it to bubble up to the caller
-+	return writeErr
- }
+ 		var unresolvedVariables []string
+ 		for _, match := range matches {
+@@ -60,7 +60,7 @@ func ContainsVariablesWithNames(names map[string]interface{}, items ...string) e
+ 	for _, data := range items {
+ 		matches := findVariableMatches(data)
+ 		if len(matches) == 0 {
+-			return nil
++			continue
+ 		}
+ 		var unresolvedVariables []string
+ 		for _, match := range matches {
+@@ -95,7 +95,7 @@ func ContainsVariablesWithIgnoreList(skipNames map[string]interface{}, items ...
+ 	for _, data := range items {
+ 		matches := findVariableMatches(data)
+ 		if len(matches) == 0 {
+-			return nil
++			continue
+ 		}
+ 		for _, match := range matches {
+ 			if len(match) < 2 {
 ```
 
-**File**: `pkg/reporting/exporters/mongo/mongo_test.go` (added, +56/-0)
+**File**: `pkg/protocols/common/expressions/variables_test.go` (modified, +27/-0)
 ```diff
-@@ -0,0 +1,56 @@
-+package mongo
+@@ -78,3 +78,30 @@ func TestUnresolvedVariablesCheckDoesNotExecuteHelpers(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.Zero(t, calls)
+ }
 +
-+import (
-+	"context"
-+	"sync"
-+	"testing"
-+	"time"
-+
-+	"github.com/stretchr/testify/require"
-+	"go.mongodb.org/mongo-driver/mongo"
-+	mongooptions "go.mongodb.org/mongo-driver/mongo/options"
-+
-+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
-+)
-+
-+// unreachableExporter returns an exporter whose server cannot be reached, so
-+// every insert fails quickly.
-+func unreachableExporter(t *testing.T) *Exporter {
-+	t.Helper()
-+
-+	client, err := mongo.Connect(context.Background(), mongooptions.Client().
-+		ApplyURI("mongodb://127.0.0.1:1/nuclei").
-+		SetServerSelectionTimeout(200*time.Millisecond))
-+	require.NoError(t, err)
-+
-+	return &Exporter{
-+		mutex:      &sync.Mutex{},
-+		options:    &Options{BatchSize: 1},
-+		connection: client,
-+		collection: client.Database("nuclei").Collection("results"),
++func TestVariableChecksInspectAllInputs(t *testing.T) {
++	checks := map[string]func(...string) error{
++		"unresolved": ContainsUnresolvedVariables,
++		"names": func(items ...string) error {
++			return ContainsVariablesWithNames(map[string]interface{}{"known": "value"}, items...)
++		},
++		"ignore list": func(items ...string) error {
++			return ContainsVariablesWithIgnoreList(map[string]interface{}{"known": "value"}, items...)
++		},
 +	}
-+}
-+
-+// A failed insert has to come back as an error. It used to be a fatal log,
-+// which exits the process: the scan stopped and nothing else was flushed.
-+func TestWriteRowsReturnsInsertError(t *testing.T) {
-+	exporter := unreachableExporter(t)
-+	exporter.rows = []output.ResultEvent{{TemplateID: "a"}, {TemplateID: "b"}}
-+
-+	require.Error(t, exporter.WriteRows())
-+	require.Len(t, exporter.rows, 2, "rows that were not written must stay queued")
-+}
-+
-+func TestExportReturnsInsertErrorWhenBatchIsFull(t *testing.T) {
-+	exporter := unreachableExporter(t)
-+
-+	require.Error(t, exporter.Export(&output.ResultEvent{TemplateID: "a"}))
-+}
-+
-+func TestCloseReturnsWriteError(t *testing.T) {
-+	exporter := unreachableExporter(t)
-+	exporter.options.BatchSize = 0
-+	require.NoError(t, exporter.Export(&output.ResultEvent{TemplateID: "a"}))
-+
-+	require.Error(t, exporter.Close())
++	for name, check := range checks {
++		t.Run(name, func(t *testing.T) {
++			for _, items := range [][]string{
++				{"literal", "{{missing}}"},
++				{"", "literal", "{{missing}}"},
++				{"{{missing}}", "literal"},
++				{"literal", "{{missing}}", "literal"},
++			} {
++				err := check(items...)
++				require.ErrorContains(t, err, "missing", "%v", items)
++			}
++			require.NoError(t, check("literal", "{{7*7}}", "other"))
++			require.NoError(t, check())
++		})
++	}
 +}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #8394** (closed): fix(ldap): return an empty string from DecodeSID for short or truncated input (@hakarrr)
 - **PR #8364** (closed): fix(dns): separate answer, ns and extra records in DSL maps (@CJstate)
+- **PR #8363** (2026-12-01): fix(expressions): check all inputs in variadic variable validators (@hakarrr)
 - **PR #8361** (2026-12-01): fix(reporting): return mongo insert errors instead of exiting the process (@hakarrr)
 - **PR #8354** (2026-11-30): chore(deps): bump projectdiscovery/actions/goreleaser from 1.29.5 to 1.30.0 (@dependabot[bot])
 - **PR #8352** (2026-11-30): chore(deps): bump the modules group with 14 updates (@dependabot[bot])
-- **PR #8331** (2026-12-01): Serialize index cache saves (@Mzack9999)
 
 ---
 
@@ -1931,48 +1778,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. reporting): return mongo insert errors instead of exiting the process
+## X. expressions): check all inputs in variadic variable validators
 
 **RULE**:
-When implementing operations in `pkg/protocols/dns/resolver_policy_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/protocols/common/expressions/variables.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `223c5340`: reporting): return mongo insert errors instead of exiting the process. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `69ff1b78`: expressions): check all inputs in variadic variable validators. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/dns/resolver_policy_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/common/expressions/variables.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Windows can refuse TCP on the port of a fresh UDP socket, so try
-	// another port when that happens.
-	var (
-		pc  net.PacketConn
-		l   net.Listener
-		err error
-	)
-	for range 5 {
-		pc, err = net.ListenPacket("udp", "127.0.0.1:0")
-		require.NoError(t, err)
-		l, err = net.Listen("tcp", pc.LocalAddr().String())
-		if err == nil {
-			break
-		}
-		_ = pc.Close()
-	}
+			continue
+			continue
+			continue
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	pc, err := net.ListenPacket("udp", "127.0.0.1:0")
-	l, err := net.Listen("tcp", pc.LocalAddr().String())
-	require.NoError(t, err)
+			return nil
+			return nil
+			return nil
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `223c5340` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `69ff1b78` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

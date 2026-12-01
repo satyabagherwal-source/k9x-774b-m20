@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T23:44:50.590Z",
+  "last_updated": "2026-12-01T23:55:30.654Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,13 +3678,13 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-N09K",
+      "id": "CD-U8ID",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "sharkdp-bat-learnings",
-      "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-N09K-empirical-invariant-guard-in-changelog-md.md",
-      "status": "QUARANTINED_REJECT",
-      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "source_repo": "rqlite/rqlite",
+      "source_commit": "5d5bfe40",
+      "staged_file": "11_INBOX/candidate-directives/CD-U8ID-empirical-invariant-guard-in-changelog-md.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
       "date_staged": "2026-12-01",
       "domain_letter": "D"
     },
@@ -91542,6 +91542,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-95682A-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-UCFE",
+      "directive_title": "build(installers): reduce size of installers with-pre-packaged JREs",
+      "source_repo": "gocd-gocd-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UCFE-build-installers-reduce-size-of-installers-with-pre-packaged-jres.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-U6NI",
+      "directive_title": "check all inputs in variadic variable validators",
+      "source_repo": "projectdiscovery/nuclei",
+      "source_commit": "69ff1b78",
+      "staged_file": "11_INBOX/candidate-directives/CD-U6NI-check-all-inputs-in-variadic-variable-validators.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-993455",
+      "directive_title": "build(installers): reduce size of installers with-pre-packaged JREs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gocd-gocd",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-993455-build-installers-reduce-size-of-installe.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-UDI5",
+      "directive_title": "expressions): check all inputs in variadic variable validators",
+      "source_repo": "projectdiscovery-nuclei-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UDI5-expressions-check-all-inputs-in-variadic-variable-validators.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
     }
   ]
 }

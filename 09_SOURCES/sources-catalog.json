@@ -1055,8 +1055,8 @@
     "sourceUrl": "https://huggingface.co/Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
     "sourceVersion": "hf-infatoshi-glm-5.3-uncensored-exl3-3.0bpw",
     "license": "Open-Source",
-    "contentHash": "9bb3465e6b90149945d984e9e3100c314fc4a37ffc8fd2974c2230db34451f49",
-    "lastHarvestedAt": "2026-11-30T14:59:02.720Z",
+    "contentHash": "9a77822f807f0f392def99fee40d8bacb3b0312aa7a5ba413b640058bf688ed4",
+    "lastHarvestedAt": "2026-12-01T23:55:09.016Z",
     "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw"
   },
   "hf-pablodawson-minimax-h3-360-orbit-lora": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "223c5340",
+    "sourceVersion": "69ff1b78",
     "license": "MIT",
-    "contentHash": "3a401754fbb40c45bd2e92841f1ace2a42828f520a38a91a9bbbed855f76a0b7",
-    "lastHarvestedAt": "2026-12-01T19:20:55.169Z",
+    "contentHash": "e638e0c6b38af07629c5521197a19aada5164ff3e1d72bd3ee5dd186a2315417",
+    "lastHarvestedAt": "2026-12-01T23:55:21.404Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "7733cc6d",
+    "sourceVersion": "5d5bfe40",
     "license": "MIT",
-    "contentHash": "23aadeacdd180a94eaf37acfeb87cf1ae6d9a923a8ce25560d2179a0e89d7cc8",
-    "lastHarvestedAt": "2026-11-30T15:09:33.566Z",
+    "contentHash": "c7d14fe4580f2e5b4ef6841b39204a58ab6a9ec5c0d8a0b8ed7aafb35e5307c5",
+    "lastHarvestedAt": "2026-12-01T23:55:23.816Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "ed3bf89b",
+    "sourceVersion": "b307aa69",
     "license": "Apache-2.0",
-    "contentHash": "3c2e7f6e4a4fc61a3543d9870d8fa80fa08a5604c8eb114b0bae3a691f439cc5",
-    "lastHarvestedAt": "2026-12-01T08:55:00.702Z",
+    "contentHash": "91226adedd98a5ecf81f32558f3e5bc8d6f8a39f653e2a39eeb3db74e310a453",
+    "lastHarvestedAt": "2026-12-01T23:55:19.575Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
