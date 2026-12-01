@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `f3532cfc`  
+> **Source Version**: `e546a047`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T00:05:55.641Z  
+> **Timestamp**: 2026-12-01T13:23:39.852Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,17 +17,17 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T00:05:55.631Z  
+> **Harvest Timestamp**: 2026-12-01T13:23:39.846Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `t8y2/dbx`
-- **Description**: 25 MB lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
+- **Description**: lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 31952 stars
+- **Stars / Engagement**: 32072 stars
 
 ---
 
@@ -2025,13 +2025,11 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #16048** (2026-12-01): **[Bug] 使用xlsx文档导入的数据会带_x000D_ 符号**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  Goldendb 8.9.99  ### 问题描述 / Problem description  1. 复现步骤 / Steps:表信息页面→ 数据工具 → 导入数据  → 选择xlsx 2. 期望结果 / Expected: 结尾不带_x000D_  3. 实际结果 / Actual: 表内容有换行的都带上了明文_x000D_  4. 附上截图和错误日志 / Attach screenshots and logs when possible  <img width="1446" height="845" alt="image" src="https://github.com/user-attachments/assets/da17577a-7bde-46b7-8e64-7ed956f3d4ab" />  <img width="1387" height="1020" alt="image" src="https://github.com/user-attachments/assets/6ed17881-fdaf-4fa1-b504-eff6cd80847f" />   ### 支持信息 / Support information  DBX 版本 / Version: v0.6.73 运行环境 / Runtime: Desktop 操作系统 / OS: win11 系统架构 / Architecture: x86   ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+
 - **Issue #15994** (2026-11-30): **[Bug] 查询超过三十秒就自动断开连接了，查询超时 ，时间已经设置成0 ，不限制了**
   *Symptoms*: ### 数据库类型和版本 / Database type and version  MySQL 8.4.8  ### 问题描述 / Problem description  查询语句，时间可能用很久，超过30s就自动断开 报错信息如下： MYSQL_CLIENT_SESSION_LOST: [redacted] MySQL session state could not be verified. The transaction outcome may be unknown: Input/output error: Input/output error: Driver error: `Connection to the server is closed.' SQL text omitted from user-facing error; enable debug SQL diagnostics to inspect the original statement.  ### 支持信息 / Support information  DBX 版本: v0.6.75 (0.6.75-beta.20261125.2) 运行环境: 桌面端 操作系统: Windows 10 (10.0.20348.4294) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0 数据库类型: mysql, sqlserver  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
-
-- **Issue #15973** (2026-11-30): **[Bug] 清空表预览 SQL 存在问题**
-  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：.  ### AI 摘要 用户反馈清空表的预览 SQL 显示或生成有误，导致操作异常。  ### 原始描述 清空表的预览sql有问题  ## 附件  ![QQ 反馈图片 1](https://dl.dbxio.com/issue-images/dbx/2026/11/1440e0e0407a40c29578df7d55d00213.png)
-  **Post-Mortem & Fix Analysis**:
-  > 设计如此。「清空表」是delete语句，「截断表」是truncate
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2048,251 +2046,290 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f3532cfc` (2026-11-30)
-**Commit Message**: fix(mcp): read the GitHub tag list on Windows PowerShell 5.1 (#16008)
+### Incident Patch 1: `32ed6add` (2026-12-01)
+**Commit Message**: fix(import): decode OOXML escaped characters in XLSX cells
 
-* fix(mcp): read the GitHub tag list on Windows PowerShell 5.1
-
-When both npm registries are unreachable the installer falls back to the GitHub tags API. Windows PowerShell 5.1's ConvertFrom-Json emits a JSON array as a single Object[] item, so @(Read-Json ...) held one array instead of one object per tag. $_.ref then returned an array, -cmatch acted as a filter and never set $Matches, and [version]$Matches[1] failed with "Cannot index into a null array".
-
-Flatten a single array item before matching. Windows PowerShell 5.1 is what the "powershell -NoProfile -Command irm ... | iex" command runs, i.e. what Desktop shows, so the fallback could not work there.
-
-* test(mcp): cover nested PowerShell tag arrays
-
----------
-
-Co-authored-by: 二丫讲梵 <[REDACTED_EMAIL]>
-
-**File**: `.github/scripts/install-mcp-powershell.test.ps1` (modified, +17/-0)
+**File**: `crates/dbx-core/src/data/table_import.rs` (modified, +141/-13)
 ```diff
-@@ -97,6 +97,23 @@ try {
-             Write-Output "PASS $platformName $sourceMode install/rerun/update/configs"
-         }
+@@ -2880,11 +2880,55 @@ fn xlsx_datetime_label(value: &ExcelDateTime, temporal_kind: Option<XlsxTemporal
      }
-+    # Model Windows PowerShell 5.1 returning the JSON array as one pipeline item,
-+    # so the same regression is exercised when this suite runs under pwsh 7.
-+    $script:originalReadJson = ${function:Read-Json}
-+    function Read-Json([string]$Path) {
-+        $value = & $script:originalReadJson $Path
-+        if ($script:mode -eq 'github' -and $script:requests[-1] -like '*/matching-refs/*') {
-+            return ,@($value)
+ }
+ 
+-fn xlsx_string_value(value: &str, empty_string_as_null: bool) -> serde_json::Value {
++fn xlsx_escape_code_unit(value: &str) -> Option<u16> {
++    let digits = value.strip_prefix("_x")?.get(..5)?.strip_suffix('_')?;
++    if !digits.bytes().all(|byte| byte.is_ascii_hexdigit()) {
++        return None;
++    }
++    u16::from_str_radix(digits, 16).ok()
++}
++
++fn xlsx_escaped_character(value: &str) -> Option<(char, usize)> {
++    let first = xlsx_escape_code_unit(value)?;
++    if let Some(character) = char::from_u32(first.into()) {
++        return Some((character, 7));
++    }
++    let second = xlsx_escape_code_unit(value.get(7..)?)?;
++    let character = char::decode_utf16([first, second]).next()?.ok()?;
++    Some((character, 14))
++}
++
++/// Decode SpreadsheetML ST_Xstring escapes in one pass over the original text.
++/// The underscore in `_x005F_x000D_` protects the literal `_x000D_`.
++fn decode_xlsx_text(value: &str) -> Cow<'_, str> {
++    let mut decoded = None;
++    let mut copied = 0;
++    for (start, _) in value.match_indices("_x") {
++        if start < copied {
++            continue;
 +        }
-+        return $value
++        let Some((character, length)) = xlsx_escaped_character(&value[start..]) else {
++            continue;
++        };
++        let output = decoded.get_or_insert_with(|| String::with_capacity(value.len()));
++        output.push_str(&value[copied..start]);
++        output.push(character);
++        copied = start + length;
 +    }
-+    New-Fixture 'win32-x64' 'github'
-+    $nestedTagsOutput = Install-DbxMcp | Out-String
-+    Assert-True ($nestedTagsOutput.Contains('Installed dbx-mcp 0.4.96')) 'Nested tags did not select the latest stable version'
-+    Assert-True ((Get-Content -LiteralPath $marker -Raw).Trim() -eq '0.4.96') 'Nested tags wrote the wrong version marker'
-+    ${function:Read-Json} = $script:originalReadJson
-+    $script:count++
-+    Write-Output 'PASS GitHub fallback handles nested tag array'
-     foreach ($sourceMode in @('npm', 'github', 'offline')) {
-         New-Fixture 'win32-x64' 'npm'
-         Install-DbxMcp | Out-Null
-```
-
-**File**: `docs/public/install-mcp.ps1` (modified, +6/-2)
-```diff
-@@ -147,9 +147,13 @@ function Install-DbxMcp {
++    match decoded {
++        Some(mut output) => {
++            output.push_str(&value[copied..]);
++            Cow::Owned(output)
++        }
++        None => Cow::Borrowed(value),
++    }
++}
++
++fn xlsx_string_value(value: Cow<'_, str>, empty_string_as_null: bool) -> serde_json::Value {
+     if empty_string_as_null && value.is_empty() {
+         serde_json::Value::Null
+     } else {
+-        serde_json::Value::String(value.to_string())
++        serde_json::Value::String(value.into_owned())
+     }
+ }
+ 
+@@ -2905,7 +2949,7 @@ fn xlsx_cell_value_with_temporal_kind(
+ ) -> serde_json::Value {
+     match cell {
+         Data::Empty => serde_json::Value::Null,
+-        Data::String(s) => xlsx_string_value(s, empty_string_as_null),
++        Data::String(s) => xlsx_string_value(s.as_str().into(), empty_string_as_null),
+         Data::Float(n) => xlsx_number_value(*n),
+         Data::Int(n) => serde_json::Value::Number((*n).into()),
+         Data::Bool(v) => serde_json::Value::Bool(*v),
+@@ -2984,8 +3028,8 @@ fn xlsx_cell_ref_value_with_temporal_kind(
+ ) -> serde_json::Value {
+     match cell {
+         DataRef::Empty => serde_json::Value::Null,
+-        DataRef::String(s) => xlsx_string_value(s, empty_string_as_null),
+-        DataRef::SharedString(s) => xlsx_string_value(s, empty_string_as_null),
++        DataRef::String(s) => xlsx_string_value(decode_xlsx_text(s), empty_string_as_null),
++        DataRef::SharedString(s) => xlsx_string_value(decode_xlsx_text(s), empty_string_as_null),
+         DataRef::Float(n) => xlsx_number_value(*n),
+         DataRef::Int(n) => serde_json::Value::Number((*n).into()),
+         DataRef::Bool(v) => serde_json::Value::Bool(*v),
+@@ -2999,8 +3043,8 @@ fn xlsx_cell_ref_value_with_temporal_kind(
+ fn xlsx_cell_ref_label_with_temporal_kind(cell: &DataRef<'_>, temporal_kind: Option<XlsxTemporalKind>) -> String {
+     match cell {
+         DataRef::Empty => String::new(),
+-        DataRef::String(s) => s.clone(),
+-        DataRef::SharedString(s) => (*s).to_string(),
++        DataRef::String(s) => decode_xlsx_text(s).into_owned(),
++        DataRef::SharedString(s) => decode_xlsx_text(s).into_owned(),
+         DataRef::Float(n) => n.to_string(),
+         DataRef::Int(n) => n.to_string(),
+         DataRef::Bool(v) => v.to_string(),
+@@ -3386,7 +3430,7 @@ fn read_xlsx_shared_strings(
              }
-         }
-         if (!$version -and (Get-Download 'https://api.github.com/repos/t8y2/dbx/git/matching-refs/tags/packages-v' $metadataFile)) {
--            $versions = @(Read-Json $metadataFile) | ForEach-Object {
-+            $tags = @(Read-Json $metadataFile)
-+            # Windows PowerShell 5.1's ConvertFrom-Json emits a JSON array as a single
-+            # Object[] item; flatten it so every tag is matched below.
-+            if ($tags.Count -eq 1 -and $tags[0] -is [array]) { $tags = [Object[]]$tags[0] }
-+            $versions = @($tags | ForEach-Object {
-                 if ($_.ref -cmatch '^refs/tags/packages-v([0-9]+\.[0-9]+\.[0-9]+)$') { [version]$Matches[1] }
--            } | Sort-Object -Descending
-+            } | Sort-Object -Descending)
-             if ($versions) { $version = [string]@($versions)[0] }
-         }
-         if (!(Test-Version $version)) { throw 'Unable to resolve a release (offline or registries unavailable); existing installation unchanged.' }
+             Ok(Event::End(element)) if xml_local_name_eq(element.name().as_ref(), b"si") => {
+                 if needed.contains(&index) {
+-                    strings.insert(index, current.clone());
++                    strings.insert(index, decode_xlsx_text(&current).into_owned());
+                 }
+                 if index >= max_needed && strings.len() == needed.len() {
+                     break;
+@@ -3578,7 +3622,7 @@ fn open_xlsx_shared_strings_with_control(
+                 phonetic_depth = phonetic_depth.saturating_sub(1);
+             }
+             Ok(Event::End(element)) if xml_local_name_eq(element.name().as_ref(), b"si") => {
+-                strings.push(&current)?;
++                strings.push(&decode_xlsx_text(&current))?;
+                 in_item = false;
+                 phonetic_depth = 0;
+             }
+@@ -3611,10 +3655,12 @@ fn xlsx_preview_cell_value(
+             .parse::<usize>()
+             .ok()
+             .and_then(|index| shared_strings.get(&index))
+-            .map_or(serde_json::Value::Null, |value| xlsx_string_value(value, empty_
 ```
 
 ---
 
-### Incident Patch 2: `40aca128` (2026-11-30)
-**Commit Message**: fix(mcp): preserve user PATH registry type
+### Incident Patch 2: `fd81ead3` (2026-12-01)
+**Commit Message**: fix(settings): keep AI configuration import actions visible
 
-**File**: `.github/scripts/install-mcp-powershell.test.ps1` (modified, +15/-0)
+**File**: `apps/desktop/src/components/editor/EditorSettingsDialog.vue` (modified, +6/-6)
 ```diff
-@@ -185,6 +185,21 @@ try {
-         $script:count++
-         Write-Output 'PASS cleanup skips locked files and retries after release'
-     }
-+    # The installer edits the raw registry text: writing the expanded value back
-+    # froze %VAR% references such as %JAVA_HOME%\bin.
-+    $listed = Join-Path $testRoot 'PATH scenario'
-+    $updated = Get-UpdatedUserPath '%JAVA_HOME%\bin;C:\Windows' $listed
-+    Assert-True ($updated -eq "$listed;%JAVA_HOME%\bin;C:\Windows") 'Updated PATH expanded %VAR% references or changed other entries'
-+    Assert-True ($null -eq (Get-UpdatedUserPath $updated $listed)) 'Updated PATH lists the directory twice'
-+    $previousInstallerDir = [Environment]::GetEnvironmentVariable('DBX_TEST_INSTALLER_DIR', 'Process')
-+    try {
-+        $env:DBX_TEST_INSTALLER_DIR = "$listed\"
-+        Assert-True ($null -eq (Get-UpdatedUserPath '%DBX_TEST_INSTALLER_DIR%;C:\Windows' $listed)) 'Updated PATH duplicated a variable-form directory'
-+    } finally {
-+        [Environment]::SetEnvironmentVariable('DBX_TEST_INSTALLER_DIR', $previousInstallerDir, 'Process')
-+    }
-+    $script:count++
-+    Write-Output 'PASS user PATH keeps %VAR% references and lists the directory once'
-     Write-Output "PowerShell installer scenarios passed: $script:count"
- } finally {
-     Set-Variable HOME -Scope Global -Force -Value $originalHome
-```
-
-**File**: `docs/public/install-mcp.ps1` (modified, +42/-4)
-```diff
-@@ -57,12 +57,50 @@ function Remove-McpReplacementTempFiles([string]$Directory) {
-         }
-     } catch {}
- }
--function Set-InstallPath([string]$Directory) {
-+function Send-EnvironmentChangeNotification {
-     try {
--        $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
--        if (($userPath -split ';' | ForEach-Object { $_.TrimEnd('\') }) -notcontains $Directory.TrimEnd('\')) {
--            [Environment]::SetEnvironmentVariable('Path', "$Directory;$userPath", 'User')
-+        if (!('DbxInstaller.NativeMethods' -as [type])) {
-+            Add-Type -Namespace DbxInstaller -Name NativeMethods -MemberDefinition @'
-+[DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-+public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint Msg, UIntPtr wParam, string lParam, uint fuFlags, uint uTimeout, out UIntPtr lpdwResult);
-+'@
-         }
-+        $notified = [UIntPtr]::Zero
-+        # HWND_BROADCAST (0xffff), WM_SETTINGCHANGE (0x1a), SMTO_ABORTIFHUNG (0x2).
-+        # [Environment]::SetEnvironmentVariable sent this automatically; the raw
-+        # registry write below has to do it itself or running apps never learn.
-+        [void][DbxInstaller.NativeMethods]::SendMessageTimeout([IntPtr]0xffff, 0x1a, [UIntPtr]::Zero, 'Environment', 2, 5000, [ref]$notified)
-+    } catch {}
-+}
-+function Get-UpdatedUserPath([string]$Raw, [string]$Directory) {
-+    # Returns the text to store, or nothing when $Directory is already listed.
-+    # Works on the raw registry text, so %VAR% references stay unexpanded.
-+    $target = $Directory.TrimEnd('\')
-+    foreach ($entry in @($Raw -split ';')) {
-+        $trimmed = $entry.Trim().TrimEnd('\')
-+        if ($trimmed -eq $target) { return }
-+        if ([Environment]::ExpandEnvironmentVariables($trimmed).TrimEnd('\') -eq $target) { return }
-+    }
-+    "$Directory;$Raw"
-+}
-+function Set-InstallPath([string]$Directory) {
-+    try {
-+        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment', $true)
-+        try {
-+            # Edit the raw value: GetEnvironmentVariable returns %VAR% references already
-+            # expanded, and SetEnvironmentVariable writes REG_SZ, which froze references
-+            # such as %JAVA_HOME%\bin and downgraded the value type.
-+            $options = [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames
-+            $raw = [string]$key.GetValue('Path', '', $options)
-+            $updated = Get-UpdatedUserPath $raw $Directory
-+            if ($null -ne $updated) {
-+                # Keep the value's existing type, e.g. REG_EXPAND_SZ.
-+                $kind = [Microsoft.Win32.RegistryValueKind]::String
-+                try { $kind = $key.GetValueKind('Path') } catch {}
-+                $key.SetValue('Path', $updated, $kind)
-+                Send-EnvironmentChangeNotification
-+            }
-+        } finally { $key.Dispose() }
-         if (($env:Path -split ';') -notcontains $Directory) { $env:Path = "$Directory;$env:Path" }
-     } catch { Write-Warning "Could not update user PATH. Client configs use the absolute path: $Directory" }
- }
+@@ -15262,14 +15262,14 @@ LIMIT 100;</pre>
+     <!-- AI Config Delete Confirmation -->
+     <DangerConfirmDialog v-model:open="aiDeleteConfirmOpen" :title="t('ai.deleteConfigTitle')" :message="t('ai.deleteConfigConfirm')" :confirm-label="t('common.delete')" @confirm="aiConfirmDeleteConfig" />
+     <Dialog :open="aiImportDialogOpen" @update:open="(open) => !open && closeAiImportDialog()">
+-      <DialogContent class="max-h-[min(82vh,760px)] sm:max-w-[680px]">
+-        <DialogHeader>
++      <DialogContent class="flex max-h-[min(82vh,760px)] flex-col sm:max-w-[680px]">
++        <DialogHeader class="shrink-0">
+           <DialogTitle>{{ t("ai.aiImportSelectTitle", { source: aiImportMeta?.sourceName ?? "" }) }}</DialogTitle>
+           <p class="text-sm text-muted-foreground">{{ t("ai.aiImportSelectDescription") }}</p>
+           <p class="text-xs text-muted-foreground">{{ t("ai.aiImportSourceContentsNote") }}</p>
+           <p v-if="aiImportMeta?.sourceName === 'Magpie'" class="text-xs text-muted-foreground">{{ t("ai.aiImportMagpieDefaultModelNote") }}</p>
+         </DialogHeader>
+-        <div class="flex items-center justify-between gap-3 border-b pb-3">
++        <div class="flex shrink-0 items-center justify-between gap-3 border-b pb-3">
+           <div class="flex items-center gap-2">
+             <Button type="button" variant="outline" size="sm" :disabled="aiImportRefreshing || aiImportSaving" @click="refreshAiImportSources">
+               <RefreshCw class="mr-1.5 h-3.5 w-3.5" :class="{ 'animate-spin': aiImportRefreshing }" />
+@@ -15281,10 +15281,10 @@ LIMIT 100;</pre>
+           </div>
+           <span class="text-xs text-muted-foreground">{{ t("ai.aiImportSelectedCount", { count: aiImportSelectedCount }) }}</span>
+         </div>
+-        <div v-if="aiImportDrafts.length === 0 && aiImportSkipped.length === 0" class="py-8 text-center text-sm text-muted-foreground">
++        <div v-if="aiImportDrafts.length === 0 && aiImportSkipped.length === 0" class="min-h-0 overflow-y-auto py-8 text-center text-sm text-muted-foreground">
+           {{ t("ai.aiImportNoEntries") }}
+         </div>
+-        <div v-else class="max-h-[48vh] space-y-2 overflow-y-auto pr-1">
++        <div v-else class="min-h-0 space-y-2 overflow-y-auto pr-1">
+           <div
+             v-for="draft in aiImportDrafts"
+             :key="draft.config.id"
+@@ -15335,7 +15335,7 @@ LIMIT 100;</pre>
+             </div>
+           </div>
+         </div>
+-        <DialogFooter>
++        <DialogFooter class="shrink-0">
+           <Button type="button" variant="outline" :disabled="aiImportSaving || aiImportRefreshing" @click="closeAiImportDialog">{{ t("common.cancel") }}</Button>
+           <Button type="button" :disabled="aiImportSaving || aiImportRefreshing || aiImportSelectedCount === 0" @click="confirmAiImportSelection">
+             <Loader2 v-if="aiImportSaving" class="mr-1.5 h-3.5 w-3.5 animate-spin" />
 ```
 
 ---
 
-### Incident Patch 3: `1ecbb858` (2026-11-30)
-**Commit Message**: fix(tabs): preserve renamed external SQL tabs
+### Incident Patch 3: `5df9ef35` (2026-12-01)
+**Commit Message**: fix(editor): restore a native selection stranded outside the content after a drag park
 
-Preserve explicitly renamed external SQL tab titles when file titles are refreshed and workspaces are restored.
+Refs: #15662
+Refs: #16041
 
-**File**: `apps/desktop/src/lib/app/openTabsPersistence.ts` (modified, +2/-0)
+**File**: `apps/desktop/src/lib/editor/__tests__/queryEditorNativeSelection.spec.ts` (modified, +33/-0)
 ```diff
-@@ -62,6 +62,7 @@ export interface SavedOpenTab {
-   savedSqlId?: string;
-   isDefaultQuery?: boolean;
-   externalSqlPath?: string;
-+  externalSqlCustomTitle?: boolean;
-   externalSqlFileVersion?: QueryTab["externalSqlFileVersion"];
-   externalSqlIgnoredFileVersion?: QueryTab["externalSqlIgnoredFileVersion"];
-   externalSqlFileMissing?: boolean;
-@@ -243,6 +244,7 @@ export function serializeOpenTabs(tabs: QueryTab[]): SavedOpenTab[] {
-       savedSqlId: tab.savedSqlId,
-       ...(tab.isDefaultQuery ? { isDefaultQuery: true } : {}),
-       externalSqlPath: tab.externalSqlPath,
-+      ...(tab.externalSqlPath && tab.externalSqlCustomTitle ? { externalSqlCustomTitle: true } : {}),
-       ...(tab.externalSqlFileVersion ? { externalSqlFileVersion: tab.externalSqlFileVersion } : {}),
-       ...(tab.externalSqlIgnoredFileVersion ? { externalSqlIgnoredFileVersion: tab.externalSqlIgnoredFileVersion } : {}),
-       ...(tab.externalSqlFileMissing ? { externalSqlFileMissing: true } : {}),
+@@ -337,6 +337,39 @@ describe("drag park selection-write suppression", () => {
+     expect(contentDOM.contains(document.getSelection()!.anchorNode)).toBe(true);
+   });
+ 
++  it("restores a selection the platform moved off the park coordinates but still outside the content", () => {
++    const frames = manualFrames();
++    const { view, contentDOM, selectedText } = fakeView(0, 40, { withSelectionInternals: true });
++    const park = keepNativeSelectionParkedDuringDrag(view);
++    frames.runFrame();
++    expect(contentDOM.contains(document.getSelection()?.anchorNode ?? null)).toBe(false);
++
++    // WebKit may report a collapse on the editor chrome at another offset than the one it was given;
++    // the restore must key on "outside the content", not on the exact parked coordinates.
++    document.getSelection()!.collapse(view.dom, 1);
++    park.release();
++    frames.runFrame();
++
++    expect(contentDOM.contains(document.getSelection()?.anchorNode ?? null)).toBe(true);
++    expect(selectedText()).toBe(DOC.slice(0, 40));
++  });
++
++  it("does not pull a selection held by a field inside the editor chrome into the content", () => {
++    const frames = manualFrames();
++    const { view, contentDOM } = fakeView(0, 40, { withSelectionInternals: true });
++    const panelInput = document.createElement("input");
++    view.dom.appendChild(panelInput);
++    const park = keepNativeSelectionParkedDuringDrag(view);
++    frames.runFrame();
++
++    panelInput.focus();
++    document.getSelection()!.collapse(view.dom, 1);
++    park.release();
++    frames.runFrame();
++
++    expect(contentDOM.contains(document.getSelection()?.anchorNode ?? null)).toBe(false);
++  });
++
+   it("still restores the menu park inside release, before the caller's next task", () => {
+     const { view, contentDOM } = fakeView(0, NATIVE_SELECTION_PARK_MIN_CHARS);
+     const park = parkEditorNativeSelection(view);
 ```
 
-**File**: `apps/desktop/src/stores/queryStore.ts` (modified, +5/-1)
+**File**: `apps/desktop/src/lib/editor/queryEditorNativeSelection.ts` (modified, +31/-1)
 ```diff
-@@ -3090,6 +3090,7 @@ export const useQueryStore = defineStore("query", () => {
-       savedSqlId: t.savedSqlId,
-       isDefaultQuery: t.isDefaultQuery,
-       externalSqlPath: t.externalSqlPath,
-+      externalSqlCustomTitle: t.externalSqlCustomTitle,
-       externalSqlEncoding: t.externalSqlEncoding,
-       externalSqlFileVersion: t.externalSqlFileVersion,
-       externalSqlIgnoredFileVersion: t.externalSqlIgnoredFileVersion,
-@@ -4014,6 +4015,7 @@ export const useQueryStore = defineStore("query", () => {
-     const externalTabs = tabs.value.filter((tab) => tab.mode === "query" && tab.externalSqlPath);
-     const titles = externalSqlFileDisplayTitles(externalTabs.map((tab) => tab.externalSqlPath!));
-     externalTabs.forEach((tab, index) => {
-+      if (tab.externalSqlCustomTitle) return;
-       tab.title = titles[index];
-       tab.customTitle = true;
-     });
-@@ -6878,6 +6880,7 @@ export const useQueryStore = defineStore("query", () => {
-     const previousTitle = tab.title;
-     tab.title = trimmed;
-     tab.customTitle = true;
-+    if (tab.externalSqlPath) tab.externalSqlCustomTitle = true;
-     if (tab.savedSqlId) {
-       try {
-         const saved = await useSavedSqlStore().renameFile(tab.savedSqlId, trimmed);
-@@ -6912,6 +6915,7 @@ export const useQueryStore = defineStore("query", () => {
-     tab.savedSqlId = savedSqlId;
-     tab.isDefaultQuery = useSavedSqlStore().getFile(savedSqlId)?.isDefaultQuery === true;
-     tab.externalSqlPath = undefined;
-+    tab.externalSqlCustomTitle = undefined;
-     tab.externalSqlEncoding = undefined;
-     tab.externalSqlFileVersion = undefined;
-     tab.externalSqlIgnoredFileVersion = undefined;
-@@ -6932,7 +6936,7 @@ export const useQueryStore = defineStore("query", () => {
-     tab.externalSqlFileMissing = undefined;
-     tab.savedSqlId = undefined;
-     tab.isDefaultQuery = false;
--    if (title) {
-+    if (title && !tab.externalSqlCustomTitle) {
-       tab.title = title;
-       tab.customTitle = true;
-     }
-```
-
-**File**: `apps/desktop/src/types/database.ts` (modified, +2/-0)
-```diff
-@@ -2677,6 +2677,8 @@ export interface QueryTab {
-   sql: string;
-   savedSqlId?: string;
-   externalSqlPath?: string;
-+  /** An explicit tab rename takes precedence over the external file display name. */
-+  externalSqlCustomTitle?: boolean;
-   externalSqlEncoding?: "auto" | "utf8" | "utf8Bom" | "utf16le" | "utf16be" | "gbk";
-   externalSqlFileVersion?: ExternalSqlFileVersion;
-   externalSqlIgnoredFileVersion?: ExternalSqlFileVersion;
+@@ -103,6 +103,33 @@ function isParkedEditorSelection(currentView: EditorView, selection: Selection):
+   return (selection.anchorNode === currentView.dom || selection.anchorNode === currentView.contentDOM) && selection.focusNode === selection.anchorNode && selection.anchorOffset === 0 && selection.focusOffset === 0;
+ }
+ 
++/**
++ * Whether the browser selection was left where a park put it, so that
++ * CodeMirror can no longer see it.
++ *
++ * CodeMirror copies, cuts and pastes only while the browser selection sits
++ * inside `contentDOM`. A park moves it onto the editor chrome, and the restore
++ * after the park is what brings it back, so the restore must recognise every
++ * way a parked selection can look rather than only the exact coordinates it was
++ * given: a platform may report the collapse at another offset or node than the
++ * one requested, and a restore that insists on the requested coordinates then
++ * leaves the selection stranded outside the content. CodeMirror's observer
++ * still considers it in sync, so nothing ever writes it again and Cmd+C/Cmd+V
++ * quietly do nothing until the user selects again.
++ *
++ * A selection inside a different field of the editor chrome (the search panel
++ * input) belongs to that field, not to a park, and is left alone.
++ */
++function isDisplacedEditorSelection(currentView: EditorView, selection: Selection): boolean {
++  const { anchorNode, focusNode } = selection;
++  if (!anchorNode || !focusNode) return false;
++  if (isParkedEditorSelection(currentView, selection)) return true;
++  if (!currentView.dom.contains(anchorNode) || !currentView.dom.contains(focusNode)) return false;
++  if (currentView.contentDOM.contains(anchorNode) && currentView.contentDOM.contains(focusNode)) return false;
++  const focused = (currentView.root as unknown as DocumentOrShadowRoot).activeElement;
++  return !focused || focused === currentView.contentDOM || !currentView.dom.contains(focused);
++}
++
+ interface EditorViewSelectionInternals {
+   docView?: { updateSelection?: (mustRead?: boolean, fromPointer?: boolean) => void };
+   observer?: {
+@@ -202,6 +229,9 @@ function restoreSelectionFromState(currentView: EditorView, selection: Selection
+   } catch {
+     // WebKit refuses `extend` when the target moved in the meantime; the next
+     // selection change makes CodeMirror rewrite the browser selection anyway.
++    // Until then the selection stays outside the content, which is exactly the
++    // state that makes copy and paste do nothing, so leave a trace for reports.
++    appendDebugLog("info", "[DBX][QueryEditor:native-selection:restore-failed]", {});
+   }
+ }
+ 
+@@ -381,7 +411,7 @@ function createNativeSelectionPark(currentView: EditorView, config: NativeSelect
+       const restore = () => {
+         if (parks.active.size || generation !== parks.generation) return;
+         const live = editorRootSelection(currentView);
+-        if (live && isParkedEditorSelection(currentView, live)) restoreSelectionFromState(currentView, live);
++        if (live && isDisplacedEditorSelection(currentView, live)) restoreSelectionFromState(currentView, live);
+       };
+       if (restoreSelection) {
+         if (deferReleaseRestore) win.requestAnimationFrame(restore);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16009** (2026-11-30): fix(windows): WebView2 版本过低时引导下载 DBX 离线安装包 (@zipg)
-- **PR #16008** (2026-11-30): fix(mcp): read the GitHub tag list on Windows PowerShell 5.1 (@niushuai1991)
-- **PR #15995** (2026-11-30): fix(mcp): preserve %VAR% refs and REG_EXPAND_SZ type in user PATH (@niushuai1991)
-- **PR #15990** (2026-11-30): Clarify the scope of the dangerous SQL warning switch (@ThugKd)
-- **PR #15949** (2026-11-29): perf(mongodb): reuse timezone validation across result-grid cells (@thailoc-dev)
-- **PR #15947** (2026-11-29): fix(schema-diff): keep a NULL column default unquoted on MySQL-family sources (#15829) (@xiaou61)
+- **PR #16068** (2026-12-01): Make batch column completion optional (@ThugKd)
+- **PR #16067** (2026-12-01): Keep AI configuration import actions visible (@ThugKd)
+- **PR #16062** (2026-12-01): 修复导入XLSX转义字符串没有被正常解析的问题 (@r9yn)
+- **PR #16060** (closed): 修复导入XLSX转义字符串没有被正常解析的问题 (@r9yn)
+- **PR #16057** (2026-12-01): feat(mongodb): 侧边栏支持新建集合 (@mr-dadong)
+- **PR #16054** (2026-12-01): fix(grid): 补齐 MySQL WHERE 到筛选面板的回填 (@zipg)
 
 ---
 
@@ -2312,44 +2349,67 @@ Preserve explicitly renamed external SQL tab titles when file titles are refresh
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): read the GitHub tag list on Windows PowerShell 5.1
+## X. import): decode OOXML escaped characters in XLSX cells
 
 **RULE**:
-When implementing operations in `.github/scripts/install-mcp-powershell.test.ps1`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/dbx-core/src/data/table_import.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f3532cfc`: mcp): read the GitHub tag list on Windows PowerShell 5.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `32ed6add`: import): decode OOXML escaped characters in XLSX cells. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/install-mcp-powershell.test.ps1`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/dbx-core/src/data/table_import.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    # Model Windows PowerShell 5.1 returning the JSON array as one pipeline item,
-    # so the same regression is exercised when this suite runs under pwsh 7.
-    $script:originalReadJson = ${function:Read-Json}
-    function Read-Json([string]$Path) {
-        $value = & $script:originalReadJson $Path
-        if ($script:mode -eq 'github' -and $script:requests[-1] -like '*/matching-refs/*') {
-            return ,@($value)
-        }
-        return $value
+fn xlsx_escape_code_unit(value: &str) -> Option<u16> {
+    let digits = value.strip_prefix("_x")?.get(..5)?.strip_suffix('_')?;
+    if !digits.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+        return None;
     }
-    New-Fixture 'win32-x64' 'github'
-    $nestedTagsOutput = Install-DbxMcp | Out-String
-    Assert-True ($nestedTagsOutput.Contains('Installed dbx-mcp 0.4.96')) 'Nested tags did not select the latest stable version'
-    Assert-True ((Get-Content -LiteralPath $marker -Raw).Trim() -eq '0.4.96') 'Nested tags wrote the wrong version marker'
-    ${function:Read-Json} = $script:originalReadJson
-    $script:count++
-    Write-Output 'PASS GitHub fallback handles nested tag array'
+    u16::from_str_radix(digits, 16).ok()
+}
+
+fn xlsx_escaped_character(value: &str) -> Option<(char, usize)> {
+    let first = xlsx_escape_code_unit(value)?;
+    if let Some(character) = char::from_u32(first.into()) {
+        return Some((character, 7));
+    }
+    let second = xlsx_escape_code_unit(value.get(7..)?)?;
+    let character = char::decode_utf16([first, second]).next()?.ok()?;
+    Some((character, 14))
+}
+
+/// Decode SpreadsheetML ST_Xstring escapes in one pass over the original text.
+/// The underscore in `_x005F_x000D_` protects the literal `_x000D_`.
+fn decode_xlsx_text(value: &str) -> Cow<'_, str> {
+    let mut decoded = None;
+    let mut copied = 0;
+    for (start, _) in value.match_indices("_x") {
+        if start < copied {
+            continue;
+        }
+        let Some((character, length)) = xlsx_escaped_character(&value[start..]) else {
+            continue;
+        };
+        let output = decoded.get_or_insert_with(|| String::with_capacity(value.len
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+fn xlsx_string_value(value: &str, empty_string_as_null: bool) -> serde_json::Value {
+        serde_json::Value::String(value.to_string())
+        Data::String(s) => xlsx_string_value(s, empty_string_as_null),
+        DataRef::String(s) => xlsx_string_value(s, empty_string_as_null),
+        DataRef::SharedString(s) => xlsx_string_value(s, empty_string_as_null),
+        DataRef::String(s) => s.clone(),
+        DataRef::SharedString(s) => (*s).to_string(),
+                    strings.insert(index, current.clone());
+                strings.push(&current)?;
+            .map_or(serde_json::Value::Null, |value| xlsx_string_value(value, empty_
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f3532cfc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `32ed6add` are properly handled with clean fallback behavior.

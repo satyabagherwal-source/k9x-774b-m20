@@ -14986,3 +14986,8 @@
 | `CYCLE-20261201-X3M5` | `2026-12-01T13:13:46.637Z` | `zeromicro/go-zero` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`976747ad...`) |
 | `CYCLE-20261201-X8PN` | `2026-12-01T13:13:53.243Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`3f3b12a0...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T13:14:27.179Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-8631E2BD` [Domain D] | Yes (`8fd0e3ea...`) |
+| `CYCLE-20261201-9IRA` | `2026-12-01T13:23:26.134Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`32ec039c...`) |
+| `CYCLE-20261201-9LYU` | `2026-12-01T13:23:30.294Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11575` | Yes (`ea679fab...`) |
+| `CYCLE-20261201-9P5L` | `2026-12-01T13:23:34.425Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11576` | Yes (`472320fc...`) |
+| `CYCLE-20261201-9RW9` | `2026-12-01T13:23:37.977Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md` | Yes (`76eaed3e...`) |
+| `CYCLE-20261201-9UFN` | `2026-12-01T13:23:41.267Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11577` | Yes (`a2e5ecf3...`) |

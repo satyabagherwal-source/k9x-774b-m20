@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T05:28:42.685Z",
+  "timestamp": "2026-12-01T13:23:46.222Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-hmbown-codewhale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [hmbown-codewhale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T05:28:42.685Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T13:23:46.222Z`  
 > **Learning ID**: `LEARN-EVO-hmbown-codewhale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from hmbown-codewhale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
-> **Source Version**: `fe4d29f1`  
+> **Source Version**: `06a7cb0a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T05:28:33.677Z  
+> **Timestamp**: 2026-12-01T13:23:28.822Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T05:28:33.545Z  
+> **Harvest Timestamp**: 2026-12-01T13:23:28.815Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41224 stars
+- **Stars / Engagement**: 41219 stars
 
 ---
 
@@ -815,6 +815,10 @@ pub fn events<A>() -> CommandResult<A> {
             "fires when an approval prompt opens, a question is presented, or a goal continuation parks (observer-only)",
         ),
         ("session_busy", "idle / waiting → in_progress"),
+        (
+            "pre_compact",
+            "fires before context compaction summarizes and trims history (observer-only)",
+        ),
     ];
     for (event, desc) in ordered {
         out.push_str(&format!("  - `{event}` — {desc}\n"));
@@ -941,9 +945,7 @@ mod tests {
         } = HooksCmd::handler()
         else {
             panic!("expected contextual handler");
-        };
-        assert_eq!(capabilities, CommandCapabilities::HOOKS);
-        let res: CommandResult<HooksAction> = handler(CommandContexts::
+    
 ```
 
 ### Core Architecture Module: `crates/config/src/hooks.rs`
@@ -1000,13 +1002,13 @@ pub enum HookEvent {
     /// Triggered when idle or waiting transitions to active work (#6004).
     /// Startup and repeated observations of the same state stay silent.
     SessionBusy,
+    PreCompact,
 }
 
 /// Every event name the runtime actually fires, in the order `/hooks events`
-/// and `docs/HOOKS.md` list them. Tests assert this is exhaustive so a new
-/// variant cannot ship without a documented firing point.
-#[cfg(any(test, feature = "test-support"))]
-pub const ALL_HOOK_EVENTS: [HookEvent; 15] = [
+/// and `codewhale docs-manifest` list them. Tests assert this is exhaustive so
+/// a new variant cannot ship without a documented firing point.
+pub const ALL_HOOK_EVENTS: [HookEvent; 16] = [
     HookEvent::SessionStart,
     HookEvent::SessionEnd,
     HookEvent::TurnEnd,
@@ -1022,6 +1024,7 @@ pub const ALL_HOOK_EVENTS: [HookEvent; 15] = [
     HookEvent::SessionError,
     HookEvent::WaitingForUser,
     HookEvent::SessionBusy,
+    HookEvent::PreCompact,
 ];
 
 /// How much a hook's result can change what Codewhale does next.
@@ -1061,6 +1064,7 @@ impl HookEvent {
             HookEvent::SessionError => "session_error",
             HookEvent::WaitingForUser => "waiting_for_user",
             HookEvent::SessionBusy => "session_busy",
+            HookEvent::PreCompact => "pre_compact",
         }
     }
 
@@ -1082,7 +1086,8 @@ impl HookEvent {
             | HookEvent::SessionIdle
             | HookEvent::SessionError
             | HookEvent::SessionBusy
-            | HookEvent::WaitingForUser => HookSteering::Observer,
+            | HookEvent::WaitingForUser
+            | HookEvent::PreCompact => HookSteering::Observer,
         }
     }
 
@@ -1200,10 +1205,7 @@ pub struct Hook {
     /// Shell command to execute (platform shell: `sh -c` on Unix, `cmd /C` on Windows)
     pub command: String,
 
-    /// Optional condition for when this hook should run
-    #[serde(default)]
-    pub condition: Option<HookCondition>,
-
+    /// Optional conditi
 ```
 
 ### Core Architecture Module: `crates/config/src/setup_state.rs`
@@ -1900,11 +1902,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7601** (2026-11-30): **fix(tui): accept paste in command search**
-  *Symptoms*: ## What and why  Pasting into the Ctrl+K command search now extends the current query and refreshes the matches. An embedded line break or tab becomes a space. A trailing line break is ignored.  ## Where this came from  Reproduced on `616b6f542ed7` in a 100×32 Linux terminal. Open command search with Ctrl+K, type `t`, paste `ranscrip`, then type `t` again.  ## How I tested it  - All 40 command picker tests passed with `cargo test -p codewhale-tui --lib --locked command_palette::tests`. The paste regression covers an existing prefix, Unicode, CRLF, a tab and the resulting match. - `scripts/preflight.sh --check` passed. - The built CLI in a real Linux terminal showed the following filter and result after the same keystrokes.  <details> <summary>Terminal capture before and after the fix</summary>  **Before**  ```text │ Filter: tt ```  **After**  ```text │ Filter: transcript │ ▸ /transcript               Open the live transcript overlay ```  </details>  ## Checklist  - [x] One focused change based on `main` - [x] Formatting checked and changed behavior covered by a regression test - [x] The commit describes the behavior change 
+- **Issue #7634** (2026-12-01): **fix(telegram): preserve Markdown link examples in inline code**
+  *Symptoms*: ## Summary  The Telegram bridge preserves Markdown link examples inside inline code. A link outside the code span remains a Telegram link.  ## Reproduction  An assistant reply contains the following text.  ```text Use `[Guide](https://example.invalid/literal)` literally. [Docs](https://example.invalid/real). ```  The previous bridge sent a placeholder where the example belonged. The fixed bridge sent the following Telegram `sendMessage` body.  ```text Use `[Guide](https://example.invalid/literal)` literally\. [Docs](https://example.invalid/real)\. ```  ## Validation  - Ran the bridge entry point with loopback Telegram and Runtime endpoints and compared the outgoing MarkdownV2 payload before and after the fix. - Telegram bridge tests passed 44/44. Shared bridge tests passed 82, with one skipped. - `scripts/preflight.sh --check` and `git diff --check` passed. 
 
-- **Issue #7599** (2026-12-01): **fix(tui): keep the selected file visible in short terminals**
-  *Symptoms*: ## What and why  In a short terminal, the file picker can select a file beyond the last visible row. It now uses the number of rows it actually draws for scrolling and page movement, and brings the selection into view when the window changes size. The scroll rail and mouse targets follow the same rows.  ## Where this came from  Independently reproduced on `616b6f542ed7` with 30 files in a 60×16 terminal. Pressing End selected `fixture-30.txt` while the screen still showed only files 17 through 26.  ## How I tested it  - All 25 focused file picker tests passed on Linux, including a regression for PageDown, End and resizing. - In the built CLI, I verified that PageDown advanced by the ten displayed rows, End showed files 21 through 30, and the selected file stayed visible when resizing to 60×12 and then 100×32. Enter inserted `@fixture-30.txt`.  <details> <summary>Terminal recording after End at 60×16</summary>  **Before**  ```text ╭─ @ attach · 30 matches ────────────────────────── @path ─╮ │ >                                                      │ │ │ ───────────────────────────────────────────────────────│ │ │       fixture-17.txt                                   │ │ │       fixture-18.txt                                   │ │ │       fixture-19.txt                                   │ │ │       fixture-20.txt                                   │ │ │       fixture-21.txt                                   █ │ │       fixture-22.txt                                   █ │ │      
+- **Issue #7632** (2026-12-01): **fix(bridge): accept named choices in multi-select answers**
+  *Symptoms*: ## What and why  Chat bridges tell users they can answer questions in words. For a multi-select question with `Inspect files` and `List tests`, the reply `/answer Inspect files, List tests` repeats the question instead of selecting both choices. The shared parser now accepts comma-separated option names for multi-select questions. It resolves numeric replies and exact single option names first, so an option named `Open, then close` still works as one choice.  ## Where this came from  Independently reproduced with the running Telegram bridge and a local Runtime question fixture.  ## How I tested it  - Before the fix the bridge printed the question twice and submitted zero answers. After the fix it printed the question once, sent both choices together in one request, and confirmed `Answer sent`. - The regression covers English and Chinese commas, case-insensitive labels, numeric replies, an exact label containing a comma, unknown options and a single-select question. Bridge suites passed 126 tests with one skip. Syntax, whitespace and contribution preflight passed. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1921,713 +1923,536 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3790672` (2026-11-30)
-**Commit Message**: fix(acp): clear stopped-session thought_level on model switch and roll back partial SetChoices
+### Incident Patch 1: `0f33702b` (2026-12-01)
+**Commit Message**: web: add trust/security aliases, zh-CN/zh-Hans locale folding, and changelog nav link
 
-Clear persisted executor.thought_level when switching models on a stopped
-external-agent session without an explicit thought_level, roll back live ACP
-model changes if a subsequent choice in SetChoices fails so live session and
-store state never diverge, align thought_level validation to MAX_VALUE_BYTES
-(128), and cover all three paths in external_agent_options tests.
+Behaviour: /security and /trust 404ed, /zh-CN and /zh-Hans fell through to /en/zh-CN/... 404s, prototype-key segments like /constructor could hit Object.prototype in route/locale lookups, and primary navigation omitted /changelog -> /security and /trust permanently redirect (308) to /<locale>/docs/trust, /zh-CN and /zh-Hans (case-insensitive, including subpaths) fold onto /zh with 308 via Map lookup, routeRedirect guards PERMANENT_ROUTE_REDIRECTS with Object.hasOwn, and /<locale>/changelog is included in primary nav with concise es/fr/it labels fitting the 992px lg hit-target floor.
 
 Checks:
-- sh scripts/sync-changelog.sh: pass
-- ./scripts/dev-cargo.sh fmt --all -- --check: pass
-- ./scripts/dev-cargo.sh clippy -p codewhale-engine -p codewhale-app-server --lib --locked -- -D warnings: pass
-- codewhale-app-server runtime_api::tests::external_agent_options::the_options_route_offers_the_agents_choices_and_a_chosen_one_reaches_it: 1 passed, 0 failed
+- npm --prefix web test: 10 passed; 0 failed (node --test); 1345 passed; 0 failed (93/93 vitest files)
+- npm --prefix web run check:facts: OK
 
-**File**: `crates/app-server/src/runtime_api/tests/external_agent_options.rs` (modified, +88/-0)
+**File**: `web/lib/docs-ia.test.ts` (modified, +1/-1)
 ```diff
-@@ -342,6 +342,94 @@ async fn the_options_route_offers_the_agents_choices_and_a_chosen_one_reaches_it
-     assert_eq!(second_prompt["state"]["model"], switched_to);
-     assert_eq!(second_prompt["state"]["effort"], "low");
- 
-+    let long_valid_len = "x".repeat(100);
-+    let long_unoffered = client
-+        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
-+        .json(&json!({"thought_level": long_valid_len}))
-+        .send()
-+        .await?;
-+    assert_eq!(long_unoffered.status(), HttpStatus::FAILED_DEPENDENCY);
-+    let long_unoffered_body: Value = long_unoffered.json().await?;
-+    assert_eq!(long_unoffered_body["error"]["code"], "choice_not_offered");
-+
-+    let too_long_thought = client
-+        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
-+        .json(&json!({"thought_level": "x".repeat(129)}))
-+        .send()
-+        .await?;
-+    assert_eq!(too_long_thought.status(), HttpStatus::BAD_REQUEST);
-+
-+    let combined_failed = client
-+        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
-+        .json(&json!({"model": values[0], "thought_level": "invalid"}))
-+        .send()
-+        .await?;
-+    assert_eq!(combined_failed.status(), HttpStatus::FAILED_DEPENDENCY);
-+    let combined_failed_body: Value = combined_failed.json().await?;
-+    assert_eq!(combined_failed_body["error"]["code"], "choice_not_offered");
-+
-+    let after_rollback_summaries: Vec<Value> = client
-+        .get(format!("http://{addr}/v1/threads/summary"))
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    let after_rollback_row = after_rollback_summaries
-+        .iter()
-+        .find(|row| row["id"] == thread_id)
-+        .expect("thread summary after rollback");
-+    assert_eq!(after_rollback_row["executor"]["model"], switched_to);
-+    assert_eq!(after_rollback_row["executor"]["thought_level"], "low");
-+
-+    client
-+        .post(format!("http://{addr}/v1/threads/{thread_id}/turns"))
-+        .json(&json!({"prompt": "after rollback"}))
-+        .send()
-+        .await?
-+        .error_for_status()?;
-+    wait_for_idle_turn(&manager, &thread_id, 3).await?;
-+    let rollback_log = received(&cwd);
-+    let rollback_prompt = rollback_log
-+        .iter()
-+        .rfind(|e| e["method"] == "session/prompt")
-+        .unwrap();
-+    assert_eq!(rollback_prompt["state"]["model"], switched_to);
-+    assert_eq!(rollback_prompt["state"]["effort"], "low");
-+
-+    assert!(manager.stop_external_agent(&thread_id).await?);
-+    let plan_file = cwd.join("options-fixture.json");
-+    fs::write(
-+        &plan_file,
-+        json!({"efforts_by_model": {(values[0]): null}}).to_string(),
-+    )?;
-+    let stopped_switch: Value = client
-+        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
-+        .json(&json!({"model": values[0]}))
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    assert_eq!(stopped_switch["executor"]["model"], values[0]);
-+    assert!(stopped_switch["executor"]["thought_level"].is_null());
-+
-+    client
-+        .post(format!("http://{addr}/v1/threads/{thread_id}/turns"))
-+        .json(&json!({"prompt": "after stopped model switch"}))
-+        .send()
-+        .await?
-+        .error_for_status()?;
-+    wait_for_idle_turn(&manager, &thread_id, 4).await?;
-+    let stopped_switch_log = received(&cwd);
-+    let stopped_switch_prompt = stopped_switch_log
-+        .iter()
-+        .rfind(|e| e["method"] == "session/prompt")
-+        .unwrap();
-+    assert_eq!(stopped_switch_prompt["state"]["model"], values[0]);
-+    assert!(manager.stop_external_agent(&thread_id).await?);
-+    fs::remove_file(&plan_file)?;
-+
-     let default_thread: Value = client
-         .post(format!("http://{addr}/v1/threads"))
-         .json(&json!({
+@@ -208,7 +208,7 @@ describe("navigation parity and accessibility", () => {
+     const reference = buildNavLinks("en", getChrome("en")).map((l) =>
+       l.href.replace(/^\/en\//, ""),
+     );
+-    expect(reference).toEqual(["docs", "models", "plugins", "app", "contribute"]);
++    expect(reference).toEqual(["docs", "models", "plugins", "app", "changelog", "contribute"]);
+     for (const locale of locales) {
+       const links = buildNavLinks(locale, getChrome(locale));
+       expect(
 ```
 
-**File**: `crates/engine/src/runtime_threads.rs` (modified, +1/-2)
+**File**: `web/lib/i18n/dictionaries/es/chrome.ts` (modified, +1/-1)
 ```diff
-@@ -510,8 +510,7 @@ impl ExecutorRecord {
-         if let Some(level) = self.thought_level.as_deref() {
-             anyhow::ensure!(
-                 !level.is_empty()
--                    && level.chars().count() <= 64
--                    && level.len() <= 64
-+                    && level.len() <= crate::fleet::acp::MAX_VALUE_BYTES
-                     && !level.chars().any(char::is_control),
-                 "executor thought_level must be the agent's own option value"
-             );
+@@ -55,7 +55,7 @@ export const chrome: ChromeDict = {
+   footerMerch: "Merchandising",
+   footerTerms: "Términos del servicio",
+   footerPrivacy: "Privacidad",
+-  footerChangelog: "Registro de cambios",
++  footerChangelog: "Cambios",
+   footerCanonicalSource: "Fuente canónica: ",
+   footerReleases: " · Lanzamientos: ",
+   footerReleasesLink: "Lanzamientos en GitHub",
 ```
 
-**File**: `crates/engine/src/runtime_threads/manager.rs` (modified, +13/-7)
+**File**: `web/lib/i18n/dictionaries/fr/chrome.ts` (modified, +1/-1)
 ```diff
-@@ -64,8 +64,7 @@ async fn external_executor_record(requested: &CreateThreadExecutor) -> Result<Ex
-         Some(level) => {
-             anyhow::ensure!(
-                 !level.is_empty()
--                    && level.chars().count() <= 64
--                    && level.len() <= 64
-+                    && level.len() <= crate::fleet::acp::MAX_VALUE_BYTES
-                     && !level.chars().any(char::is_control),
-                 "executor thought_level must be the agent's own option value"
-             );
-@@ -10249,8 +10248,7 @@ impl RuntimeThreadManager {
-                 Some(value) => {
-                     anyhow::ensure!(
-                         !value.is_empty()
--                            && value.chars().count() <= 64
--                            && value.len() <= 64
-+                            && value.len() <= crate::fleet::acp::MAX_VALUE_BYTES
-                             && !value.chars().any(char::is_control),
-                         "executor thought_level must be the agent's own option value"
-                     );
-@@ -10618,10 +10616,12 @@ impl RuntimeThreadManager {
-             if updating_executor {
-                 if let Some(record) = thread.executor.as_mut() {
-                     let mut record_changed = false;
-+                    let mut model_changed = false;
-                     if let Some(target_model) = executor_model {
-                         if record.model.as_deref() != Some(target_model.as_str()) {
-                             record.model = Some(target_model.clone());
-                             record_changed = true;
-+                            model_changed = true;
-                         }
-                         if thread.model != target_model {
-                             thread.model = target_model.clone();
-@@ -10633,10 +10633,16 @@ impl RuntimeThreadManager {
-                             record.thought_level = Some(target_thought);
-                             record_changed = true;
-                         }
--                    } else if let Some(reconciled) = live_reconciled_thought
--                        && record.thought_level != reconciled
-+                    } else if let Some(reconciled) = live_reconciled_thought {
-+                        if record.thought_level != reconciled {
-+                            record.thought_level = reconciled;
-+                            record_changed = true;
-+                        }
-+                    } else if live_session.is_none()
-+                        && model_changed
-+                        && record.thought_level.is_some()
-                     {
--                        record.thought_level = reconciled;
-+                        record.thought_level = None;
-                         record_changed = true;
-                     }
-                     if record_changed {
+@@ -59,7 +59,7 @@ export const chrome: ChromeDict = {
+   footerMerch: "Boutique",
+   footerTerms: "Conditions d’utilisation",
+   footerPrivacy: "Confidentialité",
+-  footerChangelog: "Journal des modifications",
++  footerChangelog: "Changements",
+   footerCanonicalSource: "Source canonique : ",
+   footerReleases: " · Versions : ",
+   footerReleasesLink: "Versions GitHub",
 ```
 
-**File**: `crates/engine/src/runtime_threads/manager/external_agent.rs` (modified, +64/-12)
+**File**: `web/lib/i18n/dictionaries/it/chrome.ts` (modified, +1/-1)
 ```diff
-@@ -303,19 +303,56 @@ fn run_session(
-                 let _ = signals.blocking_send(AgentSignal::Finished(result));
-             }
-             SessionCommand::SetChoices { choices, reply } => {
--                let result = apply_choices(&mut client, &session_id, &mut offer, &choices)
--                    .map(|()| {
--                        (!offer.controls.is_empty()).then(|| {
--                            offer.thought_level_control().and_then(|control| {
--                                control
--                                    .current
--                                    .as_deref()
--                                    .filter(|value| control.offers(value))
--                                    .map(str::to_owned)
--                            })
-+                let prev_offer = offer.clone();
-+                let prev_model = offer
-+                    .controls
-+                    .iter()
-+                    .find(|control| control.id == "model")
-+                    .and_then(|control| control.current.clone());
-+                let mut model_applied = false;
-+                let result = match apply_choices_tracked(
-+                    &mut client,
-+                    &session_id,
-+                    &mut offer,
-+                    &choices,
-+                    &mut model_applied,
-+                ) {
-+                    Ok(()) => Ok((!offer.controls.is_empty()).then(|| {
-+                        offer.thought_level_control().and_then(|control| {
-+                            control
-+                                .current
-+                                .as_deref()
-+                                .filter(|value| control.offers(value))
-+                                .map(str::to_owned)
-                         })
--                    })
--                    .map_err(|error| sign_in_or(error, &launch, login));
-+                    })),
-+                    Err(error) => {
-+                        offer = prev_offer;
-+                        if model_applied && let Some(prev_model_id) = prev_model.as_deref() {
-+                            if offer.controls.is_empty() {
-+                                let _ = client.set_config_option(
-+                                    &session_id,
-+                                    "model",
-+                                    prev_model_id,
-+                                    SETUP_TIMEOUT,
-+                                );
-+                            } else if let Some(prev_control) = offer.control("model").cloned()
-+                                && prev_control.unavailable.is_none()
-+                                && prev_control.write.is_some()
-+                                && let Ok(rollback) = client.apply_control_with_result(
-+                                    &session_id,
-+                                    &prev_control,
-+                                    prev_model_id,
-+                                    SETUP_TIMEOUT,
-+                                )
-+                            {
-+                                offer.refresh_config_options(&rollback);
-+                                set_choice_current(&mut offer, "model", prev_model_id.to_string());
-+                            }
-+                        }
-+                        Err(sign_in_or(error, &launch, login))
-+                    }
-+                };
-                 let _ = reply.send(result);
-             }
-         }
-@@ -451,13 +488,25 @@ fn apply_choices(
-     session_id: &str,
-     offer: &mut SessionOffer,
-     choices: &[(&'static str, String)],
-+) -> Result<()> {
-+    let mut model_applied = false;
-+    apply_choices_tracked(client, session_id, offer, choices, &mut model_applied)
-+}
-+
-+fn apply_choices_tracked(
-+    client: &mut AcpClient,
-+    session_id: &str,
-+    offer: &mut SessionOffer,
-+    choices: &[(&'static str, String)],
-+    model_applied: &mut bool,
- ) -> Result<()> {
-     for (id, value) in choices {
-         let shown = label(Some(&Value::String(value.clone())), "");
-         if offer.controls.is_empty() && *id == "model" {
-             client
-                 .set_config_option(session_id, "model", value, SETUP_TIMEOUT)
-                 .map_err(|error| rejected_choice(id, &shown, error))?;
-+            *model_applied = true;
-             continue;
-         }
-         let Some(control) = resolve_choice_control(offer, id).cloned() else {
-@@ -483,6 +532,9 @@ fn apply_choices(
-         let response = client
-             .apply_control_with_result(session_id, &control, value, SETUP_TIMEOUT)
-             .map_err(|error| rejected_choice(id, &shown, error))?;
-+        if *id == "model" {
-+            *model_applied = true;
-+        }
-         offer.refresh_config_options(&response);
-         set_choice_current(offer, id, value.clone());
-     }
+@@ -57,7 +57,7 @@ export const chrome: ChromeDict = {
+   footerMerch: "Merchandise",
+   footerTerms: "Termini di servizio",
+   footerPrivacy: "Privacy",
+-  footerChangelog: "Registro delle modifiche",
++  footerChangelog: "Modifiche",
+   footerCanonicalSource: "Sorgente canonico: ",
+   footerReleases: " · Release: ",
+   footerReleasesLink: "Release di GitHub",
 ```
 
-**File**: `crates/engine/tests/fixtures/acp-options-agent.mjs` (modified, +23/-4)
+**File**: `web/lib/i18n/links.ts` (modified, +1/-0)
 ```diff
-@@ -37,22 +37,41 @@ const failure = (id, code, message) => send({ jsonrpc: '2.0', id, error: { code,
- const notify = (method, params) => send({ jsonrpc: '2.0', method, params });
- 
- function offer() {
--  const withdrawn = new Set(plan().withdraw ?? []);
-+  const currentPlan = plan();
-+  const withdrawn = new Set(currentPlan.withdraw ?? []);
-   const models = MODELS.filter((model) => !withdrawn.has(model.value));
-+  const modelEfforts =
-+    currentPlan.efforts_by_model
-+    && Object.prototype.hasOwnProperty.call(currentPlan.efforts_by_model, state.model)
-+      ? currentPlan.efforts_by_model[state.model]
-+      : EFFORTS;
-   const configOptions = [
-     { id: 'model', name: 'Model', category: 'model', type: 'select', currentValue: state.model, options: models },
--    { id: 'effort', name: 'Reasoning effort', category: 'thought_level', type: 'select', currentValue: state.effort, options: EFFORTS },
-+    ...(Array.isArray(modelEfforts)
-+      ? [
-+          {
-+            id: 'effort',
-+            name: 'Reasoning effort',
-+            category: 'thought_level',
-+            type: 'select',
-+            currentValue: modelEfforts.some((item) => item.value === state.effort)
-+              ? state.effort
-+              : (modelEfforts[0]?.value ?? state.effort),
-+            options: modelEfforts,
-+          },
-+        ]
-+      : []),
-     { id: 'verbose', name: 'Verbose logging', type: 'boolean', currentValue: false },
+@@ -36,6 +36,7 @@ export function navLinks(locale: string, chrome: ChromeDict): ChromeLink[] {
+     { href: `/${locale}/models`, label: chrome.navModels },
+     { href: `/${locale}/plugins`, label: chrome.navPlugins },
+     { href: `/${locale}/app`, label: chrome.navDesktop },
++    { href: `/${locale}/changelog`, label: chrome.footerChangelog },
+     { href: `/${locale}/contribute`, label: chrome.navContribute },
    ];
-   const reply = {
-     configOptions,
-     modes: { currentModeId: state.mode, availableModes: MODES },
-   };
--  if (plan().malformed) {
-+  if (currentPlan.malformed) {
-     reply.configOptions.push({ id: '', name: 'No id', type: 'select', currentValue: 'x', options: [] });
-     reply.configOptions.push({ id: 'empty', name: 'Empty', type: 'select', currentValue: 'x', options: [] });
+ }
+```
+
+**File**: `web/lib/i18n/path.ts` (modified, +7/-0)
+```diff
+@@ -10,6 +10,11 @@ import { locales } from "./config";
+ 
+ const ROUTED = locales as readonly string[];
+ 
++const LOCALE_PATH_ALIASES = new Map<string, string>([
++  ["zh-cn", "zh"],
++  ["zh-hans", "zh"],
++]);
++
+ /**
+  * The routed locale a first path segment names, in canonical casing.
+  *
+@@ -21,6 +26,8 @@ const ROUTED = locales as readonly string[];
+ function routedLocale(segment: string | undefined): string | null {
+   if (!segment) return null;
+   const lower = segment.toLowerCase();
++  const aliased = LOCALE_PATH_ALIASES.get(lower);
++  if (aliased) return aliased;
+   return ROUTED.find((l) => l.toLowerCase() === lower) ?? null;
+ }
+ 
+```
+
+**File**: `web/lib/middleware.test.ts` (modified, +32/-0)
+```diff
+@@ -156,6 +156,24 @@ describe("locale prefix", () => {
+     expect(res.status).not.toBe(308);
+     expect(res.headers.get("location")).toBeNull();
+   });
++
++  it("folds /zh-CN and /zh-Hans locale path aliases onto /zh with 308", () => {
++    for (const [path, want] of [
++      ["/zh-CN", "/zh"],
++      ["/zh-cn", "/zh"],
++      ["/zh-Hans", "/zh"],
++      ["/zh-hans", "/zh"],
++      ["/zh-CN/install?x=1", "/zh/install?x=1"],
++      ["/ZH-HANS/docs/guide", "/zh/docs/guide"],
++    ]) {
++      const res = middleware(request(`https://codewhale.net${path}`, "codewhale.net"));
++      expect(res.status, path).toBe(308);
++      expect(res.headers.get("location"), path).toBe(`https://codewhale.net${want}`);
++    }
++    const proto = middleware(request("https://codewhale.net/constructor", "codewhale.net"));
++    expect(proto.status).toBe(307);
++    expect(proto.headers.get("location")).toBe("https://codewhale.net/en/constructor");
++  });
+ });
+ 
+ describe("install aliases (M2, UX-13)", () => {
+@@ -179,13 +197,27 @@ describe("install aliases (M2, UX-13)", () => {
+       ["/zh/download", "/zh/app"],
+       ["/en/pricing", "/en/install"],
+       ["/pt-br/desktop", "/pt-BR/app"],
++      ["/zh-cn/pricing", "/zh/install"],
+     ]) {
+       const res = middleware(request(`https://codewhale.net${path}`, "codewhale.net"));
+       expect(res.status, path).toBe(307);
+       expect(res.headers.get("location"), path).toBe(`https://codewhale.net${want}`);
+     }
+   });
+ 
++  it("permanently redirects /security and /trust aliases to /docs/trust", () => {
++    for (const [path, want] of [
++      ["/security", "/en/docs/trust"],
++      ["/trust", "/en/docs/trust"],
++      ["/zh/security", "/zh/docs/trust"],
++      ["/zh-CN/trust", "/zh/docs/trust"],
++    ]) {
++      const res = middleware(request(`https://codewhale.net${path}`, "codewhale.net"));
++      expect(res.status, path).toBe(308);
++      expect(res.headers.get("location"), path).toBe(`https://codewhale.net${want}`);
++    }
++  });
++
+   it("leaves deeper paths that merely start with an alias alone", () => {
+     const res = middleware(request("https://codewhale.net/en/docs/pricing", "codewhale.net"));
+     expect(res.headers.get("location")).toBeNull();
+```
+
+**File**: `web/lib/route-redirects.ts` (modified, +5/-2)
+```diff
+@@ -14,6 +14,8 @@ export const PERMANENT_ROUTE_REDIRECTS: Readonly<Record<string, string>> = {
+   runtime: "/docs/runtime-api",
+   constitution: "/docs/constitution",
+   enterprise: "/faq#teams",
++  security: "/docs/trust",
++  trust: "/docs/trust",
+ };
+ 
+ export const INSTALL_OR_APP_ROUTES: readonly string[] = ["download"];
+@@ -34,8 +36,9 @@ export function routeRedirect(
+   release: DesktopReleaseFact | null = DESKTOP_RELEASE,
+ ): RouteRedirect | null {
+   const key = segment.toLowerCase();
+-  const permanent = PERMANENT_ROUTE_REDIRECTS[key];
+-  if (permanent !== undefined) return { to: permanent, status: 308 };
++  if (Object.hasOwn(PERMANENT_ROUTE_REDIRECTS, key)) {
++    return { to: PERMANENT_ROUTE_REDIRECTS[key], status: 308 };
++  }
+   if (INSTALL_OR_APP_ROUTES.includes(key)) {
+     return { to: desktopDownload(release) ? "/app" : "/install", status: 307 };
    }
--  if (plan().huge) {
-+  if (currentPlan.huge) {
-     reply.configOptions.push({
-       id: 'many',
-       name: 'Many',
 ```
 
 ---
 
-### Incident Patch 2: `db826845` (2026-11-30)
-**Commit Message**: fix(acp): refresh per-model SessionOffer configOptions and satisfy clippy
+### Incident Patch 2: `894a5925` (2026-12-01)
+**Commit Message**: web: fix stale copy/route state, i18n query/hash paths, and search highlight alignment
 
-Refresh SessionOffer configOptions from SetSessionConfigOptionResponse when
-switching external agent models, support optional ?model= scoping on
-GET /v1/agents/external/{id}/options so model-dependent thought_level choices
-match the chosen model, reconcile executor.thought_level after live model
-switches, and collapse nested if let in apply_posture.
+Behaviour: InstallCodeBlock, DocsPreviewPageActions, Ratatui CopyButton, DocsPreviewToc, and MobileMenu retained stale copied/active/open state across prop or route changes (with unmanaged copy timers), i18n path helpers (pathLocale, replacePathLocale, isDocsPath) split on '/' without separating query strings or hashes (causing double-locale nesting on suffixed URLs), and search/highlight helpers (search-utils, doc-search-match, docs-tasks, docs-search, faq-search, docs-preview search-palette) dropped repeated-whitespace normalization or sliced excerpts with lowercased UTF-16 indices after Unicode case-expanding characters -> transient copy, TOC, and mobile-menu state is keyed to prop or pathname identity with cleaned-up timers and no effect-driven setState; i18n path helpers preserve query strings and hashes verbatim; and search/filter/highlight/excerpt helpers collapse repeated whitespace and map Unicode case-folding indices back to source text coordinates.
 
 Checks:
-- cargo fmt --all -- --check: pass
-- sh scripts/sync-changelog.sh: pass
-- cargo clippy -p codewhale-engine -p codewhale-app-server --lib --locked -- -D warnings: pass
-- codewhale-app-server runtime_api::tests::external_agent_options::the_options_route_offers_the_agents_choices_and_a_chosen_one_reaches_it: 1 passed, 0 failed
-- cargo build --bin codewhale --locked: pass
+- npm --prefix web run prebuild: OK
+- npm --prefix web run check:locales: PASS (check-locales + gt-site check)
+- npm --prefix web
 
-**File**: `crates/app-server/src/runtime_api/external_agent_options.rs` (modified, +14/-1)
+**File**: `web/components/docs-preview/page-actions.tsx` (modified, +17/-5)
 ```diff
-@@ -11,10 +11,12 @@ use super::{ApiError, RuntimeApiState, external_agent_refusal};
+@@ -1,21 +1,33 @@
+ "use client";
  
- const MAX_AGENT_ID_BYTES: usize = 64;
- const MAX_CWD_BYTES: usize = 4096;
-+const MAX_MODEL_BYTES: usize = 128;
+-import { useState } from "react";
++import { useEffect, useRef, useState } from "react";
+ import { Icon } from "@/components/icon";
  
- #[derive(Debug, Deserialize)]
- pub(super) struct OptionsQuery {
-     cwd: Option<PathBuf>,
-+    model: Option<String>,
+ export function DocsPreviewPageActions({ markdownHref, sourceHref, labels }: { markdownHref: string; sourceHref: string; labels: { copyPage: string; copied: string; viewMarkdown: string; source: string } }) {
+-  const [copied, setCopied] = useState(false);
++  const [copiedHref, setCopiedHref] = useState<string | null>(null);
++  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
++  const copied = copiedHref === markdownHref;
++
++  useEffect(
++    () => () => {
++      if (timer.current) clearTimeout(timer.current);
++    },
++    [],
++  );
+ 
+   const copy = async () => {
+     if (typeof navigator === "undefined" || !navigator.clipboard) return;
+     try {
+       const response = await fetch(markdownHref);
+       if (!response.ok) return;
+       await navigator.clipboard.writeText(await response.text());
+-      setCopied(true);
+-      setTimeout(() => setCopied(false), 1400);
++      setCopiedHref(markdownHref);
++      if (timer.current) clearTimeout(timer.current);
++      timer.current = setTimeout(() => {
++        setCopiedHref((current) => (current === markdownHref ? null : current));
++      }, 1400);
+     } catch {
+-      setCopied(false);
++      setCopiedHref(null);
+     }
+   };
+ 
+```
+
+**File**: `web/components/docs-preview/search-palette.tsx` (modified, +8/-1)
+```diff
+@@ -9,7 +9,14 @@ import { highlightSpan } from "@/lib/search-utils";
+ interface Labels { search: string; placeholder: string; empty: string; none: string; failed: string; close: string }
+ 
+ function Marked({ text, query }: { text: string; query: string }) {
+-  const span = highlightSpan(text, query.trim().split(/\s+/)[0] ?? "");
++  const span =
++    highlightSpan(text, query) ??
++    query
++      .trim()
++      .split(/\s+/)
++      .map((term) => highlightSpan(text, term))
++      .find((candidate) => candidate !== null) ??
++    null;
+   return span ? <>{span.before}<mark>{span.match}</mark>{span.after}</> : <>{text}</>;
  }
  
- fn valid_agent_id(id: &str) -> bool {
-@@ -53,9 +55,20 @@ pub(super) async fn get_external_agent_options(
-             "cwd is not a directory on this computer",
-         ));
-     }
-+    let requested_model = match query.model.as_deref().map(str::trim) {
-+        Some("") | None => None,
-+        Some(model) if model.len() <= MAX_MODEL_BYTES && !model.chars().any(char::is_control) => {
-+            Some(model)
-+        }
-+        Some(_) => {
-+            return Err(ApiError::bad_request(
-+                "model must be the agent's own option value",
-+            ));
-+        }
-+    };
-     match state
-         .runtime_threads
--        .external_agent_options(&id, &cwd)
-+        .external_agent_options_for_model(&id, &cwd, requested_model)
-         .await
-     {
-         Ok(options) => Ok(Json(options)),
 ```
 
-**File**: `crates/app-server/src/runtime_api/tests/external_agent_options.rs` (modified, +35/-0)
+**File**: `web/components/docs-preview/toc.tsx` (modified, +3/-2)
 ```diff
-@@ -397,6 +397,41 @@ async fn the_options_route_offers_the_agents_choices_and_a_chosen_one_reaches_it
-     let body: Value = response.json().await?;
-     assert_eq!(body["error"]["code"], "choice_not_offered");
+@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
+ export function DocsPreviewToc({ label, headings }: { label: string; headings: readonly { id: string; depth: number; title: string }[] }) {
+   const [current, setCurrent] = useState(headings[0]?.id ?? "");
+   const rail = useRef<HTMLElement>(null);
++  const active = headings.some((heading) => heading.id === current) ? current : (headings[0]?.id ?? "");
  
-+    let model_scoped: Value = client
-+        .get(with_query(
-+            &url,
-+            &[("cwd", cwd.to_str().unwrap()), ("model", chosen)],
-+        ))
-+        .send()
-+        .await?
-+        .error_for_status()?
-+        .json()
-+        .await?;
-+    assert_eq!(
-+        model_scoped["controls"]
-+            .as_array()
-+            .unwrap()
-+            .iter()
-+            .find(|c| c["id"] == "model")
-+            .unwrap()["current"],
-+        values[0]
-+    );
-+    assert!(
-+        model_scoped["controls"]
-+            .as_array()
-+            .unwrap()
-+            .iter()
-+            .any(|c| c["id"] == "mode")
-+    );
-+    let invalid_model_query = client
-+        .get(with_query(
-+            &url,
-+            &[("cwd", cwd.to_str().unwrap()), ("model", "bad\nmodel")],
-+        ))
-+        .send()
-+        .await?;
-+    assert_eq!(invalid_model_query.status(), HttpStatus::BAD_REQUEST);
+   useEffect(() => {
+     const targets = headings.map((heading) => document.getElementById(heading.id)).filter((element): element is HTMLElement => element !== null);
+@@ -22,7 +23,7 @@ export function DocsPreviewToc({ label, headings }: { label: string; headings: r
+ 
+   useEffect(() => {
+     rail.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
+-  }, [current]);
++  }, [active]);
+ 
+   if (headings.length < 2) return null;
+   return (
+@@ -31,7 +32,7 @@ export function DocsPreviewToc({ label, headings }: { label: string; headings: r
+       <ol>
+         {headings.map((heading) => (
+           <li key={heading.id} data-depth={heading.depth}>
+-            <a href={`#${heading.id}`} aria-current={heading.id === current ? "location" : undefined}>{heading.title}</a>
++            <a href={`#${heading.id}`} aria-current={heading.id === active ? "location" : undefined}>{heading.title}</a>
+           </li>
+         ))}
+       </ol>
+```
+
+**File**: `web/components/docs-search.tsx` (modified, +1/-1)
+```diff
+@@ -198,7 +198,7 @@ export function DocsSearch({ locale, compact = false }: { locale: string; compac
+     [q, topicHaystacks],
+   );
+   const filteredFeatures = useMemo(() => q ? FEATURE_CATALOGUE.features.filter((feature) =>
+-    [feature.id, feature.name, feature.summary, feature.flag, feature.docs, ...Object.entries(feature.surfaces).flat()].join(" ").toLowerCase().includes(q)
++    normalizeDocSearchText([feature.id, feature.name, feature.summary, feature.flag, feature.docs, ...Object.entries(feature.surfaces).flat()].filter(Boolean).join(" ")).includes(q)
+   ) : [], [q]);
+ 
+   // Group filtered topics by category (preserve DOC_TOPICS order).
+```
+
+**File**: `web/components/faq-search.tsx` (modified, +3/-3)
+```diff
+@@ -4,7 +4,7 @@ import { useState, useMemo, useRef, useCallback, useEffect } from "react";
+ import { faqSourceHref } from "@/lib/faq-source";
+ import { fill, getFaq } from "@/lib/i18n/dictionaries";
+ import { extractText } from "@/lib/react-text";
+-import { highlightSpan } from "@/lib/search-utils";
++import { highlightSpan, normalizeQuery } from "@/lib/search-utils";
+ import { isSlashShortcut } from "@/lib/slash-shortcut";
+ import { Icon } from "./icon";
+ import { WhalePose } from "./whale-pose";
+@@ -58,13 +58,13 @@ export function FaqSearch({
+           extractText(item.a),
+           ...(item.sources ?? []),
+         ];
+-        return parts.join(" ").toLowerCase();
++        return normalizeQuery(parts.join(" "));
+       }),
+     [items],
+   );
+ 
+   const filtered = useMemo(() => {
+-    const q = query.trim().toLowerCase();
++    const q = normalizeQuery(query);
+     if (!q) return items.map((item, i) => ({ item, i }));
+     return items
+       .map((item, i) => ({ item, i }))
+```
+
+**File**: `web/components/install-code-block.test.tsx` (modified, +13/-0)
+```diff
+@@ -1,8 +1,12 @@
++import { readFileSync } from "node:fs";
+ import { renderToStaticMarkup } from "react-dom/server";
+ import { describe, expect, it } from "vitest";
+ import { InstallCodeBlock } from "./install-code-block";
+ import { siteCss } from "@/lib/site-css";
+ 
++const webRoot = new URL("../", import.meta.url);
++const readWeb = (relativePath: string) => readFileSync(new URL(relativePath, webRoot), "utf8");
 +
-     handle.abort();
-     Ok(())
- }
-```
-
-**File**: `crates/engine/src/fleet/acp.rs` (modified, +33/-1)
-```diff
-@@ -612,6 +612,28 @@ impl SessionOffer {
-         offer
-     }
- 
-+    pub fn refresh_config_options(&mut self, result: &Value) {
-+        if result
-+            .get("configOptions")
-+            .and_then(Value::as_array)
-+            .is_none()
-+        {
-+            return;
-+        }
-+        let mut next = Self::from_session_result(result);
-+        if next.control("model").is_none()
-+            && let Some(legacy_model) = self.control("model").cloned()
-+        {
-+            next.controls.push(legacy_model);
-+        }
-+        if next.control("mode").is_none()
-+            && let Some(legacy_mode) = self.control("mode").cloned()
-+        {
-+            next.controls.push(legacy_mode);
-+        }
-+        *self = next;
-+    }
+ describe("InstallCodeBlock", () => {
+   it("renders a single-line piped install command without splitting the pipe segment", () => {
+     const cmd = "curl -fsSL https://codewhale.net/install.sh | sh";
+@@ -22,4 +26,13 @@ describe("InstallCodeBlock", () => {
+     expect(mobileBlock).toContain("overflow-wrap: normal;");
+     expect(mobileBlock).toContain("text-indent: 0;");
+   });
 +
-     fn push_legacy(
-         &mut self,
-         kind: ControlKind,
-@@ -1289,6 +1311,17 @@ impl AcpClient {
-         value: &str,
-         timeout: Duration,
-     ) -> Result<(), AcpError> {
-+        self.apply_control_with_result(session, control, value, timeout)
-+            .map(|_| ())
-+    }
++  it("keys transient copy and route state to prop or pathname identity across interactive surfaces", () => {
++    expect(readWeb("components/install-code-block.tsx")).toContain("const copied = copiedCmd === cmd;");
++    expect(readWeb("components/docs-preview/page-actions.tsx")).toContain("const copied = copiedHref === markdownHref;");
++    expect(readWeb("components/ratatui/explorer.tsx")).toContain("const status = result && result.text === text ? result.kind : \"idle\";");
++    expect(readWeb("components/docs-preview/toc.tsx")).toContain("const active = headings.some((heading) => heading.id === current)");
++    expect(readWeb("components/mobile-menu.tsx")).toContain("const open = openPathname !== null && openPathname === pathname;");
++    expect(readWeb("components/locale-switcher.tsx")).toContain("const { search, hash } = window.location;");
++  });
+ });
+```
+
+**File**: `web/components/install-code-block.tsx` (modified, +16/-4)
+```diff
+@@ -1,6 +1,6 @@
+ "use client";
+ 
+-import { useState } from "react";
++import { useEffect, useRef, useState } from "react";
+ import { Icon } from "./icon";
+ import { recordFunnel, recordUsage } from "./usage-counting";
+ 
+@@ -20,18 +20,30 @@ interface Props {
+  * succeeds; a failed write never shows a false confirmation.
+  */
+ export function InstallCodeBlock({ cmd, copyLabel = "Copy", copiedLabel = "Copied", copyLocale, installIntent = false, html }: Props) {
+-  const [copied, setCopied] = useState(false);
++  const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
++  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
++  const copied = copiedCmd === cmd;
 +
-+    pub fn apply_control_with_result(
-+        &mut self,
-+        session: &str,
-+        control: &Control,
-+        value: &str,
-+        timeout: Duration,
-+    ) -> Result<Value, AcpError> {
-         let deadline = Instant::now() + timeout;
-         let (method, params) = match control.write.as_ref() {
-             Some(ControlWrite::SetConfigOption { config_id }) => (
-@@ -1324,7 +1357,6 @@ impl AcpClient {
-             &mut DiscardHandler,
-             None,
-         )
--        .map(|_| ())
-     }
++  useEffect(
++    () => () => {
++      if (timer.current) clearTimeout(timer.current);
++    },
++    [],
++  );
  
-     pub fn set_config_option(
+   const copy = async () => {
+     if (typeof navigator === "undefined" || !navigator.clipboard) return;
+     try {
+       await navigator.clipboard.writeText(cmd);
+-      setCopied(true);
++      setCopiedCmd(cmd);
+       if (installIntent) {
+         recordUsage("install_copy");
+         recordFunnel("install_intent");
+       }
+-      setTimeout(() => setCopied(false), 1400);
++      if (timer.current) clearTimeout(timer.current);
++      timer.current = setTimeout(() => {
++        setCopiedCmd((current) => (current === cmd ? null : current));
++      }, 1400);
+     } catch {
+       // Clipboard write failed (permissions, non-secure context, or a focused
+       // write race) — never show a false "Copied" confirmation.
 ```
 
-**File**: `crates/engine/src/runtime_threads/manager.rs` (modified, +12/-7)
+**File**: `web/components/mobile-menu.tsx` (modified, +10/-8)
 ```diff
-@@ -10412,7 +10412,7 @@ impl RuntimeThreadManager {
-         } else {
-             None
-         };
--        let mut live_external = if updating_executor {
-+        let (mut live_external, live_reconciled_thought) = if updating_executor {
-             let guard = {
-                 let mut active = self.active.lock().await;
-                 if let Some(state) = active.external.get_mut(id) {
-@@ -10440,7 +10440,7 @@ impl RuntimeThreadManager {
-                         .await
-                         .context("external agent model update worker failed");
-                 match applied {
--                    Ok(Ok(())) => Some(guard),
-+                    Ok(Ok(reconciled)) => (Some(guard), reconciled),
-                     other => {
-                         if let Some(state) = self.active.lock().await.external.get_mut(id)
-                             && Arc::ptr_eq(&state.session, &guard.session)
-@@ -10453,10 +10453,10 @@ impl RuntimeThreadManager {
-                     }
-                 }
-             } else {
--                None
-+                (None, None)
-             }
-         } else {
--            None
-+            (None, None)
-         };
-         let (thread, changes, evicted_engine, posture_engine, ended_grants, permission_receipt) = {
-             // Take the active guard first so a workspace mutation can check
-@@ -10628,10 +10628,15 @@ impl RuntimeThreadManager {
-                             changes.insert("model".to_string(), json!(target_model));
-                         }
-                     }
--                    if let Some(target_thought) = executor_thought_level
--                        && record.thought_level.as_deref() != Some(target_thought.as_str())
-+                    if let Some(target_thought) = executor_thought_level {
-+                        if record.thought_level.as_deref() != Some(target_thought.as_str()) {
-+                            record.thought_level = Some(target_thought);
-+                            record_changed = true;
-+                        }
-+                    } else if let Some(reconciled) = live_reconciled_thought
-+                        && record.thought_level != reconciled
-                     {
--                        record.thought_level = Some(target_thought);
-+                        record.thought_level = reconciled;
-                         record_changed = true;
-                     }
-                     if record_changed {
-```
-
-**File**: `crates/engine/src/runtime_threads/manager/external_agent.rs` (modified, +87/-44)
-```diff
-@@ -78,7 +78,7 @@ enum SessionCommand {
-     },
-     SetChoices {
-         choices: Vec<(&'static str, String)>,
--        reply: std_mpsc::Sender<Result<(), anyhow::Error>>,
-+        reply: std_mpsc::Sender<Result<Option<Option<String>>, anyhow::Error>>,
-     },
- }
+@@ -28,21 +28,22 @@ export function MobileMenu({
+   /** Accessible name for the dialog's navigation landmark. */
+   navAria: string;
+ }) {
+-  const [open, setOpen] = useState(false);
++  const [openPathname, setOpenPathname] = useState<string | null>(null);
+   // `closing` holds the panel mounted for a short exit fade; the unmount —
+   // and the focus hand-back in the effect below — then happens on the
+   // timeout, not on the click.
+   const [closing, setClosing] = useState(false);
+   const closeTimer = useRef<number | null>(null);
+   const pathname = usePathname();
++  const open = openPathname !== null && openPathname === pathname;
+   const currentHref = currentNavHref(signIn ? [...links, signIn] : links, pathname);
+   const toggleRef = useRef<HTMLButtonElement>(null);
+   const menuRef = useRef<HTMLDivElement>(null);
  
-@@ -109,7 +109,10 @@ impl ExternalSession {
-             .map_err(|_| anyhow!("the agent session has ended"))
-     }
+   const closeImmediately = useCallback(() => {
+     if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
+     closeTimer.current = null;
+-    setOpen(false);
++    setOpenPathname(null);
+     setClosing(false);
+   }, []);
  
--    pub(super) fn set_choices_blocking(&self, choices: Vec<(&'static str, String)>) -> Result<()> {
-+    pub(super) fn set_choices_blocking(
-+        &self,
-+        choices: Vec<(&'static str, String)>,
-+    ) -> Result<Option<Option<String>>> {
-         let (reply, receiver) = std_mpsc::channel();
-         self.send(SessionCommand::SetChoices { choices, reply })?;
-         receiver
-@@ -218,20 +221,20 @@ fn apply_posture(
-         return Ok(None);
-     };
-     let chosen = posture_choice(mode.as_ref(), &tiers);
--    if let (Some(control), Some(value)) = (mode.as_mut(), chosen.as_ref()) {
--        if control.current.as_deref() != Some(value.as_str()) {
--            client
--                .apply_control(session_id, control, value, SETUP_TIMEOUT)
--                .map_err(|error| {
--                    label(
--                        Some(&Value::String(format!(
--                            "The agent refused mode `{value}`, which Codewhale needs to keep this session's approval posture: {error}"
--                        ))),
--                        "the agent refused its mode",
--                    )
--                })?;
--            control.current = Some(value.clone());
--        }
-+    if let (Some(control), Some(value)) = (mode.as_mut(), chosen.as_ref())
-+        && control.current.as_deref() != Some(value.as_str())
-+    {
-+        client
-+            .apply_control(session_id, control, value, SETUP_TIMEOUT)
-+            .map_err(|error| {
-+                label(
-+                    Some(&Value::String(format!(
-+                        "The agent refused mode `{value}`, which Codewhale needs to keep this session's approval posture: {error}"
-+                    ))),
-+                    "the agent refused its mode",
-+                )
-+            })?;
-+        control.current = Some(value.clone());
+@@ -56,14 +57,15 @@ export function MobileMenu({
+     setClosing(true);
+     closeTimer.current = window.setTimeout(() => {
+       closeTimer.current = null;
+-      setOpen(false);
++      setOpenPathname(null);
+       setClosing(false);
+     }, 180);
+   }, [closeImmediately]);
+ 
+   const onToggle = () => {
+     if (!open) {
+-      setOpen(true);
++      setClosing(false);
++      setOpenPathname(pathname);
+       return;
      }
-     let enforced = chosen.is_some();
-     Ok(Some(json!({
-@@ -300,13 +303,19 @@ fn run_session(
-                 let _ = signals.blocking_send(AgentSignal::Finished(result));
-             }
-             SessionCommand::SetChoices { choices, reply } => {
--                let result = apply_choices(&mut client, &session_id, &offer, &choices)
-+                let result = apply_choices(&mut client, &session_id, &mut offer, &choices)
-+                    .map(|()| {
-+                        (!offer.controls.is_empty()).then(|| {
-+                            offer.thought_level_control().and_then(|control| {
-+                                control
-+                                    .current
-+                                    .as_deref()
-+                                    .filter(|value| control.offers(value))
-+                                    .map(str::to_owned)
-+                            })
-+                        })
-+                    })
-                     .map_err(|error| sign_in_or(error, &launch, login));
--                if result.is_ok() {
--                    for (id, value) in choices {
--                        set_choice_current(&mut offer, id, value);
--                    }
--                }
-                 let _ = reply.send(result);
-             }
-         }
-@@ -440,15 +449,18 @@ fn set_choice_current(offer: &mut SessionOffer, id: &str, value: String) {
- fn apply_choices(
-     client: &mut AcpClient,
-     session_id: &str,
--    offer: &SessionOffer,
-+    offer: &mut SessionOffer,
-     choices: &[(&'static str, String)],
- ) -> Result<()> {
-     for (id, value) in choices {
-         let shown = label(Some(&Value::String(value.clone())), "");
-         if offer.controls.is_empty() && *id == "model" {
-+            client
-+                .set_config_option(session_id, "model", value, SETUP_TIMEOUT)
-+                .map_err(|error| rejected_choice(id, &shown, error))?;
-             continue;
-         }
--        let Some(control) = resolve_choice_control(offer, id) else {
-+        let Some(control) = resolve_choice_control(offer, id).cloned() else {
-             return Err(refuse(
-                 refusal::CONTROL_NOT_OFFERED,
-                 format!("The agent does not offer a {id} choice, so `{shown}` was not applied."),
-@@ -465,24 +477,14 @@ fn apply_choices(
-                 ),
-             ));
-         }
--    }
--    for (id, value) in choices {
--        let shown = label(Some(&Value::String(value.clone())), "");
--        if offer.controls.is_empty() && *id == "model" {
--            client
--                .set_config_option(session_id, "model", value, SETUP_TIMEOUT)
--                .map_err(|error| rejected_choice(id, &shown, error))?;
--            continue;
--        }
--        let Some(cont
+     if (closing) {
+@@ -189,7 +191,7 @@ export function MobileMenu({
+                   <li key={l.href}>
+                     <Link
+                       href={l.href}
+-                      onClick={() => setOpen(false)}
++                      onClick={closeImmediately}
+                       className="mm-link"
+                       aria-current={isActive ? "page" : undefined}
+                     >
+@@ -205,7 +207,7 @@ export function MobileMenu({
+                   className="mm-link"
+                   aria-label={github.aria}
+                   data-funnel="star_exit"
+-                  onClick={() => setOpen(false)}
++                  onClick={closeImmediately}
+                 >
+                   <span>{github.label}{github.count !== null && <span className="tabular"> · {github.count}</span>}</span>
+                   <Icon name="chevron-right" className="nav-icon mm-link-chevron icon-flip" />
+@@ -215,7 +217,7 @@ export function MobileMenu({
+                 <li>
+                   <Link
+                     href={signIn.href}
+-                    onClick={() => setOpen(false)}
++                    onClick={closeImmediately}
+                     className="mm-link"
+                     aria-current={signIn.href === currentHref ? "page" : undefined}
+                   >
+@@ -228,7 +230,7 @@ export function MobileMenu({
+ 
+             <Link
+               href={installHref}
+-              onClick={() => setOpen(false)}
++              onClick={closeImmediately}
+               className="mm-action paper-install-cta"
+             >
+               <ArrowLabel text={installLabel} />
 ```
 
 ---
 
-### Incident Patch 3: `d612e93e` (2026-12-01)
-**Commit Message**: chore(changelog): sync crates/tui/CHANGELOG.md with root CHANGELOG.md
+### Incident Patch 3: `584c5fde` (2026-12-01)
+**Commit Message**: fix(tui): deduplicate FleetSetupView::handle_paste after #7616
 
-Fixes Version drift check on PR #7603 (check-versions.sh --range-audit-advisory clean).
+No-behaviour-change: keep #7616's model_filter_changed()-backed handle_paste implementation and both paste unit tests cleanly.
 
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+Checks: cargo test -p codewhale-tui --lib --locked -- model_step_filter_consumes_paste_while_focused fleet_setup_handle_paste (2 passed; 0 failed).
+
+**File**: `crates/tui/src/tui/views/fleet_setup.rs` (modified, +0/-16)
 ```diff
-@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -2096,22 +2096,6 @@ impl ModalView for FleetSetupView {
+         ViewAction::None
+     }
  
- ### Changed
- 
-+- **Trimmed default starter skills (generation 24):** moved optional consumer/lifestyle skills (`flights`, `image-search`, `money`, `photos`, `podcast`, `shopping`, `spotify`, `tts`) out of Core's default bundled starter pack so new sessions start with a leaner system prompt; existing unmodified copies stay in place cleanly across upgrades, and they remain available via the `everyday-skills` marketplace plugin.
- - **Effortless ChatGPT account switching:** `codewhale auth chatgpt-revoke` clears cached dynamic OAuth client registrations in `chatgpt-host.json`, interactive ChatGPT login starts fresh without pinning a previous `login_hint`, and `--reauth` forces a clean re-authentication flow.
- - **The plugin runtime is now called the plugin host:** `/plugin` status, tool, command and hook messages, approval cards, `codewhale doctor`, the docs, the feature table, the translations in 14 languages and the bundled plugin-creator skill say "plugin host" and "plugin" where they said "extension host" and "extension" (an untouched copy of the skill updates; an edited one stays as it is). The bundled first-party catalog (marketplace revision `2138f8b`) says plugin in its own description and in the Hello Extension sample's. The `[extension_host]` setting, `--enable extension_host`, the `/extensions` alias, `extension:<id>` origins and the sample's name are unchanged, and an error raised by a plugin still ends "(extension error N)".
- 
+-    fn handle_paste(&mut self, text: &str) -> bool {
+-        if self.step != Step::Model || !self.model_filter_active {
+-            return false;
+-        }
+-        let sanitized = text
+-            .trim_end_matches(['\r', '\n'])
+-            .replace("\r\n", "\n")
+-            .replace(char::is_control, " ");
+-        self.model_query.push_str(&sanitized);
+-        self.model_idx = 0;
+-        if self.composition_decision != CompositionDecision::Pending {
+-            self.composition_decision = CompositionDecision::Edited;
+-        }
+-        true
+-    }
+-
+     fn handle_key(&mut self, key: KeyEvent) -> ViewAction {
+         // Model-step filter input captures keystrokes while active (#4639).
+         if self.step == Step::Model && self.model_filter_active {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7604** (2026-12-01): Keep spaces in hotbar search (@NieZhuZhu)
-- **PR #7603** (2026-12-01): feat(skills): move 8 optional lifestyle skills out of Core default starter pack (generation 24) (@Hmbown)
-- **PR #7602** (2026-12-01): Fix paste in the F1 help filter (@NieZhuZhu)
-- **PR #7601** (2026-11-30): fix(tui): accept paste in command search (@NieZhuZhu)
-- **PR #7600** (closed): web: repin the membership terms draft to compute minutes (@Hmbown)
-- **PR #7599** (2026-12-01): fix(tui): keep the selected file visible in short terminals (@NieZhuZhu)
+- **PR #7634** (2026-12-01): fix(telegram): preserve Markdown link examples in inline code (@NieZhuZhu)
+- **PR #7633** (2026-12-01): Fix docs search on browsers with older abort APIs (@NieZhuZhu)
+- **PR #7632** (2026-12-01): fix(bridge): accept named choices in multi-select answers (@NieZhuZhu)
+- **PR #7631** (2026-12-01): fix(runtime-sdk): allow cancelling an idle Fleet event stream (@NieZhuZhu)
+- **PR #7630** (2026-12-01): fix(tui): accept pasted model filters in saved fleets (@NieZhuZhu)
+- **PR #7629** (2026-12-01): fix(web): preserve the current section when switching languages (@NieZhuZhu)
 
 ---
 
@@ -2647,58 +2472,31 @@ Fixes Version drift check on PR #7603 (check-versions.sh --range-audit-advisory 
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. acp): clear stopped-session thought_level on model switch and roll back partial 
+## X. web: add trust/security aliases, zh-CN/zh-Hans locale folding, and changelog nav
 
 **RULE**:
-When implementing operations in `crates/app-server/src/runtime_api/tests/external_agent_options.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/lib/docs-ia.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3790672`: acp): clear stopped-session thought_level on model switch and roll back partial SetChoices. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0f33702b`: web: add trust/security aliases, zh-CN/zh-Hans locale folding, and changelog nav link. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/app-server/src/runtime_api/tests/external_agent_options.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/lib/docs-ia.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let long_valid_len = "x".repeat(100);
-    let long_unoffered = client
-        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
-        .json(&json!({"thought_level": long_valid_len}))
-        .send()
-        .await?;
-    assert_eq!(long_unoffered.status(), HttpStatus::FAILED_DEPENDENCY);
-    let long_unoffered_body: Value = long_unoffered.json().await?;
-    assert_eq!(long_unoffered_body["error"]["code"], "choice_not_offered");
-
-    let too_long_thought = client
-        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
-        .json(&json!({"thought_level": "x".repeat(129)}))
-        .send()
-        .await?;
-    assert_eq!(too_long_thought.status(), HttpStatus::BAD_REQUEST);
-
-    let combined_failed = client
-        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
-        .json(&json!({"model": values[0], "thought_level": "invalid"}))
-        .send()
-        .await?;
-    assert_eq!(combined_failed.status(), HttpStatus::FAILED_DEPENDENCY);
-    let combined_failed_body: Value = combined_failed.json().await?;
-    assert_eq!(combined_failed_body["error"]["code"], "choice_not_offered");
-
-    let after_rollback_summaries: Vec<Value> = client
-        .get(format!("
+    expect(reference).toEqual(["docs", "models", "plugins", "app", "changelog", "contribute"]);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    expect(reference).toEqual(["docs", "models", "plugins", "app", "contribute"]);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3790672` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0f33702b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

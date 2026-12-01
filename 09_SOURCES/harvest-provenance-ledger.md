@@ -15019,3 +15019,8 @@ Every entry in this ledger must capture:
 | `learn-github-zeromicro-go-zero` | `https://github.com/zeromicro/go-zero` | `2dfffdfa` | Multi-dimensional audit evidence | 2026-12-01T13:13:46.642Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `8ad29bfa` | Multi-dimensional audit evidence | 2026-12-01T13:13:53.248Z |
 | `learn-dom-d-8631e2bd` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-12-01T13:14:27.179Z |
+| `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-01T13:23:26.139Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `06a7cb0a` | Multi-dimensional audit evidence | 2026-12-01T13:23:30.299Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `4b6fbb1a` | Multi-dimensional audit evidence | 2026-12-01T13:23:34.431Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `13ef7915` | Multi-dimensional audit evidence | 2026-12-01T13:23:37.982Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `e546a047` | Multi-dimensional audit evidence | 2026-12-01T13:23:41.271Z |

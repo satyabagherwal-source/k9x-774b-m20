@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T13:14:28.007Z",
+  "last_updated": "2026-12-01T13:23:49.348Z",
   "total_records": 3089,
   "domains": {
     "A": {
@@ -8904,8 +8904,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "cb741a948ea51e0e8a1185bb2ffb22177949b202e55223392a966f17b6980e37",
-      "created_at": "2026-12-01T10:23:52.220Z"
+      "content_hash": "7b3274f6ab9b65331b818cd2a9d047265ff6f0cc70ea499434bc7123bbbe628b",
+      "created_at": "2026-12-01T13:23:49.348Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11130,8 +11130,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "b550c448bda3db384518e18f8f87e6c2a92f09147b7c773a67fe3a495614cfb0",
-      "created_at": "2026-12-01T00:05:58.136Z"
+      "content_hash": "3bdf07b81be5c75517b55e87bf24cf0fcc6ec609c2c0aa6dc106630f24884c19",
+      "created_at": "2026-12-01T13:23:41.836Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -11391,8 +11391,8 @@
       "title": "Architecture Intelligence: zulip/zulip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-architecture-intelligence-zulip-zulip-core-invariants.md",
       "repository": "zulip/zulip",
-      "content_hash": "621bb489ae7e5ed2b814b153ffb9a1a9a42a77f5e1822554d1763ba04ef82814",
-      "created_at": "2026-11-30T03:25:07.638Z"
+      "content_hash": "5fecb63898055b09434167ec96ce968ed28e8163c3440cdc38e058b33360bf8f",
+      "created_at": "2026-12-01T13:23:35.019Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-core-invariants",
@@ -16930,8 +16930,8 @@
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "d5c7847779c39ee2b7d2be5c566b7649d060df1913d20a0725ee7802377309c0",
-      "created_at": "2026-12-01T05:28:35.481Z"
+      "content_hash": "da294a68ab60eed99ca80c0e41aec8ca3b83b3a8e3a96992ba2b84611229ea58",
+      "created_at": "2026-12-01T13:23:30.897Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -19421,8 +19421,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "ce161326d521901b59b2bb23229a713280a2c0636adf9046250996f8fb46ec59",
-      "created_at": "2026-12-01T05:28:43.034Z"
+      "content_hash": "5eef93022490811e48b6dd44481335cbc58fbd187b592757118781f6c66394f0",
+      "created_at": "2026-12-01T13:23:46.649Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -30495,8 +30495,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-3-Diarization Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-3-diarization-research-knowledge-intelligence-nvidia-nemotron.md",
       "repository": "nvidia/Nemotron-3-Diarization",
-      "content_hash": "49ee979f5b732c600e6adddbf2b34f2291ffc54f536e8fa960192377d9452d38",
-      "created_at": "2026-11-30T03:25:00.363Z"
+      "content_hash": "f806b190c86b7b7880babca3b30ad3490eb04c0cadbeef6ff7c575d81c433f83",
+      "created_at": "2026-12-01T13:23:26.437Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-3-diarization-learnings-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-3-diarization-learnings-core-",
@@ -30504,8 +30504,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-3-diarization-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-3-diarization-learnings-research-knowledge-intelligence-hf-nv.md",
       "repository": "hf-nvidia-nemotron-3-diarization-learnings",
-      "content_hash": "972b2d519cf9033f44f9e3a0d1c70eb7433a2273b38ce9f9cec744f434ca1e77",
-      "created_at": "2026-11-30T03:25:18.571Z"
+      "content_hash": "23d4ae83a5d519ff19e087ccab96ec896eeb6adc11a0526e3bd18d6434ad4220",
+      "created_at": "2026-12-01T13:23:47.961Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lightricks-ltx-2-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lightricks-ltx-2-5-core-invariants",
@@ -32653,8 +32653,8 @@
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "repository": "RustCrypto/hashes",
-      "content_hash": "7ab81d732be0bd1cd6601c6b4cdc0c79bf5c41289ffeedda082317d472298e40",
-      "created_at": "2026-11-30T18:26:26.944Z"
+      "content_hash": "7231df6801fce0253b2674f3554d1d2bbbbb86e5ce47e65a50775df97ed8df42",
+      "created_at": "2026-12-01T13:23:38.614Z"
     },
     "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rustcrypto-hashes-learnings-core-invariants",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T13:13:57.717Z",
+  "last_updated": "2026-12-01T13:23:49.013Z",
   "directives": [
     {
       "id": "CD-001",
@@ -89482,6 +89482,72 @@
       "source_repo": "zeromicro-go-zero-learnings",
       "source_commit": "HEAD",
       "staged_file": "11_INBOX/candidate-directives/CD-XC5W-deps-bump-github-codeql-action-from-4-39-4-to-4-39-5.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9M7N",
+      "directive_title": "add trust/security aliases, zh-CN/zh-Hans locale folding, and changelog nav",
+      "source_repo": "codewhale-hq/Codewhale",
+      "source_commit": "06a7cb0a",
+      "staged_file": "11_INBOX/candidate-directives/CD-9M7N-add-trust-security-aliases-zh-cn-zh-hans-locale-folding-and-changelog-nav.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9PE6",
+      "directive_title": "Fix crash when sending to remote servers.",
+      "source_repo": "zulip/zulip",
+      "source_commit": "4b6fbb1a",
+      "staged_file": "11_INBOX/candidate-directives/CD-9PE6-fix-crash-when-sending-to-remote-servers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9S6V",
+      "directive_title": "fix zeroization of `key_block`",
+      "source_repo": "RustCrypto/hashes",
+      "source_commit": "13ef7915",
+      "staged_file": "11_INBOX/candidate-directives/CD-9S6V-fix-zeroization-of-key_block.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-9UOC",
+      "directive_title": "decode OOXML escaped characters in XLSX cells",
+      "source_repo": "t8y2/dbx",
+      "source_commit": "e546a047",
+      "staged_file": "11_INBOX/candidate-directives/CD-9UOC-decode-ooxml-escaped-characters-in-xlsx-cells.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-9YDD",
+      "directive_title": "web: add trust/security aliases, zh-CN/zh-Hans locale folding, and changelog nav",
+      "source_repo": "hmbown-codewhale-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-9YDD-web-add-trust-security-aliases-zh-cn-zh-hans-locale-folding-and-changelog-nav.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-A0ET",
+      "directive_title": "send_custom_email: Fix crash when sending to remote servers.",
+      "source_repo": "zulip-zulip-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-A0ET-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T13:14:28.007Z",
+  "last_updated": "2026-12-01T13:23:49.586Z",
   "total_verified_learnings": 9176,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28502,
+  "total_items": 28511,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb741a948ea51e0e8a1185bb2ffb22177949b202e55223392a966f17b6980e37",
+      "content_hash": "7b3274f6ab9b65331b818cd2a9d047265ff6f0cc70ea499434bc7123bbbe628b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T10:23:52.220Z"
+      "persisted_at": "2026-12-01T13:23:49.348Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "4dae1a9eea891888ae4a71f8d0218dc1f8153ba2e4f324879e114a55924b64ad",
+      "content_hash": "4b29f33f407825c211d650a30e3487f7a2318a43fc209d6e1f8c0e73368ae7a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T10:23:52.445Z"
+      "persisted_at": "2026-12-01T13:23:49.586Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -214821,8 +214821,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "a9c49736",
-      "content_hash": "2a1daabe69fd4548c21cad1460cd43908962c3e8ccc20a57348efdc828676814",
+      "source_version": "e546a047",
+      "content_hash": "a2e5ecf37e7b75b6950ffcf28e7b8d7d3358f784daaa976f55414c09fbd7b433",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -214920,6 +214920,11 @@
           "number": 11323,
           "title": "sync DuckDB driver lockfile with dbx-core hmac dependency",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11577,
+          "title": "decode OOXML escaped characters in XLSX cells",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214927,7 +214932,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T03:25:13.807Z",
+      "verified_at": "2026-12-01T13:23:40.924Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214969,10 +214974,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "f3532cfc",
-      "content_hash": "b550c448bda3db384518e18f8f87e6c2a92f09147b7c773a67fe3a495614cfb0",
+      "source_version": "e546a047",
+      "content_hash": "3bdf07b81be5c75517b55e87bf24cf0fcc6ec609c2c0aa6dc106630f24884c19",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T00:05:58.136Z"
+      "persisted_at": "2026-12-01T13:23:41.836Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -214981,10 +214986,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "f3532cfc",
-      "content_hash": "b2fc859e4ba515e79acf5b039f9a8bb798945d06cc4e922ca59aeda88637e3c2",
+      "source_version": "e546a047",
+      "content_hash": "3a012389fc2a2ee8f39d025f0e63b8cbed20e252e78eb106f7a6d6f7b5617c05",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T00:05:58.414Z"
+      "persisted_at": "2026-12-01T13:23:42.080Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -215613,8 +215618,8 @@
       "slug": "zulip-zulip",
       "platform": "github",
       "source_url": "https://github.com/zulip/zulip",
-      "source_version": "19ff2f9a",
-      "content_hash": "455bd2a6fd123911045b5e061aae43919189a372f60c5fdcd61af5bce0b0f7ab",
+      "source_version": "4b6fbb1a",
+      "content_hash": "472320fc69622067e4c5e8f374edcc7db11803dcfa2f27ac9f246e07d9800483",
       "dossier_path": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "promoted_rules": [
@@ -215647,6 +215652,11 @@
           "number": 11322,
           "title": "Set timeout for all \"Failed to create video call\" errors.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11576,
+          "title": "Fix crash when sending to remote servers.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215654,7 +215664,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T03:25:06.597Z",
+      "verified_at": "2026-12-01T13:23:34.134Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215696,10 +215706,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-architecture-intelligence-zulip-zulip-core-invariants.md",
       "title": "Architecture Intelligence: zulip/zulip Core Invariants",
       "repository": "zulip/zulip",
-      "source_version": "19ff2f9a",
-      "content_hash": "621bb489ae7e5ed2b814b153ffb9a1a9a42a77f5e1822554d1763ba04ef82814",
+      "source_version": "4b6fbb1a",
+      "content_hash": "5fecb63898055b09434167ec96ce968ed28e8163c3440cdc38e058b33360bf8f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T03:25:07.638Z"
+      "persisted_at": "2026-12-01T13:23:35.019Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip",
@@ -215708,10 +215718,10 @@
       "relative_path": "08_VERIFICATION/zulip-zulip-verification-protocol-empirical-defect-shield-for-zulip-zulip.md",
       "title": "Verification Protocol: Empirical Defect Shield for zulip/zulip",
       "repository": "zulip/zulip",
-      "source_version": "19ff2f9a",
-      "content_hash": "8f5f7034cce09e7fd3d30e93a188213cc69691397415a36e257a54683206d7ad",
+      "source_version": "4b6fbb1a",
+      "content_hash": "93fed886838fd3e9eea9378e3525160389f16e9dc9c510a1f678e0a4a3349432",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T03:25:07.928Z"
+      "persisted_at": "2026-12-01T13:23:35.345Z"
     },
     "learn-github-opentofu-opentofu": {
       "learning_id": "learn-github-opentofu-opentofu",
@@ -234781,8 +234791,8 @@
       "slug": "hmbown-codewhale",
       "platform": "github",
       "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "fe4d29f1",
-      "content_hash": "f9431520f952ab2ffe5b8df321b06e737a0e58156c3dfb1204b1cba7dd2290d7",
+      "source_version": "06a7cb0a",
+      "content_hash": "ea679fab0f92fc5f6675766d7f7664221c6bae86b1ce60b95252ee615b2e2ab3",
       "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
@@ -234910,6 +234920,11 @@
           "number": 11515,
           "title": "clear stopped-session thought_level on model switch and roll back partial",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11575,
+          "title": "add trust/security aliases, zh-CN/zh-Hans locale folding, and changelog nav",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234917,7 +234932,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T05:28:34.705Z",
+      "verified_at": "2026-12-01T13:23:29.982Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234959,10 +234974,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "fe4d29f1",
-      "content_hash": "d5c7847779c39ee2b7d2be5c566b7649d060df1913d20a0725ee7802377309c0",
+      "source_version": "06a7cb0a",
+      "content_hash": "da294a68ab60eed99ca80c0e41aec8ca3b83b3a8e3a96992ba2b84611229ea58",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T05:28:35.481Z"
+      "persisted_at": "2026-12-01T13:23:30.897Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
@@ -234971,10 +234986,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "fe4d29f1",
-      "content_hash": "b4db1846d2f6615348f0eb895ed5a24d96e6666f0117b875941b330ea92480d8",
+      "source_version": "06a7cb0a",
+      "content_hash": "9de57226c6967eaf6b911700e7f96747bc23c5f59fa60e70a05ed7b767afc09a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T05:28:35.689Z"
+      "persisted_at": "2026-12-01T13:23:31.429Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
@@ -234983,10 +234998,10 @@
       "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "fe4d29f1",
-      "content_hash": "fac8fccd7e1cc83a025e03fdfe5d21ff879ff378c467df14ad17cb81cdd3fb8e",
+      "source_version": "06a7cb0a",
+      "content_hash": "ff849565471233c4d0cfb6cbabdc0ab85d3e5f975a837d8b639b6de8a6339af2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:28:35.871Z"
+      "persisted_at": "2026-12-01T13:23:31.660Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -244423,10 +244438,10 @@
       "relative_path": "12_DECISIONS/ADR-hmbown-codewhale-adr-subsystem-boundary-modular-decoupling-in-codewhale-hq-codew.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "8838e415",
-      "content_hash": "8db3e8e54269872e0365037c82061872ecc3aa6c45e9863f65b33f0fdaabc612",
+      "source_version": "06a7cb0a",
+      "content_hash": "858a7cca4972f98aa19507a01ba6e3a02276ad4115e92a993a767d235fadcddb",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T14:53:26.440Z"
+      "persisted_at": "2026-12-01T13:23:31.212Z"
     },
     "learn-github-apollographql-apollo-kotlin": {
       "learning_id": "learn-github-apollographql-apollo-kotlin",
@@ -244576,9 +244591,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce161326d521901b59b2bb23229a713280a2c0636adf9046250996f8fb46ec59",
+      "content_hash": "5eef93022490811e48b6dd44481335cbc58fbd187b592757118781f6c66394f0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T05:28:43.034Z"
+      "persisted_at": "2026-12-01T13:23:46.649Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -244588,9 +244603,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "6209717d458e32a7a85f39bc5646cfc0d0044720b141f7d71ab820865f84abf7",
+      "content_hash": "f122dcce38819d4a2dd2db298d4e6c266215e2e5d8e2f78180283a361871f212",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T14:53:34.742Z"
+      "persisted_at": "2026-12-01T13:23:46.952Z"
     },
     "agent_contract-agent-contract-hmbown-codewhale-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-hmbown-codewhale-learnings-autonomous-specialist-persona",
@@ -244600,9 +244615,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5b60828477884a52feddc4cfcb77b1ec63f0528291ef7548f59aeed4c5f8a01",
+      "content_hash": "94236adc381a56e8183c49ec41ecec17633bf71c77ccceac166cbab8bfa8f9ab",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T05:28:43.252Z"
+      "persisted_at": "2026-12-01T13:23:47.167Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -244612,9 +244627,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "1fc0ec5bc46c3842fdfd7132bf0304944e0b7149b93fcd53f47449993c9a6c6d",
+      "content_hash": "4995830b744ccf2306ad34818f4c6c75fa0e5564dec9e1750c084f707f68b258",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:28:43.428Z"
+      "persisted_at": "2026-12-01T13:23:47.399Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -290380,7 +290395,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "ad426b0ed3ae4ab828204d415615cf194d9448f2795e80992da01c174ea5f75e",
+      "content_hash": "32ec039c1959cc06cd30c0055226c2aa85fee64e9a5845d4edc08e226e8099db",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "promoted_rules": [],
@@ -290389,7 +290404,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T03:24:59.625Z",
+      "verified_at": "2026-12-01T13:23:25.774Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -290406,9 +290421,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-3-Diarization Core Invariants",
       "repository": "nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "49ee979f5b732c600e6adddbf2b34f2291ffc54f536e8fa960192377d9452d38",
+      "content_hash": "f806b190c86b7b7880babca3b30ad3490eb04c0cadbeef6ff7c575d81c433f83",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T03:25:00.363Z"
+      "persisted_at": "2026-12-01T13:23:26.437Z"
     },
     "rule-9100": {
       "learning_id": "rule-9100",
@@ -290444,9 +290459,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-3-diarization-learnings Core Invariants",
       "repository": "hf-nvidia-nemotron-3-diarization-learnings",
       "source_version": "HEAD",
-      "content_hash": "972b2d519cf9033f44f9e3a0d1c70eb7433a2273b38ce9f9cec744f434ca1e77",
+      "content_hash": "23d4ae83a5d519ff19e087ccab96ec896eeb6adc11a0526e3bd18d6434ad4220",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T03:25:18.571Z"
+      "persisted_at": "2026-12-01T13:23:47.961Z"
     },
     "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait": {
       "item_id": "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait",
@@ -298847,8 +298862,8 @@
       "slug": "rustcrypto-hashes",
       "platform": "github",
       "source_url": "https://github.com/RustCrypto/hashes",
-      "source_version": "c930667c",
-      "content_hash": "df417ad7eb37df011d0867870845bd43b24cfed0c003fc9aa6bdd7a18726140f",
+      "source_version": "13ef7915",
+      "content_hash": "76eaed3e63b8ca6d91c8c1de1f97fda4e4b1e30f34827d58c382de5aad1decaa",
       "dossier_path": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md",
       "promoted_rules": [
@@ -298888,7 +298903,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T18:26:25.920Z",
+      "verified_at": "2026-12-01T13:23:37.658Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298930,10 +298945,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rustcrypto-hashes-architecture-intelligence-rustcrypto-hashes-core-invariants.md",
       "title": "Architecture Intelligence: RustCrypto/hashes Core Invariants",
       "repository": "RustCrypto/hashes",
-      "source_version": "c930667c",
-      "content_hash": "7ab81d732be0bd1cd6601c6b4cdc0c79bf5c41289ffeedda082317d472298e40",
+      "source_version": "13ef7915",
+      "content_hash": "7231df6801fce0253b2674f3554d1d2bbbbb86e5ce47e65a50775df97ed8df42",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T18:26:26.944Z"
+      "persisted_at": "2026-12-01T13:23:38.614Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustcrypto-hashes",
@@ -298942,10 +298957,10 @@
       "relative_path": "08_VERIFICATION/rustcrypto-hashes-verification-protocol-empirical-defect-shield-for-rustcrypto-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for RustCrypto/hashes",
       "repository": "RustCrypto/hashes",
-      "source_version": "c930667c",
-      "content_hash": "7f0bbbe14ac44ad6a28ba90622a52461089b6f7828e2320b1b1cd4120f0c9391",
+      "source_version": "13ef7915",
+      "content_hash": "204e995cf7481dc22267f7569698562e13306afaa2c7262143bfc7c75a29fc42",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:26:27.236Z"
+      "persisted_at": "2026-12-01T13:23:38.915Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-o2sh-onefetch-learnings",
@@ -393193,6 +393208,120 @@
       "content_hash": "fe28b3a373bc3453a3ac280310c00c086fdf7c4587295ba8111668717729b656",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T13:13:57.717Z"
+    },
+    "rule-11575": {
+      "learning_id": "rule-11575",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11575,
+      "title": "add trust/security aliases, zh-CN/zh-Hans locale folding, and changelog nav",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "06a7cb0a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T13:23:29.982Z"
+    },
+    "candidate_directive-add-trust-security-aliases-zh-cn-zh-hans-locale-folding-and-changelog-nav": {
+      "item_id": "candidate_directive-add-trust-security-aliases-zh-cn-zh-hans-locale-folding-and-changelog-nav",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9M7N-add-trust-security-aliases-zh-cn-zh-hans-locale-folding-and-changelog-nav.md",
+      "title": "add trust/security aliases, zh-CN/zh-Hans locale folding, and changelog nav",
+      "repository": "codewhale-hq/Codewhale",
+      "source_version": "06a7cb0a",
+      "content_hash": "9166dfcc5f2a97a786fcae31f612764ef63844d0cc6e15e7825e47fe2617f778",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T13:23:30.618Z"
+    },
+    "rule-11576": {
+      "learning_id": "rule-11576",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11576,
+      "title": "Fix crash when sending to remote servers.",
+      "source_url": "https://github.com/zulip/zulip",
+      "source_version": "4b6fbb1a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T13:23:34.134Z"
+    },
+    "candidate_directive-fix-crash-when-sending-to-remote-servers": {
+      "item_id": "candidate_directive-fix-crash-when-sending-to-remote-servers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9PE6-fix-crash-when-sending-to-remote-servers.md",
+      "title": "Fix crash when sending to remote servers.",
+      "repository": "zulip/zulip",
+      "source_version": "4b6fbb1a",
+      "content_hash": "55cac1d0d79f032472d3b21baa2ede8e224550f1f7bd76b53f15181289027059",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T13:23:34.736Z"
+    },
+    "candidate_directive-fix-zeroization-of-key_block": {
+      "item_id": "candidate_directive-fix-zeroization-of-key_block",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9S6V-fix-zeroization-of-key_block.md",
+      "title": "fix zeroization of `key_block`",
+      "repository": "RustCrypto/hashes",
+      "source_version": "13ef7915",
+      "content_hash": "3cfcf247d06080babfe5346629806ad4b4e91fbfb7579d57f440588fdc0520a8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T13:23:38.360Z"
+    },
+    "rule-11577": {
+      "learning_id": "rule-11577",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11577,
+      "title": "decode OOXML escaped characters in XLSX cells",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "e546a047",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T13:23:40.924Z"
+    },
+    "candidate_directive-decode-ooxml-escaped-characters-in-xlsx-cells": {
+      "item_id": "candidate_directive-decode-ooxml-escaped-characters-in-xlsx-cells",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9UOC-decode-ooxml-escaped-characters-in-xlsx-cells.md",
+      "title": "decode OOXML escaped characters in XLSX cells",
+      "repository": "t8y2/dbx",
+      "source_version": "e546a047",
+      "content_hash": "9af9101de602af648b609c707829fa663597df49c94891cc9c068d28b1f16599",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T13:23:41.586Z"
+    },
+    "candidate_directive-web-add-trust-security-aliases-zh-cn-zh-hans-locale-folding-and-changelog-nav": {
+      "item_id": "candidate_directive-web-add-trust-security-aliases-zh-cn-zh-hans-locale-folding-and-changelog-nav",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9YDD-web-add-trust-security-aliases-zh-cn-zh-hans-locale-folding-and-changelog-nav.md",
+      "title": "web: add trust/security aliases, zh-CN/zh-Hans locale folding, and changelog nav",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cf6366e946b9f70682c012286991c99d5149c593dc362684baca603f4284ceb4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T13:23:46.376Z"
+    },
+    "candidate_directive-send_custom_email-fix-crash-when-sending-to-remote-servers": {
+      "item_id": "candidate_directive-send_custom_email-fix-crash-when-sending-to-remote-servers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-A0ET-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "title": "send_custom_email: Fix crash when sending to remote servers.",
+      "repository": "zulip-zulip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7afa1a3640067e0b5103f73afc4bb2afb6a36979bbfa2ae02d058fc73d03b803",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T13:23:49.013Z"
     }
   },
   "ai-builder-brain": {

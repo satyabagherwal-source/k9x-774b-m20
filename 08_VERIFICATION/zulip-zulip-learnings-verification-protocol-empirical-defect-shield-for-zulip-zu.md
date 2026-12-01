@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T10:23:51.868Z",
+  "timestamp": "2026-12-01T13:23:48.876Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zulip-zulip-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zulip-zulip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T10:23:51.868Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T13:23:48.876Z`  
 > **Learning ID**: `LEARN-EVO-zulip-zulip-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source**: github ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
-> **Source Version**: `19ff2f9a`  
+> **Source Version**: `4b6fbb1a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T03:25:05.325Z  
+> **Timestamp**: 2026-12-01T13:23:33.061Z  
 > **Learning ID**: `learn-github-zulip-zulip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T03:25:05.318Z  
+> **Harvest Timestamp**: 2026-12-01T13:23:33.056Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26340 stars
+- **Stars / Engagement**: 26350 stars
 
 ---
 
@@ -1259,32 +1259,193 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `19ff2f9a` (2026-11-24)
-**Commit Message**: calls: Set timeout for all "Failed to create video call" errors.
+### Incident Patch 1: `37e4db3e` (2026-11-24)
+**Commit Message**: send_custom_email: Fix crash when sending to remote servers.
 
-The other two callers of ui_report.generic_embed_error in the
-compose_call_ui module pass a timeout for the error banner, so
-we make that consistent here.
+Since 3310aed462 added --from-address, every run with
+--remote-servers, including --dry-run, crashed before sending
+anything with a TypeError ("got multiple values for keyword
+argument 'from_address'"). The command always passes from_address,
+which is None unless --from-address is given, and
+send_custom_server_email passed its own.
 
-**File**: `web/src/compose_call_ui.ts` (modified, +1/-0)
+Remote-server emails now come from --from-address if given, and
+from BILLING_SUPPORT_EMAIL otherwise, as before.
+
+**File**: `zerver/lib/send_email.py` (modified, +4/-1)
 ```diff
-@@ -160,6 +160,7 @@ export function generate_and_insert_audio_or_video_call_link(
-                 } else if (status !== "abort") {
-                     ui_report.generic_embed_error(
-                         $t_html({defaultMessage: "Failed to create video call."}),
-+                        2000,
-                     );
-                 }
-             };
+@@ -816,8 +816,11 @@ def send_custom_server_email(
+         generate_confirmation_link_for_server_deactivation,
+     )
+ 
++    # The management command always gives from_address. Its value is
++    # None if the user does not give --from-address.
++    from_address = options.get("from_address") or BILLING_SUPPORT_EMAIL
+     email_sender = custom_email_sender(
+-        **options, dry_run=dry_run, from_address=BILLING_SUPPORT_EMAIL
++        **(options | {"from_address": from_address}), dry_run=dry_run
+     )
+ 
+     for server in remote_servers:
+```
+
+**File**: `zerver/tests/test_management_commands.py` (modified, +29/-0)
+```diff
+@@ -10,6 +10,7 @@
+ 
+ from django.apps import apps
+ from django.conf import settings
++from django.core import mail
+ from django.core.management import call_command, find_commands
+ from django.core.management.base import BaseCommand, CommandError
+ from django.db.models import Q
+@@ -18,6 +19,7 @@
+ from typing_extensions import override
+ 
+ from confirmation.models import Confirmation, generate_realm_creation_url
++from corporate.lib.stripe import BILLING_SUPPORT_EMAIL
+ from zerver.actions.create_user import do_create_user
+ from zerver.actions.user_settings import do_change_user_setting
+ from zerver.lib.management import ZulipBaseCommand, skip_unless_locked
+@@ -621,6 +623,33 @@ def test_custom_email_with_dry_run(self) -> None:
+         audit_logs = RealmAuditLog.objects.filter(event_type=AuditLogEventType.CUSTOM_EMAIL_SENT)
+         self.assert_length(audit_logs, 0)
+ 
++    def test_custom_email_to_remote_servers(self) -> None:
++        path = "zerver/tests/fixtures/email/custom_emails/email_base_headers_custom_test.md"
++
++        call_command(
++            self.COMMAND_NAME,
++            "--remote-servers",
++            f"--path={path}",
++            "--campaign-name=test_remote_servers",
++        )
++        self.assert_length(mail.outbox, 1)
++        msg = mail.outbox[0]
++        self.assertEqual(msg.to, ["remotezulipserver@zulip.com"])
++        self.assertEqual(msg.extra_headers["From"], f"TestFrom <{BILLING_SUPPORT_EMAIL}>")
++
++        mail.outbox = []
++        call_command(
++            self.COMMAND_NAME,
++            "--remote-servers",
++            f"--path={path}",
++            "--campaign-name=test_remote_servers",
++            "--from-address=security@example.com",
++        )
++        self.assert_length(mail.outbox, 1)
++        msg = mail.outbox[0]
++        self.assertEqual(msg.to, ["remotezulipserver@zulip.com"])
++        self.assertEqual(msg.extra_headers["From"], "TestFrom <security@example.com>")
++
+     def test_custom_email_duplicate_prevention_by_user(self) -> None:
+         path = "zerver/tests/fixtures/email/custom_emails/email_base_headers_custom_test.md"
+ 
+```
+
+---
+
+### Incident Patch 2: `2f82739d` (2026-11-29)
+**Commit Message**: narrow: Fix 500 for narrow operands containing null bytes.
+
+A narrow operand containing a null byte, for example in a search,
+made fetching messages fail with a 500, because PostgreSQL text
+can't contain null bytes. The web app showed a connection error and
+kept retrying the request.
+
+Reject such operands with a 400, as we already do for message
+content and draft topics. The channel, topic, sender, dm,
+dm-including and mentions operators failed the same way.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `zerver/lib/narrow.py` (modified, +3/-0)
+```diff
+@@ -128,6 +128,9 @@ def validate_terms(self) -> "NarrowParameter":
+         except ValidationError as error:
+             raise JsonableError(error.message)
+ 
++        if isinstance(self.operand, str) and "\x00" in self.operand:
++            raise JsonableError(_("Narrow operand must not contain null bytes"))
++
+         # whitelist the fields we care about for now
+         return self
+ 
+```
+
+**File**: `zerver/tests/test_message_fetch.py` (modified, +10/-0)
+```diff
+@@ -4265,6 +4265,16 @@ def test_invalid_narrow_operand_in_dict(self) -> None:
+         invalid_operands = [InvalidParam(value="", expected_error="operand cannot be blank.")]
+         self.exercise_bad_narrow_operand_using_dict_api("search", invalid_operands)
+ 
++    def test_bad_narrow_operand_with_null_bytes(self) -> None:
++        self.login("hamlet")
++        invalid_operands = [
++            InvalidParam(
++                value="Verona\x00", expected_error="Narrow operand must not contain null bytes"
++            )
++        ]
++        for operator in ["search", "channel", "topic", "sender", "dm", "dm-including", "mentions"]:
++            self.exercise_bad_narrow_operand_using_dict_api(operator, invalid_operands)
++
+     # The exercise_bad_narrow_operand helper method uses legacy tuple format to
+     # test bad narrow, this method uses the current dict API format
+     def exercise_bad_narrow_operand_using_dict_api(
+```
+
+---
+
+### Incident Patch 3: `d7c7109f` (2026-11-30)
+**Commit Message**: docs: Update Django 6.0 links to 5.2 in schema-migrations guide.
+
+**File**: `docs/subsystems/schema-migrations.md` (modified, +4/-4)
+```diff
+@@ -114,7 +114,7 @@ which merges the two resulting tips; you can make such a merge with
+ `manage.py makemigrations --merge`. Structuring the fork this way
+ makes the migration safe to cherry-pick back into the stable release
+ branch. See Django's [Controlling the order of
+-migrations](https://docs.djangoproject.com/en/6.0/howto/writing-migrations/#controlling-the-order-of-migrations)
++migrations](https://docs.djangoproject.com/en/5.2/howto/writing-migrations/#controlling-the-order-of-migrations)
+ for the underlying `dependencies` / `run_before` mechanics, or
+ `zerver/migrations/0754_merge_20251014_1855.py` for an example of
+ the merge migration that joins the forked tips.
+@@ -173,7 +173,7 @@ A canonical recent example is the trio
+ `0712_alter_realm_topics_policy.py`. Many of the per-stream and
+ per-realm group-permission settings follow this pattern as well.
+ Django's [Migrations that add unique
+-fields](https://docs.djangoproject.com/en/6.0/howto/writing-migrations/#migrations-that-add-unique-fields)
++fields](https://docs.djangoproject.com/en/5.2/howto/writing-migrations/#migrations-that-add-unique-fields)
+ documents the same structural pattern.
+ 
+ For this sequence to be safe on the shared database, two
+@@ -593,7 +593,7 @@ def backfill(apps, schema_editor):
+ See `0765_set_default_can_create_topic_group.py` for a complete
+ example. The considerations:
+ 
+-- **Set [`atomic = False`](https://docs.djangoproject.com/en/6.0/howto/writing-migrations/#non-atomic-migrations)
++- **Set [`atomic = False`](https://docs.djangoproject.com/en/5.2/howto/writing-migrations/#non-atomic-migrations)
+   on the migration class** and wrap each batch in its own
+   `transaction.atomic()`. Django's default per-migration
+   transaction would hold row locks for the entire
+@@ -672,7 +672,7 @@ window. The common cases are:
+ - **A schema reshape where the intermediate state can't be read
+   correctly by either the old or new code.** For example,
+   restructuring a many-to-many relationship (Django's
+-  [worked example](https://docs.djangoproject.com/en/6.0/howto/writing-migrations/#changing-a-manytomanyfield-to-use-a-through-model)
++  [worked example](https://docs.djangoproject.com/en/5.2/howto/writing-migrations/#changing-a-manytomanyfield-to-use-a-through-model)
+   for swapping in a `through` model is a useful reference), or
+   splitting one column's data across two new columns where the
+   previous release expects the original column to be authoritative.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40847** (closed): settings: Remove INLINE_IMAGE_PREVIEW server setting. (@tirupatilakshmidevi6-hub)
 - **PR #40845** (2026-11-29): auth: Document that OIDC providers must verify email addresses. (@mateuszmandera)
 - **PR #40843** (closed): [40842] Fix IndexError on empty PR title and tag name (@udhayan4)
+- **PR #40841** (2026-11-30): narrow: Fix 500 for narrow operands containing null bytes. (@amanagr)
+- **PR #40840** (closed): tusd: Rename TusHTTPRequest.uri field to url. (@shubham5080)
 - **PR #40837** (closed): web: Subscribe to streams by ID (@NIKHIL2K5)
-- **PR #40836** (closed): Fix keyboard navigation for message action buttons (@Nilamma19)
-- **PR #40835** (closed): [ai] topic_popover: Add links to view messages with files or links. (@arnavarya001)
-- **PR #40834** (closed): [ai] stream settings: Refresh browser title after channel renames. (@Pantkartik)
 
 ---
 
@@ -1304,31 +1465,34 @@ we make that consistent here.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. calls: Set timeout for all "Failed to create video call" errors.
+## X. send_custom_email: Fix crash when sending to remote servers.
 
 **RULE**:
-When implementing operations in `web/src/compose_call_ui.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `zerver/lib/send_email.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `19ff2f9a`: calls: Set timeout for all "Failed to create video call" errors.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `37e4db3e`: send_custom_email: Fix crash when sending to remote servers.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/compose_call_ui.ts`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/lib/send_email.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                        2000,
+    # The management command always gives from_address. Its value is
+    # None if the user does not give --from-address.
+    from_address = options.get("from_address") or BILLING_SUPPORT_EMAIL
+        **(options | {"from_address": from_address}), dry_run=dry_run
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        **options, dry_run=dry_run, from_address=BILLING_SUPPORT_EMAIL
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `19ff2f9a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `37e4db3e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

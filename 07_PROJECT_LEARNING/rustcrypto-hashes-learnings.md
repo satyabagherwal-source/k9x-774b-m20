@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source**: github ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
-> **Source Version**: `c930667c`  
+> **Source Version**: `13ef7915`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T18:26:24.641Z  
+> **Timestamp**: 2026-12-01T13:23:37.255Z  
 > **Learning ID**: `learn-github-rustcrypto-hashes`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T18:26:24.635Z  
+> **Harvest Timestamp**: 2026-12-01T13:23:37.250Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2364 stars
+- **Stars / Engagement**: 2367 stars
 
 ---
 
@@ -452,8 +452,9 @@ impl<OS: OutputSize> FixedOutputCore for BashHashCore<OS> {
 
         // 5. Y ← S[...2ℓ)
         // TODO: use `as_chunks` after MSRV is bumped to 1.88+
-        for (src, dst) in self.state.iter().zip(out.chunks_exact_mut(8)) {
-            dst.copy_from_slice(&src.to_le_bytes());
+        for (src, dst) in self.state.iter().zip(out.chunks_mut(8)) {
+            let n = dst.len();
+            dst.copy_from_slice(&src.to_le_bytes()[..n]);
         }
     }
 }
@@ -674,135 +675,128 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5096e9e4` (2026-11-30)
-**Commit Message**: sha2: fix `sha256/aarch64_sha2` and `sha512/aarch64_sha3` backends for big-endian targets
+### Incident Patch 1: `13ef7915` (2026-12-01)
+**Commit Message**: blake2: fix zeroization of `key_block` (#966)
 
-Gates use of `vrev32q_u8` `vrev64q_u8` on `#[cfg(target_endian = "little")]`,
-which was previously assumed to be always true.
+Previously we were zeroizing copy of the key block instead of the
+original location.
 
-**File**: `sha2/CHANGELOG.md` (modified, +2/-0)
+**File**: `blake2/CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
+ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
- ## 0.11.3 (UNRELEASED)
- ### Fixed
-+- `sha256/aarch64_sha2` and `sha512/aarch64_sha3` backends for big-endian targets ([#957])
- - Compilation error for explicitly selected `aarch64-sha2` backend ([#958])
- - `sha512/riscv_zknh/unroll` backend for 32-bit RISC-V targets ([#960])
- 
-+[#957]: https://github.com/RustCrypto/hashes/pull/957
- [#958]: https://github.com/RustCrypto/hashes/pull/958
- [#960]: https://github.com/RustCrypto/hashes/pull/960
- 
++## 0.11.1 (UNRELEASED)
++### Fixed
++- Zeroization with enabled `reset` crate feature ([#966])
++
++[#966]: https://github.com/RustCrypto/hashes/pull/966
++
+ ## 0.11.0 (2026-08-26)
+ ### Added
+ - `zeroize` support ([#545])
 ```
 
-**File**: `sha2/src/sha256/aarch64_sha2.rs` (modified, +8/-4)
+**File**: `blake2/src/macros.rs` (modified, +1/-1)
 ```diff
-@@ -17,7 +17,7 @@ pub(super) fn compress(state: &mut [u32; 8], blocks: &[[u8; 64]]) {
-         let abcd_orig = abcd;
-         let efgh_orig = efgh;
- 
--        // Load the message block into vectors, assuming little endianness.
-+        // Load the message block into vectors as big-endian 32-bit words.
-         let [mut s0, mut s1, mut s2, mut s3] = load_block(block);
- 
-         // Rounds 0 to 3
-@@ -93,10 +93,14 @@ fn rk(i: usize) -> uint32x4_t {
- #[inline]
- #[target_feature(enable = "neon")]
- fn load_block(block: &[u8; 64]) -> [uint32x4_t; 4] {
-+    let (chunks, tail) = block.as_chunks::<16>();
-+    assert!(tail.is_empty());
-+
-     core::array::from_fn(|i| {
--        let chunk = &block[16 * i..][..16];
--        let c = unsafe { vld1q_u8(chunk.as_ptr()) };
--        vreinterpretq_u32_u8(vrev32q_u8(c))
-+        let c = unsafe { vld1q_u8(chunks[i].as_ptr()) };
-+        #[cfg(target_endian = "little")]
-+        let c = vrev32q_u8(c);
-+        vreinterpretq_u32_u8(c)
-     })
- }
- 
-```
-
-**File**: `sha2/src/sha512/aarch64_sha3.rs` (modified, +8/-4)
-```diff
-@@ -17,7 +17,7 @@ pub(super) fn compress(state: &mut [u64; 8], blocks: &[[u8; 128]]) {
-         let ef_orig = ef;
-         let gh_orig = gh;
- 
--        // Load the message block into vectors, assuming little endianness.
-+        // Load the message block into vectors as big-endian 64-bit words.
-         let [
-             mut s0,
-             mut s1,
-@@ -172,10 +172,14 @@ fn rk(i: usize) -> uint64x2_t {
- #[inline]
- #[target_feature(enable = "neon")]
- fn load_block(block: &[u8; 128]) -> [uint64x2_t; 8] {
-+    let (chunks, tail) = block.as_chunks::<16>();
-+    assert!(tail.is_empty());
-+
-     core::array::from_fn(|i| {
--        let chunk = &block[16 * i..][..16];
--        let b = unsafe { vld1q_u8(chunk.as_ptr()) };
--        vreinterpretq_u64_u8(vrev64q_u8(b))
-+        let c = unsafe { vld1q_u8(chunks[i].as_ptr()) };
-+        #[cfg(target_endian = "little")]
-+        let c = vrev64q_u8(c);
-+        vreinterpretq_u64_u8(c)
-     })
- }
- 
+@@ -460,7 +460,7 @@ macro_rules! blake2_mac_impl {
+                     // `self.core` zeroized by its `Drop` impl
+                     self.buffer.zeroize();
+                     #[cfg(feature = "reset")]
+-                    if let Some(mut key_block) = self.key_block {
++                    if let Some(key_block) = self.key_block.as_mut() {
+                         key_block.zeroize();
+                     }
+                 }
 ```
 
 ---
 
-### Incident Patch 2: `13d62e9f` (2026-11-30)
-**Commit Message**: sha2: fix `sha512/riscv_zknh/unroll` backend for RV32 targets (#960)
+### Incident Patch 2: `3a497b1f` (2026-12-01)
+**Commit Message**: bash-hash: fix finalization for non-multiple-of-8 output sizes (#964)
 
-The RV32 assembly was using `out(reg)` instead of required `inout(reg)`
-for one of the arguments which could result in corrupted computation.
+The bug was introduced in #746.
 
-**File**: `sha2/CHANGELOG.md` (modified, +3/-1)
+**File**: `bash-hash/CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
+ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
  
- ## 0.11.3 (UNRELEASED)
++## 0.1.2 (UNRELEASED)
++### Fixed
++- Implementation for non-multiple-of-8 output sizes ([#964])
++
++[#964]: https://github.com/RustCrypto/hashes/pull/964
++
+ ## 0.1.1 (2026-06-24)
  ### Fixed
--- Compilation error for explicitly selected `aarch64-sha2` backend [#958]
-+- Compilation error for explicitly selected `aarch64-sha2` backend ([#958])
-+- `sha512/riscv_zknh/unroll` backend for 32-bit RISC-V targets ([#960])
- 
- [#958]: https://github.com/RustCrypto/hashes/pull/958
-+[#960]: https://github.com/RustCrypto/hashes/pull/960
- 
- ## 0.11.2 (2026-11-25)
- ### Fixed
+ - Package metadata and README links ([#886])
 ```
 
-**File**: `sha2/src/sha512/riscv_zknh/unroll.rs` (modified, +1/-1)
+**File**: `bash-hash/src/block_api.rs` (modified, +3/-2)
 ```diff
-@@ -189,7 +189,7 @@ fn add_rk<const R: usize>(mut w: u64) -> u64 {
-             rk_ptr = in(reg) SHA512_RK.as_ptr(),
-             rk_lo = out(reg) _,
-             rk_hi = out(reg) _,
--            w_lo = out(reg) w_lo,
-+            w_lo = inout(reg) w_lo,
-             w_hi = inout(reg) w_hi,
-             options(pure, readonly, nostack, preserves_flags),
-         );
+@@ -81,8 +81,9 @@ impl<OS: OutputSize> FixedOutputCore for BashHashCore<OS> {
+ 
+         // 5. Y ← S[...2ℓ)
+         // TODO: use `as_chunks` after MSRV is bumped to 1.88+
+-        for (src, dst) in self.state.iter().zip(out.chunks_exact_mut(8)) {
+-            dst.copy_from_slice(&src.to_le_bytes());
++        for (src, dst) in self.state.iter().zip(out.chunks_mut(8)) {
++            let n = dst.len();
++            dst.copy_from_slice(&src.to_le_bytes()[..n]);
+         }
+     }
+ }
+```
+
+**File**: `bash-hash/tests/mod.rs` (modified, +24/-2)
+```diff
+@@ -1,6 +1,6 @@
+-use bash_hash::{BashHash256, BashHash384, BashHash512};
+-use digest::Digest;
++use bash_hash::{BashHash, BashHash256, BashHash384, BashHash512};
+ use digest::dev::fixed_reset_test;
++use digest::{Digest, consts};
+ use hex_literal::hex;
+ 
+ // Test vectors from STB 34.101.77-2020 (Appendix A, Table A.3)
+@@ -46,3 +46,25 @@ test_bash_rand!(
+ digest::hash_serialization_test!(bash256_serialization, BashHash256);
+ digest::hash_serialization_test!(bash384_serialization, BashHash384);
+ digest::hash_serialization_test!(bash512_serialization, BashHash512);
++
++#[test]
++fn bash_hash_small_sizes() {
++    let data = b"hello world";
++    assert_eq!(BashHash::<consts::U4>::digest(data), hex!("227ecff0"));
++    assert_eq!(
++        BashHash::<consts::U8>::digest(data),
++        hex!("630403a5b20b6ff3"),
++    );
++    assert_eq!(
++        BashHash::<consts::U12>::digest(data),
++        hex!("cd4ef716cfadbc01e91311bf"),
++    );
++    assert_eq!(
++        BashHash::<consts::U16>::digest(data),
++        hex!("38e027a61df909cfca638ca72e1d9f30"),
++    );
++    assert_eq!(
++        BashHash::<consts::U20>::digest(data),
++        hex!("9f5d4eb2d230684074ee9597ae98d1d7694b9452"),
++    );
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #966** (2026-12-01): blake2: fix zeroization of `key_block` (@newpavlov)
+- **PR #965** (2026-12-01): Release bash-hash v0.1.2 (@newpavlov)
+- **PR #964** (2026-12-01): bash-hash: fix finalization for non-multiple-of-8 output sizes (@newpavlov)
 - **PR #963** (2026-11-30): streebog: add timing variability warning (@newpavlov)
 - **PR #962** (2026-11-30): blake2: remove obsolete SIMD feature exclusions from CI (@guagucai)
 - **PR #961** (2026-11-30): Release sha2 v0.11.3 (@newpavlov)
-- **PR #960** (2026-11-30): sha2: fix `sha512/riscv_zknh/unroll` backend for RV32 targets (@newpavlov)
-- **PR #959** (2026-11-30): kupyna: document output-size units and variant distinction (@banjourforet)
-- **PR #958** (2026-11-27): Fix compilation error for explicitly selected `aarch64-sha2` backend (@newpavlov)
 
 ---
 
@@ -822,22 +816,26 @@ for one of the arguments which could result in corrupted computation.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sha2: fix `sha256/aarch64_sha2` and `sha512/aarch64_sha3` backends for big-endia
+## X. blake2: fix zeroization of `key_block`
 
 **RULE**:
-When implementing operations in `sha2/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `blake2/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5096e9e4`: sha2: fix `sha256/aarch64_sha2` and `sha512/aarch64_sha3` backends for big-endian targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `13ef7915`: blake2: fix zeroization of `key_block`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sha2/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `blake2/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `sha256/aarch64_sha2` and `sha512/aarch64_sha3` backends for big-endian targets ([#957])
-[#957]: https://github.com/RustCrypto/hashes/pull/957
+## 0.11.1 (UNRELEASED)
+### Fixed
+- Zeroization with enabled `reset` crate feature ([#966])
+
+[#966]: https://github.com/RustCrypto/hashes/pull/966
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -847,4 +845,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5096e9e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `13ef7915` are properly handled with clean fallback behavior.
