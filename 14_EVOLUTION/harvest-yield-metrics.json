@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T16:29:43.407Z",
-  "total_cycles_completed": 14260,
-  "total_learnings_persisted": 14260,
-  "total_rules_promoted": 12576,
+  "last_updated": "2026-12-01T16:39:11.221Z",
+  "total_cycles_completed": 14262,
+  "total_learnings_persisted": 14262,
+  "total_rules_promoted": 12577,
   "history": [
-    {
-      "timestamp": "2026-12-01T00:54:05.346Z",
-      "repository": "langchain4j/langchain4j",
-      "learningId": "learn-github-langchain4j-langchain4j",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T00:54:08.158Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T01:04:14.375Z",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T16:29:43.407Z",
       "repository": "nolabs-ai/nono",
       "learningId": "learn-github-nolabs-ai-nono",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T16:39:08.224Z",
+      "repository": "unsloth/Qwen-Image-2.1-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T16:39:11.221Z",
+      "repository": "1jehuang/jcode",
+      "learningId": "learn-github-1jehuang-jcode",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

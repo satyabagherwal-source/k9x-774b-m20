@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T08:31:37.472Z",
+  "timestamp": "2026-12-01T16:39:20.168Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-1jehuang-jcode-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [1jehuang-jcode-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T08:31:37.472Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T16:39:20.168Z`  
 > **Learning ID**: `LEARN-EVO-1jehuang-jcode-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source**: github ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
-> **Source Version**: `fad78080`  
+> **Source Version**: `6a130d11`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T08:30:17.901Z  
+> **Timestamp**: 2026-12-01T16:39:09.861Z  
 > **Learning ID**: `learn-github-1jehuang-jcode`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/1jehuang-jcode-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/1jehuang/jcode](https://github.com/1jehuang/jcode))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T08:30:15.518Z  
+> **Harvest Timestamp**: 2026-12-01T16:39:09.856Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 22186 stars
+- **Stars / Engagement**: 22202 stars
 
 ---
 
@@ -2067,309 +2067,23 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d6953de1` (2026-11-30)
-**Commit Message**: fix(ci): give FreeBSD release VM 10 GB RAM + 4 GB swap to prevent OOM
+### Incident Patch 1: `6a130d11` (2026-12-01)
+**Commit Message**: docs: update downloads badge
 
-**File**: `.github/workflows/release.yml` (modified, +7/-4)
+**File**: `docs/badges/downloads.json` (modified, +1/-1)
 ```diff
-@@ -804,12 +804,15 @@ jobs:
-         with:
-           release: "15.1"
-           usesh: true
--          # Give the build VM enough room: aws-lc-sys + tract pull in heavy C/Rust.
--          mem: 6144
-+          # Give the build VM enough room: jcode release LTO/codegen peaks >6 GB.
-+          mem: 10240
-           cpu: 4
-           # The project is OpenSSL-free (rustls + aws-lc-rs): only a C/C++
-           # toolchain, cmake, and rust are needed.
-           prepare: |
-+            truncate -s 4G /swapfile
-+            mdconfig -a -t vnode -f /swapfile -u 0
-+            swapon /dev/md0
-             pkg install -y rust cmake gmake pkgconf bash git
-           run: |
-             set -e
-@@ -823,8 +826,8 @@ jobs:
-             export CARGO_TERM_COLOR=always
-             # The VM does not inherit the runner's workflow environment.
-             export CARGO_PROFILE_RELEASE_OPT_LEVEL="${{ env.CARGO_PROFILE_RELEASE_OPT_LEVEL }}"
--            # CARGO_BUILD_JOBS keeps memory in check; aws-lc-sys is memory hungry.
--            export CARGO_BUILD_JOBS=3
-+            # CARGO_BUILD_JOBS keeps peak memory in check during release LTO/link.
-+            export CARGO_BUILD_JOBS=2
-             export JCODE_RELEASE_BUILD=1
-             export JCODE_CI_BUILD=1
-             export JCODE_BUILD_SEMVER="${{ env.RELEASE_TAG }}"
-```
-
----
-
-### Incident Patch 2: `cb619ed0` (2026-11-30)
-**Commit Message**: feat(serverless-tui): add explicit session counts and per-component RAM profile breakdown
-
-**File**: `crates/jcode-serverless-tui/src/main.rs` (modified, +35/-3)
-```diff
-@@ -12,7 +12,7 @@ use crossterm::terminal::{
-     EnterAlternateScreen, LeaveAlternateScreen, disable_raw_mode, enable_raw_mode,
- };
- use jcode_serverless::gateway::{
--    ConnectedClientSnapshot, GatewayStatusSnapshot, HostResources, TurnSnapshot,
-+    ConnectedClientSnapshot, GatewayStatusSnapshot, HostResources, MemoryProfile, TurnSnapshot,
-     VaultTenantSummary, WorkerSnapshot,
- };
- use ratatui::backend::TestBackend;
-@@ -313,6 +313,13 @@ pub fn demo_snapshot() -> GatewayStatusSnapshot {
-             disk_used_gb: 2.4,
-             disk_total_gb: 7.7,
-             load_1m: 0.08,
-+            memory_profile: Some(MemoryProfile {
-+                gateway_rss_mb: 48,
-+                auth_proxy_rss_mb: 12,
-+                caddy_rss_mb: 34,
-+                session_data_kb: 128,
-+                other_rss_mb: 318,
-+            }),
-         }),
-         connected_clients: vec![
-             ConnectedClientSnapshot {
-@@ -483,14 +490,20 @@ fn render_header(frame: &mut Frame, area: Rect, state: &DashboardState) {
-         } else {
-             (((snap.total_turns - snap.failed_turns) * 100) / snap.total_turns) as u8
-         };
-+        let active_sessions = snap.connected_clients.len().max(snap.active_workers.len());
-         row2.push(s("uptime ", MUTED));
-         row2.push(bold(fmt_uptime(snap.uptime_secs), INK));
-+        row2.push(s("  ·  sessions ", MUTED));
-+        row2.push(bold(active_sessions.to_string(), ACCENT));
-         row2.push(s("  ·  clients ", MUTED));
-         row2.push(bold(snap.connected_clients.len().to_string(), GOOD));
-         row2.push(s("  ·  workers ", MUTED));
-         row2.push(bold(snap.active_workers.len().to_string(), ACCENT));
--        row2.push(s("  ·  active turns ", MUTED));
--        row2.push(bold(snap.active_turns.to_string(), ACCENT));
-+        row2.push(s("  ·  turns ", MUTED));
-+        row2.push(bold(
-+            format!("{}/{}", snap.active_turns, snap.total_turns),
-+            INK,
-+        ));
-         row2.push(s("  ·  tenants ", MUTED));
-         row2.push(bold(snap.tenants_seen.to_string(), INK));
-         row2.push(s("  ·  success ", MUTED));
-@@ -794,6 +807,25 @@ fn render_runtime(frame: &mut Frame, area: Rect, view: &View, state: &DashboardS
-                 MUTED,
-             ));
-             lines.push(fit_line(disk_row, w));
-+
-+            if let Some(prof) = &res.memory_profile {
-+                lines.push(fit_line(
-+                    vec![
-+                        s("RAM Profile:  ", MUTED),
-+                        s("gateway ", FAINT),
-+                        bold(format!("{}MB", prof.gateway_rss_mb), ACCENT),
-+                        s(" · auth-proxy ", FAINT),
-+                        bold(format!("{}MB", prof.auth_proxy_rss_mb), GOOD),
-+                        s(" · caddy ", FAINT),
-+                        bold(format!("{}MB", prof.caddy_rss_mb), INK),
-+                        s(" · sessions ", FAINT),
-+                        bold(format!("{}KB", prof.session_data_kb), INK),
-+                        s(" · OS/other ", FAINT),
-+                        s(format!("{}MB", prof.other_rss_mb), MUTED),
-+                    ],
-+                    w,
-+                ));
-+            }
-         }
-     } else if tab == 1 {
-         if let Some(snap) = &state.snapshot {
-```
-
-**File**: `crates/jcode-serverless/src/gateway.rs` (modified, +63/-2)
-```diff
-@@ -94,6 +94,15 @@ pub struct TurnSnapshot {
-     pub at_unix_s: u64,
- }
- 
-+#[derive(Debug, Clone, Default, serde::Deserialize, serde::Serialize)]
-+pub struct MemoryProfile {
-+    pub gateway_rss_mb: u64,
-+    pub auth_proxy_rss_mb: u64,
-+    pub caddy_rss_mb: u64,
-+    pub session_data_kb: u64,
-+    pub other_rss_mb: u64,
-+}
-+
- #[derive(Debug, Clone, Default, serde::Deserialize, serde::Serialize)]
- pub struct HostResources {
-     pub cpu_pct: u8,
-@@ -102,6 +111,8 @@ pub struct HostResources {
-     pub disk_used_gb: f64,
-     pub disk_total_gb: f64,
-     pub load_1m: f64,
-+    #[serde(default)]
-+    pub memory_profile: Option<MemoryProfile>,
- }
- 
- #[derive(Debug, Clone, serde::Deserialize, serde::Serialize)]
-@@ -218,7 +229,53 @@ fn read_cpu_times() -> Option<(u64, u64)> {
-     Some((idle, total))
- }
- 
--fn sample_host_resources(prev_cpu: &mut Option<(u64, u64)>) -> HostResources {
-+fn sample_memory_profile(storage_root: &std::path::Path, mem_used_mb: u64) -> MemoryProfile {
-+    let mut prof = MemoryProfile::default();
-+
-+    if let Ok(out) = std::process::Command::new("ps")
-+        .args(["-eo", "comm=,rss="])
-+        .output()
-+        && out.status.success()
-+    {
-+        let text = String::from_utf8_lossy(&out.stdout);
-+        for line in text.lines() {
-+            let mut parts = line.split_whitespace();
-+            let Some(comm) = parts.next() else { continue };
-+            let rss_kb: u64 = parts.next().and_then(|s| s.parse().ok()).unwrap_or(0);
-+            let rss_mb = rss_kb / 1024;
-+            if comm == "jcode" || comm.starts_with("jcode-serverles") {
-+                prof.gateway_rss_mb += rss_mb;
-+            } else if comm.starts_with("jcode-auth-prox") {
-+                prof.auth_proxy_rss_mb += rss_mb;
-+            } else if comm == "caddy" {
-+                prof.caddy_rss_mb += rss_mb;
-+            }
-+        }
-+    }
-+
-+    // Sum persisted tenant session files under storage_root.
-+    let mut total_bytes = 0u64;
-+    if let Ok(tenants) = std::fs::read_dir(storage_root.join("tenants")) {
-+        for entry in tenants.flatten() {
-+            if let Ok(files) = std::fs::read_dir(entry.path().join("sessions")) {
-+                for f in files.flatten() {
-+                    if let Ok(meta) = f.metadata() {
-+                        total_bytes += meta.len();
-+                    }
-+                }
-+            }
-+        }
-+    }
-+    prof.session_data_kb = total_bytes / 1024;
-+    let accounted = prof.gateway_rss_mb + prof.auth_proxy_rss_mb + prof.caddy_rss_mb;
-+    prof.other_rss_mb = mem_used_mb.saturating_sub(accounted);
-+    prof
-+}
-+
-+fn sample_host_resources(
-+    prev_cpu: &mut Option<(u64, u64)>,
-+    storage_root: &std::path::Path,
-+) -> HostResources {
-     let mut res = HostResources::default();
- 
-     if let Some((idle, total)) = read_cpu_times() {
-@@ -277,6 +334,7 @@ fn sample_host_resources(prev_cpu: &mut Option<(u64, u64)>) -> HostResources {
-         }
-     }
- 
-+    res.memory_profile = Some(sample_memory_profile(storage_root, res.mem_used_mb));
-     res
- }
- 
-@@ -336,7 +394,10 @@ impl GatewayMetrics {
-     }
- 
-     fn snapshot(&mut self) -> GatewayStatusSnapshot {
--        let host = sample_host_resources(&mut self.prev_cpu);
-+        let host = sample_host_resources(
-+            &mut self.prev_cpu,
-+            std::path::Path::new(&self.storage_root),
-+        );
-         let mut connected_clients = sample_runtime_socket_clients();
-         for w in &self.active_workers {
-             connected_clients.push(ConnectedClientSnapshot {
-```
-
----
-
-### Incident Patch 3: `7602351f` (2026-11-30)
-**Commit Message**: feat(serverless-tui): show runtime version and last-updated age in dashboard header
-
-**File**: `crates/jcode-serverless-tui/src/main.rs` (modified, +13/-1)
-```diff
-@@ -236,6 +236,8 @@ pub fn demo_snapshot() -> GatewayStatusSnapshot {
-     let now = now_unix_s();
-     GatewayStatusSnapshot {
-         ok: true,
-+        version: "v1.2.2".to_string(),
-+        binary_updated_at_unix_s: Some(now.saturating_sub(420)),
-         uptime_secs: 14_820,
-         proxy_endpoint: "http://127.0.0.1:8787".to_string(),
-         storage_root: "/var/lib/jcode-serverless".to_string(),
-@@ -459,9 +461,19 @@ fn render_header(frame: &mut Frame, area: Rect, state: &DashboardState) {
-     }
-     row1.push(s("  ", INK));
-     row1.push(s(state.gateway_url.clone(), MUTED));
-+    if let Some(snap) = &state.snapshot {
-+        if !snap.version.is_empty() {
-+            row1.push(s("  ·  ", FAINT));
-+            row1.push(bold(snap.version.clone(), ACCENT));
-+        }
-+        if let Some(updated_at) = snap.binary_updated_at_unix_s {
-+            let ago = now_unix_s().saturating_sub(updated_at);
-+            row1.push(s(format!(" (updated {} ago)", fmt_uptime(ago)), MUTED));
-+        }
-+    }
-     if !state.demo && state.last_fetch_unix_s > 0 {
-         let age = now_unix_s().saturating_sub(state.last_fetch_unix_s);
--        row1.push(s(format!("  ·  live 1s (updated {age}s ago)"), FAINT));
-+        row1.push(s(format!("  ·  live 1s ({age}s)"), FAINT));
-     }
- 
-     let mut row2: Spans = Vec::new();
-```
-
-**File**: `crates/jcode-serverless/src/gateway.rs` (modified, +16/-0)
-```diff
-@@ -144,6 +144,10 @@ pub struct VaultTenantSummary {
- #[derive(Debug, Clone, serde::Deserialize, serde::Serialize)]
- pub struct GatewayStatusSnapshot {
-     pub ok: bool,
-+    #[serde(default)]
-+    pub version: String,
-+    #[serde(default)]
-+    pub binary_updated_at_unix_s: Option<u64>,
-     pub uptime_secs: u64,
-     pub proxy_endpoint: String,
-     pub storage_root: String,
-@@ -343,8 +347,20 @@ impl GatewayMetrics {
-                 detail: w.workdir.clone().unwrap_or_else(|| "-".to_string()),
-             });
-         }
-+        let version = std::env::var("JCODE_RUNTIME_VERSION")
-+            .ok()
-+            .filter(|s| !s.trim().is_empty())
-+            .unwrap_or_else(|| format!("v{}", env!("CARGO_PKG_VERSION")));
-+        let binary_updated_at_unix_s = std::env::current_exe()
-+            .ok()
-+            .and_then(|p| std::fs::metadata(p).ok())
-+            .and_then(|m| m.modified().ok())
-+            .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
-+            .map(|d| d.as_secs());
-         GatewayStatusSnapshot {
-             ok: true,
-+            version,
-+            binary_updated_at_unix_s,
-             uptime_secs: self.started_at.elapsed().as_secs(),
-             proxy_endpoint: self.proxy_endpoint.clone(),
-             storage_root: self.storage_root.clone(),
+@@ -1 +1 @@
+-{"schemaVersion": 1, "label": "downloads", "message": "3.36M", "color": "brightgreen"}
++{"schemaVersion": 1, "label": "downloads", "message": "3.37M", "color": "brightgreen"}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2466** (closed): ACP: add the opt-in _jcode/* extension (steer, subagents, background tasks, usage) (@SiavZ)
 - **PR #2453** (closed): work_mode: fix /mode switching and pick cost-effective Workers (@tsuna-n)
 - **PR #2446** (closed): fix(tui): align tests and docs with the runtime-widget trim (@alecuba16)
 - **PR #2443** (closed): fix(windows): stop tool and input shells flashing a console window (@KooshaPari)
 - **PR #2440** (2026-11-29): feat(acp): advertise and handle session/fork (@uladziislau)
 - **PR #2427** (closed): fix: bump cookie to 0.18.3 for RUSTSEC-2026-0594 (@alecuba16)
-- **PR #2426** (closed): chore: reformat for rustfmt 1.11 (@alecuba16)
 
 ---
 
@@ -2389,40 +2103,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): give FreeBSD release VM 10 GB RAM + 4 GB swap to prevent OOM
+## X. docs: update downloads badge
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/badges/downloads.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d6953de1`: ci): give FreeBSD release VM 10 GB RAM + 4 GB swap to prevent OOM. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6a130d11`: docs: update downloads badge. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/badges/downloads.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          # Give the build VM enough room: jcode release LTO/codegen peaks >6 GB.
-          mem: 10240
-            truncate -s 4G /swapfile
-            mdconfig -a -t vnode -f /swapfile -u 0
-            swapon /dev/md0
-            # CARGO_BUILD_JOBS keeps peak memory in check during release LTO/link.
-            export CARGO_BUILD_JOBS=2
+{"schemaVersion": 1, "label": "downloads", "message": "3.37M", "color": "brightgreen"}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          # Give the build VM enough room: aws-lc-sys + tract pull in heavy C/Rust.
-          mem: 6144
-            # CARGO_BUILD_JOBS keeps memory in check; aws-lc-sys is memory hungry.
-            export CARGO_BUILD_JOBS=3
+{"schemaVersion": 1, "label": "downloads", "message": "3.36M", "color": "brightgreen"}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d6953de1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6a130d11` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

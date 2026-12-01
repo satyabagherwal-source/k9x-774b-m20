@@ -15046,3 +15046,5 @@
 | `CYCLE-20261201-KPGS` | `2026-12-01T16:20:05.740Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`ebfa0516...`) |
 | `CYCLE-20261201-WRUW` | `2026-12-01T16:29:28.712Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`283c6726...`) |
 | `CYCLE-20261201-X36S` | `2026-12-01T16:29:43.396Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11609` | Yes (`dfd4f70e...`) |
+| `CYCLE-20261201-9706` | `2026-12-01T16:39:08.214Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`2896ab89...`) |
+| `CYCLE-20261201-99BF` | `2026-12-01T16:39:11.211Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11610` | Yes (`f3a483ab...`) |

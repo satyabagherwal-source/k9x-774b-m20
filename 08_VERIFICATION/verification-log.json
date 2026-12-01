@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-Z0ZQ",
-    "timestamp": "2026-11-30T04:07:43.814Z",
-    "repository": "XingChen-AGI/Xing4.0-29B-A4B",
-    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
-    "contentHash": "de98c2bb202a23ae0615698644f047995e14a8ad96470a33feb35d4145bdf30e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-AHOZ",
-    "timestamp": "2026-11-30T04:16:38.675Z",
-    "repository": "SupersonicLabs/Julia-1",
-    "learningId": "learn-huggingface-supersoniclabs-julia-1",
-    "contentHash": "575b304cb4a6f920ac131f0195f236e9639eb8eeb083f09d6410bfd1053ea30b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-AVK1",
     "timestamp": "2026-11-30T04:16:56.641Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7460,36 @@
     "repository": "nolabs-ai/nono",
     "learningId": "learn-github-nolabs-ai-nono",
     "contentHash": "dfd4f70e10bf5bc8dea5115ba29606ae4735c6466e633cbac1b065fe8330ea98",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-9706",
+    "timestamp": "2026-12-01T16:39:08.214Z",
+    "repository": "unsloth/Qwen-Image-2.1-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
+    "contentHash": "2896ab890a81934039db3c52d3ef1538a9116d9fd2b2e92adc58287a46661af6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-99BF",
+    "timestamp": "2026-12-01T16:39:11.211Z",
+    "repository": "1jehuang/jcode",
+    "learningId": "learn-github-1jehuang-jcode",
+    "contentHash": "f3a483abbaa59c0b609cd1a7b84ecfc033c23e95701972d98429cfa86ce018d0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

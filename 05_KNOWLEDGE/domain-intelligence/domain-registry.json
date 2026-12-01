@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T16:29:50.562Z",
+  "last_updated": "2026-12-01T16:39:22.298Z",
   "total_records": 3098,
   "domains": {
     "A": {
@@ -10281,8 +10281,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen-Image-2.1-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen-image-2-1-gguf-research-knowledge-intelligence-unsloth-qwen-imag.md",
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
-      "content_hash": "ce22524ea32163d552f63c5b126c3153730af8c296a8009df05befd27b13ea32",
-      "created_at": "2026-11-30T06:27:31.281Z"
+      "content_hash": "eba02486010dc9c0450bfa4c8417e11d0214201d3ef79ae13570ee037f2f2545",
+      "created_at": "2026-12-01T16:39:08.471Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants",
@@ -10341,8 +10341,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen-image-2.1-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen-image-2-1-gguf-learnings-research-knowledge-intelligence-hf-unsl.md",
       "repository": "hf-unsloth-qwen-image-2.1-gguf-learnings",
-      "content_hash": "e904992c51256347f104651f109632241c7dafff191bd83de125f200abe5524c",
-      "created_at": "2026-11-30T06:27:43.224Z"
+      "content_hash": "f21b52630c26be788b2ca8cce85232c39cb05dae8c5567c55c32e81b890527c1",
+      "created_at": "2026-12-01T16:39:21.417Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants",
@@ -12489,8 +12489,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "971d90796aad36e66e9d45bb83533cde0ea3990ee79e491e5d163a4a90c2ea0d",
-      "created_at": "2026-12-01T16:08:18.758Z"
+      "content_hash": "83c89d623c9937617949f14b0b13fc64a3ce9450c5a05729a970269945f8b61d",
+      "created_at": "2026-12-01T16:39:22.298Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -31003,8 +31003,8 @@
       "title": "Architecture Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-architecture-intelligence-1jehuang-jcode-core-invariants.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "f094b354270d89ea6abd998aa5d827ac9a962d6e0ee47d8ddb12940b4e2b065e",
-      "created_at": "2026-12-01T08:30:19.775Z"
+      "content_hash": "472c335a81ce621258d47e8741597c2b646745babe3f7141d259b32d8bade310",
+      "created_at": "2026-12-01T16:39:11.707Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -31012,8 +31012,8 @@
       "title": "Architecture Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-learnings-architecture-intelligence-1jehuang-jcode-learnings-core.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "28881773c265f27625fa4b8c9a1f1a2744cf8c814462bebd7f4cb5f5fb56740e",
-      "created_at": "2026-12-01T08:31:37.841Z"
+      "content_hash": "3c0decb420bc408552379a5e91d9d3091c822c88173a0d11ab841a865572cb2f",
+      "created_at": "2026-12-01T16:39:20.544Z"
     },
     "domain_intelligence-architecture-intelligence-sqlpage-sqlpage-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sqlpage-sqlpage-core-invariants",

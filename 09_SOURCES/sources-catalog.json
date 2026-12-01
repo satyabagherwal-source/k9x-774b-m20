@@ -535,8 +535,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
     "sourceVersion": "hf-unsloth-qwen-image-2.1-gguf",
     "license": "Open-Source",
-    "contentHash": "503850564dee2b9e51cf9057964f6a7451abd44beedb25d4f4dfa92340c25353",
-    "lastHarvestedAt": "2026-11-30T06:27:31.033Z",
+    "contentHash": "2896ab890a81934039db3c52d3ef1538a9116d9fd2b2e92adc58287a46661af6",
+    "lastHarvestedAt": "2026-12-01T16:39:08.219Z",
     "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf"
   },
   "hf-xiaomimimo-mimo-v2.6-pro-rl": {
@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "fad78080",
+    "sourceVersion": "6a130d11",
     "license": "MIT",
-    "contentHash": "b62c63d06deef605c1283340958d00c684b25ab604d0421fe77ef84da7522a9a",
-    "lastHarvestedAt": "2026-12-01T08:30:19.254Z",
+    "contentHash": "f3a483abbaa59c0b609cd1a7b84ecfc033c23e95701972d98429cfa86ce018d0",
+    "lastHarvestedAt": "2026-12-01T16:39:11.216Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {

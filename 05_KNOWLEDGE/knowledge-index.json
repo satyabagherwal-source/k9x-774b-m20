@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T16:29:50.562Z",
+  "last_updated": "2026-12-01T16:39:22.509Z",
   "total_verified_learnings": 9177,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28590,
+  "total_items": 28593,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114406,9 +114406,9 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen-Image-2.1-GGUF Core Invariants",
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
       "source_version": "hf-unsloth-qwen-image-2.1-gguf",
-      "content_hash": "ce22524ea32163d552f63c5b126c3153730af8c296a8009df05befd27b13ea32",
+      "content_hash": "eba02486010dc9c0450bfa4c8417e11d0214201d3ef79ae13570ee037f2f2545",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T06:27:31.281Z"
+      "persisted_at": "2026-12-01T16:39:08.471Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-learnings-core-invariants",
@@ -114466,9 +114466,9 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen-image-2.1-gguf-learnings Core Invariants",
       "repository": "hf-unsloth-qwen-image-2.1-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "e904992c51256347f104651f109632241c7dafff191bd83de125f200abe5524c",
+      "content_hash": "f21b52630c26be788b2ca8cce85232c39cb05dae8c5567c55c32e81b890527c1",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T06:27:43.224Z"
+      "persisted_at": "2026-12-01T16:39:21.417Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-pro-rl-core-invariants",
@@ -220202,9 +220202,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "971d90796aad36e66e9d45bb83533cde0ea3990ee79e491e5d163a4a90c2ea0d",
+      "content_hash": "83c89d623c9937617949f14b0b13fc64a3ce9450c5a05729a970269945f8b61d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T16:08:18.758Z"
+      "persisted_at": "2026-12-01T16:39:22.298Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220214,9 +220214,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "730a989865e09727c479f5a5f0c09a4905bca4285352cd7f8d31e6b80f0d1092",
+      "content_hash": "7020de360d1c9ecddc734149c07ad08150ddbc9185a9744f779ee874ea673a24",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T16:08:18.977Z"
+      "persisted_at": "2026-12-01T16:39:22.509Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -249335,8 +249335,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "fad78080",
-      "content_hash": "b62c63d06deef605c1283340958d00c684b25ab604d0421fe77ef84da7522a9a",
+      "source_version": "6a130d11",
+      "content_hash": "f3a483abbaa59c0b609cd1a7b84ecfc033c23e95701972d98429cfa86ce018d0",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -249399,6 +249399,11 @@
           "number": 11533,
           "title": "give FreeBSD release VM 10 GB RAM + 4 GB swap to prevent OOM",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11610,
+          "title": "update downloads badge",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249406,7 +249411,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T08:30:18.968Z",
+      "verified_at": "2026-12-01T16:39:10.932Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249460,10 +249465,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "fad78080",
-      "content_hash": "91ab5e7acb789cc7e32a4e22d5b17208e542d3585be07c4b9b0f8fbf2422743d",
+      "source_version": "6a130d11",
+      "content_hash": "f7d7e6fb547d12f675dd3af61cdd40b8007892a62c1616e76b7ecc4737f9a397",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T08:30:19.997Z"
+      "persisted_at": "2026-12-01T16:39:11.941Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -249472,10 +249477,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "fad78080",
-      "content_hash": "f447f508ed0b5c543857cfd16b586fdfbc907972fd898dbb96f329e2a6e9ecf2",
+      "source_version": "6a130d11",
+      "content_hash": "f9391529091e1dd2df35558f457538f35807536393bcb49dbfb6ba3c3907e9c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T08:30:20.210Z"
+      "persisted_at": "2026-12-01T16:39:12.147Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -249560,9 +249565,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "44f438393890fa9fcb3d3836814ab0b35b8adcced1d6a7d3ed67d81ed0f9cbeb",
+      "content_hash": "c4ad1e01ebe0a9cfa6088acb6f8ecf0d5b0c73f90e0a2a0e05b53a62d19ab2b4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T08:31:38.044Z"
+      "persisted_at": "2026-12-01T16:39:20.751Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -249572,9 +249577,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "54d5bf2f1404e70b5a5f9ffcc29d69f0f13cc6e9021ebf2a5c41f024ab617655",
+      "content_hash": "97feb26a3aeac652e1d82b13eef1349db0be1f3dca84320f75dd1ed2299f60cd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T08:31:38.228Z"
+      "persisted_at": "2026-12-01T16:39:20.936Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -292875,7 +292880,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF",
       "source_version": "hf-unsloth-qwen-image-2.1-gguf",
-      "content_hash": "503850564dee2b9e51cf9057964f6a7451abd44beedb25d4f4dfa92340c25353",
+      "content_hash": "2896ab890a81934039db3c52d3ef1538a9116d9fd2b2e92adc58287a46661af6",
       "dossier_path": "07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md",
       "promoted_rules": [],
@@ -292884,7 +292889,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T06:27:30.736Z",
+      "verified_at": "2026-12-01T16:39:07.925Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293496,10 +293501,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-architecture-intelligence-1jehuang-jcode-core-invariants.md",
       "title": "Architecture Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "fad78080",
-      "content_hash": "f094b354270d89ea6abd998aa5d827ac9a962d6e0ee47d8ddb12940b4e2b065e",
+      "source_version": "6a130d11",
+      "content_hash": "472c335a81ce621258d47e8741597c2b646745babe3f7141d259b32d8bade310",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T08:30:19.775Z"
+      "persisted_at": "2026-12-01T16:39:11.707Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode",
@@ -293521,9 +293526,9 @@
       "title": "Architecture Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "28881773c265f27625fa4b8c9a1f1a2744cf8c814462bebd7f4cb5f5fb56740e",
+      "content_hash": "3c0decb420bc408552379a5e91d9d3091c822c88173a0d11ab841a865572cb2f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T08:31:37.841Z"
+      "persisted_at": "2026-12-01T16:39:20.544Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings",
@@ -353695,13 +353700,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-KUOZ-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-9HON-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "a9f1e6da5ad042958bdb8d7905f8351140e16c83eea9f42105a447ee93f98b8c",
+      "content_hash": "e1c3351ba9120b763c4d69798b971048cd0f9ddb174e3e9e6f67e13037cd1ec5",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T16:20:12.516Z"
+      "persisted_at": "2026-12-01T16:39:22.055Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -394481,6 +394486,44 @@
       "content_hash": "18261984a359b8cc6a5b0872dfbef154c495574e8de48efa206eac62cf8bd99a",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T16:29:48.313Z"
+    },
+    "rule-11610": {
+      "learning_id": "rule-11610",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11610,
+      "title": "update downloads badge",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "6a130d11",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T16:39:10.932Z"
+    },
+    "candidate_directive-update-downloads-badge": {
+      "item_id": "candidate_directive-update-downloads-badge",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-99IQ-update-downloads-badge.md",
+      "title": "update downloads badge",
+      "repository": "1jehuang/jcode",
+      "source_version": "6a130d11",
+      "content_hash": "a67bd6188e08e964910b21a959415ab658e2ad3e6adaec8e1c63149ba3cd255f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T16:39:11.478Z"
+    },
+    "candidate_directive-docs-update-downloads-badge": {
+      "item_id": "candidate_directive-docs-update-downloads-badge",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9GC7-docs-update-downloads-badge.md",
+      "title": "docs: update downloads badge",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "656c9ab7a85a01a1f7023dd3d9e7bd05effa2e1d0138704afe44a32fec3bf316",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T16:39:20.315Z"
     }
   },
   "ai-builder-brain": {

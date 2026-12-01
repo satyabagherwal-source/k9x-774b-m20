@@ -15079,3 +15079,5 @@ Every entry in this ledger must capture:
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `911faff3` | Multi-dimensional audit evidence | 2026-12-01T16:20:05.746Z |
 | `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-12-01T16:29:28.717Z |
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `4e72d480` | Multi-dimensional audit evidence | 2026-12-01T16:29:43.402Z |
+| `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-01T16:39:08.219Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `6a130d11` | Multi-dimensional audit evidence | 2026-12-01T16:39:11.216Z |
