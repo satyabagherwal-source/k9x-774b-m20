@@ -355,8 +355,8 @@
     "sourceUrl": "https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf",
     "sourceVersion": "hf-prism-ml-ternary-bonsai-2-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "07362d87dd6f8b293f0023c157fda3b99ab1b62ddc3b266bbd69c0dc19643043",
-    "lastHarvestedAt": "2026-11-30T03:44:30.910Z",
+    "contentHash": "788f7e418c5fbbd3620270818a0b2ce5d70dfc03a7b68ef9a07a9e12682d6702",
+    "lastHarvestedAt": "2026-12-01T13:42:03.389Z",
     "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf"
   },
   "hf-viggle-qwen-image-2.1-viggle-turbo": {
@@ -7263,10 +7263,10 @@
     "repository": "nats-io/nats-server",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats-server",
-    "sourceVersion": "8c05b1dd",
+    "sourceVersion": "eb880abb",
     "license": "Apache-2.0",
-    "contentHash": "d4d37611609b6bc0d0cf9ec78ac9f464859d98d6913efa3e94dce5e7052f4383",
-    "lastHarvestedAt": "2026-11-30T23:04:37.238Z",
+    "contentHash": "999e8ddc276b001fc4b6f7fc3cfcc4f5e596ea680c950896c96300524c6b41c6",
+    "lastHarvestedAt": "2026-12-01T13:42:14.214Z",
     "learningId": "learn-github-nats-io-nats-server"
   },
   "str4d-rage": {

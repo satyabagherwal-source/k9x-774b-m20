@@ -14992,3 +14992,5 @@
 | `CYCLE-20261201-9RW9` | `2026-12-01T13:23:37.977Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md` | Yes (`76eaed3e...`) |
 | `CYCLE-20261201-9UFN` | `2026-12-01T13:23:41.267Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11577` | Yes (`a2e5ecf3...`) |
 | `CYCLE-20261201-P7HR` | `2026-12-01T13:35:38.031Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`8c4ac845...`) |
+| `CYCLE-20261201-XGU1` | `2026-12-01T13:42:03.385Z` | `prism-ml/Ternary-Bonsai-2-27B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md` | Yes (`788f7e41...`) |
+| `CYCLE-20261201-XP6P` | `2026-12-01T13:42:14.209Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11578` | Yes (`999e8ddc...`) |

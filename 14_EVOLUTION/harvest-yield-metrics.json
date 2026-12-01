@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T13:35:38.044Z",
-  "total_cycles_completed": 14208,
-  "total_learnings_persisted": 14208,
-  "total_rules_promoted": 12543,
+  "last_updated": "2026-12-01T13:42:14.219Z",
+  "total_cycles_completed": 14210,
+  "total_learnings_persisted": 14210,
+  "total_rules_promoted": 12544,
   "history": [
-    {
-      "timestamp": "2026-11-30T22:25:23.319Z",
-      "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
-      "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T22:25:25.580Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T22:25:36.491Z",
       "repository": "pingcap/tidb",
@@ -1403,6 +1389,20 @@
       "repository": "Lightricks/LTX-2.5",
       "learningId": "learn-huggingface-lightricks-ltx-2-5",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T13:42:03.395Z",
+      "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+      "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T13:42:14.219Z",
+      "repository": "nats-io/nats-server",
+      "learningId": "learn-github-nats-io-nats-server",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

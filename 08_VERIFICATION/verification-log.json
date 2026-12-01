@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-RY4P",
-    "timestamp": "2026-11-30T00:18:16.585Z",
-    "repository": "ai-sage/GigaAM-v4",
-    "learningId": "learn-huggingface-ai-sage-gigaam-v4",
-    "contentHash": "18fd9bbe397fea357d48c8207f24b14cbf466c84a10185953421eff475e8a517",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-S03Y",
-    "timestamp": "2026-11-30T00:18:19.150Z",
-    "repository": "Contrastive-LM/CLM-v0.1-8B",
-    "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-    "contentHash": "928bc9b13aae7530fa0a8cae57f3305ddc589ade83a837fdd621ef00facd3a5e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-S6IA",
     "timestamp": "2026-11-30T00:18:27.442Z",
     "repository": "meshtastic/Meshtastic-Android",
@@ -7492,6 +7462,36 @@
     "contentHash": "8c4ac845dd92b8aba2797252147483643cd6e7d3c9247ebfefa075084bb87dd8",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-XGU1",
+    "timestamp": "2026-12-01T13:42:03.385Z",
+    "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
+    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
+    "contentHash": "788f7e418c5fbbd3620270818a0b2ce5d70dfc03a7b68ef9a07a9e12682d6702",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-XP6P",
+    "timestamp": "2026-12-01T13:42:14.209Z",
+    "repository": "nats-io/nats-server",
+    "learningId": "learn-github-nats-io-nats-server",
+    "contentHash": "999e8ddc276b001fc4b6f7fc3cfcc4f5e596ea680c950896c96300524c6b41c6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

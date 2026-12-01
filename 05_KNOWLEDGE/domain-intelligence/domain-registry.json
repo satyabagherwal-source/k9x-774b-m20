@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T13:35:53.074Z",
+  "last_updated": "2026-12-01T13:42:20.287Z",
   "total_records": 3089,
   "domains": {
     "A": {
@@ -9822,8 +9822,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "2b4b38016bc8be0181d0569056a3e9902fec837445344d1484af580a6746cbbb",
-      "created_at": "2026-12-01T11:20:41.112Z"
+      "content_hash": "741110a1c763ce6b4bf9394b38f771b4a0e4d11e74ce322f2f4afe9267439b9f",
+      "created_at": "2026-12-01T13:42:20.287Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -13503,8 +13503,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats-server Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-technical-construction-intelligence-nats-io-nats-server-core.md",
       "repository": "nats-io/nats-server",
-      "content_hash": "79ad71219226067a92331a6600270c25b85836d04be7d72990cd868697ede86d",
-      "created_at": "2026-11-30T23:04:37.922Z"
+      "content_hash": "088af9303f1316557ee64cab508ed1035bbd587dbbfd3d3a029dca54ecc43e35",
+      "created_at": "2026-12-01T13:42:14.705Z"
     },
     "DOM-D-3A6226D8": {
       "record_id": "DOM-D-3A6226D8",
@@ -13614,8 +13614,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats-server-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-server-learnings-technical-construction-intelligence-nats-io-nats-s.md",
       "repository": "nats-io-nats-server-learnings",
-      "content_hash": "11d7d9c289902050ef9bef65c75a129038e77974bdd7e0f208eafcf8f12b3dd3",
-      "created_at": "2026-11-30T23:05:24.946Z"
+      "content_hash": "e246aace45e18f3d12c22b073bb369119e3419ed3c3c14447e990b082200c052",
+      "created_at": "2026-12-01T13:42:19.285Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-instruct-core-invaria",
@@ -30573,8 +30573,8 @@
       "title": "Research & Knowledge Intelligence: prism-ml/Ternary-Bonsai-2-27B-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-research-knowledge-intelligence-prism-ml-t.md",
       "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
-      "content_hash": "4b495218e7e802a668fe16154dbeb61e8f7d5d9110df55187b2bd56197c555fc",
-      "created_at": "2026-11-30T03:44:31.233Z"
+      "content_hash": "c2ae994074dc668fa0a2660a420f98925c08c26fae5702c08fa6d8dc60718c46",
+      "created_at": "2026-12-01T13:42:03.630Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-",
@@ -30582,8 +30582,8 @@
       "title": "Research & Knowledge Intelligence: hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings",
-      "content_hash": "81280b8ad7a1722218c4e1d4879e79575a55e0237e7fe0acdbe46ec371b9508e",
-      "created_at": "2026-11-30T03:44:43.311Z"
+      "content_hash": "96edd761d8c009565fafc7852db4258013a783f89f6779405db425be78326fbf",
+      "created_at": "2026-12-01T13:42:18.051Z"
     },
     "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-okteto-okteto-core-invariants",

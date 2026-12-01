@@ -15025,3 +15025,5 @@ Every entry in this ledger must capture:
 | `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `13ef7915` | Multi-dimensional audit evidence | 2026-12-01T13:23:37.982Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `e546a047` | Multi-dimensional audit evidence | 2026-12-01T13:23:41.271Z |
 | `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-01T13:35:38.036Z |
+| `learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-01T13:42:03.389Z |
+| `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `eb880abb` | Multi-dimensional audit evidence | 2026-12-01T13:42:14.214Z |

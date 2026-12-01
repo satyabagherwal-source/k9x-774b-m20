@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T13:35:38.050Z",
+  "last_updated": "2026-12-01T13:42:14.222Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -425,14 +425,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
-      "content_hash": "07362d87dd6f8b293f0023c157fda3b99ab1b62ddc3b266bbd69c0dc19643043",
-      "verified_at": "2026-11-30T03:44:30.922Z",
+      "content_hash": "788f7e418c5fbbd3620270818a0b2ce5d70dfc03a7b68ef9a07a9e12682d6702",
+      "verified_at": "2026-12-01T13:42:03.397Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T03:44:30.922Z"
+      "last_updated": "2026-12-01T13:42:03.397Z"
     },
     "Viggle/Qwen-Image-2.1-viggle-turbo": {
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
@@ -10941,14 +10941,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-server",
-      "content_hash": "d4d37611609b6bc0d0cf9ec78ac9f464859d98d6913efa3e94dce5e7052f4383",
-      "verified_at": "2026-11-30T23:04:37.251Z",
+      "content_hash": "999e8ddc276b001fc4b6f7fc3cfcc4f5e596ea680c950896c96300524c6b41c6",
+      "verified_at": "2026-12-01T13:42:14.221Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:04:37.251Z"
+      "last_updated": "2026-12-01T13:42:14.221Z"
     },
     "str4d/rage": {
       "repository": "str4d/rage",
