@@ -15092,3 +15092,6 @@
 | `CYCLE-20261201-0YUB` | `2026-12-01T19:20:42.083Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`d49f08d1...`) |
 | `CYCLE-20261201-1510` | `2026-12-01T19:20:50.100Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11627` | Yes (`11ec77ba...`) |
 | `CYCLE-20261201-18XP` | `2026-12-01T19:20:55.165Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11628` | Yes (`3a401754...`) |
+| `CYCLE-20261201-CKAZ` | `2026-12-01T19:29:43.115Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`ad0be499...`) |
+| `CYCLE-20261201-CT35` | `2026-12-01T19:29:54.497Z` | `liftbridge-io/liftbridge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11629` | Yes (`1d28b103...`) |
+| `CYCLE-20261201-CUXG` | `2026-12-01T19:29:56.884Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11630` | Yes (`b46b2911...`) |

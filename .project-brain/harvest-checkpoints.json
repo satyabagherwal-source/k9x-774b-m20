@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T19:20:55.177Z",
+  "last_updated": "2026-12-01T19:29:56.902Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -965,14 +965,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-t5-t5-small",
-      "content_hash": "a10e4cd9b7ba731f2b803aa87a7a21531d2264e446246dd5405bd803f788dc8c",
-      "verified_at": "2026-11-30T10:04:33.815Z",
+      "content_hash": "ad0be4999e47c07b74bf246b0c9c7c6e96d315e4979db0f70169d0a5e99bca46",
+      "verified_at": "2026-12-01T19:29:43.126Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T10:04:33.815Z"
+      "last_updated": "2026-12-01T19:29:43.126Z"
     },
     "maxrave-dev/kotlin-footguns": {
       "repository": "maxrave-dev/kotlin-footguns",
@@ -5586,14 +5586,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-trufflesecurity-trufflehog",
-      "content_hash": "35acea75f19005ff4b8ff83965d94e1372b1646e1c77660db8de8ab2ca28317d",
-      "verified_at": "2026-12-01T14:45:38.338Z",
+      "content_hash": "b46b29118a08c8743df9e6b5aec187bfa8f7bf88aa316f339a25044468fa685f",
+      "verified_at": "2026-12-01T19:29:56.901Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T14:45:38.338Z"
+      "last_updated": "2026-12-01T19:29:56.901Z"
     },
     "neural-maze/ava-whatsapp-agent-course": {
       "repository": "neural-maze/ava-whatsapp-agent-course",
@@ -5841,14 +5841,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-liftbridge-io-liftbridge",
-      "content_hash": "66d8be5e6eeff644053abc85da00f2c29ac1f2ee2c776a99b7fbfec63916d8f7",
-      "verified_at": "2026-12-01T04:30:29.683Z",
+      "content_hash": "1d28b10325a1fe8197355e7fc2f5cc05d78c6da0f12bc1a8b6eec402cf3b641a",
+      "verified_at": "2026-12-01T19:29:54.509Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T04:30:29.683Z"
+      "last_updated": "2026-12-01T19:29:54.509Z"
     },
     "erikgrinaker/toydb": {
       "repository": "erikgrinaker/toydb",

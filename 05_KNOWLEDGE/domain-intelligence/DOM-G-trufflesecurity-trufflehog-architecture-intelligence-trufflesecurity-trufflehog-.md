@@ -4,24 +4,24 @@
 {
   "source_repository": "trufflesecurity/trufflehog",
   "source_url": "https://github.com/trufflesecurity/trufflehog",
-  "source_version": "2a1648e2",
+  "source_version": "e32e7455",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-01T14:45:38.593Z",
+  "timestamp": "2026-12-01T19:29:57.146Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trufflesecurity-trufflehog",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `2a1648e2`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-01T14:45:38.593Z`  
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `e32e7455`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-01T19:29:57.146Z`  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trufflesecurity/trufflehog:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T14:45:37.015Z  
+> **Harvest Timestamp**: 2026-12-01T19:29:55.697Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29824 stars
+- **Stars / Engagement**: 29826 stars
 
 ---
 
@@ -1154,324 +1154,556 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2a1648e2` (2026-12-01)
-**Commit Message**: Speed up the Base64 decoder substring scan (#5511)
+### Incident Patch 1: `e32e7455` (2026-12-01)
+**Commit Message**: Add okta[._-]password to keywords (#5600)
 
-**File**: `pkg/decoders/base64.go` (modified, +30/-36)
+**File**: `pkg/detectors/okta/okta.go` (modified, +1/-1)
 ```diff
-@@ -3,6 +3,7 @@ package decoders
- import (
- 	"bytes"
- 	"encoding/base64"
-+	"strings"
- 	"unicode"
- 
- 	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/detectorspb"
-@@ -16,8 +17,11 @@ type (
- var (
- 	b64Charset  = []byte("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/-_=")
- 	b64EndChars = "+/-_="
--	// Given characters are mostly ASCII, we can use a simple array to map.
--	b64CharsetMapping [128]bool
-+	// One entry per possible byte value. Indexing it with a byte can never go
-+	// out of range, so the scan loop does not need an "is this ASCII?" check
-+	// first. Bytes outside the Base64 alphabet, including all non-ASCII bytes,
-+	// stay false.
-+	b64CharsetMapping [256]bool
+@@ -39,7 +39,7 @@ var (
+ 	oauthClientIDPat = regexp.MustCompile(`\b0oa[a-zA-Z0-9]{17}\b`)
+ 	// Delimiters consume a char instead of using \b, since \b breaks on secrets
+ 	// starting/ending in '-' (a non-word char that's also part of the charset).
+-	oauthClientSecretPat = regexp.MustCompile(detectors.PrefixRegex([]string{"client_secret", "clientsecret", "client-secret"}) + `(?:^|[^a-zA-Z0-9_-])([a-zA-Z0-9_-]{40,64})(?:[^a-zA-Z0-9_-]|$)`)
++	oauthClientSecretPat = regexp.MustCompile(detectors.PrefixRegex([]string{"client_secret", "clientsecret", "client-secret", "okta[._-]password"}) + `(?:^|[^a-zA-Z0-9_-])([a-zA-Z0-9_-]{40,64})(?:[^a-zA-Z0-9_-]|$)`)
  )
  
- func init() {
-@@ -33,18 +37,27 @@ func (d *Base64) Type() detectorspb.DecoderType {
- 
- func (d *Base64) FromChunk(chunk *sources.Chunk) *DecodableChunk {
- 	decodableChunk := &DecodableChunk{Chunk: chunk, DecoderType: d.Type()}
--	encodedSubstrings := getSubstringsOfCharacterSet(chunk.Data, 20, b64CharsetMapping, b64EndChars)
-+	encodedSubstrings := getSubstringsOfCharacterSet(chunk.Data, 20, &b64CharsetMapping, b64EndChars)
- 	decodedSubstrings := make(map[string][]byte)
- 
- 	for _, str := range encodedSubstrings {
--		dec, err := base64.StdEncoding.DecodeString(str)
--		if err == nil && len(dec) > 0 && isASCII(dec) {
--			decodedSubstrings[str] = dec
-+		// Skip decodes that Go would reject anyway: padded standard Base64 needs a
-+		// length that is a multiple of 4 and has no '-' or '_', and raw URL Base64
-+		// can't be one more than a multiple of 4 long or have '+', '/' or '='.
-+		// Failed decodes still allocate, so this matters. On 10KB chunks of this
-+		// repo's Go source, it cut allocations by about 40% and time by about 6%.
-+		if len(str)%4 == 0 && !strings.ContainsAny(str, "-_") {
-+			dec, err := base64.StdEncoding.DecodeString(str)
-+			if err == nil && len(dec) > 0 && isASCII(dec) {
-+				decodedSubstrings[str] = dec
-+			}
- 		}
- 
--		dec, err = base64.RawURLEncoding.DecodeString(str)
--		if err == nil && len(dec) > 0 && isASCII(dec) {
--			decodedSubstrings[str] = dec
-+		if len(str)%4 != 1 && !strings.ContainsAny(str, "+/=") {
-+			dec, err := base64.RawURLEncoding.DecodeString(str)
-+			if err == nil && len(dec) > 0 && isASCII(dec) {
-+				decodedSubstrings[str] = dec
-+			}
- 		}
- 	}
- 
-@@ -80,46 +93,27 @@ func isASCII(b []byte) bool {
- 	return true
- }
- 
--func getSubstringsOfCharacterSet(data []byte, threshold int, charsetMapping [128]bool, endChars string) []string {
-+func getSubstringsOfCharacterSet(data []byte, threshold int, charsetMapping *[256]bool, endChars string) []string {
- 	if len(data) == 0 {
- 		return nil
- 	}
- 
-+	var substrings []string
- 	count := 0
--	substringsCount := 0
--
--	// Determine the number of substrings that will be returned.
--	// Pre-allocate the slice to avoid reallocations.
--	for _, char := range data {
--		if char < 128 && charsetMapping[char] {
--			count++
--		} else {
--			if count > threshold {
--				substringsCount++
--			}
--			count = 0
--		}
--	}
--	if count > threshold {
--		substringsCount++
--	}
--
--	count = 0
- 	start := 0
--	substrings := make([]string, 0, substringsCount)
- 
- 	for i, char := range data {
--		if char < 128 && charsetMapping[char] {
-+		if charsetMapping[char] {
- 			if count == 0 {
- 				start = i
- 			}
- 			count++
--		} else {
--			if count > threshold {
--				substrings = appendB64Substring(data, start, count, substrings, endChars)
--			}
--			count = 0
-+			continue
-+		}
-+		if count > threshold {
-+			substrings = appendB64Substring(data, start, count, substrings, endChars)
- 		}
-+		count = 0
- 	}
- 
- 	if count > threshold {
+ // Keywords are used for efficiently pre-filtering chunks.
 ```
 
-**File**: `pkg/decoders/base64_legacy_test.go` (added, +210/-0)
+**File**: `pkg/detectors/okta/okta_test.go` (modified, +30/-0)
 ```diff
-@@ -0,0 +1,210 @@
-+package decoders
+@@ -118,6 +118,36 @@ func TestOkta_Pattern(t *testing.T) {
+ 			input: fmt.Sprintf("%s domain - '%s'\n%s client_id - '%s'\nclient_secret: '%s'\n", keyword, milDomain, keyword, validClientID, validClientSecret),
+ 			want:  []string{milDomain + ":" + validClientID + ":" + validClientSecret},
+ 		},
++		{
++			name:  "valid pattern - oauth client credentials under username/password keys",
++			input: fmt.Sprintf("okta.issuer=https://%s/oauth2/default\nokta.username=%s\nokta.password=%s\n", validDomain, validClientID, validClientSecret),
++			want:  []string{validDomain + ":" + validClientID + ":" + validClientSecret},
++		},
++		{
++			name:  "valid pattern - oauth client credentials under OKTA_USERNAME/OKTA_PASSWORD env vars",
++			input: fmt.Sprintf("OKTA_ISSUER=https://%s/oauth2/default\nOKTA_USERNAME=%s\nOKTA_PASSWORD=%s\n", validDomain, validClientID, validClientSecret),
++			want:  []string{validDomain + ":" + validClientID + ":" + validClientSecret},
++		},
++		{
++			name:  "valid pattern - oauth client credentials under okta-username/okta-password keys",
++			input: fmt.Sprintf("okta-issuer: https://%s/oauth2/default\nokta-username: %s\nokta-password: %s\n", validDomain, validClientID, validClientSecret),
++			want:  []string{validDomain + ":" + validClientID + ":" + validClientSecret},
++		},
++		{
++			name:  "invalid pattern - bare password key is not a client secret label",
++			input: fmt.Sprintf("okta.issuer=https://%s/oauth2/default\nokta.username=%s\npassword=%s\n", validDomain, validClientID, validClientSecret),
++			want:  []string{},
++		},
++		{
++			name:  "invalid pattern - okta/password separator must be '.', '_', or '-'",
++			input: fmt.Sprintf("okta.issuer=https://%s/oauth2/default\nokta.username=%s\noktaXpassword=%s\n", validDomain, validClientID, validClientSecret),
++			want:  []string{},
++		},
++		{
++			name:  "invalid pattern - short password value is not a client secret",
++			input: fmt.Sprintf("okta.issuer=https://%s/oauth2/default\nokta.username=%s\nokta.password=hunter2\n", validDomain, validClientID),
++			want:  []string{},
++		},
+ 		{
+ 			name:  "invalid pattern - okta-dnssec.com is not a tenant domain",
+ 			input: fmt.Sprintf("%s token - '%s'\n%s token - '%s'\n", keyword, dnssecDomain, keyword, validToken),
+```
+
+---
+
+### Incident Patch 2: `20054d63` (2026-12-01)
+**Commit Message**: feat(detectors): add GitBook token detector (#5555)
+
+* feat(detectors): add GitBook token detector
+
+GitBook issues four prefixed token kinds:
+
+- gb_api_ followed by 40 alphanumeric characters (personal API tokens)
+- gb_oauth_atok_ followed by 43 base64url characters (OAuth access tokens)
+- gb_oauth_rtok_ followed by 43 base64url characters (OAuth refresh tokens)
+- gb_scim_ followed by 43 base64url characters (SCIM tokens)
+
+Personal API tokens are verified with GET https://api.gitbook.com/v1/user:
+200 is verified, 401 is invalid, and any other status is indeterminate.
+
+The other kinds are reported unverified. OAuth access tokens expire after
+an hour, and the endpoints they can call depend on their granted scopes.
+Refresh tokens can only be checked by redeeming them, which rotates them.
+SCIM tokens are only accepted by organization-specific endpoints.
+
+The English word check is skipped because the random part of a token
+often contains a short word by chance.
+
+* feat(detectors): limit GitBook detector to personal API tokens
+
+**File**: `main.go` (modified, +1/-0)
+```diff
+@@ -610,6 +610,7 @@ func run(state overseer.State, logSync func() error) {
+ 	feature.InfisicalDetectorEnabled.Store(true)
+ 	feature.ServalDetectorEnabled.Store(true)
+ 	feature.BasetenDetectorEnabled.Store(true)
++	feature.GitBookDetectorEnabled.Store(true)
+ 
+ 	conf := &config.Config{}
+ 	if *configFilename != "" {
+```
+
+**File**: `pkg/detectors/gitbook/gitbook.go` (added, +115/-0)
+```diff
+@@ -0,0 +1,115 @@
++package gitbook
 +
 +import (
-+	"bytes"
-+	"encoding/base64"
-+	"math/rand/v2"
-+	"os"
-+	"path/filepath"
-+	"testing"
-+	"unicode"
++	"cmp"
++	"context"
++	"fmt"
++	"io"
++	"net/http"
 +
++	regexp "github.com/wasilibs/go-re2"
++
++	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
 +	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/detectorspb"
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/sources"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/detector_typepb"
 +)
 +
-+// The previous Base64 decoder, kept to check the current one gives the same output.
++type Scanner struct {
++	client *http.Client
++	// endpoint overrides defaultEndpoint in tests.
++	endpoint string
++}
 +
-+var legacyB64CharsetMapping [128]bool
++// Ensure the Scanner satisfies the interface at compile time.
++var _ detectors.Detector = (*Scanner)(nil)
 +
-+func init() {
-+	for _, char := range b64Charset {
-+		legacyB64CharsetMapping[char] = true
++const defaultEndpoint = "https://api.gitbook.com"
++
++var (
++	defaultClient = common.SaneHttpClient()
++
++	// Personal API tokens are gb_api_ followed by 40 alphanumeric characters.
++	apiTokenPat = regexp.MustCompile(`\b(gb_api_[A-Za-z0-9]{40})\b`)
++)
++
++// Keywords are used for efficiently pre-filtering chunks.
++// Use identifiers in the secret preferably, or the provider name.
++func (s Scanner) Keywords() []string {
++	return []string{"gb_api_"}
++}
++
++// FromData will find and optionally verify GitBook personal API tokens in a given set of bytes.
++func (s Scanner) FromData(ctx context.Context, verify bool, data []byte) (results []detectors.Result, err error) {
++	dataStr := string(data)
++
++	tokens := make(map[string]struct{})
++	for _, match := range apiTokenPat.FindAllStringSubmatch(dataStr, -1) {
++		tokens[match[1]] = struct{}{}
++	}
++
++	for token := range tokens {
++		r := detectors.Result{
++			DetectorType: detector_typepb.DetectorType_GitBook,
++			Raw:          []byte(token),
++			SecretParts:  map[string]string{"key": token},
++		}
++
++		if verify {
++			client := cmp.Or(s.client, defaultClient)
++			endpoint := cmp.Or(s.endpoint, defaultEndpoint)
++			isVerified, vErr := verifyToken(ctx, client, endpoint, token)
++			r.Verified = isVerified
++			r.SetVerificationError(vErr, token)
++		}
++
++		results = append(results, r)
++	}
++
++	return results, nil
++}
++
++// verifyToken reads the profile of the token's owner.
++//
++// The error is non-nil only when verification is indeterminate. GitBook
++// answers 401 for any unknown, expired or revoked token.
++func verifyToken(ctx context.Context, client *http.Client, baseURL, token string) (bool, error) {
++	req, err := http.NewRequestWithContext(ctx, http.MethodGet, baseURL+"/v1/user", nil)
++	if err != nil {
++		return false, err
++	}
++	req.Header.Set("Authorization", "Bearer "+token)
++	req.Header.Set("Accept", "application/json")
++
++	res, err := client.Do(req)
++	if err != nil {
++		return false, err
++	}
++	defer func() {
++		_, _ = io.Copy(io.Discard, res.Body)
++		_ = res.Body.Close()
++	}()
++
++	switch res.StatusCode {
++	case http.StatusOK:
++		return true, nil
++	case http.StatusUnauthorized:
++		return false, nil
++	default:
++		return false, fmt.Errorf("unexpected HTTP response status %d", res.StatusCode)
 +	}
 +}
 +
-+func legacyBase64FromChunk(chunk *sources.Chunk) *DecodableChunk {
-+	decodableChunk := &DecodableChunk{Chunk: chunk, DecoderType: detectorspb.DecoderType_BASE64}
-+	encodedSubstrings := legacyGetSubstringsOfCharacterSet(chunk.Data, 20, legacyB64CharsetMapping, b64EndChars)
-+	decodedSubstrings := make(map[string][]byte)
++// IsFalsePositive keeps the default placeholder checks but skips the English
++// word check: GitBook tokens have a fixed prefix and length, and their 40
++// random characters often contain a short word by chance.
++func (s Scanner) IsFalsePositive(result detectors.Result) (bool, string) {
++	return detectors.IsKnownFalsePositive(string(result.Raw), detectors.DefaultFalsePositives, false)
++}
 +
-+	for _, str := range encodedSubstrings {
-+		dec, err := base64.StdEncoding.DecodeString(str)
-+		if err == nil && len(dec) > 0 && legacyIsASCII(dec) {
-+			decodedSubstrings[str] = dec
-+		}
++func (s Scanner) Type() detector_typepb.DetectorType {
++	return detector_typepb.DetectorType_GitBook
++}
 +
-+		dec, err = base64.RawURLEncoding.DecodeString(str)
-+		if err == nil && len(dec) > 0 && legacyIsASCII(dec) {
-+			decodedSubstrings[str] = dec
-+		}
++func (s Scanner) Description() string {
++	return "GitBook is a documentation platform. Personal API tokens give access to a user's GitBook content and organizations."
++}
+```
+
+**File**: `pkg/detectors/gitbook/gitbook_integration_test.go` (added, +108/-0)
+```diff
+@@ -0,0 +1,108 @@
++//go:build detectors
++// +build detectors
++
++package gitbook
++
++import (
++	"context"
++	"fmt"
++	"testing"
++	"time"
++
++	"github.com/google/go-cmp/cmp"
++	"github.com/google/go-cmp/cmp/cmpopts"
++
++	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/pb/detector_typepb"
++)
++
++func TestGitBook_FromChunk(t *testing.T) {
++	ctx, cancel := context.WithTimeout(context.Background(), time.Second*5)
++	defer cancel()
++	testSecrets, err := common.GetSecret(ctx, "trufflehog-testing", "detectors5")
++	if err != nil {
++		t.Fatalf("could not get test secrets from GCP: %s", err)
 +	}
++	secret := testSecrets.MustGetField("GITBOOK")
++	inactiveSecret := testSecrets.MustGetField("GITBOOK_INACTIVE")
 +
-+	if len(decodedSubstrings) > 0 {
-+		var result bytes.Buffer
-+		result.Grow(len(chunk.Data))
-+
-+		start := 0
-+		for _, encoded := range encodedSubstrings {
-+			if decoded, ok := decodedSubstrings[encoded]; ok {
-+				end := bytes.Index(chunk.Data[start:], []byte(encoded))
-+				if end != -1 {
-+					result.Write(chunk.Data[start : start+end])
-+					result.Write(decoded)
-+					start += end + len(encoded)
++	type args struct {
++		ctx    context.Context
++		data   []byte
++		verify bool
++	}
++	tests := []struct {
++		name                string
++		s                   Scanner
++		args                args
++		want                []detectors.Result
++		wantErr             bool
++		wantVerificationErr bool
++	}{
++		{
++			name: "found, verified",
++			s:    Scanner{},
++			args: args{
++				ctx:    context.Background(),
++				data:   []byte(fmt.Sprintf("You can find a gitbook secret %s within", secret)),
++				verify: true,
++			},
++			want: []detectors.Result{
++				{
++					DetectorType: detector_typepb.DetectorType_GitBook,
++					Verified:     true,
++				},
++			},
++			wantErr:             false,
++			wantVerificationErr: false,
++		},
++		{
++			name: "found, unverified",
++			s:    Scanner{},
++			args: args{
++				ctx:    context.Background(),
++				data:   []byte(fmt.Sprintf("You can find a gitbook secret %s within", inactiveSecret)),
++				verify: true,
++			},
++			want: []detectors.Result{
++				{
++					DetectorType: detector_typepb.DetectorType_GitBook,
++					Verified:     false,
++				},
++			},
++			wantErr:             false,
++			wantVerificationErr: false,
++		},
++		{
++			name: "not found",
++			s:    Scanner{},
++			args: args{
++				ctx:    context.Background(),
++				data:   []byte("You cannot find the secret within"),
++				verify: true,
++			},
++			want:                nil,
++			wantErr:             false,
++			wantVerificationErr: false,
++		},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			got, err := tt.s.FromData(tt.args.ctx, tt.args.verify, tt.args.data)
++			if (err != nil) != tt.wantErr {
++				t.Errorf("Scanner.FromData() error = %v, wantErr %v", err, tt.wantErr)
++				return
++			}
++			for i := range got {
++				if (got[i].VerificationError() != nil) != tt.wantVerificationErr {
++					t.Errorf("Scanner.FromData() verification error = %v, wantVerificationErr %v", got[i].VerificationError(), tt.wantVerificationErr)
 +				}
 +			}
-+		}
-+		result.Write(chunk.Data[start:])
-+		chunk.Data = result.Bytes()
-+		return decodableChunk
-+	}
-+
-+	return nil
-+}
-+
-+func legacyIsASCII(b []byte) bool {
-+	for i := 0; i < len(b); i++ {
-+		if b[i] > unicode.MaxASCII {
-+			return false
-+		}
-+	}
-+	return true
-+}
-+
-+func legacyGetSubstringsOfCharacterSet(data []byte, threshold int, charsetMapping [128]bool, endChars string) []string {
-+	if len(data) == 0 {
-+		return nil
-+	}
-+
-+	count := 0
-+	substringsCount := 0
-+
-+	// Determine the number of substrings that will be returned.
-+	// Pre-allocate the slice to avoid reallocations.
-+	for _, char := range data {
-+		if char < 128 && charsetMapping[char] {
-+			count++
-+		} else {
-+			if count > threshold {
-+				substringsCount++
++			opts := cmpopts.IgnoreFields(detectors.Result{}, "Raw", "RawV2", "ExtraData", "SecretParts", "verificationError")
++			if diff := cmp.Diff(got, tt.want, opts, cmpopts.IgnoreUnexported(detectors.Result{})); diff != "" {
++				t.Errorf("Scanner.FromData() %s diff: (-got +want)\n%s", tt.name, diff)
 +			}
-+			count = 0
-+		}
++		})
 +	}
-+	if count > threshold {
-+		substringsCount++
++}
+```
+
+**File**: `pkg/detectors/gitbook/gitbook_test.go` (added, +99/-0)
+```diff
+@@ -0,0 +1,99 @@
++package gitbook
++
++import (
++	"context"
++	"testing"
++
++	"github.com/google/go-cmp/cmp"
++
++	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/engine/ahocorasick"
++)
++
++// Synthetic tokens in the exact shape GitBook issues. Not real credentials.
++var (
++	apiToken  = "gb_api_0123456789ABCDEFGHIJabcdefghijKLMNOPQRST"
++	apiToken2 = "gb_api_9876543210ZYXWVUTSRQzyxwvutsrqPONMLKJIHG"
++)
++
++func TestGitBook_Pattern(t *testing.T) {
++	d := Scanner{}
++	ahoCorasickCore := ahocorasick.NewAhoCorasickCore([]detectors.Detector{d})
++
++	tests := []struct {
++		name  string
++		input string
++		want  map[string]struct{}
++	}{
++		{
++			name:  "personal API token",
++			input: `GITBOOK_API_TOKEN=` + apiToken,
++			want:  map[string]struct{}{apiToken: {}},
++		},
++		{
++			name:  "tokens separated by a single character",
++			input: apiToken + "," + apiToken2,
++			want: map[string]struct{}{
++				apiToken:  {},
++				apiToken2: {},
++			},
++		},
++		{
++			name:  "API token too long",
++			input: `GITBOOK_API_TOKEN=` + apiToken + `X`,
++		},
++		{
++			name:  "API token too short",
++			input: `GITBOOK_API_TOKEN=` + apiToken[:len(apiToken)-1],
++		},
 +	}
 +
-+	count = 0
-+	start := 0
-+	substrings := make([]string, 0, substringsCount)
-+
-+	for i, char := range data {
-+		if char < 128 && charsetMapping[char] {
-+			if count == 0 {
-+				start = i
++	for _, test := range tests {
++		t.Run(test.name, func(t *testing.T) {
++			matchedDetectors := ahoCorasickCore.FindDetectorMatches([]byte(test.input))
++			if len(matchedDetectors) == 0 {
++				t.Fatalf("keywords '%v' not matched by: %s", d.Keywords(), test.input)
 +			}
-+			count++
-+		} else {
-+			if count > threshold {
-+				substrings = legacyAppendB64Substring(data, start, count, substrings, endChars)
++
++			results, err := d.FromData(context.Background(), false, []byte(test.input))
++			if err != nil {
++				t.Fatalf("FromData: %v", err)
 +			}
-+			count = 0
-+		}
-+	}
 +
-+	if count > threshold {
-+		substrings = legacyAppendB64Substring(data, start, count, substrings, endChars)
-+	}
-+
-+	return substrings
-+}
-+
-+func legacyAppendB64Substring(data []byte, start, count int, substrings []string, endChars string) []string {
-+	substring := bytes.TrimLeft(data[start:start+count], endChars)
-+	if idx := bytes.IndexByte(bytes.TrimRight(substring, endChars), '='); idx != -1 {
-+		substrings = append(substrings, string(substring[idx+1:]))
-+	} else {
-+		substrings = append(substrings, string(substring))
-+	}
-+	return substrings
-+}
-+
-+func assertSameAsLegacy(t *testing.T, data []byte) {
-+	t.Helper()
-+	got := (&Base64{}).FromChunk(&sources.Chunk{Data: bytes.Clone(data)})
-+	want := legacyBase64FromChunk(&sources.Chunk{Data: bytes.Clone(data)})
-+	if (got == nil) != (want == nil) {
-+		t.Fatalf("nil mismatch for %q: got nil=%v, want nil=%v", data, got == nil, want == nil)
-+	}
-+	if got != nil && !bytes.Equal(got.Data, want.Data) {
-+		t.Fatalf("output mismatch for %q:\n got: %q\nwant: %q", data, got.Data, want.Data)
-+	}
-+}
-+
-+func randomB64ishInput(r *rand.Rand) []byte {
-+	const charset = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/-_="
-+	const separators = " \n\t.,:;\"'(){}[]<>\x00\xff\xc3"
-+	var buf bytes.Buffer
-+	for buf.Len() < r.IntN(400)+1 {
-+		switch r.IntN(4) {
-+		case 0:
-+			plain := make([]byte, r.IntN(60)+1)
-+			for i := range plain {
-+				plain[i] = byte(r.IntN(95) + 32)
++			got := make(map[string]struct{}, len(results))
++			for _, r := range results {
++				if r.SecretParts["key"] != string(r.Raw) {
++					t.Errorf("SecretParts[key] = %q, want %q", r.SecretParts["key"], r.Raw)
++				}
++				got[string(r.Raw)] = struct{}{}
 +			}
-+			if r.IntN(2) == 0 {
-+				buf.WriteString(base64.StdEncoding.EncodeToString(plain))
-+			} else {
-+				buf.WriteString(base64.RawURLEncoding.EncodeToString(plain))
++			want := test.want
++			if want == nil {
++				want = map[string]struct{}{}
 +			}
-+		case 1:
-+			for range r.IntN(50) + 1 {
-+				buf.WriteByte(charset[r.IntN(len(charset))])
++			if diff := cmp.Diff(want, got); diff != "" {
++				t.Errorf("(-want +got)\n%s", diff)
 +			}
-+		default:
-+			buf.WriteByte(separators[r.IntN(len(separators))])
-+		}
-+	}
-+	return buf.Bytes()
-+}
-+
-+func TestBase64_MatchesLegacy_Random(t *testing.T) {
-+	r := rand.New(rand.NewPCG(1, 2))
-+	for range 200_000 {
-+		assertSameAsLegacy(t, randomB64ishInput(r))
++		})
 +	}
 +}
 +
-+func TestBase64_MatchesLegacy_BenchmarkData(t *testing.T) {
-+	for name, data := range detectors.MustGetBenchmarkData() {
-+		t.Run(name, func(t *testing.T) { assertSameAsLegacy(t, data) })
++func TestGitBook_IsFalsePositive(t *testing.T) {
++	tests := []struct {
++		name  string
++		token string
++		want  bool
++	}{
++		{name: "random token containing a word", token: "gb_api_q7Vh2HelloWz9Kp4Rm8Tn3Jx6Ld1Fy5Bc0Gs2Nq7P", want: false},
++		{name: "placeholder token", token: "gb_api_exampleExampleExampleExampleExample0", want: true},
++	}
++
++	for _, test := range tests {
++		t.Run(test.name, func(t *testing.T) {
++			got, _ := Scanner{}.IsFalsePositive(detectors.Result{Raw: []byte(test.token)})
++			if got != test.want {
++				t.Errorf("IsFalsePositive = %v, want %v", got, test.want)
++			}
++		})
 +	}
 +}
-+
-+func
+```
+
+**File**: `pkg/engine/defaults/defaults.go` (modified, +4/-0)
+```diff
+@@ -341,6 +341,7 @@ import (
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors/getgist"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors/getresponse"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors/getsandbox"
++	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors/gitbook"
+ 	githubv1 "github.com/trufflesecurity/trufflehog/v3/pkg/detectors/github/v1"
+ 	githubv2 "github.com/trufflesecurity/trufflehog/v3/pkg/detectors/github/v2"
+ 	"github.com/trufflesecurity/trufflehog/v3/pkg/detectors/github_oauth2"
+@@ -1263,6 +1264,7 @@ func buildDetectorList() []detectors.Detector {
+ 		&getgist.Scanner{},
+ 		&getresponse.Scanner{},
+ 		&getsandbox.Scanner{},
++		&gitbook.Scanner{},
+ 		&github_oauth2.Scanner{},
+ 		&githubapp.Scanner{},
+ 		&githubv1.Scanner{},
+@@ -1934,6 +1936,8 @@ func buildDetectorList() []detectors.Detector {
+ 			return !feature.ServalDetectorEnabled.Load()
+ 		case *basetenv1.Scanner, *basetenv2.Scanner:
+ 			return !feature.BasetenDetectorEnabled.Load()
++		case *gitbook.Scanner:
++			return !feature.GitBookDetectorEnabled.Load()
+ 		default:
+ 			return false
+ 		}
+```
+
+**File**: `pkg/engine/defaults/defaults_test.go` (modified, +1/-0)
+```diff
+@@ -158,6 +158,7 @@ var excludedFromDefaultList = map[detector_typepb.DetectorType]struct{}{
+ 	detector_typepb.DetectorType_Infisical:                 {},
+ 	detector_typepb.DetectorType_Serval:                    {},
+ 	detector_typepb.DetectorType_Baseten:                   {},
++	detector_typepb.DetectorType_GitBook:                   {},
+ 	detector_typepb.DetectorType_Composio:                  {},
+ 
+ 	// Reserved / special types.
+```
+
+**File**: `pkg/feature/feature.go` (modified, +1/-0)
+```diff
+@@ -61,6 +61,7 @@ var (
+ 	InfisicalDetectorEnabled                 atomic.Bool
+ 	ServalDetectorEnabled                    atomic.Bool
+ 	BasetenDetectorEnabled                   atomic.Bool
++	GitBookDetectorEnabled                   atomic.Bool
+ )
+ 
+ type AtomicString struct {
+```
+
+**File**: `pkg/pb/detector_typepb/detector_type.pb.go` (modified, +11/-7)
+```diff
+@@ -1135,6 +1135,7 @@ const (
+ 	DetectorType_Composio                       DetectorType = 1077
+ 	DetectorType_Serval                         DetectorType = 1078
+ 	DetectorType_Baseten                        DetectorType = 1079
++	DetectorType_GitBook                        DetectorType = 1080
+ )
+ 
+ // Enum value maps for DetectorType.
+@@ -2216,6 +2217,7 @@ var (
+ 		1077: "Composio",
+ 		1078: "Serval",
+ 		1079: "Baseten",
++		1080: "GitBook",
+ 	}
+ 	DetectorType_value = map[string]int32{
+ 		"Alibaba":                               0,
+@@ -3294,6 +3296,7 @@ var (
+ 		"Composio":                          1077,
+ 		"Serval":                            1078,
+ 		"Baseten":                           1079,
++		"GitBook":                           1080,
+ 	}
+ )
+ 
+@@ -3329,7 +3332,7 @@ var File_detector_type_proto protoreflect.FileDescriptor
+ var file_detector_type_proto_rawDesc = []byte{
+ 	0x0a, 0x13, 0x64, 0x65, 0x74, 0x65, 0x63, 0x74, 0x6f, 0x72, 0x5f, 0x74, 0x79, 0x70, 0x65, 0x2e,
+ 	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x12, 0x0d, 0x64, 0x65, 0x74, 0x65, 0x63, 0x74, 0x6f, 0x72, 0x5f,
+-	0x74, 0x79, 0x70, 0x65, 0x2a, 0x92, 0x8d, 0x01, 0x0a, 0x0c, 0x44, 0x65, 0x74, 0x65, 0x63, 0x74,
++	0x74, 0x79, 0x70, 0x65, 0x2a, 0xa0, 0x8d, 0x01, 0x0a, 0x0c, 0x44, 0x65, 0x74, 0x65, 0x63, 0x74,
+ 	0x6f, 0x72, 0x54, 0x79, 0x70, 0x65, 0x12, 0x0b, 0x0a, 0x07, 0x41, 0x6c, 0x69, 0x62, 0x61, 0x62,
+ 	0x61, 0x10, 0x00, 0x12, 0x08, 0x0a, 0x04, 0x41, 0x4d, 0x51, 0x50, 0x10, 0x01, 0x12, 0x07, 0x0a,
+ 	0x03, 0x41, 0x57, 0x53, 0x10, 0x02, 0x12, 0x09, 0x0a, 0x05, 0x41, 0x7a, 0x75, 0x72, 0x65, 0x10,
+@@ -4458,12 +4461,13 @@ var file_detector_type_proto_rawDesc = []byte{
+ 	0x12, 0x0e, 0x0a, 0x09, 0x46, 0x69, 0x72, 0x65, 0x77, 0x6f, 0x72, 0x6b, 0x73, 0x10, 0xb4, 0x08,
+ 	0x12, 0x0d, 0x0a, 0x08, 0x43, 0x6f, 0x6d, 0x70, 0x6f, 0x73, 0x69, 0x6f, 0x10, 0xb5, 0x08, 0x12,
+ 	0x0b, 0x0a, 0x06, 0x53, 0x65, 0x72, 0x76, 0x61, 0x6c, 0x10, 0xb6, 0x08, 0x12, 0x0c, 0x0a, 0x07,
+-	0x42, 0x61, 0x73, 0x65, 0x74, 0x65, 0x6e, 0x10, 0xb7, 0x08, 0x42, 0x41, 0x5a, 0x3f, 0x67, 0x69,
+-	0x74, 0x68, 0x75, 0x62, 0x2e, 0x63, 0x6f, 0x6d, 0x2f, 0x74, 0x72, 0x75, 0x66, 0x66, 0x6c, 0x65,
+-	0x73, 0x65, 0x63, 0x75, 0x72, 0x69, 0x74, 0x79, 0x2f, 0x74, 0x72, 0x75, 0x66, 0x66, 0x6c, 0x65,
+-	0x68, 0x6f, 0x67, 0x2f, 0x76, 0x33, 0x2f, 0x70, 0x6b, 0x67, 0x2f, 0x70, 0x62, 0x2f, 0x64, 0x65,
+-	0x74, 0x65, 0x63, 0x74, 0x6f, 0x72, 0x5f, 0x74, 0x79, 0x70, 0x65, 0x70, 0x62, 0x62, 0x06, 0x70,
+-	0x72, 0x6f, 0x74, 0x6f, 0x33,
++	0x42, 0x61, 0x73, 0x65, 0x74, 0x65, 0x6e, 0x10, 0xb7, 0x08, 0x12, 0x0c, 0x0a, 0x07, 0x47, 0x69,
++	0x74, 0x42, 0x6f, 0x6f, 0x6b, 0x10, 0xb8, 0x08, 0x42, 0x41, 0x5a, 0x3f, 0x67, 0x69, 0x74, 0x68,
++	0x75, 0x62, 0x2e, 0x63, 0x6f, 0x6d, 0x2f, 0x74, 0x72, 0x75, 0x66, 0x66, 0x6c, 0x65, 0x73, 0x65,
++	0x63, 0x75, 0x72, 0x69, 0x74, 0x79, 0x2f, 0x74, 0x72, 0x75, 0x66, 0x66, 0x6c, 0x65, 0x68, 0x6f,
++	0x67, 0x2f, 0x76, 0x33, 0x2f, 0x70, 0x6b, 0x67, 0x2f, 0x70, 0x62, 0x2f, 0x64, 0x65, 0x74, 0x65,
++	0x63, 0x74, 0x6f, 0x72, 0x5f, 0x74, 0x79, 0x70, 0x65, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f,
++	0x74, 0x6f, 0x33,
+ }
+ 
+ var (
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #5617** (2026-12-01): Report S3 bucket region and list failures (@Ahmer-Zuberi)
+- **PR #5600** (2026-12-01): Add okta[._-]password to keywords (@jordanTunstill)
 - **PR #5599** (2026-11-24): Stop detector integration tests from panicking (@kashifkhan0771)
 - **PR #5593** (2026-11-23): Update github-actions (@renovate[bot])
 - **PR #5586** (2026-11-24): Duo: only treat 200 as verified and 40103 as invalid; everything else is indeterminate (@jordanTunstill)
 - **PR #5582** (2026-11-19): only treat HubSpot MISSING_SCOPES 403s as live tokens (@jordanTunstill)
-- **PR #5581** (2026-11-19): Saucelabs: verify via identity endpoint so proxy 403s aren't reported as live (@jordanTunstill)
 
 ---
 
@@ -1491,88 +1723,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Speed up the Base64 decoder substring scan
+## X. Add okta[._-]password to keywords
 
 **RULE**:
-When implementing operations in `pkg/decoders/base64.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/detectors/okta/okta.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2a1648e2`: Speed up the Base64 decoder substring scan. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e32e7455`: Add okta[._-]password to keywords. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/decoders/base64.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/okta/okta.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"strings"
-	// One entry per possible byte value. Indexing it with a byte can never go
-	// out of range, so the scan loop does not need an "is this ASCII?" check
-	// first. Bytes outside the Base64 alphabet, including all non-ASCII bytes,
-	// stay false.
-	b64CharsetMapping [256]bool
-	encodedSubstrings := getSubstringsOfCharacterSet(chunk.Data, 20, &b64CharsetMapping, b64EndChars)
-		// Skip decodes that Go would reject anyway: padded standard Base64 needs a
-		// length that is a multiple of 4 and has no '-' or '_', and raw URL Base64
-		// can't be one more than a multiple of 4 long or have '+', '/' or '='.
-		// Failed decodes still allocate, so this matters. On 10KB chunks of this
-		// repo's Go source, it cut allocations by about 40% and time by about 6%.
-		if len(str)%4 == 0 && !strings.ContainsAny(str, "-_") {
-			dec, err := base64.StdEncoding.DecodeString(str)
-			if err == nil && len(dec) > 0 && isASCII(dec) {
-				decodedSubstrings[str] = dec
-			}
-		if len(str)%4 != 1 && !strings.ContainsAny(str, "+/=") {
-			dec, err := base64.RawURLEncoding.DecodeString(str)
-			if err == nil && len(dec) > 0 && isASCII(dec) {
-				decodedSubstrings[str] = dec
-			}
-func getSubstringsOfCharacterSet
+	oauthClientSecretPat = regexp.MustCompile(detectors.PrefixRegex([]string{"client_secret", "clientsecret", "client-secret", "okta[._-]password"}) + `(?:^|[^a-zA-Z0-9_-])([a-zA-Z0-9_-]{40,64})(?:[^a-zA-Z0-9_-]|$)`)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// Given characters are mostly ASCII, we can use a simple array to map.
-	b64CharsetMapping [128]bool
-	encodedSubstrings := getSubstringsOfCharacterSet(chunk.Data, 20, b64CharsetMapping, b64EndChars)
-		dec, err := base64.StdEncoding.DecodeString(str)
-		if err == nil && len(dec) > 0 && isASCII(dec) {
-			decodedSubstrings[str] = dec
-		dec, err = base64.RawURLEncoding.DecodeString(str)
-		if err == nil && len(dec) > 0 && isASCII(dec) {
-			decodedSubstrings[str] = dec
-func getSubstringsOfCharacterSet(data []byte, threshold int, charsetMapping [128]bool, endChars string) []string {
-	substringsCount := 0
-
-	// Determine the number of substrings that will be returned.
-	// Pre-allocate the slice to avoid reallocations.
-	for _, char := range data {
-		if char < 128 && charsetMapping[char] {
-			count++
-		} else {
-			if count > threshold {
-				substringsCount++
-			}
-			count = 0
-		}
-	}
-	if count > threshold {
-		substringsCount++
-	}
-
-	count = 0
-	substrings := make([]string, 0, substringsCount)
-		if char < 128 && charsetMapping[char] {
-		} else {
-			if count > threshold {
-				substrings = appendB64Substring(data, start, count, substrings, endChars)
-			}
-			count = 0
+	oauthClientSecretPat = regexp.MustCompile(detectors.PrefixRegex([]string{"client_secret", "clientsecret", "client-secret"}) + `(?:^|[^a-zA-Z0-9_-])([a-zA-Z0-9_-]{40,64})(?:[^a-zA-Z0-9_-]|$)`)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2a1648e2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e32e7455` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

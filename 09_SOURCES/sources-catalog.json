@@ -755,8 +755,8 @@
     "sourceUrl": "https://huggingface.co/google-t5/t5-small",
     "sourceVersion": "hf-google-t5-t5-small",
     "license": "Open-Source",
-    "contentHash": "a10e4cd9b7ba731f2b803aa87a7a21531d2264e446246dd5405bd803f788dc8c",
-    "lastHarvestedAt": "2026-11-30T10:04:33.807Z",
+    "contentHash": "ad0be4999e47c07b74bf246b0c9c7c6e96d315e4979db0f70169d0a5e99bca46",
+    "lastHarvestedAt": "2026-12-01T19:29:43.119Z",
     "learningId": "learn-huggingface-google-t5-t5-small"
   },
   "hf-comfy-org-minimax-h3": {
@@ -3643,10 +3643,10 @@
     "repository": "trufflesecurity/trufflehog",
     "platform": "github",
     "sourceUrl": "https://github.com/trufflesecurity/trufflehog",
-    "sourceVersion": "2a1648e2",
+    "sourceVersion": "e32e7455",
     "license": "AGPL-3.0",
-    "contentHash": "35acea75f19005ff4b8ff83965d94e1372b1646e1c77660db8de8ab2ca28317d",
-    "lastHarvestedAt": "2026-12-01T14:45:38.330Z",
+    "contentHash": "b46b29118a08c8743df9e6b5aec187bfa8f7bf88aa316f339a25044468fa685f",
+    "lastHarvestedAt": "2026-12-01T19:29:56.887Z",
     "learningId": "learn-github-trufflesecurity-trufflehog"
   },
   "neural-maze-ava-whatsapp-agent-course": {
@@ -3813,10 +3813,10 @@
     "repository": "liftbridge-io/liftbridge",
     "platform": "github",
     "sourceUrl": "https://github.com/liftbridge-io/liftbridge",
-    "sourceVersion": "95aa9d60",
+    "sourceVersion": "cdfc7a01",
     "license": "Apache-2.0",
-    "contentHash": "66d8be5e6eeff644053abc85da00f2c29ac1f2ee2c776a99b7fbfec63916d8f7",
-    "lastHarvestedAt": "2026-12-01T04:30:29.675Z",
+    "contentHash": "1d28b10325a1fe8197355e7fc2f5cc05d78c6da0f12bc1a8b6eec402cf3b641a",
+    "lastHarvestedAt": "2026-12-01T19:29:54.501Z",
     "learningId": "learn-github-liftbridge-io-liftbridge"
   },
   "erikgrinaker-toydb": {

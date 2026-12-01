@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T19:20:55.174Z",
-  "total_cycles_completed": 14301,
-  "total_learnings_persisted": 14301,
-  "total_rules_promoted": 12598,
+  "last_updated": "2026-12-01T19:29:56.892Z",
+  "total_cycles_completed": 14304,
+  "total_learnings_persisted": 14304,
+  "total_rules_promoted": 12600,
   "history": [
-    {
-      "timestamp": "2026-12-01T03:52:04.537Z",
-      "repository": "garrytan/gstack",
-      "learningId": "learn-github-garrytan-gstack",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T04:01:16.660Z",
-      "repository": "atilaahmettaner/tradingmcp",
-      "learningId": "learn-github-atilaahmettaner-tradingmcp",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T04:01:35.485Z",
-      "repository": "lioensky/VCPToolBox",
-      "learningId": "learn-github-lioensky-vcptoolbox",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T04:10:51.590Z",
       "repository": "iii-hq/iii",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-01T19:20:55.174Z",
       "repository": "projectdiscovery/nuclei",
       "learningId": "learn-github-projectdiscovery-nuclei",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T19:29:43.123Z",
+      "repository": "google-t5/t5-small",
+      "learningId": "learn-huggingface-google-t5-t5-small",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T19:29:54.506Z",
+      "repository": "liftbridge-io/liftbridge",
+      "learningId": "learn-github-liftbridge-io-liftbridge",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T19:29:56.892Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

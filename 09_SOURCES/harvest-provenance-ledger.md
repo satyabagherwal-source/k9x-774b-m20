@@ -15125,3 +15125,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-0-6b` | `https://huggingface.co/Qwen/Qwen3-0.6B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-01T19:20:42.087Z |
 | `learn-github-builderio-builder` | `https://github.com/BuilderIO/builder` | `9747628c` | Multi-dimensional audit evidence | 2026-12-01T19:20:50.104Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `223c5340` | Multi-dimensional audit evidence | 2026-12-01T19:20:55.169Z |
+| `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-01T19:29:43.119Z |
+| `learn-github-liftbridge-io-liftbridge` | `https://github.com/liftbridge-io/liftbridge` | `cdfc7a01` | Multi-dimensional audit evidence | 2026-12-01T19:29:54.501Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `e32e7455` | Multi-dimensional audit evidence | 2026-12-01T19:29:56.887Z |

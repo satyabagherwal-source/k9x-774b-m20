@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T19:21:01.035Z",
+  "last_updated": "2026-12-01T19:30:03.663Z",
   "total_records": 3107,
   "domains": {
     "A": {
@@ -12105,8 +12105,8 @@
       "title": "Research & Knowledge Intelligence: google-t5/t5-small Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-research-knowledge-intelligence-google-t5-t5-small-core-in.md",
       "repository": "google-t5/t5-small",
-      "content_hash": "6c98da8851dee6c9a60db6b722adc379b9690463f8df1f1ef813c5350b06973a",
-      "created_at": "2026-11-30T10:04:34.073Z"
+      "content_hash": "cf6270532a3a3843ea505811bd645887ee357e1fbb5a8f7c32e8f562b23cf333",
+      "created_at": "2026-12-01T19:29:43.370Z"
     },
     "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ntex-rs-ntex-learnings-core-invariants",
@@ -12165,8 +12165,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-t5-t5-small-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-t5-t5-small-learnings-research-knowledge-intelligence-hf-google-t5-t5-.md",
       "repository": "hf-google-t5-t5-small-learnings",
-      "content_hash": "1b65e876db955dcba41bbba063a2c8f23973e089678c6beb1d007632ef037221",
-      "created_at": "2026-11-30T10:04:54.996Z"
+      "content_hash": "07f3dae905f50e6deeecae3055902aeec54fa426a44ae135037b7f3c23b8d6b3",
+      "created_at": "2026-12-01T19:30:00.728Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-learnings-core-invariants",
@@ -13821,8 +13821,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "f8711d546b58be22bbaa0f9e9bde4b6d32ebb5a57ed3eeb677679e83bb053206",
-      "created_at": "2026-12-01T14:45:38.816Z"
+      "content_hash": "1025f820d8e75beaa366e5a639af22eb16930cc3e4e7db49c1018738d9df97af",
+      "created_at": "2026-12-01T19:29:57.346Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -23565,8 +23565,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "9d7e1582b145e095c111686afa1c2fcec5aadbd080a39b37ad470be5bfff84ff",
-      "created_at": "2026-12-01T14:45:43.679Z"
+      "content_hash": "4ba99d765ca2782a08b9660ef5a4c24033f5a12bd718ba3e301918c15dfd2209",
+      "created_at": "2026-12-01T19:30:03.663Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",
@@ -50214,8 +50214,8 @@
       "title": "Technical Construction Intelligence: liftbridge-io/liftbridge Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-liftbridge-io-liftbridge-technical-construction-intelligence-liftbridge-io-liftb.md",
       "repository": "liftbridge-io/liftbridge",
-      "content_hash": "2eb433a917e8b1202a2fd7324094e3592d63b83b7237210e447682c98b60b4ab",
-      "created_at": "2026-12-01T04:30:30.175Z"
+      "content_hash": "e27d4c607077e76e883a45ba64849cf67a6484037ca94837c39d815694bf8133",
+      "created_at": "2026-12-01T19:29:55.006Z"
     },
     "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-liftbridge-io-liftbridge-learnings-core-inva",
@@ -50223,8 +50223,8 @@
       "title": "Technical Construction Intelligence: liftbridge-io-liftbridge-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-liftbridge-io-liftbridge-learnings-technical-construction-intelligence-liftbridg.md",
       "repository": "liftbridge-io-liftbridge-learnings",
-      "content_hash": "4ec34c0a22bddb6d37e6a779efc16703e7c2e5427fef188348b36e6b44024ed3",
-      "created_at": "2026-12-01T04:30:35.348Z"
+      "content_hash": "b45999feb12d70d9d799a8679678e5cf2336a1a656ee1d1d7bf162ab00d3e3c8",
+      "created_at": "2026-12-01T19:30:01.558Z"
     },
     "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-kucherenko-jscpd-core-invariants",

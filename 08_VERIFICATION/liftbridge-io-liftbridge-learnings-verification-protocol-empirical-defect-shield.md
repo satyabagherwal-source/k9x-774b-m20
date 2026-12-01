@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T04:30:34.988Z",
+  "timestamp": "2026-12-01T19:30:01.169Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-liftbridge-io-liftbridge-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [liftbridge-io-liftbridge-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T04:30:34.988Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T19:30:01.169Z`  
 > **Learning ID**: `LEARN-EVO-liftbridge-io-liftbridge-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md`  
 > **Source**: github ([https://github.com/liftbridge-io/liftbridge](https://github.com/liftbridge-io/liftbridge))  
-> **Source Version**: `95aa9d60`  
+> **Source Version**: `cdfc7a01`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T04:30:28.319Z  
+> **Timestamp**: 2026-12-01T19:29:53.283Z  
 > **Learning ID**: `learn-github-liftbridge-io-liftbridge`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/liftbridge-io/liftbridge](https://github.com/liftbridge-io/liftbridge))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T04:30:28.313Z  
+> **Harvest Timestamp**: 2026-12-01T19:29:53.279Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -789,9 +789,9 @@ func ProcessCPUSeconds() float64 {
 
 // Routing computes, for each partition of the stream, the broker the Go client
 // routes publishes to and the partition leader. It reproduces the Go client's
-// choice (client/, unchanged since go-liftbridge v2.4.0): a hashring over the
-// metadata's broker addresses plus the bootstrap addresses, keyed by
-// "stream:partition" (brokers.go, metadata.go).
+// choice (client/brokers.go): a hashring over the metadata's broker addresses
+// plus the bootstrap addresses, 64 points each, keyed by "stream:partition",
+// assuming every broker is up (the client skips down ones).
 func Routing(ctx context.Context, client lift.Client, bootstrap []string, stream string) ([]RoutingEntry, error) {
 	var (
 		md  *lift.Metadata
@@ -820,7 +820,13 @@ func Routing(ctx context.Context, client lift.Client, bootstrap []string, stream
 		byAddr[b.Addr()] = b.ID()
 	}
 	addrs = append(addrs, bootstrap...)
-	ring := hashring.New(addrs)
+	// The client gives each broker 64 points on its ring (client/brokers.go
+	// ringPoints), counting duplicate addresses once.
+	weights := make(map[string]int, len(addrs))
+	for _, addr := range addrs {
+		weights[addr] = 64
+	}
+	ring := hashring.NewWithWeights(weights)
 	var entries []RoutingEntry
 	for id, p := range s.Partitions() {
 		target, _ := ring.GetNode(fmt.Sprintf("%s:%d", stream, id))
@@ -1199,6 +1205,334 @@ func run(c *cli.Context) error {
 
 ```
 
+### Core Architecture Module: `bench/failover/main.go`
+```
+// Command failover publishes to a Liftbridge stream at a fixed rate and logs
+// every attempt, to measure how publishers ride through broker failures. It
+// runs alongside bench/failover/run.sh, which drives the cluster.
+//
+// Modes:
+//
+//	create   create the stream (-rf, default 3) and wait for a partition leader
+//	leader   print the partition leader's server ID
+//	client   publish with the Go client (client/), one Connect for the run
+//	raw      publish with raw gRPC, trying each server in turn on failure
+//	report   read the attempt logs and print recovery times after an event
+//
+// Attempt logs are CSV: unix-nanos,ok|error kind,latency-ms.
+package main
+
+import (
+	"bufio"
+	"context"
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"sort"
+	"strconv"
+	"strings"
+	"time"
+
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+	"google.golang.org/grpc/status"
+
+	lift "github.com/liftbridge-io/liftbridge/client/v3"
+	api "github.com/liftbridge-io/liftbridge/client/v3/api"
+)
+
+func main() {
+	var (
+		mode     = flag.String("mode", "", "create|leader|client|raw|report")
+		servers  = flag.String("servers", "localhost:9292,localhost:9293,localhost:9294", "comma-separated server addresses")
+		stream   = flag.String("stream", "failover", "stream name")
+		rate     = flag.Int("rate", 20, "publishes per second")
+		duration = flag.Duration("duration", 60*time.Second, "how long to publish")
+		timeout  = flag.Duration("timeout", 3*time.Second, "per-publish timeout")
+		out      = flag.String("out", "", "attempt log (CSV) to write")
+		event    = flag.Int64("event", 0, "report: event time (unix nanos)")
+		logs     = flag.String("logs", "", "report: comma-separated label=path attempt logs")
+		rf       = flag.Int("rf", 3, "create: replication factor")
+	)
+	flag.Parse()
+	addrs := strings.Split(*servers, ",")
+	var err error
+	switch *mode {
+	case "create":
+		err = create(addrs, *stream, int32(*rf))
+	case "leader":
+		err = leader(addrs, *stream)
+	case "client":
+		err = runPublisher(*out, *rate, *duration, newClientPublisher(addrs, *stream, *timeout))
+	case "raw":
+		err = runPublisher(*out, *rate, *duration, newRawPublisher(addrs, *stream, *timeout))
+	case "report":
+		err = report(*event, *logs)
+	default:
+		err = fmt.Errorf("unknown -mode %q", *mode)
+	}
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "error:", err)
+		os.Exit(1)
+	}
+}
+
+func dial(addr string) (api.APIClient, *grpc.ClientConn, error) {
+	conn, err := grpc.NewClient("passthrough:///"+addr, grpc.WithTransportCredentials(insecure.NewCredentials()))
+	if err != nil {
+		return nil, nil, err
+	}
+	return api.NewAPIClient(conn), conn, nil
+}
+
+// metadata asks each server in turn until one answers.
+func metadata(addrs []string, stream string) (*api.FetchMetadataResponse, error) {
+	var lastErr error
+	for _, addr := range addrs {
+		c, conn, err := dial(addr)
+		if err != nil {
+			lastErr = err
+			continue
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		resp, err := c.FetchMetadata(ctx, &api.FetchMetadataRequest{Streams: []string{stream}})
+		cancel()
+		conn.Close()
+		if err == nil {
+			return resp, nil
+		}
+		lastErr = err
+	}
+	return nil, lastErr
+}
+
+func partitionLeader(resp *api.FetchMetadataResponse) string {
+	for _, sm := range resp.StreamMetadata {
+		if p := sm.Partitions[0]; p != nil {
+			return p.Leader
+		}
+	}
+	return ""
+}
+
+func create(addrs []string, stream string, rf int32) error {
+	c, conn, err := dial(addrs[0])
+	if err != nil {
+		return err
+	}
+	defer conn.Close()
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+	if _, err := c.CreateStream(ctx, &api.CreateStreamRequest{Name: stream, ReplicationFactor: rf, Partitions: 1}); err != nil {
+		return err
+	}
+	for deadline := time.Now().Add(20 * time.Second); time.Now().Before(deadline); time.Sleep(250 * time.Millisecond) {
+		if resp, err := metadata(addrs, stream); err == nil && partitionLeader(resp) != "" {
+			return nil
+		}
+	}
+	return errors.New("no partition leader after 20s")
+}
+
+func leader(addrs []string, stream string) error {
+	resp, err := metadata(addrs, stream)
+	if err != nil {
+		return err
+	}
+	l := partitionLeader(resp)
+	if l == "" {
+		return errors.New("no leader")
+	}
+	fmt.Println(l)
+	return nil
+}
+
+// publishFunc publishes one message and returns nil once it's acked by all
+// replicas, or the error.
+type publishFunc func(seq int) error
+
+func newClientPublisher(addrs []string, stream string, timeout time.Duration) publishFunc {
+	var client lift.Client
+	return func(seq int) error {
+		if client == nil {
+			c, err := lift.Connect(addrs)
+			if err != nil {
+				return fmt.Errorf("connect: %w", err)
+			}
+			client = c
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), timeout)
+		defer cancel()
+		_, err := client.Publish(ctx, stream, []byte(strconv.Itoa(seq)), lift.AckPolicyAll())
+		return err
+	}
+}
+
+func newRawPublisher(addrs []string, stream string, timeout time.Duration) publishFunc {
+	clients := make([]api.APIClient, len(addrs))
+	for i, addr := range addrs {
+		clients[i], _, _ = dial(addr)
+	}
+	next := 0
+	return func(seq int) error {
+		var lastErr error
+		// One attempt per server, all within the timeout.
+		deadline := time.Now().Add(timeout)
+		for i := 0; i < len(clients) && time.Now().Before(deadline); i++ {
+			c := clients[(next+i)%len(clients)]
+			ctx, cancel := context.WithDeadline(context.Background(), deadline)
+			_, err := c.Publish(ctx, &api.PublishRequest{Stream: stream, Value: []byte(strconv.Itoa(seq)), AckPolicy: api.AckPolicy_ALL})
+			cancel()
+			if err == nil {
+				next = (next + i) % len(clients)
+				return nil
+			}
+			lastErr = err
+		}
+		next = (next + 1) % len(clients)
+		return lastErr
+	}
+}
+
+// errKind turns an error into a short, stable label for the logs.
+func errKind(err error) string {
+	switch {
+	case err == nil:
+		return "ok"
+	case errors.Is(err, io.EOF):
+		return "EOF"
+	case errors.Is(err, context.DeadlineExceeded):
+		return "deadline"
+	case errors.Is(err, lift.ErrAckTimeout):
+		return "ack-timeout"
+	}
+	if st, ok := status.FromError(err); ok {
+		return st.Code().String()
+	}
+	s := err.Error()
+	if len(s) > 40 {
+		s = s[:40]
+	}
+	return strings.NewReplacer(",", ";", "\n", " ").Replace(s)
+}
+
+// runPublisher publishes at a fixed rate, one at a time (a slow publish delays
+// the next), and logs every attempt.
+func runPublisher(out string, rate int, duration time.Duration, publish publishFunc) error {
+	f, err := os.Create(out)
+	if err != nil {
+		return err
+	}
+	defer f.Close()
+	w := bufio.NewWriter(f)
+	defer w.Flush()
+	interval := time.Second / time.Duration(rate)
+	end := time.Now().Add(duration)
+	for seq := 0; time.Now().Before(end); seq++ {
+		start := time.Now()
+		err := publish(seq)
+		fmt.Fprintf(w, "%d,%s,%d\n", start.UnixNano(), errKind(err), time.Since(start).Milliseconds())
+		w.Flush()
+		if d := interval - time.Since(start); d > 0 {
+			time.Sleep(d)
+		}
+	}
+	return nil
+}
+
+type attempt struct {
+	at   time.Time
+	kind string
+}
+
+func readLog(path string) ([]attempt, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	var attempts []attempt
+	sc := bufio.NewScanner(f)
+	for sc.Scan() {
+		parts := strings.SplitN(sc.Text(), ",", 3)
+		if len(parts) < 2 {
+			continue
+		}
+		ns, err := strconv.ParseInt(parts[0], 10, 64)
+		if err != nil {
+			continue
+		}
+		attempts = append(attempts, attempt{time.Unix(0, ns), parts[1]})
+	}
+	return attempts, sc.Err()
+}
+
+// report prints, for each log: attempts and errors after the event, the time
+// from the event to the first ok after the first failure ("recovery"; 0 if
+// nothing failed), and the error kinds seen.
+func report(event int64, logs string) error {
+	ev := time.Unix(0, event)
+	for _, spec := range strings.Split(logs, ",") {
+		label, path, ok := strings.Cut(spec, "=")
+		if !ok {
+			return fmt.Errorf("bad -logs entry %q", spec)
+		}
+		attempts, err := readLog(path)
+		if err != nil {
+			return err
+		}
+		var (
+			after, failed    int
+			firstFail        time.Time
+			recovered        time.Time
+			kinds            = map[string]int{}
+			lastOK, longestG time.Duration
+			prevOK           = ev
+		)
+		for _, a := range attempts {
+			if a.at.Before(ev) {
+				continue
+			}
+			after++
+			if a.kind != "ok" {
+				failed++
+				kinds[a.kind]++
+				if firstFail.IsZero() {
+					firstFail = a.at
+				}
+				continue
+			}
+			if g := a.at.Sub(prevOK); g > longestG {
+				longestG = g
+			}
+			prevOK = a.at
+			lastOK = a.at.Sub(ev)
+			if !firstFail.IsZero() && recovered.IsZero() {
+				recovered = a.at
+			}
+		}
+		rec := "no failures"
+		switch {
+		case !firstFail.IsZero() && recovered.IsZero():
+			rec = "NOT RECOVERED"
+		case !firstFail.IsZero():
+			rec = recovered.Sub(ev).Round(100 * time.Millisecond).String()
+		}
+		var ks []string
+		for k, n := range kinds {
+			ks = append(ks, fmt.Sprintf("%s:%d", k, n))
+		}
+		sort.Strings(ks)
+		fmt.Printf("%-7s recovery=%-14s attempts=%d failed=%d longest-gap=%s last-ok=+%s errors=[%s]\n",
+			label, rec, after, failed, longestG.Round(100*time.Millisecond), lastOK.Round(100*time.Millisecond), strings.Join(ks, " "))
+	}
+	return nil
+}
+
+```
+
 ### Core Architecture Module: `bench/producer/main.go`
 ```
 // Command producer benchmarks publishing to a Liftbridge stream. It creates a
@@ -1471,111 +1805,20 @@ func createStream(ctx context.Context, client lift.Client, cfg config, prefix, r
 // count as errors and their latency is recorde
 ```
 
-### Core Architecture Module: `bench/summarize.py`
-```
-#!/usr/bin/env python3
-"""Summarizes a bench/run-matrix.sh output directory as a Markdown table:
-median and range over repetitions per scenario, flagging spreads over 10%."""
-import json
-import os
-import statistics
-import sys
-from collections import defaultdict
-
-ORDER = ["S1", "S2", "S2x2", "S3", "S4-50k", "S4-80k", "S5-64K", "S5-512K", "S5-900K",
-         "S6", "R1", "CL", "CR", "C1", "C2", "C2x2", "C3", "E1", "E1-load"]
-
-
-def load(out):
-    runs, failed = defaultdict(list), defaultdict(int)
-    with open(os.path.join(out, "results.jsonl")) as f:
-        for line in f:
-            r = json.loads(line)
-            if r.get("failed") or not r.get("result"):
-                failed[r["label"]] += 1
-            else:
-                runs[r["label"]].append(r)
-    return runs, failed
-
-
-def fmt_range(vals, digits=0):
-    med = statistics.median(vals)
-    s = f"{med:,.{digits}f}"
-    if len(vals) > 1:
-        s += f" ({min(vals):,.{digits}f}–{max(vals):,.{digits}f})"
-    return med, s
-
-
-def main(out):
-    runs, failed = load(out)
-    env = json.load(open(os.path.join(out, "env.json")))
-    print(f"# Benchmark {env['bin_label']} (binary {env['bin_sha256']}, {env['date']})\n")
-    print(f"{env['cpu']}, {env['ncpu']} CPUs, {env['os']}, {env['go']}, "
-          f"client {env.get('client') or env.get('go_liftbridge')}, power: {env['power']}; "
-          f"{env['duration']} per scenario; harness {env['harness_sha']}"
-          f"{' (dirty)' if env.get('harness_dirty') else ''}; open-loop rates S4 {env.get('s4_rates')}, "
-          f"E1 {env.get('e1_rate')} msg/s.\n")
-    print("| Scenario | reps | msg/s | MB/s | p50 µs | p99 µs | p99.9 µs | errors | server CPU µs/msg | routing (local) | flags |")
-    print("|---|---|---|---|---|---|---|---|---|---|---|")
-    labels = [l for l in ORDER if l in runs or l in failed]
-    labels += sorted(l for l in set(runs) | set(failed) if l not in ORDER)
-    for label in labels:
-        rs = runs.get(label, [])
-        if not rs:
-            print(f"| {label} | 0 | | | | | | | | | all {failed[label]} failed |")
-            continue
-        res = [r["result"] for r in rs]
-        cells, spread = [], []
-        for key, digits in [("msgs_per_s", 0), ("mb_per_s", 1), ("lat_p50_us", 0),
-                            ("lat_p99_us", 0), ("lat_p999_us", 0)]:
-            vals = [x[key] for x in res]
-            med, s = fmt_range(vals, digits)
-            if med and len(vals) > 1 and (max(vals) - min(vals)) / med > 0.10:
-                spread.append(key)
-            cells.append(s)
-        errors = sum(x["errors"] for x in res)
-        cpu = [r["server_cpu_s"] * 1e6 / max(1, x["acked"]) for r, x in zip(rs, res) if "server_cpu_s" in r]
-        cpu_s = fmt_range(cpu)[1] if cpu else ""
-        local = [sum(e["local"] for e in x["routing"]) / len(x["routing"]) for x in res if x.get("routing")]
-        routing = f"{statistics.mean(local):.0%}" + (f" ({min(local):.0%}–{max(local):.0%})" if len(local) > 1 else "") if local else ""
-        notes = sorted({n for x in res for n in (x.get("notes") or []) if not n.startswith("max dispatch lag")})
-        lags = [n for x in res for n in (x.get("notes") or []) if n.startswith("max dispatch lag")]
-        flags = []
-        if spread:
-            flags.append("spread>10%: " + ", ".join(spread))
-        flags += notes
-        if lags:
-            flags.append(sorted(lags)[-1])
-        if failed[label]:
-            flags.append(f"{failed[label]} failed")
-        print(f"| {label} | {len(rs)} | " + " | ".join(cells) + f" | {errors} | {cpu_s} | {routing} | {'; '.join(flags)} |")
-
-    rss = os.path.join(out, "rss.jsonl")
-    if os.path.exists(rss):
-        peaks = defaultdict(list)
-        for line in open(rss):
-            r = json.loads(line)
-            peaks[r["topology"]].append(r["peak_rss_bytes"])
-        print("\nPeak RSS per server (max over nodes and reps): " +
-              ", ".join(f"{t} {max(v) / 1024 / 1024:.0f} MB" for t, v in peaks.items()))
-
-
-if __name__ == "__main__":
-    main(sys.argv[1])
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #515** (2026-12-01): **PublishAsync sends responses on one gRPC stream from two goroutines**
-  *Symptoms*: `publishAsyncSession` (server/api.go) sends on the same server stream from the NATS ack callback (`p.stream.Send` for acks, and `sendPublishAsyncError` for rejected acks) and from `publishLoop` (error responses). gRPC streams don't support concurrent `SendMsg` calls (the client side of this was liftbridge-io/go-liftbridge#129, where concurrent sends corrupted flow control and deadlocked). Serialize sends per session (a mutex around `p.stream.Send`).
+- **Issue #536** (2026-12-01): **FetchMetadata blocks until the caller's deadline while a cluster member is down**
+  *Symptoms*: While a cluster member is down but still in the Raft configuration, `FetchMetadata` blocks until the caller's deadline and then fails with `DeadlineExceeded`, instead of answering with the brokers that replied.  Seen with the docker dev-cluster (3 nodes): after `docker kill` of server-1, `FetchMetadata` (30 s client deadline) on server-2 and server-3 took 30 s each and returned `DeadlineExceeded`; about a minute later it answered in under 20 ms.  Cause: `fetchBrokerInfo` (server/metadata.go) surveys the cluster and waits for one reply per Raft peer, dead ones included. It uses `ensureTimeout(ctx, defaultFetchBrokerInfoTimeout)`, which only applies the 3 s default when the caller has no deadline; with a caller deadline it waits for all of it. When the wait ends, the returned error is the caller's deadline, so the partial broker list is never sent. This has been the behavior since the metadata API was written (2018).  Suggested fix: cap the survey at `min(caller deadline, defaultFetchBrokerInfoTimeout)` and return the brokers that replied (plus this node). Clients that refresh metadata to fail over (go client: #541-related) depend on this answering quickly while a node is down.  
 
-- **Issue #451** (2026-07-15): **Docker: Fix volume permissions to avoid running as root**
-  *Symptoms*: ## Problem  When running Liftbridge with Docker and mounting a volume for data persistence, the container fails with a permission error:  ``` panic: failed to recover or persist metadata state: open /tmp/liftbridge/liftbridge-default/liftbridge: permission denied ```  This happens because the container runs as the `liftbridge` user (uid 1001), but Docker volumes are created with root ownership by default.  ## Current Workaround  Users must run the container as root:  ```yaml services:   liftbridge:     image: ghcr.io/liftbridge-io/liftbridge:26.01.1     user: root  # Required workaround     volumes:       - liftbridge-data:/tmp/liftbridge     command: ["--nats-servers", "nats://nats:4222", "--raft-bootstrap-seed"] ```  ## Proposed Fix  Update the Dockerfile to create the data directory with proper ownership before switching to the non-root user:  ```dockerfile RUN mkdir -p /tmp/liftbridge && chown liftbridge:liftbridge /tmp/liftbridge ```  This will allow the container to run as the `liftbridge` user (which is more secure) while still being able to write to mounted volumes.  ## Target  26.03.1
+- **Issue #538** (2026-12-01): **Publishes to a dead broker keep failing with EOF; PublishAsync handler fires twice**
+  *Symptoms*: When a broker dies, publishes hashed to it (`stream:partition`) fail for a long time: in a 3-node test (RF 3, AckPolicy ALL), after `kill -9` of the partition leader, every publish routed to that broker returned `EOF` for 97 seconds with no acks, including from a client that had connected only to surviving nodes.  From reading `brokers.go` and `client.go` (same in v2 and the new v3 module): - `dispatchAcks` gives up after 5 redials (`brokers.go`), and the dead broker's client stays in the hashring, so publishes keep going to it. - When `publishAsync` exits on `EOF`, it returns without `removeAckContext`, so a `PublishAsync` caller gets `EOF` and later its handler fires again with `ErrAckTimeout`.  Related: liftbridge-io/liftbridge#541 (metadata refresh fails while any broker is unreachable). Suggested: drop unreachable brokers from the hashring until they come back and fall back to another broker on `Unavailable`/`EOF`, and remove the ack context when publish fails. 
+  **Post-Mortem & Fix Analysis**:
+  > Partly fixed by #557: a `PublishAsync` that returns an error no longer fires its handler later (regression test: `TestPublishAsyncErrorDoesNotCallHandler`).  Still open: publishes keep failing with `EOF` after a broker dies. That's the next part of the client failover work, the client connection model. The `bench/failover` harness (#556) measures it. 
+  > Fixed by #559. The Go client keeps one gRPC-owned connection per broker that reconnects on its own, routes publishes only to brokers with a working publish stream (skipping and retrying past down ones), fails in-flight publishes fast with ErrBrokerUnavailable when their stream ends, detects frozen brokers with keepalive, and refreshes its broker list on its own. bench/failover: after a leader kill -9 the client recovers in 30s (the server's leader failover; it never recovered before), 12.3s after a restart, 6s after a standalone restart.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1592,1115 +1835,2011 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `89abe645` (2026-11-30)
-**Commit Message**: fix(commitlog): make logs durable across power loss
+### Incident Patch 1: `c3f680bc` (2026-12-01)
+**Commit Message**: fix(client): low-risk failover fixes (nil-guards, ack handler, Close, resubscribe) (#557)
 
-Nothing fsynced segment data (#482), and Replace renamed an unsynced
-copy without a directory sync (#506): after a power loss a log could
-refuse to open or silently lose committed messages. Data is now made
-durable before what vouches for it:
+* fix(client): low-risk failover fixes (nil-guards, ack handler, Close, resubscribe)
 
-- Roll: the old segment's log then index are synced before the new
-  segment's file is created (under appendMu, outside the log lock),
-  the directory after.
-- Close: a segment's log is synced before its index (a cleanly closed
-  index vouches for the log); the HW checkpoint after the segments.
-- Replace (compaction, truncation): the copy is synced as it closes,
-  then renamed, then the directory synced.
-- Truncate: the directory is synced before the leader epoch checkpoint
-  records the truncation.
-- One per-log flusher replaces the HW checkpoint loop: it syncs the
-  active log if written since the last flush and checkpoints the HW if
-  it changed, outside the log lock (checkpointMu, taken before mu);
-  a lowered HW checkpoint is made durable. streams.flush.interval sets
-  a shorter interval (server-wide). Logs start flushing with jitter.
-- A failed fsync on a flush, roll or truncation pan
+Part 2a of the client failover plan (#538, #540; prepares #541):
+- Metadata skips replicas and ISR members the server didn't list instead
+  of making nil brokers; ReadISRReplica no longer panics and falls back
+  to the leader.
+- PublishAsync: fails with ErrClientClosed after Close; registers the
+  handler before sending but starts the ack timeout only once sent, and
+  removes it on any send error, so a returned error is never followed by
+  a handler call.
+- Close marks closed and releases c.mu before closing brokers; brokers
+  are closed outside b.mu (Close and Update), and a broker doesn't wait
+  for its own ack goroutine when Close is called from a handler.
+- dispatchStream resubscribes when its stream is Canceled under a live
+  context (its connection was replaced), stops resubscribing when the
+  context is done, and reports no final error after cancel or Close.
+- Leaks: newBroker when its status check fails, ConnectCtx when the
+  first metadata fetch fails.
+- Mock server: setters under its lock, a copy o
 
-**File**: `CHANGELOG.md` (modified, +19/-0)
+**File**: `CHANGELOG.md` (modified, +21/-0)
 ```diff
-@@ -50,6 +50,25 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+@@ -167,6 +167,27 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+   second; up to about 13s if the metadata leader is unresponsive).
  
  ### Bug Fixes
- 
-+- **Commit logs survive power loss**
-+  ([#482](https://github.com/liftbridge-io/liftbridge/issues/482),
-+  [#506](https://github.com/liftbridge-io/liftbridge/issues/506)): nothing
-+  fsynced segment data, so after a power loss or OS crash (unlike a process
-+  kill) a log could fail to open (a segment other than the last one
-+  incomplete, or a cleanly closed index over lost data) or silently lose
-+  committed messages (a compacted or truncated segment replaced by an
-+  unsynced copy). Now data is made durable before what vouches for it: a
-+  segment is synced before the next one is created, a log is synced before
-+  its index on close, a compacted or truncated copy is synced before it
-+  replaces the original (and the directory after), a truncation is durable
-+  before the leader epoch checkpoint records it, and a lowered high
-+  watermark checkpoint is synced. New messages are flushed periodically
-+  (`streams.flush.interval`, by default every 5s with the high watermark
-+  checkpoint, which is now only rewritten when it changed). A failed fsync of
-+  a log on a flush, roll or truncation stops the server instead of being
-+  retried (the data it was for may be lost).
-+- **`streams.concurrency.control` in the server configuration is applied**:
-+  streams only used it when set on the stream itself.
- - **A segment roll no longer races an append**
-   ([#484](https://github.com/liftbridge-io/liftbridge/issues/484)): an
-   age-based segment roll (`streams.segment.max.age`) from the log cleaner
++- **Go client:**
++  - **Partial broker metadata panicked:** reading from an ISR replica that
++    the metadata didn't list panicked. Unlisted replicas and ISR members are
++    now skipped, and with no known ISR member the client reads from the
++    leader.
++  - **`PublishAsync` handlers fired after an error:** a `PublishAsync` that
++    returned an error could still fire its handler later with
++    `ErrAckTimeout`. The handler is now removed whenever a publish returns
++    an error, and the ack timeout timer starts only once the message is sent
++    (still measured from the call).
++  - **`Close` could deadlock (#540):** `Close` deadlocked with acks arriving,
++    and when called from an ack handler.
++  - **Subscriptions ended silently:** a subscription ended silently when its
++    connection was replaced. It now resubscribes, or with
++    `ResubscribeWaitTime(0)` reports the error. A subscription that keeps
++    breaking right after resubscribing backs off (100ms doubling to 5s).
++    After cancel or `Close` it no longer reports a final error, or spins
++    until `ResubscribeWaitTime`.
++  - **Publishing after `Close`:** it returns the new `ErrClientClosed`.
++  - **Leaks:** connections leaked when `Connect`, a metadata refresh or a
++    broker's status check failed.
+ - **A Publish whose ack didn't arrive before the deadline failed with an
+   unknown error** instead of `DeadlineExceeded` (and `Canceled` when the
+   client canceled), because the context's error wasn't mapped to a status
 ```
 
-**File**: `documentation/configuration.md` (modified, +1/-0)
+**File**: `client/brokers.go` (modified, +43/-8)
 ```diff
-@@ -179,6 +179,7 @@ overriding these settings.
- | retention.max.messages | | The maximum size a stream's log can grow to, in number of messages, before we will discard old log segments to free up space. A value of 0 indicates no limit. | int64 | 0 | |
- | retention.max.age | | The TTL for stream log segment files, after which they are deleted. A value of 0 indicates no TTL. | duration | 168h | |
- | cleaner.interval | | The frequency to check if a new stream log segment file should be rolled and whether any segments are eligible for deletion based on the retention policy or compaction if enabled. | duration | 5m | |
-+| flush.interval | | How often each stream log's new messages are flushed to disk (fsync), if less than the high watermark checkpoint interval (5s), which flushes them otherwise. Server-wide; durability against a node failure mainly comes from replication (see Deployment). | duration | 0 (with the high watermark checkpoint, every 5s) | |
- | segment.max.bytes | | The maximum size of a single stream log segment file in bytes. Retention is always done a file at a time, so a larger segment size means fewer files but less granular control over retention. | int64 | 268435456 | |
- | segment.max.age | | The maximum time before a new stream log segment is rolled out. A value of 0 means new segments will only be rolled when `segment.max.bytes` is reached. Retention is always done a file at a time, so a larger value means fewer files but less granular control over retention. | duration | value of `retention.max.age` | |
- | compact.enabled | | Enables stream log compaction. Compaction works by retaining only the latest message for each key and discarding older messages. The frequency in which compaction runs is controlled by `cleaner.interval`. | bool | false | |
-```
-
-**File**: `documentation/deployment.md` (modified, +13/-0)
-```diff
-@@ -110,6 +110,19 @@ To tear down your local environment, run:
- $ make kind-down
- ```
- 
-+## Durability
-+
-+Liftbridge, like Kafka, relies on replication for durability: with
-+`AckPolicy_ALL`, a message is acknowledged once every in-sync replica has it,
-+so it survives the loss of any of them (keep `clustering.replication.max`
-+replicas on separate failure domains, and `clustering.min.insync.replicas`
-+above 1). Each server also makes its logs durable locally: a segment is
-+synced to disk before the next one is started, logs are synced when closed,
-+and new messages are flushed every `streams.flush.interval` (by default with
-+the high watermark checkpoint, every 5 seconds). After a power loss, a server
-+may lose at most the messages written since its last flush, which it gets
-+back from the other replicas.
-+
- ## Shutdown
- 
- Liftbridge shuts down gracefully on `SIGTERM` (what `docker stop`, Kubernetes
-```
-
-**File**: `server/commitlog/commitlog.go` (modified, +111/-26)
-```diff
-@@ -4,6 +4,7 @@ package commitlog
- import (
+@@ -7,6 +7,7 @@ import (
  	"io"
- 	"math"
-+	"math/rand"
- 	"os"
- 	"path/filepath"
- 	"sort"
-@@ -53,6 +54,10 @@ type commitLog struct {
- 	deleted          bool
- 	cleanMu          sync.Mutex // Serializes Clean
- 	appendMu         sync.Mutex // Serializes appends with segment rolls
-+	checkpointMu     sync.Mutex // Serializes flushes and HW checkpoints (taken before mu)
-+	writeGen         uint64     // Atomic: bumped by every write to the log
-+	syncedGen        uint64     // writeGen at the last flush (guarded by checkpointMu)
-+	checkpointedHW   int64      // HW in the checkpoint file (guarded by checkpointMu)
- 	truncatedBelow   int64      // Lowest offset truncated since the current compaction run started (guarded by mu)
- 	Options
- }
-@@ -69,7 +74,8 @@ type Options struct {
- 	Compact              bool          // Run compaction on log clean
- 	CompactMaxGoroutines int           // Max number of goroutines to use in a log compaction
- 	CleanerInterval      time.Duration // Frequency to enforce retention policy
--	HWCheckpointInterval time.Duration // Frequency to checkpoint HW to disk
-+	HWCheckpointInterval time.Duration // Frequency to checkpoint HW to disk (and flush the log)
-+	FlushInterval        time.Duration // Frequency to flush (fsync) the log, if shorter than HWCheckpointInterval
- 	ConcurrencyControl   bool          // Optimistic Concurrency Control
- 	Logger               logger.Logger
+ 	"math/rand"
+ 	"sync"
++	"sync/atomic"
+ 	"time"
  
-@@ -162,7 +168,7 @@ func New(opts Options) (CommitLog, error) {
+ 	proto "github.com/liftbridge-io/liftbridge/client/v3/api"
+@@ -31,6 +32,7 @@ type brokers struct {
+ 	ring        *hashring.HashRing
+ 	opts        []grpc.DialOption
+ 	ackReceived ackReceivedFunc
++	closed      bool
+ }
+ 
+ func newBrokers(ctx context.Context, addrs []string, opts []grpc.DialOption, ackReceived ackReceivedFunc) (*brokers, error) {
+@@ -67,12 +69,19 @@ func newBrokers(ctx context.Context, addrs []string, opts []grpc.DialOption, ack
+ 	}, nil
+ }
+ 
+-// Close closes all connections to the brokers.
++// Close closes all connections to the brokers. The brokers are closed after
++// releasing b.mu: their ack goroutines deliver acks to handlers, which may
++// publish (GetGrpcClient takes b.mu).
+ func (b *brokers) Close() {
+ 	b.mu.Lock()
+-	defer b.mu.Unlock()
++	toClose := b.brokers
++	b.brokers = nil
++	b.brokersMap = map[string]*broker{}
++	b.ring = hashring.New(nil)
++	b.closed = true
++	b.mu.Unlock()
+ 
+-	for _, c := range b.brokers {
++	for _, c := range toClose {
+ 		c.Close()
+ 	}
+ }
+@@ -81,7 +90,17 @@ func (b *brokers) Close() {
+ // broker that has been removed and opening connections to new brokers.
+ func (b *brokers) Update(ctx context.Context, addrs []string) error {
+ 	b.mu.Lock()
+-	defer b.mu.Unlock()
++	var removed []*broker
++	defer func() {
++		b.mu.Unlock()
++		// Close removed brokers after releasing b.mu (see Close).
++		for _, broker := range removed {
++			broker.Close()
++		}
++	}()
++	if b.closed {
++		return ErrClientClosed
++	}
+ 
+ 	// Store the new brokers in a map so we can close removed brokers.
+ 	newBrokersSlice := make([]*broker, 0)
+@@ -94,6 +113,12 @@ func (b *brokers) Update(ctx context.Context, addrs []string) error {
+ 		} else {
+ 			broker, err := newBroker(ctx, addr, b.opts, b.ackReceived)
+ 			if err != nil {
++				// Close the brokers this call created (after unlocking).
++				for addr, broker := range newBrokersMap {
++					if _, existing := b.brokersMap[addr]; !existing {
++						removed = append(removed, broker)
++					}
++				}
+ 				return err
+ 			}
+ 			newBrokersMap[addr] = broker
+@@ -102,10 +127,8 @@ func (b *brokers) Update(ctx context.Context, addrs []string) error {
+ 	}
+ 
+ 	for addr, broker := range b.brokersMap {
+-		_, found := newBrokersMap[addr]
+-		if !found {
+-			// Close any removed broker.
+-			broker.Close()
++		if _, found := newBrokersMap[addr]; !found {
++			removed = append(removed, broker)
+ 		}
+ 	}
+ 
+@@ -304,6 +327,9 @@ type broker struct {
+ 	status     *brokerStatus
+ 	closed     chan struct{}
+ 	mu         sync.RWMutex
++	// dispatching is set while an ack is being delivered to a handler, so a
++	// Close called from the handler doesn't wait for its own goroutine.
++	dispatching atomic.Bool
+ }
+ 
+ func newBroker(ctx context.Context, addr string, opts []grpc.DialOption, ackReceived ackReceivedFunc) (*broker, error) {
+@@ -325,6 +351,7 @@ func newBroker(ctx context.Context, addr string, opts []grpc.DialOption, ackRece
+ 	}()
+ 
+ 	if err := b.updateStatus(ctx, addr); err != nil {
++		b.Close()
  		return nil, err
  	}
  
--	go l.checkpointHWLoop()
-+	go l.flushLoop()
- 	go l.cleanerLoop()
- 
- 	return l, nil
-@@ -225,6 +231,7 @@ func (l *commitLog) open() error {
- 				return errors.Wrap(err, "parse high watermark file failed")
- 			}
- 			l.hw = hw
-+			l.checkpointedHW = hw
- 		}
+@@ -383,6 +410,12 @@ func (b *broker) Close() {
  	}
- 	// Make each segment's log and index agree after an unclean shutdown.
-@@ -258,7 +265,7 @@ func (l *commitLog) open() error {
- 		l.hw = newest
- 		// Persist it now: if the process died before the next checkpoint,
- 		// the next open wouldn't truncate anything and would keep the old HW.
--		if err := l.checkpointHW(); err != nil {
-+		if err := l.writeHWCheckpoint(l.hw); err != nil {
- 			return errors.Wrap(err, "failed to checkpoint high watermark")
- 		}
- 	}
-@@ -348,6 +355,7 @@ func (l *commitLog) append(segment *segment, ms []byte, entries []*entry) ([]int
- 		prevOffset = entry.Offset
- 		offsets[i] = entry.Offset
- 	}
-+	atomic.AddUint64(&l.writeGen, 1)
- 	return offsets, nil
+ 	b.grpcClient.close()
+ 	close(b.closed)
++	if b.dispatching.Load() {
++		// Called from (or concurrently with) an ack handler: don't wait for
++		// the ack goroutine, which may be the caller. It exits once the
++		// handler returns, since its stream is closed.
++		return
++	}
+ 	b.wg.Wait()
  }
  
-@@ -579,21 +587,24 @@ func (l *commitLog) close() error {
+@@ -409,7 +442,9 @@ func (b *broker) dispatchAcks(ackReceived ackReceivedFunc) {
+ 			}
+ 			return
+ 		}
++		b.dispatching.Store(true)
+ 		ackReceived(resp)
++		b.dispatching.Store(false)
+ 	}
+ }
+ 
+```
+
+**File**: `client/client.go` (modified, +110/-43)
+```diff
+@@ -82,6 +82,9 @@ var (
+ 	// reached. It is also returned when attempting to publish to a readonly
+ 	// partition.
+ 	ErrReadonlyPartition = errors.New("readonly partition")
++
++	// ErrClientClosed is returned when publishing with a closed client.
++	ErrClientClosed = errors.New("client is closed")
+ )
+ 
+ // Handler is the callback invoked by Subscribe when a message is received on
+@@ -664,6 +667,7 @@ func (o ClientOptions) ConnectCtx(ctx context.Context) (Client, error) {
+ 
+ 	c.metadata = newMetadataCache(o.Brokers, c.doResilientRPC)
+ 	if _, err := c.updateMetadata(ctx); err != nil {
++		c.Close()
+ 		return nil, err
+ 	}
+ 
+@@ -824,14 +828,17 @@ func Connect(addrs []string, options ...ClientOption) (Client, error) {
+ // Close the client connection.
+ func (c *client) Close() error {
+ 	c.mu.Lock()
+-	defer c.mu.Unlock()
+ 	select {
+ 	case <-c.closed:
++		c.mu.Unlock()
  		return nil
  	default:
  	}
--	if err := l.checkpointHW(); err != nil {
--		return err
--	}
- 	close(l.closed)
-+	// Segments sync their data as they close: then the HW checkpoint.
- 	for _, segment := range l.segments {
- 		if err := segment.Close(); err != nil {
- 			return err
- 		}
+-	c.brokers.Close()
+ 	close(c.closed)
++	c.mu.Unlock()
++	// Close the brokers without holding c.mu: their ack goroutines take it
++	// (removeAckContext) while delivering acks.
++	c.brokers.Close()
+ 	return nil
+ }
+ 
+@@ -1207,7 +1214,7 @@ func (c *client) Subscribe(ctx context.Context, streamName string, handler Handl
+ 		return err
  	}
--	return nil
-+	if l.deleted {
-+		return nil
-+	}
-+	return l.writeHWCheckpoint(l.hw)
+ 
+-	go c.dispatchStream(ctx, streamName, stream, *opts, handler)
++	go c.dispatchStream(ctx, streamName, stream, *opts, handler, 0)
+ 	return nil
  }
  
- // Close closes each log segment file and stops the background goroutine
- // checkpointing the high watermark to disk.
- func (l *commitLog) Close() error {
-+	l.checkpointMu.Lock()
-+	defer l.checkpointMu.Unlock()
- 	l.mu.Lock()
- 	defer l.mu.Unlock()
+@@ -1285,6 +1292,9 @@ func (c *client) PublishAsync(ctx context.Context, stream string, value []byte,
+ func (c *client) publishAsync(ctx context.Context, streamName string, value []byte,
+ 	ackHandler AckHandler, opts *MessageOptions) error {
  
-@@ -603,6 +614,8 @@ func (l *commitLog) Close() error {
- // Delete closes the log and removes all data associated with it from the
- // filesystem.
- func (l *commitLog) Delete() error {
-+	l.checkpointMu.Lock()
-+	defer l.checkpointMu.Unlock()
- 	l.mu.Lock()
- 	defer l.mu.Unlock()
- 
-@@ -735,6 +748,13 @@ func (l *commitLog) Truncate(offset int64) error {
- 	atomic.StorePointer((*unsafe.Pointer)(unsafe.Pointer(&l.vActiveSegment)),
- 		unsafe.Pointer(activeSegment))
- 	l.segments = segments
-+	atomic.AddUint64(&l.writeGen, 1)
-+	// The removed and replaced files must be durable before the leader epoch
-+	// checkpoint says the log ends here: if they came back after a power
-+	// loss, their (divergent) messages would be taken for the new epoch's.
-+	if err := syncDir(l.Path); err != nil {
-+		panic(errors.Wrap(err, "failed to make log truncation durable"))
++	if c.isClosed() {
++		return ErrClientClosed
 +	}
- 	return l.leaderEpochCache.ClearLatest(offset)
- }
- 
-@@ -797,6 +817,16 @@ func (l *commitLog) checkAndPerformSplit() (bool, error) {
- 		if !activeSegment.CheckSplit(l.MaxSegmentAge) {
- 			return false, nil
+ 	if opts.CorrelationID == "" {
+ 		opts.CorrelationID = newID()
+ 	}
+@@ -1298,52 +1308,47 @@ func (c *client) publishAsync(ctx context.Context, streamName string, value []by
+ 	if err != nil {
+ 		return fmt.Errorf("broker for stream: %w", err)
+ 	}
++	var ackDeadline time.Time
+ 	if ackHandler != nil {
+-		c.mu.Lock()
+-		// Setup ack timeout.
+-		var (
+-			timeout      = c.opts.AckWaitTime
+-			deadline, ok = ctx.Deadline()
+-		)
+-		if ok {
+-			timeout = time.Until(deadline)
++		// The ack timeout runs from now: time spent waiting to send counts.
++		ackDeadline = time.Now().Add(c.opts.AckWaitTime)
++		if deadline, ok := ctx.Deadline(); ok {
++			ackDeadline = deadline
  		}
-+		// The old segment's data must be durable before a newer segment
-+		// exists: after a power loss, only the last segment may be
-+		// incomplete (see segment.recover). Callers hold appendMu, so it gets
-+		// no writes meanwhile; a truncation may close or replace it.
-+		if err := activeSegment.Sync(); err != nil {
-+			if errors.Cause(err) == ErrSegmentClosed {
-+				continue
-+			}
-+			panic(errors.Wrap(err, "failed to sync segment before rolling"))
+-		ack := &ackContext{
+-			handler: ackHandler,
+-			timer: time.AfterFunc(timeout, func() {
+-				ackCtx := c.removeAckContext(req.CorrelationId)
+-				// Ack was processed before timeout finished.
+-				if ackCtx == nil {
+-					return
+-				}
+-				if ackCtx.handler != nil {
+-					ackCtx.handler(nil, ErrAckTimeout)
+-				}
+-			}),
+-		}
+-		c.ackContexts[req.CorrelationId] = ack
++		// Register the handler before sending (the ack may come back before
++		// Send returns), but start the ack timeout only once the message is
++		// sent: a failed send is reported by the returned error alone.
++		c.mu.Lock()
++		c.ackContexts[req.CorrelationId] = &ackContext{handler: ackHandler}
+ 		c.mu.Unlock()
+ 	}
+ 
+ 	for i := 0; i < 5; i++ {
+-		if e := grpcClient.Send(ctx, req); e != nil {
+-			err = e
+-			if e == io.EOF {
+-				// We were disconnected, so attempt to use the reconnected
+-				// stream (the dispatchAcks goroutine will attempt to
+-				// reconnect).
+-				sleepContext(ctx, 50*time.Millisecond)
+-				continue
+-			}
+-			if status.Code(e) == codes.FailedPrecondition {
+-				e = ErrReadonlyPartition
++		e := grpcClient.Send(ctx, req)
++		if e == nil {
++			if ackHandler != nil {
++				c.startAckTimeout(req.CorrelationId, time.Until(ackDeadline))
+ 			}
+-			c.removeAckContext(req.CorrelationId)
+-			return e
++			return nil
+ 		}
+-		return nil
++		err = e
++		if e == io.EOF {
++			// We were disconnected, so attempt to use the reconnected
++			// stream (the dispatchAcks goroutine will attempt to
++			// reconnect).
++			sleepContext(ctx, 50*time.Millisecond)
++			continue
 +		}
- 		if err := l.split(activeSegment); err != nil {
- 			// ErrSegmentExists indicates another thread has already performed
- 			// the segment split, so reload the new active segment and check
-@@ -807,6 +837,11 @@ func (l *commitLog) checkAndPerformSplit() (bool, error) {
- 			return false, err
- 		}
- 		activeSegment.Seal()
-+		// Make 
++		if status.Code(e) == codes.FailedPrecondition {
++			e = ErrReadonlyPartition
++		}
++		c.removeAckContext(req.CorrelationId)
++		return e
+ 	}
+ 
++	// The send failed: the caller gets the error, so the handler must never
++	// be called for this message (not even by the ack timeout).
++	c.removeAckContext(req.CorrelationId)
+ 	return err
+ }
+ 
+@@ -1506,6 +1511,28 @@ func (c *client) getCursorsPartition(ctx context.Context, cursorKey []byte) (int
+ 	return int32(hasher(cursorKey) % uint32(len(stream.Partitions()))), nil
+ }
+ 
++// startAckTimeout reports ErrAckTimeout to the publish's handler if its ack
++// hasn't arrived within timeout.
++func (c *client) startAckTimeout(cid string, timeout time.Duration) {
++	c.mu.Lock()
++	defer c.mu.Unlock()
++	ack := c.ackContexts[cid]
++	if ack == nil {
++		// The ack already arrived.
++		return
++	}
++	ack.timer = time.AfterFunc(timeout, func() {
++		ackCtx := c.removeAckContext(cid)
++		// Ack was processed before timeout finished.
++		if ackCtx == nil {
++			return
++		}
++		if ackCtx.handler != nil {
++			ackCtx.handler(nil, ErrAckTimeout)
++		}
++	})
++}
++
+
 ```
 
-**File**: `server/commitlog/durability_test.go` (added, +317/-0)
+**File**: `client/client_test.go` (modified, +4/-4)
 ```diff
-@@ -0,0 +1,317 @@
-+package commitlog
+@@ -729,7 +729,7 @@ func TestPublish(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.Equal(t, expectedAck.Stream, ack.Stream())
+ 	require.Equal(t, expectedAck.Offset, ack.Offset())
+-	require.Equal(t, expectedAck.CorrelationId, ack.CorrelationID())
++	require.Equal(t, server.GetPublishAsyncRequests()[0].CorrelationId, ack.CorrelationID())
+ 	require.Equal(t, AckPolicy(expectedAck.AckPolicy), ack.AckPolicy())
+ 
+ 	req := server.GetPublishAsyncRequests()[0]
+@@ -822,7 +822,7 @@ func TestPublishAsync(t *testing.T) {
+ 	case ack := <-ackC:
+ 		require.Equal(t, expectedAck.Stream, ack.Stream())
+ 		require.Equal(t, expectedAck.Offset, ack.Offset())
+-		require.Equal(t, expectedAck.CorrelationId, ack.CorrelationID())
++		require.Equal(t, server.GetPublishAsyncRequests()[0].CorrelationId, ack.CorrelationID())
+ 		require.Equal(t, AckPolicy(expectedAck.AckPolicy), ack.AckPolicy())
+ 	case <-time.After(time.Second):
+ 		t.Fatal("Did not receive expected ack")
+@@ -1060,7 +1060,7 @@ func TestPublishAsyncReconnect(t *testing.T) {
+ 	case ack := <-ackC:
+ 		require.Equal(t, expectedAck.Stream, ack.Stream())
+ 		require.Equal(t, expectedAck.Offset, ack.Offset())
+-		require.Equal(t, expectedAck.CorrelationId, ack.CorrelationID())
++		require.Equal(t, server.GetPublishAsyncRequests()[0].CorrelationId, ack.CorrelationID())
+ 		require.Equal(t, AckPolicy(expectedAck.AckPolicy), ack.AckPolicy())
+ 	case <-time.After(time.Second):
+ 		t.Fatal("Did not receive expected ack")
+@@ -1102,7 +1102,7 @@ func TestPublishToPartition(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.Equal(t, expectedAck.Stream, ack.Stream())
+ 	require.Equal(t, expectedAck.Offset, ack.Offset())
+-	require.Equal(t, expectedAck.CorrelationId, ack.CorrelationID())
++	require.Equal(t, server.GetPublishAsyncRequests()[0].CorrelationId, ack.CorrelationID())
+ 	require.Equal(t, AckPolicy(expectedAck.AckPolicy), ack.AckPolicy())
+ 
+ 	req := server.GetPublishAsyncRequests()[0]
+```
+
+**File**: `client/common_test.go` (modified, +80/-6)
+```diff
+@@ -16,6 +16,7 @@ import (
+ 	"google.golang.org/grpc"
+ 	"google.golang.org/grpc/codes"
+ 	"google.golang.org/grpc/status"
++	gproto "google.golang.org/protobuf/proto"
+ )
+ 
+ // Used by both testing.B and testing.T so need to use
+@@ -146,6 +147,9 @@ type mockAPI struct {
+ 	// delayMetadataResponse indicates the FetchMetadata call shall be delayed for few seconds
+ 	// This behavior simulates a server with high work load/ high latency
+ 	delayMetadataResponse bool
++	// breakPublishAsync, when closed, ends every PublishAsync stream open at
++	// that moment with Unavailable (the server stays up).
++	breakPublishAsync chan struct{}
+ }
+ 
+ func newMockAPI() *mockAPI {
+@@ -165,6 +169,7 @@ func newMockAPI() *mockAPI {
+ 		fetchConsumerGroupAssignmentsRequests: []*proto.FetchConsumerGroupAssignmentsRequest{},
+ 		responses:                             make(map[string]interface{}),
+ 		autoClearError:                        false,
++		breakPublishAsync:                     make(chan struct{}),
+ 	}
+ }
+ 
+@@ -183,58 +188,86 @@ func (m *mockAPI) SetDelayMetadataResponse() {
+ }
+ 
+ func (m *mockAPI) SetupMockCreateStreamResponse(response interface{}) {
++	m.mu.Lock()
+ 	m.responses["CreateStream"] = response
++	m.mu.Unlock()
+ }
+ 
+ func (m *mockAPI) SetupMockDeleteStreamResponse(responses interface{}) {
++	m.mu.Lock()
+ 	m.responses["DeleteStream"] = responses
++	m.mu.Unlock()
+ }
+ 
+ func (m *mockAPI) SetupMockPausetreamResponse(responses interface{}) {
++	m.mu.Lock()
+ 	m.responses["PauseStream"] = responses
++	m.mu.Unlock()
+ }
+ 
+ func (m *mockAPI) SetupMockSetStreamReadonlyResponse(response interface{}) {
++	m.mu.Lock()
+ 	m.responses["SetStreamReadonly"] = response
++	m.mu.Unlock()
+ }
+ 
+ func (m *mockAPI) SetupMockSubscribeResponse(responses interface{}) {
++	m.mu.Lock()
+ 	m.responses["SetSubscribe"] = responses
++	m.mu.Unlock()
+ }
+ 
+ func (m *mockAPI) SetupMockFetchMetadataResponse(response interface{}) {
++	m.mu.Lock()
+ 	m.responses["FetchMetadata"] = response
++	m.mu.Unlock()
+ }
+ 
+ func (m *mockAPI) SetupMockFetchPartitionMetadataResponse(response interface{}) {
++	m.mu.Lock()
+ 	m.responses["FetchPartitionMetadata"] = response
++	m.mu.Unlock()
+ }
+ func (m *mockAPI) SetupMockPublishAsyncResponse(responses interface{}) {
++	m.mu.Lock()
+ 	m.responses["PublishAsync"] = responses
++	m.mu.Unlock()
+ }
+ 
+ func (m *mockAPI) SetupMockSetCursorResponse(responses interface{}) {
++	m.mu.Lock()
+ 	m.responses["SetCursor"] = responses
++	m.mu.Unlock()
+ }
+ 
+ func (m *mockAPI) SetupMockFetchCursorRequestsResponse(responses interface{}) {
++	m.mu.Lock()
+ 	m.responses["FetchCursor"] = responses
++	m.mu.Unlock()
+ }
+ 
+ func (m *mockAPI) SetupMockJoinConsumerGroupResponse(responses interface{}) {
++	m.mu.Lock()
+ 	m.responses["JoinConsumerGroup"] = responses
++	m.mu.Unlock()
+ }
+ 
+ func (m *mockAPI) SetupMockLeaveConsumerGroupResponse(responses interface{}) {
++	m.mu.Lock()
+ 	m.responses["LeaveConsumerGroup"] = responses
++	m.mu.Unlock()
+ }
+ 
+ func (m *mockAPI) SetupMockFetchConsumerGroupAssignmentsResponse(responses interface{}) {
++	m.mu.Lock()
+ 	m.responses["FetchConsumerGroupAssignments"] = responses
++	m.mu.Unlock()
+ }
+ 
+ func (m *mockAPI) SetupMockReportConsumerGroupCoordinatorResponse(responses interface{}) {
++	m.mu.Lock()
+ 	m.responses["ReportConsumerGroupCoordinator"] = responses
++	m.mu.Unlock()
+ }
+ 
+ func (m *mockAPI) SetupMockCreateStreamError(err error) {
+@@ -520,25 +553,54 @@ func (m *mockAPI) PublishAsync(stream proto.API_PublishAsyncServer) error {
+ 		m.mu.Unlock()
+ 		return err
+ 	}
++	brk := m.breakPublishAsync
+ 	m.mu.Unlock()
++
++	type recv struct {
++		req *proto.PublishRequest
++		err error
++	}
++	reqs := make(chan recv)
++	go func() {
++		for {
++			req, err := stream.Recv()
++			select {
++			case reqs <- recv{req, err}:
++			case <-stream.Context().Done():
++				return
++			}
++			if err != nil {
++				return
++			}
++		}
++	}()
+ 	for {
+-		req, err := stream.Recv()
+-		if err != nil {
+-			if err == io.EOF || status.Code(err) == codes.Canceled {
++		var r recv
++		select {
++		case r = <-reqs:
++		case <-brk:
++			return status.Error(codes.Unavailable, "publish stream broken by the test")
++		case <-stream.Context().Done():
++			return nil
++		}
++		if r.err != nil {
++			if r.err == io.EOF || status.Code(r.err) == codes.Canceled {
+ 				return nil
+ 			}
+-			return err
++			return r.err
+ 		}
++		req := r.req
+ 		m.mu.Lock()
+ 		m.publishAsyncRequests = append(m.publishAsyncRequests, req)
++		respIface := m.responses["PublishAsync"]
+ 		m.mu.Unlock()
+ 
+ 		if req.AckPolicy != proto.AckPolicy_NONE {
+-			respIface := m.responses["PublishAsync"]
+ 			if respIface == nil {
+ 				continue
+ 			}
+-			resp := respIface.(*proto.PublishResponse)
++			// Answer with a copy: streams run concurrently.
++			resp := gproto.Clone(respIface.(*proto.PublishResponse)).(*proto.PublishResponse)
+ 			if resp.Ack != nil {
+ 				resp.Ack.CorrelationId = req.CorrelationId
+ 			}
+@@ -548,6 +610,18 @@ func (m *mockAPI) PublishAsync(stream proto.API_PublishAsyncServer) error {
+ 	}
+ }
+ 
++// BreakPublishAsync ends every open PublishAsyn
+```
+
+**File**: `client/failover_test.go` (added, +263/-0)
+```diff
+@@ -0,0 +1,263 @@
++package liftbridge
 +
 +import (
-+	"os"
-+	"path/filepath"
++	"context"
++	"fmt"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
++
++	proto "github.com/liftbridge-io/liftbridge/client/v3/api"
++)
++
++// metadataFor returns metadata listing one broker per port (ids b0, b1, ...)
++// and, if partition is set, stream "foo" with that partition.
++func metadataFor(partition *proto.PartitionMetadata, ports ...int) *proto.FetchMetadataResponse {
++	resp := &proto.FetchMetadataResponse{}
++	for i, p := range ports {
++		resp.Brokers = append(resp.Brokers, &proto.Broker{Id: fmt.Sprintf("b%d", i), Host: "localhost", Port: int32(p)})
++	}
++	if partition != nil {
++		resp.StreamMetadata = []*proto.StreamMetadata{{
++			Name:       "foo",
++			Partitions: map[int32]*proto.PartitionMetadata{partition.Id: partition},
++		}}
++	}
++	return resp
++}
++
++// A server lists only the brokers it can reach, while partitions still name
++// the others as replicas or ISR members: those must be skipped, not turned
++// into nil brokers (reading from an ISR replica used to panic).
++func TestMetadataWithUnlistedBrokers(t *testing.T) {
++	server := newMockServer()
++	defer server.Stop(t)
++	port := server.Start(t)
++	server.SetupMockFetchMetadataResponse(metadataFor(&proto.PartitionMetadata{
++		Id: 0, Leader: "b0", Replicas: []string{"b0", "gone"}, Isr: []string{"b0", "gone"},
++	}, port))
++
++	c, err := Connect([]string{fmt.Sprintf("localhost:%d", port)})
++	require.NoError(t, err)
++	defer c.Close()
++	cl := c.(*client)
++
++	for i := 0; i < 50; i++ {
++		addr, err := cl.metadata.getAddrForPartition("foo", 0, true)
++		require.NoError(t, err)
++		require.Equal(t, fmt.Sprintf("localhost:%d", port), addr)
++	}
++	partition := cl.metadata.get().GetStream("foo").GetPartition(0)
++	require.Len(t, partition.Replicas(), 1)
++	require.Len(t, partition.ISR(), 1)
++
++	// No known ISR member at all: read from the leader.
++	server.SetupMockFetchMetadataResponse(metadataFor(&proto.PartitionMetadata{
++		Id: 0, Leader: "b0", Replicas: []string{"b0", "gone"}, Isr: []string{"gone"},
++	}, port))
++	_, err = cl.updateMetadata(context.Background())
++	require.NoError(t, err)
++	addr, err := cl.metadata.getAddrForPartition("foo", 0, true)
++	require.NoError(t, err)
++	require.Equal(t, fmt.Sprintf("localhost:%d", port), addr)
++}
++
++// A PublishAsync that returns an error must never call its handler, not even
++// when the ack timeout fires later.
++func TestPublishAsyncErrorDoesNotCallHandler(t *testing.T) {
++	server := newMockServer()
++	port := server.Start(t)
++	server.SetupMockFetchMetadataResponse(metadataFor(nil, port))
++
++	c, err := Connect([]string{fmt.Sprintf("localhost:%d", port)}, AckWaitTime(200*time.Millisecond))
++	require.NoError(t, err)
++	defer c.Close()
++
++	// The broker goes away: sends fail on its dead stream.
++	server.Stop(t)
++	time.Sleep(500 * time.Millisecond)
++
++	called := make(chan error, 1)
++	err = c.PublishAsync(context.Background(), "foo", []byte("x"), func(ack *Ack, err error) {
++		called <- err
++	}, AckPolicyLeader())
++	require.Error(t, err)
++
++	select {
++	case err := <-called:
++		t.Fatalf("handler called after PublishAsync returned an error: %v", err)
++	case <-time.After(600 * time.Millisecond):
++	}
++}
++
++// Publishing with a closed client fails at once.
++func TestPublishAfterClose(t *testing.T) {
++	server := newMockServer()
++	defer server.Stop(t)
++	port := server.Start(t)
++	server.SetupMockFetchMetadataResponse(metadataFor(nil, port))
++
++	c, err := Connect([]string{fmt.Sprintf("localhost:%d", port)})
++	require.NoError(t, err)
++	require.NoError(t, c.Close())
++
++	_, err = c.Publish(context.Background(), "foo", []byte("x"))
++	require.Equal(t, ErrClientClosed, err)
++}
++
++// Close must not deadlock with ack handlers that publish: the ack goroutine
++// delivering them used to wait on locks Close held.
++func TestCloseWithPublishingAckHandler(t *testing.T) {
++	server := newMockServer()
++	defer server.Stop(t)
++	port := server.Start(t)
++	server.SetupMockFetchMetadataResponse(metadataFor(nil, port))
++	server.SetupMockPublishAsyncResponse(&proto.PublishResponse{Ack: &proto.Ack{Stream: "foo"}})
++
++	for i := 0; i < 20; i++ {
++		c, err := Connect([]string{fmt.Sprintf("localhost:%d", port)})
++		require.NoError(t, err)
++		var handler AckHandler
++		handler = func(*Ack, error) {
++			// Keep publishing from the ack handler.
++			_ = c.PublishAsync(context.Background(), "foo", []byte("x"), handler, AckPolicyLeader())
++		}
++		for j := 0; j < 8; j++ {
++			require.NoError(t, c.PublishAsync(context.Background(), "foo", []byte("x"), handler, AckPolicyLeader()))
++		}
++		time.Sleep(20 * time.Millisecond)
++
++		done := make(chan struct{})
++		go func() {
++			c.Close()
++			close(done)
++		}()
++		select {
++		case <-done:
++		case <-time.After(5 * time.Second):
++			t.Fatalf("Close deadlocked on iteration %d", i)
++		}
++	}
++}
++
++// An ack handler may close the client.
++func TestCloseFromAckHandler(t *testing.T) {
++	server := newMockServer()
+```
+
+**File**: `client/metadata.go` (modified, +17/-8)
+```diff
+@@ -77,12 +77,14 @@ func (p *PartitionInfo) ID() int32 {
+ 	return p.id
+ }
+ 
+-// Replicas returns the list of brokers replicating the partition.
++// Replicas returns the list of brokers replicating the partition. Replicas the
++// metadata doesn't list (one the answering server can't reach) are left out.
+ func (p *PartitionInfo) Replicas() []*BrokerInfo {
+ 	return p.replicas
+ }
+ 
+-// ISR returns the list of replicas currently in the in-sync replica set.
++// ISR returns the list of replicas currently in the in-sync replica set. ISR
++// members the metadata doesn't list are left out.
+ func (p *PartitionInfo) ISR() []*BrokerInfo {
+ 	return p.isr
+ }
+@@ -332,13 +334,19 @@ func (m *metadataCache) update(ctx context.Context, streamNames, groupNames []st
+ 			creationTime: time.Unix(0, streamMetadata.CreationTimestamp),
+ 		}
+ 		for _, partition := range streamMetadata.Partitions {
++			// A server lists only the brokers it can reach, so replicas and
++			// ISR members it didn't list are left out rather than nil.
+ 			replicas := make([]*BrokerInfo, 0, len(partition.Replicas))
+ 			for _, replica := range partition.Replicas {
+-				replicas = append(replicas, brokers[replica])
++				if broker, ok := brokers[replica]; ok {
++					replicas = append(replicas, broker)
++				}
+ 			}
+ 			isr := make([]*BrokerInfo, 0, len(partition.Isr))
+ 			for _, replica := range partition.Isr {
+-				isr = append(isr, brokers[replica])
++				if broker, ok := brokers[replica]; ok {
++					isr = append(isr, broker)
++				}
+ 			}
+ 			stream.partitions[partition.Id] = &PartitionInfo{
+ 				id:                         partition.GetId(),
+@@ -405,11 +413,12 @@ func (m *metadataCache) getAddrForPartition(stream string, partitionID int32, re
+ 	if partition == nil {
+ 		return "", errors.New("no known partition")
+ 	}
+-	// Request to subscribe to a random ISR
++	// Request to subscribe to a random ISR member, among the known ones (the
++	// leader if none is known).
+ 	if readISRReplica {
+-		replicasISR := partition.ISR()
+-		randomReplica := replicasISR[rand.Intn(len(replicasISR))]
+-		return randomReplica.Addr(), nil
++		if replicasISR := partition.ISR(); len(replicasISR) > 0 {
++			return replicasISR[rand.Intn(len(replicasISR))].Addr(), nil
++		}
+ 	}
+ 	if partition.Leader() == nil {
+ 		return "", errors.New("no known leader for partition")
+```
+
+**File**: `documentation/client_implementation.md` (modified, +16/-3)
+```diff
+@@ -1329,7 +1329,12 @@ of behavior to point out with the dispatching component:
+   configuration, `ResubscribeWaitTime`, which is the amount of time to attempt
+   to re-establish a subscription after being disconnected. A suggested default
+   for this is 30 seconds. It's recommended to have some wait time with jitter
+-  between resubscribe attempts. This resubscribe logic implies `Subscribe` is
++  between resubscribe attempts, growing when a new subscription breaks again
++  right away (the Go client waits 100ms, doubling up to 5s, when a stream
++  broke within a second of starting). A stream ended with `Canceled` while
++  the user's context is still live (its connection was closed under it) is
++  resubscribed the same way. After the user cancels or closes, nothing is
++  reported. This resubscribe logic implies `Subscribe` is
+   tracking the last received offset from the partition in order to know where
+   to start a resubscribe from. Note that the internal resubscribe logic is
+   purely best effort and, at the moment, it's up to users to track their
+@@ -1996,14 +2001,22 @@ implementation of this is shown below:
+ // Close the client connection.
+ func (c *client) Close() error {
+ 	c.mu.Lock()
+-	defer c.mu.Unlock()
+ 	select {
+ 	case <-c.closed:
++		c.mu.Unlock()
+ 		return nil
+ 	default:
+ 	}
+-	c.brokers.Close()
+ 	close(c.closed)
++	c.mu.Unlock()
++	// Close the brokers without holding c.mu: their ack goroutines take it
++	// (removeAckContext) while delivering acks.
++	c.brokers.Close()
+ 	return nil
+ }
+ ```
++
++Don't hold a lock that ack delivery needs while waiting for the ack
++goroutines to stop: an ack arriving during `Close` would deadlock it. For the
++same reason, a broker's close shouldn't wait for its own ack goroutine when
++`Close` is called from an ack handler.
+```
+
+---
+
+### Incident Patch 2: `0ebe12e0` (2026-12-01)
+**Commit Message**: fix(server): FetchMetadata answers while a member is down; allow client keepalive (#558)
+
+* fix(server): FetchMetadata answers while a member is down; allow client keepalive
+
+#536. FetchMetadata's broker survey waited for every Raft peer, dead ones
+included, until the caller's deadline, so a caller with a deadline got
+DeadlineExceeded and its partial answer was cached for up to 2 minutes.
+
+- The survey expects answers only from Raft members this server has a
+  route to (a process that dies loses its route at once), matched by ID.
+- One survey at a time, on the server's own 3s context, shared by
+  concurrent calls; a caller with a deadline gets the answers so far
+  shortly before it (10% of its remaining time, 50-250ms). Members that
+  didn't answer are asked again halfway.
+- The cluster view (members, routes) is reused for 250ms (reading routes
+  takes the NATS server lock). The cache key includes the routed set; a
+  result missing a routed member is reused for at most 5s; an older
+  survey can't overwrite a newer result.
+- Brokers that didn't answer aren't listed and partition ISRs in the
+  response only name listed brokers (released clients dereference ISR
+  entries).
+- gRPC keep
+
+**File**: `CHANGELOG.md` (modified, +20/-0)
+```diff
+@@ -167,6 +167,26 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+   second; up to about 13s if the metadata leader is unresponsive).
+ 
+ ### Bug Fixes
++- **`FetchMetadata` hung while a cluster member was down (#536).** It waited
++  for the down member until the caller's deadline, then failed, and served
++  a stale list for up to `metadata.cache.max.age`. It now:
++  - waits only for members the server has a route to, so it answers at once
++    when a member's process dies;
++  - when a reachable member doesn't answer, waits at most 3 s, or until
++    shortly before the caller's deadline, and returns the brokers that
++    answered;
++  - shares one broker survey between concurrent calls.
++
++  A list missing a reachable member is kept at most 5 s, and any change in
++  the members or their routes (including a restart on a new address)
++  refreshes it. Brokers that didn't answer aren't listed; partitions still
++  name them. go-liftbridge v2.4.0 panics on `ReadISRReplica` when the metadata
++  lists no ISR member of a partition (with this change and before it): use
++  the Go client in this repository.
++- **Client keepalive was rejected:** the client API now allows gRPC keepalive
++  pings every 5 s or more (the default rejected anything more frequent than 5
++  min with GOAWAY), and pings idle client connections after 1 min to close
++  dead ones.
+ - **Go client:**
+   - **Partial broker metadata panicked:** reading from an ISR replica that
+     the metadata didn't list panicked. Unlisted replicas and ISR members are
+```
+
+**File**: `documentation/client_implementation.md` (modified, +7/-2)
+```diff
+@@ -591,8 +591,13 @@ The `FetchMetadataRequest` has two fields: `streams`, the names of the streams
+ to fetch metadata for (all streams if empty), and `groups`, the IDs of the
+ consumer groups to fetch metadata for. The `FetchMetadataResponse` contains:
+ 
+-- `brokers`: every server in the cluster, with its ID, host, port, and the
+-  number of partitions it stores and leads.
++- `brokers`: the servers the answering server can currently reach (itself
++  included), with their ID, host, port, and the number of partitions each
++  stores and leads. A server that is down isn't listed, although partitions
++  may still name it as their leader, a replica or an ISR member until the
++  cluster fails it over: a client must handle IDs it has no broker for (the
++  Go client skips them, and falls back to the leader when no ISR member is
++  known).
+ - `streamMetadata`: one `StreamMetadata` per requested stream, with the stream
+   `name`, an `error` (`UNKNOWN_STREAM` if the stream doesn't exist), its
+   `creationTimestamp`, and `partitions`, a map from partition number to
+```
+
+**File**: `documentation/configuration.md` (modified, +1/-1)
+```diff
+@@ -147,7 +147,7 @@ the setting in the configuration file and the CLI flag if it exists.
+ | data.dir | data-dir, d | The directory to store data in. | string | /tmp/liftbridge/namespace | |
+ | batch.max.messages | | The maximum number of messages to batch when writing to disk. | int | 1024 |
+ | batch.max.time | | The maximum time to wait to batch more messages when writing to disk. | duration | 0 | |
+-| metadata.cache.max.age | | The maximum age of cached broker metadata. | duration | 2m | |
++| metadata.cache.max.age | | The maximum age of the cached list of brokers `FetchMetadata` returns, when every reachable member answered. A list missing a reachable member is kept at most 5s, any change in the members or their routes refreshes the list, and an expired list for an unchanged cluster is served while it's refreshed. | duration | 2m | |
+ | streams | | Write-ahead log configuration for message streams. | map | | [See below](#streams-configuration-settings) |
+ | clustering | | Broker cluster configuration. | map | | [See below](#clustering-configuration-settings) |
+ | activity | | Meta activity event stream configuration. | map | | [See below](#activity-configuration-settings) |
+```
+
+**File**: `server/broker_survey.go` (added, +336/-0)
+```diff
+@@ -0,0 +1,336 @@
++package server
++
++import (
++	"context"
++	"fmt"
++	"sort"
 +	"strings"
++	"sync"
++	"time"
++
++	client "github.com/liftbridge-io/liftbridge/client/v3/api"
++	proto "github.com/liftbridge-io/liftbridge/server/protocol"
++	gnatsd "github.com/nats-io/nats-server/v2/server"
++)
++
++const (
++	// clusterViewMaxAge bounds how long the Raft members and routed peers
++	// used by FetchMetadata are reused: reading the routes takes the embedded
++	// NATS server's lock, so it isn't done on every request.
++	clusterViewMaxAge = 250 * time.Millisecond
++
++	// partialBrokerCacheMaxAge bounds how long a broker list that's missing a
++	// routed member is reused (a peer that is routed but not answering yet,
++	// such as one still starting).
++	partialBrokerCacheMaxAge = 5 * time.Second
++
++	// minSurveyWaitMargin and maxSurveyWaitMargin bound the time a caller with
++	// a deadline keeps to receive the answer: it stops waiting for the survey
++	// 10% of its remaining time, within these bounds, before its deadline.
++	minSurveyWaitMargin = 50 * time.Millisecond
++	maxSurveyWaitMargin = 250 * time.Millisecond
++)
++
++// clusterView is the other Raft members and, among them, those this server
++// has a route to (only those can answer a survey).
++type clusterView struct {
++	at       time.Time
++	members  []string // sorted
++	expected []string // sorted: members with a route
++	routes   []string // sorted: "<member>@<route id>" for each route to a member
++}
++
++// key identifies the view for the broker cache. Route IDs are part of it, so
++// a member that restarted (possibly on another address) gets a new key even
++// if no call saw its route down.
++func (v *clusterView) key() string {
++	return strings.Join(v.members, ",") + "|" + strings.Join(v.routes, ",")
++}
++
++// brokerAddr is a member's client API address, as it answered a survey.
++type brokerAddr struct {
++	host string
++	port int32
++}
++
++// brokerSurvey asks the routed members for their client API addresses.
++// Concurrent FetchMetadata calls with the same cluster view share one and can
++// read the replies before it ends. When the view changes, a new survey starts
++// and an older one still running finishes on its own; its result can't
++// replace a newer one (seq).
++type brokerSurvey struct {
++	seq      uint64
++	key      string
++	expected map[string]bool
++	done     chan struct{}
++	failed   bool // the survey couldn't run: its (empty) result isn't cached
++
++	mu      sync.Mutex
++	replies map[string]brokerAddr
++}
++
++func (s *brokerSurvey) snapshot() map[string]brokerAddr {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	replies := make(map[string]brokerAddr, len(s.replies))
++	for id, addr := range s.replies {
++		replies[id] = addr
++	}
++	return replies
++}
++
++// complete reports whether every expected member answered.
++func (s *brokerSurvey) complete() bool {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	return len(s.replies) == len(s.expected)
++}
++
++// getClusterView returns the other Raft members and which of them this
++// server has a route to, reusing a view up to clusterViewMaxAge old.
++func (m *metadataAPI) getClusterView() (*clusterView, error) {
++	m.surveyMu.Lock()
++	if v := m.clusterView; v != nil && time.Since(v.at) < clusterViewMaxAge {
++		m.surveyMu.Unlock()
++		return v, nil
++	}
++	m.surveyMu.Unlock()
++
++	ids, err := m.getClusterServerIDs()
++	if err != nil {
++		return nil, err
++	}
++	routes := make(map[string][]uint64)
++	if m.embeddedNATS != nil {
++		if routez, err := m.embeddedNATS.Routez(&gnatsd.RoutezOptions{}); err == nil {
++			for _, route := range routez.Routes {
++				routes[route.RemoteName] = append(routes[route.RemoteName], route.Rid)
++			}
++		}
++	}
++	v := &clusterView{at: time.Now()}
++	for _, id := range ids {
++		if id == m.config.Clustering.ServerID {
++			continue
++		}
++		v.members = append(v.members, id)
++		if rids, ok := routes[id]; ok {
++			v.expected = append(v.expected, id)
++			for _, rid := range rids {
++				v.routes = append(v.routes, fmt.Sprintf("%s@%d", id, rid))
++			}
++		}
++	}
++	sort.Strings(v.members)
++	sort.Strings(v.expected)
++	sort.Strings(v.routes)
++
++	m.surveyMu.Lock()
++	m.clusterView = v
++	m.surveyMu.Unlock()
++	return v, nil
++}
++
++// brokerAddrs returns the client API addresses of the other members this
++// server can reach: cached when the cluster view hasn't changed, otherwise
++// from a survey, shared with concurrent callers. A caller with a deadline gets
++// the replies so far shortly before its deadline instead of waiting for the
++// whole survey.
++func (m *metadataAPI) brokerAddrs(ctx context.Context) (map[string]brokerAddr, error) {
++	view, err := m.getClusterView()
++	if err != nil {
++		return nil, err
++	}
++	if len(view.expected) == 0 {
++		return map[string]brokerAddr{}, nil
++	}
++	key := view.key()
++
++	m.surveyMu.Lock()
++	cached := m.cachedBrokerAddrs != nil && m.cachedKey == key
++	if cached && time.Since(m.lastCached) <= m.cachedMaxAge {
++		addrs := m.cachedBrokerAddrs
++		m.surveyMu.Unlock()
++		return addrs, nil
++	}
++	survey := m.survey
++	if survey == n
+```
+
+**File**: `server/broker_survey_test.go` (added, +240/-0)
+```diff
+@@ -0,0 +1,240 @@
++package server
++
++import (
++	"context"
++	"fmt"
++	"sort"
 +	"sync"
 +	"testing"
 +	"time"
 +
 +	"github.com/stretchr/testify/require"
++	"google.golang.org/grpc"
++	"google.golang.org/grpc/credentials/insecure"
++	"google.golang.org/grpc/keepalive"
++
++	proto "github.com/liftbridge-io/liftbridge/client/v3/api"
 +)
 +
-+// opLog records the durability-relevant file operations (see fsOpHook) and
-+// the size of each file when it was last synced.
-+type opLog struct {
-+	mu     sync.Mutex
-+	ops    []string // "op base-name"
-+	synced map[string]int64
++func apiClient(t *testing.T, port int, opts ...grpc.DialOption) proto.APIClient {
++	opts = append(opts, grpc.WithTransportCredentials(insecure.NewCredentials()))
++	conn, err := grpc.NewClient(fmt.Sprintf("passthrough:///localhost:%d", port), opts...)
++	require.NoError(t, err)
++	t.Cleanup(func() { conn.Close() })
++	return proto.NewAPIClient(conn)
 +}
 +
-+func recordOps(t *testing.T) *opLog {
-+	o := &opLog{synced: make(map[string]int64)}
-+	fsOpHook = func(op, path string) {
-+		o.mu.Lock()
-+		defer o.mu.Unlock()
-+		o.ops = append(o.ops, op+" "+filepath.Base(path))
-+		if op == "sync" {
-+			if fi, err := os.Stat(path); err == nil {
-+				o.synced[path] = fi.Size()
++func brokerIDs(resp *proto.FetchMetadataResponse) []string {
++	ids := make([]string, 0, len(resp.Brokers))
++	for _, b := range resp.Brokers {
++		ids = append(ids, b.Id)
++	}
++	sort.Strings(ids)
++	return ids
++}
++
++// fetchMetadata calls FetchMetadata with the given deadline and returns the
++// response and how long it took.
++func fetchMetadata(t *testing.T, c proto.APIClient, deadline time.Duration, streams ...string) (
++	*proto.FetchMetadataResponse, time.Duration) {
++
++	ctx, cancel := context.WithTimeout(context.Background(), deadline)
++	defer cancel()
++	start := time.Now()
++	resp, err := c.FetchMetadata(ctx, &proto.FetchMetadataRequest{Streams: streams})
++	require.NoError(t, err)
++	return resp, time.Since(start)
++}
++
++func runSurveyCluster(t *testing.T) (*Server, *Server, *Server) {
++	s1 := runServerWithConfig(t, getTestConfig("a", true, 5050))
++	s2 := runServerWithConfig(t, getTestConfig("b", false, 5051))
++	s3 := runServerWithConfig(t, getTestConfig("c", false, 5052))
++	getMetadataLeader(t, 10*time.Second, s1, s2, s3)
++	waitForRoutes(t, 10*time.Second, s1, "b", "c")
++	return s1, s2, s3
++}
++
++// A member that is down isn't waited for (its route dropped) and isn't
++// listed; partitions keep their real replicas and ISR.
++func TestFetchMetadataMemberDown(t *testing.T) {
++	defer cleanupStorage(t)
++	s1, s2, s3 := runSurveyCluster(t)
++	defer s1.Stop()
++	defer s2.Stop()
++
++	c := apiClient(t, 5050)
++	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
++	defer cancel()
++	_, err := c.CreateStream(ctx, &proto.CreateStreamRequest{Name: "foo", ReplicationFactor: 3, Partitions: 1})
++	require.NoError(t, err)
++	waitForPartition(t, 10*time.Second, "foo", 0, s1, s2, s3)
++
++	resp, _ := fetchMetadata(t, c, 30*time.Second, "foo")
++	require.Equal(t, []string{"a", "b", "c"}, brokerIDs(resp))
++
++	s3.Stop()
++	require.Eventually(t, func() bool {
++		members, routed, ok := s1.meshState()
++		return ok && members["c"] && !routed["c"]
++	}, 10*time.Second, 50*time.Millisecond)
++	time.Sleep(2 * clusterViewMaxAge)
++
++	resp, took := fetchMetadata(t, c, 30*time.Second, "foo")
++	require.Less(t, took, time.Second, "waited for a member that's down")
++	require.Equal(t, []string{"a", "b"}, brokerIDs(resp))
++	partition := resp.StreamMetadata[0].Partitions[0]
++	require.ElementsMatch(t, []string{"a", "b", "c"}, partition.Replicas)
++	require.ElementsMatch(t, s1.metadata.GetPartition("foo", 0).GetISR(), partition.Isr,
++		"the response's ISR must be the partition's ISR")
++}
++
++// A caller with a very short deadline still gets every member on a healthy
++// cluster (they answer in milliseconds), not just the answering node.
++func TestFetchMetadataShortDeadline(t *testing.T) {
++	defer cleanupStorage(t)
++	config := getTestConfig("a", true, 5050)
++	config.MetadataCacheMaxAge = 0 // every call surveys
++	s1 := runServerWithConfig(t, config)
++	defer s1.Stop()
++	s2 := runServerWithConfig(t, getTestConfig("b", false, 5051))
++	defer s2.Stop()
++	s3 := runServerWithConfig(t, getTestConfig("c", false, 5052))
++	defer s3.Stop()
++	getMetadataLeader(t, 10*time.Second, s1, s2, s3)
++	waitForRoutes(t, 10*time.Second, s1, "b", "c")
++
++	c := apiClient(t, 5050)
++	for _, deadline := range []time.Duration{30 * time.Millisecond, 50 * time.Millisecond, 100 * time.Millisecond} {
++		time.Sleep(2 * clusterViewMaxAge)
++		resp, _ := fetchMetadata(t, c, deadline)
++		require.Equal(t, []string{"a", "b", "c"}, brokerIDs(resp), "deadline %s", deadline)
++	}
++}
++
++// A member that restarts on another address with the same ID is listed at
++// its new address, even with a long cache age and no call while it was down
++// (its route is new).
++func TestFetchMetadataRestartedMemberNewAddress(t *testing.T) {
++	defer cleanupStorage(t)
++	s1, s2, s3 := runSurveyCluster(t)
++	defer s1.Stop()
++	defer s2.Stop()
++
++	c := apiClient(t, 5050)
++	resp, _ := fetchMetadata(t, c, 10*time.Second)
++	require.Equal(t, []string{"a", "b", "c"}, brokerIDs(resp))
++
++	s3.Stop()
++	s3 = runServerWithConfig(t, getTestConfig("c", false, 5053))
++	defer s3.Stop()
++	waitForRoutes(t, 10*time.Second, s1, "c")
++	time.Sleep(2 * clusterViewMaxAge)
++
++	require.Eventually(t, func() bool {
++		resp, _ := fetchMetadata(t, c, 10*time.Second)
++		for _, b := range resp.Brokers {
++			if b.Id == "c" {
++				return b.Port == 5053
 +			}
 +		}
-+	}
-+	t.Cleanup(func() { fsOpHook = nil })
-+	return o
-+}
-+
-+// index returns the position of the first op matching prefix and containing
-+// name, or -1.
-+func (o *opLog) index(prefix, name string) int {
-+	o.mu.Lock()
-+	defer o.mu.Unlock()
-+	for i, op := range o.ops {
-+		if strings.HasPrefix(op, prefix+" ") && strings.Contains(op, name) {
-+			return i
-+		}
-+	}
-+	return -1
-+}
-+
-+// after returns the position of the first op matching prefix (and name) after
-+// position i, or -1.
-+func (o *opLog) after(i int, prefix, name string) int {
-+	o.mu.Lock()
-+	defer o.mu.Unlock()
-+	for j := i + 1; j < len(o.ops); j++ {
-+		if strings.HasPrefix(o.ops[j], prefix+" ") && strings.Contains(o.ops[j], name) {
-+			return j
-+		}
-+	}
-+	return -1
-+}
-+
-+// powerLoss copies the log directory as a power loss would leave it: every
-+// file cut back to its size at its last sync (zero-filled up to its current
-+// size if zeroFill: the size persisted but not the data), files never synced
-+// emptied. Namespace changes aren't reverted (see the dirsync ordering tests).
-+func (o *opLog) powerLoss(t *testing.T, dir string, zeroFill bool) string {
-+	o.mu.Lock()
-+	defer o.mu.Unlock()
-+	dst := tempDir(t)
-+	entries, err := os.ReadDir(dir)
-+	require.NoError(t, err)
-+	for _, e := range entries {
-+		src := filepath.Join(dir, e.Name())
-+		data, err := os.ReadFile(src)
-+		require.NoError(t, err)
-+		if !strings.HasSuffix(e.Name(), logSuffix) && !strings.HasSuffix(e.Name(), indexSuffix) {
-+			// Checkpoints are written atomically (synced temp file + rename).
-+			require.NoError(t, os.WriteFile(filepath.Join(dst, e.Name()), data, 0o644))
-+			continue
-+		}
-+		keep := o.synced[src] // 0 if never synced
-+		if keep > int64(len(data)) {
-+			keep = int64(len(data))
-+		}
-+		out := append([]byte(nil), data[:keep]...)
-+		if zeroFill {
-+			out = append(out, make([]byte, int64(len(data))-keep)...)
-+		}
-+		require.NoError(t, os.WriteFile(filepath.Join(dst, e.Name()), out, 0o644))
-+	}
-+	return dst
-+}
-+
-+func durabilityOptions(path string) Options {
-+	return Options{Path: path, MaxSegmentBytes: 200, CleanerInterval: time.Hour, HWCheckpointInterval: time.Hour}
-+}
-+
-+func appendN(t *testing.T, l CommitLog, n int) {
-+	for i := 0; i < n; i++ {
-+		_, err := l.Append([]*Message{{Key: []byte("k"), Value: []byte("value"), Timestamp: time.Now().UnixNano()}})
-+		require.NoError(t, err)
-+	}
-+}
-+
-+// Ensure a roll makes the old segment durable (log, then index) before the
-+// new segment's file exists, and the new file durable after.
-+func TestRollSyncsBeforeNextSegment(t *testing.T) {
-+	path := tempDir(t)
-+	defer remove(t, path)
-+	ops := recordOps(t)
-+	l, err := New(durabilityOptions(path))
-+	require.NoError(t, err)
-+	defer l.Close()
-+	appendN(t, l, 10) // Several rolls (200-byte segments)
-+	segments := l.(*commitLog).Segments()
-+	require.Greater(t, len(segments), 1)
-+
-+	next := filepath.Base(segments[1].logPath())
-+	create := ops.index("create", next)
-+	require.GreaterOrEqual(t, create, 0)
-+	first := filepath.Base(segments[0].logPath())
-+	logSync := ops.index("sync", first)
-+	require.GreaterOrEqual(t, logSync, 0, "old segment's log not synced")
-+	require.Less(t, logSync, create, "old segment's log synced after the next segment exists")
-+	indexSync := ops.after(logSync, "sync", strings.TrimSuffix(first, logSuffix)+indexSuffix)
-+	require.GreaterOrEqual(t, indexSync, 0)
-+	require.Less(t, indexSync, create, "old segment's index synced after the next segment exists")
-+	require.Greater(t, ops.after(create, "dirsync", ""), create, "new segment's file not made durable")
-+}
-+
-+// Ensure closing a segment syncs its log before its index (a cleanly closed
-+// index vouches for the log).
-+func TestCloseSyncsLogBeforeIndex(t *testing.T) {
-+	path := tempDir(t)
-+	defer remove(t, path)
-+	ops := recordOps(t)
-+	l, err := New(Options{Path: path, MaxSegmentBytes: 1 << 20, CleanerInterval: time.Hour, HWCheckpointInterval: time.Hour})
-+	require.NoError(t, err)
-+	appendN(t, l, 3)
-+	require.NoError(t, l.Close())
-+	name := filepath.Base(l.(*commitLog).Segments()[0].logPath())
-+	logSync := ops.index("sync", name)
-+	require.GreaterOrEqual(t, logSync, 0, "log not synced on close")
-+	indexSync := ops.after(logSync, "sync", strings.TrimSuffix(name, logSuffix)+indexSuffix)
-+	require.Greater(t, index
-```
-
-**File**: `server/commitlog/index.go` (modified, +6/-3)
-```diff
-@@ -224,12 +224,15 @@ func (idx *index) sync() error {
- 	if idx.closed {
- 		return ErrSegmentClosed
- 	}
--	if err := idx.file.Sync(); err != nil {
--		return errors.Wrap(err, "file sync failed")
--	}
-+	// The mapped pages first, then the file (on darwin the file sync is the
-+	// one that flushes the drive's cache).
- 	if err := idx.mmap.Sync(gommap.MS_SYNC); err != nil {
- 		return errors.Wrap(err, "mmap sync failed")
- 	}
-+	fsOp("sync", idx.file.Name())
-+	if err := idx.file.Sync(); err != nil {
-+		return errors.Wrap(err, "file sync failed")
-+	}
- 	return nil
- }
- 
-```
-
-**File**: `server/commitlog/leader_epoch_cache.go` (modified, +1/-0)
-```diff
-@@ -290,6 +290,7 @@ func (l *leaderEpochCache) flush() error {
- 			return err
- 		}
- 	}
-+	fsOp("checkpoint", l.checkpointFile)
- 	return atomic_file.WriteFile(l.checkpointFile, b)
- }
- 
-```
-
-**File**: `server/commitlog/segment.go` (modified, +39/-0)
-```diff
-@@ -98,6 +98,7 @@ func newSegment(path string, baseOffset, maxBytes int64, isNew bool, suffix stri
- 	if isNew && exists(s.logPath()) {
- 		return nil, ErrSegmentExists
- 	}
-+	fsOp("create", s.logPath())
- 	log, err := os.OpenFile(s.logPath(), os.O_RDWR|os.O_CREATE|os.O_APPEND, 0644)
- 	if err != nil {
- 		return nil, errors.Wrap(err, "open file failed")
-@@ -396,6 +397,11 @@ func (s *segment) close() error {
- 	if s.closed {
- 		return nil
- 	}
-+	// The log before the index: a cleanly closed index vouches for the log
-+	// (see recover), so it must not reach the disk first.
-+	if err := syncFile(s.log); err != nil {
-+		return err
-+	}
- 	if err := s.log.Close(); err != nil {
- 		return err
- 	}
-@@ -407,6 +413,32 @@ func (s *segment) close() error {
- 	return nil
- }
- 
-+// Sync makes the segment's data durable: its log, then its index (the index
-+// vouches for the log, see recover). It returns ErrSegmentClosed if the
-+// segment was closed (closing syncs it).
-+func (s *segment) Sync() error {
-+	s.RLock()
-+	defer s.RUnlock()
-+	if s.closed {
-+		return ErrSegmentClosed
-+	}
-+	if err := syncFile(s.log); err != nil {
-+		return err
-+	}
-+	return s.Index.Sync()
-+}
-+
-+// SyncLog makes the segment's log durable. It returns ErrSegmentClosed if the
-+// segment was closed (closing syncs it).
-+func (s *segment) SyncLog() error {
-+	s.RLock()
-+	defer s.RUnlock()
-+	if s.closed {
-+		return ErrSegmentClosed
-+	}
-+	return syncFile(s.log)
-+}
-+
- // Cleaned creates a cleaned segment for this segment.
- func (s *segment) Cleaned() (*segment, error) {
- 	return newSegment(s.path, s.BaseOffset, s.maxBytes, false, cleanedSuffix)
-@@ -429,12 +461,18 @@ func (s *segment) Replace(old *segment) error {
- 	if err := s.close(); err != nil {
- 		return err
- 	}
-+	fsOp("rename", s.logPath())
- 	if err := os.Rename(s.logPath(), old.logPath()); err != nil {
- 		return err
- 	}
-+	fsOp("rename", s.indexPath())
- 	if err := os.Rename(s.indexPath(), old.indexPath()); err != nil {
- 		return err
- 	}
-+	// Make the renames durable: until then the old files may come back.
-+	if err := syncDir(s.path); err != nil {
-+		return err
-+	}
- 	s.suffix = ""
- 	log, err := os.OpenFile(s.logPath(), os.O_RDWR|os.O_CREATE|os.O_APPEND, 0644)
- 	if err != nil {
-@@ -510,6 +548,7 @@ func (s *segment) Delete() error {
- 	s.Lock()
- 	defer s.Unlock()
- 	if exists(s.log.Name()) {
-+		fsOp("unlink", s.log.Name())
- 		if err := os.Remove(s.log.Name()); err != nil {
- 			return err
- 		}
-```
-
----
-
-### Incident Patch 2: `e8596a8c` (2026-11-30)
-**Commit Message**: fix(server): make stopping during startup safe
-
-- setRaft publishes the Raft node under the server mutex and refuses if
-  the server is stopping (Stop holds the mutex while stopping and closes
-  raftInitialized): the node is shut down by its creator, and
-  raftInitialized is closed once (it panicked on a double close).
-- The join subscription is kept only if the node didn't shut down
-  meanwhile (it leaked).
-- The join handler waits on AddVoter/AddNonvoter at most the default
-  apply timeout (Raft may never answer a future it accepted before
-  shutting down).
-- recoverLatestCommittedFSMLog tolerates no published Raft node.
-- Test: Stop right before the node is published (panicked before).
-
-**File**: `CHANGELOG.md` (modified, +5/-0)
-```diff
-@@ -50,6 +50,11 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
- 
- ### Bug Fixes
- 
-+- **Stopping a server while it starts no longer panics**
-+  ([#480](https://github.com/liftbridge-io/liftbridge/issues/480)): a stop
-+  (e.g. a signal) racing startup could close an internal channel twice, or
-+  leak the Raft join subscription; the join request handler also waited on
-+  Raft without a deadline.
- - **A segment roll no longer races an append**
-   ([#484](https://github.com/liftbridge-io/liftbridge/issues/484)): an
-   age-based segment roll (`streams.segment.max.age`) from the log cleaner
-```
-
-**File**: `server/fsm.go` (modified, +4/-1)
-```diff
-@@ -14,8 +14,11 @@ import (
- // recoverLatestCommittedFSMLog returns the last committed Raft FSM log entry.
- // It returns nil if there are no entries in the Raft log.
- func (s *Server) recoverLatestCommittedFSMLog(applyIndex uint64) (*raft.Log, error) {
-+	raftNode := s.getRaft()
-+	if raftNode == nil {
-+		return nil, nil // Stopped before Raft was published
-+	}
- 	var (
--		raftNode        = s.getRaft()
- 		commitIndex     = raftNode.getCommitIndex()
- 		firstIndex, err = raftNode.store.FirstIndex()
- 	)
-```
-
-**File**: `server/raft.go` (modified, +42/-6)
-```diff
-@@ -105,8 +105,25 @@ type raftNode struct {
- 	store     *raftboltdb.BoltStore
- 	transport *raft.NetworkTransport
- 	logInput  io.WriteCloser
--	joinSub   *nats.Subscription
- 	notifyCh  <-chan bool
-+
-+	joinMu   sync.Mutex
-+	joinSub  *nats.Subscription // Guarded by joinMu
-+	shutDown bool               // Guarded by joinMu: no join subscription is kept after
-+}
-+
-+// setJoinSub keeps the join request subscription, unless the node already
-+// shut down (Stop ran meanwhile): it's unsubscribed then, and this returns
-+// false.
-+func (r *raftNode) setJoinSub(sub *nats.Subscription) bool {
-+	r.joinMu.Lock()
-+	defer r.joinMu.Unlock()
-+	if r.shutDown {
-+		sub.Unsubscribe() // nolint: errcheck
 +		return false
-+	}
-+	r.joinSub = sub
-+	return true
- }
- 
- // isLeader indicates if the Raft node is currently the leader.
-@@ -215,8 +232,12 @@ func (r *raftNode) doShutdown() error {
- 			errs = append(errs, err)
- 		}
- 	}
--	if r.joinSub != nil {
--		if err := r.joinSub.Unsubscribe(); err != nil {
-+	r.joinMu.Lock()
-+	r.shutDown = true
-+	joinSub := r.joinSub
-+	r.joinMu.Unlock()
-+	if joinSub != nil {
-+		if err := joinSub.Unsubscribe(); err != nil {
- 			errs = append(errs, err)
- 		}
- 	}
-@@ -436,6 +457,10 @@ func (s *Server) detectBootstrapMisconfig() {
- 	}
- }
- 
-+// testBeforeSetRaft, if set, is called right before the Raft node is
-+// published (tests).
-+var testBeforeSetRaft func(*Server)
-+
- // testRaftTrailingLogs, if set, is the number of Raft log entries kept after
- // a snapshot (tests use it to make lagging servers install snapshots).
- var testRaftTrailingLogs uint64
-@@ -551,7 +576,14 @@ func (s *Server) createRaftNode() (*raftNode, bool, error) {
- 		logInput:  logWriter,
- 		notifyCh:  raftNotifyCh,
- 	}
--	s.setRaft(raftNode)
-+	if testBeforeSetRaft != nil {
-+		testBeforeSetRaft(s)
-+	}
-+	if !s.setRaft(raftNode) {
-+		// The server stopped while Raft was starting.
-+		raftNode.shutdown()
-+		return nil, false, errors.New("server is stopping")
-+	}
- 
- 	// Finish replaying the metadata the server started with if no applied
- 	// entry does (see recoveryState.caughtUp).
-@@ -568,7 +600,9 @@ func (s *Server) createRaftNode() (*raftNode, bool, error) {
- 		raftNode.shutdown()
- 		return nil, false, err
- 	}
--	raftNode.joinSub = sub
-+	if !raftNode.setJoinSub(sub) {
-+		return nil, false, errors.New("server is stopping")
-+	}
- 
- 	return raftNode, existingState, nil
- }
-@@ -620,7 +654,9 @@ func (s *Server) newClusterJoinRequestHandler(node *raft.Raft) func(*nats.Msg) {
- 					raft.ServerID(req.NodeID),
- 					raft.ServerAddress(req.NodeAddr), 0, 0)
- 			}
--			if err := future.Error(); err != nil {
-+			// Raft may never answer a future it accepted before shutting
-+			// down: don't wait forever.
-+			if err := newTimeoutFuture(time.Now().Add(defaultRaftApplyTimeout), future).Error(); err != nil {
- 				resp.Error = err.Error()
- 			}
- 		}
 ```
 
-**File**: `server/server.go` (modified, +14/-8)
+**File**: `server/metadata.go` (modified, +21/-121)
 ```diff
-@@ -84,6 +84,7 @@ type Server struct {
- 	metadata           *metadataAPI
- 	shutdownCh         chan struct{}
- 	raftInitialized    chan struct{}
-+	raftInitOnce       sync.Once // Closes raftInitialized
- 	raft               atomic.Value
- 	leaderSub          *nats.Subscription
- 	fsmMu              sync.Mutex    // Serializes FSM applies, restores and recovery
-@@ -269,12 +270,8 @@ func (s *Server) Stop() error {
- 	s.logger.Info("Shutting down...")
- 
- 	// Close the raftInitialized channel in case the Raft node was never
--	// initialized to prevent a deadlock.
--	select {
--	case <-s.raftInitialized:
--	default:
--		close(s.raftInitialized)
--	}
-+	// initialized to prevent a deadlock (setRaft won't publish one now).
-+	s.raftInitOnce.Do(func() { close(s.raftInitialized) })
- 
- 	close(s.shutdownCh)
- 	if s.grpcServer != nil {
-@@ -664,10 +661,19 @@ func (s *Server) startRaftLeadershipLoop(node *raftNode) {
- 
- // setRaft sets the Raft node for the server. This should only be called once
- // on server start.
--func (s *Server) setRaft(r *raftNode) {
-+// setRaft publishes the Raft node. It returns false, publishing nothing, if
-+// the server stopped meanwhile (Stop holds s.mu while stopping, and closed
-+// raftInitialized): the caller shuts the node down.
-+func (s *Server) setRaft(r *raftNode) bool {
-+	s.mu.Lock()
-+	defer s.mu.Unlock()
-+	if s.shutdown {
-+		return false
-+	}
- 	s.raft.Store(r)
--	close(s.raftInitialized)
-+	s.raftInitOnce.Do(func() { close(s.raftInitialized) })
- 	s.logger.Debug("Raft node initialized")
-+	return true
- }
- 
- // getRaft returns the Raft node for the server.
-```
-
-**File**: `server/shutdown_test.go` (modified, +19/-0)
-```diff
-@@ -207,3 +207,22 @@ func TestStopDuringRecovery(t *testing.T) {
- 		t.Fatal("Stop hung during recovery")
- 	}
- }
-+
-+// Ensure a server stopped while starting, after its Raft node started but
-+// before it's published, fails to start cleanly: no double close of
-+// raftInitialized, and the node is shut down.
-+func TestStopBeforeRaftPublished(t *testing.T) {
-+	defer cleanupStorage(t)
-+	testBeforeSetRaft = func(s *Server) { require.NoError(t, s.Stop()) }
-+	defer func() { testBeforeSetRaft = nil }()
-+
-+	server := New(getTestConfig("a", true, 5050))
-+	require.Error(t, server.Start())
-+	require.NoError(t, server.Stop())
-+
-+	// The ports and data are free: a new server starts.
-+	testBeforeSetRaft = nil
-+	server = runServerWithConfig(t, getTestConfig("a", true, 5050))
-+	defer server.Stop()
-+	getMetadataLeader(t, 10*time.Second, server)
-+}
-```
-
----
-
-### Incident Patch 3: `a1b09414` (2026-11-30)
-**Commit Message**: fix(commitlog): address durability review findings
-
-- A roll on a closed log (an append or the cleaner racing Close/Delete
-  with a full or old active segment) retried forever: it returns
-  ErrCommitLogClosed, and waits briefly while a truncation replaces the
-  active segment.
-- Syncing a segment's log no longer holds its lock: flushes (and the
-  roll's sync) don't stall appends and reads.
-- The checkpointed HW starts at -1 (HW 0 was never checkpointed without
-  a file), and the first flush after opening syncs the log.
-- Segments track whether they were written since their last sync: close
-  syncs only those, and data about to be deleted or replaced (retention,
-  truncation, Delete, Replace's original) isn't synced.
-- A failed directory sync after a segment replacement panics (the files
-  are already replaced).
-- fsOpHook is an atomic.Value (background flushers read it).
-- The server-level streams.concurrency.control seeding is reverted: it
-  breaks internal streams (#519).
-- Docs: deployment durability wording; flush.interval also sets the HW
-  checkpoint cadence and costs fsyncs.
-- Tests: a roll on a closed log returns; a flush's fsync doesn't block
-  appends.
-
-**File**: `CHANGELOG.md` (modified, +2/-4)
-```diff
-@@ -65,10 +65,8 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
-   watermark checkpoint is synced. New messages are flushed periodically
-   (`streams.flush.interval`, by default every 5s with the high watermark
-   checkpoint, which is now only rewritten when it changed). A failed fsync of
--  a log on a flush, roll or truncation stops the server instead of being
--  retried (the data it was for may be lost).
--- **`streams.concurrency.control` in the server configuration is applied**:
--  streams only used it when set on the stream itself.
-+  a log on a flush, roll, truncation or segment replacement stops the server
-+  instead of being retried (the data it was for may be lost).
- - **A segment roll no longer races an append**
-   ([#484](https://github.com/liftbridge-io/liftbridge/issues/484)): an
-   age-based segment roll (`streams.segment.max.age`) from the log cleaner
-```
-
-**File**: `documentation/configuration.md` (modified, +1/-1)
-```diff
-@@ -179,7 +179,7 @@ overriding these settings.
- | retention.max.messages | | The maximum size a stream's log can grow to, in number of messages, before we will discard old log segments to free up space. A value of 0 indicates no limit. | int64 | 0 | |
- | retention.max.age | | The TTL for stream log segment files, after which they are deleted. A value of 0 indicates no TTL. | duration | 168h | |
- | cleaner.interval | | The frequency to check if a new stream log segment file should be rolled and whether any segments are eligible for deletion based on the retention policy or compaction if enabled. | duration | 5m | |
--| flush.interval | | How often each stream log's new messages are flushed to disk (fsync), if less than the high watermark checkpoint interval (5s), which flushes them otherwise. Server-wide; durability against a node failure mainly comes from replication (see Deployment). | duration | 0 (with the high watermark checkpoint, every 5s) | |
-+| flush.interval | | How often each stream log's new messages are flushed to disk (fsync), and its high watermark checkpointed, if less than 5s (they are every 5s otherwise; larger values have no effect). Each flush of a busy log costs a couple of fsyncs: keep it well above your disk's fsync latency times the number of partitions. Server-wide; durability against a node failure mainly comes from replication (see Deployment). | duration | 0 (every 5s) | |
- | segment.max.bytes | | The maximum size of a single stream log segment file in bytes. Retention is always done a file at a time, so a larger segment size means fewer files but less granular control over retention. | int64 | 268435456 | |
- | segment.max.age | | The maximum time before a new stream log segment is rolled out. A value of 0 means new segments will only be rolled when `segment.max.bytes` is reached. Retention is always done a file at a time, so a larger value means fewer files but less granular control over retention. | duration | value of `retention.max.age` | |
- | compact.enabled | | Enables stream log compaction. Compaction works by retaining only the latest message for each key and discarding older messages. The frequency in which compaction runs is controlled by `cleaner.interval`. | bool | false | |
-```
-
-**File**: `documentation/deployment.md` (modified, +6/-5)
-```diff
-@@ -114,14 +114,15 @@ $ make kind-down
- 
- Liftbridge, like Kafka, relies on replication for durability: with
- `AckPolicy_ALL`, a message is acknowledged once every in-sync replica has it,
--so it survives the loss of any of them (keep `clustering.replication.max`
--replicas on separate failure domains, and `clustering.min.insync.replicas`
--above 1). Each server also makes its logs durable locally: a segment is
-+so it survives the loss of any of them (create streams with a replication
-+factor of 3 or more, keep the replicas on separate failure domains, and set
-+`clustering.min.insync.replicas` above 1). Each server also makes its logs durable locally: a segment is
- synced to disk before the next one is started, logs are synced when closed,
- and new messages are flushed every `streams.flush.interval` (by default with
- the high watermark checkpoint, every 5 seconds). After a power loss, a server
--may lose at most the messages written since its last flush, which it gets
--back from the other replicas.
-+may lose the messages written since its last flush; the other replicas still
-+have the committed ones, so don't let several replicas of a partition lose
-+power at once.
- 
- ## Shutdown
- 
-```
-
-**File**: `server/commitlog/commitlog.go` (modified, +11/-1)
-```diff
-@@ -133,6 +133,8 @@ func New(opts Options) (CommitLog, error) {
- 		deleteCleaner:    cleaner,
- 		compactCleaner:   compactCleaner,
- 		hw:               -1,
-+		checkpointedHW:   -1,
-+		syncedGen:        ^uint64(0), // Sync once after opening (data may be only in the page cache)
- 		closed:           make(chan struct{}),
- 		hwWaiters:        make(map[contextReader]chan bool),
- 		leaderEpochCache: epochCache,
-@@ -823,6 +825,13 @@ func (l *commitLog) checkAndPerformSplit() (bool, error) {
- 		// no writes meanwhile; a truncation may close or replace it.
- 		if err := activeSegment.Sync(); err != nil {
- 			if errors.Cause(err) == ErrSegmentClosed {
-+				if l.IsClosed() {
-+					return false, ErrCommitLogClosed
-+				}
-+				if l.activeSegment() == activeSegment {
-+					// A truncation is replacing it: wait for the new one.
-+					time.Sleep(time.Millisecond)
-+				}
- 				continue
- 			}
- 			panic(errors.Wrap(err, "failed to sync segment before rolling"))
-@@ -1084,7 +1093,8 @@ func (l *commitLog) flushLoop() {
- 
- // flush syncs the active segment's log if it was written since the last
- // flush, then checkpoints the HW if it changed since the last checkpoint. The
--// sync runs outside the log lock (appends and HW updates go on meanwhile).
-+// sync holds no log or segment lock (appends, reads and HW updates go on
-+// meanwhile).
- func (l *commitLog) flush() error {
- 	l.checkpointMu.Lock()
- 	defer l.checkpointMu.Unlock()
-```
-
-**File**: `server/commitlog/durability_test.go` (modified, +74/-3)
-```diff
-@@ -21,7 +21,7 @@ type opLog struct {
- 
- func recordOps(t *testing.T) *opLog {
- 	o := &opLog{synced: make(map[string]int64)}
--	fsOpHook = func(op, path string) {
-+	fsOpHook.Store(func(op, path string) {
- 		o.mu.Lock()
- 		defer o.mu.Unlock()
- 		o.ops = append(o.ops, op+" "+filepath.Base(path))
-@@ -30,8 +30,8 @@ func recordOps(t *testing.T) *opLog {
- 				o.synced[path] = fi.Size()
- 			}
- 		}
--	}
--	t.Cleanup(func() { fsOpHook = nil })
-+	})
-+	t.Cleanup(func() { fsOpHook.Store(func(op, path string) {}) })
- 	return o
- }
- 
-@@ -315,3 +315,74 @@ func TestLowerHWCheckpointIsDurable(t *testing.T) {
- 	require.GreaterOrEqual(t, checkpoint, 0)
- 	require.Greater(t, ops.after(checkpoint, "dirsync", ""), checkpoint, "lowered HW not made durable")
- }
-+
-+// Ensure an append (or a cleaner roll) on a closed log whose active segment is
-+// due to roll returns instead of retrying forever.
-+func TestRollOnClosedLogReturns(t *testing.T) {
-+	path := tempDir(t)
-+	defer remove(t, path)
-+	cl, err := New(durabilityOptions(path))
-+	require.NoError(t, err)
-+	l := cl.(*commitLog)
-+	for !l.activeSegment().CheckSplit(0) {
-+		appendN(t, l, 1)
-+	}
-+	require.NoError(t, l.Close())
-+
-+	done := make(chan error, 2)
-+	go func() {
-+		_, err := l.Append([]*Message{{Value: []byte("x")}})
-+		done <- err
-+	}()
-+	go func() {
-+		_, err := l.rollIfDue()
-+		done <- err
-+	}()
-+	for i := 0; i < 2; i++ {
-+		select {
-+		case err := <-done:
-+			require.Error(t, err)
-+		case <-time.After(3 * time.Second):
-+			t.Fatal("a roll on a closed log never returned")
-+		}
-+	}
-+}
-+
-+// Ensure appends don't wait for a flush's fsync.
-+func TestFlushDoesNotBlockAppends(t *testing.T) {
-+	path := tempDir(t)
-+	defer remove(t, path)
-+	cl, err := New(Options{Path: path, MaxSegmentBytes: 1 << 20, CleanerInterval: time.Hour, HWCheckpointInterval: time.Hour})
-+	require.NoError(t, err)
-+	l := cl.(*commitLog)
-+	defer l.Close()
-+	appendN(t, l, 1)
-+
-+	syncing := make(chan struct{})
-+	release := make(chan struct{})
-+	fsOpHook.Store(func(op, path string) {
-+		if op == "sync" && strings.HasSuffix(path, logSuffix) {
-+			close(syncing)
-+			<-release
-+		}
-+	})
-+	defer fsOpHook.Store(func(op, path string) {})
-+	flushed := make(chan error, 1)
-+	go func() { flushed <- l.flush() }()
-+	<-syncing
-+
-+	appended := make(chan error, 1)
-+	go func() {
-+		_, err := l.Append([]*Message{{Value: []byte("x")}})
-+		appended <- err
-+	}()
-+	select {
-+	case err := <-appended:
-+		require.NoError(t, err)
-+	case <-time.After(time.Second):
-+		close(release)
-+		t.Fatal("append waited for the flush's fsync")
-+	}
-+	close(release)
-+	require.NoError(t, <-flushed)
-+}
-```
-
-**File**: `server/commitlog/segment.go` (modified, +40/-16)
-```diff
-@@ -69,6 +69,7 @@ type segment struct {
- 	waiters        map[interface{}]chan struct{}
- 	sealed         bool
- 	closed         bool
-+	dirty          bool // Written since its log was last synced
- 	replaced       bool
- 	deleted        bool // marked for deletion, excluded from read path
- 	// uncleanIndex records whether the index was found preallocated past its
-@@ -306,6 +307,7 @@ func (s *segment) write(p []byte, entries []*entry) (n int, err error) {
- 		return 0, ErrSegmentClosed
- 	}
- 	n, err = s.writer.Write(p)
-+	s.dirty = true
- 	if err != nil {
- 		return n, errors.Wrap(err, "log write failed")
- 	}
-@@ -394,13 +396,22 @@ func (s *segment) Close() error {
- }
- 
- func (s *segment) close() error {
-+	return s.closeSync(true)
-+}
-+
-+// closeSync closes the segment, syncing its log first if sync is set and it
-+// was written since it was last synced (not for data about to be deleted).
-+func (s *segment) closeSync(sync bool) error {
- 	if s.closed {
- 		return nil
- 	}
- 	// The log before the index: a cleanly closed index vouches for the log
- 	// (see recover), so it must not reach the disk first.
--	if err := syncFile(s.log); err != nil {
--		return err
-+	if sync && s.dirty {
-+		if err := syncFile(s.log); err != nil {
-+			return err
-+		}
-+		s.dirty = false
- 	}
- 	if err := s.log.Close(); err != nil {
- 		return err
-@@ -417,26 +428,34 @@ func (s *segment) close() error {
- // vouches for the log, see recover). It returns ErrSegmentClosed if the
- // segment was closed (closing syncs it).
- func (s *segment) Sync() error {
--	s.RLock()
--	defer s.RUnlock()
--	if s.closed {
--		return ErrSegmentClosed
--	}
--	if err := syncFile(s.log); err != nil {
-+	if err := s.SyncLog(); err != nil {
- 		return err
- 	}
- 	return s.Index.Sync()
- }
- 
--// SyncLog makes the segment's log durable. It returns ErrSegmentClosed if the
--// segment was closed (closing syncs it).
-+// SyncLog makes the segment's log durable, without holding the segment's lock
-+// during the sync (appends and reads go on). It returns ErrSegmentClosed if
-+// the segment was closed (closing syncs it).
- func (s *segment) SyncLog() error {
--	s.RLock()
--	defer s.RUnlock()
-+	s.Lock()
- 	if s.closed {
-+		s.Unlock()
- 		return ErrSegmentClosed
- 	}
--	return syncFile(s.log)
-+	log := s.log
-+	s.dirty = false // Writes from here on make it dirty again
-+	s.Unlock()
-+	if err := syncFile(log); err != nil {
-+		s.RLock()
-+		closed := s.closed
-+		s.RUnlock()
-+		if closed && errors.Is(err, os.ErrClosed) {
-+			return ErrSegmentClosed // Closed meanwhile (closing syncs it)
-+		}
-+		return err
-+	}
-+	return nil
- }
- 
- // Cleaned creates a cleaned segment for this segment.
-@@ -455,7 +474,7 @@ func (s *segment) Replace(old *segment) error {
- 	defer s.Unlock()
- 	old.Lock()
- 	defer old.Unlock()
--	if err := old.close(); err != nil {
-+	if err := old.closeSync(false); err != nil { // Its data is being replaced
- 		return err
- 	}
- 	if err := s.close(); err != nil {
-@@ -470,8 +489,9 @@ func (s *segment) Replace(old *segment) error {
- 		return err
- 	}
- 	// Make the renames durable: until then the old files may come back.
-+	// The files are already replaced: a failure can't be undone or retried.
- 	if err := syncDir(s.path); err != nil {
--		return err
-+		panic(errors.Wrap(err, "failed to make segment replacement durable"))
- 	}
- 	s.suffix = ""
- 	log, err := os.OpenFile(s.logPath(), os.O_RDWR|os.O_CREATE|os.O_APPEND, 0644)
-@@ -542,7 +562,11 @@ func (s *segment) findEntryByTimestamp(timestamp int64) (*entry, error) {
- 
- // Delete closes the segment and then deletes its log and index files.
- func (s *segment) Delete() error {
--	if err := s.Close(); err != nil {
-+	// Its data is about to be removed: don't sync it.
-+	s.Lock()
-+	err := s.closeSync(false)
-+	s.Unlock()
-+	if err != nil {
- 		return err
- 	}
- 	s.Lock()
-```
-
-**File**: `server/commitlog/util.go` (modified, +4/-3)
-```diff
-@@ -5,6 +5,7 @@ import (
- 	"os"
+@@ -8,6 +8,7 @@ import (
  	"path/filepath"
  	"sort"
+ 	"sync"
 +	"sync/atomic"
+ 	"time"
  
- 	"github.com/pkg/errors"
- )
-@@ -125,10 +126,10 @@ func syncDir(path string) error {
- // fsOpHook, if set, is called before each file operation that matters for
- // durability: "create", "sync", "dirsync", "rename", "unlink", "checkpoint"
- // (tests check their order).
--var fsOpHook func(op, path string)
-+var fsOpHook atomic.Value // func(op, path string)
+ 	"github.com/nats-io/nats.go"
+@@ -76,13 +77,21 @@ type metadataAPI struct {
+ 	streams            map[string]*stream
+ 	mu                 sync.RWMutex
+ 	partitionFailovers map[partitionFailoverKey]*failoverStatus
+-	cachedBrokers      []*client.Broker
+-	cachedServerIDs    map[string]struct{}
+-	lastCached         time.Time
+-	consumerGroupsMu   sync.RWMutex
+-	consumerGroups     map[string]*consumerGroup
+-	groupFailovers     map[*consumerGroup]*failoverStatus
+-	stats              struct {
++	// Broker survey state (broker_survey.go), guarded by surveyMu.
++	surveyMu          sync.Mutex
++	clusterView       *clusterView
++	survey            *brokerSurvey
++	surveySeq         uint64
++	cachedSeq         uint64
++	cachedKey         string
++	cachedBrokerAddrs map[string]brokerAddr
++	cachedMaxAge      time.Duration
++	lastCached        time.Time
++	surveysStarted    atomic.Int64 // for tests
++	consumerGroupsMu  sync.RWMutex
++	consumerGroups    map[string]*consumerGroup
++	groupFailovers    map[*consumerGroup]*failoverStatus
++	stats             struct {
+ 		sync.RWMutex
+ 		brokerLeaderLoad      map[string]int
+ 		brokerPartitionLoad   map[string]int
+@@ -136,34 +145,14 @@ func (m *metadataAPI) FetchMetadata(ctx context.Context, req *client.FetchMetada
  
- func fsOp(op, path string) {
--	if fsOpHook != nil {
--		fsOpHook(op, path)
-+	if hook, ok := fsOpHook.Load().(func(op, path string)); ok && hook != nil {
-+		hook(op, path)
+ 	resp := m.createMetadataResponse(req.Streams, req.Groups)
+ 
+-	servers, err := m.getClusterServerIDs()
++	// This server and the other members it can reach right now: a member
++	// that is down isn't listed (partitions may still name it as a replica,
++	// ISR member or leader).
++	addrs, err := m.brokerAddrs(ctx)
+ 	if err != nil {
+ 		return nil, status.New(codes.Internal, err.Error())
  	}
+-
+-	serverIDs := make(map[string]struct{}, len(servers))
+-	for _, id := range servers {
+-		serverIDs[id] = struct{}{}
+-	}
+-
+-	// Check if we can use cached broker info.
+-	if cached, ok := m.brokerCache(serverIDs); ok {
+-		resp.Brokers = cached
+-	} else {
+-		// Query broker info from peers.
+-		brokers, err := m.fetchBrokerInfo(ctx, len(servers)-1)
+-		if err != nil {
+-			return nil, err
+-		}
+-		resp.Brokers = brokers
+-
+-		// Update the cache.
+-		m.mu.Lock()
+-		m.cachedBrokers = brokers
+-		m.cachedServerIDs = serverIDs
+-		m.lastCached = time.Now()
+-		m.mu.Unlock()
+-	}
++	resp.Brokers = m.brokersResponse(addrs)
+ 
+ 	return resp, nil
  }
+@@ -184,95 +173,6 @@ func (m *metadataAPI) FetchPartitionMetadata(ctx context.Context, req *client.Fe
+ 	return &client.FetchPartitionMetadataResponse{Metadata: metadata}, nil
+ }
+ 
+-// brokerCache checks if the cache of broker metadata is clean and, if it is
+-// and it's not past the metadata cache max age, returns the cached broker
+-// list. The bool returned indicates if the cached data is returned or not.
+-func (m *metadataAPI) brokerCache(serverIDs map[string]struct{}) ([]*client.Broker, bool) {
+-	m.mu.RLock()
+-	defer m.mu.RUnlock()
+-	serversChanged := false
+-	if len(serverIDs) != len(m.cachedServerIDs) {
+-		serversChanged = true
+-	} else {
+-		for id := range serverIDs {
+-			if _, ok := m.cachedServerIDs[id]; !ok {
+-				serversChanged = true
+-				break
+-			}
+-		}
+-	}
+-	useCache := len(m.cachedBrokers) > 0 &&
+-		!serversChanged &&
+-		time.Since(m.lastCached) <= m.config.MetadataCacheMaxAge
+-	if useCache {
+-		return m.cachedBrokers, true
+-	}
+-	return nil, false
+-}
+-
+-// fetchBrokerInfo retrieves the broker metadata for the cluster. The numPeers
+-// argument is the expected number of peers to get a response from.
+-func (m *metadataAPI) fetchBrokerInfo(ctx context.Context, numPeers int) ([]*client.Broker, *status.Status) {
+-	// Brokers load data
+-	partitionCountMap := m.BrokerPartitionCounts()
+-	partitionLeaderCountMap := m.BrokerLeaderCounts()
+-
+-	// Add ourselves.
+-	connectionAddress := m.getConnectionAddress()
+-	brokers := []*client.Broker{{
+-		Id:             m.config.Clustering.ServerID,
+-		Host:           connectionAddress.Host,
+-		Port:           int32(connectionAddress.Port),
+-		PartitionCount: int32(partitionCountMap[m.config.Clustering.ServerID]),
+-		LeaderCount:    int32(partitionLeaderCountMap[m.config.Clustering.ServerID]),
+-	}}
+-
+-	// Make sure there is a deadline on the request.
+-	ctx, cancel := ensureTimeout(ctx, defaultFetchBrokerInfoTimeout)
+-	defer cancel()
+-
+-	// Create subscription to receive responses on.
+-	inbox := m.getMetadataReplyInbox()
+-	sub, err := m.ncRaft.SubscribeSync(inbox)
+-	if err != nil {
+-		return nil, status.New(codes.Internal, err.Error())
+-	}
+-	defer sub.Unsubscribe()
+-
+-	// Survey the cluster.
+-	queryReq, err := proto.MarshalServerInfoRequest(&proto.ServerInfoRequest{
+-		Id: m.config.Clustering.ServerID,
+-	})
+-	if err != nil {
+-		panic(err)
+-	}
+-	if err := m.ncRaft.PublishRequest(m.getServerInfoInbox(), inbox, queryReq); err != nil {
+-		return nil, status.New(codes.Internal, err.Error())
+-	}
+-
+-	// Gather responses.
+-	for i := 0; i < numPeers; i++ {
+-		msg, err := sub.NextMsgWithContext(ctx)
+-		if err != nil {
+-			break
+-		}
+-		queryResp, err := 
 ```
 
-**File**: `server/partition.go` (modified, +0/-1)
+**File**: `server/server.go` (modified, +30/-1)
 ```diff
-@@ -220,7 +220,6 @@ func (s *Server) newPartition(protoPartition *proto.Partition, recovered bool, c
- 		AutoPauseDisableIfSubscribers: s.config.Streams.AutoPauseDisableIfSubscribers,
- 		MinISR:                        s.config.Clustering.MinISR,
- 		Encryption:                    s.config.Streams.Encryption,
--		ConcurrencyControl:            s.config.Streams.ConcurrencyControl,
+@@ -25,6 +25,7 @@ import (
+ 	"github.com/pkg/errors"
+ 	"google.golang.org/grpc"
+ 	"google.golang.org/grpc/credentials"
++	"google.golang.org/grpc/keepalive"
+ 
+ 	"github.com/liftbridge-io/liftbridge/server/health"
+ 	"github.com/liftbridge-io/liftbridge/server/logger"
+@@ -110,6 +111,9 @@ type Server struct {
+ 	authzEnforcerMu    sync.RWMutex
+ 	authzEnforcer      *authzEnforcer // Guarded by authzEnforcerMu
+ 	telemetry          *telemetry.Collector
++	// ignoreServerInfoRequests makes the server stop answering broker
++	// surveys (tests: a member that is reachable but doesn't answer).
++	ignoreServerInfoRequests atomic.Bool
+ }
+ 
+ // RunServerWithConfig creates and starts a new Server with the given
+@@ -632,9 +636,31 @@ func (s *Server) closeNATSConns() {
  	}
- 	streamsConfig.ApplyOverrides(config)
- 	var (
+ }
+ 
++// Keepalive settings of the client API (gRPC) server.
++var (
++	// clientKeepaliveMinTime is the shortest ping interval allowed to clients.
++	clientKeepaliveMinTime = 5 * time.Second
++	// serverKeepaliveTime and serverKeepaliveTimeout: the server pings a
++	// connection idle this long and closes it if the ping isn't answered.
++	serverKeepaliveTime    = time.Minute
++	serverKeepaliveTimeout = 20 * time.Second
++)
++
+ // startAPIServer configures and starts the gRPC API server.
+ func (s *Server) startAPIServer() error {
+-	opts := []grpc.ServerOption{}
++	opts := []grpc.ServerOption{
++		// Let clients ping to detect a broker that stopped answering (gRPC
++		// otherwise answers pings more frequent than every 5 minutes with
++		// GOAWAY), and ping idle clients to close sessions to dead ones.
++		grpc.KeepaliveEnforcementPolicy(keepalive.EnforcementPolicy{
++			MinTime:             clientKeepaliveMinTime,
++			PermitWithoutStream: true,
++		}),
++		grpc.KeepaliveParams(keepalive.ServerParameters{
++			Time:    serverKeepaliveTime,
++			Timeout: serverKeepaliveTimeout,
++		}),
++	}
+ 
+ 	// Setup TLS if key/cert is set.
+ 	if s.config.TLSKey != "" && s.config.TLSCert != "" {
+@@ -977,6 +1003,9 @@ func (s *Server) handleServerInfoRequest(m *nats.Msg) {
+ 	if req.Id == s.config.Clustering.ServerID {
+ 		return
+ 	}
++	if s.ignoreServerInfoRequests.Load() {
++		return
++	}
+ 
+ 	connectionAddress := s.getConnectionAddress()
+ 	data, err := proto.MarshalServerInfoResponse(&proto.ServerInfoResponse{
+```
+
+---
+
+### Incident Patch 3: `cdfc7a01` (2026-12-01)
+**Commit Message**: fix(client): consumer group lifecycle and offsets (#560)
+
+* feat(client): connections that survive broker failures (#538, #541)
+
+Part 2b of the client failover plan. The Go client never recovered from a
+broker failure: after a broker died, every publish routed to it failed
+with EOF until the client was restarted (bench/failover baseline), and
+Connect or a metadata refresh failed while any listed broker was down.
+
+- One gRPC connection per broker for the client's lifetime, created with
+  grpc.NewClient (passthrough resolver) and reconnected by gRPC (100ms
+  to 5s backoff), never replaced (which cut subscriptions). Connections
+  and streams don't depend on the context given to Connect.
+- One owner goroutine per broker opens its PublishAsync stream when the
+  connection is ready, delivers acks, and reopens it when it breaks
+  (backing off if it breaks right away). A broker is up while it has a
+  stream.
+- The publish ring is an immutable snapshot of up brokers, 64 points
+  each, rebuilt under a lock from every broker's current state on any
+  change. Publishes skip down brokers and retry on the next; with none up
+  they wait within the context (or AckWaitTime) and fail with the new
+  E
+
+**File**: `CHANGELOG.md` (modified, +24/-0)
+```diff
+@@ -167,6 +167,30 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+   second; up to about 13s if the metadata leader is unresponsive).
+ 
+ ### Bug Fixes
++- **Go client consumer groups (#539).**
++  - **Lost offsets:** a message delivered just as a subscription started
++    could have its offset dropped, and a replaced subscription's stream could
++    move the new one's offset back. Offsets are now recorded on the
++    subscription itself, which is stored before its stream starts.
++  - **`Close` hung:** calling `Close` from a handler, or when leaving the
++    group failed, could hang or leave the consumer open. Now `Close` doesn't
++    wait for handler calls, admits none once it starts, and closes the
++    consumer even if leaving fails (returning the error).
++  - **Cancelled `Subscribe`:** a consumer whose `Subscribe` context was
++    cancelled stayed half alive and couldn't subscribe again. Cancelling now
++    leaves the group (one rebalance) and allows a new `Subscribe`.
++  - **Stalled partitions:** a partition whose subscription ended (paused, or
++    no leader for longer than `ResubscribeWaitTime`) was never consumed again
++    until the group changed. It's now subscribed to again at the next
++    assignment check, starting after the last message consumed.
++  - **Readonly partitions:** a readonly partition read to its end isn't
++    subscribed to again, and its last position is committed. The server now
++    answers a subscription that starts past a readonly partition's end with
++    `ErrReadonlyPartition` instead of an invalid-argument error.
++  - **Reassigned partitions:** when the group reassigned a partition to the
++    same consumer, the new subscription restarted from the last committed
++    position, redelivering what was consumed since. It now continues after
++    the last message consumed.
+ - **`FetchMetadata` hung while a cluster member was down (#536).** It waited
+   for the down member until the caller's deadline, then failed, and served
+   a stale list for up to `metadata.cache.max.age`. It now:
+```
+
+**File**: `client/common_test.go` (modified, +52/-0)
+```diff
+@@ -155,6 +155,14 @@ type mockAPI struct {
+ 	// breakPublishAsync, when closed, ends every PublishAsync stream open at
+ 	// that moment with Unavailable (the server stays up).
+ 	breakPublishAsync chan struct{}
++	// subscribeTrailingErr ends each Subscribe with this error after the
++	// messages (e.g. the end of a readonly partition).
++	subscribeTrailingErr error
++	// statefulCursor makes FetchCursor return the last cursor set.
++	statefulCursor bool
++	lastCursor     *int64
++	// leaveDelay delays LeaveConsumerGroup responses.
++	leaveDelay time.Duration
+ }
+ 
+ func newMockAPI() *mockAPI {
+@@ -328,6 +336,12 @@ func (m *mockAPI) SetupMockPublishAsyncError(err error) {
+ 	m.publishAsyncErr = err
+ }
+ 
++func (m *mockAPI) SetupMockLeaveConsumerGroupError(err error) {
++	m.mu.Lock()
++	m.leaveConsumerGroupErr = err
++	m.mu.Unlock()
++}
++
+ func (m *mockAPI) SetupMockSubscribeError(err error) {
+ 	m.mu.Lock()
+ 	defer m.mu.Unlock()
+@@ -501,11 +515,38 @@ func (m *mockAPI) Subscribe(in *proto.SubscribeRequest, server proto.API_Subscri
+ 	for _, msg := range m.messages {
+ 		server.Send(msg)
+ 	}
++	if m.subscribeTrailingErr != nil {
++		err := m.subscribeTrailingErr
++		m.mu.Unlock()
++		return err
++	}
+ 	m.mu.Unlock()
+ 	<-server.Context().Done()
+ 	return nil
+ }
+ 
++// SetupMockSubscribeTrailingError ends each Subscribe with err after the
++// messages.
++func (m *mockAPI) SetupMockSubscribeTrailingError(err error) {
++	m.mu.Lock()
++	m.subscribeTrailingErr = err
++	m.mu.Unlock()
++}
++
++// SetStatefulCursor makes FetchCursor return the last cursor set.
++func (m *mockAPI) SetStatefulCursor() {
++	m.mu.Lock()
++	m.statefulCursor = true
++	m.mu.Unlock()
++}
++
++// SetLeaveDelay delays LeaveConsumerGroup responses.
++func (m *mockAPI) SetLeaveDelay(d time.Duration) {
++	m.mu.Lock()
++	m.leaveDelay = d
++	m.mu.Unlock()
++}
++
+ func (m *mockAPI) FetchMetadata(ctx context.Context, in *proto.FetchMetadataRequest) (*proto.FetchMetadataResponse, error) {
+ 	m.mu.Lock()
+ 	defer m.mu.Unlock()
+@@ -634,6 +675,10 @@ func (m *mockAPI) SetCursor(ctx context.Context, in *proto.SetCursorRequest) (*p
+ 	m.mu.Lock()
+ 	defer m.mu.Unlock()
+ 	m.setCursorRequests = append(m.setCursorRequests, in)
++	if m.statefulCursor {
++		offset := in.Offset
++		m.lastCursor = &offset
++	}
+ 	if m.setCursorErr != nil {
+ 		err := m.setCursorErr
+ 		if m.autoClearError {
+@@ -656,6 +701,9 @@ func (m *mockAPI) FetchCursor(ctx context.Context, in *proto.FetchCursorRequest)
+ 		}
+ 		return nil, err
+ 	}
++	if m.statefulCursor && m.lastCursor != nil {
++		return &proto.FetchCursorResponse{Offset: *m.lastCursor}, nil
++	}
+ 	resp := m.responses["FetchCursor"]
+ 	return resp.(*proto.FetchCursorResponse), nil
+ }
+@@ -680,6 +728,10 @@ func (m *mockAPI) JoinConsumerGroup(ctx context.Context, in *proto.JoinConsumerG
+ func (m *mockAPI) LeaveConsumerGroup(ctx context.Context, in *proto.LeaveConsumerGroupRequest) (
+ 	*proto.LeaveConsumerGroupResponse, error) {
+ 
++	m.mu.Lock()
++	delay := m.leaveDelay
++	m.mu.Unlock()
++	time.Sleep(delay)
+ 	m.mu.Lock()
+ 	defer m.mu.Unlock()
+ 	m.leaveConsumerGroupRequests = append(m.leaveConsumerGroupRequests, in)
+```
+
+**File**: `client/consumer.go` (modified, +219/-105)
+```diff
+@@ -159,6 +159,13 @@ type subscription struct {
+ 	offset              int64
+ 	lastCommittedOffset int64
+ 	ctxCancel           context.CancelFunc
++	// dead is set when the subscription's stream ended with an error: it
++	// stays in the map so its progress is still committed, and the next
++	// reconcile replaces it, starting after that progress. terminal is set
++	// when it ended because the readonly partition was read to its end: it
++	// isn't replaced while the group epoch stays the same.
++	dead     atomic.Bool
++	terminal atomic.Bool
+ }
+ 
+ func (s *subscription) cancel() {
+@@ -185,9 +192,32 @@ type Consumer struct {
+ 	closed        chan struct{}
+ 	mu            sync.RWMutex
+ 	subscriptions sync.Map // maps "<stream>-<partition>" to a subscription
+-	wg            sync.WaitGroup
+-	ctx           context.Context
+-	cancelCtx     context.CancelFunc
++	session       *consumerSession
++}
++
++// consumerTeardownTimeout bounds the final checkpoint and the leave of a
++// session's teardown.
++const consumerTeardownTimeout = 5 * time.Second
++
++// consumerSession is one Subscribe call's lifetime: it ends when its context
++// is cancelled or the consumer is closed, and is torn down once (final
++// checkpoint, leave the group).
++type consumerSession struct {
++	ctx     context.Context
++	cancel  context.CancelFunc
++	wg      sync.WaitGroup // the consumer's own loops (not handler calls)
++	stopped atomic.Bool    // set first in teardown: no handler call is admitted after
++	once    sync.Once
++	done    chan struct{} // closed when the teardown is over
++	err     error         // the teardown's LeaveConsumerGroup error
++}
++
++func (s *consumerSession) startGoroutine(f func()) {
++	s.wg.Add(1)
++	go func() {
++		defer s.wg.Done()
++		f()
++	}()
+ }
+ 
+ func (c *client) newConsumer(groupID string, options []ConsumerOption) (*Consumer, error) {
+@@ -218,15 +248,35 @@ func (c *client) newConsumer(groupID string, options []ConsumerOption) (*Consume
+ 
+ // Subscribe begins consuming from assigned partitions. If no partitions are
+ // assigned to this consumer, this will wait for partitions to be assigned.
++// Cancelling ctx ends the subscription like Close (final checkpoint, leave the
++// group), after which Subscribe may be called again; it waits, within its ctx,
++// for the previous subscription to finish ending.
+ func (c *Consumer) Subscribe(ctx context.Context, streams []string, handler Handler) error {
+ 	c.mu.Lock()
++	// Wait for a teardown in progress (a cancelled previous Subscribe)
++	// without holding c.mu: the teardown's handlers may call into the
++	// consumer.
++	for c.session != nil && c.session.ctx.Err() != nil {
++		prev := c.session
++		c.mu.Unlock()
++		// Its watcher is tearing it down.
++		select {
++		case <-prev.done:
++		case <-ctx.Done():
++			return ctx.Err()
++		}
++		c.mu.Lock()
++		if c.session == prev {
++			c.session = nil
++		}
++	}
+ 	defer c.mu.Unlock()
+ 	select {
+ 	case <-c.closed:
+ 		return errors.New("consumer is closed")
+ 	default:
+ 	}
+-	if c.ctx != nil {
++	if c.session != nil {
+ 		return errors.New("subscribe has already been called " +
+ 			"- cancel previous Context before calling Subscribe again")
+ 	}
+@@ -254,19 +304,67 @@ func (c *Consumer) Subscribe(ctx context.Context, streams []string, handler Hand
+ 			time.Duration(resp.ConsumerTimeout))
+ 		coordinatorTimeout = time.Duration(resp.CoordinatorTimeout)
+ 	)
+-	c.ctx, c.cancelCtx = context.WithCancel(ctx)
+-	loopCtx := c.ctx // Close clears c.ctx
++	sess := &consumerSession{done: make(chan struct{})}
++	sess.ctx, sess.cancel = context.WithCancel(ctx)
++	c.session = sess
+ 
+-	c.startGoroutine(func() {
+-		c.consumerLoop(loopCtx, resp.Coordinator, interval, coordinatorTimeout,
+-			resp.Epoch, c.wrapHandler(handler))
++	sess.startGoroutine(func() {
++		c.consumerLoop(sess, resp.Coordinator, interval, coordinatorTimeout,
++			resp.Epoch, handler)
+ 	})
+ 	if c.opts.AutoCheckpointInterval > 0 {
+-		c.startGoroutine(func() { c.checkpointLoop() })
++		sess.startGoroutine(func() { c.checkpointLoop(sess) })
+ 	}
++	// Cancelling the Subscribe context ends the session like Close.
++	go func() {
++		<-sess.ctx.Done()
++		sess.teardown(c)
++	}()
+ 	return nil
+ }
+ 
++// teardown ends the session once: it stops admitting handler calls, stops the
++// consumer's loops and subscriptions, commits the offsets (with automatic
++// checkpointing), and leaves the group. A handler call admitted just before
++// may still be running, and an offset it records afterwards is delivered
++// again to the group.
++func (s *consumerSession) teardown(c *Consumer) {
++	s.once.Do(func() {
++		s.stopped.Store(true)
++		s.cancel()
++		s.wg.Wait()
++		if c.opts.AutoCheckpointInterval > 0 {
++			ctx, cancel := context.WithTimeout(context.Background(), consumerTeardownTimeout)
++			_ = c.checkpoint(ctx)
++			cancel()
++		}
++		s.err = c.leave()
++		c.resetSubscriptions()
++		close(s.done)
++	})
++}
++
++// teardownWait runs the session's teardown, or waits for the one running.
++func (s *consumerSession) teardownWait(c *Consumer) {
++	s.teardown(c)
++	<-s.don
+```
+
+**File**: `client/consumer_lifecycle_test.go` (added, +302/-0)
+```diff
+@@ -0,0 +1,302 @@
++package liftbridge
++
++import (
++	"context"
++	"fmt"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
++
++	proto "github.com/liftbridge-io/liftbridge/client/v3/api"
++)
++
++// consumerTestServer is a mock server with a consumer group "group" whose
++// coordinator is the server and which assigns partition 0 of stream foo.
++func consumerTestServer(t *testing.T) (*mockServer, Client) {
++	server := newMockServer()
++	t.Cleanup(func() { server.Stop(t) })
++	port := server.Start(t)
++	partition := map[int32]*proto.PartitionMetadata{
++		0: {Id: 0, Leader: "a", Replicas: []string{"a"}, Isr: []string{"a"}},
++	}
++	server.SetupMockFetchMetadataResponse(&proto.FetchMetadataResponse{
++		Brokers: []*proto.Broker{{Id: "a", Host: "localhost", Port: int32(port)}},
++		StreamMetadata: []*proto.StreamMetadata{
++			{Name: "foo", Partitions: partition},
++			{Name: "__cursors", Partitions: partition},
++		},
++		GroupMetadata: []*proto.ConsumerGroupMetadata{{GroupId: "group", Coordinator: "a", Epoch: 42}},
++	})
++	server.SetupMockJoinConsumerGroupResponse(&proto.JoinConsumerGroupResponse{
++		Coordinator:        "a",
++		Epoch:              42,
++		ConsumerTimeout:    int64(time.Minute),
++		CoordinatorTimeout: int64(time.Minute),
++	})
++	server.SetupMockFetchConsumerGroupAssignmentsResponse(&proto.FetchConsumerGroupAssignmentsResponse{
++		Epoch:       42,
++		Assignments: []*proto.PartitionAssignment{{Stream: "foo", Partitions: []int32{0}}},
++	})
++	server.SetupMockFetchCursorRequestsResponse(&proto.FetchCursorResponse{Offset: 2})
++	server.SetupMockSubscribeMessages([]*proto.Message{{Offset: 3, Stream: "foo", Partition: 0}})
++	server.SetupMockSetCursorResponse(&proto.SetCursorResponse{})
++	server.SetupMockLeaveConsumerGroupResponse(&proto.LeaveConsumerGroupResponse{})
++
++	c, err := Connect([]string{fmt.Sprintf("localhost:%d", port)})
++	require.NoError(t, err)
++	t.Cleanup(func() { c.Close() })
++	return server, c
++}
++
++// A handler may close its consumer.
++func TestConsumerCloseFromHandler(t *testing.T) {
++	server, c := consumerTestServer(t)
++	cons, err := c.CreateConsumer("group", ConsumerID("consumer"))
++	require.NoError(t, err)
++
++	closed := make(chan error, 1)
++	require.NoError(t, cons.Subscribe(context.Background(), []string{"foo"}, func(msg *Message, err error) {
++		closed <- cons.Close()
++	}))
++	select {
++	case err := <-closed:
++		require.NoError(t, err)
++	case <-time.After(5 * time.Second):
++		t.Fatal("Close called from a handler never returned")
++	}
++	require.Len(t, server.GetLeaveConsumerGroupRequests(), 1)
++}
++
++// The consumer is closed even if leaving the group fails.
++func TestConsumerCloseWhenLeaveFails(t *testing.T) {
++	server, c := consumerTestServer(t)
++	server.SetupMockLeaveConsumerGroupError(status.Error(codes.Internal, "leave failed"))
++	cons, err := c.CreateConsumer("group", ConsumerID("consumer"))
++	require.NoError(t, err)
++	require.NoError(t, cons.Subscribe(context.Background(), []string{"foo"}, func(*Message, error) {}))
++
++	require.Error(t, cons.Close())
++	err = cons.Subscribe(context.Background(), []string{"foo"}, func(*Message, error) {})
++	require.EqualError(t, err, "consumer is closed")
++}
++
++// Cancelling the Subscribe context leaves the group, and the consumer can
++// subscribe again.
++func TestConsumerResubscribeAfterCancel(t *testing.T) {
++	server, c := consumerTestServer(t)
++	cons, err := c.CreateConsumer("group", ConsumerID("consumer"))
++	require.NoError(t, err)
++
++	for i := 1; i <= 2; i++ {
++		got := make(chan struct{}, 1)
++		ctx, cancel := context.WithCancel(context.Background())
++		require.NoError(t, cons.Subscribe(ctx, []string{"foo"}, func(msg *Message, err error) {
++			if msg != nil {
++				select {
++				case got <- struct{}{}:
++				default:
++				}
++			}
++		}))
++		select {
++		case <-got:
++		case <-time.After(5 * time.Second):
++			t.Fatalf("subscription %d got no message", i)
++		}
++		cancel()
++		require.Eventually(t, func() bool { return len(server.GetLeaveConsumerGroupRequests()) == i },
++			5*time.Second, 10*time.Millisecond, "cancel %d didn't leave the group", i)
++	}
++	require.Len(t, server.GetJoinConsumerGroupRequests(), 2)
++	require.NoError(t, cons.Close())
++	require.Len(t, server.GetLeaveConsumerGroupRequests(), 2, "Close left again after the cancel")
++}
++
++// A subscription that ends with an error (here the partition was paused) is
++// replaced at the next reconcile instead of staying dead.
++func TestConsumerDeadSubscriptionResubscribes(t *testing.T) {
++	server, c := consumerTestServer(t)
++	server.SetAutoClearError()
++	server.SetupMockSubscribeAsyncError(status.Error(codes.FailedPrecondition, "partition paused"))
++
++	cons, err := c.CreateConsumer("group", ConsumerID("consumer"),
++		FetchAssignmentsInterval(func(time.Duration) time.Duration { return 100 * time.Millisecond }))
++	require.NoError(t, err)
++	defer cons.Close()
++	var paused atomic.Int32
++	require.NoError(t, cons.Subscribe(contex
+```
+
+**File**: `documentation/consumer_groups.md` (modified, +32/-0)
+```diff
+@@ -37,6 +37,38 @@ partition is assigned to only one consumer in the group such that partitions
+ are balanced amongst the group members. In order to have multiple consumers
+ consuming the same partitions, separate groups should be used.
+ 
++## Leaving a Group
++
++A consumer leaves its group, and the coordinator reassigns its partitions,
++when it's closed or when the context passed to its `Subscribe` is cancelled:
++
++- **What happens on leaving.** No handler call is admitted after that point,
++  though a call already running may finish. The consumer then stops
++  consuming, commits the positions it has consumed (with automatic
++  checkpointing), and leaves.
++- **Redelivery.** A message whose handler call was still running is delivered
++  again to the group.
++- **Subscribing again.** After a cancel, the consumer can call `Subscribe` again
++  and rejoin. After `Close`, it can't.
++- **Calling `Close` from a handler** is allowed.
++- **If leaving fails** (the coordinator is unreachable), `Close` still closes
++  the consumer and returns the error. If leaving failed at a cancel, `Close`
++  tries again. The coordinator removes a consumer it stops hearing from
++  anyway.
++
++## Subscriptions That End
++
++The rules depend on why a partition's subscription ended:
++
++- **With an error** (the partition was paused, or had no leader for longer
++  than the resubscribe wait): the consumer subscribes to the partition again
++  at its next assignment check. The new subscription starts after the last
++  message consumed, even if that position wasn't committed yet. The position
++  is still committed by the next checkpoint.
++- **A readonly partition read to its end:** the consumer doesn't subscribe to
++  it again, and commits its last position. If the group's assignments change,
++  the partition is tried once more and the server reports its end again.
++
+ ## Use Cases
+ 
+ Below are a few patterns that can be implemented using consumer groups.
+```
+
+**File**: `server/partition.go` (modified, +5/-0)
+```diff
+@@ -508,6 +508,11 @@ func (p *partition) Subscribe(ctx context.Context, req *client.SubscribeRequest)
+ 	}
+ 
+ 	if stopOffset != waitForNewMessages && stopOffset < startOffset {
++		if req.StopPosition == client.StopPosition_STOP_ON_CANCEL {
++			// Only a readonly partition has a stop offset here: starting
++			// past its end means it was read to the end.
++			return nil, status.New(codes.ResourceExhausted, "End of readonly partition")
++		}
+ 		return nil, status.New(
+ 			codes.InvalidArgument, fmt.Sprintf("Stop offset is before start offset: %d < %d",
+ 				stopOffset, startOffset))
+```
+
+**File**: `server/server_test.go` (modified, +27/-0)
+```diff
+@@ -1814,6 +1814,33 @@ func TestSetStreamReadonlySubscription(t *testing.T) {
+ 	}
+ }
+ 
++// Ensure subscribing to a readonly partition past its end reports the end of
++// the partition (not an invalid start), so a consumer that read it all can tell.
++func TestSetStreamReadonlySubscribePastEnd(t *testing.T) {
++	defer cleanupStorage(t)
++
++	s1Config := getTestConfig("a", true, 5050)
++	s1 := runServerWithConfig(t, s1Config)
++	defer s1.Stop()
++	getMetadataLeader(t, 10*time.Second, s1)
++
++	client, err := lift.Connect([]string{"localhost:5050"})
++	require.NoError(t, err)
++	defer client.Close()
++
++	name := "foo"
++	require.NoError(t, client.CreateStream(context.Background(), name))
++	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
++	defer cancel()
++	_, err = client.Publish(ctx, name, []byte("hello"))
++	require.NoError(t, err)
++	require.NoError(t, client.SetStreamReadonly(context.Background(), name))
++
++	err = client.Subscribe(context.Background(), name, func(*lift.Message, error) {},
++		lift.StartAtOffset(1))
++	require.ErrorIs(t, err, lift.ErrReadonlyPartition)
++}
++
+ // Ensure setting a stream readonly works when we send the request to the
+ // metadata follower and removing the readonly flag on the stream works when
+ // the SetReadonly call is sent to the follower.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #552** (2026-12-01): test: check rogue routes on the accepting side (@xe-nvdk)
-- **PR #537** (2026-12-01): feat!: move the API and the Go client into this repository (@xe-nvdk)
-- **PR #535** (2026-12-01): feat!: streams by name only; NATS subjects are internal (API v3) (@xe-nvdk)
-- **PR #531** (2026-11-30): feat: run NATS inside every node and mesh nodes over routes (@xe-nvdk)
-- **PR #530** (2026-11-30): fix: authorization coverage, log redaction, Go 1.27 and dependency updates (@xe-nvdk)
-- **PR #524** (2026-12-01): fix(api): serialize PublishAsync stream.Send calls (@aloneangel45)
+- **PR #561** (2026-12-01): test(server): fix a race in the PublishAsync serialization test (@xe-nvdk)
+- **PR #560** (2026-12-01): fix(client): consumer group lifecycle and offsets (@xe-nvdk)
+- **PR #559** (2026-12-01): feat(client): connections that survive broker failures (@xe-nvdk)
+- **PR #558** (2026-12-01): fix(server): FetchMetadata answers while a member is down; allow client keepalive (@xe-nvdk)
+- **PR #557** (2026-12-01): fix(client): low-risk failover fixes (nil-guards, ack handler, Close, resubscribe) (@xe-nvdk)
+- **PR #556** (2026-12-01): bench: failover harness for publishers through a broker failure (@xe-nvdk)
 
 ---
 
@@ -2720,13 +3859,13 @@ durable before what vouches for it:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. commitlog): make logs durable across power loss
+## X. client): low-risk failover fixes (nil-guards, ack handler, Close, resubscribe)
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in liftbridge-io/liftbridge. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `89abe645`: commitlog): make logs durable across power loss. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c3f680bc`: client): low-risk failover fixes (nil-guards, ack handler, Close, resubscribe). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2734,24 +3873,26 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- **Commit logs survive power loss**
-  ([#482](https://github.com/liftbridge-io/liftbridge/issues/482),
-  [#506](https://github.com/liftbridge-io/liftbridge/issues/506)): nothing
-  fsynced segment data, so after a power loss or OS crash (unlike a process
-  kill) a log could fail to open (a segment other than the last one
-  incomplete, or a cleanly closed index over lost data) or silently lose
-  committed messages (a compacted or truncated segment replaced by an
-  unsynced copy). Now data is made durable before what vouches for it: a
-  segment is synced before the next one is created, a log is synced before
-  its index on close, a compacted or truncated copy is synced before it
-  replaces the original (and the directory after), a truncation is durable
-  before the leader epoch checkpoint records it, and a lowered high
-  watermark checkpoint is synced. New messages are flushed periodically
-  (`streams.flush.interval`, by default every 5s with the high watermark
-  checkpoint, which is now only rewritten when it changed). A failed fsync of
-  a log on a flush, roll or truncation stops the server instead of being
-  retried (the data it was for may be lost).
-- **`streams.concurrency.contr
+- **Go client:**
+  - **Partial broker metadata panicked:** reading from an ISR replica that
+    the metadata didn't list panicked. Unlisted replicas and ISR members are
+    now skipped, and with no known ISR member the client reads from the
+    leader.
+  - **`PublishAsync` handlers fired after an error:** a `PublishAsync` that
+    returned an error could still fire its handler later with
+    `ErrAckTimeout`. The handler is now removed whenever a publish returns
+    an error, and the ack timeout timer starts only once the message is sent
+    (still measured from the call).
+  - **`Close` could deadlock (#540):** `Close` deadlocked with acks arriving,
+    and when called from an ack handler.
+  - **Subscriptions ended silently:** a subscription ended silently when its
+    connection was replaced. It now resubscribes, or with
+    `ResubscribeWaitTime(0)` reports the error. A subscription that keeps
+    breaking right after resubscribing backs off (100ms doubling to 5s).
+    After cancel or `Close` it no longer reports a final error, or spins
+    until `ResubscribeWaitTime`.
+  - **Publishing after `Close`:** it returns the new `ErrClientClosed`.
+  - **Leaks:** connections leaked when `Co
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2761,7 +3902,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `89abe645` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c3f680bc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
