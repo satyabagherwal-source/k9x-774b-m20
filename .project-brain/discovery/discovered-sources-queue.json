@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T04:11:01.178Z",
+  "updated_at": "2026-12-01T04:21:19.064Z",
   "stats": {
-    "total_discovered": 12101,
-    "approved_pending_harvest": 11484,
+    "total_discovered": 12103,
+    "approved_pending_harvest": 11486,
     "harvested_count": 0,
     "rejected_count": 617,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11519,
+      "COMMUNITY_AND_EXPERT": 11521,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -261932,6 +261932,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
         "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-605D7DF725C6": {
+      "id": "SRC-605D7DF725C6",
+      "url": "https://www.collinsdictionary.com/dictionary/english/pec",
+      "title": "https://www.collinsdictionary.com/dictionary/english/pec",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:21:18.950Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md",
+        "fileName": "automattic-harper-learnings.md"
+      }
+    },
+    "SRC-F5F8143B2B26": {
+      "id": "SRC-F5F8143B2B26",
+      "url": "https://dictionary.cambridge.org/dictionary/english/pec",
+      "title": "https://dictionary.cambridge.org/dictionary/english/pec",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:21:19.064Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md",
+        "fileName": "automattic-harper-learnings.md"
       }
     }
   }

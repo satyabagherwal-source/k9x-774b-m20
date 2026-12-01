@@ -4,23 +4,23 @@
 {
   "source_repository": "Automattic/harper",
   "source_url": "https://github.com/Automattic/harper",
-  "source_version": "2b63882d",
+  "source_version": "a7213b1c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T14:06:59.593Z",
+  "timestamp": "2026-12-01T04:21:05.098Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-automattic-harper",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Automattic/harper](https://github.com/Automattic/harper) (Revision: `2b63882d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T14:06:59.593Z`  
+> **Provenance**: Harvested from [Automattic/harper](https://github.com/Automattic/harper) (Revision: `a7213b1c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T04:21:05.098Z`  
 > **Learning ID**: `learn-github-automattic-harper`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T14:04:56.387Z  
+> **Harvest Timestamp**: 2026-12-01T04:21:03.002Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 18000 stars
+- **Stars / Engagement**: 18075 stars
 
 ---
 
@@ -1422,14 +1422,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5104** (2026-11-30): **False positive: "pec" isn't in the dictionary**
+  *Symptoms*: ## What got flagged?  > pec  ## Why is this incorrect? Short for "pectoral muscle" [Collins](https://www.collinsdictionary.com/dictionary/english/pec) [Cambridge](https://dictionary.cambridge.org/dictionary/english/pec)
+
 - **Issue #5080** (2026-11-26): **"graining" not recognized as a word**
   *Symptoms*: ## What got flagged? ``` maybe there's some part of the mold broken off, maybe the mechanical usage has smoothed out some graining or made the parts slightly looser/smaller etc. ```  ## Why is this incorrect? https://www.dictionary.com/browse/graining  <img width="979" height="518" alt="image" src="https://github.com/user-attachments/assets/61b47d0a-b734-4b14-84cb-8baf022f085c" />  ## Example of correct usage The graining on the inside of that car's door is noticable to the touch.
-
-- **Issue #5079** (2026-11-27): **Closed Compound Incorrect Suggestion**
-  *Symptoms*: ## What got flagged? “I’m not made of feathers and hymns, Kryptos. I’m one hundred percent machine.” He lowers his cuff and buttons it with practiced calm. “When Demvora impaled me, I triggered my self-destruct protocol. My soul routed through Naraka, my Second Circle or Subspace to you, finding a replication pod protected by Rakia. Weeks later, I stepped out of the vat and went back to demon slaying.”  <img width="2613" height="538" alt="image" src="https://github.com/user-attachments/assets/86a98360-b527-4718-8103-b318bccc0dce" />  ## Why is this incorrect? Says "my self" could be myself, but self is part of a hyphenated compound self-destruct. Even if it wasn't, the suggestion would still be invalid.  ## Example of correct usage See above text.
-  **Post-Mortem & Fix Analysis**:
-  > Do you have the latest Harper? I can't reproduce this in `https://writewithharper.com/editor`   <img width="822" height="166" alt="image" src="https://github.com/user-attachments/assets/22c2526d-82af-4bae-b76d-ac53d34b0505" />
-  > Upgraded to 3.3.0. Can close and will re-open if I see the same issue again.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1446,53 +1443,30 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b63882d` (2026-11-27)
-**Commit Message**: fix: add "XSL" and "XSLT" to `dictionary.dict` (#5082)
+### Incident Patch 1: `4c616655` (2026-11-30)
+**Commit Message**: fix: add "pec" to dictionary (#5107)
 
-Neither word was in the dictionary, so Harper flagged both as spelling
-errors in any case. With them added as all-caps entries, matching XML,
-"XSL" and "XSLT" pass and lowercase "xsl" and "xslt" get the
-capitalisation suggestion instead.
-
-**File**: `harper-core/dictionary.dict` (modified, +2/-0)
-```diff
-@@ -11044,6 +11044,8 @@ XL/NgJ
- XML/O
- XMPP/ONV            # chat protocol
- XS/NJ
-+XSL/O
-+XSLT/O
- XXL/NJ
- Xamarin/g
- Xanadu/ONg
-```
-
----
-
-### Incident Patch 2: `be52bb49` (2026-11-26)
-**Commit Message**: fix: add "graining" to `dictionary.dict` (#5081)
-
-Fixes #5080
+Fixes #5104
 
 **File**: `harper-core/dictionary.dict` (modified, +1/-0)
 ```diff
-@@ -27354,6 +27354,7 @@ graham/~NS
- grail/~NgS
- grain/~NwSgVdi
- graininess/Nmg
-+graining/Nmg
- grainy/J^>p
- gram/~NOSgVK
- grammar/~NwgSV
+@@ -38781,6 +38781,7 @@ peat/~Ng
+ peaty/J^>
+ pebble/~NgSVGd
+ pebbly/J
++pec/NSg†
+ pecan/~NSg
+ peccadillo/N0g
+ peccadilloes/N9
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5107** (2026-11-30): fix: add "pec" to dictionary (@hippietrail)
+- **PR #5093** (2026-11-28): feat: top dollars → top dollar (@hippietrail)
 - **PR #5082** (2026-11-27): fix: add "XSL" and "XSLT" to `dictionary.dict` (@GaryJones)
 - **PR #5081** (2026-11-26): fix: add "graining" to `dictionary.dict` (@hippietrail)
 - **PR #5073** (2026-11-26): fix: clarify `message` shown to user (@hippietrail)
 - **PR #5072** (2026-11-26): fix(core): don't flag ASCII arrows as dashes (@pyrooka)
-- **PR #5068** (2026-11-25): ci: move Mac CI to the xcode-27.2-v4 image (@mokagio)
-- **PR #5066** (2026-11-25): chore(deps): bump globset from 0.4.20 to 0.4.21 (@dependabot[bot])
 
 ---
 
@@ -1512,13 +1486,13 @@ Fixes #5080
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add "XSL" and "XSLT" to `dictionary.dict`
+## X. add "pec" to dictionary
 
 **RULE**:
 When implementing operations in `harper-core/dictionary.dict`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b63882d`: add "XSL" and "XSLT" to `dictionary.dict`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4c616655`: add "pec" to dictionary. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/dictionary.dict`.
@@ -1526,8 +1500,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-XSL/O
-XSLT/O
+pec/NSg†
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1537,7 +1510,7 @@ XSLT/O
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b63882d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4c616655` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

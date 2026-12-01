@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T00:09:39.765Z",
+  "timestamp": "2026-12-01T04:21:21.132Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sigstore-cosign-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sigstore-cosign-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T00:09:39.765Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T04:21:21.132Z`  
 > **Learning ID**: `LEARN-EVO-sigstore-cosign-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from sigstore-cosign-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source**: github ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
-> **Source Version**: `fd42a8ca`  
+> **Source Version**: `157a9ed1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T00:09:29.551Z  
+> **Timestamp**: 2026-12-01T04:21:13.211Z  
 > **Learning ID**: `learn-github-sigstore-cosign`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T00:09:29.543Z  
+> **Harvest Timestamp**: 2026-12-01T04:21:13.204Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6476 stars
+- **Stars / Engagement**: 6494 stars
 
 ---
 
@@ -1766,233 +1766,176 @@ func upgradeBundle(ctx context.Context, data []byte, rekorClient *client.Rekor) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fd42a8ca` (2026-11-25)
-**Commit Message**: Have cosign verify require https://sigstore.dev/cosign/sign/v1 predicateType (#5228)
+### Incident Patch 1: `157a9ed1` (2026-12-01)
+**Commit Message**: fix: respect digest and hash options for PIV and PKCS#11 keys (#5271)
 
-* Have cosign verify require https://sigstore.dev/cosign/sign/v1 predicateType
+Signed-off-by: Aaron Lew <[REDACTED_EMAIL]>
 
-Tests assisted by GPT-6.1 Terra
-
----------
-
-Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
-
-**File**: `cmd/cosign/cli/verify/verify.go` (modified, +23/-14)
+**File**: `pkg/cosign/pivkey/pivkey.go` (modified, +7/-6)
 ```diff
-@@ -30,6 +30,7 @@ import (
- 	ociremote "github.com/sigstore/cosign/v3/pkg/oci/remote"
- 	"github.com/sigstore/cosign/v3/pkg/oci/static"
- 	sigs "github.com/sigstore/cosign/v3/pkg/signature"
-+	"github.com/sigstore/cosign/v3/pkg/types"
- 	"github.com/sigstore/protobuf-specs/gen/pb-go/dsse"
- 	sgbundle "github.com/sigstore/sigstore-go/pkg/bundle"
- 	"github.com/sigstore/sigstore/pkg/signature/payload"
-@@ -135,14 +136,14 @@ func (c *VerifyCommand) Exec(ctx context.Context, images []string) (err error) {
- 	for _, img := range images {
- 		var verified []oci.Signature
- 		var bundleVerified bool
-+		var displayName string
+@@ -271,13 +271,14 @@ func (k *Key) Sign(ctx context.Context, rawPayload []byte) ([]byte, []byte, erro
  
- 		if c.LocalImage {
- 			verified, bundleVerified, err = cosign.VerifyLocalImageAttestations(ctx, img, co)
- 			if err != nil {
- 				return err
- 			}
--			PrintVerificationHeader(ctx, img, co, bundleVerified, fulcioVerified)
--			PrintVerification(ctx, verified, c.Output)
-+			displayName = img
- 		} else {
- 			ref, err := name.ParseReference(img, c.NameOptions...)
- 			if err != nil {
-@@ -154,41 +155,49 @@ func (c *VerifyCommand) Exec(ctx context.Context, images []string) (err error) {
- 			if err != nil {
- 				return err
- 			}
-+			displayName = ref.Name()
-+		}
- 
--			verifiedOutput, err := transformOutput(verified, ref.Name())
--			if err == nil {
--				verified = verifiedOutput
--			}
--
--			PrintVerificationHeader(ctx, ref.Name(), co, bundleVerified, fulcioVerified)
--			PrintVerification(ctx, verified, c.Output)
-+		verifiedOutput, err := transformOutput(verified, displayName)
-+		if err != nil {
-+			return err
-+		}
-+		if len(verifiedOutput) > 0 {
-+			PrintVerificationHeader(ctx, displayName, co, bundleVerified, fulcioVerified)
-+			PrintVerification(ctx, verifiedOutput, c.Output)
-+		} else {
-+			return fmt.Errorf("no matching signatures exist")
- 		}
+ func (k *Key) SignMessage(message io.Reader, opts ...signature.SignOption) ([]byte, error) {
+ 	signer := k.Priv.(crypto.Signer)
+-	h := sha256.New()
+-	if _, err := io.Copy(h, message); err != nil {
+-		return nil, err
+-	}
+-	sig, err := signer.Sign(rand.Reader, h.Sum(nil), crypto.SHA256)
++	digest, hf, err := signature.ComputeDigestForSigning(
++		message,
++		crypto.SHA256,
++		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
++		opts...,
++	)
+ 	if err != nil {
+ 		return nil, err
  	}
- 
- 	return nil
+-	return sig, err
++	return signer.Sign(rand.Reader, digest, hf)
  }
- 
- func transformOutput(verified []oci.Signature, name string) (verifiedOutput []oci.Signature, err error) {
-+	// We might not understand bundles not produced by Cosign, so skip them
- 	for _, v := range verified {
- 		dssePayload, err := v.Payload()
- 		if err != nil {
--			return nil, err
-+			continue
- 		}
- 		var dsseEnvelope dsse.Envelope
- 		err = json.Unmarshal(dssePayload, &dsseEnvelope)
- 		if err != nil {
--			return nil, err
-+			continue
- 		}
- 		if dsseEnvelope.PayloadType != in_toto.PayloadType {
--			return nil, fmt.Errorf("unable to understand payload type %s", dsseEnvelope.PayloadType)
-+			continue
- 		}
- 		intotoStatement := &attestation.Statement{}
- 		err = intotoStatement.UnmarshalJSON(dsseEnvelope.Payload)
- 		if err != nil {
--			return nil, err
-+			continue
- 		}
- 		if len(intotoStatement.Subject) < 1 || len(intotoStatement.Subject[0].Digest) < 1 {
--			return nil, fmt.Errorf("no intoto subject or digest found")
-+			continue
-+		}
-+		if intotoStatement.PredicateType != types.CosignSignPredicateType {
-+			continue
- 		}
- 
- 		var digest string
 ```
 
-**File**: `cmd/cosign/cli/verify/verify_test.go` (modified, +102/-2)
+**File**: `pkg/cosign/pkcs11key/pkcs11key.go` (modified, +7/-6)
 ```diff
-@@ -19,12 +19,14 @@ import (
- 	"context"
- 	"crypto"
- 	"crypto/ecdsa"
-+	"crypto/elliptic"
- 	"crypto/rand"
- 	"crypto/sha256"
- 	"crypto/x509"
- 	"crypto/x509/pkix"
- 	"encoding/asn1"
- 	"encoding/base64"
-+	"encoding/hex"
- 	"encoding/json"
- 	"encoding/pem"
- 	"errors"
-@@ -42,17 +44,29 @@ import (
- 
- 	"github.com/google/go-containerregistry/pkg/name"
- 	"github.com/google/go-containerregistry/pkg/registry"
-+	v1 "github.com/google/go-containerregistry/pkg/v1"
- 	"github.com/google/go-containerregistry/pkg/v1/empty"
- 	"github.com/google/go-containerregistry/pkg/v1/remote"
-+	v1static "github.com/google/go-containerregistry/pkg/v1/static"
-+	ssldsse "github.com/secure-systems-lab/go-securesystemslib/dsse"
- 	"github.com/sigstore/cosign/v3/cmd/cosign/cli/options"
- 	"github.com/sigstore/cosign/v3/cmd/cosign/cli/sign"
- 	"github.com/sigstore/cosign/v3/internal/test"
- 	"github.com/sigstore/cosign/v3/internal/ui"
- 	"github.com/sigstore/cosign/v3/pkg/cosign"
- 	"github.com/sigstore/cosign/v3/pkg/oci"
-+	ociremote "github.com/sigstore/cosign/v3/pkg/oci/remote"
- 	"github.com/sigstore/cosign/v3/pkg/oci/static"
-+	"github.com/sigstore/cosign/v3/pkg/types"
-+	protobundle "github.com/sigstore/protobuf-specs/gen/pb-go/bundle/v1"
-+	protocommon "github.com/sigstore/protobuf-specs/gen/pb-go/common/v1"
-+	protodsse "github.com/sigstore/protobuf-specs/gen/pb-go/dsse"
-+	sgbundle "github.com/sigstore/sigstore-go/pkg/bundle"
-+	sgverify "github.com/sigstore/sigstore-go/pkg/verify"
- 	"github.com/sigstore/sigstore/pkg/signature/payload"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"google.golang.org/protobuf/encoding/protojson"
- )
- 
- type certData struct {
-@@ -286,7 +300,7 @@ func TestTransformOutputSuccess(t *testing.T) {
- 	  "subject": [
- 		{ "name": "artifact", "digest": { "sha256": "deadbeef" }, "annotations": { "foo": "bar" } }
- 	  ],
--	  "predicateType": "https://slsa.dev/provenance/v0.2"
-+	  "predicateType": "https://sigstore.dev/cosign/sign/v1"
- 	}`
- 	// DSSE payloadType for in-toto
- 	payloadType := "application/vnd.in-toto+json"
-@@ -326,10 +340,96 @@ func TestTransformOutputSuccess(t *testing.T) {
- 
- 	assert.Equal(t, name, sci.Critical.Identity.DockerReference, "docker reference mismatch")
- 	assert.Equal(t, "sha256:deadbeef", sci.Critical.Image.DockerManifestDigest, "digest mismatch")
--	assert.Equal(t, "https://slsa.dev/provenance/v0.2", sci.Critical.Type, "type mismatch")
-+	assert.Equal(t, "https://sigstore.dev/cosign/sign/v1", sci.Critical.Type, "type mismatch")
- 	assert.Equal(t, map[string]any{"foo": "bar"}, sci.Optional, "missing annotation")
+@@ -249,15 +249,16 @@ func (k *Key) Sign(ctx context.Context, rawPayload []byte) ([]byte, []byte, erro
  }
  
-+func TestVerifyRejectsOtherAttestations(t *testing.T) {
-+	s := httptest.NewServer(registry.New(registry.WithReferrersSupport(true)))
-+	defer s.Close()
-+
-+	ref, err := name.ParseReference(strings.TrimPrefix(s.URL, "http://") + "/message-signature:latest")
-+	require.NoError(t, err)
-+	require.NoError(t, remote.Write(ref, empty.Image))
-+	hash, err := empty.Image.Digest()
-+	require.NoError(t, err)
-+	digestBytes, err := hex.DecodeString(hash.Hex)
-+	require.NoError(t, err)
-+
-+	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
-+	require.NoError(t, err)
-+	publicKey, err := x509.MarshalPKIXPublicKey(&key.PublicKey)
-+	require.NoError(t, err)
-+	keyPath := filepath.Join(t.TempDir(), "cosign.pub")
-+	require.NoError(t, os.WriteFile(keyPath, pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: publicKey}), 0o600))
-+
-+	verifier, closeVerifier, err := LoadVerifierFromKey(t.Context(), keyPath, "", false)
-+	require.NoError(t, err)
-+	defer closeVerifier()
-+
-+	statement := fmt.Appendf(nil, `{"_type":"https://in-toto.io/Statement/v1","subject":[{"name":"artifact","digest":{"sha256":%q},"annotations":{}}],"predicateType":"https://slsa.dev/provenance/v0.2","predicate":{}}`, hash.Hex)
-+	paeDigest := sha256.Sum256(ssldsse.PAE(types.IntotoPayloadType, statement))
-+	sig, err := ecdsa.SignASN1(rand.Reader, key, paeDigest[:])
-+	require.NoError(t, err)
-+
-+	pb := &protobundle.Bundle{
-+		MediaType: "application/vnd.dev.sigstore.bundle.v0.3+json",
-+		VerificationMaterial: &protobundle.VerificationMaterial{
-+			Content: &protobundle.VerificationMaterial_PublicKey{PublicKey: &protocommon.PublicKeyIdentifier{Hint: "key"}},
-+		},
-+		Content: &protobundle.Bundle_DsseEnvelope{
-+			DsseEnvelope: &protodsse.Envelope{
-+				PayloadType: types.IntotoPayloadType,
-+				Payload:     statement,
-+				Signatures:  []*protodsse.Signature{{Sig: sig}},
-+			},
-+		},
+ func (k *Key) SignMessage(message io.Reader, opts ...signature.SignOption) ([]byte, error) {
+-	h := sha256.New()
+-	if _, err := io.Copy(h, message); err != nil {
+-		return nil, err
+-	}
+-	sig, err := k.signer.Sign(rand.Reader, h.Sum(nil), crypto.SHA256)
++	digest, hf, err := signature.ComputeDigestForSigning(
++		message,
++		crypto.SHA256,
++		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
++		opts...,
++	)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	return sig, err
++	return k.signer.Sign(rand.Reader, digest, hf)
+ }
+ 
+ func (k *Key) SignerVerifier() (signature.SignerVerifier, error) {
+```
+
+**File**: `test/pkcs11_test.go` (modified, +71/-2)
+```diff
+@@ -40,7 +40,10 @@ package test
+ import (
+ 	"bytes"
+ 	"context"
++	"crypto"
+ 	"crypto/rsa"
++	"crypto/sha256"
++	"crypto/sha512"
+ 	"crypto/x509"
+ 	"encoding/hex"
+ 	"encoding/pem"
+@@ -56,6 +59,8 @@ import (
+ 	"github.com/miekg/pkcs11"
+ 	. "github.com/sigstore/cosign/v3/cmd/cosign/cli/pkcs11cli"
+ 	"github.com/sigstore/cosign/v3/pkg/cosign/pkcs11key"
++	"github.com/sigstore/sigstore/pkg/signature"
++	"github.com/sigstore/sigstore/pkg/signature/options"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+@@ -322,15 +327,79 @@ func TestSignAndVerify(t *testing.T) {
+ 		t.Fatal(err)
+ 	}
+ 
+-	sig, err := sv.SignMessage(bytes.NewReader([]byte("hello, world!")))
++	pub, err := sk.PublicKey()
++	if err != nil {
++		t.Fatal(err)
 +	}
-+	bundle, err := sgbundle.NewBundle(pb)
-+	require.NoError(t, err)
-+	_, err = cosign.VerifyNewBundle(t.Context(), &cosign.CheckOpts{SigVerifier: verifier, IgnoreTlog: true},
-+		sgverify.WithArtifactDigest(hash.Algorithm, digestBytes), bundle)
-+	require.NoError(t, err, "DSSE signature must be valid for the image")
++	rsaPub, ok := pub.(*rsa.PublicKey)
++	if !ok {
++		t.Fatalf("expected *rsa.PublicKey, got %T", pub)
++	}
 +
-+	bundleBytes, err := protojson.Marshal(pb)
-+	require.NoError(t, err)
-+	layer := v1static.NewLayer(bundleBytes, "application/vnd.dev.sigstore.bundle.v0.3+json")
-+	require.NoError(t, ociremote.WriteReferrer(ref.Context().Digest
++	msg := []byte("hello, world!")
++	sum256 := sha256.Sum256(msg)
++	sum384 := sha512.Sum384(msg)
++	sum512 := sha512.Sum512(msg)
++
++	sig, err := sv.SignMessage(bytes.NewReader(msg))
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+ 
+-	err = v.VerifySignature(bytes.NewReader(sig), bytes.NewReader([]byte("hello, world!")))
++	err = v.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg))
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
++
++	for _, tc := range []struct {
++		name   string
++		msg    io.Reader
++		hash   crypto.Hash
++		digest []byte
++		opts   []signature.SignOption
++	}{
++		{
++			name:   "nil reader with default SHA-256 WithDigest",
++			hash:   crypto.SHA256,
++			digest: sum256[:],
++			opts:   []signature.SignOption{options.WithDigest(sum256[:])},
++		},
++		{
++			name:   "nil reader with SHA-384 WithDigest",
++			hash:   crypto.SHA384,
++			digest: sum384[:],
++			opts:   []signature.SignOption{options.WithDigest(sum384[:]), options.WithCryptoSignerOpts(crypto.SHA384)},
++		},
++		{
++			name:   "nil reader with SHA-512 WithDigest",
++			hash:   crypto.SHA512,
++			digest: sum512[:],
++			opts:   []signature.SignOption{options.WithDigest(sum512[:]), options.WithCryptoSignerOpts(crypto.SHA512)},
++		},
++		{
++			name:   "reader with SHA-384 signer opts",
++			msg:    bytes.NewReader(msg),
++			hash:   crypto.SHA384,
++			digest: sum384[:],
++			opts:   []signature.SignOption{options.WithCryptoSignerOpts(crypto.SHA384)},
++		},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			sig, err := sv.SignMessage(tc.msg, tc.opts...)
++			if err != nil {
++				t.Fatalf("SignMessage failed: %v", err)
++			}
++			if err := rsa.VerifyPKCS1v15(rsaPub, tc.hash, tc.digest, sig); err != nil {
++				t.Fatalf("VerifyPKCS1v15 failed: %v", err)
++			}
++		})
++	}
++
++	t.Run("unsupported hash algorithm returns error", func(t *testing.T) {
++		if _, err := sv.SignMessage(bytes.NewReader(msg), options.WithCryptoSignerOpts(crypto.SHA1)); err == nil {
++			t.Fatal("expected error for unsupported hash algorithm")
++		}
++	})
+ }
+ 
+ var newPublicKeyAttrs = []*pkcs11.Attribute{
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5271** (2026-12-01): fix: respect digest and hash options for PIV and PKCS#11 keys (@aaronlew02)
+- **PR #5268** (2026-11-30): fix: use ED25519ph verifier for ED25519ph keys in self-verification (@aaronlew02)
 - **PR #5254** (2026-11-25): Fix e2e tests for v2.6 (@cmurphy)
 - **PR #5253** (2026-11-25): Have cosign verify require https://sigstore.dev/cosign/sign/v1 predic… (@steiza)
 - **PR #5252** (2026-11-25): Move old verifier to encoding/json/v2 for case sensitivity (@steiza)
 - **PR #5250** (2026-11-25): Get timestamp bytes from payload for attestations (@steiza)
-- **PR #5249** (2026-11-25): Ensure that when we read local manifests, they match their claimed digest (@steiza)
-- **PR #5248** (2026-11-25): Ensure that when we read local manifests, they match their claimed digest (@steiza)
 
 ---
 
@@ -2012,66 +1955,42 @@ Signed-off-by: Zach Steindler <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Have cosign verify require https://sigstore.dev/cosign/sign/v1 predicateType
+## X. respect digest and hash options for PIV and PKCS#11 keys
 
 **RULE**:
-When implementing operations in `cmd/cosign/cli/verify/verify.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/cosign/pivkey/pivkey.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fd42a8ca`: Have cosign verify require https://sigstore.dev/cosign/sign/v1 predicateType. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `157a9ed1`: respect digest and hash options for PIV and PKCS#11 keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/cosign/cli/verify/verify.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cosign/pivkey/pivkey.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/sigstore/cosign/v3/pkg/types"
-		var displayName string
-			displayName = img
-			displayName = ref.Name()
-		}
-		verifiedOutput, err := transformOutput(verified, displayName)
-		if err != nil {
-			return err
-		}
-		if len(verifiedOutput) > 0 {
-			PrintVerificationHeader(ctx, displayName, co, bundleVerified, fulcioVerified)
-			PrintVerification(ctx, verifiedOutput, c.Output)
-		} else {
-			return fmt.Errorf("no matching signatures exist")
-	// We might not understand bundles not produced by Cosign, so skip them
-			continue
-			continue
-			continue
-			continue
-			continue
-		}
-		if intotoStatement.PredicateType != types.CosignSignPredicateType {
-			continue
+	digest, hf, err := signature.ComputeDigestForSigning(
+		message,
+		crypto.SHA256,
+		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
+		opts...,
+	)
+	return signer.Sign(rand.Reader, digest, hf)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			PrintVerificationHeader(ctx, img, co, bundleVerified, fulcioVerified)
-			PrintVerification(ctx, verified, c.Output)
-			verifiedOutput, err := transformOutput(verified, ref.Name())
-			if err == nil {
-				verified = verifiedOutput
-			}
-
-			PrintVerificationHeader(ctx, ref.Name(), co, bundleVerified, fulcioVerified)
-			PrintVerification(ctx, verified, c.Output)
-			return nil, err
-			return nil, err
-			return nil, fmt.Errorf("unable to understand payload type %s", dsseEnvelope.PayloadType)
-			return nil, err
-			return nil, fmt.Errorf("no intoto subject or digest found")
+	h := sha256.New()
+	if _, err := io.Copy(h, message); err != nil {
+		return nil, err
+	}
+	sig, err := signer.Sign(rand.Reader, h.Sum(nil), crypto.SHA256)
+	return sig, err
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fd42a8ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `157a9ed1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

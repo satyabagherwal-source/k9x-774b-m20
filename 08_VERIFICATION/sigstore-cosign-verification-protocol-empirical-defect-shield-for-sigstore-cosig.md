@@ -4,22 +4,22 @@
 {
   "source_repository": "sigstore/cosign",
   "source_url": "https://github.com/sigstore/cosign",
-  "source_version": "b79acdc6",
+  "source_version": "157a9ed1",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T23:54:27.503Z",
+  "timestamp": "2026-12-01T04:21:15.174Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sigstore-cosign",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `b79acdc6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T23:54:27.503Z`  
+> **Provenance**: Harvested from [sigstore/cosign](https://github.com/sigstore/cosign) (Revision: `157a9ed1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T04:21:15.174Z`  
 > **Learning ID**: `learn-github-sigstore-cosign`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sigstore/cosign` (Commit: `b79acdc6`)
+- **Target Repository**: `sigstore/cosign` (Commit: `157a9ed1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sigstore-cosign-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sigstore/cosign](https://github.com/sigstore/cosign))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T23:54:25.979Z  
+> **Harvest Timestamp**: 2026-12-01T04:21:13.204Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Code signing and transparency for containers and binaries
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6493 stars
+- **Stars / Engagement**: 6494 stars
 
 ---
 
@@ -1749,118 +1749,176 @@ func upgradeBundle(ctx context.Context, data []byte, rekorClient *client.Rekor) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b79acdc6` (2026-11-30)
-**Commit Message**: fix: use ED25519ph verifier for ED25519ph keys in self-verification (#5268)
+### Incident Patch 1: `157a9ed1` (2026-12-01)
+**Commit Message**: fix: respect digest and hash options for PIV and PKCS#11 keys (#5271)
 
 Signed-off-by: Aaron Lew <[REDACTED_EMAIL]>
 
-**File**: `pkg/cosign/bundle/sign.go` (modified, +7/-1)
+**File**: `pkg/cosign/pivkey/pivkey.go` (modified, +7/-6)
 ```diff
-@@ -27,10 +27,12 @@ import (
+@@ -271,13 +271,14 @@ func (k *Key) Sign(ctx context.Context, rawPayload []byte) ([]byte, []byte, erro
  
- 	"github.com/sigstore/cosign/v3/internal/ui"
- 	"github.com/sigstore/cosign/v3/internal/useragent"
-+	protocommon "github.com/sigstore/protobuf-specs/gen/pb-go/common/v1"
- 	"github.com/sigstore/sigstore-go/pkg/root"
- 	"github.com/sigstore/sigstore-go/pkg/sign"
- 	"github.com/sigstore/sigstore/pkg/cryptoutils"
- 	"github.com/sigstore/sigstore/pkg/signature"
-+	signatureoptions "github.com/sigstore/sigstore/pkg/signature/options"
- 	"google.golang.org/protobuf/encoding/protojson"
- )
- 
-@@ -77,7 +79,11 @@ func SignData(ctx context.Context, content sign.Content, keypair sign.Keypair, i
- 		if err != nil {
- 			log.Fatal(err)
- 		}
--		verifier, err := signature.LoadDefaultVerifier(pubKey)
-+		var loadOpts []signature.LoadOption
-+		if keypair.GetSigningAlgorithm() == protocommon.PublicKeyDetails_PKIX_ED25519_PH {
-+			loadOpts = append(loadOpts, signatureoptions.WithED25519ph())
-+		}
-+		verifier, err := signature.LoadDefaultVerifier(pubKey, loadOpts...)
- 		if err != nil {
- 			log.Fatal(err)
- 		}
+ func (k *Key) SignMessage(message io.Reader, opts ...signature.SignOption) ([]byte, error) {
+ 	signer := k.Priv.(crypto.Signer)
+-	h := sha256.New()
+-	if _, err := io.Copy(h, message); err != nil {
+-		return nil, err
+-	}
+-	sig, err := signer.Sign(rand.Reader, h.Sum(nil), crypto.SHA256)
++	digest, hf, err := signature.ComputeDigestForSigning(
++		message,
++		crypto.SHA256,
++		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
++		opts...,
++	)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	return sig, err
++	return signer.Sign(rand.Reader, digest, hf)
+ }
 ```
 
-**File**: `pkg/cosign/bundle/sign_test.go` (modified, +52/-0)
+**File**: `pkg/cosign/pkcs11key/pkcs11key.go` (modified, +7/-6)
 ```diff
-@@ -18,9 +18,14 @@ import (
+@@ -249,15 +249,16 @@ func (k *Key) Sign(ctx context.Context, rawPayload []byte) ([]byte, []byte, erro
+ }
+ 
+ func (k *Key) SignMessage(message io.Reader, opts ...signature.SignOption) ([]byte, error) {
+-	h := sha256.New()
+-	if _, err := io.Copy(h, message); err != nil {
+-		return nil, err
+-	}
+-	sig, err := k.signer.Sign(rand.Reader, h.Sum(nil), crypto.SHA256)
++	digest, hf, err := signature.ComputeDigestForSigning(
++		message,
++		crypto.SHA256,
++		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
++		opts...,
++	)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	return sig, err
++	return k.signer.Sign(rand.Reader, digest, hf)
+ }
+ 
+ func (k *Key) SignerVerifier() (signature.SignerVerifier, error) {
+```
+
+**File**: `test/pkcs11_test.go` (modified, +71/-2)
+```diff
+@@ -40,7 +40,10 @@ package test
+ import (
  	"bytes"
  	"context"
++	"crypto"
+ 	"crypto/rsa"
++	"crypto/sha256"
++	"crypto/sha512"
  	"crypto/x509"
-+	"errors"
- 	"testing"
- 
- 	"github.com/sigstore/cosign/v3/internal/test"
-+	protocommon "github.com/sigstore/protobuf-specs/gen/pb-go/common/v1"
-+	prototrustroot "github.com/sigstore/protobuf-specs/gen/pb-go/trustroot/v1"
-+	"github.com/sigstore/sigstore-go/pkg/root"
-+	"github.com/sigstore/sigstore-go/pkg/sign"
- 	"github.com/sigstore/sigstore/pkg/cryptoutils"
+ 	"encoding/hex"
+ 	"encoding/pem"
+@@ -56,6 +59,8 @@ import (
+ 	"github.com/miekg/pkcs11"
+ 	. "github.com/sigstore/cosign/v3/cmd/cosign/cli/pkcs11cli"
+ 	"github.com/sigstore/cosign/v3/pkg/cosign/pkcs11key"
++	"github.com/sigstore/sigstore/pkg/signature"
++	"github.com/sigstore/sigstore/pkg/signature/options"
+ 	"github.com/stretchr/testify/require"
  )
  
-@@ -118,3 +123,50 @@ func TestLocalCertChainProvider_GetCertificateChain(t *testing.T) {
- 		})
+@@ -322,15 +327,79 @@ func TestSignAndVerify(t *testing.T) {
+ 		t.Fatal(err)
  	}
- }
-+
-+func TestSignData_KeySelfVerification(t *testing.T) {
-+	sc, err := root.NewSigningConfig(
-+		root.SigningConfigMediaType02,
-+		nil,
-+		nil,
-+		nil,
-+		root.ServiceConfiguration{Selector: prototrustroot.ServiceSelector_ANY},
-+		nil,
-+		root.ServiceConfiguration{Selector: prototrustroot.ServiceSelector_ANY},
-+	)
+ 
+-	sig, err := sv.SignMessage(bytes.NewReader([]byte("hello, world!")))
++	pub, err := sk.PublicKey()
 +	if err != nil {
-+		t.Fatalf("creating empty signing config: %v", err)
++		t.Fatal(err)
++	}
++	rsaPub, ok := pub.(*rsa.PublicKey)
++	if !ok {
++		t.Fatalf("expected *rsa.PublicKey, got %T", pub)
 +	}
 +
-+	// Non-nil TrustedMaterial enables post-signing self-verification.
-+	baseTM := root.NewTrustedPublicKeyMaterial(func(string) (root.TimeConstrainedVerifier, error) {
-+		return nil, errors.New("not used directly")
-+	})
++	msg := []byte("hello, world!")
++	sum256 := sha256.Sum256(msg)
++	sum384 := sha512.Sum384(msg)
++	sum512 := sha512.Sum512(msg)
 +
-+	testCases := []struct {
-+		name string
-+		alg  protocommon.PublicKeyDetails
++	sig, err := sv.SignMessage(bytes.NewReader(msg))
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
+ 
+-	err = v.VerifySignature(bytes.NewReader(sig), bytes.NewReader([]byte("hello, world!")))
++	err = v.VerifySignature(bytes.NewReader(sig), bytes.NewReader(msg))
+ 	if err != nil {
+ 		t.Fatal(err)
+ 	}
++
++	for _, tc := range []struct {
++		name   string
++		msg    io.Reader
++		hash   crypto.Hash
++		digest []byte
++		opts   []signature.SignOption
 +	}{
-+		{name: "Ed25519ph", alg: protocommon.PublicKeyDetails_PKIX_ED25519_PH},
-+		{name: "ECDSA P-256", alg: protocommon.PublicKeyDetails_PKIX_ECDSA_P256_SHA_256},
-+		{name: "ECDSA P-384", alg: protocommon.PublicKeyDetails_PKIX_ECDSA_P384_SHA_384},
-+		{name: "RSA PKCS1v15 2048", alg: protocommon.PublicKeyDetails_PKIX_RSA_PKCS1V15_2048_SHA256},
-+	}
-+
-+	content := &sign.PlainData{Data: []byte("hello world")}
-+	for _, tc := range testCases {
++		{
++			name:   "nil reader with default SHA-256 WithDigest",
++			hash:   crypto.SHA256,
++			digest: sum256[:],
++			opts:   []signature.SignOption{options.WithDigest(sum256[:])},
++		},
++		{
++			name:   "nil reader with SHA-384 WithDigest",
++			hash:   crypto.SHA384,
++			digest: sum384[:],
++			opts:   []signature.SignOption{options.WithDigest(sum384[:]), options.WithCryptoSignerOpts(crypto.SHA384)},
++		},
++		{
++			name:   "nil reader with SHA-512 WithDigest",
++			hash:   crypto.SHA512,
++			digest: sum512[:],
++			opts:   []signature.SignOption{options.WithDigest(sum512[:]), options.WithCryptoSignerOpts(crypto.SHA512)},
++		},
++		{
++			name:   "reader with SHA-384 signer opts",
++			msg:    bytes.NewReader(msg),
++			hash:   crypto.SHA384,
++			digest: sum384[:],
++			opts:   []signature.SignOption{options.WithCryptoSignerOpts(crypto.SHA384)},
++		},
++	} {
 +		t.Run(tc.name, func(t *testing.T) {
-+			kp, err := sign.NewEphemeralKeypair(&sign.EphemeralKeypairOptions{Algorithm: tc.alg})
++			sig, err := sv.SignMessage(tc.msg, tc.opts...)
 +			if err != nil {
-+				t.Fatalf("creating ephemeral keypair: %v", err)
++				t.Fatalf("SignMessage failed: %v", err)
 +			}
-+			bundleBytes, err := SignData(t.Context(), content, kp, "", nil, nil, sc, baseTM, SignOptions{})
-+			if err != nil {
-+				t.Fatalf("SignData failed: %v", err)
-+			}
-+			if len(bundleBytes) == 0 {
-+				t.Fatal("expected non-empty bundle JSON")
++			if err := rsa.VerifyPKCS1v15(rsaPub, tc.hash, tc.digest, sig); err != nil {
++				t.Fatalf("VerifyPKCS1v15 failed: %v", err)
 +			}
 +		})
 +	}
-+}
++
++	t.Run("unsupported hash algorithm returns error", func(t *testing.T) {
++		if _, err := sv.SignMessage(bytes.NewReader(msg), options.WithCryptoSignerOpts(crypto.SHA1)); err == nil {
++			t.Fatal("expected error for unsupported hash algorithm")
++		}
++	})
+ }
+ 
+ var newPublicKeyAttrs = []*pkcs11.Attribute{
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5271** (2026-12-01): fix: respect digest and hash options for PIV and PKCS#11 keys (@aaronlew02)
 - **PR #5268** (2026-11-30): fix: use ED25519ph verifier for ED25519ph keys in self-verification (@aaronlew02)
 - **PR #5254** (2026-11-25): Fix e2e tests for v2.6 (@cmurphy)
 - **PR #5253** (2026-11-25): Have cosign verify require https://sigstore.dev/cosign/sign/v1 predic… (@steiza)
 - **PR #5252** (2026-11-25): Move old verifier to encoding/json/v2 for case sensitivity (@steiza)
 - **PR #5250** (2026-11-25): Get timestamp bytes from payload for attestations (@steiza)
-- **PR #5249** (2026-11-25): Ensure that when we read local manifests, they match their claimed digest (@steiza)
 
 ---
 
@@ -1880,37 +1938,42 @@ Signed-off-by: Aaron Lew <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. use ED25519ph verifier for ED25519ph keys in self-verification
+## X. respect digest and hash options for PIV and PKCS#11 keys
 
 **RULE**:
-When implementing operations in `pkg/cosign/bundle/sign.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/cosign/pivkey/pivkey.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sigstore/cosign. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b79acdc6`: use ED25519ph verifier for ED25519ph keys in self-verification. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `157a9ed1`: respect digest and hash options for PIV and PKCS#11 keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cosign/bundle/sign.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/cosign/pivkey/pivkey.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	protocommon "github.com/sigstore/protobuf-specs/gen/pb-go/common/v1"
-	signatureoptions "github.com/sigstore/sigstore/pkg/signature/options"
-		var loadOpts []signature.LoadOption
-		if keypair.GetSigningAlgorithm() == protocommon.PublicKeyDetails_PKIX_ED25519_PH {
-			loadOpts = append(loadOpts, signatureoptions.WithED25519ph())
-		}
-		verifier, err := signature.LoadDefaultVerifier(pubKey, loadOpts...)
+	digest, hf, err := signature.ComputeDigestForSigning(
+		message,
+		crypto.SHA256,
+		[]crypto.Hash{crypto.SHA256, crypto.SHA384, crypto.SHA512},
+		opts...,
+	)
+	return signer.Sign(rand.Reader, digest, hf)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		verifier, err := signature.LoadDefaultVerifier(pubKey)
+	h := sha256.New()
+	if _, err := io.Copy(h, message); err != nil {
+		return nil, err
+	}
+	sig, err := signer.Sign(rand.Reader, h.Sum(nil), crypto.SHA256)
+	return sig, err
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b79acdc6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `157a9ed1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T04:10:53.893Z",
+  "last_updated": "2026-12-01T04:21:14.826Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3516,14 +3516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-automattic-harper",
-      "content_hash": "e95691299000e2508ffdef418e07f44dd92d82dc458c3c377f0b2307940471a2",
-      "verified_at": "2026-11-28T17:25:22.181Z",
+      "content_hash": "4cc4290d9e4d23c41521f88086c96025e8a960449265fc6dc76648ca23fd3a78",
+      "verified_at": "2026-12-01T04:21:04.758Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T17:25:22.181Z"
+      "last_updated": "2026-12-01T04:21:04.758Z"
     },
     "sudheerj/reactjs-interview-questions": {
       "repository": "sudheerj/reactjs-interview-questions",
@@ -5406,14 +5406,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sigstore-cosign",
-      "content_hash": "f118a2eea557693ec13845320be9773a1a12f133eab596033caad07a1d35eb52",
-      "verified_at": "2026-11-30T23:54:27.254Z",
+      "content_hash": "32be6baa92a9628d485d2405600892000993d0296cd7e6b5f56e6d291f265dd9",
+      "verified_at": "2026-12-01T04:21:14.825Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:54:27.254Z"
+      "last_updated": "2026-12-01T04:21:14.825Z"
     },
     "LLPhant/LLPhant": {
       "repository": "LLPhant/LLPhant",

@@ -14880,3 +14880,5 @@
 | `CYCLE-20261201-6ZG3` | `2026-12-01T04:01:35.475Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11504` | Yes (`56c58d00...`) |
 | `CYCLE-20261201-IWJE` | `2026-12-01T04:10:51.579Z` | `iii-hq/iii` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/iii-hq-iii-learnings.md` | Yes (`c04f6872...`) |
 | `CYCLE-20261201-IYBB` | `2026-12-01T04:10:53.879Z` | `vanniktech/gradle-maven-publish-plugin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11505` | Yes (`110f8d2a...`) |
+| `CYCLE-20261201-W1NR` | `2026-12-01T04:21:04.743Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11506` | Yes (`4cc4290d...`) |
+| `CYCLE-20261201-W9FD` | `2026-12-01T04:21:14.809Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11507` | Yes (`32be6baa...`) |

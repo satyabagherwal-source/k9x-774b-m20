@@ -14913,3 +14913,5 @@ Every entry in this ledger must capture:
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `9de9efee` | Multi-dimensional audit evidence | 2026-12-01T04:01:35.480Z |
 | `learn-github-iii-hq-iii` | `https://github.com/iii-hq/iii` | `0bd1b01b` | Multi-dimensional audit evidence | 2026-12-01T04:10:51.584Z |
 | `learn-github-vanniktech-gradle-maven-publish-plugin` | `https://github.com/vanniktech/gradle-maven-publish-plugin` | `5530b6bd` | Multi-dimensional audit evidence | 2026-12-01T04:10:53.884Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `a7213b1c` | Multi-dimensional audit evidence | 2026-12-01T04:21:04.748Z |
+| `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `157a9ed1` | Multi-dimensional audit evidence | 2026-12-01T04:21:14.814Z |

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source**: github ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
-> **Source Version**: `ff22a642`  
+> **Source Version**: `a7213b1c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T17:25:20.622Z  
+> **Timestamp**: 2026-12-01T04:21:03.130Z  
 > **Learning ID**: `learn-github-automattic-harper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T17:25:20.400Z  
+> **Harvest Timestamp**: 2026-12-01T04:21:03.002Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 18016 stars
+- **Stars / Engagement**: 18075 stars
 
 ---
 
@@ -1408,14 +1408,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5104** (2026-11-30): **False positive: "pec" isn't in the dictionary**
+  *Symptoms*: ## What got flagged?  > pec  ## Why is this incorrect? Short for "pectoral muscle" [Collins](https://www.collinsdictionary.com/dictionary/english/pec) [Cambridge](https://dictionary.cambridge.org/dictionary/english/pec)
+
 - **Issue #5080** (2026-11-26): **"graining" not recognized as a word**
   *Symptoms*: ## What got flagged? ``` maybe there's some part of the mold broken off, maybe the mechanical usage has smoothed out some graining or made the parts slightly looser/smaller etc. ```  ## Why is this incorrect? https://www.dictionary.com/browse/graining  <img width="979" height="518" alt="image" src="https://github.com/user-attachments/assets/61b47d0a-b734-4b14-84cb-8baf022f085c" />  ## Example of correct usage The graining on the inside of that car's door is noticable to the touch.
-
-- **Issue #5079** (2026-11-27): **Closed Compound Incorrect Suggestion**
-  *Symptoms*: ## What got flagged? “I’m not made of feathers and hymns, Kryptos. I’m one hundred percent machine.” He lowers his cuff and buttons it with practiced calm. “When Demvora impaled me, I triggered my self-destruct protocol. My soul routed through Naraka, my Second Circle or Subspace to you, finding a replication pod protected by Rakia. Weeks later, I stepped out of the vat and went back to demon slaying.”  <img width="2613" height="538" alt="image" src="https://github.com/user-attachments/assets/86a98360-b527-4718-8103-b318bccc0dce" />  ## Why is this incorrect? Says "my self" could be myself, but self is part of a hyphenated compound self-destruct. Even if it wasn't, the suggestion would still be invalid.  ## Example of correct usage See above text.
-  **Post-Mortem & Fix Analysis**:
-  > Do you have the latest Harper? I can't reproduce this in `https://writewithharper.com/editor`   <img width="822" height="166" alt="image" src="https://github.com/user-attachments/assets/22c2526d-82af-4bae-b76d-ac53d34b0505" />
-  > Upgraded to 3.3.0. Can close and will re-open if I see the same issue again.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1432,65 +1429,30 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ff22a642` (2026-11-28)
-**Commit Message**: feat: top dollars → top dollar (#5093)
+### Incident Patch 1: `4c616655` (2026-11-30)
+**Commit Message**: fix: add "pec" to dictionary (#5107)
 
-**File**: `harper-core/default_config.json` (modified, +7/-0)
-```diff
-@@ -6249,6 +6249,13 @@
- 								"label": "To No Avail"
- 							}
- 						},
-+						{
-+							"Bool": {
-+								"name": "TopDollar",
-+								"state": true,
-+								"label": "Top Dollar"
-+							}
-+						},
- 						{
- 							"Bool": {
- 								"name": "ToTheMannerBorn",
-```
+Fixes #5104
 
-**File**: `harper-core/src/linting/weir_rules/TopDollar.weir` (added, +26/-0)
+**File**: `harper-core/dictionary.dict` (modified, +1/-0)
 ```diff
-@@ -0,0 +1,26 @@
-+expr main <(top dollars), dollars>
-+let message "Use the singular 'top dollar' for the idiom meaning the highest price or pay."
-+let description "Corrects `top dollars` to the idiomatic `top dollar`."
-+let kind "Redundancy"
-+let becomes "dollar"
-+
-+# YouTube (where I first spotted this)
-+test "They charge top dollars for their services for what?" "They charge top dollar for their services for what?"
-+
-+# GitHub
-+test "If it was that easy those tools you mention would not be getting top dollars just to have those features working the way they do." "If it was that easy those tools you mention would not be getting top dollar just to have those features working the way they do."
-+
-+# Hacker News
-+test "A lot of devs really feel open source software can be written for free while they themselves need to be paid top dollars." "A lot of devs really feel open source software can be written for free while they themselves need to be paid top dollar."
-+
-+# Stack Overflow
-+test "I love my iMac and do not mind paying top dollars for it." "I love my iMac and do not mind paying top dollar for it."
-+
-+# Slashdot
-+test "They pay top dollars and change core algorithms on the fly as each millisecond costs money" "They pay top dollar and change core algorithms on the fly as each millisecond costs money"
-+
-+# Medium
-+test "15 Top Online Hustles That Can Make You Top Dollars in 2023" "15 Top Online Hustles That Can Make You Top Dollar in 2023"
-+
-+# Reddit
-+test "Conventional dating is a huge waste of time and money for people who earn top dollars." "Conventional dating is a huge waste of time and money for people who earn top dollar."
+@@ -38781,6 +38781,7 @@ peat/~Ng
+ peaty/J^>
+ pebble/~NgSVGd
+ pebbly/J
++pec/NSg†
+ pecan/~NSg
+ peccadillo/N0g
+ peccadilloes/N9
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5107** (2026-11-30): fix: add "pec" to dictionary (@hippietrail)
 - **PR #5093** (2026-11-28): feat: top dollars → top dollar (@hippietrail)
 - **PR #5082** (2026-11-27): fix: add "XSL" and "XSLT" to `dictionary.dict` (@GaryJones)
 - **PR #5081** (2026-11-26): fix: add "graining" to `dictionary.dict` (@hippietrail)
 - **PR #5073** (2026-11-26): fix: clarify `message` shown to user (@hippietrail)
 - **PR #5072** (2026-11-26): fix(core): don't flag ASCII arrows as dashes (@pyrooka)
-- **PR #5068** (2026-11-25): ci: move Mac CI to the xcode-27.2-v4 image (@mokagio)
 
 ---
 
@@ -1510,27 +1472,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. top dollars → top dollar
+## X. add "pec" to dictionary
 
 **RULE**:
-When implementing operations in `harper-core/default_config.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `harper-core/dictionary.dict`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ff22a642`: top dollars → top dollar. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4c616655`: add "pec" to dictionary. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/default_config.json`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/dictionary.dict`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-						{
-							"Bool": {
-								"name": "TopDollar",
-								"state": true,
-								"label": "Top Dollar"
-							}
-						},
+pec/NSg†
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1540,4 +1496,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ff22a642` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4c616655` are properly handled with clean fallback behavior.

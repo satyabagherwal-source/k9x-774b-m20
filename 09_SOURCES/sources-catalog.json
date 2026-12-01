@@ -2253,10 +2253,10 @@
     "repository": "Automattic/harper",
     "platform": "github",
     "sourceUrl": "https://github.com/Automattic/harper",
-    "sourceVersion": "ff22a642",
+    "sourceVersion": "a7213b1c",
     "license": "Apache-2.0",
-    "contentHash": "e95691299000e2508ffdef418e07f44dd92d82dc458c3c377f0b2307940471a2",
-    "lastHarvestedAt": "2026-11-28T17:25:22.171Z",
+    "contentHash": "4cc4290d9e4d23c41521f88086c96025e8a960449265fc6dc76648ca23fd3a78",
+    "lastHarvestedAt": "2026-12-01T04:21:04.748Z",
     "learningId": "learn-github-automattic-harper"
   },
   "sudheerj-reactjs-interview-questions": {
@@ -3523,10 +3523,10 @@
     "repository": "sigstore/cosign",
     "platform": "github",
     "sourceUrl": "https://github.com/sigstore/cosign",
-    "sourceVersion": "b79acdc6",
+    "sourceVersion": "157a9ed1",
     "license": "Apache-2.0",
-    "contentHash": "f118a2eea557693ec13845320be9773a1a12f133eab596033caad07a1d35eb52",
-    "lastHarvestedAt": "2026-11-30T23:54:27.246Z",
+    "contentHash": "32be6baa92a9628d485d2405600892000993d0296cd7e6b5f56e6d291f265dd9",
+    "lastHarvestedAt": "2026-12-01T04:21:14.814Z",
     "learningId": "learn-github-sigstore-cosign"
   },
   "llphant-llphant": {
