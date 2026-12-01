@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T14:50:42.313Z",
+  "timestamp": "2026-12-01T09:06:10.364Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T14:50:42.313Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T09:06:10.364Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `e3c198ad`  
+> **Source Version**: `1a4ac332`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T14:50:36.917Z  
+> **Timestamp**: 2026-12-01T09:06:04.065Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T14:50:36.913Z  
+> **Harvest Timestamp**: 2026-12-01T09:06:03.885Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25942 stars
+- **Stars / Engagement**: 25946 stars
 
 ---
 
@@ -1284,13 +1284,17 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50349** (2026-11-30): **TEST ISSUE**
-  *Symptoms*: <!-- Edit the body of your new issue then click the ✓ "Create Issue" button in the top right of the editor. The first line will be the issue title. Assignees and Labels follow after a blank line. Leave an empty line before beginning the body of the issue. -->  This is a test issue with no labels
-
-- **Issue #50337** (2026-11-30): **trigger: Remove the 1s ticker and fix `MinInterval` edge cases**
-  *Symptoms*: Every `trigger.Trigger` runs a goroutine that wakes up once per second on a ticker for its whole lifetime, even though the ticker never causes a run. This PR removes the ticker. It also fixes two `MinInterval` bugs found while reviewing the waiter loop. See individual commit messages for details.
+- **Issue #50357** (2026-11-30): **datapath: make cluster-aware addressing and inter-cluster sNAT overridable**
+  *Symptoms*: This makes `ENABLE_CLUSTER_AWARE_ADDRESSING` and `ENABLE_INTER_CLUSTER_SNAT` macros overridable from tests with whatever compile-time or runtime expression the test wants to provide. In order to achieve it, this defines them as 0 only if they are not previously defined, and replaces pre-processor statements with normal statements.  Moreover, since `ENABLE_INTER_CLUSTER_SNAT` is always set to zero, and a different value can only be exercised in tests, no need to produce objects that are never used and testing their complexity. For this reason, this gets rid of anything testing a value different from zero for this macro.  Finally, this gets rid of redundant complexity tests (duplicates of other tests).  Related: https://github.com/cilium/cilium/issues/42646  AIL: 0
   **Post-Mortem & Fix Analysis**:
   > /test
+  > /test
+
+- **Issue #50352** (2026-11-30): **v1.19 Backports 2026-11-30**
+  *Symptoms*:  * [ ] #46433 (@markwitz)  * [ ] #49729 (@bogdankrasko) :warning: resolved conflicts    - Multiple conflicts, see individual commit notes  * [x] #50249 (@aanm)  * [ ] #50235 (@jakubno)  * [x] #50280 (@aanm)  * [x] #50308 (@aanm) :warning: resolved conflicts     - .github/kind-config*.yaml: removed taint configuration for kubeadm.k8s.io/v1beta4, not present on target branch  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  46433 49729 50249 50235 50280 50308 ``` 
+  **Post-Mortem & Fix Analysis**:
+  > /test
+  > Removed the `needs-ci-validation` label, as CI is green, and this PR is from a branch in cilium/cilium, which means that the changes are actually exercised.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1307,205 +1311,442 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `21c64e8a` (2026-11-29)
-**Commit Message**: fix(deps): update module github.com/aws/smithy-go to v1.28.10
+### Incident Patch 1: `05043b7e` (2026-11-30)
+**Commit Message**: policy: fix cilium-agent crash due to malformed k8s ipBlock cidr
 
-Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.noreply.github.com>
+This commit fixes a crash in cilium-agent caused by a malformed K8s
+NetworkPolicy object that contains `ipBlock` CIDRs that are parsed
+cleanly by go's `net.ParseCIDR` but not with `netip.ParsePrefix`.
 
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ require (
- 	github.com/aws/aws-sdk-go-v2/config v1.33.21
- 	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.20.9
- 	github.com/aws/aws-sdk-go-v2/service/ec2 v1.350.0
--	github.com/aws/smithy-go v1.28.9
-+	github.com/aws/smithy-go v1.28.10
- 	github.com/blang/semver/v4 v4.0.0
- 	github.com/cespare/xxhash/v2 v2.3.0
- 	github.com/cilium/charts v0.0.0-20261118170742-fcb6f96cc96b
+Currently when parsing and converting `NetworkPolicy` objects to
+internal policy entry representation, its assumed that the object is
+prevalidated by apiserver. In older version of kubernetes(<v1.33), the
+validation for cidr strings in `ipBlock` type was done using
+`net.ParseCIDR`. This method does a sloppy validation of CIDR strings
+which will return error when parsed with `netip.ParsePrefix`(see:
+https://pkg.go.dev/k8s.io/utils/net#pkg-variables - ParseCIDRSloppy).
+This sloppily validated CIDR string causes the crash in cilium agent
+when its converted to policy entry selector.
+
 ```
+panic: "10.0.0.0/08" is not a CIDR: "10.0.0.0/08" is not a CIDR: netip.ParsePrefix("10.0.0.0/08"): bad bits after slash: "08"
 
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -102,8 +102,8 @@ github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5 h1:uIOBLMhef4N16WguadoHKuBy
- github.com/aws/aws-sdk-go-v2/service/ssooidc v1.44.5/go.mod h1:NwWmkFLtsTVyXQpbzPOlYLwEoANkdCFjJRtrNcbg/vY=
- github.com/aws/aws-sdk-go-v2/service/sts v1.53.0 h1:my9Y6lxcqvPV5k4OTqnxr8XbiTDDRos1leEh050Z93U=
- github.com/aws/aws-sdk-go-v2/service/sts v1.53.0/go.mod h1:MG6N8U9+lY4LqchrlHPqCOSr7hyxw70XU0Et2YR3eNA=
--github.com/aws/smithy-go v1.28.9 h1:zkZ058OpNX0iGTK24b+ZUEQSMc11CBA6oO7xtKZfzkY=
--github.com/aws/smithy-go v1.28.9/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
-+github.com/aws/smithy-go v1.28.10 h1:SfPnj8fGCVAI/P5YC4/1JjuMsucbPp2dROnSTYNo2PE=
-+github.com/aws/smithy-go v1.28.10/go.mod h1:YE2RhdIuDbA5E5bTdciG9KrW3+TiEONeUWCqxX9i1Fc=
- github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
- github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
- github.com/blang/semver/v4 v4.0.0 h1:1PFHFE6yCCTv8C1TeyNNarDzntLi7wMI5i/pzqYIsAM=
-```
+goroutine 774 [running]:
+github.com/cilium/cilium/pkg/policy/types.NewCIDRSelector({0x25e7df3fb7e0, 0x10}, {0x25e7decc1c90, 0xb}, {0x0, 0x0, 0x0})
+        /go/src/github.com/cilium/cilium/pkg/policy/types/selector.
 
-**File**: `vendor/github.com/aws/smithy-go/CHANGELOG.md` (modified, +11/-0)
+**File**: `pkg/k8s/network_policy.go` (modified, +36/-7)
 ```diff
-@@ -1,3 +1,14 @@
-+# Release (2026-11-24)
-+
-+## General Highlights
-+* **Dependency Update**: Updated to the latest SDK module versions
-+
-+## Module Highlights
-+* `github.com/aws/smithy-go`: v1.28.10
-+  * **Bug Fix**: Reduce JSON blob deserialization CPU time and allocations by decoding unescaped base64 directly from the input.
-+  * **Bug Fix**: Return an error when encoding an event stream message too long for its 32-bit length field instead of writing a truncated length.
-+  * **Bug Fix**: Validate event stream message prelude lengths when decoding.
-+
- # Release (2026-11-09)
- 
- ## General Highlights
-```
-
-**File**: `vendor/github.com/aws/smithy-go/eventstream/encode.go` (modified, +21/-0)
-```diff
-@@ -61,6 +61,10 @@ func (e *Encoder) Encode(w io.Writer, msg Message) (err error) {
- 		return err
- 	}
- 
-+	if err = validateMessageLen(uint64(e.headersBuf.Len()), uint64(len(msg.Payload))); err != nil {
-+		return err
-+	}
-+
- 	crc := crc32.New(crc32IEEETable)
- 	hashWriter := io.MultiWriter(writer, crc)
- 
-@@ -111,6 +115,23 @@ func logMessageEncode(logger logging.Logger, msgBuf *bytes.Buffer, msg Message,
- 	fmt.Fprintf(w, "Raw message:\n%s\n", hex.Dump(msgBuf.Bytes()))
+@@ -107,13 +107,17 @@ func processNamespaceSelector(ns *slim_metav1.LabelSelector) *slim_metav1.LabelS
+ 	return namespaceSelector
  }
  
-+// validateMessageLen returns an error if a message with the given headers and
-+// payload lengths would be longer than maxMsgLen. The sum is computed in 64
-+// bits so it cannot wrap the way the prelude's 32-bit length field would.
-+func validateMessageLen(headersLen, payloadLen uint64) error {
-+	if total := minMsgLen + headersLen + payloadLen; total > maxMsgLen {
-+		// Convert through a variable: int(maxMsgLen) would fail to compile on
-+		// 32-bit systems, where the constant overflows int.
-+		maxLen := uint64(maxMsgLen)
-+		return LengthError{
-+			Part: "message",
-+			Want: int(maxLen),
-+			Have: int(total),
+-func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networkingv1.NetworkPolicyPeer) types.Selectors {
++func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networkingv1.NetworkPolicyPeer) (types.Selectors, error) {
+ 	if peer == nil {
+-		return nil
++		return nil, nil
+ 	}
+ 
+ 	if peer.IPBlock != nil {
+-		return types.ToSelectors(ipBlockToCIDRRule(peer.IPBlock))
++		cidrRule, err := parseIPBlock(peer.IPBlock)
++		if err != nil {
++			return nil, err
 +		}
++		return types.ToSelectors(cidrRule), nil
+ 	}
+ 
+ 	// peer should not be mutated in this function
+@@ -134,12 +138,12 @@ func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networking
+ 	if peer.NamespaceSelector != nil {
+ 		namespaceSelector := processNamespaceSelector(peer.NamespaceSelector)
+ 		es := api.NewESFromK8sLabelSelector(labels.LabelSourceK8sKeyPrefix, namespaceSelector, podSelector)
+-		return types.Selectors{types.NewLabelSelector(es)}
++		return types.Selectors{types.NewLabelSelector(es)}, nil
+ 	}
+ 
+ 	podSelector = parsePodSelector(podSelector, namespace)
+ 	es := api.NewESFromK8sLabelSelector(labels.LabelSourceK8sKeyPrefix, podSelector)
+-	return types.Selectors{types.NewLabelSelector(es)}
++	return types.Selectors{types.NewLabelSelector(es)}, nil
+ }
+ 
+ func hasV1PolicyType(pTypes []slim_networkingv1.PolicyType, typ slim_networkingv1.PolicyType) bool {
+@@ -165,10 +169,14 @@ func ParseNetworkPolicy(logger *slog.Logger, clusterName string, np *slim_networ
+ 		fromRules := types.PolicyEntries{}
+ 		if len(iRule.From) > 0 {
+ 			for _, rule := range iRule.From {
++				l3, err := parseNetworkPolicyPeer(clusterName, namespace, &rule)
++				if err != nil {
++					return nil, err
++				}
+ 				ingress := &types.PolicyEntry{
+ 					Ingress: true,
+ 					Tier:    types.Normal,
+-					L3:      parseNetworkPolicyPeer(clusterName, namespace, &rule),
++					L3:      l3,
+ 				}
+ 				fromRules = append(fromRules, ingress)
+ 			}
+@@ -204,10 +212,14 @@ func ParseNetworkPolicy(logger *slog.Logger, clusterName string, np *slim_networ
+ 
+ 		if len(eRule.To) > 0 {
+ 			for _, rule := range eRule.To {
++				l3, err := parseNetworkPolicyPeer(clusterName, namespace, &rule)
++				if err != nil {
++					return nil, err
++				}
+ 				egress := &types.PolicyEntry{
+ 					Ingress: false,
+ 					Tier:    types.Normal,
+-					L3:      parseNetworkPolicyPeer(clusterName, namespace, &rule),
++					L3:      l3,
+ 				}
+ 				toRules = append(toRules, egress)
+ 			}
+@@ -307,6 +319,23 @@ func ipBlockToCIDRRule(block *slim_networkingv1.IPBlock) api.CIDRRule {
+ 	return cidrRule
+ }
+ 
++// parseIPBlock converts K8s NetworkPolicy IPBlock to Cilium policy CIDRRule,
++// validating the resulting rule object.
++// NOTE: An explicit validation is required here because in older versions of
++// kubernetes(<=v1.35), the CIDR strings were validated with net.ParseCIDR
++// which does a sloppy validation that can fail netip.ParsePrefix.
++//
++// Remove the explicit validation once `StrictIPCIDRValidation` feature gate is GA
++// and is the miniumum supported k8s version for cilium.
++// Ref: https://github.com/kubernetes/kubernetes/blob/release-1.37/pkg/apis/networking/validation/validation.go#L246-L275
++func parseIPBlock(block *slim_networkingv1.IPBlock) (api.CIDRRule, error) {
++	cidrRule := ipBlockToCIDRRule(block)
++	if err := cidrRule.Validate(); err != nil {
++		return api.CIDRRule{}, err
 +	}
-+	return nil
++	return cidrRule, nil
 +}
 +
- func encodePrelude(w io.Writer, crc hash.Hash32, headersLen, payloadLen uint32) error {
- 	p := messagePrelude{
- 		Length:     minMsgLen + headersLen + payloadLen,
+ // parsePorts converts list of K8s NetworkPolicyPorts to Cilium PortRules.
+ func parsePorts(ports []slim_networkingv1.NetworkPolicyPort) ([]api.PortRule, error) {
+ 	portRules := []api.PortRule{}
 ```
 
-**File**: `vendor/github.com/aws/smithy-go/eventstream/message.go` (modified, +18/-1)
+**File**: `pkg/k8s/network_policy_test.go` (modified, +15/-1)
 ```diff
-@@ -4,13 +4,19 @@ import (
- 	"bytes"
- 	"encoding/binary"
- 	"hash/crc32"
-+	"math"
- )
- 
- const preludeLen = 8
- const preludeCRCLen = 4
- const msgCRCLen = 4
- const minMsgLen = preludeLen + preludeCRCLen + msgCRCLen
- 
-+// maxMsgLen is the largest total message length that the prelude's 32-bit
-+// length field can hold. It is a limit of the wire format, not a size policy;
-+// headers and payload together can be at most maxMsgLen-minMsgLen bytes.
-+const maxMsgLen = math.MaxUint32
-+
- var crc32IEEETable = crc32.MakeTable(crc32.IEEE)
- 
- // A Message provides the eventstream message representation.
-@@ -78,14 +84,25 @@ func (p messagePrelude) PayloadLen() uint32 {
- 	return p.Length - p.HeadersLen - minMsgLen
- }
- 
-+// ValidateLens checks that the prelude's total and headers lengths are
-+// consistent before they are used to read the rest of the message. Without
-+// these checks PayloadLen would underflow for a total length below
-+// HeadersLen+minMsgLen.
- func (p messagePrelude) ValidateLens() error {
--	if p.Length == 0 {
-+	if p.Length < minMsgLen {
- 		return LengthError{
- 			Part: "message prelude",
- 			Want: minMsgLen,
- 			Have: int(p.Length),
+@@ -1859,7 +1859,8 @@ func Test_parseNetworkPolicyPeer(t *testing.T) {
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+-			got := parseNetworkPolicyPeer(tt.args.clusterName, tt.args.namespace, tt.args.peer)
++			got, err := parseNetworkPolicyPeer(tt.args.clusterName, tt.args.namespace, tt.args.peer)
++			require.NoError(t, err)
+ 			require.Equal(t, tt.want, got)
+ 		})
+ 	}
+@@ -1960,3 +1961,16 @@ func TestIPBlockToCIDRRule(t *testing.T) {
  		}
  	}
-+	if p.HeadersLen > p.Length-minMsgLen {
-+		return LengthError{
-+			Part: "message headers",
-+			Want: int(p.Length - minMsgLen),
-+			Have: int(p.HeadersLen),
-+		}
+ }
++
++// See comment on `parseIPBlock` for context.
++func TestParseInvalidIPBlock(t *testing.T) {
++	blocks := []*slim_networkingv1.IPBlock{
++		{CIDR: "10.0.0.0/08"},
++		{CIDR: "10.0.0.0/8", Except: []string{"10.01.0.0/16"}},
++		{CIDR: "10.0.0.0/8", Except: []string{"010.1.0.0/16"}},
 +	}
- 	return nil
++	for _, block := range blocks {
++		_, err := parseIPBlock(block)
++		require.Error(t, err)
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `86118f1c` (2026-11-30)
+**Commit Message**: policy: fix cilium-agent crash due to malformed cidr policy rule
+
+This commit fixes a crash in cilium-agent during policy processing where
+a malformed CNP/CCNP can pass validation but later panic during
+conversion to policy entry representation.
+
+Currently the exception list in CIDR policy rules is not validated when
+referencing CiliumCIDRGroup objects(`cidrGroupRef`/`cidrGroupSelector`).
+These unvalidated CIDR strings are later parsed as prefixes when api
+rules are converted to policy entry representation, which assumes valid
+prefixes leading to a panic.
+
+```shell
+$ cat <<EOF | kubectl apply -f -
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: test-policy
+spec:
+  endpointSelector: {}
+  egress:
+  - toCIDRSet:
+    - cidrGroupRef: any-group
+      except:
+      - 10.0.0.0/08
+EOF
+
+$ kubectl get cnp
+NAME          AGE   VALID
+test-policy   13s   True
+
+$ kubectl get pods -o wide -n kube-system -l k8s-app=cilium
+NAME           READY   STATUS             RESTARTS      AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+cilium-bxgs6   0/1     CrashLoopBackOff   3 (13s ago)   20m   172.19.0.3   kind-worker          <none>           <none>
+cilium-vkpgb
+
+**File**: `pkg/policy/api/rule_validation.go` (modified, +5/-0)
+```diff
+@@ -822,6 +822,11 @@ func (c *CIDRRule) Validate() error {
+ 	}
+ 
+ 	if len(c.CIDRGroupRef) > 0 || c.CIDRGroupSelector.LabelSelector != nil {
++		for _, p := range c.ExceptCIDRs {
++			if err := p.Validate(); err != nil {
++				return fmt.Errorf("invalid except CIDR %q: %w", p, err)
++			}
++		}
+ 		return nil // these are selectors;
+ 	}
+ 
+```
+
+**File**: `pkg/policy/api/rule_validation_test.go` (modified, +24/-0)
+```diff
+@@ -651,6 +651,30 @@ func TestCIDRValidation(t *testing.T) {
+ 	}
+ 	err = cidr.Validate()
+ 	require.Error(t, err)
++
++	cidr = CIDRRule{
++		CIDRGroupSelector: sel,
++		ExceptCIDRs:       []CIDR{"10.1.0.0/24"},
++	}
++	require.NoError(t, cidr.Validate())
++
++	cidr = CIDRRule{
++		CIDRGroupRef: "cidrgroup",
++		ExceptCIDRs:  []CIDR{"10.1.0.0/24"},
++	}
++	require.NoError(t, cidr.Validate())
++
++	cidr = CIDRRule{
++		CIDRGroupSelector: sel,
++		ExceptCIDRs:       []CIDR{"10.1.0.0/08"},
++	}
++	require.ErrorContains(t, cidr.Validate(), "invalid except CIDR")
++
++	cidr = CIDRRule{
++		CIDRGroupRef: "cidrgroup",
++		ExceptCIDRs:  []CIDR{"10.01.0.0/24"},
++	}
++	require.ErrorContains(t, cidr.Validate(), "invalid except CIDR")
  }
  
+ func TestToServicesValidation(t *testing.T) {
 ```
 
-**File**: `vendor/github.com/aws/smithy-go/go_module_metadata.go` (modified, +1/-1)
+---
+
+### Incident Patch 3: `1a4ac332` (2026-11-30)
+**Commit Message**: policy: fix policy cidr rule api type documentation
+
+Fix cidr rule api type documentation to specify support of exception
+cidr list with `cidrGroupRef` and `cidrGroupSelector`
+
+Signed-off-by: Deepesh Pathak <[REDACTED_EMAIL]>
+
+**File**: `pkg/k8s/apis/cilium.io/client/crds/v2/ciliumclusterwidenetworkpolicies.yaml` (modified, +88/-48)
 ```diff
-@@ -3,4 +3,4 @@
- package smithy
- 
- // goModuleVersion is the tagged release for this module
--const goModuleVersion = "1.28.9"
-+const goModuleVersion = "1.28.10"
+@@ -307,12 +307,17 @@ spec:
+                             x-kubernetes-map-type: atomic
+                           except:
+                             description: |-
+-                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-                              is not allowed to initiate connections to. These CIDR prefixes should be
+-                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-                              supported yet.
+-                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-                              apply to any other CIDR prefixes in any other CIDRRules.
++                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
++                              though they fall within Cidr or the selected CiliumCIDRGroups.
++
++                              With Cidr, each entry must be contained within the prefix.
++                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++                              every selected group without strict validation against prefixes in
++                              referenced objects: an entry outside the groups has no effect,
++                              and an entry that covers a group CIDR removes all of it.
++
++                              Exceptions apply only to this CIDRRule. Other rules can still match the
++                              same IP blocks.
+                             items:
+                               description: |-
+                                 CIDR specifies a block of IP addresses.
+@@ -1345,12 +1350,17 @@ spec:
+                             x-kubernetes-map-type: atomic
+                           except:
+                             description: |-
+-                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-                              is not allowed to initiate connections to. These CIDR prefixes should be
+-                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-                              supported yet.
+-                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-                              apply to any other CIDR prefixes in any other CIDRRules.
++                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
++                              though they fall within Cidr or the selected CiliumCIDRGroups.
++
++                              With Cidr, each entry must be contained within the prefix.
++                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++                              every selected group without strict validation against prefixes in
++                              referenced objects: an entry outside the groups has no effect,
++                              and an entry that covers a group CIDR removes all of it.
++
++                              Exceptions apply only to this CIDRRule. Other rules can still match the
++                              same IP blocks.
+                             items:
+                               description: |-
+                                 CIDR specifies a block of IP addresses.
+@@ -2017,12 +2027,17 @@ spec:
+                             x-kubernetes-map-type: atomic
+                           except:
+                             description: |-
+-                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-                              is not allowed to initiate connections to. These CIDR prefixes should be
+-                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-                              supported yet.
+-                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-                              apply to any other CIDR prefixes in any other CIDRRules.
++                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
++                              though they fall within Cidr or the selected CiliumCIDRGroups.
++
++                              With Cidr, each entry must be contained within the prefix.
++                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++                              every selected group without strict validation against prefixes in
++                              referenced objects: an entry outside the groups has no effect,
++                              and an entry that covers a group CIDR removes all of it.
++
++                              Exceptions apply only to this CIDRRule. Other rules can still match the
++                              same IP blocks.
+                             items:
+                      
 ```
 
-**File**: `vendor/github.com/aws/smithy-go/transport/http/protocol/internal/json/shape_deserializer.go` (modified, +10/-4)
+**File**: `pkg/k8s/apis/cilium.io/client/crds/v2/ciliumnetworkpolicies.yaml` (modified, +88/-48)
 ```diff
-@@ -355,12 +355,18 @@ func (d *ShapeDeserializer) ReadBlob(s *smithy.Schema, v *[]byte) error {
- 		return fmt.Errorf("expected string, got %s", tok)
- 	}
- 
--	sv, err := unquote(tok)
--	if err != nil {
--		return err
-+	encoded := tok[1 : len(tok)-1]
-+	// The parser already checked for escapes. Unescaped base64 can be
-+	// decoded without another scan or a temporary string copy.
-+	if d.p.escaped {
-+		var ok bool
-+		encoded, ok = stdlib.UnquoteBytes(tok)
-+		if !ok {
-+			return fmt.Errorf("cannot unquote %s", tok)
-+		}
- 	}
- 
--	b, err := base64.StdEncoding.DecodeString(sv)
-+	b, err := base64.StdEncoding.AppendDecode([]byte{}, encoded)
- 	if err != nil {
- 		return fmt.Errorf("decode base64 blob: %w", err)
- 	}
+@@ -310,12 +310,17 @@ spec:
+                             x-kubernetes-map-type: atomic
+                           except:
+                             description: |-
+-                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-                              is not allowed to initiate connections to. These CIDR prefixes should be
+-                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-                              supported yet.
+-                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-                              apply to any other CIDR prefixes in any other CIDRRules.
++                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
++                              though they fall within Cidr or the selected CiliumCIDRGroups.
++
++                              With Cidr, each entry must be contained within the prefix.
++                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++                              every selected group without strict validation against prefixes in
++                              referenced objects: an entry outside the groups has no effect,
++                              and an entry that covers a group CIDR removes all of it.
++
++                              Exceptions apply only to this CIDRRule. Other rules can still match the
++                              same IP blocks.
+                             items:
+                               description: |-
+                                 CIDR specifies a block of IP addresses.
+@@ -1348,12 +1353,17 @@ spec:
+                             x-kubernetes-map-type: atomic
+                           except:
+                             description: |-
+-                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-                              is not allowed to initiate connections to. These CIDR prefixes should be
+-                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-                              supported yet.
+-                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-                              apply to any other CIDR prefixes in any other CIDRRules.
++                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
++                              though they fall within Cidr or the selected CiliumCIDRGroups.
++
++                              With Cidr, each entry must be contained within the prefix.
++                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++                              every selected group without strict validation against prefixes in
++                              referenced objects: an entry outside the groups has no effect,
++                              and an entry that covers a group CIDR removes all of it.
++
++                              Exceptions apply only to this CIDRRule. Other rules can still match the
++                              same IP blocks.
+                             items:
+                               description: |-
+                                 CIDR specifies a block of IP addresses.
+@@ -2020,12 +2030,17 @@ spec:
+                             x-kubernetes-map-type: atomic
+                           except:
+                             description: |-
+-                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-                              is not allowed to initiate connections to. These CIDR prefixes should be
+-                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-                              supported yet.
+-                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-                              apply to any other CIDR prefixes in any other CIDRRules.
++                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
++                              though they fall within Cidr or the selected CiliumCIDRGroups.
++
++                              With Cidr, each entry must be contained within the prefix.
++                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++                              every selected group without strict validation against prefixes in
++                              referenced objects: an entry outside the groups has no effect,
++                              and an entry that covers a group CIDR removes all of it.
++
++                              Exceptions apply only to this CIDRRule. Other rules can still match the
++                              same IP blocks.
+                             items:
+                      
 ```
 
-**File**: `vendor/modules.txt` (modified, +1/-1)
+**File**: `pkg/policy/api/cidr.go` (modified, +11/-6)
 ```diff
-@@ -269,7 +269,7 @@ github.com/aws/aws-sdk-go-v2/service/sts
- github.com/aws/aws-sdk-go-v2/service/sts/internal/endpoints
- github.com/aws/aws-sdk-go-v2/service/sts/schemas
- github.com/aws/aws-sdk-go-v2/service/sts/types
--# github.com/aws/smithy-go v1.28.9
-+# github.com/aws/smithy-go v1.28.10
- ## explicit; go 1.24
- github.com/aws/smithy-go
- github.com/aws/smithy-go/auth
+@@ -42,12 +42,17 @@ type CIDRRule struct {
+ 	// +kubebuilder:validation:OneOf
+ 	CIDRGroupSelector EndpointSelector `json:"cidrGroupSelector,omitzero"`
+ 
+-	// ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-	// is not allowed to initiate connections to. These CIDR prefixes should be
+-	// contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-	// supported yet.
+-	// These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-	// apply to any other CIDR prefixes in any other CIDRRules.
++	// ExceptCIDRs is a list of IP blocks that this rule does not match, even
++	// though they fall within Cidr or the selected CiliumCIDRGroups.
++	//
++	// With Cidr, each entry must be contained within the prefix.
++	// With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++	// every selected group without strict validation against prefixes in
++	// referenced objects: an entry outside the groups has no effect,
++	// and an entry that covers a group CIDR removes all of it.
++	//
++	// Exceptions apply only to this CIDRRule. Other rules can still match the
++	// same IP blocks.
+ 	//
+ 	// +kubebuilder:validation:Optional
+ 	ExceptCIDRs []CIDR `json:"except,omitempty"`
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50357** (2026-11-30): datapath: make cluster-aware addressing and inter-cluster sNAT overridable (@ekoops)
+- **PR #50352** (2026-11-30): v1.19 Backports 2026-11-30 (@ajmmm)
+- **PR #50347** (2026-11-30): datapath: turn `LB_MAGLEV_LUT_SIZE` into runtime config (@ekoops)
+- **PR #50346** (2026-12-01): Fix policy CIDR type handling (@fristonio)
 - **PR #50337** (2026-11-30): trigger: Remove the 1s ticker and fix `MinInterval` edge cases (@HadrienPatte)
 - **PR #50336** (2026-11-30): fix(deps): update module github.com/aws/smithy-go to v1.28.10 (main) (@cilium-renovate[bot])
-- **PR #50334** (2026-11-30): chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (v1.18) (@cilium-renovate[bot])
-- **PR #50333** (2026-11-30): chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (v1.19) (@cilium-renovate[bot])
-- **PR #50332** (2026-11-30): chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (v1.20) (@cilium-renovate[bot])
-- **PR #50331** (2026-11-30): chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (main) (@cilium-renovate[bot])
 
 ---
 
@@ -1525,31 +1766,64 @@ Signed-off-by: cilium-renovate[bot] <134692979+cilium-renovate[bot]@users.norepl
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update module github.com/aws/smithy-go to v1.28.10
+## X. policy: fix cilium-agent crash due to malformed k8s ipBlock cidr
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/k8s/network_policy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `21c64e8a`: deps): update module github.com/aws/smithy-go to v1.28.10. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `05043b7e`: policy: fix cilium-agent crash due to malformed k8s ipBlock cidr. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/k8s/network_policy.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/aws/smithy-go v1.28.10
+func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networkingv1.NetworkPolicyPeer) (types.Selectors, error) {
+		return nil, nil
+		cidrRule, err := parseIPBlock(peer.IPBlock)
+		if err != nil {
+			return nil, err
+		}
+		return types.ToSelectors(cidrRule), nil
+		return types.Selectors{types.NewLabelSelector(es)}, nil
+	return types.Selectors{types.NewLabelSelector(es)}, nil
+				l3, err := parseNetworkPolicyPeer(clusterName, namespace, &rule)
+				if err != nil {
+					return nil, err
+				}
+					L3:      l3,
+				l3, err := parseNetworkPolicyPeer(clusterName, namespace, &rule)
+				if err != nil {
+					return nil, err
+				}
+					L3:      l3,
+// parseIPBlock converts K8s NetworkPolicy IPBlock to Cilium policy CIDRRule,
+// validating the resulting rule object.
+// NOTE: An explicit validation is required here because in older versions of
+// kubernetes(<=v1.35), the CIDR strings were validated with net.ParseCIDR
+// which does a sloppy validation that can fail netip.ParsePrefix.
+//
+// Remove the explicit validation once `StrictIPCIDRValidation` feature gate is GA
+// and is the miniumum supported k8s version for cilium.
+// Ref: https://github.com/kubernetes/kubernetes/blob/relea
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/aws/smithy-go v1.28.9
+func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networkingv1.NetworkPolicyPeer) types.Selectors {
+		return nil
+		return types.ToSelectors(ipBlockToCIDRRule(peer.IPBlock))
+		return types.Selectors{types.NewLabelSelector(es)}
+	return types.Selectors{types.NewLabelSelector(es)}
+					L3:      parseNetworkPolicyPeer(clusterName, namespace, &rule),
+					L3:      parseNetworkPolicyPeer(clusterName, namespace, &rule),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `21c64e8a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `05043b7e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T08:55:00.712Z",
+  "last_updated": "2026-12-01T09:06:05.680Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "141362f479d73a71dc159ebbc0f6235b7b01401fcc3051c2a08d67468cb63496",
-      "verified_at": "2026-12-01T00:05:56.194Z",
+      "content_hash": "8dd428d8cb14c7ce357ba69c7a1c80f5424db05141138d5c7e817188767bd994",
+      "verified_at": "2026-12-01T09:06:05.679Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T00:05:56.194Z"
+      "last_updated": "2026-12-01T09:06:05.679Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",

@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-01T08:16:05.251Z",
+    "lastChecked": "2026-12-01T09:06:01.198Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-01T08:16:05.251Z"
+    "lastVerified": "2026-12-01T09:06:01.198Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T08:55:04.173Z",
-    "lastVerified": "2026-12-01T08:55:04.173Z",
+    "lastChecked": "2026-12-01T09:06:09.445Z",
+    "lastVerified": "2026-12-01T09:06:09.445Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1718,22 +1718,21 @@
     "lastVerified": "2026-11-30T23:44:43.707Z"
   },
   "cilium-cilium": {
-    "name": "cilium",
+    "name": "cilium/cilium",
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T04:30:27.158Z",
-    "lastVerified": "2026-12-01T04:30:27.158Z",
+    "lastChecked": "2026-12-01T09:06:03.885Z",
+    "lastVerified": "2026-12-01T09:06:03.885Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "141362f479d73a71dc159ebbc0f6235b7b01401fcc3051c2a08d67468cb63496",
+    "contentHash": "8dd428d8cb14c7ce357ba69c7a1c80f5424db05141138d5c7e817188767bd994",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e073d97d"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zilliztech-claude-context": {
     "name": "claude-context",
@@ -2478,9 +2477,9 @@
   "asciinema-asciinema": {
     "name": "asciinema",
     "officialUrl": "https://github.com/asciinema/asciinema",
-    "lastChecked": "2026-11-30T06:27:27.808Z",
+    "lastChecked": "2026-12-01T09:05:46.209Z",
     "revisionIdentifier": "fcf5de00",
-    "lastVerified": "2026-11-30T06:27:27.808Z"
+    "lastVerified": "2026-12-01T09:05:46.209Z"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {
     "name": "unsloth/Qwen-Image-2.1-GGUF",
@@ -4531,9 +4530,9 @@
   "gluesql-gluesql": {
     "name": "gluesql",
     "officialUrl": "https://github.com/gluesql/gluesql",
-    "lastChecked": "2026-11-30T13:43:07.144Z",
+    "lastChecked": "2026-12-01T09:05:58.842Z",
     "revisionIdentifier": "40f0b84f",
-    "lastVerified": "2026-11-30T13:43:07.144Z"
+    "lastVerified": "2026-12-01T09:05:58.842Z"
   },
   "salvo-rs-salvo": {
     "name": "salvo",
@@ -4965,9 +4964,9 @@
   "aquasecurity-tfsec": {
     "name": "tfsec",
     "officialUrl": "https://github.com/aquasecurity/tfsec",
-    "lastChecked": "2026-11-30T15:09:23.839Z",
+    "lastChecked": "2026-12-01T09:05:53.782Z",
     "revisionIdentifier": "b692c20b",
-    "lastVerified": "2026-11-30T15:09:23.839Z"
+    "lastVerified": "2026-12-01T09:05:53.782Z"
   },
   "rqlite-rqlite": {
     "name": "rqlite/rqlite",
@@ -9000,5 +8999,19 @@
     "lastChecked": "2026-12-01T08:54:51.444Z",
     "revisionIdentifier": "ef33ee57",
     "lastVerified": "2026-12-01T08:54:51.444Z"
+  },
+  "adobe-structured-data-validator": {
+    "name": "structured-data-validator",
+    "officialUrl": "https://github.com/adobe/structured-data-validator",
+    "lastChecked": "2026-12-01T09:05:48.688Z",
+    "revisionIdentifier": "6918b526",
+    "lastVerified": "2026-12-01T09:05:48.688Z"
+  },
+  "oliviertassinari-react-swipeable-views": {
+    "name": "react-swipeable-views",
+    "officialUrl": "https://github.com/oliviertassinari/react-swipeable-views",
+    "lastChecked": "2026-12-01T09:05:51.181Z",
+    "revisionIdentifier": "c637ad7d",
+    "lastVerified": "2026-12-01T09:05:51.181Z"
   }
 }

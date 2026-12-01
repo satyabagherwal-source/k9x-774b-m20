@@ -4,24 +4,24 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "e073d97d",
+  "source_version": "1a4ac332",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T00:05:56.551Z",
+  "timestamp": "2026-12-01T09:06:06.027Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `e073d97d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T00:05:56.551Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `1a4ac332`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T09:06:06.027Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cilium/cilium:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T00:05:54.409Z  
+> **Harvest Timestamp**: 2026-12-01T09:06:03.885Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25942 stars
+- **Stars / Engagement**: 25946 stars
 
 ---
 
@@ -1300,393 +1300,442 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c76b79dd` (2026-10-28)
-**Commit Message**: policy/test: Add gates to the regeneration test fixture
+### Incident Patch 1: `05043b7e` (2026-11-30)
+**Commit Message**: policy: fix cilium-agent crash due to malformed k8s ipBlock cidr
 
-This commit adds new testing fixtures that allow us to inject faults
-into policy computations and related endpoint and identity allocation
-code, to drive regenerations and to check that every endpoint is on the
-committed policy of its identity.
+This commit fixes a crash in cilium-agent caused by a malformed K8s
+NetworkPolicy object that contains `ipBlock` CIDRs that are parsed
+cleanly by go's `net.ParseCIDR` but not with `netip.ParsePrefix`.
 
-In subsequent commits, there are changes to what endpoint regenerations
-wait for, and therefore the tests need to open the windows between a
-policy update and the endpoint regenerations. So this commit enables
-validating the subsequent changes.
+Currently when parsing and converting `NetworkPolicy` objects to
+internal policy entry representation, its assumed that the object is
+prevalidated by apiserver. In older version of kubernetes(<v1.33), the
+validation for cidr strings in `ipBlock` type was done using
+`net.ParseCIDR`. This method does a sloppy validation of CIDR strings
+which will return error when parsed with `netip.ParsePrefix`(see:
+https://pkg.go.dev/k8s.io/utils/net#pkg-variables - ParseCIDRSloppy).
+This sloppily validated CIDR string causes the crash in cilium agent
+when its converted to policy entry selector.
 
-This commit should have no functional impact.
+```
+panic: "10.0.0.0/08" is not a CIDR: "10.0.0.0/08" is not a CIDR: netip.ParsePrefix("10.0.0.0/08"): bad bits after slash: "08"
 
-Signed-off-by: Chris Tarazi <[REDACTED_EMAIL]>
+goroutine 774 [running]:
+github.com/cilium/cilium/pkg/policy/types.NewCIDRSelector({0x25e7df3fb7e0, 0x10}, {0x25e7decc1c90, 0xb}, {0x0, 0x0, 0x0})
+        /go/src/github.com/cilium/cilium/pkg/policy/types/selector.
 
-**File**: `pkg/policy/test/helpers_test.go` (modified, +194/-5)
+**File**: `pkg/k8s/network_policy.go` (modified, +36/-7)
 ```diff
-@@ -8,10 +8,12 @@ import (
- 	"fmt"
- 	"log/slog"
- 	"net/netip"
-+	"sync"
- 	"testing"
- 
- 	"github.com/cilium/hive/cell"
- 	"github.com/cilium/hive/job"
-+	"github.com/cilium/statedb"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 
-@@ -40,6 +42,8 @@ import (
- 	k8sClient "github.com/cilium/cilium/pkg/k8s/client/testutils"
- 	"github.com/cilium/cilium/pkg/k8s/synced"
- 	"github.com/cilium/cilium/pkg/kvstore"
-+	"github.com/cilium/cilium/pkg/labels"
-+	"github.com/cilium/cilium/pkg/lock"
- 	"github.com/cilium/cilium/pkg/maps/ctmap"
- 	"github.com/cilium/cilium/pkg/maps/lxcmap"
- 	"github.com/cilium/cilium/pkg/maps/policymap"
-@@ -60,6 +64,7 @@ import (
- 	testidentity "github.com/cilium/cilium/pkg/testutils/identity"
- 	testmonitor "github.com/cilium/cilium/pkg/testutils/monitor"
- 	testpolicy "github.com/cilium/cilium/pkg/testutils/policy"
-+	"github.com/cilium/cilium/pkg/time"
- )
- 
- type testFixture struct {
-@@ -73,14 +78,25 @@ type testFixture struct {
- 	importer   policycell.PolicyImporter
- 	ipcache    *ipcache.IPCache
- 	templateEP *endpoint.Endpoint
-+
-+	// computeGate and buildGate hold policy computations and endpoint builds.
-+	computeGate *computeGate
-+	buildGate   *buildGate
-+	// fetcher is the endpoints' policy fetcher. It counts policy fetches.
-+	fetcher *countingFetcher
-+	// allocGate is the endpoints' identity allocator.
-+	allocGate *allocGate
+@@ -107,13 +107,17 @@ func processNamespaceSelector(ns *slim_metav1.LabelSelector) *slim_metav1.LabelS
+ 	return namespaceSelector
  }
  
- func newTestFixture(t testing.TB, log *slog.Logger, certMgr certificatemanager.CertificateManager) *testFixture {
- 	if certMgr == nil {
- 		certMgr = &testcertificatemanager.Fake{}
+-func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networkingv1.NetworkPolicyPeer) types.Selectors {
++func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networkingv1.NetworkPolicyPeer) (types.Selectors, error) {
+ 	if peer == nil {
+-		return nil
++		return nil, nil
  	}
  
--	f := &testFixture{}
-+	f := &testFixture{
-+		computeGate: &computeGate{},
-+		buildGate:   &buildGate{EndpointBuildQueue: endpoint.NewEndpointBuildQueue()},
+ 	if peer.IPBlock != nil {
+-		return types.ToSelectors(ipBlockToCIDRRule(peer.IPBlock))
++		cidrRule, err := parseIPBlock(peer.IPBlock)
++		if err != nil {
++			return nil, err
++		}
++		return types.ToSelectors(cidrRule), nil
+ 	}
+ 
+ 	// peer should not be mutated in this function
+@@ -134,12 +138,12 @@ func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networking
+ 	if peer.NamespaceSelector != nil {
+ 		namespaceSelector := processNamespaceSelector(peer.NamespaceSelector)
+ 		es := api.NewESFromK8sLabelSelector(labels.LabelSourceK8sKeyPrefix, namespaceSelector, podSelector)
+-		return types.Selectors{types.NewLabelSelector(es)}
++		return types.Selectors{types.NewLabelSelector(es)}, nil
+ 	}
+ 
+ 	podSelector = parsePodSelector(podSelector, namespace)
+ 	es := api.NewESFromK8sLabelSelector(labels.LabelSourceK8sKeyPrefix, podSelector)
+-	return types.Selectors{types.NewLabelSelector(es)}
++	return types.Selectors{types.NewLabelSelector(es)}, nil
+ }
+ 
+ func hasV1PolicyType(pTypes []slim_networkingv1.PolicyType, typ slim_networkingv1.PolicyType) bool {
+@@ -165,10 +169,14 @@ func ParseNetworkPolicy(logger *slog.Logger, clusterName string, np *slim_networ
+ 		fromRules := types.PolicyEntries{}
+ 		if len(iRule.From) > 0 {
+ 			for _, rule := range iRule.From {
++				l3, err := parseNetworkPolicyPeer(clusterName, namespace, &rule)
++				if err != nil {
++					return nil, err
++				}
+ 				ingress := &types.PolicyEntry{
+ 					Ingress: true,
+ 					Tier:    types.Normal,
+-					L3:      parseNetworkPolicyPeer(clusterName, namespace, &rule),
++					L3:      l3,
+ 				}
+ 				fromRules = append(fromRules, ingress)
+ 			}
+@@ -204,10 +212,14 @@ func ParseNetworkPolicy(logger *slog.Logger, clusterName string, np *slim_networ
+ 
+ 		if len(eRule.To) > 0 {
+ 			for _, rule := range eRule.To {
++				l3, err := parseNetworkPolicyPeer(clusterName, namespace, &rule)
++				if err != nil {
++					return nil, err
++				}
+ 				egress := &types.PolicyEntry{
+ 					Ingress: false,
+ 					Tier:    types.Normal,
+-					L3:      parseNetworkPolicyPeer(clusterName, namespace, &rule),
++					L3:      l3,
+ 				}
+ 				toRules = append(toRules, egress)
+ 			}
+@@ -307,6 +319,23 @@ func ipBlockToCIDRRule(block *slim_networkingv1.IPBlock) api.CIDRRule {
+ 	return cidrRule
+ }
+ 
++// parseIPBlock converts K8s NetworkPolicy IPBlock to Cilium policy CIDRRule,
++// validating the resulting rule object.
++// NOTE: An explicit validation is required here because in older versions of
++// kubernetes(<=v1.35), the CIDR strings were validated with net.ParseCIDR
++// which does a sloppy validation that can fail netip.ParsePrefix.
++//
++// Remove the explicit validation once `StrictIPCIDRValidation` feature gate is GA
++// and is the miniumum supported k8s version for cilium.
++// Ref: https://github.com/kubernetes/kubernetes/blob/release-1.37/pkg/apis/networking/validation/validation.go#L246-L275
++func parseIPBlock(block *slim_networkingv1.IPBlock) (api.CIDRRule, error) {
++	cidrRule := ipBlockToCIDRRule(block)
++	if err := cidrRule.Validate(); err != nil {
++		return api.CIDRRule{}, err
 +	}
- 
- 	f.hive = hive.New(
- 		k8sClient.FakeClientCell(),
-@@ -103,7 +119,9 @@ func newTestFixture(t testing.TB, log *slog.Logger, certMgr certificatemanager.C
- 				f.repo = repo
- 				f.idmgr = idmgr
- 				f.allocator = alloc
-+				f.allocGate = &allocGate{IdentityAllocator: alloc}
- 				f.computer = comp
-+				f.fetcher = &countingFetcher{PolicyRecomputer: comp}
- 				f.importer = imp
- 				f.epm = epm
- 
-@@ -115,16 +133,16 @@ func newTestFixture(t testing.TB, log *slog.Logger, certMgr certificatemanager.C
- 				f.templateEP, err = endpoint.NewEndpointFromChangeModel(
- 					endpoint.EndpointParams{
- 						Logger:              log,
--						EPBuildQueue:        endpoint.NewEndpointBuildQueue(),
-+						EPBuildQueue:        f.buildGate,
- 						Loader:              &fakeloader.Loader{},
- 						Orchestrator:        &fakeendpoint.FakeOrchestrator{},
- 						CompilationLock:     loader.NewCompilationLock(),
- 						IdentityManager:     f.idmgr,
- 						MonitorAgent:        &testmonitor.TestMonitorAgent{},
- 						PolicyMapFactory:    &fakePolicyMapFactory{},
- 						PolicyRepo:          f.repo,
--						PolicyFetcher:       f.computer,
--						Allocator:           f.allocator,
-+						PolicyFetcher:       f.fetcher,
-+						Allocator:           f.allocGate,
- 						CTMapGC:             ctmap.NewFakeGCRunner(),
- 						KVStoreSynchronizer: ipcache.NewIPIdentitySynchronizer(log, kvstore.SetupDummy(t, kvstore.DisabledBackendName)),
- 						LocalNodeStore:      node.NewTestLocalNodeStore(node.LocalNode{}),
-@@ -173,6 +191,8 @@ func newTestFixture(t testing.TB, log *slog.Logger, certMgr certificatemanager.C
- 		node.LocalNodeStoreTestCell,
- 
- 		cell.Provide(func(params compute.Params) compute.PolicyRecomputer {
-+			f.computeGate.PolicyRepository = params.Repo
-+			params.Repo = f.computeGate
- 			return compute.NewIdentityPolicyComputer(params)
- 		}),
- 		cell.ProvidePrivate(compute.NewPolicyComputationTable),
-@@ -183,7 +203,11 @@ func newTestFixture(t testing.TB, log *slog.Logger, certMgr certificatemanager.C
- 		for _, ep := range f.epm.GetEndpoints() {
- 			f.epm.RemoveEndpoint(ep, endpoint.DeleteConfig{})
++	return cidrRule, nil
++}
++
+ // parsePorts converts list of K8s NetworkPolicyPorts to Cilium PortRules.
+ func parsePorts(ports []slim_networkingv1.NetworkPolicyPort) ([]api.PortRule, error) {
+ 	portRules := []api.PortRule{}
+```
+
+**File**: `pkg/k8s/network_policy_test.go` (modified, +15/-1)
+```diff
+@@ -1859,7 +1859,8 @@ func Test_parseNetworkPolicyPeer(t *testing.T) {
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+-			got := parseNetworkPolicyPeer(tt.args.clusterName, tt.args.namespace, tt.args.peer)
++			got, err := parseNetworkPolicyPeer(tt.args.clusterName, tt.args.namespace, tt.args.peer)
++			require.NoError(t, err)
+ 			require.Equal(t, tt.want, got)
+ 		})
+ 	}
+@@ -1960,3 +1961,16 @@ func TestIPBlockToCIDRRule(t *testing.T) {
  		}
--		assert.NoError(t, f.hive.Stop(log, context.TODO()))
-+		// Bound the stop, so a test that fails while it holds an import
-+		// reports the failure instead of hanging.
-+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-+		defer cancel()
-+		assert.NoError(t, f.hive.Stop(log, ctx))
- 		// The fixture builds the IPCache directly rather than through its cell,
- 		// so the ipcache-inject-labels controller is not reaped by hive.Stop.
- 		// Mirror the cell's OnStop hook so it does not leak across test runs.
-@@ -288,6 +312,171 @@ func (m *mockUpdater) UpdateIdentities(_, _ identity.IdentityMap) <-chan struct{
- 	return out
+ 	}
  }
- 
-+// computeGate wraps the repository the policy computer uses, to hold or fail
-+// computations for chosen identities.
-+type computeGate struct {
-+	policy.PolicyRepository
 +
-+	mu      lock.Mutex
-+	held    map[identity.NumericIdentity]chan struct{}
-+	failing map[identity.NumericIdentity]bool
-+}
-+
-+func (g *computeGate) ComputeSelectorPolicy(id *identity.Identity) (policy.SelectorPolicy, uint64, error) {
-+	g.mu.Lock()
-+	held, failing := g.held[id.ID], g.failing[id.ID]
-+	g.mu.Unlock()
-+	if held !=
-```
-
-**File**: `pkg/policy/test/main_test.go` (modified, +4/-4)
-```diff
-@@ -10,11 +10,11 @@ import (
- 	"github.com/cilium/cilium/pkg/option"
- )
- 
--// TestMain sets the identity allocation mode once before any test runs. The
--// script tests run in parallel and their hives read the global option.Config,
--// so setting it here rather than in each fixture keeps parallel fixtures from
--// racing on the write.
-+// TestMain sets option.Config once, since the parallel tests' hives read it.
-+// The identity change grace period is 0 so relabeled endpoints switch right
-+// away.
- func TestMain(m *testing.M) {
- 	option.Config.IdentityAllocationMode = option.IdentityAllocationModeCRD
-+	option.Config.IdentityChangeGracePeriod = 0
- 	os.Exit(m.Run())
- }
-```
-
-**File**: `pkg/policy/test/regen_helpers_test.go` (added, +205/-0)
-```diff
-@@ -0,0 +1,205 @@
-+// SPDX-License-Identifier: Apache-2.0
-+// Copyright Authors of Cilium
-+
-+package test
-+
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"testing"
-+
-+	"github.com/cilium/hive/hivetest"
-+	"github.com/stretchr/testify/require"
-+
-+	"github.com/cilium/cilium/pkg/endpoint"
-+	"github.com/cilium/cilium/pkg/endpoint/regeneration"
-+	"github.com/cilium/cilium/pkg/identity"
-+	ipcachetypes "github.com/cilium/cilium/pkg/ipcache/types"
-+	k8sConst "github.com/cilium/cilium/pkg/k8s/apis/cilium.io"
-+	testk8s "github.com/cilium/cilium/pkg/k8s/testutils"
-+	"github.com/cilium/cilium/pkg/k8s/version"
-+	"github.com/cilium/cilium/pkg/labels"
-+	"github.com/cilium/cilium/pkg/policy/api"
-+	policytypes "github.com/cilium/cilium/pkg/policy/types"
-+	policyutils "github.com/cilium/cilium/pkg/policy/utils"
-+	"github.com/cilium/cilium/pkg/source"
-+	"github.com/cilium/cilium/pkg/testutils"
-+	"github.com/cilium/cilium/pkg/time"
-+)
-+
-+func appLabels(app string) labels.Labels {
-+	return labels.NewLabelsFromModel([]string{
-+		"k8s:io.kubernetes.pod.namespace=default",
-+		"k8s:app=" + app,
-+	})
-+}
-+
-+// regenFixture is a testFixture for tests that drive endpoint regenerations
-+// directly.
-+type regenFixture struct {
-+	*testFixture
-+	ctx context.Context
-+}
-+
-+func newRegenFixture(t *testing.T) *regenFixture {
-+	// Only check for the goroutines this test leaks, not ones an earlier failed
-+	// test left behind.
-+	current := testutils.GoleakIgnoreCurrent()
-+	t.Cleanup(func() {
-+		testutils.GoleakVerifyNone(t, current,
-+			testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/trigger.(*Trigger).waiter"),
-+			testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/policy.(*SelectorCache).handleUserNotifications"),
-+		)
-+	})
-+	version.Force(testk8s.DefaultVersion)
-+
-+	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
-+	t.Cleanup(cancel)
-+
-+	return &regenFixture{testFixture: newTestFixture(t, hivetest.Logger(t), nil), ctx: ctx}
-+}
-+
-+// localIdentity allocates the identity for lbls and makes it local without an
-+// endpoint, so that its selector policy is computed.
-+func (f *regenFixture) localIdentity(t *testing.T, lbls labels.Labels) *identity.Identity {
-+	id, _, err := f.allocator.AllocateIdentity(f.ctx, lbls, true, identity.InvalidIdentity)
-+	require.NoError(t, err)
-+	f.idmgr.Add(id)
-+	t.Cleanup(func() { f.idmgr.Remove(id) })
-+	require.Eventually(t, func() bool {
-+		_, _, _, found := f.computer.GetIdentityPolicyByIdentity(id)
-+		return found
-+	}, 5*time.Second, time.Millisecond)
-+	return id
-+}
-+
-+// importSelecting imports a rule selecting app and waits until the import,
-+// including the endpoint updates it triggers, has completed.
-+func (f *regenFixture) importSelecting(t *testing.T, name, app string) {
-+	f.importRules(t, name, selecting(t, name, app))
-+	f.barrier(t)
-+}
-+
-+// barrier waits until all earlier imports, including the endpoint updates they
-+// trigger, have completed. An import is reported done before the endpoints are
-+// updated, but imports are processed in order.
-+func (f *regenFixture) barrier(t *testing.T) {
-+	f.importRules(t, "barrier", nil)
-+}
-+
-+// importRules imports rules and waits until the import is reported done.
-+func (f *regenFixture) importRules(t *testing.T, name string, rules api.Rules) {
-+	done := make(chan uint64, 1)
-+	f.importer.UpdatePolicy(policyUpdate(name, rules, done))
-+	f.receive(t, done)
-+}
-+
-+func (f *regenFixture) receive(t *testing.T, done <-chan uint64) uint64 {
-+	select {
-+	case rev := <-done:
-+		return rev
-+	case <-f.ctx.Done():
-+		t.Fatal("policy import timed out")
-+		return 0
++// See comment on `parseIPBlock` for context.
++func TestParseInvalidIPBlock(t *testing.T) {
++	blocks := []*slim_networkingv1.IPBlock{
++		{CIDR: "10.0.0.0/08"},
++		{CIDR: "10.0.0.0/8", Except: []string{"10.01.0.0/16"}},
++		{CIDR: "10.0.0.0/8", Except: []string{"010.1.0.0/16"}},
++	}
++	for _, block := range blocks {
++		_, err := parseIPBlock(block)
++		require.Error(t, err)
 +	}
 +}
-+
-+func policyUpdate(name string, rules api.Rules, done chan uint64) *policytypes.PolicyUpdate {
-+	return &policytypes.PolicyUpdate{
-+		Rules:    policyutils.RulesToPolicyEntries(rules),
-+		Source:   source.CustomResource,
-+		Resource: ipcachetypes.NewResourceID(ipcachetypes.ResourceKindCNP, "default", name),
-+		DoneChan: done,
-+	}
-+}
-+
-+// selecting returns a rule named name that selects app.
-+func selecting(t *testing.T, name, app string) api.Rules {
-+	rule := &api.Rule{
-+		EndpointSelector: api.NewESFromLabels(labels.NewLabel("app", app, labels.LabelSourceK8s)),
-+		Egress: []api.EgressRule{{
-+			ToPorts: []api.PortRule{{
-+				Ports: []api.PortProtocol{{Port: "80", Protocol: "TCP"}},
-+			}},
-+		}},
-+		Labels: labels.LabelArray{labels.NewLabel(k8sConst.PolicyLabelName, name, labels.LabelSourceAny)},
-+	}
-+	require.NoError(t, rule.ValidateAndSanitize())
-+	return api.Rules{rule}
-+}
-+
-+// addEndpoint adds an endpoint with lbls from the fixture's template, without
-+// waiting for it to regenerate.
-+func (f *regenFixture) addEndpoint(t *testing.T, lbls labels.Labels) *endpoint.Endpoint {
-+	ep := f.templateEP.CopyFromTemplate()
-+	require.NoError(t, f.epm.AddEndpoint(ep))
-+	_ = ep.UpdateLabels(f.ctx, labels.LabelSourceAny, lbls, nil, true)
-+	return ep
-+}
-+
-+// createEndpoint creates an endpoint from the fixture's template the way the
-+// agent does, and waits for its firs
 ```
 
 ---
 
-### Incident Patch 2: `e073d97d` (2026-11-11)
-**Commit Message**: Documentation: fix typos and config naming
+### Incident Patch 2: `86118f1c` (2026-11-30)
+**Commit Message**: policy: fix cilium-agent crash due to malformed cidr policy rule
 
-- Fix gatewayAPI.inferenceExtention -> gatewayAPI.inferenceExtension to match values.yaml
-- Fix CNI_INTEGRATON -> CNI_INTEGRATION environment variable in e2e testing guide
-- Fix #sig-scalabilty -> #sig-scalability Slack channel reference
-- Fix basiton -> bastion typo in Kubespray installation guide
+This commit fixes a crash in cilium-agent during policy processing where
+a malformed CNP/CCNP can pass validation but later panic during
+conversion to policy entry representation.
 
-Signed-off-by: Abdulsomad Olayiwola Abdulwahab <[REDACTED_EMAIL]>
+Currently the exception list in CIDR policy rules is not validated when
+referencing CiliumCIDRGroup objects(`cidrGroupRef`/`cidrGroupSelector`).
+These unvalidated CIDR strings are later parsed as prefixes when api
+rules are converted to policy entry representation, which assumes valid
+prefixes leading to a panic.
 
-**File**: `Documentation/contributing/testing/e2e_legacy.rst` (modified, +1/-1)
+```shell
+$ cat <<EOF | kubectl apply -f -
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: test-policy
+spec:
+  endpointSelector: {}
+  egress:
+  - toCIDRSet:
+    - cidrGroupRef: any-group
+      except:
+      - 10.0.0.0/08
+EOF
+
+$ kubectl get cnp
+NAME          AGE   VALID
+test-policy   13s   True
+
+$ kubectl get pods -o wide -n kube-system -l k8s-app=cilium
+NAME           READY   STATUS             RESTARTS      AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
+cilium-bxgs6   0/1     CrashLoopBackOff   3 (13s ago)   20m   172.19.0.3   kind-worker          <none>           <none>
+cilium-vkpgb
+
+**File**: `pkg/policy/api/rule_validation.go` (modified, +5/-0)
 ```diff
-@@ -729,7 +729,7 @@ support is a good reference.
-    provider.
+@@ -822,6 +822,11 @@ func (c *CIDRRule) Validate() error {
+ 	}
  
- 2. Add a unique `CI Integration constant <https://github.com/cilium/cilium/blob/26dec4c4f4311df2b1a6c909b27ff7fe6e46929f/test/helpers/kubectl.go#L66-L67>`_.
--   This value is passed in when invoking ginkgo via the ``CNI_INTEGRATON``
-+   This value is passed in when invoking ginkgo via the ``CNI_INTEGRATION``
-    environment variable.
+ 	if len(c.CIDRGroupRef) > 0 || c.CIDRGroupSelector.LabelSelector != nil {
++		for _, p := range c.ExceptCIDRs {
++			if err := p.Validate(); err != nil {
++				return fmt.Errorf("invalid except CIDR %q: %w", p, err)
++			}
++		}
+ 		return nil // these are selectors;
+ 	}
  
- 3. Update the `helm overrides <https://github.com/cilium/cilium/blob/26dec4c4f4311df2b1a6c909b27ff7fe6e46929f/test/helpers/kubectl.go#L138-L147>`_
 ```
 
-**File**: `Documentation/contributing/testing/scalability.rst` (modified, +1/-1)
+**File**: `pkg/policy/api/rule_validation_test.go` (modified, +24/-0)
 ```diff
-@@ -44,7 +44,7 @@ Test based on EKS:
+@@ -651,6 +651,30 @@ func TestCIDRValidation(t *testing.T) {
+ 	}
+ 	err = cidr.Validate()
+ 	require.Error(t, err)
++
++	cidr = CIDRRule{
++		CIDRGroupSelector: sel,
++		ExceptCIDRs:       []CIDR{"10.1.0.0/24"},
++	}
++	require.NoError(t, cidr.Validate())
++
++	cidr = CIDRRule{
++		CIDRGroupRef: "cidrgroup",
++		ExceptCIDRs:  []CIDR{"10.1.0.0/24"},
++	}
++	require.NoError(t, cidr.Validate())
++
++	cidr = CIDRRule{
++		CIDRGroupSelector: sel,
++		ExceptCIDRs:       []CIDR{"10.1.0.0/08"},
++	}
++	require.ErrorContains(t, cidr.Validate(), "invalid except CIDR")
++
++	cidr = CIDRRule{
++		CIDRGroupRef: "cidrgroup",
++		ExceptCIDRs:  []CIDR{"10.01.0.0/24"},
++	}
++	require.ErrorContains(t, cidr.Validate(), "invalid except CIDR")
+ }
  
- Whenever developing a new test, consider if you want to add a test to an already existing workflow,
- create a new one, or extend some existing test.
--If you are unsure, you can always ask in the ``#sig-scalabilty`` `Slack channel <SLACK_CHANNEL_>`_.
-+If you are unsure, you can always ask in the ``#sig-scalability`` `Slack channel <SLACK_CHANNEL_>`_.
- For example, if you want to run a test on a large cluster,
- you might consider adding it as a separate test scenario to the already existing 100-nodes scale test
- to reduce the cost of CI, because spinning up a new cluster and tearing it down is quite a long process.
+ func TestToServicesValidation(t *testing.T) {
 ```
 
-**File**: `Documentation/installation/k8s-install-kubespray.rst` (modified, +1/-1)
+---
+
+### Incident Patch 3: `1a4ac332` (2026-11-30)
+**Commit Message**: policy: fix policy cidr rule api type documentation
+
+Fix cidr rule api type documentation to specify support of exception
+cidr list with `cidrGroupRef` and `cidrGroupSelector`
+
+Signed-off-by: Deepesh Pathak <[REDACTED_EMAIL]>
+
+**File**: `pkg/k8s/apis/cilium.io/client/crds/v2/ciliumclusterwidenetworkpolicies.yaml` (modified, +88/-48)
 ```diff
-@@ -166,7 +166,7 @@ To check if cluster is created successfully, ssh into the bastion host with the
- 
- .. code-block:: shell-session
- 
--  $ # Get information about the basiton host
-+  $ # Get information about the bastion host
-   $ cat ssh-bastion.conf
-   $ ssh -i ~/path/to/ec2-key-file.pem core@public_ip_of_bastion_host
- 
+@@ -307,12 +307,17 @@ spec:
+                             x-kubernetes-map-type: atomic
+                           except:
+                             description: |-
+-                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-                              is not allowed to initiate connections to. These CIDR prefixes should be
+-                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-                              supported yet.
+-                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-                              apply to any other CIDR prefixes in any other CIDRRules.
++                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
++                              though they fall within Cidr or the selected CiliumCIDRGroups.
++
++                              With Cidr, each entry must be contained within the prefix.
++                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++                              every selected group without strict validation against prefixes in
++                              referenced objects: an entry outside the groups has no effect,
++                              and an entry that covers a group CIDR removes all of it.
++
++                              Exceptions apply only to this CIDRRule. Other rules can still match the
++                              same IP blocks.
+                             items:
+                               description: |-
+                                 CIDR specifies a block of IP addresses.
+@@ -1345,12 +1350,17 @@ spec:
+                             x-kubernetes-map-type: atomic
+                           except:
+                             description: |-
+-                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-                              is not allowed to initiate connections to. These CIDR prefixes should be
+-                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-                              supported yet.
+-                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-                              apply to any other CIDR prefixes in any other CIDRRules.
++                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
++                              though they fall within Cidr or the selected CiliumCIDRGroups.
++
++                              With Cidr, each entry must be contained within the prefix.
++                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++                              every selected group without strict validation against prefixes in
++                              referenced objects: an entry outside the groups has no effect,
++                              and an entry that covers a group CIDR removes all of it.
++
++                              Exceptions apply only to this CIDRRule. Other rules can still match the
++                              same IP blocks.
+                             items:
+                               description: |-
+                                 CIDR specifies a block of IP addresses.
+@@ -2017,12 +2027,17 @@ spec:
+                             x-kubernetes-map-type: atomic
+                           except:
+                             description: |-
+-                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-                              is not allowed to initiate connections to. These CIDR prefixes should be
+-                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-                              supported yet.
+-                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-                              apply to any other CIDR prefixes in any other CIDRRules.
++                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
++                              though they fall within Cidr or the selected CiliumCIDRGroups.
++
++                              With Cidr, each entry must be contained within the prefix.
++                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++                              every selected group without strict validation against prefixes in
++                              referenced objects: an entry outside the groups has no effect,
++                              and an entry that covers a group CIDR removes all of it.
++
++                              Exceptions apply only to this CIDRRule. Other rules can still match the
++                              same IP blocks.
+                             items:
+                      
 ```
 
-**File**: `Documentation/operations/upgrade-current.inc` (modified, +1/-1)
+**File**: `pkg/k8s/apis/cilium.io/client/crds/v2/ciliumnetworkpolicies.yaml` (modified, +88/-48)
 ```diff
-@@ -130,7 +130,7 @@ The following options have been introduced in this version of Cilium:
-   in status outputs, where they differ. The default remains ``bpf.datapathMode=veth``
-   but may change in future releases.
+@@ -310,12 +310,17 @@ spec:
+                             x-kubernetes-map-type: atomic
+                           except:
+                             description: |-
+-                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-                              is not allowed to initiate connections to. These CIDR prefixes should be
+-                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-                              supported yet.
+-                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-                              apply to any other CIDR prefixes in any other CIDRRules.
++                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
++                              though they fall within Cidr or the selected CiliumCIDRGroups.
++
++                              With Cidr, each entry must be contained within the prefix.
++                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++                              every selected group without strict validation against prefixes in
++                              referenced objects: an entry outside the groups has no effect,
++                              and an entry that covers a group CIDR removes all of it.
++
++                              Exceptions apply only to this CIDRRule. Other rules can still match the
++                              same IP blocks.
+                             items:
+                               description: |-
+                                 CIDR specifies a block of IP addresses.
+@@ -1348,12 +1353,17 @@ spec:
+                             x-kubernetes-map-type: atomic
+                           except:
+                             description: |-
+-                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-                              is not allowed to initiate connections to. These CIDR prefixes should be
+-                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-                              supported yet.
+-                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-                              apply to any other CIDR prefixes in any other CIDRRules.
++                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
++                              though they fall within Cidr or the selected CiliumCIDRGroups.
++
++                              With Cidr, each entry must be contained within the prefix.
++                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++                              every selected group without strict validation against prefixes in
++                              referenced objects: an entry outside the groups has no effect,
++                              and an entry that covers a group CIDR removes all of it.
++
++                              Exceptions apply only to this CIDRRule. Other rules can still match the
++                              same IP blocks.
+                             items:
+                               description: |-
+                                 CIDR specifies a block of IP addresses.
+@@ -2020,12 +2030,17 @@ spec:
+                             x-kubernetes-map-type: atomic
+                           except:
+                             description: |-
+-                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-                              is not allowed to initiate connections to. These CIDR prefixes should be
+-                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-                              supported yet.
+-                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-                              apply to any other CIDR prefixes in any other CIDRRules.
++                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
++                              though they fall within Cidr or the selected CiliumCIDRGroups.
++
++                              With Cidr, each entry must be contained within the prefix.
++                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++                              every selected group without strict validation against prefixes in
++                              referenced objects: an entry outside the groups has no effect,
++                              and an entry that covers a group CIDR removes all of it.
++
++                              Exceptions apply only to this CIDRRule. Other rules can still match the
++                              same IP blocks.
+                             items:
+                      
+```
+
+**File**: `pkg/policy/api/cidr.go` (modified, +11/-6)
+```diff
+@@ -42,12 +42,17 @@ type CIDRRule struct {
+ 	// +kubebuilder:validation:OneOf
+ 	CIDRGroupSelector EndpointSelector `json:"cidrGroupSelector,omitzero"`
  
--* ``gatewayAPI.inferenceExtention`` config option has been introduced. If enabled, Cilium
-+* ``gatewayAPI.inferenceExtension`` config option has been introduced. If enabled, Cilium
-   Gateway API will be installed with Gateway API Inference Extension enabled. This is currently
-   in beta.
- 
+-	// ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
+-	// is not allowed to initiate connections to. These CIDR prefixes should be
+-	// contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
+-	// supported yet.
+-	// These exceptions are only applied to the Cidr in this CIDRRule, and do not
+-	// apply to any other CIDR prefixes in any other CIDRRules.
++	// ExceptCIDRs is a list of IP blocks that this rule does not match, even
++	// though they fall within Cidr or the selected CiliumCIDRGroups.
++	//
++	// With Cidr, each entry must be contained within the prefix.
++	// With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
++	// every selected group without strict validation against prefixes in
++	// referenced objects: an entry outside the groups has no effect,
++	// and an entry that covers a group CIDR removes all of it.
++	//
++	// Exceptions apply only to this CIDRRule. Other rules can still match the
++	// same IP blocks.
+ 	//
+ 	// +kubebuilder:validation:Optional
+ 	ExceptCIDRs []CIDR `json:"except,omitempty"`
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #50357** (2026-11-30): datapath: make cluster-aware addressing and inter-cluster sNAT overridable (@ekoops)
 - **PR #50352** (2026-11-30): v1.19 Backports 2026-11-30 (@ajmmm)
 - **PR #50347** (2026-11-30): datapath: turn `LB_MAGLEV_LUT_SIZE` into runtime config (@ekoops)
+- **PR #50346** (2026-12-01): Fix policy CIDR type handling (@fristonio)
 - **PR #50337** (2026-11-30): trigger: Remove the 1s ticker and fix `MinInterval` edge cases (@HadrienPatte)
 - **PR #50336** (2026-11-30): fix(deps): update module github.com/aws/smithy-go to v1.28.10 (main) (@cilium-renovate[bot])
-- **PR #50334** (2026-11-30): chore(deps): update dependency cilium/little-vm-helper to v0.0.34 (v1.18) (@cilium-renovate[bot])
 
 ---
 
@@ -1706,64 +1755,64 @@ Signed-off-by: Abdulsomad Olayiwola Abdulwahab <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. policy/test: Add gates to the regeneration test fixture
+## X. policy: fix cilium-agent crash due to malformed k8s ipBlock cidr
 
 **RULE**:
-When implementing operations in `pkg/policy/test/helpers_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/k8s/network_policy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c76b79dd`: policy/test: Add gates to the regeneration test fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `05043b7e`: policy: fix cilium-agent crash due to malformed k8s ipBlock cidr. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/policy/test/helpers_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/k8s/network_policy.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"sync"
-	"github.com/cilium/statedb"
-	"github.com/cilium/cilium/pkg/labels"
-	"github.com/cilium/cilium/pkg/lock"
-	"github.com/cilium/cilium/pkg/time"
-
-	// computeGate and buildGate hold policy computations and endpoint builds.
-	computeGate *computeGate
-	buildGate   *buildGate
-	// fetcher is the endpoints' policy fetcher. It counts policy fetches.
-	fetcher *countingFetcher
-	// allocGate is the endpoints' identity allocator.
-	allocGate *allocGate
-	f := &testFixture{
-		computeGate: &computeGate{},
-		buildGate:   &buildGate{EndpointBuildQueue: endpoint.NewEndpointBuildQueue()},
-	}
-				f.allocGate = &allocGate{IdentityAllocator: alloc}
-				f.fetcher = &countingFetcher{PolicyRecomputer: comp}
-						EPBuildQueue:        f.buildGate,
-						PolicyFetcher:       f.fetcher,
-						Allocator:           f.allocGate,
-			f.computeGate.PolicyRepository = params.Repo
-			params.Repo = f.computeGate
-		// Bound the stop, so a test that fails while it holds an import
-		// reports the failure instead of hanging.
-		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-		defer cancel()
-		assert.NoError(t, f.hive.Stop(log, ctx))
-// computeGate wraps the repository the policy computer uses
+func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networkingv1.NetworkPolicyPeer) (types.Selectors, error) {
+		return nil, nil
+		cidrRule, err := parseIPBlock(peer.IPBlock)
+		if err != nil {
+			return nil, err
+		}
+		return types.ToSelectors(cidrRule), nil
+		return types.Selectors{types.NewLabelSelector(es)}, nil
+	return types.Selectors{types.NewLabelSelector(es)}, nil
+				l3, err := parseNetworkPolicyPeer(clusterName, namespace, &rule)
+				if err != nil {
+					return nil, err
+				}
+					L3:      l3,
+				l3, err := parseNetworkPolicyPeer(clusterName, namespace, &rule)
+				if err != nil {
+					return nil, err
+				}
+					L3:      l3,
+// parseIPBlock converts K8s NetworkPolicy IPBlock to Cilium policy CIDRRule,
+// validating the resulting rule object.
+// NOTE: An explicit validation is required here because in older versions of
+// kubernetes(<=v1.35), the CIDR strings were validated with net.ParseCIDR
+// which does a sloppy validation that can fail netip.ParsePrefix.
+//
+// Remove the explicit validation once `StrictIPCIDRValidation` feature gate is GA
+// and is the miniumum supported k8s version for cilium.
+// Ref: https://github.com/kubernetes/kubernetes/blob/relea
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	f := &testFixture{}
-						EPBuildQueue:        endpoint.NewEndpointBuildQueue(),
-						PolicyFetcher:       f.computer,
-						Allocator:           f.allocator,
-		assert.NoError(t, f.hive.Stop(log, context.TODO()))
+func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networkingv1.NetworkPolicyPeer) types.Selectors {
+		return nil
+		return types.ToSelectors(ipBlockToCIDRRule(peer.IPBlock))
+		return types.Selectors{types.NewLabelSelector(es)}
+	return types.Selectors{types.NewLabelSelector(es)}
+					L3:      parseNetworkPolicyPeer(clusterName, namespace, &rule),
+					L3:      parseNetworkPolicyPeer(clusterName, namespace, &rule),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c76b79dd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `05043b7e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

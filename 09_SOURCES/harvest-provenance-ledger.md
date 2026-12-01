@@ -14960,3 +14960,4 @@ Every entry in this ledger must capture:
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `a4ef070b` | Multi-dimensional audit evidence | 2026-12-01T08:45:11.945Z |
 | `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `4e271de3` | Multi-dimensional audit evidence | 2026-12-01T08:54:54.345Z |
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `ed3bf89b` | Multi-dimensional audit evidence | 2026-12-01T08:55:00.702Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `1a4ac332` | Multi-dimensional audit evidence | 2026-12-01T09:06:05.669Z |

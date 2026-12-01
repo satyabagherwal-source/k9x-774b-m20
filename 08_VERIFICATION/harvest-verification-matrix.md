@@ -14927,3 +14927,4 @@
 | `CYCLE-20261201-BPFO` | `2026-12-01T08:45:11.940Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11538` | Yes (`aef54d66...`) |
 | `CYCLE-20261201-O6TH` | `2026-12-01T08:54:54.341Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11539` | Yes (`989e9b86...`) |
 | `CYCLE-20261201-OBQ1` | `2026-12-01T08:55:00.697Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11540` | Yes (`3c2e7f6e...`) |
+| `CYCLE-20261201-2KTC` | `2026-12-01T09:06:05.664Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11541` | Yes (`8dd428d8...`) |
