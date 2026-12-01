@@ -14917,3 +14917,4 @@
 | `CYCLE-20261201-I5DS` | `2026-12-01T07:26:13.696Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11528` | Yes (`ed0a0d9e...`) |
 | `CYCLE-20261201-TB8P` | `2026-12-01T07:34:54.505Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11529` | Yes (`c73e1547...`) |
 | `CYCLE-20261201-TC8O` | `2026-12-01T07:34:55.800Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11530` | Yes (`0e1442bc...`) |
+| `CYCLE-20261201-405P` | `2026-12-01T07:43:13.357Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md` | Yes (`9e05f4f9...`) |

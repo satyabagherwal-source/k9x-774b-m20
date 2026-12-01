@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-R5RB",
-    "timestamp": "2026-11-29T19:37:43.655Z",
-    "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
-    "learningId": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
-    "contentHash": "98518fb17bdd85e00e4787967fc6ec5b90487ef11ad8efdbb2e1bd2408ac870c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-RIOT",
     "timestamp": "2026-11-29T19:38:00.413Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7492,6 +7477,21 @@
     "contentHash": "0e1442bc7b0b007df5169253d0d712695deb494333cfe490a175a68367fb2523",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-405P",
+    "timestamp": "2026-12-01T07:43:13.357Z",
+    "repository": "Kuddev/pebrel",
+    "learningId": "learn-github-kuddev-pebrel",
+    "contentHash": "9e05f4f96783125b94ea804697d584067a1be156c10e81e3f7919104b1ca7283",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

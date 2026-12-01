@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-18T06:07:48.474Z",
+  "timestamp": "2026-12-01T07:43:23.498Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kuddev-pebrel-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kuddev-pebrel-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-18T06:07:48.474Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T07:43:23.498Z`  
 > **Learning ID**: `LEARN-EVO-kuddev-pebrel-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kuddev-pebrel-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `303a7f4e`  
+> **Source Version**: `8257f95d`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-18T06:07:38.715Z  
+> **Timestamp**: 2026-12-01T07:43:12.723Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-18T06:07:38.337Z  
+> **Harvest Timestamp**: 2026-12-01T07:43:12.534Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI-native, GPU-accelerated terminal emulator for Windows with SSH, persistent sessions, split panes, and first-class AI CLI workflows.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3836 stars
+- **Stars / Engagement**: 3964 stars
 
 ---
 
@@ -700,7 +700,7 @@ async function supportsSettled(): Promise<boolean> {
   return false;
 }
 
-// Only provider IDs and the first JSONL metadata line are recovery identities.
+// Only provider IDs and the native session header are recovery identities.
 // A timestamped basename or a process ID cannot be handed to pi --session.
 function sessionFor(ctx: any): { session_id?: string; session_file?: string } {
   let direct: string | undefined;
@@ -713,9 +713,15 @@ function sessionFor(ctx: any): { session_id?: string; session_file?: string } {
       fd = openSync(file, "r");
       const buffer = Buffer.alloc(16384);
       const length = readSync(fd, buffer, 0, buffer.length, 0);
-      const end = buffer.indexOf(10, 0);
-      if (end >= 0 && end < length) {
-        const header = JSON.parse(buffer.subarray(0, end).toString("utf8"));
+      const prefix = buffer.subarray(0, length);
+      const end = prefix.indexOf(10);
+      if (end >= 0) {
+        let header = JSON.parse(prefix.subarray(0, end).toString("utf8"));
+        // OMP 18 writes a fixed-width title record before its session header.
+        if (SOURCE === "omp" && end === 255 && header.type === "title" && header.v === 1) {
+          const next = prefix.indexOf(10, end + 1);
+          if (next > end) header = JSON.parse(prefix.subarray(end + 1, next).toString("utf8"));
+        }
         if (header.type === "session" && typeof header.id === "string" && header.id
             && (!direct || direct === header.id)) {
           return { session_id: header.id, session_file: file };
@@ -926,6 +932,22 @@ def stream_state(token, identity):
             yield state
 
 
+def completion_field(source, native, payload):
+    if (source == "claude" or native) and payload.get("hook_event_name") == "Stop":
+        return "last_assistant_message"
+    if source == "codex" and not native and payload.get("type") == "agent-turn-complete":
+        return "last-assistant-message"
+    if source in ("opencode", "pi") and payload.get("kind") == "done":
+        return "message"
+    return None
+
+
+def encode_envelope(header, payload):
+    return header.encode() + b"\n" + json.dumps(
+        payload, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+
+
 def send(source, native, mode, payload, token, owner=None, route=None, deadline=None):
     owner = owner or process_identity(source)
     with stream_state(token, owner or source) as state:
@@ -946,18 +968,22 @@ def send(source, native, mode, payload, token, owner=None, route=None, deadline=
             header += " tmux=" + route["context"]
         if native:
             header += " codex_hooks=" + mode.split("=", 1)[1]
-        encoded = json.dumps(payload, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
-        envelope = header.encode() + b"\n" + encoded
+        envelope = encode_envelope(header, payload)
         if len(envelope) > MAX_ENVELOPE:
-            # Lifecycle must still arrive when a tool or answer is huge. Keep
-            # protocol identities and drop content, without inventing a result.
             keep = ("hook_event_name", "type", "kind", "session_id", "session_file", "transcript_path", "thread-id", "turn_id", "turn-id", "source", "bridge_instance", "bridge_sequence", "event_id", "notification_type", "permission_mode", "stop_reason", "error", "background_tasks", "agent_id", "agent_type")
-            question_input = payload.get("tool_input") if payload.get("tool_name") in ("request_user_input", "AskUserQuestion") else None
-            tool_name = payload.get("tool_name")
-            payload = {key: payload[key] for key in keep if key in payload}
-            if question_input is not None:
-                payload.update(tool_name=tool_name, tool_input=question_input)
-            envelope = header.encode() + b"\n" + json.dumps(payload, separators=(",", ":")).encode()
+            compact = {key: payload[key] for key in keep if key in payload}
+            if payload.get("tool_name") in ("request_user_input", "AskUserQuestion") and payload.get("tool_input") is not None:
+                compact.update(tool_name=payload["tool_name"], tool_input=payload["tool_input"])
+            if source == "opencode" and payload.get("outcome") in ("succeeded", "failed", "cancelled"):
+                compact["outcome"] = payload["outcome"]
+            envelope = encode_envelope(header, compact)
+            field = completion_field(source, native, payload)
+            answer = payload.get(field)
+            if field and isinstance(answer, str) and len(answer) <= MAX_ENVELOPE - len(envelope):
+                compact[field] = answer
+                with_answer = encode_envelope(header, compact)
+                if len(with_answer) <= MAX_ENVELOPE:
+                    envelope = with_answer
         if len(envelope) > MAX_ENVELOPE:
             return
         osc = b"\x1b]777;nebula-hook;" + token.encode() + b";" + base64.b64encode(envelope) + b"\x07"
@@ -1013,28 +1039,7 @@ def write_terminal(osc, source=None, route=None, deadline=None, *, exit_owner=No
         if route:
             info = os.fstat(fd)
             if not stat.S_ISCHR(info.st_mode) or info.st_rdev != route["device"]:
-                raise ValueError("SSH terminal identity changed")
-        while offset < len(osc):
-            remaining = deadline - time.monotonic()
-            if remaining <= 0 or not select.select([], [fd], [], remaining)[1]:
-                raise TimeoutError("terminal output is full")
-            try:
-                offset += os.write(fd, osc[offset:])
-            except BlockingIOError:
-                continue
-    finally:
-        if 0 < offset < len(osc):
-            # Cancel a partial OSC so a failed hook cannot swallow future output.
-            try:
-                if select.select([], [fd], [], 0.1)[1]:
-                    os.write(fd, b"\x18")
-            except OSError:
-                pass
-        os.close(fd)
-
-
-def run(args):
-    if not args or args[0] 
+                raise V
 ```
 
 ### Core Architecture Module: `pebrel_app/res/hooks/remote_files.py`
@@ -1522,11 +1527,11 @@ def destinations(owner, deadline):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #982** (2026-11-14): **[Bug] 背景模糊效果失效**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows11 26H2, 125% sacaling, 1 monitor  ### Pebrel version / 版本号  2.5.7  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Terminal rendering / scrolling / selection / garbled text — 终端渲染、滚动、选区、乱码  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 打开Pebrel 2. 进入设置-外观-界面-背景模糊 3. 选择Mica和Mica Alt，窗口背景不透明度调低整个窗口画面只会变白，像对比度特别高的样子，字体渲染也变糊，窗口背景没有模糊效果 4. 选择Aero和Acrylic， 窗口背景不透明度调低整个窗口只会变黑，窗口背景没有模糊效果   ### Expected behavior / 期望结果  希望能让背景模糊恢复  ### Actual behavior / 实际结果  无  ### Logs / screenshots / 日志或截图  <img width="1515" height="897" alt="屏幕截图 2026-11-13 184548" src="https://github.com/user-attachments/assets/db937186-cb10-4495-af40-2aa923ff2e68" />  <img width="1535" height="911" alt="屏幕截图 2026-11-13 184734" src="https://github.com/user-attachments/assets/d1e97e49-7a8e-4543-92cf-2793e6bc0607" />  <img width="1505" height="902" alt="屏幕截图 2026-11-13 184613" src="https://github.com/user-attachments/assets/c7cad6a9-6f3a-4a7b-92a1-b70fc10fc65a" />  <img width="1521" height="902" alt="屏幕截图 2026-11-13 184759" src="https://github.com/user-a
+- **Issue #1131** (2026-11-30): **[Bug] window打开这个软件 右侧一直出不来目录 只有光标**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  window11  ### Pebrel version / 版本号  v2.6.3  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  cmd  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Other / 其他  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  右侧打不开路径  ### Expected behavior / 期望结果  可以看到路径  ### Actual behavior / 实际结果  看不到路径  ### Logs / screenshots / 日志或截图  <img width="1562" height="878" alt="image" src="https://github.com/user-attachments/assets/8d982fc0-568e-4a64-9c80-185b066e7d4a" />  ### Non-default settings / 改过的设置  无  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
-- **Issue #974** (2026-11-14): **[Bug] sftp 目录所在目录删除后，无法跳回上级目录**
-  *Symptoms*: ### Operating system / 操作系统  macOS  ### OS version and display / 系统版本与显示  macos 26.0  ### Pebrel version / 版本号  2.5.6  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  bash  ### Program running in the pane / 面板里正在跑的程序  Codex CLI  ### Connection type / 连接方式  SSH via Pebrel host list / Pebrel 内 SSH 主机  ### Affected area / 影响范围  File tree / drag-and-drop upload — 文件树、拖拽上传  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 先进入 sftp,进入某个目录 2. 删除那个目录后再次打开 sftp, 按钮失效。  ### Expected behavior / 期望结果  希望刷新或者退回上级能使用，或者跳回家目录。现在删除了 sftp 所在目录后按钮都失效了。  ### Actual behavior / 实际结果  按钮失效  ### Logs / screenshots / 日志或截图  无  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
+- **Issue #1118** (2026-11-29): **[Bug] pwsh7在StrictMode模式下无法正常运行**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 11 26H2  ### Pebrel version / 版本号  2.6.2 (75383be)  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Terminal rendering / scrolling / selection / garbled text — 终端渲染、滚动、选区、乱码  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  如果 pwsh 7 的 $PROFILE 设置了"Set-StrictMode -Version Latest" ，则运行 Pebrel 打开1个 PowerShell 7 Shell 必然出现错误提示，并不停滚动提示行，ctrl+c、ctrl+d、ctrl+z 均无法关闭，只有点击tab栏的关闭按钮才行。但是注释了这条命令，就能正常运行，无错误。  ### Expected behavior / 期望结果  不出现连续滚动，可以正常使用。  ### Actual behavior / 实际结果  ` InvalidOperation: D:\scoop\apps\pebrel\current\data\shell-integration\pebrel-shell\2.6.2-3bddd3cd54c896a1f002955c40b7880e5b8ef13b5543d7aec1e51db13551cacd\pebrel_prompt.ps1:809 Line |  809 |  … boardHandlerName = 'PebrelClipboardPaste:' + $global:PebrelShellToken      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~      | The variable '$global:PebrelShellToken' cannot be retrieved because it has not been set. `  ### Logs / screenshots / 日志或截图  <img width="1920" height="1020" src="https://github.com/user-attachments/assets/7ef7
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1543,297 +1548,95 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c0112ee2` (2026-11-17)
-**Commit Message**: Handle nonblocking writes in the native ConPTY keyboard regression
+### Incident Patch 1: `c02875a9` (2026-11-30)
+**Commit Message**: Integrate shortcut recall with main and retain both reset regressions
 
-**File**: `pebrel_app/src/platform/keyboard/tests.rs` (modified, +66/-1)
+**File**: `architecture/notes/mobile/android/session/2026-11-30-ssh-resume-attachment-lifetime.md` (added, +92/-0)
 ```diff
-@@ -103,6 +103,71 @@ fn wait_file(pty: &mut tty::Pty, path: &Path) -> Vec<u8> {
-     }
- }
- 
-+fn write_input(writer: &mut impl Write, mut input: &[u8], timeout: Duration) -> io::Result<()> {
-+    let deadline = Instant::now() + timeout;
-+    while !input.is_empty() {
-+        match writer.write(input) {
-+            Ok(count) => input = &input[count..],
-+            Err(error)
-+                if matches!(
-+                    error.kind(),
-+                    io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted
-+                ) => {},
-+            Err(error) => return Err(error),
-+        }
-+        if !input.is_empty() {
-+            if Instant::now() >= deadline {
-+                return Err(io::Error::new(
-+                    io::ErrorKind::TimedOut,
-+                    "ConPTY input remained blocked",
-+                ));
-+            }
-+            // The evented writer reports zero while its asynchronous pipe is busy.
-+            // Retain the unaccepted suffix; no input or reader assertion is retried.
-+            std::thread::sleep(Duration::from_millis(5));
-+        }
-+    }
-+    Ok(())
-+}
-+
-+#[test]
-+fn conpty_fixture_write_preserves_partial_input_and_bounds_backpressure() {
-+    #[derive(Default)]
-+    struct Backpressure {
-+        step: usize,
-+        accepted: Vec<u8>,
-+    }
-+    impl Write for Backpressure {
-+        fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
-+            self.step += 1;
-+            match self.step {
-+                1 => return Ok(0),
-+                2 => return Err(io::ErrorKind::WouldBlock.into()),
-+                4 => return Err(io::ErrorKind::Interrupted.into()),
-+                _ => {},
-+            }
-+            let count = bytes.len().min(2);
-+            self.accepted.extend_from_slice(&bytes[..count]);
-+            Ok(count)
-+        }
-+        fn flush(&mut self) -> io::Result<()> {
-+            Ok(())
-+        }
-+    }
-+    let input = b"\x1b[13;2u~";
-+    let mut previous = Backpressure::default();
-+    assert_eq!(previous.write_all(input).unwrap_err().kind(), io::ErrorKind::WriteZero);
-+    let mut writer = Backpressure::default();
-+    write_input(&mut writer, input, Duration::from_secs(1)).unwrap();
-+    assert_eq!(writer.accepted, input);
-+    let mut stalled = Backpressure::default();
-+    assert_eq!(
-+        write_input(&mut stalled, input, Duration::ZERO).unwrap_err().kind(),
-+        io::ErrorKind::TimedOut
-+    );
-+    assert!(stalled.accepted.is_empty());
-+}
-+
- #[test]
- fn modified_enter_reaches_native_and_byte_readers_through_conpty() {
-     let native = TermMode::WIN32_INPUT_MODE;
-@@ -145,7 +210,7 @@ fn modified_enter_reaches_native_and_byte_readers_through_conpty() {
-         if reader == "bytes" {
-             input.push(b'~');
-         }
--        pty.writer().write_all(&input).unwrap();
-+        write_input(pty.writer(), &input, Duration::from_secs(10)).unwrap();
-         let result = wait_file(&mut pty, &directory.path().join("result"));
-         assert_eq!(result, expected, "{program}: {mode:?}");
-     }
-```
-
----
-
-### Incident Patch 2: `53b8f42b` (2026-11-17)
-**Commit Message**: Verify image control semantics on the corrected foreground fixture
-
-**File**: `pebrel_app/src/ai_hook/native_events/subagent_tests.rs` (modified, +13/-0)
-```diff
-@@ -725,6 +725,19 @@ fn antigravity_confirmed_foreground_finishes_after_brain_exceeds_scan_limit() {
-         };
- 
-         let mut activity = AgentActivity::default();
-+        // Establish the already-confirmed foreground through its normal pathless start.
-+        // Cold transcript admission may legitimately time out before the scan-limit case.
-+        {
-+            let _paused = PausedProbe::new();
-+            let wire = format!(
-+                "nebula-hook/1 source=antigravity pane=5 event=session-start\n{}",
-+                json!({"conversationId": root_id})
-+            );
-+            let mut start = parse_envelope(wire.as_bytes()).expect("pathless foreground start");
-+            start.agent_pid = Some(8899);
-+            assert!(activity.apply_hook(&start));
-+            assert!(is_confirmed_antigravity_foreground(root_id));
-+        }
-         assert!(
-             activity
-                 .apply_hook(&send("session-start", root_id, &root_transcript, json!({})).unwrap())
-```
-
----
-
-### Incident Patch 3: `1516ae67` (2026-11-17)
-**Commit Message**: Integrate verified native notifications with the reviewed hook and test fixes
-
-**File**: `architecture/notes/pebrel_app/ai_hook/2026-11-13-antigravity-subagent-isolation.md` (added, +119/-0)
-```diff
-@@ -0,0 +1,119 @@
-+# Antigravity in-process subagent hook isolation
+@@ -0,0 +1,92 @@
++# SSH resume and attachment ownership
 +
 +## Status
 +
-+Implemented on 2026-11-13.
++Implemented; independently reviewed and verified with Android native acceptance.
 +
 +## Context
 +
-+Antigravity CLI (`agy`) executes subagents (`invoke_subagent` and `swarm` workers) inside
-+the primary CLI OS process and fires the same global `SessionStart`, `PreInvocation` and
-+`Stop` hooks for each child conversation. Because both conversations share one `agent_pid`,
-+[`AgentActivity::accepts_hook`](../../../../pebrel_app/src/ai_hook/lifecycle.rs) treated a
-+subagent `SessionStart` as a foreground `/new` reset, overwriting the pane's active
-+`conversationId`, cold-restore resume target (`agy --conversation <id>`), session history
-+and turn state while dropping subsequent hooks from the real foreground conversation.
++A mobile report described reconnecting after opening an attachment picker or
++briefly leaving the app, with the first selected file lost. The report did not
++identify a platform. This change addresses the Android code path demonstrated by
++the repository regression; it does not infer the reporter's device.
 +
 +## Evidence
 +
-+- In Antigravity CLI, `HookArgsCommon` populates `parentConversationId`,
-+  `rootConversationId` and `callerContext` internally, but `jsonhook.marshalHookArgs` scrubs
-+  internal fields before serializing hook stdin JSON
-+  ([upstream #1527](https://github.com/google-antigravity/antigravity-cli/issues/1527)),
-+  leaving external payloads with only the child `conversationId`, `transcriptPath` and
-+  `artifactDirectoryPath`.
-+- `SessionStart` runs as a `PreInvocationHook` after step `0` is synchronously flushed to
-+  `~/.gemini/antigravity-cli/brain/<conversationId>/.system_generated/logs/transcript.jsonl`
-+  and `transcript_full.jsonl` under mutex.
-+- Root interactive conversations record step `0` with `"source":"USER_EXPLICIT"` (later
-+  steps in a root conversation may use `"source":"SYSTEM"` on background task wakeups, so
-+  only step `0` is invariant). Un-forked subagents start with step `0` `"source":"SYSTEM"`.
-+- Forked subagents (`swarm` `fork`) copy the parent's step `0`, and `ProtoStoreSubagentHub`
-+  synchronously writes `<brain>/<parentId>/.system_generated/subagents/<childId>.json`
-+  before starting the child.
++`SessionRepository.foregroundChanged` ran `query("exit")` with a five-second
++outer deadline. Native discovery uses a single bounded queue. Opening and reading
++one exec channel can each take four seconds; background multiplexer checkpoints
++and foreground discovery share this queue. A responsive connection can therefore
++miss the outer deadline without any failed network round trip.
++
++The production-repository regression at `72f9ac3d`, run `46362769864`, failed
++only the healthy-session/blocked-discovery case. The other 15 lifecycle and
++transfer tests passed. The failed assertion observed the existing terminal being
++closed when the app returned to the foreground.
++
++The attachment picker, transfer state, cancellation effect and completed-path
++insertion were all tied to a `TerminalSession`. Reconnecting intentionally
++replaces that object. `SessionRepository.openSsh` already retains the same
++`SftpClient` and routes it to the current connection, so cancelling the view's
++upload on that replacement defeats the transfer's existing recovery contract.
 +
 +## Decision
 +
-+Gate Antigravity envelopes in
-+[`protocol.rs`](../../../../pebrel_app/src/ai_hook/protocol.rs) via tri-state
-+[`classify_antigravity_envelope`](../../../../pebrel_app/src/ai_hook/native_events.rs)
-+(`Primary`, `Subagent`, `Unverified`) before event ordering or pane routing, accepting only
-+`AntigravityVerdict::Primary`:
++Use a separate bounded native probe lane and an acknowledged SSH global
++keepalive request. It runs alongside terminal IO, discovery and SFTP. Its native
++deadline and session cancellation remain bounded. A disconnected protocol worker
++cannot report a successful ping merely because its reply sender was dropped.
++The repository retains its foreground/connection-generation guards before
++reconnecting.
 +
-+- Reject immediately as `Subagent` on explicit subagent fields (`parentConversationId`,
-+  `callerContext == "subagent"`, or `rootConversationId != conversationId`) on both local
-+  and remote transports so upstream payload fixes work without disk reads.
-+- Remote SSH envelopes (`parse_remote_envelope`) never inspect local host files; local
-+  envelopes that omit both `artifactDirectoryPath` and `transcriptPath` remain `Primary`.
-+- On local envelopes carrying path metadata, restrict paths lexically to the CLI's single
-+  trusted root `<home>/.gemini/antigravity-cli/brain/<conversationId>` (shared with
-+  [`local::antigravity::directory`](../../../../pebrel_app/src/ai_hook/local/antigravity.rs))
-+  without `.` or `..` components.
-+- Enforce no-symlink / no-reparse-point policy across the trusted `brain` directory itself,
-+  all of its ancestors, every relative subdirectory, and the leaf file
-+  ([`regular_file.rs`](../../../../pebrel_app/src/platform/regular_file.rs): ancestor
-+  `symlink_metadata` check plus Unix `O_DIRECTORY | O_NOFOLLOW` `openat` + `fstatat` +
-+  `O_NONBLOCK | O_NOFOLLOW`, and Windows segment `symlink_metadata` +
-+  `FILE_FLAG_OPEN_REPARSE_POINT` + `FILE_TYPE_DISK`).
-+- Execute disk probes on a bounded worker (`sync_channel(8)`, `200 ms` listener wait cap).
-+  Unknown conversations remain `Unverified` on timeouts or full queues. If no worker
-+  result arrives for an already admitted foreground owner, recheck its live lease and
-+  the subagent cache before accepting its own event. A cached child verdict wins over
-+  the lease. Completed probe verdicts, including unreadable/symlinked files, metadata
-+  errors and incomplete scans, retain their classification.
-+- Cache positive `Subagent` verdicts permanently (64-entry ring); for non-`SYSTEM` step-`0`
-+  conversations, cache only the immutable step-`0` check while re-verifying parent subagent
-+  records on subsequent hooks so delayed or previously unreadable parent records still
-+  upgrade the conversation to `Subagent`.
-+- Guard mid-turn foreground ownership in
-+  [`AgentActivity::accepts_hook`](../../../../pebrel_app/src/ai_hook/lifecycle.rs): while an
-+  Antigravity turn is active (`Working` or `Blocked`), a same-PID `SessionStart` carrying a
-+  different `session_id` cannot replace `owner.session` even if its parent subagent record is
-+  not yet readable on disk; `/new` switches remain allowed once the turn ends (`Idle`/`Done`).
-+- Hold an RAII `AntigravityForegroundLease` on accepted local Antigravity `Owner`s so an
-+  already-confirmed foreground conversation validates known parent records without re-scanning
-+  `read_dir(brain_root)`, allowing its subsequent `done` hooks to succeed even after `brain`
-+  grows past `4,096
-```
-
-**File**: `architecture/notes/pebrel_app/platform/notifications/2026-11-17-process-notification-identities.md` (modified, +9/-3)
-```diff
-@@ -2,7 +2,8 @@
- 
- ## Status
- 
--Implemented for review of PR #289; native App acceptance is pending.
-+Implemented for integration of PR #289. Bundled App acceptance passed on macOS 26
-+Apple Silicon and Intel for notification commit `6b253485` on 2026-11-17.
- 
- ## Context
- 
-@@ -55,8 +56,13 @@ the new process; current requests still use their existing activation/choice pat
- 
- Registry cases cover default and valid choices, malformed choices, consumption,
- previous-generation responses, eviction and sequence exhaustion. Native acceptance
--uses the current bundled App and the normal permission flow; registry tests do
--not establish operating-system authorization or visible delivery.
-+used the bundled App and the normal permission flow in
-+[run 43998356666](https://github.com/Kuddev/pebrel/actions/runs/43998356666). Both Mac
-+architectures granted the real system permission, displayed the foreground
-+notification in Notification Center, and returned from a different tab to the
-+originating pane after a native click. Package identities and screenshots were
-+retained with the run. The hosted image needed its standard Notification Center
-+agent started; application authorization used the normal native Allow action.
- 
- ## Supersedes
- 
-```
-
-**File**: `architecture/notes/pebrel_app/platform/regular_file/2026-11-17-local-probe-file-admission.md` (added, +64/-0)
-```diff
-@@ -0,0 +1,64 @@
-+# Local probe file admission
-+
-+## Status
-+
-+Implemented for review as the platform prerequisite of PR #966.
-+
-+## Context
-+
-+Local hook metadata identifies transcript and registration files. A probe must
-+distinguish an absent record from an unreadable or unsuitable filesystem object,
-+and must not wait for a writer on a named pipe. The hook classifier owns session
-+identity; the platform adapter owns native file opening and file-type checks.
-+
-+## Evidence
-+
-+PR #966 introduced this adapter for Antigravity transcript probes. Its consumer
-+has a bounded listener wait and a separate worker. The adapter is reviewed here
-+with direct filesystem cases so native file admission can be verified separately
-+from conversation ordering and worker saturation.
-+
-+## Decision
-+
-+Require an absolute existing root, reject linked roots and ancestors during
-+validation, and reject relative traversal components. Unix descent below the
-+opened root uses directory descriptors, no-follow flags and a nonblocking leaf
-+open. Windows validates path segments and checks the opened disk handle. The
-+opened object must be a regular file. An absent relative record is `NotFound`;
-+an invalid root or unsuitable object is `InvalidOrError`.
-+
-+These checks do not make the preliminary ancestor observations atomic with the
-+root open. The adapter does not claim to contain a hostile concurrent ancestor
-+rename. Native path observations and the hook worker's time limit have separate
-+responsibilities; a regular disk file can still be slow to read.
++Own a pending picker and upload by tab id plus its stable SFTP owner; a local tab
++continues to use its terminal identity. A picker result received during recovery
++waits for that same owner's ready state. An upload keeps its existing SFTP resume
++identity across a terminal replacement. Closing or switching the tab rejects old
++picker results and cancels old work. A completed path belongs to the tab's draft,
++including if a later connection transition is already underway.
 +
 +## Rejected alternatives
 +
-+- Treating every error as absence could admit an unclassified conversation.
-+- Opening a path with blocking default flags before checking its type can wait
-+  indefinitely on a named pipe without a writer.
-+- Placing native flags and filesystem policy in the hook parser would duplicate
-+  the adapter boundary and make file admission harder to test independently.
++- Increasing the outer query timeout retains dependence on unrelated commands
++  and delays detection of an actual broken route.
++- Skipping all resume checks preserves dead sockets after a network change.
++- Reopening the picker on reconnect discards the user's first selection.
++- Recreating a transfer client per terminal would lose confirmed upload offsets
++  and permit ambiguous acknowledgement handling to diverge from normal SFTP.
 +
 +## Consequences
 +
-+The platform module exposes file admission and lexical path comparison, with no
-+new dependency, thread, persistent state or UI. PR #966 uses this contract for
-+its own transcript layout and lifecycle decisions.
++JNI gains one probe method. No new dependency, credential access, SSH login or
++interactive shell input is added. The pending document remains bounded by the
++existing upload limit and a five-minute readiness wait. Cancellation continues
++to close only the owned upload handle, not the SSH terminal.
 +
 +## Validation
 +
-+Direct tests cover a nested Unicode file, missing relative paths, invalid roots,
-+directory leaves, traversal components, linked leaves/directories/ancestors and
-+a Unix FIFO without a writer. The consumer retains its complete parser and
-+conversation regressions. Windows link fixtures require symbolic-link privilege
-+and report its absence separately from ordinary filesystem cases.
++`SshResumeLivenessTest` covers a blocked discovery worker, a network failure signal
++and cancellation when leaving the foreground. Native ownership tests exercise a
++full discovery queue and error/cancellation propagation. `TerminalAttachmentFlowTest`
++delivers an OpenDocument result through the real Compose action and covers
++reconnection before selection returns, upload recovery, picker/upload cancellation,
++closing a tab and switching to another tab. Native Android execution is recorded
++in `ad74eac8` run `46383100226`: 22 Android cases, two exact old-flow
++failures and 14 Rust cases passed their required outcomes. The latter includes a
++real SSH loopback with blocked discovery and a blackholed route. Optimized Preview
++run `46413894179` passed four real Activity/DocumentsUI/OpenSSH cases; its final
++artifact retrieval failed after APK cleanup removed the private screenshot path.
++The follow-up passed all four native cases and stored images in a public test
++directory. Run `46433361860` then reused the stable APK and waited for the picker
++and upload dialog to close and the visible draft to settle. Its first-upload and
++reconnect-upload images were independently opened and showed the attachment path
++and success message. The conversation screen's outer ownership was reviewed;
++native UI cases exercise the terminal and Files entry points sharing the action.
 +
 +## Supersedes
 +
@@ -1841,445 +1644,1233 @@ Observed empirical fixes and code patches:
 +
 +## Revisit when
 +
-+A caller requires protection against concurrent ancestor replacement or adds
-+a filesystem object type beyond local regular files.
++The SSH engine supplies a shared cancellation-aware liveness API or attachment
++ownership moves to an application-level transfer service.
 ```
 
-**File**: `pebrel_app/src/ai_hook/lifecycle.rs` (modified, +33/-5)
+**File**: `architecture/notes/pebrel_app/ai_hook/2026-11-29-multi-session-cold-startup.md` (added, +121/-0)
 ```diff
-@@ -27,6 +27,7 @@ struct Owner {
-     pid: Option<u32>,
-     remote_process: Option<String>,
-     bridge_instance: Option<String>,
-+    antigravity_lease: Option<super::native_events::AntigravityForegroundLease>,
- }
- 
- /// Owns status and arbitration. Adapters may submit facts but cannot set fields.
-@@ -109,6 +110,9 @@ impl AgentActivity {
-     pub fn primary_pid(&self) -> Option<u32> {
-         self.owner.as_ref().and_then(|owner| owner.pid)
-     }
-+    pub fn primary_session(&self) -> Option<&str> {
-+        self.owner.as_ref().and_then(|owner| owner.session.as_deref())
-+    }
-     pub fn allows_screen(&self) -> bool {
-         !self.command_ended
-             && self.native_title.is_none()
-@@ -192,8 +196,10 @@ impl AgentActivity {
- 
-     pub fn submitted_text(&mut self, program: &str, text: &str) {
-         // Codex /plan 只切换交互模式，不触发任务 hook；若先制造 Running，
--        // 对话输入会一直等一个不存在的完成事件。普通任务仍保留提交屏障。
--        if program == "codex" && text.trim() == "/plan" {
-+        // 对话输入会一直等一个不存在的完成事件。Antigravity /new 同理只切新会话。
-+        if (program == "codex" && text.trim() == "/plan")
-+            || (program == "antigravity" && text.trim() == "/new")
-+        {
-             self.input_sent();
-         } else {
-             self.submitted();
-@@ -268,12 +274,20 @@ impl AgentActivity {
-                 || matches!(event.source.as_str(), "pi" | "omp")
-                     && owner.bridge_instance.is_some()
-                     && owner.bridge_instance == event.bridge_instance;
-+            // Antigravity spawns in-process subagents inside an active primary turn (`Working`
-+            // or `Blocked`). Even if a forked subagent's parent registration file is not yet
-+            // readable on disk when its `SessionStart` fires, an in-flight foreground turn must
-+            // never be replaced mid-turn; legitimate `/new` switches occur only between turns.
-+            let active_antigravity_turn = owner.source == "antigravity"
-+                && matches!(self.status(), AgentStatus::Working | AgentStatus::Blocked);
-             match (owner.pid, event.agent_pid) {
-                 (Some(primary), Some(incoming)) if primary != incoming => return false,
-                 _ if owner.session.is_some()
-                     && event.session_id.is_some()
-                     && owner.session != event.session_id
--                    && !(same_process && event.kind == AiHookKind::SessionStart) =>
-+                    && !(same_process
-+                        && event.kind == AiHookKind::SessionStart
-+                        && !active_antigravity_turn) =>
-                 {
-                     return false;
-                 },
-@@ -283,6 +297,15 @@ impl AgentActivity {
-         true
-     }
- 
-+    fn antigravity_lease_for(
-+        event: &AiHookEvent,
-+    ) -> Option<super::native_events::AntigravityForegroundLease> {
-+        (event.source == "antigravity" && event.remote_process.is_none())
-+            .then_some(event.session_id.as_deref())
-+            .flatten()
-+            .map(super::native_events::AntigravityForegroundLease::acquire)
+@@ -0,0 +1,121 @@
++# Multi-session cold startup recovery and Windows hook transport
++
++## Status
++
++Implemented on 2026-11-29.
++
++## Context
++
++When restoring workspaces with ~15-20+ terminal tabs carrying saved AI sessions on Windows,
++several restored sessions either remained idle on a bare shell prompt or lost their live
++`SessionStart` hook identity and subsequently degraded to `session_id = None` on the next
++checkpoint.
++
++## Evidence
++
++Live capture of a 21-tab cold boot (18 restored `pwsh` tabs + agent CLIs) showed four
++compounding failure modes:
++
++1. All restored tabs submitted their agent resume commands as soon as each shell printed a
++   prompt, launching a burst of agent CLIs and hooks in the same second under heavy CPU/NTFS
++   contention.
++2. `TerminalView::flush_pending_shell_command` delegates to `runtime_prompt`, which writes
++   the command text without Enter, installs `pending_runtime_submit`, sets `command_started`,
++   and sets `running_program`. `reconcile_shell_activity` and `apply_activity_evidence` did
++   not guard on `pending_runtime_submit` and treated the absence of a child process after 3s
++   as an agent exit. Under multi-tab cold-start contention (where shells took 10-17s before
++   spawning the CLI), `clear_foreground_agent_state` cleared `pending_runtime_submit = None`
++   (permanently dropping the deferred Enter key) and called `recovery.command_ended()`.
++3. `pebrel_app/src/ai_hook/windows.rs` kept only a single `CreateNamedPipeW` instance active
++   and synchronously ran `parse_envelope` (including up to 200ms of bounded disk scanning for
++   Antigravity subagent isolation) and `nearest_agent_ancestor` before creating the next
++   instance. Meanwhile `pebrel_hook` retried for only `20 * 5ms = 100ms` before exiting with
++   `Outcome::PipeUnavailable`, dropping 5 of 6 simultaneous same-second `SessionStart` hooks.
++4. `subagent_registered_in_brain` called `probe_regular_under_root` for every directory entry,
++   re-walking all ancestors of the already-verified `brain_root` on every iteration.
++
++## Decision
++
++1. **Protect deferred submit and cold-start windows in process-tree reconciliation**
++   ([`runtime.rs`](../../../../pebrel_app/src/gpui_shell/terminal/view/runtime.rs)):
++   - Skip `reconcile_shell_activity` and `apply_activity_evidence` while
++     `pending_runtime_submit`, `pending_shell_command`, or `recovery.preparing()` is active,
++     matching `TermEvent::CommandDone` and `prompt_restored`.
++   - Record `runtime_submit_sent_at` when `flush_pending_runtime_submit` actually writes Enter
++     and track `command_child_observed` once a child process or hook is observed.
++   - Keep immediate exit on `evidence.primary_present == Some(false)` and after a child
++     process has been observed; require a bounded grace (`30s` during unconfirmed cold
++     recovery, `10s` for other unobserved agent launches) before inferring exit solely from
++     the absence of a child process.
++2. **Make the Windows named-pipe hook transport concurrent and decoupled**
++   ([`ai_hook/windows.rs`](../../../../pebrel_app/src/ai_hook/windows.rs)):
++   - Maintain 8 simultaneously armed `FILE_FLAG_OVERLAPPED` listening pipe instances plus up
++     to 24 concurrent overlapped readers with a 1s per-reader deadline on `pebrel-ai-pipe`,
++     re-arming each listening slot immediately on accept and cancelling pending I/O cleanly
++     before freeing handles on shutdown.
++   - Capture both `client_pid` and its nearest AI CLI ancestor (`nearest_agent_ancestor_live`)
++     on connect before queuing `(bytes, owner)` through a bounded `sync_channel(256)` to a
++     dedicated `pebrel-ai-parse` thread, so short-lived write-only helpers keep their verified
++     `agent_pid` even behind slow parser probes and `Server::drop` cancels any queued backlog
++     immediately via `StopSignal`.
++   - Preserve `PIPE_ACCESS_INBOUND` write-only compatibility with older `pebrel-hook` binaries.
++3. **Distinguish transient pipe busy from missing host in `pebrel_hook`**
++   ([`pebrel_hook/src/main.rs`](../../../../pebrel_hook/src/main.rs)):
++   - Retry `ERROR_PIPE_BUSY` (`231`) / `WouldBlock` / `Interrupted` with bounded backoff up
++     to `1000ms` (inside `FORWARD_TIMEOUT = 2s`), while keeping the `100ms` cap for missing
++     endpoints (`NotFound` / `ConnectionRefused`).
++4. **Avoid redundant ancestor re-walks during Antigravity brain scans**
++   ([`regular_file.rs`](../../../../pebrel_app/src/platform/regular_file.rs),
++   [`native_events.rs`](../../../../pebrel_app/src/ai_hook/native_events.rs)):
++   - Verify `is_dir_and_ancestors_no_symlink(brain_root)` once per probe and use
++     `probe_regular_under_verified_root` for each directory entry while retaining all
++     per-segment and leaf symlink/reparse-point checks.
++5. **Stagger background agent resume submissions on multi-tab restore**
++   ([`session_recovery.rs`](../../../../pebrel_app/src/gpui_shell/workspace/session_recovery.rs),
++   [`startup_command.rs`
+```
+
+**File**: `architecture/notes/pebrel_app/display/terminal_math/2026-11-12-retained-display-math-context.md` (added, +73/-0)
+```diff
+@@ -0,0 +1,73 @@
++# Recognize clipped display math from retained terminal rows
++
++## Status
++
++Implemented in the shared scanner for review of [#909](https://github.com/Kuddev/pebrel/issues/909).
++
++## Context
++
++The terminal can still hold rows immediately above and below the painted viewport.
++An already recognized display formula can be cropped, but a fresh scan used to
++miss a formula if its closing delimiter was below the viewport. A separate,
++deferred history scan could recover some formulas whose opener was above it.
++
++## Evidence
++
++The original scanner returned zero overlays with a visible `\[` and body
++when `\]` was one retained row below the viewport. The first-frame regression
++uses the real terminal grid and shared draw plan. It checks both edges,
++including a view that holds the body with neither delimiter visible.
++
++## Decision
++
++[The shared scan](../../../../../pebrel_app/src/display/terminal_math/scan.rs)
++looks for explicit display delimiters on both sides of the viewport. It inspects
++at most `min(512, ceil(16 KiB / columns) + 4)` retained rows per side and stops
++at two hard blank rows. Only a side with a possible delimiter is copied into
++the scan snapshot. The existing delimiter parser decides which pairs are valid.
++
++Remember the full source span in absolute terminal rows. Rebase it to the
++viewport for painting and clip there. Rows reserved by a native result and the
++active input line keep their existing ownership.
++
++## Rejected alternatives
++
++- Require a previously painted formula: it leaves the first view of clipped
++  output in source form.
++- Extend the deferred unmatched-delimiter retry: it cannot start when neither
++  delimiter is visible and retains a second history scan path.
++- Scan the entire scrollback: the amount of work would depend on the session
++  history rather than the formula source limit.
++
++## Consequences
++
++The scan can recover a formula before either delimiter reaches the viewport.
++It still needs the terminal to hold the source rows; it cannot recover rows
++that an application never sent or has overwritten. Offscreen context can
++supply an explicit display block but does not become a paint region.
++
++## Validation
++
++On Linux ARM64, the lower-edge regression failed on the original scanner.
++The changed scanner and real terminal grid passed 121 tests, with one manual
++timing test ignored. This exercised the compiler and bundled math font without
++building the desktop window.
++
++On the same host, a probe optimized at level 2 scanned a 480-line synthetic log
++with no formulas. These are median microseconds per scan, not full frame times:
++
++| Viewport and position | Original | Changed |
++| --- | ---: | ---: |
++| 80 × 24, at bottom | 7.14 | 25.88 |
++| 80 × 24, scrolling | 15.55 | 50.32 |
++| 200 × 50, at bottom | 32.35 | 55.24 |
++| 200 × 50, scrolling | 71.18 | 117.89 |
++
++## Supersedes
++
++None.
++
++## Revisit when
++
++Native desktop timing shows a material cost from repeated context scans, or
++the terminal gains a shared row revision that can safely reuse delimiter probes.
+```
+
+**File**: `architecture/notes/pebrel_terminal/grid/2026-11-19-conpty-wake-scrollback.md` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++# ConPTY startup erases the scrollback of a waking tab
++
++## Status
++
++Accepted for the stable terminal.
++
++## Context
++
++Waking an idle tab starts a new PTY in its saved directory. The previous shell's output belongs in the primary grid's history. The new shell owns its cursor and screen.
++
++## Evidence
++
++On Windows x64 with Pebrel 2.5.9, a PowerShell tab slept after 308 seconds. Its replacement started with nine history rows. The PTY sent ED2 at byte 32 and ED3 at byte 36, before the first OSC 133 prompt mark at byte 339. History dropped to zero. A directory listing and a separate stdout marker both disappeared. [Windows trace](https://github.com/Kuddev/pebrel/actions/runs/44496914899)
++
++## Decision
++
++Hold the bounded snapshot during Windows PTY startup. Install it once, after the first primary-screen ED3 has run or immediately before recording the first primary prompt. If the shell has already printed a banner, retain its rows and fill the remaining history capacity with the newest saved rows.
++
++## Rejected alternatives
++
++Ignoring ED3 would change explicit history clearing. A timer would depend on shell and machine startup time.
++
++## Consequences
++
++The host can initialize a clean screen and later clears operate normally. Unix PTYs still receive the snapshot before reading output. The in-memory snapshot has one owner throughout the handover.
++
++## Validation
++
++The VT cases cover every split of the captured ED2/ED3 pair, an alternate-screen clear, a later explicit clear and a startup banner with limited history capacity. The original Windows issue also checks a clean workspace restart. [Issue #992](https://github.com/Kuddev/pebrel/issues/992)
++
++## Supersedes
++
++The Windows restore timing in the [local tab hibernation decision](../../pebrel_app/gpui_shell/workspace/2026-11-14-local-tab-hibernation.md).
++
++## Revisit when
++
++The Windows PTY exposes an explicit startup-complete boundary before shell output.
+```
+
+**File**: `architecture/notes/pebrel_terminal/tty/2026-11-12-windows-powershell-conpty-host.md` (added, +64/-0)
+```diff
+@@ -0,0 +1,64 @@
++# Select the console host per Windows shell
++
++## Status
++
++Implemented as a compatibility rule for the configuration reported in #958.
++
++## Context
++
++Pebrel normally starts the bundled OpenConsole because it handles viewport
++resizes better than older system ConPTY hosts. Windows PowerShell 5.1 with
++PSReadLine 2.0.0 can leave colored cells after backspacing on Windows 10 22H2.
++The terminal must retain the explicit background colors that applications draw.
++
++## Evidence
++
++The [Windows 10 report](https://github.com/Kuddev/pebrel/issues/958) reproduced
++with `-NoLogo -NoProfile`. The same profile and shell cleared the cells
++normally when the reporter [selected system ConPTY](https://github.com/Kuddev/pebrel/issues/958#issuecomment-6815114024).
++On [Windows Server 2022](https://github.com/Kuddev/pebrel/actions/runs/43151886039),
++both hosts cleared the cells with the expected background in short and
++wrapped input tests. That capture did not identify the incorrect Windows 10
++byte sequence.
++
++## Decision
++
++On build 19045, use system ConPTY by default for a directly launched
++`powershell.exe`. Match the executable selected for launch, including the
++default shell. Keep the bundled host as the default for other shells and builds.
++Explicit `openconsole` on/off values take precedence.
++
++The terminal I/O loop derives DA1 suppression from the live PTY. A settings
++preference cannot establish that the bundled host was loaded and its first
++query answered, especially when the runtime files are missing.
++
++## Rejected alternatives
++
++- Replace ANSI black with the default background during erasure. The terminal
++  cannot distinguish an intentionally colored blank from this console defect.
++- Disable the bundled host for all Windows 10 applications. The evidence
++  concerns Windows PowerShell, and other programs benefit from the bundled host.
++
++## Consequences
++
++New Windows PowerShell sessions on the affected build use the same backend
++as `openconsole=off` without editing settings. If system ConPTY rejects
++Win32 input mode, the existing flag negotiation uses its VT input path.
++An already running console retains its original host.
++
++## Validation
++
++The selector tests cover the affected build, explicit overrides, and the
++unchanged defaults for PowerShell 7, CMD, WSL, Bash, Server 2022 and Windows 11.
++For Windows 10 22H2 acceptance, launch Windows PowerShell in a fresh tab with
++automatic host selection, type and erase short and wrapped input, and verify
++both the selected host and the visible cell backgrounds.
++
++## Supersedes
++
++None.
++
++## Revisit when
++
++A Win10 22H2 capture identifies the offending operation or a verified
++OpenConsole build fixes the erase behavior in that configuration.
+```
+
+**File**: `mobile/android/app/preview-proguard-rules.pro` (modified, +13/-0)
+```diff
+@@ -71,3 +71,16 @@
+ -keep interface kotlinx.coroutines.Deferred { *; }
+ -keep interface kotlinx.coroutines.CoroutineScope { *; }
+ -keep interface kotlinx.coroutines.Job { *; }
++
++# Native attachment acceptance observes the real activity/repository across the test APK boundary.
++-keepclassmembers class io.github.kuddev.pebrel.mobile.session.SessionRepository {
++    public java.lang.String ssh(io.github.kuddev.pebrel.mobile.connection.HostProfile, char[], io.github.kuddev.pebrel.mobile.connection.RemoteAttachment);
++    public static java.lang.String ssh$default(...);
++    public void closeAll();
++    public kotlinx.coroutines.flow.MutableStateFlow getDrafts();
++    java.util.concurrent.ConcurrentHashMap sshConnections;
++}
++-keepclassmembers class io.github.kuddev.pebrel.mobile.session.LocalSession {
++    public java.lang.String getTitle();
++    public io.github.kuddev.pebrel.mobile.connection.SftpClient getFiles();
++}
+```
+
+**File**: `mobile/android/app/src/androidTest/java/io/github/kuddev/pebrel/mobile/SshAttachmentLifecycleTest.kt` (added, +219/-0)
+```diff
+@@ -0,0 +1,219 @@
++package io.github.kuddev.pebrel.mobile
++
++import android.content.ContentValues
++import android.content.Intent
++import android.os.Environment
++import android.provider.MediaStore
++import androidx.test.ext.junit.runners.AndroidJUnit4
++import androidx.test.platform.app.InstrumentationRegistry
++import androidx.test.uiautomator.By
++import androidx.test.uiautomator.UiDevice
++import androidx.test.uiautomator.Until
++import io.github.kuddev.pebrel.mobile.connection.HostProfile
++import io.github.kuddev.pebrel.mobile.connection.SshConnection
++import io.github.kuddev.pebrel.mobile.session.SessionRepository
++import kotlinx.coroutines.*
++import org.junit.Assert.*
++import org.junit.Test
++import org.junit.runner.RunWith
++import java.io.File
++import java.util.UUID
++
++/** Real Activity, DocumentsUI, terminal and OpenSSH/SFTP; all input data is synthetic. */
++@RunWith(AndroidJUnit4::class)
++class SshAttachmentLifecycleTest {
++    private val instrumentation = InstrumentationRegistry.getInstrumentation()
++    private val context = instrumentation.targetContext
++    private val device = UiDevice.getInstance(instrumentation)
++    private val repository get() = (context.applicationContext as PebrelApplication).sessions
++    private val args get() = InstrumentationRegistry.getArguments()
++    private val host get() = HostProfile("resume-fixture", "Resume fixture", args.getString("sshHost") ?: "10.0.2.2",
++        args.getString("sshPort")?.toInt() ?: 2222, args.getString("sshUser") ?: "pebreltest",
++        fingerprint = requireNotNull(args.getString("sshFingerprint")))
++
++    private suspend fun await(stage: String, condition: () -> Boolean) {
++        try { withTimeout(20_000) { while (!condition()) delay(50) } }
++        catch (failure: TimeoutCancellationException) { throw AssertionError(stage, failure) }
 +    }
 +
-     fn record_owner(&mut self, event: &AiHookEvent) {
-         if let Some(owner) = &mut self.owner {
-             owner.pid = owner.pid.or(event.agent_pid);
-@@ -292,8 +315,12 @@ impl AgentActivity {
-             if owner.bridge_instance.is_none() {
-                 owner.bridge_instance = event.bridge_instance.clone();
-             }
--            if event.session_id.is_some() {
--                owner.session = event.session_id.clone();
-+            if let Some(session_id) = event.session_id.as_deref() {
-+                if owner.session.as_deref() != Some(session_id) || owner.antigravity_lease.is_none()
-+                {
-+                    owner.antigravity_lease = Self::antigravity_lease_for(event);
-+                }
-+                owner.session = Some(session_id.to_owned());
-             }
-         } else {
-             self.owner = Some(Owner {
-@@ -302,6 +329,7 @@ impl AgentActivity {
-                 pid: event.agent_pid,
-                 remote_process: event.remote_process.clone(),
-                 bridge_instance: event.bridge_instance.clone(),
-+                antigravity_lease: Self::antigravity_lease_for(event),
-             });
++    private fun launch(): MainActivity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
++        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)) as MainActivity
++
++    private fun label(resource: Int) = context.getString(resource)
++    private fun clickText(resource: Int) {
++        val item = device.wait(Until.findObject(By.text(label(resource))), 5_000)
++        assertNotNull("Missing ${label(resource)}", item)
++        item.click()
++    }
++    private fun clickDescription(resource: Int) {
++        val item = device.wait(Until.findObject(By.desc(label(resource))), 5_000)
++        assertNotNull("Missing ${label(resource)}", item)
++        item.click()
++    }
++    private fun evidence(name: String) {
++        // The test runner uninstalls its APKs before the host collects evidence.
++        val root = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
++            "pebrel-attachment-lifecycle").apply { check(isDirectory || mkdirs()) }
++        check(device.takeScreenshot(File(root, "$name.png")))
++        File(root, "$name.json").writeText(org.json.JSONObject().put("stage", name)
++            .put("sessions", org.json.JSONArray(repository.sessions.value.map {
++                org.json.JSONObject().put("id", it.id).put("status", it.status)
++                    .put("terminalIdentity", System.identityHashCode(it.terminal))
++            })).toString(2))
++    }
++
++    private fun document(large: Boolean = false): Pair<android.net.Uri, String> {
++        val name = "pebrel-attachment-${UUID.randomUUID()}.txt"
++        val uri = checkNotNull(context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,
++            ContentValues().apply {
++                put(MediaStore.MediaColumns.DISPLAY_NAME, name)
++                put(MediaStore.MediaColumns.MIME_TYPE, "text/plain")
++                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
++                put(MediaStore.MediaColumns.IS_PENDING, 1)
++            }))
++        context.contentResolver.openOutputStream(uri)!!.use { output ->
++            if (large) {
++                val chunk = ByteArray(64 * 1024) { 65 }
++                repeat(240) { output.write(chunk) }
++            } else output.write("first picker upload\n".toByteArray())
++        }
++        context.contentResolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
++        return uri to name
++    }
++
++    private fun selectDocument(name: String) {
++        var item = device.wait(Until.findObject(By.text(name)), 5_000)
++        if (item == null) {
++            val drawer = device.findObject(By.desc("Show roots")) ?: device.findObject(By.desc("Open navigation drawer"))
++            drawer?.click()
++            device.wait(Until.findObject(By.text("Downloads")), 3_000)?.click()
++            item = device.wait(Until.findObject(By.text(name)), 5_000)
++        }
++        assertNotNull("Synthetic document is available in DocumentsUI", item)
++        item.click()
++    }
++
++    private suspend fun fixture(filesPage: Boolean = 
+```
+
+**File**: `mobile/android/app/src/main/java/io/github/kuddev/pebrel/mobile/connection/SshConnection.kt` (modified, +1/-0)
+```diff
+@@ -65,6 +65,7 @@ class SshConnection(
+         progress(SshStage.OPENING_SHELL)
+         session().openPtyExec(command, columns, rows, cellWidth, cellHeight)
+     }
++    fun probe() = session().probe()
+     fun query(command: String): JSONObject {
+         val result = session().query(command)
+         return JSONObject().put("status", result.substringBefore('\n').toInt())
+```
+
+---
+
+### Incident Patch 2: `7f6a4902` (2026-11-24)
+**Commit Message**: fix(terminal): keep cursor on its logical line during width reflow
+
+The cursor anchor counted blank logical lines and treated the start of a
+wrapped line below the cursor as the anchor itself. Narrowing across a wrap
+boundary therefore moved the cursor one logical line down per drag tick (or
+left it on the wrong row), so later cursor-relative repaints landed off the
+prompt.
+
+Anchor by non-empty logical lines only: reflow drops blank rows, while
+non-empty lines keep their identity and order. Restore the cursor to the
+same logical line and column across every intermediate width.
+
+Regression test covers a scrolled-back grid through 80 to 40 and back.
+
+Refs #1091.
+
+**File**: `pebrel_terminal/src/grid/resize.rs` (modified, +56/-18)
+```diff
+@@ -542,11 +542,34 @@ impl<T: GridCell + Default + PartialEq> Grid<T> {
          }
      }
-```
-
-**File**: `pebrel_app/src/ai_hook/local.rs` (modified, +1/-1)
-```diff
-@@ -7,7 +7,7 @@ use serde_json::{Value, json};
  
- use super::{CLAUDE_EVENTS, HELPER_ARGS, is_helper_executable, is_helper_shell_command};
- 
--mod antigravity;
-+pub(super) mod antigravity;
- mod claude_style;
- mod codex_hooks;
- mod codex_notify;
-```
-
-**File**: `pebrel_app/src/ai_hook/local/antigravity.rs` (modified, +2/-2)
-```diff
-@@ -15,8 +15,8 @@ const GROUP: &str = "pebrel";
- const EVENTS: &[(&str, &str)] =
-     &[("SessionStart", "session-start"), ("PreInvocation", "tool-complete"), ("Stop", "done")];
- 
--pub(super) fn directory() -> Option<PathBuf> {
--    Some(crate::platform::dirs::home_dir()?.join(".gemini/antigravity-cli"))
-+pub(in crate::ai_hook) fn directory() -> Option<PathBuf> {
-+    Some(crate::platform::dirs::home_dir()?.join(".gemini").join("antigravity-cli"))
- }
- 
- pub(super) fn path() -> Option<PathBuf> {
-```
-
-**File**: `pebrel_app/src/ai_hook/native_events.rs` (modified, +486/-0)
-```diff
-@@ -1,8 +1,133 @@
- //! Native lifecycle hooks that carry their event in the helper argv.
-+use std::collections::{HashMap, VecDeque};
-+use std::io::{BufRead, BufReader, ErrorKind, Read};
-+use std::path::{Component, Path, PathBuf};
-+use std::sync::{LazyLock, Mutex, mpsc};
-+use std::time::{Duration, Instant};
-+
- use serde_json::Value;
- 
- use super::payload::{attention_message, context_string};
- use super::{AiHookKind, AiTurnOutcome, AttentionKind};
-+use crate::platform::regular_file::{
-+    RegularProbe, is_dir_and_ancestors_no_symlink, is_dir_no_symlink, open_regular_under_root,
-+    paths_equal_lexically, probe_regular_under_root,
-+};
-+
-+const MAX_TRACKED_ANTIGRAVITY_CONVERSATIONS: usize = 64;
-+const MAX_TRANSCRIPT_LINE_BYTES: u64 = 256 * 1024;
-+const MAX_BRAIN_SCAN_DIRS: usize = 4_096;
-+const SUBAGENT_PROBE_TIMEOUT: Duration = Duration::from_millis(200);
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub(super) enum AntigravityVerdict {
-+    Primary,
-+    Subagent,
-+    Unverified,
-+}
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+enum CachedConversation {
-+    Subagent,
-+    NonSystemStepZero,
-+}
-+
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+enum BrainScan {
-+    RegisteredSubagent,
-+    NotFoundComplete,
-+    Incomplete,
-+}
-+
-+static ANTIGRAVITY_CONVERSATIONS: LazyLock<Mutex<VecDeque<(PathBuf, CachedConversation)>>> =
-+    LazyLock::new(|| Mutex::new(VecDeque::new()));
-+static ACTIVE_ANTIGRAVITY_FOREGROUND: LazyLock<Mutex<HashMap<String, usize>>> =
-+    LazyLock::new(|| Mutex::new(HashMap::new()));
-+static PROBE_WORKER: LazyLock<ProbeWorker> = LazyLock::new(ProbeWorker::new);
-+
-+#[derive(Debug)]
-+pub(in crate::ai_hook) struct AntigravityForegroundLease {
-+    session_id: String,
-+}
-+
-+impl AntigravityForegroundLease {
-+    pub(in crate::ai_hook) fn acquire(session_id: &str) -> Self {
-+        let mut active =
-+            ACTIVE_ANTIGRAVITY_FOREGROUND.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-+        *active.entry(session_id.to_owned()).or_insert(0) += 1;
-+        Self { session_id: session_id.to_owned() }
-+    }
-+}
-+
-+impl Clone for AntigravityForegroundLease {
-+    fn clone(&self) -> Self {
-+        Self::acquire(&self.session_id)
-+    }
-+}
-+
-+impl Drop for AntigravityForegroundLease {
-+    fn drop(&mut self) {
-+        let mut active =
-+            ACTIVE_ANTIGRAVITY_FOREGROUND.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
-+        if let Some(count) = active.get_mut(&self.session_id) {
-+            *count = count.saturating_sub(1);
-+            if *count == 0 {
-+                active.remove(&self.session_id);
-+            }
++    /// Whether every cell in this logical line is blank.
++    ///
++    /// Reflow drops blank rows, which makes the number of blank logical lines
++    /// below the cursor unstable. Anchors therefore count only non-empty
++    /// logical lines; those keep their identity and order.
++    fn logical_line_is_empty(&self, end: Line) -> bool {
++        let topmost = self.topmost_line();
++        let mut line = end;
++        while line > topmost && self.has_wrapline(line - 1) {
++            line -= 1;
 +        }
-+    }
-+}
 +
-+fn is_confirmed_antigravity_foreground(session_id: &str) -> bool {
-+    ACTIVE_ANTIGRAVITY_FOREGROUND
-+        .lock()
-+        .unwrap_or_else(|poisoned| poisoned.into_inner())
-+        .get(session_id)
-+        .copied()
-+        .unwrap_or(0)
-+        > 0
-+}
-+
-+#[cfg(test)]
-+std::thread_local! {
-+    static TEST_TRUSTED_BRAIN_ROOT: std::cell::RefCell<Option<PathBuf>> =
-+        const { std::cell::RefCell::new(None) };
-+}
-+
-+type ProbeJob = Box<dyn FnOnce() + Send>;
-+
-+struct ProbeWorker {
-+    tx: Option<mpsc::SyncSender<ProbeJob>>,
-+}
-+
-+impl ProbeWorker {
-+    fn new() -> Self {
-+        let (tx, rx) = mpsc::sync_channel::<ProbeJob>(8);
-+        let spawned = std::thread::Builder::new()
-+            .name("pebrel-agy-probe".into())
-+            .spawn(move || {
-+                while let Ok(job) = rx.recv() {
-+                    job();
-+                }
-+            })
-+            .is_ok();
-+        Self { tx: spawned.then_some(tx) }
++        while line <= end {
++            if !self[line].is_clear() {
++                return false;
++            }
++            line += 1;
++        }
++        true
 +    }
 +
-+    fn run<T: Send + 'static>(
-+        &self,
-+        timeout: Duration,
-+        job: impl FnOnce() -> T + Send + 'static,
-+    ) -> Option<T> {
-+        let tx = self.tx.as_ref()?;
-+        let (reply_tx, reply_rx) = mpsc::sync_channel(1);
-+        tx.try_send(Box::new(move || {
-+            let _ = reply_tx.send(job());
-+        }))
-+        .ok()?;
-+        reply_rx.recv_timeout(timeout).ok()
-+    }
-+}
+     /// Record where the cursor sits relative to the *content*, so it can be found
+     /// again after the rows underneath it have been split or merged.
+     ///
+-    /// Returns `None` when the cursor is outside the viewport, which leaves the
+-    /// existing bookkeeping in charge rather than guessing.
++    /// Returns `None` when the cursor is outside the viewport, or when its own
++    /// logical line is blank. Reflow drops blank rows, so an anchor that counts
++    /// them cannot be located again; the existing bookkeeping stays in charge
++    /// rather than guessing.
+     fn cursor_anchor(&self) -> Option<CursorAnchor> {
+         let cursor = self.cursor.point;
+         if cursor.line < Line(0) || cursor.line > self.bottommost_line() {
+@@ -564,22 +587,26 @@ impl<T: GridCell + Default + PartialEq> Grid<T> {
+             offset += self.logical_width(start);
+         }
  
- pub(super) struct NativeEvent {
-     pub kind: AiHookKind,
-@@ -80,6 +205,367 @@ fn antigravity_outcome(payload: &Value) -> AiTurnOutcome {
+-        // Find the logical line's last row, then count the logical lines below
+-        // it. Reflow splits and merges rows *within* a logical line and never
+-        // moves a hard line break, so this count is what survives it — physical
+-        // row indices do not. Counting from the bottom also makes it immune to
++        // Find the logical line's last row, then count the non-empty logical
++        // lines below it. Reflow splits and merges rows *within* a logical line
++        // and never moves a hard line break, so non-empty logical lines are the
++        // unit that survives it — physical row indices do not, and blank lines
++        // are dropped. Counting from the bottom also makes it immune to
+         // scrollback truncation, which only ever drops the oldest rows.
+         let bottommost = self.bottommost_line();
+         let mut end = cursor.line;
+         while end < bottommost && self.has_wrapline(end) {
+             end += 1;
+         }
++        if self.logical_line_is_empty(end) {
++            return None;
++        }
+ 
+         let mut logical_lines_below = 0;
+         let mut line = end + 1;
+         while line <= bottommost {
+             // Every logical line ends in exactly one row without a wrap flag.
+-            if !self.has_wrapline(line) {
++            if !self.has_wrapline(line) && !self.logical_line_is_empty(line) {
+                 logical_lines_below += 1;
+             }
+             line += 1;
+@@ -594,22 +621,32 @@ impl<T: GridCell + Default + PartialEq> Grid<T> {
+         let topmost = self.topmost_line();
+         let bottommost = self.bottommost_line();
+ 
+-        // Walk up from the bottom of the buffer until `logical_lines_below`
+-        // logical lines have been passed; the next row up ends the anchored one.
+-        let mut end = bottommost;
++        // Walk up from the bottom of the buffer until the non-empty logical
++        // lines below the anchor have been passed. Blank lines are skipped:
++        // their number is not preserved by reflow, while non-empty lines and
++        // their order are.
++        let mut end = None;
+         let mut seen = 0;
+-        while seen < anchor.logical_lines_below {
+-            if !self.has_wrapline(end) {
++        let mut line = bottommost;
++        loop {
++            if !self.has_wrapline(line) && !self.logical_line_is_empty(line) {
+                 seen += 1;
++                if seen > anchor.logical_lines_below {
++                    end = Some(line);
++                    break;
++                }
+             }
+ 
+-            if end == topmost {
+-                // The anchored line is no longer in the buffer; leave the
+-                // cursor where the reflow put it rather than inventing a spot.
+-                return;
++            if line == topmost {
++                break;
+             }
+-            end -= 1;
++            line -= 1;
+         }
++        let Some(end) = end else {
++            // The anchored line is no longer in the buffer; leave the cursor
++            // where the reflow put it rather than inventing a spot.
++            return;
++        };
+ 
+         // Then back up to that logical line's first row and walk down through it,
+         // spending the recorded offset one row at a time.
+@@ -651,7 +688,8 @@ impl<T: GridCell + Default + PartialEq> Grid<T>
+```
+
+**File**: `pebrel_terminal/src/grid/tests.rs` (modified, +40/-0)
+```diff
+@@ -556,6 +556,46 @@ fn grow_reflow_multiline() {
      }
  }
  
-+/// Antigravity runs subagents inside the primary CLI process, firing the same
-+/// global `SessionStart`, `PreInvocation` and `Stop` hooks while scrubbing
-+/// internal parent fields from external JSON payloads. Require positive primary
-+/// verification when local path metadata is supplied so subagents and unverified
-+/// envelopes (timeout, full queue, symlinked roots, incomplete scans) never
-+/// replace foreground pane ownership.
-+pub(super) fn classify_antigravity_envelope(
-+    payload: &Value,
-+    conversation_id: Option<&str>,
-+    local_transport: bool,
-+) -> AntigravityVerdict {
-+    classify_antigravity_envelope_with_worker(
-+        payload,
-+        conversation_id,
-+        local_transport,
-+        &trusted_antigravity_brain_roots(),
-+        &PROBE_WORKER,
-+        SUBAGENT_PROBE_TIMEOUT,
-+    )
++/// Reflow must keep the cursor on the logical line it was editing in both
++/// directions, even when the line below the cursor also becomes multi-row.
++///
++/// Anchors used to count blank lines and to treat a wrapped line below the
++/// cursor as the anchor itself, which moved the cursor one logical line down
++/// per width step — the shell's cursor queries then reported a row below the
++/// real prompt. Regression for issue #1091.
++#[test]
++fn reflow_keeps_cursor_on_its_logical_line_while_scrolled_back() {
++    let mut grid = Grid::<Cell>::new(6, 80, 400);
++    for n in 0..120 {
++        let id = format!("L{n:04}");
++        let text: Vec<char> = format!("{id}{}", "x".repeat(70 - id.len())).chars().collect();
++        for (col, ch) in text.into_iter().enumerate() {
++            grid[Line(5)][Column(col)] = cell(ch);
++        }
++        grid.scroll_up(&(Line(0)..Line(6)), 1);
++    }
++    grid.scroll_display(Scroll::Delta(30));
++    grid.cursor.point = Point::new(Line(3), Column(10));
++
++    let id_at_cursor = |grid: &Grid<Cell>| -> String {
++        (0..5).map(|c| grid[grid.cursor.point.line][Column(c)].c).collect()
++    };
++    let id = id_at_cursor(&grid);
++    assert_eq!(id, "L0118");
++
++    // Every intermediate width a drag would observe, down across the wrap
++    // boundary and back up again.
++    for cols in (40..80).rev().chain(41..=80) {
++        grid.resize_conpty(true, 6, cols);
++        assert_eq!(id_at_cursor(&grid), id, "cursor left its logical line at {cols} columns");
++        assert_eq!(
++            grid.cursor.point.column,
++            Column(10),
++            "cursor moved inside its logical line at {cols} columns"
++        );
++    }
 +}
 +
-+f
+ #[test]
+ fn grow_reflow_disabled() {
+     let mut grid = Grid::<Cell>::new(2, 2, 0);
 ```
 
-**File**: `pebrel_app/src/ai_hook/native_events/subagent_tests.rs` (added, +745/-0)
+---
+
+### Incident Patch 3: `8257f95d` (2026-12-01)
+**Commit Message**: Merge pull request #1141 from Kuddev/fix/issue1134-admin-workspace-main-cxx-20261201
+
+Restore administrator workspaces without mixing privilege scopes
+
+**File**: `architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md` (added, +93/-0)
 ```diff
-@@ -0,0 +1,745 @@
-+use std::sync::{Arc, Condvar, Mutex};
+@@ -0,0 +1,93 @@
++# Separate automatic administrator workspaces
 +
-+use serde_json::json;
++## Status
 +
-+use super::*;
-+use crate::ai_agents::AgentStatus;
-+use crate::ai_hook::lifecycle::AgentActivity;
-+use crate::ai_hook::{AiHookEvent, parse_envelope, parse_remote_envelope};
++Implemented for review on 2026-12-01. The stable implementation passed actual
++Windows x64 and ARM64 product round trips; main integration validation is pending.
 +
-+static TEST_PROBE_MUTEX: Mutex<()> = Mutex::new(());
++## Context
 +
-+fn temp_brain_root() -> (tempfile::TempDir, PathBuf) {
-+    let temp = tempfile::tempdir().unwrap();
-+    let base = if is_dir_and_ancestors_no_symlink(temp.path()) {
-+        temp.path().to_path_buf()
-+    } else {
-+        // Resolve system symlinks such as `/var -> /private/var` on macOS temp roots.
-+        std::fs::canonicalize(temp.path()).unwrap()
-+    };
-+    let brain = base.join(".gemini").join("antigravity-cli").join("brain");
-+    std::fs::create_dir_all(&brain).unwrap();
-+    (temp, brain)
-+}
++Issue #1134 reports that an administrator launch on Windows 2.6.3 never restores
++its tabs after exit, restart or power loss even with session restoration enabled.
++The ordinary-session isolation rule also prevented any automatic administrator
++checkpoint. The update transaction was the only persistent privileged snapshot.
 +
-+fn with_trusted_brain_root<R>(brain_root: &Path, f: impl FnOnce() -> R) -> R {
-+    let _guard = TEST_PROBE_MUTEX.lock().unwrap_or_else(|e| e.into_inner());
-+    struct Reset;
-+    impl Drop for Reset {
-+        fn drop(&mut self) {
-+            TEST_TRUSTED_BRAIN_ROOT.with(|slot| *slot.borrow_mut() = None);
-+        }
++## Evidence
++
++The stable startup passes elevation as a request for one fresh terminal. Startup
++geometry returns before loading a privileged window, and SessionPersistence skips
++its normal writer whenever elevation is detected. PR #1083 removes these guards
++but would make ordinary and administrator windows replace the same session.json.
++Its review requests separate ownership and preservation of update handoff.
++
++## Decision
++
++Keep ordinary automatic workspaces in the existing profile session.json. Resolve
++administrator automatic storage from the real process token into a separate
++PebrelAdminWorkspaces root under the native ProgramData known folder. The existing
++administrator update adapter and this new consumer share one protected-directory
++implementation with separate namespace roots. Keep the update namespace, scope hash
++and permission policy intact.
++
++The native scope includes token SID and canonical executable/configuration paths.
++Administrator/SYSTEM ownership, protected DACL, high integrity label, persistent
++ACL filesystem and reparse-point/ancestor checks remain authoritative. Ordinary
++writable snapshots are never imported into administrator startup. Cache only a
++successfully prepared path for the process; checkpointing does not repeat native
++ACL validation. Temporary files inherit the protected directory's permissions and
++are atomically replaced using the existing state writer.
++
++Route automatic load, checkpoint, final save, boot-attempt recording and crash-loop
++quarantine through the selected store. Plain startup restores that store; explicit
++command/directory, hold and elevated handover launches keep their fresh-window
++semantics. Explicit independent instances on main remain unsaved in both
++privilege scopes and never load either automatic store. Geometry is read from the same selected snapshot. An armed administrator
++update receives its existing transaction checkpoint in addition to the automatic
++workspace; ordinary update reads retain their ordinary-file contract. Both writes
++are attempted even if one fails. Track which sink saved the current snapshot and
++retry only the unsuccessful sink, including unchanged or empty-checkpoint retries.
++Bind update acknowledgement to a monotonic snapshot revision: returning from B to
++an already saved A still rewrites an update that accepted B. An unarmed check
++also acknowledges its current revision and keeps unchanged checkpoints free of I/O.
++Report both failures when both stores fail; a failed final save never latches quit.
++
++## Rejected alternatives
++
++- Removing elevation checks while retaining one profile snapshot: two privilege
++  scopes overwrite each other's tabs and ordinary bytes become startup authority.
++- Using a new filename in the ordinary settings folder: ordinary processes could
++  still replace the privileged startup commands.
++- Reimplementing Windows ACL creation for sessions: duplicates the already audited
++  update policy and its native error handling.
++- Using scheduled-workspace.json for every checkpoint: conflates user startup state
++  with the lifetime and authorization of a particular update transaction.
++
++## Consequences
++
++Ordinary and administrator windows restore their own layouts. Administrator
++snapshots from previous versions do not exist to migrate. Changing executable or
++configuration scope chooses another protected store. A permission or token-query
++failure is logged and returned to the save caller; it never selects ordinary
++storage as a fallback. Other administrators and SYSTEM remain trusted, matching
++the existing update directory policy.
++
++## Validation
++
++Focused tests exercise token-selection failures, separate persistence in both close
++orders, checkpoint recovery before final exit, and preserved scheduled-update
++snapshots. Existing protected-directory tests retain actual Windows creation,
++owner/DACL/integrity rejection and inherited labels. Release acceptance must run
++these tests on Windows x64 and ARM64 and exercise ordinary and elevated product
++save/restart and forced-termination recovery with independent synthetic profiles.
++
++## Supersedes
++
++Extends the ordinary-session isolation decision in
++[the elevated residency note](../../gpui_shell/workspace/windowing/2026-11-27-elevated-residency.md)
++by adding a distinct protected automatic workspace. Control-plane and resident
++handover isolation remain wi
+```
+
+**File**: `pebrel_app/AGENTS.md` (modified, +2/-0)
+```diff
+@@ -47,3 +47,5 @@
+ - 登录项的启动意图、首窗静默与显式独立实例的运行时和会话归属见 [`启动边界`](../architecture/notes/pebrel_app/platform/startup/)。
+ 
+ - 全局快捷键的注册事务、事件分派与普通窗口显隐见 [`global window toggle`](../architecture/notes/pebrel_app/gpui_shell/workspace/2026-11-30-global-window-toggle.md)。
++
++- Windows 管理员自动会话使用独立受保护目录，普通/管理员存储选择及更新快照边界见 [`管理员会话`](../architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md)。
+```
+
+**File**: `pebrel_app/src/gpui_shell/workspace/session_persistence.rs` (modified, +151/-22)
+```diff
+@@ -14,6 +14,10 @@ pub(super) struct SessionPersistence {
+     saved: Option<Session>,
+     quitting: bool,
+     isolated: bool,
++    transient: bool,
++    latest_revision: u64,
++    /// Last snapshot revision either persisted to an armed update or checked unarmed.
++    update_checkpoint_revision: Option<u64>,
+ }
+ 
+ impl Default for SessionPersistence {
+@@ -23,6 +27,9 @@ impl Default for SessionPersistence {
+             saved: None,
+             quitting: false,
+             isolated: crate::platform::startup::instance::is_private(),
++            transient: crate::platform::startup::instance::explicitly_requested(),
++            latest_revision: 0,
++            update_checkpoint_revision: None,
+         }
+     }
+ }
+@@ -34,13 +41,18 @@ impl SessionPersistence {
+     }
+ 
+     pub(super) fn update_windows(&self) -> std::io::Result<Vec<Session>> {
+-        // 管理员只在显式更新事务中落盘；commit 会在授权安装前持久保存这份内存快照。
++        // An explicit administrator update can use the current process snapshot before
++        // its first successful automatic checkpoint. Ordinary updates use saved state.
+         (if self.isolated { &self.latest } else { &self.saved })
+             .clone()
+             .ok_or_else(|| std::io::Error::other("No durable workspace snapshot"))?
+             .into_update_windows()
+     }
+ 
++    fn update_checkpoint_is_current(&self) -> bool {
++        !self.isolated || self.update_checkpoint_revision == Some(self.latest_revision)
 +    }
-+    TEST_TRUSTED_BRAIN_ROOT.with(|slot| *slot.borrow_mut() = Some(brain_root.to_path_buf()));
-+    let _reset = Reset;
-+    f()
-+}
 +
-+fn write_antigravity_transcript(brain: &Path, id: &str, source: &str, step_type: &str) -> PathBuf {
-+    let logs = brain.join(id).join(".system_generated").join("logs");
-+    std::fs::create_dir_all(&logs).unwrap();
-+    let step = json!({"step_index": 0, "source": source, "type": step_type}).to_string();
-+    let content = format!("{step}\n");
-+    std::fs::write(logs.join("transcript.jsonl"), &content).unwrap();
-+    let full = logs.join("transcript_full.jsonl");
-+    std::fs::write(&full, &content).unwrap();
-+    full
-+}
+     pub(super) fn cancel_quit(&mut self) {
+         self.quitting = false;
+     }
+@@ -58,6 +70,21 @@ impl SessionPersistence {
+         current: Option<Session>,
+         reason: SaveReason,
+         write: impl FnOnce(&Session) -> std::io::Result<()>,
++    ) -> std::io::Result<()> {
++        self.save_with_sinks(
++            current,
++            reason,
++            write,
++            crate::update_download::handoff::checkpoint_scheduled,
++        )
++    }
 +
-+fn write_subagent_record(brain: &Path, parent_id: &str, child_id: &str) {
-+    let subagents_dir = brain.join(parent_id).join(".system_generated").join("subagents");
-+    std::fs::create_dir_all(&subagents_dir).unwrap();
-+    std::fs::write(
-+        subagents_dir.join(format!("{child_id}.json")),
-+        json!({"conversationId": child_id, "state": "SUBAGENT_STATE_ALIVE"}).to_string(),
++    fn save_with_sinks(
++        &mut self,
++        current: Option<Session>,
++        reason: SaveReason,
++        write: impl FnOnce(&Session) -> std::io::Result<()>,
++        update_checkpoint: impl FnOnce(&Session) -> std::io::Result<bool>,
+     ) -> std::io::Result<()> {
+         let retry_checkpoint = reason == SaveReason::Checkpoint
+             && current.as_ref().is_none_or(|session| session.tabs.is_empty());
+@@ -77,7 +104,10 @@ impl SessionPersistence {
+                     current.filter(|session| !session.tabs.is_empty()).or_else(|| {
+                         self.latest
+                             .as_ref()
+-                            .filter(|latest| self.saved.as_ref() != Some(latest))
++                            .filter(|latest| {
++                                self.saved.as_ref() != Some(latest)
++                                    || !self.update_checkpoint_is_current()
++                            })
+                             .cloned()
+                     })
+                 },
+@@ -91,28 +121,64 @@ impl SessionPersistence {
+         if !retry_checkpoint {
+             session.clean_exit = matches!(reason, SaveReason::WindowClose | SaveReason::Quit);
+         }
++        if self.latest.as_ref() != Some(&session) {
++            self.latest_revision = self.latest_revision.wrapping_add(1);
++            if self.latest_revision == 0 {
++                self.update_checkpoint_revision = None;
++            }
++        }
+         self.latest = Some(session.clone());
+-        if self.saved.as_ref() == Some(&session) {
++        if self.saved.as_ref() == Some(&session) && self.update_checkpoint_is_current() {
++            self.quitting |= reason == SaveReason::Quit && !system_ending;
++            return Ok(());
++        }
++        if self.transient {
+             self.quitting |= reason == SaveReason::Quit && !system_ending;
+             return Ok(());
+         }
+         // A failed final write is cancellable: windows stay live and subsequent
+         // checkpoints must still be able to save newly confirmed identities.
+-        if self.isolated {
+-            // 未预约更新时只记忆当前会话，绝不写入普通会话文件或开启常规管理员恢复。
+-            if !crate::update_download::handoff::checkpoint_scheduled(&session)? {
+-                self.quitting |= reason == SaveReason::Quit && !system_ending;
+-                return Ok(());
++        let update_result = if !self.update_checkpoint_is_current() {
++            let result = update_checkpoint(&session);
++            if result.is_ok() {
++                self.update_checkpoint_revision = Some(self.latest_revision);
+             }
++            result.map(|_| ())
+         } else {
+-            write(&session)?;
++            Ok(())
++        };
++        // An update transaction cannot prevent a valid automatic checkpoint.
++        // Remember each successful sink so retrying the other does not rewrite it.
++        let write_result =
++            if self.saved.as_ref() == Some(&session) { Ok(()) } else { write(&session) };
++        if write_result.is_ok() {
++            self.saved = Some(session);
++
+```
+
+**File**: `pebrel_app/src/gpui_shell/workspace/session_persistence/scope_native_tests.rs` (added, +144/-0)
+```diff
+@@ -0,0 +1,144 @@
++//! Real process checkpoint/termination/restart against the selected native store.
++use super::{SaveReason, SessionPersistence};
++use crate::session::{Session, TabSession};
++use std::path::Path;
++use std::process::{Child, Command, Stdio};
++use std::time::{Duration, Instant};
++
++const PHASE: &str = "PEBREL_SCOPED_SESSION_TEST_PHASE";
++const FILTER: &str = "gpui_shell::workspace::session_persistence::scope_native_tests::native_scoped_workspace_survives_process_kill_and_normal_quit";
++
++fn expected() -> Session {
++    Session::new(
++        1,
++        vec![
++            TabSession::single("synthetic-first-directory".into(), Some("First".into()), None),
++            TabSession::single("synthetic-second-directory".into(), Some("Second".into()), None),
++        ],
 +    )
-+    .unwrap();
 +}
 +
-+fn parse_antigravity_hook(
-+    event: &str,
-+    id: &str,
-+    transcript: &Path,
-+    pid: Option<u32>,
-+    extra: Value,
-+) -> Option<AiHookEvent> {
-+    let mut body = json!({
-+        "conversationId": id,
-+        "transcriptPath": transcript.to_str().unwrap(),
-+    });
-+    if let Some(obj) = extra.as_object() {
-+        for (k, v) in obj {
-+            body[k] = v.clone();
-+        }
++fn command(config: &Path, phase: &str) -> Command {
++    let mut command = Command::new(std::env::current_exe().unwrap());
++    command
++        .args(["--exact", FILTER, "--nocapture"])
++        .env(PHASE, phase)
++        .env("PEBREL_CONFIG_DIR", config)
++        .env("NEBULA_CONFIG_DIR", config)
++        .env_remove("PEBREL_UPDATE_RESTORE");
++    command
++}
++
++struct OwnedChild(Child);
++impl Drop for OwnedChild {
++    fn drop(&mut self) {
++        let _ = self.0.kill();
++        let _ = self.0.wait();
 +    }
-+    let wire = format!("nebula-hook/1 source=antigravity pane=5 event={event}\n{body}");
-+    parse_envelope(wire.as_bytes()).map(|mut parsed| {
-+        parsed.agent_pid = pid;
-+        parsed
-+    })
 +}
 +
-+fn route_antigravity_hook(
-+    activity: &mut AgentActivity,
-+    active_session: &mut Option<String>,
-+    maybe_event: Option<AiHookEvent>,
-+) -> bool {
-+    let Some(event) = maybe_event else { return false };
-+    if activity.apply_hook(&event) {
-+        if let Some(id) = event.session_id {
-+            *active_session = Some(id);
++fn run(config: &Path, phase: &str) {
++    let mut child = OwnedChild(
++        command(config, phase).stdout(Stdio::inherit()).stderr(Stdio::inherit()).spawn().unwrap(),
++    );
++    let deadline = Instant::now() + Duration::from_secs(15);
++    loop {
++        if let Some(status) = child.0.try_wait().unwrap() {
++            assert!(status.success(), "{phase}: {status}");
++            return;
 +        }
-+        true
-+    } else {
-+        false
++        assert!(Instant::now() < deadline, "{phase} did not finish");
++        std::thread::sleep(Duration::from_millis(20));
 +    }
 +}
 +
 +#[test]
-+fn antigravity_in_process_subagents_never_hijack_primary_conversation_or_turn() {
-+    let (_temp, brain) = temp_brain_root();
++fn native_scoped_workspace_survives_process_kill_and_normal_quit() {
++    if let Ok(phase) = std::env::var(PHASE) {
++        child(&phase);
++        return;
++    }
++    let config = tempfile::tempdir().unwrap();
++    let mut writer = OwnedChild(
++        command(config.path(), "checkpoint-wait")
++            .stdout(Stdio::null())
++            .stderr(Stdio::inherit())
++            .spawn()
++            .unwrap(),
++    );
++    let deadline = Instant::now() + Duration::from_secs(15);
++    while !config.path().join("checkpoint-ready").exists() {
++        assert!(
++            writer.0.try_wait().unwrap().is_none(),
++            "writer exited before a durable checkpoint"
++        );
++        assert!(Instant::now() < deadline, "checkpoint did not finish");
++        std::thread::sleep(Duration::from_millis(20));
++    }
++    writer.0.kill().unwrap();
++    writer.0.wait().unwrap();
++    run(config.path(), "read-crash-and-quarantine");
++    run(config.path(), "save-quit");
++    run(config.path(), "read-quit-and-clean");
++}
 +
-+    let root_id = "11111111-1111-4111-8111-111111111111";
-+    let sub_id = "22222222-2222-4222-8222-222222222222";
-+    let fork_id = "33333333-3333-4333-8333-333333333333";
-+    let next_root_id = "44444444-4444-4444-8444-444444444444";
++fn child(phase: &str) {
++    let config = crate::display::nebula_data_dir();
++    let elevated = crate::platform::elevation::is_elevated().unwrap();
++    let ordinary = config.join("session.json");
++    let selected = crate::platform::session_storage::path().unwrap();
++    let expected = expected();
++    if elevated {
++        assert_ne!(selected, ordinary, "administrator selected ordinary workspace storage");
++    } else {
++        assert_eq!(selected, ordinary);
++    }
++    match phase {
++        "checkpoint-wait" => {
++            if elevated {
++                std::fs::write(&ordinary, b"ordinary workspace sentinel").unwrap();
++            }
++            assert!(
++                crate::session::load().is_none(),
++                "new isolated scope unexpectedly had a snapshot"
++            );
++            let mut state = SessionPersistence::default();
++            state.save(Some(expected), SaveReason::Checkpoint).unwrap();
++            std::fs::write(config.join("checkpoint-ready"), b"ready").unwrap();
++            loop {
++                std::thread::sleep(Duration::from_secs(1));
++            }
++        },
++        "read-crash-and-quarantine" => {
++            let mut loaded = crate::session::load().expect("checkpoint survived force termination");
++            assert_eq!(loaded.tabs, expected.tabs);
++            assert!(!loaded.clean_exit);
++            assert!(crate::session::should_restore(&loaded));
++            crate::session::mark_boot_attempt(&mut loaded);
++            assert_eq!(crate::session::load().unwrap().boot_attempts, 1);
++            let quarantine = crate::session::quarantine().unwrap();
++            assert_eq!(quarantine.parent(), selected.parent());
++            assert_eq!(crate::session::load_from(&quarantine).unwrap().tabs, expected.tabs);
++            assert!(!selected.exists());
++            std::fs::remove_file(quarantine).unwrap();
++        },
++        "save-quit" => {
++            let mut state = SessionPersistence::default();
++            state.save(Some(expected), SaveReason::Checkpoint).unwrap();
++            sta
+```
+
+**File**: `pebrel_app/src/gpui_shell/workspace/session_persistence/shutdown_tests.rs` (modified, +15/-5)
+```diff
+@@ -181,20 +181,30 @@ fn an_empty_startup_during_system_shutdown_never_erases_storage() {
+ }
+ 
+ #[test]
+-fn system_shutdown_does_not_bypass_administrator_isolation() {
++fn system_shutdown_preserves_administrator_snapshot_without_replacing_ordinary_storage() {
+     let _reset = Reset;
++    let directory = tempfile::tempdir().unwrap();
++    let ordinary = directory.path().join("ordinary-session.json");
++    let protected = directory.path().join("administrator-session.json");
++    std::fs::write(&ordinary, b"ordinary workspace sentinel").unwrap();
+     let mut state = SessionPersistence::ordinary_for_test();
+     state.isolated = true;
+     let expected = workspace();
+     state
+-        .save_with(Some(expected.clone()), SaveReason::Checkpoint, |_| panic!("shared storage"))
++        .save_with(Some(expected.clone()), SaveReason::Checkpoint, |session| {
++            crate::session::save_to(&protected, session)
++        })
+         .unwrap();
+     set_pending(true);
+     state
+-        .save_with(Some(Session::new(0, vec![])), SaveReason::WindowClose, |_| {
+-            panic!("shared storage")
++        .save_with(Some(Session::new(0, vec![])), SaveReason::WindowClose, |session| {
++            crate::session::save_to(&protected, session)
+         })
+         .unwrap();
+-    assert!(state.saved.is_none());
++    let restored = crate::session::load_from(&protected).unwrap();
++    assert_eq!(restored.tabs, expected.tabs);
++    assert!(restored.clean_exit);
++    assert_eq!(std::fs::read(&ordinary).unwrap(), b"ordinary workspace sentinel");
++    assert_eq!(state.saved.as_ref().unwrap().tabs, expected.tabs);
+     assert_eq!(state.latest.as_ref().unwrap().tabs, expected.tabs);
+ }
+```
+
+**File**: `pebrel_app/src/gpui_shell/workspace/session_persistence/update_sink_tests.rs` (added, +336/-0)
+```diff
+@@ -0,0 +1,336 @@
++//! Automatic workspace durability and scheduled-update retry have distinct outcomes.
++use super::{SaveReason, SessionPersistence};
++use crate::session::{Session, TabSession};
++use std::io;
 +
-+    let root_transcript =
-+        write_antigravity_transcript(&brain, root_id, "USER_EXPLICIT", "USER_INPUT");
-+    let sub_transcript = write_antigravity_transcript(&brain, sub_id, "SYSTEM", "SYSTEM_MESSAGE");
-+    let fork_transcript =
-+        write_antigravity_transcript(&brain, fork_id, "USER_EXPLICIT", "USER_INPUT");
-+    let next_root_transcript =
-+        write_antigravity_transcript(&brain, next_root_id, "USER_EXPLICIT", "USER_INPUT");
-+    write_subagent_record(&brain, root_id, fork_id);
++fn snapshot(label: &str) -> Session {
++    Session::new(0, vec![TabSession::single(label.into(), None, None)])
++}
 +
-+    with_trusted_brain_root(&brain, || {
-+        let send = |event: &str, id: &str, transcript: &Path, extra: Value| {
-+            parse_antigravity_hook(event, id, transcript, Some(4242), extra)
-+        };
-+        let mut activity = AgentActivity::default();
-+        let mut active_session = None;
++fn state() -> SessionPersistence {
++    SessionPersistence { isolated: true, ..SessionPersistence::default() }
++}
 +
-+        assert!(route_antigravity_hook(
-+            &mut activity,
-+            &mut active_session,
-+            send("session-start", root_id, &root_transcript, json!({})),
-+        ));
-+        assert_eq!(activity.status(), AgentStatus::Idle);
-+        assert!(route_antigravity_hook(
-+            &mut activity,
-+            &mut active_session,
-+            send("tool-complete", root_id, &root_transcript, json!({})),
-+        ));
-+        assert_eq!(activity.status(), AgentStatus::Working);
-+        assert_eq!(active_session.as_d
++fn fail(message: &str) -> io::Error {
++    io::Error::other(message)
++}
++
++#[test]
++fn failed_update_checkpoint_does_not_block_automatic_workspace_or_its_retry() {
++    let mut state = state();
++    let mut durable = None;
++    state
++        .save_with_sinks(
++            Some(snapshot("old")),
++            SaveReason::Checkpoint,
++            |value| {
++                durable = Some(value.clone());
++                Ok(())
++            },
++            |_| Ok(true),
++        )
++        .unwrap();
++    let changed = snapshot("new-tabs");
++    let error = state
++        .save_with_sinks(
++            Some(changed.clone()),
++            SaveReason::Checkpoint,
++            |value| {
++                durable = Some(value.clone());
++                Ok(())
++            },
++            |_| Err(fail("update unavailable")),
++        )
++        .unwrap_err();
++    assert!(error.to_string().contains("update unavailable"));
++    assert_eq!(durable.as_ref(), Some(&changed));
++    assert_eq!(state.saved.as_ref(), Some(&changed));
++    assert!(!state.update_checkpoint_is_current());
++    assert!(!state.quitting);
++
++    assert!(
++        state
++            .save_with_sinks(
++                None,
++                SaveReason::Checkpoint,
++                |_| panic!("successful automatic snapshot was rewritten"),
++                |_| Err(fail("still unavailable"))
++            )
++            .is_err()
++    );
++    let mut updated = None;
++    state
++        .save_with_sinks(
++            None,
++            SaveReason::Checkpoint,
++            |_| panic!("successful automatic snapshot was rewritten"),
++            |value| {
++                updated = Some(value.clone());
++                Ok(true)
++            },
++        )
++        .unwrap();
++    assert_eq!(updated.as_ref(), Some(&changed));
++    assert!(state.update_checkpoint_is_current());
++    state
++        .save_with_sinks(
++            Some(changed),
++            SaveReason::Checkpoint,
++            |_| panic!("unchanged automatic snapshot"),
++            |_| panic!("unchanged update snapshot"),
++        )
++        .unwrap();
++}
++
++#[test]
++fn failed_automatic_workspace_does_not_block_update_or_repeat_its_successful_write() {
++    let mut state = state();
++    let expected = snapshot("latest");
++    let mut updated = None;
++    assert!(
++        state
++            .save_with_sinks(
++                Some(expected.clone()),
++                SaveReason::Checkpoint,
++                |_| Err(fail("automatic unavailable")),
++                |value| {
++                    updated = Some(value.clone());
++                    Ok(true)
++                }
++            )
++            .is_err()
++    );
++    assert_eq!(updated.as_ref(), Some(&expected));
++    assert!(state.saved.is_none());
++    assert!(state.update_checkpoint_is_current());
++    assert!(!state.quitting);
++    let mut durable = None;
++    state
++        .save_with_sinks(
++            None,
++            SaveReason::Checkpoint,
++            |value| {
++                durable = Some(value.clone());
++                Ok(())
++            },
++            |_| panic!("successful update checkpoint was rewritten"),
++        )
++        .unwrap();
++    assert_eq!(durable.as_ref(), Some(&expected));
++    assert_eq!(state.saved.as_ref(), Some(&expected));
++}
++
++#[test]
++fn failed_final_update_preserves_clean_snapshot_without_latching_quit() {
++    let mut state = state();
++    let mut expected = snapshot("final");
++    let mut durable = None;
++    assert!(
++        state
++            .save_with_sinks(
++                Some(expected.clone()),
++                SaveReason::Quit,
++                |value| {
++                    durable = Some(value.clone());
++                    Ok(())
++                },
++                |_| Err(fail("update unavailable"))
++            )
++            .is_err()
++    );
++    expected.clean_exit = true;
++    assert_eq!(durable.as_ref(), Some(&expected));
++    assert!(!state.quitting);
++    state
++        .save_with_sinks(
++            None,
++            SaveReason::Quit,
++            |_| panic!("clean automatic snapshot already saved"),
++            |_| Ok(true),
++        )
++        .unwrap();
++    assert!(state.quitting);
++}
++
++#[test]
++fn both_sink_errors_are_reported_and_both_can_retry_the_same_snapshot() {
++    let mut state = state();
++    let expected = snapshot("both");
++    let error = state
++        .save_with_sinks(
++            Some(expected.clone()),
++            SaveReason::Checkpoint,
++            |_| Err(fail("automatic problem")),
++            |_| E
+```
+
+**File**: `pebrel_app/src/gpui_shell/workspace/windowing/startup.rs` (modified, +4/-4)
+```diff
+@@ -36,7 +36,7 @@ pub(crate) fn open_initial_window(
+             initial_startup(
+                 initial_cwd,
+                 initial_command,
+-                crate::platform::startup::instance::is_private() || hold,
++                crate::platform::startup::instance::explicitly_requested() || hold,
+             )
+         };
+         let startup = startup.with_hold(hold, cx);
+@@ -87,13 +87,13 @@ pub(super) fn runtime_window_startup(
+ pub(super) fn initial_startup(
+     cwd: Option<PathBuf>,
+     command: Option<crate::config::ui_config::Program>,
+-    isolated: bool,
++    fresh_window: bool,
+ ) -> WorkspaceStartup {
+     if let Some(command) = command {
+         let launch = super::super::shell_launch::command_launch(&command, cwd.as_deref());
+         return WorkspaceStartup::LaunchTerminal { cwd, launch, hold: false };
+     }
+-    if cwd.is_some() || isolated {
++    if cwd.is_some() || fresh_window {
+         WorkspaceStartup::NewTerminal { cwd }
+     } else {
+         WorkspaceStartup::RestoreOrDefault
+@@ -423,7 +423,7 @@ mod startup_tests {
+     }
+ 
+     #[test]
+-    fn privileged_startup_never_restores_the_ordinary_session() {
++    fn explicit_startup_skips_restore_and_plain_startup_uses_its_scoped_store() {
+         assert!(matches!(initial_startup(None, None, false), WorkspaceStartup::RestoreOrDefault));
+         assert!(matches!(
+             initial_startup(None, None, true),
+```
+
+**File**: `pebrel_app/src/gpui_shell/workspace/windowing/startup_geometry.rs` (modified, +1/-1)
+```diff
+@@ -101,7 +101,7 @@ pub(super) fn load_restore(
+     let restore_directory_size =
+         crate::platform::CAPABILITIES.restore_directory_window_size && !has_regular_window;
+     load_restore_from(id, startup, restore_directory_size, cx, || {
+-        if crate::platform::startup::instance::is_private() {
++        if crate::platform::startup::instance::explicitly_requested() {
+             return None;
+         }
+         crate::session::load().and_then(|session| session.startup_window_state())
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1021** (2026-11-17): Establish confirmed foreground ownership before exercising transcript scan limits (@Kuddev)
-- **PR #1020** (2026-11-17): Import Niu installations as independent terminal profiles (@Kuddev)
-- **PR #1019** (2026-11-17): Resolve terminal image numbers and delete placements at their current cells (@Kuddev)
-- **PR #1018** (2026-11-17): Decode bounded PNG transfers from terminal readers (@Kuddev)
-- **PR #1017** (2026-11-17): Refresh the WeChat invitation and remove Sidrune AI from the READMEs (@Kuddev)
-- **PR #1015** (2026-11-17): Make the Antigravity eviction fixture independent of disk timing (@Kuddev)
+- **PR #1141** (2026-12-01): Restore administrator workspaces without mixing privilege scopes (@Kuddev)
+- **PR #1140** (2026-12-01): Identify the foreground Antigravity job when restoring a terminal session (@Kuddev)
+- **PR #1139** (2026-12-01): Preserve the scrollback reading position during width changes (@Kuddev)
+- **PR #1138** (2026-11-30): Integrate typed settings and terminal startup, scrollback and rendering contracts (@Kuddev)
+- **PR #1137** (2026-11-30): Complete desktop animated wallpaper playback and motion behavior (@Kuddev)
+- **PR #1136** (2026-11-30): Fix Android SSH resume and preserve selected attachments (@Kuddev)
 
 ---
 
@@ -2299,65 +2890,57 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Handle nonblocking writes in the native ConPTY keyboard regression
+## X. Integrate shortcut recall with main and retain both reset regressions
 
 **RULE**:
-When implementing operations in `pebrel_app/src/platform/keyboard/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `architecture/notes/mobile/android/session/2026-11-30-ssh-resume-attachment-lifetime.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c0112ee2`: Handle nonblocking writes in the native ConPTY keyboard regression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c02875a9`: Integrate shortcut recall with main and retain both reset regressions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pebrel_app/src/platform/keyboard/tests.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `architecture/notes/mobile/android/session/2026-11-30-ssh-resume-attachment-lifetime.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-fn write_input(writer: &mut impl Write, mut input: &[u8], timeout: Duration) -> io::Result<()> {
-    let deadline = Instant::now() + timeout;
-    while !input.is_empty() {
-        match writer.write(input) {
-            Ok(count) => input = &input[count..],
-            Err(error)
-                if matches!(
-                    error.kind(),
-                    io::ErrorKind::WouldBlock | io::ErrorKind::Interrupted
-                ) => {},
-            Err(error) => return Err(error),
-        }
-        if !input.is_empty() {
-            if Instant::now() >= deadline {
-                return Err(io::Error::new(
-                    io::ErrorKind::TimedOut,
-                    "ConPTY input remained blocked",
-                ));
-            }
-            // The evented writer reports zero while its asynchronous pipe is busy.
-            // Retain the unaccepted suffix; no input or reader assertion is retried.
-            std::thread::sleep(Duration::from_millis(5));
-        }
-    }
-    Ok(())
-}
+# SSH resume and attachment ownership
 
-#[test]
-fn conpty_fixture_write_preserves_partial_input_and_bounds_backpressure() {
-    #[derive(Default)]
-    struct Backpressure {
-        step: usize,
-        accepted: Vec<u8>,
-    }
-    im
+## Status
+
+Implemented; independently reviewed and verified with Android native acceptance.
+
+## Context
+
+A mobile report described reconnecting after opening an attachment picker or
+briefly leaving the app, with the first selected file lost. The report did not
+identify a platform. This change addresses the Android code path demonstrated by
+the repository regression; it does not infer the reporter's device.
+
+## Evidence
+
+`SessionRepository.foregroundChanged` ran `query("exit")` with a five-second
+outer deadline. Native discovery uses a single bounded queue. Opening and reading
+one exec channel can each take four seconds; background multiplexer checkpoints
+and foreground discovery share this queue. A responsive connection can therefore
+miss the outer deadline without any failed network round trip.
+
+The production-repository regression at `72f9ac3d`, run `46362769864`, failed
+only the healthy-session/blocked-discovery case. The other 15 lifecycle and
+transfer tests passed. The failed assertion observed the existing terminal being
+closed when the app returned to the foreground.
+
+The attachment picker, transfer state, cancellation effect and comple
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        pty.writer().write_all(&input).unwrap();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c0112ee2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c02875a9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

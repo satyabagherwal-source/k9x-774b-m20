@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T07:35:01.989Z",
+  "last_updated": "2026-12-01T07:43:25.879Z",
   "total_records": 3071,
   "domains": {
     "A": {
@@ -8886,8 +8886,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "dd0937034ed25ca89c6ae52751304e802268bea0392ce0391d0ec32432768e2a",
-      "created_at": "2026-12-01T06:35:38.987Z"
+      "content_hash": "65ca2bd011fb47f316fd420af2a964637bc281c5d45b833ae1f336fdd194c58c",
+      "created_at": "2026-12-01T07:43:25.879Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9804,8 +9804,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a04efd70a535a5dc3c91f826ab81ad083d4e034cdee0c1187ee89bb7ed8867bb",
-      "created_at": "2026-12-01T07:35:01.989Z"
+      "content_hash": "9f9bd1ef1d4595dc9e6028e2f2b0b56fa249da872231db44174765d5a34d2820",
+      "created_at": "2026-12-01T07:43:24.808Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -20510,8 +20510,8 @@
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "016b99939ce26431a05539dddcda5674474199a8243ee91d648b1dfe5a7544f4",
-      "created_at": "2026-11-18T06:07:39.893Z"
+      "content_hash": "0e050abff79a7b64e8f87d517ab68b5c1eb80c75192f3f8b7589e6bb512ea3f8",
+      "created_at": "2026-12-01T07:43:13.849Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -20519,8 +20519,8 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-learnings-architecture-intelligence-kuddev-pebrel-learnings-core-i.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "ca1c8f0805c9104da4e73e3e6400e9fb71fd7ba15b6f54aced7047fd0e67a713",
-      "created_at": "2026-11-18T06:07:48.692Z"
+      "content_hash": "9fa3b714f130480519475c245c00acfab534119338d08ac0edd7453b114f0739",
+      "created_at": "2026-12-01T07:43:23.815Z"
     },
     "DOM-D-F3C53CD9": {
       "record_id": "DOM-D-F3C53CD9",

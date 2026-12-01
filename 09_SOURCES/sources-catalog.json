@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "d41783f2",
+    "sourceVersion": "8257f95d",
     "license": "GPL-3.0",
-    "contentHash": "310bfe7ffdbf23d01744e61e8494a6fff20c0bddaa2e22134daf362363c1ebc2",
-    "lastHarvestedAt": "2026-11-28T20:59:35.960Z",
+    "contentHash": "9e05f4f96783125b94ea804697d584067a1be156c10e81e3f7919104b1ca7283",
+    "lastHarvestedAt": "2026-12-01T07:43:13.361Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {

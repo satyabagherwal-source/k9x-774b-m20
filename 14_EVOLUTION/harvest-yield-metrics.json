@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T07:34:55.809Z",
-  "total_cycles_completed": 14140,
-  "total_learnings_persisted": 14140,
+  "last_updated": "2026-12-01T07:43:13.402Z",
+  "total_cycles_completed": 14141,
+  "total_learnings_persisted": 14141,
   "total_rules_promoted": 12492,
   "history": [
-    {
-      "timestamp": "2026-11-30T18:37:11.732Z",
-      "repository": "lilylilith/QI_2.1_AnyAngle",
-      "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T18:37:13.276Z",
       "repository": "domcyrus/rustnet",
@@ -1403,6 +1396,13 @@
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T07:43:13.402Z",
+      "repository": "Kuddev/pebrel",
+      "learningId": "learn-github-kuddev-pebrel",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

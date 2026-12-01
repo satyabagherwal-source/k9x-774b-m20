@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T07:35:02.214Z",
+  "last_updated": "2026-12-01T07:43:26.064Z",
   "total_verified_learnings": 9173,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28377,
+  "total_items": 28378,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd0937034ed25ca89c6ae52751304e802268bea0392ce0391d0ec32432768e2a",
+      "content_hash": "65ca2bd011fb47f316fd420af2a964637bc281c5d45b833ae1f336fdd194c58c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T06:35:38.987Z"
+      "persisted_at": "2026-12-01T07:43:25.879Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c875c261c5d6223407d0148f233ab06daf4ab95f2c1974c61016d77a33bce18a",
+      "content_hash": "4401d5bc8cea556e696fb1a46c5dc86c9c4adf7bc8d738585d036a381d3b51a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T06:35:39.210Z"
+      "persisted_at": "2026-12-01T07:43:26.064Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a04efd70a535a5dc3c91f826ab81ad083d4e034cdee0c1187ee89bb7ed8867bb",
+      "content_hash": "9f9bd1ef1d4595dc9e6028e2f2b0b56fa249da872231db44174765d5a34d2820",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T07:35:01.989Z"
+      "persisted_at": "2026-12-01T07:43:24.808Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1738d2b2063d3e3b2e400017f714eb14ea8d1b1dc055256f50ff5b4210a59f9",
+      "content_hash": "c3f41c1d831434fc9d17e5dd1915036cd1c037595fb8f6283306a4cc1dec289c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:35:02.214Z"
+      "persisted_at": "2026-12-01T07:43:25.002Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -248236,8 +248236,8 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "d41783f2",
-      "content_hash": "310bfe7ffdbf23d01744e61e8494a6fff20c0bddaa2e22134daf362363c1ebc2",
+      "source_version": "8257f95d",
+      "content_hash": "9e05f4f96783125b94ea804697d584067a1be156c10e81e3f7919104b1ca7283",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
@@ -248282,7 +248282,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T20:59:35.702Z",
+      "verified_at": "2026-12-01T07:43:13.034Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248310,10 +248310,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "repository": "Kuddev/pebrel",
-      "source_version": "303a7f4e",
-      "content_hash": "016b99939ce26431a05539dddcda5674474199a8243ee91d648b1dfe5a7544f4",
+      "source_version": "8257f95d",
+      "content_hash": "0e050abff79a7b64e8f87d517ab68b5c1eb80c75192f3f8b7589e6bb512ea3f8",
       "domain_letter": "G",
-      "persisted_at": "2026-11-18T06:07:39.893Z"
+      "persisted_at": "2026-12-01T07:43:13.849Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel",
@@ -248322,10 +248322,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "d41783f2",
-      "content_hash": "4fa9e7d2e77ce5b95a4521988381ab86f897d64b0c2407d3651e44769d412684",
+      "source_version": "8257f95d",
+      "content_hash": "e96584d046a200b556df3e3d3abd98ed43e96a892725857a2bee5c00cc629024",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:59:36.679Z"
+      "persisted_at": "2026-12-01T07:43:14.043Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -248335,9 +248335,9 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "ca1c8f0805c9104da4e73e3e6400e9fb71fd7ba15b6f54aced7047fd0e67a713",
+      "content_hash": "9fa3b714f130480519475c245c00acfab534119338d08ac0edd7453b114f0739",
       "domain_letter": "G",
-      "persisted_at": "2026-11-18T06:07:48.692Z"
+      "persisted_at": "2026-12-01T07:43:23.815Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel-learnings",
@@ -248347,9 +248347,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "15cf194d038cac2c9d9fceb378cc65a9a960092f4383785ba8c0f7f6776e7ea7",
+      "content_hash": "8e0fb7cf6ec8fd73eb867d96ba3cbc614ecdac3ee53ab9d50e33b8005f2662ba",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:59:47.287Z"
+      "persisted_at": "2026-12-01T07:43:24.018Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -364262,13 +364262,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TGTB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-48TT-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "866087cbc968b19be8524646e716b3735af56d8f19ef4ae846d9653c110f043c",
+      "content_hash": "e5a39e6782640e942f0dcb8498fbc4282312f08942c685cd27574ed648031bbe",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T07:35:01.733Z"
+      "persisted_at": "2026-12-01T07:43:24.599Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -383291,13 +383291,13 @@
       "item_id": "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-P3LR-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-49MI-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2a0dfd5a39abd01fcf9234d629a89c228b11d924298f66d88fc611ef3c4c0d5",
+      "content_hash": "3f5df1a0604252f3027fa19861950ab13b7b091e061af5939d2cdc602d3dc4e2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T06:35:38.751Z"
+      "persisted_at": "2026-12-01T07:43:25.627Z"
     },
     "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
       "item_id": "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",
@@ -391334,6 +391334,18 @@
       "content_hash": "0ea1e3c6cfa22098acef60f14081899dc8234b23b101be5b1afffacfcb3f3268",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T07:35:00.698Z"
+    },
+    "candidate_directive-integrate-shortcut-recall-with-main-and-retain-both-reset-regressions": {
+      "item_id": "candidate_directive-integrate-shortcut-recall-with-main-and-retain-both-reset-regressions",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-482R-integrate-shortcut-recall-with-main-and-retain-both-reset-regressions.md",
+      "title": "Integrate shortcut recall with main and retain both reset regressions",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f857fd8447fd758e9a1afa81d78942927421a5a4dcdf8e74ea11752aa8d9d275",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T07:43:23.625Z"
     }
   },
   "ai-builder-brain": {
