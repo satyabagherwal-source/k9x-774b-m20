@@ -3253,10 +3253,10 @@
     "repository": "flox/flox",
     "platform": "github",
     "sourceUrl": "https://github.com/flox/flox",
-    "sourceVersion": "6cd3aacd",
+    "sourceVersion": "c634afb6",
     "license": "GPL-2.0",
-    "contentHash": "eea821d7835c432475b9857775d1b3553cf04fcfae3c3daff97a065c4933e7ef",
-    "lastHarvestedAt": "2026-11-28T20:36:47.982Z",
+    "contentHash": "a5346830dd13e72dd61a6b5f3bec3c2da5960e7f1bb45edd8f374ec4c9cf75a3",
+    "lastHarvestedAt": "2026-12-01T07:26:08.703Z",
     "learningId": "learn-github-flox-flox"
   },
   "wix-react-native-navigation": {
@@ -8333,10 +8333,10 @@
     "repository": "jellyfin/Swiftfin",
     "platform": "github",
     "sourceUrl": "https://github.com/jellyfin/Swiftfin",
-    "sourceVersion": "ca2e7c55",
+    "sourceVersion": "a59a363f",
     "license": "MPL-2.0",
-    "contentHash": "2e017c5e0d1ec85e37317c9fb331a0212a618f59893bd3673e64ef163475463d",
-    "lastHarvestedAt": "2026-11-27T20:38:15.404Z",
+    "contentHash": "ed0a0d9e6aa3d906b1bd0052d103b5f154124e354fffe51726d6a00bafdf3c3e",
+    "lastHarvestedAt": "2026-12-01T07:26:13.702Z",
     "learningId": "learn-github-jellyfin-swiftfin"
   },
   "sergdort-moderncleanarchitectureswiftui": {

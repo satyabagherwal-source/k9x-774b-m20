@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T07:16:11.282Z",
+  "last_updated": "2026-12-01T07:26:23.262Z",
   "total_verified_learnings": 9173,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28365,
+  "total_items": 28371,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231276,9 +231276,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "a183af3ec063008acc5b9d44e840767e337df3a7109e09c52315756927de85e2",
+      "content_hash": "90fa158a6ad0e986f139823a2b70b1d1693dab1ab4993816612c1c1d96206610",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T07:16:10.059Z"
+      "persisted_at": "2026-12-01T07:26:22.974Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231288,9 +231288,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "25ce6b75368ea77cb63d893065751fe41d5cef82bb53a202360983d44f0f4a09",
+      "content_hash": "0d12c3cec7cff5ba9375a11ef2e5ace20c9fd713d7148e46410c109e8e473cba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:16:10.259Z"
+      "persisted_at": "2026-12-01T07:26:23.262Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -247728,11 +247728,16 @@
       "slug": "flox-flox",
       "platform": "github",
       "source_url": "https://github.com/flox/flox",
-      "source_version": "6cd3aacd",
-      "content_hash": "eea821d7835c432475b9857775d1b3553cf04fcfae3c3daff97a065c4933e7ef",
+      "source_version": "c634afb6",
+      "content_hash": "a5346830dd13e72dd61a6b5f3bec3c2da5960e7f1bb45edd8f374ec4c9cf75a3",
       "dossier_path": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/flox-flox-learnings.md",
       "promoted_rules": [
+        {
+          "number": null,
+          "title": "compare versions against the default systems",
+          "status": "WITHHELD_REJECT"
+        },
         {
           "number": 8571,
           "title": "add `--override-input` to `flox build` and `flox develop`",
@@ -247789,7 +247794,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T20:36:47.748Z",
+      "verified_at": "2026-12-01T07:26:08.324Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247843,10 +247848,10 @@
       "relative_path": "08_VERIFICATION/flox-flox-verification-protocol-empirical-defect-shield-for-flox-flox.md",
       "title": "Verification Protocol: Empirical Defect Shield for flox/flox",
       "repository": "flox/flox",
-      "source_version": "6cd3aacd",
-      "content_hash": "155ff4b55f22517b742cf2b370176d67c2e9189acb019069ed5107961624c432",
+      "source_version": "c634afb6",
+      "content_hash": "c960fcfb89848ecc7cd7b783dfc020763c05a727455092c3d30dc4660b1588cf",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:36:48.635Z"
+      "persisted_at": "2026-12-01T07:26:09.740Z"
     },
     "rule-8572": {
       "learning_id": "rule-8572",
@@ -247906,9 +247911,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for flox-flox-learnings",
       "repository": "flox-flox-learnings",
       "source_version": "HEAD",
-      "content_hash": "8aea6215887148e0b4004092b00c028ace7f96f60e33347e33007a32ac8d8eb9",
+      "content_hash": "f9548108797ff59b1bebaebcc63f45e4f5e5fc88d06a8e71d0c3e8507fb4158d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:37:04.184Z"
+      "persisted_at": "2026-12-01T07:26:20.004Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-pyannote-speaker-diarization-community-1-lear",
@@ -257559,8 +257564,8 @@
       "slug": "jellyfin-swiftfin",
       "platform": "github",
       "source_url": "https://github.com/jellyfin/Swiftfin",
-      "source_version": "ca2e7c55",
-      "content_hash": "2e017c5e0d1ec85e37317c9fb331a0212a618f59893bd3673e64ef163475463d",
+      "source_version": "a59a363f",
+      "content_hash": "ed0a0d9e6aa3d906b1bd0052d103b5f154124e354fffe51726d6a00bafdf3c3e",
       "dossier_path": "07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
       "promoted_rules": [
@@ -257588,6 +257593,11 @@
           "number": 10961,
           "title": "Keep connection form footers mounted to fix tvOS keyboard dismissal",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11528,
+          "title": "Speak Play button durations in words for VoiceOver",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257595,7 +257605,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T20:38:15.130Z",
+      "verified_at": "2026-12-01T07:26:13.355Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257637,10 +257647,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-technical-construction-intelligence-jellyfin-swiftfin-core-inv.md",
       "title": "Technical Construction Intelligence: jellyfin/Swiftfin Core Invariants",
       "repository": "jellyfin/Swiftfin",
-      "source_version": "ca2e7c55",
-      "content_hash": "5a3701ff5c04d4ab490db1d8f2c5d3247b877f417943c43246ae6dc39b384121",
+      "source_version": "a59a363f",
+      "content_hash": "4c6c5975992e2d7fc851cd1521f5beaf1fa75897caf0605d18ee0713384175c2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T20:38:15.849Z"
+      "persisted_at": "2026-12-01T07:26:14.360Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin",
@@ -257649,10 +257659,10 @@
       "relative_path": "08_VERIFICATION/jellyfin-swiftfin-verification-protocol-empirical-defect-shield-for-jellyfin-swi.md",
       "title": "Verification Protocol: Empirical Defect Shield for jellyfin/Swiftfin",
       "repository": "jellyfin/Swiftfin",
-      "source_version": "ca2e7c55",
-      "content_hash": "4ff78ce81b501298f2e97ccb7540ecab88bb11fd099c8cae09f98bbbf1e7c044",
+      "source_version": "a59a363f",
+      "content_hash": "6055b542584ed8425835991e7eedc38d27660388f3de36cb67c4675c9bcf56ce",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T20:38:16.045Z"
+      "persisted_at": "2026-12-01T07:26:14.650Z"
     },
     "rule-8664": {
       "learning_id": "rule-8664",
@@ -257700,9 +257710,9 @@
       "title": "Technical Construction Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "repository": "jellyfin-swiftfin-learnings",
       "source_version": "HEAD",
-      "content_hash": "8d5ee86df6cd5b8a8b22f295373fe9811342a858ec677bf26540db7d2f931983",
+      "content_hash": "a491acd0ced43d46ef5a81e3e220514edb9fda5b4677147c56a2aa7f440edce2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T20:38:20.643Z"
+      "persisted_at": "2026-12-01T07:26:21.405Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin-learnings",
@@ -257712,9 +257722,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jellyfin-swiftfin-learnings",
       "repository": "jellyfin-swiftfin-learnings",
       "source_version": "HEAD",
-      "content_hash": "6305b2a5be45f7441e9e09de2899716b4fddea788dcdc4fec8c2058f35b28831",
+      "content_hash": "613c7e9c985c31aa722136fa8e98745243516bacb447197c382672db6893d316",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T20:38:20.847Z"
+      "persisted_at": "2026-12-01T07:26:21.694Z"
     },
     "learn-github-ataraxy-labs-sem": {
       "learning_id": "learn-github-ataraxy-labs-sem",
@@ -353309,13 +353319,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-588D-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ICAP-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "634bada2355184106731e9d6860db28282b8e48385a1fcfba191d04c81449a29",
+      "content_hash": "769dda92afff936c5e0feee47eab829c75a46e08416e4c49b94969f5afbdca31",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T07:16:10.861Z"
+      "persisted_at": "2026-12-01T07:26:22.657Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -391164,6 +391174,80 @@
       "content_hash": "dc253cb82a64397459cf1b41610ae1d1541710ff9eaa6f0877510c9fa04748ad",
       "domain_letter": "I",
       "persisted_at": "2026-12-01T07:16:08.755Z"
+    },
+    "candidate_directive-compare-versions-against-the-default-systems": {
+      "item_id": "candidate_directive-compare-versions-against-the-default-systems",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I1V6-compare-versions-against-the-default-systems.md",
+      "title": "compare versions against the default systems",
+      "repository": "flox/flox",
+      "source_version": "c634afb6",
+      "content_hash": "60729b0980b29b3c6c1be6ff043e6a3d72d936ef4e9aed00707cf2e8f93bdd1d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T07:26:09.145Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-flox-flox-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-flox-flox-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-flox-flox-quality-verification-intelligence-flox-flox-core-invariants.md",
+      "title": "Quality & Verification Intelligence: flox/flox Core Invariants",
+      "repository": "flox/flox",
+      "source_version": "c634afb6",
+      "content_hash": "cbd9a296517d3ecc9ea645ccc53219d31d292d34be4989f8ccb21373541cf592",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T07:26:09.444Z"
+    },
+    "rule-11528": {
+      "learning_id": "rule-11528",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11528,
+      "title": "Speak Play button durations in words for VoiceOver",
+      "source_url": "https://github.com/jellyfin/Swiftfin",
+      "source_version": "a59a363f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T07:26:13.355Z"
+    },
+    "candidate_directive-speak-play-button-durations-in-words-for-voiceover": {
+      "item_id": "candidate_directive-speak-play-button-durations-in-words-for-voiceover",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IB2W-speak-play-button-durations-in-words-for-voiceover.md",
+      "title": "Speak Play button durations in words for VoiceOver",
+      "repository": "jellyfin-swiftfin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9c428c6687700214dcb28cf5d56010b2ac77109b79ad6bf318faaacbdc51f43e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T07:26:21.080Z"
+    },
+    "candidate_directive-show-compare-versions-against-the-default-systems": {
+      "item_id": "candidate_directive-show-compare-versions-against-the-default-systems",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I9SK-show-compare-versions-against-the-default-systems.md",
+      "title": "show): compare versions against the default systems",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "503457cbbbe0c5c1f2fbcf6a5cd3f8e8a20992a3aab0219d2f0f32eeaabf4558",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T07:26:19.420Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-flox-flox-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-flox-flox-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-flox-flox-learnings-quality-verification-intelligence-flox-flox-learnings-core-i.md",
+      "title": "Quality & Verification Intelligence: flox-flox-learnings Core Invariants",
+      "repository": "flox-flox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4346feae28b8d88c7cdb596c20cd07a773118c7ea1774259cfc4793101ad9a26",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T07:26:19.713Z"
     }
   },
   "ai-builder-brain": {

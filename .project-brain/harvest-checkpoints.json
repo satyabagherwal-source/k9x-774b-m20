@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T07:16:03.629Z",
+  "last_updated": "2026-12-01T07:26:13.713Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5001,14 +5001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-flox-flox",
-      "content_hash": "eea821d7835c432475b9857775d1b3553cf04fcfae3c3daff97a065c4933e7ef",
-      "verified_at": "2026-11-28T20:36:47.990Z",
+      "content_hash": "a5346830dd13e72dd61a6b5f3bec3c2da5960e7f1bb45edd8f374ec4c9cf75a3",
+      "verified_at": "2026-12-01T07:26:08.769Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:36:47.990Z"
+      "last_updated": "2026-12-01T07:26:08.769Z"
     },
     "wix/react-native-navigation": {
       "repository": "wix/react-native-navigation",
@@ -12531,14 +12531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jellyfin-swiftfin",
-      "content_hash": "2e017c5e0d1ec85e37317c9fb331a0212a618f59893bd3673e64ef163475463d",
-      "verified_at": "2026-11-27T20:38:15.412Z",
+      "content_hash": "ed0a0d9e6aa3d906b1bd0052d103b5f154124e354fffe51726d6a00bafdf3c3e",
+      "verified_at": "2026-12-01T07:26:13.712Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T20:38:15.412Z"
+      "last_updated": "2026-12-01T07:26:13.712Z"
     },
     "sergdort/ModernCleanArchitectureSwiftUI": {
       "repository": "sergdort/ModernCleanArchitectureSwiftUI",

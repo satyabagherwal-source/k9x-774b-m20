@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T07:16:10.861Z",
+  "last_updated": "2026-12-01T07:26:22.657Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-588D",
+      "id": "CD-ICAP",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-588D-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-ICAP-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -88219,6 +88219,57 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-831C49-bump-version-number.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-I1V6",
+      "directive_title": "compare versions against the default systems",
+      "source_repo": "flox/flox",
+      "source_commit": "c634afb6",
+      "staged_file": "11_INBOX/candidate-directives/CD-I1V6-compare-versions-against-the-default-systems.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"<System>\"",
+      "date_staged": "2026-12-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-IB2W",
+      "directive_title": "Speak Play button durations in words for VoiceOver",
+      "source_repo": "jellyfin-swiftfin-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-IB2W-speak-play-button-durations-in-words-for-voiceover.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-I9SK",
+      "directive_title": "show): compare versions against the default systems",
+      "source_repo": "flox-flox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-I9SK-show-compare-versions-against-the-default-systems.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records; PROMPT_INJECTION_DETECTED: Adversarial prompt injection pattern detected: \"<System>\"",
+      "date_staged": "2026-12-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-1DB62F",
+      "directive_title": "Speak Play button durations in words for VoiceOver",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "jellyfin-swiftfin",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1DB62F-speak-play-button-durations-in-words-for.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-48F088",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-48F088-bump-version-number.md",
       "staged_date": "2026-12-01"
     }
   ]

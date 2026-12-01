@@ -4,22 +4,22 @@
 {
   "source_repository": "flox/flox",
   "source_url": "https://github.com/flox/flox",
-  "source_version": "6cd3aacd",
+  "source_version": "c634afb6",
   "license": "GPL-2.0",
-  "timestamp": "2026-11-28T20:36:48.228Z",
+  "timestamp": "2026-12-01T07:26:09.144Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-flox-flox",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `6cd3aacd`).  
-> **License**: GPL-2.0 | **Timestamp**: `2026-11-28T20:36:48.228Z`  
+> **Provenance**: Harvested from [flox/flox](https://github.com/flox/flox) (Revision: `c634afb6`).  
+> **License**: GPL-2.0 | **Timestamp**: `2026-12-01T07:26:09.144Z`  
 > **Learning ID**: `learn-github-flox-flox`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `flox/flox` (Commit: `6cd3aacd`)
+- **Target Repository**: `flox/flox` (Commit: `c634afb6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/flox-flox-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/flox/flox](https://github.com/flox/flox))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T20:36:46.851Z  
+> **Harvest Timestamp**: 2026-12-01T07:26:07.398Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The Deterministic Foundation for your SDLC
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4223 stars
+- **Stars / Engagement**: 4224 stars
 
 ---
 
@@ -1453,1016 +1453,481 @@ impl ActivateEnvironmentRef {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6cd3aacd` (2026-11-27)
-**Commit Message**: feat(activate): add print-hook subcommand (#4892)
+### Incident Patch 1: `17e071b2` (2026-11-17)
+**Commit Message**: fix(show): compare versions against the default systems
 
-## Proposed Changes
+`flox show` marks a version with "(<systems> only)" when it lacks a build
+for an expected system. It took that set from its own four-system literal,
+so once x86_64-darwin stops getting builds every version would carry the
+annotation. It now uses DEFAULT_SYSTEMS_STR, the systems an environment
+without `options.systems` is locked for, which includes the host system.
 
-`flox activate print-hook` prints the shell code that adds the Flox
-prompt hook, without activating an environment. A startup file can use
-it to turn on auto-activation without also activating a default
-environment, which needs a FloxHub account.
+The annotation now lists every system the version has rather than only
+the expected ones. A version on the defaults plus x86_64-darwin shows no
+annotation, and an x86_64-darwin-only version shows
+"(x86_64-darwin only)" instead of "( only)".
 
-Until now, a startup file could install the hook only by activating an
-environment in place. That is still the recommended setup:
-`flox-activate(1)` keeps its advice and links to the new
-`flox-activate-print-hook(1)`.
+TDD: RED-GREEN-REFACTOR
 
-The command takes no environment or activation options, and it fails
-when the hook is disabled:
+Refs: DEV-253
+Forge-Agent: implementation-worker (7fbb8f9c)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-```console
-$ flox activate print-hook -d .
-✘ ERROR: `-d` is not expected in this context
-
-$ FLOX_DISABLE_HOOK=true flox activate print-hook
-✘ ERROR: The Flox prompt hook is disabled ('disable_hook = true').
-Re-enable it with 'flox config --delete disable_hook', then restart your shell.
-```
-
-The output comes from the generators in-place activation uses, so both
-install the same hook. `print-hook` is a separate parser variant with no
-fields, so the parser rejects those options itself. It starts up like
-any other command: it records `activate::print-hook` and r
-
-**File**: `cli/flox-activations/src/gen_rc/fish.rs` (modified, +5/-4)
+**File**: `cli/flox/src/commands/show.rs` (modified, +88/-34)
 ```diff
-@@ -296,10 +296,11 @@ pub fn generate_fish_profile_commands(
-                     InvocationType::Interactive | InvocationType::InPlace
-                 )
-             {
--                if let Some(mode) = &args.auto_activate_fish_mode {
--                    writeln!(writer, "set -gx FLOX_AUTO_ACTIVATE_FISH_MODE {mode};")?;
--                }
--                write!(writer, "{}", crate::hook::fish_hook(&args.flox_bin))?;
-+                write!(
-+                    writer,
-+                    "{}",
-+                    crate::hook::fish_hook(&args.flox_bin, args.auto_activate_fish_mode)
-+                )?;
-             }
-         },
-         Action::Deactivate(_) => {
-```
-
-**File**: `cli/flox-activations/src/hook.rs` (modified, +27/-2)
-```diff
-@@ -48,6 +48,7 @@
+@@ -3,6 +3,7 @@ use std::io::Write;
  
- use std::borrow::Cow;
- 
-+use flox_core::activate::context::AutoActivateFishMode;
- use flox_core::activate::vars::{FLOX_INVOCATION_TYPES_VAR, FLOX_INVOCATION_TYPES_WIRE_VAR};
- use flox_core::hook_actions::{PROMPT_HOOK_VERSION_ENV, prompt_hook_marker_value};
- use indoc::formatdoc;
-@@ -149,7 +150,7 @@ pub fn zsh_hook(flox_bin: &str) -> String {
-     )
- }
- 
--pub fn fish_hook(flox_bin: &str) -> String {
-+pub fn fish_hook(flox_bin: &str, auto_activate_fish_mode: Option<AutoActivateFishMode>) -> String {
-     // Fish's command substitution (flox activate) collapses newlines to spaces,
-     // so semicolons are required as statement delimiters to survive. The
-     // newlines are kept for readability — fish treats them as whitespace.
-@@ -179,9 +180,12 @@ pub fn fish_hook(flox_bin: &str) -> String {
-     //   - disable_arrow: no PWD reaction; only prompt-based evaluation.
-     let flox_bin = shell_escape::escape(Cow::Borrowed(flox_bin));
-     let marker = prompt_hook_marker_value(true);
-+    let mode = auto_activate_fish_mode.map_or_else(String::new, |mode| {
-+        format!("set -gx FLOX_AUTO_ACTIVATE_FISH_MODE {mode};\n")
-+    });
-     formatdoc!(
-         r#"
--        set -gx {PROMPT_HOOK_VERSION_ENV} {marker};
-+        {mode}set -gx {PROMPT_HOOK_VERSION_ENV} {marker};
-         function _flox_hook --on-event fish_prompt;
-             eval (command {flox_bin} hook-env --shell fish --shell-pid $fish_pid --invocation-types "${FLOX_INVOCATION_TYPES_VAR}" | string collect);
-             if test "$FLOX_AUTO_ACTIVATE_FISH_MODE" != "disable_arrow";
-@@ -294,3 +298,24 @@ fn tcsh_escape_in_alias(word: &str) -> String {
- pub fn tcsh_alias_can_embed(word: &str) -> bool {
-     !word.contains(['\'', '"', '$', '`', '!'])
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use expect_test::expect;
-+    use flox_core::activate::context::AutoActivateFishMode;
-+
-+    use super::fish_hook;
-+
-+    // The configured mode travels inside the hook as a leading export, so a
-+    // `fish_hook` that dropped it would leave `FLOX_AUTO_ACTIVATE_FISH_MODE`
-+    // unset and silently fall back to the default mode.
-+    #[test]
-+    fn fish_hook_exports_configured_mode_before_version_marker() {
-+        let script = fish_hook("/flox", Some(AutoActivateFishMode::DisableArrow));
-+        let head = script.lines().take(2).collect::<Vec<_>>().join("\n");
-+        expect![[r#"
-+            set -gx FLOX_AUTO_ACTIVATE_FISH_MODE disable_arrow;
-+            set -gx _FLOX_PROMPT_HOOK_VERSION 1:true;"#]]
-+        .assert_eq(&head);
-+    }
-+}
-```
-
-**File**: `cli/flox/doc/flox-activate-print-hook.md` (added, +64/-0)
-```diff
-@@ -0,0 +1,64 @@
-+---
-+title: FLOX-ACTIVATE-PRINT-HOOK
-+section: 1
-+header: "Flox User Manuals"
-+...
-+
-+
-+# NAME
-+
-+flox-activate-print-hook - print the Flox prompt hook without activating an
-+environment
-+
-+# SYNOPSIS
-+
-+```text
-+flox [<general-options>] activate print-hook
-+```
-+
-+# DESCRIPTION
-+
-+Prints shell code that adds the Flox auto-activation prompt hook.
-+Source the output in an interactive shell to enable auto-activation without
-+activating a default environment.
-+
-+To add the prompt hook to your shell,
-+add the command to your shell's startup file:
-+
-+Bash (`~/.bashrc`) and Zsh (`~/.zshrc`):
-+
-+```bash
-+eval "$(flox activate print-hook)"
-+```
-+
-+Fish (`~/.config/fish/config.fish`):
-+
-+```fish
-+flox activate print-hook | source
-+```
-+
-+Tcsh (`~/.tcshrc`):
-+
-+```tcsh
-+eval "`flox activate print-hook`"
-+```
-+
-+Any in-place activation, such as `eval "$(flox activate -D)"`,
-+already adds the hook, so `print-hook` is not needed as well.
-+The command fails if `disable_hook = true`.
-+
-+See the *AUTO-ACTIVATION* section of [`flox-activate(1)`](./flox-activate.md)
-+for how the hook decides which environments to activate.
-+
-+# OPTIONS
-+
-+```{.include}
-+./include/general-options.md
-+```
-+
-+# SEE ALSO
-+
-+[`flox-activate(1)`](./flox-activate.md),
-+[`flox-activate-allow(1)`](./flox-activate-allow.md),
-+[`flox-activate-deny(1)`](./flox-activate-deny.md),
-+[`flox-config(1)`](./flox-config.md)
-```
-
-**File**: `cli/flox/doc/flox-activate.md` (modified, +3/-0)
-```diff
-@@ -111,6 +111,8 @@ file (for example `~/.bashrc`, `~/.zshrc`, `~/.config/fish/config.fish`, or
- `~/.tcshrc`).
- If you already activate a default or other environment in-place at startup,
- the hook is already installed.
-+To install the hook without activating an environment, see
-+[`flox-activate-print-hook(1)`](./flox-activate-print-hook.md).
- 
- Run `flox config --set disable_hook true` to opt out of the hook entirely,
- which both disables auto-activation and other features like `flox deactivate`.
-@@ -358,6 +360,7 @@ eval "$(flox activate)"
- [`flox-develop(1)`](./flox-develop.md),
- [`flox-activate-allow(1)`](./flox-activate-allow.md),
- [`flox-activate-deny(1)`](./flox-activate-deny.md),
-+[`flox-activate-print-hook(1)`](./flox-activate-print-hook.md),
- [`flox-config(1)`](./flox-config.md),
- [`flox-push(1)`](./flox-push.md),
- [`flox-pull(1)`](./flox-pull.md),
-```
-
-**File**: `cli/flox/src/commands/activate.rs` (modified, +93/-27)
-```diff
-@@ -1,4 +1,4 @@
--use std::io::{BufWriter, stdout};
-+use std::io::{BufWriter, Write, stdout};
- use std::os::unix::process::CommandExt;
- use std::path::{Path, PathBuf};
- use std::process::Stdio;
-@@ -7,6 +7,7 @@ use std::{env, fs};
- use anyhow::{Context, Result, anyhow, bail};
+ use anyhow::{Result, bail};
  use bpaf::Bpaf;
- use crossterm::tty::IsTty;
-+use flox_activations::hook::{bash_hook, fish_hook, tcsh_hook, zsh_hook};
- use flox_config::{AutoActivationPreference, Config, EnvironmentPromptConfig};
- use flox_core::activate::context::{
-     ActivateCtx,
-@@ -42,6 +43,7 @@ use flox_rust_sdk::providers::services::process_compose::{PROCESS_COMPOSE_BIN, P
- use flox_rust_sdk::providers::upgrade_checks::UpgradeInformationGuard;
- use flox_rust_sdk::utils::FLOX_INTERPRETER;
- use indoc::{formatdoc, indoc};
-+use shell_gen::ShellWithPath;
- use toml_edit::Key;
- use tracing::{debug, trace, warn};
- 
-@@ -94,28 +96,77 @@ pub enum CommandSelect {
- }
- 
- #[derive(Bpaf, Clone)]
--pub struct Activate {
--    #[bpaf(external(environment_select), fallback(Default::default()))]
--    pub environment: EnvironmentSelect,
-+pub enum Activate {
-+    /// Print the Flox prompt hook without activating an environment
-+    #[bpaf(command("print-hook"))]
-+    PrintHook,
- 
--    #[bpaf(external(activate_subcommand_or_options))]
--    pub subcommand_or_options: ActivateSubcommandOrOptions,
-+    Environment {
-+        #[bpaf(external(environment_select), fallback(Default::default()))]
-+        environment: EnvironmentSelect,
-+
-+        #[bpaf(external(activate_subcommand_or_options))]
-+        subcommand_or_options: ActivateSubcommandOrOptions,
-+    },
- }
- 
- impl Activate {
-     /// Centrally-derived subcommand string for this invocation. Returns
-     /// the `activate::allow` / `activate::deny` form for the auto-activate
-     /// permission-management sub-commands, preserving the join-key
-     /// continuity the legacy `environment_subcommand_metric!` stream
--    /// already used.
-+    /// already used, and `activate::print-hook` for `print-hook`.
-     pub fn subcommand_name(&self) -> &'static str {
--        match &self.subcommand_or_options {
--            ActivateSubcommandOrOptions::AutoActivate { auto_activate } => match auto_activate {
-+        match self {
-+            Self::PrintHook => "activate::print-hook",
-+            Self::Environment {
-+                subcommand_or_options: ActivateSubcommandOrOptions::AutoActivate { auto_activate },
-+                ..
-+            } => match auto_activate {
-                 AutoActivate::Allow => "activate::allow",
-                 AutoActivate::Deny => "activate::deny",
-             },
--            ActivateSubcommandOrOptions::ActivateOptions { .. } => "activate",
-+            Self::Environment {
-+                subcommand_or_options: ActivateSubcommandOrOptions::ActivateOptions { .. },
-+                ..
-+            } => "activate",
-+        }
-+    }
-+
-+    /// Whether the prompt hook launched this activation for a directory it
-+    /// entered, rather than the user running it.
-+    pub fn launched_by_hook(&self) -> bool {
-+        matches!(
-+            self,
-+            Self::Environment {
-+                subcommand_or_options: ActivateSubcommandOrOptions::ActivateOptions { options },
-+                ..
-+            } if options.from_hook
-+        )
-+    }
-+
-+    fn print_hook(config: &Config) -> Result<()> {
-+        if config.flox.disable_hook.unwrap_or(false) {
-+            bail!(indoc! {"
-+                The Flox prompt hook is disabled ('disable_hook = true').
-+                Re-enable it with 'flox config --delete disable_hook', then restart your shell."});
-+        }
-+        let prompt_hook_version = env::var(PROMPT_HOOK_VERSION_ENV).ok();
-+        if prompt_hook_version_mismatched(prompt_hook_version.as_deref()) {
-+            bail!(indoc! {"
-+                This shell's Flox prompt hook was set up by an incompatible version of Flox.
-+                Restart your shell to pick up the current version."});
++use flox_manifest::raw::DEFAULT_SYSTEMS_STR;
+ use flox_rust_sdk::data::System;
+ use flox_rust_sdk::flox::Flox;
+ use floxhub_client::{CatalogClientTrait, DeprecationInfo, PackageBuild, VersionsError};
+@@ -65,15 +66,9 @@ impl Show {
+                 self.pkg_path
+             );
          }
-+        let shell = detect_shell_for_in_place()?;
-+        let flox_bin = flox_bin_for_hook(&shell);
-+        let script = match shell {
-+            ShellWithPath::Bash(_) => bash_hook(&flox_bin),
-+            ShellWithPath::Zsh(_) => zsh_hook(&flox_bin),
-+            ShellWithPath::Fish(_) => fish_hook(&flox_bin, config.flox.auto_activate_fish_mode),
-+            ShellWithPath::Tcsh(_) => tcsh_hook(&flox_bin),
-+        };
-+        stdout().write_all(script.as_bytes())?;
-+        Ok(())
-     }
+-        let expected_systems = [
+-            "aarch64-darwin",
+-            "aarch64-linux",
+-            "x86_64-darwin",
+-            "x86_64-linux",
+-        ]
+-        .iter()
+-        .map(|s| s.to_string())
+-        .collect::<HashSet<_>>();
++        // A version is only worth flagging when an environment locked for the
++        // default systems couldn't install it.
++        let expected_systems = DEFAULT_SYSTEMS_STR.iter().cloned().collect::<HashSet<_>>();
+         if self.json {
+             render_show_versions_json(
+                 &mut std::io::stdout(),
+@@ -219,13 +214,14 @@ fn render_show_catalog(
  }
  
-@@ -175,6 +226,10 @@ pub struct ActivateOptions {
-     #[bpaf(long, short)]
-     pub generation: Option<GenerationId>,
- 
-+    /// Set by the prompt hook on the activations it launches.
-+    #[bpaf(long("from-hook"), hide)]
-+    pub from_hook: bool,
-+
-     #[bpaf(external(command_select), optional)]
-     pub command: Option<CommandSelect>,
+ /// One line of the "Other versions" list.
+-#[derive(Clone, Debug)]
++#[derive(Clone, Debug, PartialEq)]
+ struct VersionRow {
+     version: String,
+     /// The stabilities that have the version on every system it's listed for,
+     /// strictest first, or `None` if the catalog doesn't report them
+     stabilities: Option<String>,
+-    /// The systems the version is limited to, if not all expected ones
++    /// Every system the version is available on, if that misses any expected
++    /// system
+     systems: Option<String>,
  }
-@@ -191,21 +246,32 @@ impl ActivateOptions {
- }
  
- impl Activate {
--    pub async fn handle(self, mut config: Config, mut flox: Flox) -> Result<()> {
--        let o
-```
-
-**File**: `cli/flox/src/commands/hook_env.rs` (modified, +35/-15)
-```diff
-@@ -999,7 +999,8 @@ async fn prompt_for_auto_activation(project_dirs: &[PathBuf]) -> Result<AutoActi
- /// The emitted command is itself evaluated by the shell's prompt hook, and
- /// runs `flox activate` with stdout captured — which selects in-place mode —
- /// so this reuses the full activation path (hooks, services, attach
--/// semantics) of `eval "$(flox activate)"`.
-+/// semantics) of `eval "$(flox activate)"`. `--from-hook` marks the
-+/// activation as launched by the hook rather than typed by the user.
- ///
- /// It runs flox through [`FLOX_BIN_FOR_SHELL`], the same command the hook
- /// used to start this process. `command` (`exec` in tcsh) keeps a user
-@@ -1012,19 +1013,19 @@ fn write_activate_command(shell: Shell, project_dir: &Path, writer: &mut impl Wr
-         Shell::Bash | Shell::Zsh => {
-             writeln!(
-                 writer,
--                r#"eval "$(command {escaped_bin} activate --dir {escaped_dir})";"#
-+                r#"eval "$(command {escaped_bin} activate --dir {escaped_dir} --from-hook)";"#
-             )?;
-         },
-         Shell::Fish => {
-             writeln!(
-                 writer,
--                "command {escaped_bin} activate --dir {escaped_dir} | source;"
-+                "command {escaped_bin} activate --dir {escaped_dir} --from-hook | source;"
-             )?;
-         },
-         Shell::Tcsh => {
-             writeln!(
-                 writer,
--                r#"eval "`exec {escaped_bin} activate --dir {escaped_dir}`";"#
-+                r#"eval "`exec {escaped_bin} activate --dir {escaped_dir} --from-hook`";"#
-             )?;
-         },
-     }
-@@ -1841,21 +1842,40 @@ mod tests {
-         });
+@@ -255,11 +251,6 @@ fn version_rows(
+                 .iter()
+                 .map(|pkg| pkg.system.to_string())
+                 .collect::<HashSet<_>>();
+-            let mut available_systems = expected_systems
+-                .intersection(&systems)
+-                .cloned()
+-                .collect::<Vec<_>>();
+-            available_systems.sort();
+ 
+             // Intersecting keeps the catalog's strictest-first order.
+             let stabilities = builds
+@@ -279,8 +270,11 @@ fn version_rows(
+             VersionRow {
+                 version: format!("    {pkg_path}@{version}"),
+                 stabilities,
+-                systems: (available_systems.len() != expected_systems.len())
+-                    .then(|| available_systems.join(", ")),
++                // A build for a system outside the defaults, such as a
++                // retired one, neither triggers the annotation nor is hidden
++                // from it.
++                systems: (!expected_systems.is_subset(&systems))
++                    .then(|| systems.iter().sorted().join(", ")),
+             }
+         })
+         .collect()
+@@ -444,16 +438,8 @@ mod test {
+         }
      }
  
-+    // The directory is passed through `shell_escape` (a space is the canonical
-+    // needs-quoting case; the crate's own tests cover the rest), and the
-+    // activation is marked `--from-hook` in each shell's wrapping.
-     #[test]
--    fn activate_command_is_shell_escaped() {
--        // A smoke test that the directory is passed through `shell_escape` and
--        // the `eval "$(...)"` wrapping stays intact; a space is the canonical
--        // needs-quoting case. The full range of shell-significant characters
--        // (`&`, `;`, `$`, quotes, globs, ...) is exercised by the
--        // `shell-escape` crate's own tests, not re-tested here.
-+    fn activate_command_bash_is_shell_escaped_and_marked_from_hook() {
-+        let bin = shell_escape::escape(Cow::Borrowed(FLOX_BIN_FOR_SHELL.as_str()));
-         let mut buf = Vec::new();
-         write_activate_command(Shell::Bash, Path::new("/home/user/my proj"), &mut buf).unwrap();
--        let script = String::from_utf8(buf).unwrap();
--        assert!(
--            script.contains("activate --dir '/home/user/my proj'"),
--            "{script}"
-+        assert_eq!(
-+            String::from_utf8(buf).unwrap(),
-+            format!("eval \"$(command {bin} activate --dir '/home/user/my proj' --from-hook)\";\n")
-+        );
-+    }
-+
-+    #[test]
-+    fn activate_command_fish_is_shell_escaped_and_marked_from_hook() {
-+        let bin = shell_escape::escape(Cow::Borrowed(FLOX_BIN_FOR_SHELL.as_str()));
-+        let mut buf = Vec::new();
-+        write_activate_command(Shell::Fish, Path::new("/home/user/my proj"), &mut buf).unwrap();
-+        assert_eq!(
-+            String::from_utf8(buf).unwrap(),
-+            format!("command {bin} activate --dir '/home/user/my proj' --from-hook | source;\n")
-+        );
-+    }
-+
-+    #[test]
-+    fn activate_command_tcsh_is_shell_escaped_and_marked_from_hook() {
-+        let bin = shell_escape::escape(Cow::Borrowed(FLOX_BIN_FOR_SHELL.as_str()));
-+        let mut buf = Vec::new();
-+        write_activate_command(Shell::Tcsh, Path::new("/home/user/my proj"), &mut buf).unwrap();
-+        assert_eq!(
-+            String::from_utf8(buf).unwrap(),
-+            format!("eval \"`exec {bin} activate --dir '/home/user/my proj' --from-hook`\";\n")
-         );
--        assert!(script.starts_with(r#"eval "$(command "#), "{script}");
+-    fn all_systems() -> HashSet<System> {
+-        [
+-            "aarch64-darwin",
+-            "aarch64-linux",
+-            "x86_64-darwin",
+-            "x86_64-linux",
+-        ]
+-        .iter()
+-        .map(|s| s.to_string())
+-        .collect()
++    fn default_systems() -> HashSet<System> {
++        DEFAULT_SYSTEMS_STR.iter().cloned().collect()
      }
  
      #[test]
-```
-
-**File**: `cli/flox/src/commands/mod.rs` (modified, +22/-3)
-```diff
-@@ -609,8 +609,9 @@ impl FloxArgs {
-     /// Remind a user who is not logged in — no credential, or one whose `exp`
-     /// claim has passed — to run 'flox auth login'. The reminder is suppressed
-     /// for `flox auth`, `push`, and `publish` subcommands, the prompt-hook
--    /// flow, invocations nested inside an activation, and when the
--    /// `auth_notifications` config key is set to `false`.
-+    /// flow, activations the prompt hook launches, invocations nested inside
-+    /// an activation, and when the `auth_notifications` config key is set to
-+    /// `false`.
-     ///
-     /// The credential is not consumed when the configured authn mode does not
-     /// use it (e.g. Kerberos), so warning about its state never happens there.
-@@ -650,8 +651,20 @@ impl FloxArgs {
-             // shell, including in-place `eval "$(flox activate)"` ones, so
-             // it is a reliable signal even across the parent shell.
-             let nested = activated_environments().last_active().is_some();
-+            // An activation the prompt hook launches on entering a directory
-+            // stays quiet as well, whether or not an environment is already
-+            // active, as in a shell set up with `flox activate print-hook`.
-+            let launched_by_hook = matches!(
-+                &self.command,
-+                Some(Commands::Use(UseCommands::Activate(activate))) if activate.launched_by_hook()
-+            );
-             let quieted = !config.flox.auth_notifications.unwrap_or(true);
--            if !reports_auth && !self.is_prompt_hook_flow() && !nested && !quieted {
-+            if !reports_auth
-+                && !self.is_prompt_hook_flow()
-+                && !nested
-+                && !launched_by_hook
-+                && !quieted
-+            {
-                 message::warning(
-                     "You are not logged in to FloxHub. Run 'flox auth login' to log in.",
-                 );
-@@ -2197,6 +2210,12 @@ mod subcommand_name_tests {
-         assert_eq!(command.subcommand_name(), "activate::deny");
-     }
+@@ -464,7 +450,7 @@ mod test {
+         ];
  
-+    #[test]
-+    fn activate_print_hook_uses_parent_child_join_encoding() {
-+        let command = parse_command(&["activate", "print-hook"]);
-+        assert_eq!(command.subcommand_name(), "activate::print-hook");
-+    }
-+
-     /// `flox build` has three pseudo-subcommands — `clean`,
-     /// `import-nixpkgs`, and `update-catalogs` — that the legacy
-     /// stream stamps as `build::clean` / `build::import-nixpkgs` /
-```
-
-**File**: `cli/flox/src/commands/services/mod.rs` (modified, +1/-0)
-```diff
-@@ -416,6 +416,7 @@ pub async fn start_services_with_new_process_compose(
-         add_sbin: false,
-         mode: Some(activate_mode),
-         generation,
-+        from_hook: false,
-         // this isn't actually used because we pass invocation type below
-         command: Some(CommandSelect::ExecCommand {
-             command: "true".to_string(),
+         let mut buf = vec![];
+-        render_show_catalog(&mut buf, &packages, &all_systems(), false).unwrap();
++        render_show_catalog(&mut buf, &packages, &default_systems(), false).unwrap();
+         let output = String::from_utf8(buf).unwrap();
+ 
+         // Verify that system restrictions are aligned despite different version lengths
+@@ -490,10 +476,10 @@ mod test {
+         let stable = ["stable", "staging", "unstable"];
+         let lts = ["lts", "stable", "staging", "unstable"];
+         let mut packages = vec![mock_pkg_at("10.0.0", "aarch64-darwin", &["unstable"])];
+-        for system in all_systems() {
++        for system in default_systems() {
+             packages.push(mock_pkg_at("2.0", &system, &stable));
+         }
+-        for system in all_systems() {
++        for system in default_systems() {
+             // One system has the version at lts too.
+             let stabilities = if system == "x86_64-linux" {
+                 &lts[..]
+@@ -504,7 +490,7 @@ mod test {
+         }
+ 
+         let mut buf = vec![];
+-        render_show_catalog(&mut buf, &packages, &all_systems(), true).unwrap();
++        render_show_catalog(&mut buf, &packages, &default_systems(), true).unwrap();
+         let output = String::from_utf8(buf).unwrap();
+ 
+         assert_eq!(output, indoc! {"
+@@ -532,7 +518,7 @@ mod test {
+         ];
+ 
+         let mut buf = vec![];
+-        render_show_catalog(&mut buf, &packages, &all_systems(), false).unwrap();
++        render_show_catalog(&mut buf, &packages, &default_systems(), false).unwrap();
+         let output = String::from_utf8(buf).unwrap();
+ 
+         assert_eq!(output, indoc! {"
+@@ -558,7 +544,7 @@ mod test {
+         ];
+ 
+         let mut buf = vec![];
+-        render_show_catalog(&mut buf, &packages, &all_systems(), true).unwrap();
++        render_show_catalog(&mut buf, &packag
 ```
 
 ---
 
-### Incident Patch 2: `6437c95e` (2026-11-27)
-**Commit Message**: Merge branch 'main' into feat/activate-hook-only-v2
+### Incident Patch 2: `c634afb6` (2026-11-30)
+**Commit Message**: fix(show): DEV-253 compare versions against the default systems (#4904)
 
-**File**: `cli/factory-api-v1/openapi.json` (modified, +5/-5)
-```diff
-@@ -13,7 +13,7 @@
-           "runs"
-         ],
-         "summary": "List Runs",
--        "description": "Return a paginated list of runs, newest first.\n\nThe ``status`` filter matches runs by an effective status derived\nfrom the run's lifecycle (never stored), drawn from a six-value\nvocabulary:\n\n- ``pending``: accepted but not yet building, whether waiting for\n  dispatch or in the build coordinator's queue.\n- ``running``: building.\n- ``completed``: finished successfully.\n- ``failed``: finished unsuccessfully. Excludes timed-out runs,\n  which match ``timed_out``.\n- ``timed_out``: terminated for exceeding its time budget.\n- ``cancelled``: cancelled, whether before or after dispatch.\n\nThese six values are both the filter vocabulary and the response\nvocabulary: a timed-out run matches ``?status=timed_out`` and\nreports ``status: \"timed_out\"`` in the response body.\n\nFilters:\n\n- ``status``: match one or more effective-status values.\n- ``system``: match system names exactly. A name outside the\n  server's system vocabulary returns 422 naming the accepted\n  values, which are the systems this deployment's catalog holds\n  and so may differ between deployments.\n- ``attr_path``: match attr_path by prefix.\n- ``source_commit_sha``: match source commit SHA by prefix.\n- ``since``: return runs created at or after this time. An ISO\n  8601 timestamp carrying a UTC offset, e.g.\n  ``2026-07-17T08:30:00Z``.\n\nFilters combine with AND across parameters and OR within a repeated\none: ``?status=running&status=failed`` matches either status, and\nadding ``&system=x86_64-linux`` further requires that system. Each\nrepeated parameter accepts at most 50 values.\n\n``cursor`` and ``sort`` are reserved for future use and have no\neffect in v1; results are always ordered newest-first.",
-+        "description": "Return a paginated list of runs, newest first.\n\nThe ``status`` filter matches runs by an effective status derived\nfrom the run's lifecycle (never stored), drawn from a six-value\nvocabulary:\n\n- ``pending``: accepted but not yet building, whether waiting for\n  dispatch or in the build coordinator's queue.\n- ``running``: building.\n- ``completed``: finished successfully.\n- ``failed``: finished unsuccessfully. Excludes timed-out runs,\n  which match ``timed_out``.\n- ``timed_out``: terminated for exceeding its time budget.\n- ``cancelled``: cancelled, whether before or after dispatch.\n\nThese six values are both the filter vocabulary and the response\nvocabulary: a timed-out run matches ``?status=timed_out`` and\nreports ``status: \"timed_out\"`` in the response body.\n\nFilters:\n\n- ``status``: match one or more effective-status values.\n- ``system``: match system names exactly. A name outside the\n  server's system vocabulary returns 422 naming the accepted\n  values, which are the systems this deployment's catalog holds\n  and so may differ between deployments.\n- ``pkg_path``: match pkgPath, ``<catalog>/<attr_path>``, by a\n  case-insensitive substring, as ``flox search`` does.\n- ``source_commit_sha``: match source commit SHA by prefix.\n- ``since``: return runs created at or after this time. An ISO\n  8601 timestamp carrying a UTC offset, e.g.\n  ``2026-07-17T08:30:00Z``.\n\nFilters combine with AND across parameters and OR within a repeated\none: ``?status=running&status=failed`` matches either status, and\nadding ``&system=x86_64-linux`` further requires that system. Each\nrepeated parameter accepts at most 50 values.\n\n``cursor`` and ``sort`` are reserved for future use and have no\neffect in v1; results are always ordered newest-first.",
-         "operationId": "list_runs_api_v1_factory_runs_get",
-         "security": [
-           {
-@@ -58,12 +58,12 @@
-             "description": "Filter by system, matched exactly; repeatable, matched as OR. Values must be non-empty, and a value outside the server's system vocabulary returns 422 naming the accepted values."
-           },
-           {
--            "name": "attr_path",
-+            "name": "pkg_path",
-             "in": "query",
-             "required": false,
-             "schema": {
--              "description": "Filter by attr_path prefix; repeatable, matched as OR. Values must be non-empty.",
--              "title": "Attr Path",
-+              "description": "Filter by pkgPath, `<catalog>/<attr_path>`, containing the value, ignoring case; repeatable, matched as OR. Values must be non-empty.",
-+              "title": "Pkg Path",
-               "nullable": true,
-               "type": "array",
-               "items": {
-@@ -72,7 +72,7 @@
-               },
-               "maxItems": 50
-             },
--            "description": "Filter by attr_path prefix; repeatable, matched as OR. Values must be non-empty."
-+            "description": "Filter by pkgPath, `<catalog>/<attr_path>`, containing the value, ignoring case; repeatable, matched as OR. Values must be non-empty."
-           },
-           {
-             "name": "source_commit_sh
-```
+## Proposed Changes
 
-**File**: `cli/factory-api-v1/src/client.rs` (modified, +82/-81)
-```diff
-@@ -37,83 +37,6 @@ pub mod types {
-             }
-         }
-     }
--    ///`AttrPathItem`
--    ///
--    /// <details><summary>JSON schema</summary>
--    ///
--    /// ```json
--    ///{
--    ///  "type": "string",
--    ///  "minLength": 1
--    ///}
--    /// ```
--    /// </details>
--    #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
--    #[serde(transparent)]
--    pub struct AttrPathItem(::std::string::String);
--    impl ::std::ops::Deref for AttrPathItem {
--        type Target = ::std::string::String;
--        fn deref(&self) -> &::std::string::String {
--            &self.0
--        }
--    }
--    impl ::std::convert::From<AttrPathItem> for ::std::string::String {
--        fn from(value: AttrPathItem) -> Self {
--            value.0
--        }
--    }
--    impl ::std::convert::From<&AttrPathItem> for AttrPathItem {
--        fn from(value: &AttrPathItem) -> Self {
--            value.clone()
--        }
--    }
--    impl ::std::str::FromStr for AttrPathItem {
--        type Err = self::error::ConversionError;
--        fn from_str(
--            value: &str,
--        ) -> ::std::result::Result<Self, self::error::ConversionError> {
--            if value.chars().count() < 1usize {
--                return Err("shorter than 1 characters".into());
--            }
--            Ok(Self(value.to_string()))
--        }
--    }
--    impl ::std::convert::TryFrom<&str> for AttrPathItem {
--        type Error = self::error::ConversionError;
--        fn try_from(
--            value: &str,
--        ) -> ::std::result::Result<Self, self::error::ConversionError> {
--            value.parse()
--        }
--    }
--    impl ::std::convert::TryFrom<&::std::string::String> for AttrPathItem {
--        type Error = self::error::ConversionError;
--        fn try_from(
--            value: &::std::string::String,
--        ) -> ::std::result::Result<Self, self::error::ConversionError> {
--            value.parse()
--        }
--    }
--    impl ::std::convert::TryFrom<::std::string::String> for AttrPathItem {
--        type Error = self::error::ConversionError;
--        fn try_from(
--            value: ::std::string::String,
--        ) -> ::std::result::Result<Self, self::error::ConversionError> {
--            value.parse()
--        }
--    }
--    impl<'de> ::serde::Deserialize<'de> for AttrPathItem {
--        fn deserialize<D>(deserializer: D) -> ::std::result::Result<Self, D::Error>
--        where
--            D: ::serde::Deserializer<'de>,
--        {
--            ::std::string::String::deserialize(deserializer)?
--                .parse()
--                .map_err(|e: self::error::ConversionError| {
--                    <D::Error as ::serde::de::Error>::custom(e.to_string())
--                })
--        }
--    }
-     ///A repository URL and the revision locked from it.
-     ///
-     /// <details><summary>JSON schema</summary>
-@@ -340,6 +263,83 @@ stats endpoints.*/
-             value.clone()
-         }
-     }
-+    ///`PkgPathItem`
-+    ///
-+    /// <details><summary>JSON schema</summary>
-+    ///
-+    /// ```json
-+    ///{
-+    ///  "type": "string",
-+    ///  "minLength": 1
-+    ///}
-+    /// ```
-+    /// </details>
-+    #[derive(::serde::Serialize, Clone, Debug, Eq, Hash, Ord, PartialEq, PartialOrd)]
-+    #[serde(transparent)]
-+    pub struct PkgPathItem(::std::string::String);
-+    impl ::std::ops::Deref for PkgPathItem {
-+        type Target = ::std::string::String;
-+        fn deref(&self) -> &::std::string::String {
-+            &self.0
-+        }
-+    }
-+    impl ::std::convert::From<PkgPathItem> for ::std::string::String {
-+        fn from(value: PkgPathItem) -> Self {
-+            value.0
-+        }
-+    }
-+    impl ::std::convert::From<&PkgPathItem> for PkgPathItem {
-+        fn from(value: &PkgPathItem) -> Self {
-+            value.clone()
-+        }
-+    }
-+    impl ::std::str::FromStr for PkgPathItem {
-+        type Err = self::error::ConversionError;
-+        fn from_str(
-+            value: &str,
-+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-+            if value.chars().count() < 1usize {
-+                return Err("shorter than 1 characters".into());
-+            }
-+            Ok(Self(value.to_string()))
-+        }
-+    }
-+    impl ::std::convert::TryFrom<&str> for PkgPathItem {
-+        type Error = self::error::ConversionError;
-+        fn try_from(
-+            value: &str,
-+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-+            value.parse()
-+        }
-+    }
-+    impl ::std::convert::TryFrom<&::std::string::String> for PkgPathItem {
-+        type Error = self::error::ConversionError;
-+        fn try_from(
-+            value: &::std::string::String,
-+        ) -> ::std::result::Result<Self, self::error::ConversionError> {
-+            value.parse()
-+        }
-+    }
-+    impl ::std::convert::TryFrom<::std::string::String> for PkgPathItem {
-+        type Error = self::error::ConversionError;
-+        fn try_from(
-+            value: ::std::str
-```
+Linear:
+[DEV-253](https://linear.app/floxdotdev/issue/DEV-253/flox-show-narrower-default-systems-will-make-the-systems-list).
+Part of the "Retire x86_64-darwin" project.
 
-**File**: `cli/flox-activations/src/gen_rc/bash.rs` (modified, +30/-6)
-```diff
-@@ -426,11 +426,23 @@ mod tests {
-               trap - SIGINT;
-               return $_prev_exit;
-             };
--            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
--              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
--                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-+            if ! (
-+              _flox_nl=$'\n';
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-+                _flox_commands="${PROMPT_COMMAND:-}";
-               else
-+                builtin printf -v _flox_commands '%s;' "${PROMPT_COMMAND[@]:-}";
-+              fi;
-+              if [[ "${PROMPT_COMMAND:-}" == "__vsc_prompt_cmd_original" ]]; then
-+                _flox_commands="$_flox_commands;${__vsc_original_prompt_command:-}";
-+              fi;
-+              _flox_commands=";${_flox_commands//$_flox_nl/;};";
-+              [[ "${_flox_commands//; /;}" == *";_flox_hook;"* ]];
-+            ); then
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
-                 PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
-+              else
-+                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-               fi;
-             fi;
-         "#]].assert_eq(&output);
-@@ -475,11 +487,23 @@ mod tests {
-               trap - SIGINT;
-               return $_prev_exit;
-             };
--            if [[ ";${PROMPT_COMMAND[*]:-};" != *";_flox_hook;"* ]]; then
--              if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
--                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-+            if ! (
-+              _flox_nl=$'\n';
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-+                _flox_commands="${PROMPT_COMMAND:-}";
-               else
-+                builtin printf -v _flox_commands '%s;' "${PROMPT_COMMAND[@]:-}";
-+              fi;
-+              if [[ "${PROMPT_COMMAND:-}" == "__vsc_prompt_cmd_original" ]]; then
-+                _flox_commands="$_flox_commands;${__vsc_original_prompt_command:-}";
-+              fi;
-+              _flox_commands=";${_flox_commands//$_flox_nl/;};";
-+              [[ "${_flox_commands//; /;}" == *";_flox_hook;"* ]];
-+            ); then
-+              if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
-                 PROMPT_COMMAND="_flox_hook${PROMPT_COMMAND:+;$PROMPT_COMMAND}";
-+              else
-+                PROMPT_COMMAND=(_flox_hook "${PROMPT_COMMAND[@]}");
-               fi;
-             fi;
-         "#]].assert_eq(&output);
-```
+`flox show` marks a version with "(<systems> only)" when it lacks a
+build for an expected system. The expected set was a four-system literal
+that included `x86_64-darwin`, so once that system stops getting builds
+every version would carry the annotation.
 
-**File**: `cli/flox-activations/src/hook.rs` (modified, +43/-3)
-```diff
-@@ -56,6 +56,34 @@ use indoc::formatdoc;
- pub fn bash_hook(flox_bin: &str) -> String {
-     let flox_bin = shell_escape::escape(Cow::Borrowed(flox_bin));
-     let marker = prompt_hook_marker_value(true);
-+    // Before 5.1, Bash runs only element zero of a PROMPT_COMMAND array, so the
-+    // hook counts only there and is added by prefixing that element, which keeps
-+    // the user's callback running. Bash 5.1+ runs every element, so the hook
-+    // counts in any of them. There, it is added to an array as its own element,
-+    // which keeps `$_` and PIPESTATUS intact for the user's callbacks; a string
-+    // is prefixed.
-+    //
-+    // Every in-place activation registers again, including each one the hook
-+    // itself performs, so missing an existing hook adds calls to every prompt.
-+    // Two external integrations rewrite PROMPT_COMMAND after the hook registers,
-+    // so we hardcode an exception for each:
-+    //
-+    // 1. VS Code's shell integration moves element zero's text into
-+    //    `__vsc_original_prompt_command` and replaces it with the
-+    //    `__vsc_prompt_cmd_original` function, which runs that text. The saved
-+    //    text counts only while that function is still element zero.
-+    // 2. bash-preexec, which iTerm2 also bundles, joins commands with newlines,
-+    //    so newlines count as separators. Its own lines aren't matched because
-+    //    they differ between versions.
-+    //
-+    // Other layouts that hide the hook, such as Starship's or a command beside
-+    // VS Code's function, get one extra call per prompt. `_flox_hook` alone on a
-+    // line of quoted data counts as registered; we accept that to keep this
-+    // simple.
-+    //
-+    // The version test asks for old Bash, so that if it ever fails, Bash 5.1+ is
-+    // unaffected. The check runs in a subshell so that it leaves no variables
-+    // behind.
-     formatdoc!(
-         r#"
-         export {PROMPT_HOOK_VERSION_ENV}={marker};
-@@ -68,11 +96,23 @@ pub fn bash_hook(flox_bin: &str) -> String {
-           trap - SIGINT;
-           return $_prev_exit;
-         }};
--        if [[ ";${{PROMPT_COMMAND[*]:-}};" != *";_flox_hook;"* ]]; then
--          if [[ "$(declare -p PROMPT_COMMAND 2>&1)" == "declare -a"* ]]; then
--            PROMPT_COMMAND=(_flox_hook "${{PROMPT_COMMAND[@]}}");
-+        if ! (
-+          _flox_nl=$'\n';
-+          if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )); then
-+            _flox_commands="${{PROMPT_COMMAND:-}}";
-           else
-+            builtin printf -v _flox_commands '%s;' "${{PROMPT_COMMAND[@]:-}}";
-+          fi;
-+          if [[ "${{PROMPT_COMMAND:-}}" == "__vsc_prompt_cmd_original" ]]; then
-+            _flox_commands="$_flox_commands;${{__vsc_original_prompt_command:-}}";
-+          fi;
-+          _flox_commands=";${{_flox_commands//$_flox_nl/;}};";
-+          [[ "${{_flox_commands//; /;}}" == *";_flox_hook;"* ]];
-+        ); then
-+          if (( BASH_VERSINFO[0] < 5 || (BASH_VERSINFO[0] == 5 && BASH_VERSINFO[1] < 1) )) || [[ "$(declare -p PROMPT_COMMAND 2>&1)" != "declare -a"* ]]; then
-             PROMPT_COMMAND="_flox_hook${{PROMPT_COMMAND:+;$PROMPT_COMMAND}}";
-+          else
-+            PROMPT_COMMAND=(_flox_hook "${{PROMPT_COMMAND[@]}}");
-           fi;
-         fi;
-         "#
-```
+- The expected systems now come from `DEFAULT_SYSTEMS_STR`.
+- A version is annotated only when it lacks an expected system.
+- Behavior change: the annotation lists all of that version's systems,
+not only the expected ones. Otherwise a version built only for
+`x86_64-darwin` would print "( only)".
 
-**File**: `cli/flox/src/commands/factory/list.rs` (modified, +10/-9)
+The top-level "Systems:" line still lists `x86_64-darwin` when the
+catalog has it.
+
+`DEFAULT_SYSTEMS_STR` includes the host system. On an Intel Mac, a
+version without an `x86_64-darwin` build is thus still annotated,
+because a default environment on that host cannot install it.
+
+The unit tests pass a fixed expected set, so their results do not depend
+on the host.
+
+### Verified
+
+
+
+**File**: `cli/flox/src/commands/show.rs` (modified, +64/-34)
 ```diff
-@@ -6,11 +6,11 @@ use anyhow::{Result, anyhow, bail};
+@@ -3,6 +3,7 @@ use std::io::Write;
+ 
+ use anyhow::{Result, bail};
  use bpaf::Bpaf;
- use chrono::{DateTime, Months, TimeDelta, Utc};
- use floxhub_client::{
--    AttrPathItem,
-     EffectiveFactoryRunStatus,
-     FactoryClientTrait,
-     FactoryRunFilters,
-     FactoryRunResponse,
-+    PkgPathItem,
-     SourceCommitShaItem,
-     SystemItem,
- };
-@@ -40,10 +40,11 @@ pub struct List {
-     #[bpaf(long, argument::<String>("SYSTEM"), parse(parse_non_empty("System")), many)]
-     pub system: Vec<SystemItem>,
++use flox_manifest::raw::DEFAULT_SYSTEMS_STR;
+ use flox_rust_sdk::data::System;
+ use flox_rust_sdk::flox::Flox;
+ use floxhub_client::{CatalogClientTrait, DeprecationInfo, PackageBuild, VersionsError};
+@@ -65,15 +66,9 @@ impl Show {
+                 self.pkg_path
+             );
+         }
+-        let expected_systems = [
+-            "aarch64-darwin",
+-            "aarch64-linux",
+-            "x86_64-darwin",
+-            "x86_64-linux",
+-        ]
+-        .iter()
+-        .map(|s| s.to_string())
+-        .collect::<HashSet<_>>();
++        // A version is only worth flagging when an environment locked for the
++        // default systems couldn't install it.
++        let expected_systems = DEFAULT_SYSTEMS_STR.iter().cloned().collect::<HashSet<_>>();
+         if self.json {
+             render_show_versions_json(
+                 &mut std::io::stdout(),
+@@ -219,13 +214,14 @@ fn render_show_catalog(
+ }
  
--    /// Filter by attribute path, without the catalog shown in the PACKAGE
--    /// column; a prefix matches; repeat to match any of several.
--    #[bpaf(long, argument::<String>("PATH"), parse(parse_non_empty("Attribute path")), many)]
--    pub attr_path: Vec<AttrPathItem>,
-+    /// Filter by package; repeat to match any of several.
-+    /// A run matches when its PACKAGE column (`<catalog>/<attr_path>`) contains
-+    /// the term, ignoring case.
-+    #[bpaf(long("package"), argument::<String>("PACKAGE"), parse(parse_non_empty("Package")), many)]
-+    pub pkg_path: Vec<PkgPathItem>,
+ /// One line of the "Other versions" list.
+-#[derive(Clone, Debug)]
++#[derive(Clone, Debug, PartialEq)]
+ struct VersionRow {
+     version: String,
+     /// The stabilities that have the version on every system it's listed for,
+     /// strictest first, or `None` if the catalog doesn't report them
+     stabilities: Option<String>,
+-    /// The systems the version is limited to, if not all expected ones
++    /// Every system the version is available on, if that misses any expected
++    /// system
+     systems: Option<String>,
+ }
  
-     /// Filter by source revision (commit SHA); a prefix matches; repeat to
-     /// match any of several.
-@@ -72,7 +73,7 @@ impl List {
-         let filters = FactoryRunFilters {
-             status: self.status,
-             system: self.system,
--            attr_path: self.attr_path,
-+            pkg_path: self.pkg_path,
-             source_commit_sha: self.source_commit_sha,
-             since: self.since,
-         };
-@@ -393,7 +394,7 @@ mod tests {
-                 EffectiveFactoryRunStatus::Failed,
-             ],
-             system: vec!["aarch64-darwin".parse().unwrap()],
--            attr_path: vec!["hello".parse().unwrap()],
-+            pkg_path: vec!["hello".parse().unwrap()],
-             source_commit_sha: vec!["abc123".parse().unwrap()],
-             since: Some("2026-07-17T12:00:00Z".parse().unwrap()),
-             json: false,
-@@ -410,7 +411,7 @@ mod tests {
-                     EffectiveFactoryRunStatus::Failed
-                 ],
-                 system: vec!["aarch64-darwin".parse().unwrap()],
--                attr_path: vec!["hello".parse().unwrap()],
-+                pkg_path: vec!["hello".parse().unwrap()],
-                 source_commit_sha: vec!["abc123".parse().unwrap()],
-                 since: Some("2026-07-17T12:00:00Z".parse().unwrap()),
-             })
-@@ -450,7 +451,7 @@ mod tests {
-         // applies inside the optional lift; it is covered here to pin that the
-         // lift does not skip the parse.
-         let cases = [
--            ("--attr-path", "Attribute path must not be empty."),
-+            ("--package", "Package must not be empty."),
-             ("--source-rev", "Source revision must not be empty."),
-             ("--system", "System must not be empty."),
-             ("--since", "Time must not be empty."),
-```
-
-**File**: `cli/floxhub-client/src/factory.rs` (modified, +13/-12)
-```diff
-@@ -14,9 +14,9 @@ use std::str::FromStr;
+@@ -255,11 +251,6 @@ fn version_rows(
+                 .iter()
+                 .map(|pkg| pkg.system.to_string())
+                 .collect::<HashSet<_>>();
+-            let mut available_systems = expected_systems
+-                .intersection(&systems)
+-                .cloned()
+-                .collect::<Vec<_>>();
+-            available_systems.sort();
  
- use chrono::{DateTime, Utc};
- use factory_api_v1::types::{
--    AttrPathItem,
-     EffectiveRunStatus,
-     ErrorResponse,
-+    PkgPathItem,
-     RunDetailResponse,
-     RunResponse,
-     SourceCommitShaItem,
-@@ -250,8 +250,9 @@ pub struct FactoryRunFilters {
-     /// Match runs for any of these systems, compared exactly. The server owns
-     /// the system vocabulary and rejects a name outside it.
-     pub system: Vec<SystemItem>,
--    /// Match runs whose attribute path starts with any of these prefixes.
--    pub attr_path: Vec<AttrPathItem>,
-+    /// Match runs whose `<catalog>/<attr_path>` contains any of these terms,
-+    /// ignoring case.
-+    pub pkg_path: Vec<PkgPathItem>,
-     /// Match runs whose source commit SHA starts with any of these prefixes.
-     pub source_commit_sha: Vec<SourceCommitShaItem>,
-     /// Restrict to runs created at or after this instant. Resolving a time
-@@ -316,7 +317,7 @@ impl FactoryClientTrait for crate::FloxhubClient {
-         // closure reuses them each call.
-         let status = (!filters.status.is_empty()).then_some(&filters.status);
-         let system = (!filters.system.is_empty()).then_some(&filters.system);
--        let attr_path = (!filters.attr_path.is_empty()).then_some(&filters.attr_path);
-+        let pkg_path = (!filters.pkg_path.is_empty()).then_some(&filters.pkg_path);
-         let source_commit_sha =
-             (!filters.source_commit_sha.is_empty()).then_some(&filters.source_commit_sha);
-         let since = filters.since.as_ref();
-@@ -326,11 +327,11 @@ impl FactoryClientTrait for crate::FloxhubClient {
-                 let response = self
-                     .factory
-                     .list_runs_api_v1_factory_runs_get(
--                        attr_path,
-                         None,
-                         // The Factory API types `page` as `i64`.
-                         Some(page_number as i64),
-                         NonZeroU64::new(page_size),
-+                        pkg_path,
-                         since,
-                         None,
-                         source_commit_sha,
-@@ -525,7 +526,7 @@ pub mod tests {
-         });
+             // Intersecting keeps the catalog's strictest-first order.
+             let stabilities = builds
+@@ -279,8 +270,11 @@ fn version_rows(
+             VersionRow {
+                 version: format!("    {pkg_path}@{version}"),
+                 stabilities,
+-                systems: (available_systems.len() != expected_systems.len())
+-                    .then(|| available_systems.join(", ")),
++                // A build for a system outside the defaults, such as a
++                // retired one, neither triggers the annotation nor is hidden
++                // from it.
++                systems: (!expected_systems.is_subset(&systems))
++                    .then(|| systems.iter().sorted().join(", ")),
+             }
+         })
+         .collect()
+@@ -444,16 +438,13 @@ mod test {
+         }
      }
  
--    /// Verify `list_factory_runs` forwards the system, attr_path, source_commit_sha,
-+    /// Verify `list_factory_runs` forwards the system, pkg_path, source_commit_sha,
-     /// and since filters as query params.
-     #[tokio::test]
-     async fn list_factory_runs_forwards_remaining_filter_params() {
-@@ -535,7 +536,7 @@ pub mod tests {
-             when.method("GET")
-                 .path("/api/v1/factory/runs")
-                 .query_param("system", "aarch64-darwin")
--                .query_param("attr_path", "hello")
-+                .query_param("pkg_path", "hello")
-                 .query_param("source_commit_sha", "abc123")
-                 .query_param("since", SINCE);
-             then.status(200).json_body(json!({
-@@ -553,7 +554,7 @@ pub mod tests {
-         let client = crate::FloxhubClient::new(config).unwrap();
-         let filters = FactoryRunFilters {
-             system: vec!["aarch64-darwin".parse().unwrap()],
--            attr_path: vec!["hello".parse().unwrap()],
-+            pkg_path: vec!["hello".parse().unwrap()],
-             source_commit_sha: vec!["abc123".parse().unwrap()],
-             since: Some(SINCE.parse().unwrap()),
-             ..Default::default()
-@@ -587,7 +588,7 @@ pub mod tests {
-                 .query_param("page", "0")
-                 .query_param("status", "running")
-                 .query_param("system", "aarch64-darwin")
--                .query_param("attr_path", "hello")
-+                .query_param("pkg_path", "hello")
-                 .query_param("source_commit_sha", "abc123")
-                 .query_param("since", SINCE);
-             then.status(200).json_body(json!({
-@@ -604,7 +605,7 @@ pub mod tests {
-                 .query_param("page", "1")
-                 .query_param("status", "running")
-                 .query_param("system", "aarch64-darwin")
--                .query_param("attr_path", "hello")
-+                .query_param("pkg_path", "hello")
-                 .query_param("source_commit_sha", "abc123")
-                 .query_param("since", SINCE);
-             then.status(200).json_body(json!({
-@@ -623,7 +624,7 @@ pub mod tests {
-         let filters = FactoryRunFilters {
-             status: vec![EffectiveRunStatus::Running],
-             system: vec!["aarch64-darwin".parse().unwrap()],
--            attr_path: vec!["hello".parse().unwrap()],
-+            pkg_path: vec!["hello".parse().unwrap()],
-             source_commit_sha: vec!["abc123".parse().unwrap()],
-             since: Some(SINCE.parse().unwrap()),
-         };
-@@ -648,7 +649,7 @@ pub mod tests {
-                 .path("/api/v1/factory/runs")
-                 .query_param_missing("status")
-                 .query_param_missing("system")
--                .query_param_missing("attr_path")
-+                .query_param_missing("pk
+-    fn all_systems() -> HashSet<System> {
+-        [
+-            "aarch64-darwin",
+-            "aarch64-linux",
+-            "x86_64-darwin",
+-            "x86_64-linux",
+-        ]
+-        .iter()
+-        .map(|s| s.to_string())
+-        .collect()
++    fn systems(systems: &[&str]) -> HashSet<System> {
++        systems.iter().map(|s| s.to_string()).collect()
++    }
++
++    /// A fixed set, because `DEFAULT_SYSTEMS_STR` depends on the host.
++    fn expected_systems() -> HashSet<System> {
++        systems(&["aarch64-darwin", "aarch64-linux", "x86_64-linux"])
+     }
+ 
+     #[test]
+@@ -464,7 +455,7 @@ mod test {
+         ];
+ 
+         let mut buf = vec![];
+-        render_show_catalog(&mut buf, &packages, &all_systems(), false).unwrap();
++        render_show_catalog(&mut buf, &packages, &expected_systems(), false).unwrap();
+         let output = String::from_utf8(buf).unwrap();
+ 
+         // Verify that system restrictions are aligned despite different version lengths
+@@ -490,10 +481,10 @@ mod test {
+         let stable = ["stable", "staging", "unstable"];
+         let lts = ["lts", "stable", "staging", "unstable"];
+         let mut packages = vec![mock_pkg_at("10.0.0", "aarch64-darwin", &["unstable"])];
+-        for system in all_systems() {
++        for system in expected_systems() {
+             packages.push(mock_pkg_at("2.0", &system, &stable));
+         }
+-        for system in all_systems() {
++        for system in expected_systems() {
+             // One system has the version at lts too.
+             let stabilities = if system == "x86_64-linux" {
+                 &lts[..]
+@@ -504,7 +495,7 @@ mod test {
+         }
+ 
+         let mut buf = vec![];
+-        render_show_catalog(&mut buf, &packages, &all_systems(), true).unwrap();
++        render_show_catalog(&mut buf, &packages, &expected_systems(), true).unwrap();
+         let output = String::from_utf8(buf).unwrap();
+ 
+         assert_eq!(output, indoc! {"
+@@ -532,7 +523,7 @@ mod test {
+         ];
+ 
+         let mut buf = vec![];
+-        render_show_catalog(&mut buf, &packages, &all_systems(), false).unwrap();
++        render_show_catalog(&mut buf, &packages, &expected_systems(), false).unwrap();
+         let output = String::from_utf8(buf).unwrap();
+ 
+         assert_eq!(outpu
 ```
 
-**File**: `cli/floxhub-client/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -107,9 +107,9 @@ pub use factory::{
-     ParseFactoryRunIdError,
- };
- pub use factory_api_v1::types::{
--    AttrPathItem,
-     EffectiveRunStatus as EffectiveFactoryRunStatus,
-     ErrorResponse as FactoryErrorResponse,
-+    PkgPathItem,
-     RunDetailResponse as FactoryRunDetailResponse,
-     RunResponse as FactoryRunResponse,
-     RunTrigger as FactoryRunTrigger,
-```
+---
 
-**File**: `cli/tests/activate/hook-prompt-callback.bashrc` (added, +10/-0)
+### Incident Patch 3: `4cc30b8d` (2026-11-25)
+**Commit Message**: test(show): DEV-253 give the show tests a fixed expected set
+
+The render tests read DEFAULT_SYSTEMS_STR, which includes the host
+system, although the functions under test take the expected set as a
+parameter. They now pass a fixed three-system set.
+
+Remove the test for an expected set that includes x86_64-darwin. It runs
+the same subset check as
+versions_are_annotated_when_missing_an_expected_system with other input.
+
+Refs: DEV-253
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
+
+**File**: `cli/flox/src/commands/show.rs` (modified, +14/-38)
 ```diff
-@@ -0,0 +1,10 @@
-+# rc file for hook-prompt-callback.exp: the user's own prompt callback reports
-+# the exit status it was run with, and the hook is installed by evaluating
-+# in-place activation twice. Activation builds the prompt from the PS1 it
-+# finds, or from FLOX_SAVE_BASH_PS1 when a surrounding Flox shell exported one.
-+unset FLOX_SAVE_BASH_PS1
-+PS1='callback> '
-+user_prompt() { printf 'USER:%s\n' "$?"; }
-+PROMPT_COMMAND=user_prompt
-+eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
-+eval "$("$FLOX_BIN" activate -d "$PROJECT_DIR")"
+@@ -438,8 +438,13 @@ mod test {
+         }
+     }
+ 
+-    fn default_systems() -> HashSet<System> {
+-        DEFAULT_SYSTEMS_STR.iter().cloned().collect()
++    fn systems(systems: &[&str]) -> HashSet<System> {
++        systems.iter().map(|s| s.to_string()).collect()
++    }
++
++    /// A fixed set, because `DEFAULT_SYSTEMS_STR` depends on the host.
++    fn expected_systems() -> HashSet<System> {
++        systems(&["aarch64-darwin", "aarch64-linux", "x86_64-linux"])
+     }
+ 
+     #[test]
+@@ -450,7 +455,7 @@ mod test {
+         ];
+ 
+         let mut buf = vec![];
+-        render_show_catalog(&mut buf, &packages, &default_systems(), false).unwrap();
++        render_show_catalog(&mut buf, &packages, &expected_systems(), false).unwrap();
+         let output = String::from_utf8(buf).unwrap();
+ 
+         // Verify that system restrictions are aligned despite different version lengths
+@@ -476,10 +481,10 @@ mod test {
+         let stable = ["stable", "staging", "unstable"];
+         let lts = ["lts", "stable", "staging", "unstable"];
+         let mut packages = vec![mock_pkg_at("10.0.0", "aarch64-darwin", &["unstable"])];
+-        for system in default_systems() {
++        for system in expected_systems() {
+             packages.push(mock_pkg_at("2.0", &system, &stable));
+         }
+-        for system in default_systems() {
++        for system in expected_systems() {
+             // One system has the version at lts too.
+             let stabilities = if system == "x86_64-linux" {
+                 &lts[..]
+@@ -490,7 +495,7 @@ mod test {
+         }
+ 
+         let mut buf = vec![];
+-        render_show_catalog(&mut buf, &packages, &default_systems(), true).unwrap();
++        render_show_catalog(&mut buf, &packages, &expected_systems(), true).unwrap();
+         let output = String::from_utf8(buf).unwrap();
+ 
+         assert_eq!(output, indoc! {"
+@@ -518,7 +523,7 @@ mod test {
+         ];
+ 
+         let mut buf = vec![];
+-        render_show_catalog(&mut buf, &packages, &default_systems(), false).unwrap();
++        render_show_catalog(&mut buf, &packages, &expected_systems(), false).unwrap();
+         let output = String::from_utf8(buf).unwrap();
+ 
+         assert_eq!(output, indoc! {"
+@@ -544,7 +549,7 @@ mod test {
+         ];
+ 
+         let mut buf = vec![];
+-        render_show_catalog(&mut buf, &packages, &default_systems(), true).unwrap();
++        render_show_catalog(&mut buf, &packages, &expected_systems(), true).unwrap();
+         let output = String::from_utf8(buf).unwrap();
+ 
+         assert_eq!(output, indoc! {"
+@@ -561,10 +566,6 @@ mod test {
+             "});
+     }
+ 
+-    fn systems(systems: &[&str]) -> HashSet<System> {
+-        systems.iter().map(|s| s.to_string()).collect()
+-    }
+-
+     fn version_row(version: &str, systems: Option<&str>) -> VersionRow {
+         VersionRow {
+             version: format!("    pkg@{version}"),
+@@ -577,7 +578,6 @@ mod test {
+     /// the annotation lists every system it has, including unexpected ones.
+     #[test]
+     fn versions_are_annotated_when_missing_an_expected_system() {
+-        let expected = systems(&["aarch64-darwin", "aarch64-linux", "x86_64-linux"]);
+         let builds = [
+             (
+                 "4.0",
+@@ -597,38 +597,14 @@ mod test {
+             .flat_map(|(version, systems)| systems.iter().map(|system| mock_pkg(version, system)))
+             .collect::<Vec<_>>();
+ 
+-        assert_eq!(version_rows("pkg", &packages, &expected), vec![
++        assert_eq!(version_rows("pkg", &packages, &expected_systems()), vec![
+             version_row("4.0", None),
+             version_row("3.0", None),
+             version_row("2.0", Some("aarch64-darwin, x86_64-darwin")),
+             version_row("1.0", Some("x86_64-darwin")),
+         ]);
+     }
+ 
+-    /// An expected set that includes `x86_64-darwin` annotates a version
+-    /// without a build for it.
+-    #[test]
+-    fn versions_missing_x86_64_darwin_are_annotated_when_it_is_expected() {
+-        let expected = systems(&[
+-            "aarch64-darwin",
+-            "aarch64-linux",
+-            "x86_64-darwin",
+-            "x86_64-linux",
+-        ]);
+-        let mut packages = Vec::new();
+-        for system in &expected {
+-            packages.push(mock_pkg("2.0", system));
+-        }
+-        for system in ["aarch64-darwin", "aarch64-linux", "x86_64-linux"] {
+-            packages.push(mock_pkg("1.0", system));
+-        }
+-
+-        assert_eq!(version_rows("pkg", &packages, &expected), vec![
+-            version_row("2.0", None),
+-            version_row("1.0", Some("aarch64-darwin, aarch64-linux, x86_64-linux")),
+-        ]);
+-    }
+-
+     /// `--json` serializes the version results, including each build's
+     /// stabilities, as a single-line array.
+     #[test]
 ```
 
 #### Recent Merged Pull Requests:
@@ -2491,38 +1956,82 @@ any other command: it records `activate::print-hook` and r
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. activate): add print-hook subcommand
+## X. show): compare versions against the default systems
 
 **RULE**:
-When implementing operations in `cli/flox-activations/src/gen_rc/fish.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/flox/src/commands/show.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in flox/flox. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6cd3aacd`: activate): add print-hook subcommand. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `17e071b2`: show): compare versions against the default systems. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox-activations/src/gen_rc/fish.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/flox/src/commands/show.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                write!(
-                    writer,
-                    "{}",
-                    crate::hook::fish_hook(&args.flox_bin, args.auto_activate_fish_mode)
-                )?;
+use flox_manifest::raw::DEFAULT_SYSTEMS_STR;
+        // A version is only worth flagging when an environment locked for the
+        // default systems couldn't install it.
+        let expected_systems = DEFAULT_SYSTEMS_STR.iter().cloned().collect::<HashSet<_>>();
+#[derive(Clone, Debug, PartialEq)]
+    /// Every system the version is available on, if that misses any expected
+    /// system
+                // A build for a system outside the defaults, such as a
+                // retired one, neither triggers the annotation nor is hidden
+                // from it.
+                systems: (!expected_systems.is_subset(&systems))
+                    .then(|| systems.iter().sorted().join(", ")),
+    fn default_systems() -> HashSet<System> {
+        DEFAULT_SYSTEMS_STR.iter().cloned().collect()
+        render_show_catalog(&mut buf, &packages, &default_systems(), false).unwrap();
+        for system in default_systems() {
+        for system in default_systems() {
+        render_show_catalog(&mut buf, &packages, &default_systems(), true).unwrap();
+        render_show_catalog(&mut buf, &packages, &default_systems(), false).unwrap();
+        render_show_catalog(&mut buf, &packag
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                if let Some(mode) = &args.auto_activate_fish_mode {
-                    writeln!(writer, "set -gx FLOX_AUTO_ACTIVATE_FISH_MODE {mode};")?;
-                }
-                write!(writer, "{}", crate::hook::fish_hook(&args.flox_bin))?;
+        let expected_systems = [
+            "aarch64-darwin",
+            "aarch64-linux",
+            "x86_64-darwin",
+            "x86_64-linux",
+        ]
+        .iter()
+        .map(|s| s.to_string())
+        .collect::<HashSet<_>>();
+#[derive(Clone, Debug)]
+    /// The systems the version is limited to, if not all expected ones
+            let mut available_systems = expected_systems
+                .intersection(&systems)
+                .cloned()
+                .collect::<Vec<_>>();
+            available_systems.sort();
+                systems: (available_systems.len() != expected_systems.len())
+                    .then(|| available_systems.join(", ")),
+    fn all_systems() -> HashSet<System> {
+        [
+            "aarch64-darwin",
+            "aarch64-linux",
+            "x86_64-darwin",
+            "x86_64-linux",
+        ]
+        .iter()
+        .map(|s| s.to_string())
+        .collect()
+        render_show_catalog(&mut buf, &packages, &all_systems(), false).unwrap();
+        for system in all_systems() {
+        for system in all_systems() {
+        render_show_catalog(&mut buf, &packages, &all_systems(), true).unwrap();
+        render_show_catalog(&mut buf, &pack
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6cd3aacd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `17e071b2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

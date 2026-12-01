@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T07:16:11.066Z",
-  "total_records": 3069,
+  "last_updated": "2026-12-01T07:26:22.974Z",
+  "total_records": 3071,
   "domains": {
     "A": {
       "total": 29,
@@ -2880,7 +2880,7 @@
       ]
     },
     "K": {
-      "total": 209,
+      "total": 211,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3090,7 +3090,9 @@
         "DOM-K-60179838",
         "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-core-invariants",
         "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-learnings-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-flox-flox-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-flox-flox-learnings-core-invariants"
       ]
     },
     "L": {
@@ -15860,8 +15862,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "a183af3ec063008acc5b9d44e840767e337df3a7109e09c52315756927de85e2",
-      "created_at": "2026-12-01T07:16:10.059Z"
+      "content_hash": "90fa158a6ad0e986f139823a2b70b1d1693dab1ab4993816612c1c1d96206610",
+      "created_at": "2026-12-01T07:26:22.974Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -23545,8 +23547,8 @@
       "title": "Technical Construction Intelligence: jellyfin/Swiftfin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-technical-construction-intelligence-jellyfin-swiftfin-core-inv.md",
       "repository": "jellyfin/Swiftfin",
-      "content_hash": "5a3701ff5c04d4ab490db1d8f2c5d3247b877f417943c43246ae6dc39b384121",
-      "created_at": "2026-11-27T20:38:15.849Z"
+      "content_hash": "4c6c5975992e2d7fc851cd1521f5beaf1fa75897caf0605d18ee0713384175c2",
+      "created_at": "2026-12-01T07:26:14.360Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-florence-2-base-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-florence-2-base-learnings-core-inva",
@@ -23563,8 +23565,8 @@
       "title": "Technical Construction Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-learnings-technical-construction-intelligence-jellyfin-swiftfi.md",
       "repository": "jellyfin-swiftfin-learnings",
-      "content_hash": "8d5ee86df6cd5b8a8b22f295373fe9811342a858ec677bf26540db7d2f931983",
-      "created_at": "2026-11-27T20:38:20.643Z"
+      "content_hash": "a491acd0ced43d46ef5a81e3e220514edb9fda5b4677147c56a2aa7f440edce2",
+      "created_at": "2026-12-01T07:26:21.405Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ataraxy-labs-sem-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ataraxy-labs-sem-core-invariants",
@@ -52566,6 +52568,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-01T07:06:31.801Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-flox-flox-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-flox-flox-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: flox/flox Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-flox-flox-quality-verification-intelligence-flox-flox-core-invariants.md",
+      "repository": "flox/flox",
+      "content_hash": "cbd9a296517d3ecc9ea645ccc53219d31d292d34be4989f8ccb21373541cf592",
+      "created_at": "2026-12-01T07:26:09.444Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-flox-flox-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-flox-flox-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: flox-flox-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-flox-flox-learnings-quality-verification-intelligence-flox-flox-learnings-core-i.md",
+      "repository": "flox-flox-learnings",
+      "content_hash": "4346feae28b8d88c7cdb596c20cd07a773118c7ea1774259cfc4793101ad9a26",
+      "created_at": "2026-12-01T07:26:19.713Z"
     }
   }
 }

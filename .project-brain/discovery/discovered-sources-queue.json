@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T07:16:08.426Z",
+  "updated_at": "2026-12-01T07:26:20.696Z",
   "stats": {
-    "total_discovered": 12175,
-    "approved_pending_harvest": 11551,
+    "total_discovered": 12177,
+    "approved_pending_harvest": 11553,
     "harvested_count": 0,
     "rejected_count": 624,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11581,
+      "COMMUNITY_AND_EXPERT": 11583,
       "OFFICIAL_DOCUMENTATION": 336,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -263511,6 +263511,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
         "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-0AEDD7ECCB97": {
+      "id": "SRC-0AEDD7ECCB97",
+      "url": "https://linear.app/floxdotdev/issue/DEV-253/flox-show-narrower-default-systems-will-make-the-systems-list",
+      "title": "https://linear.app/floxdotdev/issue/DEV-253/flox-show-narrower-default-systems-will-make-the-systems-list",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:26:18.996Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/flox-flox-learnings.md",
+        "fileName": "flox-flox-learnings.md"
+      }
+    },
+    "SRC-9749BF64FEC5": {
+      "id": "SRC-9749BF64FEC5",
+      "url": "https://translate.jellyfin.org/projects/swiftfin/swiftfin/da",
+      "title": "https://translate.jellyfin.org/projects/swiftfin/swiftfin/da",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:26:20.696Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
+        "fileName": "jellyfin-swiftfin-learnings.md"
       }
     }
   }

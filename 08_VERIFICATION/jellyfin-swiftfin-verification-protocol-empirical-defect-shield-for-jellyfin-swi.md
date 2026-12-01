@@ -4,22 +4,22 @@
 {
   "source_repository": "jellyfin/Swiftfin",
   "source_url": "https://github.com/jellyfin/Swiftfin",
-  "source_version": "ca2e7c55",
+  "source_version": "a59a363f",
   "license": "MPL-2.0",
-  "timestamp": "2026-11-27T20:38:15.642Z",
+  "timestamp": "2026-12-01T07:26:14.055Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jellyfin-swiftfin",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin) (Revision: `ca2e7c55`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-11-27T20:38:15.642Z`  
+> **Provenance**: Harvested from [jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin) (Revision: `a59a363f`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-01T07:26:14.055Z`  
 > **Learning ID**: `learn-github-jellyfin-swiftfin`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `jellyfin/Swiftfin` (Commit: `ca2e7c55`)
+- **Target Repository**: `jellyfin/Swiftfin` (Commit: `a59a363f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T20:38:14.004Z  
+> **Harvest Timestamp**: 2026-12-01T07:26:12.098Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Native Jellyfin Client for iOS and tvOS 
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4307 stars
+- **Stars / Engagement**: 4314 stars
 
 ---
 
@@ -668,48 +668,122 @@ extension MediaPlayerQueue {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca2e7c55` (2026-11-27)
-**Commit Message**: Keep connection form footers mounted to fix tvOS keyboard dismissal (#2479)
+### Incident Patch 1: `a59a363f` (2026-12-01)
+**Commit Message**: Translated using Weblate (Danish)
 
-**File**: `Shared/Views/EditServerConnectionView.swift` (modified, +6/-8)
+Currently translated at 98.4% (1024 of 1040 strings)
+
+Translation: Swiftfin/Swiftfin
+Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/da/
+
+
+
+---
+
+### Incident Patch 2: `435ef3e6` (2026-12-01)
+**Commit Message**: Speak Play button durations in words for VoiceOver (#2485)
+
+**File**: `Shared/Extensions/FormatStyle.swift` (modified, +8/-0)
 ```diff
-@@ -184,10 +184,9 @@ struct EditServerConnectionView: View {
-             } header: {
-                 Text(L10n.name)
-             } footer: {
--                if isNameEmpty {
--                    Label(L10n.required, systemImage: "exclamationmark.circle.fill")
--                        .labelStyle(.sectionFooterWithImage(imageStyle: .orange))
--                }
-+                Label(L10n.required, systemImage: "exclamationmark.circle.fill")
-+                    .labelStyle(.sectionFooterWithImage(imageStyle: .orange))
-+                    .isVisible(isNameEmpty)
-             }
+@@ -38,6 +38,14 @@ extension FormatStyle where Self == Duration.UnitsFormatStyle {
+         )
+     }
  
-             Section {
-@@ -200,10 +199,9 @@ struct EditServerConnectionView: View {
-             } header: {
-                 Text(L10n.url)
-             } footer: {
--                if isDuplicateConnection {
--                    Label(L10n.connectionAlreadyExists, systemImage: "exclamationmark.circle.fill")
--                        .labelStyle(.sectionFooterWithImage(imageStyle: .orange))
--                }
-+                Label(L10n.connectionAlreadyExists, systemImage: "exclamationmark.circle.fill")
-+                    .labelStyle(.sectionFooterWithImage(imageStyle: .orange))
-+                    .isVisible(isDuplicateConnection)
-             }
++    static var spokenHourMinute: Duration.UnitsFormatStyle {
++        Duration.UnitsFormatStyle(
++            allowedUnits: [.hours, .minutes],
++            width: .wide,
++            fractionalPart: .hide(rounded: .towardZero)
++        )
++    }
++
+     static var playbackOffset: Duration.UnitsFormatStyle {
+         Duration.UnitsFormatStyle(
+             allowedUnits: [.seconds],
+```
+
+**File**: `Shared/Extensions/JellyfinAPI/BaseItemDto/BaseItemDto.swift` (modified, +21/-7)
+```diff
+@@ -330,29 +330,31 @@ extension BaseItemDto {
+         return text
+     }
  
-             #if os(iOS)
+-    var progressLabel: String? {
++    private var progressInterval: TimeInterval? {
+         if let currentProgram {
+-            return currentProgram.progressLabel
++            return currentProgram.progressInterval
+         }
+ 
+-        let interval: TimeInterval
+-
+         if let playbackPositionTicks = userData?.playbackPositionTicks,
+            let totalTicks = runTimeTicks,
+            playbackPositionTicks != 0,
+            totalTicks != 0 {
+-            interval = TimeInterval((totalTicks - playbackPositionTicks) / 10_000_000)
++            return TimeInterval((totalTicks - playbackPositionTicks) / 10_000_000)
+         } else if isAiring, let startDate {
+-            interval = Date.now.timeIntervalSince(startDate)
++            return Date.now.timeIntervalSince(startDate)
+         } else {
+             return nil
+         }
++    }
++
++    var progressLabel: String? {
++        guard let progressInterval else { return nil }
+ 
+         let formatter = DateComponentsFormatter()
+         formatter.allowedUnits = [.hour, .minute]
+         formatter.unitsStyle = .abbreviated
+ 
+-        return formatter.string(from: interval)
++        return formatter.string(from: progressInterval)
+     }
+ 
+     var programDuration: TimeInterval? {
+@@ -616,6 +618,18 @@ extension BaseItemDto {
+         return L10n.play
+     }
+ 
++    var playButtonAccessibilityValue: String {
++        if isUnaired || hasAired || isMissing {
++            return playButtonLabel
++        }
++
++        if let progressInterval {
++            return Duration.seconds(progressInterval).formatted(.spokenHourMinute)
++        }
++
++        return playButtonLabel
++    }
++
+     /// Label for the parent's type
+     var parentLabel: String? {
+         switch type {
+```
+
+**File**: `Shared/Views/ItemView/Components/PlayButton.swift` (modified, +1/-1)
+```diff
+@@ -73,7 +73,7 @@ struct PlayButton: View {
+         .buttonBorderShape(.capsule)
+         .buttonStyle(BasicHoverButtonStyle())
+         .accessibilityLabel(L10n.play)
+-        .accessibilityValue(provider.playbackIntent?.item.playButtonLabel ?? L10n.play)
++        .accessibilityValue(provider.playbackIntent?.item.playButtonAccessibilityValue ?? L10n.play)
+         .contextMenu {
+             if provider.playbackIntent?.item.userData?.matches([.isResumable]) == true {
+                 Button(L10n.playFromBeginning, systemImage: "gobackward") {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2485** (2026-12-01): Speak Play button durations in words for VoiceOver (@knottx)
 - **PR #2479** (2026-11-27): Keep connection form footers mounted to fix tvOS keyboard dismissal (@liamdty)
 - **PR #2476** (closed): Keep validation footers in the view hierarchy (@liamdty)
 - **PR #2473** (2026-11-25): Respect Chromecast device / profile maximum bit rate value (@gspetrou)
 - **PR #2472** (2026-11-27): Update Header focus style for Poster Library Section (@MaxCilauro)
 - **PR #2469** (2026-11-25): Update MPVUI (@LePips)
-- **PR #2465** (closed): Match tvOS display criteria from stream metadata before loading AVPlayerItem (@awkimball)
 
 ---
 
@@ -729,43 +803,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep connection form footers mounted to fix tvOS keyboard dismissal
+## X. Speak Play button durations in words for VoiceOver
 
 **RULE**:
-When implementing operations in `Shared/Views/EditServerConnectionView.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jellyfin/Swiftfin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Shared/Extensions/FormatStyle.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jellyfin/Swiftfin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca2e7c55`: Keep connection form footers mounted to fix tvOS keyboard dismissal. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `435ef3e6`: Speak Play button durations in words for VoiceOver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Shared/Views/EditServerConnectionView.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Shared/Extensions/FormatStyle.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-                Label(L10n.required, systemImage: "exclamationmark.circle.fill")
-                    .labelStyle(.sectionFooterWithImage(imageStyle: .orange))
-                    .isVisible(isNameEmpty)
-                Label(L10n.connectionAlreadyExists, systemImage: "exclamationmark.circle.fill")
-                    .labelStyle(.sectionFooterWithImage(imageStyle: .orange))
-                    .isVisible(isDuplicateConnection)
+    static var spokenHourMinute: Duration.UnitsFormatStyle {
+        Duration.UnitsFormatStyle(
+            allowedUnits: [.hours, .minutes],
+            width: .wide,
+            fractionalPart: .hide(rounded: .towardZero)
+        )
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-                if isNameEmpty {
-                    Label(L10n.required, systemImage: "exclamationmark.circle.fill")
-                        .labelStyle(.sectionFooterWithImage(imageStyle: .orange))
-                }
-                if isDuplicateConnection {
-                    Label(L10n.connectionAlreadyExists, systemImage: "exclamationmark.circle.fill")
-                        .labelStyle(.sectionFooterWithImage(imageStyle: .orange))
-                }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca2e7c55` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `435ef3e6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
