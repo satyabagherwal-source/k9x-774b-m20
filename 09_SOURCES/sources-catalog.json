@@ -1715,8 +1715,8 @@
     "sourceUrl": "https://huggingface.co/datalab-to/indra-ocr",
     "sourceVersion": "hf-datalab-to-indra-ocr",
     "license": "Open-Source",
-    "contentHash": "9426618718d6347d042244d7da5aac4d6ff41f166310a75f9e84b55d6a45d8ce",
-    "lastHarvestedAt": "2026-11-27T10:25:51.800Z",
+    "contentHash": "31b48547e71f0b88d21f870533bb3f98332f3e675ccce4648098634f191615bd",
+    "lastHarvestedAt": "2026-12-01T02:11:11.265Z",
     "learningId": "learn-huggingface-datalab-to-indra-ocr"
   },
   "chrisryugj-kordoc": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "80ba32f0",
+    "sourceVersion": "2a1acb65",
     "license": "Apache-2.0",
-    "contentHash": "bdd3d63e05125340e3626bbaa8e6db95debac1079db569ebddb757ee57046b11",
-    "lastHarvestedAt": "2026-11-30T05:35:26.049Z",
+    "contentHash": "4e2bfcc80d6ec2fab324a482d5dcd2e5dce98f58947d51dae412776586cd1c36",
+    "lastHarvestedAt": "2026-12-01T02:11:25.745Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
@@ -8003,10 +8003,10 @@
     "repository": "momenbasel/PureMac",
     "platform": "github",
     "sourceUrl": "https://github.com/momenbasel/PureMac",
-    "sourceVersion": "073d2fba",
+    "sourceVersion": "fe585b31",
     "license": "MIT",
-    "contentHash": "36c4913f98f16850aac9f6bc00f5cb2aba15e6cd49c4b73164b8c8b66e207abd",
-    "lastHarvestedAt": "2026-11-27T15:27:13.866Z",
+    "contentHash": "cbdf931615a2e4b3d6b1aae003d304004504ebbb97e3ee28cebdff9cd9bf47e7",
+    "lastHarvestedAt": "2026-12-01T02:11:17.509Z",
     "learningId": "learn-github-momenbasel-puremac"
   },
   "nalexn-clean-architecture-swiftui": {
@@ -12973,10 +12973,10 @@
     "repository": "xevrion/hatchzip",
     "platform": "github",
     "sourceUrl": "https://github.com/xevrion/hatchzip",
-    "sourceVersion": "4426cb51",
+    "sourceVersion": "8562904b",
     "license": "Apache-2.0",
-    "contentHash": "a6f5e0edc2bcd252f8c6950c2d9f76035e3042793e659e9ee8d77c86870b0ed9",
-    "lastHarvestedAt": "2026-11-29T14:37:12.888Z",
+    "contentHash": "7e836785bb45c46b20605ef5d9c7b3ea74057fc337d97fa20abf7024b0d0676a",
+    "lastHarvestedAt": "2026-12-01T02:11:13.855Z",
     "learningId": "learn-github-xevrion-hatchzip"
   },
   "hf-thejagstudio-tessera-small": {

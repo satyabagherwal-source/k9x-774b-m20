@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T02:02:14.765Z",
-  "total_records": 3049,
+  "last_updated": "2026-12-01T02:12:03.987Z",
+  "total_records": 3052,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1109,
+      "total": 1110,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1191,7 +1191,8 @@
         "DOM-D-83164F17",
         "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-multimodal-embed-1b-learnin",
         "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-learnings-core-invariants",
+        "DOM-D-C3063963"
       ]
     },
     "E": {
@@ -1857,7 +1858,7 @@
       ]
     },
     "H": {
-      "total": 748,
+      "total": 750,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2606,7 +2607,9 @@
         "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-core-inva",
         "DOM-H-AA17AA25",
         "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-momenbasel-puremac-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-momenbasel-puremac-learnings-core-invariants"
       ]
     },
     "I": {
@@ -21076,8 +21079,8 @@
       "title": "Research & Knowledge Intelligence: datalab-to/indra-ocr Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-datalab-to-indra-ocr-research-knowledge-intelligence-datalab-to-indra-ocr-cor.md",
       "repository": "datalab-to/indra-ocr",
-      "content_hash": "0fe195d499b0f73822c265d4894a910bc0180e564229102151b71e0e23fac97a",
-      "created_at": "2026-11-27T10:25:52.051Z"
+      "content_hash": "5cae2c3bf01a09c2a4917f5755833dbf5a0d4bad2f56c87aada903b22505b6d9",
+      "created_at": "2026-12-01T02:11:11.520Z"
     },
     "DOM-D-1138A8F2": {
       "record_id": "DOM-D-1138A8F2",
@@ -21127,8 +21130,8 @@
       "title": "Research & Knowledge Intelligence: hf-datalab-to-indra-ocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-datalab-to-indra-ocr-learnings-research-knowledge-intelligence-hf-datalab-to-.md",
       "repository": "hf-datalab-to-indra-ocr-learnings",
-      "content_hash": "e0e558a3e7d28109815dce6530e6ac70365f7a618e01ee10dc14f3c3e64c42b0",
-      "created_at": "2026-11-27T10:26:05.073Z"
+      "content_hash": "2c4f907729f0887dea3d86331385f0f70a6e362105b569da4b1c8dfa455c020e",
+      "created_at": "2026-12-01T02:11:31.140Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-learnings-core-invariants",
@@ -34770,8 +34773,8 @@
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "cd2e9e6599d9144dd15f446028d062023c036216536324b5d29026dab44ea1ee",
-      "created_at": "2026-11-30T05:35:26.747Z"
+      "content_hash": "83b66fc2c8a9156a0eb696365c8abf8031261fb452c06abd9c8b4dc729960e13",
+      "created_at": "2026-12-01T02:11:26.250Z"
     },
     "DOM-D-2BF9F19D": {
       "record_id": "DOM-D-2BF9F19D",
@@ -40240,8 +40243,8 @@
       "title": "Architecture Intelligence: xevrion/hatchzip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-architecture-intelligence-xevrion-hatchzip-core-invariants.md",
       "repository": "xevrion/hatchzip",
-      "content_hash": "35f3498c89b353cbd2f9c87d1d3e785dbbc99e6d33d5f9f3341ab0277556e083",
-      "created_at": "2026-11-28T07:03:38.624Z"
+      "content_hash": "7d72a9124ba8a002e58c99a7ea72347c10b5347aefc1829c67ad58ce08a988d3",
+      "created_at": "2026-12-01T02:11:14.371Z"
     },
     "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-xevrion-hatchzip-learnings-core-invariants",
@@ -40249,8 +40252,8 @@
       "title": "Architecture Intelligence: xevrion-hatchzip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-xevrion-hatchzip-learnings-architecture-intelligence-xevrion-hatchzip-learnings-.md",
       "repository": "xevrion-hatchzip-learnings",
-      "content_hash": "97d233caa68ca38b1795f09b3800e38b33d574afa781d1394afc551ade22bb95",
-      "created_at": "2026-11-28T07:03:48.322Z"
+      "content_hash": "0731743911d9a73362c966d77ca671b79e88980fe532fc3df2153f1921f65975",
+      "created_at": "2026-12-01T02:11:30.422Z"
     },
     "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-abue-ammar-tinycast-core-invariants",
@@ -52209,6 +52212,66 @@
       "repository": "paradedb-paradedb-learnings",
       "content_hash": "1268ec386bd25992717aeb4166070f38a1f1fcbaea5f0591dc852a5a6482a03d",
       "created_at": "2026-12-01T01:53:02.862Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-momenbasel-puremac-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-momenbasel-puremac-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: momenbasel/PureMac Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-technical-construction-intelligence-momenbasel-puremac-core-i.md",
+      "repository": "momenbasel/PureMac",
+      "content_hash": "1fb96bc18d4092ab8a3ad5fd08fca9a58b2dd1b260bec1ef27e528795930f9cd",
+      "created_at": "2026-12-01T02:11:17.775Z"
+    },
+    "DOM-D-C3063963": {
+      "record_id": "DOM-D-C3063963",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): momenbasel/PureMac",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  \n> **Source**: github ([https://github.com/momenbasel/PureMac](https://github.com/momenbasel/PureMac))  \n> **Source Version**: `fe585b31`  \n> **License**: MIT  \n> **Synthesized By**: zero-clone-structural-synth",
+      "content_hash": "ee035146c9401ea8e8f6220497eea68b4f2232a43fde369b93440e70568b1386",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  \n> **Source**: github ([https://github.com/momenba -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  \n> **Source**: github ([https://github.com/momenba",
+      "provenance": {
+        "source_uri": "project://momenbasel-puremac/momenbasel-puremac-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T02:11:31.362Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (momenbasel-puremac)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of momenbasel-puremac"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T02:12:03.528Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-momenbasel-puremac-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-momenbasel-puremac-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: momenbasel-puremac-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-momenbasel-puremac-learnings-technical-construction-intelligence-momenbasel-pure.md",
+      "repository": "momenbasel-puremac-learnings",
+      "content_hash": "2d9ef56b13cf88fbae3f47e5695e0bea6ce9d5c257ad517e4f97451ecb0d6f30",
+      "created_at": "2026-12-01T02:12:03.987Z"
     }
   }
 }

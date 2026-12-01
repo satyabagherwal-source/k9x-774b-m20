@@ -14852,3 +14852,8 @@
 | `CYCLE-20261201-LIVB` | `2026-12-01T01:52:55.751Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11486` | Yes (`2be3dab2...`) |
 | `CYCLE-20261201-X7DG` | `2026-12-01T02:02:00.724Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md` | Yes (`68693fe5...`) |
 | `CYCLE-20261201-X9VE` | `2026-12-01T02:02:03.962Z` | `erkamyaman/rust-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11487` | Yes (`ae121b3b...`) |
+| `CYCLE-20261201-9063` | `2026-12-01T02:11:11.259Z` | `datalab-to/indra-ocr` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md` | Yes (`31b48547...`) |
+| `CYCLE-20261201-9262` | `2026-12-01T02:11:13.850Z` | `xevrion/hatchzip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11488` | Yes (`7e836785...`) |
+| `CYCLE-20261201-94ZJ` | `2026-12-01T02:11:17.503Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | Yes (`cbdf9316...`) |
+| `CYCLE-20261201-9BCC` | `2026-12-01T02:11:25.740Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11489` | Yes (`4e2bfcc8...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T02:12:03.566Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C3063963` [Domain D] | Yes (`ee035146...`) |

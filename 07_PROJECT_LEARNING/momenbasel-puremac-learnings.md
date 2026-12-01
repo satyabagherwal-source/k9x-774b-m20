@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  
 > **Source**: github ([https://github.com/momenbasel/PureMac](https://github.com/momenbasel/PureMac))  
-> **Source Version**: `073d2fba`  
+> **Source Version**: `fe585b31`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T15:27:13.282Z  
+> **Timestamp**: 2026-12-01T02:11:16.837Z  
 > **Learning ID**: `learn-github-momenbasel-puremac`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/momenbasel/PureMac](https://github.com/momenbasel/PureMac))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T15:27:13.100Z  
+> **Harvest Timestamp**: 2026-12-01T02:11:16.832Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Free, open-source macOS cleaner. CleanMyMac alternative with zero telemetry. Native SwiftUI, scheduled auto-cleaning, Xcode/Homebrew/system cache cleanup. MIT licensed.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7989 stars
+- **Stars / Engagement**: 8029 stars
 
 ---
 
@@ -470,6 +470,7 @@ enum FileProtection {
 
 ### Core Architecture Module: `PureMac/Logic/Utilities/FileSize.swift`
 ```
+import Darwin
 import Foundation
 
 /// Allocated-size calculation that works for both files and directories.
@@ -513,28 +514,104 @@ enum FileSizeCalculator {
         return size
     }
 
-    private static func directorySize(of url: URL) -> Int64 {
+    static func directorySize(
+        of url: URL,
+        includeHidden: Bool = false,
+        onEntry: (URL) -> Void = { _ in }
+    ) -> Int64 {
+        guard let root = FileAllocation(at: url), root.isDirectory, !root.isDataless else { return 0 }
         guard let enumerator = fileManager.enumerator(
             at: url,
-            includingPropertiesForKeys: [.totalFileAllocatedSizeKey, .fileAllocatedSizeKey, .isRegularFileKey, .isSymbolicLinkKey],
-            options: [.skipsHiddenFiles]
+            includingPropertiesForKeys: [],
+            options: includeHidden ? [] : [.skipsHiddenFiles],
+            errorHandler: { _, _ in true }
         ) else { return 0 }
 
         var total: Int64 = 0
+        var ledger = FileAllocation.Ledger()
         for case let fileURL as URL in enumerator {
             if Task.isCancelled { break }
-            guard let values = try? fileURL.resourceValues(forKeys: [.totalFileAllocatedSizeKey, .fileAllocatedSizeKey, .isRegularFileKey, .isSymbolicLinkKey]) else { continue }
-            // Skip symlinks so we don't double-count or follow links that
-            // escape the directory. Only sum regular-file payload.
-            if values.isSymbolicLink == true { continue }
-            guard values.isRegularFile == true else { continue }
-            if let allocated = values.totalFileAllocatedSize {
-                total += Int64(allocated)
-            } else if let allocated = values.fileAllocatedSize {
-                total += Int64(allocated)
+            onEntry(fileURL)
+            guard let allocation = FileAllocation(at: fileURL) else { continue }
+            if allocation.isDataless {
+                if allocation.isDirectory { enumerator.skipDescendants() }
+                continue
             }
+            guard allocation.isRegularFile, let bytes = ledger.additionalBytes(for: allocation) else { continue }
+            total += bytes
         }
         return total
+    }
+}
+
+struct FileAllocation {
+    private struct Identity: Hashable {
+        let device: dev_t
+        let id: UInt64
+    }
+
+    struct Ledger {
+        private var linkedFiles: Set<Identity> = []
+        private var cloneGroups: Set<Identity> = []
+
+        mutating func additionalBytes(for allocation: FileAllocation) -> Int64? {
+            if let link = allocation.hardLink, !linkedFiles.insert(link).inserted {
+                return nil
+            }
+            if let data = allocation.sharedData, !cloneGroups.insert(data.id).inserted {
+                return allocation.bytes - data.bytes
+            }
+            return allocation.bytes
+        }
+    }
+
+    private let hardLink: Identity?
+    private let sharedData: (id: Identity, bytes: Int64)?
+    let isRegularFile: Bool
+    let isDirectory: Bool
+    let isDataless: Bool
+    let bytes: Int64
+
+    init?(at url: URL) {
+        guard let allocation = url.withUnsafeFileSystemRepresentation({ path in
+            path.flatMap { FileAllocation(atPath: $0) }
+        }) else { return nil }
+        self = allocation
+    }
+
+    private init?(atPath path: UnsafePointer<CChar>) {
+        var info = stat()
+        guard lstat(path, &info) == 0 else { return nil }
+        let type = info.st_mode & S_IFMT
+        isRegularFile = type == S_IFREG
+        isDirectory = type == S_IFDIR
+        isDataless = info.st_flags & UInt32(SF_DATALESS) != 0
+        bytes = max(0, Int64(info.st_blocks)) * 512
+        hardLink = isRegularFile && info.st_nlink > 1 ? Identity(device: info.st_dev, id: info.st_ino) : nil
+        if isRegularFile && bytes > 0 && !isDataless, let stream = Self.sharedDataStream(atPath: path) {
+            sharedData = (Identity(device: info.st_dev, id: stream.id), min(bytes, stream.bytes))
+        } else {
+            sharedData = nil
+        }
+    }
+
+    private static func sharedDataStream(atPath path: UnsafePointer<CChar>) -> (id: UInt64, bytes: Int64)? {
+        var attributes = attrlist()
+        attributes.bitmapcount = UInt16(ATTR_BIT_MAP_COUNT)
+        attributes.fileattr = attrgroup_t(ATTR_FILE_DATAALLOCSIZE)
+        attributes.forkattr = attrgroup_t(ATTR_CMNEXT_CLONEID | ATTR_CMNEXT_EXT_FLAGS)
+
+        return withUnsafeTemporaryAllocation(of: UInt32.self, capacity: 7) { storage in
+            let buffer = UnsafeMutableRawBufferPointer(storage)
+            let status = getattrlist(path, &attributes, buffer.baseAddress, buffer.count,
+                                     UInt32(FSOPT_NOFOLLOW | FSOPT_ATTR_CMN_EXTENDED))
+            guard status == 0, storage[0] == UInt32(buffer.count) else { return nil }
+            let dataBytes = buffer.loadUnaligned(fromByteOffset: 4, as: Int64.self)
+            let cloneID = buffer.loadUnaligned(fromByteOffset: 12, as: UInt64.self)
+            let flags = buffer.loadUnaligned(fromByteOffset: 20, as: UInt64.self)
+            guard dataBytes > 0, cloneID != 0, flags & UInt64(EF_MAY_SHARE_BLOCKS) != 0 else { return nil }
+            return (cloneID, dataBytes)
+        }
     }
 }
 
@@ -987,169 +1064,172 @@ actor CleaningEngine {
         // survivor, Full Disk Access cannot fix these, so they must not raise
         // the Grant Access prompt.
         var skippedPaths: Set<String> = []
+        var receiptRows: [CleanupReceipt.Row] = []
+        var permissionDenied: Set<UUID> = []
+
+        mutating func merge(_ other: Self) {
+            freedSpace += other.freedSpace
+            itemsCleaned += other.itemsCleaned
+            errors.append(contentsOf: other.errors)
+            cleanedPaths.formUnion(other.cleanedPaths)
+            trashedPaths.formUnion(other.trashedPaths)
+            protectedPaths.formUnion(other.protectedPaths)
+            skippedPaths.formUnion(other.skippedPaths)
+            permissionDenied.formUnion(other.permissionDenied)
+            requiresAdmin.append(contentsOf: other.requiresAdmin)
+            receiptRows.append(contentsOf: other.receiptRows)
+        }
     }
 
     // MARK: - Public API
 
     func cleanItems(_ items: [CleanableItem], progressHandler: @Sendable (Double) -> Void) async -> CleaningResult {
         var result = CleaningResult()
-        let total = items.count
         let exclusions = CleanupExclusions.paths()
-
         for (index, item) in items.enumerated() {
-            let progress = Double(index + 1) / Double(total)
-            defer { progressHandler(progress) }
-            if CleanupExclusions.excludes(item.path, paths: exclusions) {
-                result.errors.append(String(localized: "Excluded from cleanup: \(item.name)"))
-                continue
+            var single = checkedIdentityResult(for: item) ?? CleaningResult()
+            if single.receiptRows.isEmpty {
+                single = await cleanItem(item, exclusions: exclusions)
+                if single.requiresAdmin.isEmpty && single.receiptRows.isEmpty {
+                    let disposition: CleanupDisposition
+                    if single.protectedPaths.contains(item.path) {
+                        disposition = .protected
+                    } else if single.skippedPaths.contains(item.path) || CleanupExclusions.excludes(item.path, paths: exclusions) {
+                        disposition = .skipped
+                    } else if !single.errors.isEmpty {
+                        disposition = .failed
+                    } else if single.cleanedPaths.contains(item.path) {
+                        let operation = CleanupOperation(item, homeDirectory: homeDirectory)
+                        if operation == .trash && single.itemsCleaned > 0 {
+                            disposition = .trashed
+                        } else if single.itemsCleaned > 0 || item.isActionItem {
+                            disposition = operation == .delete ? .removed : .completed
+                        } else {
+                            disposition = .missing
+                        }
+                    } else {
+                        disposition = .skipped
+                    }
+                    single.receiptRows.append(.init(
+                        item: item, disposition: disposition,
+                        bytes: disposition == .trashed ? item.size : single.freedSpace,
+                        detail: single.errors.first, trashPath: single.trashedPaths.first
+                    ))
+                }
             }
+            result.merge(single)
+            progressHandler(Double(index + 1) / Double(items.count))
+        }
+        return result
+    }
 
-            if item.category == .aiApps, !isSupportedAIAppPath(item.path) {
-                result.errors.append("Unsupported AI app cleanup path: \(item.path)")
-                continue
-            }
+    func putBack(_ recovery: TrackedTrashMove) throws {
+        let path = recovery.originalURL.path
+        guard XcodeBuildMCPDerivedDataSupport.isManagedDerivedDataPath(path, homeDirectory: homeDirectory) else {
+            throw TrackedTrashMove.Failure.unavailable
+        }
+        if XcodeBuildMCPDerivedDataSupport.workspaceKey(forManagedDerivedDataPath: path, homeDirectory: homeDirectory) != nil {
+            guard let lock = XcodeBuildMCPDerivedDataSupport.acquireLifecycleLock(
+                forManagedDerivedDataPath: path, homeDirectory: homeDirectory, createParentIfMissing: false
+            ) else { throw TrackedTrashMove.Failure.workspaceBusy }
+            defer { XcodeBuildMCPDerivedDataSupport.releaseLifecycleLock(lock) }
+            try recovery.putBack()
+        } else {
+            try recovery.putBack()
+        }
+    }
 
-            if item.category == .purgeableSpace {
-                let purged = await purgePurgeableSpace()
-                result.freedSpace += purged
-                if purged > 0 { result.itemsCleaned += 1 }
-                // Purgeable space is a one-shot reclaim action, not a file
-                // unlink. Mark it handled so it isn't later mistaken for an
-                // item that "couldn't be removed" (the purge ran regardless of
-                // how much APFS chose to release). See issue #112.
+    private func checkedIdentityResult(for item: CleanableItem) -> CleaningResult? {
+        guard let expected = item.reviewedIdentity else { return nil }
+        let current = CleanupFileIdentity.read(item)
+        var result = CleaningResult()
+        if current == .missing {
+            result.cleanedPaths.insert(item.path)
+            result.receiptRows = [.init(item: item, disposition: .missing)]
+        } else if current == .unreadable || expected == .unreadable || current != expected {
+            let detail = current == .unreadable || expected == .unreadable
+                ? String(localized: "Could not verify this item.")
+                : String(localized: "Changed since review. Scan again to review this item.")
+            result.skippedPaths.insert(item.path)
+            result.receiptRows = [.init(item: item, disposition: .skipped, detail: detail, requiresRescan: true)]
+        } else {
+            return nil
+        }
+        return result
+    }
+
+    private func cleanItem(_ item: CleanableItem, exclusions: [String]) async -> CleaningResult {
+        var result = CleaningResult()
+        if CleanupExclusions.excludes(item.path, paths: exclusions) {
+            result.errors.append(String(localized: "Excluded from cleanup: \(item.name)"))
+            return result
+        }
+
+        if item.category == .aiApps, !isSupportedAIAppPath(item.path) {
+            result.errors.append("Unsupported AI app cleanup path: \(item.path)")
+            return result
+        }
+
+        if item.category == .purgeableSpace {
+            let purged = await purgePurgeableSpace()
+            result.freedSpace += purged
+            if purged > 0 { result.itemsCleaned += 1 }
+            // Purgeable space is a one-shot reclaim action, not a file
+            // unlink. Mark it handled so it isn't later mistaken for an
+            // item that "couldn't be removed" (the purge ran regardless of
+            // how much APFS chose to release). See issue #112.
+            result.cleanedPaths.insert(item.path)
+            return result
+        }
+
+        if item.category == .universalBinaries {
+            // Thinning is a lipo rewrite plus re-sign, not a file unlink,
+            // so it bypasses the delete path entirely. The item path is
+            // the app bundle; the per-binary work list is re-derived here
+            // so a stale scan can't strip slices that no longer exist.
+            let thinOutcome = await thinUniversalBinaryItem(item)
+            result.freedSpace += thinOutcome.freed
+            if thinOutcome.cleaned {
+                result.itemsCleaned += 1
                 result.cleanedPaths.insert(item.path)
-                continue
             }
-
-            if item.category == .universalBinaries {
-                // Thinning is a lipo rewrite plus re-sign, not a file unlink,
-                // so it bypasses the delete path entirely. The item path is
-                // the app bundle; the per-binary work list is re-derived here
-                // so a stale scan can't strip slices that no longer exist.
-                let thinOutcome = await thinUniversalBinaryItem(item)
-                result.freedSpace += thinOutcome.freed
-                if thinOutcome.cleaned {
-                    result.itemsCleaned += 1
-                    result.cleanedPaths.insert(item.path)
-                }
-                if let error = thinOutcome.error {
-                    result.errors.append(error)
-                }
-                continue
+            if let error = thinOutcome.error {
+                result.errors.append(error)
             }
+            return result
+        }
 
-            if item.category == .languageFiles {
-                // Localizations are sealed into the bundle's CodeResources; a
-                // plain unlink would break the app's code signature, so the
-                // folder is removed through BinaryThinner's staged re-sign
-                // flow instead of the delete path.
-                let lprojOutcome = await removeLanguageFileItem(item)
-                result.freedSpace += lprojOutcome.freed
-                if lprojOutcome.cleaned {
-                    result.itemsCleaned += 1
-                    result.cleanedPaths.insert(item.path)
-                }
-                if let error = lprojOutcome.error {
-                    result.errors.append(error)
-                }
-                continue
-            }
-
-            if item.category == .devToolCaches {
-                // Developer tool caches never take the generic unlink path:
-                // each root is validated by exact match, and tools that manage
-                // their own cache (uv, go) are cleaned through their CLI.
-                let outcome = await cleanDevToolCache(item)
-                result.freedSpace += outcome.freed
-                if outcome.removed { result.itemsCleaned += 1 }
-                if outcome.handled { result.cleanedPaths.insert(item.path) }
-                if outcome.skipped { result.skippedPaths.insert(item.path) }
-                if let error = outcome.error { result.errors.append(error) }
-                continue
-            }
-
-            if item.category == .dockerCache && item.path.isEmpty {
-                // The virtual "Docker prune" entry (empty path, like
-                // purgeableSpace) reclaims space inside the Docker/OrbStack VM
-                // via `docker system prune -f` — there is no file to unlink.
-                let pruneOutcome = await pruneDockerSystem()
-                result.freedSpace += pruneOutcome.freed
-                if pruneOutcome.freed > 0 { result.itemsCleaned += 1 }
+        if item.category == .languageFiles {
+            // Localizations are sealed into the bundle's CodeResources; a
+            // plain unlink would break the app's code signature, so the
+            // folder is removed through BinaryThinner's staged re-sign
+            // flow instead of the delete path.
+            let lprojOutcome = await removeLanguageFileItem(item)
+            result.freedSpace += lprojOutcome.freed
+            if lprojOutcome.cleaned {
+                result.itemsCleaned += 1
                 result.cleanedPaths.insert(item.path)
-                if let error = pruneOutcome.error {
-                    result.errors.append(error)
-                }
-                continue
             }
-
-            if item.category == .rustTargets {
-                // `cargo clean` rather than an unlink, as requested for Rust
-                // projects: cargo knows its own layout and lock files.
-                let cargoOutcome = await cargoClean(item)
-                result.freedSpace += cargoOutcome.freed
-                if cargoOutcome.cleaned {
-                    result.itemsCleaned += 1
-                    result.cleanedPaths.insert(item.path)
-                }
-                if let error = cargoOutcome.error {
-                    result.errors.append(error)
-                }
-                continue
+            if let error = lprojOutcome.error {
+                result.errors.append(error)
             }
+            return result
+        }
 
-            if let runtimeID = item.simctlRuntimeIdentifier {
-                // Simulator runtimes live in CoreSimulator's secure storage;
-                // deleting the mount path by hand leaves orphaned disk images.
-                // Always go through `xcrun simctl runtime delete`.
-                let deleteOutcome = await deleteSimulatorRuntime(identifier: runtimeID, reportedSize: item.size)
-                result.freedSpace += deleteOutcome.freed
-                if deleteOutcome.cleaned {
-                    result.itemsCleaned += 1
-                    result.cleanedPaths.insert(item.path)
-                }
-                if let error = deleteOutcome.error {
-                    result.errors.append(error)
-                }
-                continue
-            }
+        if item.category == .devToolCaches {
+            // Developer tool caches never take the generic unlink path:
+            // each root is validated by exact match, and tools that manage
+            // their own cache (uv, go) are cleaned through their CLI.
+            let outcome = await cleanDevToolCache(item)
+            result.freedSpace += outcome.freed
+            if outcome.removed { result.itemsCleaned += 1 }
+            if outcome.handled { result.cleanedPaths.insert(item.path) }
+            if outcome.skipped { result.skippedPaths.insert(item.path) }
+            if let error = outcome.error { result.errors.append(error) }
+            return result
+        }
 
-            do {
-                let itemURL = URL(fileURLWithPath: item.path)
-                guard !hasUnexpectedSymlink(in: item.path) else {
-                    let msg = String(localized: "Skipped symlink or unsafe path: \(item.path)")
-                    Logger.shared.log(msg, level: .warning)
-                    result.errors.append(msg)
-                    continue
-                }
-                guard fileManager.fileExists(atPath: item.path) else {
-                    result.cleanedPaths.insert(item.path)
-                    continue
-                }
-                let resolvedURL = itemURL.resolvingSymlinksInPath()
-                let resolved = resolvedURL.path
-
-                // Large files surfaced by scanLargeFiles are per-file items
-                // under Downloads/Documents/Desktop; those get a narrower check
-                // instead of the whole-subtree allow-list.
-                // languageFiles never reaches here — it is handled above via
-                // the staged re-sign flow, not the delete path.
-                let pathAccepted = isSafeToDelete(item: item, resolvedPath: resolved)
-                guard pathAccepted else {
-                    let msg = String(localized: "Skipped symlink or unsafe path: \(item.path) -> \(resolved)")
-                    Logger.shared.log(msg, level: .warning)
-                    result.errors.append(msg)
-                    continue
-                }
-
-                // Narrow the TOCTOU window: re-resolve right before the delete
-                // and require the resolved path to still match. Any concurrent
-                // swap between check and delete aborts the operation.
-                let reResolved = itemURL.resolvingSymlinksInPath().path
-                guard reResolved == resolved, !hasUnexpectedSymlink(in: item.path) else {
-                    let msg = String(localized: "Aborting delete: path resolution changed between check and unlink for \(item.path)")
-                    Logger.shared.log(msg, level: .warning)
-                    result.errors.append(msg)
-                    continue
+        if item.cat
 ```
 
 
@@ -1179,7 +1259,7 @@ actor CleaningEngine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `073d2fba` (2026-11-27)
+### Incident Patch 1: `fe585b31` (2026-11-30)
 **Commit Message**: chore: refresh star history
 
 **File**: `assets/star-history-dark.svg` (modified, +11/-11)
@@ -1188,8 +1268,8 @@ Observed empirical fixes and code patches:
    <line x1="62" y1="58" x2="736" y2="58" stroke="#21262d" stroke-width="1"/>
    <text x="52" y="62" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
  
--  <path d="M62 367.97 L65.55 366.85 L66.72 365.71 L72.18 364.59 L72.4 363.47 L72.77 362.33 L73.21 361.21 L73.55 360.1 L73.87 358.95 L74.45 357.83 L74.96 356.69 L75.63 355.57 L75.98 354.45 L76.17 353.31 L76.34 352.19 L76.54 351.07 L76.7 349.93 L76.83 348.81 L76.94 347.7 L77.04 346.55 L77.18 345.43 L77.3 344.32 L77.46 343.17 L77.64 342.05 L77.81 340.91 L77.9 339.79 L78.03 338.67 L78.12 337.53 L78.23 336.41 L78.32 335.3 L78.41 334.15 L78.53 333.03 L78.67 331.92 L78.81 330.77 L78.93 329.65 L79.09 328.54 L79.25 327.39 L79.52 326.27 L79.8 325.13 L80.24 324.01 L80.63 322.9 L81.1 321.75 L81.42 320.63 L81.71 319.52 L82.08 318.37 L82.32 317.25 L82.71 316.14 L83.74 314.99 L84.28 313.87 L84.47 312.76 L84.88 311.61 L85.33 310.5 L86.07 309.35 L86.61 308.23 L86.8 307.12 L86.98 305.97 L87.12 304.85 L87.23 303.74 L87.33 302.59 L87.48 301.47 L87.64 300.36 L87.77 299.21 L87.87 298.1 L88.06 296.98 L88.23 295.83 L88.42 294.72 L88.63 293.57 L88.9 292.45 L89.2 291.34 L89.6 290.19 L90.13 289.07 L90.49 287.96 L90.92 286.81 L91.48 285.7 L92.82 284.58 L93.93 283.43 L95.33 282.32 L96.19 281.2 L97.29 280.05 L98.82 278.94 L100.3 277.82 L101.99 276.67 L102.47 275.56 L103.04 274.41 L104.1 273.3 L104.73 272.18 L105.55 271.03 L106.42 269.92 L107.6 268.8 L109.91 267.65 L111.42 266.54 L113.36 265.42 L114.81 264.27 L116.2 263.16 L117.43 262.04 L119.53 260.9 L122.83 259.78 L125.93 258.63 L129.74 257.52 L133.91 256.4 L140.38 255.25 L143.69 254.14 L145.24 253.02 L146.07 251.87 L148.26 250.76 L150.69 249.64 L154.21 248.5 L155.11 247.38 L156.25 246.26 L157.31 245.12 L158.65 244 L159.6 242.85 L160.32 241.74 L161.55 240.62 L166.76 239.47 L170.32 238.36 L175.08 237.24 L180.23 236.1 L183.13 234.98 L186.61 233.86 L194.01 232.72 L199.95 231.6 L203.65 230.48 L207.79 229.34 L215.14 228.22 L223.89 227.07 L233.56 225.96 L242.19 224.84 L248.26 223.7 L257.89 222.58 L266.41 221.46 L275.75 220.32 L283.64 219.2 L292.17 218.08 L302.71 216.94 L304.22 215.82 L312.06 214.71 L320.41 213.56 L325.97 212.44 L338 211.3 L345.86 210.18 L353.91 209.06 L355.84 207.92 L357.53 206.8 L361.1 205.68 L364.14 204.54 L368.96 203.42 L376.42 202.31 L381.64 201.16 L390.33 200.04 L398.09 198.93 L402.34 197.78 L407.77 196.66 L414.69 195.55 L421.22 194.4 L426.63 193.28 L432.98 192.14 L441.73 191.02 L444.34 189.91 L447.64 188.76 L449.07 187.64 L449.77 186.53 L451.11 185.38 L454.77 184.26 L459.17 183.15 L464.5 182 L471.6 180.88 L478.03 179.77 L487.67 178.62 L497.08 177.51 L500.47 176.36 L501.69 175.24 L506.58 174.13 L514.45 172.98 L518.66 171.86 L523.22 170.75 L526.49 169.6 L529.37 168.48 L533.45 167.37 L539.3 166.22 L545.44 165.11 L548.21 163.99 L549.77 162.84 L552.82 161.73 L555.26 160.58 L560.2 159.46 L566.47 158.35 L572.78 157.2 L580.22 156.08 L585.02 154.97 L589.21 153.82 L594.24 152.7 L599.56 151.59 L604.71 150.44 L608.91 149.33 L615.46 148.21 L617.89 147.06 L621.69 145.95 L625.98 144.8 L630.28 143.68 L634.15 142.57 L637.82 141.42 L639.66 140.3 L644.06 139.19 L649.77 138.04 L655.04 136.93 L657.33 135.81 L661.5 134.66 L665.6 133.55 L670.98 132.43 L677.55 131.28 L684.88 130.17 L690.14 129.02 L695.96 127.91 L702.5 126.79 L709.34 125.64 L715.86 124.53 L721.1 123.41 L728.52 122.26 L736 121.15 L736 368 L62 368 Z" fill="url(#fill-starhistorydarksvg)"/>
--  <path d="M62 367.97 L65.55 366.85 L66.72 365.71 L72.18 364.59 L72.4 363.47 L72.77 362.33 L73.21 361.21 L73.55 360.1 L73.87 358.95 L74.45 357.83 L74.96 356.69 L75.63 355.57 L75.98 354.45 L76.17 353.31 L76.34 352.19 L76.54 351.07 L76.7 349.93 L76.83 348.81 L76.94 347.7 L77.04 346.55 L77.18 345.43 L77.3 344.32 L77.46 343.17 L77.64 342.05 L77.81 340.91 L77.9 339.79 L78.03 338.67 L78.12 337.53 L78.23 336.41 L78.32 335.3 L78.41 334.15 L78.53 333.03 L78.67 331.92 L78.81 330.77 L78.93 329.65 L79.09 328.54 L79.25 327.39 L79.52 326.27 L79.8 325.13 L80.24 324.01 L80.63 322.9 L81.1 321.75 L81.42 320.63 L81.71 319.52 L82.08 318.37 L82.32 317.25 L82.71 316.14 L83.74 314.99 L84.28 313.87 L84.47 312.76 L84.88 311.61 L85.33 310.5 L86.07 309.35 L86.61 308.23 L86.8 307.12 L86.98 305.97 L87.12 304.85 L87.23 303.74 L87.33 302.59 L87.48 301.47 L87.64 300.36 L87.77 299.21 L87.87 298.1 L88.06 296.98 L88.23 295.83 L88.42 294.72 L88.63 293.57 L88.9 292.45 L89.2 291.34 L89.6 290.19 L90.13 289.07 L90.49 287.96 L90.92 286.81 L91.48 285.7 L92.82 284.58 L93.93 283.43 L95.33 282.32 L96.19 281.2 L97.29 280.05 L98.82 278.94 L100.3 277.82 L101.99 276.67 L102.47 275.56 L103.04 274.41 L104.1 273.3 L104.73 272.18 L105.55 271.03 L106.42 269.92 L107.6 268.8 L109.91 267.65 L111.42 266.54 L113.36 265.42 L114.81 264.27 L116.2 263.16 L117.43 262.04 L119.53 260.9 L122.83 259.78 L125.93 258.63 L129.74 257.52 L133.91 256.4 L140.38 255.25 L143.69 254.14 L145.24 253.02 L146.07 251.87 L148.26 250.76 L150.69 249.64 L154.21 
+-  <path d="M62 367.97 L65.65 366.82 L66.66 365.71 L72.05 364.56 L72.29 363.44 L72.65 362.3 L73.07 361.18 L73.41 360.03 L73.75 358.89 L74.37 357.77 L74.81 356.62 L75.48 355.51 L75.81 354.36 L76.02 353.24 L76.2 352.1 L76.38 350.98 L76.54 349.83 L76.66 348.69 L76.76 347.57 L76.89 346.42 L77 345.31 L77.13 344.16 L77.28 343.05 L77.49 341.9 L77.62 340.75 L77.73 339.64 L77.84 338.49 L77.94 337.37 L78.05 336.23 L78.12 335.11 L78.22 333.96 L78.34 332.82 L78.5 331.7 L78.63 330.55 L78.75 329.44 L78.89 328.29 L79.08 327.17 L79.34 326.03 L79.65 324.88 L80.13 323.76 L80.48 322.62 L80.93 321.5 L81.24 320.35 L81.54 319.24 L81.85 318.09 L82.16 316.97 L82.78 315.83 L83.6 314.68 L84.02 313.56 L84.27 312.42 L84.7 311.3 L85.17 310.15 L85.98 309.04 L86.38 307.89 L86.55 306.74 L86.74 305.63 L86.84 304.48 L86.94 303.37 L87.06 302.22 L87.21 301.1 L87.35 299.96 L87.49 298.81 L87.62 297.69 L87.79 296.55 L87.96 295.43 L88.16 294.28 L88.4 293.17 L88.65 292.02 L89.02 290.87 L89.43 289.76 L89.95 288.61 L90.26 287.49 L90.72 286.35 L91.64 285.23 L92.97 284.08 L94.36 282.97 L95.44 281.82 L96.31 280.67 L97.66 279.56 L98.96 278.41 L100.91 277.29 L101.62 276.15 L102.15 275.03 L103.22 273.88 L103.86 272.74 L104.64 271.62 L105.25 270.47 L106.47 269.36 L107.88 268.21 L110.43 267.1 L111.7 265.95 L113.35 264.8 L115.08 263.69 L115.95 262.54 L118.24 261.42 L121.14 260.27 L124.01 259.16 L127.88 258.01 L130.87 256.9 L136.39 255.75 L141.66 254.6 L143.93 253.49 L144.61 252.34 L146.62 251.22 L148.17 250.08 L151.01 248.96 L153.78 247.81 L154.7 246.67 L155.65 245.55 L156.9 244.4 L157.94 243.29 L158.88 242.14 L159.7 241.02 L164.35 239.88 L167.89 238.73 L171.85 237.61 L177 236.47 L180.62 235.35 L184.04 234.2 L190.57 233.09 L195.05 231.94 L201.22 230.79 L204.49 229.68 L210.68 228.53 L219.04 227.42 L228.5 226.27 L238.17 225.15 L243.87 224.01 L253.4 222.89 L260.96 221.74 L270.9 220.6 L279.24 219.48 L288.31 218.33 L297.4 217.22 L300.75 216.07 L306.99 214.95 L316.12 213.81 L322.38 212.66 L332.08 211.54 L340.43 210.4 L349.71 209.28 L352 208.13 L353.49 207.02 L357.07 205.87 L359.85 204.72 L364.11 203.61 L371.16 202.46 L376.92 201.34 L385.02 200.2 L393.09 199.08 L397.83 197.93 L403.01 196.82 L409.66 195.67 L416.08 194.52 L421.67 193.41 L427.68 192.26 L436.24 191.15 L439.53 190 L442.56 188.88 L444.18 187.74 L444.85 186.59 L446.16 185.47 L449.84 184.33 L454.14 183.21 L458.96 182.06 L466.28 180.95 L472.81 179.8 L482.33 178.65 L491.63 177.54 L494.97 176.39 L496.42 175.27 L501.48 174.13 L508.85 173.01 L513.54 171.86 L517.86 170.72 L520.99 169.6 L524.19 168.45 L528.88 167.34 L534.91 166.19 L541.04 165.07 L542.25 163.93 L543.8 162.81 L546.97 161.66 L549.53 160.52 L555.43 159.4 L561.02 158.25 L567.26 157.14 L574.93 155.99 L579.33 154.88 L583.97 153.73 L589.13 152.58 L594.56 151.47 L598.76 150.32 L603.21 149.2 L609.04 148.06 L612.16 146.94 L616.14 145.79 L619.68 144.64 L624.04 143.53 L628.05 142.38 L630.71 141.27 L633.46 140.12 L638.32 139 L643.56 137.86 L648.26 136.71 L650.85 135.59 L655.26 134.45 L659.56 133.33 L665.03 132.18 L671.63 131.07 L679.05 129.92 L684.96 128.8 L690.28 127.66 L696.96 126.51 L703.14 125.39 L709.42 124.25 L715.28 123.13 L723.73 121.98 L730.11 120.87 L736 119.72 L736 368 L62 368 Z" fill="url(#fill-starhistorydarksvg)"/>
+-  <path d="M62 367.97 L65.65 366.82 L66.66 365.71 L72.05 364.56 L72.29 363.44 L72.65 362.3 L73.07 361.18 L73.41 360.03 L73.75 358.89 L74.37 357.77 L74.81 356.62 L75.48 355.51 L75.81 354.36 L76.02 353.24 L76.2 352.1 L76.38 350.98 L76.54 349.83 L76.66 348.69 L76.76 347.57 L76.89 346.42 L77 345.31 L77.13 344.16 L77.28 343.05 L77.49 341.9 L77.62 340.75 L77.73 339.64 L77.84 338.49 L77.94 337.37 L78.05 336.23 L78.12 335.11 L78.22 333.96 L78.34 332.82 L78.5 331.7 L78.63 330.55 L78.75 329.44 L78.89 328.29 L79.08 327.17 L79.34 326.03 L79.65 324.88 L80.13 323.76 L80.48 322.62 L80.93 321.5 L81.24 320.35 L81.54 319.24 L81.85 318.09 L82.16 316.97 L82.78 315.83 L83.6 314.68 L84.02 313.56 L84.27 312.42 L84.7 311.3 L85.17 310.15 L85.98 309.04 L86.38 307.89 L86.55 306.74 L86.74 305.63 L86.84 304.48 L86.94 303.37 L87.06 302.22 L87.21 301.1 L87.35 299.96 L87.49 298.81 L87.62 297.69 L87.79 296.55 L87.96 295.43 L88.16 294.28 L88.4 293.17 L88.65 292.02 L89.02 290.87 L89.43 289.76 L89.95 288.61 L90.26 287.49 L90.72 286.35 L91.64 285.23 L92.97 284.08 L94.36 282.97 L95.44 281.82 L96.31 280.67 L97.66 279.56 L98.96 278.41 L100.91 277.29 L101.62 276.15 L102.15 275.03 L103.22 273.88 L103.86 272.74 L104.64 271.62 L105.25 270.47 L106.47 269.36 L107.88 268.21 L110.43 267.1 L111.7 265.95 L113.35 264.8 L115.08 263.69 L115.95 262.54 L118.24 261.42 L121.14 260.27 L124.01 259.16 L127.88 258.01 L130.87 256.9 L136.39 255.75 L141.66 254.6 L143.93 253.49 L144.61 252.34 L146.62 251.22 L148.17 250.08 L151.01 2
 ```
 
 **File**: `assets/star-history.svg` (modified, +11/-11)
@@ -1198,25 +1278,33 @@ Observed empirical fixes and code patches:
    <line x1="62" y1="58" x2="736" y2="58" stroke="#e6eaef" stroke-width="1"/>
    <text x="52" y="62" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
  
--  <path d="M62 367.97 L65.55 366.85 L66.72 365.71 L72.18 364.59 L72.4 363.47 L72.77 362.33 L73.21 361.21 L73.55 360.1 L73.87 358.95 L74.45 357.83 L74.96 356.69 L75.63 355.57 L75.98 354.45 L76.17 353.31 L76.34 352.19 L76.54 351.07 L76.7 349.93 L76.83 348.81 L76.94 347.7 L77.04 346.55 L77.18 345.43 L77.3 344.32 L77.46 343.17 L77.64 342.05 L77.81 340.91 L77.9 339.79 L78.03 338.67 L78.12 337.53 L78.23 336.41 L78.32 335.3 L78.41 334.15 L78.53 333.03 L78.67 331.92 L78.81 330.77 L78.93 329.65 L79.09 328.54 L79.25 327.39 L79.52 326.27 L79.8 325.13 L80.24 324.01 L80.63 322.9 L81.1 321.75 L81.42 320.63 L81.71 319.52 L82.08 318.37 L82.32 317.25 L82.71 316.14 L83.74 314.99 L84.28 313.87 L84.47 312.76 L84.88 311.61 L85.33 310.5 L86.07 309.35 L86.61 308.23 L86.8 307.12 L86.98 305.97 L87.12 304.85 L87.23 303.74 L87.33 302.59 L87.48 301.47 L87.64 300.36 L87.77 299.21 L87.87 298.1 L88.06 296.98 L88.23 295.83 L88.42 294.72 L88.63 293.57 L88.9 292.45 L89.2 291.34 L89.6 290.19 L90.13 289.07 L90.49 287.96 L90.92 286.81 L91.48 285.7 L92.82 284.58 L93.93 283.43 L95.33 282.32 L96.19 281.2 L97.29 280.05 L98.82 278.94 L100.3 277.82 L101.99 276.67 L102.47 275.56 L103.04 274.41 L104.1 273.3 L104.73 272.18 L105.55 271.03 L106.42 269.92 L107.6 268.8 L109.91 267.65 L111.42 266.54 L113.36 265.42 L114.81 264.27 L116.2 263.16 L117.43 262.04 L119.53 260.9 L122.83 259.78 L125.93 258.63 L129.74 257.52 L133.91 256.4 L140.38 255.25 L143.69 254.14 L145.24 253.02 L146.07 251.87 L148.26 250.76 L150.69 249.64 L154.21 248.5 L155.11 247.38 L156.25 246.26 L157.31 245.12 L158.65 244 L159.6 242.85 L160.32 241.74 L161.55 240.62 L166.76 239.47 L170.32 238.36 L175.08 237.24 L180.23 236.1 L183.13 234.98 L186.61 233.86 L194.01 232.72 L199.95 231.6 L203.65 230.48 L207.79 229.34 L215.14 228.22 L223.89 227.07 L233.56 225.96 L242.19 224.84 L248.26 223.7 L257.89 222.58 L266.41 221.46 L275.75 220.32 L283.64 219.2 L292.17 218.08 L302.71 216.94 L304.22 215.82 L312.06 214.71 L320.41 213.56 L325.97 212.44 L338 211.3 L345.86 210.18 L353.91 209.06 L355.84 207.92 L357.53 206.8 L361.1 205.68 L364.14 204.54 L368.96 203.42 L376.42 202.31 L381.64 201.16 L390.33 200.04 L398.09 198.93 L402.34 197.78 L407.77 196.66 L414.69 195.55 L421.22 194.4 L426.63 193.28 L432.98 192.14 L441.73 191.02 L444.34 189.91 L447.64 188.76 L449.07 187.64 L449.77 186.53 L451.11 185.38 L454.77 184.26 L459.17 183.15 L464.5 182 L471.6 180.88 L478.03 179.77 L487.67 178.62 L497.08 177.51 L500.47 176.36 L501.69 175.24 L506.58 174.13 L514.45 172.98 L518.66 171.86 L523.22 170.75 L526.49 169.6 L529.37 168.48 L533.45 167.37 L539.3 166.22 L545.44 165.11 L548.21 163.99 L549.77 162.84 L552.82 161.73 L555.26 160.58 L560.2 159.46 L566.47 158.35 L572.78 157.2 L580.22 156.08 L585.02 154.97 L589.21 153.82 L594.24 152.7 L599.56 151.59 L604.71 150.44 L608.91 149.33 L615.46 148.21 L617.89 147.06 L621.69 145.95 L625.98 144.8 L630.28 143.68 L634.15 142.57 L637.82 141.42 L639.66 140.3 L644.06 139.19 L649.77 138.04 L655.04 136.93 L657.33 135.81 L661.5 134.66 L665.6 133.55 L670.98 132.43 L677.55 131.28 L684.88 130.17 L690.14 129.02 L695.96 127.91 L702.5 126.79 L709.34 125.64 L715.86 124.53 L721.1 123.41 L728.52 122.26 L736 121.15 L736 368 L62 368 Z" fill="url(#fill-starhistorysvg)"/>
--  <path d="M62 367.97 L65.55 366.85 L66.72 365.71 L72.18 364.59 L72.4 363.47 L72.77 362.33 L73.21 361.21 L73.55 360.1 L73.87 358.95 L74.45 357.83 L74.96 356.69 L75.63 355.57 L75.98 354.45 L76.17 353.31 L76.34 352.19 L76.54 351.07 L76.7 349.93 L76.83 348.81 L76.94 347.7 L77.04 346.55 L77.18 345.43 L77.3 344.32 L77.46 343.17 L77.64 342.05 L77.81 340.91 L77.9 339.79 L78.03 338.67 L78.12 337.53 L78.23 336.41 L78.32 335.3 L78.41 334.15 L78.53 333.03 L78.67 331.92 L78.81 330.77 L78.93 329.65 L79.09 328.54 L79.25 327.39 L79.52 326.27 L79.8 325.13 L80.24 324.01 L80.63 322.9 L81.1 321.75 L81.42 320.63 L81.71 319.52 L82.08 318.37 L82.32 317.25 L82.71 316.14 L83.74 314.99 L84.28 313.87 L84.47 312.76 L84.88 311.61 L85.33 310.5 L86.07 309.35 L86.61 308.23 L86.8 307.12 L86.98 305.97 L87.12 304.85 L87.23 303.74 L87.33 302.59 L87.48 301.47 L87.64 300.36 L87.77 299.21 L87.87 298.1 L88.06 296.98 L88.23 295.83 L88.42 294.72 L88.63 293.57 L88.9 292.45 L89.2 291.34 L89.6 290.19 L90.13 289.07 L90.49 287.96 L90.92 286.81 L91.48 285.7 L92.82 284.58 L93.93 283.43 L95.33 282.32 L96.19 281.2 L97.29 280.05 L98.82 278.94 L100.3 277.82 L101.99 276.67 L102.47 275.56 L103.04 274.41 L104.1 273.3 L104.73 272.18 L105.55 271.03 L106.42 269.92 L107.6 268.8 L109.91 267.65 L111.42 266.54 L113.36 265.42 L114.81 264.27 L116.2 263.16 L117.43 262.04 L119.53 260.9 L122.83 259.78 L125.93 258.63 L129.74 257.52 L133.91 256.4 L140.38 255.25 L143.69 254.14 L145.24 253.02 L146.07 251.87 L148.26 250.76 L150.69 249.64 L154.21 248.
+-  <path d="M62 367.97 L65.65 366.82 L66.66 365.71 L72.05 364.56 L72.29 363.44 L72.65 362.3 L73.07 361.18 L73.41 360.03 L73.75 358.89 L74.37 357.77 L74.81 356.62 L75.48 355.51 L75.81 354.36 L76.02 353.24 L76.2 352.1 L76.38 350.98 L76.54 349.83 L76.66 348.69 L76.76 347.57 L76.89 346.42 L77 345.31 L77.13 344.16 L77.28 343.05 L77.49 341.9 L77.62 340.75 L77.73 339.64 L77.84 338.49 L77.94 337.37 L78.05 336.23 L78.12 335.11 L78.22 333.96 L78.34 332.82 L78.5 331.7 L78.63 330.55 L78.75 329.44 L78.89 328.29 L79.08 327.17 L79.34 326.03 L79.65 324.88 L80.13 323.76 L80.48 322.62 L80.93 321.5 L81.24 320.35 L81.54 319.24 L81.85 318.09 L82.16 316.97 L82.78 315.83 L83.6 314.68 L84.02 313.56 L84.27 312.42 L84.7 311.3 L85.17 310.15 L85.98 309.04 L86.38 307.89 L86.55 306.74 L86.74 305.63 L86.84 304.48 L86.94 303.37 L87.06 302.22 L87.21 301.1 L87.35 299.96 L87.49 298.81 L87.62 297.69 L87.79 296.55 L87.96 295.43 L88.16 294.28 L88.4 293.17 L88.65 292.02 L89.02 290.87 L89.43 289.76 L89.95 288.61 L90.26 287.49 L90.72 286.35 L91.64 285.23 L92.97 284.08 L94.36 282.97 L95.44 281.82 L96.31 280.67 L97.66 279.56 L98.96 278.41 L100.91 277.29 L101.62 276.15 L102.15 275.03 L103.22 273.88 L103.86 272.74 L104.64 271.62 L105.25 270.47 L106.47 269.36 L107.88 268.21 L110.43 267.1 L111.7 265.95 L113.35 264.8 L115.08 263.69 L115.95 262.54 L118.24 261.42 L121.14 260.27 L124.01 259.16 L127.88 258.01 L130.87 256.9 L136.39 255.75 L141.66 254.6 L143.93 253.49 L144.61 252.34 L146.62 251.22 L148.17 250.08 L151.01 248.96 L153.78 247.81 L154.7 246.67 L155.65 245.55 L156.9 244.4 L157.94 243.29 L158.88 242.14 L159.7 241.02 L164.35 239.88 L167.89 238.73 L171.85 237.61 L177 236.47 L180.62 235.35 L184.04 234.2 L190.57 233.09 L195.05 231.94 L201.22 230.79 L204.49 229.68 L210.68 228.53 L219.04 227.42 L228.5 226.27 L238.17 225.15 L243.87 224.01 L253.4 222.89 L260.96 221.74 L270.9 220.6 L279.24 219.48 L288.31 218.33 L297.4 217.22 L300.75 216.07 L306.99 214.95 L316.12 213.81 L322.38 212.66 L332.08 211.54 L340.43 210.4 L349.71 209.28 L352 208.13 L353.49 207.02 L357.07 205.87 L359.85 204.72 L364.11 203.61 L371.16 202.46 L376.92 201.34 L385.02 200.2 L393.09 199.08 L397.83 197.93 L403.01 196.82 L409.66 195.67 L416.08 194.52 L421.67 193.41 L427.68 192.26 L436.24 191.15 L439.53 190 L442.56 188.88 L444.18 187.74 L444.85 186.59 L446.16 185.47 L449.84 184.33 L454.14 183.21 L458.96 182.06 L466.28 180.95 L472.81 179.8 L482.33 178.65 L491.63 177.54 L494.97 176.39 L496.42 175.27 L501.48 174.13 L508.85 173.01 L513.54 171.86 L517.86 170.72 L520.99 169.6 L524.19 168.45 L528.88 167.34 L534.91 166.19 L541.04 165.07 L542.25 163.93 L543.8 162.81 L546.97 161.66 L549.53 160.52 L555.43 159.4 L561.02 158.25 L567.26 157.14 L574.93 155.99 L579.33 154.88 L583.97 153.73 L589.13 152.58 L594.56 151.47 L598.76 150.32 L603.21 149.2 L609.04 148.06 L612.16 146.94 L616.14 145.79 L619.68 144.64 L624.04 143.53 L628.05 142.38 L630.71 141.27 L633.46 140.12 L638.32 139 L643.56 137.86 L648.26 136.71 L650.85 135.59 L655.26 134.45 L659.56 133.33 L665.03 132.18 L671.63 131.07 L679.05 129.92 L684.96 128.8 L690.28 127.66 L696.96 126.51 L703.14 125.39 L709.42 124.25 L715.28 123.13 L723.73 121.98 L730.11 120.87 L736 119.72 L736 368 L62 368 Z" fill="url(#fill-starhistorysvg)"/>
+-  <path d="M62 367.97 L65.65 366.82 L66.66 365.71 L72.05 364.56 L72.29 363.44 L72.65 362.3 L73.07 361.18 L73.41 360.03 L73.75 358.89 L74.37 357.77 L74.81 356.62 L75.48 355.51 L75.81 354.36 L76.02 353.24 L76.2 352.1 L76.38 350.98 L76.54 349.83 L76.66 348.69 L76.76 347.57 L76.89 346.42 L77 345.31 L77.13 344.16 L77.28 343.05 L77.49 341.9 L77.62 340.75 L77.73 339.64 L77.84 338.49 L77.94 337.37 L78.05 336.23 L78.12 335.11 L78.22 333.96 L78.34 332.82 L78.5 331.7 L78.63 330.55 L78.75 329.44 L78.89 328.29 L79.08 327.17 L79.34 326.03 L79.65 324.88 L80.13 323.76 L80.48 322.62 L80.93 321.5 L81.24 320.35 L81.54 319.24 L81.85 318.09 L82.16 316.97 L82.78 315.83 L83.6 314.68 L84.02 313.56 L84.27 312.42 L84.7 311.3 L85.17 310.15 L85.98 309.04 L86.38 307.89 L86.55 306.74 L86.74 305.63 L86.84 304.48 L86.94 303.37 L87.06 302.22 L87.21 301.1 L87.35 299.96 L87.49 298.81 L87.62 297.69 L87.79 296.55 L87.96 295.43 L88.16 294.28 L88.4 293.17 L88.65 292.02 L89.02 290.87 L89.43 289.76 L89.95 288.61 L90.26 287.49 L90.72 286.35 L91.64 285.23 L92.97 284.08 L94.36 282.97 L95.44 281.82 L96.31 280.67 L97.66 279.56 L98.96 278.41 L100.91 277.29 L101.62 276.15 L102.15 275.03 L103.22 273.88 L103.86 272.74 L104.64 271.62 L105.25 270.47 L106.47 269.36 L107.88 268.21 L110.43 267.1 L111.7 265.95 L113.35 264.8 L115.08 263.69 L115.95 262.54 L118.24 261.42 L121.14 260.27 L124.01 259.16 L127.88 258.01 L130.87 256.9 L136.39 255.75 L141.66 254.6 L143.93 253.49 L144.61 252.34 L146.62 251.22 L148.17 250.08 L151.01 248.9
 ```
 
 ---
 
-### Incident Patch 2: `e6fa1ce3` (2026-11-27)
-**Commit Message**: docs: link PureFence, the renamed PureSnitch
+### Incident Patch 2: `0e64c5ef` (2026-11-29)
+**Commit Message**: chore: refresh star history
 
-**File**: `docs/index.html` (modified, +1/-1)
+**File**: `assets/star-history-dark.svg` (modified, +11/-11)
 ```diff
-@@ -96,6 +96,6 @@
- <details><summary>Where can I get help or report a problem?</summary><p>Read the <a href="https://github.com/momenbasel/PureMac#troubleshooting">troubleshooting guide</a> or <a href="https://github.com/momenbasel/PureMac/issues">open an issue</a>. Review logs and screenshots for personal file paths before posting them publicly.</p></details>
- </div></section>
- </main>
--<footer class="wrap footer"><div><a class="brand" href="./"><img src="assets/icon.png" width="32" height="32" alt=""><span>PureMac</span></a><p>Mac care, open source.</p></div><nav aria-label="Project links"><a href="https://github.com/momenbasel/PureMac">Source</a><a href="https://github.com/momenbasel/PureMac/releases">Releases</a><a href="privacy.html">Privacy</a></nav><nav aria-label="More Mac apps"><span>More Mac apps</span><a href="https://www.moamenbasel.com/puresnitch/">PureSnitch</a><a href="https://www.moamenbasel.com/pesty/">Pesty</a><a href="https://www.moamenbasel.com/Phosphor/">Phosphor</a></nav></footer>
-+<footer class="wrap footer"><div><a class="brand" href="./"><img src="assets/icon.png" width="32" height="32" alt=""><span>PureMac</span></a><p>Mac care, open source.</p></div><nav aria-label="Project links"><a href="https://github.com/momenbasel/PureMac">Source</a><a href="https://github.com/momenbasel/PureMac/releases">Releases</a><a href="privacy.html">Privacy</a></nav><nav aria-label="More Mac apps"><span>More Mac apps</span><a href="https://www.moamenbasel.com/purefence/">PureFence</a><a href="https://www.moamenbasel.com/pesty/">Pesty</a><a href="https://www.moamenbasel.com/Phosphor/">Phosphor</a></nav></footer>
- </body>
- </html>
+@@ -23,18 +23,18 @@
+   <line x1="62" y1="58" x2="736" y2="58" stroke="#21262d" stroke-width="1"/>
+   <text x="52" y="62" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
+ 
+-  <path d="M62 367.97 L65.51 366.85 L66.67 365.71 L72.09 364.59 L72.33 363.44 L72.68 362.33 L73.12 361.18 L73.45 360.06 L73.77 358.92 L74.35 357.8 L74.86 356.65 L75.52 355.54 L75.87 354.39 L76.06 353.28 L76.26 352.13 L76.43 351.01 L76.58 349.87 L76.71 348.75 L76.82 347.6 L76.94 346.49 L77.05 345.34 L77.18 344.22 L77.33 343.08 L77.54 341.96 L77.68 340.81 L77.76 339.7 L77.89 338.55 L77.99 337.43 L78.11 336.29 L78.19 335.17 L78.27 334.02 L78.4 332.91 L78.55 331.76 L78.68 330.65 L78.81 329.5 L78.94 328.38 L79.14 327.24 L79.4 326.12 L79.68 324.97 L80.14 323.86 L80.52 322.71 L80.99 321.59 L81.29 320.45 L81.6 319.33 L81.92 318.18 L82.2 317.07 L82.74 315.92 L83.62 314.8 L84.1 313.66 L84.34 312.54 L84.74 311.39 L85.22 310.28 L86.02 309.13 L86.44 308.02 L86.63 306.87 L86.82 305.75 L86.93 304.61 L87.03 303.49 L87.15 302.34 L87.28 301.23 L87.43 300.08 L87.56 298.96 L87.7 297.82 L87.86 296.7 L88.05 295.55 L88.24 294.44 L88.49 293.29 L88.71 292.17 L89.07 291.03 L89.49 289.91 L89.99 288.76 L90.34 287.65 L90.79 286.5 L91.53 285.39 L92.98 284.27 L94.21 283.12 L95.29 282.01 L96.18 280.86 L97.3 279.74 L98.82 278.6 L100.85 277.48 L101.72 276.33 L102.25 275.22 L103.12 274.07 L103.91 272.95 L104.65 271.81 L105.27 270.69 L106.57 269.54 L107.49 268.43 L110.55 267.28 L111.38 266.16 L113.37 265.02 L115.19 263.9 L116.03 262.76 L118.07 261.64 L120.47 260.49 L123.96 259.38 L127.64 258.23 L130.3 257.11 L135.94 255.97 L141.26 254.85 L144.21 253.7 L144.76 252.59 L145.85 251.44 L147.94 250.32 L150.97 249.18 L153.94 248.06 L154.76 246.91 L155.81 245.8 L156.88 244.65 L158.1 243.54 L159.03 242.39 L159.87 241.27 L162.77 240.13 L167.82 239.01 L171.57 237.86 L176.28 236.75 L180.82 235.6 L183.25 234.48 L190.13 233.34 L194.44 232.22 L201.19 231.07 L203.44 229.96 L209.44 228.81 L217.58 227.69 L227.44 226.55 L237.01 225.43 L243.64 224.28 L249.89 223.17 L260.4 222.02 L267.94 220.91 L277.97 219.76 L286.42 218.64 L295.4 217.5 L301.32 216.38 L305.46 215.23 L315.53 214.12 L322.21 212.97 L329.19 211.85 L339.76 210.71 L347.75 209.59 L352.82 208.44 L354.08 207.33 L357.56 206.18 L360.41 205.06 L363.79 203.92 L370.92 202.8 L376.16 201.69 L383.86 200.54 L392.04 199.42 L398.96 198.28 L402.17 197.16 L409.4 196.01 L414.31 194.9 L421.59 193.75 L427.46 192.63 L434.91 191.49 L439.87 190.37 L442.92 189.22 L445.37 188.11 L446.12 186.96 L447.25 185.84 L449.68 184.7 L454.34 183.58 L459.21 182.43 L465.32 181.32 L471.77 180.17 L480.34 179.05 L488.9 177.91 L496.26 176.79 L497.41 175.65 L501.48 174.53 L507.67 173.38 L513.3 172.27 L518.31 171.12 L521.52 170 L524.57 168.86 L528.42 167.74 L533.54 166.59 L539.28 165.48 L543.84 164.33 L545.26 163.21 L547.85 162.07 L550.47 160.95 L554.67 159.8 L560.42 158.69 L566.17 157.54 L575.35 156.43 L579.74 155.28 L583.93 154.16 L588.44 153.01 L593.95 151.9 L598.9 150.75 L603.43 149.64 L610.19 148.49 L612.82 147.37 L616.08 146.23 L620.32 145.11 L624.58 143.96 L628.24 142.85 L632.67 141.7 L633.85 140.58 L638.53 139.44 L643.99 138.32 L649.79 137.17 L651.87 136.06 L656.19 134.91 L659.76 133.8 L665.1 132.65 L670.99 131.53 L678.65 130.39 L684.11 129.27 L690.29 128.12 L696.7 127.01 L703.2 125.86 L709.58 124.74 L714.75 123.6 L722.22 122.48 L729.17 121.33 L736 120.22 L736 368 L62 368 Z" fill="url(#fill-starhistorydarksvg)"/>
+-  <path d="M62 367.97 L65.51 366.85 L66.67 365.71 L72.09 364.59 L72.33 363.44 L72.68 362.33 L73.12 361.18 L73.45 360.06 L73.77 358.92 L74.35 357.8 L74.86 356.65 L75.52 355.54 L75.87 354.39 L76.06 353.28 L76.26 352.13 L76.43 351.01 L76.58 349.87 L76.71 348.75 L76.82 347.6 L76.94 346.49 L77.05 345.34 L77.18 344.22 L77.33 343.08 L77.54 341.96 L77.68 340.81 L77.76 339.7 L77.89 338.55 L77.99 337.43 L78.11 336.29 L78.19 335.17 L78.27 334.02 L78.4 332.91 L78.55 331.76 L78.68 330.65 L78.81 329.5 L78.94 328.38 L79.14 327.24 L79.4 326.12 L79.68 324.97 L80.14 323.86 L80.52 322.71 L80.99 321.59 L81.29 320.45 L81.6 319.33 L81.92 318.18 L82.2 317.07 L82.74 315.92 L83.62 314.8 L84.1 313.66 L84.34 312.54 L84.74 311.39 L85.22 310.28 L86.02 309.13 L86.44 308.02 L86.63 306.87 L86.82 305.75 L86.93 304.61 L87.03 303.49 L87.15 302.34 L87.28 301.23 L87.43 300.08 L87.56 298.96 L87.7 297.82 L87.86 296.7 L88.05 295.55 L88.24 294.44 L88.49 293.29 L88.71 292.17 L89.07 291.03 L89.49 289.91 L89.99 288.76 L90.34 287.65 L90.79 286.5 L91.53 285.39 L92.98 284.27 L94.21 283.12 L95.29 282.01 L96.18 280.86 L97.3 279.74 L98.82 278.6 L100.85 277.48 L101.72 276.33 L102.25 275.22 L103.12 274.07 L103.91 272.95 L104.65 271.81 L105.27 270.69 L106.57 269.54 L107.49 268.43 L110.55 267.28 L111.38 266.16 L113.37 265.02 L115.19 263.9 L116.03 262.76 L118.07 261.64 L120.47 260.49 L123.96 259.38 L127.64 258.23 L130.3 257.11 L135.94 255.97 L141.26 254.85 L144.21 253.7 L144.76 252.59 L145.85 251.44 L147.94 250.32
+```
+
+**File**: `assets/star-history.svg` (modified, +11/-11)
+```diff
+@@ -23,18 +23,18 @@
+   <line x1="62" y1="58" x2="736" y2="58" stroke="#e6eaef" stroke-width="1"/>
+   <text x="52" y="62" fill="#59636e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" text-anchor="end">10k</text>
+ 
+-  <path d="M62 367.97 L65.51 366.85 L66.67 365.71 L72.09 364.59 L72.33 363.44 L72.68 362.33 L73.12 361.18 L73.45 360.06 L73.77 358.92 L74.35 357.8 L74.86 356.65 L75.52 355.54 L75.87 354.39 L76.06 353.28 L76.26 352.13 L76.43 351.01 L76.58 349.87 L76.71 348.75 L76.82 347.6 L76.94 346.49 L77.05 345.34 L77.18 344.22 L77.33 343.08 L77.54 341.96 L77.68 340.81 L77.76 339.7 L77.89 338.55 L77.99 337.43 L78.11 336.29 L78.19 335.17 L78.27 334.02 L78.4 332.91 L78.55 331.76 L78.68 330.65 L78.81 329.5 L78.94 328.38 L79.14 327.24 L79.4 326.12 L79.68 324.97 L80.14 323.86 L80.52 322.71 L80.99 321.59 L81.29 320.45 L81.6 319.33 L81.92 318.18 L82.2 317.07 L82.74 315.92 L83.62 314.8 L84.1 313.66 L84.34 312.54 L84.74 311.39 L85.22 310.28 L86.02 309.13 L86.44 308.02 L86.63 306.87 L86.82 305.75 L86.93 304.61 L87.03 303.49 L87.15 302.34 L87.28 301.23 L87.43 300.08 L87.56 298.96 L87.7 297.82 L87.86 296.7 L88.05 295.55 L88.24 294.44 L88.49 293.29 L88.71 292.17 L89.07 291.03 L89.49 289.91 L89.99 288.76 L90.34 287.65 L90.79 286.5 L91.53 285.39 L92.98 284.27 L94.21 283.12 L95.29 282.01 L96.18 280.86 L97.3 279.74 L98.82 278.6 L100.85 277.48 L101.72 276.33 L102.25 275.22 L103.12 274.07 L103.91 272.95 L104.65 271.81 L105.27 270.69 L106.57 269.54 L107.49 268.43 L110.55 267.28 L111.38 266.16 L113.37 265.02 L115.19 263.9 L116.03 262.76 L118.07 261.64 L120.47 260.49 L123.96 259.38 L127.64 258.23 L130.3 257.11 L135.94 255.97 L141.26 254.85 L144.21 253.7 L144.76 252.59 L145.85 251.44 L147.94 250.32 L150.97 249.18 L153.94 248.06 L154.76 246.91 L155.81 245.8 L156.88 244.65 L158.1 243.54 L159.03 242.39 L159.87 241.27 L162.77 240.13 L167.82 239.01 L171.57 237.86 L176.28 236.75 L180.82 235.6 L183.25 234.48 L190.13 233.34 L194.44 232.22 L201.19 231.07 L203.44 229.96 L209.44 228.81 L217.58 227.69 L227.44 226.55 L237.01 225.43 L243.64 224.28 L249.89 223.17 L260.4 222.02 L267.94 220.91 L277.97 219.76 L286.42 218.64 L295.4 217.5 L301.32 216.38 L305.46 215.23 L315.53 214.12 L322.21 212.97 L329.19 211.85 L339.76 210.71 L347.75 209.59 L352.82 208.44 L354.08 207.33 L357.56 206.18 L360.41 205.06 L363.79 203.92 L370.92 202.8 L376.16 201.69 L383.86 200.54 L392.04 199.42 L398.96 198.28 L402.17 197.16 L409.4 196.01 L414.31 194.9 L421.59 193.75 L427.46 192.63 L434.91 191.49 L439.87 190.37 L442.92 189.22 L445.37 188.11 L446.12 186.96 L447.25 185.84 L449.68 184.7 L454.34 183.58 L459.21 182.43 L465.32 181.32 L471.77 180.17 L480.34 179.05 L488.9 177.91 L496.26 176.79 L497.41 175.65 L501.48 174.53 L507.67 173.38 L513.3 172.27 L518.31 171.12 L521.52 170 L524.57 168.86 L528.42 167.74 L533.54 166.59 L539.28 165.48 L543.84 164.33 L545.26 163.21 L547.85 162.07 L550.47 160.95 L554.67 159.8 L560.42 158.69 L566.17 157.54 L575.35 156.43 L579.74 155.28 L583.93 154.16 L588.44 153.01 L593.95 151.9 L598.9 150.75 L603.43 149.64 L610.19 148.49 L612.82 147.37 L616.08 146.23 L620.32 145.11 L624.58 143.96 L628.24 142.85 L632.67 141.7 L633.85 140.58 L638.53 139.44 L643.99 138.32 L649.79 137.17 L651.87 136.06 L656.19 134.91 L659.76 133.8 L665.1 132.65 L670.99 131.53 L678.65 130.39 L684.11 129.27 L690.29 128.12 L696.7 127.01 L703.2 125.86 L709.58 124.74 L714.75 123.6 L722.22 122.48 L729.17 121.33 L736 120.22 L736 368 L62 368 Z" fill="url(#fill-starhistorysvg)"/>
+-  <path d="M62 367.97 L65.51 366.85 L66.67 365.71 L72.09 364.59 L72.33 363.44 L72.68 362.33 L73.12 361.18 L73.45 360.06 L73.77 358.92 L74.35 357.8 L74.86 356.65 L75.52 355.54 L75.87 354.39 L76.06 353.28 L76.26 352.13 L76.43 351.01 L76.58 349.87 L76.71 348.75 L76.82 347.6 L76.94 346.49 L77.05 345.34 L77.18 344.22 L77.33 343.08 L77.54 341.96 L77.68 340.81 L77.76 339.7 L77.89 338.55 L77.99 337.43 L78.11 336.29 L78.19 335.17 L78.27 334.02 L78.4 332.91 L78.55 331.76 L78.68 330.65 L78.81 329.5 L78.94 328.38 L79.14 327.24 L79.4 326.12 L79.68 324.97 L80.14 323.86 L80.52 322.71 L80.99 321.59 L81.29 320.45 L81.6 319.33 L81.92 318.18 L82.2 317.07 L82.74 315.92 L83.62 314.8 L84.1 313.66 L84.34 312.54 L84.74 311.39 L85.22 310.28 L86.02 309.13 L86.44 308.02 L86.63 306.87 L86.82 305.75 L86.93 304.61 L87.03 303.49 L87.15 302.34 L87.28 301.23 L87.43 300.08 L87.56 298.96 L87.7 297.82 L87.86 296.7 L88.05 295.55 L88.24 294.44 L88.49 293.29 L88.71 292.17 L89.07 291.03 L89.49 289.91 L89.99 288.76 L90.34 287.65 L90.79 286.5 L91.53 285.39 L92.98 284.27 L94.21 283.12 L95.29 282.01 L96.18 280.86 L97.3 279.74 L98.82 278.6 L100.85 277.48 L101.72 276.33 L102.25 275.22 L103.12 274.07 L103.91 272.95 L104.65 271.81 L105.27 270.69 L106.57 269.54 L107.49 268.43 L110.55 267.28 L111.38 266.16 L113.37 265.02 L115.19 263.9 L116.03 262.76 L118.07 261.64 L120.47 260.49 L123.96 259.38 L127.64 258.23 L130.3 257.11 L135.94 255.97 L141.26 254.85 L144.21 253.7 L144.76 252.59 L145.85 251.44 L147.94 250.32 L15
 ```
 
 #### Recent Merged Pull Requests:

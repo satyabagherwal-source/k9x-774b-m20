@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T02:02:12.178Z",
-    "lastVerified": "2026-12-01T02:02:12.178Z",
+    "lastChecked": "2026-12-01T02:11:29.215Z",
+    "lastVerified": "2026-12-01T02:11:29.215Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -259,12 +259,12 @@
     "lastVerified": "2026-11-30T21:45:33.770Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T01:32:38.134Z",
-    "lastVerified": "2026-12-01T01:32:38.134Z",
+    "lastChecked": "2026-12-01T02:11:22.966Z",
+    "lastVerified": "2026-12-01T02:11:22.966Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -273,7 +273,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "fbdfcd00"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -636,9 +637,9 @@
   "defguard-defguard": {
     "name": "defguard",
     "officialUrl": "https://github.com/DefGuard/defguard",
-    "lastChecked": "2026-11-30T21:45:31.335Z",
+    "lastChecked": "2026-12-01T02:11:18.104Z",
     "revisionIdentifier": "ba842b46",
-    "lastVerified": "2026-11-30T21:45:31.335Z"
+    "lastVerified": "2026-12-01T02:11:18.104Z"
   },
   "topoteretes-cognee": {
     "name": "cognee",
@@ -2086,14 +2087,14 @@
     "officialUrl": "https://github.com/infiniflow/infinity",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-11-30T05:35:24.448Z",
-    "lastVerified": "2026-11-30T05:35:24.448Z",
+    "lastChecked": "2026-12-01T02:11:24.392Z",
+    "lastVerified": "2026-12-01T02:11:24.392Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "bdd3d63e05125340e3626bbaa8e6db95debac1079db569ebddb757ee57046b11",
+    "contentHash": "4e2bfcc80d6ec2fab324a482d5dcd2e5dce98f58947d51dae412776586cd1c36",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2538,9 +2539,9 @@
   "beclab-olares": {
     "name": "Olares",
     "officialUrl": "https://github.com/beclab/Olares",
-    "lastChecked": "2026-11-30T06:58:17.577Z",
+    "lastChecked": "2026-12-01T02:11:15.603Z",
     "revisionIdentifier": "969702da",
-    "lastVerified": "2026-11-30T06:58:17.577Z"
+    "lastVerified": "2026-12-01T02:11:15.603Z"
   },
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
@@ -7901,5 +7902,56 @@
     "lastChecked": "2026-12-01T02:02:02.455Z",
     "revisionIdentifier": "cf9712ae",
     "lastVerified": "2026-12-01T02:02:02.455Z"
+  },
+  "xevrion-hatchzip": {
+    "name": "xevrion/hatchzip",
+    "officialUrl": "https://github.com/xevrion/hatchzip",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T02:11:12.430Z",
+    "lastVerified": "2026-12-01T02:11:12.430Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-xevrion-hatchzip",
+    "contentHash": "7e836785bb45c46b20605ef5d9c7b3ea74057fc337d97fa20abf7024b0d0676a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-datalab-to-indra-ocr": {
+    "name": "datalab-to/indra-ocr",
+    "officialUrl": "https://huggingface.co/datalab-to/indra-ocr",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T02:11:10.483Z",
+    "lastVerified": "2026-12-01T02:11:10.483Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-datalab-to-indra-ocr",
+    "contentHash": "31b48547e71f0b88d21f870533bb3f98332f3e675ccce4648098634f191615bd",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "momenbasel-puremac": {
+    "name": "momenbasel/PureMac",
+    "officialUrl": "https://github.com/momenbasel/PureMac",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-01T02:11:16.832Z",
+    "lastVerified": "2026-12-01T02:11:16.832Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-momenbasel-puremac",
+    "contentHash": "cbdf931615a2e4b3d6b1aae003d304004504ebbb97e3ee28cebdff9cd9bf47e7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

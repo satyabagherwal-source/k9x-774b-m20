@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source**: github ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
-> **Source Version**: `80ba32f0`  
+> **Source Version**: `2a1acb65`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T05:35:24.455Z  
+> **Timestamp**: 2026-12-01T02:11:24.397Z  
 > **Learning ID**: `learn-github-infiniflow-infinity`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T05:35:24.448Z  
+> **Harvest Timestamp**: 2026-12-01T02:11:24.392Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1331,8 +1331,10 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 - **Issue #3586** (2026-11-26): **[Bug]:  Rust port: SIFT/GIST 1M HNSW query performance, recall differences, and peak RSS issues**
   *Symptoms*: ### Is there an existing issue for the same bug?  - [x] I have checked the existing issues.  ### Version or Commit ID  e7db7afb80d782150d413f366f85a953830d1332  ### Other environment information  ```Markdown CPU：AMD Ryzen 7 H 260 w/ Radeon 780M Graphics，8 核 16 线程 内存 / Swap：30 GiB RAM / 8 GiB Swap 系统：Ubuntu 26.04 LTS，Linux 7.0.0-38-generic  两端均为 Release 构建，单次只运行一端引擎，使用独立空数据库；同数据、同 SQL、同参数，索引编码均为 plain。 ```  ### Actual behavior and How to reproduce it  在 SIFT / GIST 1M HNSW 基准中观察到以下三个问题。下表为实测范围。  一、Rust 查询延迟更高、QPS 更低  数据集 | 指标 | C++                 | Rust                | Rust/C++ 比值 --          | --     | --                       | --                      | -- SIFT     | p50 | 0.57–0.59 ms | 1.45–1.52 ms | 2.46–2.64× SIFT     | p95 | 0.79–0.89 ms | 1.68–2.06 ms | 2.13–2.32× SIFT     | QPS | 1646–1660     | 647–701          | 2.35–2.57× GIST    | p50  | 1.82–1.84 ms | 3.85–4.14 ms | 2.09–2.27× GIST    | p95  | 2.36–2.48 ms | 4.46–4.92 ms |  1.80–2.08× GIST    | QPS | 542–547          | 244–261         | 2.08–2.24×  上述指标均超出 1.5× 性能观察线  二、recall@100 绝对差超过 0.01，但 Rust 更高  | 数据集 | C++ | Rust | Rust − C++ | |---|---:|---:|---:| | SIFT | 0.9832–0.9838 | 0.9953–0.9963 | +0.0115～+0.0131 | | GIST | 0.8684–0.8696 | 0.9355–0.9413 | +0.0659～+0.0729 |  按“绝对差 ≤0.01”的验收口径，两组均超线，但并非 Rust 召回退化。 由于 Rust 召回更高，上述查询性能倍数不代表同等召回率下的性能差距。  三、Rust 峰值 RSS 更高  | 数据集 | 指标 | C++ | Rust | Rust/C++ | |---|---|---:|---:|---:| | SIFT | 峰值 RSS | 1.89–1.91 GiB | 3.54 GiB | 1.85–1.87× | | SIFT | 稳态 RSS | 1.26–1.29
 
-- **Issue #3552** (2026-11-16): **[Bug] OpenCC sp_seg SIGSEGV during concurrent RAG fulltext indexing on v0.7.4**
-  *Symptoms*: ### Is there an existing issue for the same bug?  - [x] I have checked the existing issues.  ### Version or Commit ID  v0.7.4 / e1bd341a2083f092f83face1d28443f8a341cd8e (official x64-v2 image; protocol 37)  ### Other environment information  ```Markdown  ```  ### Actual behavior and How to reproduce it  ## Summary  We observed an Infinity **v0.7.4** native SIGSEGV in OpenCC `sp_seg`, called from a RAG fulltext indexing worker. The inserting client subsequently timed out waiting for its Thrift reply.  We reviewed v0.7.5 source, but have **not run the workload on v0.7.5**. We are asking whether the remaining OpenCC shared-state path is safe or covered by another fix. This report does not claim a reproduced v0.7.5 regression, a confirmed data race, or a deterministic minimal reproducer.  ## Version and environment  - Image tag: `infiniflow/infinity:v0.7.4-x64-v2`. - Local Docker image ID: `sha256:223e5e12bfad4d35a1862cb21fbe58f9b00f5b30e760dfe94cb45d6311bb3d02` (an image ID, not a registry manifest digest). - Startup: `0.7.4`, `v0.7.4-0-e1bd341`, `RelWithDebInfo`, SIMD `sse2`. - Linux x86_64 container, Ubuntu 22.04 runtime, Docker Desktop/WSL2 on Windows. - Container limits: 2 CPU / 2 GiB; fresh independent data volume per run. - Java 21 custom Thrift client, **protocol index 37**, one connection/one sequential writer; fulltext flag 31. This was not a test of the official Python SDK. - Fulltext building workers: default 12 in the OpenCC-crash run; 1 in separate diagnostic contro
+- **Issue #3573** (2026-11-30): **Rust port: GIST/SIFT 1M import memory blowup, fulltext cache and stemming inconsistencies, and vector benchmark gaps**
+  *Symptoms*: 汇总 Rust 端口与 C++ 参考引擎在 GIST / SIFT 1M 导入、全文检索、向量检索基准中暴露的 6 个问题。分两部分：导入与全文检索（issue1）、向量检索性能（issue2）。  复现环境：Rust 二进制 `rust_engine/target/release/infinity`，Release 构建，单次只运行一端引擎，独立空数据库。  ---  ## 一、Rust 版 GIST 导入内存爆炸  数据：GIST 1M，100 万条 960 维 float32，fvecs 文件 3,844,000,000 字节。  ```sql CREATE TABLE gist (col1 EMBEDDING(FLOAT,960)); COPY gist FROM '/path/to/gist_base.fvecs' WITH (FORMAT fvecs); ```  | 引擎 | 导入峰值 / 耗时 | |---|---| | C++ | 高水位约 163 MiB，15–16 秒完成 | | Rust | 约 131 秒时 RSS 已达 24.046 GiB，触发保护中止，导入未完成 |  `MALLOC_ARENA_MAX=2` 下采样：RSS 24.046 GiB，RssAnon 24.034 GiB，RssFile 0.012 GiB。该值是中止前的采样峰值，不是完整导入的自然峰值，本次也没有确认的内核 OOM。  问题出在导入阶段，与是否建 HNSW 索引无关（HNSW 测试与暴力搜索测试共用这条 fvecs 导入路径）。  **分析**：二进制向量被全量转换成文本，并在发布、写块过程中产生完整副本。  1. `import.rs` 用 `std::fs::read` 一次性读入约 3.84 GB 文件，没有逐记录 / 分批读取。 2. `binary_vector_rows` 把每个 f32 格式化成字符串，再将一行拼成一个 `Literal::Str`，所有行累积在 `Vec<Vec<Literal>>` 中——除原始二进制外还多一份完整向量文本，且文本长度取决于数值与格式化方式，不能按原文件大小估算。 3. `publish_rows` 为所有行构造 `Vec<Value>`，embedding 仍为字符串；`coerce_row` 再用 `row.to_vec()` 深拷贝字符串进 append buffer。此时可能同时保留 Literal 文本、published Value 文本、正在生成的 buffer 文本。 4. `write_blocks_mode_with` 用 `pending_rows.clone()` 再次复制整个 append buffer。  这些副本并非始终同时驻留（原始字节和 published 都会在进入下一阶段前释放），但多处全量暂存与深拷贝与实测匿名内存占用相符。本次未做堆分配分析，无法确定触线瞬间的具体步骤。  CSV 已有 8192 行分批读取与分批发布，fvecs 走的是全量物化路径；但 CSV 仍会累积全部编码文本、提交和写块仍有全量复制，所以仅切换发布函数不足以保证解决问题。  **可能方向**：fvecs 改缓冲读取、按记录解析、按批次落块；优先直接传 f32 / 二进制列块，减少文本化与反向解析；调整提交、发布、写块接口去掉全量文本与 `pending_rows` 深拷贝；复用 8192 行分批机制同时控制暂存规模，并保持整条 COPY 的事务、回滚、恢复语义。  修复后
+  **Post-Mortem & Fix Analysis**:
+  > 核对结果：逐条对着 `upstream/main`（f16f3c56f）的代码核实，并实测了可量化的几项。6 个问题全部成立；其中第 2、3 条的描述需要修正。  测量环境：16 vCPU / 30 GiB，机器**非独占**（同时有其它会话在跑）。本地 Release 二进制基于 `upstream/main` 之后的本分支构建；已确认该分支相对 `upstream/main` 未改动下文涉及的 `import.rs`、`knn_scan.rs`、`expression/`、`lvq.rs`。  ---  ## 1. Rust 导入内存爆炸 —— 成立，机制完全对得上  | 环节 | 位置 | |---|---| | FVECS/BVECS/CSR 一律整文件读入（仅 CSV 流式） | `rust_engine/crates/executor/src/engine/import.rs:50` | | 每个 f32 格式化后拼成一条 `Literal::Str`，全部驻留 | `import.rs:562-615` | | `encode_row_stored` + `parse_stored_row` 再走一遍文本 | `engine/statements.rs:2140` | | `coerce_row` 深拷贝进 append buffer | `blocks/engine.rs:7587` | | `pending_rows.clone()` 全量复制 | `blocks/engine.rs:599` |  **实测**：SIFT 1M（0.52 GB fvecs，128 维）导入峰值 RSS **2.21 GiB（4.2×）**，26.9 s。按实测文本 335 B/行线性外推到 960 维约 2.4 KB/行 → 约 2.4 GB 文本 + 1M 行结构开销 + 一份解析结果 + append buffer，与 24 GiB 量级相符。  原文"多个副本不会同时驻留"的限定是正确的，无需修改。  ## 2. C++ 全文缓存 —— 定位对，但根因比"少调一次 Invalidate"更严重  代码事实核对无误：`PopulateFtIndexInner` 的自动 dump 分支（`src/storage/new_txn/new_txn_index_imp
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1349,1124 +1351,1204 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `80ba32f0` (2026-11-30)
-**Commit Message**: Compose decomposed (NFD) input in the RAG tokenizer (#3594)
+### Incident Patch 1: `81817097` (2026-11-30)
+**Commit Message**: Fix Rust multi-field BM25 matching and false index dump conflicts (#3599)
 
-**File**: `python/infinity_sdk/infinity/rag_tokenizer.py` (modified, +204/-0)
+### Summary
+
+This fixes two Rust engine failures observed during multi-table
+full-text workloads.
+
+- Multi-field BM25 queries now evaluate `minimum_should_match` against
+the analyzed field clauses. A query with eight terms and three standard
+fields has 24 optional clauses, so `30%` requires seven matches. Plain
+term lists and explicit `OR` expressions now agree. The query uses the
+selected index and analyzer for each field, preserves keyword boosts,
+and waits for index writers before resolving postings.
+- Dumping different indexes on the same table no longer returns a
+non-retryable transaction conflict when a completed dump remains visible
+to conflict detection. Dumps targeting the same index retain their
+conflict protection.
+
+### Verification
+
+- The Rust workspace suite passed with 2,342 tests passing and 85
+ignored. Workspace Clippy passed with warnings denied, and formatting
+checks passed.
+- SQL regression tests cover percentage and integer thresholds, repeated
+matches across fields, explicit index selection, mixed analyzers, and
+keyword scoring. A read-lock regression test covers index aliases during
+a w
+
+**File**: `rust_engine/crates/executor/src/dump_mem_index_ut.rs` (modified, +52/-0)
 ```diff
-@@ -73,6 +73,207 @@
- _DIACRITIC_FOLDING_LANGUAGES = {"slovak", "czech"}
+@@ -88,6 +88,58 @@ async fn dump(engine: &Engine) {
+         .unwrap();
+ }
  
- 
-+# BEGIN generated by tools/generate_unicode_nfc.py from Python's unicodedata
-+# (Unicode 15.1.0 and 13.0.0). Do not edit; regenerate with
-+#   uv run tools/generate_unicode_nfc.py
-+#
-+# The code points _compose() keeps as they are: Full_Composition_Exclusion
-+# (Unicode 15.1.0), which NFC would replace, and every code point not
-+# assigned in Unicode 13.0.0, the unicodedata of Python 3.10.
-+_NFC_PROTECTED = re.compile(
-+    "(["
-+    "\u0130\u0340-\u0341\u0343-\u0344\u0374\u0378-\u0379\u037e\u0380-\u0383\u0387"
-+    "\u038b\u038d\u03a2\u0530\u0557-\u0558\u058b-\u058c\u0590\u05c8-\u05cf"
-+    "\u05eb-\u05ee\u05f5-\u05ff\u061d\u070e\u074b-\u074c\u07b2-\u07bf\u07fb-\u07fc"
-+    "\u082e-\u082f\u083f\u085c-\u085d\u085f\u086b-\u089f\u08b5\u08c8-\u08d2"
-+    "\u0958-\u095f\u0984\u098d-\u098e\u0991-\u0992\u09a9\u09b1\u09b3-\u09b5"
-+    "\u09ba-\u09bb\u09c5-\u09c6\u09c9-\u09ca\u09cf-\u09d6\u09d8-\u09df\u09e4-\u09e5"
-+    "\u09ff-\u0a00\u0a04\u0a0b-\u0a0e\u0a11-\u0a12\u0a29\u0a31\u0a33-\u0a34"
-+    "\u0a36-\u0a37\u0a3a-\u0a3b\u0a3d\u0a43-\u0a46\u0a49-\u0a4a\u0a4e-\u0a50"
-+    "\u0a52-\u0a5b\u0a5d-\u0a65\u0a77-\u0a80\u0a84\u0a8e\u0a92\u0aa9\u0ab1\u0ab4"
-+    "\u0aba-\u0abb\u0ac6\u0aca\u0ace-\u0acf\u0ad1-\u0adf\u0ae4-\u0ae5\u0af2-\u0af8"
-+    "\u0b00\u0b04\u0b0d-\u0b0e\u0b11-\u0b12\u0b29\u0b31\u0b34\u0b3a-\u0b3b"
-+    "\u0b45-\u0b46\u0b49-\u0b4a\u0b4e-\u0b54\u0b58-\u0b5e\u0b64-\u0b65\u0b78-\u0b81"
-+    "\u0b84\u0b8b-\u0b8d\u0b91\u0b96-\u0b98\u0b9b\u0b9d\u0ba0-\u0ba2\u0ba5-\u0ba7"
-+    "\u0bab-\u0bad\u0bba-\u0bbd\u0bc3-\u0bc5\u0bc9\u0bce-\u0bcf\u0bd1-\u0bd6"
-+    "\u0bd8-\u0be5\u0bfb-\u0bff\u0c0d\u0c11\u0c29\u0c3a-\u0c3c\u0c45\u0c49"
-+    "\u0c4e-\u0c54\u0c57\u0c5b-\u0c5f\u0c64-\u0c65\u0c70-\u0c76\u0c8d\u0c91\u0ca9"
-+    "\u0cb4\u0cba-\u0cbb\u0cc5\u0cc9\u0cce-\u0cd4\u0cd7-\u0cdd\u0cdf\u0ce4-\u0ce5"
-+    "\u0cf0\u0cf3-\u0cff\u0d0d\u0d11\u0d45\u0d49\u0d50-\u0d53\u0d64-\u0d65\u0d80"
-+    "\u0d84\u0d97-\u0d99\u0db2\u0dbc\u0dbe-\u0dbf\u0dc7-\u0dc9\u0dcb-\u0dce\u0dd5"
-+    "\u0dd7\u0de0-\u0de5\u0df0-\u0df1\u0df5-\u0e00\u0e3b-\u0e3e\u0e5c-\u0e80\u0e83"
-+    "\u0e85\u0e8b\u0ea4\u0ea6\u0ebe-\u0ebf\u0ec5\u0ec7\u0ece-\u0ecf\u0eda-\u0edb"
-+    "\u0ee0-\u0eff\u0f43\u0f48\u0f4d\u0f52\u0f57\u0f5c\u0f69\u0f6d-\u0f70\u0f73"
-+    "\u0f75-\u0f76\u0f78\u0f81\u0f93\u0f98\u0f9d\u0fa2\u0fa7\u0fac\u0fb9\u0fbd"
-+    "\u0fcd\u0fdb-\u0fff\u10c6\u10c8-\u10cc\u10ce-\u10cf\u1249\u124e-\u124f\u1257"
-+    "\u1259\u125e-\u125f\u1289\u128e-\u128f\u12b1\u12b6-\u12b7\u12bf\u12c1"
-+    "\u12c6-\u12c7\u12d7\u1311\u1316-\u1317\u135b-\u135c\u137d-\u137f\u139a-\u139f"
-+    "\u13f6-\u13f7\u13fe-\u13ff\u169d-\u169f\u16f9-\u16ff\u170d\u1715-\u171f"
-+    "\u1737-\u173f\u1754-\u175f\u176d\u1771\u1774-\u177f\u17de-\u17df\u17ea-\u17ef"
-+    "\u17fa-\u17ff\u180f\u181a-\u181f\u1879-\u187f\u18ab-\u18af\u18f6-\u18ff\u191f"
-+    "\u192c-\u192f\u193c-\u193f\u1941-\u1943\u196e-\u196f\u1975-\u197f\u19ac-\u19af"
-+    "\u19ca-\u19cf\u19db-\u19dd\u1a1c-\u1a1d\u1a5f\u1a7d-\u1a7e\u1a8a-\u1a8f"
-+    "\u1a9a-\u1a9f\u1aae-\u1aaf\u1ac1-\u1aff\u1b4c-\u1b4f\u1b7d-\u1b7f\u1bf4-\u1bfb"
-+    "\u1c38-\u1c3a\u1c4a-\u1c4c\u1c89-\u1c8f\u1cbb-\u1cbc\u1cc8-\u1ccf\u1cfb-\u1cff"
-+    "\u1dfa\u1f16-\u1f17\u1f1e-\u1f1f\u1f46-\u1f47\u1f4e-\u1f4f\u1f58\u1f5a\u1f5c"
-+    "\u1f5e\u1f71\u1f73\u1f75\u1f77\u1f79\u1f7b\u1f7d-\u1f7f\u1fb5\u1fbb\u1fbe"
-+    "\u1fc5\u1fc9\u1fcb\u1fd3-\u1fd5\u1fdb-\u1fdc\u1fe3\u1feb\u1fee-\u1ff1\u1ff5"
-+    "\u1ff9\u1ffb\u1ffd\u1fff-\u2001\u2065\u2072-\u2073\u208f\u209d-\u209f"
-+    "\u20c0-\u20cf\u20f1-\u20ff\u2126\u212a-\u212b\u218c-\u218f\u2329-\u232a"
-+    "\u2427-\u243f\u244b-\u245f\u2adc\u2b74-\u2b75\u2b96\u2c2f\u2c5f\u2cf4-\u2cf8"
-+    "\u2d26\u2d28-\u2d2c\u2d2e-\u2d2f\u2d68-\u2d6e\u2d71-\u2d7e\u2d97-\u2d9f\u2da7"
-+    "\u2daf\u2db7\u2dbf\u2dc7\u2dcf\u2dd7\u2ddf\u2e53-\u2e7f\u2e9a\u2ef4-\u2eff"
-+    "\u2fd6-\u2fef\u2ffc-\u2fff\u3040\u3097-\u3098\u3100-\u3104\u3130\u318f"
-+    "\u31e4-\u31ef\u321f\u9ffd-\u9fff\ua48d-\ua48f\ua4c7-\ua4cf\ua62c-\ua63f"
-+    "\ua6f8-\ua6ff\ua7c0-\ua7c1\ua7cb-\ua7f4\ua82d-\ua82f\ua83a-\ua83f\ua878-\ua87f"
-+    "\ua8c6-\ua8cd\ua8da-\ua8df\ua954-\ua95e\ua97d-\ua97f\ua9ce\ua9da-\ua9dd\ua9ff"
-+    "\uaa37-\uaa3f\uaa4e-\uaa4f\uaa5a-\uaa5b\uaac3-\uaada\uaaf7-\uab00\uab07-\uab08"
-+    "\uab0f-\uab10\uab17-\uab1f\uab27\uab2f\uab6c-\uab6f\uabee-\uabef\uabfa-\uabff"
-+    "\ud7a4-\ud7af\ud7c7-\ud7ca\ud7fc-\ud7ff\uf900-\ufa0d\ufa10\ufa12\ufa15-\ufa1e"
-+    "\ufa20\ufa22\ufa25-\ufa26\ufa2a-\ufaff\ufb07-\ufb12\ufb18-\ufb1d\ufb1f"
-+    "\ufb2a-\ufb4e\ufbc2-\ufbd2\ufd40-\ufd4f\ufd90-\ufd91\ufdc8-\ufdef\ufdfe-\ufdff"
-+    "\ufe1a-\ufe1f\ufe53\ufe67\ufe6c-\ufe6f\ufe75\ufefd-\ufefe\uff00\uffbf-\uffc1"
-+    "\uffc8-\uffc9\uffd0-\uffd1\uffd8-\uffd9\uffdd-\uffdf\uffe7\uffef-\ufff8"
-+    "\ufffe-\uffff\U0001000c\U00010027\U0001003b\U0001003e\U0001004e-\U0001004f"
-+    "\U0001005e-\U0001007f\U000100fb-\U000100ff\U00010103-\U00010106"
-+    "\U00010134-\U00010136\U0001018f\U0001019d-\U0001019
++#[tokio::test]
++async fn serial_dumps_of_different_indexes_with_pending_visibility() {
++    let scratch = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.scratch");
++    tokio::fs::create_dir_all(&scratch).await.unwrap();
++    let dir = tempfile::tempdir_in(scratch).unwrap();
++    let engine = Engine::open_async(dir.path(), Default::default())
++        .await
++        .unwrap();
++    engine
++        .execute("CREATE TABLE docs (a VARCHAR, b VARCHAR);")
++        .await
++        .unwrap();
++    for column in ["a", "b"] {
++        engine
++            .execute(&format!(
++                "CREATE INDEX ft_{column} ON docs ({column}) USING FULLTEXT;"
++            ))
++            .await
++            .unwrap();
++    }
++    engine
++        .execute("INSERT INTO docs VALUES ('alpha', 'bravo');")
++        .await
++        .unwrap();
++
++    // An earlier unfinished bottom keeps the visibility clock behind both
++    // dumps. The second RPC now sees the first dump in its conflict candidates.
++    let turn = engine.txn.reserve_commit_ts();
++    let earlier = turn.ts();
++    engine.txn.register_bottom(earlier);
++    drop(turn);
++    engine.dump_index_transaction("docs", "ft_a").await.unwrap();
++    engine.dump_index_transaction("docs", "ft_b").await.unwrap();
++    engine.txn.finish_bottom(earlier);
++    let log = storage::WalManager::read_all(&dir.path().join("wal/wal.log"))
++        .await
++        .unwrap();
++    let dumped: Vec<_> = log
++        .iter()
++        .flat_map(|entry| &entry.cmds)
++        .filter_map(|cmd| match cmd {
++            storage::WalCmd::DumpIndex {
++                index_name,
++                chunk_infos,
++                ..
++            } if !chunk_infos.is_empty() => Some(index_name.as_str()),
++            _ => None,
++        })
++        .collect();
++    assert_eq!(dumped, ["ft_a", "ft_b"]);
++}
++
+ /// `NewTxn::Import` for one 8192-row block: always opens a new segment.
+ async fn import_block(engine: &Engine) {
+     engine
 ```
 
-**File**: `rust_engine/crates/analyzer-ffi/include/rag_analyzer_c_api.h` (modified, +8/-1)
+**File**: `rust_engine/crates/executor/src/engine/index_build.rs` (modified, +20/-17)
 ```diff
-@@ -88,7 +88,14 @@ typedef struct {
- } RAGTokenList;
- 
- /* Tokens with byte offsets. When fine-grained mode is on the tokens are
-- * already split finer. Returns a malloc'd list, or NULL. */
-+ * already split finer. Returns a malloc'd list, or NULL.
-+ *
-+ * The rag analyzer composes its input to NFC first; the offsets stay in the
-+ * input as given. Where NFC changed the input, a token's span covers every
-+ * input byte its characters come from, and can overlap the next token's span,
-+ * or contain it, when NFC reordered combining marks across them. In
-+ * fine-grained mode, the parts of a token NFC changed all carry that token's
-+ * span. */
- RAGTokenList *RAGAnalyzer_TokenizeWithPosition(RAGAnalyzerHandle handle, const char *text);
- 
- void RAGAnalyzer_FreeTokenList(RAGTokenList *token_list);
+@@ -1547,9 +1547,8 @@ impl Engine {
+             }
+         }
+         let mut dump_txn = self.txn.begin();
+-        // `NewTxn::DumpMemIndex`: two dumps never run together (the reference
+-        // calls it unrecoverable), and an update on the same segment conflicts
+-        // with it.
++        // Conflict with a competing dump of this index; other indexes publish
++        // independent chunks and WAL commands.
+         dump_txn.set_op(TxnOp::DumpMemIndex {
+             table: table.to_string(),
+             index: index.to_string(),
+@@ -4873,25 +4872,29 @@ impl Engine {
+         let Some(name) = self.analyzer_recorded_for_index(table, index_name) else {
+             return fallback;
+         };
+-        let delimiters = match analyzer::parse_analyzer_name(&name) {
++        TextTokenizer::from_analyzer_name(&name)
++    }
++}
++
++impl TextTokenizer {
++    pub(crate) fn from_analyzer_name(name: &str) -> Self {
++        let mut tokenizer = Self::default();
++        match analyzer::parse_analyzer_name(name) {
+             Ok(analyzer::AnalyzerName::Whitespace { delimiters }) => {
+-                Some(delimiters.chars().collect())
++                tokenizer.delims = Some(delimiters.chars().collect());
+             }
+-            // A record that names the standard family keeps the column's
+-            // delimiters: the delimiters are a property of the *tokeniser*
+-            // family, and `standard` splits the standard way.
+-            _ => None,
+-        };
+-        let mut tokenizer = TextTokenizer::new(delimiters, analyzer_family(&name));
+-        tokenizer.stemmer = match analyzer::parse_analyzer_name(&name) {
+             Ok(analyzer::AnalyzerName::Standard { language }) => {
+-                match analyzer::standard_stemmer(language) {
+-                    analyzer::Stemmer::Snowball(rust_stemmers::Algorithm::English) => None,
+-                    stemmer => Some(stemmer),
++                let stemmer = analyzer::standard_stemmer(language);
++                if !matches!(
++                    stemmer,
++                    analyzer::Stemmer::Snowball(rust_stemmers::Algorithm::English)
++                ) {
++                    tokenizer.stemmer = Some(stemmer);
+                 }
+             }
+-            _ => None,
+-        };
++            Ok(_) => tokenizer.analyzer = Some(name.to_owned()),
++            Err(_) => {}
++        }
+         tokenizer
+     }
+ }
 ```
 
-**File**: `rust_engine/crates/analyzer-ffi/src/lib.rs` (modified, +7/-2)
+**File**: `rust_engine/crates/executor/src/engine/query.rs` (modified, +1/-1)
 ```diff
-@@ -202,9 +202,14 @@ impl AnalyzerHandle {
-     fn tokens_with_position(&self, text: &str) -> Result<Vec<(String, u32, u32)>, String> {
-         match &self.backend {
-             Backend::Rag(analyzer) => {
--                let (tokens, positions) = analyzer.tokenize_with_position(text);
-+                let (tokens, positions, composed) = analyzer.tokenize_with_position_composed(text);
-                 let (tokens, positions) = if self.fine_grained {
--                    analyzer.fine_grained_tokenize_with_position(&tokens.join(" "), &positions)
-+                    analyzer.fine_grained_tokenize_with_position(
-+                        text,
-+                        composed,
-+                        &tokens.join(" "),
-+                        &positions,
-+                    )
-                 } else {
-                     (tokens, positions)
-                 };
+@@ -2273,7 +2273,7 @@ impl Engine {
+                 if has_rows && index_type.eq_ignore_ascii_case("FULLTEXT") {
+                     let tokenizer = self.index_tokenizer(table, column);
+                     if let Some(index_id) = created_index_id {
+-                        self.text_index_for_id(table, index_id, column, tokenizer)
++                        self.text_index_with_tokenizer_of_id(table, index_id, column, tokenizer)
+                             .await?;
+                     }
+                 }
 ```
 
-**File**: `rust_engine/crates/analyzer-ffi/tests/c_api.rs` (modified, +40/-0)
+**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +21/-0)
 ```diff
-@@ -203,6 +203,46 @@ fn fine_grained_positions_split_the_same_way() {
+@@ -10808,6 +10808,11 @@ impl FieldGroupField {
+ /// Depth-first list of the columns a query tree names (`GetQueryColumnsTerms`).
+ pub(crate) fn collect_query_columns(node: &QueryNode, out: &mut Vec<String>) {
+     match node {
++        QueryNode::Keyword { column, .. } => {
++            if !out.contains(column) {
++                out.push(column.clone());
++            }
++        }
+         QueryNode::Term(term) => {
+             if !out.contains(&term.column) {
+                 out.push(term.column.clone());
+@@ -10837,6 +10842,10 @@ pub(crate) fn collect_query_columns(node: &QueryNode, out: &mut Vec<String>) {
+ pub(crate) fn query_leaf_terms(tree: &QueryNode) -> Option<Vec<(String, String)>> {
+     fn walk(node: &QueryNode, out: &mut Vec<(String, String)>) -> bool {
+         match node {
++            QueryNode::Keyword { column, terms, .. } => {
++                out.extend(terms.iter().map(|t| (column.clone(), t.clone())));
++                true
++            }
+             QueryNode::Term(term) => {
+                 out.push((term.column.clone(), term.term.clone()));
+                 true
+@@ -10861,6 +10870,7 @@ pub(crate) fn query_leaf_terms(tree: &QueryNode) -> Option<Vec<(String, String)>
+ /// `minimum_should_match` when it is given as a percentage.
+ pub(crate) fn query_term_count(node: &QueryNode) -> usize {
+     match node {
++        QueryNode::Keyword { .. } => 0,
+         QueryNode::Term(_) => 1,
+         QueryNode::Phrase(phrase) => phrase.terms.len(),
+         QueryNode::And(children)
+@@ -10912,6 +10922,17 @@ pub(crate) fn eval_field_query_node(
+ ) -> Option<(f64, usize)> {
+     let (k1, b) = bm25;
+     match node {
++        QueryNode::Keyword {
++            column,
++            terms,
++            boost,
++        } => {
++            let fi = fields.iter().position(|field| &field.name == column)?;
++            tokens[fi]
++                .iter()
++                .any(|(token, _)| terms.contains(token))
++                .then_some((f64::from(*boost), 0))
++        }
+         QueryNode::Term(term) => {
+             let fi = fields.iter().position(|field| field.name == term.column)?;
+             let field = &fields[fi];
+```
+
+**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +175/-204)
+```diff
+@@ -8835,66 +8835,6 @@ impl Engine {
+                 None => return Ok((Vec::new(), hidden.to_vec())),
+             }
+         }
+-        // `whitespace`/`keyword` split only on whitespace (so `2023-01-01` stays
+-        // one token); `whitespace-<chars>` splits **only** on the listed
+-        // delimiters (the C++ `WhitespaceAnalyzer` does not also split on
+-        // whitespace — see `whitespace_analyzer_impl.cpp`); a column indexed
+-        // with a real analyzer (`ik`, `rag-chinese`, `ngram`, …) tokenises with
+-        // that analyzer; anything else uses the standard tokenizer.
+-        let tokenizer: TextTokenizer = match_columns(&m.column)
+-            .iter()
+-            .map(|c| self.index_tokenizer(table, c))
+-            .find(|tok| tok.delims.is_some() || tok.analyzer.is_some())
+-            .unwrap_or_default();
+-        // One unit per quoted phrase / bare word. The analyzer decides what a
+-        // `"a b"` group tokenises to, so quotes are stripped first.
+-        let units: Vec<(bool, Vec<String>, f64, u32)> = query_units(&query)
+-            .into_iter()
+-            .map(|(phrase, text, boost, slop)| {
+-                (phrase, tokenize_text(&text, &tokenizer), boost, slop)
+-            })
+-            .filter(|(_, toks, _, _)| !toks.is_empty())
+-            .collect();
+-        // One entry per matched column: `(schema index, field boost, tokeniser)`.
+-        // `similarity=boolean` scores each field on its own, so a `keyword`
+-        // column next to a `standard` one must not share the other's analyzer.
+-        let field_specs: Vec<(usize, f64, TextTokenizer)> = m
+-            .column
+-            .split(',')
+-            .filter_map(|spec| {
+-                let name = spec
+-                    .split('^')
+-                    .next()
+-                    .unwrap_or(spec)
+-                    .split('@')
+-                    .next()
+-                    .unwrap_or(spec)
+-                    .trim();
+-                let boost = spec
+-                    .split('^')
+-                    .nth(1)
+-                    .and_then(|v| v.trim().parse::<f64>().ok())
+-                    .unwrap_or(1.0);
+-                let ci = schema.iter().position(|s| s == name)?;
+-                Some((ci, boost, self.index_tokenizer(table, name)))
+-            })
+-            .collect();
+-        let terms: Vec<String> = units
+-            .iter()
+-            .flat_map(|(_, u, _, _)| u.iter().cloned())
+-            .collect();
+-        if terms.is_empty() {
+-            return Ok((Vec::new(), hidden.to_vec()));
+-        }
+-        let min_should = params
+-            .split(';')
+-            .filter_map(|p| p.split_once('='))
+-            .find(|(k, _)| k.trim().eq_ignore_ascii_case("minimum_should_match"))
+-            .map(|(_, v)| minimum_should_match(v.trim(), terms.len()))
+-            .unwrap_or(1);
+-        // With `operator=and`, each OR-separated group is a clause: a run of
+-        // several words must appear as a phrase (iresearch's `AndQuery`).
+-        let min_should = if require_all { units.len() } else { min_should };
+         let topn = parse_topn_param(&params).or(topn_positional).unwrap_or(10);
+         // `block_max=…`: the reference's `EarlyTermAlgo` switch
+         // (`bound_select_statement_impl.cpp:168-183`). The port has one block-max
+@@ -8954,7 +8894,14 @@ impl Engine {
+         // (`bound_select_statement_impl.cpp:200-210`), so the query string is
+         // analysed into terms instead of being parsed. `TO BE OR NOT` with
+         // `operator=and` is four ANDed terms, not a boolean expression.
+-        if !has_operator_opt && super::text_query::has_query_syntax(&query) {
++        let msm_spec = super::state::search_option(&params, "minimum_should_match");
++        // Parse once per field with its own analyzer. Both the percentage and
++        // the matching clauses must refer to the same expanded query tree.
++        let multi_field_msm = !boolean && cols.len() > 1 && msm_spec.is_some();
++        if query.trim().is_empty() {
++            return Ok((Vec::new(), hidden.to_vec()));
++        }
++        if multi_field_msm || (!has_operator_opt && super::text_query::has_query_syntax(&query)) {
+             // `similarity=boolean` has no definition on the tree path (it scores
+             // each field separately and counts matched terms, which is the WAND
+             // path's channel), so it stays an error instead of being silently
+@@ -8980,6 +8927,14 @@ impl Engine {
+             let allowed = self
+                 .allowed_rows(table, pred, in_filter.as_ref(), opt_filter.as_ref(), &dead)
+                 .await?;
++            use crate::invertedindex::search::query_builder::OperatorOption;
++            let operator = if require_all {
++                OperatorOption::And
++            } else if has_operator_opt {
++                OperatorOption::Or
++            } else {
++                OperatorOption::InfinitySyntax
++            };
+             if let Some(hits) = s
+```
+
+**File**: `rust_engine/crates/executor/src/engine/text_query.rs` (modified, +155/-22)
+```diff
+@@ -72,45 +72,73 @@ pub(crate) fn has_query_syntax(query: &str) -> bool {
+     matches!(token.as_str(), "AND" | "OR" | "NOT") || token.contains(':')
+ }
+ 
++/// Acquire each physical index once, in the same order for every multi-field
++/// reader. Otherwise queued writers can make two opposite read orders deadlock.
++pub(crate) struct LockedTextIndexes<'a>(
++    HashMap<usize, tokio::sync::RwLockReadGuard<'a, crate::TextIndex>>,
++);
++
++impl<'a> LockedTextIndexes<'a> {
++    pub(crate) async fn read(indexes: impl IntoIterator<Item = &'a SharedTextIndex>) -> Self {
++        let mut ordered: Vec<_> = indexes.into_iter().collect();
++        ordered.sort_unstable_by_key(|index| std::sync::Arc::as_ptr(index) as usize);
++        ordered.dedup_by(|a, b| std::sync::Arc::ptr_eq(a, b));
++        let mut guards = HashMap::with_capacity(ordered.len());
++        for index in ordered {
++            guards.insert(std::sync::Arc::as_ptr(index) as usize, index.read().await);
++        }
++        Self(guards)
++    }
++
++    pub(crate) fn get(&self, index: &SharedTextIndex) -> &crate::TextIndex {
++        &self.0[&(std::sync::Arc::as_ptr(index) as usize)]
++    }
++}
++
+ /// `TermLookup` over a table's full-text columns.
+ ///
+-/// A leaf resolves to a materialised `TermDocIterator`/`PhraseDocIterator`, so
+-/// the returned iterator owns its postings and the index lock is only held for
+-/// the duration of the lookup.
+-pub(crate) struct TextTermLookup {
++/// Wait for the selected indexes before resolving leaves. Materialised iterators
++/// own their postings and can release these guards before ranking.
++pub(crate) struct TextTermLookup<'a> {
+     /// Column name (`m.column` entry, boost stripped) to its index.
+-    indexes: HashMap<String, SharedTextIndex>,
++    fields: &'a HashMap<String, SharedTextIndex>,
++    guards: LockedTextIndexes<'a>,
+     delta_term: f64,
+     delta_phrase: f64,
+     /// `bm25_param_k1` / `bm25_param_b`.
+     k1: f64,
+     b: f64,
+ }
+ 
+-impl TextTermLookup {
+-    pub(crate) fn new(
+-        indexes: HashMap<String, SharedTextIndex>,
++impl<'a> TextTermLookup<'a> {
++    pub(crate) async fn new(
++        indexes: &'a HashMap<String, SharedTextIndex>,
+         delta_term: f64,
+         delta_phrase: f64,
+         bm25: (f64, f64),
+     ) -> Self {
++        let guards = LockedTextIndexes::read(indexes.values()).await;
+         Self {
+-            indexes,
++            fields: indexes,
++            guards,
+             delta_term,
+             delta_phrase,
+             k1: bm25.0,
+             b: bm25.1,
+         }
+     }
++
++    fn index(&self, column: &str) -> Option<&crate::TextIndex> {
++        Some(self.guards.get(self.fields.get(column)?))
++    }
+ }
+ 
+-impl TermLookup for TextTermLookup {
++impl TermLookup for TextTermLookup<'_> {
+     /// `TermQueryNode::CreateSearch` (`query_builder_impl.cpp`): one term's
+     /// posting list, scored by `TermDocIterator` (BM25 with the column's corpus
+     /// statistics).
+     fn lookup(&self, column: &str, term: &str, boost: f64) -> Option<Box<dyn DocIterator>> {
+-        let index = self.indexes.get(column)?;
+-        let text = index.try_read().ok()?;
++        let text = self.index(column)?;
+         // `TextIndex::merge` is the port's `ColumnIndexReader::Lookup`: every
+         // sealed segment plus the unsealed tail, with stale duplicates resolved.
+         let merged = text.merge(&[term.to_string()]);
+@@ -145,8 +173,7 @@ impl TermLookup for TextTermLookup {
+         slop: u32,
+         boost: f64,
+     ) -> Option<Box<dyn DocIterator>> {
+-        let index = self.indexes.get(column)?;
+-        let text = index.try_read().ok()?;
++        let text = self.index(column)?;
+         let mut postings: Vec<PhrasePostings> = Vec::with_capacity(terms.len());
+         let mut rows: HashSet<u64> = HashSet::new();
+         for term in terms {
+@@ -182,9 +209,6 @@ impl TermLookup for TextTermLookup {
+             .with_bm25(self.k1, self.b),
+         ))
+     }
+-
+-    // The block-max WAND path is the fast path and stays in `statements.rs`; a
+-    // tree query is not a flat OR of term leaves.
+ }
+ 
+ /// `rank_features=<col>^<tag>^<weight>`: each listed tag's per-row index
+@@ -213,6 +237,89 @@ impl RankFeatureScores {
      }
  }
  
-+/// The fine-grained spans of the words NFC left as they are stay what they
-+/// were before NFC, also in an input NFC changed.
-+#[test]
-+fn fine_grained_positions_of_unchanged_words_stay() {
-+    let Some(handle) = (unsafe { loaded_handle() }) else {
-+        return;
-+    };
-+    let cases: [(&str, &[(u32, u32)]); 3] = [
-+        (
-+            "The running dogs are barking loudly",
-+            &[(0, 3), (4, 7), (12, 15), (17, 20), (21, 25), (29, 33)],
-+        ),
-+        (
-+            "The running dogs Vie\u{323}\u{302}t",
-+            &[(0, 3), (4, 7), (12, 15), (17, 25)],
-+        ),
-+        (
-+            "The running dogs +\u{301}\u{316}",
-+            &[(0, 3), (4, 7), (12, 15)],
-+        ),
-+    ];
-+    unsafe {
-+        RAGAnalyzer_SetFineGrained(handle, true);
-+        for (text, positions) in cases {
-+            let input = c(text);
-+            let list = RAGAnalyzer_TokenizeWithPosition(handle, input.as_ptr());
-+            assert!(!list.is_null(), "{}", last_error());
-+            let spans: Vec<(u32, u32)> = (0..(*list).count as usize)
-+                .map(|index| {
-+                    let token = &*(*list).tokens.add(index);
-+                    (token.offset, token.end_offset)
-+                })
-+                .collect();
-+            RAGAnalyzer_FreeTokenList(list);
-+            assert_eq!(spans, positions, "input '{text}'");
-+        }
-+        RAGAnalyzer_Destroy(handle);
-+    }
-+}
++/// Stream a flat, field-expanded OR through block-max WAND. Resolve the share
++/// before removing leaves with empty postings: they still count in the query.
++#[allow(clippy::too_many_arguments)]
++pub(crate) fn flat_or_hits(
++    tree: &QueryNode,
++    lookup: &TextTermLookup<'_>,
++    msm: &str,
++    topn: usize,
++    dead: &common::RowBitmap,
++    allowed: Option<&crate::engine::wand::DocFilter>,
++    threshold: Option<f64>,
++    bm25: (f64, f64),
++    delta: f64,
++    naive_scan: bool,
++) -> Option<Vec<(u64, f64)>> {
++    use crate::engine::wand::{BlockMaxWandIterator, Bm25Ranker, WandMode};
++    use crate::{WandField, WandStream, WandUnit};
 +
- #[test]
- fn a_callback_sees_every_token() {
-     static SEEN: Mutex<Vec<String>> = Mutex::new(Vec::new());
++    let QueryNode::Or(leaves) = tree.clone().optimize().ok()? else {
++        return None;
++    };
++    let min
 ```
 
-**File**: `rust_engine/crates/analyzer/src/core.rs` (modified, +488/-0)
+**File**: `rust_engine/crates/executor/src/invertedindex/search/blockmax_wand_iterator.rs` (modified, +21/-30)
 ```diff
-@@ -3349,6 +3349,494 @@ mod rag_analyzer_tests {
-         assert_eq!(positions[1], (7, 15));
+@@ -537,6 +537,7 @@ pub(crate) struct BlockMaxWandIterator<'a> {
+     filter: Option<&'a DocFilter>,
+     k: usize,
+     min_should: usize,
++    count_field_clauses: bool,
+     mode: WandMode,
+     ranker: Bm25Ranker,
+     cursors: Vec<Cursor<'a>>,
+@@ -575,8 +576,7 @@ pub(crate) struct BlockMaxWandIterator<'a> {
+     prefix: Vec<usize>,
+     /// Score every candidate instead of pruning (the reference's
+     /// `EarlyTermAlgo::kNaive`, i.e. `block_max=false`): no pivot, no block
+-    /// bound, no early termination. It exists to measure what the pruning is
+-    /// worth, and is never selected unless asked for.
++    /// bound, no early termination. Signed weights also require this mode.
+     naive: bool,
+     /// Top-k, sorted by score (desc) then doc id (asc), like the scan path.
+     best: Vec<(u64, f64)>,
+@@ -687,12 +687,16 @@ impl<'a> BlockMaxWandIterator<'a> {
+         order.sort_unstable();
+         let order_scratch = vec![0u128; order.len()];
+         let num_cursors = cursors.len();
++        // A document can skip a negative clause and score zero for it. Adding
++        // its negative bound would let WAND prune a qualifying document.
++        let naive = cursors.iter().any(|cursor| cursor.weight < 0.0);
+         Self {
+             fields: field_count,
+             dead,
+             filter: None,
+             k,
+             min_should,
++            count_field_clauses: mode == WandMode::Boolean,
+             mode,
+             ranker,
+             cursors,
+@@ -703,7 +707,7 @@ impl<'a> BlockMaxWandIterator<'a> {
+             prefix_len: 0,
+             total_upper,
+             prefix: Vec::new(),
+-            naive: false,
++            naive,
+             best: Vec::new(),
+             threshold: f32::NEG_INFINITY,
+             doc_id: None,
+@@ -858,21 +862,21 @@ impl<'a> BlockMaxWandIterator<'a> {
+         }
      }
  
-+    /// C++: `test_nfd_input_parity_with_python` — decomposed (NFD) input
-+    /// tokenizes like its NFC form, as in rag_tokenizer.py. Without NFC the
-+    /// combining marks split the words ("tie\u{302}\u{301}ng" -> "tie ng").
-+    #[test]
-+    fn test_nfd_input_parity_with_python() {
-+        let analyzer = load_analyzer();
-+        let cases = [
-+            (
-+                "to\u{302}i đang ho\u{323}c tie\u{302}\u{301}ng Vie\u{323}\u{302}t",
-+                "tôi đang học tiếng việt",
-+            ),
-+            (
-+                "Hoa\u{300} gia\u{309}i đa\u{303} đu\u{31B}o\u{31B}\u{323}c",
-+                "hoà giải đã được",
-+            ),
-+            // The marks come in either order.
-+            ("a\u{302}\u{323}", "ậ"),
-+            ("a\u{323}\u{302}", "ậ"),
-+            ("ĐU\u{31B}O\u{31B}\u{300}NG PHO\u{302}\u{301}", "đường phố"),
-+            // A tone mark after an already composed letter.
-+            ("ê\u{323} ơ\u{323} Ư\u{300}", "ệ ợ ừ"),
-+            // Hangul conjoining jamo.
-+            ("\u{1112}\u{1161}\u{11AB}\u{1100}\u{1173}\u{11AF}", "한글"),
-+        ];
-+        for (input, expected) in cases {
-+            let cxx_result = analyzer.tokenize(input);
-+            assert_eq!(cxx_result, expected, "input '{input}'");
-+            assert_eq!(
-+                cxx_result,
-+                python_tokenize_text(&[input]),
-+                "input '{input}'"
-+            );
-+        }
-+
-+        // NFC runs before the Slovak/Czech folding, which only knows composed
-+        // letters.
-+        let mut slovak = load_analyzer();
-+        slovak.set_language("slovak");
-+        let cxx_result = slovak.tokenize("s\u{30C}kola");
-+        assert_eq!(cxx_result, "skola");
-+        assert_eq!(
-+            cxx_result,
-+            python_tokenize_text(&["-l", "slovak", "s\u{30C}kola"])
-+        );
+-    /// How many query units the current candidate matched, in [`Self::offer`]'s
+-    /// definition: distinct terms for BM25, `(field, term)` pairs for boolean.
+-    #[cfg(test)]
++    /// Each cursor in an expanded OR represents a separate field clause.
++    pub fn with_field_clauses(mut self) -> Self {
++        self.count_field_clauses = true;
++        self
 +    }
 +
-+    /// C++: `test_protected_code_points_tokenize_as_before` — NFC leaves the
-+    /// precomposed code points it would replace (Full_Composition_Exclusion)
-+    /// as they are, as rag_tokenizer.py does, so they tokenize as they did
-+    /// before NFC: U+FB2A (shin with shin dot) and U+0958 (qa) are not split
-+    /// into a letter and a mark, and the singletons U+F984, U+F900 and U+212A
-+    /// KELVIN SIGN keep their code points. The tokens match Python's, but for
-+    /// U+212A, which Python lowercases to k and this port, like C++, does not.
-+    #[test]
-+    fn test_protected_code_points_tokenize_as_before() {
-+        let analyzer = load_analyzer();
-+        let cases: [PositionCase; 5] = [
-+            (
-+                "\u{FB2A}\u{5DC}\u{5D5}\u{5DD}",
-+                &["\u{FB2A}\u{5DC}\u{5D5}\u{5DD}"],
-+                &[(0, 9)],
-+            ),
-+            ("\u{958}x", &["\u{958}", "x"], &[(0, 3), (3, 4)]),
-+            ("\u{F984}", &["\u{F984}"], &[(0, 3)]),
-+            (
-+                "中国\u{F900}人",
-+                &["中国", "\u{F900}", "人"],
-+                &[(0, 6), (6, 9), (9, 12)],
-+            ),
-+            ("a \u{212A}m", &["a", "\u{212A}m"], &[(0, 1), (2, 6)]),
-+        ];
-+        for (input, tokens, positions) in cases {
-+            assert_eq!(
-+                crate::unicode_nfc::normalize_nfc(input, None),
-+                None,
-+                "input '{input}'"
-+            );
-+            let cxx_result = analyzer.tokenize(input);
-+            assert_eq!(cxx_result, tokens.join(" "), "input '{input}'");
-+            if !input.contains('\u{212A}') {
-+                assert_eq!(
-+                    cxx_result,
-+                    python_tokenize_text(&[input]),
-+                    "input '{input}'"
-+                );
-+            }
-+            let (actual_tokens, actual_positions) = analyzer.tokenize_with_position(input);
-+            assert_eq!(actual_tokens, tokens, "input '{input}'");
-+            assert_eq!(actual_positions, positions, "input '{input}'");
-+        }
-+    }
-+
-+    /// C++: `test_decomposed_dotted_capital_i_tokenizes_as_before` — I + U+0307
-+    /// does not compose to U+0130, which Python lowercases to i + U+0307 and
-+    /// this analyzer keeps: the engines give main's tokens, as they did for
-+    /// this text before NFC.
-+    #[test]
-+    fn test_decomposed_dotted_capital_i_tokenizes_as_before() {
-+        let analyzer = load_analyzer();
-+        let input = "abI\u{307}cd I\u{307} xI\u{307}";
-+        let expected = "abi cd i xi";
-+        assert_eq!(analyzer.tokenize(input), expected);
-+        assert_eq!(python_tokenize_text(&[input]), expected);
-+        let (tokens, positions) = analyzer.tokenize_with_position(input);
-+        assert_eq!(tokens.join(" "), expected);
-+        assert_eq!(positions.len(), tokens.len());
-+    }
-+
-+    /// An input, its tokens and their byte spans in the input.
-+    type PositionCase = (&'static str, &'static [&'static str], &'static [(u32, u32)]);
-+
-+    /// C++: `test_nfd_tokenize_with_pos
-```
-
-**File**: `rust_engine/crates/analyzer/src/lib.rs` (modified, +7/-0)
-```diff
-@@ -44,6 +44,13 @@ pub mod sparsegram;
- pub mod standard;
- pub mod tokenizer;
- pub mod traditional;
-+mod unicode_nfc;
-+mod unicode_nfc_data;
-+/// NFC normalization with output-to-input byte maps, for callers that must
-+/// map NFC offsets back to the original text. `normalize_nfc` returns `None`
-+/// when it changes nothing. That does not prove the input is standard NFC:
-+/// protected code points such as U+212A KELVIN SIGN stay as they are.
-+pub use unicode_nfc::{normalize_nfc, NfcPositionMap};
- pub mod whitespace;
- 
- pub use chinese::*;
-```
-
-**File**: `rust_engine/crates/analyzer/src/rag.rs` (modified, +96/-19)
-```diff
-@@ -13,6 +13,7 @@
- // limitations under the License.
- 
- use super::*;
-+use crate::unicode_nfc::{normalize_nfc, NfcPositionMap};
- 
- /// C++: `DartsTrie` (`darts_trie_impl.cpp`) over a Darts-clone unit array.
- ///
-@@ -207,6 +208,10 @@ impl RAGAnalyzer {
- 
-     /// C++: `RAGAnalyzer::Tokenize` — returns the space-joined token stream.
-     pub fn tokenize(&self, line: &str) -> String {
-+        // Compose decomposed (NFD) text first, as rag_tokenizer.py does: the
-+        // \W+ replacement would cut the combining marks out of their words.
-+        let nfc = normalize_nfc(line, None);
-+        let line = nfc.as_deref().unwrap_or(line);
-         let folded = self.fold_diacritics.then(|| fold_diacritics(line));
-         let input = folded.as_deref().unwrap_or(line);
- 
-@@ -244,10 +249,14 @@ impl RAGAnalyzer {
-     pub fn analyze(&self, text: &str) -> Vec<Term> {
-         let mut terms = Vec::new();
-         if self.enable_position {
--            let (mut tokens, mut positions) = self.tokenize_with_position(text);
-+            let (mut tokens, mut positions, composed) = self.tokenize_with_position_composed(text);
-             if self.fine_grained {
--                let (fine_tokens, fine_positions) =
--                    self.fine_grained_tokenize_with_position(&tokens.join(" "), &positions);
-+                let (fine_tokens, fine_positions) = self.fine_grained_tokenize_with_position(
-+                    text,
-+                    composed,
-+                    &tokens.join(" "),
-+                    &positions,
-+                );
-                 tokens = fine_tokens;
-                 positions = fine_positions;
-             }
-@@ -297,20 +306,38 @@ impl RAGAnalyzer {
-     /// C++: `RAGAnalyzer::TokenizeWithPosition` — the coarse token stream plus
-     /// each token's byte span in the original input.
-     ///
--    /// Positions survive diacritics folding, `\W+` replacement, `StrQ2B` and
--    /// OpenCC (identity here) through the same mapping chain as the reference.
-+    /// Positions survive NFC, diacritics folding, `\W+` replacement, `StrQ2B`
-+    /// and OpenCC (identity here) through the same mapping chain as the
-+    /// reference.
-     pub fn tokenize_with_position(&self, line: &str) -> (Vec<String>, Vec<(u32, u32)>) {
-+        let (tokens, positions, _) = self.tokenize_with_position_composed(line);
-+        (tokens, positions)
-+    }
-+
-+    /// `tokenize_with_position`, plus whether NFC changed `line` (C++: the
-+    /// `composed` argument of `TokenizeWithPosition`).
-+    pub fn tokenize_with_position_composed(
-+        &self,
-+        line: &str,
-+    ) -> (Vec<String>, Vec<(u32, u32)>, bool) {
-         if line.trim().is_empty() {
--            return (Vec::new(), Vec::new());
-+            return (Vec::new(), Vec::new(), false);
+     fn matched_units(&self) -> usize {
+-        match self.mode {
+-            WandMode::Bm25 => {
+-                let mut seen = HashSet::new();
+-                for &entry in &self.order[..self.prefix_len] {
+-                    let i = (entry & 0xffff_ffff) as usize;
+-                    seen.insert(self.cursors[i].term);
+-                }
+-                seen.len()
+-            }
+-            WandMode::Boolean => self.prefix_len,
++        if self.count_field_clauses || self.min_should <= 1 {
++            return self.prefix_len;
          }
-+        // Compose decomposed (NFD) text first, as rag_tokenizer.py does. The
-+        // offsets below are on `source`; `nfc_map` takes the spans back to
-+        // `line` at the end, and is only filled when NFC changed the text.
-+        let mut nfc_map = NfcPositionMap::default();
-+        let nfc = normalize_nfc(line, Some(&mut nfc_map));
-+        let source = nfc.as_deref().unwrap_or(line);
++        self.order[..self.prefix_len]
++            .iter()
++            .map(|entry| self.cursors[(*entry & 0xffff_ffff) as usize].term)
++            .collect::<HashSet<_>>()
++            .len()
+     }
+ 
+     /// The document and exact score `step` stopped on.
+@@ -1031,20 +1035,7 @@ impl<'a> BlockMaxWandIterator<'a> {
+     /// Keeps the candidate if it survives minimum_should_match, the tombstone
+     /// filter and the k-th score (ties broken by the smaller doc id).
+     fn offer(&mut self, doc_id: u64, score: f64) {
+-        // minimum_should_match: BM25 counts distinct query units across fields;
+-        // boolean counts every (field, term) match.
+-        let matched = match self.mode {
+-            WandMode::Bm25 => {
+-                let mut seen = HashSet::new();
+-                for &entry in &self.order[..self.prefix_len] {
+-                    let i = (entry & 0xffff_ffff) as usize;
+-                    seen.insert(self.cursors[i].term);
+-                }
+-                seen.len()
+-            }
+-            WandMode::Boolean => self.prefix_len,
+-        };
+-        if matched < self.min_should.max(1) || self.dead.contains(doc_id) {
++        if self.matched_units() < self.min_should.max(1) || self.dead.contains(doc_id) {
+             return;
+         }
+         let better = if self.best.len() < self.k {
+```
+
+**File**: `rust_engine/crates/executor/src/invertedindex/search/query_builder.rs` (modified, +71/-55)
+```diff
+@@ -33,15 +33,14 @@
+ //! than one analysed term becomes a phrase carrying `~slop` (default 0), while
+ //! an unquoted run becomes an `OR` of its terms.
+ 
+-use std::collections::HashMap;
++use std::collections::{HashMap, HashSet};
+ 
+ use crate::query_builder::{
+     DocIterator, PhraseDocIterator, PhrasePostings, PhraseQueryNode, QueryNode, TermDocIterator,
+     TermLookup, TermQueryNode,
+ };
+ use crate::tokenize_index_positions;
+ use crate::TextTokenizer;
+-use analyzer::{Analyzer, AnalyzerPool, WhitespaceAnalyzer};
+ 
+ /// The reference's `FulltextQueryOperatorOption`. `InfinitySyntax` runs the
+ /// query-string grammar; `Or`/`And` analyze the whole query text and combine
+@@ -88,6 +87,7 @@ pub struct SearchDriver {
+     /// `column -> index -> analyzer`; an empty inner map means `standard`.
+     field2analyzer: HashMap<String, HashMap<String, String>>,
+     default_field: String,
++    default_index_aliases: HashSet<String>,
+     operator_option: OperatorOption,
+ }
+ 
+@@ -99,10 +99,16 @@ impl SearchDriver {
+         Self {
+             field2analyzer,
+             default_field: default_field.into(),
++            default_index_aliases: HashSet::new(),
+             operator_option: OperatorOption::InfinitySyntax,
+         }
+     }
+ 
++    pub(crate) fn with_default_index_aliases(mut self, aliases: HashSet<String>) -> Self {
++        self.default_index_aliases = aliases;
++        self
++    }
 +
-         let folded;
-         let mut fold_map: Option<Vec<u32>> = None;
-         let input = if self.fold_diacritics {
--            folded = fold_diacritics(line);
--            fold_map = Some(build_position_mapping(line, &folded));
-+            folded = fold_diacritics(source);
-+            fold_map = Some(build_position_mapping(source, &folded));
-             folded.as_str()
+     pub fn with_operator(mut self, operator_option: OperatorOption) -> Self {
+         self.operator_option = operator_option;
+         self
+@@ -154,31 +160,35 @@ impl SearchDriver {
+     ) -> Result<QueryNode, QueryParseError> {
+         let (field, index) = split_field_index(default_field);
+         let analyzer_name = self.analyzer_name(&field, &index);
+-        if analyzer_name != "keyword" && self.operator_option == OperatorOption::InfinitySyntax {
++        if !is_keyword(&analyzer_name) && self.operator_option == OperatorOption::InfinitySyntax {
+             let tokens = lex(query)?;
+             Parser::new(tokens, self, default_field).parse_top()
          } else {
--            line
-+            source
-         };
- 
-         let (processed, pcre2_map) = strip_non_word_with_position(input);
-@@ -320,8 +347,8 @@ impl RAGAnalyzer {
-         let strline = self.opencc.convert(&str1);
-         let opencc_map = build_position_mapping(&str1, &strline);
- 
--        // strline byte -> original input byte, through OpenCC -> StrQ2B ->
--        // the \W+ replacement -> diacritics folding, the reference's chain.
-+        // strline byte -> NFC input byte, through OpenCC -> StrQ2B -> the \W+
-+        // replacement -> diacritics folding, the reference's chain.
-         let mut final_map = Vec::with_capacity(strline.len() + 1);
-         for i in 0..strline.len() {
-             let str1_pos = opencc_map.get(i).copied().unwrap_or(str1.len() as u32) as usize;
-@@ -341,11 +368,11 @@ impl RAGAnalyzer {
-                 *pos = fold_map
-                     .get(*pos as usize)
-                     .copied()
--                    .unwrap_or(line.len() as u32);
-+                    .unwrap_or(source.len() as u32);
+             // Analyze the whole query text and combine the terms with the
+             // configured operator (`SearchDriver::ParseSingle`'s else branch).
+-            let terms = root_terms(self.analyzer_terms(&analyzer_name, query)?);
++            let terms = root_terms(self.analyzer_terms(&analyzer_name, query));
+             if terms.is_empty() {
+                 return Err(QueryParseError::EmptyQuery);
              }
++            if is_keyword(&analyzer_name) {
++                return Ok(QueryNode::Keyword {
++                    column: self.lookup_column(default_field).to_owned(),
++                    terms: terms.into_iter().map(|(text, _)| text).collect(),
++                    boost: 1.0,
++                });
++            }
+             let nodes: Vec<QueryNode> = terms
+                 .into_iter()
+                 .map(|(term, _)| {
+                     QueryNode::Term(TermQueryNode {
+-                        column: field.clone(),
++                        column: self.lookup_column(default_field).to_owned(),
+                         term,
+                         boost: 1.0,
+                     })
+                 })
+                 .collect();
+-            if nodes.len() == 1 && analyzer_name != "keyword" {
++            if nodes.len() == 1 {
+                 Ok(nodes.into_iter().next().expect("length checked"))
+-            } else if analyzer_name == "keyword" {
+-                // `KeywordQueryNode`: every term matches any of the children.
+-                Ok(QueryNode::Or(nodes))
+             } else {
+                 match self.operator_option {
+                     OperatorOption::And => Ok(QueryNode::And(nodes)),
+@@ -188,6 +198,22 @@ impl SearchDriver {
          }
-         let map_pos =
--            |pos: usize| -> u32 { final_map.get(pos).copied().unwrap_or(line.len() as u32) };
-+            |pos: usize| -> u32 { final_map.get(pos).copied().unwrap_or(source.len() as u32) };
+     }
  
-         let mut tokens = Vec::new();
-         let mut positions = Vec::new();
-@@ -390,7 +417,21 @@ impl RAGAnalyzer {
- 
-```
-
-**File**: `rust_engine/crates/analyzer/src/unicode_nfc.rs` (added, +294/-0)
-```diff
-@@ -0,0 +1,294 @@
-+// Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//! C++: `unicode_nfc.h` — Unicode NFC normalization, the `_compose()` step of
-+//! rag_tokenizer.py: NFC, except that the protected code points
-+//! (Full_Composition_Exclusion and the code points not assigned in Unicode
-+//! 13.0) stay as they are and nothing composes across them. The tables come
-+//! from `tools/generate_unicode_nfc.py`, which leaves the protected code
-+//! points out of them, for both engines.
-+//!
-+//! The input is split into segments, each starting at a boundary: a code
-+//! point with ccc 0 and NFC_Quick_Check=Yes, or a protected one. A segment
-+//! that passes the quick check is already NFC; any other one is decomposed,
-+//! put in canonical order and composed again (UAX #15). Segments normalize
-+//! independently, so text that is already NFC is never copied. A `&str` is
-+//! always valid UTF-8, so the invalid-byte handling of the C++ version has no
-+//! counterpart here.
-+
-+use crate::unicode_nfc_data::{NFC_COMPOSITIONS, NFC_DECOMPOSITIONS, NFC_NON_BOUNDARY};
-+
-+// Hangul syllables are composed and decomposed arithmetically (Unicode 3.12).
-+const HANGUL_S_BASE: u32 = 0xAC00;
-+const HANGUL_L_BASE: u32 = 0x1100;
-+const HANGUL_V_BASE: u32 = 0x1161;
-+const HANGUL_T_BASE: u32 = 0x11A7;
-+const HANGUL_L_COUNT: u32 = 19;
-+const HANGUL_V_COUNT: u32 = 21;
-+const HANGUL_T_COUNT: u32 = 28;
-+const HANGUL_N_COUNT: u32 = HANGUL_V_COUNT * HANGUL_T_COUNT;
-+const HANGUL_S_COUNT: u32 = HANGUL_L_COUNT * HANGUL_N_COUNT;
-+
-+/// C++: `nfc_detail::NFCUnit` — a code point of a segment being normalized,
-+/// and the input bytes [offset, end) it comes from.
-+#[derive(Clone, Copy)]
-+struct Unit {
-+    ch: char,
-+    ccc: u8,
-+    offset: u32,
-+    end: u32,
-+}
-+
-+/// C++: `nfc_detail::FindNonBoundary` — (ccc, quick_check_yes) of a code point
-+/// that is not an NFC boundary, or `None` for a boundary (ccc 0 and
-+/// NFC_Quick_Check=Yes, or protected), as every code point below U+0300 is.
-+fn non_boundary(c: char) -> Option<(u8, bool)> {
-+    if c < NFC_NON_BOUNDARY[0].0 {
-+        return None;
-+    }
-+    let index = NFC_NON_BOUNDARY.partition_point(|range| range.0 <= c) - 1;
-+    let (_, last, ccc, quick_check_yes) = NFC_NON_BOUNDARY[index];
-+    (c <= last).then_some((ccc, quick_check_yes))
-+}
-+
-+/// C++: `nfc_detail::CanonicalCombiningClass` — 0 for a protected code point.
-+fn canonical_combining_class(c: char) -> u8 {
-+    non_boundary(c).map_or(0, |(ccc, _)| ccc)
-+}
-+
-+/// The Hangul arithmetic below only yields assigned jamo and syllables.
-+fn hangul(code: u32) -> char {
-+    char::from_u32(code).expect("Hangul code point")
-+}
-+
-+/// C++: `nfc_detail::Decompose` — appends the full canonical decomposition of
-+/// `c` to `buf`; every code point of it comes from input bytes [offset, end).
-+fn decompose(c: char, offset: u32, end: u32, buf: &mut Vec<Unit>) {
-+    let code = c as u32;
-+    if (HANGUL_S_BASE..HANGUL_S_BASE + HANGUL_S_COUNT).contains(&code) {
-+        let s = code - HANGUL_S_BASE;
-+        let jamo = |code| Unit {
-+            ch: hangul(code),
-+            ccc: 0,
-+            offset,
-+            end,
-+        };
-+        buf.push(jamo(HANGUL_L_BASE + s / HANGUL_N_COUNT));
-+        buf.push(jamo(HANGUL_V_BASE + s % HANGUL_N_COUNT / HANGUL_T_COUNT));
-+        if !s.is_multiple_of(HANGUL_T_COUNT) {
-+            buf.push(jamo(HANGUL_T_BASE + s % HANGUL_T_COUNT));
++    fn lookup_column<'a>(&self, spec: &'a str) -> &'a str {
++        // A column-only lookup (the row evaluator) keys all postings by column.
++        // In the catalog, only the default index shares the bare column's postings.
++        if let Some((column, _)) = spec.split_once('@') {
++            if self.default_index_aliases.contains(spec)
++                || self
++                    .field2analyzer
++                    .get(column)
++                    .is_some_and(|names| names.len() == 1 && names.contains_key(""))
++            {
++                return column;
++            }
 +        }
-+        return;
++        spec
 +    }
-+    if let Ok(index) = NFC_DECOMPOSITIONS.binary_search_by(|entry| entry.0.cmp(&c)) {
-+        let (_, first, second) = NFC_DECOMPOSITIONS[index];
-+        decompose(first, offset, end, buf);
-+        decompose(second, offset, end, buf);
-+        return;
-+    }
-+    buf.push(Unit {
-+        ch: c,
-+        ccc: canonical_combining_class(c),
-+        offset,
-+        end,
-+    });
-+}
 +
-+/// C++: `nfc_detail::Compose` — the primary composite of `first` + `second`.
-+fn compose(first: char, second: char) -> Option<char> {
-+    let (a, b) = (first as u32, second as u32);
-+    if (HANGUL_L_BASE..HANGUL_L_BASE + HANGUL_L_COUNT).contains(&a)
-+        && (HANGUL_V_BASE..HANGUL_V_BASE + HANGUL_V_COUNT).contains(&b)
-+    {
-+        return Some(hangul(
-+            HANGUL_S_BASE
-+                + ((a - HANGUL_L_BASE) * HANGUL_V_COUNT + b - HANGUL_V_BASE) * HANGUL_T_COUNT,
-+        ));
-+    }
-+    if (HANGUL_S_BASE..HANGUL_S_BASE + HANGUL_S_COUNT).contains(&a)
-+        && (a
+     /// `GetAnalyzerName`: the analyzer of `index` on `field`, defaulting to
+     /// `standard`. With no index named, a sparse-gram analyzer is skipped so a
+     /// regular analyzer is preferred (as `IndexReader::GetDefaultIndexName`).
+@@ -198,6 +224,9 @@ impl SearchDriver {
+         if index2analyzer.is_empty() {
+             return "standard".to_string();
+         }
++        if let Some(name) = index2analyzer.get(index) {
++            return name.clone();
++        }
+         if index.is_empty() {
+             let mut first_analyzer = String::new();
+ 
 ```
 
 ---
 
-### Incident Patch 2: `dc2b1c4a` (2026-11-29)
-**Commit Message**: executor: parallel text-index publish, and a candidate mask for a filter_fulltext conjunct (#3596)
+### Incident Patch 2: `aab3a6dd` (2026-11-30)
+**Commit Message**: rust_engine: bound the Rust engine's query, commit and crash paths: no committed row goes missing, no writer waits on a checkpoint (#3597)
 
-**File**: `rust_engine/crates/cli/src/main.rs` (modified, +12/-0)
+**File**: `rust_engine/Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -30,6 +30,7 @@
+@@ -559,6 +559,7 @@ dependencies = [
+  "server",
+  "sqllogictest",
+  "storage",
++ "tokio",
+  "txn",
+ ]
  
- mod config;
- mod fulltext_bench;
-+mod write_bench;
- 
- use std::path::{Path, PathBuf};
- use std::sync::Arc;
-@@ -87,6 +88,7 @@ const SUBCOMMANDS: &[&str] = &[
-     "smoke",
-     "import-csv",
-     "bench",
-+    "write-bench",
-     "knn-bench",
-     "fulltext-bench",
-     "conformance",
-@@ -842,6 +844,16 @@ async fn run(args: &[String]) -> common::Result<()> {
-         // the query half of the CI benchmark (`knn_query_benchmark`), run in
-         // process so the numbers are the engine's and not the wire's. The table
-         // defaults to `sift`; pass `gist` for the 960-dimension GIST table.
-+        "write-bench" => {
-+            // `infinity write-bench <dir> [rows] [batch] [lang] [shapes]`.
-+            // In-process on purpose: a wire client's rate is min(engine,
-+            // client), and the question here is the engine's.
-+            let rows: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(20_000);
-+            let batch: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(64);
-+            let lang = args.get(4).cloned().unwrap_or_else(|| "en".into());
-+            let shapes = args.get(5).cloned().unwrap_or_else(|| "all-shapes".into());
-+            write_bench::run(&dir, rows, batch.max(1), &lang, &shapes).await
-+        }
-         "knn-bench" => {
-             let query_path = args
-                 .get(2)
 ```
 
-**File**: `rust_engine/crates/cli/src/write_bench.rs` (added, +284/-0)
+**File**: `rust_engine/Cargo.toml` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,284 @@
-+// Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//! `infinity write-bench` — how fast the **engine** ingests, with no client in
-+//! the way.
-+//!
-+//! The load harness talks Thrift, so its rate is `min(engine, clients)`: a
-+//! Python or Go client that cannot push rows faster than the engine accepts
-+//! them reports the client's ceiling, and an index that *slows* ingest can look
-+//! free or even faster because the client was the limit. This driver calls
-+//! `Engine::insert_literals` directly, in this process, exactly as
-+//! `fulltext-bench` does - so the rate is the engine's.
-+//!
-+//! What varies is the table's **shape**: the same rows and batch size, with a
-+//! different set of indexes. The per-shape totals then say which index costs the
-+//! write path what, and `getrusage`'s user time divided by wall time says how
-+//! many cores the engine actually used while doing it.
-+//!
-+//! Usage:
-+//!   infinity write-bench <dir> <rows> <batch> <lang:en|zh> <shape>[,<shape>...]
-+//!
-+//! Shapes: `base` (no index), `ft1`/`ft3` (one/three `rag-coarse` full-text
-+//! indexes), `hnsw` (one 32-d HNSW), `all` (ft3 + hnsw), `sec` (three secondary
-+//! indexes). Each shape gets its own table and a clean directory is *not*
-+//! required - tables are dropped before use.
-+
-+use std::path::Path;
-+use std::time::Instant;
-+
-+use common::Result;
-+use executor::Engine;
-+use parser::Literal;
-+
-+/// The columns every shape declares. `v` is small on purpose: the vector
-+/// index's cost per row is what is being measured, so the dimension should not
-+/// be so large that its arithmetic hides the graph's.
-+const DIM: usize = 32;
-+
-+/// A row's text. Repeating one sentence is enough: the analyzer's cost depends
-+/// on the term count, not on the meaning, and a fixed string keeps every shape's
-+/// input byte-identical.
-+const EN_TEXT: &str = "Anarchism is a political philosophy and movement that is \
-+                        sceptical of authority and rejects all involuntary \
-+                        coercive forms of hierarchy.";
-+
-+/// A second language's text, so a run can exercise the CJK analyser path too
-+/// (`rag-*` dispatches to a different tokenizer per script).
-+const ZH_TEXT: &str = "无政府主义是一种政治哲学与运动，它怀疑权威并拒绝一切非自愿的强制等级制度。";
-+
-+struct Shape {
-+    name: &'static str,
-+    /// `CREATE INDEX` statements; `{t}` is the table name.
-+    ddl: &'static [&'static str],
-+}
-+
-+const SHAPES: &[Shape] = &[
-+    Shape { name: "base", ddl: &[] },
-+    Shape {
-+        name: "ft1",
-+        ddl: &["CREATE INDEX ft_a ON {t} (a) USING FULLTEXT WITH (analyzer='rag-coarse');"],
-+    },
-+    Shape {
-+        name: "ft3",
-+        ddl: &[
-+            "CREATE INDEX ft_a ON {t} (a) USING FULLTEXT WITH (analyzer='rag-coarse');",
-+            "CREATE INDEX ft_b ON {t} (b) USING FULLTEXT WITH (analyzer='rag-coarse');",
-+            "CREATE INDEX ft_c ON {t} (c) USING FULLTEXT WITH (analyzer='rag-coarse');",
-+        ],
-+    },
-+    Shape {
-+        name: "hnsw",
-+        ddl: &["CREATE INDEX v_idx ON {t} (v) USING HNSW WITH (M=16, ef_construction=100, metric='l2');"],
-+    },
-+    Shape {
-+        name: "all",
-+        ddl: &[
-+            "CREATE INDEX ft_a ON {t} (a) USING FULLTEXT WITH (analyzer='rag-coarse');",
-+            "CREATE INDEX ft_b ON {t} (b) USING FULLTEXT WITH (analyzer='rag-coarse');",
-+            "CREATE INDEX ft_c ON {t} (c) USING FULLTEXT WITH (analyzer='rag-coarse');",
-+            "CREATE INDEX v_idx ON {t} (v) USING HNSW WITH (M=16, ef_construction=100, metric='l2');",
-+        ],
-+    },
-+    Shape {
-+        name: "sec",
-+        ddl: &[
-+            "CREATE INDEX sec_a ON {t} (a) USING SECONDARY;",
-+            "CREATE INDEX sec_b ON {t} (b) USING SECONDARY;",
-+            "CREATE INDEX sec_c ON {t} (c) USING SECONDARY;",
-+        ],
-+    },
-+];
-+
-+/// CPU seconds this process has used so far: user + system.
-+///
-+/// Read from `/proc/self/stat` fields 14 and 15 (utime, stime in clock ticks),
-+/// which is how `time -v` and every sampler get the figure. The delta across a
-+/// shape divided by its wall time is the **core count it ran on**: a
-+/// single-threaded write path shows ~1.0 however many cores the box has, which
-+/// is the question this driver exists to answer. A platform without
-+/// `/proc/self/stat` returns 0 and the caller prints `n/a` rather than a
-+/// fabricated number.
-+fn cpu_seconds() -> Option<f64> {
-+
+@@ -84,6 +84,9 @@ tokio = { version = "1", default-features = false, features = [
+     # `tokio::fs::*`: the server's `SHOW` handlers stat the block mirror; the
+     # async form keeps the reactor thread out of the syscall.
+     "fs",
++    # `tokio::signal`: the CLI takes SIGTERM/SIGINT so a supervisor's stop
++    # reaches the shutdown dump instead of killing the process first.
++    "signal",
+ ] }
+ common = { path = "crates/common" }
+ storage = { path = "crates/storage" }
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +424/-138)
+**File**: `rust_engine/crates/cli/Cargo.toml` (modified, +3/-0)
 ```diff
-@@ -40,11 +40,47 @@ impl PreparedText {
- 
-     /// The terms for `seq`, taken out of the batch. `None` when the position is
-     /// outside the batch or another pass already took it.
--    fn take(&mut self, column: &str, seq: usize) -> Option<PreparedTerms> {
+@@ -24,6 +24,9 @@ txn.workspace = true
+ parser.workspace = true
+ executor.workspace = true
+ server.workspace = true
++# `tokio::select!` and `tokio::signal::*` for the shutdown path: the supervisor's
++# stop has to interrupt the accept loop, not the process.
++tokio.workspace = true
+ # The `.slt` parser and validator the reference's own runner is built from; the
+ # conformance command drives the engine through it, so there is one
+ # implementation of the format, not two.
+```
+
+**File**: `rust_engine/crates/cli/src/config.rs` (modified, +32/-0)
+```diff
+@@ -187,6 +187,19 @@ pub struct Config {
+     unsealed_reclaim_interval: u64,
+     /// `[buffer] unsealed_max_tables_per_round`: `0` means no limit.
+     unsealed_max_tables_per_round: u64,
++    /// `[buffer] unsealed_max_tail_age` in seconds: how long a table's
++    /// unsealed rows may sit before a reclaim round dumps them, whatever the
++    /// byte quota says. `0` disables the age trigger.
 +    ///
-+    /// `index_id` disambiguates two indexes that read the same column: the
-+    /// entries are keyed `(index_id, column)` (see [`Self::column_key`]).
-+    fn take(&mut self, index_id: u64, column: &str, seq: usize) -> Option<PreparedTerms> {
-         let position = self.seqs.binary_search(&seq).ok()?;
--        let (_, rows) = self.columns.iter_mut().find(|(name, _)| name == column)?;
-+        let key = Self::column_key(index_id, column);
-+        let (_, rows) = self.columns.iter_mut().find(|(name, _)| name == &key)?;
-         rows.get_mut(position)?.take()
-     }
-+
-+    /// Moves **one column's** terms into a `PreparedText` of its own.
-+    ///
-+    /// The batch fan-out hands each index a separate task, and a `&mut` cannot
-+    /// be shared between them; giving every task the one column it reads keeps
-+    /// the pre-computed terms without sharing anything. The row ids travel with
-+    /// the terms, so the task's `take` resolves exactly as the serial path did.
-+    pub(crate) fn take_column(&mut self, column: &str, index_id: u64) -> Option<PreparedText> {
-+        // Two full-text indexes on **one** column (RAGFlow's `content` carries
-+        // `rag-coarse` and `rag-fine`) have the **same** column name but
-+        // different analyzers whose terms differ. The map was keyed by column
-+        // alone, so whichever index took it first starved the other: `take`
-+        // returned `None` for the second and its documents fell back to being
-+        // tokenised inside the publish, on the critical path. Key the entry by
-+        // `(index_id, column)` so each index gets its own terms.
-+        let position = self
-+            .columns
-+            .iter()
-+            .position(|(key, _)| key == &Self::column_key(index_id, column))?;
-+        let (name, rows) = self.columns.swap_remove(position);
-+        // `name` stays the `(index_id, column)` key; `take` looks it up the same
-+        // way, so the task reads only its own column.
-+        Some(PreparedText {
-+            seqs: self.seqs.clone(),
-+            columns: vec![(name, rows)],
-+        })
-+    }
-+
-+    /// The key `columns` is stored under: an index id plus the column it reads.
-+    fn column_key(index_id: u64, column: &str) -> String {
-+        format!("{index_id}\x00{column}")
-+    }
- }
++    /// This is the key that caps the **gap a restart has to rebuild**
++    /// (`docs/checkpoint.md` R2). It is separate from the quota because a
++    /// lightly written table never crosses the quota and would otherwise
++    /// accumulate a tail for the whole session.
++    unsealed_max_tail_age: u64,
++    /// `[buffer] recovery_budget` in seconds: how long the open path may spend
++    /// filling index gaps before leaving the rest to the query path's exact
++    /// scan. `0` means no bound, which is the desktop default.
++    recovery_budget: u64,
  
- /// One run's claim on the text index: taken before its documents are tokenised,
-@@ -89,6 +125,18 @@ impl Drop for PublishTicket<'_> {
+     checkpoint_interval: u64,
+     wal_compact_threshold: i64,
+@@ -254,6 +267,8 @@ impl Default for Config {
+             mem_index_memory_quota: None,
+             unsealed_reclaim_interval: 30,
+             unsealed_max_tables_per_round: 100,
++            unsealed_max_tail_age: 60,
++            recovery_budget: 0,
+             checkpoint_interval: DEFAULT_CHECKPOINT_INTERVAL_SECS,
+             wal_compact_threshold: 1024 * 1024 * 1024,
+             wal_flush: txn::DEFAULT_WAL_FLUSH.as_str().into(),
+@@ -482,6 +497,10 @@ impl Config {
+             ("buffer", "unsealed_max_tables_per_round") => {
+                 self.unsealed_max_tables_per_round = integer()? as u64
+             }
++            ("buffer", "unsealed_max_tail_age") => {
++                self.unsealed_max_tail_age = parse_time_info(&string())?
++            }
++            ("buffer", "recovery_budget") => self.recovery_budget = parse_time_info(&string())?,
+             ("buffer", "result_cache") => self.result_cache = string(),
+             ("buffer", "cache_result_capacity") => self.cache_result_capacity = integer()? as u64,
+             ("wal", "wal_dir") => self.wal_dir = string(),
+@@ -694,6 +713,14 @@ impl Config {
+     pub fn unsealed_max_tables_per_round(&self) -> u64 {
+         self.unsealed_max_tables_per_round
      }
- }
- 
-+/// One index's share of a batch: everything the publish needs, so the
-+/// fan-out can hand each task an owned value instead of eight arguments.
-+struct TextIndexJob<'a> {
-+    table: &'a str,
-+    index_id: u64,
-+    column: &'a str,
-+    shared: SharedTextIndex,
-+    schema: &'a [String],
-+    rows: &'a [(usize, &'a [String])],
-+    prepared: Option<&'a PreparedText>,
-+}
-+
- impl Engine {
-     /// Writes one `keys + offsets + PGM` chunk per `ROW_ID` segment and installs
-     /// the readers (the reference's high-cardinality `SaveIndexInner`).
-@@ -2185,15 +2233,15 @@ impl Engine {
-         // Clone the handles, then drop `tables`: an index lock is only ever taken
-         // after it (see `batch_gate`'s lock-order note).
-         let by_id = self.index_column_map(table);
--        let indexes: Vec<(String, SharedTextIndex)> = self
-+        let indexes: Vec<(u64, String, SharedTextIndex)> = self
-             .tables
-             .lock()
-             .unwrap()
-             .get(&tkey)
-             .map(|e| {
-                 e.text
-                     .iter()
--                    .filter_map(|(id, v)| Some((by_id.get(id)?.clone(), v.clone())))
-+                    .filter_map(|(id, v)| Some((*id, by_id.get(id)?.clone(), v.clone())))
-                     .collect()
-             })
-             .unwrap_or_default();
-@@ -2202,43 +2250,64 @@ impl Engine {
++    /// `[buffer] unsealed_max_tail_age` in seconds; `0` disables the age bound.
++    pub fn unsealed_max_tail_age(&self) -> u64 {
++        self.unsealed_max_tail_age
++    }
++    /// `[buffer] recovery_budget` in seconds; `0` means no bound.
++    pub fn recovery_budget(&self) -> u64 {
++        self.recovery_budget
++    }
+     /// `[buffer] buffer_manager_size` in bytes.
+     /// `[buffer] buffer_manager_size` in bytes.
+     ///
+@@ -809,6 +836,11 @@ impl Config {
+                 "unsealed_max_tables_per_round",
+                 self.unsealed_max_tables_per_round.to_string(),
+             ),
++            (
++                "unsealed_max_tail_age",
++                format!("{}s", self.unsealed_max_tail_age),
++            ),
++            ("recovery_budget", format!("{}s", self.recovery_budget)),
+             ("mem_index_capacity", self.mem_index_capacity.to_string()),
+             ("lru_num", self.lru_num.to_string()),
+             ("temp_dir", self.temp_dir.clone()),
+```
+
+**File**: `rust_engine/crates/cli/src/main.rs` (modified, +72/-5)
+```diff
+@@ -283,17 +283,70 @@ async fn serve_from_config(path: Option<&str>, maintenance: bool) -> common::Res
          }
-         let schema = self.table_schema(table).unwrap_or_default();
-         let mut jobs = Vec::new();
--        for (column, shared) in indexes {
-+        for (index_id, column, shared) in indexes {
-             let Some(ci) = schema.iter().position(|c| c == &column) else {
+         Err(e) => eprintln!("postgres front end disabled: {e}"),
+     }
+-    let server = server::Server::bind_with_engine(&addr, engine)?;
++    let server = server::Server::bind_with_engine(&addr, engine.clone())?;
+     println!("serving on {}", server.local_addr()?);
+     // The Thrift front end is awaited **in place**: this future is the main
+     // task, so its accept loop and the other two front ends share the workers
+-    // without a second entry into the runtime.
+-    server.serve().await;
+-    // `serve` returns only after SIGINT/SIGTERM stopped the accept loop and the
+-    // live connections finished; there is nothing left to serve.
++    // without a second entry into the runtime. `select!` rather than a bare
++    // `.await`: SIGTERM's default disposition kills the process before anything
++    // after the await could run, so the signal has to stop the accept loop for
++    // the shutdown below to be reachable at all.
++    tokio::select! {
++        _ = server.serve() => {}
++        _ = shutdown_signal() => {}
++    }
++    // The embedded host's shutdown, which a server did not have
++    // (`docs/checkpoint.md` §5 item 6). Without it a stopped server's last
++    // writes stay in memory: the next open replays them from the WAL and
++    // rebuilds them into every index, and a table the reclaim round never had to
++    // touch carries the whole session's gap.
++    if engine.has_work_since_checkpoint().await {
++        engine.set_flush_dumps_mem_index(true);
++        if let Err(e) = engine.flush().await {
++            eprintln!("shutdown: final checkpoint failed: {e}");
++        }
++    }
++    // The secondary tails, always: writing one reads no row, and sealing it is
++    // what lets the next open skip a scan of the whole table.
++    engine.dump_secondary_indexes().await;
++    // `WalManager::Cleanup` is the only path that removes a sealed segment, and
++    // normally the background trigger runs it. Stopping is the other moment it
++    // matters: without it the log keeps every segment it ever wrote.
++    if let Err(e) = engine.cleanup().await {
++        eprintln!("shutdown: final cleanup failed: {e}");
++    }
+     Ok(())
+ }
+ 
++/// Resolves on SIGINT or SIGTERM, whichever arrives first.
++///
++/// A supervisor stops a server with SIGTERM, and the default disposition ends
++/// the process immediately - which is why the shutdown dump was unreachable.
++/// The handler is installed when this future is first polled, i.e. after the
++/// front ends are bound.
++async fn shutdown_signal() {
++    #[cfg(unix)]
++    {
++        use tokio::signal::unix::{signal, SignalKind};
++        let (Ok(mut term), Ok(mut int)) = (
++            signal(SignalKind::terminate()),
++            signal(SignalKind::interrupt()),
++        ) else {
++            // Without a handler the process keeps the default behaviour, which
++            // is exactly what it did before this function existed.
++            return std::future::pending::<()>().await;
++        };
++        tokio::select! {
++            _ = term.recv() => {}
++            _ = int.recv() => {}
++        }
++    }
++    #[cfg(not(unix))]
++    {
++        let _ = tokio::signal::ctrl_c().await;
++    }
++}
++
+ async fn configure_server(
+     engine: &Arc<Engine>,
+     text: &str,
+@@ -385,6 +438,20 @@ async fn configure_server(
+             engine.set_unsealed_max_tables_per_round(tables);
+         }
+     }
++    // `[buffer] unsealed_max_tail_age`: the age bound that caps the gap a
++    // restart has to rebuild (`docs/checkpoint.md` R2). An absent key keeps the
++    // engine's 60 s; `"0s"` disables the trigger for a deployment that would
++    // rather dump on size alone.
++    if let Some(secs) = configured_interval(text, "unsealed_max_tail_age")? {
++        engine.set_unsealed_max_tail_age(secs);
++    }
++    // `[buffer] recovery_budget`: how long the open path may spend filling
++    // index gaps before the query path's exact scan takes over. A server wants
++    // this bounded (R3 of `docs/checkpoint.md`); an absent key keeps 0, which is
++    // the desktop's "pay it once, at open".
++    if let Some(secs) = configured_interval(text, "recovery_budget")? {
++        engine.set_recovery_budget_ms(secs.saturating_mul(1000));
++    }
+     if !maintenance {
+         engine
+             .start_background_tasks(
+```
+
+**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +303/-107)
+```diff
+@@ -2342,15 +2342,19 @@ impl Engine {
+             .load(std::sync::atomic::Ordering::Relaxed)
+     }
+ 
+-    /// `only` publishes a single index's chunks for the dump transaction that
+-    /// seals it: every record it writes carries that transaction's commit ts.
+-    /// The checkpoint passes `None` and mirrors the whole table with the ts the
+-    /// last dump recorded.
++    /// Publishes one index's chunks for the dump transaction that sealed it:
++    /// every record it writes carries that transaction's commit ts.
++    ///
++    /// The index is **named**, not optional. A record's ts is the commit of the
++    /// dump that produced it, so a pass that mirrored a whole table would have
++    /// to invent one for records it did not write - the `None` form did exactly
++    /// that and had no caller left. The checkpoint publishes through
++    /// [`Self::dump_index_transaction`], which names its index for this reason.
+     pub(crate) async fn publish_index_chunks(
+         &self,
+         table: &str,
+         table_id: u64,
+-        only: Option<(&str, u64)>,
++        only: (&str, u64),
+     ) -> Result<()> {
+         self.publish_index_chunks_inner(table, table_id, only, false)
+             .await
+@@ -2369,7 +2373,7 @@ impl Engine {
+         &self,
+         table: &str,
+         table_id: u64,
+-        only: Option<(&str, u64)>,
++        only: (&str, u64),
+     ) -> Result<()> {
+         self.publish_index_chunks_inner(table, table_id, only, true)
+             .await
+@@ -2379,13 +2383,11 @@ impl Engine {
+         &self,
+         table: &str,
+         table_id: u64,
+-        only: Option<(&str, u64)>,
++        only: (&str, u64),
+         force_rebuild: bool,
+     ) -> Result<()> {
+         let mut indexes = self.storage.catalog.indexes_of_table(table)?;
+-        if let Some((name, _)) = only {
+-            indexes.retain(|im| im.name == name);
+-        }
++        indexes.retain(|im| im.name == only.0);
+         self.publish_index_chunks_of(table, table_id, &indexes, only, force_rebuild)
+             .await
+     }
+@@ -2395,7 +2397,7 @@ impl Engine {
+         table: &str,
+         table_id: u64,
+         indexes: &[catalog::IndexMeta],
+-        only: Option<(&str, u64)>,
++        only: (&str, u64),
+         force_rebuild: bool,
+     ) -> Result<()> {
+         let db_id = self.database_id_of(table);
+@@ -2445,7 +2447,7 @@ impl Engine {
+                     if !im.index_type.eq_ignore_ascii_case("BMP") {
+                         continue;
+                     }
+-                    if only.is_some_and(|(name, _)| name != im.name) {
++                    if only.0 != im.name {
+                         continue;
+                     }
+                     let Some(shared) = entry.sparse.get(&im.id) else {
+@@ -2464,7 +2466,7 @@ impl Engine {
+             if im.table != table && im.table != self.qualified_table(table) {
+                 continue;
+             }
+-            if only.is_some_and(|(name, _)| name != im.name) {
++            if only.0 != im.name {
+                 continue;
+             }
+             // The list already carries the C++ id; only a hand-written
+@@ -2496,19 +2498,6 @@ impl Engine {
+                     self.column_types(table).ok()?.get(ci).cloned()
+                 })
+                 .unwrap_or_default();
+-            // The chunk record names the transaction whose dump sealed it
+-            // (`SegmentIndexMeta::AddChunkIndexID1`); the port's last `DumpIndex`
+-            // for this index is that transaction.
+-            let dump_ts = self
+-                .storage
+-                .catalog
+-                .store()
+-                .get(&crate::dump_ts_key(&self.qualified_table(table), &im.name))
+-                .ok()
+-                .flatten()
+-                .filter(|v| v.len() >= 8)
+-                .map(|v| u64::from_le_bytes(v[..8].try_into().unwrap()))
+-                .unwrap_or(0);
+             // The chunk records this index already has, by first row id: a
+             // re-dump of a block rewrites its own chunk under its own id
+             // instead of appending a second one.
+@@ -2530,10 +2519,7 @@ impl Engine {
+                 // produced it. A segment filled by `COPY` was populated inside
+                 // the import transaction (`PopulateIndex`), so its chunks
+                 // carry the import's ts; a later explicit dump stamps its own.
+-                let chunk_ts = match only {
+-                    Some((_, ts)) => ts,
+-                    None => dump_ts.max(self.import_ts(table, *segment).unwrap_or(0)),
+-                };
++                let chunk_ts = only.1;
+                 // A plain `CREATE INDEX` leaves the type empty, which is the
+                 // secondary default everywhere else (`is_secondary_kind`).
+                 let chunks = if crate::is_secondary_kind(&im.index_type) {
+@@ -6878,12 +6864,28 @@ impl Engine {
+             .get_table_by_name(&table)?
+             .ok_or_else(|| Error::NotFound(format!("table '{table}'")))?;
+         let
+```
+
+**File**: `rust_engine/crates/executor/src/engine/admin.rs` (modified, +9/-5)
+```diff
+@@ -480,8 +480,11 @@ impl Engine {
+                     let _ = self
+                         .build_hnsw_index_of(table, &im.column, Some(im.id))
+                         .await;
++                    // `build_hnsw_index_of` above rebuilt **every** segment's
++                    // graph, so this dump covers all of them and the whole
++                    // index may be released (`None` = all).
+                     let _ = self.dump_hnsw_index(table, &im.name).await;
+-                    self.release_hnsw_memory(table, im.id);
++                    self.release_hnsw_memory(table, im.id, None);
+                 } else if im.index_type.eq_ignore_ascii_case("IVF") {
+                     let _ = self.write_ivf_index(table, &im.name).await;
+                     let key = self.table_key(table);
+@@ -513,7 +516,7 @@ impl Engine {
+                         continue;
+                     }
+                     let _ = self
+-                        .publish_index_chunks(table, meta.id, Some((im.name.as_str(), compact_ts)))
++                        .publish_index_chunks(table, meta.id, (im.name.as_str(), compact_ts))
+                         .await;
+                 }
+             }
+@@ -551,7 +554,7 @@ impl Engine {
+             .filter(|im| im.index_type.eq_ignore_ascii_case("SPANN"))
+         {
+             if let Err(e) = self
+-                .publish_index_chunks(&im.table, meta.id, Some((im.name.as_str(), ts)))
++                .publish_index_chunks(&im.table, meta.id, (im.name.as_str(), ts))
+                 .await
+             {
+                 eprintln!("[SPANN] rebuild {} after compaction: {e}", im.name);
+@@ -1093,7 +1096,7 @@ impl Engine {
                  continue;
              };
-             let tokenizer = {
-                 let index = shared.read().await;
-                 index.tokenizer.clone()
-             };
--            jobs.push((column, ci, tokenizer));
-+            // Keyed by index id: two indexes may share a column (`rag-coarse`
-+            // and `rag-fine` on RAGFlow's `content`) and their terms differ.
-+            jobs.push((PreparedText::column_key(index_id, &column), ci, tokenizer));
+             let _ = self
+-                .publish_index_chunks(&im.table, meta.id, Some((im.name.as_str(), ts)))
++                .publish_index_chunks(&im.table, meta.id, (im.name.as_str(), ts))
+                 .await;
          }
-         if jobs.is_empty() {
-             return None;
-         }
--        let prepare = {
--            let cells = Arc::clone(cel
+     }
+@@ -1265,7 +1268,7 @@ impl Engine {
+                 // from its previous chunk and the uncovered rows are scored
+                 // exactly (§9.7).
+                 let _ = self
+-                    .publish_index_chunks_forced(&im.table, meta.id, Some((im.name.as_str(), ts)))
++                    .publish_index_chunks_forced(&im.table, meta.id, (im.name.as_str(), ts))
+                     .await;
+             }
+             // The counts as they are **after** the publication above: the chunk
+@@ -1496,6 +1499,7 @@ impl Engine {
+         // filesystem durable before `txn.flush()` raises `synced` (even when
+         // `data/` and `wal/` live on separate filesystems).
+         storage::wal::WalManager::sync_dir_fs(&self.dir.join("data")).await?;
++        mark("sync_data");
+         // The checkpoint's one store flush, at the end as in
+         // `NewTxn::Checkpoint` (`kv_store()->Flush()`, `new_txn_impl.cpp:1814`).
+         // It covers everything the mirror published - `catalog|seg|…`,
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +2/-2)
+**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +82/-35)
 ```diff
-@@ -2434,7 +2434,7 @@ pub(crate) struct MergeCursor<'a> {
-     pub(crate) sources: Vec<Source<'a>>,
-     /// Row ids that must not be returned by any source: a re-indexed row's old
-     /// copy, or an id a compaction renumbered.
--    pub(crate) overridden: Option<&'a std::collections::HashSet<u64>>,
-+    pub(crate) overridden: Option<&'a crate::engine::text_index::IdSet>,
-     /// (row, tf, length, winning source)
-     pub(crate) cur: Option<(u64, u32, u32, usize)>,
-     /// The smallest document still has to be recomputed (a source moved).
-@@ -2457,7 +2457,7 @@ impl<'a> MergeCursor<'a> {
-     pub(crate) fn new(
-         sources: Vec<Source<'a>>,
-         _segment_from: usize,
--        overridden: Option<&'a std::collections::HashSet<u64>>,
-+        overridden: Option<&'a crate::engine::text_index::IdSet>,
-     ) -> Self {
-         let df = sources.iter().map(|s| s.df()).sum();
-         // `overridden` is filtered on every source (`settle`), so a single source
-```
-
-**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +239/-8)
-```diff
-@@ -6286,7 +6286,11 @@ impl Engine {
-     /// the predicate produced (`common_query_filter_impl.cpp:234-241`). One
-     /// filter reaches the index, so a delete that leaves a row at the top of an
-     /// index's ranking hides it instead of making the answer one row short.
--    async fn columnar_mask_rows(&self, table: &str, filters: &[&Expr]) -> Option<common::RowMask> {
-+    pub(crate) async fn columnar_mask_rows(
-+        &self,
-+        table: &str,
-+        filters: &[&Expr],
-+    ) -> Option<common::RowMask> {
-         if filters.is_empty() {
-             return None;
+@@ -83,45 +83,59 @@ impl PreparedText {
+     }
+ }
+ 
+-/// One run's claim on the text index: taken before its documents are tokenised,
+-/// released once they are published into the tail.
++/// One run's claim on the text index: taken before its documents are published
++/// into the tail, released once they are in it.
+ ///
+ /// The seal picks the rows it writes from the tail, and a chunk's `.len` covers
+ /// every row of its span. Without this claim, a writer that publishes row 9000
+ /// and seals while row 8000 is still being tokenised would write 8000 with
+ /// length 0, and the chunk that later publishes 8000 would start before the end
+ /// of that one - two chunks over one row.
+ ///
+-/// `Drop` releases the claim, so a panic in the write path cannot leave the
+-/// barrier stuck forever.
+-/// Holds a "this run's rows are text-pending" mark for as long as it lives.
++/// **The announce must land, and it used to be best effort.** It was taken with
++/// `try_write`, on the reading that a seal missing the mark "still sees the
++/// rows, just not the early warning" - but the rows are not there yet: the
++/// writer has stamped them into the tail as zero-length documents
++/// (`index_delete_row`) and their postings arrive a statement later. A seal
++/// claimed in that window writes a chunk whose `.len` covers rows it holds no
++/// postings for, and the coverage ledger then counts them as indexed, so the
++/// replay after a restart skips them too. Measured by `index_combination_soak`
++/// as `ix_23: SEARCH MATCH TEXT row150 answered []` with `seg1 span=150
++/// live=100`: fifty committed rows, permanently unsearchable.
+ ///
+-/// `try_write`, not `write().await`: `Drop` is synchronous, and the mark it
+-/// releases is best-effort bookkeeping (a seal that misses it under
+-/// contention still sees the rows, just not the early warning). An async
+-/// `Drop` does not exist, so the ticket cannot await.
+-struct PublishTicket<'a> {
+-    index: &'a tokio::sync::RwLock<crate::engine::text_index::TextIndex>,
++/// So the announce awaits the lock. Releasing stays in `Drop` (a panic in the
++/// write path must not leave the barrier up forever), where a contended
++/// `try_write` hands the ticket to a task instead of dropping it: an
++/// unreleased ticket would keep every later seal of this index refused.
++struct PublishTicket {
++    index: SharedTextIndex,
+     from_row: u64,
+ }
+ 
+-impl<'a> PublishTicket<'a> {
+-    fn announce(
+-        index: &'a tokio::sync::RwLock<crate::engine::text_index::TextIndex>,
+-        from_row: u64,
+-    ) -> Self {
+-        if let Ok(mut guard) = index.try_write() {
+-            guard.announce_publish(from_row);
++impl PublishTicket {
++    async fn announce(index: &SharedTextIndex, from_row: u64) -> Self {
++        index.write().await.announce_publish(from_row);
++        Self {
++            index: Arc::clone(index),
++            from_row,
          }
-@@ -6299,14 +6303,68 @@ impl Engine {
-         if let Some(rows) = self.indexed_filter_rows(table, filters) {
-             return Some(common::RowMask::from_rows(rows.into_iter().collect()));
+-        Self { index, from_row }
+     }
+ }
+ 
+-impl Drop for PublishTicket<'_> {
++impl Drop for PublishTicket {
+     fn drop(&mut self) {
+         if let Ok(mut guard) = self.index.try_write() {
+             guard.finish_publish(self.from_row);
++            return;
          }
--        let mut wanted: Vec<usize> = Vec::new();
-+        // A `filter_fulltext` conjunct is answered by the column's inverted
-+        // index, never by decoding the text column and matching terms per row.
-+        // Left to the columnar mask, its `Expr::FullText` shape returned `None`
-+        // for the whole predicate tree, so a vector search with
-+        // `filter=(available_int = 1) AND filter_fulltext(...)` had no mask to
-+        // push down and fell back to the exact scan - which is why the
-+        // compound-filter latency never improved when the other pre-search
-+        // fetches were removed.
-+        //
-+        // Only a top-level `AND` can be split: under an `OR` the two sides are
-+        // not separable, and a tree this splitter cannot take apart falls back
-+        // to the exact scan (`None`), which is what the caller already does for
-+        // a shape the mask does not cover.
-+        let mut fulltext_filters: Vec<&Expr> = Vec::new();
-+        let mut other_filters: Vec<&Expr> = Vec::new();
-+        let mut conjuncts: Vec<&Expr> = Vec::new();
-         for filter in filters {
-+            flatten_and(filter, &mut conjuncts);
-+        }
-+        for conjunct in conjuncts {
-+            if pure_fulltext(conjunct) {
-+                fulltext_filters.push(conjunct);
-+            } else if crate::engine::state::fulltext_column(conjunct).is_some() {
-+                // A `filter_fulltext` nested under an `OR`: not separable.
-+                return None;
-+            } else {
-+                other_filters.push(conjunct);
-+            }
-+        }
-+        let mut admitted: Option<std::collections::HashSet<u64>> = None;
-+        for filter in &fulltext_filters {
-+            let set = self.fulltext_filter_rows(table, filter).await?;
-+            admitted = Some(match admitted {
-+                None => set,
-+                Some(prev) => prev.intersection(&set).copied().collect(),
-+            });
-+        }
-+        let mut wanted: Vec<usize> = Vec::new();
-+        for filter in &other_filters {
-             collect_columns(filter, &mut wanted);
++        // The lock is held by a reader or another writer: release the ticket
++        // from a task that can wait for it. Released work is a map entry, so
++        // this is a bounded job with no I/O.
++        let index = Arc::clone(&self.index);
++        let from_row = self.from_row;
++        crate::scheduler::scheduler().spawn_task(async move {
++            index.write().await.finish_publish(from_row);
++        });
+     }
+ }
+ 
+@@ -394,20 +408,6 @@ impl Engine {
          }
-         wanted.sort_unstable();
-         wanted.dedup();
-         if wanted.is_empty() {
--            return None;
-+            // Nothing to project, but that is only an answer when there is
-+            // nothing left to evaluate either: `filter_fulltext(…) AND 1 = 0`
-+            // names no column and still admits no row. Evaluating the remaining
-+            // conjuncts is what keeps the constant honest; a mask that dropped
-+            // it admits every row, and a search trusts the mask without a
-+            // residual check.
-+            //
-+            // A conjunct that reads no column cannot read a row: evaluate it
-+            // against an empty one. A constant admits either every row or none.
-+            if other_filters
-+                .iter()
-+                .all(|filter| filter.eval_predicate(&[]))
-+            {
-+                return admitted.map(|rows| {
-+                    common::RowMask::from_rows(rows.into_iter().collect::<common::RowBitmap>())
-+                });
-+            }
-+            return Some(common::RowMask::from_rows(Default::default()));
-         }
-         // A column the mask cannot read exactly must not be guessed at: a
-         // hidden `#_row_id` (past the catalog's columns) or a vector/tensor
-@@ -6330,7 +6388,7 @@ impl Engine {
-         let width = batch.width();
-         let column = |pos: usize| (pos < width).then_some(pos);
-         let mut keep: Option<Vec<bool>> = None;
--        for filter in filters {
-+        for filter in &other_filters {
-             let mask = crate::columnar_filter::predicate_mask(filter, &batch, &column)?;
-             let kept = crate::columnar_filter::matches(&mask);
-             keep = Some(match keep {
-@@ -6343,14 +6401,125 @@ impl Engine {
-         // tombstones are already gone from `seqs`. Folding the journal in again
-         // would be redundant work on every filtered query; `with_excluded` is
-         // left for the caller that has no predicate to read the rows through.
-+        //
-+        // When the tree also carried `filter_fulltext` conjuncts, the
-```
-
-**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +368/-0)
-```diff
-@@ -1261,6 +1261,119 @@ mod tests {
-         );
      }
  
-+    /// One batch, several full-text indexes, all of them complete.
-+    ///
-+    /// The batch's columns are published concurrently now (one task per index,
-+    /// each with its own lock, `dir_gate` and chunk files) instead of one after
-+    /// another. Parallelism must not cost correctness: every index has to hold
-+    /// exactly the rows the batch carried, and each row must still answer from
-+    /// its own column. The failure this guards against is a fan-out that hands
-+    /// one task another column's terms - the terms are per column, and the
-+    /// pre-computed path is the one every ordinary INSERT takes.
-+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
-+    async fn several_text_indexes_are_published_completely_in_one_batch() {
-+        let dir = tempdir().unwrap();
-+        let e = std::sync::Arc::new(
-+            Engine::open_async(dir.path(), Default::default())
-+                .await
-+                .unwrap(),
-+        );
-+        e.execute("CREATE TABLE multi_ft (id INTEGER, a VARCHAR, b VARCHAR, c VARCHAR)")
-+            .await
-+            .unwrap();
-+        for col in ["a", "b", "c"] {
-+            e.execute(&format!(
-+                "CREATE INDEX mf_{col} ON multi_ft ({col}) USING FULLTEXT WITH (analyzer='rag-coarse');"
-+            ))
-+            .await
-+            .unwrap();
-+        }
-+        // Distinct vocabulary per column, so a task that took the wrong column's
-+        // terms answers nothing for the word its own column holds.
-+        let mut values = Vec::new();
-+        for i in 0..400 {
-+            values.push(format!(
-+                "({i}, 'alpha{i} shared', 'beta{i} shared', 'gamma{i} shared')"
-+            ));
-+        }
-+        e.execute(&format!(
-+            "INSERT INTO multi_ft VALUES {};",
-+            values.join(", ")
-+        ))
-+        .await
-+        .unwrap();
-+
-+        for (col, word) in [("a", "alpha"), ("b", "beta"), ("c", "gamma")] {
-+            let rows = rows(
-+                &e,
-+                &format!("SELECT id FROM multi_ft SEARCH MATCH TEXT ({col}, '{word}17', 10);"),
-+            )
-+            .await;
-+            assert_eq!(rows, vec![vec!["17".to_string()]], "{col} lost its own row");
-+        }
-+        // And the shared term answers from every index.
-+        for col in ["a", "b", "c"] {
-+            let rows = rows(
-+                &e,
-+                &format!("SELECT id FROM multi_ft SEARCH MATCH TEXT ({col}, 'shared', 1000);"),
-+            )
-+            .await;
-+            assert_eq!(rows.len(), 400, "{col} is short of the batch");
-+        }
-+    }
-+
-+    /// Two analyzers on **one** column both receive the batch.
-+    ///
-+    /// RAGFlow's `content` carries `rag-coarse` and `rag-fine` together, so the
-+    /// fan-out's prepared-terms hand-off has to give the second index its own
-+    /// copy of the same column's terms. Taking the column out by name would
-+    /// starve whichever index ran second, and the loss would be silent: the
-+    /// index still exists, still answers, and simply misses the rows.
-+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
-+    async fn two_analyzers_on_one_column_both_get_the_batch() {
-+        let dir = tempdir().unwrap();
-+        let e = std::sync::Arc::new(
-+            Engine::open_async(dir.path(), Default::default())
-+                .await
-+                .unwrap(),
-+        );
-+        e.execute("CREATE TABLE dup_body (id INTEGER, body VARCHAR)")
-+            .await
-+            .unwrap();
-+        for (name, analyzer) in [("dup_coarse", "rag-coarse"), ("dup_fine", "rag-fine")] {
-+            e.execute(&format!(
-+                "CREATE INDEX {name} ON dup_body (body) USING FULLTEXT WITH (analyzer='{analyzer}');"
-+            ))
-+            .await
-+            .unwrap();
-+        }
-+        let mut values = Vec::new();
-+        for i in 0..200 {
-+            values.push(format!("({i}, 'harmful chemical social custom row{i}')"));
-+        }
-+        e.execute(&format!(
-+            "INSERT INTO dup_body VALUES {};",
-+            values.join(", ")
-+        ))
-+        .await
-+        .unwrap();
-+
-+        // Both the record's own query path and the filter form have to see every
-+        // row; a starved index answers a prefix of them.
-+        let direct = rows(
-+            &e,
-+            "SELECT id FROM dup_body SEARCH MATCH TEXT (body, 'chemical', 1000);",
-+        )
-+        .await;
-+        assert_eq!(direct.len(), 200, "the MATCH path is short");
-+        let filtered = rows(
-+            &e,
-+            "SELECT id FROM dup_body WHERE filter_fulltext('body', 'chemical');",
-+        )
-+        .await;
-+        assert_eq!(filtered.len(), 200, "the filter path is short");
-+    }
-+
-     /// The parallel gate's shape: writers keep appending while the optimizer
-     /// compacts, and the reader asks for three rows only. Every query must
-     /// return three fetchable rows - a ret
-```
-
-**File**: `rust_engine/crates/executor/src/engine/text_index.rs` (modified, +9/-3)
-```diff
-@@ -168,6 +168,12 @@ pub(crate) struct IdHasher(pub(crate) u64);
- /// `row id -> document length`, with [`IdHasher`].
- pub(crate) type DocLenMap = HashMap<u64, u32, std::hash::BuildHasherDefault<IdHasher>>;
- 
-+/// A set of row ids, hashed by identity for the same reason as [`DocLenMap`]:
-+/// these are probed once per document on the write path, and SipHash on a
-+/// 32-bit-key space cost more than the membership test it protects (it was
-+/// 3.6% of a 100k-row `ft3` ingest).
-+pub(crate) type IdSet = std::collections::HashSet<u64, std::hash::BuildHasherDefault<IdHasher>>;
-+
- /// rustc's FxHash: a rotate-xor-multiply hash that is much cheaper than SipHash
- /// for the short string keys the inverted index is keyed by.
- #[derive(Default)]
-@@ -239,7 +245,7 @@ pub(crate) struct MemoryIndexer {
-     /// process opens a directory.
-     pub(crate) term_ids: FastMap<String, u32>,
-     pub(crate) term_names: Vec<String>,
--    pub(crate) live: std::collections::HashSet<u64>,
-+    pub(crate) live: IdSet,
-     /// Rows this tail is responsible for and that were deleted after their text
-     /// reached it (the resident postings or a spilled run).
-     ///
-@@ -248,7 +254,7 @@ pub(crate) struct MemoryIndexer {
-     /// they spill, so the seal path needs its own record to leave them out of
-     /// the chunk it writes. Inserting the row again clears its entry: the new
-     /// text is what the tail holds.
--    pub(crate) deleted: std::collections::HashSet<u64>,
-+    pub(crate) deleted: IdSet,
-     pub(crate) n_docs: usize,
-     pub(crate) total_len: u64,
-     /// Approximate bytes held by this segment, for the memindex budget.
-@@ -1205,7 +1211,7 @@ pub(crate) struct TextIndex {
-     pub(crate) dir: String,
-     /// Rows re-indexed after their segment was sealed; the sealed copy is stale
-     /// and must not be scored (the memory index holds the new text).
--    pub(crate) overridden: std::collections::HashSet<u64>,
-+    pub(crate) overridden: IdSet,
-     /// The `ROW_ID` segments the catalog listed the last time this index was
-     /// told (a compaction's `drop_segments_not_in`, or the build's
-     /// `load_sealed_scoped`); `None` means "not told yet".
+-    /// The commit ts of the `COPY` that opened `segment`, if it was imported.
+-    pub(crate) fn import_ts(&self, table: &str, segment: u32) -> Option<u64> {
+-        let journals = self.ensure_journals(table);
+-        let _ = journals;
+-        let tables = self.tables.lock().unwrap();
+-        let entry = tables.get(&self.table_key(table))?;
+-        let (_, _, ts) = entry
+-            .imports
+-            .as_ref()?
+-            .iter()
+-            .find(|(id, _, _)| *id == segment)?;
+-        Some(*ts)
+-    }
+-
+     /// Records how many rows `segment` held when its `COPY` finished.
+     pub(crate) fn note_import_rows(&self, table: &str, segment: u32, rows: u64) {
+         self.note_import(table, segment, Some(rows), None);
+@@ -1073,6 +1073,9 @@ impl Engine {
+                     // C++ `AppendMemIndex`: a segment that reached
+                     // `mem_index_capacity` rows is dumped right after the batch.
+                     engine.dump_hnsw_over_capacity(&index_table).await;
++                    engine
++                        .dump_sparse_and_multivector_over_capacity(&index_table)
++                        .await;
+                     engine.dump_secondary_over_capacity_blocking(&index_table);
+                 }
+                 // Fold this batch's index growth into the engine-wide to
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3600** (2026-11-30): rust_engine: don't cut a tie before the exact pass, and mirror the rows a replay put back (@yingfeng)
+- **PR #3599** (2026-11-30): Fix Rust multi-field BM25 matching and false index dump conflicts (@yuzhichang)
+- **PR #3597** (2026-11-30): rust_engine: bound the Rust engine's query, commit and crash paths: no committed row goes missing, no writer waits on a checkpoint (@yingfeng)
 - **PR #3596** (2026-11-29): executor: parallel text-index publish, and a candidate mask for a filter_fulltext conjunct (@yuzhichang)
 - **PR #3595** (2026-11-29): rust_engine: map every immutable file once and read it in place; table-level reclaim on resident pages (@yuzhichang)
 - **PR #3594** (2026-11-30): Compose decomposed (NFD) input in the RAG tokenizer (@nthuat)
-- **PR #3593** (2026-11-26): rust_engine: build the storage crate on Windows (@yingfeng)
-- **PR #3592** (2026-11-26): perf(rust_engine): fix HNSW ef inflation, skip redundant plain rerank, and optimize graph traversal (@yuzhichang)
-- **PR #3591** (closed): fix(config): accept Rust unsealed_* buffer options in C++ config parser (@yuzhichang)
 
 ---
 
@@ -2486,39 +2568,53 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Compose decomposed (NFD) input in the RAG tokenizer
+## X. Rust multi-field BM25 matching and false index dump conflicts
 
 **RULE**:
-When implementing operations in `python/infinity_sdk/infinity/rag_tokenizer.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust_engine/crates/executor/src/dump_mem_index_ut.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `80ba32f0`: Compose decomposed (NFD) input in the RAG tokenizer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `81817097`: Rust multi-field BM25 matching and false index dump conflicts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/infinity_sdk/infinity/rag_tokenizer.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/executor/src/dump_mem_index_ut.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# BEGIN generated by tools/generate_unicode_nfc.py from Python's unicodedata
-# (Unicode 15.1.0 and 13.0.0). Do not edit; regenerate with
-#   uv run tools/generate_unicode_nfc.py
-#
-# The code points _compose() keeps as they are: Full_Composition_Exclusion
-# (Unicode 15.1.0), which NFC would replace, and every code point not
-# assigned in Unicode 13.0.0, the unicodedata of Python 3.10.
-_NFC_PROTECTED = re.compile(
-    "(["
-    "\u0130\u0340-\u0341\u0343-\u0344\u0374\u0378-\u0379\u037e\u0380-\u0383\u0387"
-    "\u038b\u038d\u03a2\u0530\u0557-\u0558\u058b-\u058c\u0590\u05c8-\u05cf"
-    "\u05eb-\u05ee\u05f5-\u05ff\u061d\u070e\u074b-\u074c\u07b2-\u07bf\u07fb-\u07fc"
-    "\u082e-\u082f\u083f\u085c-\u085d\u085f\u086b-\u089f\u08b5\u08c8-\u08d2"
-    "\u0958-\u095f\u0984\u098d-\u098e\u0991-\u0992\u09a9\u09b1\u09b3-\u09b5"
-    "\u09ba-\u09bb\u09c5-\u09c6\u09c9-\u09ca\u09cf-\u09d6\u09d8-\u09df\u09e4-\u09e5"
-    "\u09ff-\u0a00\u0a04\u0a0b-\u0a0e\u0a11-\u0a12\u0a29\u0a31\u0a33-\u0a34"
-    "\u0a36-\u0a37\u0a3a-\u0a3b\u0a3d\u0a43-\u0a46\u0a49-\u0a4a\u0a4e-\u0a50"
-    "\u0a52-\u0a5b\u0a5d-\u0a65\u0a77-\u0a80\u0a84\u0a8e\u0a92\u0aa9\u0ab1\u0ab4"
-    "\u0aba-\u0abb\u0ac6\u0aca\u0ace-\u0acf\u0ad1-\u0adf
+#[tokio::test]
+async fn serial_dumps_of_different_indexes_with_pending_visibility() {
+    let scratch = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.scratch");
+    tokio::fs::create_dir_all(&scratch).await.unwrap();
+    let dir = tempfile::tempdir_in(scratch).unwrap();
+    let engine = Engine::open_async(dir.path(), Default::default())
+        .await
+        .unwrap();
+    engine
+        .execute("CREATE TABLE docs (a VARCHAR, b VARCHAR);")
+        .await
+        .unwrap();
+    for column in ["a", "b"] {
+        engine
+            .execute(&format!(
+                "CREATE INDEX ft_{column} ON docs ({column}) USING FULLTEXT;"
+            ))
+            .await
+            .unwrap();
+    }
+    engine
+        .execute("INSERT INTO docs VALUES ('alpha', 'bravo');")
+        .await
+        .unwrap();
+
+    // An earlier unfinished bottom keeps the visibility clock behind both
+    // dumps. The second RPC now sees the first dump in its conflict candidates.
+    let turn = engine.txn.reserve_commit_ts();
+    let earlier = turn.ts();
+    engine.txn.register_bottom(earlier);
+    drop(turn);
+    engine.dump_index_transaction("docs", "ft_a").await.unwrap();
+    engine.dump_in
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2528,4 +2624,4 @@ _NFC_PROTECTED = re.compile(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `80ba32f0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `81817097` are properly handled with clean fallback behavior.

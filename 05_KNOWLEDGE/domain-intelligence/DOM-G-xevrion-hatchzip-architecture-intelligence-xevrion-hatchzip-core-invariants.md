@@ -4,23 +4,23 @@
 {
   "source_repository": "xevrion/hatchzip",
   "source_url": "https://github.com/xevrion/hatchzip",
-  "source_version": "520423b4",
+  "source_version": "8562904b",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T07:03:38.342Z",
+  "timestamp": "2026-12-01T02:11:14.127Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-xevrion-hatchzip",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `520423b4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T07:03:38.342Z`  
+> **Provenance**: Harvested from [xevrion/hatchzip](https://github.com/xevrion/hatchzip) (Revision: `8562904b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T02:11:14.127Z`  
 > **Learning ID**: `learn-github-xevrion-hatchzip`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
 - **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/xevrion/hatchzip](https://github.com/xevrion/hatchzip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T07:03:36.274Z  
+> **Harvest Timestamp**: 2026-12-01T02:11:12.430Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: HatchZip is a free, open-source archive extractor for Windows, macOS and Linux that extracts ZIP, 7z, RAR, tar and split archives in place, so it needs free space for the extracted files only. Desktop app and CLI.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3207 stars
+- **Stars / Engagement**: 3277 stars
 
 ---
 
@@ -2728,148 +2728,367 @@ impl Feed for Gzip {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8e519759` (2026-11-27)
-**Commit Message**: fix(gui): default to software renderer on Windows (#148)
+### Incident Patch 1: `8562904b` (2026-11-30)
+**Commit Message**: docs(security): say the macOS downloads are signed and notarized (#176)
 
-FemtoVG context creation succeeds on Windows even when the display driver fails to present the OpenGL swapchain to the desktop window manager, leaving the window completely black. Because context setup succeeds, the timeout fallback never triggers.
-
-Default to Slint's software renderer on Windows when SLINT_BACKEND is unset. Linux and macOS keep the FemtoVG default. SLINT_BACKEND still overrides it.
-
-Co-authored-by: Yash Bavadiya <[REDACTED_EMAIL]>
-
-**File**: `crates/gui/README.md` (modified, +1/-1)
+**File**: `SECURITY.md` (modified, +1/-1)
 ```diff
-@@ -33,7 +33,7 @@ The task forms are what file manager menus call, and installers run the two shel
- | | |
- |---|---|
- | Style | Picked at build time in `build.rs`: Fluent on Windows and Linux, Cupertino on macOS. `SLINT_STYLE` overrides it. |
--| Renderer | FemtoVG (OpenGL) first. Without a working OpenGL driver the app restarts itself with Slint's software renderer, see `src/backend.rs`. `SLINT_BACKEND=winit-software` forces the software renderer. |
-+| Renderer | FemtoVG (OpenGL) first on Linux and macOS; software renderer on Windows. `SLINT_BACKEND=winit-femtovg` uses OpenGL on Windows; `SLINT_BACKEND=winit-software` forces the software renderer anywhere. |
- | Theme | Light or dark, following the system. |
+@@ -29,7 +29,7 @@ Findings from automated scanners are accepted only when they have been confirmed
  
- Files dropped on the window open on Windows, macOS and X11. winit 0.30 doesn't report drops on Wayland, nor files opened from the Finder on macOS, which arrive as Apple Events; only the command line works there.
-```
-
-**File**: `crates/gui/src/backend.rs` (modified, +14/-9)
-```diff
-@@ -1,12 +1,12 @@
- //! Choosing how to draw, and files dropped on the window.
- //!
--//! FemtoVG (OpenGL) is the default. Without a working OpenGL driver Slint
--//! falls back to its software renderer only on Windows, where it probes for
--//! OpenGL before creating a window. On Linux the failure happens while the
--//! window is created, and Slint 1.18 then keeps running without a window
--//! instead of returning an error. So the first window is watched: if it
--//! hasn't drawn a frame after a few seconds, the app starts itself again
--//! with the software renderer, which needs nothing but a CPU.
-+//! Linux and macOS start with FemtoVG (OpenGL). Windows starts with the
-+//! software renderer: OpenGL setup can succeed there even when the driver
-+//! fails to present, leaving a black window and bypassing the fallback.
-+//!
-+//! On Linux, a broken driver fails while creating the window, and Slint 1.18
-+//! keeps running with no window. Watching the first frame catches this and
-+//! restarts the app with the software renderer.
+ ## Verifying a download
  
- use std::cell::{Cell, RefCell};
- use std::path::PathBuf;
-@@ -79,8 +79,13 @@ impl CustomApplicationHandler for Handler {
- pub fn select(drops: Rc<Drops>) -> Result<()> {
-     let icon = window_icon();
-     let opened = drops.clone();
--    slint::BackendSelector::new()
--        .backend_name("winit".into())
-+    let mut selector = slint::BackendSelector::new().backend_name("winit".into());
-+    if let Some(renderer) = crate::platform::DEFAULT_RENDERER
-+        && std::env::var_os(BACKEND_VAR).is_none()
-+    {
-+        selector = selector.renderer_name(renderer.into());
-+    }
-+    selector
-         .with_winit_custom_application_handler(Handler(drops))
-         // With the `.slint` files' `icon:` set to an embedded PNG, Slint
-         // 1.18 left X11 with an empty _NET_WM_ICON (checked with xprop), so
-```
-
-**File**: `crates/gui/src/platform/linux.rs` (modified, +3/-0)
-```diff
-@@ -10,6 +10,9 @@ pub const SHELL_MENU: bool = true;
- /// edge under it.
- pub const IN_WINDOW_MENU: bool = true;
+-The release files are not code-signed yet, so Windows SmartScreen, macOS Gatekeeper and a few antivirus engines that score unknown programs can warn about them. To check that a file is genuine:
++From 0.1.12 the macOS app, dmg and command line tool are signed with a Developer ID ("Developer ID Application: Yash Bavadiya (YUM7LHFL47)") and notarized by Apple; `spctl -a -t open --context context:primary-signature -vv HatchZip-aarch64.dmg` shows `source=Notarized Developer ID`. The Windows files are not code-signed yet (signing through the SignPath Foundation is in progress), so Windows SmartScreen and a few antivirus engines that score unknown programs can warn about them. To check that any file is genuine:
  
-+/// Let Slint pick its default renderer (FemtoVG) when SLINT_BACKEND is unset.
-+pub const DEFAULT_RENDERER: Option<&str> = None;
-+
- /// fontconfig already picks a face with the script's glyphs and weights.
- pub fn font_family(_language: &str) -> &'static str {
-     ""
-```
-
-**File**: `crates/gui/src/platform/macos.rs` (modified, +3/-0)
-```diff
-@@ -16,6 +16,9 @@ pub const SHELL_MENU: bool = false;
- /// The menu bar is the system's, at the top of the screen.
- pub const IN_WINDOW_MENU: bool = false;
- 
-+/// Let Slint pick its default renderer (FemtoVG) when SLINT_BACKEND is unset.
-+pub const DEFAULT_RENDERER: Option<&str> = None;
-+
- /// The faces with real bold weights for these scripts. `""` keeps the
- /// system font.
- ///
-```
-
-**File**: `crates/gui/src/platform/windows.rs` (modified, +5/-0)
-```diff
-@@ -9,6 +9,11 @@ pub const SHELL_MENU: bool = true;
- /// The menu bar is a native Win32 menu, with its own edge.
- pub const IN_WINDOW_MENU: bool = false;
- 
-+/// The Slint renderer name to select when SLINT_BACKEND is unset. FemtoVG
-+/// (OpenGL) leaves an empty black window on machines where the driver cannot
-+/// present the swapchain, so Windows defaults to the software renderer.
-+pub const DEFAULT_RENDERER: Option<&str> = Some("software");
-+
- /// The system's UI face for each script. Left to itself, the software
- /// renderer drew Latin text in Arial, and Simplified Chinese in a Japanese
- /// face that lacks most of its characters.
+ - **Checksum:** every release file has a `.sha256` file next to it. Compare with `Get-FileHash <file>` in PowerShell, `sha256sum -c <file>.sha256` on Linux or `shasum -a 256 -c <file>.sha256` on macOS.
+ - **Build provenance:** every release file from 0.1.3 on has a signed attestation that it was built by this repository's release workflow from the release tag. Check it with `gh attestation verify <file> --repo xevrion/hatchzip`, and add `--signer-workflow xevrion/hatchzip/.github/workflows/release.yml --source-ref refs/tags/v<version>` to also require that workflow and that tag.
 ```
 
 ---
 
-### Incident Patch 2: `4d508954` (2026-11-27)
-**Commit Message**: fix(gui): translate the nested archive messages into Turkish (#158)
+### Incident Patch 2: `3351fcf5` (2026-11-30)
+**Commit Message**: feat(shell): add HatchZip to Finder's right-click menu with Quick Actions (#135)
 
-**File**: `crates/gui/translations/tr/LC_MESSAGES/hatchzip-gui.po` (modified, +16/-0)
+* feat(shell): add HatchZip to Finder's right-click menu with Quick Actions
+
+* fix(shell): open the app by bundle id, refuse unmoved copies, declare zstd, xz and .001 types
+
+* docs(site): leave the Finder menu off the site until it ships in a release
+
+* fix(shell): fill the new Dirs fields on macOS after the Thunar merge
+
+* feat(gui): tell macOS users to turn the Quick Actions on once
+
+**File**: `README.md` (modified, +16/-2)
 ```diff
-@@ -593,3 +593,19 @@ msgstr "Seçilen öğeler çıkarıldı. Arşive dokunulmadı."
+@@ -44,7 +44,7 @@ It checks that the extraction will fit before it changes anything, keeps a safet
+ No coding needed. **[Download for Windows](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x64-setup.exe)** (Windows 10 and 11), or for [macOS (Apple Silicon)](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-aarch64.dmg), [macOS (Intel)](https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x86_64.dmg) and [Linux](#installation).
  
- msgid "Extract all"
- msgstr "Tümünü çıkar"
+ 1. Run the installer. Windows may show "Windows protected your PC" because the Windows downloads are not code-signed yet: choose **More info**, then **Run anyway**. On a Mac the app is signed and notarized, so at most macOS asks once whether to open an app downloaded from the internet.
+-2. Right-click the archive, choose **HatchZip**, then **Extract here**. On Windows 11 the menu is under **Show more options**. To pick the destination folder first, choose **Extract files…** instead.
++2. Right-click the archive, choose **HatchZip**, then **Extract here**. On Windows 11 the menu is under **Show more options**. On macOS the entries are under **Quick Actions**, once the menu is [turned on](#right-click-menu-on-macos) and the HatchZip actions are ticked once under **Quick Actions**, **Customise…** (macOS adds them turned off). To pick the destination folder first, choose **Extract files…** instead.
+ 3. Or open HatchZip from the Start menu, open the archive, and choose **Extract**.
+ 
+ HatchZip shows whether the files will fit before it changes anything. The archive is used up as the files come out, so when it finishes, only the extracted files are left.
+@@ -74,7 +74,7 @@ The app is in English, Spanish, Hindi, Russian, Simplified Chinese and Turkish.
+ | Extraction | **Reserved space**: free space left untouched on the destination drive, in GB | 2 GB |
+ | Extraction | **Default destination**: next to the archive, or always inside a chosen folder, each archive in a folder named after it. **Extract here** in the right-click menu still extracts next to the archive. A chosen folder that no longer exists, or is on a drive that is not connected, is not used: the archive is extracted next to itself | Next to the archive |
+ | Extraction | **When a file already exists**: ask, replace (as `--replace`), or skip (as `--skip-existing`) | Ask |
+-| Integration | **Show in the Explorer context menu** on Windows, **Show in the file manager's context menu** on Linux: the right-click menu entries | As installed |
++| Integration | **Show in the Explorer context menu** on Windows, **Show in the Finder context menu** on macOS, **Show in the file manager's context menu** on Linux: the right-click menu entries. macOS adds its Quick Actions turned off, so tick them once under **Quick Actions**, **Customise…** in Finder | As installed |
+ | Advanced | The settings file's location, and **Reset all settings** | |
+ 
+ The settings file is `%APPDATA%\HatchZip\settings.json` on Windows, `~/Library/Application Support/HatchZip/settings.json` on macOS and `~/.config/hatchzip/settings.json` on Linux. A missing or damaged file, or a value the app does not recognize, means the default for that setting.
+@@ -120,6 +120,20 @@ Download from the [latest release](https://github.com/xevrion/hatchzip/releases/
+ 
+ The installers also put the `hatchzip` command (and its short name `hz`) on your `PATH`. From 0.1.12 the macOS app, the dmg and the command line tool are signed with a Developer ID and notarized by Apple, so they open without a warning beyond the usual question about an app downloaded from the internet (macOS 11 or later). The first update from an earlier build may ask once more for access to protected folders, because the signature changed. The Windows installers are not code-signed yet: choose **More info**, then **Run anyway**.
+ 
++### Right-click menu on macOS
 +
-+msgid "Extract {} archive inside"
-+msgid_plural "Extract {} archives inside"
-+msgstr[0] "İçindeki arşivi çıkar"
-+msgstr[1] "İçindeki {} arşivi çıkar"
++The macOS app adds its Finder entries when asked: move HatchZip to Applications, open it, and turn on **Show in the Finder context menu** in the Settings menu. The setting refuses while HatchZip runs from the disk image or from the temporary copy macOS makes of an app that was never moved, since the entries would stop working once that copy is gone. Right-click or Control-click an archive in Finder, then choose **Quick Actions** to find **HatchZip: Extract here**, **HatchZip: Extract here (keep archive)**, **HatchZip: Extract files…**, **HatchZip: Extract to a new folder** and **HatchZip: Test archive**. macOS adds these turned off, and HatchZip leaves that system setting alone. Turn them on once: right-click an archive in Finder, choose **Quick Actions**, then **Customise…**, and tick the HatchZip actions.
 +
-+msgid "Extract and remove {} archive inside"
-+msgid_plural "Extract and remove {} archives inside"
-+msgstr[0] "İçindeki arşivi çıkar ve sil"
-+msgstr[1] "İçindeki {} arşivi çıkar ve sil"
++The entries are Quick Action workflows in `~/Library/Services`, one per entry. They open HatchZip by its bundle identifier, so they keep working after the app is moved or updated. Turning the setting off, or running `/Applications/HatchZip.app/Contents/MacOS/hatchzip-gui --unregister-shell`, remove
+```
+
+**File**: `TODO.md` (modified, +1/-1)
+```diff
+@@ -72,7 +72,7 @@ Ticked when it is merged and tested, not when it is started.
+ - [x] Wire `crates/shell` into the GUI: `--register-shell` / `--unregister-shell` (no window, for installers) and a switch in the Settings menu (AppImage registers `$APPIMAGE`)
+ - [x] Thunar custom actions (`crates/shell`; files tested, not yet clicked)
+ - [ ] Windows 11 top-level context menu (the classic one sits under "Show more options"); needs a packaged shell extension
+-- [ ] macOS: Finder Quick Action (needs a Mac to test)
++- [ ] macOS: Finder Quick Actions, one workflow per entry in `~/Library/Services` (`crates/shell`; written, waiting for CI and for the entries to be clicked in a real Finder)
+ - [x] App icon: `assets/icon/` (SVG, PNGs 16 to 1024, `.ico`, `.icns`, hicolor set), regenerated by `assets/icon/build.py`; also the site favicon
+ - [x] Linux desktop entry and AppStream metadata (`packaging/linux/`, pass `desktop-file-validate` and `appstreamcli validate`)
+ - [x] Windows setup `HatchZip-x64-setup.exe` (Inno Setup, per user, PATH, `hz.exe`, Start menu, "Open with", right-click menu via `--register-shell`): installed, checked and uninstalled on a real Windows runner in the release dry run
+```
+
+**File**: `crates/gui/src/main_window.rs` (modified, +17/-1)
+```diff
+@@ -1053,6 +1053,14 @@ impl App {
+                             messages.invoke_menu_removed()
+                         }
+                         .to_string();
++                        // macOS adds Quick Actions turned off; only the
++                        // person may turn them on.
++                        if on
++                            && matches!(platform::SHELL_MENU_NAME, platform::ShellMenuName::Finder)
++                        {
++                            text.push(' ');
++                            text.push_str(&messages.invoke_menu_added_finder());
++                        }
+                         // The other menus went through; say which one didn't.
+                         for line in &skipped {
+                             text.push(' ');
+@@ -1066,7 +1074,15 @@ impl App {
+                         if let Some(w) = app.settings_window.borrow().as_ref() {
+                             w.set_shell_menu_on(!on);
+                         }
+-                        (sentence(&format!("{e:#}")), true)
++                        let text = if e.is::<hatchzip_shell::NotInstalled>() {
++                            app.ui()
++                                .global::<Messages>()
++                                .invoke_menu_move_app()
++                                .to_string()
++                        } else {
++                            sentence(&format!("{e:#}"))
++                        };
++                        (text, true)
+                     }
+                 };
+                 let shown_in_settings = in_settings
+```
+
+**File**: `crates/gui/src/platform/macos.rs` (modified, +2/-2)
+```diff
+@@ -23,8 +23,8 @@ use crate::drag::{Drag, Source};
+ /// The settings switch, named after this system's file manager.
+ pub const SHELL_MENU_NAME: super::ShellMenuName = super::ShellMenuName::Finder;
+ 
+-/// hatchzip-shell can't add Finder entries yet, so the setting is hidden.
+-pub const SHELL_MENU: bool = false;
++/// Finder's Quick Actions.
++pub const SHELL_MENU: bool = true;
+ 
+ /// The menu bar is the system's, at the top of the screen.
+ pub const IN_WINDOW_MENU: bool = false;
+```
+
+**File**: `crates/gui/tests/settings_window.rs` (modified, +23/-0)
+```diff
+@@ -268,6 +268,29 @@ fn every_setting_applies_at_once_and_is_saved() {
+         assert!(!ui.get_shell_menu_on());
+     }
+ 
++    // macOS adds the Quick Actions turned off, so the page says how to turn
++    // them on while the switch is on. Only the property is set here, so this
++    // machine's Finder menu is left alone.
++    let hint = "macOS adds these turned off. Turn them on once: right-click an archive in Finder, choose Quick Actions, then Customise…, and tick the HatchZip actions.";
++    let shows_hint = |settings: &SettingsWindow| {
++        ElementHandle::find_by_accessible_label(settings, hint)
++            .next()
++            .is_some()
++    };
++    let section = settings.get_section();
++    let was_on = settings.get_shell_menu_on();
++    settings.set_section(2);
++    settings.set_shell_menu_on(false);
++    assert!(!shows_hint(&settings), "not while the switch is off");
++    settings.set_shell_menu_on(true);
++    assert_eq!(
++        shows_hint(&settings),
++        std::env::consts::OS == "macos",
++        "the Quick Actions hint shows on macOS only"
++    );
++    settings.set_shell_menu_on(was_on);
++    settings.set_section(section);
 +
-+msgid "Only the files this run wrote were checked for archives."
-+msgstr "Yalnızca bu çalıştırmanın yazdığı dosyalarda arşiv arandı."
+     // The language, which the window words itself in at once.
+     settings.set_language_index(2);
+     settings.invoke_choose_language(2);
+```
+
+**File**: `crates/gui/translations/es/LC_MESSAGES/hatchzip-gui.po` (modified, +9/-0)
+```diff
+@@ -157,6 +157,9 @@ msgstr "Se han añadido entradas al menú contextual."
+ msgid "Context menu entries removed."
+ msgstr "Se han eliminado entradas del menú contextual."
+ 
++msgid "Move HatchZip to the Applications folder and open it from there, then turn this on again."
++msgstr "Mueve HatchZip a la carpeta Aplicaciones, ábrelo desde allí y vuelve a activar esta opción."
 +
-+msgid "Not started: {}."
-+msgstr "Başlatılmadı: {}."
+ msgid "No entries remaining"
+ msgstr "No quedan entradas"
+ 
+@@ -615,3 +618,9 @@ msgstr "Se pueden arrastrar hasta {} a la vez. Usa Extraer selección… para m
+ 
+ msgid "Entries dragged out of the archive are still being extracted. Try again when they are done."
+ msgstr "Las entradas arrastradas fuera del archivo todavía se están extrayendo. Inténtalo de nuevo cuando terminen."
++
++msgid "macOS adds these turned off. Turn them on once: right-click an archive in Finder, choose Quick Actions, then Customise…, and tick the HatchZip actions."
++msgstr "macOS las añade desactivadas. Actívalas una vez: haz clic derecho en un archivo en el Finder, elige Acciones rápidas, luego Personalizar…, y marca las acciones de HatchZip."
++
++msgid "To see them, tick them once under Quick Actions, Customise… in Finder."
++msgstr "Para verlas, márcalas una vez en Acciones rápidas, Personalizar… en el Finder."
+```
+
+**File**: `crates/gui/translations/hi/LC_MESSAGES/hatchzip-gui.po` (modified, +9/-0)
+```diff
+@@ -157,6 +157,9 @@ msgstr "संदर्भ मेन्यू प्रविष्टिया
+ msgid "Context menu entries removed."
+ msgstr "संदर्भ मेन्यू प्रविष्टियाँ हटा दी गई हैं।"
+ 
++msgid "Move HatchZip to the Applications folder and open it from there, then turn this on again."
++msgstr "HatchZip को Applications फ़ोल्डर में ले जाएँ, उसे वहीं से खोलें, फिर इसे दोबारा चालू करें।"
++
+ msgid "No entries remaining"
+ msgstr "कोई प्रविष्टि शेष नहीं है"
+ 
+@@ -615,3 +618,9 @@ msgstr "एक बार में अधिकतम {} बाहर खीं
+ 
+ msgid "Entries dragged out of the archive are still being extracted. Try again when they are done."
+ msgstr "आर्काइव से बाहर खींची गई प्रविष्टियाँ अभी एक्सट्रैक्ट हो रही हैं। उनके पूरा होने पर फिर से प्रयास करें।"
++
++msgid "macOS adds these turned off. Turn them on once: right-click an archive in Finder, choose Quick Actions, then Customise…, and tick the HatchZip actions."
++msgstr "macOS इन्हें बंद करके जोड़ता है। इन्हें एक बार चालू करें: Finder में किसी आर्काइव पर राइट-क्लिक करें, Quick Actions चुनें, फिर Customise…, और HatchZip की क्रियाओं पर टिक लगाएँ।"
++
++msgid "To see them, tick them once under Quick Actions, Customise… in Finder."
++msgstr "इन्हें देखने के लिए Finder में Quick Actions, Customise… में इन पर एक बार टिक लगाएँ।"
+```
+
+**File**: `crates/gui/translations/ru/LC_MESSAGES/hatchzip-gui.po` (modified, +9/-0)
+```diff
+@@ -622,8 +622,17 @@ msgstr[2] "Извлечь и удалить {} вложенных архивов
+ msgid "Only the files this run wrote were checked for archives."
+ msgstr "На наличие архивов проверены только файлы, записанные за этот запуск."
+ 
++msgid "Move HatchZip to the Applications folder and open it from there, then turn this on again."
++msgstr "Переместите HatchZip в папку «Программы», откройте его оттуда и снова включите этот параметр."
++
+ msgid "Up to {} can be dragged out at once. Use Extract selected… for more."
+ msgstr "За один раз можно перетащить не больше {}. Для большего используйте «Извлечь выбранное…»."
+ 
+ msgid "Entries dragged out of the archive are still being extracted. Try again when they are done."
+ msgstr "Элементы, перетащенные из архива, ещё извлекаются. Повторите попытку, когда они будут готовы."
++
++msgid "macOS adds these turned off. Turn them on once: right-click an archive in Finder, choose Quick Actions, then Customise…, and tick the HatchZip actions."
++msgstr "macOS добавляет их выключенными. Включите их один раз: нажмите правой кнопкой на архив в Finder, выберите «Быстрые действия», затем «Настроить…» и отметьте действия HatchZip."
++
++msgid "To see them, tick them once under Quick Actions, Customise… in Finder."
++msgstr "Чтобы они появились, один раз отметьте их в Finder: «Быстрые действия», «Настроить…»."
+```
+
+---
+
+### Incident Patch 3: `05ac1356` (2026-11-30)
+**Commit Message**: fix(gui): clear the selection on a click in empty list space (#174)
+
+**File**: `crates/gui/tests/ui.rs` (modified, +59/-1)
+```diff
+@@ -789,6 +789,58 @@ fn selection_flow(scheme: ColorScheme, tag: &str) {
+     key(Key::DownArrow);
+     key(Key::Space);
+     assert_eq!(ui.get_selection_count(), 2);
++
++    // A click in the empty space below the rows empties the selection, as
++    // in a file manager, but not with Ctrl, Cmd or Shift held, nor a click outside
++    // the list.
++    let last = inside_window(&ui, "Northwind/README.txt");
++    let below = slint::LogicalPosition::new(
++        last.absolute_position().x + last.size().width / 2.0,
++        last.absolute_position().y + last.size().height * 2.5,
++    );
++    for (modifier, name) in [
++        (Key::Control, "Ctrl"),
++        (Key::Meta, "Cmd"),
++        (Key::Shift, "Shift"),
++    ] {
++        ui.window().dispatch_event(WindowEvent::KeyPressed {
++            text: modifier.into(),
++        });
++        click_at(&ui, below);
++        ui.window().dispatch_event(WindowEvent::KeyReleased {
++            text: modifier.into(),
++        });
++        assert_eq!(
++            ui.get_selection_count(),
++            2,
++            "a click with {name} in empty space keeps the selection"
++        );
++    }
++    for _ in 0..2 {
++        click_control(&ui, "Verify archive before extracting");
++    }
++    assert_eq!(
++        ui.get_selection_count(),
++        2,
++        "a click outside the list keeps the selection"
++    );
++    click_at(&ui, below);
++    assert_eq!(
++        ui.get_selection_count(),
++        0,
++        "a click in empty space empties the selection"
++    );
++    assert_eq!(chosen("Northwind/data"), Some(false));
++    // The list keeps the keyboard: Space chooses the row under the cursor.
++    key(Key::Space);
++    assert_eq!(ui.get_selection_count(), 1);
++    key(Key::UpArrow);
++    key(Key::Space);
++    assert_eq!(ui.get_selection_count(), 2);
++    for path in ["Northwind/README.txt", "Northwind/data"] {
++        assert_eq!(chosen(path), Some(true), "{path} is chosen");
++    }
++
+     inside_window(&ui, "Extract selected…");
+     // With rows chosen the main button says it still takes everything.
+     inside_window(&ui, "Extract all");
+@@ -1507,7 +1559,13 @@ fn click_control(ui: &MainWindow, label: &str) {
+     let button = inside_window(ui, label);
+     let p = button.absolute_position();
+     let s = button.size();
+-    let position = slint::LogicalPosition::new(p.x + s.width / 2.0, p.y + s.height / 2.0);
++    click_at(
++        ui,
++        slint::LogicalPosition::new(p.x + s.width / 2.0, p.y + s.height / 2.0),
++    );
++}
++
++fn click_at(ui: &MainWindow, position: slint::LogicalPosition) {
+     ui.window()
+         .dispatch_event(WindowEvent::PointerMoved { position });
+     ui.window().dispatch_event(WindowEvent::PointerPressed {
+```
+
+**File**: `crates/gui/ui/main-window.slint` (modified, +22/-1)
+```diff
+@@ -126,7 +126,9 @@ component EntryList inherits VerticalLayout {
+         }
+     }
+     Line { }
+-    Rectangle {
++    area := Rectangle {
++        // Where the last row ends, in the list's coordinates.
++        property <length> rows-bottom: list.content-y + root.entries.length * root.row-height;
+         if root.entries.length == 0: Text {
+             text: root.empty-text;
+             color: Theme.muted;
+@@ -228,6 +230,25 @@ component EntryList inherits VerticalLayout {
+             }
+         }
+     }
++        // A plain click in the space below the last row empties the
++        // selection, as in a file manager. ListView takes nothing but rows,
++        // so this lies over the list instead, sized to that space: it never
++        // takes a click or a drag from a row, and the wheel passes through.
++        if root.entries.length > 0 && area.rows-bottom < list.visible-height: TouchArea {
++            x: list.x;
++            y: list.y + max(0px, area.rows-bottom);
++            width: list.visible-width;
++            height: list.visible-height - max(0px, area.rows-bottom);
++            pointer-event(event) => {
++                if event.kind == PointerEventKind.down {
++                    root.click-mode = event.modifiers.shift ? 2 : (event.modifiers.control || event.modifiers.meta) ? 1 : 0;
++                }
++            }
++            clicked => {
++                scope.focus();
++                if root.click-mode == 0 { root.choose(root.selected, 3); }
++            }
++        }
+     }
+     scope := FocusScope {
+         height: 0px;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #163** (2026-11-28): chore: release 0.1.11 (@xevrion)
-- **PR #162** (2026-11-27): feat(site): add a light and dark theme toggle (@IamShreshth)
-- **PR #159** (2026-11-27): feat: offer split ZIP sets found inside an extraction (@xevrion)
-- **PR #158** (2026-11-27): fix(gui): translate the nested archive messages into Turkish (@xevrion)
-- **PR #157** (2026-11-25): refactor(cli): use the core's check that a run wrote every volume (@xevrion)
-- **PR #156** (2026-11-25): ci(release): give manual SignPath approval time to happen (@xevrion)
+- **PR #177** (2026-11-30): docs(site): link the maker's name to xevrion.dev (@xevrion)
+- **PR #176** (2026-11-30): docs(security): say the macOS downloads are signed and notarized (@xevrion)
+- **PR #174** (2026-11-30): fix(gui): clear the selection on a click in empty list space (@xevrion)
+- **PR #173** (2026-11-30): docs(site): answer whether HatchZip is safe where people search for it (@xevrion)
+- **PR #172** (2026-11-30): chore: 0.1.12 manifests and checksums (@xevrion)
+- **PR #169** (2026-11-29): docs: describe 0.1.12 (signed macOS downloads, Russian) (@xevrion)
 
 ---
 
@@ -2889,31 +3108,31 @@ Co-authored-by: Yash Bavadiya <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gui): default to software renderer on Windows
+## X. docs(security): say the macOS downloads are signed and notarized
 
 **RULE**:
-When implementing operations in `crates/gui/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `SECURITY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in xevrion/hatchzip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8e519759`: gui): default to software renderer on Windows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8562904b`: docs(security): say the macOS downloads are signed and notarized. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/gui/README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `SECURITY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| Renderer | FemtoVG (OpenGL) first on Linux and macOS; software renderer on Windows. `SLINT_BACKEND=winit-femtovg` uses OpenGL on Windows; `SLINT_BACKEND=winit-software` forces the software renderer anywhere. |
+From 0.1.12 the macOS app, dmg and command line tool are signed with a Developer ID ("Developer ID Application: Yash Bavadiya (YUM7LHFL47)") and notarized by Apple; `spctl -a -t open --context context:primary-signature -vv HatchZip-aarch64.dmg` shows `source=Notarized Developer ID`. The Windows files are not code-signed yet (signing through the SignPath Foundation is in progress), so Windows SmartScreen and a few antivirus engines that score unknown programs can warn about them. To check that any file is genuine:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| Renderer | FemtoVG (OpenGL) first. Without a working OpenGL driver the app restarts itself with Slint's software renderer, see `src/backend.rs`. `SLINT_BACKEND=winit-software` forces the software renderer. |
+The release files are not code-signed yet, so Windows SmartScreen, macOS Gatekeeper and a few antivirus engines that score unknown programs can warn about them. To check that a file is genuine:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8e519759` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8562904b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

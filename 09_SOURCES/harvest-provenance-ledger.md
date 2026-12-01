@@ -14885,3 +14885,8 @@ Every entry in this ledger must capture:
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `e73a235b` | Multi-dimensional audit evidence | 2026-12-01T01:52:55.754Z |
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-01T02:02:00.729Z |
 | `learn-github-erkamyaman-rust-anything` | `https://github.com/erkamyaman/rust-anything` | `f449913d` | Multi-dimensional audit evidence | 2026-12-01T02:02:03.967Z |
+| `learn-huggingface-datalab-to-indra-ocr` | `https://huggingface.co/datalab-to/indra-ocr` | `hf-datalab` | Multi-dimensional audit evidence | 2026-12-01T02:11:11.265Z |
+| `learn-github-xevrion-hatchzip` | `https://github.com/xevrion/hatchzip` | `8562904b` | Multi-dimensional audit evidence | 2026-12-01T02:11:13.855Z |
+| `learn-github-momenbasel-puremac` | `https://github.com/momenbasel/PureMac` | `fe585b31` | Multi-dimensional audit evidence | 2026-12-01T02:11:17.509Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `2a1acb65` | Multi-dimensional audit evidence | 2026-12-01T02:11:25.745Z |
+| `learn-dom-d-c3063963` | `project://momenbasel-puremac` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | 2026-12-01T02:12:03.566Z |

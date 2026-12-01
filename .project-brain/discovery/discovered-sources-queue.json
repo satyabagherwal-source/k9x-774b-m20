@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T02:02:12.700Z",
+  "updated_at": "2026-12-01T02:11:29.854Z",
   "stats": {
-    "total_discovered": 12023,
-    "approved_pending_harvest": 11416,
+    "total_discovered": 12027,
+    "approved_pending_harvest": 11419,
     "harvested_count": 0,
-    "rejected_count": 607,
+    "rejected_count": 608,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11444,
+      "COMMUNITY_AND_EXPERT": 11448,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 171,
       "ENGINEERING_BLOGS": 7,
@@ -260286,6 +260286,87 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/erkamyaman-rust-anything-learnings.md",
         "fileName": "erkamyaman-rust-anything-learnings.md"
+      }
+    },
+    "SRC-18C59235FAC7": {
+      "id": "SRC-18C59235FAC7",
+      "url": "https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x64-setup.exe",
+      "title": "https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x64-setup.exe",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T02:11:29.557Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-07697D31740F": {
+      "id": "SRC-07697D31740F",
+      "url": "https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-aarch64.dmg",
+      "title": "https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-aarch64.dmg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T02:11:29.658Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-944D96A880CA": {
+      "id": "SRC-944D96A880CA",
+      "url": "https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x86_64.dmg",
+      "title": "https://github.com/xevrion/hatchzip/releases/latest/download/HatchZip-x86_64.dmg",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T02:11:29.757Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
+      }
+    },
+    "SRC-73B9B08A242B": {
+      "id": "SRC-73B9B08A242B",
+      "url": "https://github.com/xevrion/hatchzip/releases",
+      "title": "https://github.com/xevrion/hatchzip/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T02:11:29.854Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/xevrion-hatchzip-learnings.md",
+        "fileName": "xevrion-hatchzip-learnings.md"
       }
     }
   }

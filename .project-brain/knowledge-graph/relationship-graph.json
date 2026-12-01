@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-01T01:43:47.677Z",
+  "updated_at": "2026-12-01T02:12:03.562Z",
   "statistics": {
-    "total_nodes": 650,
+    "total_nodes": 651,
     "total_edges": 247,
     "domain_distribution": {
-      "D": 380,
+      "D": 381,
       "M": 1,
       "H": 134,
       "J": 23,
@@ -14493,6 +14493,28 @@
       ],
       "created_at": "2026-12-01T01:43:47.677Z",
       "updated_at": "2026-12-01T01:43:47.677Z"
+    },
+    "DOM-D-C3063963": {
+      "id": "DOM-D-C3063963",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): momenbasel/PureMac",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  \n> **Source**: github ([https://github.com/momenba -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md`  \n> **Source**: github ([https://github.com/momenba",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://momenbasel-puremac/momenbasel-puremac-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T02:11:31.362Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (momenbasel-puremac)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-01T02:12:03.562Z",
+      "updated_at": "2026-12-01T02:12:03.562Z"
     }
   },
   "edges": [
