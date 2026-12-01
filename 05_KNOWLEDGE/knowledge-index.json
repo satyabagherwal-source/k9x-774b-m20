@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T15:36:47.933Z",
+  "last_updated": "2026-12-01T15:48:18.853Z",
   "total_verified_learnings": 9177,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28571,
+  "total_items": 28575,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113626,9 +113626,9 @@
       "title": "Research & Knowledge Intelligence: akhilaaa3/Jev-Omni Core Invariants",
       "repository": "akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "4fecaaf3e5f092a47adc14bace8b770faf898f3642b01727efce92dc29947e7c",
+      "content_hash": "47f031110c54f914d97d7da74f0931893cec8ff6d29332c1c76f176021dcd5cd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T05:35:10.654Z"
+      "persisted_at": "2026-12-01T15:47:53.238Z"
     },
     "candidate_directive-batch-qdrant-upserts-under-the-32mb-request-limit-7140": {
       "item_id": "candidate_directive-batch-qdrant-upserts-under-the-32mb-request-limit-7140",
@@ -113674,9 +113674,9 @@
       "title": "Research & Knowledge Intelligence: hf-akhilaaa3-jev-omni-learnings Core Invariants",
       "repository": "hf-akhilaaa3-jev-omni-learnings",
       "source_version": "HEAD",
-      "content_hash": "3957ab2b33fd68a7f1a919370540a51eaeeb0643a38873e6aa44c855a4f11318",
+      "content_hash": "af3feecc89dd0816dac6c5d4bd8ae49375575e0c4c84ef870a287e7f33e85b09",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T05:35:30.420Z"
+      "persisted_at": "2026-12-01T15:48:15.731Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in": {
       "item_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in",
@@ -219790,10 +219790,10 @@
       "relative_path": "08_VERIFICATION/infiniflow-infinity-verification-protocol-empirical-defect-shield-for-infiniflow.md",
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow/infinity",
       "repository": "infiniflow/infinity",
-      "source_version": "2a1acb65",
-      "content_hash": "c98932baef60851e8513ee6c46f0a9bf09192b062fccd0fcf252ad319417e41b",
+      "source_version": "dc308a67",
+      "content_hash": "4f8886eb99a50a5a7d240fc6fece4fa58c2d70c26569490d5febb985b9158f78",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:11:26.475Z"
+      "persisted_at": "2026-12-01T15:48:12.344Z"
     },
     "learn-github-bitterbot-ai-bitterbot-desktop": {
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop",
@@ -219973,9 +219973,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for infiniflow-infinity-learnings",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "5e8f902aec566666d6689d213ad2c6f95187da0ac99f38aa946009b2009af9ee",
+      "content_hash": "f4a3dde558c1004cf38c2a95d5423f6a73ff0d3ab407b7c83ad35b5ec6b5ab25",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T05:35:31.834Z"
+      "persisted_at": "2026-12-01T15:48:18.853Z"
     },
     "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase": {
       "item_id": "candidate_directive-wallet-stop-coinbase-agentkit-sending-analytics-to-coinbase",
@@ -255084,8 +255084,8 @@
       "slug": "nats-io-nats.go",
       "platform": "github",
       "source_url": "https://github.com/nats-io/nats.go",
-      "source_version": "83c40bb0",
-      "content_hash": "70dba5f05f9d2bfe14f016f84dd08fb009d441223928ac4201dd9fd7cf0c0567",
+      "source_version": "f2242ec2",
+      "content_hash": "4541677d6c36a15f305b11fdc0062e2af4dc0057e262290782c52e02fbb917ad",
       "dossier_path": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
       "promoted_rules": [
@@ -255128,6 +255128,11 @@
           "number": 11476,
           "title": "[FIXED] ListConsumers goroutine blocking after its context is done",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11602,
+          "title": "[FIXED] KV and object store listers blocking after their context is done",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255135,7 +255140,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T00:54:00.384Z",
+      "verified_at": "2026-12-01T15:48:09.763Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255177,10 +255182,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "repository": "nats-io/nats.go",
-      "source_version": "83c40bb0",
-      "content_hash": "7ebea86e718508d37fcbf28e2570d554a5dce04be308538a1ca86b43f28893a1",
+      "source_version": "f2242ec2",
+      "content_hash": "7328aa26bce7b18d2fe1c1b64c0ffa03a65c70a1c32af02481ec598b59287ec9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T00:54:01.177Z"
+      "persisted_at": "2026-12-01T15:48:10.882Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go",
@@ -255189,10 +255194,10 @@
       "relative_path": "08_VERIFICATION/nats-io-nats-go-verification-protocol-empirical-defect-shield-for-nats-io-nats-g.md",
       "title": "Verification Protocol: Empirical Defect Shield for nats-io/nats.go",
       "repository": "nats-io/nats.go",
-      "source_version": "83c40bb0",
-      "content_hash": "2686a2c12e6f07c213acac7d23e3621a6ae75e2f58747953f917bc72f9c162b2",
+      "source_version": "f2242ec2",
+      "content_hash": "09ece120953ed697c3195faa1503b87d83feaf51d433a968253a6371c37b78d9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T00:54:01.399Z"
+      "persisted_at": "2026-12-01T15:48:11.178Z"
     },
     "rule-8635": {
       "learning_id": "rule-8635",
@@ -255240,9 +255245,9 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "904460694b05d994dba569c3e5c26bee47f687f05d2bfec2f65ec86f3a756f56",
+      "content_hash": "323052f450a010ecddd4dea58be8762ab2d0f1b4a0da15c02af50be20bee4084",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T00:54:14.333Z"
+      "persisted_at": "2026-12-01T15:48:17.012Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nats-io-nats-go-learnings",
@@ -255252,9 +255257,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nats-io-nats.go-learnings",
       "repository": "nats-io-nats.go-learnings",
       "source_version": "HEAD",
-      "content_hash": "8503dee456347b856c1ce2c54cf91144db1ce2f8a158115063884ded830f4b94",
+      "content_hash": "dd20d7a07e8c2a76c36fa8c6ce3de9e44b297ce5d4f4443f581fa34600e5b0a9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T00:54:14.556Z"
+      "persisted_at": "2026-12-01T15:48:17.301Z"
     },
     "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py": {
       "item_id": "candidate_directive-security-drop-hardcoded-cloudflare-credentials-from-sync_status-py",
@@ -292065,7 +292070,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akhilaaa3/Jev-Omni",
       "source_version": "hf-akhilaaa3-jev-omni",
-      "content_hash": "c64890777bedad79da8e50cfe95639b88e3d9c1a0058a17460404a0858bb576a",
+      "content_hash": "87aa38d73782f4f18c11842139aa929adf925ff282a1fe3376b4d5a84d21795f",
       "dossier_path": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md",
       "promoted_rules": [
@@ -292090,7 +292095,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T05:35:09.944Z",
+      "verified_at": "2026-12-01T15:47:52.512Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -306399,10 +306404,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "repository": "infiniflow/infinity",
-      "source_version": "2a1acb65",
-      "content_hash": "83b66fc2c8a9156a0eb696365c8abf8031261fb452c06abd9c8b4dc729960e13",
+      "source_version": "dc308a67",
+      "content_hash": "7caf15890efa6acdf20dc1dd84910b85ab217c67d38e579246821a62c1abd6e1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T02:11:26.250Z"
+      "persisted_at": "2026-12-01T15:48:12.059Z"
     },
     "rule-9426": {
       "learning_id": "rule-9426",
@@ -326508,9 +326513,9 @@
       "title": "Technical Construction Intelligence: infiniflow-infinity-learnings Core Invariants",
       "repository": "infiniflow-infinity-learnings",
       "source_version": "HEAD",
-      "content_hash": "5cc6d2de328bdedbed8b8849b46d17ad2cb15c5304eb7d683032536eea0f6d8e",
+      "content_hash": "fb0a38d2025ff52e01dfb4a2466f9b7ca414c69c27b6711854b71f08037159d0",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T05:35:31.532Z"
+      "persisted_at": "2026-12-01T15:48:18.521Z"
     },
     "rule-9884": {
       "learning_id": "rule-9884",
@@ -394211,6 +394216,56 @@
       "content_hash": "f6e677196e0b1863c59ef435def43622867a40c78999e87a744fbecd643e620b",
       "domain_letter": "K",
       "persisted_at": "2026-12-01T15:36:47.301Z"
+    },
+    "rule-11602": {
+      "learning_id": "rule-11602",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11602,
+      "title": "[FIXED] KV and object store listers blocking after their context is done",
+      "source_url": "https://github.com/nats-io/nats.go",
+      "source_version": "f2242ec2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T15:48:09.763Z"
+    },
+    "candidate_directive-fixed-kv-and-object-store-listers-blocking-after-their-context-is-done": {
+      "item_id": "candidate_directive-fixed-kv-and-object-store-listers-blocking-after-their-context-is-done",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FSG8-fixed-kv-and-object-store-listers-blocking-after-their-context-is-done.md",
+      "title": "[FIXED] KV and object store listers blocking after their context is done",
+      "repository": "nats-io-nats.go-learnings",
+      "source_version": "HEAD",
+      "content_hash": "50788b6317a24980206c913d077051ff049805c219368429b5b073ea1c975248",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T15:48:16.713Z"
+    },
+    "candidate_directive-highlight-every-analyzed-field-with-rag-coarse": {
+      "item_id": "candidate_directive-highlight-every-analyzed-field-with-rag-coarse",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FOLL-highlight-every-analyzed-field-with-rag-coarse.md",
+      "title": "highlight every analyzed field with rag-coarse",
+      "repository": "infiniflow/infinity",
+      "source_version": "dc308a67",
+      "content_hash": "f334891b2e6f7b1e5231fe3a5e96acbe9317d90076ae53042e18bb4cc7550930",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T15:48:11.728Z"
+    },
+    "candidate_directive-rust-engine-highlight-every-analyzed-field-with-rag-coarse": {
+      "item_id": "candidate_directive-rust-engine-highlight-every-analyzed-field-with-rag-coarse",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FTM1-rust-engine-highlight-every-analyzed-field-with-rag-coarse.md",
+      "title": "rust-engine): highlight every analyzed field with rag-coarse",
+      "repository": "infiniflow-infinity-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1d8409fc04cc8ead92042cb696f65564baee6a9ab138142b16d1edddd6fdf3b7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T15:48:18.224Z"
     }
   },
   "ai-builder-brain": {

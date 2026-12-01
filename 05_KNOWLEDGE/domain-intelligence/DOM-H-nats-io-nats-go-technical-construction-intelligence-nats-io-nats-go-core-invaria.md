@@ -4,24 +4,24 @@
 {
   "source_repository": "nats-io/nats.go",
   "source_url": "https://github.com/nats-io/nats.go",
-  "source_version": "83c40bb0",
+  "source_version": "f2242ec2",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T00:54:00.947Z",
+  "timestamp": "2026-12-01T15:48:10.514Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nats-io-nats-go",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `83c40bb0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T00:54:00.947Z`  
+> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `f2242ec2`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T15:48:10.514Z`  
 > **Learning ID**: `learn-github-nats-io-nats-go`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nats-io/nats.go:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T00:53:59.281Z  
+> **Harvest Timestamp**: 2026-12-01T15:48:08.438Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1575,219 +1575,337 @@ func endlessPublish(ctx context.Context, nc *nats.Conn, js jetstream.JetStream) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b077ed29` (2026-11-30)
-**Commit Message**: [FIXED] ListConsumers goroutine blocking after its context is done (#2266)
+### Incident Patch 1: `f2242ec2` (2026-12-01)
+**Commit Message**: [FIXED] KV and object store listers blocking after their context is done (#2277)
 
-ListConsumers checked the context before sending each ConsumerInfo, but
-not while waiting on the send. If the caller stopped reading Info(), the
-listing goroutine stayed blocked forever, even after the context was
-canceled or timed out.
+* [FIXED] KV and object store listers blocking after their context is done
 
-Send in a select on ctx.Done(), as ConsumerNames, ListStreams and
-StreamNames already do.
+KeyValueStoreNames, KeyValueStores, ObjectStoreNames and ObjectStores sent on an unbuffered channel without watching the context. A caller that stopped reading and canceled the context left the goroutine blocked forever, Error() stayed nil and the next read still returned a bucket. Select on ctx.Done() and set the error, as ListStreams and ListConsumers already do.
 
-Signed-off-by: Guillaume Marty <[REDACTED_EMAIL]>
+* [FIXED] KV and object store listers hanging without a context deadline
 
-**File**: `jetstream/stream.go` (modified, +4/-4)
+Wrap the context with the default timeout at the start of each lister
+goroutine, as ListStreams, StreamNames and ListConsumers already do, so a
+lister whose caller stops reading still exits when the context has no
+deadline.
+---------
+
+Signed-off-by: Dostonbek Soliyev <[REDACTED_EMAIL]>
+
+**File**: `jetstream/kv.go` (modified, +20/-2)
 ```diff
-@@ -741,14 +741,14 @@ func (s *stream) ListConsumers(ctx context.Context) ConsumerInfoLister {
- 				return
- 			}
- 			for _, info := range page {
-+				if info == nil {
-+					continue
+@@ -760,6 +760,10 @@ func (js *jetStream) KeyValueStoreNames(ctx context.Context) KeyValueNamesLister
+ 	}
+ 	go func() {
+ 		defer close(res.kvNames)
++		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
++		if cancel != nil {
++			defer cancel()
++		}
+ 		for {
+ 			page, err := l.streamNames(ctx, streamsReq)
+ 			if err != nil && !errors.Is(err, ErrEndOfData) {
+@@ -770,7 +774,12 @@ func (js *jetStream) KeyValueStoreNames(ctx context.Context) KeyValueNamesLister
+ 				if !strings.HasPrefix(name, kvBucketNamePre) {
+ 					continue
+ 				}
+-				res.kvNames <- strings.TrimPrefix(name, kvBucketNamePre)
++				select {
++				case res.kvNames <- strings.TrimPrefix(name, kvBucketNamePre):
++				case <-ctx.Done():
++					res.err = ctx.Err()
++					return
 +				}
- 				select {
-+				case l.consumers <- info:
- 				case <-ctx.Done():
- 					l.err = ctx.Err()
- 					return
--				default:
--				}
--				if info != nil {
--					l.consumers <- info
+ 			}
+ 			if errors.Is(err, ErrEndOfData) {
+ 				return
+@@ -791,6 +800,10 @@ func (js *jetStream) KeyValueStores(ctx context.Context) KeyValueLister {
+ 	}
+ 	go func() {
+ 		defer close(res.kvs)
++		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
++		if cancel != nil {
++			defer cancel()
++		}
+ 		for {
+ 			page, err := l.streamInfos(ctx, streamsReq)
+ 			if err != nil && !errors.Is(err, ErrEndOfData) {
+@@ -801,7 +814,12 @@ func (js *jetStream) KeyValueStores(ctx context.Context) KeyValueLister {
+ 				if !strings.HasPrefix(info.Config.Name, kvBucketNamePre) {
+ 					continue
+ 				}
+-				res.kvs <- &KeyValueBucketStatus{info: info, bucket: strings.TrimPrefix(info.Config.Name, kvBucketNamePre)}
++				select {
++				case res.kvs <- &KeyValueBucketStatus{info: info, bucket: strings.TrimPrefix(info.Config.Name, kvBucketNamePre)}:
++				case <-ctx.Done():
++					res.err = ctx.Err()
++					return
++				}
+ 			}
+ 			if errors.Is(err, ErrEndOfData) {
+ 				return
+```
+
+**File**: `jetstream/object.go` (modified, +20/-2)
+```diff
+@@ -1548,6 +1548,10 @@ func (js *jetStream) ObjectStoreNames(ctx context.Context) ObjectStoreNamesListe
+ 
+ 	go func() {
+ 		defer close(res.obsNames)
++		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
++		if cancel != nil {
++			defer cancel()
++		}
+ 		for {
+ 			page, err := l.streamNames(ctx, streamsReq)
+ 			if err != nil && !errors.Is(err, ErrEndOfData) {
+@@ -1558,7 +1562,12 @@ func (js *jetStream) ObjectStoreNames(ctx context.Context) ObjectStoreNamesListe
+ 				if !strings.HasPrefix(name, "OBJ_") {
+ 					continue
+ 				}
+-				res.obsNames <- strings.TrimPrefix(name, "OBJ_")
++				select {
++				case res.obsNames <- strings.TrimPrefix(name, "OBJ_"):
++				case <-ctx.Done():
++					res.err = ctx.Err()
++					return
++				}
+ 			}
+ 			if errors.Is(err, ErrEndOfData) {
+ 				return
+@@ -1580,6 +1589,10 @@ func (js *jetStream) ObjectStores(ctx context.Context) ObjectStoresLister {
+ 	}
+ 	go func() {
+ 		defer close(res.obs)
++		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
++		if cancel != nil {
++			defer cancel()
++		}
+ 		for {
+ 			page, err := l.streamInfos(ctx, streamsReq)
+ 			if err != nil && !errors.Is(err, ErrEndOfData) {
+@@ -1590,9 +1603,14 @@ func (js *jetStream) ObjectStores(ctx context.Context) ObjectStoresLister {
+ 				if !strings.HasPrefix(info.Config.Name, "OBJ_") {
+ 					continue
+ 				}
+-				res.obs <- &ObjectBucketStatus{
++				select {
++				case res.obs <- &ObjectBucketStatus{
+ 					nfo:    info,
+ 					bucket: strings.TrimPrefix(info.Config.Name, "OBJ_"),
++				}:
++				case <-ctx.Done():
++					res.err = ctx.Err()
++					return
  				}
  			}
  			if errors.Is(err, ErrEndOfData) {
 ```
 
-**File**: `jetstream/test/stream_test.go` (modified, +35/-0)
+**File**: `jetstream/test/kv_test.go` (modified, +95/-0)
 ```diff
-@@ -1323,6 +1323,41 @@ func TestListConsumers(t *testing.T) {
+@@ -1517,6 +1517,101 @@ func TestListKeyValueStores(t *testing.T) {
  	}
  }
  
-+func TestListConsumersStopsWhenContextDone(t *testing.T) {
-+	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
-+		s, err := js.CreateStream(context.Background(), jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}})
-+		if err != nil {
-+			t.Fatalf("Unexpected error: %v", err)
-+		}
++func TestListKeyValueStoresStopsWhenContextDone(t *testing.T) {
++	withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
 +		for i := 0; i < 3; i++ {
-+			_, err = s.CreateOrUpdateConsumer(context.Background(), jetstream.ConsumerConfig{AckPolicy: jetstream.AckExplicitPolicy})
-+			if err != nil {
-+				t.Fatalf("Unexpected error: %v", err)
-+			}
++			_, err := js.CreateKeyValue(context.Background(), jetstream.KeyValueConfig{Bucket: fmt.Sprintf("KVS_%d", i)})
++			expectOk(t, err)
 +		}
 +
-+		ctx, cancel := context.WithCancel(context.Background())
-+		defer cancel()
-+		consumersList := s.ListConsumers(ctx)
-+		// Read one consumer, then stop reading and cancel the context.
-+		<-consumersList.Info()
-+		cancel()
-+		time.Sleep(100 * time.Millisecond)
++		t.Run("names", func(t *testing.T) {
++			ctx, cancel := context.WithCancel(context.Background())
++			defer cancel()
++			kvNames := js.KeyValueStoreNames(ctx)
++			// Read one name, then stop reading and cancel the context.
++			<-kvNames.Name()
++			cancel()
++			time.Sleep(100 * time.Millisecond)
 +
-+		select {
-+		case info, ok := <-consumersList.Info():
-+			if ok {
-+				t.Fatalf("Expected no more consumers after the context is done; got %q", info.Name)
++			select {
++			case name, ok := <-kvNames.Name():
++				if ok {
++					t.Fatalf("Expected no more names after the context is done; got %q", name)
++				}
++			case <-time.After(5 * time.Second):
++				t.Fatal("Timeout waiting for the names list to be closed")
 +			}
-+		case <-time.After(5 * time.Second):
-+			t.Fatal("Timeout waiting for the consumer list to be closed")
-+		}
-+		if !errors.Is(consumersList.Err(), context.Canceled) {
-+			t.Fatalf("Expected error: %v; got: %v", context.Canceled, consumersList.Err())
-+		}
++			if !errors.Is(kvNames.Error(), context.Canceled) {
++				t.Fatalf("Expected error: %v; got: %v", context.Canceled, kvNames.Error())
++			}
++		})
++
++		t.Run("statuses", func(t *testing.T) {
++			ctx, cancel := context.WithCancel(context.Background())
++			defer cancel()
++			kvs := js.KeyValueStores(ctx)
++			// Read one status, then stop reading and cancel the context.
++			<-kvs.Status()
++			cancel()
++			time.Sleep(100 * time.Millisecond)
++
++			select {
++			case status, ok := <-kvs.Status():
++				if ok {
++					t.Fatalf("Expected no more statuses after the context is done; got %q", status.Bucket())
++				}
++			case <-time.After(5 * time.Second):
++				t.Fatal("Timeout waiting for the status list to be closed")
++			}
++			if !errors.Is(kvs.Error(), context.Canceled) {
++				t.Fatalf("Expected error: %v; got: %v", context.Canceled, kvs.Error())
++			}
++		})
++
++		t.Run("names without a deadline", func(t *testing.T) {
++			js, err := jetstream.New(nc, jetstream.WithDefaultTimeout(200*time.Millisecond))
++			expectOk(t, err)
++			list := js.KeyValueStoreNames(context.Background())
++			// Read one entry, then stop reading. The default timeout must end the lister.
++			<-list.Name()
++			time.Sleep(500 * time.Millisecond)
++
++			select {
++			case _, ok := <-list.Name():
++				if ok {
++					t.Fatal("Expected no more entries after the default timeout")
++				}
++			case <-time.After(5 * time.Second):
++				t.Fatal("Timeout waiting for the list to be closed")
++			}
++			if !errors.Is(list.Error(), context.DeadlineExceeded) {
++				t.Fatalf("Expected error: %v; got: %v", context.DeadlineExceeded, list.Error())
++			}
++		})
++
++		t.Run("statuses without a deadline", func(t *testing.T) {
++			js, err := jetstream.New(nc, jetstream.WithDefaultTimeout(200*time.Millisecond))
++			expectOk(t, err)
++			list := js.KeyValueStores(context.Background())
++			// Read one entry, then stop reading. The default timeout must end the lister.
++			<-list.Status()
++			time.Sleep(500 * time.Millisecond)
++
++			select {
++			case _, ok := <-list.Status():
++				if ok {
++					t.Fatal("Expected no more entries after the default timeout")
++				}
++			case <-time.After(5 * time.Second):
++				t.Fatal("Timeout waiting for the list to be closed")
++			}
++			if !errors.Is(list.Error(), context.DeadlineExceeded) {
++				t.Fatalf("Expected error: %v; got: %v", context.DeadlineExceeded, list.Error())
++			}
++		})
 +	})
 +}
 +
- func TestConsumerNames(t *testing.T) {
- 	tests := []struct {
- 		name         string
+ func TestKeyValueMirrorCrossDomains(t *testing.T) {
+ 	keyExists := func(t *testing.T, kv jetstream.KeyValue, key string, expected string) jetstream.KeyValueEntry {
+ 		var e jetstream.KeyValueEntry
 ```
 
----
-
-### Incident Patch 2: `29e773a4` (2026-11-30)
-**Commit Message**: [FIXED] Legacy KV and object store listing changing the context options (#2265)
-
-KeyValueStoreNames, KeyValueStores, ObjectStoreNames and ObjectStores
-set the stream list subject, and for object stores the listing context,
-on the options of the JetStreamContext itself. The object store listing
-context is canceled once the listing ends, so later KV store listings on
-the same context failed and returned nothing.
-
-Give each lister its own copy of the options, as Streams, StreamNames
-and Consumers already do.
-
-Signed-off-by: Guillaume Marty <[REDACTED_EMAIL]>
-
-**File**: `jsm.go` (modified, +9/-0)
+**File**: `jetstream/test/object_test.go` (modified, +95/-0)
 ```diff
-@@ -1616,6 +1616,15 @@ type streamLister struct {
- 	pageInfo *apiPaged
- }
- 
-+// listContext returns a copy of the JetStream context with its own options,
-+// set to list the streams matching subject. Listers must not set options on
-+// jsc itself, as they are shared by every call made through the context.
-+func (jsc *js) listContext(subject string) *js {
-+	o := *jsc.opts
-+	o.streamListSubject = subject
-+	return &js{nc: jsc.nc, opts: &o}
-+}
-+
- // streamListResponse list of detailed stream information.
- // A nil request is valid and means all streams.
- type streamListResponse struct {
-```
-
-**File**: `kv.go` (modified, +2/-4)
-```diff
-@@ -1314,8 +1314,7 @@ func (kv *kvs) Status() (KeyValueStatus, error) {
- // KeyValueStoreNames is used to retrieve a list of key value store names
- func (js *js) KeyValueStoreNames() <-chan string {
- 	ch := make(chan string)
--	l := &streamNamesLister{js: js}
--	l.js.opts.streamListSubject = fmt.Sprintf(kvSubjectsTmpl, "*")
-+	l := &streamNamesLister{js: js.listContext(fmt.Sprintf(kvSubjectsTmpl, "*"))}
- 	go func() {
- 		defer close(ch)
- 		for l.Next() {
-@@ -1334,8 +1333,7 @@ func (js *js) KeyValueStoreNames() <-chan string {
- // KeyValueStores is used to retrieve a list of key value store statuses
- func (js *js) KeyValueStores() <-chan KeyValueStatus {
- 	ch := make(chan KeyValueStatus)
--	l := &streamLister{js: js}
--	l.js.opts.streamListSubject = fmt.Sprintf(kvSubjectsTmpl, "*")
-+	l := &streamLister{js: js.listContext(fmt.Sprintf(kvSubjectsTmpl, "*"))}
- 	go func() {
- 		defer close(ch)
- 		for l.Next() {
-```
-
-**File**: `object.go` (modified, +2/-4)
-```diff
-@@ -1363,8 +1363,7 @@ func (js *js) ObjectStoreNames(opts ...ObjectOpt) <-chan string {
- 	if o.ctx == nil {
- 		o.ctx, cancel = context.WithTimeout(context.Background(), defaultRequestWait)
- 	}
--	l := &streamLister{js: js}
--	l.js.opts.streamListSubject = fmt.Sprintf(objAllChunksPreTmpl, "*")
-+	l := &streamLister{js: js.listContext(fmt.Sprintf(objAllChunksPreTmpl, "*"))}
- 	l.js.opts.ctx = o.ctx
- 	go func() {
- 		if cancel != nil {
-@@ -1403,8 +1402,7 @@ func (js *js) ObjectStores(opts ...ObjectOpt) <-chan ObjectStoreStatus {
- 	if o.ctx == nil {
- 		o.ctx, cancel = context.WithTimeout(context.Background(), defaultRequestWait)
- 	}
--	l := &streamLister{js: js}
--	l.js.opts.streamListSubject = fmt.Sprintf(objAllChunksPreTmpl, "*")
-+	l := &streamLister{js: js.listContext(fmt.Sprintf(objAllChunksPreTmpl, "*"))}
- 	l.js.opts.ctx = o.ctx
- 	go func() {
- 		if cancel != nil {
-```
-
-**File**: `test/object_test.go` (modified, +44/-0)
-```diff
-@@ -1095,6 +1095,50 @@ func TestListObjectStores(t *testing.T) {
+@@ -1159,6 +1159,101 @@ func TestListObjectStores(t *testing.T) {
  	}
  }
  
-+func TestListObjectStoresKeepsJetStreamContext(t *testing.T) {
-+	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
-+		js, err := nc.JetStream()
-+		expectOk(t, err)
++func TestListObjectStoresStopsWhenContextDone(t *testing.T) {
++	withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
++		for i := 0; i < 3; i++ {
++			_, err := js.CreateObjectStore(context.Background(), jetstream.ObjectStoreConfig{Bucket: fmt.Sprintf("OBJS_%d", i)})
++			expectOk(t, err)
++		}
 +
-+		_, err = js.CreateObjectStore(&nats.ObjectStoreConfig{Bucket: "OBJS"})
-+		expectOk(t, err)
-+		_, err = js.CreateKeyValue(&nats.KeyValueConfig{Bucket: "KVS"})
-+		expectOk(t, err)
++		t.Run("names", func(t *testing.T) {
++			ctx, cancel := context.WithCancel(context.Background())
++			defer cancel()
++			objNames := js.ObjectStoreNames(ctx)
++			// Read one name, then stop reading and cancel the context.
++			<-objNames.Name()
++			cancel()
++			time.Sleep(100 * time.Millisecond)
 +
-+		// List object stores with a context that is done once listing ends.
-+		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
-+		for range js.ObjectStoreNames(nats.Context(ctx)) {
-+		}
-+		for range js.ObjectStores(nats.Context(ctx)) {
-+		}
-+		cancel()
++			select {
++			case name, ok := <-objNames.Name():
++				if ok {
++					t.Fatalf("Expected no more names after the context is done; got %q", name)
++				}
++			case <-time.After(5 * time.Second):
++				t.Fatal("Timeout waiting for the names list to be closed")
++			}
++			if !errors.Is(objNames.Error(), context.Canceled) {
++				t.Fatalf("Expected error: %v; got: %v", context.Canceled, objNames.Error())
++			}
++		})
 +
-+		// The context and subject filter used for listing object stores
-+		// must not leak into other listings on the same JetStreamContext.
-+		names := make([]string, 0)
-+		for name := range js.KeyValueStoreNames() {
-+			names = append(names, name)
-+		}
-+		if len(names) != 1 || names[0] != "KVS" {
-+			t.Fatalf("Expected key value store names [KVS]; got: %v", names)
-+		}
-+		infos := make([]nats.KeyValueStatus, 0)
-+		for info := range js.KeyValueStores() {
-+			infos = append(infos, info)
-+		}
-+		if len(infos) != 1 || infos[0].Bucket() != "KVS" {
-+			t.Fatalf("Expected 1 key value store; got: %d", len(infos))
-+		}
-+		objNames := make([]string, 0)
-+		for name := range js.ObjectStoreNames() {
-+			objNames = append(objNames, name)
-+		}
-+		if len(objNames) != 1 {
-+			t.Fatalf("Expected 1 object store name; got: %v", objNames)
-+		}
++		t.Run("statuses", func(t *testing.T) {
++			ctx, cancel := context.WithCancel(context.Background())
++			defer cancel()
++			objStores := js.ObjectStores(ctx)
++			// Read one status, then stop reading and cancel the context.
++			<-objStores.Status()
++			cancel()
++			time.Sleep(100 * time.Millisecond)
++
++			select {
++			case status, ok := <-objStores.Status():
++				if ok {
++					t.Fatalf("Expected no more statuses after the context is done; got %q", status.Bucket())
++				}
++			case <-time.After(5 * time.Second):
++				t.Fatal("Timeout waiting for the status list to be closed")
++			}
++			if !errors.Is(objStores.Error(), context.Canceled) {
++				t.Fatalf("Expected error: %v; got: %v", context.Canceled, objStores.Error())
++			}
++		})
++
++		t.Run("names without a deadline", func(t *testing.T) {
++			js, err := jetstream.New(nc, jetstream.WithDefaultTimeout(200*time.Millisecond))
++			expectOk(t, err)
++			list := js.ObjectStoreNames(context.Background())
++			// Read one entry, then stop reading. The default timeout must end the lister.
++			<-list.Name()
++			time.Sleep(500 * time.Millisecond)
++
++			select {
++			case _, ok := <-list.Name():
++				if ok {
++					t.Fatal("Expected no more entries after the default timeout")
++				}
++			case <-time.After(5 * time.Second):
++				t.Fatal("Timeout waiting for the list to be closed")
++			}
++			if !errors.Is(list.Error(), context.DeadlineExceeded) {
++				t.Fatalf("Expected error: %v; got: %v", context.DeadlineExceeded, list.Error())
++			}
++		})
++
++		t.Run("statuses without a deadline", func(t *testing.T) {
++			js, err := jetstream.New(nc, jetstream.WithDefaultTimeout(200*time.Millisecond))
++			expectOk(t, err)
++			list := js.ObjectStores(context.Background())
++			// Read one entry, then stop reading. The default timeout must end the lister.
++			<-list.Status()
++			time.Sleep(500 * time.Millisecond)
++
++			select {
++			case _, ok := <-list.Status():
++				if ok {
++					t.Fatal("Expected no more entries after the default timeout")
++				}
++			case <-time.After(5 * time.Second):
++				t.Fatal("Timeout waiting for the list to be closed")
++			}
++			if !errors.Is(list.Error(), context.DeadlineExceeded) {
++				t.Fatalf("Expected error: %v; got: %v", context.DeadlineExceeded, list.Error())
++			}
++		})
 +	})
 +}
 +
@@ -1798,76 +1916,284 @@ Signed-off-by: Guillaume Marty <[REDACTED_EMAIL]>
 
 ---
 
-### Incident Patch 3: `83c40bb0` (2026-11-30)
-**Commit Message**: [FIXED] micro: endpoint subscription left active when AddEndpoint fails (#2257)
+### Incident Patch 2: `161742d3` (2026-12-01)
+**Commit Message**: [FIXED] Unblock KV key lister when stopped with a full keys channel (#2271)
 
-AddEndpoint subscribed before applying the pending limits. When the
-limits were rejected (e.g. WithEndpointPendingLimits(10, 0)) it returned
-the error but left the subscription in place, so an endpoint that was
-never added to the service kept handling requests and could not be
-stopped.
+ListKeys and ListKeysFiltered forward keys from a watcher with a plain
+send on the 256-entry Keys() channel. If the caller stopped reading
+early and then called Stop() or cancelled the context, the forwarding
+goroutine stayed blocked on that send forever.
+
+The key lister now has its own stop channel, closed by Stop(), and the
+send gives up once the lister is stopped or the context ends. Both
+listers share the same forwarding loop.
+
+Signed-off-by: Sparshal Kothari <[REDACTED_EMAIL]>
+
+**File**: `jetstream/kv.go` (modified, +28/-25)
+```diff
+@@ -1443,8 +1443,10 @@ func (kv *kvs) Keys(ctx context.Context, opts ...WatchOpt) ([]string, error) {
+ }
+ 
+ type keyLister struct {
+-	watcher KeyWatcher
+-	keys    chan string
++	watcher  KeyWatcher
++	keys     chan string
++	stop     chan struct{}
++	stopOnce sync.Once
+ }
+ 
+ // ListKeys will return all keys.
+@@ -1456,24 +1458,7 @@ func (kv *kvs) ListKeys(ctx context.Context, opts ...WatchOpt) (KeyLister, error
+ 	if err != nil {
+ 		return nil, err
+ 	}
+-	kl := &keyLister{watcher: watcher, keys: make(chan string, 256)}
+-
+-	go func() {
+-		defer close(kl.keys)
+-		defer watcher.Stop()
+-		for {
+-			select {
+-			case entry := <-watcher.Updates():
+-				if entry == nil {
+-					return
+-				}
+-				kl.keys <- entry.Key()
+-			case <-ctx.Done():
+-				return
+-			}
+-		}
+-	}()
+-	return kl, nil
++	return newKeyLister(ctx, watcher), nil
+ }
+ 
+ // ListKeysFiltered returns a KeyLister for filtered keys in the bucket.
+@@ -1485,8 +1470,14 @@ func (kv *kvs) ListKeysFiltered(ctx context.Context, filters ...string) (KeyList
+ 		return nil, err
+ 	}
+ 
+-	// Reuse the existing keyLister implementation
+-	kl := &keyLister{watcher: watcher, keys: make(chan string, 256)}
++	return newKeyLister(ctx, watcher), nil
++}
++
++// newKeyLister forwards the watcher's initial keys to the lister's channel.
++// It gives up once the lister is stopped or the context ends, even if nothing
++// is reading the keys.
++func newKeyLister(ctx context.Context, watcher KeyWatcher) *keyLister {
++	kl := &keyLister{watcher: watcher, keys: make(chan string, 256), stop: make(chan struct{})}
+ 
+ 	go func() {
+ 		defer close(kl.keys)
+@@ -1498,22 +1489,34 @@ func (kv *kvs) ListKeysFiltered(ctx context.Context, filters ...string) (KeyList
+ 				if entry == nil { // Indicates all initial values are received
+ 					return
+ 				}
+-				kl.keys <- entry.Key()
++				select {
++				case kl.keys <- entry.Key():
++				case <-kl.stop:
++					return
++				case <-ctx.Done():
++					return
++				}
++			case <-kl.stop:
++				return
+ 			case <-ctx.Done():
+ 				return
+ 			}
+ 		}
+ 	}()
+ 
+-	return kl, nil
++	return kl
+ }
+ 
+ func (kl *keyLister) Keys() <-chan string {
+ 	return kl.keys
+ }
+ 
+ func (kl *keyLister) Stop() error {
+-	return kl.watcher.Stop()
++	// Stop the watcher before waking the forwarding goroutine, so its deferred
++	// watcher.Stop() can't race this one to delete the consumer.
++	err := kl.watcher.Stop()
++	kl.stopOnce.Do(func() { close(kl.stop) })
++	return err
+ }
+ 
+ // History will return all historical values for the key.
+```
+
+**File**: `jetstream/test/kv_test.go` (modified, +70/-0)
+```diff
+@@ -1169,6 +1169,76 @@ func TestListKeysFiltered(t *testing.T) {
+ 	})
+ }
+ 
++func TestKeyValueListKeysStopWithFullBuffer(t *testing.T) {
++	listers := map[string]func(context.Context, jetstream.KeyValue) (jetstream.KeyLister, error){
++		"ListKeys": func(ctx context.Context, kv jetstream.KeyValue) (jetstream.KeyLister, error) {
++			return kv.ListKeys(ctx)
++		},
++		"ListKeysFiltered": func(ctx context.Context, kv jetstream.KeyValue) (jetstream.KeyLister, error) {
++			return kv.ListKeysFiltered(ctx, "key.>")
++		},
++	}
++	for name, list := range listers {
++		for _, cancelContext := range []bool{false, true} {
++			t.Run(fmt.Sprintf("%s cancel context %v", name, cancelContext), func(t *testing.T) {
++				withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
++					ctx := newTesterCtx(t, 10*time.Second)
++
++					kv, err := js.CreateKeyValue(ctx, jetstream.KeyValueConfig{Bucket: "LISTSTOP"})
++					expectOk(t, err)
++
++					// One more key than the lister can buffer.
++					const numKeys = 257
++					for i := range numKeys {
++						_, err := kv.PutString(ctx, fmt.Sprintf("key.%d", i), "value")
++						expectOk(t, err)
++					}
++
++					listCtx, cancelList := context.WithCancel(ctx)
++					defer cancelList()
++					lister, err := list(listCtx, kv)
++					expectOk(t, err)
++					defer func() { _ = lister.Stop() }()
++
++					// Nothing reads the keys, so the lister blocks on a full channel.
++					keys := lister.Keys()
++					checkFor(t, 5*time.Second, 20*time.Millisecond, func() error {
++						if len(keys) < cap(keys) {
++							return errors.New("keys channel is not full")
++						}
++						return nil
++					})
++					// Let the lister block on the key that does not fit.
++					time.Sleep(250 * time.Millisecond)
++
++					if cancelContext {
++						cancelList()
++					} else {
++						expectOk(t, lister.Stop())
++					}
++
++					// A lister still blocked on that key would deliver it now.
++					var received int
++					for {
++						select {
++						case _, ok := <-keys:
++							if !ok {
++								if received != cap(keys) {
++									t.Fatalf("Expected %d keys before the channel closed, got %d", cap(keys), received)
++								}
++								return
++							}
++							received++
++						case <-time.After(2 * time.Second):
++							t.Fatal("Keys channel was not closed")
++						}
++					}
++				})
++			})
++		}
++	}
++}
++
+ func contains(slice []string, key string) bool {
+ 	for _, k := range slice {
+ 		if k == key {
+```
+
+---
+
+### Incident Patch 3: `88c40743` (2026-12-01)
+**Commit Message**: [FIXED] KV WatchFiltered modifying the caller's keys slice (#2276)
+
+WatchFiltered (and ListKeysFiltered through it) wrote the bucket subject
+prefix into the keys slice it was given, so reusing the slice for another
+call failed with an invalid key error. Prefix a copy instead, in both the
+jetstream and the legacy KV.
 
 Signed-off-by: Dostonbek Soliyev <[REDACTED_EMAIL]>
 
-**File**: `micro/service.go` (modified, +2/-1)
+**File**: `jetstream/kv.go` (modified, +2/-0)
 ```diff
-@@ -491,7 +491,8 @@ func addEndpoint(s *service, name, subject string, handler Handler, metadata map
- 	// Apply pending limits if configured
- 	if options.msgLimit != 0 || options.bytesLimit != 0 {
- 		if err := sub.SetPendingLimits(options.msgLimit, options.bytesLimit); err != nil {
--			return err
-+			// The endpoint is not added, so it must not keep handling requests.
-+			return errors.Join(err, sub.Unsubscribe())
+@@ -1264,6 +1264,8 @@ func (kv *kvs) WatchFiltered(ctx context.Context, keys []string, opts ...WatchOp
  		}
  	}
  
++	// Prefix a copy so the caller's slice is left untouched.
++	keys = slices.Clone(keys)
+ 	// Could be a pattern so don't check for validity as we normally do.
+ 	for i, key := range keys {
+ 		var b strings.Builder
 ```
 
-**File**: `micro/test/service_test.go` (modified, +27/-0)
+**File**: `jetstream/test/kv_test.go` (modified, +5/-1)
 ```diff
-@@ -2701,6 +2701,33 @@ func TestEndpointPendingLimits(t *testing.T) {
+@@ -1150,11 +1150,15 @@ func TestListKeysFiltered(t *testing.T) {
  			}
- 		})
+ 		}
  
-+		t.Run("rejected limits do not leave a subscription", func(t *testing.T) {
-+			srv, err := micro.AddService(nc, micro.Config{
-+				Name:    "test-service-rejected",
-+				Version: "1.0.0",
-+			})
-+			if err != nil {
-+				t.Fatalf("Error adding service: %v", err)
-+			}
-+			defer srv.Stop()
++		// The caller's filters must not be modified.
++		if filters[0] != "apple" {
++			t.Fatalf("Expected filters to be unchanged, got %q", filters)
++		}
 +
-+			err = srv.AddEndpoint("test", handler,
-+				micro.WithEndpointSubject("test.rejected"),
-+				micro.WithEndpointPendingLimits(10, 0))
-+			if !errors.Is(err, nats.ErrInvalidArg) {
-+				t.Fatalf("Expected error: %v; got: %v", nats.ErrInvalidArg, err)
-+			}
-+			if endpoints := srv.Info().Endpoints; len(endpoints) != 0 {
-+				t.Fatalf("Expected no endpoints, got %d", len(endpoints))
-+			}
-+
-+			// The endpoint was not added, so nothing should handle the request.
-+			_, err = nc.Request("test.rejected", []byte("test"), time.Second)
-+			if !errors.Is(err, nats.ErrNoResponders) {
-+				t.Fatalf("Expected error: %v; got: %v", nats.ErrNoResponders, err)
-+			}
-+		})
-+
- 		t.Run("pending limits trigger slow consumer error", func(t *testing.T) {
- 			errCh := make(chan error, 1)
+ 		// delete apple so we can ensure we do not see it later after another filtered search
+ 		err = kv.Delete(ctx, "apple")
+ 		expectOk(t, err)
  
+-		filters = []string{"apple"}
+ 		keyLister, err = kv.ListKeysFiltered(ctx, filters...)
+ 		expectOk(t, err)
+ 
+```
+
+**File**: `kv.go` (modified, +2/-0)
+```diff
+@@ -1089,6 +1089,8 @@ func (kv *kvs) WatchFiltered(keys []string, opts ...WatchOpt) (KeyWatcher, error
+ 		}
+ 	}
+ 
++	// Prefix a copy so the caller's slice is left untouched.
++	keys = slices.Clone(keys)
+ 	// Could be a pattern so don't check for validity as we normally do.
+ 	for i, key := range keys {
+ 		var b strings.Builder
+```
+
+**File**: `test/kv_test.go` (modified, +6/-1)
+```diff
+@@ -280,8 +280,13 @@ func TestKeyValueWatch(t *testing.T) {
+ 			watcher.Stop()
+ 
+ 			// test watcher with multiple filters
+-			watcher, err = kv.WatchFiltered([]string{"t.name", "name"})
++			filters := []string{"t.name", "name"}
++			watcher, err = kv.WatchFiltered(filters)
+ 			expectOk(t, err)
++			// The caller's filters must not be modified.
++			if filters[0] != "t.name" || filters[1] != "name" {
++				t.Fatalf("Expected filters to be unchanged, got %q", filters)
++			}
+ 			expectInitDone = expectInitDoneF(t, watcher)
+ 			expectUpdate = expectUpdateF(t, watcher)
+ 			expectPurge := expectPurgeF(t, watcher)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2277** (2026-12-01): [FIXED] KV and object store listers blocking after their context is done (@ruziba3vich)
+- **PR #2276** (2026-12-01): [FIXED] KV WatchFiltered modifying the caller's keys slice (@ruziba3vich)
 - **PR #2272** (closed): jetstream: close KV watcher updates when the subscription ends early (@Skavya-06)
+- **PR #2271** (2026-12-01): [FIXED] Unblock KV key lister when stopped with a full keys channel (@spor3006)
 - **PR #2268** (2026-11-26): [IMPROVED] Update CLAUDE.md test placement and contributor conventions (@piotrpio)
 - **PR #2266** (2026-11-30): [FIXED] ListConsumers goroutine blocking after its context is done (@LemonCondor)
-- **PR #2265** (2026-11-30): [FIXED] Legacy KV and object store listing changing the JetStreamContext options (@LemonCondor)
-- **PR #2264** (2026-11-30): [FIXED] Clone headers in micro.WithHeaders to avoid mutating caller maps (@xgbtxy)
-- **PR #2262** (2026-11-25): [FIXED] Reject MSG and HMSG sizes longer than 9 digits (@piotrpio)
 
 ---
 
@@ -1887,37 +2213,51 @@ Signed-off-by: Dostonbek Soliyev <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] ListConsumers goroutine blocking after its context is done
+## X. [FIXED] KV and object store listers blocking after their context is done
 
 **RULE**:
-When implementing operations in `jetstream/stream.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `jetstream/kv.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b077ed29`: [FIXED] ListConsumers goroutine blocking after its context is done. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f2242ec2`: [FIXED] KV and object store listers blocking after their context is done. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/stream.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/kv.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				if info == nil {
-					continue
+		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
+		if cancel != nil {
+			defer cancel()
+		}
+				select {
+				case res.kvNames <- strings.TrimPrefix(name, kvBucketNamePre):
+				case <-ctx.Done():
+					res.err = ctx.Err()
+					return
 				}
-				case l.consumers <- info:
+		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
+		if cancel != nil {
+			defer cancel()
+		}
+				select {
+				case res.kvs <- &KeyValueBucketStatus{info: info, bucket: strings.TrimPrefix(info.Config.Name, kvBucketNamePre)}:
+				case <-ctx.Done():
+					res.err = ctx.Err()
+					return
+				}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				default:
-				}
-				if info != nil {
-					l.consumers <- info
+				res.kvNames <- strings.TrimPrefix(name, kvBucketNamePre)
+				res.kvs <- &KeyValueBucketStatus{info: info, bucket: strings.TrimPrefix(info.Config.Name, kvBucketNamePre)}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b077ed29` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f2242ec2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

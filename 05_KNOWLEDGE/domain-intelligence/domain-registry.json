@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T15:36:47.619Z",
+  "last_updated": "2026-12-01T15:48:18.521Z",
   "total_records": 3096,
   "domains": {
     "A": {
@@ -9751,8 +9751,8 @@
       "title": "Research & Knowledge Intelligence: akhilaaa3/Jev-Omni Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akhilaaa3-jev-omni-research-knowledge-intelligence-akhilaaa3-jev-omni-core-in.md",
       "repository": "akhilaaa3/Jev-Omni",
-      "content_hash": "4fecaaf3e5f092a47adc14bace8b770faf898f3642b01727efce92dc29947e7c",
-      "created_at": "2026-11-30T05:35:10.654Z"
+      "content_hash": "47f031110c54f914d97d7da74f0931893cec8ff6d29332c1c76f176021dcd5cd",
+      "created_at": "2026-12-01T15:47:53.238Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-core-invariants",
@@ -9811,8 +9811,8 @@
       "title": "Research & Knowledge Intelligence: hf-akhilaaa3-jev-omni-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-akhilaaa3-jev-omni-learnings-research-knowledge-intelligence-hf-akhilaaa3-jev.md",
       "repository": "hf-akhilaaa3-jev-omni-learnings",
-      "content_hash": "3957ab2b33fd68a7f1a919370540a51eaeeb0643a38873e6aa44c855a4f11318",
-      "created_at": "2026-11-30T05:35:30.420Z"
+      "content_hash": "af3feecc89dd0816dac6c5d4bd8ae49375575e0c4c84ef870a287e7f33e85b09",
+      "created_at": "2026-12-01T15:48:15.731Z"
     },
     "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in": {
       "record_id": "domain_intelligence-technical-construction-intelligence-mintplex-labs-anything-llm-learnings-core-in",
@@ -22744,8 +22744,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "repository": "nats-io/nats.go",
-      "content_hash": "7ebea86e718508d37fcbf28e2570d554a5dce04be308538a1ca86b43f28893a1",
-      "created_at": "2026-12-01T00:54:01.177Z"
+      "content_hash": "7328aa26bce7b18d2fe1c1b64c0ffa03a65c70a1c32af02481ec598b59287ec9",
+      "created_at": "2026-12-01T15:48:10.882Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -22753,8 +22753,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-learnings-technical-construction-intelligence-nats-io-nats-go-le.md",
       "repository": "nats-io-nats.go-learnings",
-      "content_hash": "904460694b05d994dba569c3e5c26bee47f687f05d2bfec2f65ec86f3a756f56",
-      "created_at": "2026-12-01T00:54:14.333Z"
+      "content_hash": "323052f450a010ecddd4dea58be8762ab2d0f1b4a0da15c02af50be20bee4084",
+      "created_at": "2026-12-01T15:48:17.012Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i",
@@ -34817,8 +34817,8 @@
       "title": "Technical Construction Intelligence: infiniflow/infinity Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-technical-construction-intelligence-infiniflow-infinity-core.md",
       "repository": "infiniflow/infinity",
-      "content_hash": "83b66fc2c8a9156a0eb696365c8abf8031261fb452c06abd9c8b4dc729960e13",
-      "created_at": "2026-12-01T02:11:26.250Z"
+      "content_hash": "7caf15890efa6acdf20dc1dd84910b85ab217c67d38e579246821a62c1abd6e1",
+      "created_at": "2026-12-01T15:48:12.059Z"
     },
     "DOM-D-2BF9F19D": {
       "record_id": "DOM-D-2BF9F19D",
@@ -39791,8 +39791,8 @@
       "title": "Technical Construction Intelligence: infiniflow-infinity-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-infiniflow-infinity-learnings-technical-construction-intelligence-infiniflow-inf.md",
       "repository": "infiniflow-infinity-learnings",
-      "content_hash": "5cc6d2de328bdedbed8b8849b46d17ad2cb15c5304eb7d683032536eea0f6d8e",
-      "created_at": "2026-11-30T05:35:31.532Z"
+      "content_hash": "fb0a38d2025ff52e01dfb4a2466f9b7ca414c69c27b6711854b71f08037159d0",
+      "created_at": "2026-12-01T15:48:18.521Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",

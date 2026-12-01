@@ -15032,3 +15032,6 @@
 | `CYCLE-20261201-0K5M` | `2026-12-01T15:36:26.122Z` | `Comfy-Org/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md` | Yes (`f68ad802...`) |
 | `CYCLE-20261201-0RIJ` | `2026-12-01T15:36:35.659Z` | `openreplay/openreplay` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11600` | Yes (`0b019d4e...`) |
 | `CYCLE-20261201-0V77` | `2026-12-01T15:36:40.435Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11601` | Yes (`38ce66ee...`) |
+| `CYCLE-20261201-FA25` | `2026-12-01T15:47:52.877Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md` | Yes (`87aa38d7...`) |
+| `CYCLE-20261201-FND9` | `2026-12-01T15:48:10.125Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11602` | Yes (`4541677d...`) |
+| `CYCLE-20261201-FOAK` | `2026-12-01T15:48:11.324Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11603` | Yes (`6a57b857...`) |

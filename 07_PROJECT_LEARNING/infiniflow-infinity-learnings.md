@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source**: github ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
-> **Source Version**: `2a1acb65`  
+> **Source Version**: `dc308a67`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T02:11:24.397Z  
+> **Timestamp**: 2026-12-01T15:48:09.628Z  
 > **Learning ID**: `learn-github-infiniflow-infinity`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T02:11:24.392Z  
+> **Harvest Timestamp**: 2026-12-01T15:48:09.618Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4780 stars
+- **Stars / Engagement**: 4781 stars
 
 ---
 
@@ -810,7 +810,12 @@ import {
   showTableSegments
 } from '../actions';
 import { PureDatabaseRouteParams, TreeParentId } from './interface';
-import { buildLeafData, getParentIdById, updateTreeData } from './utils';
+import {
+  buildLeafData,
+  splitTableNodeId,
+  tableNodeId,
+  updateTreeData
+} from './utils';
 
 export const useHandleClickTreeName = () => {
   const router = useRouter();
@@ -828,9 +833,10 @@ export const useHandleClickTreeName = () => {
       data: INode[];
     }) => {
       if (level === 3) {
-        const databaseId = getParentIdById(data, parent);
-        if (databaseId) {
-          router.push(`/database/${databaseId}/table/${parent}?tab=${name}`);
+        // `parent` is the table node's `${database}.${table}` id.
+        const { databaseName, tableName } = splitTableNodeId(String(parent));
+        if (databaseName && tableName) {
+          router.push(`/database/${databaseName}/table/${tableName}?tab=${name}`);
         }
       }
     },
@@ -885,18 +891,26 @@ export const useBuildTreeData = () => {
 
   const fetchTables = useCallback(async (databaseName: string) => {
     const ret = await listTable(databaseName);
-    const tables = ret?.tables ?? ret?.table_names ?? [];
+    // The REST route answers both shapes: `tables` is an array of
+    // `{name, table_name}` objects and `table_names` a flat array of strings.
+    // Taking `tables` first and using its elements as names rendered
+    // `[object Object]` as a React child and broke the whole tree.
+    const raw = ret?.tables ?? ret?.table_names ?? [];
+    const tables: string[] = (raw as Array<string | { name?: string; table_name?: string }>)
+      .map((x) => (typeof x === 'string' ? x : (x.table_name ?? x.name ?? '')))
+      .filter((x) => x.length > 0);
     if (tables.length > 0) {
       setData((value) => {
         const tablePropertyList: INode[] = [];
         const tableList = tables.map((x: string) => {
-          const leafs = buildLeafData(x);
+          const id = tableNodeId(databaseName, x);
+          const leafs = buildLeafData(id);
           tablePropertyList.push(...leafs);
 
           return {
             name: x,
             children: leafs.map((x) => x.id),
-            id: x,
+            id,
             parent: databaseName,
             isBranch: true
           };
@@ -929,7 +943,11 @@ export const useBuildTreeData = () => {
       return;
     }
 
-    await fetchTables(element.id as string);
+    // Only a database node loads children; a table node's leaves are built
+    // when its database is expanded.
+    if (element.parent === 0) {
+      await fetchTables(element.id as string);
+    }
 
     return undefined;
   };
@@ -1055,6 +1073,20 @@ export const updateTreeData = (
     return node;
   });
   return data.concat(children);
+};
+
+// A tree id has to be unique across databases: two databases may both hold a
+// table called `t`, and the flat `INode[]` would then contain two nodes with
+// id `t`. Table nodes therefore carry `${database}.${table}` and their leaf
+// children `${Leaf}-${database}.${table}`.
+export const tableNodeId = (databaseName: string, tableName: string) =>
+  `${databaseName}.${tableName}`;
+
+export const splitTableNodeId = (id: string) => {
+  const at = id.indexOf('.');
+  return at < 0
+    ? { databaseName: id, tableName: '' }
+    : { databaseName: id.slice(0, at), tableName: id.slice(at + 1) };
 };
 
 export const buildLeafData = (parent: string) => {
@@ -1351,1204 +1383,1369 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `81817097` (2026-11-30)
-**Commit Message**: Fix Rust multi-field BM25 matching and false index dump conflicts (#3599)
+### Incident Patch 1: `dc308a67` (2026-12-01)
+**Commit Message**: fix(rust-engine): highlight every analyzed field with rag-coarse (#3602)
 
-### Summary
-
-This fixes two Rust engine failures observed during multi-table
-full-text workloads.
-
-- Multi-field BM25 queries now evaluate `minimum_should_match` against
-the analyzed field clauses. A query with eight terms and three standard
-fields has 24 optional clauses, so `30%` requires seven matches. Plain
-term lists and explicit `OR` expressions now agree. The query uses the
-selected index and analyzer for each field, preserves keyword boosts,
-and waits for index writers before resolving postings.
-- Dumping different indexes on the same table no longer returns a
-non-retryable transaction conflict when a completed dump remains visible
-to conflict detection. Dumps targeting the same index retain their
-conflict protection.
-
-### Verification
-
-- The Rust workspace suite passed with 2,342 tests passing and 85
-ignored. Workspace Clippy passed with warnings denied, and formatting
-checks passed.
-- SQL regression tests cover percentage and integer thresholds, repeated
-matches across fields, explicit index selection, mixed analyzers, and
-keyword scoring. A read-lock regression test covers index aliases during
-a w
-
-**File**: `rust_engine/crates/executor/src/dump_mem_index_ut.rs` (modified, +52/-0)
+**File**: `rust_engine/crates/analyzer-ffi/src/lib.rs` (modified, +1/-1)
 ```diff
-@@ -88,6 +88,58 @@ async fn dump(engine: &Engine) {
-         .unwrap();
- }
- 
-+#[tokio::test]
-+async fn serial_dumps_of_different_indexes_with_pending_visibility() {
-+    let scratch = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.scratch");
-+    tokio::fs::create_dir_all(&scratch).await.unwrap();
-+    let dir = tempfile::tempdir_in(scratch).unwrap();
-+    let engine = Engine::open_async(dir.path(), Default::default())
-+        .await
-+        .unwrap();
-+    engine
-+        .execute("CREATE TABLE docs (a VARCHAR, b VARCHAR);")
-+        .await
-+        .unwrap();
-+    for column in ["a", "b"] {
-+        engine
-+            .execute(&format!(
-+                "CREATE INDEX ft_{column} ON docs ({column}) USING FULLTEXT;"
-+            ))
-+            .await
-+            .unwrap();
-+    }
-+    engine
-+        .execute("INSERT INTO docs VALUES ('alpha', 'bravo');")
-+        .await
-+        .unwrap();
-+
-+    // An earlier unfinished bottom keeps the visibility clock behind both
-+    // dumps. The second RPC now sees the first dump in its conflict candidates.
-+    let turn = engine.txn.reserve_commit_ts();
-+    let earlier = turn.ts();
-+    engine.txn.register_bottom(earlier);
-+    drop(turn);
-+    engine.dump_index_transaction("docs", "ft_a").await.unwrap();
-+    engine.dump_index_transaction("docs", "ft_b").await.unwrap();
-+    engine.txn.finish_bottom(earlier);
-+    let log = storage::WalManager::read_all(&dir.path().join("wal/wal.log"))
-+        .await
-+        .unwrap();
-+    let dumped: Vec<_> = log
-+        .iter()
-+        .flat_map(|entry| &entry.cmds)
-+        .filter_map(|cmd| match cmd {
-+            storage::WalCmd::DumpIndex {
-+                index_name,
-+                chunk_infos,
-+                ..
-+            } if !chunk_infos.is_empty() => Some(index_name.as_str()),
-+            _ => None,
-+        })
-+        .collect();
-+    assert_eq!(dumped, ["ft_a", "ft_b"]);
-+}
-+
- /// `NewTxn::Import` for one 8192-row block: always opens a new segment.
- async fn import_block(engine: &Engine) {
-     engine
-```
-
-**File**: `rust_engine/crates/executor/src/engine/index_build.rs` (modified, +20/-17)
-```diff
-@@ -1547,9 +1547,8 @@ impl Engine {
-             }
-         }
-         let mut dump_txn = self.txn.begin();
--        // `NewTxn::DumpMemIndex`: two dumps never run together (the reference
--        // calls it unrecoverable), and an update on the same segment conflicts
--        // with it.
-+        // Conflict with a competing dump of this index; other indexes publish
-+        // independent chunks and WAL commands.
-         dump_txn.set_op(TxnOp::DumpMemIndex {
-             table: table.to_string(),
-             index: index.to_string(),
-@@ -4873,25 +4872,29 @@ impl Engine {
-         let Some(name) = self.analyzer_recorded_for_index(table, index_name) else {
-             return fallback;
-         };
--        let delimiters = match analyzer::parse_analyzer_name(&name) {
-+        TextTokenizer::from_analyzer_name(&name)
-+    }
-+}
-+
-+impl TextTokenizer {
-+    pub(crate) fn from_analyzer_name(name: &str) -> Self {
-+        let mut tokenizer = Self::default();
-+        match analyzer::parse_analyzer_name(name) {
-             Ok(analyzer::AnalyzerName::Whitespace { delimiters }) => {
--                Some(delimiters.chars().collect())
-+                tokenizer.delims = Some(delimiters.chars().collect());
-             }
--            // A record that names the standard family keeps the column's
--            // delimiters: the delimiters are a property of the *tokeniser*
--            // family, and `standard` splits the standard way.
--            _ => None,
--        };
--        let mut tokenizer = TextTokenizer::new(delimiters, analyzer_family(&name));
--        tokenizer.stemmer = match analyzer::parse_analyzer_name(&name) {
-             Ok(analyzer::AnalyzerName::Standard { language }) => {
--                match analyzer::standard_stemmer(language) {
--                    analyzer::Stemmer::Snowball(rust_stemmers::Algorithm::English) => None,
--                    stemmer => Some(stemmer),
-+                let stemmer = analyzer::standard_stemmer(language);
-+                if !matches!(
-+                    stemmer,
-+                    analyzer::Stemmer::Snowball(rust_stemmers::Algorithm::English)
-+                ) {
-+                    tokenizer.stemmer = Some(stemmer);
+@@ -343,7 +343,7 @@ pub unsafe extern "C" fn RAGAnalyzer_Load(handle: *mut AnalyzerHandle) -> c_int
+                     handle.apply_settings();
+                 }
+                 Err(error) => {
+-                    set_error(&error);
++                    set_error(error.to_string());
+                     return -1;
                  }
              }
--            _ => None,
--        };
-+            Ok(_) => tokenizer.analyzer = Some(name.to_owned()),
-+            Err(_) => {}
-+        }
-         tokenizer
+```
+
+**File**: `rust_engine/crates/analyzer/src/core.rs` (modified, +95/-26)
+```diff
+@@ -470,10 +470,30 @@ pub(crate) fn strtol_prefix(text: &str) -> i64 {
      }
  }
+ 
++/// Why C++ `AnalyzerPool::GetAnalyzer` refuses a name. Each carries its message.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub enum AnalyzerNameError {
++    /// `Status::AnalyzerNotFound`: no family has this name.
++    NotFound(String),
++    /// `Status::InvalidAnalyzerName`: the family exists, its suffix is malformed
++    /// (`analyzer_pool_impl.cpp:334-356`).
++    Invalid(String),
++}
++
++impl std::fmt::Display for AnalyzerNameError {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        match self {
++            Self::NotFound(message) | Self::Invalid(message) => f.write_str(message),
++        }
++    }
++}
++
++impl std::error::Error for AnalyzerNameError {}
++
+ /// Parses `name` exactly like C++ `AnalyzerPool::GetAnalyzer` selects a family
+ /// and interprets its suffix. Shared by the pool and by the DDL validation so
+ /// the two cannot drift (the reference validates by constructing the analyzer).
+-pub fn parse_analyzer_name(name: &str) -> Result<AnalyzerName<'_>, String> {
++pub fn parse_analyzer_name(name: &str) -> Result<AnalyzerName<'_>, AnalyzerNameError> {
+     let split = name.split_once('-');
+     let (family, suffix_option) = match split {
+         Some((family, suffix)) => (family, Some(suffix)),
+@@ -501,31 +521,34 @@ pub fn parse_analyzer_name(name: &str) -> Result<AnalyzerName<'_>, String> {
+             // No '-' at all is the reference's own error message; with one, a
+             // non-positive (after the `u32` truncation) value is rejected.
+             let Some(rest) = suffix_option else {
+-                return Err(format!("NGRAM-number, but it is {name}."));
++                return Err(AnalyzerNameError::Invalid(format!(
++                    "NGRAM-number, but it is {name}."
++                )));
+             };
+             let n = strtol_prefix(rest) as u32;
+             if n == 0 {
+-                return Err(format!("NGRAM-number, number > 0, but it is {name}."));
++                return Err(AnalyzerNameError::Invalid(format!(
++                    "NGRAM-number, number > 0, but it is {name}."
++                )));
+             }
+             Ok(AnalyzerName::NGram { n })
+         }
+         "sparsegram" => {
+             let (min_n, max_n, fold) = SparseGramAnalyzer::from_name(name)
+                 .map(|analyzer| (analyzer.min_n, analyzer.max_n, analyzer.fold))
+-                .ok_or_else(|| format!("SPARSEGRAM[-min[-max]][-fold], but it is {name}."))?;
++                .ok_or_else(|| {
++                    AnalyzerNameError::Invalid(format!(
++                        "SPARSEGRAM[-min[-max]][-fold], but it is {name}."
++                    ))
++                })?;
+             Ok(AnalyzerName::SparseGram { min_n, max_n, fold })
+         }
+-        _ => Err(unsupported_analyzer_message(name)),
++        _ => Err(AnalyzerNameError::NotFound(unsupported_analyzer_message(
++            name,
++        ))),
+     }
+ }
+ 
+-/// Whether [`AnalyzerPool::get_analyzer`] accepts `name` (ignoring resource
+-/// availability). DDL validation uses this so it never accepts a name the pool
+-/// will later reject.
+-pub fn is_constructible_analyzer_name(name: &str) -> bool {
+-    parse_analyzer_name(name).is_ok()
+-}
+-
+ impl AnalyzerPool {
+     /// C++: `Singleton<AnalyzerPool>::instance()`.
+     ///
+@@ -552,8 +575,11 @@ impl AnalyzerPool {
+ 
+     /// C++: `AnalyzerPool::GetAnalyzer`.
+     pub fn get_analyzer(&self, name: &str) -> Result<Analyzer, String> {
+-        match parse_analyzer_name(name)? {
+-            AnalyzerName::Rag => self.get_rag(name),
++        match parse_analyzer_name(name).map_err(|error| error.to_string())? {
++            AnalyzerName::Rag => self
++                .get_rag(name)
++                .map(Analyzer::Rag)
++                .map_err(|error| error.to_string()),
+             AnalyzerName::Standard { language } => {
+                 // C++: divide `@#$`, unite `/`, then InitStemmer(<language>).
+                 let mut analyzer = StandardAnalyzer::new();
+@@ -664,11 +690,8 @@ impl AnalyzerPool {
+     /// C++: the `case Str2Int(RAG)` branch — `rag` optionally followed by
+     /// `-`-separated segments that are either `fine` or a language name, in
+     /// any order. Unrecognized segments are ignored and keep the defaults.
+-    pub(crate) fn get_rag(&self, name: &str) -> Result<Analyzer, String> {
+-        let mut prototype = self
+-            .rag_prototype
+-            .lock()
+-            .map_err(|_| "analyzer pool was poisoned".to_string())?;
++    pub(crate) fn get_rag(&self, name: &str) -> Result<RAGAnalyzer, RagError> {
++        let mut prototype = self.rag_prototype.lock().map_err(|_| RagError::Poisoned)?;
+         if prototype.is_none() {
+             *prototype = Some(Arc::new(RAGAnalyzer::load(&self.resource)?));
+         }
+@@ -694,7 +717,14 @@ impl AnalyzerPool {
+             }
+         }
+         analyzer.set_fine_grained(fine_grained);
+-        Ok(Analyzer::R
+```
+
+**File**: `rust_engine/crates/analyzer/src/rag.rs` (modified, +69/-16)
+```diff
+@@ -120,40 +120,93 @@ pub struct RAGAnalyzer {
+     pub(crate) pos_table: Arc<Vec<String>>,
+ }
+ 
++/// Why the pool could not hand out a RAG analyzer.
++///
++/// C++ `RAGAnalyzer::Load` answers both load failures with
++/// `Status::InvalidAnalyzerFile` (`rag_analyzer_impl.cpp:823-892`): the bare
++/// path of a missing resource, or a fixed text naming the resource that did
++/// not load. `Display` keeps the Rust loader's own reason instead.
++///
++/// The reference reaches those fixed texts in fewer cases. It drops the result
++/// of opening an existing trie (`darts_trie_impl.cpp:83`) and of opening the
++/// OpenCC files (`openccxx.cpp:8-11`), and goes on without them; the port
++/// refuses to load instead.
++#[derive(Debug)]
++pub enum RagError {
++    /// A required resource is missing.
++    MissingFile(std::path::PathBuf),
++    /// A resource is present but did not load. `reference` is the text C++ has
++    /// for that resource, `why` the reason the Rust loader found.
++    Load {
++        reference: &'static str,
++        why: String,
++    },
++    /// An earlier load panicked while it held the pool's lock.
++    /// [`RAGAnalyzer::load`] itself never returns it.
++    Poisoned,
++}
++
++impl std::fmt::Display for RagError {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        match self {
++            Self::MissingFile(path) => write!(f, "missing analyzer file: {}", path.display()),
++            Self::Load { why, .. } => f.write_str(why),
++            Self::Poisoned => f.write_str("analyzer pool was poisoned"),
++        }
++    }
++}
++
++impl std::error::Error for RagError {}
++
+ impl RAGAnalyzer {
+     /// C++: `RAGAnalyzer::Load` — require the analyzer files and open the trie.
+-    pub fn load(resource_dir: impl AsRef<Path>) -> Result<Self, String> {
++    ///
++    /// Every resource is looked up before anything is loaded: a failure is not
++    /// cached and an index build asks again for every text, so a missing
++    /// resource must not cost a trie build each time.
++    pub fn load(resource_dir: impl AsRef<Path>) -> Result<Self, RagError> {
+         let root = resource_dir.as_ref();
+-        for required in ["rag/huqie.txt", "rag/pos-id.def", "wordnet", "opencc"] {
+-            let path = root.join(required);
+-            if !path.exists() {
+-                return Err(format!("missing analyzer file: {}", path.display()));
++        let required = |name: &str| {
++            let path = root.join(name);
++            if path.exists() {
++                Ok(path)
++            } else {
++                Err(RagError::MissingFile(path))
+             }
+-        }
++        };
++        let failed = |reference: &'static str| move |why: String| RagError::Load { reference, why };
++
++        required("rag/huqie.txt")?;
++        let pos_def = required("rag/pos-id.def")?;
++        let wordnet = required("wordnet")?;
++        required("opencc")?;
++        let pos_table = load_pos_table(&pos_def)
++            .map_err(failed("Failed to load RAGAnalyzer POS definition"))?;
+         // C++: RAGAnalyzer::Load builds the trie from the dictionary the first
+         // time and writes it next to it (rag_analyzer_impl.cpp:752-782). A
+         // failed save is ignored there and ignored here: the analyzer works
+         // from the in-memory array either way.
+         let trie_path = root.join("rag/huqie.trie");
+         let trie = if trie_path.is_file() {
+-            DartsTrie::load(&trie_path)?
++            DartsTrie::load(&trie_path)
+         } else {
+-            let units = build_trie(root)?;
+-            let _ = std::fs::write(&trie_path, &units);
+-            DartsTrie::from_units(units)?
+-        };
++            build_trie(root).and_then(|units| {
++                let _ = std::fs::write(&trie_path, &units);
++                DartsTrie::from_units(units)
++            })
++        }
++        .map_err(failed("Failed to load RAGAnalyzer analyzer"))?;
++        let opencc = OpenCcConverter::load(root).map_err(failed("Failed to load OpenCC"))?;
+         Ok(Self {
+             trie: Arc::new(trie),
+-            opencc: Arc::new(OpenCcConverter::load(root)?),
++            opencc: Arc::new(opencc),
+             fine_grained: false,
+             enable_position: false,
+             fold_diacritics: false,
+             stem_algorithm: Some(rust_stemmers::Algorithm::English),
+-            lemmatizer: WordNetLemmatizer::load(&root.join("wordnet"))
+-                .ok()
+-                .map(Arc::new),
++            lemmatizer: WordNetLemmatizer::load(&wordnet).ok().map(Arc::new),
+             use_lemmatizer: true,
+-            pos_table: Arc::new(load_pos_table(&root.join("rag/pos-id.def"))?),
++            pos_table: Arc::new(pos_table),
+         })
+     }
+ 
+```
+
+**File**: `rust_engine/crates/common/src/error.rs` (modified, +30/-0)
+```diff
+@@ -78,6 +78,20 @@ pub enum Error {
+     #[error("{0}")]
+     InvalidNodeRole(String),
+ 
++    /// C++ `Status::InvalidAnalyzerName` (3079): an analyzer family with a
++    /// malformed suffix, such as `ngram-0`. It keeps the bare message
++    /// (`status_impl.cpp:445`), so `Display` does too.
++    #[error("{0}")]
++    InvalidAnalyzerName(String),
++
++    /// C++ `Status::InvalidAnalyzerFile`, which `RAGAnalyzer::Load` returns
++    /// when a resource file cannot be loaded. The reference builds it with
++    /// `kInvalidAnalyzerName` (3079), not `kInvalidAnalyzerFile` (3080), and
++    /// the text "Invalid analyzer file path: {detail}"
++    /// (`status_impl.cpp:447-448`).
++    #[error("Invalid analyzer file path: {0}")]
++    InvalidAnalyzerFile(String),
++
+     /// C++ `Status::SnapshotAlreadyExists` (3100). The status keeps the bare
+     /// message ("Snapshot: {name} already exists"), so `Display` does too.
+     #[error("{0}")]
+@@ -227,6 +241,9 @@ impl Error {
+                 3076
+             }
+             Error::Invalid(_) => 3014,
++            // 3079 INVALID_ANALYZER_NAME, which the reference's
++            // `Status::InvalidAnalyzerFile` carries too.
++            Error::InvalidAnalyzerName(_) | Error::InvalidAnalyzerFile(_) => 3079,
+             // 3013 SYNTAX_ERROR.
+             Error::Syntax(_) => 3013,
+             // 3016 DUPLICATE_DATABASE_NAME.
+@@ -296,6 +313,19 @@ mod tests {
+         assert_eq!(error.to_string(), "Attempt to write on non-writable node");
+     }
+ 
++    /// A RAG resource the analyzer cannot load is the reference's
++    /// `Status::InvalidAnalyzerFile`, whose code is `kInvalidAnalyzerName`
++    /// (3079, `status_impl.cpp:447-448`).
++    #[test]
++    fn an_analyzer_file_error_maps_to_3079() {
++        let error = Error::InvalidAnalyzerFile("/r/rag/huqie.txt".to_string());
++        assert_eq!(error.status_code(), 3079);
++        assert_eq!(
++            error.to_string(),
++            "Invalid analyzer file path: /r/rag/huqie.txt"
++        );
++    }
++
+     /// `IndexSecondary::ValidateColumnDataType` rejects a column type that
+     /// cannot carry the index with `Status::InvalidIndexDefinition` (3009), the
+     /// code the SDK's `test_sparse_knn_with_invalid_index_type` asserts.
+```
+
+**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +26/-28)
+```diff
+@@ -1430,54 +1430,51 @@ impl Engine {
+         columns: &[String],
+         search: Option<&SearchClause>,
+         table: Option<&str>,
+-    ) {
++    ) -> Result<()> {
+         let QueryResult::Rows {
+             columns: names,
+             rows,
+             ..
+         } = res
+         else {
+-            return;
++            return Ok(());
+         };
+         let Some(query) = search.and_then(|s| {
+             s.matches
+                 .iter()
+                 .find(|m| m.kind.eq_ignore_ascii_case("TEXT"))
+                 .and_then(|m| arg_str(m.args.first()))
+         }) else {
+-            return;
++            return Ok(());
+         };
+-        let Some(table) = table else { return };
++        let Some(table) = table else { return Ok(()) };
+         for (i, name) in names.iter().enumerate() {
+             if !columns.iter().any(|c| c == name) {
+                 continue;
+             }
+             let tokenizer = self.index_tokenizer(table, name);
+-            // `Highlighter::GetHighlight` analyses **both** sides with the
+-            // column's analyzer (`highlighter_impl.cpp:41-46`: the analyzer
+-            // `physical_project_impl.cpp:123` fetches for the index), so an
+-            // `ik`/`ngram`/`rag-chinese` field is highlighted with the tokeniser
+-            // that produced its postings - otherwise the document side would be
+-            // scanned by the standard tokenizer and a term the analyzer emitted
+-            // could never be found.
++            // The reference highlights every analyzed field with `rag-coarse`,
++            // positions on, whatever analyzer its index uses: see
++            // [`highlight_analyzer`]. An `ik` or a `rag-fine` field is marked
++            // at the coarse RAG tokens, not at the terms of its postings.
+             //
+-            // The `standard` family and the delimiter families (`keyword`,
+-            // `whitespace[-chars]`) keep the byte scanner instead: it is the
+-            // measured form of the reference's output (its highlighter splits
+-            // `com/anarchism` where the index side unites `/`) and it is what a
+-            // column without an explicit analyzer already uses, so the default
+-            // and `analyzer='standard'` stay identical.
+-            let analyzer = tokenizer
+-                .analyzer
+-                .as_deref()
+-                .filter(|name| {
+-                    !name
+-                        .split('-')
+-                        .next()
+-                        .is_some_and(|family| family.eq_ignore_ascii_case("standard"))
+-                })
+-                .and_then(|name| analyzer::AnalyzerPool::instance().get_analyzer(name).ok());
+-            let qterms = tokenize_index_text(&query, &tokenizer);
++            // `index_tokenizer` has no analyzer for the `standard` family and
++            // the delimiter families (`keyword`, `whitespace[-chars]`), so they
++            // keep the byte scanner: it is the measured form of the
++            // reference's output (its highlighter splits `com/anarchism` where
++            // the index side unites `/`) and it is what a column without an
++            // explicit analyzer already uses, so the default and
++            // `analyzer='standard'` stay identical.
++            let analyzer = match tokenizer.analyzer {
++                Some(_) => Some(highlight_analyzer()?),
++                None => None,
++            };
++            // `highlight_with_analyzer` analyses the query itself; only the
++            // byte scanner reads these terms.
++            let qterms = match analyzer {
++                Some(_) => Vec::new(),
++                None => tokenize_index_text(&query, &tokenizer),
++            };
+             // The column is rebuilt once rather than patched cell by cell: a
+             // text column is one buffer plus offsets, so writing a cell in
+             // place would shift every later offset.
+@@ -1497,6 +1494,7 @@ impl Engine {
+                 *column = ColumnData::text_from_cells(&cells);
+             }
+         }
++        Ok(())
+     }
+ 
+     /// Feeds one row into every secondary index of `table`, resolving the
 ```
 
 **File**: `rust_engine/crates/executor/src/engine/query.rs` (modified, +1/-1)
 ```diff
-@@ -2273,7 +2273,7 @@ impl Engine {
-                 if has_rows && index_type.eq_ignore_ascii_case("FULLTEXT") {
-                     let tokenizer = self.index_tokenizer(table, column);
-                     if let Some(index_id) = created_index_id {
--                        self.text_index_for_id(table, index_id, column, tokenizer)
-+                        self.text_index_with_tokenizer_of_id(table, index_id, column, tokenizer)
-                             .await?;
-                     }
-                 }
-```
-
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +21/-0)
-```diff
-@@ -10808,6 +10808,11 @@ impl FieldGroupField {
- /// Depth-first list of the columns a query tree names (`GetQueryColumnsTerms`).
- pub(crate) fn collect_query_columns(node: &QueryNode, out: &mut Vec<String>) {
-     match node {
-+        QueryNode::Keyword { column, .. } => {
-+            if !out.contains(column) {
-+                out.push(column.clone());
-+            }
-+        }
-         QueryNode::Term(term) => {
-             if !out.contains(&term.column) {
-                 out.push(term.column.clone());
-@@ -10837,6 +10842,10 @@ pub(crate) fn collect_query_columns(node: &QueryNode, out: &mut Vec<String>) {
- pub(crate) fn query_leaf_terms(tree: &QueryNode) -> Option<Vec<(String, String)>> {
-     fn walk(node: &QueryNode, out: &mut Vec<(String, String)>) -> bool {
-         match node {
-+            QueryNode::Keyword { column, terms, .. } => {
-+                out.extend(terms.iter().map(|t| (column.clone(), t.clone())));
-+                true
-+            }
-             QueryNode::Term(term) => {
-                 out.push((term.column.clone(), term.term.clone()));
-                 true
-@@ -10861,6 +10870,7 @@ pub(crate) fn query_leaf_terms(tree: &QueryNode) -> Option<Vec<(String, String)>
- /// `minimum_should_match` when it is given as a percentage.
- pub(crate) fn query_term_count(node: &QueryNode) -> usize {
-     match node {
-+        QueryNode::Keyword { .. } => 0,
-         QueryNode::Term(_) => 1,
-         QueryNode::Phrase(phrase) => phrase.terms.len(),
-         QueryNode::And(children)
-@@ -10912,6 +10922,17 @@ pub(crate) fn eval_field_query_node(
- ) -> Option<(f64, usize)> {
-     let (k1, b) = bm25;
-     match node {
-+        QueryNode::Keyword {
-+            column,
-+            terms,
-+            boost,
-+        } => {
-+            let fi = fields.iter().position(|field| &field.name == column)?;
-+            tokens[fi]
-+                .iter()
-+                .any(|(token, _)| terms.contains(token))
-+                .then_some((f64::from(*boost), 0))
-+        }
-         QueryNode::Term(term) => {
-             let fi = fields.iter().position(|field| field.name == term.column)?;
-             let field = &fields[fi];
-```
-
-**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +175/-204)
-```diff
-@@ -8835,66 +8835,6 @@ impl Engine {
-                 None => return Ok((Vec::new(), hidden.to_vec())),
+@@ -1219,7 +1219,7 @@ impl Engine {
+         } = stmt
+         {
+             if !highlight.is_empty() {
+-                self.apply_highlights(&mut res, highlight, search.as_deref(), from.as_deref());
++                self.apply_highlights(&mut res, highlight, search.as_deref(), from.as_deref())?;
              }
          }
--        // `whitespace`/`keyword` split only on whitespace (so `2023-01-01` stays
--        // one token); `whitespace-<chars>` splits **only** on the listed
--        // delimiters (the C++ `WhitespaceAnalyzer` does not also split on
--        // whitespace — see `whitespace_analyzer_impl.cpp`); a column indexed
--        // with a real analyzer (`ik`, `rag-chinese`, `ngram`, …) tokenises with
--        // that analyzer; anything else uses the standard tokenizer.
--        let tokenizer: TextTokenizer = match_columns(&m.column)
--            .iter()
--            .map(|c| self.index_tokenizer(table, c))
--            .find(|tok| tok.delims.is_some() || tok.analyzer.is_some())
--            .unwrap_or_default();
--        // One unit per quoted phrase / bare word. The analyzer decides what a
--        // `"a b"` group tokenises to, so quotes are stripped first.
--        let units: Vec<(bool, Vec<String>, f64, u32)> = query_units(&query)
--            .into_iter()
--            .map(|(phrase, text, boost, slop)| {
--                (phrase, tokenize_text(&text, &tokenizer), boost, slop)
--            })
--            .filter(|(_, toks, _, _)| !toks.is_empty())
--            .collect();
--        // One entry per matched column: `(schema index, field boost, tokeniser)`.
--        // `similarity=boolean` scores each field on its own, so a `keyword`
--        // column next to a `standard` one must not share the other's analyzer.
--        let field_specs: Vec<(usize, f64, TextTokenizer)> = m
--            .column
--            .split(',')
--            .filter_map(|spec| {
--                let name = spec
--                    .split('^')
--                    .next()
--                    .unwrap_or(spec)
--                    .split('@')
--                    .next()
--                    .unwrap_or(spec)
--                    .trim();
--                let boost = spec
--                    .split('^')
--                    .nth(1)
--                    .and_then(|v| v.trim().parse::<f64>().ok())
--                    .unwrap_or(1.0);
--                let ci = schema.iter().position(|s| s == name)?;
--                Some((ci, boost, self.index_tokenizer(table, name)))
--            })
--            .collect();
--        let terms: Vec<String> = units
--            .iter()
--            .flat_map(|(_, u, _, _)| u.iter().cloned())
--            .collect();
--        if terms.is_empty() {
--            return Ok((Vec::new(), hidden.to_vec()));
--        }
--        let min_should = params
--            .split(';')
--            .filter_map(|p| p.split_once('='))
--            .find(|(k, _)| k.trim().eq_ignore_ascii_case("minimum_should_match"))
--            .map(|(_, v)| minimum_should_match(v.trim(), terms.len()))
--            .unwrap_or(1);
--        // With `operator=and`, each OR-separated group is a clause: a run of
--        // several words must appear as a phrase (iresearch's `AndQuery`).
--        let min_should = if require_all { units.len() } else { min_should };
-         let topn = parse_topn_param(&params).or(topn_positional).unwrap_or(10);
-         // `block_max=…`: the reference's `EarlyTermAlgo` switch
-         // (`bound_select_statement_impl.cpp:168-183`). The port has one block-max
-@@ -8954,7 +8894,14 @@ impl Engine {
-         // (`bound_select_statement_impl.cpp:200-210`), so the query string is
-         // analysed into terms instead of being parsed. `TO BE OR NOT` with
-         // `operator=and` is four ANDed terms, not a boolean expression.
--        if !has_operator_opt && super::text_query::has_query_syntax(&query) {
-+        let msm_spec = super::state::search_option(&params, "minimum_should_match");
-+        // Parse once per field with its own analyzer. Both the percentage and
-+        // the matching clauses must refer to the same expanded query tree.
-+        let multi_field_msm = !boolean && cols.len() > 1 && msm_spec.is_some();
-+        if query.trim().is_empty() {
-+            return Ok((Vec::new(), hidden.to_vec()));
-+        }
-+        if multi_field_msm || (!has_operator_opt && super::text_query::has_query_syntax(&query)) {
-             // `similarity=boolean` has no definition on the tree path (it scores
-             // each field separately and counts matched terms, which is the WAND
-             // path's channel), so it stays an error instead of being silently
-@@ -8980,6 +8927,14 @@ impl Engine {
-             let allowed = self
-                 .allowed_rows(table, pred, in_filter.as_ref(), opt_filter.as_ref(), &dead)
-                 .await?;
-+            use crate::invertedindex::search::query_builder::OperatorOption;
-+            let operator = if require_all {
-+                OperatorOption::And
-+            } else if has_operator_opt {
-+                OperatorOption::Or
-+            } else {
-+                OperatorOption::InfinitySyntax
-+            };
-             if let Some(hits) = s
+         Ok(res)
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/text_query.rs` (modified, +155/-22)
+**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +46/-0)
 ```diff
-@@ -72,45 +72,73 @@ pub(crate) fn has_query_syntax(query: &str) -> bool {
-     matches!(token.as_str(), "AND" | "OR" | "NOT") || token.contains(':')
+@@ -10487,6 +10487,43 @@ pub(crate) fn delim_token_spans(text: &str, delims: &[char]) -> Vec<(usize, usiz
+     out
  }
  
-+/// Acquire each physical index once, in the same order for every multi-field
-+/// reader. Otherwise queued writers can make two opposite read orders deadlock.
-+pub(crate) struct LockedTextIndexes<'a>(
-+    HashMap<usize, tokio::sync::RwLockReadGuard<'a, crate::TextIndex>>,
-+);
++/// The analyzer `PhysicalProject` highlights a full-text field with. The
++/// reference binds `rag-coarse` to every highlighted field, whatever analyzer
++/// its index was created with (`bound_select_statement_impl.cpp:302`), and
++/// enables positions on it (`physical_project_impl.cpp:120-129`): only then are
++/// a term's `word_offset`/`end_offset` byte offsets into the text. The field's
++/// own analyzer cannot stand in. Without positions RAG reports the term's
++/// ordinal and 0, the other families report ordinals, and fine-grained RAG
++/// reports the length of the normalized token, not of its text.
++///
++/// Fails the statement when the RAG resources cannot be loaded, as the reference
++/// does (`physical_project_impl.cpp:121-123`); see [`rag_load_error`].
++pub(crate) fn highlight_analyzer() -> Result<analyzer::Analyzer> {
++    let mut rag = analyzer::AnalyzerPool::instance()
++        .get_rag_coarse()
++        .map_err(rag_load_error)?;
++    // The pool hands out a copy of its prototype, so this never reaches the
++    // analyzer an index or a query uses.
++    rag.set_enable_position(true);
++    Ok(analyzer::Analyzer::Rag(rag))
++}
 +
-+impl<'a> LockedTextIndexes<'a> {
-+    pub(crate) async fn read(indexes: impl IntoIterator<Item = &'a SharedTextIndex>) -> Self {
-+        let mut ordered: Vec<_> = indexes.into_iter().collect();
-+        ordered.sort_unstable_by_key(|index| std::sync::Arc::as_ptr(index) as usize);
-+        ordered.dedup_by(|a, b| std::sync::Arc::ptr_eq(a, b));
-+        let mut guards = HashMap::with_capacity(ordered.len());
-+        for index in ordered {
-+            guards.insert(std::sync::Arc::as_ptr(index) as usize, index.read().await);
++/// `RAGAnalyzer::Load`'s status as the reference words it: 3079 with the bare
++/// path of a missing resource, or with the fixed text for the resource that did
++/// not load (`rag_analyzer_impl.cpp:823-892`). A poisoned pool has no
++/// counterpart there and is not an analyzer file error.
++pub(crate) fn rag_load_error(error: analyzer::RagError) -> Error {
++    match error {
++        analyzer::RagError::MissingFile(path) => {
++            Error::InvalidAnalyzerFile(path.display().to_string())
 +        }
-+        Self(guards)
-+    }
-+
-+    pub(crate) fn get(&self, index: &SharedTextIndex) -> &crate::TextIndex {
-+        &self.0[&(std::sync::Arc::as_ptr(index) as usize)]
++        analyzer::RagError::Load { reference, .. } => {
++            Error::InvalidAnalyzerFile(reference.to_string())
++        }
++        analyzer::RagError::Poisoned => Error::Unexpected(error.to_string()),
 +    }
 +}
 +
- /// `TermLookup` over a table's full-text columns.
- ///
--/// A leaf resolves to a materialised `TermDocIterator`/`PhraseDocIterator`, so
--/// the returned iterator owns its postings and the index lock is only held for
--/// the duration of the lookup.
--pub(crate) struct TextTermLookup {
-+/// Wait for the selected indexes before resolving leaves. Materialised iterators
-+/// own their postings and can release these guards before ranking.
-+pub(crate) struct TextTermLookup<'a> {
-     /// Column name (`m.column` entry, boost stripped) to its index.
--    indexes: HashMap<String, SharedTextIndex>,
-+    fields: &'a HashMap<String, SharedTextIndex>,
-+    guards: LockedTextIndexes<'a>,
-     delta_term: f64,
-     delta_phrase: f64,
-     /// `bm25_param_k1` / `bm25_param_b`.
-     k1: f64,
-     b: f64,
- }
- 
--impl TextTermLookup {
--    pub(crate) fn new(
--        indexes: HashMap<String, SharedTextIndex>,
-+impl<'a> TextTermLookup<'a> {
-+    pub(crate) async fn new(
-+        indexes: &'a HashMap<String, SharedTextIndex>,
-         delta_term: f64,
-         delta_phrase: f64,
-         bm25: (f64, f64),
-     ) -> Self {
-+        let guards = LockedTextIndexes::read(indexes.values()).await;
-         Self {
--            indexes,
-+            fields: indexes,
-+            guards,
-             delta_term,
-             delta_phrase,
-             k1: bm25.0,
-             b: bm25.1,
-         }
+ /// `Highlighter::GetHighlight`: analyses the query and the document with
+ /// `analyzer`. ASCII query terms match the analyzer's own token stream
+ /// (`GetASCIIWordHighlight`); non-ASCII terms match as substrings
+@@ -10567,6 +10604,15 @@ pub(crate) fn apply_highlight_matches(text: &str, mut matches: Vec<(usize, usize
+     if matches.is_empty() {
+         return text.to_string();
      }
-+
-+    fn index(&self, column: &str) -> Option<&crate::TextIndex> {
-+        Some(self.guards.get(self.fields.get(column)?))
-+    }
- }
- 
--impl TermLookup for TextTermLookup {
-+impl TermLookup for TextTermLookup<'_> {
-     /// `TermQueryNode::CreateSearch` (`query_builder_impl.cpp`): one term's
-     /// posting list, scored by `TermDocIterator` (BM25 with the column's corpus
-     /// statistics).
-     fn lookup(&self, column: &str, term: &str, boost: f64) -> Option<Box<dyn DocIterator>> {
--        let index = self.indexes.get(column)?;
--        let text = index.try_read().ok()?;
-+        let text = self.index(column)?;
-         // `TextIndex::merge` is the port's `ColumnIndexReader::Lookup`: every
-         // sealed segment plus the unsealed tail, with stale duplicates resolved.
-         let merged = text.merge(&[term.to_string()]);
-@@ -145,8 +173,7 @@ impl TermLookup for TextTermLookup {
-         slop: u32,
-         boost: f64,
-     ) -> Option<Box<dyn DocIterator>> {
--        let index = self.indexes.get(column)?;
--        let text = index.try_read().ok()?;
-+        let text = self.index(column)?;
-         let mut postings: Vec<PhrasePostings> = Vec::with_capacity(terms.len());
-         let mut rows: HashSet<u64> = HashSet::new();
-         for term in terms {
-@@ -182,9 +209,6 @@ impl TermLookup for TextTermLookup {
-             .with_bm25(self.k1, self.b),
-         ))
-     }
--
--    // The block-max WAND path is the fast path and stays in `statements.rs`; a
--    // tree query is not a flat OR of term leaves.
- }
- 
- /// `rank_features=<col>^<tag>^<weight>`: each listed tag's per-row index
-@@ -213,6 +237,89 @@ impl RankFeatureScores {
-     }
- }
- 
-+/// Stream a flat, field-expanded OR through block-max WAND. Resolve the share
-+/// before removing leaves with empty postings: they still count in the query.
-+#[allow(clippy::too_many_arguments)]
-+pub(crate) fn flat_or_hits(
-+    tree: &QueryNode,
-+    lookup: &TextTermLookup<'_>,
-+    msm: &str,
-+    topn: usize,
-+    dead: &common::RowBitmap,
-+    allowed: Option<&crate::engine::wand::DocFilter>,
-+    threshold: Option<f64>,
-+    bm25: (f64, f64),
-+    delta: f64,
-+    naive_scan: bool,
-+) -> Option<Vec<(u64, f64)>> {
-+    use crate::engine::wand::{BlockMaxWandIterator, Bm25Ranker, WandMode};
-+    use crate::{WandField, WandStream, WandUnit};
-+
-+    let QueryNode::Or(leaves) = tree.clone().optimize().ok()? else {
-+        return None;
-+    };
-+    let min
-```
-
-**File**: `rust_engine/crates/executor/src/invertedindex/search/blockmax_wand_iterator.rs` (modified, +21/-30)
-```diff
-@@ -537,6 +537,7 @@ pub(crate) struct BlockMaxWandIterator<'a> {
-     filter: Option<&'a DocFilter>,
-     k: usize,
-     min_should: usize,
-+    count_field_clauses: bool,
-     mode: WandMode,
-     ranker: Bm25Ranker,
-     cursors: Vec<Cursor<'a>>,
-@@ -575,8 +576,7 @@ pub(crate) struct BlockMaxWandIterator<'a> {
-     prefix: Vec<usize>,
-     /// Score every candidate instead of pruning (the reference's
-     /// `EarlyTermAlgo::kNaive`, i.e. `block_max=false`): no pivot, no block
--    /// bound, no early termination. It exists to measure what the pruning is
--    /// worth, and is never selected unless asked for.
-+    /// bound, no early termination. Signed weights also require this mode.
-     naive: bool,
-     /// Top-k, sorted by score (desc) then doc id (asc), like the scan path.
-     best: Vec<(u64, f64)>,
-@@ -687,12 +687,16 @@ impl<'a> BlockMaxWandIterator<'a> {
-         order.sort_unstable();
-         let order_scratch = vec![0u128; order.len()];
-         let num_cursors = cursors.len();
-+        // A document can skip a negative clause and score zero for it. Adding
-+        // its negative bound would let WAND prune a qualifying document.
-+        let naive = cursors.iter().any(|cursor| cursor.weight < 0.0);
-         Self {
-             fields: field_count,
-             dead,
-             filter: None,
-             k,
-             min_should,
-+            count_field_clauses: mode == WandMode::Boolean,
-             mode,
-             ranker,
-             cursors,
-@@ -703,7 +707,7 @@ impl<'a> BlockMaxWandIterator<'a> {
-             prefix_len: 0,
-             total_upper,
-             prefix: Vec::new(),
--            naive: false,
-+            naive,
-             best: Vec::new(),
-             threshold: f32::NEG_INFINITY,
-             doc_id: None,
-@@ -858,21 +862,21 @@ impl<'a> BlockMaxWandIterator<'a> {
-         }
-     }
- 
--    /// How many query units the current candidate matched, in [`Self::offer`]'s
--    /// definition: distinct terms for BM25, `(field, term)` pairs for boolean.
--    #[cfg(test)]
-+    /// Each cursor in an expanded OR represents a separate field clause.
-+    pub fn with_field_clauses(mut self) -> Self {
-+        self.count_field_clauses = true;
-+        self
-+    }
-+
-     fn matched_units(&self) -> usize {
--        match self.mode {
--            WandMode::Bm25 => {
--                let mut seen = HashSet::new();
--                for &entry in &self.order[..self.prefix_len] {
--                    let i = (entry & 0xffff_ffff) as usize;
--                    seen.insert(self.cursors[i].term);
--                }
--                seen.len()
--            }
--            WandMode::Boolean => self.prefix_len,
-+        if self.count_field_clauses || self.min_should <= 1 {
-+            return self.prefix_len;
-         }
-+        self.order[..self.prefix_len]
++    // Checked before the merge, which would fold a reversed span into its
++    // neighbour instead of failing on it. `is_char_boundary` is false past the
++    // end, so this also keeps every span inside the text.
++    debug_assert!(
++        matches
 +            .iter()
-+            .map(|entry| self.cursors[(*entry & 0xffff_ffff) as usize].term)
-+            .collect::<HashSet<_>>()
-+            .len()
-     }
- 
-     /// The document and exact score `step` stopped on.
-@@ -1031,20 +1035,7 @@ impl<'a> BlockMaxWandIterator<'a> {
-     /// Keeps the candidate if it survives minimum_should_match, the tombstone
-     /// filter and the k-th score (ties broken by the smaller doc id).
-     fn offer(&mut self, doc_id: u64, score: f64) {
--        // minimum_should_match: BM25 counts distinct query units across fields;
--        // boolean counts every (field, term) match.
--        let matched = match self.mode {
--            WandMode::Bm25 => {
--                let mut seen = HashSet::new();
--                for &entry in &self.order[..self.prefix_len] {
--                    let i = (entry & 0xffff_ffff) as usize;
--                    seen.insert(self.cursors[i].term);
--                }
--                seen.len()
--            }
--            WandMode::Boolean => self.prefix_len,
--        };
--        if matched < self.min_should.max(1) || self.dead.contains(doc_id) {
-+        if self.matched_units() < self.min_should.max(1) || self.dead.contains(doc_id) {
-             return;
-         }
-         let better = if self.best.len() < self.k {
++            .all(|&(a, b)| a <= b && text.is_char_boundary(a) && text.is_char_boundary(b)),
++        "highlight spans must be character ranges of the text: {matches:?}"
++    );
+     matches.sort_unstable();
+     let mut merged: Vec<(usize, usize)> = Vec::new();
+     for (a, b) in matches {
 ```
 
-**File**: `rust_engine/crates/executor/src/invertedindex/search/query_builder.rs` (modified, +71/-55)
+**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +7/-2)
 ```diff
-@@ -33,15 +33,14 @@
- //! than one analysed term becomes a phrase carrying `~slop` (default 0), while
- //! an unquoted run becomes an `OR` of its terms.
- 
--use std::collections::HashMap;
-+use std::collections::{HashMap, HashSet};
- 
- use crate::query_builder::{
-     DocIterator, PhraseDocIterator, PhrasePostings, PhraseQueryNode, QueryNode, TermDocIterator,
-     TermLookup, TermQueryNode,
- };
- use crate::tokenize_index_positions;
- use crate::TextTokenizer;
--use analyzer::{Analyzer, AnalyzerPool, WhitespaceAnalyzer};
- 
- /// The reference's `FulltextQueryOperatorOption`. `InfinitySyntax` runs the
- /// query-string grammar; `Or`/`And` analyze the whole query text and combine
-@@ -88,6 +87,7 @@ pub struct SearchDriver {
-     /// `column -> index -> analyzer`; an empty inner map means `standard`.
-     field2analyzer: HashMap<String, HashMap<String, String>>,
-     default_field: String,
-+    default_index_aliases: HashSet<String>,
-     operator_option: OperatorOption,
- }
- 
-@@ -99,10 +99,16 @@ impl SearchDriver {
-         Self {
-             field2analyzer,
-             default_field: default_field.into(),
-+            default_index_aliases: HashSet::new(),
-             operator_option: OperatorOption::InfinitySyntax,
-         }
-     }
- 
-+    pub(crate) fn with_default_index_aliases(mut self, aliases: HashSet<String>) -> Self {
-+        self.default_index_aliases = aliases;
-+        self
-+    }
-+
-     pub fn with_operator(mut self, operator_option: OperatorOption) -> Self {
-         self.operator_option = operator_option;
-         self
-@@ -154,31 +160,35 @@ impl SearchDriver {
-     ) -> Result<QueryNode, QueryParseError> {
-         let (field, index) = split_field_index(default_field);
-         let analyzer_name = self.analyzer_name(&field, &index);
--        if analyzer_name != "keyword" && self.operator_option == OperatorOption::InfinitySyntax {
-+        if !is_keyword(&analyzer_name) && self.operator_option == OperatorOption::InfinitySyntax {
-             let tokens = lex(query)?;
-             Parser::new(tokens, self, default_field).parse_top()
-         } else {
-             // Analyze the whole query text and combine the terms with the
-             // configured operator (`SearchDriver::ParseSingle`'s else branch).
--            let terms = root_terms(self.analyzer_terms(&analyzer_name, query)?);
-+            let terms = root_terms(self.analyzer_terms(&analyzer_name, query));
-             if terms.is_empty() {
-                 return Err(QueryParseError::EmptyQuery);
-             }
-+            if is_keyword(&analyzer_name) {
-+                return Ok(QueryNode::Keyword {
-+                    column: self.lookup_column(default_field).to_owned(),
-+                    terms: terms.into_iter().map(|(text, _)| text).collect(),
-+                    boost: 1.0,
-+                });
-+            }
-             let nodes: Vec<QueryNode> = terms
-                 .into_iter()
-                 .map(|(term, _)| {
-                     QueryNode::Term(TermQueryNode {
--                        column: field.clone(),
-+                        column: self.lookup_column(default_field).to_owned(),
-                         term,
-                         boost: 1.0,
-                     })
-                 })
-                 .collect();
--            if nodes.len() == 1 && analyzer_name != "keyword" {
-+            if nodes.len() == 1 {
-                 Ok(nodes.into_iter().next().expect("length checked"))
--            } else if analyzer_name == "keyword" {
--                // `KeywordQueryNode`: every term matches any of the children.
--                Ok(QueryNode::Or(nodes))
-             } else {
-                 match self.operator_option {
-                     OperatorOption::And => Ok(QueryNode::And(nodes)),
-@@ -188,6 +198,22 @@ impl SearchDriver {
-         }
-     }
- 
-+    fn lookup_column<'a>(&self, spec: &'a str) -> &'a str {
-+        // A column-only lookup (the row evaluator) keys all postings by column.
-+        // In the catalog, only the default index shares the bare column's postings.
-+        if let Some((column, _)) = spec.split_once('@') {
-+            if self.default_index_aliases.contains(spec)
-+                || self
-+                    .field2analyzer
-+                    .get(column)
-+                    .is_some_and(|names| names.len() == 1 && names.contains_key(""))
-+            {
-+                return column;
-+            }
-+        }
-+        spec
-+    }
-+
-     /// `GetAnalyzerName`: the analyzer of `index` on `field`, defaulting to
-     /// `standard`. With no index named, a sparse-gram analyzer is skipped so a
-     /// regular analyzer is preferred (as `IndexReader::GetDefaultIndexName`).
-@@ -198,6 +224,9 @@ impl SearchDriver {
-         if index2analyzer.is_empty() {
-             return "standard".to_string();
-         }
-+        if let Some(name) = index2analyzer.get(index) {
-+            return name.clone();
-+        }
-         if index.is_empty() {
-             let mut first_analyzer = String::new();
- 
+@@ -9018,8 +9018,13 @@ impl Engine {
+                         // the same per-family suffix rules (including the
+                         // `strtol` prefix of `ngram-<n>`).
+                         let a = v.trim().trim_matches(|c| c == '\'' || c == '"');
+-                        if !analyzer::is_constructible_analyzer_name(a) {
+-                            return Err(Error::Invalid(analyzer::unsupported_analyzer_message(a)));
++                        if let Err(error) = analyzer::parse_analyzer_name(a) {
++                            return Err(match error {
++                                analyzer::AnalyzerNameError::NotFound(why) => Error::Invalid(why),
++                                analyzer::AnalyzerNameError::Invalid(why) => {
++                                    Error::InvalidAnalyzerName(why)
++                                }
++                            });
+                         }
+                     }
+                 }
 ```
 
 ---
 
-### Incident Patch 2: `aab3a6dd` (2026-11-30)
-**Commit Message**: rust_engine: bound the Rust engine's query, commit and crash paths: no committed row goes missing, no writer waits on a checkpoint (#3597)
+### Incident Patch 2: `061649db` (2026-12-01)
+**Commit Message**: fix(rust-engine): audit of the port against the C++ reference, with the repairs (#3604)
 
-**File**: `rust_engine/Cargo.lock` (modified, +1/-0)
+**File**: `.github/mergify.yml` (modified, +5/-4)
 ```diff
-@@ -559,6 +559,7 @@ dependencies = [
-  "server",
-  "sqllogictest",
-  "storage",
-+ "tokio",
-  "txn",
- ]
- 
+@@ -7,6 +7,9 @@ pull_request_rules:
+     conditions:
+       # Mergify receives an PR event(`opened`, `reopened` and etc.), does some actions(`queue` here) if following conditions are all true.
+       - "#approved-reviews-by>=2"
++      # `tests` is the workflow name of .github/workflows/tests.yml; the
++      # earlier `debug_tests` / "release_tests and benchmark" conditions named
++      # checks no workflow produces, so the rule could never fire.
+       - "check-success=tests"
+     actions:
+       queue:
+@@ -15,10 +18,8 @@ queue_rules:
+     queue_conditions:
+       # Mergify receives `queue` or `requeue` command, queues the PR if following conditions are all true.
+       - "#approved-reviews-by>=1"
+-      - "check-success=debug_tests"
+-      - "check-success=release_tests and benchmark"
++      - "check-success=tests"
+     merge_conditions:
+-      - "check-success=debug_tests"
+-      - "check-success=release_tests and benchmark"
++      - "check-success=tests"
+     merge_method: squash
+     update_method: rebase
 ```
 
-**File**: `rust_engine/Cargo.toml` (modified, +3/-0)
+**File**: `.github/pull_request_template.md` (modified, +52/-1)
 ```diff
-@@ -84,6 +84,9 @@ tokio = { version = "1", default-features = false, features = [
-     # `tokio::fs::*`: the server's `SHOW` handlers stat the block mirror; the
-     # async form keeps the reactor thread out of the syscall.
-     "fs",
-+    # `tokio::signal`: the CLI takes SIGTERM/SIGINT so a supervisor's stop
-+    # reaches the shutdown dump instead of killing the process first.
-+    "signal",
- ] }
- common = { path = "crates/common" }
- storage = { path = "crates/storage" }
+@@ -1 +1,52 @@
+-### Summary
+\ No newline at end of file
++## Summary
++
++<!--
++Keep this concise. Short bullets for the change, a small table when comparing
++results, and for a behaviour change, compare this branch with `main` on the
++same input. Say why the change matters and how you validated it.
++
++Do not paste model transcripts, long logs, or stack traces here - link a gist
++or wrap it in <details>.
++
++- fixes: #<issue>
++-->
++
++## Tests
++
++- [ ] Unit Test
++- [ ] Logic Test (`.slt` under `test/sql/`)
++- [ ] Python SDK / restart test (`python/`)
++- [ ] Benchmark
++- [ ] No Test - _explain why_
++
++## Type of change
++
++- [ ] Bug fix
++- [ ] Feature or behaviour change
++- [ ] Performance improvement
++- [ ] Refactor or cleanup
++- [ ] Tests, CI, or build
++- [ ] Dependency or tooling update
++- [ ] Documentation
++- [ ] Other — describe in Summary
++
++## Compatibility
++
++- [ ] Breaking change — describe the impact and migration in Summary
++- [ ] Cross-engine: this touches the C++↔Rust on-disk format, and the
++      cross-engine gates still pass
++
++## AI assistance
++
++<!--
++See AI_POLICY.md. Agent-opened PRs are welcome, but a human on the author side
++must own the change.
++
++The responsible human is NOT the reviewer: it is the submitter-side owner who
++has read the diff, can explain each change, and answers questions during
++review.
++-->
++
++- AI usage: <!-- Describe the assistance and affected scope, without product/model/provider names, or write "None" -->
++- Responsible human: <!-- @github-id - author-side owner -->
++- [ ] The responsible human has read every line of this diff and can explain each change
 ```
 
-**File**: `rust_engine/crates/cli/Cargo.toml` (modified, +3/-0)
+**File**: `.github/scripts/check_pr_ai_assistance.py` (added, +290/-0)
 ```diff
-@@ -24,6 +24,9 @@ txn.workspace = true
- parser.workspace = true
- executor.workspace = true
- server.workspace = true
-+# `tokio::select!` and `tokio::signal::*` for the shutdown path: the supervisor's
-+# stop has to interrupt the accept loop, not the process.
-+tokio.workspace = true
- # The `.slt` parser and validator the reference's own runner is built from; the
- # conformance command drives the engine through it, so there is one
- # implementation of the format, not two.
-```
-
-**File**: `rust_engine/crates/cli/src/config.rs` (modified, +32/-0)
-```diff
-@@ -187,6 +187,19 @@ pub struct Config {
-     unsealed_reclaim_interval: u64,
-     /// `[buffer] unsealed_max_tables_per_round`: `0` means no limit.
-     unsealed_max_tables_per_round: u64,
-+    /// `[buffer] unsealed_max_tail_age` in seconds: how long a table's
-+    /// unsealed rows may sit before a reclaim round dumps them, whatever the
-+    /// byte quota says. `0` disables the age trigger.
-+    ///
-+    /// This is the key that caps the **gap a restart has to rebuild**
-+    /// (`docs/checkpoint.md` R2). It is separate from the quota because a
-+    /// lightly written table never crosses the quota and would otherwise
-+    /// accumulate a tail for the whole session.
-+    unsealed_max_tail_age: u64,
-+    /// `[buffer] recovery_budget` in seconds: how long the open path may spend
-+    /// filling index gaps before leaving the rest to the query path's exact
-+    /// scan. `0` means no bound, which is the desktop default.
-+    recovery_budget: u64,
- 
-     checkpoint_interval: u64,
-     wal_compact_threshold: i64,
-@@ -254,6 +267,8 @@ impl Default for Config {
-             mem_index_memory_quota: None,
-             unsealed_reclaim_interval: 30,
-             unsealed_max_tables_per_round: 100,
-+            unsealed_max_tail_age: 60,
-+            recovery_budget: 0,
-             checkpoint_interval: DEFAULT_CHECKPOINT_INTERVAL_SECS,
-             wal_compact_threshold: 1024 * 1024 * 1024,
-             wal_flush: txn::DEFAULT_WAL_FLUSH.as_str().into(),
-@@ -482,6 +497,10 @@ impl Config {
-             ("buffer", "unsealed_max_tables_per_round") => {
-                 self.unsealed_max_tables_per_round = integer()? as u64
-             }
-+            ("buffer", "unsealed_max_tail_age") => {
-+                self.unsealed_max_tail_age = parse_time_info(&string())?
-+            }
-+            ("buffer", "recovery_budget") => self.recovery_budget = parse_time_info(&string())?,
-             ("buffer", "result_cache") => self.result_cache = string(),
-             ("buffer", "cache_result_capacity") => self.cache_result_capacity = integer()? as u64,
-             ("wal", "wal_dir") => self.wal_dir = string(),
-@@ -694,6 +713,14 @@ impl Config {
-     pub fn unsealed_max_tables_per_round(&self) -> u64 {
-         self.unsealed_max_tables_per_round
-     }
-+    /// `[buffer] unsealed_max_tail_age` in seconds; `0` disables the age bound.
-+    pub fn unsealed_max_tail_age(&self) -> u64 {
-+        self.unsealed_max_tail_age
-+    }
-+    /// `[buffer] recovery_budget` in seconds; `0` means no bound.
-+    pub fn recovery_budget(&self) -> u64 {
-+        self.recovery_budget
-+    }
-     /// `[buffer] buffer_manager_size` in bytes.
-     /// `[buffer] buffer_manager_size` in bytes.
-     ///
-@@ -809,6 +836,11 @@ impl Config {
-                 "unsealed_max_tables_per_round",
-                 self.unsealed_max_tables_per_round.to_string(),
-             ),
-+            (
-+                "unsealed_max_tail_age",
-+                format!("{}s", self.unsealed_max_tail_age),
-+            ),
-+            ("recovery_budget", format!("{}s", self.recovery_budget)),
-             ("mem_index_capacity", self.mem_index_capacity.to_string()),
-             ("lru_num", self.lru_num.to_string()),
-             ("temp_dir", self.temp_dir.clone()),
-```
-
-**File**: `rust_engine/crates/cli/src/main.rs` (modified, +72/-5)
-```diff
-@@ -283,17 +283,70 @@ async fn serve_from_config(path: Option<&str>, maintenance: bool) -> common::Res
-         }
-         Err(e) => eprintln!("postgres front end disabled: {e}"),
-     }
--    let server = server::Server::bind_with_engine(&addr, engine)?;
-+    let server = server::Server::bind_with_engine(&addr, engine.clone())?;
-     println!("serving on {}", server.local_addr()?);
-     // The Thrift front end is awaited **in place**: this future is the main
-     // task, so its accept loop and the other two front ends share the workers
--    // without a second entry into the runtime.
--    server.serve().await;
--    // `serve` returns only after SIGINT/SIGTERM stopped the accept loop and the
--    // live connections finished; there is nothing left to serve.
-+    // without a second entry into the runtime. `select!` rather than a bare
-+    // `.await`: SIGTERM's default disposition kills the process before anything
-+    // after the await could run, so the signal has to stop the accept loop for
-+    // the shutdown below to be reachable at all.
-+    tokio::select! {
-+        _ = server.serve() => {}
-+        _ = shutdown_signal() => {}
-+    }
-+    // The embedded host's shutdown, which a server did not have
-+    // (`docs/checkpoint.md` §5 item 6). Without it a stopped server's last
-+    // writes stay in memory: the next open replays them from the WAL and
-+    // rebuilds them into every index, and a table the reclaim round never had to
-+    // touch carries the whole session's gap.
-+    if engine.has_work_since_checkpoint().await {
-+        engine.set_flush_dumps_mem_index(true);
-+        if let Err(e) = engine.flush().await {
-+            eprintln!("shutdown: final checkpoint failed: {e}");
-+        }
-+    }
-+    // The secondary tails, always: writing one reads no row, and sealing it is
-+    // what lets the next open skip a scan of the whole table.
-+    engine.dump_secondary_indexes().await;
-+    // `WalManager::Cleanup` is the only path that removes a sealed segment, and
-+    // normally the background trigger runs it. Stopping is the other moment it
-+    // matters: without it the log keeps every segment it ever wrote.
-+    if let Err(e) = engine.cleanup().await {
-+        eprintln!("shutdown: final cleanup failed: {e}");
-+    }
-     Ok(())
- }
- 
-+/// Resolves on SIGINT or SIGTERM, whichever arrives first.
-+///
-+/// A supervisor stops a server with SIGTERM, and the default disposition ends
-+/// the process immediately - which is why the shutdown dump was unreachable.
-+/// The handler is installed when this future is first polled, i.e. after the
-+/// front ends are bound.
-+async fn shutdown_signal() {
-+    #[cfg(unix)]
-+    {
-+        use tokio::signal::unix::{signal, SignalKind};
-+        let (Ok(mut term), Ok(mut int)) = (
-+            signal(SignalKind::terminate()),
-+            signal(SignalKind::interrupt()),
-+        ) else {
-+            // Without a handler the process keeps the default behaviour, which
-+            // is exactly what it did before this function existed.
-+            return std::future::pending::<()>().await;
-+        };
-+        tokio::select! {
-+            _ = term.recv() => {}
-+            _ = int.recv() => {}
-+        }
-+    }
-+    #[cfg(not(unix))]
-+    {
-+        let _ = tokio::signal::ctrl_c().await;
-+    }
+@@ -0,0 +1,290 @@
++#!/usr/bin/env python3
++"""Validate the `## AI assistance` section of a PR (PR Assistant `ai_assistance` job).
++
++The section is not a formality: it names the human who owns the diff. This
++script checks the **rendered** body, not the Markdown source, so HTML comments,
++bold text, `<details>`, or a differently-spelled checkbox cannot pass. It
++requires:
++
++  * exactly one visible `## AI assistance` heading;
++  * immediately after it, a `<ul>` with exactly three `<li>` items;
++  * item 1: `AI usage: <something>` (or exactly `None`);
++  * item 2: `Responsible human: @<login>`, where the account exists, is a
++    `User` (not a bot or organisation), and - for a human-authored PR - is the
++    PR author;
++  * item 3: the attestation text, verbatim, with its checkbox checked.
++
++Reads the payload from `GITHUB_EVENT_PATH`, writes `ai` = valid/invalid and
++`problems` to `GITHUB_OUTPUT`, and exits non-zero when the section is
++incomplete. Stdlib only.
++"""
++
++import json
++import os
++import re
++import sys
++import urllib.error
++import urllib.parse
++import urllib.request
++import uuid
++from dataclasses import dataclass, field
++from datetime import datetime
++from html.parser import HTMLParser
++
++REQUIRED_ATTESTATION = (
++    "The responsible human has read every line of this diff and can explain each change"
++)
++
++# The section became required on this date; PRs opened before it are grandfathered
++# so the gate can be rolled out without a flag day on open PRs.
++ENFORCED_FROM = datetime.fromisoformat("2026-12-02T00:00:00+00:00")
++
++VOID_ELEMENTS = {
++    "area",
++    "base",
++    "br",
++    "col",
++    "embed",
++    "hr",
++    "img",
++    "input",
++    "link",
++    "meta",
++    "param",
++    "source",
++    "track",
++    "wbr",
 +}
 +
- async fn configure_server(
-     engine: &Arc<Engine>,
-     text: &str,
-@@ -385,6 +438,20 @@ async fn configure_server(
-             engine.set_unsealed_max_tables_per_round(tables);
-         }
-     }
-+    // `[buffer] unsealed_max_tail_age`: the age bound that caps the gap a
-+    // restart has to rebuild (`docs/checkpoint.md` R2). An absent key keeps the
-+    // engine's 60 s; `"0s"` disables the trigger for a deployment that would
-+    // rather dump on size alone.
-+    if let Some(secs) = configured_interval(text, "unsealed_max_tail_age")? {
-+        engine.set_unsealed_max_tail_age(secs);
++
++@dataclass
++class Element:
++    tag: str
++    attrs: dict = field(default_factory=dict)
++    children: list = field(default_factory=list)
++
++
++class TreeBuilder(HTMLParser):
++    def __init__(self):
++        super().__init__(convert_charrefs=True)
++        self.root = Element("root")
++        self.stack = [self.root]
++
++    def handle_starttag(self, tag, attrs):
++        node = Element(tag.lower(), {k.lower(): v for k, v in attrs})
++        self.stack[-1].children.append(node)
++        if node.tag not in VOID_ELEMENTS:
++            self.stack.append(node)
++
++    def handle_startendtag(self, tag, attrs):
++        self.stack[-1].children.append(
++            Element(tag.lower(), {k.lower(): v for k, v in attrs})
++        )
++
++    def handle_endtag(self, tag):
++        tag = tag.lower()
++        for index in range(len(self.stack) - 1, 0, -1):
++            if self.stack[index].tag == tag:
++                self.stack = self.stack[:index]
++                return
++
++    def handle_data(self, data):
++        self.stack[-1].children.append(data)
++
++
++def normalize(text):
++    return " ".join(text.split())
++
++
++def text_of(node):
++    parts = []
++    for child in node.children:
++        parts.append(child if isinstance(child, str) else text_of(child))
++    return normalize("".join(parts))
++
++
++def elements(node, tag):
++    return [c for c in node.children if isinstance(c, Element) and c.tag == tag]
++
++
++def next_element(root, start):
++    for child in root.children[start:]:
++        if isinstance(child, str):
++            if child.strip():
++                return None
++            continue
++        return child
++    return None
++
++
++def validate_rendered(html):
++    builder = TreeBuilder()
++    builder.feed(html)
++    builder.close()
++    root = builder.root
++
++    headings = [
++        (i, c)
++        for i, c in enumerate(root.children)
++        if isinstance(c, Element)
++        and c.tag == "h2"
++        and text_of(c).casefold() == "ai assistance"
++    ]
++    if not headings:
++        return ["the visible `## AI assistance` section is missing"], None
++    if len(headings) > 1:
++        return [
++            "the PR must contain exactly one visible `## AI assistance` section"
++        ], None
++
++    index, _ = headings[0]
++    listing = next_element(root, index + 1)
++    if listing is None or listing.tag != "ul":
++        return [
++            "the `## AI assistance` heading must be followed by the required three-item list"
++        ], None
++
++    items = elements(listing, "li")
++    if len(items) != 3:
++        return ["the `## AI assistance` list must contain exactly three items"], None
++
++    problems = []
++    usage = re.fullmatch(r"AI usage:\s*(.+)", text_of(items[0]), re.IGNORECASE)
++    if not usage or not usage.group(1).strip():
++        problems.append("`AI usage:` is not filled in (write `None` if no AI was used)")
++
++    human = re.fullmatch(
++        r"Responsible human:\s*@([A-Za-z0-9-]+)", text_of(items[1]), re.IGNORECASE
++    )
++    if not human:
++        problems.append(
++            "`Responsible human:` must name a real GitHub user, e.g. `@octocat`"
++        )
++
++    boxes = [
++        d
++        for d in items[2].children
++        if isinstance(d, Element)
++   
+```
+
+**File**: `.github/scripts/check_pr_quality.py` (added, +162/-0)
+```diff
+@@ -0,0 +1,162 @@
++#!/usr/bin/env python3
++"""Check PR description writing quality (PR Assistant `quality` job).
++
++Enforces the writing bar from AI_POLICY.md: the author describes the concrete
++problem in their own words, concisely. Bloated descriptions, pasted
++log/stack dumps, repeated boilerplate, and a `## Summary` left at its template
++placeholder are rejected.
++
++The `## AI assistance` section is checked by the separate `ai_assistance` job;
++this script does not duplicate it.
++
++Reads the payload from `GITHUB_EVENT_PATH`, writes `quality` = valid/invalid and
++`problems` to `GITHUB_OUTPUT`. Exits non-zero when the description is below the
++bar. Stdlib only.
++"""
++
++import json
++import os
++import re
++import sys
++import uuid
++
++MAX_BODY_CHARS = 8000
++MIN_SUMMARY_CHARS = 30
++MAX_CODE_BLOCK_LINES = 60
++MAX_TOTAL_CODE_LINES = 120
++MAX_LINE_CHARS = 2000
++MIN_REPEAT_LINE_CHARS = 40
++MAX_LINE_REPEATS = 4
++
++
++def strip_html_comments(text):
++    return re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
++
++
++def code_block_stats(text):
++    """Return (longest fenced block in lines, total fenced lines)."""
++    longest = 0
++    total = 0
++    current = 0
++    in_block = False
++    for line in text.splitlines():
++        if line.strip().startswith("```"):
++            if in_block:
++                longest = max(longest, current)
++                total += current
++                current = 0
++                in_block = False
++            else:
++                in_block = True
++            continue
++        if in_block:
++            current += 1
++    if in_block:  # an unterminated fence still counts as a dump
++        longest = max(longest, current)
++        total += current
++    return longest, total
++
++
++def repeated_lines(text):
++    counts = {}
++    for raw in text.splitlines():
++        line = raw.strip()
++        if len(line) < MIN_REPEAT_LINE_CHARS:
++            continue
++        counts[line] = counts.get(line, 0) + 1
++    return [line for line, n in counts.items() if n >= MAX_LINE_REPEATS]
++
++
++def summary_text(body):
++    """Content of the `## Summary` section, with template comments removed."""
++    match = re.search(r"(?ms)^##\s+Summary\s*\n(.*?)(?=^##\s|\Z)", body)
++    if not match:
++        return ""
++    return strip_html_comments(match.group(1)).strip()
++
++
++def validate_body(body):
++    """Return a list of human-readable problems (empty when the body is fine)."""
++    problems = []
++    plain = strip_html_comments(body).strip()
++    if not plain:
++        return [
++            "the description is empty or contains only template comments - "
++            "state the problem in your own words"
++        ]
++
++    if len(summary_text(body)) < MIN_SUMMARY_CHARS:
++        problems.append(
++            "the `## Summary` section has no real content - state the root cause "
++            "or the user-visible problem and why this fix is correct, in at least "
++            "a sentence or two"
++        )
++    if len(body) > MAX_BODY_CHARS:
++        problems.append(
++            "the description is %d characters (limit %d) - long generated essays "
++            "are not reviewable; keep only what a human needs to understand the "
++            "change" % (len(body), MAX_BODY_CHARS)
++        )
++
++    longest, total = code_block_stats(body)
++    if longest > MAX_CODE_BLOCK_LINES or total > MAX_TOTAL_CODE_LINES:
++        problems.append(
++            "large pasted blocks detected (longest %d lines, total %d lines; "
++            "limits %d/%d) - move logs and stack traces to a gist or a "
++            "<details> block and keep the description short"
++            % (longest, total, MAX_CODE_BLOCK_LINES, MAX_TOTAL_CODE_LINES)
++        )
++    if any(len(line) > MAX_LINE_CHARS for line in body.splitlines()):
++        problems.append(
++            "a single line longer than %d characters was found - this looks like a "
++            "pasted dump; attach it as a file instead" % MAX_LINE_CHARS
++        )
++
++    dups = repeated_lines(body)
++    if dups:
++        problems.append(
++            'the same sentence appears %d+ times (e.g. "%s...") - repeated '
++            "boilerplate is a sign of unfiltered generated output"
++            % (MAX_LINE_REPEATS, dups[0][:60])
++        )
++    return problems
++
++
++def write_output(name, value):
++    path = os.environ.get("GITHUB_OUTPUT")
++    if not path:
++        return
++    delimiter = "ghadelimiter_%s" % uuid.uuid4().hex
++    with open(path, "a", encoding="utf-8") as output:
++        output.write("%s<<%s\n%s\n%s\n" % (name, delimiter, value, delimiter))
++
++
++def workflow_error(message):
++    escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
++    print("::error::%s" % escaped)
++
++
++def main():
++    event_path = os.environ.get("GITHUB_EVENT_PATH")
++    if not event_path:
++        raise RuntimeError("GITHUB_EVENT_PATH is not set")
++    with open(event_path, encoding="utf-8") as event_file:
++        event = json.load(event_file)
++
++    pull_request = event["
+```
+
+**File**: `.github/scripts/check_pr_title.py` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++#!/usr/bin/env python3
++"""Semantic PR title check (PR Assistant `title` job).
++
++A PR title must be `<type>(<scope>): <summary>`, where `<type>` is one of the
++allowed kinds and `<scope>` is optional and lowercase. The job also applies the
++label matching the type, so a PR can be triaged without reading it.
++
++Reads the `pull_request`/`pull_request_target` payload from
++`GITHUB_EVENT_PATH`; writes `title` = `semantic` / `not-semantic` and
++`labels` (comma-separated) to `GITHUB_OUTPUT`. Stdlib only, so it runs on a
++bare `ubuntu-latest` runner.
++"""
++
++import json
++import os
++import re
++import sys
++import uuid
++
++TYPES = ("feat", "fix", "refactor", "ci", "docs", "chore", "perf", "test")
++# `perf` and `test` are added to the upstream list because this repository
++# separates a benchmark-driven change from a behaviour change, and a test-only
++# PR from a CI-only one.
++LABELS = {
++    "feat": "pr-feature",
++    "fix": "pr-bugfix",
++    "refactor": "pr-refactor",
++    "ci": "pr-build",
++    "docs": "pr-doc",
++    "chore": "pr-chore",
++    "perf": "pr-performance",
++    "test": "pr-test",
++}
++
++TITLE_RE = re.compile(
++    r"^(?P<type>%s)(?:\((?P<scope>[a-z0-9-]+)\))?: (?P<summary>.+)$" % "|".join(TYPES)
++)
++
++GUIDANCE = """\
++Valid format:
++
++```
++fix(executor): keep the read timestamp on a resumed task
++  ^      ^            ^
++  |      |            +-> Summary in the imperative mood.
++  |      +-> Optional scope: lowercase letters, digits, hyphens.
++  +-------> Type: %s
++```
++""" % ", ".join(TYPES)
++
++
++def write_output(name, value):
++    path = os.environ.get("GITHUB_OUTPUT")
++    if not path:
++        return
++    delimiter = "ghadelimiter_%s" % uuid.uuid4().hex
++    with open(path, "a", encoding="utf-8") as output:
++        output.write("%s<<%s\n%s\n%s\n" % (name, delimiter, value, delimiter))
++
++
++def main():
++    event_path = os.environ.get("GITHUB_EVENT_PATH")
++    if not event_path:
++        raise RuntimeError("GITHUB_EVENT_PATH is not set")
++    with open(event_path, encoding="utf-8") as event_file:
++        event = json.load(event_file)
++
++    pull_request = event["pull_request"]
++    title = pull_request.get("title") or ""
++    draft = bool(pull_request.get("draft"))
++
++    match = TITLE_RE.match(title)
++    if not match:
++        # A draft may still be renamed; do not block it while it is being
++        # written, but report the state so the ready-for-review event re-checks.
++        if draft:
++            print("draft PR with a non-semantic title; skipping")
++            write_output("title", "semantic")
++            return 0
++        write_output("title", "not-semantic")
++        print("::error::PR title is not semantic: %s" % title)
++        print(GUIDANCE)
++        return 1
++
++    label = LABELS[match.group("type")]
++    labels = [label]
++    base = (pull_request.get("base") or {}).get("ref") or ""
++    if base.startswith("backport/"):
++        labels.append("pr-backport")
++    write_output("title", "semantic")
++    write_output("labels", ",".join(labels))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+```
+
+**File**: `.github/scripts/test_check_pr_ai_assistance.py` (added, +155/-0)
+```diff
+@@ -0,0 +1,155 @@
++#!/usr/bin/env python3
++"""Unit tests for check_pr_ai_assistance.py.
++
++Exercises `validate_rendered` against GitHub-flavoured HTML, so the Markdown
++source form does not matter: only what a reviewer would *see* does.
++"""
++
++import os
++import sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, HERE)
++
++import check_pr_ai_assistance as checker
++
++GOOD = """
++<h2>AI assistance</h2>
++<ul>
++<li>AI usage: An AI agent drafted the patch; I rewrote the error paths.</li>
++<li>Responsible human: <a href="https://github.com/octocat">@octocat</a></li>
++<li><input type="checkbox" checked disabled> The responsible human has read every line of this diff and can explain each change</li>
++</ul>
++"""
++
++
++def main():
++    failures = []
++
++    def expect(name, html, valid):
++        problems, _ = checker.validate_rendered(html)
++        if (not problems) == valid:
++            print("ok   %s" % name)
++        else:
++            failures.append(name)
++            print("FAIL %s -> %r" % (name, problems))
++
++    expect("a complete declaration passes", GOOD, True)
++
++    expect("no section fails", "<h2>Summary</h2><p>text</p>", False)
++
++    expect("a section without a list fails", "<h2>AI assistance</h2><p>none</p>", False)
++
++    expect(
++        "two items fails",
++        GOOD.replace(
++            "<li>AI usage: An AI agent drafted the patch; I rewrote the error paths.</li>",
++            "",
++        ),
++        False,
++    )
++
++    expect(
++        "two sections fails",
++        GOOD + "<h2>AI assistance</h2><ul><li>a</li><li>b</li><li>c</li></ul>",
++        False,
++    )
++
++    expect(
++        "an unfilled AI usage fails",
++        GOOD.replace(
++            "AI usage: An AI agent drafted the patch; I rewrote the error paths.",
++            "AI usage:",
++        ),
++        False,
++    )
++
++    expect("a bare name without @ fails", GOOD.replace("@octocat", "octocat"), False)
++
++    # The declaration has to name a real account that owns the change: a name
++    # that resolves to nothing, to a bot, or to somebody other than the author
++    # is not an owner.
++    def human(name, account, author, author_type="User"):
++        original = checker.api
++
++        def fake(method, path, payload=None):
++            if method == "GET" and path.startswith("/users/"):
++                if account is None:
++                    raise RuntimeError("HTTP Error 404: Not Found")
++                return account
++            return original(method, path, payload)
++
++        checker.api = fake
++        try:
++            return checker.check_responsible_human(
++                name, {"user": {"login": author, "type": author_type}}
++            )
++        finally:
++            checker.api = original
++
++    cases = [
++        ("the author passes", human("octocat", {"type": "User"}, "octocat"), None),
++        (
++            "an unknown account fails",
++            human("ghost", None, "octocat"),
++            "does not resolve",
++        ),
++        (
++            "a bot is not a human",
++            human("dependabot", {"type": "Bot"}, "dependabot", "Bot"),
++            "not a user account",
++        ),
++        (
++            "another account fails",
++            human("someone", {"type": "User"}, "octocat"),
++            "not the pull request's author",
++        ),
++        (
++            "a bot-authored PR may name a human",
++            human("octocat", {"type": "User"}, "infinity-bot", "Bot"),
++            None,
++        ),
++    ]
++    for name, problem, expected in cases:
++        ok = (problem is None and expected is None) or (
++            problem is not None and expected in problem
++        )
++        if ok:
++            print("ok   %s" % name)
++        else:
++            failures.append(name)
++            print("FAIL %s -> %r (expected %r)" % (name, problem, expected))
++
++    expect(
++        "an unchecked box fails", GOOD.replace("checked disabled", "disabled"), False
++    )
++
++    expect(
++        "reworded attestation fails",
++        GOOD.replace(
++            "read every line of this diff and can explain each change", "looked at it"
++        ),
++        False,
++    )
++
++    expect(
++        "an HTML comment cannot hide the real body",
++        "<!-- <h2>AI assistance</h2> -->\n" + GOOD,
++        True,
++    )
++
++    expect(
++        "a non-h2 heading does not count",
++        GOOD.replace("<h2>AI assistance</h2>", "<h3>AI assistance</h3>"),
++        False,
++    )
++
++    if failures:
++        print("\n%d failure(s)" % len(failures))
++        return 1
++    print("\nall AI assistance checks passed")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+```
+
+**File**: `.github/scripts/test_check_pr_quality.py` (added, +67/-0)
+```diff
+@@ -0,0 +1,67 @@
++#!/usr/bin/env python3
++"""Unit tests for check_pr_quality.py."""
++
++import os
++import sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, HERE)
++
++import check_pr_quality as checker
++
++GOOD = """\
++## Summary
++
++The reader took the read timestamp from a thread-local, so a statement that
++resumed on another worker saw a stale one and dropped the rows it had just
++written. It now travels in a task-local scope.
++
++## Tests
++
++- [x] Unit Test
++"""
++
++
++def main():
++    failures = []
++
++    def expect(name, body, valid):
++        problems = checker.validate_body(body)
++        got = not problems
++        if got == valid:
++            print("ok   %s" % name)
++        else:
++            failures.append(name)
++            print("FAIL %s -> %r" % (name, problems))
++
++    expect("a good description passes", GOOD, True)
++    expect("an empty body fails", "", False)
++    expect("a body of only comments fails", "<!-- template -->", False)
++    expect(
++        "a placeholder Summary fails",
++        "## Summary\n\n<!-- describe -->\n\n## Tests\n- [x] Unit Test\n",
++        False,
++    )
++    expect("a one-word Summary fails", "## Summary\n\nfix\n", False)
++
++    long_block = "## Summary\n" + ("A real sentence about the change. " * 4) + "\n```\n"
++    long_block += "".join("line %d\n" % i for i in range(200)) + "```\n"
++    expect("a 200-line code block fails", long_block, False)
++
++    repeated = "## Summary\n" + ("A real sentence about the change. " * 4) + "\n"
++    repeated += "this exact sentence is long enough to count as boilerplate\n" * 5
++    expect("repeated boilerplate fails", repeated, False)
++
++    oversized = "## Summary\n" + ("A real sentence about the change. " * 4) + "\n"
++    oversized += "x" * 9000
++    expect("an 9000-char body fails", oversized, False)
++
++    if failures:
++        print("\n%d failure(s)" % len(failures))
++        return 1
++    print("\nall quality checks passed")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+```
+
+**File**: `.github/scripts/test_check_pr_title.py` (added, +114/-0)
+```diff
+@@ -0,0 +1,114 @@
++#!/usr/bin/env python3
++"""Unit tests for check_pr_title.py.
++
++Run directly (`python3 test_check_pr_title.py`) or through the PR Assistant's
++`assistant_tests` job. A gate whose own logic is untested is a gate that fails
++in the wrong places.
++"""
++
++import json
++import os
++import subprocess
++import sys
++import tempfile
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++SCRIPT = os.path.join(HERE, "check_pr_title.py")
++
++
++def run(title, draft=False, base="main"):
++    payload = {
++        "pull_request": {"title": title, "draft": draft, "base": {"ref": base}},
 +    }
-+    // `[buffer] recovery_budget`: how long the open path may spend filling
-+    // index gaps before the query path's exact scan takes over. A server wants
-+    // this bounded (R3 of `docs/checkpoint.md`); an absent key keeps 0, which is
-+    // the desktop's "pay it once, at open".
-+    if let Some(secs) = configured_interval(text, "recovery_budget")? {
-+        engine.set_recovery_budget_ms(secs.saturating_mul(1000));
-+    }
-     if !maintenance {
-         engine
-             .start_background_tasks(
-```
-
-**File**: `rust_engine/crates/executor/src/blocks/engine.rs` (modified, +303/-107)
-```diff
-@@ -2342,15 +2342,19 @@ impl Engine {
-             .load(std::sync::atomic::Ordering::Relaxed)
-     }
- 
--    /// `only` publishes a single index's chunks for the dump transaction that
--    /// seals it: every record it writes carries that transaction's commit ts.
--    /// The checkpoint passes `None` and mirrors the whole table with the ts the
--    /// last dump recorded.
-+    /// Publishes one index's chunks for the dump transaction that sealed it:
-+    /// every record it writes carries that transaction's commit ts.
-+    ///
-+    /// The index is **named**, not optional. A record's ts is the commit of the
-+    /// dump that produced it, so a pass that mirrored a whole table would have
-+    /// to invent one for records it did not write - the `None` form did exactly
-+    /// that and had no caller left. The checkpoint publishes through
-+    /// [`Self::dump_index_transaction`], which names its index for this reason.
-     pub(crate) async fn publish_index_chunks(
-         &self,
-         table: &str,
-         table_id: u64,
--        only: Option<(&str, u64)>,
-+        only: (&str, u64),
-     ) -> Result<()> {
-         self.publish_index_chunks_inner(table, table_id, only, false)
-             .await
-@@ -2369,7 +2373,7 @@ impl Engine {
-         &self,
-         table: &str,
-         table_id: u64,
--        only: Option<(&str, u64)>,
-+        only: (&str, u64),
-     ) -> Result<()> {
-         self.publish_index_chunks_inner(table, table_id, only, true)
-             .await
-@@ -2379,13 +2383,11 @@ impl Engine {
-         &self,
-         table: &str,
-         table_id: u64,
--        only: Option<(&str, u64)>,
-+        only: (&str, u64),
-         force_rebuild: bool,
-     ) -> Result<()> {
-         let mut indexes = self.storage.catalog.indexes_of_table(table)?;
--        if let Some((name, _)) = only {
--            indexes.retain(|im| im.name == name);
--        }
-+        indexes.retain(|im| im.name == only.0);
-         self.publish_index_chunks_of(table, table_id, &indexes, only, force_rebuild)
-             .await
-     }
-@@ -2395,7 +2397,7 @@ impl Engine {
-         table: &str,
-         table_id: u64,
-         indexes: &[catalog::IndexMeta],
--        only: Option<(&str, u64)>,
-+        only: (&str, u64),
-         force_rebuild: bool,
-     ) -> Result<()> {
-         let db_id = self.database_id_of(table);
-@@ -2445,7 +2447,7 @@ impl Engine {
-                     if !im.index_type.eq_ignore_ascii_case("BMP") {
-                         continue;
-                     }
--                    if only.is_some_and(|(name, _)| name != im.name) {
-+                    if only.0 != im.name {
-                         continue;
-                     }
-                     let Some(shared) = entry.sparse.get(&im.id) else {
-@@ -2464,7 +2466,7 @@ impl Engine {
-             if im.table != table && im.table != self.qualified_table(table) {
-                 continue;
-             }
--            if only.is_some_and(|(name, _)| name != im.name) {
-+            if only.0 != im.name {
-                 continue;
-             }
-             // The list already carries the C++ id; only a hand-written
-@@ -2496,19 +2498,6 @@ impl Engine {
-                     self.column_types(table).ok()?.get(ci).cloned()
-                 })
-                 .unwrap_or_default();
--            // The chunk record names the transaction whose dump sealed it
--            // (`SegmentIndexMeta::AddChunkIndexID1`); the port's last `DumpIndex`
--            // for this index is that transaction.
--            let dump_ts = self
--                .storage
--                .catalog
--                .store()
--                .get(&crate::dump_ts_key(&self.qualified_table(table), &im.name))
--                .ok()
--                .flatten()
--                .filter(|v| v.len() >= 8)
--                .map(|v| u64::from_le_bytes(v[..8].try_into().unwrap()))
--                .unwrap_or(0);
-             // The chunk records this index already has, by first row id: a
-             // re-dump of a block rewrites its own chunk under its own id
-             // instead of appending a second one.
-@@ -2530,10 +2519,7 @@ impl Engine {
-                 // produced it. A segment filled by `COPY` was populated inside
-                 // the import transaction (`PopulateIndex`), so its chunks
-                 // carry the import's ts; a later explicit dump stamps its own.
--                let chunk_ts = match only {
--                    Some((_, ts)) => ts,
--                    None => dump_ts.max(self.import_ts(table, *segment).unwrap_or(0)),
--                };
-+                let chunk_ts = only.1;
-                 // A plain `CREATE INDEX` leaves the type empty, which is the
-                 // secondary default everywhere else (`is_secondary_kind`).
-                 let chunks = if crate::is_secondary_kind(&im.index_type) {
-@@ -6878,12 +6864,28 @@ impl Engine {
-             .get_table_by_name(&table)?
-             .ok_or_else(|| Error::NotFound(format!("table '{table}'")))?;
-         let
-```
-
-**File**: `rust_engine/crates/executor/src/engine/admin.rs` (modified, +9/-5)
-```diff
-@@ -480,8 +480,11 @@ impl Engine {
-                     let _ = self
-                         .build_hnsw_index_of(table, &im.column, Some(im.id))
-                         .await;
-+                    // `build_hnsw_index_of` above rebuilt **every** segment's
-+                    // graph, so this dump covers all of them and the whole
-+                    // index may be released (`None` = all).
-                     let _ = self.dump_hnsw_index(table, &im.name).await;
--                    self.release_hnsw_memory(table, im.id);
-+                    self.release_hnsw_memory(table, im.id, None);
-                 } else if im.index_type.eq_ignore_ascii_case("IVF") {
-                     let _ = self.write_ivf_index(table, &im.name).await;
-                     let key = self.table_key(table);
-@@ -513,7 +516,7 @@ impl Engine {
-                         continue;
-                     }
-                     let _ = self
--                        .publish_index_chunks(table, meta.id, Some((im.name.as_str(), compact_ts)))
-+                        .publish_index_chunks(table, meta.id, (im.name.as_str(), compact_ts))
-                         .await;
-                 }
-             }
-@@ -551,7 +554,7 @@ impl Engine {
-             .filter(|im| im.index_type.eq_ignore_ascii_case("SPANN"))
-         {
-             if let Err(e) = self
--                .publish_index_chunks(&im.table, meta.id, Some((im.name.as_str(), ts)))
-+                .publish_index_chunks(&im.table, meta.id, (im.name.as_str(), ts))
-                 .await
-             {
-                 eprintln!("[SPANN] rebuild {} after compaction: {e}", im.name);
-@@ -1093,7 +1096,7 @@ impl Engine {
-                 continue;
-             };
-             let _ = self
--                .publish_index_chunks(&im.table, meta.id, Some((im.name.as_str(), ts)))
-+                .publish_index_chunks(&im.table, meta.id, (im.name.as_str(), ts))
-                 .await;
-         }
-     }
-@@ -1265,7 +1268,7 @@ impl Engine {
-                 // from its previous chunk and the uncovered rows are scored
-                 // exactly (§9.7).
-                 let _ = self
--                    .publish_index_chunks_forced(&im.table, meta.id, Some((im.name.as_str(), ts)))
-+                    .publish_index_chunks_forced(&im.table, meta.id, (im.name.as_str(), ts))
-                     .await;
-             }
-             // The counts as they are **after** the publication above: the chunk
-@@ -1496,6 +1499,7 @@ impl Engine {
-         // filesystem durable before `txn.flush()` raises `synced` (even when
-         // `data/` and `wal/` live on separate filesystems).
-         storage::wal::WalManager::sync_dir_fs(&self.dir.join("data")).await?;
-+        mark("sync_data");
-         // The checkpoint's one store flush, at the end as in
-         // `NewTxn::Checkpoint` (`kv_store()->Flush()`, `new_txn_impl.cpp:1814`).
-         // It covers everything the mirror published - `catalog|seg|…`,
-```
-
-**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +82/-35)
-```diff
-@@ -83,45 +83,59 @@ impl PreparedText {
-     }
- }
- 
--/// One run's claim on the text index: taken before its documents are tokenised,
--/// released once they are published into the tail.
-+/// One run's claim on the text index: taken before its documents are published
-+/// into the tail, released once they are in it.
- ///
- /// The seal picks the rows it writes from the tail, and a chunk's `.len` covers
- /// every row of its span. Without this claim, a writer that publishes row 9000
- /// and seals while row 8000 is still being tokenised would write 8000 with
- /// length 0, and the chunk that later publishes 8000 would start before the end
- /// of that one - two chunks over one row.
- ///
--/// `Drop` releases the claim, so a panic in the write path cannot leave the
--/// barrier stuck forever.
--/// Holds a "this run's rows are text-pending" mark for as long as it lives.
-+/// **The announce must land, and it used to be best effort.** It was taken with
-+/// `try_write`, on the reading that a seal missing the mark "still sees the
-+/// rows, just not the early warning" - but the rows are not there yet: the
-+/// writer has stamped them into the tail as zero-length documents
-+/// (`index_delete_row`) and their postings arrive a statement later. A seal
-+/// claimed in that window writes a chunk whose `.len` covers rows it holds no
-+/// postings for, and the coverage ledger then counts them as indexed, so the
-+/// replay after a restart skips them too. Measured by `index_combination_soak`
-+/// as `ix_23: SEARCH MATCH TEXT row150 answered []` with `seg1 span=150
-+/// live=100`: fifty committed rows, permanently unsearchable.
- ///
--/// `try_write`, not `write().await`: `Drop` is synchronous, and the mark it
--/// releases is best-effort bookkeeping (a seal that misses it under
--/// contention still sees the rows, just not the early warning). An async
--/// `Drop` does not exist, so the ticket cannot await.
--struct PublishTicket<'a> {
--    index: &'a tokio::sync::RwLock<crate::engine::text_index::TextIndex>,
-+/// So the announce awaits the lock. Releasing stays in `Drop` (a panic in the
-+/// write path must not leave the barrier up forever), where a contended
-+/// `try_write` hands the ticket to a task instead of dropping it: an
-+/// unreleased ticket would keep every later seal of this index refused.
-+struct PublishTicket {
-+    index: SharedTextIndex,
-     from_row: u64,
- }
- 
--impl<'a> PublishTicket<'a> {
--    fn announce(
--        index: &'a tokio::sync::RwLock<crate::engine::text_index::TextIndex>,
--        from_row: u64,
--    ) -> Self {
--        if let Ok(mut guard) = index.try_write() {
--            guard.announce_publish(from_row);
-+impl PublishTicket {
-+    async fn announce(index: &SharedTextIndex, from_row: u64) -> Self {
-+        index.write().await.announce_publish(from_row);
-+        Self {
-+            index: Arc::clone(index),
-+            from_row,
-         }
--        Self { index, from_row }
-     }
- }
- 
--impl Drop for PublishTicket<'_> {
-+impl Drop for PublishTicket {
-     fn drop(&mut self) {
-         if let Ok(mut guard) = self.index.try_write() {
-             guard.finish_publish(self.from_row);
-+            return;
-         }
-+        // The lock is held by a reader or another writer: release the ticket
-+        // from a task that can wait for it. Released work is a map entry, so
-+        // this is a bounded job with no I/O.
-+        let index = Arc::clone(&self.index);
-+        let from_row = self.from_row;
-+        crate::scheduler::scheduler().spawn_task(async move {
-+            index.write().await.finish_publish(from_row);
-+        });
-     }
- }
- 
-@@ -394,20 +408,6 @@ impl Engine {
-         }
-     }
- 
--    /// The commit ts of the `COPY` that opened `segment`, if it was imported.
--    pub(crate) fn import_ts(&self, table: &str, segment: u32) -> Option<u64> {
--        let journals = self.ensure_journals(table);
--        let _ = journals;
--        let tables = self.tables.lock().unwrap();
--        let entry = tables.get(&self.table_key(table))?;
--        let (_, _, ts) = entry
--            .imports
--            .as_ref()?
--            .iter()
--            .find(|(id, _, _)| *id == segment)?;
--        Some(*ts)
--    }
--
-     /// Records how many rows `segment` held when its `COPY` finished.
-     pub(crate) fn note_import_rows(&self, table: &str, segment: u32, rows: u64) {
-         self.note_import(table, segment, Some(rows), None);
-@@ -1073,6 +1073,9 @@ impl Engine {
-                     // C++ `AppendMemIndex`: a segment that reached
-                     // `mem_index_capacity` rows is dumped right after the batch.
-                     engine.dump_hnsw_over_capacity(&index_table).await;
-+                    engine
-+                        .dump_sparse_and_multivector_over_capacity(&index_table)
-+                        .await;
-                     engine.dump_secondary_over_capacity_blocking(&index_table);
-                 }
-                 // Fold this batch's index growth into the engine-wide to
++    with tempfile.TemporaryDirectory() as tmp:
++        event = os.path.join(tmp, "event.json")
++        output = os.path.join(tmp, "output.txt")
++        with open(event, "w", encoding="utf-8") as handle:
++            json.dump(payload, handle)
++        open(output, "w").close()
++        env = dict(os.environ, GITHUB_EVENT_PATH=event, GITHUB_OUTPUT=output)
++        result = subprocess.run(
++            [sys.executable, SCRIPT], env=env, capture_output=True, text=True
++        )
++        outputs = {}
++        with open(output, encoding="utf-8") as handle:
++            lines = handle.read().split("\n")
++        index = 0
++        while index < len(lines):
++            line = lines[index]
++            if "<<" in line:
++                key, delimiter = line.split("<<", 1)
++                value = []
++                index += 1
++                while index < len(lines) and lines[index] != delimiter:
++                    value.append(lines[index])
++                    index += 1
++                outputs[key] = "\n".join(value)
++            elif "=" in line:
++                key, value = line.split("=", 1)
++                outputs[key] = value
++            index += 1
++        return result.returncode, outputs
++
++
++def main():
++    failures = []
++
++    def check(name, condition, detail=""):
++        if not condition:
++            failures.append("%s %s" % (name, detail))
++            print("FAIL %s %s" % (name, detail))
++        else:
++            print("ok   %s" % name)
++
++    code, out = run("fix(executor): keep the read timestamp")
++    check(
++        "accepts a scoped title",
++        code == 0 and out.get("labels") == "pr-bugfix",
++        str(out),
++    )
++
++    code, out = run("feat: add a new index")
++    check(
++        "accepts an unscoped title",
++        code == 0 and out.get("labels") == "pr-feature",
++        str(out),
++    )
++
++    code, out = run("perf(query): faster scan")
++    check("accepts perf", code == 0 and out.get("labels") == "pr-performance", str(out))
++
++    code, out = run("update stuff")
++    check(
++        "rejects a bare title",
++        code != 0 and out.get("title") == "not-semantic",
++        str(out),
++    )
++
++    code, out = run("feature: wrong type")
++    check("rejects an unknown type", code != 0, str(out))
++
++    code, out = run("fix(Executor): capitalised scope")
++    check("rejects a capitalised scope", code != 0, str(out))
++
++    code, out = run("update stuff", draft=True)
++    check(
++        "lets a draft through", code == 0 and out.get("title") == "semantic", str(out)
++    )
++
++    code, out = run("fix(x): retry", base="backport/0.6")
++    check(
++        "tags a backport",
++        code == 0 and "pr-backport" in out.get("labels", ""),
++        str(out),
++    )
++
++    if failures:
++        print("\n%d failure(s)" % len(failures))
++        return 1
++    print("\nall title checks passed")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3605** (2026-12-01): rust_engine: charge a restart's index gap the gap, and read a segment's coverage from one record (@yingfeng)
+- **PR #3604** (2026-12-01): fix(rust-engine): audit of the port against the C++ reference, with the repairs (@yuzhichang)
+- **PR #3603** (2026-12-01): rust_engine: honour -f on serve, count acknowledged ranges in the soak, retire a dangling index chunk (@yingfeng)
+- **PR #3602** (2026-12-01): fix(rust-engine): highlight every analyzed field with rag-coarse (@nthuat)
 - **PR #3600** (2026-11-30): rust_engine: don't cut a tie before the exact pass, and mirror the rows a replay put back (@yingfeng)
 - **PR #3599** (2026-11-30): Fix Rust multi-field BM25 matching and false index dump conflicts (@yuzhichang)
-- **PR #3597** (2026-11-30): rust_engine: bound the Rust engine's query, commit and crash paths: no committed row goes missing, no writer waits on a checkpoint (@yingfeng)
-- **PR #3596** (2026-11-29): executor: parallel text-index publish, and a candidate mask for a filter_fulltext conjunct (@yuzhichang)
-- **PR #3595** (2026-11-29): rust_engine: map every immutable file once and read it in place; table-level reclaim on resident pages (@yuzhichang)
-- **PR #3594** (2026-11-30): Compose decomposed (NFD) input in the RAG tokenizer (@nthuat)
 
 ---
 
@@ -2568,60 +2765,28 @@ a w
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Rust multi-field BM25 matching and false index dump conflicts
+## X. rust-engine): highlight every analyzed field with rag-coarse
 
 **RULE**:
-When implementing operations in `rust_engine/crates/executor/src/dump_mem_index_ut.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust_engine/crates/analyzer-ffi/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `81817097`: Rust multi-field BM25 matching and false index dump conflicts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dc308a67`: rust-engine): highlight every analyzed field with rag-coarse. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/executor/src/dump_mem_index_ut.rs`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/analyzer-ffi/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-#[tokio::test]
-async fn serial_dumps_of_different_indexes_with_pending_visibility() {
-    let scratch = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../.scratch");
-    tokio::fs::create_dir_all(&scratch).await.unwrap();
-    let dir = tempfile::tempdir_in(scratch).unwrap();
-    let engine = Engine::open_async(dir.path(), Default::default())
-        .await
-        .unwrap();
-    engine
-        .execute("CREATE TABLE docs (a VARCHAR, b VARCHAR);")
-        .await
-        .unwrap();
-    for column in ["a", "b"] {
-        engine
-            .execute(&format!(
-                "CREATE INDEX ft_{column} ON docs ({column}) USING FULLTEXT;"
-            ))
-            .await
-            .unwrap();
-    }
-    engine
-        .execute("INSERT INTO docs VALUES ('alpha', 'bravo');")
-        .await
-        .unwrap();
-
-    // An earlier unfinished bottom keeps the visibility clock behind both
-    // dumps. The second RPC now sees the first dump in its conflict candidates.
-    let turn = engine.txn.reserve_commit_ts();
-    let earlier = turn.ts();
-    engine.txn.register_bottom(earlier);
-    drop(turn);
-    engine.dump_index_transaction("docs", "ft_a").await.unwrap();
-    engine.dump_in
+                    set_error(error.to_string());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                    set_error(&error);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `81817097` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dc308a67` are properly handled with clean fallback behavior.

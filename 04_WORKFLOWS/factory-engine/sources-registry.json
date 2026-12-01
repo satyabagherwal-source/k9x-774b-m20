@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T15:36:44.255Z",
-    "lastVerified": "2026-12-01T15:36:44.255Z",
+    "lastChecked": "2026-12-01T15:48:15.130Z",
+    "lastVerified": "2026-12-01T15:48:15.130Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T15:01:24.219Z",
-    "lastVerified": "2026-12-01T15:01:24.219Z",
+    "lastChecked": "2026-12-01T15:48:04.387Z",
+    "lastVerified": "2026-12-01T15:48:04.387Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -176,9 +176,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-12-01T10:56:25.013Z",
+    "lastChecked": "2026-12-01T15:47:59.274Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-12-01T10:56:25.013Z"
+    "lastVerified": "2026-12-01T15:47:59.274Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -2085,5 +2085,70 @@
     "lastChecked": "2026-12-01T15:36:35.134Z",
     "revisionIdentifier": "171c7a9e",
     "lastVerified": "2026-12-01T15:36:35.134Z"
+  },
+  "tach-org-tach": {
+    "name": "tach",
+    "officialUrl": "https://github.com/tach-org/tach",
+    "lastChecked": "2026-12-01T15:47:49.132Z",
+    "revisionIdentifier": "7c27c816",
+    "lastVerified": "2026-12-01T15:47:49.132Z"
+  },
+  "hf-akhilaaa3-jev-omni": {
+    "name": "akhilaaa3/Jev-Omni",
+    "officialUrl": "https://huggingface.co/akhilaaa3/Jev-Omni",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T15:47:51.934Z",
+    "lastVerified": "2026-12-01T15:47:51.934Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-akhilaaa3-jev-omni",
+    "contentHash": "87aa38d73782f4f18c11842139aa929adf925ff282a1fe3376b4d5a84d21795f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "alibaba-formily": {
+    "name": "formily",
+    "officialUrl": "https://github.com/alibaba/formily",
+    "lastChecked": "2026-12-01T15:47:54.298Z",
+    "revisionIdentifier": "d9a46442",
+    "lastVerified": "2026-12-01T15:47:54.298Z"
+  },
+  "nats-io-nats.go": {
+    "name": "nats-io/nats.go",
+    "officialUrl": "https://github.com/nats-io/nats.go",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-01T15:48:08.438Z",
+    "lastVerified": "2026-12-01T15:48:08.438Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nats-io-nats-go",
+    "contentHash": "4541677d6c36a15f305b11fdc0062e2af4dc0057e262290782c52e02fbb917ad",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "infiniflow-infinity": {
+    "name": "infiniflow/infinity",
+    "officialUrl": "https://github.com/infiniflow/infinity",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-01T15:48:09.618Z",
+    "lastVerified": "2026-12-01T15:48:09.618Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "6a57b857ca8e091acb4a58d312ef0a354e83aaffc3305a152f862138e29460fc",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

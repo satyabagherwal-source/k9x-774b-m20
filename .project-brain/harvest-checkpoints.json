@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T15:36:40.452Z",
+  "last_updated": "2026-12-01T15:48:11.341Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -590,14 +590,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akhilaaa3-jev-omni",
-      "content_hash": "c64890777bedad79da8e50cfe95639b88e3d9c1a0058a17460404a0858bb576a",
-      "verified_at": "2026-11-30T05:35:10.316Z",
+      "content_hash": "87aa38d73782f4f18c11842139aa929adf925ff282a1fe3376b4d5a84d21795f",
+      "verified_at": "2026-12-01T15:47:52.893Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T05:35:10.316Z"
+      "last_updated": "2026-12-01T15:47:52.893Z"
     },
     "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B": {
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
@@ -3981,14 +3981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nats-io-nats-go",
-      "content_hash": "70dba5f05f9d2bfe14f016f84dd08fb009d441223928ac4201dd9fd7cf0c0567",
-      "verified_at": "2026-12-01T00:54:00.677Z",
+      "content_hash": "4541677d6c36a15f305b11fdc0062e2af4dc0057e262290782c52e02fbb917ad",
+      "verified_at": "2026-12-01T15:48:10.141Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T00:54:00.677Z"
+      "last_updated": "2026-12-01T15:48:10.141Z"
     },
     "ChrispyBacon-dev/DockFlare": {
       "repository": "ChrispyBacon-dev/DockFlare",
@@ -11466,14 +11466,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-infiniflow-infinity",
-      "content_hash": "4e2bfcc80d6ec2fab324a482d5dcd2e5dce98f58947d51dae412776586cd1c36",
-      "verified_at": "2026-12-01T02:11:25.754Z",
+      "content_hash": "6a57b857ca8e091acb4a58d312ef0a354e83aaffc3305a152f862138e29460fc",
+      "verified_at": "2026-12-01T15:48:11.340Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T02:11:25.754Z"
+      "last_updated": "2026-12-01T15:48:11.340Z"
     },
     "astral-sh/ruff": {
       "repository": "astral-sh/ruff",

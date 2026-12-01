@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T05:35:31.068Z",
+  "timestamp": "2026-12-01T15:48:18.049Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-infiniflow-infinity-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [infiniflow-infinity-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T05:35:31.068Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T15:48:18.049Z`  
 > **Learning ID**: `LEARN-EVO-infiniflow-infinity-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source**: github ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
-> **Source Version**: `80ba32f0`  
+> **Source Version**: `dc308a67`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T05:35:24.455Z  
+> **Timestamp**: 2026-12-01T15:48:09.628Z  
 > **Learning ID**: `learn-github-infiniflow-infinity`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T05:35:24.448Z  
+> **Harvest Timestamp**: 2026-12-01T15:48:09.618Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4780 stars
+- **Stars / Engagement**: 4781 stars
 
 ---
 
@@ -835,7 +835,12 @@ import {
   showTableSegments
 } from '../actions';
 import { PureDatabaseRouteParams, TreeParentId } from './interface';
-import { buildLeafData, getParentIdById, updateTreeData } from './utils';
+import {
+  buildLeafData,
+  splitTableNodeId,
+  tableNodeId,
+  updateTreeData
+} from './utils';
 
 export const useHandleClickTreeName = () => {
   const router = useRouter();
@@ -853,9 +858,10 @@ export const useHandleClickTreeName = () => {
       data: INode[];
     }) => {
       if (level === 3) {
-        const databaseId = getParentIdById(data, parent);
-        if (databaseId) {
-          router.push(`/database/${databaseId}/table/${parent}?tab=${name}`);
+        // `parent` is the table node's `${database}.${table}` id.
+        const { databaseName, tableName } = splitTableNodeId(String(parent));
+        if (databaseName && tableName) {
+          router.push(`/database/${databaseName}/table/${tableName}?tab=${name}`);
         }
       }
     },
@@ -910,18 +916,26 @@ export const useBuildTreeData = () => {
 
   const fetchTables = useCallback(async (databaseName: string) => {
     const ret = await listTable(databaseName);
-    const tables = ret?.tables ?? ret?.table_names ?? [];
+    // The REST route answers both shapes: `tables` is an array of
+    // `{name, table_name}` objects and `table_names` a flat array of strings.
+    // Taking `tables` first and using its elements as names rendered
+    // `[object Object]` as a React child and broke the whole tree.
+    const raw = ret?.tables ?? ret?.table_names ?? [];
+    const tables: string[] = (raw as Array<string | { name?: string; table_name?: string }>)
+      .map((x) => (typeof x === 'string' ? x : (x.table_name ?? x.name ?? '')))
+      .filter((x) => x.length > 0);
     if (tables.length > 0) {
       setData((value) => {
         const tablePropertyList: INode[] = [];
         const tableList = tables.map((x: string) => {
-          const leafs = buildLeafData(x);
+          const id = tableNodeId(databaseName, x);
+          const leafs = buildLeafData(id);
           tablePropertyList.push(...leafs);
 
           return {
             name: x,
             children: leafs.map((x) => x.id),
-            id: x,
+            id,
             parent: databaseName,
             isBranch: true
           };
@@ -954,7 +968,11 @@ export const useBuildTreeData = () => {
       return;
     }
 
-    await fetchTables(element.id as string);
+    // Only a database node loads children; a table node's leaves are built
+    // when its database is expanded.
+    if (element.parent === 0) {
+      await fetchTables(element.id as string);
+    }
 
     return undefined;
   };
@@ -1080,6 +1098,20 @@ export const updateTreeData = (
     return node;
   });
   return data.concat(children);
+};
+
+// A tree id has to be unique across databases: two databases may both hold a
+// table called `t`, and the flat `INode[]` would then contain two nodes with
+// id `t`. Table nodes therefore carry `${database}.${table}` and their leaf
+// children `${Leaf}-${database}.${table}`.
+export const tableNodeId = (databaseName: string, tableName: string) =>
+  `${databaseName}.${tableName}`;
+
+export const splitTableNodeId = (id: string) => {
+  const at = id.indexOf('.');
+  return at < 0
+    ? { databaseName: id, tableName: '' }
+    : { databaseName: id.slice(0, at), tableName: id.slice(at + 1) };
 };
 
 export const buildLeafData = (parent: string) => {
@@ -1356,8 +1388,10 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 - **Issue #3586** (2026-11-26): **[Bug]:  Rust port: SIFT/GIST 1M HNSW query performance, recall differences, and peak RSS issues**
   *Symptoms*: ### Is there an existing issue for the same bug?  - [x] I have checked the existing issues.  ### Version or Commit ID  e7db7afb80d782150d413f366f85a953830d1332  ### Other environment information  ```Markdown CPU：AMD Ryzen 7 H 260 w/ Radeon 780M Graphics，8 核 16 线程 内存 / Swap：30 GiB RAM / 8 GiB Swap 系统：Ubuntu 26.04 LTS，Linux 7.0.0-38-generic  两端均为 Release 构建，单次只运行一端引擎，使用独立空数据库；同数据、同 SQL、同参数，索引编码均为 plain。 ```  ### Actual behavior and How to reproduce it  在 SIFT / GIST 1M HNSW 基准中观察到以下三个问题。下表为实测范围。  一、Rust 查询延迟更高、QPS 更低  数据集 | 指标 | C++                 | Rust                | Rust/C++ 比值 --          | --     | --                       | --                      | -- SIFT     | p50 | 0.57–0.59 ms | 1.45–1.52 ms | 2.46–2.64× SIFT     | p95 | 0.79–0.89 ms | 1.68–2.06 ms | 2.13–2.32× SIFT     | QPS | 1646–1660     | 647–701          | 2.35–2.57× GIST    | p50  | 1.82–1.84 ms | 3.85–4.14 ms | 2.09–2.27× GIST    | p95  | 2.36–2.48 ms | 4.46–4.92 ms |  1.80–2.08× GIST    | QPS | 542–547          | 244–261         | 2.08–2.24×  上述指标均超出 1.5× 性能观察线  二、recall@100 绝对差超过 0.01，但 Rust 更高  | 数据集 | C++ | Rust | Rust − C++ | |---|---:|---:|---:| | SIFT | 0.9832–0.9838 | 0.9953–0.9963 | +0.0115～+0.0131 | | GIST | 0.8684–0.8696 | 0.9355–0.9413 | +0.0659～+0.0729 |  按“绝对差 ≤0.01”的验收口径，两组均超线，但并非 Rust 召回退化。 由于 Rust 召回更高，上述查询性能倍数不代表同等召回率下的性能差距。  三、Rust 峰值 RSS 更高  | 数据集 | 指标 | C++ | Rust | Rust/C++ | |---|---|---:|---:|---:| | SIFT | 峰值 RSS | 1.89–1.91 GiB | 3.54 GiB | 1.85–1.87× | | SIFT | 稳态 RSS | 1.26–1.29
 
-- **Issue #3552** (2026-11-16): **[Bug] OpenCC sp_seg SIGSEGV during concurrent RAG fulltext indexing on v0.7.4**
-  *Symptoms*: ### Is there an existing issue for the same bug?  - [x] I have checked the existing issues.  ### Version or Commit ID  v0.7.4 / e1bd341a2083f092f83face1d28443f8a341cd8e (official x64-v2 image; protocol 37)  ### Other environment information  ```Markdown  ```  ### Actual behavior and How to reproduce it  ## Summary  We observed an Infinity **v0.7.4** native SIGSEGV in OpenCC `sp_seg`, called from a RAG fulltext indexing worker. The inserting client subsequently timed out waiting for its Thrift reply.  We reviewed v0.7.5 source, but have **not run the workload on v0.7.5**. We are asking whether the remaining OpenCC shared-state path is safe or covered by another fix. This report does not claim a reproduced v0.7.5 regression, a confirmed data race, or a deterministic minimal reproducer.  ## Version and environment  - Image tag: `infiniflow/infinity:v0.7.4-x64-v2`. - Local Docker image ID: `sha256:223e5e12bfad4d35a1862cb21fbe58f9b00f5b30e760dfe94cb45d6311bb3d02` (an image ID, not a registry manifest digest). - Startup: `0.7.4`, `v0.7.4-0-e1bd341`, `RelWithDebInfo`, SIMD `sse2`. - Linux x86_64 container, Ubuntu 22.04 runtime, Docker Desktop/WSL2 on Windows. - Container limits: 2 CPU / 2 GiB; fresh independent data volume per run. - Java 21 custom Thrift client, **protocol index 37**, one connection/one sequential writer; fulltext flag 31. This was not a test of the official Python SDK. - Fulltext building workers: default 12 in the OpenCC-crash run; 1 in separate diagnostic contro
+- **Issue #3573** (2026-11-30): **Rust port: GIST/SIFT 1M import memory blowup, fulltext cache and stemming inconsistencies, and vector benchmark gaps**
+  *Symptoms*: 汇总 Rust 端口与 C++ 参考引擎在 GIST / SIFT 1M 导入、全文检索、向量检索基准中暴露的 6 个问题。分两部分：导入与全文检索（issue1）、向量检索性能（issue2）。  复现环境：Rust 二进制 `rust_engine/target/release/infinity`，Release 构建，单次只运行一端引擎，独立空数据库。  ---  ## 一、Rust 版 GIST 导入内存爆炸  数据：GIST 1M，100 万条 960 维 float32，fvecs 文件 3,844,000,000 字节。  ```sql CREATE TABLE gist (col1 EMBEDDING(FLOAT,960)); COPY gist FROM '/path/to/gist_base.fvecs' WITH (FORMAT fvecs); ```  | 引擎 | 导入峰值 / 耗时 | |---|---| | C++ | 高水位约 163 MiB，15–16 秒完成 | | Rust | 约 131 秒时 RSS 已达 24.046 GiB，触发保护中止，导入未完成 |  `MALLOC_ARENA_MAX=2` 下采样：RSS 24.046 GiB，RssAnon 24.034 GiB，RssFile 0.012 GiB。该值是中止前的采样峰值，不是完整导入的自然峰值，本次也没有确认的内核 OOM。  问题出在导入阶段，与是否建 HNSW 索引无关（HNSW 测试与暴力搜索测试共用这条 fvecs 导入路径）。  **分析**：二进制向量被全量转换成文本，并在发布、写块过程中产生完整副本。  1. `import.rs` 用 `std::fs::read` 一次性读入约 3.84 GB 文件，没有逐记录 / 分批读取。 2. `binary_vector_rows` 把每个 f32 格式化成字符串，再将一行拼成一个 `Literal::Str`，所有行累积在 `Vec<Vec<Literal>>` 中——除原始二进制外还多一份完整向量文本，且文本长度取决于数值与格式化方式，不能按原文件大小估算。 3. `publish_rows` 为所有行构造 `Vec<Value>`，embedding 仍为字符串；`coerce_row` 再用 `row.to_vec()` 深拷贝字符串进 append buffer。此时可能同时保留 Literal 文本、published Value 文本、正在生成的 buffer 文本。 4. `write_blocks_mode_with` 用 `pending_rows.clone()` 再次复制整个 append buffer。  这些副本并非始终同时驻留（原始字节和 published 都会在进入下一阶段前释放），但多处全量暂存与深拷贝与实测匿名内存占用相符。本次未做堆分配分析，无法确定触线瞬间的具体步骤。  CSV 已有 8192 行分批读取与分批发布，fvecs 走的是全量物化路径；但 CSV 仍会累积全部编码文本、提交和写块仍有全量复制，所以仅切换发布函数不足以保证解决问题。  **可能方向**：fvecs 改缓冲读取、按记录解析、按批次落块；优先直接传 f32 / 二进制列块，减少文本化与反向解析；调整提交、发布、写块接口去掉全量文本与 `pending_rows` 深拷贝；复用 8192 行分批机制同时控制暂存规模，并保持整条 COPY 的事务、回滚、恢复语义。  修复后
+  **Post-Mortem & Fix Analysis**:
+  > 核对结果：逐条对着 `upstream/main`（f16f3c56f）的代码核实，并实测了可量化的几项。6 个问题全部成立；其中第 2、3 条的描述需要修正。  测量环境：16 vCPU / 30 GiB，机器**非独占**（同时有其它会话在跑）。本地 Release 二进制基于 `upstream/main` 之后的本分支构建；已确认该分支相对 `upstream/main` 未改动下文涉及的 `import.rs`、`knn_scan.rs`、`expression/`、`lvq.rs`。  ---  ## 1. Rust 导入内存爆炸 —— 成立，机制完全对得上  | 环节 | 位置 | |---|---| | FVECS/BVECS/CSR 一律整文件读入（仅 CSV 流式） | `rust_engine/crates/executor/src/engine/import.rs:50` | | 每个 f32 格式化后拼成一条 `Literal::Str`，全部驻留 | `import.rs:562-615` | | `encode_row_stored` + `parse_stored_row` 再走一遍文本 | `engine/statements.rs:2140` | | `coerce_row` 深拷贝进 append buffer | `blocks/engine.rs:7587` | | `pending_rows.clone()` 全量复制 | `blocks/engine.rs:599` |  **实测**：SIFT 1M（0.52 GB fvecs，128 维）导入峰值 RSS **2.21 GiB（4.2×）**，26.9 s。按实测文本 335 B/行线性外推到 960 维约 2.4 KB/行 → 约 2.4 GB 文本 + 1M 行结构开销 + 一份解析结果 + append buffer，与 24 GiB 量级相符。  原文"多个副本不会同时驻留"的限定是正确的，无需修改。  ## 2. C++ 全文缓存 —— 定位对，但根因比"少调一次 Invalidate"更严重  代码事实核对无误：`PopulateFtIndexInner` 的自动 dump 分支（`src/storage/new_txn/new_txn_index_imp
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1374,1124 +1408,1369 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `80ba32f0` (2026-11-30)
-**Commit Message**: Compose decomposed (NFD) input in the RAG tokenizer (#3594)
+### Incident Patch 1: `dc308a67` (2026-12-01)
+**Commit Message**: fix(rust-engine): highlight every analyzed field with rag-coarse (#3602)
 
-**File**: `python/infinity_sdk/infinity/rag_tokenizer.py` (modified, +204/-0)
+**File**: `rust_engine/crates/analyzer-ffi/src/lib.rs` (modified, +1/-1)
 ```diff
-@@ -73,6 +73,207 @@
- _DIACRITIC_FOLDING_LANGUAGES = {"slovak", "czech"}
- 
- 
-+# BEGIN generated by tools/generate_unicode_nfc.py from Python's unicodedata
-+# (Unicode 15.1.0 and 13.0.0). Do not edit; regenerate with
-+#   uv run tools/generate_unicode_nfc.py
-+#
-+# The code points _compose() keeps as they are: Full_Composition_Exclusion
-+# (Unicode 15.1.0), which NFC would replace, and every code point not
-+# assigned in Unicode 13.0.0, the unicodedata of Python 3.10.
-+_NFC_PROTECTED = re.compile(
-+    "(["
-+    "\u0130\u0340-\u0341\u0343-\u0344\u0374\u0378-\u0379\u037e\u0380-\u0383\u0387"
-+    "\u038b\u038d\u03a2\u0530\u0557-\u0558\u058b-\u058c\u0590\u05c8-\u05cf"
-+    "\u05eb-\u05ee\u05f5-\u05ff\u061d\u070e\u074b-\u074c\u07b2-\u07bf\u07fb-\u07fc"
-+    "\u082e-\u082f\u083f\u085c-\u085d\u085f\u086b-\u089f\u08b5\u08c8-\u08d2"
-+    "\u0958-\u095f\u0984\u098d-\u098e\u0991-\u0992\u09a9\u09b1\u09b3-\u09b5"
-+    "\u09ba-\u09bb\u09c5-\u09c6\u09c9-\u09ca\u09cf-\u09d6\u09d8-\u09df\u09e4-\u09e5"
-+    "\u09ff-\u0a00\u0a04\u0a0b-\u0a0e\u0a11-\u0a12\u0a29\u0a31\u0a33-\u0a34"
-+    "\u0a36-\u0a37\u0a3a-\u0a3b\u0a3d\u0a43-\u0a46\u0a49-\u0a4a\u0a4e-\u0a50"
-+    "\u0a52-\u0a5b\u0a5d-\u0a65\u0a77-\u0a80\u0a84\u0a8e\u0a92\u0aa9\u0ab1\u0ab4"
-+    "\u0aba-\u0abb\u0ac6\u0aca\u0ace-\u0acf\u0ad1-\u0adf\u0ae4-\u0ae5\u0af2-\u0af8"
-+    "\u0b00\u0b04\u0b0d-\u0b0e\u0b11-\u0b12\u0b29\u0b31\u0b34\u0b3a-\u0b3b"
-+    "\u0b45-\u0b46\u0b49-\u0b4a\u0b4e-\u0b54\u0b58-\u0b5e\u0b64-\u0b65\u0b78-\u0b81"
-+    "\u0b84\u0b8b-\u0b8d\u0b91\u0b96-\u0b98\u0b9b\u0b9d\u0ba0-\u0ba2\u0ba5-\u0ba7"
-+    "\u0bab-\u0bad\u0bba-\u0bbd\u0bc3-\u0bc5\u0bc9\u0bce-\u0bcf\u0bd1-\u0bd6"
-+    "\u0bd8-\u0be5\u0bfb-\u0bff\u0c0d\u0c11\u0c29\u0c3a-\u0c3c\u0c45\u0c49"
-+    "\u0c4e-\u0c54\u0c57\u0c5b-\u0c5f\u0c64-\u0c65\u0c70-\u0c76\u0c8d\u0c91\u0ca9"
-+    "\u0cb4\u0cba-\u0cbb\u0cc5\u0cc9\u0cce-\u0cd4\u0cd7-\u0cdd\u0cdf\u0ce4-\u0ce5"
-+    "\u0cf0\u0cf3-\u0cff\u0d0d\u0d11\u0d45\u0d49\u0d50-\u0d53\u0d64-\u0d65\u0d80"
-+    "\u0d84\u0d97-\u0d99\u0db2\u0dbc\u0dbe-\u0dbf\u0dc7-\u0dc9\u0dcb-\u0dce\u0dd5"
-+    "\u0dd7\u0de0-\u0de5\u0df0-\u0df1\u0df5-\u0e00\u0e3b-\u0e3e\u0e5c-\u0e80\u0e83"
-+    "\u0e85\u0e8b\u0ea4\u0ea6\u0ebe-\u0ebf\u0ec5\u0ec7\u0ece-\u0ecf\u0eda-\u0edb"
-+    "\u0ee0-\u0eff\u0f43\u0f48\u0f4d\u0f52\u0f57\u0f5c\u0f69\u0f6d-\u0f70\u0f73"
-+    "\u0f75-\u0f76\u0f78\u0f81\u0f93\u0f98\u0f9d\u0fa2\u0fa7\u0fac\u0fb9\u0fbd"
-+    "\u0fcd\u0fdb-\u0fff\u10c6\u10c8-\u10cc\u10ce-\u10cf\u1249\u124e-\u124f\u1257"
-+    "\u1259\u125e-\u125f\u1289\u128e-\u128f\u12b1\u12b6-\u12b7\u12bf\u12c1"
-+    "\u12c6-\u12c7\u12d7\u1311\u1316-\u1317\u135b-\u135c\u137d-\u137f\u139a-\u139f"
-+    "\u13f6-\u13f7\u13fe-\u13ff\u169d-\u169f\u16f9-\u16ff\u170d\u1715-\u171f"
-+    "\u1737-\u173f\u1754-\u175f\u176d\u1771\u1774-\u177f\u17de-\u17df\u17ea-\u17ef"
-+    "\u17fa-\u17ff\u180f\u181a-\u181f\u1879-\u187f\u18ab-\u18af\u18f6-\u18ff\u191f"
-+    "\u192c-\u192f\u193c-\u193f\u1941-\u1943\u196e-\u196f\u1975-\u197f\u19ac-\u19af"
-+    "\u19ca-\u19cf\u19db-\u19dd\u1a1c-\u1a1d\u1a5f\u1a7d-\u1a7e\u1a8a-\u1a8f"
-+    "\u1a9a-\u1a9f\u1aae-\u1aaf\u1ac1-\u1aff\u1b4c-\u1b4f\u1b7d-\u1b7f\u1bf4-\u1bfb"
-+    "\u1c38-\u1c3a\u1c4a-\u1c4c\u1c89-\u1c8f\u1cbb-\u1cbc\u1cc8-\u1ccf\u1cfb-\u1cff"
-+    "\u1dfa\u1f16-\u1f17\u1f1e-\u1f1f\u1f46-\u1f47\u1f4e-\u1f4f\u1f58\u1f5a\u1f5c"
-+    "\u1f5e\u1f71\u1f73\u1f75\u1f77\u1f79\u1f7b\u1f7d-\u1f7f\u1fb5\u1fbb\u1fbe"
-+    "\u1fc5\u1fc9\u1fcb\u1fd3-\u1fd5\u1fdb-\u1fdc\u1fe3\u1feb\u1fee-\u1ff1\u1ff5"
-+    "\u1ff9\u1ffb\u1ffd\u1fff-\u2001\u2065\u2072-\u2073\u208f\u209d-\u209f"
-+    "\u20c0-\u20cf\u20f1-\u20ff\u2126\u212a-\u212b\u218c-\u218f\u2329-\u232a"
-+    "\u2427-\u243f\u244b-\u245f\u2adc\u2b74-\u2b75\u2b96\u2c2f\u2c5f\u2cf4-\u2cf8"
-+    "\u2d26\u2d28-\u2d2c\u2d2e-\u2d2f\u2d68-\u2d6e\u2d71-\u2d7e\u2d97-\u2d9f\u2da7"
-+    "\u2daf\u2db7\u2dbf\u2dc7\u2dcf\u2dd7\u2ddf\u2e53-\u2e7f\u2e9a\u2ef4-\u2eff"
-+    "\u2fd6-\u2fef\u2ffc-\u2fff\u3040\u3097-\u3098\u3100-\u3104\u3130\u318f"
-+    "\u31e4-\u31ef\u321f\u9ffd-\u9fff\ua48d-\ua48f\ua4c7-\ua4cf\ua62c-\ua63f"
-+    "\ua6f8-\ua6ff\ua7c0-\ua7c1\ua7cb-\ua7f4\ua82d-\ua82f\ua83a-\ua83f\ua878-\ua87f"
-+    "\ua8c6-\ua8cd\ua8da-\ua8df\ua954-\ua95e\ua97d-\ua97f\ua9ce\ua9da-\ua9dd\ua9ff"
-+    "\uaa37-\uaa3f\uaa4e-\uaa4f\uaa5a-\uaa5b\uaac3-\uaada\uaaf7-\uab00\uab07-\uab08"
-+    "\uab0f-\uab10\uab17-\uab1f\uab27\uab2f\uab6c-\uab6f\uabee-\uabef\uabfa-\uabff"
-+    "\ud7a4-\ud7af\ud7c7-\ud7ca\ud7fc-\ud7ff\uf900-\ufa0d\ufa10\ufa12\ufa15-\ufa1e"
-+    "\ufa20\ufa22\ufa25-\ufa26\ufa2a-\ufaff\ufb07-\ufb12\ufb18-\ufb1d\ufb1f"
-+    "\ufb2a-\ufb4e\ufbc2-\ufbd2\ufd40-\ufd4f\ufd90-\ufd91\ufdc8-\ufdef\ufdfe-\ufdff"
-+    "\ufe1a-\ufe1f\ufe53\ufe67\ufe6c-\ufe6f\ufe75\ufefd-\ufefe\uff00\uffbf-\uffc1"
-+    "\uffc8-\uffc9\uffd0-\uffd1\uffd8-\uffd9\uffdd-\uffdf\uffe7\uffef-\ufff8"
-+    "\ufffe-\uffff\U0001000c\U00010027\U0001003b\U0001003e\U0001004e-\U0001004f"
-+    "\U0001005e-\U0001007f\U000100fb-\U000100ff\U00010103-\U00010106"
-+    "\U00010134-\U00010136\U0001018f\U0001019d-\U0001019
+@@ -343,7 +343,7 @@ pub unsafe extern "C" fn RAGAnalyzer_Load(handle: *mut AnalyzerHandle) -> c_int
+                     handle.apply_settings();
+                 }
+                 Err(error) => {
+-                    set_error(&error);
++                    set_error(error.to_string());
+                     return -1;
+                 }
+             }
 ```
 
-**File**: `rust_engine/crates/analyzer-ffi/include/rag_analyzer_c_api.h` (modified, +8/-1)
+**File**: `rust_engine/crates/analyzer/src/core.rs` (modified, +95/-26)
 ```diff
-@@ -88,7 +88,14 @@ typedef struct {
- } RAGTokenList;
- 
- /* Tokens with byte offsets. When fine-grained mode is on the tokens are
-- * already split finer. Returns a malloc'd list, or NULL. */
-+ * already split finer. Returns a malloc'd list, or NULL.
-+ *
-+ * The rag analyzer composes its input to NFC first; the offsets stay in the
-+ * input as given. Where NFC changed the input, a token's span covers every
-+ * input byte its characters come from, and can overlap the next token's span,
-+ * or contain it, when NFC reordered combining marks across them. In
-+ * fine-grained mode, the parts of a token NFC changed all carry that token's
-+ * span. */
- RAGTokenList *RAGAnalyzer_TokenizeWithPosition(RAGAnalyzerHandle handle, const char *text);
- 
- void RAGAnalyzer_FreeTokenList(RAGTokenList *token_list);
-```
-
-**File**: `rust_engine/crates/analyzer-ffi/src/lib.rs` (modified, +7/-2)
-```diff
-@@ -202,9 +202,14 @@ impl AnalyzerHandle {
-     fn tokens_with_position(&self, text: &str) -> Result<Vec<(String, u32, u32)>, String> {
-         match &self.backend {
-             Backend::Rag(analyzer) => {
--                let (tokens, positions) = analyzer.tokenize_with_position(text);
-+                let (tokens, positions, composed) = analyzer.tokenize_with_position_composed(text);
-                 let (tokens, positions) = if self.fine_grained {
--                    analyzer.fine_grained_tokenize_with_position(&tokens.join(" "), &positions)
-+                    analyzer.fine_grained_tokenize_with_position(
-+                        text,
-+                        composed,
-+                        &tokens.join(" "),
-+                        &positions,
-+                    )
-                 } else {
-                     (tokens, positions)
-                 };
-```
-
-**File**: `rust_engine/crates/analyzer-ffi/tests/c_api.rs` (modified, +40/-0)
-```diff
-@@ -203,6 +203,46 @@ fn fine_grained_positions_split_the_same_way() {
+@@ -470,10 +470,30 @@ pub(crate) fn strtol_prefix(text: &str) -> i64 {
      }
  }
  
-+/// The fine-grained spans of the words NFC left as they are stay what they
-+/// were before NFC, also in an input NFC changed.
-+#[test]
-+fn fine_grained_positions_of_unchanged_words_stay() {
-+    let Some(handle) = (unsafe { loaded_handle() }) else {
-+        return;
-+    };
-+    let cases: [(&str, &[(u32, u32)]); 3] = [
-+        (
-+            "The running dogs are barking loudly",
-+            &[(0, 3), (4, 7), (12, 15), (17, 20), (21, 25), (29, 33)],
-+        ),
-+        (
-+            "The running dogs Vie\u{323}\u{302}t",
-+            &[(0, 3), (4, 7), (12, 15), (17, 25)],
-+        ),
-+        (
-+            "The running dogs +\u{301}\u{316}",
-+            &[(0, 3), (4, 7), (12, 15)],
-+        ),
-+    ];
-+    unsafe {
-+        RAGAnalyzer_SetFineGrained(handle, true);
-+        for (text, positions) in cases {
-+            let input = c(text);
-+            let list = RAGAnalyzer_TokenizeWithPosition(handle, input.as_ptr());
-+            assert!(!list.is_null(), "{}", last_error());
-+            let spans: Vec<(u32, u32)> = (0..(*list).count as usize)
-+                .map(|index| {
-+                    let token = &*(*list).tokens.add(index);
-+                    (token.offset, token.end_offset)
-+                })
-+                .collect();
-+            RAGAnalyzer_FreeTokenList(list);
-+            assert_eq!(spans, positions, "input '{text}'");
++/// Why C++ `AnalyzerPool::GetAnalyzer` refuses a name. Each carries its message.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub enum AnalyzerNameError {
++    /// `Status::AnalyzerNotFound`: no family has this name.
++    NotFound(String),
++    /// `Status::InvalidAnalyzerName`: the family exists, its suffix is malformed
++    /// (`analyzer_pool_impl.cpp:334-356`).
++    Invalid(String),
++}
++
++impl std::fmt::Display for AnalyzerNameError {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        match self {
++            Self::NotFound(message) | Self::Invalid(message) => f.write_str(message),
 +        }
-+        RAGAnalyzer_Destroy(handle);
 +    }
 +}
 +
- #[test]
- fn a_callback_sees_every_token() {
-     static SEEN: Mutex<Vec<String>> = Mutex::new(Vec::new());
++impl std::error::Error for AnalyzerNameError {}
++
+ /// Parses `name` exactly like C++ `AnalyzerPool::GetAnalyzer` selects a family
+ /// and interprets its suffix. Shared by the pool and by the DDL validation so
+ /// the two cannot drift (the reference validates by constructing the analyzer).
+-pub fn parse_analyzer_name(name: &str) -> Result<AnalyzerName<'_>, String> {
++pub fn parse_analyzer_name(name: &str) -> Result<AnalyzerName<'_>, AnalyzerNameError> {
+     let split = name.split_once('-');
+     let (family, suffix_option) = match split {
+         Some((family, suffix)) => (family, Some(suffix)),
+@@ -501,31 +521,34 @@ pub fn parse_analyzer_name(name: &str) -> Result<AnalyzerName<'_>, String> {
+             // No '-' at all is the reference's own error message; with one, a
+             // non-positive (after the `u32` truncation) value is rejected.
+             let Some(rest) = suffix_option else {
+-                return Err(format!("NGRAM-number, but it is {name}."));
++                return Err(AnalyzerNameError::Invalid(format!(
++                    "NGRAM-number, but it is {name}."
++                )));
+             };
+             let n = strtol_prefix(rest) as u32;
+             if n == 0 {
+-                return Err(format!("NGRAM-number, number > 0, but it is {name}."));
++                return Err(AnalyzerNameError::Invalid(format!(
++                    "NGRAM-number, number > 0, but it is {name}."
++                )));
+             }
+             Ok(AnalyzerName::NGram { n })
+         }
+         "sparsegram" => {
+             let (min_n, max_n, fold) = SparseGramAnalyzer::from_name(name)
+                 .map(|analyzer| (analyzer.min_n, analyzer.max_n, analyzer.fold))
+-                .ok_or_else(|| format!("SPARSEGRAM[-min[-max]][-fold], but it is {name}."))?;
++                .ok_or_else(|| {
++                    AnalyzerNameError::Invalid(format!(
++                        "SPARSEGRAM[-min[-max]][-fold], but it is {name}."
++                    ))
++                })?;
+             Ok(AnalyzerName::SparseGram { min_n, max_n, fold })
+         }
+-        _ => Err(unsupported_analyzer_message(name)),
++        _ => Err(AnalyzerNameError::NotFound(unsupported_analyzer_message(
++            name,
++        ))),
+     }
+ }
+ 
+-/// Whether [`AnalyzerPool::get_analyzer`] accepts `name` (ignoring resource
+-/// availability). DDL validation uses this so it never accepts a name the pool
+-/// will later reject.
+-pub fn is_constructible_analyzer_name(name: &str) -> bool {
+-    parse_analyzer_name(name).is_ok()
+-}
+-
+ impl AnalyzerPool {
+     /// C++: `Singleton<AnalyzerPool>::instance()`.
+     ///
+@@ -552,8 +575,11 @@ impl AnalyzerPool {
+ 
+     /// C++: `AnalyzerPool::GetAnalyzer`.
+     pub fn get_analyzer(&self, name: &str) -> Result<Analyzer, String> {
+-        match parse_analyzer_name(name)? {
+-            AnalyzerName::Rag => self.get_rag(name),
++        match parse_analyzer_name(name).map_err(|error| error.to_string())? {
++            AnalyzerName::Rag => self
++                .get_rag(name)
++                .map(Analyzer::Rag)
++                .map_err(|error| error.to_string()),
+             AnalyzerName::Standard { language } => {
+                 // C++: divide `@#$`, unite `/`, then InitStemmer(<language>).
+                 let mut analyzer = StandardAnalyzer::new();
+@@ -664,11 +690,8 @@ impl AnalyzerPool {
+     /// C++: the `case Str2Int(RAG)` branch — `rag` optionally followed by
+     /// `-`-separated segments that are either `fine` or a language name, in
+     /// any order. Unrecognized segments are ignored and keep the defaults.
+-    pub(crate) fn get_rag(&self, name: &str) -> Result<Analyzer, String> {
+-        let mut prototype = self
+-            .rag_prototype
+-            .lock()
+-            .map_err(|_| "analyzer pool was poisoned".to_string())?;
++    pub(crate) fn get_rag(&self, name: &str) -> Result<RAGAnalyzer, RagError> {
++        let mut prototype = self.rag_prototype.lock().map_err(|_| RagError::Poisoned)?;
+         if prototype.is_none() {
+             *prototype = Some(Arc::new(RAGAnalyzer::load(&self.resource)?));
+         }
+@@ -694,7 +717,14 @@ impl AnalyzerPool {
+             }
+         }
+         analyzer.set_fine_grained(fine_grained);
+-        Ok(Analyzer::R
 ```
 
-**File**: `rust_engine/crates/analyzer/src/core.rs` (modified, +488/-0)
+**File**: `rust_engine/crates/analyzer/src/rag.rs` (modified, +69/-16)
 ```diff
-@@ -3349,6 +3349,494 @@ mod rag_analyzer_tests {
-         assert_eq!(positions[1], (7, 15));
+@@ -120,40 +120,93 @@ pub struct RAGAnalyzer {
+     pub(crate) pos_table: Arc<Vec<String>>,
+ }
+ 
++/// Why the pool could not hand out a RAG analyzer.
++///
++/// C++ `RAGAnalyzer::Load` answers both load failures with
++/// `Status::InvalidAnalyzerFile` (`rag_analyzer_impl.cpp:823-892`): the bare
++/// path of a missing resource, or a fixed text naming the resource that did
++/// not load. `Display` keeps the Rust loader's own reason instead.
++///
++/// The reference reaches those fixed texts in fewer cases. It drops the result
++/// of opening an existing trie (`darts_trie_impl.cpp:83`) and of opening the
++/// OpenCC files (`openccxx.cpp:8-11`), and goes on without them; the port
++/// refuses to load instead.
++#[derive(Debug)]
++pub enum RagError {
++    /// A required resource is missing.
++    MissingFile(std::path::PathBuf),
++    /// A resource is present but did not load. `reference` is the text C++ has
++    /// for that resource, `why` the reason the Rust loader found.
++    Load {
++        reference: &'static str,
++        why: String,
++    },
++    /// An earlier load panicked while it held the pool's lock.
++    /// [`RAGAnalyzer::load`] itself never returns it.
++    Poisoned,
++}
++
++impl std::fmt::Display for RagError {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        match self {
++            Self::MissingFile(path) => write!(f, "missing analyzer file: {}", path.display()),
++            Self::Load { why, .. } => f.write_str(why),
++            Self::Poisoned => f.write_str("analyzer pool was poisoned"),
++        }
++    }
++}
++
++impl std::error::Error for RagError {}
++
+ impl RAGAnalyzer {
+     /// C++: `RAGAnalyzer::Load` — require the analyzer files and open the trie.
+-    pub fn load(resource_dir: impl AsRef<Path>) -> Result<Self, String> {
++    ///
++    /// Every resource is looked up before anything is loaded: a failure is not
++    /// cached and an index build asks again for every text, so a missing
++    /// resource must not cost a trie build each time.
++    pub fn load(resource_dir: impl AsRef<Path>) -> Result<Self, RagError> {
+         let root = resource_dir.as_ref();
+-        for required in ["rag/huqie.txt", "rag/pos-id.def", "wordnet", "opencc"] {
+-            let path = root.join(required);
+-            if !path.exists() {
+-                return Err(format!("missing analyzer file: {}", path.display()));
++        let required = |name: &str| {
++            let path = root.join(name);
++            if path.exists() {
++                Ok(path)
++            } else {
++                Err(RagError::MissingFile(path))
+             }
+-        }
++        };
++        let failed = |reference: &'static str| move |why: String| RagError::Load { reference, why };
++
++        required("rag/huqie.txt")?;
++        let pos_def = required("rag/pos-id.def")?;
++        let wordnet = required("wordnet")?;
++        required("opencc")?;
++        let pos_table = load_pos_table(&pos_def)
++            .map_err(failed("Failed to load RAGAnalyzer POS definition"))?;
+         // C++: RAGAnalyzer::Load builds the trie from the dictionary the first
+         // time and writes it next to it (rag_analyzer_impl.cpp:752-782). A
+         // failed save is ignored there and ignored here: the analyzer works
+         // from the in-memory array either way.
+         let trie_path = root.join("rag/huqie.trie");
+         let trie = if trie_path.is_file() {
+-            DartsTrie::load(&trie_path)?
++            DartsTrie::load(&trie_path)
+         } else {
+-            let units = build_trie(root)?;
+-            let _ = std::fs::write(&trie_path, &units);
+-            DartsTrie::from_units(units)?
+-        };
++            build_trie(root).and_then(|units| {
++                let _ = std::fs::write(&trie_path, &units);
++                DartsTrie::from_units(units)
++            })
++        }
++        .map_err(failed("Failed to load RAGAnalyzer analyzer"))?;
++        let opencc = OpenCcConverter::load(root).map_err(failed("Failed to load OpenCC"))?;
+         Ok(Self {
+             trie: Arc::new(trie),
+-            opencc: Arc::new(OpenCcConverter::load(root)?),
++            opencc: Arc::new(opencc),
+             fine_grained: false,
+             enable_position: false,
+             fold_diacritics: false,
+             stem_algorithm: Some(rust_stemmers::Algorithm::English),
+-            lemmatizer: WordNetLemmatizer::load(&root.join("wordnet"))
+-                .ok()
+-                .map(Arc::new),
++            lemmatizer: WordNetLemmatizer::load(&wordnet).ok().map(Arc::new),
+             use_lemmatizer: true,
+-            pos_table: Arc::new(load_pos_table(&root.join("rag/pos-id.def"))?),
++            pos_table: Arc::new(pos_table),
+         })
      }
  
-+    /// C++: `test_nfd_input_parity_with_python` — decomposed (NFD) input
-+    /// tokenizes like its NFC form, as in rag_tokenizer.py. Without NFC the
-+    /// combining marks split the words ("tie\u{302}\u{301}ng" -> "tie ng").
-+    #[test]
-+    fn test_nfd_input_parity_with_python() {
-+        let analyzer = load_analyzer();
-+        let cases = [
-+            (
-+                "to\u{302}i đang ho\u{323}c tie\u{302}\u{301}ng Vie\u{323}\u{302}t",
-+                "tôi đang học tiếng việt",
-+            ),
-+            (
-+                "Hoa\u{300} gia\u{309}i đa\u{303} đu\u{31B}o\u{31B}\u{323}c",
-+                "hoà giải đã được",
-+            ),
-+            // The marks come in either order.
-+            ("a\u{302}\u{323}", "ậ"),
-+            ("a\u{323}\u{302}", "ậ"),
-+            ("ĐU\u{31B}O\u{31B}\u{300}NG PHO\u{302}\u{301}", "đường phố"),
-+            // A tone mark after an already composed letter.
-+            ("ê\u{323} ơ\u{323} Ư\u{300}", "ệ ợ ừ"),
-+            // Hangul conjoining jamo.
-+            ("\u{1112}\u{1161}\u{11AB}\u{1100}\u{1173}\u{11AF}", "한글"),
-+        ];
-+        for (input, expected) in cases {
-+            let cxx_result = analyzer.tokenize(input);
-+            assert_eq!(cxx_result, expected, "input '{input}'");
-+            assert_eq!(
-+                cxx_result,
-+                python_tokenize_text(&[input]),
-+                "input '{input}'"
-+            );
-+        }
+```
+
+**File**: `rust_engine/crates/common/src/error.rs` (modified, +30/-0)
+```diff
+@@ -78,6 +78,20 @@ pub enum Error {
+     #[error("{0}")]
+     InvalidNodeRole(String),
+ 
++    /// C++ `Status::InvalidAnalyzerName` (3079): an analyzer family with a
++    /// malformed suffix, such as `ngram-0`. It keeps the bare message
++    /// (`status_impl.cpp:445`), so `Display` does too.
++    #[error("{0}")]
++    InvalidAnalyzerName(String),
 +
-+        // NFC runs before the Slovak/Czech folding, which only knows composed
-+        // letters.
-+        let mut slovak = load_analyzer();
-+        slovak.set_language("slovak");
-+        let cxx_result = slovak.tokenize("s\u{30C}kola");
-+        assert_eq!(cxx_result, "skola");
++    /// C++ `Status::InvalidAnalyzerFile`, which `RAGAnalyzer::Load` returns
++    /// when a resource file cannot be loaded. The reference builds it with
++    /// `kInvalidAnalyzerName` (3079), not `kInvalidAnalyzerFile` (3080), and
++    /// the text "Invalid analyzer file path: {detail}"
++    /// (`status_impl.cpp:447-448`).
++    #[error("Invalid analyzer file path: {0}")]
++    InvalidAnalyzerFile(String),
++
+     /// C++ `Status::SnapshotAlreadyExists` (3100). The status keeps the bare
+     /// message ("Snapshot: {name} already exists"), so `Display` does too.
+     #[error("{0}")]
+@@ -227,6 +241,9 @@ impl Error {
+                 3076
+             }
+             Error::Invalid(_) => 3014,
++            // 3079 INVALID_ANALYZER_NAME, which the reference's
++            // `Status::InvalidAnalyzerFile` carries too.
++            Error::InvalidAnalyzerName(_) | Error::InvalidAnalyzerFile(_) => 3079,
+             // 3013 SYNTAX_ERROR.
+             Error::Syntax(_) => 3013,
+             // 3016 DUPLICATE_DATABASE_NAME.
+@@ -296,6 +313,19 @@ mod tests {
+         assert_eq!(error.to_string(), "Attempt to write on non-writable node");
+     }
+ 
++    /// A RAG resource the analyzer cannot load is the reference's
++    /// `Status::InvalidAnalyzerFile`, whose code is `kInvalidAnalyzerName`
++    /// (3079, `status_impl.cpp:447-448`).
++    #[test]
++    fn an_analyzer_file_error_maps_to_3079() {
++        let error = Error::InvalidAnalyzerFile("/r/rag/huqie.txt".to_string());
++        assert_eq!(error.status_code(), 3079);
 +        assert_eq!(
-+            cxx_result,
-+            python_tokenize_text(&["-l", "slovak", "s\u{30C}kola"])
++            error.to_string(),
++            "Invalid analyzer file path: /r/rag/huqie.txt"
 +        );
 +    }
 +
-+    /// C++: `test_protected_code_points_tokenize_as_before` — NFC leaves the
-+    /// precomposed code points it would replace (Full_Composition_Exclusion)
-+    /// as they are, as rag_tokenizer.py does, so they tokenize as they did
-+    /// before NFC: U+FB2A (shin with shin dot) and U+0958 (qa) are not split
-+    /// into a letter and a mark, and the singletons U+F984, U+F900 and U+212A
-+    /// KELVIN SIGN keep their code points. The tokens match Python's, but for
-+    /// U+212A, which Python lowercases to k and this port, like C++, does not.
-+    #[test]
-+    fn test_protected_code_points_tokenize_as_before() {
-+        let analyzer = load_analyzer();
-+        let cases: [PositionCase; 5] = [
-+            (
-+                "\u{FB2A}\u{5DC}\u{5D5}\u{5DD}",
-+                &["\u{FB2A}\u{5DC}\u{5D5}\u{5DD}"],
-+                &[(0, 9)],
-+            ),
-+            ("\u{958}x", &["\u{958}", "x"], &[(0, 3), (3, 4)]),
-+            ("\u{F984}", &["\u{F984}"], &[(0, 3)]),
-+            (
-+                "中国\u{F900}人",
-+                &["中国", "\u{F900}", "人"],
-+                &[(0, 6), (6, 9), (9, 12)],
-+            ),
-+            ("a \u{212A}m", &["a", "\u{212A}m"], &[(0, 1), (2, 6)]),
-+        ];
-+        for (input, tokens, positions) in cases {
-+            assert_eq!(
-+                crate::unicode_nfc::normalize_nfc(input, None),
-+                None,
-+                "input '{input}'"
-+            );
-+            let cxx_result = analyzer.tokenize(input);
-+            assert_eq!(cxx_result, tokens.join(" "), "input '{input}'");
-+            if !input.contains('\u{212A}') {
-+                assert_eq!(
-+                    cxx_result,
-+                    python_tokenize_text(&[input]),
-+                    "input '{input}'"
-+                );
-+            }
-+            let (actual_tokens, actual_positions) = analyzer.tokenize_with_position(input);
-+            assert_eq!(actual_tokens, tokens, "input '{input}'");
-+            assert_eq!(actual_positions, positions, "input '{input}'");
-+        }
-+    }
-+
-+    /// C++: `test_decomposed_dotted_capital_i_tokenizes_as_before` — I + U+0307
-+    /// does not compose to U+0130, which Python lowercases to i + U+0307 and
-+    /// this analyzer keeps: the engines give main's tokens, as they did for
-+    /// this text before NFC.
-+    #[test]
-+    fn test_decomposed_dotted_capital_i_tokenizes_as_before() {
-+        let analyzer = load_analyzer();
-+        let input = "abI\u{307}cd I\u{307} xI\u{307}";
-+        let expected = "abi cd i xi";
-+        assert_eq!(analyzer.tokenize(input), expected);
-+        assert_eq!(python_tokenize_text(&[input]), expected);
-+        let (tokens, positions) = analyzer.tokenize_with_position(input);
-+        assert_eq!(tokens.join(" "), expected);
-+        assert_eq!(positions.len(), tokens.len());
-+    }
-+
-+    /// An input, its tokens and their byte spans in the input.
-+    type PositionCase = (&'static str, &'static [&'static str], &'static [(u32, u32)]);
-+
-+    /// C++: `test_nfd_tokenize_with_pos
+     /// `IndexSecondary::ValidateColumnDataType` rejects a column type that
+     /// cannot carry the index with `Status::InvalidIndexDefinition` (3009), the
+     /// code the SDK's `test_sparse_knn_with_invalid_index_type` asserts.
 ```
 
-**File**: `rust_engine/crates/analyzer/src/lib.rs` (modified, +7/-0)
+**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +26/-28)
 ```diff
-@@ -44,6 +44,13 @@ pub mod sparsegram;
- pub mod standard;
- pub mod tokenizer;
- pub mod traditional;
-+mod unicode_nfc;
-+mod unicode_nfc_data;
-+/// NFC normalization with output-to-input byte maps, for callers that must
-+/// map NFC offsets back to the original text. `normalize_nfc` returns `None`
-+/// when it changes nothing. That does not prove the input is standard NFC:
-+/// protected code points such as U+212A KELVIN SIGN stay as they are.
-+pub use unicode_nfc::{normalize_nfc, NfcPositionMap};
- pub mod whitespace;
- 
- pub use chinese::*;
-```
-
-**File**: `rust_engine/crates/analyzer/src/rag.rs` (modified, +96/-19)
-```diff
-@@ -13,6 +13,7 @@
- // limitations under the License.
- 
- use super::*;
-+use crate::unicode_nfc::{normalize_nfc, NfcPositionMap};
- 
- /// C++: `DartsTrie` (`darts_trie_impl.cpp`) over a Darts-clone unit array.
- ///
-@@ -207,6 +208,10 @@ impl RAGAnalyzer {
- 
-     /// C++: `RAGAnalyzer::Tokenize` — returns the space-joined token stream.
-     pub fn tokenize(&self, line: &str) -> String {
-+        // Compose decomposed (NFD) text first, as rag_tokenizer.py does: the
-+        // \W+ replacement would cut the combining marks out of their words.
-+        let nfc = normalize_nfc(line, None);
-+        let line = nfc.as_deref().unwrap_or(line);
-         let folded = self.fold_diacritics.then(|| fold_diacritics(line));
-         let input = folded.as_deref().unwrap_or(line);
- 
-@@ -244,10 +249,14 @@ impl RAGAnalyzer {
-     pub fn analyze(&self, text: &str) -> Vec<Term> {
-         let mut terms = Vec::new();
-         if self.enable_position {
--            let (mut tokens, mut positions) = self.tokenize_with_position(text);
-+            let (mut tokens, mut positions, composed) = self.tokenize_with_position_composed(text);
-             if self.fine_grained {
--                let (fine_tokens, fine_positions) =
--                    self.fine_grained_tokenize_with_position(&tokens.join(" "), &positions);
-+                let (fine_tokens, fine_positions) = self.fine_grained_tokenize_with_position(
-+                    text,
-+                    composed,
-+                    &tokens.join(" "),
-+                    &positions,
-+                );
-                 tokens = fine_tokens;
-                 positions = fine_positions;
-             }
-@@ -297,20 +306,38 @@ impl RAGAnalyzer {
-     /// C++: `RAGAnalyzer::TokenizeWithPosition` — the coarse token stream plus
-     /// each token's byte span in the original input.
-     ///
--    /// Positions survive diacritics folding, `\W+` replacement, `StrQ2B` and
--    /// OpenCC (identity here) through the same mapping chain as the reference.
-+    /// Positions survive NFC, diacritics folding, `\W+` replacement, `StrQ2B`
-+    /// and OpenCC (identity here) through the same mapping chain as the
-+    /// reference.
-     pub fn tokenize_with_position(&self, line: &str) -> (Vec<String>, Vec<(u32, u32)>) {
-+        let (tokens, positions, _) = self.tokenize_with_position_composed(line);
-+        (tokens, positions)
-+    }
-+
-+    /// `tokenize_with_position`, plus whether NFC changed `line` (C++: the
-+    /// `composed` argument of `TokenizeWithPosition`).
-+    pub fn tokenize_with_position_composed(
-+        &self,
-+        line: &str,
-+    ) -> (Vec<String>, Vec<(u32, u32)>, bool) {
-         if line.trim().is_empty() {
--            return (Vec::new(), Vec::new());
-+            return (Vec::new(), Vec::new(), false);
-         }
-+        // Compose decomposed (NFD) text first, as rag_tokenizer.py does. The
-+        // offsets below are on `source`; `nfc_map` takes the spans back to
-+        // `line` at the end, and is only filled when NFC changed the text.
-+        let mut nfc_map = NfcPositionMap::default();
-+        let nfc = normalize_nfc(line, Some(&mut nfc_map));
-+        let source = nfc.as_deref().unwrap_or(line);
-+
-         let folded;
-         let mut fold_map: Option<Vec<u32>> = None;
-         let input = if self.fold_diacritics {
--            folded = fold_diacritics(line);
--            fold_map = Some(build_position_mapping(line, &folded));
-+            folded = fold_diacritics(source);
-+            fold_map = Some(build_position_mapping(source, &folded));
-             folded.as_str()
-         } else {
--            line
-+            source
+@@ -1430,54 +1430,51 @@ impl Engine {
+         columns: &[String],
+         search: Option<&SearchClause>,
+         table: Option<&str>,
+-    ) {
++    ) -> Result<()> {
+         let QueryResult::Rows {
+             columns: names,
+             rows,
+             ..
+         } = res
+         else {
+-            return;
++            return Ok(());
          };
- 
-         let (processed, pcre2_map) = strip_non_word_with_position(input);
-@@ -320,8 +347,8 @@ impl RAGAnalyzer {
-         let strline = self.opencc.convert(&str1);
-         let opencc_map = build_position_mapping(&str1, &strline);
- 
--        // strline byte -> original input byte, through OpenCC -> StrQ2B ->
--        // the \W+ replacement -> diacritics folding, the reference's chain.
-+        // strline byte -> NFC input byte, through OpenCC -> StrQ2B -> the \W+
-+        // replacement -> diacritics folding, the reference's chain.
-         let mut final_map = Vec::with_capacity(strline.len() + 1);
-         for i in 0..strline.len() {
-             let str1_pos = opencc_map.get(i).copied().unwrap_or(str1.len() as u32) as usize;
-@@ -341,11 +368,11 @@ impl RAGAnalyzer {
-                 *pos = fold_map
-                     .get(*pos as usize)
-                     .copied()
--                    .unwrap_or(line.len() as u32);
-+                    .unwrap_or(source.len() as u32);
+         let Some(query) = search.and_then(|s| {
+             s.matches
+                 .iter()
+                 .find(|m| m.kind.eq_ignore_ascii_case("TEXT"))
+                 .and_then(|m| arg_str(m.args.first()))
+         }) else {
+-            return;
++            return Ok(());
+         };
+-        let Some(table) = table else { return };
++        let Some(table) = table else { return Ok(()) };
+         for (i, name) in names.iter().enumerate() {
+             if !columns.iter().any(|c| c == name) {
+                 continue;
+             }
+             let tokenizer = self.index_tokenizer(table, name);
+-            // `Highlighter::GetHighlight` analyses **both** sides with the
+-            // column's analyzer (`highlighter_impl.cpp:41-46`: the analyzer
+-            // `physical_project_impl.cpp:123` fetches for the index), so an
+-            // `ik`/`ngram`/`rag-chinese` field is highlighted with the tokeniser
+-            // that produced its postings - otherwise the document side would be
+-            // scanned by the standard tokenizer and a term the analyzer emitted
+-            // could never be found.
++            // The reference highlights every analyzed field with `rag-coarse`,
++            // positions on, whatever analyzer its index uses: see
++            // [`highlight_analyzer`]. An `ik` or a `rag-fine` field is marked
++            // at the coarse RAG tokens, not at the terms of its postings.
+             //
+-            // The `standard` family and the delimiter families (`keyword`,
+-            // `whitespace[-chars]`) keep the byte scanner instead: it is the
+-            // measured form of the reference's output (its highlighter splits
+-            // `com/anarchism` where the index side unites `/`) and it is what a
+-            // column without an explicit analyzer already uses, so the default
+-            // and `analyzer='standard'` stay identical.
+-            let analyzer = tokenizer
+-                .analyzer
+-                .as_deref()
+-                .filter(|name| {
+-                    !name
+-                        .split('-')
+-                        .next()
+-                        .is_some_and(|family| family.eq_ignore_ascii_case("standard"))
+-                })
+-                .and_then(|name| analyzer::AnalyzerPool::instance().get_analyzer(name).ok());
+-            let qterms = tokenize_index_text(&query, &tokenizer);
++            // `index_tokenizer` has no analyzer for the `standard` family and
++            // the delimiter families (`keyword`, `whitespace[-chars]`), so they
++            // keep the byte scanner: it is the measured form of the
++            // reference's output (its highlighter splits `com/anarchism` where
++            // the index side unites `/`) and it is what a column without an
++            // explicit analyzer already uses, so the default and
++            // `analyzer='standard'` stay identical.
++            let analyzer = match tokenizer.analyzer {
++                Some(_) => Some(highlight_analyzer()?),
++                None => None,
++            };
++            // `highlight_with_analyzer` analyses the query itself; only the
++            // byte scanner reads these terms.
++            let qterms = match analyzer {
++                Some(_) => Vec::new(),
++                None => tokenize_index_text(&query, &tokenizer),
++            };
+             // The column is rebuilt once rather than patched cell by cell: a
+             // text column is one buffer plus offsets, so writing a cell in
+             // place would shift every later offset.
+@@ -1497,6 +1494,7 @@ impl Engine {
+                 *column = ColumnData::text_from_cells(&cells);
              }
          }
-         let map_pos =
--            |pos: usize| -> u32 { final_map.get(pos).copied().unwrap_or(line.len() as u32) };
-+            |pos: usize| -> u32 { final_map.get(pos).copied().unwrap_or(source.len() as u32) };
++        Ok(())
+     }
  
-         let mut tokens = Vec::new();
-         let mut positions = Vec::new();
-@@ -390,7 +417,21 @@ impl RAGAnalyzer {
- 
+     /// Feeds one row into every secondary index of `table`, resolving the
 ```
 
-**File**: `rust_engine/crates/analyzer/src/unicode_nfc.rs` (added, +294/-0)
+**File**: `rust_engine/crates/executor/src/engine/query.rs` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,294 @@
-+// Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+//! C++: `unicode_nfc.h` — Unicode NFC normalization, the `_compose()` step of
-+//! rag_tokenizer.py: NFC, except that the protected code points
-+//! (Full_Composition_Exclusion and the code points not assigned in Unicode
-+//! 13.0) stay as they are and nothing composes across them. The tables come
-+//! from `tools/generate_unicode_nfc.py`, which leaves the protected code
-+//! points out of them, for both engines.
-+//!
-+//! The input is split into segments, each starting at a boundary: a code
-+//! point with ccc 0 and NFC_Quick_Check=Yes, or a protected one. A segment
-+//! that passes the quick check is already NFC; any other one is decomposed,
-+//! put in canonical order and composed again (UAX #15). Segments normalize
-+//! independently, so text that is already NFC is never copied. A `&str` is
-+//! always valid UTF-8, so the invalid-byte handling of the C++ version has no
-+//! counterpart here.
-+
-+use crate::unicode_nfc_data::{NFC_COMPOSITIONS, NFC_DECOMPOSITIONS, NFC_NON_BOUNDARY};
-+
-+// Hangul syllables are composed and decomposed arithmetically (Unicode 3.12).
-+const HANGUL_S_BASE: u32 = 0xAC00;
-+const HANGUL_L_BASE: u32 = 0x1100;
-+const HANGUL_V_BASE: u32 = 0x1161;
-+const HANGUL_T_BASE: u32 = 0x11A7;
-+const HANGUL_L_COUNT: u32 = 19;
-+const HANGUL_V_COUNT: u32 = 21;
-+const HANGUL_T_COUNT: u32 = 28;
-+const HANGUL_N_COUNT: u32 = HANGUL_V_COUNT * HANGUL_T_COUNT;
-+const HANGUL_S_COUNT: u32 = HANGUL_L_COUNT * HANGUL_N_COUNT;
-+
-+/// C++: `nfc_detail::NFCUnit` — a code point of a segment being normalized,
-+/// and the input bytes [offset, end) it comes from.
-+#[derive(Clone, Copy)]
-+struct Unit {
-+    ch: char,
-+    ccc: u8,
-+    offset: u32,
-+    end: u32,
+@@ -1219,7 +1219,7 @@ impl Engine {
+         } = stmt
+         {
+             if !highlight.is_empty() {
+-                self.apply_highlights(&mut res, highlight, search.as_deref(), from.as_deref());
++                self.apply_highlights(&mut res, highlight, search.as_deref(), from.as_deref())?;
+             }
+         }
+         Ok(res)
+```
+
+**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +46/-0)
+```diff
+@@ -10487,6 +10487,43 @@ pub(crate) fn delim_token_spans(text: &str, delims: &[char]) -> Vec<(usize, usiz
+     out
+ }
+ 
++/// The analyzer `PhysicalProject` highlights a full-text field with. The
++/// reference binds `rag-coarse` to every highlighted field, whatever analyzer
++/// its index was created with (`bound_select_statement_impl.cpp:302`), and
++/// enables positions on it (`physical_project_impl.cpp:120-129`): only then are
++/// a term's `word_offset`/`end_offset` byte offsets into the text. The field's
++/// own analyzer cannot stand in. Without positions RAG reports the term's
++/// ordinal and 0, the other families report ordinals, and fine-grained RAG
++/// reports the length of the normalized token, not of its text.
++///
++/// Fails the statement when the RAG resources cannot be loaded, as the reference
++/// does (`physical_project_impl.cpp:121-123`); see [`rag_load_error`].
++pub(crate) fn highlight_analyzer() -> Result<analyzer::Analyzer> {
++    let mut rag = analyzer::AnalyzerPool::instance()
++        .get_rag_coarse()
++        .map_err(rag_load_error)?;
++    // The pool hands out a copy of its prototype, so this never reaches the
++    // analyzer an index or a query uses.
++    rag.set_enable_position(true);
++    Ok(analyzer::Analyzer::Rag(rag))
 +}
 +
-+/// C++: `nfc_detail::FindNonBoundary` — (ccc, quick_check_yes) of a code point
-+/// that is not an NFC boundary, or `None` for a boundary (ccc 0 and
-+/// NFC_Quick_Check=Yes, or protected), as every code point below U+0300 is.
-+fn non_boundary(c: char) -> Option<(u8, bool)> {
-+    if c < NFC_NON_BOUNDARY[0].0 {
-+        return None;
-+    }
-+    let index = NFC_NON_BOUNDARY.partition_point(|range| range.0 <= c) - 1;
-+    let (_, last, ccc, quick_check_yes) = NFC_NON_BOUNDARY[index];
-+    (c <= last).then_some((ccc, quick_check_yes))
-+}
-+
-+/// C++: `nfc_detail::CanonicalCombiningClass` — 0 for a protected code point.
-+fn canonical_combining_class(c: char) -> u8 {
-+    non_boundary(c).map_or(0, |(ccc, _)| ccc)
-+}
-+
-+/// The Hangul arithmetic below only yields assigned jamo and syllables.
-+fn hangul(code: u32) -> char {
-+    char::from_u32(code).expect("Hangul code point")
-+}
-+
-+/// C++: `nfc_detail::Decompose` — appends the full canonical decomposition of
-+/// `c` to `buf`; every code point of it comes from input bytes [offset, end).
-+fn decompose(c: char, offset: u32, end: u32, buf: &mut Vec<Unit>) {
-+    let code = c as u32;
-+    if (HANGUL_S_BASE..HANGUL_S_BASE + HANGUL_S_COUNT).contains(&code) {
-+        let s = code - HANGUL_S_BASE;
-+        let jamo = |code| Unit {
-+            ch: hangul(code),
-+            ccc: 0,
-+            offset,
-+            end,
-+        };
-+        buf.push(jamo(HANGUL_L_BASE + s / HANGUL_N_COUNT));
-+        buf.push(jamo(HANGUL_V_BASE + s % HANGUL_N_COUNT / HANGUL_T_COUNT));
-+        if !s.is_multiple_of(HANGUL_T_COUNT) {
-+            buf.push(jamo(HANGUL_T_BASE + s % HANGUL_T_COUNT));
++/// `RAGAnalyzer::Load`'s status as the reference words it: 3079 with the bare
++/// path of a missing resource, or with the fixed text for the resource that did
++/// not load (`rag_analyzer_impl.cpp:823-892`). A poisoned pool has no
++/// counterpart there and is not an analyzer file error.
++pub(crate) fn rag_load_error(error: analyzer::RagError) -> Error {
++    match error {
++        analyzer::RagError::MissingFile(path) => {
++            Error::InvalidAnalyzerFile(path.display().to_string())
 +        }
-+        return;
++        analyzer::RagError::Load { reference, .. } => {
++            Error::InvalidAnalyzerFile(reference.to_string())
++        }
++        analyzer::RagError::Poisoned => Error::Unexpected(error.to_string()),
 +    }
-+    if let Ok(index) = NFC_DECOMPOSITIONS.binary_search_by(|entry| entry.0.cmp(&c)) {
-+        let (_, first, second) = NFC_DECOMPOSITIONS[index];
-+        decompose(first, offset, end, buf);
-+        decompose(second, offset, end, buf);
-+        return;
-+    }
-+    buf.push(Unit {
-+        ch: c,
-+        ccc: canonical_combining_class(c),
-+        offset,
-+        end,
-+    });
 +}
 +
-+/// C++: `nfc_detail::Compose` — the primary composite of `first` + `second`.
-+fn compose(first: char, second: char) -> Option<char> {
-+    let (a, b) = (first as u32, second as u32);
-+    if (HANGUL_L_BASE..HANGUL_L_BASE + HANGUL_L_COUNT).contains(&a)
-+        && (HANGUL_V_BASE..HANGUL_V_BASE + HANGUL_V_COUNT).contains(&b)
-+    {
-+        return Some(hangul(
-+            HANGUL_S_BASE
-+                + ((a - HANGUL_L_BASE) * HANGUL_V_COUNT + b - HANGUL_V_BASE) * HANGUL_T_COUNT,
-+        ));
-+    }
-+    if (HANGUL_S_BASE..HANGUL_S_BASE + HANGUL_S_COUNT).contains(&a)
-+        && (a
+ /// `Highlighter::GetHighlight`: analyses the query and the document with
+ /// `analyzer`. ASCII query terms match the analyzer's own token stream
+ /// (`GetASCIIWordHighlight`); non-ASCII terms match as substrings
+@@ -10567,6 +10604,15 @@ pub(crate) fn apply_highlight_matches(text: &str, mut matches: Vec<(usize, usize
+     if matches.is_empty() {
+         return text.to_string();
+     }
++    // Checked before the merge, which would fold a reversed span into its
++    // neighbour instead of failing on it. `is_char_boundary` is false past the
++    // end, so this also keeps every span inside the text.
++    debug_assert!(
++        matches
++            .iter()
++            .all(|&(a, b)| a <= b && text.is_char_boundary(a) && text.is_char_boundary(b)),
++        "highlight spans must be character ranges of the text: {matches:?}"
++    );
+     matches.sort_unstable();
+     let mut merged: Vec<(usize, usize)> = Vec::new();
+     for (a, b) in matches {
+```
+
+**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +7/-2)
+```diff
+@@ -9018,8 +9018,13 @@ impl Engine {
+                         // the same per-family suffix rules (including the
+                         // `strtol` prefix of `ngram-<n>`).
+                         let a = v.trim().trim_matches(|c| c == '\'' || c == '"');
+-                        if !analyzer::is_constructible_analyzer_name(a) {
+-                            return Err(Error::Invalid(analyzer::unsupported_analyzer_message(a)));
++                        if let Err(error) = analyzer::parse_analyzer_name(a) {
++                            return Err(match error {
++                                analyzer::AnalyzerNameError::NotFound(why) => Error::Invalid(why),
++                                analyzer::AnalyzerNameError::Invalid(why) => {
++                                    Error::InvalidAnalyzerName(why)
++                                }
++                            });
+                         }
+                     }
+                 }
 ```
 
 ---
 
-### Incident Patch 2: `dc2b1c4a` (2026-11-29)
-**Commit Message**: executor: parallel text-index publish, and a candidate mask for a filter_fulltext conjunct (#3596)
+### Incident Patch 2: `061649db` (2026-12-01)
+**Commit Message**: fix(rust-engine): audit of the port against the C++ reference, with the repairs (#3604)
 
-**File**: `rust_engine/crates/cli/src/main.rs` (modified, +12/-0)
+**File**: `.github/mergify.yml` (modified, +5/-4)
 ```diff
-@@ -30,6 +30,7 @@
- 
- mod config;
- mod fulltext_bench;
-+mod write_bench;
- 
- use std::path::{Path, PathBuf};
- use std::sync::Arc;
-@@ -87,6 +88,7 @@ const SUBCOMMANDS: &[&str] = &[
-     "smoke",
-     "import-csv",
-     "bench",
-+    "write-bench",
-     "knn-bench",
-     "fulltext-bench",
-     "conformance",
-@@ -842,6 +844,16 @@ async fn run(args: &[String]) -> common::Result<()> {
-         // the query half of the CI benchmark (`knn_query_benchmark`), run in
-         // process so the numbers are the engine's and not the wire's. The table
-         // defaults to `sift`; pass `gist` for the 960-dimension GIST table.
-+        "write-bench" => {
-+            // `infinity write-bench <dir> [rows] [batch] [lang] [shapes]`.
-+            // In-process on purpose: a wire client's rate is min(engine,
-+            // client), and the question here is the engine's.
-+            let rows: usize = args.get(2).and_then(|s| s.parse().ok()).unwrap_or(20_000);
-+            let batch: usize = args.get(3).and_then(|s| s.parse().ok()).unwrap_or(64);
-+            let lang = args.get(4).cloned().unwrap_or_else(|| "en".into());
-+            let shapes = args.get(5).cloned().unwrap_or_else(|| "all-shapes".into());
-+            write_bench::run(&dir, rows, batch.max(1), &lang, &shapes).await
-+        }
-         "knn-bench" => {
-             let query_path = args
-                 .get(2)
+@@ -7,6 +7,9 @@ pull_request_rules:
+     conditions:
+       # Mergify receives an PR event(`opened`, `reopened` and etc.), does some actions(`queue` here) if following conditions are all true.
+       - "#approved-reviews-by>=2"
++      # `tests` is the workflow name of .github/workflows/tests.yml; the
++      # earlier `debug_tests` / "release_tests and benchmark" conditions named
++      # checks no workflow produces, so the rule could never fire.
+       - "check-success=tests"
+     actions:
+       queue:
+@@ -15,10 +18,8 @@ queue_rules:
+     queue_conditions:
+       # Mergify receives `queue` or `requeue` command, queues the PR if following conditions are all true.
+       - "#approved-reviews-by>=1"
+-      - "check-success=debug_tests"
+-      - "check-success=release_tests and benchmark"
++      - "check-success=tests"
+     merge_conditions:
+-      - "check-success=debug_tests"
+-      - "check-success=release_tests and benchmark"
++      - "check-success=tests"
+     merge_method: squash
+     update_method: rebase
 ```
 
-**File**: `rust_engine/crates/cli/src/write_bench.rs` (added, +284/-0)
+**File**: `.github/pull_request_template.md` (modified, +52/-1)
 ```diff
-@@ -0,0 +1,284 @@
-+// Copyright(C) 2026 InfiniFlow, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -1 +1,52 @@
+-### Summary
+\ No newline at end of file
++## Summary
 +
-+//! `infinity write-bench` — how fast the **engine** ingests, with no client in
-+//! the way.
-+//!
-+//! The load harness talks Thrift, so its rate is `min(engine, clients)`: a
-+//! Python or Go client that cannot push rows faster than the engine accepts
-+//! them reports the client's ceiling, and an index that *slows* ingest can look
-+//! free or even faster because the client was the limit. This driver calls
-+//! `Engine::insert_literals` directly, in this process, exactly as
-+//! `fulltext-bench` does - so the rate is the engine's.
-+//!
-+//! What varies is the table's **shape**: the same rows and batch size, with a
-+//! different set of indexes. The per-shape totals then say which index costs the
-+//! write path what, and `getrusage`'s user time divided by wall time says how
-+//! many cores the engine actually used while doing it.
-+//!
-+//! Usage:
-+//!   infinity write-bench <dir> <rows> <batch> <lang:en|zh> <shape>[,<shape>...]
-+//!
-+//! Shapes: `base` (no index), `ft1`/`ft3` (one/three `rag-coarse` full-text
-+//! indexes), `hnsw` (one 32-d HNSW), `all` (ft3 + hnsw), `sec` (three secondary
-+//! indexes). Each shape gets its own table and a clean directory is *not*
-+//! required - tables are dropped before use.
++<!--
++Keep this concise. Short bullets for the change, a small table when comparing
++results, and for a behaviour change, compare this branch with `main` on the
++same input. Say why the change matters and how you validated it.
 +
-+use std::path::Path;
-+use std::time::Instant;
++Do not paste model transcripts, long logs, or stack traces here - link a gist
++or wrap it in <details>.
 +
-+use common::Result;
-+use executor::Engine;
-+use parser::Literal;
++- fixes: #<issue>
++-->
 +
-+/// The columns every shape declares. `v` is small on purpose: the vector
-+/// index's cost per row is what is being measured, so the dimension should not
-+/// be so large that its arithmetic hides the graph's.
-+const DIM: usize = 32;
++## Tests
 +
-+/// A row's text. Repeating one sentence is enough: the analyzer's cost depends
-+/// on the term count, not on the meaning, and a fixed string keeps every shape's
-+/// input byte-identical.
-+const EN_TEXT: &str = "Anarchism is a political philosophy and movement that is \
-+                        sceptical of authority and rejects all involuntary \
-+                        coercive forms of hierarchy.";
++- [ ] Unit Test
++- [ ] Logic Test (`.slt` under `test/sql/`)
++- [ ] Python SDK / restart test (`python/`)
++- [ ] Benchmark
++- [ ] No Test - _explain why_
 +
-+/// A second language's text, so a run can exercise the CJK analyser path too
-+/// (`rag-*` dispatches to a different tokenizer per script).
-+const ZH_TEXT: &str = "无政府主义是一种政治哲学与运动，它怀疑权威并拒绝一切非自愿的强制等级制度。";
++## Type of change
 +
-+struct Shape {
-+    name: &'static str,
-+    /// `CREATE INDEX` statements; `{t}` is the table name.
-+    ddl: &'static [&'static str],
++- [ ] Bug fix
++- [ ] Feature or behaviour change
++- [ ] Performance improvement
++- [ ] Refactor or cleanup
++- [ ] Tests, CI, or build
++- [ ] Dependency or tooling update
++- [ ] Documentation
++- [ ] Other — describe in Summary
++
++## Compatibility
++
++- [ ] Breaking change — describe the impact and migration in Summary
++- [ ] Cross-engine: this touches the C++↔Rust on-disk format, and the
++      cross-engine gates still pass
++
++## AI assistance
++
++<!--
++See AI_POLICY.md. Agent-opened PRs are welcome, but a human on the author side
++must own the change.
++
++The responsible human is NOT the reviewer: it is the submitter-side owner who
++has read the diff, can explain each change, and answers questions during
++review.
++-->
++
++- AI usage: <!-- Describe the assistance and affected scope, without product/model/provider names, or write "None" -->
++- Responsible human: <!-- @github-id - author-side owner -->
++- [ ] The responsible human has read every line of this diff and can explain each change
+```
+
+**File**: `.github/scripts/check_pr_ai_assistance.py` (added, +290/-0)
+```diff
+@@ -0,0 +1,290 @@
++#!/usr/bin/env python3
++"""Validate the `## AI assistance` section of a PR (PR Assistant `ai_assistance` job).
++
++The section is not a formality: it names the human who owns the diff. This
++script checks the **rendered** body, not the Markdown source, so HTML comments,
++bold text, `<details>`, or a differently-spelled checkbox cannot pass. It
++requires:
++
++  * exactly one visible `## AI assistance` heading;
++  * immediately after it, a `<ul>` with exactly three `<li>` items;
++  * item 1: `AI usage: <something>` (or exactly `None`);
++  * item 2: `Responsible human: @<login>`, where the account exists, is a
++    `User` (not a bot or organisation), and - for a human-authored PR - is the
++    PR author;
++  * item 3: the attestation text, verbatim, with its checkbox checked.
++
++Reads the payload from `GITHUB_EVENT_PATH`, writes `ai` = valid/invalid and
++`problems` to `GITHUB_OUTPUT`, and exits non-zero when the section is
++incomplete. Stdlib only.
++"""
++
++import json
++import os
++import re
++import sys
++import urllib.error
++import urllib.parse
++import urllib.request
++import uuid
++from dataclasses import dataclass, field
++from datetime import datetime
++from html.parser import HTMLParser
++
++REQUIRED_ATTESTATION = (
++    "The responsible human has read every line of this diff and can explain each change"
++)
++
++# The section became required on this date; PRs opened before it are grandfathered
++# so the gate can be rolled out without a flag day on open PRs.
++ENFORCED_FROM = datetime.fromisoformat("2026-12-02T00:00:00+00:00")
++
++VOID_ELEMENTS = {
++    "area",
++    "base",
++    "br",
++    "col",
++    "embed",
++    "hr",
++    "img",
++    "input",
++    "link",
++    "meta",
++    "param",
++    "source",
++    "track",
++    "wbr",
 +}
 +
-+const SHAPES: &[Shape] = &[
-+    Shape { name: "base", ddl: &[] },
-+    Shape {
-+        name: "ft1",
-+        ddl: &["CREATE INDEX ft_a ON {t} (a) USING FULLTEXT WITH (analyzer='rag-coarse');"],
-+    },
-+    Shape {
-+        name: "ft3",
-+        ddl: &[
-+            "CREATE INDEX ft_a ON {t} (a) USING FULLTEXT WITH (analyzer='rag-coarse');",
-+            "CREATE INDEX ft_b ON {t} (b) USING FULLTEXT WITH (analyzer='rag-coarse');",
-+            "CREATE INDEX ft_c ON {t} (c) USING FULLTEXT WITH (analyzer='rag-coarse');",
-+        ],
-+    },
-+    Shape {
-+        name: "hnsw",
-+        ddl: &["CREATE INDEX v_idx ON {t} (v) USING HNSW WITH (M=16, ef_construction=100, metric='l2');"],
-+    },
-+    Shape {
-+        name: "all",
-+        ddl: &[
-+            "CREATE INDEX ft_a ON {t} (a) USING FULLTEXT WITH (analyzer='rag-coarse');",
-+            "CREATE INDEX ft_b ON {t} (b) USING FULLTEXT WITH (analyzer='rag-coarse');",
-+            "CREATE INDEX ft_c ON {t} (c) USING FULLTEXT WITH (analyzer='rag-coarse');",
-+            "CREATE INDEX v_idx ON {t} (v) USING HNSW WITH (M=16, ef_construction=100, metric='l2');",
-+        ],
-+    },
-+    Shape {
-+        name: "sec",
-+        ddl: &[
-+            "CREATE INDEX sec_a ON {t} (a) USING SECONDARY;",
-+            "CREATE INDEX sec_b ON {t} (b) USING SECONDARY;",
-+            "CREATE INDEX sec_c ON {t} (c) USING SECONDARY;",
-+        ],
-+    },
-+];
 +
-+/// CPU seconds this process has used so far: user + system.
-+///
-+/// Read from `/proc/self/stat` fields 14 and 15 (utime, stime in clock ticks),
-+/// which is how `time -v` and every sampler get the figure. The delta across a
-+/// shape divided by its wall time is the **core count it ran on**: a
-+/// single-threaded write path shows ~1.0 however many cores the box has, which
-+/// is the question this driver exists to answer. A platform without
-+/// `/proc/self/stat` returns 0 and the caller prints `n/a` rather than a
-+/// fabricated number.
-+fn cpu_seconds() -> Option<f64> {
++@dataclass
++class Element:
++    tag: str
++    attrs: dict = field(default_factory=dict)
++    children: list = field(default_factory=list)
 +
++
++class TreeBuilder(HTMLParser):
++    def __init__(self):
++        super().__init__(convert_charrefs=True)
++        self.root = Element("root")
++        self.stack = [self.root]
++
++    def handle_starttag(self, tag, attrs):
++        node = Element(tag.lower(), {k.lower(): v for k, v in attrs})
++        self.stack[-1].children.append(node)
++        if node.tag not in VOID_ELEMENTS:
++            self.stack.append(node)
++
++    def handle_startendtag(self, tag, attrs):
++        self.stack[-1].children.append(
++            Element(tag.lower(), {k.lower(): v for k, v in attrs})
++        )
++
++    def handle_endtag(self, tag):
++        tag = tag.lower()
++        for index in range(len(self.stack) - 1, 0, -1):
++            if self.stack[index].tag == tag:
++                self.stack = self.stack[:index]
++                return
++
++    def handle_data(self, data):
++        self.stack[-1].children.append(data)
++
++
++def normalize(text):
++    return " ".join(text.split())
++
++
++def text_of(node):
++    parts = []
++    for child in node.children:
++        parts.append(child if isinstance(child, str) else text_of(child))
++    return normalize("".join(parts))
++
++
++def elements(node, tag):
++    return [c for c in node.children if isinstance(c, Element) and c.tag == tag]
++
++
++def next_element(root, start):
++    for child in root.children[start:]:
++        if isinstance(child, str):
++            if child.strip():
++                return None
++            continue
++        return child
++    return None
++
++
++def validate_rendered(html):
++    builder = TreeBuilder()
++    builder.feed(html)
++    builder.close()
++    root = builder.root
++
++    headings = [
++        (i, c)
++        for i, c in enumerate(root.children)
++        if isinstance(c, Element)
++        and c.tag == "h2"
++        and text_of(c).casefold() == "ai assistance"
++    ]
++    if not headings:
++        return ["the visible `## AI assistance` section is missing"], None
++    if len(headings) > 1:
++        return [
++            "the PR must contain exactly one visible `## AI assistance` section"
++        ], None
++
++    index, _ = headings[0]
++    listing = next_element(root, index + 1)
++    if listing is None or listing.tag != "ul":
++        return [
++            "the `## AI assistance` heading must be followed by the required three-item list"
++        ], None
++
++    items = elements(listing, "li")
++    if len(items) != 3:
++        return ["the `## AI assistance` list must contain exactly three items"], None
++
++    problems = []
++    usage = re.fullmatch(r"AI usage:\s*(.+)", text_of(items[0]), re.IGNORECASE)
++    if not usage or not usage.group(1).strip():
++        problems.append("`AI usage:` is not filled in (write `None` if no AI was used)")
++
++    human = re.fullmatch(
++        r"Responsible human:\s*@([A-Za-z0-9-]+)", text_of(items[1]), re.IGNORECASE
++    )
++    if not human:
++        problems.append(
++            "`Responsible human:` must name a real GitHub user, e.g. `@octocat`"
++        )
++
++    boxes = [
++        d
++        for d in items[2].children
++        if isinstance(d, Element)
++   
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +424/-138)
+**File**: `.github/scripts/check_pr_quality.py` (added, +162/-0)
 ```diff
-@@ -40,11 +40,47 @@ impl PreparedText {
- 
-     /// The terms for `seq`, taken out of the batch. `None` when the position is
-     /// outside the batch or another pass already took it.
--    fn take(&mut self, column: &str, seq: usize) -> Option<PreparedTerms> {
-+    ///
-+    /// `index_id` disambiguates two indexes that read the same column: the
-+    /// entries are keyed `(index_id, column)` (see [`Self::column_key`]).
-+    fn take(&mut self, index_id: u64, column: &str, seq: usize) -> Option<PreparedTerms> {
-         let position = self.seqs.binary_search(&seq).ok()?;
--        let (_, rows) = self.columns.iter_mut().find(|(name, _)| name == column)?;
-+        let key = Self::column_key(index_id, column);
-+        let (_, rows) = self.columns.iter_mut().find(|(name, _)| name == &key)?;
-         rows.get_mut(position)?.take()
-     }
+@@ -0,0 +1,162 @@
++#!/usr/bin/env python3
++"""Check PR description writing quality (PR Assistant `quality` job).
 +
-+    /// Moves **one column's** terms into a `PreparedText` of its own.
-+    ///
-+    /// The batch fan-out hands each index a separate task, and a `&mut` cannot
-+    /// be shared between them; giving every task the one column it reads keeps
-+    /// the pre-computed terms without sharing anything. The row ids travel with
-+    /// the terms, so the task's `take` resolves exactly as the serial path did.
-+    pub(crate) fn take_column(&mut self, column: &str, index_id: u64) -> Option<PreparedText> {
-+        // Two full-text indexes on **one** column (RAGFlow's `content` carries
-+        // `rag-coarse` and `rag-fine`) have the **same** column name but
-+        // different analyzers whose terms differ. The map was keyed by column
-+        // alone, so whichever index took it first starved the other: `take`
-+        // returned `None` for the second and its documents fell back to being
-+        // tokenised inside the publish, on the critical path. Key the entry by
-+        // `(index_id, column)` so each index gets its own terms.
-+        let position = self
-+            .columns
-+            .iter()
-+            .position(|(key, _)| key == &Self::column_key(index_id, column))?;
-+        let (name, rows) = self.columns.swap_remove(position);
-+        // `name` stays the `(index_id, column)` key; `take` looks it up the same
-+        // way, so the task reads only its own column.
-+        Some(PreparedText {
-+            seqs: self.seqs.clone(),
-+            columns: vec![(name, rows)],
-+        })
-+    }
++Enforces the writing bar from AI_POLICY.md: the author describes the concrete
++problem in their own words, concisely. Bloated descriptions, pasted
++log/stack dumps, repeated boilerplate, and a `## Summary` left at its template
++placeholder are rejected.
 +
-+    /// The key `columns` is stored under: an index id plus the column it reads.
-+    fn column_key(index_id: u64, column: &str) -> String {
-+        format!("{index_id}\x00{column}")
-+    }
- }
- 
- /// One run's claim on the text index: taken before its documents are tokenised,
-@@ -89,6 +125,18 @@ impl Drop for PublishTicket<'_> {
-     }
- }
- 
-+/// One index's share of a batch: everything the publish needs, so the
-+/// fan-out can hand each task an owned value instead of eight arguments.
-+struct TextIndexJob<'a> {
-+    table: &'a str,
-+    index_id: u64,
-+    column: &'a str,
-+    shared: SharedTextIndex,
-+    schema: &'a [String],
-+    rows: &'a [(usize, &'a [String])],
-+    prepared: Option<&'a PreparedText>,
++The `## AI assistance` section is checked by the separate `ai_assistance` job;
++this script does not duplicate it.
++
++Reads the payload from `GITHUB_EVENT_PATH`, writes `quality` = valid/invalid and
++`problems` to `GITHUB_OUTPUT`. Exits non-zero when the description is below the
++bar. Stdlib only.
++"""
++
++import json
++import os
++import re
++import sys
++import uuid
++
++MAX_BODY_CHARS = 8000
++MIN_SUMMARY_CHARS = 30
++MAX_CODE_BLOCK_LINES = 60
++MAX_TOTAL_CODE_LINES = 120
++MAX_LINE_CHARS = 2000
++MIN_REPEAT_LINE_CHARS = 40
++MAX_LINE_REPEATS = 4
++
++
++def strip_html_comments(text):
++    return re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
++
++
++def code_block_stats(text):
++    """Return (longest fenced block in lines, total fenced lines)."""
++    longest = 0
++    total = 0
++    current = 0
++    in_block = False
++    for line in text.splitlines():
++        if line.strip().startswith("```"):
++            if in_block:
++                longest = max(longest, current)
++                total += current
++                current = 0
++                in_block = False
++            else:
++                in_block = True
++            continue
++        if in_block:
++            current += 1
++    if in_block:  # an unterminated fence still counts as a dump
++        longest = max(longest, current)
++        total += current
++    return longest, total
++
++
++def repeated_lines(text):
++    counts = {}
++    for raw in text.splitlines():
++        line = raw.strip()
++        if len(line) < MIN_REPEAT_LINE_CHARS:
++            continue
++        counts[line] = counts.get(line, 0) + 1
++    return [line for line, n in counts.items() if n >= MAX_LINE_REPEATS]
++
++
++def summary_text(body):
++    """Content of the `## Summary` section, with template comments removed."""
++    match = re.search(r"(?ms)^##\s+Summary\s*\n(.*?)(?=^##\s|\Z)", body)
++    if not match:
++        return ""
++    return strip_html_comments(match.group(1)).strip()
++
++
++def validate_body(body):
++    """Return a list of human-readable problems (empty when the body is fine)."""
++    problems = []
++    plain = strip_html_comments(body).strip()
++    if not plain:
++        return [
++            "the description is empty or contains only template comments - "
++            "state the problem in your own words"
++        ]
++
++    if len(summary_text(body)) < MIN_SUMMARY_CHARS:
++        problems.append(
++            "the `## Summary` section has no real content - state the root cause "
++            "or the user-visible problem and why this fix is correct, in at least "
++            "a sentence or two"
++        )
++    if len(body) > MAX_BODY_CHARS:
++        problems.append(
++            "the description is %d characters (limit %d) - long generated essays "
++            "are not reviewable; keep only what a human needs to understand the "
++            "change" % (len(body), MAX_BODY_CHARS)
++        )
++
++    longest, total = code_block_stats(body)
++    if longest > MAX_CODE_BLOCK_LINES or total > MAX_TOTAL_CODE_LINES:
++        problems.append(
++            "large pasted blocks detected (longest %d lines, total %d lines; "
++            "limits %d/%d) - move logs and stack traces to a gist or a "
++            "<details> block and keep the description short"
++            % (longest, total, MAX_CODE_BLOCK_LINES, MAX_TOTAL_CODE_LINES)
++        )
++    if any(len(line) > MAX_LINE_CHARS for line in body.splitlines()):
++        problems.append(
++            "a single line longer than %d characters was found - this looks like a "
++            "pasted dump; attach it as a file instead" % MAX_LINE_CHARS
++        )
++
++    dups = repeated_lines(body)
++    if dups:
++        problems.append(
++            'the same sentence appears %d+ times (e.g. "%s...") - repeated '
++            "boilerplate is a sign of unfiltered generated output"
++            % (MAX_LINE_REPEATS, dups[0][:60])
++        )
++    return problems
++
++
++def write_output(name, value):
++    path = os.environ.get("GITHUB_OUTPUT")
++    if not path:
++        return
++    delimiter = "ghadelimiter_%s" % uuid.uuid4().hex
++    with open(path, "a", encoding="utf-8") as output:
++        output.write("%s<<%s\n%s\n%s\n" % (name, delimiter, value, delimiter))
++
++
++def workflow_error(message):
++    escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
++    print("::error::%s" % escaped)
++
++
++def main():
++    event_path = os.environ.get("GITHUB_EVENT_PATH")
++    if not event_path:
++        raise RuntimeError("GITHUB_EVENT_PATH is not set")
++    with open(event_path, encoding="utf-8") as event_file:
++        event = json.load(event_file)
++
++    pull_request = event["
+```
+
+**File**: `.github/scripts/check_pr_title.py` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++#!/usr/bin/env python3
++"""Semantic PR title check (PR Assistant `title` job).
++
++A PR title must be `<type>(<scope>): <summary>`, where `<type>` is one of the
++allowed kinds and `<scope>` is optional and lowercase. The job also applies the
++label matching the type, so a PR can be triaged without reading it.
++
++Reads the `pull_request`/`pull_request_target` payload from
++`GITHUB_EVENT_PATH`; writes `title` = `semantic` / `not-semantic` and
++`labels` (comma-separated) to `GITHUB_OUTPUT`. Stdlib only, so it runs on a
++bare `ubuntu-latest` runner.
++"""
++
++import json
++import os
++import re
++import sys
++import uuid
++
++TYPES = ("feat", "fix", "refactor", "ci", "docs", "chore", "perf", "test")
++# `perf` and `test` are added to the upstream list because this repository
++# separates a benchmark-driven change from a behaviour change, and a test-only
++# PR from a CI-only one.
++LABELS = {
++    "feat": "pr-feature",
++    "fix": "pr-bugfix",
++    "refactor": "pr-refactor",
++    "ci": "pr-build",
++    "docs": "pr-doc",
++    "chore": "pr-chore",
++    "perf": "pr-performance",
++    "test": "pr-test",
 +}
 +
- impl Engine {
-     /// Writes one `keys + offsets + PGM` chunk per `ROW_ID` segment and installs
-     /// the readers (the reference's high-cardinality `SaveIndexInner`).
-@@ -2185,15 +2233,15 @@ impl Engine {
-         // Clone the handles, then drop `tables`: an index lock is only ever taken
-         // after it (see `batch_gate`'s lock-order note).
-         let by_id = self.index_column_map(table);
--        let indexes: Vec<(String, SharedTextIndex)> = self
-+        let indexes: Vec<(u64, String, SharedTextIndex)> = self
-             .tables
-             .lock()
-             .unwrap()
-             .get(&tkey)
-             .map(|e| {
-                 e.text
-                     .iter()
--                    .filter_map(|(id, v)| Some((by_id.get(id)?.clone(), v.clone())))
-+                    .filter_map(|(id, v)| Some((*id, by_id.get(id)?.clone(), v.clone())))
-                     .collect()
-             })
-             .unwrap_or_default();
-@@ -2202,43 +2250,64 @@ impl Engine {
-         }
-         let schema = self.table_schema(table).unwrap_or_default();
-         let mut jobs = Vec::new();
--        for (column, shared) in indexes {
-+        for (index_id, column, shared) in indexes {
-             let Some(ci) = schema.iter().position(|c| c == &column) else {
-                 continue;
-             };
-             let tokenizer = {
-                 let index = shared.read().await;
-                 index.tokenizer.clone()
-             };
--            jobs.push((column, ci, tokenizer));
-+            // Keyed by index id: two indexes may share a column (`rag-coarse`
-+            // and `rag-fine` on RAGFlow's `content`) and their terms differ.
-+            jobs.push((PreparedText::column_key(index_id, &column), ci, tokenizer));
-         }
-         if jobs.is_empty() {
-             return None;
-         }
--        let prepare = {
--            let cells = Arc::clone(cel
-```
-
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +2/-2)
-```diff
-@@ -2434,7 +2434,7 @@ pub(crate) struct MergeCursor<'a> {
-     pub(crate) sources: Vec<Source<'a>>,
-     /// Row ids that must not be returned by any source: a re-indexed row's old
-     /// copy, or an id a compaction renumbered.
--    pub(crate) overridden: Option<&'a std::collections::HashSet<u64>>,
-+    pub(crate) overridden: Option<&'a crate::engine::text_index::IdSet>,
-     /// (row, tf, length, winning source)
-     pub(crate) cur: Option<(u64, u32, u32, usize)>,
-     /// The smallest document still has to be recomputed (a source moved).
-@@ -2457,7 +2457,7 @@ impl<'a> MergeCursor<'a> {
-     pub(crate) fn new(
-         sources: Vec<Source<'a>>,
-         _segment_from: usize,
--        overridden: Option<&'a std::collections::HashSet<u64>>,
-+        overridden: Option<&'a crate::engine::text_index::IdSet>,
-     ) -> Self {
-         let df = sources.iter().map(|s| s.df()).sum();
-         // `overridden` is filtered on every source (`settle`), so a single source
-```
-
-**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +239/-8)
-```diff
-@@ -6286,7 +6286,11 @@ impl Engine {
-     /// the predicate produced (`common_query_filter_impl.cpp:234-241`). One
-     /// filter reaches the index, so a delete that leaves a row at the top of an
-     /// index's ranking hides it instead of making the answer one row short.
--    async fn columnar_mask_rows(&self, table: &str, filters: &[&Expr]) -> Option<common::RowMask> {
-+    pub(crate) async fn columnar_mask_rows(
-+        &self,
-+        table: &str,
-+        filters: &[&Expr],
-+    ) -> Option<common::RowMask> {
-         if filters.is_empty() {
-             return None;
-         }
-@@ -6299,14 +6303,68 @@ impl Engine {
-         if let Some(rows) = self.indexed_filter_rows(table, filters) {
-             return Some(common::RowMask::from_rows(rows.into_iter().collect()));
-         }
--        let mut wanted: Vec<usize> = Vec::new();
-+        // A `filter_fulltext` conjunct is answered by the column's inverted
-+        // index, never by decoding the text column and matching terms per row.
-+        // Left to the columnar mask, its `Expr::FullText` shape returned `None`
-+        // for the whole predicate tree, so a vector search with
-+        // `filter=(available_int = 1) AND filter_fulltext(...)` had no mask to
-+        // push down and fell back to the exact scan - which is why the
-+        // compound-filter latency never improved when the other pre-search
-+        // fetches were removed.
-+        //
-+        // Only a top-level `AND` can be split: under an `OR` the two sides are
-+        // not separable, and a tree this splitter cannot take apart falls back
-+        // to the exact scan (`None`), which is what the caller already does for
-+        // a shape the mask does not cover.
-+        let mut fulltext_filters: Vec<&Expr> = Vec::new();
-+        let mut other_filters: Vec<&Expr> = Vec::new();
-+        let mut conjuncts: Vec<&Expr> = Vec::new();
-         for filter in filters {
-+            flatten_and(filter, &mut conjuncts);
-+        }
-+        for conjunct in conjuncts {
-+            if pure_fulltext(conjunct) {
-+                fulltext_filters.push(conjunct);
-+            } else if crate::engine::state::fulltext_column(conjunct).is_some() {
-+                // A `filter_fulltext` nested under an `OR`: not separable.
-+                return None;
-+            } else {
-+                other_filters.push(conjunct);
-+            }
-+        }
-+        let mut admitted: Option<std::collections::HashSet<u64>> = None;
-+        for filter in &fulltext_filters {
-+            let set = self.fulltext_filter_rows(table, filter).await?;
-+            admitted = Some(match admitted {
-+                None => set,
-+                Some(prev) => prev.intersection(&set).copied().collect(),
-+            });
-+        }
-+        let mut wanted: Vec<usize> = Vec::new();
-+        for filter in &other_filters {
-             collect_columns(filter, &mut wanted);
-         }
-         wanted.sort_unstable();
-         wanted.dedup();
-         if wanted.is_empty() {
--            return None;
-+            // Nothing to project, but that is only an answer when there is
-+            // nothing left to evaluate either: `filter_fulltext(…) AND 1 = 0`
-+            // names no column and still admits no row. Evaluating the remaining
-+            // conjuncts is what keeps the constant honest; a mask that dropped
-+            // it admits every row, and a search trusts the mask without a
-+            // residual check.
-+            //
-+            // A conjunct that reads no column cannot read a row: evaluate it
-+            // against an empty one. A constant admits either every row or none.
-+            if other_filters
-+                .iter()
-+                .all(|filter| filter.eval_predicate(&[]))
-+            {
-+                return admitted.map(|rows| {
-+                    common::RowMask::from_rows(rows.into_iter().collect::<common::RowBitmap>())
-+                });
-+            }
-+            return Some(common::RowMask::from_rows(Default::default()));
-         }
-         // A column the mask cannot read exactly must not be guessed at: a
-         // hidden `#_row_id` (past the catalog's columns) or a vector/tensor
-@@ -6330,7 +6388,7 @@ impl Engine {
-         let width = batch.width();
-         let column = |pos: usize| (pos < width).then_some(pos);
-         let mut keep: Option<Vec<bool>> = None;
--        for filter in filters {
-+        for filter in &other_filters {
-             let mask = crate::columnar_filter::predicate_mask(filter, &batch, &column)?;
-             let kept = crate::columnar_filter::matches(&mask);
-             keep = Some(match keep {
-@@ -6343,14 +6401,125 @@ impl Engine {
-         // tombstones are already gone from `seqs`. Folding the journal in again
-         // would be redundant work on every filtered query; `with_excluded` is
-         // left for the caller that has no predicate to read the rows through.
-+        //
-+        // When the tree also carried `filter_fulltext` conjuncts, the
-```
-
-**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +368/-0)
-```diff
-@@ -1261,6 +1261,119 @@ mod tests {
-         );
-     }
- 
-+    /// One batch, several full-text indexes, all of them complete.
-+    ///
-+    /// The batch's columns are published concurrently now (one task per index,
-+    /// each with its own lock, `dir_gate` and chunk files) instead of one after
-+    /// another. Parallelism must not cost correctness: every index has to hold
-+    /// exactly the rows the batch carried, and each row must still answer from
-+    /// its own column. The failure this guards against is a fan-out that hands
-+    /// one task another column's terms - the terms are per column, and the
-+    /// pre-computed path is the one every ordinary INSERT takes.
-+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
-+    async fn several_text_indexes_are_published_completely_in_one_batch() {
-+        let dir = tempdir().unwrap();
-+        let e = std::sync::Arc::new(
-+            Engine::open_async(dir.path(), Default::default())
-+                .await
-+                .unwrap(),
-+        );
-+        e.execute("CREATE TABLE multi_ft (id INTEGER, a VARCHAR, b VARCHAR, c VARCHAR)")
-+            .await
-+            .unwrap();
-+        for col in ["a", "b", "c"] {
-+            e.execute(&format!(
-+                "CREATE INDEX mf_{col} ON multi_ft ({col}) USING FULLTEXT WITH (analyzer='rag-coarse');"
-+            ))
-+            .await
-+            .unwrap();
-+        }
-+        // Distinct vocabulary per column, so a task that took the wrong column's
-+        // terms answers nothing for the word its own column holds.
-+        let mut values = Vec::new();
-+        for i in 0..400 {
-+            values.push(format!(
-+                "({i}, 'alpha{i} shared', 'beta{i} shared', 'gamma{i} shared')"
-+            ));
-+        }
-+        e.execute(&format!(
-+            "INSERT INTO multi_ft VALUES {};",
-+            values.join(", ")
-+        ))
-+        .await
-+        .unwrap();
++TITLE_RE = re.compile(
++    r"^(?P<type>%s)(?:\((?P<scope>[a-z0-9-]+)\))?: (?P<summary>.+)$" % "|".join(TYPES)
++)
 +
-+        for (col, word) in [("a", "alpha"), ("b", "beta"), ("c", "gamma")] {
-+            let rows = rows(
-+                &e,
-+                &format!("SELECT id FROM multi_ft SEARCH MATCH TEXT ({col}, '{word}17', 10);"),
++GUIDANCE = """\
++Valid format:
++
++```
++fix(executor): keep the read timestamp on a resumed task
++  ^      ^            ^
++  |      |            +-> Summary in the imperative mood.
++  |      +-> Optional scope: lowercase letters, digits, hyphens.
++  +-------> Type: %s
++```
++""" % ", ".join(TYPES)
++
++
++def write_output(name, value):
++    path = os.environ.get("GITHUB_OUTPUT")
++    if not path:
++        return
++    delimiter = "ghadelimiter_%s" % uuid.uuid4().hex
++    with open(path, "a", encoding="utf-8") as output:
++        output.write("%s<<%s\n%s\n%s\n" % (name, delimiter, value, delimiter))
++
++
++def main():
++    event_path = os.environ.get("GITHUB_EVENT_PATH")
++    if not event_path:
++        raise RuntimeError("GITHUB_EVENT_PATH is not set")
++    with open(event_path, encoding="utf-8") as event_file:
++        event = json.load(event_file)
++
++    pull_request = event["pull_request"]
++    title = pull_request.get("title") or ""
++    draft = bool(pull_request.get("draft"))
++
++    match = TITLE_RE.match(title)
++    if not match:
++        # A draft may still be renamed; do not block it while it is being
++        # written, but report the state so the ready-for-review event re-checks.
++        if draft:
++            print("draft PR with a non-semantic title; skipping")
++            write_output("title", "semantic")
++            return 0
++        write_output("title", "not-semantic")
++        print("::error::PR title is not semantic: %s" % title)
++        print(GUIDANCE)
++        return 1
++
++    label = LABELS[match.group("type")]
++    labels = [label]
++    base = (pull_request.get("base") or {}).get("ref") or ""
++    if base.startswith("backport/"):
++        labels.append("pr-backport")
++    write_output("title", "semantic")
++    write_output("labels", ",".join(labels))
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+```
+
+**File**: `.github/scripts/test_check_pr_ai_assistance.py` (added, +155/-0)
+```diff
+@@ -0,0 +1,155 @@
++#!/usr/bin/env python3
++"""Unit tests for check_pr_ai_assistance.py.
++
++Exercises `validate_rendered` against GitHub-flavoured HTML, so the Markdown
++source form does not matter: only what a reviewer would *see* does.
++"""
++
++import os
++import sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, HERE)
++
++import check_pr_ai_assistance as checker
++
++GOOD = """
++<h2>AI assistance</h2>
++<ul>
++<li>AI usage: An AI agent drafted the patch; I rewrote the error paths.</li>
++<li>Responsible human: <a href="https://github.com/octocat">@octocat</a></li>
++<li><input type="checkbox" checked disabled> The responsible human has read every line of this diff and can explain each change</li>
++</ul>
++"""
++
++
++def main():
++    failures = []
++
++    def expect(name, html, valid):
++        problems, _ = checker.validate_rendered(html)
++        if (not problems) == valid:
++            print("ok   %s" % name)
++        else:
++            failures.append(name)
++            print("FAIL %s -> %r" % (name, problems))
++
++    expect("a complete declaration passes", GOOD, True)
++
++    expect("no section fails", "<h2>Summary</h2><p>text</p>", False)
++
++    expect("a section without a list fails", "<h2>AI assistance</h2><p>none</p>", False)
++
++    expect(
++        "two items fails",
++        GOOD.replace(
++            "<li>AI usage: An AI agent drafted the patch; I rewrote the error paths.</li>",
++            "",
++        ),
++        False,
++    )
++
++    expect(
++        "two sections fails",
++        GOOD + "<h2>AI assistance</h2><ul><li>a</li><li>b</li><li>c</li></ul>",
++        False,
++    )
++
++    expect(
++        "an unfilled AI usage fails",
++        GOOD.replace(
++            "AI usage: An AI agent drafted the patch; I rewrote the error paths.",
++            "AI usage:",
++        ),
++        False,
++    )
++
++    expect("a bare name without @ fails", GOOD.replace("@octocat", "octocat"), False)
++
++    # The declaration has to name a real account that owns the change: a name
++    # that resolves to nothing, to a bot, or to somebody other than the author
++    # is not an owner.
++    def human(name, account, author, author_type="User"):
++        original = checker.api
++
++        def fake(method, path, payload=None):
++            if method == "GET" and path.startswith("/users/"):
++                if account is None:
++                    raise RuntimeError("HTTP Error 404: Not Found")
++                return account
++            return original(method, path, payload)
++
++        checker.api = fake
++        try:
++            return checker.check_responsible_human(
++                name, {"user": {"login": author, "type": author_type}}
 +            )
-+            .await;
-+            assert_eq!(rows, vec![vec!["17".to_string()]], "{col} lost its own row");
-+        }
-+        // And the shared term answers from every index.
-+        for col in ["a", "b", "c"] {
-+            let rows = rows(
-+                &e,
-+                &format!("SELECT id FROM multi_ft SEARCH MATCH TEXT ({col}, 'shared', 1000);"),
-+            )
-+            .await;
-+            assert_eq!(rows.len(), 400, "{col} is short of the batch");
-+        }
-+    }
++        finally:
++            checker.api = original
 +
-+    /// Two analyzers on **one** column both receive the batch.
-+    ///
-+    /// RAGFlow's `content` carries `rag-coarse` and `rag-fine` together, so the
-+    /// fan-out's prepared-terms hand-off has to give the second index its own
-+    /// copy of the same column's terms. Taking the column out by name would
-+    /// starve whichever index ran second, and the loss would be silent: the
-+    /// index still exists, still answers, and simply misses the rows.
-+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
-+    async fn two_analyzers_on_one_column_both_get_the_batch() {
-+        let dir = tempdir().unwrap();
-+        let e = std::sync::Arc::new(
-+            Engine::open_async(dir.path(), Default::default())
-+                .await
-+                .unwrap(),
-+        );
-+        e.execute("CREATE TABLE dup_body (id INTEGER, body VARCHAR)")
-+            .await
-+            .unwrap();
-+        for (name, analyzer) in [("dup_coarse", "rag-coarse"), ("dup_fine", "rag-fine")] {
-+            e.execute(&format!(
-+                "CREATE INDEX {name} ON dup_body (body) USING FULLTEXT WITH (analyzer='{analyzer}');"
-+            ))
-+            .await
-+            .unwrap();
-+        }
-+        let mut values = Vec::new();
-+        for i in 0..200 {
-+            values.push(format!("({i}, 'harmful chemical social custom row{i}')"));
-+        }
-+        e.execute(&format!(
-+            "INSERT INTO dup_body VALUES {};",
-+            values.join(", ")
-+        ))
-+        .await
-+        .unwrap();
-+
-+        // Both the record's own query path and the filter form have to see every
-+        // row; a starved index answers a prefix of them.
-+        let direct = rows(
-+            &e,
-+            "SELECT id FROM dup_body SEARCH MATCH TEXT (body, 'chemical', 1000);",
++    cases = [
++        ("the author passes", human("octocat", {"type": "User"}, "octocat"), None),
++        (
++            "an unknown account fails",
++            human("ghost", None, "octocat"),
++            "does not resolve",
++        ),
++        (
++            "a bot is not a human",
++            human("dependabot", {"type": "Bot"}, "dependabot", "Bot"),
++            "not a user account",
++        ),
++        (
++            "another account fails",
++            human("someone", {"type": "User"}, "octocat"),
++            "not the pull request's author",
++        ),
++        (
++            "a bot-authored PR may name a human",
++            human("octocat", {"type": "User"}, "infinity-bot", "Bot"),
++            None,
++        ),
++    ]
++    for name, problem, expected in cases:
++        ok = (problem is None and expected is None) or (
++            problem is not None and expected in problem
 +        )
-+        .await;
-+        assert_eq!(direct.len(), 200, "the MATCH path is short");
-+        let filtered = rows(
-+            &e,
-+            "SELECT id FROM dup_body WHERE filter_fulltext('body', 'chemical');",
-+        )
-+        .await;
-+        assert_eq!(filtered.len(), 200, "the filter path is short");
-+    }
++        if ok:
++            print("ok   %s" % name)
++        else:
++            failures.append(name)
++            print("FAIL %s -> %r (expected %r)" % (name, problem, expected))
 +
-     /// The parallel gate's shape: writers keep appending while the optimizer
-     /// compacts, and the reader asks for three rows only. Every query must
-     /// return three fetchable rows - a ret
++    expect(
++        "an unchecked box fails", GOOD.replace("checked disabled", "disabled"), False
++    )
++
++    expect(
++        "reworded attestation fails",
++        GOOD.replace(
++            "read every line of this diff and can explain each change", "looked at it"
++        ),
++        False,
++    )
++
++    expect(
++        "an HTML comment cannot hide the real body",
++        "<!-- <h2>AI assistance</h2> -->\n" + GOOD,
++        True,
++    )
++
++    expect(
++        "a non-h2 heading does not count",
++        GOOD.replace("<h2>AI assistance</h2>", "<h3>AI assistance</h3>"),
++        False,
++    )
++
++    if failures:
++        print("\n%d failure(s)" % len(failures))
++        return 1
++    print("\nall AI assistance checks passed")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/text_index.rs` (modified, +9/-3)
+**File**: `.github/scripts/test_check_pr_quality.py` (added, +67/-0)
 ```diff
-@@ -168,6 +168,12 @@ pub(crate) struct IdHasher(pub(crate) u64);
- /// `row id -> document length`, with [`IdHasher`].
- pub(crate) type DocLenMap = HashMap<u64, u32, std::hash::BuildHasherDefault<IdHasher>>;
- 
-+/// A set of row ids, hashed by identity for the same reason as [`DocLenMap`]:
-+/// these are probed once per document on the write path, and SipHash on a
-+/// 32-bit-key space cost more than the membership test it protects (it was
-+/// 3.6% of a 100k-row `ft3` ingest).
-+pub(crate) type IdSet = std::collections::HashSet<u64, std::hash::BuildHasherDefault<IdHasher>>;
+@@ -0,0 +1,67 @@
++#!/usr/bin/env python3
++"""Unit tests for check_pr_quality.py."""
 +
- /// rustc's FxHash: a rotate-xor-multiply hash that is much cheaper than SipHash
- /// for the short string keys the inverted index is keyed by.
- #[derive(Default)]
-@@ -239,7 +245,7 @@ pub(crate) struct MemoryIndexer {
-     /// process opens a directory.
-     pub(crate) term_ids: FastMap<String, u32>,
-     pub(crate) term_names: Vec<String>,
--    pub(crate) live: std::collections::HashSet<u64>,
-+    pub(crate) live: IdSet,
-     /// Rows this tail is responsible for and that were deleted after their text
-     /// reached it (the resident postings or a spilled run).
-     ///
-@@ -248,7 +254,7 @@ pub(crate) struct MemoryIndexer {
-     /// they spill, so the seal path needs its own record to leave them out of
-     /// the chunk it writes. Inserting the row again clears its entry: the new
-     /// text is what the tail holds.
--    pub(crate) deleted: std::collections::HashSet<u64>,
-+    pub(crate) deleted: IdSet,
-     pub(crate) n_docs: usize,
-     pub(crate) total_len: u64,
-     /// Approximate bytes held by this segment, for the memindex budget.
-@@ -1205,7 +1211,7 @@ pub(crate) struct TextIndex {
-     pub(crate) dir: String,
-     /// Rows re-indexed after their segment was sealed; the sealed copy is stale
-     /// and must not be scored (the memory index holds the new text).
--    pub(crate) overridden: std::collections::HashSet<u64>,
-+    pub(crate) overridden: IdSet,
-     /// The `ROW_ID` segments the catalog listed the last time this index was
-     /// told (a compaction's `drop_segments_not_in`, or the build's
-     /// `load_sealed_scoped`); `None` means "not told yet".
++import os
++import sys
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++sys.path.insert(0, HERE)
++
++import check_pr_quality as checker
++
++GOOD = """\
++## Summary
++
++The reader took the read timestamp from a thread-local, so a statement that
++resumed on another worker saw a stale one and dropped the rows it had just
++written. It now travels in a task-local scope.
++
++## Tests
++
++- [x] Unit Test
++"""
++
++
++def main():
++    failures = []
++
++    def expect(name, body, valid):
++        problems = checker.validate_body(body)
++        got = not problems
++        if got == valid:
++            print("ok   %s" % name)
++        else:
++            failures.append(name)
++            print("FAIL %s -> %r" % (name, problems))
++
++    expect("a good description passes", GOOD, True)
++    expect("an empty body fails", "", False)
++    expect("a body of only comments fails", "<!-- template -->", False)
++    expect(
++        "a placeholder Summary fails",
++        "## Summary\n\n<!-- describe -->\n\n## Tests\n- [x] Unit Test\n",
++        False,
++    )
++    expect("a one-word Summary fails", "## Summary\n\nfix\n", False)
++
++    long_block = "## Summary\n" + ("A real sentence about the change. " * 4) + "\n```\n"
++    long_block += "".join("line %d\n" % i for i in range(200)) + "```\n"
++    expect("a 200-line code block fails", long_block, False)
++
++    repeated = "## Summary\n" + ("A real sentence about the change. " * 4) + "\n"
++    repeated += "this exact sentence is long enough to count as boilerplate\n" * 5
++    expect("repeated boilerplate fails", repeated, False)
++
++    oversized = "## Summary\n" + ("A real sentence about the change. " * 4) + "\n"
++    oversized += "x" * 9000
++    expect("an 9000-char body fails", oversized, False)
++
++    if failures:
++        print("\n%d failure(s)" % len(failures))
++        return 1
++    print("\nall quality checks passed")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+```
+
+**File**: `.github/scripts/test_check_pr_title.py` (added, +114/-0)
+```diff
+@@ -0,0 +1,114 @@
++#!/usr/bin/env python3
++"""Unit tests for check_pr_title.py.
++
++Run directly (`python3 test_check_pr_title.py`) or through the PR Assistant's
++`assistant_tests` job. A gate whose own logic is untested is a gate that fails
++in the wrong places.
++"""
++
++import json
++import os
++import subprocess
++import sys
++import tempfile
++
++HERE = os.path.dirname(os.path.abspath(__file__))
++SCRIPT = os.path.join(HERE, "check_pr_title.py")
++
++
++def run(title, draft=False, base="main"):
++    payload = {
++        "pull_request": {"title": title, "draft": draft, "base": {"ref": base}},
++    }
++    with tempfile.TemporaryDirectory() as tmp:
++        event = os.path.join(tmp, "event.json")
++        output = os.path.join(tmp, "output.txt")
++        with open(event, "w", encoding="utf-8") as handle:
++            json.dump(payload, handle)
++        open(output, "w").close()
++        env = dict(os.environ, GITHUB_EVENT_PATH=event, GITHUB_OUTPUT=output)
++        result = subprocess.run(
++            [sys.executable, SCRIPT], env=env, capture_output=True, text=True
++        )
++        outputs = {}
++        with open(output, encoding="utf-8") as handle:
++            lines = handle.read().split("\n")
++        index = 0
++        while index < len(lines):
++            line = lines[index]
++            if "<<" in line:
++                key, delimiter = line.split("<<", 1)
++                value = []
++                index += 1
++                while index < len(lines) and lines[index] != delimiter:
++                    value.append(lines[index])
++                    index += 1
++                outputs[key] = "\n".join(value)
++            elif "=" in line:
++                key, value = line.split("=", 1)
++                outputs[key] = value
++            index += 1
++        return result.returncode, outputs
++
++
++def main():
++    failures = []
++
++    def check(name, condition, detail=""):
++        if not condition:
++            failures.append("%s %s" % (name, detail))
++            print("FAIL %s %s" % (name, detail))
++        else:
++            print("ok   %s" % name)
++
++    code, out = run("fix(executor): keep the read timestamp")
++    check(
++        "accepts a scoped title",
++        code == 0 and out.get("labels") == "pr-bugfix",
++        str(out),
++    )
++
++    code, out = run("feat: add a new index")
++    check(
++        "accepts an unscoped title",
++        code == 0 and out.get("labels") == "pr-feature",
++        str(out),
++    )
++
++    code, out = run("perf(query): faster scan")
++    check("accepts perf", code == 0 and out.get("labels") == "pr-performance", str(out))
++
++    code, out = run("update stuff")
++    check(
++        "rejects a bare title",
++        code != 0 and out.get("title") == "not-semantic",
++        str(out),
++    )
++
++    code, out = run("feature: wrong type")
++    check("rejects an unknown type", code != 0, str(out))
++
++    code, out = run("fix(Executor): capitalised scope")
++    check("rejects a capitalised scope", code != 0, str(out))
++
++    code, out = run("update stuff", draft=True)
++    check(
++        "lets a draft through", code == 0 and out.get("title") == "semantic", str(out)
++    )
++
++    code, out = run("fix(x): retry", base="backport/0.6")
++    check(
++        "tags a backport",
++        code == 0 and "pr-backport" in out.get("labels", ""),
++        str(out),
++    )
++
++    if failures:
++        print("\n%d failure(s)" % len(failures))
++        return 1
++    print("\nall title checks passed")
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3596** (2026-11-29): executor: parallel text-index publish, and a candidate mask for a filter_fulltext conjunct (@yuzhichang)
-- **PR #3595** (2026-11-29): rust_engine: map every immutable file once and read it in place; table-level reclaim on resident pages (@yuzhichang)
-- **PR #3594** (2026-11-30): Compose decomposed (NFD) input in the RAG tokenizer (@nthuat)
-- **PR #3593** (2026-11-26): rust_engine: build the storage crate on Windows (@yingfeng)
-- **PR #3592** (2026-11-26): perf(rust_engine): fix HNSW ef inflation, skip redundant plain rerank, and optimize graph traversal (@yuzhichang)
-- **PR #3591** (closed): fix(config): accept Rust unsealed_* buffer options in C++ config parser (@yuzhichang)
+- **PR #3605** (2026-12-01): rust_engine: charge a restart's index gap the gap, and read a segment's coverage from one record (@yingfeng)
+- **PR #3604** (2026-12-01): fix(rust-engine): audit of the port against the C++ reference, with the repairs (@yuzhichang)
+- **PR #3603** (2026-12-01): rust_engine: honour -f on serve, count acknowledged ranges in the soak, retire a dangling index chunk (@yingfeng)
+- **PR #3602** (2026-12-01): fix(rust-engine): highlight every analyzed field with rag-coarse (@nthuat)
+- **PR #3600** (2026-11-30): rust_engine: don't cut a tie before the exact pass, and mirror the rows a replay put back (@yingfeng)
+- **PR #3599** (2026-11-30): Fix Rust multi-field BM25 matching and false index dump conflicts (@yuzhichang)
 
 ---
 
@@ -2511,49 +2790,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Compose decomposed (NFD) input in the RAG tokenizer
+## X. rust-engine): highlight every analyzed field with rag-coarse
 
 **RULE**:
-When implementing operations in `python/infinity_sdk/infinity/rag_tokenizer.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust_engine/crates/analyzer-ffi/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `80ba32f0`: Compose decomposed (NFD) input in the RAG tokenizer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dc308a67`: rust-engine): highlight every analyzed field with rag-coarse. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `python/infinity_sdk/infinity/rag_tokenizer.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/analyzer-ffi/src/lib.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-# BEGIN generated by tools/generate_unicode_nfc.py from Python's unicodedata
-# (Unicode 15.1.0 and 13.0.0). Do not edit; regenerate with
-#   uv run tools/generate_unicode_nfc.py
-#
-# The code points _compose() keeps as they are: Full_Composition_Exclusion
-# (Unicode 15.1.0), which NFC would replace, and every code point not
-# assigned in Unicode 13.0.0, the unicodedata of Python 3.10.
-_NFC_PROTECTED = re.compile(
-    "(["
-    "\u0130\u0340-\u0341\u0343-\u0344\u0374\u0378-\u0379\u037e\u0380-\u0383\u0387"
-    "\u038b\u038d\u03a2\u0530\u0557-\u0558\u058b-\u058c\u0590\u05c8-\u05cf"
-    "\u05eb-\u05ee\u05f5-\u05ff\u061d\u070e\u074b-\u074c\u07b2-\u07bf\u07fb-\u07fc"
-    "\u082e-\u082f\u083f\u085c-\u085d\u085f\u086b-\u089f\u08b5\u08c8-\u08d2"
-    "\u0958-\u095f\u0984\u098d-\u098e\u0991-\u0992\u09a9\u09b1\u09b3-\u09b5"
-    "\u09ba-\u09bb\u09c5-\u09c6\u09c9-\u09ca\u09cf-\u09d6\u09d8-\u09df\u09e4-\u09e5"
-    "\u09ff-\u0a00\u0a04\u0a0b-\u0a0e\u0a11-\u0a12\u0a29\u0a31\u0a33-\u0a34"
-    "\u0a36-\u0a37\u0a3a-\u0a3b\u0a3d\u0a43-\u0a46\u0a49-\u0a4a\u0a4e-\u0a50"
-    "\u0a52-\u0a5b\u0a5d-\u0a65\u0a77-\u0a80\u0a84\u0a8e\u0a92\u0aa9\u0ab1\u0ab4"
-    "\u0aba-\u0abb\u0ac6\u0aca\u0ace-\u0acf\u0ad1-\u0adf
+                    set_error(error.to_string());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+                    set_error(&error);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `80ba32f0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dc308a67` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

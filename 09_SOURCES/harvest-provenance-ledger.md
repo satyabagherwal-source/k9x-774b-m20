@@ -15065,3 +15065,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-qwen-image-2-1` | `https://huggingface.co/Comfy-Org/Qwen-Image-2.1` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-01T15:36:26.127Z |
 | `learn-github-openreplay-openreplay` | `https://github.com/openreplay/openreplay` | `7a3e864c` | Multi-dimensional audit evidence | 2026-12-01T15:36:35.665Z |
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `7e8b190d` | Multi-dimensional audit evidence | 2026-12-01T15:36:40.440Z |
+| `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-12-01T15:47:52.883Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `f2242ec2` | Multi-dimensional audit evidence | 2026-12-01T15:48:10.130Z |
+| `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `dc308a67` | Multi-dimensional audit evidence | 2026-12-01T15:48:11.329Z |
