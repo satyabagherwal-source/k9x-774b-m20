@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T03:53:21.728Z",
+  "updated_at": "2026-12-02T04:02:51.075Z",
   "stats": {
-    "total_discovered": 12727,
-    "approved_pending_harvest": 12088,
+    "total_discovered": 12734,
+    "approved_pending_harvest": 12095,
     "harvested_count": 0,
     "rejected_count": 639,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12120,
+      "COMMUNITY_AND_EXPERT": 12127,
       "OFFICIAL_DOCUMENTATION": 342,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -275551,6 +275551,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
         "fileName": "duckdb-duckdb-learnings.md"
+      }
+    },
+    "SRC-BBF3B4FB3BC4": {
+      "id": "SRC-BBF3B4FB3BC4",
+      "url": "https://github.com/k3s-io/k3s/issues/15068",
+      "title": "https://github.com/k3s-io/k3s/issues/15068",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T04:02:50.575Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
+        "fileName": "k3s-io-k3s-learnings.md"
+      }
+    },
+    "SRC-1EBDA514FE3C": {
+      "id": "SRC-1EBDA514FE3C",
+      "url": "https://app.codecov.io/gh/k3s-io/k3s/pull/15083?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/k3s-io/k3s/pull/15083?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T04:02:50.662Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
+        "fileName": "k3s-io-k3s-learnings.md"
+      }
+    },
+    "SRC-EC8855F7B683": {
+      "id": "SRC-EC8855F7B683",
+      "url": "https://app.codecov.io/gh/k3s-io/k3s/commit/1d2e1e229fa6e5968985ec9b865d1d7332aac17e?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/k3s-io/k3s/commit/1d2e1e229fa6e5968985ec9b865d1d7332aac17e?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T04:02:50.744Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
+        "fileName": "k3s-io-k3s-learnings.md"
+      }
+    },
+    "SRC-D077FF82AD21": {
+      "id": "SRC-D077FF82AD21",
+      "url": "https://app.codecov.io/gh/k3s-io/k3s/commit/5b78a475ed4f801baf81289a06b6f49a6dd90ae0?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/k3s-io/k3s/commit/5b78a475ed4f801baf81289a06b6f49a6dd90ae0?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T04:02:50.826Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
+        "fileName": "k3s-io-k3s-learnings.md"
+      }
+    },
+    "SRC-403E9994160C": {
+      "id": "SRC-403E9994160C",
+      "url": "https://app.codecov.io/gh/k3s-io/k3s/pull/15082?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/k3s-io/k3s/pull/15082?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T04:02:50.908Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
+        "fileName": "k3s-io-k3s-learnings.md"
+      }
+    },
+    "SRC-697CE9960F97": {
+      "id": "SRC-697CE9960F97",
+      "url": "https://app.codecov.io/gh/k3s-io/k3s/commit/2480bbe49427c4216ea51519b2aacacbe3b87972?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/k3s-io/k3s/commit/2480bbe49427c4216ea51519b2aacacbe3b87972?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T04:02:50.992Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
+        "fileName": "k3s-io-k3s-learnings.md"
+      }
+    },
+    "SRC-D71C8DA01D7B": {
+      "id": "SRC-D71C8DA01D7B",
+      "url": "https://app.codecov.io/gh/k3s-io/k3s/commit/442dd15169bbed568eca33a57f73bab03397100c?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/k3s-io/k3s/commit/442dd15169bbed568eca33a57f73bab03397100c?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T04:02:51.075Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/k3s-io-k3s-learnings.md",
+        "fileName": "k3s-io-k3s-learnings.md"
       }
     }
   }

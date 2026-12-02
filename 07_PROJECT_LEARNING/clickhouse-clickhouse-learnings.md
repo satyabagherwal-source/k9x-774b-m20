@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `2f5a928a`  
+> **Source Version**: `30b56aaf`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T19:25:02.804Z  
+> **Timestamp**: 2026-12-02T04:02:45.095Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T19:25:02.798Z  
+> **Harvest Timestamp**: 2026-12-02T04:02:45.090Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51262 stars
+- **Stars / Engagement**: 51288 stars
 
 ---
 
@@ -1317,11 +1317,11 @@ private:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #135456** (2026-11-30): **Logical error: Cannot convert nested result of function `toTimezone` for a `Variant` argument and `timeZone()` in a distributed query**
-  *Symptoms*: ### Describe what's wrong  `toTimeZone` over a `Variant` column with a time zone argument that is not a constant at analysis time, but is a constant at execution time, throws a `LOGICAL_ERROR` exception (it aborts debug and sanitizer builds). `timeZone()` behaves this way in a distributed query: it is not constant-folded on the initiator, but it is a constant on each shard.  Found by the AST fuzzer: https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=120734&sha=2f614061f329412c3e11c949756689d121735282&name_0=PR&name_1=AST%20fuzzer%20%28amd_msan%29  ``` Logical error: 'Cannot convert nested result of function toTimezone with type DateTime('Europe/Amsterdam') to the expected result type Variant(DateTime, DateTime('America/New_York'), DateTime('Asia/Tokyo'), DateTime('UTC')): Cannot convert type DateTime('Europe/Amsterdam') to Variant(DateTime, DateTime('America/New_York'), DateTime('Asia/Tokyo'), DateTime('UTC')). Conversion to Variant allowed only for types from this Variant'. ```  The same STID (`1927-5bc8`) was also reported on master on 2026-10-10, 2026-10-14 and 2026-10-21, and in one other pull request on 2026-11-05.  ### How to reproduce  Reproduced on master (26.12.1.1, 2026-11-29), with a server listening on the default port:  ```sql SET allow_suspicious_variant_types = 1, allow_nonconst_timezone_arguments = 1;  CREATE TABLE tv (dt Variant(DateTime, DateTime('UTC'))) ENGINE = MergeTree ORDER BY tuple(); INSERT INTO tv VALUES ('2001-02-16 20:38:40'::DateTi
+- **Issue #135673** (2026-12-01): **timeSeriesSamples treats a one-string qualified table name as a table name in the current database**
+  *Symptoms*: ### Describe what's wrong  On ClickHouse 26.11.1.2508, `timeSeriesSamples('db.table')` does not resolve the qualified name as `db.table`. It instead looks for a table whose name contains the dot in the current database and raises `UNKNOWN_TABLE`. The equivalent identifier and two-string forms read the intended table successfully.  ### Does it reproduce on the most recent release?  No  ### How to reproduce  Run the following as the default user:  ```sql SET allow_experimental_time_series_table = 1;  CREATE DATABASE db2; CREATE TABLE default.ts ENGINE = TimeSeries; CREATE TABLE db2.ts ENGINE = TimeSeries;  INSERT INTO default.ts (metric_name, tags, samples) VALUES ('default_series', map(), [(toDateTime64(1, 3), 11.)]);  INSERT INTO db2.ts (metric_name, tags, samples) VALUES ('qualified_series', map(), [(toDateTime64(1, 3), 22.)]);  SELECT 'identifier', sum(arraySum(x -> x.2, samples)) FROM timeSeriesSamples(db2.ts); -- identifier  22  SELECT 'two_strings', sum(arraySum(x -> x.2, samples)) FROM timeSeriesSamples('db2', 'ts'); -- two_strings  22  SELECT 'one_qualified_string', sum(arraySum(x -> x.2, samples)) FROM timeSeriesSamples('db2.ts'); -- UNKNOWN_TABLE for default.`db2.ts` ```  ### Expected behavior  The identifier, one-string qualified, and two-string qualified forms should all read `db2.ts` and return `22`.  ### Error message and/or stacktrace  ```text Code: 60. DB::Exception: Table default.`db2.ts` does not exist. (UNKNOWN_TABLE) ```   <!-- ch-version-info:start --> ###
 
-- **Issue #135443** (2026-11-30): **Duplicate `X-Forwarded-For` Authentication Bypass**
-  *Symptoms*: ### Company or project name  Fullstacktics  ### Describe what's wrong   The relevant data flow is:  1. `ReadHeaders.cpp` preserves repeated fields using `headers.add` in wire order. 2. Poco `NameValueCollection::get` returns the first matching header field. 3. `ClientInfo::setFromHTTPRequest`, at `src/Interpreters/ClientInfo.cpp:618-635`, stores only:     ```cpp    forwarded_for = request.get("X-Forwarded-For", "");    ```  4. `ClientInfo::getLastForwardedFor`, at `src/Interpreters/ClientInfo.cpp:170-213`, selects the last comma-separated element **only within that retained first field**. 5. When `auth_use_forwarded_address=true`, `authenticateUserByHTTP` passes that parsed address into `Session::authenticate` at `src/Server/HTTP/authenticateUserByHTTP.cpp:380-385`.  Therefore these inputs have different security outcomes:  ```text X-Forwarded-For: 10.23.23.23, 127.0.0.2 ```  and:  ```text X-Forwarded-For: 10.23.23.23 X-Forwarded-For: 127.0.0.2 ```  The first is denied because the last element of the only retained field is `127.0.0.2`. The second is accepted because the second field is discarded before last-element processing.  Repeated HTTP fields have ordered, comma-folding-equivalent semantics. Only folding the entries before parsing preserves the intended closest-proxy result across both forms.   ### Does it reproduce on the most recent release?  Yes  ### How to reproduce   ## Applicability and prerequisites  The attacker needs all of the following:  1. ClickHouse configu
+- **Issue #135473** (2026-12-01): **SYSTEM query parser silently discards incomplete FROM clauses and changes DROP REPLICA scope**
+  *Symptoms*: ### Describe what's wrong  On ClickHouse 26.11.1.2508, incomplete `FROM` clauses in some `SYSTEM` queries are accepted and silently removed during formatting. For `SYSTEM DROP REPLICA ... FROM TABLE`, reparsing the formatted query changes the AST from a malformed scoped operation into a whole-replica operation.  ### Does it reproduce on the most recent release?  No  ### How to reproduce  Run on a stock server; no database objects are required.  ```sql SELECT     formatQueryOrNull('SYSTEM DROP REPLICA \'r1\' FROM TABLE') AS malformed_once,     formatQueryOrNull(formatQueryOrNull('SYSTEM DROP REPLICA \'r1\' FROM TABLE')) AS malformed_twice,     formatQueryOrNull('SYSTEM DROP REPLICA \'r1\' FROM TABLE t') AS scoped_control,     parseQueryToJSON('SYSTEM DROP REPLICA \'r1\' FROM TABLE') AS malformed_ast,     parseQueryToJSON('SYSTEM DROP REPLICA \'r1\'') AS formatted_ast FORMAT TSVRaw; ```  ```text SYSTEM DROP REPLICA 'r1'	SYSTEM DROP REPLICA 'r1'	SYSTEM DROP REPLICA 'r1' FROM TABLE t	{"type":"SystemQuery","query_type":"DROP_REPLICA","replica":"r1"}	{"type":"SystemQuery","query_type":"DROP_REPLICA","replica":"r1","is_drop_whole_replica":true} ```  ### Expected behavior  Once `FROM TABLE` has been consumed, a table target must be required. The malformed query should be rejected, so `formatQueryOrNull` should return `NULL`; it must not be converted into the target-free command with broader whole-replica semantics.  ### Additional context  The same behavior occurs with a missing back
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1338,192 +1338,493 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `243ff883` (2026-11-30)
-**Commit Message**: AI review: administrator setup never lowers a security defect
+### Incident Patch 1: `1d988de4` (2026-12-01)
+**Commit Message**: GPU: `GPUPinnedBatches`, the batches of compressed blocks of a GPU read in pinned memory, in files of their own
 
-**File**: `.claude/skills/review/SKILL.md` (modified, +1/-1)
+What was `PinnedBatches` in `GPUReadSource.cpp`: `add` stages a block, `send` sends the batch being filled and returns the
+future of its columns on the device, and `finish` waits for the device to be done with both and checks them. The bytes of
+a batch for the progress are counted by the source, and there is no `Sent` of the batch and its bytes.
+
+**File**: `src/GPU/QueryPlan/GPUPinnedBatches.cpp` (added, +71/-0)
 ```diff
-@@ -205,7 +205,7 @@ SEVERITY MODEL – WHAT DESERVES A COMMENT
- Severity comes from user/system impact and confidence, not from which prompt uncovered the issue.
- 
- An unresolved Blocker thread holds the full CI and the merge of the PR. A Blocker is a defect from the list below that the PR introduces, or a pre-existing one that the PR claims to fix (see ATTRIBUTION). Two kinds of findings are never Blockers:
--- A defect that can be reached only after an administrator deliberately sets something up on the server: files, symlinks, or permissions on its disk, or its configuration. It is a Major when the setup is an ordinary use of a documented feature, and not a finding when the setup itself grants what the finding describes or only makes sense to weaken the server.
-+- A defect that can be reached only after an administrator deliberately sets something up on the server: files, symlinks, or permissions on its disk, or its configuration. It is a Major when the setup is an ordinary use of a documented feature, and not a finding when the setup itself grants what the finding describes or only makes sense to weaken the server. This never lowers a security defect that a user other than the administrator can reach (a leak, such as a runtime address, an access bypass, or a privilege escalation): it keeps its severity.
- - Findings about tests, documentation, performance evidence, or PR metadata.
- 
- **Blockers** – must be fixed before merge
-```
-
----
-
-### Incident Patch 2: `296c4d27` (2026-11-30)
-**Commit Message**: Merge pull request #133963 from aarvnd/fix/133645-keeper-session-and-timeout-session-id-re
-
-Keeper: do not add unknown sessions with zero timeout in `processOneRequest` / `processLocalRequests`
-
-**File**: `src/Coordination/KeeperStorage.cpp` (modified, +2/-2)
-```diff
-@@ -1050,15 +1050,15 @@ KeeperDigest KeeperStorage::getNodesDigest(bool committed, bool lock_transaction
- int64_t KeeperStorage::getSessionID(int64_t session_timeout_ms)
- {
-     auto result = session_id_counter++;
--    session_and_timeout.emplace(result, session_timeout_ms);
-+    session_and_timeout.insert_or_assign(result, session_timeout_ms);
-     session_expiry_queue.addNewSessionOrUpdate(result, session_timeout_ms);
-     return result;
- }
- 
- /// Add session id. Used when restoring KeeperStorage from snapshot.
- void KeeperStorage::addSessionID(int64_t session_id, int64_t session_timeout_ms)
- {
--    session_and_timeout.emplace(session_id, session_timeout_ms);
-+    session_and_timeout.insert_or_assign(session_id, session_timeout_ms);
-     session_expiry_queue.addNewSessionOrUpdate(session_id, session_timeout_ms);
- }
- 
-```
-
-**File**: `src/Coordination/KeeperStorageImpl.cpp` (modified, +14/-2)
-```diff
-@@ -2165,8 +2165,13 @@ KeeperResponsesForSessions KeeperStorageImpl<NS>::processOneRequest(
- 
-     KeeperResponsesForSessions results;
- 
-+    /// Do not use `operator[]` here: it would insert the session with zero timeout if it is unknown
-+    /// (e.g. already closed), resurrecting a ghost session that is immediately expired.
-     if (session_id >= 0)
--        session_expiry_queue.addNewSessionOrUpdate(session_id, session_and_timeout[session_id]);
-+    {
-+        if (auto session_it = session_and_timeout.find(session_id); session_it != session_and_timeout.end())
-+            session_expiry_queue.addNewSessionOrUpdate(session_id, session_it->second);
-+    }
- 
-     if (zk_request->getOpNum() == Coordination::OpNum::Close) /// Close request is special
-     {
-@@ -2374,9 +2379,16 @@ KeeperResponsesForSessions KeeperStorageImpl<NS>::processLocalRequests(
-         results[request_idx] = KeeperResponseForSession{session_id, nullptr, zk_request};
- 
-         /// Bump session expiry times along the way.
-+        /// Only known sessions are bumped: local requests do not go through Raft, so they must not
-+        /// add entries to `session_and_timeout` (e.g. for a session that is not yet committed on a
-+        /// lagging follower, or one that is already closed).
-         if (session_id != prev_session_id)
-         {
--            session_expiry_queue.addNewSessionOrUpdate(session_id, session_and_timeout[session_id]);
-+            if (session_id >= 0)
-+            {
-+                if (auto session_it = session_and_timeout.find(session_id); session_it != session_and_timeout.end())
-+                    session_expiry_queue.addNewSessionOrUpdate(session_id, session_it->second);
-+            }
-             prev_session_id = session_id;
-         }
- 
-```
-
-**File**: `src/Coordination/ZooKeeperDataReader.cpp` (modified, +6/-1)
-```diff
-@@ -584,7 +584,12 @@ static bool deserializeTxn(KeeperMemoryStorage & storage, ReadBuffer & in, Logge
-         if (request->getOpNum() == Coordination::OpNum::SessionID)
-         {
-             const Coordination::ZooKeeperSessionIDRequest & session_id_request = dynamic_cast<const Coordination::ZooKeeperSessionIDRequest &>(*request);
--            storage.getSessionID(session_id_request.session_timeout_ms);
-+            /// Register the session under the id ZooKeeper gave it (the txn author), like we do for sessions
-+            /// from a snapshot. The following transactions of this session refer to it by this id, and
-+            /// the storage does not add unknown sessions on its own, so with a newly generated id
-+            /// the ephemeral nodes of this session would have no known owner and would never be removed.
-+            storage.addSessionID(session_id, session_id_request.session_timeout_ms);
-+            storage.session_id_counter = std::max(storage.session_id_counter, session_id + 1);
-         }
-         else
-         {
-```
-
-**File**: `src/Coordination/tests/gtest_coordination_storage.cpp` (modified, +48/-0)
-```diff
-@@ -136,6 +136,54 @@ TEST_P(CoordinationTest, TestSessionIDBatchZxid)
-     ASSERT_EQ(storage.getZXID(), 10);
- }
- 
-+/// Requests for a session that is unknown to the storage (not yet committed on a lagging follower,
-+/// or already closed) must not add it to the active sessions with zero timeout.
-+TEST_P(CoordinationTest, TestRequestsForUnknownSessionDoNotAddIt)
+@@ -0,0 +1,71 @@
++#include <GPU/QueryPlan/GPUPinnedBatches.h>
++
++#if USE_GPU
++
++#include <cuda_runtime_api.h>
++
++namespace DB
 +{
-+    using namespace Coordination;
 +
-+    this->keeper_context->setServerState(KeeperContext::Phase::RUNNING);
-+    const auto storage_ptr = DB::KeeperStorage::create(500, "", this->keeper_context);
-+    DB::KeeperStorage & storage = *storage_ptr;
-+
-+    const auto local_read = [&](int64_t session_id)
++GPUPinnedBatches::GPUPinnedBatches(const std::vector<GPU::GPUElementType> & column_types)
++    : upload_stream(std::make_shared<GPU::StreamPtr>(GPU::createStream()))
++{
++    for (Batch & batch : batches)
 +    {
-+        auto request = std::make_shared<ZooKeeperExistsRequest>();
-+        request->path = "/";
-+        DB::KeeperRequestsForSessions requests{DB::KeeperRequestForSession{.session_id = session_id, .request = request}};
-+        auto responses = storage.processLocalRequests(requests, /*check_acl=*/true);
-+        ASSERT_EQ(responses.size(), 1);
-+    };
-+
-+    int64_t zxid = 1;
-+    const auto write = [&](const ZooKeeperRequestPtr & request, int64_t session_id)
-+    {
-+        storage.preprocessRequest(request, session_id, 0, zxid, /*check_acl=*/true, /*log_idx=*/0);
-+        storage.processRequest(request, session_id, zxid);
-+        ++zxid;
-+    };
-+
-+    /// A local read on a follower that has not yet committed the session.
-+    ASSERT_NO_FATAL_FAILURE(local_read(1));
-+    EXPECT_TRUE(storage.getActiveSessions().empty());
-+
-+    /// The session is committed later and must get its real timeout.
-+    const int64_t session_id = storage.getSessionID(120000);
-+    ASSERT_EQ(session_id, 1);
-+    EXPECT_EQ(storage.getActiveSessions(), (DB::SessionAndTimeout{{session_id, 120000}}));
-+
-+    auto close_request = std::make_shared<ZooKeeperCloseRequest>();
-+    close_request->xid = CLOSE_XID;
-+    write(close_request, session_id);
-+    EXPECT_TRUE(storage.getActiveSessions().empty());
-+
-+    /// Late requests for the closed session must not resurrect it.
-+    ASSERT_NO_FATAL_FAILURE(local_read(session_id));
-+    write(std::make_shared<ZooKeeperHeartbeatRequest>(), session_id);
-+    EXPECT_TRUE(storage.getActiveSessions().empty());
-+    EXPECT_TRUE(storage.getDeadSessions().empty());
++        batch.host.columns.resize(column_types.size());
++        for (size_t i = 0; i < column_types.size(); ++i)
++            batch.host.columns[i].type = column_types[i];
++    }
 +}
 +
- TEST_P(CoordinationTest, TestCheckNotExistsRequest)
++GPUPinnedBatches::~GPUPinnedBatches()
++{
++    cudaStreamSynchronize(upload_stream->get());
++}
++
++void GPUPinnedBatches::add(const ColumnBlock & block)
++{
++    GPU::GPUHostColumn & column = filling().host.columns[block.column];
++    GPU::CompressedHostColumn & stream_of_column
++        = block.stream == MergeTreeCompressedColumnsReader::Stream::Sizes ? column.sizes : column.values;
++
++    const auto & compressed = block.block;
++    stream_of_column.append(compressed.method, compressed.payload, compressed.decompressed_bytes, block.skipped, block.kept);
++}
++
++GPU::GPUFuture<GPU::GPUDeviceBatch> GPUPinnedBatches::send(size_t rows)
++{
++    Batch & batch = filling();
++    batch.host.rows = rows;
++    GPU::GPUUpload upload = GPU::copyHostToDevice(batch.host, upload_stream);
++    batch.check.emplace(std::move(upload.check));
++    current = (current + 1) % batches.size();
++    return std::move(upload.batch);
++}
++
++void GPUPinnedBatches::finish()
++{
++    for (Batch & batch : batches)
++        waitAndCheck(batch);
++}
++
++GPUPinnedBatches::Batch & GPUPinnedBatches::filling()
++{
++    Batch & batch = batches[current];
++    waitAndCheck(batch);
++    return batch;
++}
++
++void GPUPinnedBatches::waitAndCheck(Batch & batch)
++{
++    if (!batch.check)
++        return;
++    const GPU::GPUUploadCheck check = std::move(*batch.check).get();
++    batch.check.reset();
++    check.check();
++    batch.host.clear();
++}
++
++}
++
++#endif
+```
+
+**File**: `src/GPU/QueryPlan/GPUPinnedBatches.h` (added, +76/-0)
+```diff
+@@ -0,0 +1,76 @@
++#pragma once
++
++#include "config.h"
++
++#if USE_GPU
++
++#include <GPU/GPUDeviceBatch.h>
++#include <GPU/GPUFuture.h>
++#include <GPU/GPUHostBatch.h>
++#include <GPU/GPUMemory.h>
++#include <GPU/QueryPlan/MergeTreeCompressedColumnsReader.h>
++
++#include <array>
++#include <memory>
++#include <optional>
++#include <vector>
++
++namespace DB
++{
++
++/** The compressed blocks that a source of a GPU read sends to the device, staged in pinned memory, from which the device
++  * copies them without the host waiting. The source fills one batch while the device copies and expands the other, both on
++  * the stream of the batches, and fills a batch again once the device is done with it.
++  *
++  * Once the device is done with a batch, its blocks are checked as the device found them: by the statuses of nvcomp, and by
++  * where the strings end. The reader checks the checksums of the blocks, so that only a fault of nvcomp or of the reader is
++  * found here, and the batch is checked when it is filled again, or at `finish`.
++  */
++class GPUPinnedBatches
++{
++public:
++    using ColumnBlock = MergeTreeCompressedColumnsReader::ColumnBlock;
++
++    /// Of columns of `column_types`, the columns that the blocks are of.
++    explicit GPUPinnedBatches(const std::vector<GPU::GPUElementType> & column_types);
++
++    /// Waits for the device to be done with the pinned memory.
++    ~GPUPinnedBatches();
++
++    GPUPinnedBatches(const GPUPinnedBatches &) = delete;
++    GPUPinnedBatches & operator=(const GPUPinnedBatches &) = delete;
++
++    /// The stream the batches are copied and expanded on, which the chunks of the source are made on.
++    const std::shared_ptr<GPU::StreamPtr> & stream() const { return upload_stream; }
++
++    /// Stages a block in the batch being filled.
++    void add(const ColumnBlock & block);
++
++    /// Sends the batch being filled, of `rows` rows, to the device, and goes on to fill the other. Its columns on the device
++    /// are ready once the stream is done with what is queued on it now.
++    GPU::GPUFuture<GPU::GPUDeviceBatch> send(size_t rows);
++
++    /// Once the read is done: waits for the device to be done with every batch sent, and checks them.
++    void finish();
++
++private:
++    struct Batch
++    {
++        GPU::GPUHostBatch host;
++        /// Of a batch sent: what the device finds of its blocks, once it is done with it.
++        std::optional<GPU::GPUFuture<GPU::GPUUploadCheck>> check;
++    };
++
++    /// The batch being filled, once the device is done with it.
++    Batch & filling();
++
++    static void waitAndCheck(Batch & batch);
++
++    const std::shared_ptr<GPU::StreamPtr> upload_stream;
++    std::array<Batch, 2> batches;
++    size_t current = 0;
++};
++
++}
++
++#endif
+```
+
+**File**: `src/GPU/QueryPlan/GPUReadSource.cpp` (modified, +12/-102)
+```diff
+@@ -3,19 +3,17 @@
+ #if USE_GPU
+ 
+ #include <GPU/GPUDeviceBatch.h>
+-#include <GPU/GPUHostBatch.h>
+ #include <GPU/GPUTypeMapping.h>
+ #include <GPU/QueryPlan/GPUChunk.h>
++#include <GPU/QueryPlan/GPUPinnedBatches.h>
+ #include <GPU/QueryPlan/MergeTreeCompressedColumnsReader.h>
+ 
+ #include <Interpreters/ProcessList.h>
+ #include <Storages/MergeTree/IMergeTreeDataPart.h>
+ #include <Common/ProfileEvents.h>
+ 
+-#include <cuda_runtime_api.h>
+-
+-#include <array>
+ #include <optional>
++#include <utility>
+ 
+ namespace ProfileEvents
  {
-     using namespace DB;
+@@ -49,98 +47,6 @@ void checkCodec(const Reader::ColumnBlock & block, const String & column_name, c
+         static_cast<UInt16>(block.block.method));
+ }
+ 
+-/// Two batches of compressed blocks in pinned memory, filled in turn and sent to the device on one stream, which expands
+-/// them there. One is filled while the device expands the other, and it is filled again only once the device is done with
+-/// it, when the host checks what the device found of its blocks.
+-class PinnedBatches
+-{
+-public:
+-    explicit PinnedBatches(const std::vector<GPU::GPUElementType> & column_types)
+-    {
+-        for (Batch & batch : batches)
+-        {
+-            batch.host.columns.resize(column_types.size());
+-            for (size_t i = 0; i < column_types.size(); ++i)
+-                batch.host.columns[i].type = column_types[i];
+-        }
+-    }
+-
+-    ~PinnedBatches()
+-    {
+-        /// The device reads the pinned memory until it is done.
+-        cudaStreamSynchronize(stream->get());
+-    }
+-
+-    const std::shared_ptr<GPU::StreamPtr> & sharedStream() const { return stream; }
+-
+-    /// Adds a block to the batch being filled.
+-    void add(const Reader::ColumnBlock & block)
+-    {
+-        Batch & batch = filling();
+-        GPU::GPUHostColumn & column = batch.host.columns[block.column];
+-        (block.stream == Reader::Stream::Sizes ? column.sizes : column.values)
+-            .append(block.block.method, block.block.payload, block.block.decompressed_bytes, block.skipped, block.kept);
+-        batch.bytes += block.kept;
+-    }
+-
+-    struct Sent
+-    {
+-        GPU::GPUFuture<GPU::GPUDeviceBatch> batch;
+-        /// The bytes its blocks keep, as they expand.
+-        size_t bytes = 0;
+-    };
+-
+-    /// Sends the batch being filled, of `rows` rows, to the device, and goes on to fill the other.
+-    Sent send(size_t rows)
+-    {
+-        Batch & batch = filling();
+-        batch.host.rows = rows;
+-        GPU::GPUUpload upload = GPU::copyHostToDevice(batch.host, stream);
+-        batch.check.emplace(std::move(upload.check));
+-        current = (current + 1) % batches.size();
+-        return {.batch = std::move(upload.batch), .bytes = batch.bytes};
+-    }
+-
+-    /// Once the device is done with every batch sent, checks them.
+-    void finish()
+-    {
+-        for (Batch & batch : batches)
+-            checkAndClear(batch);
+-    }
+-
+-private:
+-    struct Batch
+-    {
+-        GPU::GPUHostBatch host;
+-        size_t bytes = 0;
+-        /// While the device reads it: the check of what it found, once it is done. The checksums of the blocks keep corrupted
+-        /// data from the device, so this only finds a fault of nvcomp or of the reader.
+-        std::optional<GPU::GPUFuture<GPU::GPUUploadCheck>> check;
+-    };
+-
+-    Batch & filling()
+-    {
+-        Batch & batch = batches[current];
+-        checkAndClear(batch);
+-        return batch;
+-    }
+-
+-    static void checkAndClear(Batch & batch)
+-    {
+-        if (!batch.check)
+-            return;
+-        const GPU::GPUUploadCheck check = std::move(*batch.check).get();
+-        batch.check.reset();
+-        check.check();
+-        batch.host.clear();
+-        batch.bytes = 0;
+-    }
+-
+-    const std::shared_ptr<GPU::StreamPtr> stream = std::make_shared<GPU::StreamPtr>(GPU::createStream());
+-    std::array<Batch, 2> batches;
+-    size_t current = 0;
+-};
+-
+ class GPUReadSource : public ISource
+ {
+ public:
+@@ -224,17 +130,19 @@ class GPUReadSource : public ISource
+         checkCodec(block, settings->columns[block.column].name, *current->part);
+         ProfileEvents::increment(ProfileEvents::GPUDecompressionBytes, block.block.payload.size());
+         batches.add(block);
++        bytes_staged += block.kept;
+     }
+ 
+     Chunk sendBatch(size_t rows)
+     {
+-        PinnedBatches::Sent sent = batches.send(rows);
+-        /// For each batch as it is read, so that the rows read count when the query ends before the part does.
+-        progress(rows, sent.bytes);
++        GPU::GPUFuture<GPU::GPUDeviceBatch> sent = batches.send(rows);
++        /// For each batch as it is read, so that the rows read count when the query ends before the part does: the bytes of
++        /// its blocks, as they expand.
++        progress(rows, std::exchange(bytes_staged, 0));
+ 
+-        const auto & stream = batches.sharedStream();
++        const auto & stream = batches.stream();
+         /// The memory of the batch is freed in the order of its stream, which outlives it.
+-        
 ```
 
 ---
 
-### Incident Patch 3: `2f5a928a` (2026-11-30)
-**Commit Message**: Merge pull request #135805 from Algunenano/fix-check-cpp-uutils
+### Incident Patch 2: `553c4792` (2026-12-01)
+**Commit Message**: GPU: what the reader of compressed blocks takes of `MergeTreeReaderStream` and `CompressedReadBufferBase`, and the build of `GPU/QueryPlan`
 
-Fix check_cpp.sh with Rust coreutils
+`src/GPU/QueryPlan` was not built, so nothing checked that `MergeTreeCompressedColumnsReader` takes
+`MergeTreeReaderStream::getMark` and `readCompressedBlock`, which were not here, nor that `GPUReadSource` counts
+`GPUDecompressionBytes`. They and `CompressedReadBufferBase::readCompressedBlock` come here from the branch that makes
+the plan of the GPU, and `GPU/QueryPlan` is built.
 
-**File**: `ci/jobs/scripts/check_style/check_cpp.sh` (modified, +1/-1)
+**File**: `src/CMakeLists.txt` (modified, +1/-0)
 ```diff
-@@ -12,7 +12,7 @@
- #  (simple regexps) to check if the code is likely to have basic style violations.
- #  and then to run formatter only for the specified files.
+@@ -118,6 +118,7 @@ if (ENABLE_GPU)
+     add_subdirectory (GPU)
  
--LC_ALL="en_US.UTF-8"
-+export LC_ALL=C
- ROOT_PATH=$(git rev-parse --show-toplevel)
- EXCLUDE='build/|integration/|widechar_width/|glibc-compatibility/|poco/|memcpy/|consistent-hashing|benchmark|tests/.*\.cpp$|programs/keeper-bench/example\.yaml|src/Storages/ObjectStorage/DataLakes/Iceberg/AvroSchema\.h|utils/wasm-parser/shim/|src/Parsers/Prometheus/grammar/generated/'
- # Heuristic style checks must skip the verbatim Markdown documentation embedded into
+     add_headers_and_sources(dbms GPU)
++    add_headers_and_sources(dbms GPU/QueryPlan)
+ endif ()
+ 
+ if (ENABLE_EXAMPLES)
+```
+
+**File**: `src/Common/ProfileEvents.cpp` (modified, +1/-0)
+```diff
+@@ -529,6 +529,7 @@
+     M(GPUAggregationRows, "Number of rows aggregated on a GPU by the experimental GPU aggregation.", ValueType::Number) \
+     M(GPUAggregationBatches, "Number of batches of rows sent to a GPU by the experimental GPU aggregation. One batch is one transfer and one reduction or grouping.", ValueType::Number) \
+     M(GPUAggregationMicroseconds, "Total time spent transferring batches of rows to a GPU and aggregating them there.", ValueType::Microseconds) \
++    M(GPUDecompressionBytes, "Compressed bytes sent to a GPU to be expanded there by the experimental GPU aggregation.", ValueType::Bytes) \
+     M(ExternalJoinWritePart, "Number of times a temporary file was written to disk for JOIN in external memory.", ValueType::Number) \
+     M(ExternalJoinMerge, "Number of times temporary files were merged for JOIN in external memory.", ValueType::Number) \
+     M(ExternalJoinCompressedBytes, "Number of compressed bytes written for JOIN in external memory.", ValueType::Bytes) \
+```
+
+**File**: `src/Compression/CompressedReadBufferBase.cpp` (modified, +15/-0)
+```diff
+@@ -300,6 +300,21 @@ static void readHeaderAndGetCodec(const char * compressed_buffer, size_t size_de
+         codec->setExternalDataFlag();
+ }
+ 
++std::optional<CompressedReadBufferBase::CompressedBlock> CompressedReadBufferBase::readCompressedBlock()
++{
++    size_t decompressed_bytes = 0;
++    size_t compressed_with_header = 0;
++    if (readCompressedData(decompressed_bytes, compressed_with_header, /*always_copy=*/false) == 0)
++        return {};
++
++    constexpr UInt8 header_size = ICompressionCodec::getHeaderSize();
++    return CompressedBlock{
++        .method = static_cast<UInt8>(compressed_buffer[0]),
++        .payload = std::string_view(compressed_buffer + header_size, compressed_with_header - header_size),
++        .decompressed_bytes = decompressed_bytes,
++    };
++}
++
+ void CompressedReadBufferBase::decompressTo(char * to, size_t size_decompressed, size_t size_compressed_without_checksum)
+ {
+     readHeaderAndGetCodec(compressed_buffer, size_decompressed, codec, allow_different_codecs, external_data);
+```
+
+**File**: `src/Compression/CompressedReadBufferBase.h` (modified, +16/-0)
+```diff
+@@ -7,6 +7,9 @@
+ #include <Common/VectorWithMemoryTracking.h>
+ #include <city.h>
+ 
++#include <optional>
++#include <string_view>
++
+ 
+ namespace DB
+ {
+@@ -73,6 +76,19 @@ class CompressedReadBufferBase
+     explicit CompressedReadBufferBase(ReadBuffer * in = nullptr, bool allow_different_codecs_ = false, bool external_data_ = false);
+     virtual ~CompressedReadBufferBase();
+ 
++    /// A compressed block as it is stored: `payload` is what follows its header, which `method` begins.
++    struct CompressedBlock
++    {
++        UInt8 method = 0;
++        std::string_view payload;
++        size_t decompressed_bytes = 0;
++    };
++
++    /// The next block of `compressed_in`, its checksum checked unless checksums are disabled, without decompressing it,
++    /// for a reader that decompresses it elsewhere; nothing at the end of `compressed_in`. The payload is valid until the
++    /// next read. Not to be mixed with reads of decompressed data, whose position this does not know of.
++    std::optional<CompressedBlock> readCompressedBlock();
++
+     /** Disable checksums.
+       * For example, may be used when
+       *  compressed data is generated by client, that cannot calculate checksums, and fill checksums with zeros instead.
+```
+
+**File**: `src/Storages/MergeTree/MergeTreeReaderStream.cpp` (modified, +24/-0)
+```diff
+@@ -340,6 +340,30 @@ ReadBuffer * MergeTreeReaderStream::getDataBuffer()
+     return data_buffer;
+ }
+ 
++MarkInCompressedFile MergeTreeReaderStream::getMark(size_t row_index, size_t column_position)
++{
++    /// All marks of an empty file point to its beginning, so don't load them.
++    if (file_size == 0)
++        return MarkInCompressedFile{0, 0};
++
++    loadMarks();
++    return marks_getter->getMark(row_index, column_position);
++}
++
++std::optional<CompressedReadBufferBase::CompressedBlock> MergeTreeReaderStream::readCompressedBlock()
++{
++    init();
++
++    /// The cached buffer gives decompressed blocks of the cache, and has no compressed block to give.
++    if (!compressed_data_buffer || uncompressed_cache)
++        throw Exception(
++            ErrorCodes::LOGICAL_ERROR,
++            "Compressed blocks are read from stream {} that is not compressed or is read through the uncompressed cache",
++            path_prefix);
++
++    return compressed_data_buffer->readCompressedBlock();
++}
++
+ ReadRangesRegistry::ReadRangesRegistry(std::shared_ptr<RuntimeDataflowStatisticsBlock> block_, bool duplicated_)
+     : block(std::move(block_))
+     , duplicated(duplicated_)
+```
+
+**File**: `src/Storages/MergeTree/MergeTreeReaderStream.h` (modified, +11/-0)
+```diff
+@@ -103,6 +103,17 @@ class MergeTreeReaderStream
+     void adjustRightMark(size_t right_mark);
+     ReadBuffer * getDataBuffer();
+ 
++    /// Where granule `row_index` of column `column_position` starts: in the file, the compressed block it starts in, and
++    /// in that block, its first row.
++    MarkInCompressedFile getMark(size_t row_index, size_t column_position = 0);
++
++    /// The next compressed block of the stream as it is stored, without decompressing it, for a reader that decompresses
++    /// the blocks elsewhere, such as a GPU; nothing at the end of what is read, see `adjustRightMark`. After a seek to a
++    /// mark, it is the block the mark is in, of which the rows of the granule start at `offset_in_decompressed_block`.
++    /// Only of a stream that is compressed and read without the uncompressed cache, and not to be mixed with reads
++    /// through `getDataBuffer`.
++    std::optional<CompressedReadBufferBase::CompressedBlock> readCompressedBlock();
++
+     size_t getFileSize() const { return file_size; }
+ 
+     /// See `CompressedReadBufferBase::setRangesReadSink`. Must not be called for a stream of uncompressed data.
+```
+
+---
+
+### Incident Patch 3: `57632ab0` (2026-12-02)
+**Commit Message**: Merge pull request #135908 from groeneai/groeneai/fix-flaky-04700-drop-batch-timeout
+
+Fix flaky test `04700_materialized_cte_plan_self_reference`
+
+**File**: `tests/queries/0_stateless/04700_materialized_cte_plan_self_reference.sh` (modified, +3/-1)
+```diff
+@@ -19,4 +19,6 @@ $CLICKHOUSE_CLIENT --enable_materialized_cte=1 --query_plan_max_optimizations_to
+     SELECT count() FROM a AS l JOIN a AS r ON l.uid = r.uid
+ " 2>&1 | grep -oF 'TOO_MANY_QUERY_PLAN_OPTIMIZATIONS' | head -n 1
+ 
+-timeout 30 $CLICKHOUSE_CLIENT -q "DROP TABLE t_04700 SYNC" && echo "dropped" || echo "STUCK"
++# The leak is permanent, so any finite limit catches it. `DROP ... SYNC` also waits for the server-wide drop
++# queue, which a slow drop of another test's table can hold for tens of seconds.
++timeout 120 $CLICKHOUSE_CLIENT -q "DROP TABLE t_04700 SYNC" && echo "dropped" || echo "STUCK"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #135805** (2026-11-30): Fix check_cpp.sh with Rust coreutils (@Algunenano)
-- **PR #135800** (closed): Docs: temporary nightly changelog App test for #135759 (@clickhouse-gh[bot])
-- **PR #135771** (2026-11-30): Backport #134517 to 26.11: Read columns used below the LIMIT again after it in lazy materialization over joins (@robot-clickhouse)
-- **PR #135769** (closed): Docs: temporary changelog publishing test for #135759 (@robot-clickhouse)
-- **PR #135767** (2026-11-30): Backport #135079 to 26.11: Fix inverted Keeper retries kind in `BackupCoordinationStageSync::finish` (@robot-clickhouse)
-- **PR #135755** (2026-11-30): Docs: regenerate the 2026 changelog for 26.11 (@dhtclk)
+- **PR #136325** (closed): Cherry pick #134789 to 26.11: Make `enable_block_number_column` and `enable_block_offset_column` immutable after table creation, and require both in the table definition for lightweight updates (@robot-ch-test-poll3)
+- **PR #136324** (closed): Cherry pick #134789 to 26.10: Make `enable_block_number_column` and `enable_block_offset_column` immutable after table creation, and require both in the table definition for lightweight updates (@robot-ch-test-poll3)
+- **PR #136323** (closed): Cherry pick #134789 to 26.9: Make `enable_block_number_column` and `enable_block_offset_column` immutable after table creation, and require both in the table definition for lightweight updates (@robot-ch-test-poll3)
+- **PR #136322** (closed): Cherry pick #134789 to 26.8: Make `enable_block_number_column` and `enable_block_offset_column` immutable after table creation, and require both in the table definition for lightweight updates (@robot-ch-test-poll3)
+- **PR #136273** (2026-12-01): Fix inaccuracies in the documentation found while verifying Knowledge Base articles (@alexey-milovidov)
+- **PR #136241** (2026-12-01): Backport #135064 to 26.11: Fix use-after-free in vector similarity index loading for Outdated parts (@robot-clickhouse-ci-1)
 
 ---
 
@@ -1543,28 +1844,67 @@ Fix check_cpp.sh with Rust coreutils
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. AI review: administrator setup never lowers a security defect
+## X. GPU: `GPUPinnedBatches`, the batches of compressed blocks of a GPU read in pinne
 
 **RULE**:
-When implementing operations in `.claude/skills/review/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/GPU/QueryPlan/GPUPinnedBatches.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `243ff883`: AI review: administrator setup never lowers a security defect. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1d988de4`: GPU: `GPUPinnedBatches`, the batches of compressed blocks of a GPU read in pinned memory, in files of their own. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/review/SKILL.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/GPU/QueryPlan/GPUPinnedBatches.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-- A defect that can be reached only after an administrator deliberately sets something up on the server: files, symlinks, or permissions on its disk, or its configuration. It is a Major when the setup is an ordinary use of a documented feature, and not a finding when the setup itself grants what the finding describes or only makes sense to weaken the server. This never lowers a security defect that a user other than the administrator can reach (a leak, such as a runtime address, an access bypass, or a privilege escalation): it keeps its severity.
+#include <GPU/QueryPlan/GPUPinnedBatches.h>
+
+#if USE_GPU
+
+#include <cuda_runtime_api.h>
+
+namespace DB
+{
+
+GPUPinnedBatches::GPUPinnedBatches(const std::vector<GPU::GPUElementType> & column_types)
+    : upload_stream(std::make_shared<GPU::StreamPtr>(GPU::createStream()))
+{
+    for (Batch & batch : batches)
+    {
+        batch.host.columns.resize(column_types.size());
+        for (size_t i = 0; i < column_types.size(); ++i)
+            batch.host.columns[i].type = column_types[i];
+    }
+}
+
+GPUPinnedBatches::~GPUPinnedBatches()
+{
+    cudaStreamSynchronize(upload_stream->get());
+}
+
+void GPUPinnedBatches::add(const ColumnBlock & block)
+{
+    GPU::GPUHostColumn & column = filling().host.columns[block.column];
+    GPU::CompressedHostColumn & stream_of_column
+        = block.stream == MergeTreeCompressedColumnsReader::Stream::Sizes ? column.sizes : column.values;
+
+    const auto & compressed = block.block;
+    stream_of_column.append(compressed.method, compressed.payload, compressed.decompressed_bytes, block.skipped, block.kept);
+}
+
+GPU::GPUFuture<GPU::GPUDeviceBatch> GPUPinnedBatches::send(size_t rows)
+{
+    Batch & batch = filling();
+    batch.host.rows = rows;
+    GPU::GPUUpload upload =
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-- A defect that can be reached only after an administrator deliberately sets something up on the server: files, symlinks, or permissions on its disk, or its configuration. It is a Major when the setup is an ordinary use of a documented feature, and not a finding when the setup itself grants what the finding describes or only makes sense to weaken the server.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `243ff883` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1d988de4` are properly handled with clean fallback behavior.

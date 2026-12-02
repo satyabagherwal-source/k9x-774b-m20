@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-KFYD",
-    "timestamp": "2026-11-30T17:56:11.845Z",
-    "repository": "rook/rook",
-    "learningId": "learn-github-rook-rook",
-    "contentHash": "f3642b2b936f89724e2694b0b21b7f6639fecaba5f4b96463921a5e218074e04",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-KIUW",
-    "timestamp": "2026-11-30T17:56:15.608Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "057bf33003c93d84e2c1a8473151890bb04bdff336e58d4f8ca277860f2c9ae9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-XYG0",
-    "timestamp": "2026-11-30T18:06:42.336Z",
-    "repository": "google/gemma-4-31B-it",
-    "learningId": "learn-huggingface-google-gemma-4-31b-it",
-    "contentHash": "8e5ead32b212775ab2e3e0905e0c8446c9d1d23cd5c763a83fc1db554709197c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-Y7X3",
     "timestamp": "2026-11-30T18:06:54.615Z",
     "repository": "freenet/freenet-core",
@@ -7490,6 +7445,51 @@
     "repository": "duckdb/duckdb",
     "learningId": "learn-github-duckdb-duckdb",
     "contentHash": "eb1a6c0f0667af3866fdb8b1e1e240334b1cd59531de5c7ff719a6be879dd28b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-O0OX",
+    "timestamp": "2026-12-02T04:02:30.657Z",
+    "repository": "mudler/locate-anything.cpp-gguf",
+    "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
+    "contentHash": "bd4a569b981b8f9252e56f0d4c65cc56e6cb17916fe3ddc22895c436b69b1fa5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-O7XZ",
+    "timestamp": "2026-12-02T04:02:40.055Z",
+    "repository": "k3s-io/k3s",
+    "learningId": "learn-github-k3s-io-k3s",
+    "contentHash": "a62211e96879f2752135105f87cd676f1fefe11dc1c31a34a21bb3aeedd72708",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-OCRZ",
+    "timestamp": "2026-12-02T04:02:46.319Z",
+    "repository": "ClickHouse/ClickHouse",
+    "learningId": "learn-github-clickhouse-clickhouse",
+    "contentHash": "c5e74f8456d92f4f8cafbece53868c92966900a0695f63b03adc755072bc50f4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

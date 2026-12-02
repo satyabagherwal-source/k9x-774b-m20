@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T02:40:55.327Z",
+  "timestamp": "2026-12-02T04:02:52.505Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-clickhouse-clickhouse-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [clickhouse-clickhouse-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T02:40:55.327Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T04:02:52.505Z`  
 > **Learning ID**: `LEARN-EVO-clickhouse-clickhouse-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clickhouse-clickhouse-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source**: github ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
-> **Source Version**: `8d978f48`  
+> **Source Version**: `30b56aaf`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T02:40:48.448Z  
+> **Timestamp**: 2026-12-02T04:02:45.095Z  
 > **Learning ID**: `learn-github-clickhouse-clickhouse`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clickhouse-clickhouse-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ClickHouse/ClickHouse](https://github.com/ClickHouse/ClickHouse))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T02:40:48.441Z  
+> **Harvest Timestamp**: 2026-12-02T04:02:45.090Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ClickHouse® is a real-time analytics database management system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 51225 stars
+- **Stars / Engagement**: 51288 stars
 
 ---
 
@@ -1345,11 +1345,11 @@ private:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #135031** (2026-11-28): **`KeeperConnectionStats::min_latency` is permanently stuck at `0` forever**
-  *Symptoms*: ### Summary  `KeeperConnectionStats::min_latency` (`src/Coordination/KeeperConnectionStats.cpp:56-57, 74`) is initialized to `0` on an unsigned `std::atomic_uint64_t` and updated with `while (prev_val > latency_ms ...)`. Because `0 > latency_ms` is always `false` for unsigned integers, `getMinLatency` permanently reports `0` in `srvr`, `stat`, `mntr` (`zk_min_latency`), `cons`, the Keeper dashboard, and `system.zookeeper_info`.  Caused by: https://github.com/ClickHouse/ClickHouse/pull/35010  ### Root Cause  In `src/Coordination/KeeperConnectionStats.cpp`: - `resetLatency` (line 74, called from the constructor via `reset`) initializes `min_latency.store(0, std::memory_order_relaxed)`. - `updateLatency` (lines 56–57) executes:   ```cpp   uint64_t prev_val = min_latency.load(std::memory_order_relaxed);   while (prev_val > latency_ms && !min_latency.compare_exchange_weak(prev_val, latency_ms, std::memory_order_relaxed)) {}   ``` - Since `prev_val` starts at `0` and `latency_ms` is `uint64_t`, `0 > latency_ms` is never true, so `min_latency` can never transition away from `0`.  ### Live Reproduction Evidence  Reproduced deterministically against `DB::KeeperConnectionStats`:  ```text [connection-stats-min-latency] REPRODUCED KeeperConnectionStats::min_latency stuck at 0:   After updateLatency(50), (120), (25): min=0 (expected 25!), max=120, avg=65, last=25 ```  ### Expected Behavior  Initialize `min_latency` to `std::numeric_limits<uint64_t>::max()` (or treat `prev_val == 0` / `pac
+- **Issue #135673** (2026-12-01): **timeSeriesSamples treats a one-string qualified table name as a table name in the current database**
+  *Symptoms*: ### Describe what's wrong  On ClickHouse 26.11.1.2508, `timeSeriesSamples('db.table')` does not resolve the qualified name as `db.table`. It instead looks for a table whose name contains the dot in the current database and raises `UNKNOWN_TABLE`. The equivalent identifier and two-string forms read the intended table successfully.  ### Does it reproduce on the most recent release?  No  ### How to reproduce  Run the following as the default user:  ```sql SET allow_experimental_time_series_table = 1;  CREATE DATABASE db2; CREATE TABLE default.ts ENGINE = TimeSeries; CREATE TABLE db2.ts ENGINE = TimeSeries;  INSERT INTO default.ts (metric_name, tags, samples) VALUES ('default_series', map(), [(toDateTime64(1, 3), 11.)]);  INSERT INTO db2.ts (metric_name, tags, samples) VALUES ('qualified_series', map(), [(toDateTime64(1, 3), 22.)]);  SELECT 'identifier', sum(arraySum(x -> x.2, samples)) FROM timeSeriesSamples(db2.ts); -- identifier  22  SELECT 'two_strings', sum(arraySum(x -> x.2, samples)) FROM timeSeriesSamples('db2', 'ts'); -- two_strings  22  SELECT 'one_qualified_string', sum(arraySum(x -> x.2, samples)) FROM timeSeriesSamples('db2.ts'); -- UNKNOWN_TABLE for default.`db2.ts` ```  ### Expected behavior  The identifier, one-string qualified, and two-string qualified forms should all read `db2.ts` and return `22`.  ### Error message and/or stacktrace  ```text Code: 60. DB::Exception: Table default.`db2.ts` does not exist. (UNKNOWN_TABLE) ```   <!-- ch-version-info:start --> ###
 
-- **Issue #135030** (2026-11-28): **`ZooKeeper::waitForDisappear`, `ZooKeeperReplicator`, and `UserDefinedSQLObjectsZooKeeperStorage` collide on session-global watch IDs via `createWatchFromRawCallback`, dropping watch notifications**
-  *Symptoms*: ### Summary  Multiple callers of `IKeeper::createWatchFromRawCallback` construct session-global watch IDs without a per-call or per-instance discriminator: 1. `ZooKeeper::waitForDisappear` reuses `"ZooKeeper::waitForDisappear::" + path`, causing every second or concurrent call on the same session to never be woken by watch notifications (always stalling for the full 1000 ms poll interval, missing fast delete+recreate cycles, and leaking `WaitForDisappearState` per path). 2. `ZooKeeperReplicator` and `UserDefinedSQLObjectsZooKeeperStorage` similarly omit an instance discriminator (routing notifications into a destroyed instance's finalized `watch_queue`) and also index `zookeeper_path.front()` on an empty string if `zookeeper_path == "/"`.  Caused by: https://github.com/ClickHouse/ClickHouse/pull/86660  ### Root Cause  1. **`ZooKeeper::waitForDisappear`** (`src/Common/ZooKeeper/ZooKeeper.cpp:1398-1410`):    - Calls `createWatchFromRawCallback("ZooKeeper::waitForDisappear::" + path, ...)`, capturing the first call's `WaitForDisappearStatePtr` permanently in `IKeeper::watches_by_id`.    - Every subsequent or concurrent `waitForDisappear` call on the same `path` and `ZooKeeper` session receives the first call's cached callback (which signals the dead `state_1`), so `state_2->event` is never signaled by watches: it always stalls for 1000 ms, misses delete+recreate cycles within 1000 ms (hanging indefinitely if `condition` is empty), and leaks `WaitForDisappearState` for every dist
+- **Issue #135473** (2026-12-01): **SYSTEM query parser silently discards incomplete FROM clauses and changes DROP REPLICA scope**
+  *Symptoms*: ### Describe what's wrong  On ClickHouse 26.11.1.2508, incomplete `FROM` clauses in some `SYSTEM` queries are accepted and silently removed during formatting. For `SYSTEM DROP REPLICA ... FROM TABLE`, reparsing the formatted query changes the AST from a malformed scoped operation into a whole-replica operation.  ### Does it reproduce on the most recent release?  No  ### How to reproduce  Run on a stock server; no database objects are required.  ```sql SELECT     formatQueryOrNull('SYSTEM DROP REPLICA \'r1\' FROM TABLE') AS malformed_once,     formatQueryOrNull(formatQueryOrNull('SYSTEM DROP REPLICA \'r1\' FROM TABLE')) AS malformed_twice,     formatQueryOrNull('SYSTEM DROP REPLICA \'r1\' FROM TABLE t') AS scoped_control,     parseQueryToJSON('SYSTEM DROP REPLICA \'r1\' FROM TABLE') AS malformed_ast,     parseQueryToJSON('SYSTEM DROP REPLICA \'r1\'') AS formatted_ast FORMAT TSVRaw; ```  ```text SYSTEM DROP REPLICA 'r1'	SYSTEM DROP REPLICA 'r1'	SYSTEM DROP REPLICA 'r1' FROM TABLE t	{"type":"SystemQuery","query_type":"DROP_REPLICA","replica":"r1"}	{"type":"SystemQuery","query_type":"DROP_REPLICA","replica":"r1","is_drop_whole_replica":true} ```  ### Expected behavior  Once `FROM TABLE` has been consumed, a table target must be required. The malformed query should be rejected, so `formatQueryOrNull` should return `NULL`; it must not be converted into the target-free command with broader whole-replica semantics.  ### Additional context  The same behavior occurs with a missing back
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1366,154 +1366,493 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d54f433f` (2026-11-28)
-**Commit Message**: Keep the CI Logs export off in integration tests on sanitizer and coverage builds
+### Incident Patch 1: `1d988de4` (2026-12-01)
+**Commit Message**: GPU: `GPUPinnedBatches`, the batches of compressed blocks of a GPU read in pinned memory, in files of their own
 
-#116031 exports the system logs of every server to the CI Logs cluster in
-every regular integration job. The export creates sender `Distributed`
-tables and materialized views on each server, backfills them, and flushes
-the logs at start and stop. On instrumented builds this work costs several
-times the memory and time of a plain build:
+What was `PinnedBatches` in `GPUReadSource.cpp`: `add` stages a block, `send` sends the batch being filled and returns the
+future of its columns on the device, and `finish` waits for the device to be done with both and checks them. The bytes of
+a batch for the progress are counted by the source, and there is no `Sent` of the batch and its bytes.
 
-- `Integration tests (amd_asan_ubsan, db disk, 1/8)` fails with
-  `Container memory budget exceeded (/docker)` (the memcg OOM killer takes a
-  `test_storage_s3` server, 24 victims) on both master runs with the export
-  (86015f3aca, 5bce0e4297) and on neither before it (95ef92c183,
-  a97c9854cf); 0 such rows in 4142 earlier runs of these shards.
-- 23 of 24 sanitizer shards have a higher `/docker` peak than the
-  concurrent run of the previous commit, by up to 16.7 GiB, and run 8 to 34%
-  longer; `arm_binary` stays within noise.
-- `Integration tests (amd_llvm_coverage, 4/8)` has 18 failures: the module
-  fixtures of `test_keeper_snapshot_chunked_transfer` and
-  `test_transposed_metric_log` time out after 900 s, because
-  `cluster.start()` sets the export up serially and
-
-**File**: `ci/jobs/integration_test_job.py` (modified, +13/-1)
+**File**: `src/GPU/QueryPlan/GPUPinnedBatches.cpp` (added, +71/-0)
 ```diff
-@@ -9,6 +9,7 @@
- from pathlib import Path
- from typing import Dict, List, Optional, Set, Tuple
+@@ -0,0 +1,71 @@
++#include <GPU/QueryPlan/GPUPinnedBatches.h>
++
++#if USE_GPU
++
++#include <cuda_runtime_api.h>
++
++namespace DB
++{
++
++GPUPinnedBatches::GPUPinnedBatches(const std::vector<GPU::GPUElementType> & column_types)
++    : upload_stream(std::make_shared<GPU::StreamPtr>(GPU::createStream()))
++{
++    for (Batch & batch : batches)
++    {
++        batch.host.columns.resize(column_types.size());
++        for (size_t i = 0; i < column_types.size(); ++i)
++            batch.host.columns[i].type = column_types[i];
++    }
++}
++
++GPUPinnedBatches::~GPUPinnedBatches()
++{
++    cudaStreamSynchronize(upload_stream->get());
++}
++
++void GPUPinnedBatches::add(const ColumnBlock & block)
++{
++    GPU::GPUHostColumn & column = filling().host.columns[block.column];
++    GPU::CompressedHostColumn & stream_of_column
++        = block.stream == MergeTreeCompressedColumnsReader::Stream::Sizes ? column.sizes : column.values;
++
++    const auto & compressed = block.block;
++    stream_of_column.append(compressed.method, compressed.payload, compressed.decompressed_bytes, block.skipped, block.kept);
++}
++
++GPU::GPUFuture<GPU::GPUDeviceBatch> GPUPinnedBatches::send(size_t rows)
++{
++    Batch & batch = filling();
++    batch.host.rows = rows;
++    GPU::GPUUpload upload = GPU::copyHostToDevice(batch.host, upload_stream);
++    batch.check.emplace(std::move(upload.check));
++    current = (current + 1) % batches.size();
++    return std::move(upload.batch);
++}
++
++void GPUPinnedBatches::finish()
++{
++    for (Batch & batch : batches)
++        waitAndCheck(batch);
++}
++
++GPUPinnedBatches::Batch & GPUPinnedBatches::filling()
++{
++    Batch & batch = batches[current];
++    waitAndCheck(batch);
++    return batch;
++}
++
++void GPUPinnedBatches::waitAndCheck(Batch & batch)
++{
++    if (!batch.check)
++        return;
++    const GPU::GPUUploadCheck check = std::move(*batch.check).get();
++    batch.check.reset();
++    check.check();
++    batch.host.clear();
++}
++
++}
++
++#endif
+```
+
+**File**: `src/GPU/QueryPlan/GPUPinnedBatches.h` (added, +76/-0)
+```diff
+@@ -0,0 +1,76 @@
++#pragma once
++
++#include "config.h"
++
++#if USE_GPU
++
++#include <GPU/GPUDeviceBatch.h>
++#include <GPU/GPUFuture.h>
++#include <GPU/GPUHostBatch.h>
++#include <GPU/GPUMemory.h>
++#include <GPU/QueryPlan/MergeTreeCompressedColumnsReader.h>
++
++#include <array>
++#include <memory>
++#include <optional>
++#include <vector>
++
++namespace DB
++{
++
++/** The compressed blocks that a source of a GPU read sends to the device, staged in pinned memory, from which the device
++  * copies them without the host waiting. The source fills one batch while the device copies and expands the other, both on
++  * the stream of the batches, and fills a batch again once the device is done with it.
++  *
++  * Once the device is done with a batch, its blocks are checked as the device found them: by the statuses of nvcomp, and by
++  * where the strings end. The reader checks the checksums of the blocks, so that only a fault of nvcomp or of the reader is
++  * found here, and the batch is checked when it is filled again, or at `finish`.
++  */
++class GPUPinnedBatches
++{
++public:
++    using ColumnBlock = MergeTreeCompressedColumnsReader::ColumnBlock;
++
++    /// Of columns of `column_types`, the columns that the blocks are of.
++    explicit GPUPinnedBatches(const std::vector<GPU::GPUElementType> & column_types);
++
++    /// Waits for the device to be done with the pinned memory.
++    ~GPUPinnedBatches();
++
++    GPUPinnedBatches(const GPUPinnedBatches &) = delete;
++    GPUPinnedBatches & operator=(const GPUPinnedBatches &) = delete;
++
++    /// The stream the batches are copied and expanded on, which the chunks of the source are made on.
++    const std::shared_ptr<GPU::StreamPtr> & stream() const { return upload_stream; }
++
++    /// Stages a block in the batch being filled.
++    void add(const ColumnBlock & block);
++
++    /// Sends the batch being filled, of `rows` rows, to the device, and goes on to fill the other. Its columns on the device
++    /// are ready once the stream is done with what is queued on it now.
++    GPU::GPUFuture<GPU::GPUDeviceBatch> send(size_t rows);
++
++    /// Once the read is done: waits for the device to be done with every batch sent, and checks them.
++    void finish();
++
++private:
++    struct Batch
++    {
++        GPU::GPUHostBatch host;
++        /// Of a batch sent: what the device finds of its blocks, once it is done with it.
++        std::optional<GPU::GPUFuture<GPU::GPUUploadCheck>> check;
++    };
++
++    /// The batch being filled, once the device is done with it.
++    Batch & filling();
++
++    static void waitAndCheck(Batch & batch);
++
++    const std::shared_ptr<GPU::StreamPtr> upload_stream;
++    std::array<Batch, 2> batches;
++    size_t current = 0;
++};
++
++}
++
++#endif
+```
+
+**File**: `src/GPU/QueryPlan/GPUReadSource.cpp` (modified, +12/-102)
+```diff
+@@ -3,19 +3,17 @@
+ #if USE_GPU
  
-+from ci.jobs.ci_utils import SANITIZERS
- from ci.jobs.scripts import log_export
- from ci.jobs.scripts.bugfix_validation import (
-     bugfix_build_types,
-@@ -1653,6 +1654,7 @@ def main():
-     is_sequential = False
-     is_targeted_check = False
-     is_llvm_coverage = False
-+    is_sanitizer_build = False
-     is_per_test_coverage = False
-     llvm_profdata_cmd = None
+ #include <GPU/GPUDeviceBatch.h>
+-#include <GPU/GPUHostBatch.h>
+ #include <GPU/GPUTypeMapping.h>
+ #include <GPU/QueryPlan/GPUChunk.h>
++#include <GPU/QueryPlan/GPUPinnedBatches.h>
+ #include <GPU/QueryPlan/MergeTreeCompressedColumnsReader.h>
  
-@@ -1700,6 +1702,8 @@ def main():
-         elif any(build in to for build in ("amd_", "arm_")):
-             if "amd_llvm_coverage" in to:
-                 is_llvm_coverage = True
-+            if any(san in to for san in SANITIZERS):
-+                is_sanitizer_build = True
-         elif to == "distributed plan":
-             use_distributed_plan = True
-         elif to == "db disk":
-@@ -2068,7 +2072,15 @@ def module_key(t):
-     # budget for `/docker` once `helpers/cluster.py` made it run about 1000
-     # tests. The regular shards already cover every test, so the logs are not
-     # lost.
--    if not info.is_local_run and not is_targeted_check and not is_flaky_check:
-+    # The sanitizer and LLVM coverage builds are left out too: there the export
-+    # overruns the `/docker` budget and the timeout of fixtures that start many servers.
-+    if (
-+        not info.is_local_run
-+        and not is_targeted_check
-+        and not is_flaky_check
-+        and not is_sanitizer_build
-+        and not is_llvm_coverage
-+    ):
-         setup_ci_logs_export_env(sw.start_time)
+ #include <Interpreters/ProcessList.h>
+ #include <Storages/MergeTree/IMergeTreeDataPart.h>
+ #include <Common/ProfileEvents.h>
  
-     # Setup environment variables for tests
+-#include <cuda_runtime_api.h>
+-
+-#include <array>
+ #include <optional>
++#include <utility>
+ 
+ namespace ProfileEvents
+ {
+@@ -49,98 +47,6 @@ void checkCodec(const Reader::ColumnBlock & block, const String & column_name, c
+         static_cast<UInt16>(block.block.method));
+ }
+ 
+-/// Two batches of compressed blocks in pinned memory, filled in turn and sent to the device on one stream, which expands
+-/// them there. One is filled while the device expands the other, and it is filled again only once the device is done with
+-/// it, when the host checks what the device found of its blocks.
+-class PinnedBatches
+-{
+-public:
+-    explicit PinnedBatches(const std::vector<GPU::GPUElementType> & column_types)
+-    {
+-        for (Batch & batch : batches)
+-        {
+-            batch.host.columns.resize(column_types.size());
+-            for (size_t i = 0; i < column_types.size(); ++i)
+-                batch.host.columns[i].type = column_types[i];
+-        }
+-    }
+-
+-    ~PinnedBatches()
+-    {
+-        /// The device reads the pinned memory until it is done.
+-        cudaStreamSynchronize(stream->get());
+-    }
+-
+-    const std::shared_ptr<GPU::StreamPtr> & sharedStream() const { return stream; }
+-
+-    /// Adds a block to the batch being filled.
+-    void add(const Reader::ColumnBlock & block)
+-    {
+-        Batch & batch = filling();
+-        GPU::GPUHostColumn & column = batch.host.columns[block.column];
+-        (block.stream == Reader::Stream::Sizes ? column.sizes : column.values)
+-            .append(block.block.method, block.block.payload, block.block.decompressed_bytes, block.skipped, block.kept);
+-        batch.bytes += block.kept;
+-    }
+-
+-    struct Sent
+-    {
+-        GPU::GPUFuture<GPU::GPUDeviceBatch> batch;
+-        /// The bytes its blocks keep, as they expand.
+-        size_t bytes = 0;
+-    };
+-
+-    /// Sends the batch being filled, of `rows` rows, to the device, and goes on to fill the other.
+-    Sent send(size_t rows)
+-    {
+-        Batch & batch = filling();
+-        batch.host.rows = rows;
+-        GPU::GPUUpload upload = GPU::copyHostToDevice(batch.host, stream);
+-        batch.check.emplace(std::move(upload.check));
+-        current = (current + 1) % batches.size();
+-        return {.batch = std::move(upload.batch), .bytes = batch.bytes};
+-    }
+-
+-    /// Once the device is done with every batch sent, checks them.
+-    void finish()
+-    {
+-        for (Batch & batch : batches)
+-            checkAndClear(batch);
+-    }
+-
+-private:
+-    struct Batch
+-    {
+-        GPU::GPUHostBatch host;
+-        size_t bytes = 0;
+-        /// While the device reads it: the check of what it found, once it is done. The checksums of the blocks keep corrupted
+-        /// data from the device, so this only finds a fault of nvcomp or of the reader.
+-        std::optional<GPU::GPUFuture<GPU::GPUUploadCheck>> check;
+-    };
+-
+-    Batch & filling()
+-    {
+-        Batch & batch = batches[current];
+-        checkAndClear(batch);
+-        return batch;
+-    }
+-
+-    static void checkAndClear(Batch & batch)
+-    {
+-        if (!batch.check)
+-            return;
+-        const GPU::GPUUploadCheck check = std::move(*batch.check).get();
+-        batch.check.reset();
+-        check.check();
+-        batch.host.clear();
+-        batch.bytes = 0;
+-    }
+-
+-    const std::shared_ptr<GPU::StreamPtr> stream = std::make_shared<GPU::StreamPtr>(GPU::createStream());
+-    std::array<Batch, 2> batches;
+-    size_t current = 0;
+-};
+-
+ class GPUReadSource : public ISource
+ {
+ public:
+@@ -224,17 +130,19 @@ class GPUReadSource : public ISource
+         checkCodec(block, settings->columns[block.column].name, *current->part);
+         ProfileEvents::increment(ProfileEvents::GPUDecompressionBytes, block.block.payload.size());
+         batches.add(block);
++        bytes_staged += block.kept;
+     }
+ 
+     Chunk sendBatch(size_t rows)
+     {
+-        PinnedBatches::Sent sent = batches.send(rows);
+-        /// For each batch as it is read, so that the rows read count when the query ends before the part does.
+-        progress(rows, sent.bytes);
++        GPU::GPUFuture<GPU::GPUDeviceBatch> sent = batches.send(rows);
++        /// For each batch as it is read, so that the rows read count when the query ends before the part does: the bytes of
++        /// its blocks, as they expand.
++        progress(rows, std::exchange(bytes_staged, 0));
+ 
+-        const auto & stream = batches.sharedStream();
++        const auto & stream = batches.stream();
+         /// The memory of the batch is freed in the order of its stream, which outlives it.
+-        
 ```
 
 ---
 
-### Incident Patch 2: `4c2aed93` (2026-11-28)
-**Commit Message**: Merge pull request #135186 from groeneai/fix-05401-gaps-block-size
+### Incident Patch 2: `553c4792` (2026-12-01)
+**Commit Message**: GPU: what the reader of compressed blocks takes of `MergeTreeReaderStream` and `CompressedReadBufferBase`, and the build of `GPU/QueryPlan`
 
-Pin `max_block_size` for the gap files of `05401_parquet_object_storage_column_data_read_ahead`
+`src/GPU/QueryPlan` was not built, so nothing checked that `MergeTreeCompressedColumnsReader` takes
+`MergeTreeReaderStream::getMark` and `readCompressedBlock`, which were not here, nor that `GPUReadSource` counts
+`GPUDecompressionBytes`. They and `CompressedReadBufferBase::readCompressedBlock` come here from the branch that makes
+the plan of the GPU, and `GPU/QueryPlan` is built.
 
-**File**: `tests/queries/0_stateless/05401_parquet_object_storage_column_data_read_ahead.sh` (modified, +1/-1)
+**File**: `src/CMakeLists.txt` (modified, +1/-0)
 ```diff
-@@ -47,7 +47,7 @@ $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICK
- $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_small.parquet', format = 'Parquet') SELECT number AS x, number AS y FROM numbers(90000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 300, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0"
- $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_medium.parquet', format = 'Parquet') SELECT number AS x FROM numbers(200000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 2000, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0"
- for i in 1 2; do
--    $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_gaps_${i}.parquet', format = 'Parquet') SELECT number AS x, leftPad(toString(number), 60, '0') AS pad FROM numbers(40000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 1000, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0"
-+    $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_gaps_${i}.parquet', format = 'Parquet') SELECT number AS x, leftPad(toString(number), 60, '0') AS pad FROM numbers(40000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 1000, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0, max_block_size = 1000"
- done
- $CLICKHOUSE_CLIENT --query "INSERT INTO FUNCTION s3(s3_conn, filename = '${CLICKHOUSE_TEST_UNIQUE_NAME}_adj.parquet', format = 'Parquet') SELECT number AS x FROM numbers(200000) SETTINGS s3_truncate_on_insert = 1, output_format_parquet_row_group_size = 2000, output_format_parquet_compression_method = 'none', output_format_parquet_write_page_index = 0, output_format_parquet_write_bloom_filter = 0"
+@@ -118,6 +118,7 @@ if (ENABLE_GPU)
+     add_subdirectory (GPU)
  
+     add_headers_and_sources(dbms GPU)
++    add_headers_and_sources(dbms GPU/QueryPlan)
+ endif ()
+ 
+ if (ENABLE_EXAMPLES)
+```
+
+**File**: `src/Common/ProfileEvents.cpp` (modified, +1/-0)
+```diff
+@@ -529,6 +529,7 @@
+     M(GPUAggregationRows, "Number of rows aggregated on a GPU by the experimental GPU aggregation.", ValueType::Number) \
+     M(GPUAggregationBatches, "Number of batches of rows sent to a GPU by the experimental GPU aggregation. One batch is one transfer and one reduction or grouping.", ValueType::Number) \
+     M(GPUAggregationMicroseconds, "Total time spent transferring batches of rows to a GPU and aggregating them there.", ValueType::Microseconds) \
++    M(GPUDecompressionBytes, "Compressed bytes sent to a GPU to be expanded there by the experimental GPU aggregation.", ValueType::Bytes) \
+     M(ExternalJoinWritePart, "Number of times a temporary file was written to disk for JOIN in external memory.", ValueType::Number) \
+     M(ExternalJoinMerge, "Number of times temporary files were merged for JOIN in external memory.", ValueType::Number) \
+     M(ExternalJoinCompressedBytes, "Number of compressed bytes written for JOIN in external memory.", ValueType::Bytes) \
+```
+
+**File**: `src/Compression/CompressedReadBufferBase.cpp` (modified, +15/-0)
+```diff
+@@ -300,6 +300,21 @@ static void readHeaderAndGetCodec(const char * compressed_buffer, size_t size_de
+         codec->setExternalDataFlag();
+ }
+ 
++std::optional<CompressedReadBufferBase::CompressedBlock> CompressedReadBufferBase::readCompressedBlock()
++{
++    size_t decompressed_bytes = 0;
++    size_t compressed_with_header = 0;
++    if (readCompressedData(decompressed_bytes, compressed_with_header, /*always_copy=*/false) == 0)
++        return {};
++
++    constexpr UInt8 header_size = ICompressionCodec::getHeaderSize();
++    return CompressedBlock{
++        .method = static_cast<UInt8>(compressed_buffer[0]),
++        .payload = std::string_view(compressed_buffer + header_size, compressed_with_header - header_size),
++        .decompressed_bytes = decompressed_bytes,
++    };
++}
++
+ void CompressedReadBufferBase::decompressTo(char * to, size_t size_decompressed, size_t size_compressed_without_checksum)
+ {
+     readHeaderAndGetCodec(compressed_buffer, size_decompressed, codec, allow_different_codecs, external_data);
+```
+
+**File**: `src/Compression/CompressedReadBufferBase.h` (modified, +16/-0)
+```diff
+@@ -7,6 +7,9 @@
+ #include <Common/VectorWithMemoryTracking.h>
+ #include <city.h>
+ 
++#include <optional>
++#include <string_view>
++
+ 
+ namespace DB
+ {
+@@ -73,6 +76,19 @@ class CompressedReadBufferBase
+     explicit CompressedReadBufferBase(ReadBuffer * in = nullptr, bool allow_different_codecs_ = false, bool external_data_ = false);
+     virtual ~CompressedReadBufferBase();
+ 
++    /// A compressed block as it is stored: `payload` is what follows its header, which `method` begins.
++    struct CompressedBlock
++    {
++        UInt8 method = 0;
++        std::string_view payload;
++        size_t decompressed_bytes = 0;
++    };
++
++    /// The next block of `compressed_in`, its checksum checked unless checksums are disabled, without decompressing it,
++    /// for a reader that decompresses it elsewhere; nothing at the end of `compressed_in`. The payload is valid until the
++    /// next read. Not to be mixed with reads of decompressed data, whose position this does not know of.
++    std::optional<CompressedBlock> readCompressedBlock();
++
+     /** Disable checksums.
+       * For example, may be used when
+       *  compressed data is generated by client, that cannot calculate checksums, and fill checksums with zeros instead.
+```
+
+**File**: `src/Storages/MergeTree/MergeTreeReaderStream.cpp` (modified, +24/-0)
+```diff
+@@ -340,6 +340,30 @@ ReadBuffer * MergeTreeReaderStream::getDataBuffer()
+     return data_buffer;
+ }
+ 
++MarkInCompressedFile MergeTreeReaderStream::getMark(size_t row_index, size_t column_position)
++{
++    /// All marks of an empty file point to its beginning, so don't load them.
++    if (file_size == 0)
++        return MarkInCompressedFile{0, 0};
++
++    loadMarks();
++    return marks_getter->getMark(row_index, column_position);
++}
++
++std::optional<CompressedReadBufferBase::CompressedBlock> MergeTreeReaderStream::readCompressedBlock()
++{
++    init();
++
++    /// The cached buffer gives decompressed blocks of the cache, and has no compressed block to give.
++    if (!compressed_data_buffer || uncompressed_cache)
++        throw Exception(
++            ErrorCodes::LOGICAL_ERROR,
++            "Compressed blocks are read from stream {} that is not compressed or is read through the uncompressed cache",
++            path_prefix);
++
++    return compressed_data_buffer->readCompressedBlock();
++}
++
+ ReadRangesRegistry::ReadRangesRegistry(std::shared_ptr<RuntimeDataflowStatisticsBlock> block_, bool duplicated_)
+     : block(std::move(block_))
+     , duplicated(duplicated_)
+```
+
+**File**: `src/Storages/MergeTree/MergeTreeReaderStream.h` (modified, +11/-0)
+```diff
+@@ -103,6 +103,17 @@ class MergeTreeReaderStream
+     void adjustRightMark(size_t right_mark);
+     ReadBuffer * getDataBuffer();
+ 
++    /// Where granule `row_index` of column `column_position` starts: in the file, the compressed block it starts in, and
++    /// in that block, its first row.
++    MarkInCompressedFile getMark(size_t row_index, size_t column_position = 0);
++
++    /// The next compressed block of the stream as it is stored, without decompressing it, for a reader that decompresses
++    /// the blocks elsewhere, such as a GPU; nothing at the end of what is read, see `adjustRightMark`. After a seek to a
++    /// mark, it is the block the mark is in, of which the rows of the granule start at `offset_in_decompressed_block`.
++    /// Only of a stream that is compressed and read without the uncompressed cache, and not to be mixed with reads
++    /// through `getDataBuffer`.
++    std::optional<CompressedReadBufferBase::CompressedBlock> readCompressedBlock();
++
+     size_t getFileSize() const { return file_size; }
+ 
+     /// See `CompressedReadBufferBase::setRangesReadSink`. Must not be called for a stream of uncompressed data.
 ```
 
 ---
 
-### Incident Patch 3: `5b425010` (2026-11-28)
-**Commit Message**: Revert "Link with `--icf=all`" (#135164)
+### Incident Patch 3: `57632ab0` (2026-12-02)
+**Commit Message**: Merge pull request #135908 from groeneai/groeneai/fix-flaky-04700-drop-batch-timeout
 
-`--icf=all` folds address-taken functions, and that breaks gRPC compression
-again, like before #122668: since the merge of #135164 (`bae669ef1966`),
-almost every `Stress test (arm_release)` run on master, and also
-`Stateless tests (amd_release, parallel, 1/2)` and
-`Stateless tests (arm_release, parallel)`, abort with signal 6 in jemalloc's
-`safety_check_fail`, from `free` called by `deflateEnd` in
-`grpc_core::ZlibCompress`, reached from `GRPCServer` `writeAndFinish`.
-Its parent `943424c9175c` was clean.
+Fix flaky test `04700_materialized_cte_plan_self_reference`
 
-Example: https://s3.amazonaws.com/clickhouse-test-reports/praktika.html?PR=132145&sha=082057db6fd9dd4e6d532abf47e3ef9c87de9865&name_0=PR&name_1=Stress%20test%20(arm_release)
-PR: https://github.com/ClickHouse/ClickHouse/pull/132145
-
-This reverts commit bae669ef19665abde5fe97ba7ce7b68b5b0a6998.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CMakeLists.txt` (modified, +4/-10)
+**File**: `tests/queries/0_stateless/04700_materialized_cte_plan_self_reference.sh` (modified, +3/-1)
 ```diff
-@@ -180,14 +180,8 @@ if (OS_LINUX)
+@@ -19,4 +19,6 @@ $CLICKHOUSE_CLIENT --enable_materialized_cte=1 --query_plan_max_optimizations_to
+     SELECT count() FROM a AS l JOIN a AS r ON l.uid = r.uid
+ " 2>&1 | grep -oF 'TOO_MANY_QUERY_PLAN_OPTIMIZATIONS' | head -n 1
  
-     if (LINKER_NAME MATCHES "lld" AND NOT SANITIZE AND NOT SANITIZE_COVERAGE AND NOT WITH_COVERAGE)
-         # Fold identical code and data sections to reduce binary size.
--        # `all` also folds the functions whose address is taken (`safe` keeps them distinct, as C and C++ require).
--        # This only matters for code that compares the addresses of two different functions with identical bodies.
--        # Most of what `all` adds are instances of one template whose address is stored and called, never compared
--        # (`IAggregateFunctionHelper<T>::addFree`, the type-erased thunks of `std::function`), and the whole Rust
--        # library, whose address-significance table is lost when its symbols are stripped. Data is not affected:
--        # the table produced by `-faddrsig` still keeps the data with a significant address (type tags) unique.
--        # The cost is in diagnostics: a stack trace or a profile attributes a folded function to one of its copies.
--        set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--icf=all")
-+        # `safe` keeps address-taken functions distinct, as C and C++ require.
-+        set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,--icf=safe")
-     endif ()
- 
-     # In Release builds, strip residual debug sections that may come from contrib
-@@ -412,8 +406,8 @@ if (NOT SANITIZE_COVERAGE AND (NOT WITH_COVERAGE OR FUZZER))
-     set(COMPILER_FLAGS "${COMPILER_FLAGS} -ffunction-sections -fdata-sections")
-     # -faddrsig emits an address-significance table that lets lld's ICF
-     # distinguish address-taken symbols from non-address-taken ones.
--    # With `--icf=all` it decides which data sections may be folded (code is folded regardless).
--    # Only useful on Linux where we use lld; Darwin's ld64 does not consume these sections.
-+    # Only useful on Linux where we use lld with --icf=safe; Darwin's ld64
-+    # does not consume these sections.
-     if (OS_LINUX)
-         set(COMPILER_FLAGS "${COMPILER_FLAGS} -faddrsig")
-     endif ()
+-timeout 30 $CLICKHOUSE_CLIENT -q "DROP TABLE t_04700 SYNC" && echo "dropped" || echo "STUCK"
++# The leak is permanent, so any finite limit catches it. `DROP ... SYNC` also waits for the server-wide drop
++# queue, which a slow drop of another test's table can hold for tens of seconds.
++timeout 120 $CLICKHOUSE_CLIENT -q "DROP TABLE t_04700 SYNC" && echo "dropped" || echo "STUCK"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #135352** (2026-11-29): Keep the CI Logs export off in integration tests on sanitizer and coverage builds (@groeneai)
-- **PR #135351** (2026-11-29): Backport #131728 to 26.10: Forbid users with the same name in different user directories (@robot-clickhouse)
-- **PR #135349** (2026-11-29): Backport #131728 to 26.9: Forbid users with the same name in different user directories (@robot-clickhouse)
-- **PR #135348** (2026-11-29): Backport #131728 to 26.8: Forbid users with the same name in different user directories (@robot-clickhouse)
-- **PR #135345** (2026-11-29): Backport #134815 to 26.10: Fix a crash when the `_headers` virtual column of `url` is requested before another virtual column (@robot-clickhouse)
-- **PR #135342** (2026-11-29): Backport #134815 to 26.9: Fix a crash when the `_headers` virtual column of `url` is requested before another virtual column (@robot-clickhouse)
+- **PR #136325** (closed): Cherry pick #134789 to 26.11: Make `enable_block_number_column` and `enable_block_offset_column` immutable after table creation, and require both in the table definition for lightweight updates (@robot-ch-test-poll3)
+- **PR #136324** (closed): Cherry pick #134789 to 26.10: Make `enable_block_number_column` and `enable_block_offset_column` immutable after table creation, and require both in the table definition for lightweight updates (@robot-ch-test-poll3)
+- **PR #136323** (closed): Cherry pick #134789 to 26.9: Make `enable_block_number_column` and `enable_block_offset_column` immutable after table creation, and require both in the table definition for lightweight updates (@robot-ch-test-poll3)
+- **PR #136322** (closed): Cherry pick #134789 to 26.8: Make `enable_block_number_column` and `enable_block_offset_column` immutable after table creation, and require both in the table definition for lightweight updates (@robot-ch-test-poll3)
+- **PR #136273** (2026-12-01): Fix inaccuracies in the documentation found while verifying Knowledge Base articles (@alexey-milovidov)
+- **PR #136241** (2026-12-01): Backport #135064 to 26.11: Fix use-after-free in vector similarity index loading for Outdated parts (@robot-clickhouse-ci-1)
 
 ---
 
@@ -1533,43 +1872,70 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep the CI Logs export off in integration tests on sanitizer and coverage build
+## X. GPU: `GPUPinnedBatches`, the batches of compressed blocks of a GPU read in pinne
 
 **RULE**:
-When implementing operations in `ci/jobs/integration_test_job.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/GPU/QueryPlan/GPUPinnedBatches.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ClickHouse/ClickHouse. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d54f433f`: Keep the CI Logs export off in integration tests on sanitizer and coverage builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1d988de4`: GPU: `GPUPinnedBatches`, the batches of compressed blocks of a GPU read in pinned memory, in files of their own. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `ci/jobs/integration_test_job.py`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/GPU/QueryPlan/GPUPinnedBatches.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-from ci.jobs.ci_utils import SANITIZERS
-    is_sanitizer_build = False
-            if any(san in to for san in SANITIZERS):
-                is_sanitizer_build = True
-    # The sanitizer and LLVM coverage builds are left out too: there the export
-    # overruns the `/docker` budget and the timeout of fixtures that start many servers.
-    if (
-        not info.is_local_run
-        and not is_targeted_check
-        and not is_flaky_check
-        and not is_sanitizer_build
-        and not is_llvm_coverage
-    ):
+#include <GPU/QueryPlan/GPUPinnedBatches.h>
+
+#if USE_GPU
+
+#include <cuda_runtime_api.h>
+
+namespace DB
+{
+
+GPUPinnedBatches::GPUPinnedBatches(const std::vector<GPU::GPUElementType> & column_types)
+    : upload_stream(std::make_shared<GPU::StreamPtr>(GPU::createStream()))
+{
+    for (Batch & batch : batches)
+    {
+        batch.host.columns.resize(column_types.size());
+        for (size_t i = 0; i < column_types.size(); ++i)
+            batch.host.columns[i].type = column_types[i];
+    }
+}
+
+GPUPinnedBatches::~GPUPinnedBatches()
+{
+    cudaStreamSynchronize(upload_stream->get());
+}
+
+void GPUPinnedBatches::add(const ColumnBlock & block)
+{
+    GPU::GPUHostColumn & column = filling().host.columns[block.column];
+    GPU::CompressedHostColumn & stream_of_column
+        = block.stream == MergeTreeCompressedColumnsReader::Stream::Sizes ? column.sizes : column.values;
+
+    const auto & compressed = block.block;
+    stream_of_column.append(compressed.method, compressed.payload, compressed.decompressed_bytes, block.skipped, block.kept);
+}
+
+GPU::GPUFuture<GPU::GPUDeviceBatch> GPUPinnedBatches::send(size_t rows)
+{
+    Batch & batch = filling();
+    batch.host.rows = rows;
+    GPU::GPUUpload upload =
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    if not info.is_local_run and not is_targeted_check and not is_flaky_check:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d54f433f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1d988de4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

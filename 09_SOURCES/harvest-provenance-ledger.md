@@ -15262,3 +15262,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-zai-org-glm-5-3` | `https://huggingface.co/zai-org/GLM-5.3` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-02T03:52:55.446Z |
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `2dfd2a37` | Multi-dimensional audit evidence | 2026-12-02T03:53:06.162Z |
 | `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `d1621457` | Multi-dimensional audit evidence | 2026-12-02T03:53:11.267Z |
+| `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-02T04:02:30.661Z |
+| `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `7b983f36` | Multi-dimensional audit evidence | 2026-12-02T04:02:40.060Z |
+| `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `30b56aaf` | Multi-dimensional audit evidence | 2026-12-02T04:02:46.324Z |

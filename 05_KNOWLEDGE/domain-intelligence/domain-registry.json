@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T03:53:22.248Z",
+  "last_updated": "2026-12-02T04:02:52.847Z",
   "total_records": 3128,
   "domains": {
     "A": {
@@ -9129,8 +9129,8 @@
       "title": "Technical Construction Intelligence: ClickHouse/ClickHouse Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-technical-construction-intelligence-clickhouse-clickhouse-.md",
       "repository": "ClickHouse/ClickHouse",
-      "content_hash": "bd8ff543582ccd0c3ec3b951f9f4c5de028bdf6c95902776ce3a06bbb7dd3489",
-      "created_at": "2026-11-30T19:25:04.698Z"
+      "content_hash": "1eadca2a08d0830abcd1532725180957f81522f3bf1aa94fff32030b43350870",
+      "created_at": "2026-12-02T04:02:46.786Z"
     },
     "DOM-D-303E5CE5": {
       "record_id": "DOM-D-303E5CE5",
@@ -11727,8 +11727,8 @@
       "title": "Architecture Intelligence: k3s-io/k3s Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-architecture-intelligence-k3s-io-k3s-core-invariants.md",
       "repository": "k3s-io/k3s",
-      "content_hash": "58d573c87623536cb24b89a668e4330cb527054d518a58cadabe4ade5fd720cc",
-      "created_at": "2026-11-26T06:10:33.434Z"
+      "content_hash": "495db9f19cc163a2a8f2aade390abb453245756febcc5cfb52ff2f2f24ee4665",
+      "created_at": "2026-12-02T04:02:40.550Z"
     },
     "DOM-D-81EB8074": {
       "record_id": "DOM-D-81EB8074",
@@ -11838,8 +11838,8 @@
       "title": "Architecture Intelligence: k3s-io-k3s-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-k3s-io-k3s-learnings-architecture-intelligence-k3s-io-k3s-learnings-core-invaria.md",
       "repository": "k3s-io-k3s-learnings",
-      "content_hash": "04b55ba38161c781023bf1fd45562e999964bf0e4e686428a197644b5f83460e",
-      "created_at": "2026-11-26T06:10:44.792Z"
+      "content_hash": "8f1bfc7d9ae7588768556edff690b70d753ce5be3bde2a88c17a489d5d56f936",
+      "created_at": "2026-12-02T04:02:51.605Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-m3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-m3-core-invariants",
@@ -17464,8 +17464,8 @@
       "title": "Research & Knowledge Intelligence: mudler/locate-anything.cpp-gguf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mudler-locate-anything-cpp-gguf-research-knowledge-intelligence-mudler-locate.md",
       "repository": "mudler/locate-anything.cpp-gguf",
-      "content_hash": "6d7cd9a3a6b37c04b37617a6d729c08a8aa2e9e9b34e3e4b3507734a3b407965",
-      "created_at": "2026-11-30T19:05:47.409Z"
+      "content_hash": "ebd34b7c49ce8748a264e51d76d2b86351a5157d33226ec31740e8e9871c95e2",
+      "created_at": "2026-12-02T04:02:30.906Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-core-invariants",
@@ -17533,8 +17533,8 @@
       "title": "Research & Knowledge Intelligence: hf-mudler-locate-anything.cpp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mudler-locate-anything-cpp-gguf-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-mudler-locate-anything.cpp-gguf-learnings",
-      "content_hash": "aae4e7e7272fefa51ef747c354f3d542f42ab975b2f40bdae9c24fc971b77c09",
-      "created_at": "2026-11-30T19:06:12.441Z"
+      "content_hash": "2507379e498e35a76a79a2e1f5c705f341a980633a0643089b4795c944d621db",
+      "created_at": "2026-12-02T04:02:50.149Z"
     },
     "domain_intelligence-research-knowledge-intelligence-jialinyyzz-humanizer-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-jialinyyzz-humanizer-core-invariants",
@@ -19370,8 +19370,8 @@
       "title": "Technical Construction Intelligence: clickhouse-clickhouse-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clickhouse-clickhouse-learnings-technical-construction-intelligence-clickhouse-c.md",
       "repository": "clickhouse-clickhouse-learnings",
-      "content_hash": "bff073c7094275d78e8e5900433dd0318d8ca292eb89d8a32073e9d60738d646",
-      "created_at": "2026-11-29T02:40:55.687Z"
+      "content_hash": "9c337c809b3b785f1916c4c54854eb9e559b32483baed3a73c827f8cc3b23b22",
+      "created_at": "2026-12-02T04:02:52.847Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-qwen-image-2-1-turbo-uncensored-gguf-",

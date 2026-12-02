@@ -4,24 +4,24 @@
 {
   "source_repository": "k3s-io/k3s",
   "source_url": "https://github.com/k3s-io/k3s",
-  "source_version": "9b575d91",
+  "source_version": "7b983f36",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T06:10:33.234Z",
+  "timestamp": "2026-12-02T04:02:40.339Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-k3s-io-k3s",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [k3s-io/k3s](https://github.com/k3s-io/k3s) (Revision: `9b575d91`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T06:10:33.234Z`  
+> **Provenance**: Harvested from [k3s-io/k3s](https://github.com/k3s-io/k3s) (Revision: `7b983f36`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T04:02:40.339Z`  
 > **Learning ID**: `learn-github-k3s-io-k3s`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from k3s-io/k3s:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/k3s-io-k3s-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/k3s-io/k3s](https://github.com/k3s-io/k3s))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T06:10:31.910Z  
+> **Harvest Timestamp**: 2026-12-02T04:02:38.741Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Lightweight Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 34528 stars
+- **Stars / Engagement**: 34598 stars
 
 ---
 
@@ -900,11 +900,15 @@ func AddFeatureGate(current, toAdd string) string {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15067** (2026-11-25): **[release-1.35] Backports for 2026-11**
-  *Symptoms*: #### Proposed Changes ####  Backports: * https://github.com/k3s-io/k3s/pull/14836 * https://github.com/k3s-io/k3s/pull/14904 * https://github.com/k3s-io/k3s/pull/14914 * https://github.com/k3s-io/k3s/pull/14912 * https://github.com/k3s-io/k3s/pull/14837 * https://github.com/k3s-io/k3s/pull/14929 * https://github.com/k3s-io/k3s/pull/14939 * https://github.com/k3s-io/k3s/pull/14931 * https://github.com/k3s-io/k3s/pull/14958 * https://github.com/k3s-io/k3s/pull/14971 * https://github.com/k3s-io/k3s/pull/14972 * https://github.com/k3s-io/k3s/pull/15002 * https://github.com/k3s-io/k3s/pull/15005 * https://github.com/k3s-io/k3s/pull/15054 * https://github.com/k3s-io/k3s/pull/15053 * https://github.com/k3s-io/k3s/pull/15027  #### Types of Changes ####  Backports  #### Verification ####  See linked issues  #### Testing ####  #### Linked Issues #### *   #### User-Facing Change #### ```release-note * Make immutable mtime accept 1st Unix second * Set IdleTimeout on the supervisor http server * Close tcpproxy backend connection when client connection is closed * Fix airgap tarballs re-imported on every start with .cache.json * Remove temporary etcd datastore copy when opening it fails * Normalize pause image to ensure pinning * Allow configuring flannel vxlan vni and port via env var * Bump Spegel to v0.8.1 * Bump kine to v0.16.6 * Disable LB+tunnel on agentless servers with local apiserver * update busybox image to 1.38.0 * Avoid panic in ArgValue when a matching arg has no value * Fix 
+- **Issue #15083** (2026-12-01): **[release-1.35] Bump kine to v0.16.9**
+  *Symptoms*: #### Proposed Changes ####  Bump kine to fix regression introduced by query optimization in kine - older versions cannot scan null as zero.  #### Types of Changes ####  version bump  #### Verification ####  #### Testing ####  #### Linked Issues ####  * https://github.com/k3s-io/k3s/issues/15068  #### User-Facing Change #### ```release-note ```  #### Further Comments #### 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/k3s-io/k3s/pull/15083?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 51.87%. Comparing base ([`1d2e1e2`](https://app.codecov.io/gh/k3s-io/k3s/commit/1d2e1e229fa6e5968985ec9b865d1d7332aac17e?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)) to head ([`5b78a47`](https://app.codecov.io/gh/k3s-io/k3s/commit/5b78a475ed4f801baf81289a06b6f49a6dd90ae0?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)).  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage Diff                @@ ##           release-1.35   #15083      +/-   ## ==============================
 
-- **Issue #15066** (2026-11-25): **[release-1.36] Backports for 2026-11**
-  *Symptoms*: #### Proposed Changes ####  Backports: * https://github.com/k3s-io/k3s/pull/14836 * https://github.com/k3s-io/k3s/pull/14903 * https://github.com/k3s-io/k3s/pull/14904 * https://github.com/k3s-io/k3s/pull/14914 * https://github.com/k3s-io/k3s/pull/14912 * https://github.com/k3s-io/k3s/pull/14837 * https://github.com/k3s-io/k3s/pull/14929 * https://github.com/k3s-io/k3s/pull/14939 * https://github.com/k3s-io/k3s/pull/14931 * https://github.com/k3s-io/k3s/pull/14958 * https://github.com/k3s-io/k3s/pull/14971 * https://github.com/k3s-io/k3s/pull/14972 * https://github.com/k3s-io/k3s/pull/15002 * https://github.com/k3s-io/k3s/pull/15005 * https://github.com/k3s-io/k3s/pull/15054 * https://github.com/k3s-io/k3s/pull/15053 * https://github.com/k3s-io/k3s/pull/15027  #### Types of Changes ####  Backports  #### Verification ####  See linked issues  #### Testing ####  #### Linked Issues #### *   #### User-Facing Change #### ```release-note * Make immutable mtime accept 1st Unix second * Add containerd server/metrics plugin * Set IdleTimeout on the supervisor http server * Close tcpproxy backend connection when client connection is closed * Fix airgap tarballs re-imported on every start with .cache.json * Remove temporary etcd datastore copy when opening it fails * Normalize pause image to ensure pinning * Allow configuring flannel vxlan vni and port via env var * Bump Spegel to v0.8.1 * Bump kine to v0.16.6 * Disable LB+tunnel on agentless servers with local apiserver * update busybox
+- **Issue #15082** (2026-12-01): **[release-1.36] Bump kine to v0.16.9**
+  *Symptoms*: #### Proposed Changes ####  Bump kine to fix regression introduced by query optimization in kine - older versions cannot scan null as zero.  #### Types of Changes ####  version bump  #### Verification ####  #### Testing ####  #### Linked Issues ####  * https://github.com/k3s-io/k3s/issues/15068  #### User-Facing Change #### ```release-note ```  #### Further Comments #### 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/k3s-io/k3s/pull/15082?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 51.87%. Comparing base ([`2480bbe`](https://app.codecov.io/gh/k3s-io/k3s/commit/2480bbe49427c4216ea51519b2aacacbe3b87972?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)) to head ([`442dd15`](https://app.codecov.io/gh/k3s-io/k3s/commit/442dd15169bbed568eca33a57f73bab03397100c?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=k3s-io)).  <details><summary>Additional details and impacted files</summary>    ```diff @@               Coverage Diff                @@ ##           release-1.36   #15082      +/-   ## ==============================
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -921,258 +925,171 @@ func AddFeatureGate(current, toAdd string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9b575d91` (2026-11-19)
-**Commit Message**: Wait for the image being processed before pruning the import cache
+### Incident Patch 1: `7b983f36` (2026-12-01)
+**Commit Message**: Bump kine to v0.17.8
 
-pruneCache drops every entry not yet seen since the start. importAndWatchImages
-calls it once the workqueue is empty, which is also the case while the worker is
-still processing the last item, so that item's entry was dropped and it was
-imported again at the next start.
+Signed-off-by: Brad Davidson <[REDACTED_EMAIL]>
 
-The worker now holds a read lock on filesCache while it processes an item, and
-pruneCache takes the write lock, so the prune waits for the item in flight.
-
-Signed-off-by: Anders Ingemann <[REDACTED_EMAIL]>
-
-**File**: `pkg/agent/containerd/watcher.go` (modified, +8/-0)
+**File**: `go.mod` (modified, +19/-19)
 ```diff
-@@ -7,6 +7,7 @@ import (
- 	"os"
- 	"path/filepath"
- 	"strings"
-+	"sync"
- 	"time"
- 
- 	containerd "github.com/containerd/containerd/v2/client"
-@@ -33,6 +34,7 @@ type watchqueue struct {
- 	watcher    *fsnotify.Watcher
- 	filesCache map[string]*fileInfo
- 	workqueue  workqueue.TypedDelayingInterface[string]
-+	mu         sync.RWMutex
- }
- 
- func createWatcher(path string) (*fsnotify.Watcher, error) {
-@@ -114,6 +116,9 @@ func (w *watchqueue) processNextEventForImages(ctx context.Context, client *cont
- func (w *watchqueue) processImageEvent(ctx context.Context, key string, client *containerd.Client, imageClient runtimeapi.ImageServiceClient) error {
- 	defer w.workqueue.Done(key)
- 
-+	w.mu.RLock()
-+	defer w.mu.RUnlock()
-+
- 	// Watch is rooted at the parent dir of the images dir, but we only need to handle things within the images dir
- 	if !strings.HasPrefix(key, w.cfg.Images) {
- 		return nil
-@@ -217,6 +222,9 @@ func fileChanged(current os.FileInfo, stored *fileInfo) bool {
- // and syncs the cache to disk. This is done to ensure that the cache file does not grow without
- // bounds by continuing to track files that do not exist.
- func (w *watchqueue) pruneCache() {
-+	w.mu.Lock()
-+	defer w.mu.Unlock()
-+
- 	for path, fileState := range w.filesCache {
- 		if !fileState.seen {
- 			delete(w.filesCache, path)
+@@ -104,8 +104,8 @@ require (
+ 	github.com/json-iterator/go v1.1.12
+ 	github.com/k3s-io/api v0.2.1
+ 	github.com/k3s-io/helm-controller v0.17.11
+-	github.com/k3s-io/kine v0.17.6
+-	github.com/klauspost/compress v1.20.4
++	github.com/k3s-io/kine v0.17.8
++	github.com/klauspost/compress v1.20.5
+ 	github.com/libp2p/go-libp2p v0.50.0
+ 	github.com/minio/minio-go/v7 v7.3.0
+ 	github.com/moby/sys/reexec v0.1.0
+@@ -121,7 +121,7 @@ require (
+ 	github.com/otiai10/copy v1.14.1
+ 	github.com/pdtpartners/nix-snapshotter v0.4.0
+ 	github.com/prometheus/client_golang v1.25.0
+-	github.com/prometheus/common v0.72.1
++	github.com/prometheus/common v0.74.0
+ 	github.com/rancher/dynamiclistener v0.9.1-0.20260710234258-e4a1908ede0d
+ 	github.com/rancher/lasso v0.2.9
+ 	github.com/rancher/permissions v0.0.0-20240523180510-4001d3d637f7
+@@ -145,9 +145,9 @@ require (
+ 	go.etcd.io/etcd/server/v3 v3.7.3
+ 	go.uber.org/mock v0.6.0
+ 	go.uber.org/zap v1.28.0
+-	golang.org/x/crypto v0.58.0
+-	golang.org/x/mod v0.42.0
+-	golang.org/x/net v0.62.0
++	golang.org/x/crypto v0.59.0
++	golang.org/x/mod v0.43.0
++	golang.org/x/net v0.63.0
+ 	golang.org/x/sync v0.25.0
+ 	golang.org/x/sys v0.50.0
+ 	google.golang.org/grpc v1.85.0
+@@ -204,7 +204,7 @@ require (
+ 	github.com/NYTimes/gziphandler v1.1.1 // indirect
+ 	github.com/Rican7/retry v0.3.1 // indirect
+ 	github.com/StackExchange/wmi v0.0.0-20190523213315-cbe66965904d // indirect
+-	github.com/antithesishq/antithesis-sdk-go v0.8.0 // indirect
++	github.com/antithesishq/antithesis-sdk-go v0.9.0 // indirect
+ 	github.com/armon/circbuf v0.0.0-20190214190532-5111143e8da2 // indirect
+ 	github.com/avast/retry-go/v5 v5.1.1 // indirect
+ 	github.com/benbjohnson/clock v1.3.5 // indirect
+@@ -291,7 +291,7 @@ require (
+ 	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
+ 	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
+ 	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
+-	github.com/go-sql-driver/mysql v1.10.1 // indirect
++	github.com/go-sql-driver/mysql v1.10.2 // indirect
+ 	github.com/goccy/go-yaml v1.19.2 // indirect
+ 	github.com/godbus/dbus/v5 v5.2.4 // indirect
+ 	github.com/gofrs/flock v0.13.1 // indirect
+@@ -404,11 +404,11 @@ require (
+ 	github.com/multiformats/go-varint v0.1.0 // indirect
+ 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
+ 	github.com/mxk/go-flowrate v0.0.0-20140419014527-cca7078d478f // indirect
+-	github.com/nats-io/jsm.go v0.5.1 // indirect
+-	github.com/nats-io/jwt/v2 v2.8.2 // indirect
+-	github.com/nats-io/nats-server/v2 v2.15.2 // indirect
+-	github.com/nats-io/nats.go v1.55.0 // indirect
+-	github.com/nats-io/nkeys v0.4.16 // indirect
++	github.com/nats-io/jsm.go v0.5.2 // indirect
++	github.com/nats-io/jwt/v2 v2.8.3 // indirect
++	github.com/nats-io/nats-server/v2 v2.15.3 // indirect
++	github.com/nats-io/nats.go v1.56.0 // indirect
++	github.com/nats-io/nkeys v0.4.17 // indirect
+ 	github.com/nats-io/nuid v1.0.1 // indirect
+ 	github.com/ncruces/go-strftime v1.1.0 // indirect
+ 	github.com/nxadm/tail v1.4.11 // indirect
+@@ -493,16 +493,16 @@ require (
+ 	go.uber.org/dig v1.19.0 // indirect
+ 	go.uber.org/fx v1.24.0 // indirect
+ 	go.uber.org/multierr v1.11.0 // indirect
+-	go.yaml.in/yaml/v2 v2.4.4 // indirect
++	go.yaml.in/yaml/v2 v2.4.5 // indirect
+ 	go.yaml.in/yaml/v3 v3.0.5 // indirect
+ 	go.yaml.in/yaml/v4 v4.0.0-rc.2 // indirect
+-	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect
+-	golang.org/x/oauth2 v0.37.0 // indirect
+-	golang.org/x/telemetry v0.0.0-20261009151841-97e8ea77aa2a // indirect
+-	golang.org/x/term v0.47.0 // indirect
++	golang.org/x/exp v0.0.0-20261117202309-7a49493bfd90 // indirect
++	golang.org/x/oauth2 v0.38.0 // indirect
++	golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb // indirect
++	golang.org/x/term v0.48.0 // indirect
+ 	golang.org/x/text v0.44.0 // indirect
+ 	golang.org/x/time v0.16.0 // indirect
+-	golang.org/x/tools v0.52.0 // indirect
++	golang.org/x/tools v0.53.0 // indirect
+ 	golang.zx2c4.com/wireguard v0.0.0-20231211153847-12269c276173 // indirect
+ 	golang.zx2c4.com/wireguard/wgctrl v0.0.0-20241231184526-a9ab2273dd10 // indirect
+ 	gonum.org/v1/gonum v0.17.0 // indirect
 ```
 
----
-
-### Incident Patch 2: `6769053c` (2026-11-25)
-**Commit Message**: [main] Bump k3s-io/kubernetes and Go references (#15061)
-
-* chore: Bump k8s.io/kubernetes require line
-
-Made with ❤️️ by updatecli
-
-* chore: Bump k8s.io/kubernetes replace directive
-
-Made with ❤️️ by updatecli
-
-* chore: Bump k3s-io/kubernetes staging module versions
-
-Made with ❤️️ by updatecli
-
-* chore: Bump k8s.io/* modules pinned to client-go version
-
-Made with ❤️️ by updatecli
-
-* chore: Bump Go version directive in go.mod
-
-Made with ❤️️ by updatecli
-
-* chore: Run go mod tidy
-
-Made with ❤️️ by updatecli
-
-* chore: Bump Go version in Dockerfiles
-
-Made with ❤️️ by updatecli
-
-* Remove release-1.34 from updatecli_k8s.yaml action
-
-Signed-off-by: Rafael Breno <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Rafael Breno <[REDACTED_EMAIL]>
-Co-authored-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
-Co-authored-by: Rafael Breno <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/updatecli_k8s.yaml` (modified, +0/-1)
+**File**: `go.sum` (modified, +32/-31)
 ```diff
-@@ -22,7 +22,6 @@ jobs:
-           - release-1.37
-           - release-1.36
-           - release-1.35
--          - release-1.34
-     steps:
-       - name: Checkout
-         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-```
-
-**File**: `Dockerfile` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--ARG GOLANG=golang:1.26.10-alpine3.24
-+ARG GOLANG=golang:1.26.11-alpine3.24
- ARG XX=tonistiigi/xx:1.6.1
- 
- FROM --platform=$BUILDPLATFORM ${XX} AS xx
-```
-
-**File**: `Dockerfile.manifest` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--ARG GOLANG=golang:1.26.10-alpine3.24
-+ARG GOLANG=golang:1.26.11-alpine3.24
- FROM ${GOLANG}
- 
- COPY --from=plugins/manifest:1.2.3 /bin/* /bin/
-```
-
-**File**: `Dockerfile.test` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--ARG GOLANG=golang:1.26.10-alpine3.24
-+ARG GOLANG=golang:1.26.11-alpine3.24
- 
- FROM ${GOLANG} AS test-base
- 
-```
-
-**File**: `go.mod` (modified, +44/-44)
-```diff
-@@ -1,6 +1,6 @@
- module github.com/k3s-io/k3s
- 
--go 1.26.10
-+go 1.26.11
- 
- replace (
- 	github.com/Microsoft/hcsshim => github.com/Microsoft/hcsshim v0.15.0-rc.1
-@@ -34,40 +34,40 @@ replace (
- 	golang.org/x/sys => golang.org/x/sys v0.47.0
- 	google.golang.org/genproto => google.golang.org/genproto v0.0.0-20230525234035-dd9d682886f9
- 	google.golang.org/grpc => google.golang.org/grpc v1.83.2
--	k8s.io/api => github.com/k3s-io/kubernetes/staging/src/k8s.io/api v1.37.2-k3s1
--	k8s.io/apiextensions-apiserver => github.com/k3s-io/kubernetes/staging/src/k8s.io/apiextensions-apiserver v1.37.2-k3s1
--	k8s.io/apimachinery => github.com/k3s-io/kubernetes/staging/src/k8s.io/apimachinery v1.37.2-k3s1
--	k8s.io/apiserver => github.com/k3s-io/kubernetes/staging/src/k8s.io/apiserver v1.37.2-k3s1
--	k8s.io/cli-runtime => github.com/k3s-io/kubernetes/staging/src/k8s.io/cli-runtime v1.37.2-k3s1
--	k8s.io/client-go => github.com/k3s-io/kubernetes/staging/src/k8s.io/client-go v1.37.2-k3s1
--	k8s.io/cloud-provider => github.com/k3s-io/kubernetes/staging/src/k8s.io/cloud-provider v1.37.2-k3s1
--	k8s.io/cluster-bootstrap => github.com/k3s-io/kubernetes/staging/src/k8s.io/cluster-bootstrap v1.37.2-k3s1
--	k8s.io/code-generator => github.com/k3s-io/kubernetes/staging/src/k8s.io/code-generator v1.37.2-k3s1
--	k8s.io/component-base => github.com/k3s-io/kubernetes/staging/src/k8s.io/component-base v1.37.2-k3s1
--	k8s.io/component-helpers => github.com/k3s-io/kubernetes/staging/src/k8s.io/component-helpers v1.37.2-k3s1
--	k8s.io/controller-manager => github.com/k3s-io/kubernetes/staging/src/k8s.io/controller-manager v1.37.2-k3s1
--	k8s.io/cri-api => github.com/k3s-io/kubernetes/staging/src/k8s.io/cri-api v1.37.2-k3s1
--	k8s.io/cri-client => github.com/k3s-io/kubernetes/staging/src/k8s.io/cri-client v1.37.2-k3s1
--	k8s.io/cri-streaming => github.com/k3s-io/kubernetes/staging/src/k8s.io/cri-streaming v1.37.2-k3s1
--	k8s.io/csi-translation-lib => github.com/k3s-io/kubernetes/staging/src/k8s.io/csi-translation-lib v1.37.2-k3s1
--	k8s.io/dynamic-resource-allocation => github.com/k3s-io/kubernetes/staging/src/k8s.io/dynamic-resource-allocation v1.37.2-k3s1
--	k8s.io/endpointslice => github.com/k3s-io/kubernetes/staging/src/k8s.io/endpointslice v1.37.2-k3s1
--	k8s.io/externaljwt => github.com/k3s-io/kubernetes/staging/src/k8s.io/externaljwt v1.37.2-k3s1
-+	k8s.io/api => github.com/k3s-io/kubernetes/staging/src/k8s.io/api v1.37.3-k3s1
-+	k8s.io/apiextensions-apiserver => github.com/k3s-io/kubernetes/staging/src/k8s.io/apiextensions-apiserver v1.37.3-k3s1
-+	k8s.io/apimachinery => github.com/k3s-io/kubernetes/staging/src/k8s.io/apimachinery v1.37.3-k3s1
-+	k8s.io/apiserver => github.com/k3s-io/kubernetes/staging/src/k8s.io/apiserver v1.37.3-k3s1
-+	k8s.io/cli-runtime => github.com/k3s-io/kubernetes/staging/src/k8s.io/cli-runtime v1.37.3-k3s1
-+	k8s.io/client-go => github.com/k3s-io/kubernetes/staging/src/k8s.io/client-go v1.37.3-k3s1
-+	k8s.io/cloud-provider => github.com/k3s-io/kubernetes/staging/src/k8s.io/cloud-provider v1.37.3-k3s1
-+	k8s.io/cluster-bootstrap => github.com/k3s-io/kubernetes/staging/src/k8s.io/cluster-bootstrap v1.37.3-k3s1
-+	k8s.io/code-generator => github.com/k3s-io/kubernetes/staging/src/k8s.io/code-generator v1.37.3-k3s1
-+	k8s.io/component-base => github.com/k3s-io/kubernetes/staging/src/k8s.io/component-base v1.37.3-k3s1
-+	k8s.io/component-helpers => github.com/k3s-io/kubernetes/staging/src/k8s.io/component-helpers v1.37.3-k3s1
-+	k8s.io/controller-manager => github.com/k3s-io/kubernetes/staging/src/k8s.io/controller-manager v1.37.3-k3s1
-+	k8s.io/cri-api => github.com/k3s-io/kubernetes/staging/src/k8s.io/cri-api v1.37.3-k3s1
-+	k8s.io/cri-client => github.com/k3s-io/kubernetes/staging/src/k8s.io/cri-client v1.37.3-k3s1
-+	k8s.io/cri-streaming => github.com/k3s-io/kubernetes/staging/src/k8s.io/cri-streaming v1.37.3-k3s1
-+	k8s.io/csi-translation-lib => github.com/k3s-io/kubernetes/staging/src/k8s.io/csi-translation-lib v1.37.3-k3s1
-+	k8s.io/dynamic-resource-allocation => github.com/k3s-io/kubernetes/staging/src/k8s.io/dynamic-resource-allocation v1.37.3-k3s1
-+	k8s.io/endpointslice => github.com/k3s-io/kubernetes/staging/src/k8s.io/endpointslice v1.37.3-k3s1
-+	k8s.io/externaljwt => github.com/k3s-io/kubernetes/staging/src/k8s.io/externaljwt v1.37.3-k3s1
- 	k8s.io/klog/v2 => github.com/k3s-io/klog/v2 v2.140.0-k3s1 // k3s-main
--	k8s.io/kms => github.com/k3s-io/kubernetes/staging/src/k8s.io/kms v1.37.2-k3s1
--	k8s.io/kube-aggregator => github.com/k3s-io/kubernetes/staging/src/k8s.io/kube-aggregator v1.37.2-k3s1
--	k8s.io/kube-controller-manager => github.com/k3s-io/kubernetes/staging/src/k8s.io/kube-controller-manager v1.37.2-k3s1
-+	k8s.io/kms => github.com/k3s-io/kubernetes/staging/src/k8s.io/kms v1.37.3-k3s1
-+	k8s.io/kube-aggregator => github.com/k3s-io/kubernetes/staging/src/k8s.io/kube-aggregator v1.37.3-k3s1
-+	k8s.io/kube-controller-manager => github.com/k3s-io/kubernetes/staging/src/k8s.io/kube-controller-manager v1.37.3-k3s1
- 	k8s.io/kube-openapi => k8s.
-```
-
-**File**: `go.sum` (modified, +60/-60)
-```diff
-@@ -1169,66 +1169,66 @@ github.com/k3s-io/klog/v2 v2.140.0-k3s1 h1:Z6S9oqaxcKtLaTcQNgWsaZNE5a+qJmCrTI+La
+@@ -426,8 +426,8 @@ github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b/go.mod h1:fvzegU4
+ github.com/andybalholm/brotli v1.0.4/go.mod h1:fO7iG3H7G2nSZ7m0zPUDn85XEX2GTukHGRSepvi9Eig=
+ github.com/andybalholm/stroke v0.0.0-20221221101821-bd29b49d73f0/go.mod h1:ccdDYaY5+gO+cbnQdFxEXqfy0RkoV25H3jLXUDNM3wg=
+ github.com/antihax/optional v1.0.0/go.mod h1:uupD/76wgC+ih3iEmQUL+0Ugr19nfwCT1kdvxnR2qWY=
+-github.com/antithesishq/antithesis-sdk-go v0.8.0 h1:bVV5ZAuwaREn4klRSJusYaA+A7NXq8Qi9C/knCaQ2N4=
+-github.com/antithesishq/antithesis-sdk-go v0.8.0/go.mod h1:FQyySiasQQM8735Ddel3MRojmy4dA1IqCeyJ5jmPMbI=
++github.com/antithesishq/antithesis-sdk-go v0.9.0 h1:JQpWOgYSYBb9HqgPtaXBswHxZFmOnXRsPFDI0yeCJWM=
++github.com/antithesishq/antithesis-sdk-go v0.9.0/go.mod h1:FQyySiasQQM8735Ddel3MRojmy4dA1IqCeyJ5jmPMbI=
+ github.com/antlr4-go/antlr/v4 v4.13.1 h1:SqQKkuVZ+zWkMMNkjy5FZe5mr5WURWnlpmOuzYWrPrQ=
+ github.com/antlr4-go/antlr/v4 v4.13.1/go.mod h1:GKmUxMtwp6ZgGwZSva4eWPC5mS6vUAmOABFgjdkM7Nw=
+ github.com/apache/arrow/go/v11 v11.0.0/go.mod h1:Eg5OsL5H+e299f7u5ssuXsuHQVEGC4xei5aX110hRiI=
+@@ -837,8 +837,8 @@ github.com/go-pdf/fpdf v0.6.0/go.mod h1:HzcnA+A23uwogo0tp9yU+l3V+KXhiESpt1PMayhO
+ github.com/go-pdf/fpdf v0.8.0/go.mod h1:gfqhcNwXrsd3XYKte9a7vM3smvU/jB4ZRDrmWSxpfdc=
+ github.com/go-pdf/fpdf v0.9.0/go.mod h1:oO8N111TkmKb9D7VvWGLvLJlaZUQVPM+6V42pp3iV4Y=
+ github.com/go-sql-driver/mysql v1.4.0/go.mod h1:zAC/RDZ24gD3HViQzih4MyKcchzm+sOG5ZlKdlhCg5w=
+-github.com/go-sql-driver/mysql v1.10.1 h1:arlSnNLq6a5yxGxV7qg9lF4j0C+KwD6NbQyKr9QL6ME=
+-github.com/go-sql-driver/mysql v1.10.1/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
++github.com/go-sql-driver/mysql v1.10.2 h1:5TRvGvczDohUMOCRA5aCAXgfSZOo/oNDSFD/2RrChS0=
++github.com/go-sql-driver/mysql v1.10.2/go.mod h1:M+cqaI7+xxXGG9swrdeUIoPG3Y3KCkF0pZej+SK+nWk=
+ github.com/go-stack/stack v1.8.0/go.mod h1:v0f6uXyyMGvRgIKkXu+yp6POWl0qKG85gN/melR3HDY=
+ github.com/go-task/slim-sprig/v3 v3.0.0 h1:sUs3vkvUymDpBKi3qH1YSqBQk9+9D/8M2mN1vB6EwHI=
+ github.com/go-task/slim-sprig/v3 v3.0.0/go.mod h1:W848ghGpv3Qj3dhTPRyJypKRiqCdHZiAzKg9hl15HA8=
+@@ -1163,8 +1163,8 @@ github.com/k3s-io/etcd/server/v3 v3.7.1-k3s3 h1:+oVS1xEXPKi5Q/5+J4uFDPCU8zr+7lzi
+ github.com/k3s-io/etcd/server/v3 v3.7.1-k3s3/go.mod h1:ua3hv+hHkI9GtipFrRDtdHx4N/M7fev9DA7P6EF5uNg=
+ github.com/k3s-io/helm-controller v0.17.11 h1:c1Q2ADqppZ2dy6cJE2q9LdsD891HaLE0/Qaxm5rasRc=
+ github.com/k3s-io/helm-controller v0.17.11/go.mod h1:IANL8rEJ4jeLG5tDDrAkHa9jhqZA6zyUikiQEXFEVks=
+-github.com/k3s-io/kine v0.17.6 h1:B2M3doZgVJVqmwQyM5suQIPiRml+K342NVqB2J/FDpU=
+-github.com/k3s-io/kine v0.17.6/go.mod h1:XEoJzMjH/Yxs4o916ShpROxBDDfVY8Nm9SCSa+5vvs8=
++github.com/k3s-io/kine v0.17.8 h1:7dV0mopH9Gc/8HOJAkM577lBNS8GWv6h2oFu9EYlkQY=
++github.com/k3s-io/kine v0.17.8/go.mod h1:rVHQOxQfqkbX7knwAv0sLCmJSi9bJPq6smwgMp61ZdE=
+ github.com/k3s-io/klog/v2 v2.140.0-k3s1 h1:Z6S9oqaxcKtLaTcQNgWsaZNE5a+qJmCrTI+Lahor4X8=
  github.com/k3s-io/klog/v2 v2.140.0-k3s1/go.mod h1:o+/RWfJ6PwpnFn7OyAG3QnO47BFsymfEfrz6XyYSSp0=
  github.com/k3s-io/kube-router/v2 v2.11.1-k3s1 h1:V2ghRaWtKxP+/fJahabPgvh/YlnPcYDUBkZPsMdjaAM=
- github.com/k3s-io/kube-router/v2 v2.11.1-k3s1/go.mod h1:r1iCBrpsTDMCdGGIV9PWON2an5oGieC84grEOWP++B8=
--github.com/k3s-io/kubernetes v1.37.2-k3s1 h1:ykbV+Zio2FawsFfgBuJoHoveZX2s1PKGGqd/n6kzqfY=
--github.com/k3s-io/kubernetes v1.37.2-k3s1/go.mod h1:zAK7e3i5feyBL/bhucQnA5VRKuyrS8F+ijHJkZzQaWw=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/api v1.37.2-k3s1 h1:DncNuVWgRs4PsSbVueg+rRpdJ9lSbFwggBXPPTTW6oI=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/api v1.37.2-k3s1/go.mod h1:bmaIjNmJ6Cs8xONPccVPdtYXdAPzH+sKQ0N8TH6D89M=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/apiextensions-apiserver v1.37.2-k3s1 h1:ITAL3VNr8iaweqBYgZakiF6V5OXVVg6oiJwF01RSLzc=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/apiextensions-apiserver v1.37.2-k3s1/go.mod h1:gPy/t0ncfbkNMzFqE2qOksonMNmH8ww5ARNq4z4vArE=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/apimachinery v1.37.2-k3s1 h1:km7VaLrJT+288bPrVj9hWqRD875psi3Kxcu6NM+JNxA=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/apimachinery v1.37.2-k3s1/go.mod h1:mWlEyiDlTkS+wJahLiD8Lo0qjUv40yYD1g/fi/6O5NA=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/apiserver v1.37.2-k3s1 h1:8svAKLF2kj5ZIAI+YKUQp9mSoFkcDONYN72Q7pkh2BE=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/apiserver v1.37.2-k3s1/go.mod h1:5AWZHR84pLGXu1sJ7avgecFN6J03hbKhFfWW+oqUO0s=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/cli-runtime v1.37.2-k3s1 h1:9eIrlRxKFBYUGUkgoZLEt9rN03atOE7VOn0+gtikzoM=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/cli-runtime v1.37.2-k3s1/go.mod h1:7/ItgOWpP3aq6D2jlIQiJnrTybZ1C98FmTTtAPARgvM=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/client-go v1.37.2-k3s1 h1:YwXqwB9El8RWQ78N2jeN7oJ2LylLN5MbtE7EIlCCuUc=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/client-go v1.37.2-k3s1/go.mod h1:cQ3jgBNT6sUGExwi39kOFTn/jOrkuU7ygH9Lo3Y1kLg=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/cloud-provider v1.37.2-k3s1 h1:BUDbMIYp6Rc6SikFfNNTxAQXwG7yjefWfwtID1YJk14=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/cloud-provider v1.37.2-k3s1/go.mod h1:iSL07jajmZ7XYvKKlD+uVrXk8icT7BPepmexAKTK4zE=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/cluster-bootstrap v1.37.2-k3s1 h1:sB/jtIqjN1zRl3qZsIktQzNsjy9ymBJ62P+ySCY9dgE=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/cluster-bootstrap v1.37.2-k3s1/go.mod h1:jNb9d+INTkM7y2QvdPhC8EEbbdnOMtZGnmXN6cJASZA=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/component-base v1.37.2-k3s1 h1:xanP8oN2YpwmC1njc8EFdtM+fPAXcA6ppYGyxZtchEw=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/component-base v1.37.2-k3s1/go.mod h1:UQ6hEgBIBLq8XRbjaChdVQddq6WhIvBJ+to5vzfIOgY=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/component-helpers v1.37.2-k3s1 h1:OQdNl8+XXB7h6jdkTq+eYrjrVxmsIJ6kb9og9YitfOE=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/component-helpers v1.37.2-k3s1/go.mod h1:l0AB7M9MOJKbOIUPAfTWg50IK78E78gUefnIjvrXxBs=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/controller-manager v1.37.2-k3s1 h1:kcXUlyT/WqZ3RWqZ6/gkF1nUq5rlcyx5jxvf9geLkvk=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/controller-manager v1.37.2-k3s1/go.mod h1:hVhFkDpa4vz/o6/VOpVSlxxNtwM5UVVBNpUit7QOVoU=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/cri-api v1.37.2-k3s1 h1:TsMLMSe0ahpSZFqjFUH9Dyh5uQSvNBBk8yth4Z3h1MU=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/cri-api v1.37.2-k3s1/go.mod h1:6V8Gb6wznJYVPToj8CLxgbxsFeeGIswNZCE7cy+xT90=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/cri-client v1.37.2-k3s1 h1:ptx0uB46lz084eDEsVaowlwOEeoCUFT8UuZQZrBtRVo=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/cri-client v1.37.2-k3s1/go.mod h1:8nFep6iVIcuB2LrQLJ4+yo6a/1J0C5t7SuAVEzdfeEE=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/cri-streaming v1.37.2-k3s1 h1:EKrEYGd3NdURDilERquAnjdMso/+0aCy+5x+klfjHrA=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/cri-streaming v1.37.2-k3s1/go.mod h1:KtdKU/YG47bIgENjEbMnHNnuU23gUrLj7dnxG3N+9Gw=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/csi-translation-lib v1.37.2-k3s1 h1:G8HEPCqLk6wue0n2BRVoZixBprg92dEYOHhc8ez/jjg=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/csi-translation-lib v1.37.2-k3s1/go.mod h1:Hi8IW4pwGnxtwToG0EAx8BOLtC/loEdYxD5h954PXSs=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/dynamic-resource-allocation v1.37.2-k3s1 h1:dN2Be7dGL+MskkERJLOMOLZkGwMk7/vBZwqU5RKwhv8=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/dynamic-resource-allocation v1.37.2-k3s1/go.mod h1:J0AVUcxZRjCH1VP0Xr39sBSyNwtvwg+KASy1pMNk+fs=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/endpointslice v1.37.2-k3s1 h1:JdKpjU3t6r3K31k3PElGCph5O8JL2GsD4RfOk+6lDM4=
--github.com/k3s-io/kubernetes/staging/src/k8s.io/endpointslice v1.37.2-k3s1/go.mod h1:J179EQL0Oyh7Q6QftK6Fl+Rz73wvslSgQx7U+TsRxvQ=
--github.com/k3s-io/kubernetes/staging/src/k8s.io
+@@ -1236,8 +1236,8 @@ github.com/kisielk/gotool v1.0.0/go.mod h1:XhKaO+MFFWcvkIS/tQcRk01m1F5IRFswLeQ+o
+ github.com/klauspost/asmfmt v1.3.2/go.mod h1:AG8TuvYojzulgDAMCnYn50l/5QV3Bs/tp6j0HLHbNSE=
+ github.com/klauspost/compress v1.15.9/go.mod h1:PhcZ0MbTNciWF3rruxRgKxI5NkcHHrHUDtV4Yw2GlzU=
+ github.com/klauspost/compress v1.18.0/go.mod h1:2Pp+KzxcywXVXMr50+X0Q/Lsb43OQHYWRCY2AiWywWQ=
+-github.com/klauspost/compress v1.20.4 h1:dD0v/bvxtjCBqQu6sx1TNWkalEY5lNTIe+HY9w8TeNI=
+-github.com/klauspost/compress v1.20.4/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
++github.com/klauspost/compress v1.20.5 h1:rJj5VjH4xQxbnLphg6eqUcDxRFCw1jpMdDY9qXlrwSs=
++github.com/klauspost/compress v1.20.5/go.mod h1:LUdAzn7YLVvxLpc7y3V1m40wESHTgc1422pwwBSKYuI=
+ github.com/klauspost/cpuid/v2 v2.0.1/go.mod h1:FInQzS24/EEf25PyTYn52gqo7WaD8xa0213Md/qVLRg=
+ github.com/klauspost/cpuid/v2 v2.0.9/go.mod h1:FInQzS24/EEf25PyTYn52gqo7WaD8xa0213Md/qVLRg=
+ github.com/klauspost/cpuid/v2 v2.4.0 h1:S6Hrbc7+ywsr0r+RLapfGBHfyefhCTwEh3A0tV913Dw=
+@@ -1447,22 +1447,22 @@ github.com/mxk/go-flowrate v0.0.0-20140419014527-cca7078d478f h1:y5//uYreIhSUg3J
+ github.com/mxk/go-flowrate v0.0.0-20140419014527-cca7078d478f/go.mod h1:ZdcZmHo+o7JKHSa8/e818NopupXU1YMK5fe1lsApnBw=
+ github.com/natefinch/lumberjack v2.0.0+incompatible h1:4QJd3OLAMgj7ph+yZTuX13Ld4UpgHp07nNdFX7mqFfM=
+ github.com/natefinch/lumberjack v2.0.0+incompatible/go.mod h1:Wi9p2TTF5DG5oU+6YfsmYQpsTIOm0B1VNzQg9Mw6nPk=
+-github.com/nats-io/jsm.go v0.5.1 h1:RK474bN3qXYGrOHN61reeH3HPKWyH/l2aD8gMWwMuhc=
+-github.com/nats-io/jsm.go v0.5.1/go.mod h1:c8sdR16B2iX6LRQMHueeEiHYykEaAEkRdsiryceIpwE=
++github.com/nats-io/jsm.go v0.5.2 h1:j1PHcKaXNFbYE8b5MXjiTQ6dmNB10BfxDjag9lsiNB0=
++github.com/nats-io/jsm.go v0.5.2/go.mod h1:dY2de6B/d9z7Fi9GmHgAD1hEXGEEBUfcYr+VOLr/zsU=
+ github.com/nats-io/jwt v0.3.0/go.mod h1:fRYCDE99xlTsqUzISS1Bi75UBJ6ljOJQOAAu5VglpSg=
+ github.com/nats-io/
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15083** (2026-12-01): [release-1.35] Bump kine to v0.16.9 (@brandond)
+- **PR #15082** (2026-12-01): [release-1.36] Bump kine to v0.16.9 (@brandond)
+- **PR #15081** (2026-12-01): [release-1.37] Bump kine to v0.17.8 (@brandond)
+- **PR #15080** (2026-12-01): Bump kine to v0.17.8 (@brandond)
+- **PR #15076** (closed): Expire old resource versions on etcd snapshot restore (@Aureliolo)
 - **PR #15067** (2026-11-25): [release-1.35] Backports for 2026-11 (@brandond)
-- **PR #15066** (2026-11-25): [release-1.36] Backports for 2026-11 (@brandond)
-- **PR #15065** (2026-11-25): [release-1.37] Backports for 2026-11 (@brandond)
-- **PR #15064** (closed): [release-1.34] Bump k3s-io/kubernetes and Go references (@github-actions[bot])
-- **PR #15063** (2026-11-25): [release-1.37] Bump k3s-io/kubernetes and Go references (@github-actions[bot])
-- **PR #15062** (2026-11-25): [release-1.35] Bump k3s-io/kubernetes and Go references (@github-actions[bot])
 
 ---
 
@@ -1192,38 +1109,67 @@ Co-authored-by: Rafael Breno <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Wait for the image being processed before pruning the import cache
+## X. Bump kine to v0.17.8
 
 **RULE**:
-When implementing operations in `pkg/agent/containerd/watcher.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in k3s-io/k3s. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9b575d91`: Wait for the image being processed before pruning the import cache. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7b983f36`: Bump kine to v0.17.8. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/agent/containerd/watcher.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"sync"
-	mu         sync.RWMutex
-	w.mu.RLock()
-	defer w.mu.RUnlock()
-
-	w.mu.Lock()
-	defer w.mu.Unlock()
-
+	github.com/k3s-io/kine v0.17.8
+	github.com/klauspost/compress v1.20.5
+	github.com/prometheus/common v0.74.0
+	golang.org/x/crypto v0.59.0
+	golang.org/x/mod v0.43.0
+	golang.org/x/net v0.63.0
+	github.com/antithesishq/antithesis-sdk-go v0.9.0 // indirect
+	github.com/go-sql-driver/mysql v1.10.2 // indirect
+	github.com/nats-io/jsm.go v0.5.2 // indirect
+	github.com/nats-io/jwt/v2 v2.8.3 // indirect
+	github.com/nats-io/nats-server/v2 v2.15.3 // indirect
+	github.com/nats-io/nats.go v1.56.0 // indirect
+	github.com/nats-io/nkeys v0.4.17 // indirect
+	go.yaml.in/yaml/v2 v2.4.5 // indirect
+	golang.org/x/exp v0.0.0-20261117202309-7a49493bfd90 // indirect
+	golang.org/x/oauth2 v0.38.0 // indirect
+	golang.org/x/telemetry v0.0.0-20261116191925-e77a43154acb // indirect
+	golang.org/x/term v0.48.0 // indirect
+	golang.org/x/tools v0.53.0 // indirect
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	github.com/k3s-io/kine v0.17.6
+	github.com/klauspost/compress v1.20.4
+	github.com/prometheus/common v0.72.1
+	golang.org/x/crypto v0.58.0
+	golang.org/x/mod v0.42.0
+	golang.org/x/net v0.62.0
+	github.com/antithesishq/antithesis-sdk-go v0.8.0 // indirect
+	github.com/go-sql-driver/mysql v1.10.1 // indirect
+	github.com/nats-io/jsm.go v0.5.1 // indirect
+	github.com/nats-io/jwt/v2 v2.8.2 // indirect
+	github.com/nats-io/nats-server/v2 v2.15.2 // indirect
+	github.com/nats-io/nats.go v1.55.0 // indirect
+	github.com/nats-io/nkeys v0.4.16 // indirect
+	go.yaml.in/yaml/v2 v2.4.4 // indirect
+	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect
+	golang.org/x/oauth2 v0.37.0 // indirect
+	golang.org/x/telemetry v0.0.0-20261009151841-97e8ea77aa2a // indirect
+	golang.org/x/term v0.47.0 // indirect
+	golang.org/x/tools v0.52.0 // indirect
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9b575d91` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7b983f36` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -15229,3 +15229,6 @@
 | `CYCLE-20261202-BOUP` | `2026-12-02T03:52:55.441Z` | `zai-org/GLM-5.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md` | Yes (`dbba9ae5...`) |
 | `CYCLE-20261202-BX4D` | `2026-12-02T03:53:06.157Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11692` | Yes (`cac91749...`) |
 | `CYCLE-20261202-C126` | `2026-12-02T03:53:11.262Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11693` | Yes (`eb1a6c0f...`) |
+| `CYCLE-20261202-O0OX` | `2026-12-02T04:02:30.657Z` | `mudler/locate-anything.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md` | Yes (`bd4a569b...`) |
+| `CYCLE-20261202-O7XZ` | `2026-12-02T04:02:40.055Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11694` | Yes (`a62211e9...`) |
+| `CYCLE-20261202-OCRZ` | `2026-12-02T04:02:46.319Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11695` | Yes (`c5e74f84...`) |

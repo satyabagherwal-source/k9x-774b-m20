@@ -75,8 +75,8 @@
     "sourceUrl": "https://huggingface.co/mudler/locate-anything.cpp-gguf",
     "sourceVersion": "hf-mudler-locate-anything.cpp-gguf",
     "license": "Open-Source",
-    "contentHash": "8774e48ded9d45a0ca9f96a29654acf6abd46cc63ebfa345198a1bb2389ccc51",
-    "lastHarvestedAt": "2026-11-30T19:05:47.065Z",
+    "contentHash": "bd4a569b981b8f9252e56f0d4c65cc56e6cb17916fe3ddc22895c436b69b1fa5",
+    "lastHarvestedAt": "2026-12-02T04:02:30.661Z",
     "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf"
   },
   "hf-jialinyyzz-humanizer": {
@@ -6073,10 +6073,10 @@
     "repository": "ClickHouse/ClickHouse",
     "platform": "github",
     "sourceUrl": "https://github.com/ClickHouse/ClickHouse",
-    "sourceVersion": "2f5a928a",
+    "sourceVersion": "30b56aaf",
     "license": "Apache-2.0",
-    "contentHash": "933e390451bbda47eb7fe86f786dbfda21c0e093063859343cf18267a955d972",
-    "lastHarvestedAt": "2026-11-30T19:25:04.180Z",
+    "contentHash": "c5e74f8456d92f4f8cafbece53868c92966900a0695f63b03adc755072bc50f4",
+    "lastHarvestedAt": "2026-12-02T04:02:46.324Z",
     "learningId": "learn-github-clickhouse-clickhouse"
   },
   "dockview-dockview": {
@@ -6313,10 +6313,10 @@
     "repository": "k3s-io/k3s",
     "platform": "github",
     "sourceUrl": "https://github.com/k3s-io/k3s",
-    "sourceVersion": "9b575d91",
+    "sourceVersion": "7b983f36",
     "license": "Apache-2.0",
-    "contentHash": "59229656970acc80a6f9d42a57b6ae4e475edb9cc8281fc7c4bad2757051c74e",
-    "lastHarvestedAt": "2026-11-26T06:10:32.935Z",
+    "contentHash": "a62211e96879f2752135105f87cd676f1fefe11dc1c31a34a21bb3aeedd72708",
+    "lastHarvestedAt": "2026-12-02T04:02:40.060Z",
     "learningId": "learn-github-k3s-io-k3s"
   },
   "open-source-legal-opencontracts": {
