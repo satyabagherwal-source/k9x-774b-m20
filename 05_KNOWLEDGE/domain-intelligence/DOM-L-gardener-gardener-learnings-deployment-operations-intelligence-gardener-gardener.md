@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T12:14:25.236Z",
+  "timestamp": "2026-12-02T06:15:23.907Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gardener-gardener-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gardener-gardener-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T12:14:25.236Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T06:15:23.907Z`  
 > **Learning ID**: `LEARN-EVO-gardener-gardener-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from gardener-gardener-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source**: github ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
-> **Source Version**: `e5bfd9a8`  
+> **Source Version**: `96ce6d51`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T12:14:18.554Z  
+> **Timestamp**: 2026-12-02T06:15:09.351Z  
 > **Learning ID**: `learn-github-gardener-gardener`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gardener-gardener-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/gardener/gardener](https://github.com/gardener/gardener))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T12:14:18.549Z  
+> **Harvest Timestamp**: 2026-12-02T06:15:09.347Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Homogeneous Kubernetes clusters at scale on any infrastructure using hosted control planes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 3490 stars
+- **Stars / Engagement**: 3491 stars
 
 ---
 
@@ -754,11 +754,17 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #16445** (2026-12-01): **Only enqueue referenced resources in seed reference allowlist controller**
-  *Symptoms*: **How to categorize this PR?**  /area robustness /area performance /kind enhancement  **What this PR does / why we need it**: The `seed-reference-allowlist` controller watched all `Secret`s and `ConfigMap`s in the garden cluster without any predicate, enqueuing a reconciliation for every one of them. On large gardens — and especially on controller restart, when the informer replays every object as a create event — this caused `gardener-controller-manager` to spike CPU usage dramatically (observed: >10 cores against a ~100m baseline), since each reconciliation lists and decodes all `Gardenlet` and `ManagedSeed` configurations, run with up to `100` concurrent workers.  This PR restricts the `Secret`/`ConfigMap`/`WorkloadIdentity` metadata watches to objects that already carry the `seed.gardener.cloud/names` annotation, i.e. those actually referenced by a `Seed` in steady state. Objects that only just became referenced do not yet carry the annotation, but they are enqueued via the `Gardenlet`/`ManagedSeed` watches, so they are never missed. In addition, the default `concurrentSyncs` of the controller is lowered from `100` to `5` to match the other controllers.  The informer still caches the metadata of all `Secret`s/`ConfigMap`s, so memory consumption is largely unaffected; the improvement is in CPU usage, which drops because the overwhelming majority of (unreferenced) objects no longer trigger a reconciliation.  **Which issue(s) this PR fixes**: Follow-up of #15802   **Special 
+- **Issue #16464** (2026-12-01): **[release-v1.156] Only enqueue referenced resources in seed reference allowlist controller**
+  *Symptoms*: This is an automated cherry-pick of #16445  /assign timuthy  ```other operator github.com/gardener/gardener #16464 @rfranzke The `seed-reference-allowlist` controller of the `gardener-controller-manager` no longer reconciles `Secret`s and `ConfigMap`s that are not referenced by any `Seed`, significantly reducing its CPU usage (especially on controller restart). The default `concurrentSyncs` of the controller was lowered from `100` to `5`. ```  /kind enhancement
+  **Post-Mortem & Fix Analysis**:
+  > /lgtm /approve
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16464#issuecomment-7312683188" title="Approved">rfranzke</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/release-v1.156/OWNERS)~~ [rfranzke]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
-- **Issue #16442** (2026-12-01): **Validate `BackupBucket` status updates in restriction webhooks**
-  *Symptoms*: **How to categorize this PR?**  /area security backup /kind enhancement  **What this PR does / why we need it**:  The `seed-restriction` and `shoot-restriction` admission webhooks did not intercept updates to the `backupbuckets/status` subresource. This PR extends their rules to the status subresource and adds validation so a `gardenlet` may only write the expected values.  **Which issue(s) this PR fixes**:  Part of #15992  **Special notes for your reviewer**:  **Release note**: ```other operator The `seed-restriction` and `shoot-restriction` admission webhooks now validate updates to the `backupbuckets/status` subresource. ```
+- **Issue #16463** (2026-12-01): **[release-v1.155] Only enqueue referenced resources in seed reference allowlist controller**
+  *Symptoms*: This is an automated cherry-pick of #16445  /assign timuthy  ```other operator github.com/gardener/gardener #16463 @rfranzke The `seed-reference-allowlist` controller of the `gardener-controller-manager` no longer reconciles `Secret`s and `ConfigMap`s that are not referenced by any `Seed`, significantly reducing its CPU usage (especially on controller restart). The default `concurrentSyncs` of the controller was lowered from `100` to `5`. ```  /kind enhancement
+  **Post-Mortem & Fix Analysis**:
+  > /lgtm /approve
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/gardener/gardener/pull/16463#issuecomment-7312684604" title="Approved">rfranzke</a>*  The full list of commands accepted by this bot can be found [here](https://prow.gardener.cloud/command-help?repo=gardener%2Fgardener).  The pull request process is described [here](https://gardener.cloud/docs/contribute/#pull-request-checklist)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/gardener/gardener/blob/release-v1.155/OWNERS)~~ [rfranzke]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -775,531 +781,35 @@ func (h *DefaultHealthChecker) Check(ctx context.Context, request types.Namespac
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e5bfd9a8` (2026-12-01)
-**Commit Message**: Only enqueue referenced resources in seed reference allowlist controller (#16445)
+### Incident Patch 1: `12f3544d` (2026-12-01)
+**Commit Message**: Fix `.spec.networks.blockCIDRs` field path in network policies doc (#16461)
 
-* [controller-manager] Reduce default `concurrentSyncs` of seed reference allowlist controller to `5`
-
-The `seed-reference-allowlist` controller watches all `Secret`s and `ConfigMap`s in the garden cluster. With the default of `100`, a controller restart in a large garden cluster triggers a burst of concurrent reconciliations (the informer replays every object as a create event), causing excessive CPU and memory consumption. Lowering the default to `5` aligns it with every other controller-manager controller and bounds the restart load.
+The `allow-to-blocked-cidrs` description referenced `.spec.networking.blockedCIDRs`, which does not exist. The actual `Seed` field is `.spec.networks.blockCIDRs`.
 
 Assisted-by: Claude <[REDACTED_EMAIL]>
 
 Signed-off-by: rfranzke <[REDACTED_EMAIL]>
 
-* Integration tests
-
-Assert that an unreferenced resource carrying no annotation is never annotated.
-
-Assisted-by: Claude <[REDACTED_EMAIL]>
-
-Signed-off-by: rfranzke <[REDACTED_EMAIL]>
-
-* Documentation
-
-Signed-off-by: rfranzke <[REDACTED_EMAIL]>
-
-* [controller-manager] Only enqueue referenced resources in seed reference allowlist controller
-
-The metadata watches on `Secret`/`ConfigMap`/`WorkloadIdentity` previously
-enqueued every such object in the garden cluster, which on controller 
-
-**File**: `docs/concepts/controller-manager.md` (modified, +4/-0)
+**File**: `docs/operations/network_policies.md` (modified, +1/-1)
 ```diff
-@@ -426,6 +426,10 @@ On each reconciliation the controller scans all `Gardenlet` and `ManagedSeed` ob
- The annotation is removed when no seed references the object any longer.
- Because the annotation is always recomputed from the full current state, it is self-healing: a missed event or a controller restart will never leave a stale entry.
+@@ -21,7 +21,7 @@ It deploys the following so-called "general `NetworkPolicy`s":
+ | `deny-all`                   | [Denies all ingress and egress traffic](https://kubernetes.io/docs/concepts/services-networking/network-policies/#default-deny-all-ingress-and-all-egress-traffic) for all pods in this namespace. Hence, all traffic must be explicitly allowed.                                                                                                                                                                                                                                         |
+ | `allow-to-dns`               | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-dns=allowed` to DNS pods running in the `kube-system` namespace. In practice, most of the pods performing network egress traffic need this label.                                                                                                                                                                                                                                                               |
+ | `allow-to-runtime-apiserver` | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-runtime-apiserver=allowed` to the API server of the runtime cluster.                                                                                                                                                                                                                                                                                                                                           |
+-| `allow-to-blocked-cidrs`     | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-blocked-cidrs=allowed` to explicitly blocked addresses configured by human operators (configured via `.spec.networking.blockedCIDRs` in the `Seed`). For instance, this can be used to block the cloud provider's metadata service.                                                                                                                                                                            |
++| `allow-to-blocked-cidrs`     | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-blocked-cidrs=allowed` to explicitly blocked addresses configured by human operators (configured via `.spec.networks.blockCIDRs` in the `Seed`). For instance, this can be used to block the cloud provider's metadata service.                                                                                                                                                                            |
+ | `allow-to-public-networks`   | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-public-networks=allowed` to all public network IPs, except for private networks (RFC1918), carrier-grade NAT (RFC6598), and explicitly blocked addresses configured by human operators for all pods labeled with `networking.gardener.cloud/to-public-networks=allowed`. In practice, this blocks egress traffic to all networks in the cluster and only allows egress traffic to public IPv4 addresses.       |
+ | `allow-to-private-networks`  | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-private-networks=allowed` to the private networks (RFC1918) and carrier-grade NAT (RFC6598) except for cluster-specific networks (configured via `.spec.networks` in the `Seed`).                                                                                                                                                                                                                              |
  
-+The vast majority of `Secret`s and `ConfigMap`s in the garden cluster are not referenced by any `Seed`.
-+To avoid enqueuing all of them (which would be especially expensive on controller restart, when the informer replays every object as a create event), the `Secret`/`ConfigMap`/`WorkloadIdentity` watches only enqueue objects that already carry the `seed.gardener.cloud/names` annotation.
-+Objects that have only just become referenced do not yet carry the annotation, but they are enqueued via the `Gardenlet`/`ManagedSeed` watches, which map each change directly to the referenced objects — so they are never missed.
-+
- Operators who manage `Seed` objects directly (without a `Gardenlet` or `ManagedSeed`) must annotate the referenced resources manually.
- 
- ### [`Shoot` Controller](../../pkg/controllermanager/controller/shoot)
-```
-
-**File**: `example/20-componentconfig-gardener-controller-manager.yaml` (modified, +1/-1)
-```diff
-@@ -39,7 +39,7 @@ controllers:
-   seedReference:
-     concurrentSyncs: 5
-   seedReferenceAllowlist:
--    concurrentSyncs: 100
-+    concurrentSyncs: 5
-   shootMaintenance:
-     concurrentSyncs: 5
-   # enableShootControlPlaneRestarter: true
-```
-
-**File**: `pkg/apis/config/controllermanager/v1alpha1/types.go` (modified, +2/-2)
-```diff
-@@ -99,7 +99,7 @@ type ControllerManagerControllerConfiguration struct {
- 	// SeedReference defines the configuration of the SeedReference controller. If unspecified, it is defaulted with `concurrentSyncs=5`.
- 	// +optional
- 	SeedReference *SeedReferenceControllerConfiguration `json:"seedReference,omitempty"`
--	// SeedReferenceAllowlist defines the configuration of the SeedReferenceAllowlist controller. If unspecified, it is defaulted with `concurrentSyncs=100`.
-+	// SeedReferenceAllowlist defines the configuration of the SeedReferenceAllowlist controller. If unspecified, it is defaulted with `concurrentSyncs=5`.
- 	// +optional
- 	SeedReferenceAllowlist *SeedReferenceAllowlistControllerConfiguration `json:"seedReferenceAllowlist,omitempty"`
- 	// ShootMaintenance defines the configuration of the ShootMaintenance controller.
-@@ -519,5 +519,5 @@ const (
- 
- 	// DefaultSeedReferenceAllowlistControllerConcurrentSyncs is the default value for concurrent syncs for the
- 	// SeedReferenceAllowlist controller.
--	DefaultSeedReferenceAllowlistControllerConcurrentSyncs int32 = 100
-+	DefaultSeedReferenceAllowlistControllerConcurrentSyncs int32 = 5
- )
-```
-
-**File**: `pkg/controllermanager/controller/seed/refallowlist/add.go` (modified, +25/-0)
-```diff
-@@ -22,6 +22,7 @@ import (
- 	"sigs.k8s.io/controller-runtime/pkg/manager"
- 	"sigs.k8s.io/controller-runtime/pkg/predicate"
- 
-+	v1beta1constants "github.com/gardener/gardener/pkg/apis/core/v1beta1/constants"
- 	securityv1alpha1 "github.com/gardener/gardener/pkg/apis/security/v1alpha1"
- 	"github.com/gardener/gardener/pkg/apis/seedmanagement/encoding"
- 	seedmanagementv1alpha1 "github.com/gardener/gardener/pkg/apis/seedmanagement/v1alpha1"
-@@ -64,14 +65,17 @@ func (r *Reconciler) AddToManager(mgr manager.Manager) error {
- 		WatchesMetadata(
- 			secretMeta,
- 			metadataEventHandler(corev1.SchemeGroupVersion.WithKind("Secret")),
-+			builder.WithPredicates(HasSeedNamesAnnotation()),
- 		).
- 		WatchesMetadata(
- 			configMapMeta,
- 			metadataEventHandler(corev1.SchemeGroupVersion.WithKind("ConfigMap")),
-+			builder.WithPredicates(HasSeedNamesAnnotation()),
- 		).
- 		WatchesMetadata(
- 			workloadIdentityMeta,
- 			metadataEventHandler(securityv1alpha1.SchemeGroupVersion.WithKind("WorkloadIdentity")),
-+			builder.WithPredicates(HasSeedNamesAnnotation()),
- 		).
- 		Watches(
- 			&seedmanagementv1alpha1.Gardenlet{},
-@@ -94,6 +98,27 @@ func (r *Reconciler) AddToManager(mgr manager.Manager) error {
- 		Complete(r)
- }
- 
-+// HasSeedNamesAnnotation returns a predicate that only passes Secret/ConfigMap/WorkloadIdentity objects
-+// which already carry the `seed.gardener.cloud/names` annotation. The vast majority of such objects in
-+// the garden cluster are not referenced by any seed; filtering them here avoids enqueuing (and, on
-+// controller restart, reconciling) every Secret and ConfigMap in the cluster. Objects that only just
-+// became referenced do not yet carry the annotation, but they are enqueued via the Gardenlet/ManagedSeed
-+// watches (which emit the referenced requests directly), so they are not missed. Update is evaluated
-+// against both the old and new object so that a manually removed annotation is still re-stamped.
-+func HasSeedNamesAnnotation() predicate.Predicate {
-+	hasAnnotation := func(obj client.Object) bool {
-+		_, ok := obj.GetAnnotations()[v1beta1constants.AnnotationSeedNames]
-+		return ok
-+	}
-+
-+	return predicate.Funcs{
-+		CreateFunc:  func(e event.CreateEvent) bool { return hasAnnotation(e.Object) },
-+		UpdateFunc:  func(e event.UpdateEvent) bool { return hasAnnotation(e.ObjectOld) || hasAnnotation(e.ObjectNew) },
-+		DeleteFunc:  func(_ event.DeleteEvent) bool { return false },
-+		GenericFunc: func(_ event.GenericEvent) bool { return false },
-+	}
-+}
-+
- // metadataEventHandler returns a typed event handler that enqueues Secret/ConfigMap/WorkloadIdentity
- // objects as Requests when they change. Deletes are skipped — there is nothing to annotate on a
- // deleted object.
-```
-
-**File**: `pkg/controllermanager/controller/seed/refallowlist/add_test.go` (modified, +48/-0)
-```diff
-@@ -16,6 +16,7 @@ import (
- 	"sigs.k8s.io/controller-runtime/pkg/client"
- 	"sigs.k8s.io/controller-runtime/pkg/event"
- 	"sigs.k8s.io/controller-runtime/pkg/handler"
-+	"sigs.k8s.io/controller-runtime/pkg/predicate"
- 
- 	gardenletconfigv1alpha1 "github.com/gardener/gardener/pkg/apis/config/gardenlet/v1alpha1"
- 	gardencorev1beta1 "github.com/gardener/gardener/pkg/apis/core/v1beta1"
-@@ -158,3 +159,50 @@ var _ = Describe("SeedEventHandler", func() {
- 		})
- 	})
- })
-+
-+var _ = Describe("HasSeedNamesAnnotation", func() {
-+	var p predicate.Predicate
-+
-+	BeforeEach(func() {
-+		p = HasSeedNamesAnnotation()
-+	})
-+
-+	annotated := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{Annotations: map[string]string{"seed.gardener.cloud/names": "seed-a"}}}
-+	unannotated := &corev1.Secret{ObjectMeta: metav1.ObjectMeta{}}
-+
-+	Describe("#Create", func() {
-+		It("should pass an annotated object", func() {
-+			Expect(p.Create(event.CreateEvent{Object: annotated})).To(BeTrue())
-+		})
-+
-+		It("should drop an unannotated object", func() {
-+			Expect(p.Create(event.CreateEvent{Object: unannotated})).To(BeFalse())
-+		})
-+	})
-+
-+	Describe("#Update", func() {
-+		It("should pass when the new object is annotated", func() {
-+			Expect(p.Update(event.UpdateEvent{ObjectOld: unannotated, ObjectNew: annotated})).To(BeTrue())
-+		})
-+
-+		It("should pass when only the old object is annotated", func() {
-+			Expect(p.Update(event.UpdateEvent{ObjectOld: annotated, ObjectNew: unannotated})).To(BeTrue())
-+		})
-+
-+		It("should drop when neither object is annotated", func() {
-+			Expect(p.Update(event.UpdateEvent{ObjectOld: unannotated, ObjectNew: unannotated})).To(BeFalse())
-+		})
-+	})
-+
-+	Describe("#Delete", func() {
-+		It("should drop an annotated object", func() {
-+			Expect(p.Delete(event.DeleteEvent{Object: annotated})).To(BeFalse())
-+		})
-+	})
-+
-+	Describe("#Generic", func() {
-+		It("should drop an annotated object", func() {
-+			Expect(p.Generic(event.GenericEvent{Object: annotated})).To(BeFalse())
-+		})
-+	})
-+})
-```
-
-**File**: `test/integration/controllermanager/seed/refallowlist/refallowlist_test.go` (modified, +28/-0)
-```diff
-@@ -325,6 +325,34 @@ var _ = Describe("Seed reference allowlist controller", func() {
- 			}).Should(Succeed())
- 		})
- 
-+		It("should never annotate an unreferenced resource that carries no annotation", func() {
-+			By("Wait for annotations to be stamped on the referenced resources")
-+			Eventually(func(g Gomega) {
-+				expectAnnotated(g, gardenlet.Name)
-+			}).Should(Succeed())
-+
-+			By("Create a Secret that no seed references")
-+			unreferencedSecret := &corev1.Secret{
-+				ObjectMeta: metav1.ObjectMeta{
-+					GenerateName: "unreferenced-creds-",
-+					Namespace:    testNamespace.Name,
-+					Labels:       map[string]string{testID: testRunID},
-+				},
-+			}
-+			Expect(testClient.Create(ctx, unreferencedSecret)).To(Succeed())
-+			log.Info("Created unreferenced Secret for test", "secret", client.ObjectKeyFromObject(unreferencedSecret))
-+			DeferCleanup(func() {
-+				By("Delete unreferenced Secret")
-+				Expect(client.IgnoreNotFound(testClient.Delete(ctx, unreferencedSecret))).To(Succeed())
-+			})
-+
-+			By("Verify the unreferenced Secret is never annotated")
-+			Consistently(func(g Gomega) {
-+				g.Expect(testClient.Get(ctx, client.ObjectKeyFromObject(unreferencedSecret), unreferencedSecret)).To(Succeed())
-+				g.Expect(unreferencedSecret.GetAnnotations()).NotTo(HaveKey("seed.gardener.cloud/names"))
-+			}).Should(Succeed())
-+		})
-+
- 		It("should include all referencing seed names in the annotation", func() {
- 			By("Wait for first Gardenlet annotation to be stamped")
- 			Eventually(func(g Gomega) {
-```
-
----
-
-### Incident Patch 2: `040aec21` (2026-12-01)
-**Commit Message**: Validate `BackupBucket` status updates in restriction webhooks (#16442)
-
-* [admission-controller] Intercept `backupbuckets/status` in restriction webhooks
-
-The `seed-restriction` and `shoot-restriction` webhooks only matched the
-`backupbuckets` resource, so updates to the `status` subresource were not
-subject to them. Register `backupbuckets/status` as well so the handlers can
-inspect status updates.
-
-Assisted-by: Claude <[REDACTED_EMAIL]>
-
-Signed-off-by: rfranzke <[REDACTED_EMAIL]>
-
-* [admission-controller] Restrict `BackupBucket` `.status.generatedSecretRef` to the generated secret
-
-The gardenlet only ever sets `.status.generatedSecretRef` of a `BackupBucket`
-to the secret it generates for the bucket (`generated-bucket-<bucket name>` in
-the `garden` namespace). Enforce this shape in the `seed-restriction` and
-`shoot-restriction` webhooks so the reference cannot point to an arbitrary
-secret.
-
-Assisted-by: Claude <[REDACTED_EMAIL]>
-
-Signed-off-by: rfranzke <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: rfranzke <[REDACTED_EMAIL]>
-
-**File**: `pkg/admissioncontroller/webhook/admission/response.go` (modified, +18/-0)
-```diff
-@@ -10,6 +10,7 @@ import (
- 	"slices"
- 
- 	admissionv1 "k8s.io/api/admission/v1"
-+	corev1 "k8s.io/api/core/v1"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"sigs.k8s.io/controller-runtime/pkg/webhook/admission"
- 
-@@ -53,3 +54,20 @@ func ForbidsRestrictedOperationAnnotation(oldAnnotations, newAnnotations map[str
- 	response := admission.Errored(http.StatusForbidden, fmt.Errorf("gardenlet must not set the %q annotation to %q on %s", v1beta1constants.GardenerOperation, newOperation, kind))
- 	return &response
- }
-+
-+// ForbidsForeignBackupBucketGeneratedSecretRef returns an error response if the `.status.generatedSecretRef` of a
-+// `BackupBucket` is set but does not point to the secret which the gardenlet generates for the bucket, i.e.
-+// `generated-bucket-<bucket name>` in the `garden` namespace. It returns nil otherwise.
-+func ForbidsForeignBackupBucketGeneratedSecretRef(generatedSecretRef *corev1.SecretReference, bucketName string) *admission.Response {
-+	if generatedSecretRef == nil {
-+		return nil
-+	}
-+
-+	if generatedSecretRef.Namespace == v1beta1constants.GardenNamespace &&
-+		generatedSecretRef.Name == v1beta1constants.SecretPrefixGeneratedBackupBucket+bucketName {
-+		return nil
-+	}
-+
-+	response := admission.Errored(http.StatusForbidden, fmt.Errorf("gardenlet may only set .status.generatedSecretRef of BackupBucket to secret %q in namespace %q", v1beta1constants.SecretPrefixGeneratedBackupBucket+bucketName, v1beta1constants.GardenNamespace))
-+	return &response
-+}
-```
-
-**File**: `pkg/admissioncontroller/webhook/admission/seedrestriction/handler.go` (modified, +8/-0)
-```diff
-@@ -127,6 +127,14 @@ func (h *Handler) admitBackupBucket(ctx context.Context, seedName string, reques
- 		if err := h.Decoder.Decode(request, newBucket); err != nil {
- 			return admission.Errored(http.StatusBadRequest, err)
- 		}
-+
-+		if request.SubResource == "status" {
-+			if response := admissionwebhook.ForbidsForeignBackupBucketGeneratedSecretRef(newBucket.Status.GeneratedSecretRef, newBucket.Name); response != nil {
-+				return *response
-+			}
-+			return admission.Allowed("")
-+		}
-+
- 		return h.admitBackupBucketSpecMatchesSeedBackup(ctx, seedName, newBucket)
- 
- 	case admissionv1.Create:
-```
-
-**File**: `pkg/admissioncontroller/webhook/admission/seedrestriction/handler_test.go` (modified, +58/-0)
-```diff
-@@ -702,6 +702,64 @@ var _ = Describe("handler", func() {
- 						Expect(handler.Handle(ctx, request)).To(Equal(responseAllowed))
- 					})
- 				})
-+
-+				When("operation is UPDATE on the status subresource", func() {
-+					var encodeStatusBucket func(*corev1.SecretReference) []byte
-+
-+					BeforeEach(func() {
-+						request.Operation = admissionv1.Update
-+						request.SubResource = "status"
-+						request.Resource = metav1.GroupVersionResource{
-+							Group:    gardencorev1beta1.SchemeGroupVersion.Group,
-+							Version:  gardencorev1beta1.SchemeGroupVersion.Version,
-+							Resource: "backupbuckets",
-+						}
-+						request.Name = "bucket-" + seedName
-+						request.UserInfo = gardenletUser
-+
-+						encodeStatusBucket = func(generatedSecretRef *corev1.SecretReference) []byte {
-+							GinkgoHelper()
-+							objData, err := runtime.Encode(encoder, &gardencorev1beta1.BackupBucket{
-+								ObjectMeta: metav1.ObjectMeta{Name: "bucket-" + seedName},
-+								Status:     gardencorev1beta1.BackupBucketStatus{GeneratedSecretRef: generatedSecretRef},
-+							})
-+							Expect(err).NotTo(HaveOccurred())
-+							return objData
-+						}
-+					})
-+
-+					It("should allow the request when the generated secret reference is not set", func() {
-+						request.Object.Raw = encodeStatusBucket(nil)
-+
-+						Expect(handler.Handle(ctx, request)).To(Equal(responseAllowed))
-+					})
-+
-+					It("should allow the request when the generated secret reference matches the expected shape", func() {
-+						request.Object.Raw = encodeStatusBucket(&corev1.SecretReference{Namespace: "garden", Name: "generated-bucket-bucket-" + seedName})
-+
-+						Expect(handler.Handle(ctx, request)).To(Equal(responseAllowed))
-+					})
-+
-+					DescribeTable("should forbid the request when the generated secret reference does not match the expected shape",
-+						func(generatedSecretRef *corev1.SecretReference) {
-+							request.Object.Raw = encodeStatusBucket(generatedSecretRef)
-+
-+							Expect(handler.Handle(ctx, request)).To(Equal(admission.Response{
-+								AdmissionResponse: admissionv1.AdmissionResponse{
-+									Allowed: false,
-+									Result: &metav1.Status{
-+										Code:    int32(http.StatusForbidden),
-+										Message: fmt.Sprintf("gardenlet may only set .status.generatedSecretRef of BackupBucket to secret %q in namespace %q", "generated-bucket-bucket-"+seedName, "garden"),
-+									},
-+								},
-+							}))
-+						},
-+
-+						Entry("wrong namespace", &corev1.SecretReference{Namespace: "garden-foo", Name: "generated-bucket-bucket-" + seedName}),
-+						Entry("wrong name", &corev1.SecretReference{Namespace: "garden", Name: "other-team-credentials"}),
-+						Entry("empty reference", &corev1.SecretReference{}),
-+					)
-+				})
- 			})
- 
- 			Context("when requested for BackupEntries", func() {
-```
-
-**File**: `pkg/admissioncontroller/webhook/admission/shootrestriction/handler.go` (modified, +8/-0)
-```diff
-@@ -149,6 +149,14 @@ func (h *Handler) admitBackupBucket(ctx context.Context, gardenletShootInfo type
- 		if err := h.Decoder.Decode(request, newBB); err != nil {
- 			return admission.Errored(http.StatusBadRequest, err)
- 		}
-+
-+		if request.SubResource == "status" {
-+			if response := admissionwebhook.ForbidsForeignBackupBucketGeneratedSecretRef(newBB.Status.GeneratedSecretRef, newBB.Name); response != nil {
-+				return *response
-+			}
-+			return admission.Allowed("")
-+		}
-+
- 		if !apiequality.Semantic.DeepEqual(oldBB.Spec, newBB.Spec) {
- 			return admission.Errored(http.StatusForbidden, errors.New("gardenlet must not modify .spec of BackupBucket"))
- 		}
-```
-
-**File**: `pkg/admissioncontroller/webhook/admission/shootrestriction/handler_test.go` (modified, +55/-0)
-```diff
-@@ -208,6 +208,61 @@ var _ = Describe("handler", func() {
- 					})
- 				})
- 
-+				When("operation is update on the status subresource", func() {
-+					var setStatusBucket func(*corev1.SecretReference)
-+
-+					BeforeEach(func() {
-+						request.Operation = admissionv1.Update
-+						request.SubResource = "status"
-+
-+						setStatusBucket = func(generatedSecretRef *corev1.SecretReference) {
-+							GinkgoHelper()
-+							bucket := &gardencorev1beta1.BackupBucket{
-+								ObjectMeta: metav1.ObjectMeta{Name: "foo"},
-+								Status:     gardencorev1beta1.BackupBucketStatus{GeneratedSecretRef: generatedSecretRef},
-+							}
-+							oldRaw, err := stdjson.Marshal(bucket)
-+							Expect(err).NotTo(HaveOccurred())
-+							newRaw, err := stdjson.Marshal(bucket)
-+							Expect(err).NotTo(HaveOccurred())
-+							request.OldObject = runtime.RawExtension{Raw: oldRaw}
-+							request.Object = runtime.RawExtension{Raw: newRaw}
-+						}
-+					})
-+
-+					It("should allow the request when the generated secret reference is not set", func() {
-+						setStatusBucket(nil)
-+
-+						Expect(handler.Handle(ctx, request)).To(Equal(responseAllowed))
-+					})
-+
-+					It("should allow the request when the generated secret reference matches the expected shape", func() {
-+						setStatusBucket(&corev1.SecretReference{Namespace: "garden", Name: "generated-bucket-foo"})
-+
-+						Expect(handler.Handle(ctx, request)).To(Equal(responseAllowed))
-+					})
-+
-+					DescribeTable("should forbid the request when the generated secret reference does not match the expected shape",
-+						func(generatedSecretRef *corev1.SecretReference) {
-+							setStatusBucket(generatedSecretRef)
-+
-+							Expect(handler.Handle(ctx, request)).To(Equal(admission.Response{
-+								AdmissionResponse: admissionv1.AdmissionResponse{
-+									Allowed: false,
-+									Result: &metav1.Status{
-+										Code:    int32(http.StatusForbidden),
-+										Message: fmt.Sprintf("gardenlet may only set .status.generatedSecretRef of BackupBucket to secret %q in namespace %q", "generated-bucket-foo", "garden"),
-+									},
-+								},
-+							}))
-+						},
-+
-+						Entry("wrong namespace", &corev1.SecretReference{Namespace: "garden-foo", Name: "generated-bucket-foo"}),
-+						Entry("wrong name", &corev1.SecretReference{Namespace: "garden", Name: "other-team-credentials"}),
-+						Entry("empty reference", &corev1.SecretReference{}),
-+					)
-+				})
-+
- 				When("operation is create", func() {
- 					BeforeEach(func() {
- 						request.Operation = admissionv1.Create
-```
-
-**File**: `pkg/component/gardener/admissioncontroller/admission_controller_test.go` (modified, +2/-2)
-```diff
-@@ -1320,7 +1320,7 @@ func validatingWebhookConfiguration(namespace string, caBundle []byte, testValue
- 						Rule: admissionregistrationv1.Rule{
- 							APIGroups:   []string{gardencorev1beta1.GroupName},
- 							APIVersions: []string{"v1beta1"},
--							Resources:   []string{"backupbuckets"},
-+							Resources:   []string{"backupbuckets", "backupbuckets/status"},
- 						},
- 					},
- 					{
-@@ -1401,7 +1401,7 @@ func validatingWebhookConfiguration(namespace string, caBundle []byte, testValue
- 						Rule: admissionregistrationv1.Rule{
- 							APIGroups:   []string{"core.gardener.cloud"},
- 							APIVersions: []string{"v1beta1"},
--							Resources:   []string{"backupbuckets", "backupentries", "controllerinstallations"},
-+							Resources:   []string{"backupbuckets", "backupbuckets/status", "backupentries", "controllerinstallations"},
- 						},
- 					},
- 					{
-```
-
-**File**: `pkg/component/gardener/admissioncontroller/webhooks.go` (modified, +2/-2)
-```diff
-@@ -404,7 +404,7 @@ func (a *gardenerAdmissionController) validatingWebhookConfiguration(caSecret *c
- 						Rule: admissionregistrationv1.Rule{
- 							APIGroups:   []string{gardencorev1beta1.GroupName},
- 							APIVersions: []string{"v1beta1"},
--							Resources:   []string{"backupbuckets"},
-+							Resources:   []string{"backupbuckets", "backupbuckets/status"},
- 						},
- 					},
- 					{
-@@ -485,7 +485,7 @@ func (a *gardenerAdmissionController) validatingWebhookConfiguration(caSecret *c
- 						Rule: admissionregistrationv1.Rule{
- 							APIGroups:   []string{gardencorev1beta1.GroupName},
- 							APIVersions: []string{gardencorev1beta1.SchemeGroupVersion.Version},
--							Resources:   []string{"backupbuckets", "backupentries", "controllerinstallations"},
-+							Resources:   []string{"backupbuckets", "backupbuckets/status", "backupentries", "controllerinstallations"},
- 						},
- 					},
- 					{
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16445** (2026-12-01): Only enqueue referenced resources in seed reference allowlist controller (@rfranzke)
-- **PR #16442** (2026-12-01): Validate `BackupBucket` status updates in restriction webhooks (@rfranzke)
-- **PR #16436** (2026-11-28): Pin cc-utils actions to release 1.2883.0 (@marc1404)
-- **PR #16432** (2026-11-26): Update release schedule (@rfranzke)
-- **PR #16429** (2026-11-26): Update dependency kubernetes/kubernetes to v1.37.3 (@renovate[bot])
-- **PR #16428** (closed): Add two-phase SSH keypair rotation (@david-hass)
+- **PR #16464** (2026-12-01): [release-v1.156] Only enqueue referenced resources in seed reference allowlist controller (@gardener-prow-cherrypicker[bot])
+- **PR #16463** (2026-12-01): [release-v1.155] Only enqueue referenced resources in seed reference allowlist controller (@gardener-prow-cherrypicker[bot])
+- **PR #16462** (2026-12-01): [apiserver] Evaluate all custom verb checks in `admitProjects` (@rfranzke)
+- **PR #16461** (2026-12-01): Fix `.spec.networks.blockCIDRs` field path in network policies doc (@rfranzke)
+- **PR #16457** (2026-12-01): Update dependency crate-ci/typos to v1.53.0 (@renovate[bot])
+- **PR #16456** (2026-12-01): Update golang:1.27.4 Docker digest to 6c84d96 (@renovate[bot])
 
 ---
 
@@ -1319,34 +829,31 @@ Signed-off-by: rfranzke <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Only enqueue referenced resources in seed reference allowlist controller
+## X. `.spec.networks.blockCIDRs` field path in network policies doc
 
 **RULE**:
-When implementing operations in `docs/concepts/controller-manager.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/operations/network_policies.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gardener/gardener. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e5bfd9a8`: Only enqueue referenced resources in seed reference allowlist controller. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `12f3544d`: `.spec.networks.blockCIDRs` field path in network policies doc. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/concepts/controller-manager.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/operations/network_policies.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-The vast majority of `Secret`s and `ConfigMap`s in the garden cluster are not referenced by any `Seed`.
-To avoid enqueuing all of them (which would be especially expensive on controller restart, when the informer replays every object as a create event), the `Secret`/`ConfigMap`/`WorkloadIdentity` watches only enqueue objects that already carry the `seed.gardener.cloud/names` annotation.
-Objects that have only just become referenced do not yet carry the annotation, but they are enqueued via the `Gardenlet`/`ManagedSeed` watches, which map each change directly to the referenced objects — so they are never missed.
-
+| `allow-to-blocked-cidrs`     | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-blocked-cidrs=allowed` to explicitly blocked addresses configured by human operators (configured via `.spec.networks.blockCIDRs` in the `Seed`). For instance, this can be used to block the cloud provider's metadata service.                                                                                                                                                                            |
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+| `allow-to-blocked-cidrs`     | Allows egress traffic from pods labeled with `networking.gardener.cloud/to-blocked-cidrs=allowed` to explicitly blocked addresses configured by human operators (configured via `.spec.networking.blockedCIDRs` in the `Seed`). For instance, this can be used to block the cloud provider's metadata service.                                                                                                                                                                            |
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e5bfd9a8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `12f3544d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

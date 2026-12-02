@@ -15301,3 +15301,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-02T06:04:26.570Z |
 | `learn-github-str4d-rage` | `https://github.com/str4d/rage` | `90d57f84` | Multi-dimensional audit evidence | 2026-12-02T06:04:28.560Z |
 | `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `1a79ba86` | Multi-dimensional audit evidence | 2026-12-02T06:04:33.941Z |
+| `learn-huggingface-qwen-qwen3-4b` | `https://huggingface.co/Qwen/Qwen3-4B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-02T06:14:59.903Z |
+| `learn-github-linkwarden-linkwarden` | `https://github.com/linkwarden/linkwarden` | `7edc0198` | Multi-dimensional audit evidence | 2026-12-02T06:15:07.227Z |
+| `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `96ce6d51` | Multi-dimensional audit evidence | 2026-12-02T06:15:10.476Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2744de5d` | Multi-dimensional audit evidence | 2026-12-02T06:15:17.861Z |

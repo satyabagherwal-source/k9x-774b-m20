@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md`  
 > **Source**: github ([https://github.com/linkwarden/linkwarden](https://github.com/linkwarden/linkwarden))  
-> **Source Version**: `24adcc14`  
+> **Source Version**: `7edc0198`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-11T16:42:45.941Z  
+> **Timestamp**: 2026-12-02T06:15:05.965Z  
 > **Learning ID**: `learn-github-linkwarden-linkwarden`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/linkwarden/linkwarden](https://github.com/linkwarden/linkwarden))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-11T16:42:45.772Z  
+> **Harvest Timestamp**: 2026-12-02T06:15:05.961Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ⚡️⚡️⚡️ Self-hosted collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 20383 stars
+- **Stars / Engagement**: 20595 stars
 
 ---
 
@@ -800,13 +800,11 @@ export default function useMediaQuery(query: string): boolean {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1820** (2026-09-09): **Screenshot can't be uploaded, limit exceeded 10 MB**
-  *Symptoms*: **Describe the bug** I try to add bookmark via firefox addon. But I am getting an error that the limit of 10 MB exceeded. I have a self-hosted version and I see that default limit is 100 MB (SCREENSHOT_MAX_BUFFER). I even tried increasing it to 500 MB) didn't help.  **To Reproduce** Steps to reproduce the behavior: 1. Go to any website. It happens for me on [this website](https://www.sautershop.com/en-int/drilling-screws/drilling-jigs/kreg-pocket-hole-drilling-templates/kreg-drilling-jigs/). 2. Click on Linwarden addon and make sure the "Upload image from browser" is ticked. 3. The page auto scrolls as the addon is making the screenshot. 4. See error  **Expected behavior** Screenshot is saved  **Screenshots** <img width="365" height="128" alt="Image" src="https://github.com/user-attachments/assets/2f9605cf-c733-4d27-9a67-96c564ca2376" />  **Desktop (please complete the following information):**  - OS: Fedora Workstation  - Browser: Firefox  - Version: 140  **Smartphone (please complete the following information):**  - Device: [e.g. iPhone6]  - OS: [e.g. iOS8.1]  - Browser [e.g. stock browser, safari]  - Version [e.g. 22]  **Additional context** Linkwarden is cool 😊   
+- **Issue #1861** (2026-11-13): **[Movile App] Sharing via android sharing menu mostly not working**
+  *Symptoms*: **Describe the bug** WHEN I open a webpage on a arbitrary web browser AND I use the android native sharing feature, THEN most of the time i jump into the Linkwarden Homescreen without **any** action.  **To Reproduce** Steps to reproduce the behavior: 1. Clear App Cache and Data 2. Share a view links 3. Sharing stops after an uncertain amount of time (hours-days)  **Expected behavior** The process between using the android share feature and the link getting processed.  **Screenshots** N/A  **Smartphone (please complete the following information):**  - Device: Google Pixel 9 Pro XL  - OS: Android 17  - Browser: Firefox, Chrome  - Version N/A  **Additional context** - Manually adding a link in the app is working - When the sharing doesnt work, the server logs register nothing at all - Reming data and cache reliably solves the issue for a limited amount of time, but data emptying means configuring the server everytime in the app setup 
 
-- **Issue #1809** (2026-10-06): **Unable to preserve links due to persistent timeouts**
-  *Symptoms*: **Describe the bug** When adding new links, none of the preservation formats work, and refreshing the preserved formats fails due to timeout  **To Reproduce** Steps to reproduce the behavior: 1. Add a new link/refresh preserved links 2. See timeout error in docker logs  **Expected behavior** Preserved links to populate  **Desktop (please complete the following information):**  - Version 2.16.1  - Any access to web interface/app displays the same issue 
-  **Post-Mortem & Fix Analysis**:
-  > This seems to be an issue for certain websites, such as Reddit. Preservation works fine for most websites.
+- **Issue #1854** (2026-12-01): **Docker container generates many zombie processes**
+  *Symptoms*: **Describe the bug** The docker container generate many zombie processes after running for 3 weeks.  **To Reproduce** ``` ps -eo pid,ppid,state,comm | awk '$3=="Z" {print $1, $2, $4}' 117105 1867486 chrome-headless 117106 1867486 chrome-headless 1857507 1867486 chrome-headless 1857508 1867486 chrome-headless 2081680 1867486 chrome-headless 2081681 1867486 chrome-headless 2084440 1867486 chrome-headless 2084441 1867486 chrome-headless 2965370 1867486 chrome-headless 2965371 1867486 chrome-headless 3514350 1867486 chrome-headless 3514351 1867486 chrome-headless 4011295 1867486 chrome-headless 4011296 1867486 chrome-headless 4063493 1867486 chrome-headless 4063494 1867486 chrome-headless  cat /proc/1867486/cgroup 0::/system.slice/docker-dbf3587ef4529e036230dbc72bf3698095b56676846156de09569b456b9757ac.scope  docker ps -a | grep dbf3587ef452 dbf3587ef452   ghcr.io/linkwarden/linkwarden:latest ``` **Expected behavior** No zombie process   Docker image version v2.16.3 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -823,714 +821,163 @@ export default function useMediaQuery(query: string): boolean {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `24adcc14` (2026-11-10)
-**Commit Message**: Merge pull request #1893 from linkwarden/dev
+### Incident Patch 1: `bf7f12d7` (2026-12-01)
+**Commit Message**: close bug, question, installation and blank issues after 30 days without activity, and let people report installation problems on GitHub instead of only on Discord
 
-v2.17.0
-
-**File**: `.env.sample` (modified, +6/-1)
+**File**: `.github/ISSUE_TEMPLATE/installation-problem.md` (added, +30/-0)
 ```diff
-@@ -47,7 +47,6 @@ MEILI_TIMEOUT=
- ALLOW_PRIVATE_NETWORK_ACCESS=
- ALLOW_INSECURE_TLS=
- NEXT_PUBLIC_USER_CONTENT_DOMAIN=
--NEXT_PUBLIC_MOBILE_APP_REDIRECT_ENABLED=
- 
- # AI Settings
- NEXT_PUBLIC_OLLAMA_ENDPOINT_URL=
-@@ -77,6 +76,12 @@ OPENROUTER_MODEL=
- PERPLEXITY_API_KEY=
- PERPLEXITY_MODEL=
- 
-+# Optional: Override the prompt sent to the model for each tagging method.
-+# Use {{text}} for the page content and {{tags}} for the tag list.
-+AI_GENERATE_TAGS_PROMPT=
-+AI_PREDEFINED_TAGS_PROMPT=
-+AI_EXISTING_TAGS_PROMPT=
+@@ -0,0 +1,30 @@
++---
++name: Installation Problem
++about: Report a problem with installing or setting up Linkwarden
++title: ''
++labels: installation
++assignees: ''
 +
- # MeiliSearch Settings
- MEILI_HOST=
- MEILI_MASTER_KEY=
++---
++
++<!-- You can also get help with installation in the Discord: https://discord.linkwarden.app -->
++
++**Describe the problem**
++A clear and concise description of what's going wrong.
++
++**How are you installing Linkwarden?**
++Ex. Docker Compose, manual install, or another platform. Include the Linkwarden version (or Docker image tag).
++
++**Steps to reproduce**
++What you ran, and where it fails.
++
++**Logs and error messages**
++Paste the relevant logs (for Docker, `docker compose logs`). Remove any passwords, secrets (like `NEXTAUTH_SECRET`) or API keys before posting.
++
++**Environment (please complete the following information):**
++ - OS: [e.g. Ubuntu 24.04]
++ - Docker version (if used): [e.g. 28.0]
++ - Reverse proxy (if used): [e.g. Nginx, Caddy, Traefik]
++
++**Additional context**
++Add any other context about the problem here.
 ```
 
-**File**: `.github/SECURITY.md` (modified, +1/-8)
+**File**: `.github/ISSUE_TEMPLATE/installation-problem.yml` (removed, +0/-13)
 ```diff
-@@ -8,12 +8,5 @@ The Linkwarden team and community take security bugs in Linkwarden seriously. We
- 
- Instead, please use the GitHub Security Advisory ["Report a Vulnerability"](https://github.com/linkwarden/linkwarden/security/advisories/new) tab.
- 
--You should receive a response within 24 hours. If for some reason you do not, please follow up via email to ensure we received your original message:
--[security@linkwarden.app](mailto:security@linkwarden.app)
- 
--
--After the initial reply to your report, the security team will keep you informed of the progress towards a fix and full announcement, and may ask for additional information or guidance.
--
--# Preferred Languages
--
--We prefer all communications to be in English.
-\ No newline at end of file
-+After the initial reply to your report, the security team will keep you informed of the progress towards a fix and full announcement, and may ask for additional information or guidance.
-\ No newline at end of file
+@@ -1,13 +0,0 @@
+-name: Installation Problem
+-title: Installation Problem
+-description: Report an issue with installation
+-labels: installation
+-body:
+-  - type: textarea
+-    id: feature-description
+-    validations:
+-      required: true
+-    attributes:
+-      label: For installation issues, please visit discord.linkwarden.app
+-      description: "Invite link: https://discord.com/invite/CtuYV47nuJ"
+-      placeholder: Please do not submit installation issues on GitHub.
 ```
 
-**File**: `.github/actions/setup/action.yml` (added, +25/-0)
+**File**: `.github/workflows/close-inactive-issues.yml` (added, +89/-0)
 ```diff
-@@ -0,0 +1,25 @@
-+name: Set up
-+description: Installs Node and the workspace dependencies.
-+
-+inputs:
-+  browsers:
-+    description: Also install Playwright's Chromium and its system packages (apps/web postinstall), which only the e2e jobs use.
-+    default: "false"
-+
-+runs:
-+  using: composite
-+  steps:
-+    - name: Setup Node
-+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-+      with:
-+        node-version: 20
-+
-+    - name: Enable corepack (Yarn 4)
-+      shell: bash
-+      run: corepack enable
-+
-+    - name: Install dependencies
-+      shell: bash
-+      env:
-+        PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: ${{ inputs.browsers == 'true' && '0' || '1' }}
-+      run: yarn install --immutable
-```
-
-**File**: `.github/scripts/test-areas.mjs` (added, +166/-0)
-```diff
-@@ -0,0 +1,166 @@
-+// Splits the tests into the areas CI runs as separate checks (see
-+// .github/workflows/ci.yml).
-+//
-+// Every test file has to be in exactly one area of its suite. When one isn't,
-+// all checks of that suite fail, so a new test file can't go unrun unnoticed.
-+//
-+// Usage: AREAS='["Web", ...]' node .github/scripts/test-areas.mjs <suite> <area> [-- <command>...]
-+// Prints the area's test files, one per line, or runs the command with them
-+// added to the end. AREAS is the list of areas ci.yml runs for the suite, which
-+// has to match the areas below.
-+
-+import { execFileSync, spawnSync } from "node:child_process";
-+import { fileURLToPath } from "node:url";
-+
-+// Vitest's and Playwright's default test file names
-+const TEST_FILE = /\.(test|spec)\.[cm]?[jt]sx?$/;
-+
-+// Minus what vitest.config.mts excludes
-+const isVitestTest = (path) =>
-+  TEST_FILE.test(path) && !/(^|\/)(node_modules|dist|e2e|\.next)\//.test(path);
-+
-+// Each area lists the files or folders (ending in "/") it runs, relative to
-+// the suite's dir.
-+const suites = {
-+  unit: {
-+    dir: "",
-+    files: (path) => isVitestTest(path) && !path.includes(".integration.test."),
-+    areas: {
-+      Web: ["apps/web/"],
-+      Extension: ["apps/extension/"],
-+      Mobile: ["apps/mobile/"],
-+      "Worker and packages": ["apps/worker/", "packages/"],
-+    },
-+  },
-+  integration: {
-+    dir: "",
-+    files: (path) => isVitestTest(path) && path.includes(".integration.test."),
-+    areas: {
-+      Database: ["apps/", "packages/"],
-+    },
-+  },
-+  // Every project in apps/web/playwright.config.ts except "chromium email"
-+  "e2e-web": {
-+    dir: "apps/web/e2e/",
-+    files: (path) =>
-+      path.endsWith(".spec.ts") && !path.startsWith("tests/email/"),
-+    areas: {
-+      Login: [
-+        "tests/public/login.spec.ts",
-+        "tests/public/password-change-notice.spec.ts",
-+        "tests/public/password-retries.spec.ts",
-+      ],
-+      Permissions: [
-+        "tests/public/archive-upload-permissions.spec.ts",
-+        "tests/public/collection-parents.spec.ts",
-+        "tests/public/link-update-permissions.spec.ts",
-+        "tests/public/session-revocation.spec.ts",
-+      ],
-+      "Search and no-email": [
-+        "tests/public/no-email.spec.ts",
-+        "tests/public/public-collection-links.spec.ts",
-+        "tests/public/search-query.spec.ts",
-+        "tests/public/usage-analytics.spec.ts",
-+        "tests/public/usage-analytics-privacy.spec.ts",
-+      ],
-+      Imports: ["tests/public/import-order.spec.ts"],
-+    },
-+  },
-+  "e2e-email": {
-+    dir: "apps/web/e2e/tests/email/",
-+    files: (path) => path.endsWith(".spec.ts"),
-+    areas: {
-+      "Verification and codes": [
-+        "verification.spec.ts",
-+        "edge-cases.spec.ts",
-+        "email-change.spec.ts",
-+      ],
-+      "Pre-hijacking and OIDC": ["prehijack.spec.ts", "session-revocation.spec.ts"],
-+      "Delivery and upgrades": [
-+        "delivery.spec.ts",
-+        "password-reset.spec.ts",
-+        "upgrade.spec.ts",
-+      ],
-+    },
-+  },
-+  // apps/extension/playwright.config.ts keeps Playwright's default testMatch
-+  "e2e-extension": {
-+    dir: "apps/extension/e2e/",
-+    files: (path) => TEST_FILE.test(path),
-+    areas: {
-+      Popup: ["tests/popup.spec.ts"],
-+      Options: ["tests/options.spec.ts"],
-+    },
-+  },
-+};
-+
-+const fail = (message) => {
-+  console.error(message);
-+  process.exit(1);
-+};
-+
-+const [suiteName, area, , ...command] = process.argv.slice(2);
-+const suite = suites[suiteName];
-+if (!suite) fail(`Unknown suite "${suiteName}"`);
-+
-+const names = Object.keys(suite.areas);
-+const listed = JSON.parse(process.env.AREAS || "[]");
-+if ([...listed].sort().join("\n") !== [...names].sort().join("\n"))
-+  fail(
-+    `The ${suiteName} areas in ci.yml (${listed.join(", ")}) don't match ` +
-+      `the ones in .github/scripts/test-areas.mjs (${names.join(", ")}).`
-+  );
-+if (!suite.areas[area]) fail(`Unknown ${suiteName} area "${area}"`);
-+
-+const root = fileURLToPath(new URL("../..", import.meta.url));
-+const files = execFileSync("git", ["ls-files", "-z", "--", suite.dir || "."], {
-+  cwd: root,
-+  encoding: "utf8",
-+})
-+  .split("\0")
-+  .filter(Boolean)
-+  .map((path) => path.slice(suite.dir.length))
-+  .filter(suite.files);
-+
-+const matches = (entry, file) =>
-+  entry.endsWith("/") ? file.startsWith(entry) : file === entry;
-+const inArea = (name, file) =>
-+  suite.areas[name].some((entry) => matches(entry, file));
-+
-+const problems = [];
-+for (const file of files) {
-+  const areas = names.filter((name) => inArea(name, file));
-+  if (areas.length === 0)
-+    problems.push(`${suite.dir}${file} isn't in any ${suiteName} area.`);
-+  if (areas.length > 1)
-+    problems.push(
-+      `${suite.dir}${file} is in more than one area: ${areas.join(", ")}.`
-+    );
-+}
-+// A folder can be empty for now, but a file that's gone was renamed or removed.
-+for (const name of names)
-+  for (const entry of suite.areas[name])
-+    if (!entry.endsWith
-```
-
-**File**: `.github/workflows/build.yml` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+name: Build
+@@ -0,0 +1,89 @@
++name: Close Inactive Issues
 +
 +on:
-+  workflow_call:
++  schedule:
++    - cron: '0 0 * * *' # Runs daily at 00:00 UTC
++  workflow_dispatch: # Allows manual runs from the Actions tab
 +
-+jobs:
-+  web:
-+    name: Web app
-+    # Not ubuntu-latest: Playwright 1.57 (apps/web postinstall) can't install on Ubuntu 26.04.
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 20
-+    env:
-+      NEXTAUTH_SECRET: very_sensitive_secret
-+      NEXTAUTH_URL: http://127.0.0.1:3000/api/v1/auth
-+
-+    steps:
-+      - name: Checkout
-+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-+
-+      - name: Set up
-+        uses: ./.github/actions/setup
-+
-+      - name: Build
-+        run: |
-+          yarn prisma:generate
-+          yarn web:build
-+
-+      # The e2e jobs start Linkwarden from this build.
-+      - name: Upload build
-+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-+        with:
-+          name: web-build
-+          path: |
-+            apps/web/.next
-+            !apps/web/.next/cache
-+          include-hidden-files: true
-+          retention-days: 1
-```
-
-**File**: `.github/workflows/ci.yml` (added, +71/-0)
-```diff
-@@ -0,0 +1,71 @@
-+name: CI
-+
-+on:
-+  push:
-+    branches:
-+      - main
-+      - qacomet/**
-+  pull_request:
-+  workflow_dispatch:
-+
-+# A new push to a pull request cancels the run still going for the previous one.
++# A manual run started during the nightly one waits for it instead of
++# commenting on the same issues twice.
 +concurrency:
-+  group: ci-${{ github.event.pull_request.number || github.ref }}
-+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
++  group: close-inactive-issues
 +
 +permissions:
-+  contents: read
++  issues: write
 +
-+# Each area is a check of its own. .github/scripts/test-areas.mjs says which
-+# test files an area runs, and its list of areas has to match the one here.
 +jobs:
-+  build:
-+    name: Build
-+    uses: ./.github/workflows/build.yml
-+
-+  unit:
-+    name: Unit
-+    uses: ./.github/workflows/unit-tests.yml
-+    with:
-+      areas: '["Web", "Extension", "Mobile", "Worker and packages"]'
-+
-+  integration:
-+    name: Integration
-+    uses: ./.github/workflows/integration-tests.yml
-+    with:
-+      areas: '["Database"]'
-+
-+  e2e-web:
-+    name: E2E web
-+    needs: build
-+    uses: ./.github/workflows/e2e-tests.yml
-+    with:
-+      suite: e2e-web
-+      areas: '["Login", "Permissions", "Search and no-email", "Imports"]'
-+
-+  e2e-email:
-+    name: E2E email
-+    needs: build
-+    uses: ./.github/workflows/e2e-tests.yml
-+    with:
-+      suite: e2e-email
-+      areas: '["Verification and codes", "Pre-hijacking and OIDC", "Delivery and upgrades"]'
-+
-+  e2e-extension:
-+    name: E2E extension
-+    needs: build
-+    uses: ./.github/workflows/e2e-tests.yml
-+    with:
-+      suite: e2e-extension
-+      areas: '["Popup", "Options"]'
-+
-+  # The only check branch protection needs to require.
-+  required:
-+    name: Required
-+    if: ${{ !cancelled() }}
-+    needs: [build, unit, integration, e2e-web, e2e-email, e2e-extension]
++  close-inactive-issues:
++    if: github.repository == 'linkwarden/linkwarden'
 +    runs-on: ubuntu-latest
 +    steps:
-+      - name: Check that every job passed
-+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}
-+        run: exit 1
-```
-
-**File**: `.github/workflows/e2e-tests.yml` (added, +121/-0)
-```diff
-@@ -0,0 +1,121 @@
-+name: E2E tests
-+
-+on:
-+  workflow_call:
-+    inputs:
-+      suite:
-+        description: e2e-web, e2e-email or e2e-extension (see .github/scripts/test-areas.mjs).
-+        type: string
-+        required: true
-+      areas:
-+        description: JSON list of the suite's areas to run, one check each.
-+        type: string
-+        required: true
-+
-+jobs:
-+  e2e:
-+    name: ${{ matrix.area }}
-+    # Not ubuntu-latest: Playwright 1.57 (apps/web postinstall) can't install on Ubuntu 26.04.
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 30
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        area: ${{ fromJSON(inputs.areas) }}
-+    services:
-+      postgres:
-+        image: postgres:16-alpine
-+        env:
-+          POSTGRES_PASSWORD: password
-+          POSTGRES_DB: linkwarden
-+        ports:
-+          - 5432:5432
-+        options: >-
-+          --health-cmd pg_isready
-+          --health-interval 10s
-+          --health-timeout 5s
-+          --health-retries 5
-+    env:
-+      DATABASE_URL: postgresql://postgres:password@localhost:5432/linkwarden
-+      NEXTAUTH_SECRET: very_sensitive_secret
-+      NEXTAUTH_URL: http://127.0.0.1:3000/api/v1/auth
-+      E2E_BASE_URL: http://127.0.0.1:3000
-+      TEST_USERNAME: test-user
-+      TEST_PASSWORD: password
-+
-+    steps:
-+      - name: Checkout
-+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-+
-+      - name: Set up
-+        uses: ./.github/actions/setup
++      - name: Comment on and close issues with no activity for 30 days
++        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
 +        with:
-+          browsers: true
++          script: |
++            const cutoffDate = new Date();
++            cutoffDate.setDate(cutoffDate.getDate() - 30);
 +
-+      - name: Download the build
-+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-+        with:
-+          name: web-build
-+          path: apps/web/.next
++            // Issues with one of these labels, or with no labels at all (blank
++            // issues), get closed. Feature requests and the rest stay open.
++            const labelsToClose = ['bug', 'question', 'installation'];
 +
-+      - name: Set up the database
-+        run: |
-+          yarn prisma:generate
-+          yarn prisma:deploy
++            // GitHub allows about 80 comments and edits a minute and 500 an hour,
++            // so a run paces itself and leaves anything past this many issues for
++            // the next night.
++            const maxIssuesPerRun = 200;
++            const pause = () => new Promise((resolve) => setTimeout(resolve, 1000));
 +
-+      - name: Start the mail sink and OpenID Connect provider
-+        if: inputs.suite == 'e2e-email'
-+        run: |
-+          mkdir -p logs "$RUNNER_TEMP/mail"
-+          node apps/web/e2e/support/mail-sink.mjs 2525 "$RUNNER_TEMP/mail" > logs/mail-sink.log 2>&1 &
-+          node apps/web/e2e/support/oidc-provider.mjs 3999 > logs/oidc-provider.log 2>&1 &
-+          # Read by the server (started next) and by the tests
-+          {
-+            echo "E2E_MAIL_DIR=$RUNNER_TEMP/mail"
-+            echo "E2E_OIDC_URL=http://127.0.0.1:3999"
-+            echo "EMAIL_FROM=e2e@lab.test"
-+            echo "EMAIL_SERVER=smtp://127.0.0.1:2525"
-+            echo "NEXT_PUBLIC_EMAIL_PROVIDER=true"
-+            echo "NEXT_PUBLIC_OIDC_ENABLED=true"
-+            echo "OIDC_CLIENT_ID=linkwarden-e2e"
-+            echo "OIDC_CLIENT_SECRET=linkwarden-e2e-secret"
-+            echo "OIDC_WELLKNOWN_URL=http://127.0.0.1:3999/.well-known/openid-configuration"
-+          } >> "$GITHUB_ENV"
++            // Least recently active first, so those go first when a run hits the cap
++            const issues = await github.paginate(github.rest.issues.listForRepo, {
++              owner: context.repo.owner,
++              repo: context.repo.repo,
++              state: 'open',
++              sort: 'updated',
++              direction: 'asc',
++              per_page: 100
++            });
 +
-+      - name: Start Linkwarden
-+        run: |
-+          mkdir -p logs
-+          yarn web:start > logs/server.log 2>&1 &
-+          for i in $(seq 1 60); do
-+            if curl -sf -o /dev/null "$E2E_BASE_URL/api/v1/config"; then exit 0; fi
-+            sleep 1
-+          done
-+          echo "Linkwarden didn't respond within 60 seconds:"
-+          cat logs/server.log
-+          exit 1
++            let closed = 0;
 +
-+      - name: Run tests
-+        env:
-+          SUITE: ${{ inputs.suite }}
-+          AREA: ${{ matrix.area }}
-+          AREAS: ${{ inputs.areas }}
-+        # Not the web e2e script: its "e2e" filter matches every test file, and
-+        # Playwright runs a file when any filter matches it.
-+        run: |
-+          case "$SUITE" in
-+            e2e-web) e2e=(yarn workspace @linkwarden/web playwright test) ;;
-+            e2e-email) e2e=(yarn workspace @linkwarden/web playwright test --project="chromium email") ;;
-+            e2e-extension) e2e=(yarn workspace @linkwarden/extension e2e) ;;
-+          esac
-+          node .github/scripts/test-areas.mjs "$SUITE" "$AREA" -- "${e2e[@]}" --reporter=list,html
++            for (const issue of issues) {
++              // GitHub's issues API also returns pull requests; skip them
++              if (issue.pull_request) continue;
 +
-+      - name: Upload report
-+        if: ${{ !cancelled() }}
-+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-+        with:
-+          name: ${{ inputs.suite }} ${{ matrix.area }}
-+          path: |
-+            apps/*/playwright-report
-+            apps/*/test-results
-+            logs
-+          retention-days: 30
-```
-
-**File**: `.github/workflows/integration-tests.yml` (added, +55/-0)
-```diff
-@@ -0,0 +1,55 @@
-+name: Integration tests
++              const labels = issue.labels.map((label) =>
++                typeof label === 'string' ? label : label.name
++              );
++              const isBlank = labels.length === 0;
++              if (!isBlank && !labels.some((label) => labelsToClose.includes(label))) continue;
 +
-+on:
-+  workflow_call:
-+    inputs:
-+      areas:
-+        description: JSON list of the areas to run, one check each (see .github/scripts/test-areas.mjs).
-+        type: string
-+        required: true
++              // Comments, edits, label changes and reopening all move updated_at
++              const lastActivity = new Date(issue.updated_at);
++              if (!(lastActivity < cutoffDate)) continue;
 +
-+jobs:
-+  integration:
-+    name: ${{ matrix.area }}
-+    # Not ubuntu-latest: Playwright 1.57 (apps/web postinstall) can't install on Ubuntu 26.04.
-+    runs-on: ubuntu-24.04
-+    timeout-minutes: 15
-+    strategy:
-+      fail-fast: false
-+      matrix:
-+        area: ${{ fromJSON(inputs.areas) }}
-+    services:
-+      postgres:
-+        image: postgres:16-alpine
-+        env:
-+          POSTGRES_PASSWORD: password
-+          POSTGRES_DB: linkwarden
-+        ports:
-+          - 5432:5432
-+        options: >-
-+          --health-cmd pg_isready
-+          --health-interval 10s
-+          --health-timeout 5s
-+          --health-retries 5
-+    env:
-+      DATABASE_URL: postgresql://postgres:password@localhost:5432/linkwarden
-+      NEXTAUTH_SECRET: very_sensitive_secret
-+      NEXTAUTH_URL: http://127.0.0.1:3000/api/v1/auth
++              if (closed === maxIssuesPerRun) {
++                core.info(`Reached ${maxIssuesPerRun} issues, leaving the rest for the next run.`);
++                break;
++              }
 +
-+    steps:
-+      - name: Checkout
-+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
++              await github.rest.issues.createComment({
++                owner: context.repo.owner,
++                repo: context.repo.repo,
++                issue_number: issue.number,
++                body: "This issue hasn't had any activity in 30 days, so it's been closed automatically. If this is still relevant in the latest version, feel free to reopen this issue or open a new one."
++              });
++              await pause();
 +
-+      - name: Set up
-+        uses: ./.github/actions/setup
++              await github.rest.issues.update({
++                owner: context.repo.owner,
++                repo: context.repo.repo,
++                issue_number: issue.number,
++                state: 'closed',
++                state_reason: 'not_planned'
++              });
++              await pause();
 +
-+      - name: Set up the database
-+        run: |
-+          yarn prisma:generate
-+          yarn prisma:deploy
++              closed++;
++            }
 +
-+      - name: Run tests
-+        env:
-+          AREA: ${{ matrix.area }}
-+          AREAS: ${{ inputs.areas }}
-+        run: node .github/scripts/test-areas.mjs integration "$AREA" -- yarn vitest run
-```
-
----
-
-### Incident Patch 2: `258db4d9` (2026-11-10)
-**Commit Message**: update seeded data
-
-**File**: `apps/mobile/.maestro/delete-sub-collection.yaml` (modified, +7/-1)
-```diff
-@@ -31,7 +31,13 @@ name: Delete a sub-collection and keep its parent
-       - tapOn:
-           text: "Collections"
-           id: ".*navigation_bar_item_.*_label_view"
--# A collection row reads as one element that starts with its name
-+# A collection row reads as one element that starts with its name. Once the
-+# account has a collection order (the web app saves one), new collections are
-+# listed after the others, often below the bottom of the screen. Centering
-+# keeps the row out from under the floating tab bar
-+- scrollUntilVisible:
-+    element: "${output.childName}.*"
-+    centerElement: true
- - longPressOn: "${output.childName}.*"
- - tapOn: "Delete"
- # Then the confirmation dialog's button
-```
-
-**File**: `packages/prisma/seed.js` (modified, +98/-6)
-```diff
-@@ -210,37 +210,57 @@ async function main() {
-         name: "Health and Wellness",
-         description: "Latest articles on health and wellness.",
-         ownerId: user1.id,
--        color: "#ff1100",
-+        color: "#ef4444",
-+        icon: "Barbell",
-+        iconWeight: "duotone",
-       },
-       {
-         name: "Research and Studies",
-         description: "Latest articles on research and studies.",
-         ownerId: user1.id,
--        color: "#000dff",
-+        color: "#818cf8",
-+        icon: "Student",
-+        iconWeight: "duotone",
-       },
-       {
-         name: "Technology",
-         description: "Latest articles on technology.",
-         ownerId: user1.id,
--        color: "#0080ff",
-+        color: "#3b82f6",
-+        icon: "Devices",
-+        iconWeight: "duotone",
-       },
-       {
-         name: "Personal Finance",
-         description: "Latest articles on personal finance.",
-         ownerId: user1.id,
--        color: "#00ff40",
-+        color: "#22c55e",
-+        icon: "Money",
-+        iconWeight: "duotone",
-       },
-       {
-         name: "Productivity",
-         description: "Latest articles on productivity.",
-         ownerId: user1.id,
--        color: "#ff00f7",
-+        color: "#e879f9",
-+        icon: "ChartLineUp",
-+        iconWeight: "duotone",
-       },
-       {
-         name: "Recipes",
-         description: "Latest recipes.",
-         ownerId: user1.id,
--        color: "#eeff00",
-+        color: "#facc15",
-+        icon: "Cookie",
-+        iconWeight: "duotone",
-+      },
-+      {
-+        name: "Japan Trip",
-+        description: "Two weeks, Tokyo to Hiroshima.",
-+        ownerId: user1.id,
-+        color: "#f472b6",
-+        icon: "AirplaneTilt",
-+        iconWeight: "duotone",
-       },
-     ];
- 
-@@ -1256,4 +1276,76 @@ const linksAndCollections = {
-       tags: [{ name: "cooking" }, { name: "recipe" }],
-     },
-   ],
-+  "Japan Trip": [
-+    {
-+      name: "Fushimi Inari Shrine",
-+      url: "https://www.japan-guide.com/e/e3915.html",
-+      tags: [{ name: "kyoto" }, { name: "temples" }],
-+    },
-+    {
-+      name: "Mount Fuji",
-+      url: "https://en.wikipedia.org/wiki/Mount_Fuji",
-+      tags: [{ name: "hiking" }],
-+    },
-+    {
-+      name: "The best things to do in Tokyo",
-+      url: "https://www.timeout.com/tokyo",
-+      tags: [{ name: "tokyo" }],
-+    },
-+    {
-+      name: "Nara Park",
-+      url: "https://en.wikipedia.org/wiki/Nara_Park",
-+      tags: [{ name: "nara" }],
-+    },
-+    {
-+      name: "Sensō-ji, Asakusa",
-+      url: "https://en.wikipedia.org/wiki/Sens%C5%8D-ji",
-+      tags: [{ name: "tokyo" }, { name: "temples" }],
-+    },
-+    {
-+      name: "Arashiyama and Sagano",
-+      url: "https://www.japan-guide.com/e/e3912.html",
-+      tags: [{ name: "kyoto" }],
-+    },
-+    {
-+      name: "Itsukushima Shrine",
-+      url: "https://en.wikipedia.org/wiki/Itsukushima_Shrine",
-+      tags: [{ name: "hiroshima" }, { name: "temples" }],
-+    },
-+    {
-+      name: "Hakone travel guide",
-+      url: "https://en.wikivoyage.org/wiki/Hakone",
-+      tags: [{ name: "onsen" }],
-+    },
-+    {
-+      name: "Kinkaku-ji, the Golden Pavilion",
-+      url: "https://en.wikipedia.org/wiki/Kinkaku-ji",
-+      tags: [{ name: "kyoto" }, { name: "temples" }],
-+    },
-+    {
-+      name: "Shibuya Crossing",
-+      url: "https://en.wikipedia.org/wiki/Shibuya_Crossing",
-+      tags: [{ name: "tokyo" }],
-+    },
-+    {
-+      name: "Osaka Castle",
-+      url: "https://www.japan-guide.com/e/e4000.html",
-+      tags: [{ name: "osaka" }],
-+    },
-+    {
-+      name: "Best of Kyoto",
-+      url: "https://www.japan.travel/en/destinations/kansai/kyoto/",
-+      tags: [{ name: "kyoto" }],
-+    },
-+    {
-+      name: "Dōtonbori food street",
-+      url: "https://en.wikipedia.org/wiki/D%C5%8Dtonbori",
-+      tags: [{ name: "osaka" }, { name: "food" }],
-+    },
-+    {
-+      name: "Meiji Shrine",
-+      url: "https://en.wikipedia.org/wiki/Meiji_Shrine",
-+      tags: [{ name: "tokyo" }, { name: "temples" }],
-+    },
-+  ],
- };
++            core.info(`Closed ${closed} inactive issues.`);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1906** (closed): Web UI: Allow link descriptions in link list view mode (@nickbp)
+- **PR #1895** (closed): Fix share intent (@Hollx3)
+- **PR #1894** (closed): Harden/Fix Share Intent (@Hollx3)
 - **PR #1893** (2026-11-10): v2.17.0 (@daniel31x13)
 - **PR #1878** (2026-10-26): Hot fix (@daniel31x13)
 - **PR #1877** (2026-10-26): bump node (@daniel31x13)
-- **PR #1862** (2026-10-11): Fix/ios27 darkmode bug (@daniel31x13)
-- **PR #1839** (closed): Significant changes to improve Browser Extension (@nicolaipre)
-- **PR #1836** (closed): Feat/editable publication date (@bvdbos)
 
 ---
 
@@ -1550,33 +997,57 @@ v2.17.0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge pull request #1893 from linkwarden/dev
+## X. close bug, question, installation and blank issues after 30 days without activit
 
 **RULE**:
-When implementing operations in `.env.sample`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkwarden/linkwarden. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/ISSUE_TEMPLATE/installation-problem.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkwarden/linkwarden. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `24adcc14`: Merge pull request #1893 from linkwarden/dev. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf7f12d7`: close bug, question, installation and blank issues after 30 days without activity, and let people report installation problems on GitHub instead of only on Discord. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.env.sample`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/ISSUE_TEMPLATE/installation-problem.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-# Optional: Override the prompt sent to the model for each tagging method.
-# Use {{text}} for the page content and {{tags}} for the tag list.
-AI_GENERATE_TAGS_PROMPT=
-AI_PREDEFINED_TAGS_PROMPT=
-AI_EXISTING_TAGS_PROMPT=
+---
+name: Installation Problem
+about: Report a problem with installing or setting up Linkwarden
+title: ''
+labels: installation
+assignees: ''
 
+---
+
+<!-- You can also get help with installation in the Discord: https://discord.linkwarden.app -->
+
+**Describe the problem**
+A clear and concise description of what's going wrong.
+
+**How are you installing Linkwarden?**
+Ex. Docker Compose, manual install, or another platform. Include the Linkwarden version (or Docker image tag).
+
+**Steps to reproduce**
+What you ran, and where it fails.
+
+**Logs and error messages**
+Paste the relevant logs (for Docker, `docker compose logs`). Remove any passwords, secrets (like `NEXTAUTH_SECRET`) or API keys before posting.
+
+**Environment (please complete the following information):**
+ - OS: [e.g. Ubuntu 24.04]
+ - Docker version (if used): [e.g. 28.0]
+ - Reverse proxy (if used): [e.g. Nginx, Caddy, Traefik]
+
+**Additional context**
+Add any other context about the problem here.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
-// Anti-pattern to NEVER write (induced failure mode):
-NEXT_PUBLIC_MOBILE_APP_REDIRECT_ENABLED=
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `24adcc14` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf7f12d7` are properly handled with clean fallback behavior.

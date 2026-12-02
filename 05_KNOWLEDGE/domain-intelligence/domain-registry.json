@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T06:04:42.626Z",
-  "total_records": 3137,
+  "last_updated": "2026-12-02T06:15:24.231Z",
+  "total_records": 3139,
   "domains": {
     "A": {
       "total": 30,
@@ -1386,7 +1386,7 @@
       ]
     },
     "G": {
-      "total": 519,
+      "total": 521,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1906,7 +1906,9 @@
         "domain_intelligence-architecture-intelligence-lingodotdev-lingo-dev-core-invariants",
         "domain_intelligence-architecture-intelligence-lingodotdev-lingo-dev-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-different-ai-openwork-core-invariants",
-        "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-core-invariants",
+        "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-learnings-core-invariants"
       ]
     },
     "H": {
@@ -12726,8 +12728,8 @@
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "repository": "gardener/gardener",
-      "content_hash": "17766c9537eafc12257826d25c5f9bbab5ba1bd003136cc6cb2fe5199319cb5b",
-      "created_at": "2026-12-01T12:14:20.313Z"
+      "content_hash": "7782d61fb878e9e8a51fa8ca1a5d3bbf500d162887df328be7b6fce25e05c8f0",
+      "created_at": "2026-12-02T06:15:10.961Z"
     },
     "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-openai-whisper-large-v3-core-invariants",
@@ -12821,8 +12823,8 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-learnings-deployment-operations-intelligence-gardener-gardener.md",
       "repository": "gardener-gardener-learnings",
-      "content_hash": "11641d67afbd9152ef6c14d4dad3e30e9dc52fa214adbad6ffc56bc2e4a15b46",
-      "created_at": "2026-12-01T12:14:25.603Z"
+      "content_hash": "eb72ccaf467ea7072f331c5d3f6b453a129a044caec97fddecf4dee046028bcb",
+      "created_at": "2026-12-02T06:15:24.231Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-lfm3-1-7b-uncensored-gguf-core-invari",
@@ -16216,8 +16218,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "f9b3823576bae62f6b9a7631cfeef443490b536623aa631a47b780ad94a9e67d",
-      "created_at": "2026-12-01T20:09:54.411Z"
+      "content_hash": "35f26a944fc570de741533d430237051dd60a8746c1aef2c254fc3c47cc94a7a",
+      "created_at": "2026-12-02T06:15:18.327Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -18658,8 +18660,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-research-knowledge-intelligence-qwen-qwen3-4b-core-invariants.md",
       "repository": "Qwen/Qwen3-4B",
-      "content_hash": "530ce7eaa5846f89891452ba85d5164179b70bde2fe55dd23c24ea138f516769",
-      "created_at": "2026-11-30T21:26:14.599Z"
+      "content_hash": "28a97449042a8322f01ed702b17e70b5f076ef7ef21e08c33e7370abb63bc4bd",
+      "created_at": "2026-12-02T06:15:00.160Z"
     },
     "DOM-D-B7601B75": {
       "record_id": "DOM-D-B7601B75",
@@ -18709,8 +18711,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-4b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-4b-lear.md",
       "repository": "hf-qwen-qwen3-4b-learnings",
-      "content_hash": "6a0e14bbb4150450502995318d435dfbb82bd2ff497010f8aac68563850030be",
-      "created_at": "2026-11-30T21:26:28.717Z"
+      "content_hash": "6d91eb9249c4a01bc20990f2cbcd8313b9557a0ee30e4c896739e968d139d5ed",
+      "created_at": "2026-12-02T06:15:21.784Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-learnings-core-invariants",
@@ -53980,6 +53982,24 @@
       "repository": "str4d-rage-learnings",
       "content_hash": "57d4f4bc40992d34098c7c13a3a5e91b99a2ac3b97c020e1397322447b61fe8d",
       "created_at": "2026-12-02T06:04:39.788Z"
+    },
+    "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: linkwarden/linkwarden Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkwarden-linkwarden-architecture-intelligence-linkwarden-linkwarden-core-invar.md",
+      "repository": "linkwarden/linkwarden",
+      "content_hash": "a2bc46f1d379ef52c2ae16e82d80c13797d1d1656edbc0494c783ace5979e63d",
+      "created_at": "2026-12-02T06:15:07.722Z"
+    },
+    "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: linkwarden-linkwarden-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkwarden-linkwarden-learnings-architecture-intelligence-linkwarden-linkwarden-.md",
+      "repository": "linkwarden-linkwarden-learnings",
+      "content_hash": "c323a739286c0607d37e820653d6d897f6953eef9391aa796a2cda48ac380a8f",
+      "created_at": "2026-12-02T06:15:22.729Z"
     }
   }
 }

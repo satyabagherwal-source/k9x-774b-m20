@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T06:04:42.366Z",
+  "last_updated": "2026-12-02T06:15:24.027Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92963,6 +92963,57 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
       "domain_letter": "G"
+    },
+    {
+      "id": "CD-EVTW",
+      "directive_title": "close bug, question, installation and blank issues after 30 days without activit",
+      "source_repo": "linkwarden-linkwarden-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EVTW-close-bug-question-installation-and-blank-issues-after-30-days-without-activit.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-EWZE",
+      "directive_title": "`.spec.networks.blockCIDRs` field path in network policies doc",
+      "source_repo": "gardener-gardener-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-EWZE-spec-networks-blockcidrs-field-path-in-network-policies-doc.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-ESF7",
+      "directive_title": "Use unprefixed interpolation in ARC dataset",
+      "source_repo": "NucleoidAI/Nucleoid",
+      "source_commit": "2744de5d",
+      "staged_file": "11_INBOX/candidate-directives/CD-ESF7-use-unprefixed-interpolation-in-arc-dataset.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-54D722",
+      "directive_title": "close bug, question, installation and blank issues after 30 days without activit",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "linkwarden-linkwarden",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-54D722-close-bug-question-installation-and-blan.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-03EBF0",
+      "directive_title": "`.spec.networks.blockCIDRs` field path in network policies doc",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "gardener-gardener",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-03EBF0--spec-networks-blockcidrs-field-path-in-.md",
+      "staged_date": "2026-12-02"
     }
   ]
 }

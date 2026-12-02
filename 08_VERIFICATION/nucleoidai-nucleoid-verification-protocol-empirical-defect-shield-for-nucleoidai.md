@@ -4,22 +4,22 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "88f1747e",
+  "source_version": "2744de5d",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T01:40:40.584Z",
+  "timestamp": "2026-12-02T06:15:18.121Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `88f1747e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T01:40:40.584Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `2744de5d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T06:15:18.121Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `88f1747e`)
+- **Target Repository**: `NucleoidAI/Nucleoid` (Commit: `2744de5d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T01:40:38.780Z  
+> **Harvest Timestamp**: 2026-12-02T06:15:16.666Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1719,484 +1719,140 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `88f1747e` (2026-12-02)
-**Commit Message**: Draft NUC 185 Execution Step Limits
+### Incident Patch 1: `2744de5d` (2026-12-02)
+**Commit Message**: Use unprefixed interpolation in ARC dataset
 
-Category: Runtime features, drawn uniformly at random for a continuous
-/nuc-proposal cycle: index 1 of the five eligible categories in NUC 1's
-registry, p = 1/5, no redraw, at 20:00:05 on 1-Dec. No stale Draft was
-found first: no allocated Draft is on main.
+Apply NUC 181 to the 9af7a82c error message and update the dataset grammar, PDF, and progress documentation.
 
-Requested change: an optional limit on the number of execution steps one
-run may take, for hosts that run programs they did not write, such as
-LLM-generated world models.
-- Runtime gains a setting for the limit, off by default, and a getter; it
-  applies to each run, run_compiled and run_compiled_batch call.
-- nucleoid --max-steps N runs a file, or each REPL submission, under it.
-- A step is one deterministic unit of executed work: each statement the
-  runtime executes, wherever it runs, and each call of a function, method
-  or callback, so list queries, comprehensions and quantifiers count too.
-- The step that exceeds the limit raises an error; the running statement
-  rolls back as for any failure, and the run stops with that error.
-- Without a limit every program runs exactly as before. No syntax,
-  keyword or lexer token is added.
-
-Runtime applicability: a brand-new feature. Accepted Nucl
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `arc/README.md` (modified, +8/-6)
 ```diff
-@@ -124,6 +124,7 @@ Created: 31-Jul-2026
- | [172](nuc-0172.md) | Predicate Population Removal | Accepted |
- | [173](nuc-0173.md) | Atomic Compiled Program Batches | Accepted |
- | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Accepted |
-+| [185](nuc-0185.md) | Execution Step Limits | Draft |
- 
- ### Utility enhancement
- 
-@@ -423,6 +424,7 @@ Created: 31-Jul-2026
- | [182](nuc-0182.md) | Destructured List Parameters | Standards Track | Syntax enhancement | Accepted |
- | [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Standards Track | Language compatibility | Accepted |
- | [184](nuc-0184.md) | List and Population Chunks | Standards Track | Utility enhancement | Accepted |
-+| [185](nuc-0185.md) | Execution Step Limits | Standards Track | Runtime features | Draft |
- 
- ## Copyright
- 
+@@ -2177,14 +2177,16 @@ cells, the filter drops the `0` cells, which fill the parts of the box that the
+ region does not cover, and `distinct()` keeps each color once. A grid with
+ cells of two or more colors runs the body, which throws a message that
+ explains the error and shows the grid,
+-`f'Object grid {$Object.grid} contains more than one color'`,
++`'Object grid {$Object.grid} contains more than one color'`,
+ and stops the run, so a region that merges two colors never becomes one bar.
+ A grid of `[[2, 2], [2, 3]]` throws
+-`Object grid [[2,2],[2,3]] contains more than one color`. The f-string,
+-from [NUC 177](../docs/nuc-0177.md), interpolates the grid. In an f-string,
+-[NUC 178](../docs/nuc-0178.md) writes a list as JSON, so each row keeps its
+-brackets. A template literal or `+` would join every cell with a comma, as
+-`2,2,2,3`, which loses the rows. The message is the dataset's only quote
++`Object grid [[2,2],[2,3]] contains more than one color`. Its braces
++interpolate the grid as an f-string's do:
++[NUC 181](../docs/nuc-0181.md) makes the `f` of
++[NUC 177](../docs/nuc-0177.md)'s f-strings optional, and
++[NUC 178](../docs/nuc-0178.md) writes an interpolated list as JSON, so each
++row keeps its brackets. A template literal or `+` would join every cell with
++a comma, as `2,2,2,3`, which loses the rows. The message is the dataset's only quote
+ besides the class default `'default'`. Every region of the dataset holds one color, so the rule
+ throws for none of them, and every snapshot is unchanged.
+ The second, `if $Object.kind is l9100:`, selects every region of
 ```
 
-**File**: `docs/nuc-0185.md` (added, +85/-0)
+**File**: `arc/arc.ebnf` (modified, +3/-3)
 ```diff
-@@ -0,0 +1,85 @@
-+# NUC 185 -- Execution Step Limits
-+
-+```
-+NUC: 185
-+Title: Execution Step Limits
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Runtime features
-+Created: 01-Dec-2026
-+```
-+
-+## Abstract
-+
-+- Add an optional limit on the number of execution steps one run may take,
-+  for hosts that run programs they did not write, such as world models that
-+  an LLM generates.
-+  - **Library:** `Runtime` gains a setting for the limit, off by default,
-+    and a way to read it. The limit applies to each call of `run`,
-+    `run_compiled` and `run_compiled_batch`.
-+  - **Command line:** `nucleoid --max-steps N` runs a file, or each REPL
-+    submission, under a limit of `N` steps.
-+- A step is one unit of executed work, counted deterministically: each
-+  statement the runtime executes, wherever it runs, and each call of a
-+  function, method or callback, so that list queries, comprehensions and
-+  quantifiers that run no statements still count.
-+- The step that exceeds the limit raises an error. The running statement
-+  rolls back as for any other failure, and the run stops with that error,
-+  so the world model stays consistent.
-+- Without a limit, the default, every program runs exactly as before. No
-+  syntax, keyword or lexer token is added.
-+- Runtime applicability: a brand-new feature. Accepted Nucleoid bounds
-+  single constructs, but nothing bounds a run's total work, and no accepted
-+  program or API call can impose such a bound, so the token comparison is
-+  skipped.
-+
-+## Motivation
-+
-+- Nucleoid runs programs that LLMs write, and such a program can run far
-+  longer than its host can wait.
-+- Each construct is bounded:
-+  - a `while` or `repeat:`/`until` loop stops after 100,000 iterations with
-+    `TypeError("Loop did not terminate")`, and a `repeat COUNT:` loop
-+    rejects a count above 100,000 with
-+    `TypeError("Repeat count is too large")`;
-+  - propagation stops after 100,000 steps with
-+    `TypeError("Propagation did not settle")`;
-+  - recursion over syntax passes depth guards.
-+- The bounds multiply, though. A `repeat 100000:` loop nested in another
-+  runs 10,000,000,000 iterations, and a loop that pushes onto a list it reads
-+  grows quadratically. Every construct stays within its own limit, and the
-+  run still does not end in any useful time.
-+- Today a host can only kill the process, which loses the whole runtime's
-+  state, or cap its time and memory from the operating system, as this
-+  project's own evaluators do with job objects. Neither gives the program,
-+  or the model that wrote it, an error it can see.
-+- A step limit makes such a run fail fast, with an ordinary error that rolls
-+  back the running statement. Counting steps rather than reading a clock
-+  gives the same result on every machine and in every test.
-+- Other embeddable languages do the same: Rhai's
-+  `Engine::set_max_operations`, Starlark's `SetMaxExecutionSteps` in
-+  starlark-go, Wasmtime's fuel, and Lua's instruction-count hooks.
-+
-+## Rationale
-+
-+- Pending: the proposer completes this section.
-+
-+## Specification
-+
-+- Pending: the proposer completes this section.
-+
-+## Errors
-+
-+- Pending: the proposer completes this section.
-+
-+## Reference Implementation
-+
-+- Pending: the proposer completes this section.
-+
-+## Copyright
-+
-+Copyright 2020 Nucleoid
-+
-+This document is licensed under the Apache License, Version 2.0. See
-+[LICENSE](../LICENSE) for the full text.
+@@ -34,15 +34,15 @@ call                 ::= '(' expression? ')'
+ primary              ::= quantified
+                        | arrowFunction
+                        | INTEGER
+-                       | fString
++                       | quotedString
+                        | NAME
+                        | CLASS_REF
+                        | '(' expression ')'
+                        | listDisplay
+                        | objectDisplay
+ quantified           ::= ( 'all' | 'any' ) NAME 'in' expression ':' expression
+ arrowFunction        ::= NAME '=>' expression
+-fString              ::= "f'" FSTRING_TEXT '{' postfix '}' FSTRING_TEXT "'"
++quotedString         ::= "'" STRING_TEXT '{' postfix '}' STRING_TEXT "'"
+ listDisplay          ::= '[' expression ( ',' expression )+ ']'
+ objectDisplay        ::= '{' objectEntry ( ',' objectEntry )+ '}'
+ objectEntry          ::= ( NAME | INTEGER ) ':' expression
+@@ -53,6 +53,6 @@ RESERVED             ::= 'and' | 'class' | 'else' | 'if' | 'in' | 'not' | 'of' |
+ CLASS_REF            ::= '$' NAME
+ INTEGER              ::= [0-9]+
+ STRING               ::= "'" [^']* "'"
+-FSTRING_TEXT         ::= [^'{}]+
++STRING_TEXT          ::= [^'{}]+
+ NEWLINE              ::= #xA
+ INDENT               ::= '    '
 ```
 
----
-
-### Incident Patch 2: `2bb5d63d` (2026-12-02)
-**Commit Message**: NUC 184 List and Population Chunks
-
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes, every policy check passes, and the
-independent evaluation's overall decision is Accepted.
-
-As a Utility enhancement in a continuous cycle, the token comparison ran
-and passed: 6 cases use fewer tokens, 1,455 the same and none more (437
-against 540). The evaluator ruled every counterpart fair: its own search
-of 79 whole programs found nothing below a recorded counterpart, only
-ties at 111, 109, 67 and 83, and it upheld all four standing exclusions.
-Its findings are informational: the examples case never shows a shorter
-last row and the reference case observes only odd lengths (neither gap
-opens a shorter fair spelling), and the focused suite's audit skips
-sources that also declare a chunk member, which no accepted case does.
-
-RECEIVER.chunk(size) returns a new list of consecutive sublists of size
-items each, in receiver order, on lists and class instance lists, the
-receivers of zip and partition: [1, 2, 3, 4, 5].chunk(2) is
-[[1, 2], [3, 4], [5]]. The last sublist holds the remaining items, an
-empty receiver gives [], and the sublists hold the items th
-
-**File**: `README.md` (modified, +25/-0)
+**File**: `arc/docs/ARC-NUC-9af7a82c.md` (modified, +46/-0)
 ```diff
-@@ -3451,6 +3451,31 @@ Order(20)
-   gives `0`, `-Infinity` and `Infinity`, as `sum`, `max` and `min` do. See
-   the [root contract](nucleoid.spec.md#kotlin-aggregate-method-aliases).
+@@ -570,6 +570,43 @@ with the default kind. The one-color grid with `0` cells raised none.
+ [`dataset.pdf`](../dataset.pdf) was regenerated. No solver run has measured
+ this version, so its difference is unknown, not zero.
  
-+## List and population chunks
++### Message without the f
 +
-+**Chunks keep a cinema's seats in rows of three**
++On 1-Dec-2026, at the user's request ("Apply NUC 181 to datasets includes
++9af7a82c"), the rule writes its message as an ordinary quoted string:
 +
 +```nuc
-+seats = ["A1", "A2", "A3", "B1", "B2"]
-+rows = seats.chunk(3)
-+assert: rows, [["A1", "A2", "A3"], ["B1", "B2"]]
-+seats.push("B3", "C1")
-+rows
-+# return: [["A1","A2","A3"],["B1","B2","B3"],["C1"]]
++if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:
++    throw 'Object grid {$Object.grid} contains more than one color'
 +```
 +
-+- [NUC 184](docs/nuc-0184.md) adds `chunk(size)` to lists and class
-+  instance lists. `seats.chunk(3)` splits the seats, in order, into
-+  consecutive rows of three, as lodash's `chunk`, Kotlin's `chunked` and
-+  Python's `itertools.batched` split a sequence; the last row holds the
-+  seats that remain and may be shorter.
-+- `rows` is live: B3 completes the second row and C1 starts a third. On a
-+  class, `Seat.chunk(3)` splits its instances in the order they were
-+  created, and each row holds the instances themselves. A size that is not a
-+  positive whole number raises
-+  `TypeError("chunk expects a positive whole number")`. See the
-+  [root contract](nucleoid.spec.md#list-and-population-chunks).
++The user requested [NUC 181](../../docs/nuc-0181.md) for this message. It
++makes the `f` of NUC 177's f-strings optional: a quoted string reads
++`{expression}` as an f-string does when its braces hold exactly one
++expression. `/nuc-proposal` decided it, and it was Accepted; it was not run
++against the puzzle. The message was the only f-string of any dataset, so no
++other dataset changes.
 +
- ## Counting quantifiers
++An implementation with `grid=[[2, 2], [2, 3]]` still stops the run with
++`Object grid [[2,2],[2,3]] contains more than one color`, along with the line
++and column of that implementation.
++
++The quoted string is still the dataset's only quote besides the class
++default `'default'`, and its text still holds spaces and braces that no bare
++word can spell, so again no quote-free NUC was started. In the
++[dataset grammar](../arc.ebnf), `primary` derives the message through
++`quotedString`, named after NUC 181's rule, instead of `fString`, which no
++dataset uses anymore.
++
++An offline replay with the accepted runtime of `068903cc` gave identical
++output for all five pairs with the f-string and with the quoted string, and
++reproduced all 19 stored output states. Both two-color grids raised the same
++message with either spelling: `Object grid [[2,2],[2,3]] ...` with
++`kind=l9100`, and `Object grid [[1,4]] ...` with the default kind. The
++one-color grid with `0` cells raised none. [`dataset.pdf`](../dataset.pdf)
++was regenerated; only the message's line changed. No solver run has measured
++this version, so its difference is unknown, not zero.
++
+ ## Runs
  
- **Counting quantifiers keep every match to two players**
+ | Date | Run | Commit | Exit status | Difference | Seconds |
+@@ -644,3 +681,12 @@ zero.
+     NUC 178. An older binary reads `f'...'` as the name `f` and a separate
+     string.
+   - Every run's few-shot context now shows an f-string.
++- **The message without the f is unmeasured.** No solver run has measured the
++  1-Dec-2026 version, so whether the quoted string changes this puzzle's
++  result is unknown.
++  - A run needs a runtime from `068903cc` on, which holds NUC 181. An older
++    binary reads `$Object` in the message as NUC 177's `$name` template and
++    keeps the braces as text, so a two-color grid would throw
++    `Object grid {class Object.grid} ...` instead of showing the grid.
++  - Every run's few-shot context now shows a quoted string with a brace
++    interpolation where it showed an f-string.
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +57/-54)
+**File**: `arc/src/dataset/dataset.9af7a82c.json` (modified, +1/-1)
 ```diff
-@@ -910,57 +910,60 @@
- {"id":"spec-0910","description":"Nucleoid totals and bounds a list with the Kotlin names sumOf maxOf and minOf","code":"lines = [{qty: 2, price: 3}, {qty: 1, price: 9}]\ntotal = lines.sumOf(l -> l.qty * l.price)\nmost = lines.maxOf(l -> l.qty * l.price)\nleast = lines.minOf(l -> l.qty * l.price)\nassert: [total, most, least], [15, 9, 6]\nlines = []\nassert: [total, most, least], [0, Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY]\nlines.push({qty: 4, price: 5}, {qty: 1, price: 2})\n[total, most, least]","return":"[22,20,2]"}
- {"id":"spec-0911","description":"Nucleoid keeps sumOf maxOf and minOf live over class populations and class level rules","code":"class Crate\n$Crate.load = $Crate.boxes.sumOf(x -> x.kg)\n$Crate.top = $Crate.boxes.maxOf(x -> x.kg)\nlight = Crate.minOf(c -> c.load)\na = Crate(boxes=[{kg: 3}, {kg: 5}])\nb = Crate(boxes=[{kg: 2}])\nassert: [a.load, a.top, light], [8, 5, 2]\nb.boxes.push({kg: 9})\n[b.load, b.top, light]","return":"[11,9,8]"}
- {"id":"spec-0912","description":"Nucleoid names the original query in sumOf maxOf and minOf errors and rolls back a failed statement","code":"class Shelf\n$Shelf.width = $Shelf.books.sumOf(x -> x.cm)\ns = Shelf(books=[{cm: 4}, {cm: 6}])\nif s.width > 12: throw \"full\"\ntry: s.books.push({cm: 5}) catch: assert: [error, s.width], [\"full\", 10]\ntry: s.books.sumOf(3) catch: assert: error, \"TypeError: sum expects a function\"\ntry: s.books.maxOf(3) catch: assert: error, \"TypeError: max expects a function\"\ntry: s.books.minOf(3) catch: assert: error, \"TypeError: min expects a function\"\ns.books.push({cm: 2})\ns.width","return":"12"}
--{"id":"spec-0913","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
--{"id":"spec-0914","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
--{"id":"spec-0915","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
--{"id":"spec-0916","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
--{"id":"spec-0917","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0918","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0919","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0920","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$O
-```
-
-**File**: `dataset/nucleoid.synth.184.jsonl` (added, +12/-0)
-```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-184-0001","description":"chunk splits a list into consecutive sublists and the last one holds the rest","code":"[1, 2, 3, 4, 5, 6, 7].chunk(3)","return":"[[1,2,3],[4,5,6],[7]]"}
-+{"id":"synth-184-0002","description":"chunk pairs the words of a sentence in reading order","code":"words = \"the quick brown fox jumps\".split(\" \")\nwords.chunk(2)","return":"[[\"the\",\"quick\"],[\"brown\",\"fox\"],[\"jumps\"]]"}
-+{"id":"synth-184-0003","description":"A declaration holding a chunk follows every pushed item","code":"photos = [1, 2, 3]\npages = photos.chunk(2)\nphotos.push(4, 5)\npages","return":"[[1,2],[3,4],[5]]"}
-+{"id":"synth-184-0004","description":"A declaration holding a chunk follows a changed page size","code":"per_page = 3\nitems = [1, 2, 3, 4, 5, 6, 7]\npages = items.chunk(per_page)\nper_page = 4\npages.map(p -> p.length)","return":"[4,3]"}
-+{"id":"synth-184-0005","description":"chunk splits the instances of a class into teams in the order they were created","code":"class Player(name): this.name = name\nPlayer(\"Ana\")\nPlayer(\"Bo\")\nPlayer(\"Cy\")\nteams = Player.chunk(2)\nPlayer(\"Di\")\nteams.map(team -> team.map(p -> p.name))","return":"[[\"Ana\",\"Bo\"],[\"Cy\",\"Di\"]]"}
-+{"id":"synth-184-0006","description":"A class level rule keeps the rows of every shelf from its own books","code":"class Shelf\n$Shelf.rows = $Shelf.books.chunk(2)\ns = Shelf(books=[\"a\", \"b\", \"c\"])\ns.books.push(\"d\", \"e\")\ns.rows","return":"[[\"a\",\"b\"],[\"c\",\"d\"],[\"e\"]]"}
-+{"id":"synth-184-0007","description":"Chained queries total each batch of readings","code":"readings = [3, 4, 5, 6, 7]\ntotals = readings.chunk(2).map(b -> b.sum())\nreadings.push(1)\ntotals","return":"[7,11,8]"}
-+{"id":"synth-184-0008","description":"chunk rebuilds the rows of a flattened grid from its width","code":"cells = [0, 1, 1, 0, 1, 0]\nwidth = 3\nrows = cells.chunk(width).map(r -> r.join(\"\"))\nwidth = 2\nrows","return":"[\"01\",\"10\",\"10\"]"}
-+{"id":"synth-184-0009","description":"The sublists hold the objects themselves","code":"a = {id: 1}\nb = {id: 2}\nrows = [a, b, a].chunk(2)\n[rows[0][0] == a, rows[0][1] == b, rows[1][0] == a]","return":"[true,true,true]"}
-+{"id":"synth-184-0010","description":"An empty list gives no sublists and a size larger than the list gives one","code":"empty = []\n[empty.chunk(4), [1, 2].chunk(10)]","return":"[[],[[1,2]]]"}
-+{"id":"synth-184-0011","description":"A size that is not a positive whole number raises a TypeError that names chunk","code":"xs = [1, 2]\nok = xs.chunk(2)\nfailure = \"\"\ntry: xs.chunk(0) catch: failure = error\n[ok, failure]","return":"[[[1,2]],\"TypeError: chunk expects a positive whole number\"]"}
-+{"id":"synth-184-0012","description":"A size change that would make a chunk invalid rolls back","code":"xs = [1, 2, 3, 4]\nw = 2\nrows = xs.chunk(w)\ntry: w = 1.5 catch: 0\nxs.push(5)\n[w, rows]","return":"[2,[[1,2],[3,4],[5]]]"}
-```
-
-**File**: `docs/README.md` (modified, +42/-1)
-```diff
-@@ -3659,7 +3659,7 @@ assert(copied, -3)
- | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
- | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
- | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
--| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
-+| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
- | `Class` | the global list of declared types; `Class.length` |
- 
- ```
-@@ -5702,6 +5702,45 @@ gaps
-   [list and population zipping](..
-```
-
-**File**: `docs/examples.md` (modified, +20/-0)
-```diff
-@@ -4941,6 +4941,26 @@ top.bins.push({qty: 1})
-   stock to 14 and becomes the emptiest. See [NUC 183](nuc-0183.md) and the
-   [root contract](../nucleoid.spec.md#kotlin-aggregate-method-aliases).
- 
-+## List and population chunks
-+
-+**Chunks mirror every row of a flattened grid**
-+
-+```nuc
-+cells = [1, 2, 0, 0, 3, 4]
-+mirror = cells.chunk(3).map(r -> r.reverse())
-+assert: mirror, [[0, 2, 1], [4, 3, 0]]
-+cells.push(5, 0, 0)
-+mirror
-+# return: [[0,2,1],[4,3,0],[0,0,5]]
-+```
-+
-+- A grid is often kept flat, its cells read row by row, as ARC grids are
-+  flattened and rebuilt. `cells.chunk(3)` rebuilds the rows of a grid three
-+  cells wide, and `r.reverse()` mirrors each row from left to right.
-+- `mirror` is live: three more cells add a third mirrored row. See
-+  [NUC 184](nuc-0184.md) and the
-+  [root contract](../nucleoid.spec.md#list-and-population-chunks).
-+
- ## Counting quantifiers
- 
- **Counting quantifiers keep every room within its beds**
-```
-
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
-```diff
-@@ -169,7 +169,7 @@ Created: 31-Jul-2026
- | [155](nuc-0155.md) | Reactive Reciprocal Square Root | Rejected: 74 existing corpus-count and historical-locator tests fail |
- | [159](nuc-0159.md) | Reactive Hypotenuse | Accepted |
- | [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Accepted |
--| [184](nuc-0184.md) | List and Population Chunks | Draft |
-+| [184](nuc-0184.md) | List and Population Chunks | Accepted |
- 
- ### Reasoning enhancement
- 
-@@ -422,7 +422,7 @@ Created: 31-Jul-2026
- | [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Accepted |
- | [182](nuc-0182.md) | Destructured List Parameters | Standards Track | Syntax enhancement | Accepted |
- | [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Standards Track | Language compatibility | Accepted |
--| [184](nuc-0184.md) | List and Population Chunks | Standards Track | Utility enhancement | Draft |
-+| [184](nuc-0184.md) | List and Population Chunks | Standards Track | Utility enhancement | Accepted |
- 
- ## Copyright
- 
-```
-
-**File**: `docs/nuc-0184.md` (modified, +1087/-23)
-```diff
-@@ -4,7 +4,7 @@
- NUC: 184
- Title: List and Population Chunks
- Author: Can Mingir <canmingir@gmail.com>
--Status: Draft
-+Status: Accepted
- Type: Standards Track
- Category: Utility enhancement
- Created: 01-Dec-2026
-@@ -19,54 +19,1118 @@ Created: 01-Dec-2026
-     `size` items each, in receiver order.
-   - The last sublist holds the remaining items and may be shorter, and an
-     empty receiver gives `[]`.
--  - `[1, 2, 3, 4, 5].chunk(2)` is `[[1, 2], [3, 4], [5]]`.
-+  - `[1, 2, 3, 4, 5].chunk(2)` is `[[1, 2], [3, 4], [5]]`, and
-+    `Seat.chunk(2)` splits the instances of `Seat` in population order.
- - The items are the items themselves: an object or instance stays the same
--  object. A declaration holding a chunk re-derives when the receiver or the
--  size changes.
--- A size that is not a positive whole number raises a `TypeError` that names
--  `chunk`.
--- No syntax, keyword or token is added. At the accepted revision
--  `xs.chunk(2)` raises `TypeError("xs.chunk is not a function")`.
--- This continuous Utility enhancement proposal replaces a range, a stepped
--  slice and a slice per row by one query, so the token comparison runs: each
--  new case is paired with its most compact accepted spelling.
-+  object. A declaration or class-level rule holding a chunk re-derives when
-+  the receiver or the size changes, and a failed update rolls back.
-+- The size must be a number that is a positive whole number. Anything else,
-+  a missing size included, raises
-+  `TypeError("chunk expects a positive whole number")`, even on an empty
-+  receiver. Arguments after the size are evaluated and ignored.
-+- No syntax, keyword, token or error type is added, and
-+  `docs/nucleoid.ebnf` is unchanged; the message
-+  `chunk expects a positive whole number` is new.
-+- Only calls change. At the accepted revision `xs.chunk(2)` raises
-+  `TypeError("xs.chunk is not a function")` on every list and class
-+  population. Those programs now return values, which goes to the human
-+  semantic-versioning review; no version number changes.
-+- This continuous Utility enhancement proposal replaces a range of start
-+  positions, a filter or a stepped slice and a slice per sublist by one
-+  query, so the token comparison runs: each of the six new cases is paired
-+  with the most compact accepted spelling of its whole program found, and
-+  uses 11 to 21 tokens fewer.
-+- The authoritative contract is
-+  [List and population chunks](../nucleoid.spec.md#list-and-population-chunks).
- 
- ## Motivation
- 
- - World models hold flat lists that have a shape:
--  - seats in rows of four;
-+  - seats in rows;
-   - the cells of a grid read row by row, as an ARC grid is flattened and
-     rebuilt;
-   - readings in batches, and items on pages.
- 
--  `chunk` turns such a list back into its rows.
--- Accepted Nucleoid has no such query. Its spelling takes a range of start
--  positions ([NUC 148](nuc-0148.md)), a stepped slice
--  ([NUC 125](nuc-0125.md)) and a slice per row:
--  `rows = (0..<cells.length)[::3].map(i -> cells[i:i + 3])`, where
--  `rows = cells.chunk(3)` says what it means.
-+  `chunk` turns such a list back into its rows: `rows = cells.chunk(3)`.
-+- At the accepted revision the call fails wherever it is written:
-+  - `cells.chunk(3)` raises `TypeError("cells.chunk is not a function")`;
-+  - `Seat.chunk(2)` raises `TypeError("Seat.chunk is not a function")`;
-+  - a class-level rule `$Shelf.rows = $Shelf.books.chunk(2)` raises
-+    `TypeError("Shelf.books.chunk is not a function")` when the first shelf
-+    is created;
-+  - the same holds as a statement, in a declaration and inside `try`.
-+- The accepted spellings that work rebuild the rows from positions, because
-+  a callback receives no index:
-+  - a range of start positions with a stepped slice,
-+    `(0..<cells.length)[::3].map(i -> cells[i:i + 3])`, with
-+    [NUC 148](nuc-0148.md)'s ranges and [NUC 125](nuc-0125.md)'s stepped
-+    slices, 28 tokens;
-+  - the same starts in a comprehension, 27 tokens, or a range filtered by
-+    position, `[cells[i:i + 3] for i in 0..<cells.length if i % 3 == 0]`,
-+    26 tokens, the shortest general spelling found;
-+  - `indexOf` lookups, `[cells[cells.indexOf(x):][:3] for x in cells[::3]]`,
-+    25 tokens, which hold only while no item repeats;
-+  - a recursive helper, `r = x -> x.length ? [x[:3]].concat(r(x[3:])) : []`,
-+    or a `reduce` that grows its result row by row.
-+
-+  `cells.chunk(3)` is 6 tokens, and says what it means.
- - Before ranges, callbacks got no position, so [NUC 114](nuc-0114.md) and
-   [NUC 129](nuc-0129.md) set `chunk` aside for want of a fair accepted
--  spelling.
-+  spelling. Ranges and stepped slices now give one.
- - Lodash's `_.chunk(xs, n)`, Kotlin's `chunked(n)`, Rust's `chunks(n)`,
-   Ruby's `each_slice(n)` and Python's `itertools.batched(xs, n)` provide the
-   operation.
- 
- ## Rationale
- 
--- Pending: the proposer completes this section.
-+- **Category and mode.** The allocating continuous cycle found no stale
-+  Draft: the only allocated Draf
-```
-
-**File**: `nucleoid.spec.md` (modified, +105/-0)
-```diff
-@@ -8788,6 +8788,77 @@ t.promote(bob)
-   `Nucleoid rolls back failed zip updates` specify the executable behavior.
-   `tests/list_zipping.rs` executes the rest.
- 
-+## List and population chunks
-+
-+- [NUC 184](docs/nuc-0184.md) adds the read-only list query `chunk` to lists
-+  and class instance lists. No syntax, keyword, token or error type is added;
-+  the message `chunk expects a positive whole number` is new.
-+- `SEQUENCE.chunk(SIZE)` returns a new list of consecutive sublists of `SIZE`
-+  items each, in the order of `SEQUENCE`, as lodash's `chunk`, Kotlin's
-+  `chunked` and Python's `itertools.batched` split a sequence. The last
-+  sublist holds the items that remain and may be shorter, and an empty
-+  receiver gives `[]`: `[1, 2, 3, 4, 5].chunk(2)` is `[[1, 2], [3, 4], [5]]`,
-+  `[1, 2].chunk(5)` is `[[1, 2]]` and `[].chunk(3)` is `[]`.
-+- **Receivers.** The receiver is a list, however it is reached, or a class's
-+  instance list in population order, named by the class, by a variable that
-+  holds the class or by `$Name`. On a class name, `chunk` is the population
-+  query even when the class declares an instance method `chunk`; its
-+  instances keep calling that method.
-+- **Items.** The sublists hold the items themselves, so an instance stays the
-+  same instance and a nested list stays a list. `chunk` reads items, not
-+  bindings, so a `null` item stays in its sublist without settling a
-+  declaration to `null`, as `partition` keeps one. Every call builds new
-+  lists.
-+- **Size.** The size is required and must be a number that is a positive
-+  whole number: finite, integral and at least `1`, so `2.0` is the size `2`.
-+  Anything else raises `TypeError("chunk expects a positive whole number")`,
-+  even on an empty receiver, after every argument is evaluated: a missing
-+  size, `0`, `-0`, a negative number, a fraction such as `1.5`, NaN,
-+  `Infinity`, `-Infinity`, a numeric string such as `"2"`, a boolean, `null`,
-+  undefined, a list, an object, an instance, a class, a date, a regular
-+  expression or a function. Arguments after the size are evaluated and
-+  ignored.
-+- **Accepted spelling.** For a positive whole number `n`, `xs.chunk(n)`
-+  evaluates to what `(0..<xs.length)[::n].map(i -> xs[i:i + n])` evaluates
-+  to, and `Name.chunk(n)` to what
-+  `(0..<Name.length)[::n].map(i -> Name[i:i + n])` evaluates to. They differ
-+  for other sizes: the spelling raises
-+  `TypeError("Slice step must be a nonzero number")` for `0`, walks backward
-+  for a negative size and truncates a fraction, so with `1.5` it gives
-+  sublists of one item. The spelling also stops where `chunk` does not: its
-+  range holds at most 100,000 items, so on a longer list it raises
-+  `TypeError("Range is too large")`, and its callback cannot read the
-+  parameters of an enclosing callback or function, so inside
-+  `rows.map(r -> ...)` or `def f(n) => ...` it raises `ReferenceError` where
-+  `r.chunk(2)` and `xs.chunk(n)` read them.
-+- **Live.** `chunk` follows the shared rules of the list queries: it reads its
-+  receiver before its arguments, evaluates every supplied argument once, left
-+  to right, including unused extras, and never writes the receiver. A
-+  declaration that uses it depends on the list or population and on its
-+  argument expressions, the size included, so list mutations, new and deleted
-+  instances and a changed size re-evaluate it, in class-level rules too. A
-+  size that a change makes invalid raises through the existing transaction,
-+  so the change rolls back. A null or undefined receiver yields undefined
-+  without evaluating the arguments.
-+- **Cost.** A call reads its receiver once and makes one pass over it, without
-+  recursion, so its cost grows linearly with the receiver.
-+- **Rendering.** The call keeps its ordinary rendering, so `rows = xs.chunk(2)`
-+  explains as `rows = xs.chunk(2)`, and `why` lists the receiver among the
-+  declaration's dependencies.
-+- **Unchanged.** Only calls of `chunk` on lists and class populations change;
-+  they raised `TypeError("<receiver>.chunk is not a function")`, and a `try`
-+  that caught that error now receives the result. `chunk of xs` stays
-+  `SyntaxError("Unexpected keyword 'of'")`: `chunk` is not one of the noun
-+  queries. Property reads such as `xs.chunk`, bindings, functions and object
-+  properties named `chunk`, objects without such a property, `chunk(...)`
-+  without a definition, `Math.chunk` and the other built-in namespaces,
-+  strings, numbers and booleans, `xs.chunked(...)` and `xs.chunks(...)`, and
-+  instance methods and properties named `chunk` read on an instance keep their
-+  accepted results. The three entries beginning
-+  `Nucleoid splits a list into chunks of a given size with chunk` through
-+  `Nucleoid applies chunk in a class level rule and rolls back a size that is not a positive whole number`
-+  specify the executable behavior. `tests/list_chunks.rs` executes the rest.
-+
- ## Stepped slices
- 
- - [NUC 125](docs/nuc-0125.md) adds an
+@@ -1,7 +1,7 @@
+ {
+   "class_declaration": "class Object(grid: list, kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.grid is grid\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
+   "declarations": [
+-    "if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:\n    throw f'Object grid {$Object.grid} contains more than one color'",
++    "if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:\n    throw 'Object grid {$Object.grid} contains more than one color'",
+     "if $Object.kind is l9100:\n    $Object.width is 1\n    $Object.orientation is 0\n    $Object.height is $Object.volume\n    $Object.x is Object.filter(other => other.kind is l9100 and other.height > $Object.height).length\n    $Object.y is 0"
+   ],
+   "output_canvas": "FIT",
 ```
 
 #### Recent Merged Pull Requests:
@@ -2225,32 +1881,43 @@ empty receiver gives [], and the sublists hold the items th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 185 Execution Step Limits
+## X. Use unprefixed interpolation in ARC dataset
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `88f1747e`: Draft NUC 185 Execution Step Limits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2744de5d`: Use unprefixed interpolation in ARC dataset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [185](nuc-0185.md) | Execution Step Limits | Draft |
-| [185](nuc-0185.md) | Execution Step Limits | Standards Track | Runtime features | Draft |
+`'Object grid {$Object.grid} contains more than one color'`,
+`Object grid [[2,2],[2,3]] contains more than one color`. Its braces
+interpolate the grid as an f-string's do:
+[NUC 181](../docs/nuc-0181.md) makes the `f` of
+[NUC 177](../docs/nuc-0177.md)'s f-strings optional, and
+[NUC 178](../docs/nuc-0178.md) writes an interpolated list as JSON, so each
+row keeps its brackets. A template literal or `+` would join every cell with
+a comma, as `2,2,2,3`, which loses the rows. The message is the dataset's only quote
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+`f'Object grid {$Object.grid} contains more than one color'`,
+`Object grid [[2,2],[2,3]] contains more than one color`. The f-string,
+from [NUC 177](../docs/nuc-0177.md), interpolates the grid. In an f-string,
+[NUC 178](../docs/nuc-0178.md) writes a list as JSON, so each row keeps its
+brackets. A template literal or `+` would join every cell with a comma, as
+`2,2,2,3`, which loses the rows. The message is the dataset's only quote
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `88f1747e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2744de5d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

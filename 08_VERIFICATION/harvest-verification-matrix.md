@@ -15268,3 +15268,7 @@
 | `CYCLE-20261202-0TOL` | `2026-12-02T06:04:26.565Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md` | Yes (`60eed476...`) |
 | `CYCLE-20261202-0V7V` | `2026-12-02T06:04:28.555Z` | `str4d/rage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`102fd8e4...`) |
 | `CYCLE-20261202-0ZDC` | `2026-12-02T06:04:33.936Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11716` | Yes (`a174b44b...`) |
+| `CYCLE-20261202-EED7` | `2026-12-02T06:14:59.899Z` | `Qwen/Qwen3-4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md` | Yes (`d09d6bcb...`) |
+| `CYCLE-20261202-EK0N` | `2026-12-02T06:15:07.223Z` | `linkwarden/linkwarden` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11717` | Yes (`5249e69e...`) |
+| `CYCLE-20261202-EMIW` | `2026-12-02T06:15:10.472Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11718` | Yes (`81925226...`) |
+| `CYCLE-20261202-ES82` | `2026-12-02T06:15:17.858Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11719` | Yes (`383031e6...`) |

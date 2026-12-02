@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T06:04:38.144Z",
-    "lastVerified": "2026-12-02T06:04:38.144Z",
+    "lastChecked": "2026-12-02T06:15:21.351Z",
+    "lastVerified": "2026-12-02T06:15:21.351Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -183,9 +183,9 @@
   "meilisearch-meilisearch": {
     "name": "meilisearch",
     "officialUrl": "https://github.com/meilisearch/meilisearch",
-    "lastChecked": "2026-12-01T10:56:27.695Z",
+    "lastChecked": "2026-12-02T06:15:09.183Z",
     "revisionIdentifier": "d90220d8",
-    "lastVerified": "2026-12-01T10:56:27.695Z"
+    "lastVerified": "2026-12-02T06:15:09.183Z"
   },
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
@@ -268,22 +268,21 @@
     "lastVerified": "2026-12-01T11:07:00.548Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T05:33:56.528Z",
-    "lastVerified": "2026-12-02T05:33:56.528Z",
+    "lastChecked": "2026-12-02T06:15:16.666Z",
+    "lastVerified": "2026-12-02T06:15:16.666Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "a26c53cbf3511aa02d8c7ea7c7494eaa9512edf5f933ad072206cea12a194162",
+    "contentHash": "383031e6006542d709f052b1b00417ebd02cf5753d8922adfac47defb3f67e06",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "88f1747e"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -584,9 +583,9 @@
   "hashicorp-boundary": {
     "name": "boundary",
     "officialUrl": "https://github.com/hashicorp/boundary",
-    "lastChecked": "2026-12-02T01:50:42.336Z",
+    "lastChecked": "2026-12-02T06:15:06.592Z",
     "revisionIdentifier": "eeb38a1a",
-    "lastVerified": "2026-12-02T01:50:42.336Z"
+    "lastVerified": "2026-12-02T06:15:06.592Z"
   },
   "qdrant-qdrant": {
     "name": "qdrant/qdrant",
@@ -724,14 +723,14 @@
     "officialUrl": "https://github.com/gardener/gardener",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T12:14:18.549Z",
-    "lastVerified": "2026-12-01T12:14:18.549Z",
+    "lastChecked": "2026-12-02T06:15:09.347Z",
+    "lastVerified": "2026-12-02T06:15:09.347Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gardener-gardener",
-    "contentHash": "1df547a708c3343ce170a1973b7d01176f211199dacbc657c00dfeec934157da",
+    "contentHash": "81925226e3bcda845caea584fd2d5f6b593a62070dbe1d154b6ca2a85f63b0dd",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7044,6 +7043,47 @@
     "contentHash": "a174b44b8349fa62dbe086476cfd6fd6ff8af2f70fbef2deea2bc2ab991aa3f0",
     "promotedRulesCount": 1,
     "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "railwayapp-nixpacks": {
+    "name": "nixpacks",
+    "officialUrl": "https://github.com/railwayapp/nixpacks",
+    "lastChecked": "2026-12-02T06:14:56.497Z",
+    "revisionIdentifier": "144b4f9a",
+    "lastVerified": "2026-12-02T06:14:56.497Z"
+  },
+  "hf-qwen-qwen3-4b": {
+    "name": "Qwen/Qwen3-4B",
+    "officialUrl": "https://huggingface.co/Qwen/Qwen3-4B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T06:14:59.117Z",
+    "lastVerified": "2026-12-02T06:14:59.117Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-qwen-qwen3-4b",
+    "contentHash": "d09d6bcb85e7f75037c731cc3b939eece15795078238b1b2e8a557fa73927968",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "linkwarden-linkwarden": {
+    "name": "linkwarden/linkwarden",
+    "officialUrl": "https://github.com/linkwarden/linkwarden",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-02T06:15:05.961Z",
+    "lastVerified": "2026-12-02T06:15:05.961Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-linkwarden-linkwarden",
+    "contentHash": "5249e69eb1891369af3ef30fa1316ddf608de224d45852d794f81cf8f8cbf38f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

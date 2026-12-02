@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T06:04:42.893Z",
-  "total_verified_learnings": 9184,
+  "last_updated": "2026-12-02T06:15:24.442Z",
+  "total_verified_learnings": 9185,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28889,
+  "total_items": 28900,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -221004,8 +221004,8 @@
       "slug": "gardener-gardener",
       "platform": "github",
       "source_url": "https://github.com/gardener/gardener",
-      "source_version": "e5bfd9a8",
-      "content_hash": "1df547a708c3343ce170a1973b7d01176f211199dacbc657c00dfeec934157da",
+      "source_version": "96ce6d51",
+      "content_hash": "81925226e3bcda845caea584fd2d5f6b593a62070dbe1d154b6ca2a85f63b0dd",
       "dossier_path": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gardener-gardener-learnings.md",
       "promoted_rules": [
@@ -221093,6 +221093,11 @@
           "number": 11566,
           "title": "Only enqueue referenced resources in seed reference allowlist controller",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11718,
+          "title": "`.spec.networks.blockCIDRs` field path in network policies doc",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221100,7 +221105,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T12:14:19.580Z",
+      "verified_at": "2026-12-02T06:15:10.215Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221142,10 +221147,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-gardener-gardener-deployment-operations-intelligence-gardener-gardener-core-inva.md",
       "title": "Deployment & Operations Intelligence: gardener/gardener Core Invariants",
       "repository": "gardener/gardener",
-      "source_version": "e5bfd9a8",
-      "content_hash": "17766c9537eafc12257826d25c5f9bbab5ba1bd003136cc6cb2fe5199319cb5b",
+      "source_version": "96ce6d51",
+      "content_hash": "7782d61fb878e9e8a51fa8ca1a5d3bbf500d162887df328be7b6fce25e05c8f0",
       "domain_letter": "L",
-      "persisted_at": "2026-12-01T12:14:20.313Z"
+      "persisted_at": "2026-12-02T06:15:10.961Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener",
@@ -221154,10 +221159,10 @@
       "relative_path": "08_VERIFICATION/gardener-gardener-verification-protocol-empirical-defect-shield-for-gardener-gar.md",
       "title": "Verification Protocol: Empirical Defect Shield for gardener/gardener",
       "repository": "gardener/gardener",
-      "source_version": "e5bfd9a8",
-      "content_hash": "576bc6c5ec8f9c98dddc0a78a38ea44185f547314db2b7b85e980b170347880f",
+      "source_version": "96ce6d51",
+      "content_hash": "9ae8e0fbcac595754cac0b696141cda12895f1f78a750a2169b9373a14b21550",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T12:14:20.514Z"
+      "persisted_at": "2026-12-02T06:15:11.176Z"
     },
     "rule-8406": {
       "learning_id": "rule-8406",
@@ -221331,9 +221336,9 @@
       "title": "Deployment & Operations Intelligence: gardener-gardener-learnings Core Invariants",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "11641d67afbd9152ef6c14d4dad3e30e9dc52fa214adbad6ffc56bc2e4a15b46",
+      "content_hash": "eb72ccaf467ea7072f331c5d3f6b453a129a044caec97fddecf4dee046028bcb",
       "domain_letter": "L",
-      "persisted_at": "2026-12-01T12:14:25.603Z"
+      "persisted_at": "2026-12-02T06:15:24.231Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gardener-gardener-learnings",
@@ -221343,9 +221348,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gardener-gardener-learnings",
       "repository": "gardener-gardener-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdbdf748736ea53fde37c02e2884f2b8c28ba080f662919ebc161406f234454e",
+      "content_hash": "0bd7264059865b1ab2ec3b700a2d9a11eb4d2489eb7db2858ada341d37f574c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T12:14:25.804Z"
+      "persisted_at": "2026-12-02T06:15:24.442Z"
     },
     "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf": {
       "learning_id": "learn-huggingface-atomicchat-lfm3-1-7b-uncensored-gguf",
@@ -232751,8 +232756,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "068903cc",
-      "content_hash": "7bc358fddc5a2c648e6e8adf60186d10ffd0adeed711e8b6489a4e0ca046aaef",
+      "source_version": "2744de5d",
+      "content_hash": "383031e6006542d709f052b1b00417ebd02cf5753d8922adfac47defb3f67e06",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -233215,6 +233220,11 @@
           "number": 11637,
           "title": "Draft NUC 184 List and Population Chunks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11719,
+          "title": "Use unprefixed interpolation in ARC dataset",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233222,7 +233232,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T23:35:16.942Z",
+      "verified_at": "2026-12-02T06:15:17.581Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233264,10 +233274,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "0f8cf890",
-      "content_hash": "f9b3823576bae62f6b9a7631cfeef443490b536623aa631a47b780ad94a9e67d",
+      "source_version": "2744de5d",
+      "content_hash": "35f26a944fc570de741533d430237051dd60a8746c1aef2c254fc3c47cc94a7a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T20:09:54.411Z"
+      "persisted_at": "2026-12-02T06:15:18.327Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -233276,10 +233286,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "068903cc",
-      "content_hash": "3e427531ea175a821048e7e7e4c24e3febc03c6f4d95064ba3c108de5823f830",
+      "source_version": "2744de5d",
+      "content_hash": "d2ad2fa755d981013e76923cb1812e44cd3075cf3b03a3c487e2b67da36dc7d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T23:35:18.042Z"
+      "persisted_at": "2026-12-02T06:15:18.600Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -241779,7 +241789,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-4B",
       "source_version": "hf-qwen-qwen3-4b",
-      "content_hash": "5f964d94246545709d88bf4e5d435459a2e5545fd906ba885f108104235f827b",
+      "content_hash": "d09d6bcb85e7f75037c731cc3b939eece15795078238b1b2e8a557fa73927968",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-4b-learnings.md",
       "promoted_rules": [],
@@ -241788,7 +241798,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T21:26:14.030Z",
+      "verified_at": "2026-12-02T06:14:59.624Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241805,9 +241815,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-4B Core Invariants",
       "repository": "Qwen/Qwen3-4B",
       "source_version": "hf-qwen-qwen3-4b",
-      "content_hash": "530ce7eaa5846f89891452ba85d5164179b70bde2fe55dd23c24ea138f516769",
+      "content_hash": "28a97449042a8322f01ed702b17e70b5f076ef7ef21e08c33e7370abb63bc4bd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T21:26:14.599Z"
+      "persisted_at": "2026-12-02T06:15:00.160Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-4b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-4b-learnings-core-invariants",
@@ -241817,9 +241827,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-4b-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a0e14bbb4150450502995318d435dfbb82bd2ff497010f8aac68563850030be",
+      "content_hash": "6d91eb9249c4a01bc20990f2cbcd8313b9557a0ee30e4c896739e968d139d5ed",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T21:26:28.717Z"
+      "persisted_at": "2026-12-02T06:15:21.784Z"
     },
     "candidate_directive-core-embed-structured-design-context-in-synthesized-templates-metadatacontext": {
       "item_id": "candidate_directive-core-embed-structured-design-context-in-synthesized-templates-metadatacontext",
@@ -398938,6 +398948,165 @@
       "content_hash": "739db01bd5b47d2e817aa181a9f55f66e049169e58ef14523df1f0ff98a831da",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T06:04:42.366Z"
+    },
+    "learn-github-linkwarden-linkwarden": {
+      "learning_id": "learn-github-linkwarden-linkwarden",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "linkwarden/linkwarden",
+      "repository": "linkwarden/linkwarden",
+      "slug": "linkwarden-linkwarden",
+      "platform": "github",
+      "source_url": "https://github.com/linkwarden/linkwarden",
+      "source_version": "7edc0198",
+      "content_hash": "5249e69eb1891369af3ef30fa1316ddf608de224d45852d794f81cf8f8cbf38f",
+      "dossier_path": "07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/linkwarden-linkwarden-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11717,
+          "title": "close bug, question, installation and blank issues after 30 days without activit",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-02T06:15:06.927Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11717": {
+      "learning_id": "rule-11717",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11717,
+      "title": "close bug, question, installation and blank issues after 30 days without activit",
+      "source_url": "https://github.com/linkwarden/linkwarden",
+      "source_version": "7edc0198",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T06:15:06.927Z"
+    },
+    "candidate_directive-close-bug-question-installation-and-blank-issues-after-30-days-without-activit": {
+      "item_id": "candidate_directive-close-bug-question-installation-and-blank-issues-after-30-days-without-activit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EVTW-close-bug-question-installation-and-blank-issues-after-30-days-without-activit.md",
+      "title": "close bug, question, installation and blank issues after 30 days without activit",
+      "repository": "linkwarden-linkwarden-learnings",
+      "source_version": "HEAD",
+      "content_hash": "53d96cb23df92bd2b5c792b5c1c96daab21aede7f82d94734d443c899ef34628",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T06:15:22.532Z"
+    },
+    "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkwarden-linkwarden-architecture-intelligence-linkwarden-linkwarden-core-invar.md",
+      "title": "Architecture Intelligence: linkwarden/linkwarden Core Invariants",
+      "repository": "linkwarden/linkwarden",
+      "source_version": "7edc0198",
+      "content_hash": "a2bc46f1d379ef52c2ae16e82d80c13797d1d1656edbc0494c783ace5979e63d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T06:15:07.722Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/linkwarden-linkwarden-verification-protocol-empirical-defect-shield-for-linkward.md",
+      "title": "Verification Protocol: Empirical Defect Shield for linkwarden/linkwarden",
+      "repository": "linkwarden/linkwarden",
+      "source_version": "7edc0198",
+      "content_hash": "88a0450afe8dc20f1e300875c28d1673a8f4051c8a57cb78261c9b31d9bbfadf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T06:15:07.936Z"
+    },
+    "rule-11718": {
+      "learning_id": "rule-11718",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11718,
+      "title": "`.spec.networks.blockCIDRs` field path in network policies doc",
+      "source_url": "https://github.com/gardener/gardener",
+      "source_version": "96ce6d51",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T06:15:10.215Z"
+    },
+    "candidate_directive-spec-networks-blockcidrs-field-path-in-network-policies-doc": {
+      "item_id": "candidate_directive-spec-networks-blockcidrs-field-path-in-network-policies-doc",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-EWZE-spec-networks-blockcidrs-field-path-in-network-policies-doc.md",
+      "title": "`.spec.networks.blockCIDRs` field path in network policies doc",
+      "repository": "gardener-gardener-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d7af0cfa0ad0b5b2e26f09366d1fe026b5fc3aa562ca22aa6b91e229ef9a72cc",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-02T06:15:24.027Z"
+    },
+    "rule-11719": {
+      "learning_id": "rule-11719",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11719,
+      "title": "Use unprefixed interpolation in ARC dataset",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "2744de5d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T06:15:17.581Z"
+    },
+    "candidate_directive-use-unprefixed-interpolation-in-arc-dataset": {
+      "item_id": "candidate_directive-use-unprefixed-interpolation-in-arc-dataset",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ESF7-use-unprefixed-interpolation-in-arc-dataset.md",
+      "title": "Use unprefixed interpolation in ARC dataset",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "2744de5d",
+      "content_hash": "9ce6397ea06de077d309a38fa80c589a609d72e7fc5534a8c211a5d285ed5f3c",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T06:15:18.122Z"
+    },
+    "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkwarden-linkwarden-learnings-architecture-intelligence-linkwarden-linkwarden-.md",
+      "title": "Architecture Intelligence: linkwarden-linkwarden-learnings Core Invariants",
+      "repository": "linkwarden-linkwarden-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c323a739286c0607d37e820653d6d897f6953eef9391aa796a2cda48ac380a8f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T06:15:22.729Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden-learning": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkwarden-linkwarden-learning",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/linkwarden-linkwarden-learnings-verification-protocol-empirical-defect-shield-fo.md",
+      "title": "Verification Protocol: Empirical Defect Shield for linkwarden-linkwarden-learnings",
+      "repository": "linkwarden-linkwarden-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2b45739c816d8269d4e256ab572896c041b3b3a7f1b2f75feef6459aef372d56",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T06:15:22.929Z"
     }
   },
   "ai-builder-brain": {
