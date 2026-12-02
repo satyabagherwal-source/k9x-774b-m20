@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-DWCD",
-    "timestamp": "2026-12-01T11:06:52.285Z",
-    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
-    "contentHash": "294f824c7b386b92b754720f9796e2900e5a7adf97474ae6aabac1105cadafa1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-E515",
     "timestamp": "2026-12-01T11:07:03.545Z",
     "repository": "storybookjs/storybook",
@@ -7492,6 +7477,21 @@
     "contentHash": "536e92167153438d91e19ade4718945ea03e69b834dcbdb50d6185185442d373",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-SSH8",
+    "timestamp": "2026-12-02T22:45:57.932Z",
+    "repository": "linkerd/linkerd2",
+    "learningId": "learn-github-linkerd-linkerd2",
+    "contentHash": "e462ad4b0519fd716367b7f7fabfd86e90545e1e8e89b5752e653842db2f2aa8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

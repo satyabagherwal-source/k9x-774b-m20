@@ -15507,3 +15507,4 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `48a6c6a1` | Multi-dimensional audit evidence | 2026-12-02T22:26:28.173Z |
 | `learn-github-mikepenz-multiplatform-markdown-renderer` | `https://github.com/mikepenz/multiplatform-markdown-renderer` | `5ff425ae` | Multi-dimensional audit evidence | 2026-12-02T22:37:17.457Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `20786ed7` | Multi-dimensional audit evidence | 2026-12-02T22:37:22.103Z |
+| `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `11d42580` | Multi-dimensional audit evidence | 2026-12-02T22:45:57.935Z |

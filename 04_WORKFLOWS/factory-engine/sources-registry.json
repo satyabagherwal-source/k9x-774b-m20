@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-02T22:05:44.604Z",
+    "lastChecked": "2026-12-02T22:46:00.965Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-02T22:05:44.604Z"
+    "lastVerified": "2026-12-02T22:46:00.965Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T22:37:26.198Z",
-    "lastVerified": "2026-12-02T22:37:26.198Z",
+    "lastChecked": "2026-12-02T22:46:01.501Z",
+    "lastVerified": "2026-12-02T22:46:01.501Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1216,9 +1216,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-02T17:58:30.861Z",
+    "lastChecked": "2026-12-02T22:45:55.849Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-02T17:58:30.861Z"
+    "lastVerified": "2026-12-02T22:45:55.849Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -3846,9 +3846,9 @@
   "timvisee-ffsend": {
     "name": "ffsend",
     "officialUrl": "https://github.com/timvisee/ffsend",
-    "lastChecked": "2026-12-01T20:20:16.500Z",
+    "lastChecked": "2026-12-02T22:45:45.866Z",
     "revisionIdentifier": "85aae2f3",
-    "lastVerified": "2026-12-01T20:20:16.500Z"
+    "lastVerified": "2026-12-02T22:45:45.866Z"
   },
   "hf-hexgrad-kokoro-82m": {
     "name": "hexgrad/Kokoro-82M",
@@ -5866,9 +5866,9 @@
   "lindb-lindb": {
     "name": "lindb",
     "officialUrl": "https://github.com/lindb/lindb",
-    "lastChecked": "2026-12-02T02:09:29.319Z",
+    "lastChecked": "2026-12-02T22:45:58.498Z",
     "revisionIdentifier": "612070e1",
-    "lastVerified": "2026-12-02T02:09:29.319Z"
+    "lastVerified": "2026-12-02T22:45:58.498Z"
   },
   "golutra-golutra": {
     "name": "golutra",
@@ -6321,14 +6321,14 @@
     "officialUrl": "https://github.com/linkerd/linkerd2",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T03:25:02.327Z",
-    "lastVerified": "2026-12-02T03:25:02.327Z",
+    "lastChecked": "2026-12-02T22:45:57.139Z",
+    "lastVerified": "2026-12-02T22:45:57.139Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-linkerd-linkerd2",
-    "contentHash": "a8bdc99a50f3ad484abe5b8d9235beb6cb4654f5c17e00389b0cc422946fc37c",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "e462ad4b0519fd716367b7f7fabfd86e90545e1e8e89b5752e653842db2f2aa8",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9608,5 +9608,19 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sundios-seo-dashboard": {
+    "name": "SEO-Dashboard",
+    "officialUrl": "https://github.com/sundios/SEO-Dashboard",
+    "lastChecked": "2026-12-02T22:45:48.305Z",
+    "revisionIdentifier": "8ca76eb6",
+    "lastVerified": "2026-12-02T22:45:48.305Z"
+  },
+  "icerockdev-moko-mvvm": {
+    "name": "moko-mvvm",
+    "officialUrl": "https://github.com/icerockdev/moko-mvvm",
+    "lastChecked": "2026-12-02T22:45:50.884Z",
+    "revisionIdentifier": "ad0f844e",
+    "lastVerified": "2026-12-02T22:45:50.884Z"
   }
 }

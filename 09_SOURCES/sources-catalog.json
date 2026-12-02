@@ -6213,10 +6213,10 @@
     "repository": "linkerd/linkerd2",
     "platform": "github",
     "sourceUrl": "https://github.com/linkerd/linkerd2",
-    "sourceVersion": "5270206b",
+    "sourceVersion": "11d42580",
     "license": "Apache-2.0",
-    "contentHash": "a8bdc99a50f3ad484abe5b8d9235beb6cb4654f5c17e00389b0cc422946fc37c",
-    "lastHarvestedAt": "2026-12-02T03:25:03.684Z",
+    "contentHash": "e462ad4b0519fd716367b7f7fabfd86e90545e1e8e89b5752e653842db2f2aa8",
+    "lastHarvestedAt": "2026-12-02T22:45:57.935Z",
     "learningId": "learn-github-linkerd-linkerd2"
   },
   "libsql-libsql": {

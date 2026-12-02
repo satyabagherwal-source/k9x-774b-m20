@@ -15474,3 +15474,4 @@
 | `CYCLE-20261202-3PVS` | `2026-12-02T22:26:28.168Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11847` | Yes (`2282d820...`) |
 | `CYCLE-20261202-HMVF` | `2026-12-02T22:37:17.451Z` | `mikepenz/multiplatform-markdown-renderer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11848` | Yes (`5c4b32fa...`) |
 | `CYCLE-20261202-HQGI` | `2026-12-02T22:37:22.098Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11849` | Yes (`536e9216...`) |
+| `CYCLE-20261202-SSH8` | `2026-12-02T22:45:57.932Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md` | Yes (`e462ad4b...`) |

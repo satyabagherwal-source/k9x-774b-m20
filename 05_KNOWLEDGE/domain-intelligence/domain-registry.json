@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T22:37:31.220Z",
+  "last_updated": "2026-12-02T22:46:04.734Z",
   "total_records": 3186,
   "domains": {
     "A": {
@@ -9001,8 +9001,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "fc15f3b38af208b30ad25af6c4f8267e352369322040c1af075c04ea6653368c",
-      "created_at": "2026-12-02T22:37:31.220Z"
+      "content_hash": "3b21eb675c8c2b5dd705b43619afd51ce2870e6246b64b1f0359fafb0c4f4b92",
+      "created_at": "2026-12-02T22:46:04.734Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9919,8 +9919,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "00ce951ed4774a660a59125936c9ca80df72908023ed0094f4c3771a86527d3d",
-      "created_at": "2026-12-02T19:35:27.079Z"
+      "content_hash": "84cd9b8b67382b515c3f378b2bfd044d3544493a09b79f5502a2c83bc039574c",
+      "created_at": "2026-12-02T22:46:03.488Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11350,8 +11350,8 @@
       "title": "Architecture Intelligence: linkerd/linkerd2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-architecture-intelligence-linkerd-linkerd2-core-invariants.md",
       "repository": "linkerd/linkerd2",
-      "content_hash": "737684cd56197b1a20cd611545eb1b4d7061946b9f9942726c919194f55cca93",
-      "created_at": "2026-12-02T03:25:04.167Z"
+      "content_hash": "c06a6c0bf52d2e2674b8242c53b67d648d8ff32f79affa5c24b6ecfd0c5dda91",
+      "created_at": "2026-12-02T22:45:58.507Z"
     },
     "DOM-D-43004423": {
       "record_id": "DOM-D-43004423",
@@ -11410,8 +11410,8 @@
       "title": "Architecture Intelligence: linkerd-linkerd2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-learnings-architecture-intelligence-linkerd-linkerd2-learnings-.md",
       "repository": "linkerd-linkerd2-learnings",
-      "content_hash": "1f27752861555a923e39e30f5700c571fa8bbb13c29ee8533284387103be9efe",
-      "created_at": "2026-12-02T03:25:14.472Z"
+      "content_hash": "52385f1bcb3df69cbcd0827ecc4610c578775cbf2598ff75a0de9e88d33033b5",
+      "created_at": "2026-12-02T22:46:02.446Z"
     },
     "DOM-D-4CA3BD2A": {
       "record_id": "DOM-D-4CA3BD2A",
