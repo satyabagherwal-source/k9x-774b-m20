@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T02:56:45.094Z",
+  "last_updated": "2026-12-02T03:06:18.199Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92184,6 +92184,59 @@
       "source_repo": "mariadb-server",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DA3095-merge-13-2-into-main.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-NDKQ",
+      "directive_title": "support shouldNotBe with power-assert",
+      "source_repo": "kotest/kotest",
+      "source_commit": "834bcc3c",
+      "staged_file": "11_INBOX/candidate-directives/CD-NDKQ-support-shouldnotbe-with-power-assert.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-NQHJ",
+      "directive_title": "storage/disk: release locks when a Commit trigger panics",
+      "source_repo": "open-policy-agent-opa-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NQHJ-storage-disk-release-locks-when-a-commit-trigger-panics.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NKUK",
+      "directive_title": "Empirical Invariant Guard in ClusterResourceLimits.java",
+      "source_repo": "vespa-engine/vespa",
+      "source_commit": "3b5e8ff9",
+      "staged_file": "11_INBOX/candidate-directives/CD-NKUK-empirical-invariant-guard-in-clusterresourcelimits-java.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-NOSM",
+      "directive_title": "assertions): support shouldNotBe with power-assert",
+      "source_repo": "kotest-kotest-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NOSM-assertions-support-shouldnotbe-with-power-assert.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-A864B9",
+      "directive_title": "storage/disk: release locks when a Commit trigger panics",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "open-policy-agent-opa",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A864B9-storage-disk-release-locks-when-a-commit.md",
       "staged_date": "2026-12-02"
     }
   ]

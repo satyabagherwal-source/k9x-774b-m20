@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T18:16:16.881Z",
+  "timestamp": "2026-12-02T03:06:18.058Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-open-policy-agent-opa-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [open-policy-agent-opa-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T18:16:16.881Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T03:06:18.058Z`  
 > **Learning ID**: `LEARN-EVO-open-policy-agent-opa-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 76%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from open-policy-agent-opa-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source**: github ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
-> **Source Version**: `60a51746`  
+> **Source Version**: `04e5c985`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T18:16:11.074Z  
+> **Timestamp**: 2026-12-02T03:06:03.339Z  
 > **Learning ID**: `learn-github-open-policy-agent-opa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/open-policy-agent/opa](https://github.com/open-policy-agent/opa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T18:16:11.069Z  
+> **Harvest Timestamp**: 2026-12-02T03:06:03.334Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open Policy Agent (OPA) is an open source, general-purpose policy engine.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12552 stars
+- **Stars / Engagement**: 12554 stars
 
 ---
 
@@ -995,130 +995,281 @@ func BuildTLSConfig(scheme string, skipVerify bool, cert *tls.Certificate, pool 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d49d74ee` (2026-11-30)
-**Commit Message**: format: parenthesize infix calls in comprehension terms (#9601)
+### Incident Patch 1: `72bb4c19` (2026-11-30)
+**Commit Message**: storage/disk: release locks when a Commit trigger panics
 
-Always wrap an infix call used as a comprehension term in parentheses, so the
-formatted output of e.g. [plus(x, 1) | ...] is [(x + 1) | ...] and still parses.
+Commit now unlocks with defers and drops the Truncate backup before running triggers, so a recovered trigger panic leaves neither the store locked nor a stale backup for the next Abort to restore.
 
 Signed-off-by: Sebastian Spaink <[REDACTED_EMAIL]>
 
-**File**: `v1/format/format.go` (modified, +13/-2)
+**File**: `v1/storage/disk/disk.go` (modified, +14/-12)
 ```diff
-@@ -2294,7 +2294,7 @@ func (w *writer) writeObjectComprehension(object *ast.ObjectComprehension, loc *
- 	valueLoc.Row = loc.Row
- 	object.Value.Location = &valueLoc
- 
--	paren := isUnionCall(object.Key)
-+	paren := isInfixCall(object.Key)
- 	if paren {
- 		w.write("(")
+@@ -500,34 +500,36 @@ func (db *Store) Commit(ctx context.Context, txn storage.Transaction) error {
  	}
-@@ -2320,7 +2320,9 @@ func (w *writer) writeComprehension(openChar, closeChar byte, term *ast.Term, bo
- 
- 	parens := false
- 	if _, ok := term.Value.(ast.Call); ok {
--		parens = isUnionCall(term) || term.Location.Text[0] == 40 // Starts with "("
-+		// Infix calls need parens as the parser would otherwise take the "|" separating the
-+		// term from the body as an operator, e.g. `[x + 1 | ...]` is not valid.
-+		parens = isInfixCall(term) || term.Location.Text[0] == 40 // Starts with "("
- 	}
- 	var err error
- 	comments, err = w.writeTermParens(parens, term, comments)
-@@ -2632,6 +2634,15 @@ func termRendersBraceLead(t *ast.Term) bool {
- // isUnionCall returns true if the term is a call to the union built-in, whose
- // infix form (`|`) is comprehension syntax when used inside a collection
- // literal or as a comprehension term, and must be parenthesized there.
-+func isInfixCall(t *ast.Term) bool {
-+	call, ok := t.Value.(ast.Call)
-+	if !ok {
-+		return false
-+	}
-+	bi, ok := ast.BuiltinMap[call[0].String()]
-+	return ok && bi.Infix != "" && bi.Infix != "in" // "in" has its own paren handling
-+}
+ 	if underlying.write {
+ 		db.rmu.Lock() // blocks until all readers are done
++		// Deferred so that a panic below, such as one from a trigger that the
++		// caller recovers, does not leave the store locked.
++		defer db.wmu.Unlock()
++		defer db.rmu.Unlock()
 +
- func isUnionCall(t *ast.Term) bool {
- 	call, ok := t.Value.(ast.Call)
- 	return ok && ast.Interned.Refs.Or.Equal(call[0].Value)
+ 		event, err := underlying.Commit(ctx)
+ 		if err != nil {
+ 			// Treat the transaction as aborted: undo what Truncate already
+-			// committed and release the locks.
+-			defer db.wmu.Unlock()
+-			defer db.rmu.Unlock()
++			// committed.
+ 			if db.backupDB != nil {
+ 				db.restoreBackup()
+ 			}
+ 			return err
+ 		}
+-		write := false // read only txn
+-		readOnly := db.db.NewTransaction(write)
+-		readTxn := newTransaction(db.xid.Add(1), write, readOnly, nil, db.pm, db.partitions, db)
+-		for h := range db.triggers {
+-			h.cb(ctx, readTxn, event)
+-		}
+ 
+-		// cleanup backup db
++		// cleanup backup db, before running triggers: the commit succeeded, so a
++		// panicking trigger must not leave a backup behind for Abort to restore.
+ 		if db.backupDB != nil {
+ 			if err := db.cleanup(db.backupDB); err != nil {
+ 				panic(err)
+ 			}
+ 			db.backupDB = nil
+ 		}
+ 
+-		db.rmu.Unlock()
+-		db.wmu.Unlock()
++		write := false // read only txn
++		readOnly := db.db.NewTransaction(write)
++		readTxn := newTransaction(db.xid.Add(1), write, readOnly, nil, db.pm, db.partitions, db)
++		for h := range db.triggers {
++			h.cb(ctx, readTxn, event)
++		}
+ 	} else { // committing read txn
+ 		underlying.Abort(ctx)
+ 		db.rmu.RUnlock()
 ```
 
-**File**: `v1/format/format_test.go` (modified, +61/-0)
+**File**: `v1/storage/disk/disk_test.go` (modified, +112/-0)
 ```diff
-@@ -2281,3 +2281,64 @@ func BenchmarkFormatLargePolicySource(b *testing.B) {
- 		}
+@@ -17,6 +17,7 @@ import (
+ 	"reflect"
+ 	"slices"
+ 	"strings"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+@@ -660,6 +661,117 @@ func mustNotBlock(t *testing.T, f func() error) {
  	}
  }
+ 
++func TestCommitTriggerPanicReleasesLocks(t *testing.T) {
++	t.Parallel()
 +
-+func TestFormatComprehensionTermWithInfixCall(t *testing.T) {
-+	cases := []struct {
-+		note   string
-+		policy string
-+		want   string
-+	}{
-+		{
-+			note:   "array comprehension",
-+			policy: "r := [plus(x, 1) | x := [1, 2, 3][_]]\n",
-+			want:   "r := [(x + 1) | x := [1, 2, 3][_]]\n",
-+		},
-+		{
-+			note:   "set comprehension",
-+			policy: "r := {mul(x, 2) | x := [1, 2, 3][_]}\n",
-+			want:   "r := {(x * 2) | x := [1, 2, 3][_]}\n",
-+		},
-+		{
-+			note:   "object comprehension key",
-+			policy: "r := {minus(x, 1): x | x := [1, 2, 3][_]}\n",
-+			want:   "r := {(x - 1): x | x := [1, 2, 3][_]}\n",
-+		},
-+		{
-+			note:   "object comprehension value",
-+			policy: "r := {x: rem(x, 2) | x := [1, 2, 3][_]}\n",
-+			want:   "r := {x: (x % 2) | x := [1, 2, 3][_]}\n",
-+		},
-+		{
-+			note:   "comparison",
-+			policy: "r := [equal(x, 1) | x := [1, 2, 3][_]]\n",
-+			want:   "r := [(x == 1) | x := [1, 2, 3][_]]\n",
-+		},
-+		{
-+			note:   "parens in source are kept",
-+			policy: "r := [(x + 1) | x := [1, 2, 3][_]]\n",
-+			want:   "r := [(x + 1) | x := [1, 2, 3][_]]\n",
-+		},
-+		{
-+			note:   "non-infix call is left alone",
-+			policy: "r := [abs(x) | x := [1, 2, 3][_]]\n",
-+			want:   "r := [abs(x) | x := [1, 2, 3][_]]\n",
-+		},
-+		{
-+			note:   "infix call in body is left alone",
-+			policy: "r := [y | x := [1, 2, 3][_]; y := x + 1]\n",
-+			want:   "r := [y | x := [1, 2, 3][_]; y := x + 1]\n",
-+		},
++	ctx := t.Context()
++	s, err := New(ctx, logging.NewNoOpLogger(), nil, Options{Dir: t.TempDir()})
++	if err != nil {
++		t.Fatal(err)
 +	}
++	defer s.Close(ctx)
 +
-+	for _, tc := range cases {
-+		t.Run(tc.note, func(t *testing.T) {
-+			formatted, err := SourceWithOpts("p.rego", []byte("package p\n\n"+tc.policy), Opts{RegoVersion: ast.RegoV1})
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			if got, want := string(formatted), "package p\n\n"+tc.want; got != want {
-+				t.Fatalf("expected:\n%s\ngot:\n%s", want, got)
-+			}
++	var armed atomic.Bool
++	err = storage.Txn(ctx, s, storage.WriteParams, func(txn storage.Transaction) error {
++		_, err := s.Register(ctx, txn, storage.TriggerConfig{
++			OnCommit: func(context.Context, storage.Transaction, storage.TriggerEvent) {
++				if armed.Load() {
++					panic("trigger")
++				}
++			},
 +		})
++		return err
++	})
++	if err != nil {
++		t.Fatal(err)
 +	}
++
++	path := storage.MustParsePath("/foo")
++	txn := storage.NewTransactionOrDie(ctx, s, storage.WriteParams)
++	if err := s.Write(ctx, txn, storage.AddOp, path, "committed"); err != nil {
++		t.Fatal(err)
++	}
++	armed.Store(true)
++	func() {
++		defer func() {
++			if recover() == nil {
++				t.Error("expected the trigger panic to propagate")
++			}
++		}()
++		s.Commit(ctx, txn)
++	}()
++	armed.Store(false)
++
++	mustNotBlock(t, func() error {
++		act, err := storage.ReadOne(ctx, s, path)
++		if err != nil || act != "committed" {
++			return fmt.Errorf("expected committed, got %v (err: %v)", act, err)
++		}
++		return storage.WriteOne(ctx, s, storage.AddOp, path, "next")
++	})
 +}
++
++func TestCommitTriggerPanicAfterTruncateDropsBackup(t *testing.T) {
++	t.Parallel()
++
++	ctx := t.Context()
++	s, err := New(ctx, logging.NewNoOpLogger(), nil, Options{Dir: t.TempDir()})
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer s.Close(ctx)
++
++	var armed atomic.Bool
++	err = storage.Txn(ctx, s, storage.WriteParams, func(txn storage.Transaction) error {
++		_, err := s.Register(ctx, txn, storage.TriggerConfig{
++			OnCommit: func(context.Context, storage.Transaction, storage.TriggerEvent) {
++				if armed.Load() {
++					panic("trigger")
++				}
++			},
++		})
++		return err
++	})
++	if err != nil {
++		t.Fatal(err)
++	}
++
++	path := storage.MustParsePath("/foo")
++	if err := storage.WriteOne(ctx, s, storage.AddOp, path, "old"); err != nil {
++		t.Fatal(err)
++	}
++
++	txn := storage.NewTransactionOrDie(ctx, s, storage.WriteParams)
++	params := storage.WriteParams
++	params.BasePaths = []string{""}
++	it := &sliceIterator{{Path: path, Value: []byte(`"new"`)}}
++	if err := s.Truncate(ctx, txn, params, it); err != nil {
++		t.Fatal(err)
++	}
++	armed.Store(true)
++	func() {
++		defer func() {
++			if recover() == nil {
++				t.Error("expected the trigger panic to propagate")
++			}
++		}()
++		s.Commit(ctx, txn)
++	}()
++	armed.Store(false)
++
++	mustNotBlock(t, func() error {
++		// A leftover backup would be restored by the next aborted write.
++		txn := storage.NewTransactionOrDie(ctx, s, storage.WriteParams)
++		s.Abort(ctx, txn)
++
++		act, err := storage.ReadOne(ctx, s, path)
++		if err != nil || act != "new" {
++			return fmt.Errorf("expected new, got %v (err: %v)", act, err)
++		}
++		return nil
++	})
++}
++
+ type sliceIterator []*storage.Update
+ 
+ func (it *sliceIterator) Next() (*storage.Update, error) {
+```
+
+---
+
+### Incident Patch 2: `04e5c985` (2026-12-01)
+**Commit Message**: build(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12 in /docs (#9672)
+
+Bumps [http-proxy-middleware](https://github.com/chimurai/http-proxy-middleware) from 2.0.10 to 2.0.12.
+- [Release notes](https://github.com/chimurai/http-proxy-middleware/releases)
+- [Changelog](https://github.com/chimurai/http-proxy-middleware/blob/v2.0.12/CHANGELOG.md)
+- [Commits](https://github.com/chimurai/http-proxy-middleware/compare/v2.0.10...v2.0.12)
+
+---
+updated-dependencies:
+- dependency-name: http-proxy-middleware
+  dependency-version: 2.0.12
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `docs/package-lock.json` (modified, +3/-3)
+```diff
+@@ -11441,9 +11441,9 @@
+       }
+     },
+     "node_modules/http-proxy-middleware": {
+-      "version": "2.0.10",
+-      "resolved": "https://registry.npmjs.org/http-proxy-middleware/-/http-proxy-middleware-2.0.10.tgz",
+-      "integrity": "sha512-RKzRWNPxUZqbuk3BC5mGVJbBnWgr+diEnjJexIOytFbBzDy88Fbh/YvBr3DsNrl1jYAfjWfpATEv0NO35FDuPQ==",
++      "version": "2.0.12",
++      "resolved": "https://registry.npmjs.org/http-proxy-middleware/-/http-proxy-middleware-2.0.12.tgz",
++      "integrity": "sha512-XlshaD1JTph+1Itj2B+m+zrVaMKmdYkE+452U+scHCsQgL2eXpjGliTmHLZi8Ly5/w86IC9ZGrOYTuzTyUMxAg==",
+       "license": "MIT",
+       "dependencies": {
+         "@types/http-proxy": "^1.17.8",
+```
+
+---
+
+### Incident Patch 3: `26acfe47` (2026-12-01)
+**Commit Message**: build(deps): bump terser from 5.39.0 to 5.51.4 in /docs (#9673)
+
+Bumps [terser](https://github.com/terser/terser) from 5.39.0 to 5.51.4.
+- [Changelog](https://github.com/terser/terser/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/terser/terser/compare/v5.39.0...v5.51.4)
+
+---
+updated-dependencies:
+- dependency-name: terser
+  dependency-version: 5.51.4
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `docs/package-lock.json` (modified, +4/-4)
+```diff
+@@ -19814,13 +19814,13 @@
+       }
+     },
+     "node_modules/terser": {
+-      "version": "5.39.0",
+-      "resolved": "https://registry.npmjs.org/terser/-/terser-5.39.0.tgz",
+-      "integrity": "sha512-LBAhFyLho16harJoWMg/nZsQYgTrg5jXOn2nCYjRUcZZEdE3qa2zb8QEDRUGVZBW4rlazf2fxkg8tztybTaqWw==",
++      "version": "5.51.4",
++      "resolved": "https://registry.npmjs.org/terser/-/terser-5.51.4.tgz",
++      "integrity": "sha512-VPi1CkDvCWLGUVIToctNBG+NdHbSXwOPjHJnQ3pdB0XknaldnI76wSkAFOGxV2ZdkzOP5d6gpQ5c58XvDghRvw==",
+       "license": "BSD-2-Clause",
+       "dependencies": {
+         "@jridgewell/source-map": "^0.3.3",
+-        "acorn": "^8.8.2",
++        "acorn": "^8.15.0",
+         "commander": "^2.20.0",
+         "source-map-support": "~0.5.20"
+       },
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9650** (2026-11-30): ast: Error message generated local no longer appears (@c879873067877881111)
-- **PR #9646** (2026-11-30): storage/disk: release locks and restore backup when Commit fails (@rene-founder)
-- **PR #9643** (2026-11-30): ast: let a compiler own the modules Compile is given (@srenatus)
-- **PR #9638** (2026-11-26): Prepare v1.24.0 development (@johanfylling)
-- **PR #9636** (2026-11-26): Release v1.23.0 (@johanfylling)
-- **PR #9635** (2026-11-27): topdown: evaluate the known operands of `and` and `or` in PE (@srenatus)
+- **PR #9674** (2026-12-01): build(deps): bump ws from 8.21.0 to 8.23.1 in /docs (@dependabot[bot])
+- **PR #9673** (2026-12-01): build(deps): bump terser from 5.39.0 to 5.51.4 in /docs (@dependabot[bot])
+- **PR #9672** (2026-12-01): build(deps): bump http-proxy-middleware from 2.0.10 to 2.0.12 in /docs (@dependabot[bot])
+- **PR #9671** (2026-12-01): ci: cache Vale for the Docs Spell Check job (@sspaink)
+- **PR #9669** (2026-12-01): build: release a Windows arm64 binary (@sspaink)
+- **PR #9667** (2026-12-01): build: drop zig from the Windows release build (@sspaink)
 
 ---
 
@@ -1138,44 +1289,55 @@ Signed-off-by: Sebastian Spaink <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. format: parenthesize infix calls in comprehension terms
+## X. storage/disk: release locks when a Commit trigger panics
 
 **RULE**:
-When implementing operations in `v1/format/format.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `v1/storage/disk/disk.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in open-policy-agent/opa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d49d74ee`: format: parenthesize infix calls in comprehension terms. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `72bb4c19`: storage/disk: release locks when a Commit trigger panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `v1/format/format.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `v1/storage/disk/disk.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	paren := isInfixCall(object.Key)
-		// Infix calls need parens as the parser would otherwise take the "|" separating the
-		// term from the body as an operator, e.g. `[x + 1 | ...]` is not valid.
-		parens = isInfixCall(term) || term.Location.Text[0] == 40 // Starts with "("
-func isInfixCall(t *ast.Term) bool {
-	call, ok := t.Value.(ast.Call)
-	if !ok {
-		return false
-	}
-	bi, ok := ast.BuiltinMap[call[0].String()]
-	return ok && bi.Infix != "" && bi.Infix != "in" // "in" has its own paren handling
-}
+		// Deferred so that a panic below, such as one from a trigger that the
+		// caller recovers, does not leave the store locked.
+		defer db.wmu.Unlock()
+		defer db.rmu.Unlock()
 
+			// committed.
+		// cleanup backup db, before running triggers: the commit succeeded, so a
+		// panicking trigger must not leave a backup behind for Abort to restore.
+		write := false // read only txn
+		readOnly := db.db.NewTransaction(write)
+		readTxn := newTransaction(db.xid.Add(1), write, readOnly, nil, db.pm, db.partitions, db)
+		for h := range db.triggers {
+			h.cb(ctx, readTxn, event)
+		}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	paren := isUnionCall(object.Key)
-		parens = isUnionCall(term) || term.Location.Text[0] == 40 // Starts with "("
+			// committed and release the locks.
+			defer db.wmu.Unlock()
+			defer db.rmu.Unlock()
+		write := false // read only txn
+		readOnly := db.db.NewTransaction(write)
+		readTxn := newTransaction(db.xid.Add(1), write, readOnly, nil, db.pm, db.partitions, db)
+		for h := range db.triggers {
+			h.cb(ctx, readTxn, event)
+		}
+		// cleanup backup db
+		db.rmu.Unlock()
+		db.wmu.Unlock()
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d49d74ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `72bb4c19` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

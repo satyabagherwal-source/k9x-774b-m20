@@ -15244,3 +15244,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-baai-bge-base-en-v1-5` | `https://huggingface.co/BAAI/bge-base-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-02T02:56:23.298Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `279d102e` | Multi-dimensional audit evidence | 2026-12-02T02:56:37.105Z |
 | `learn-github-mariadb-server` | `https://github.com/MariaDB/server` | `ada1fb50` | Multi-dimensional audit evidence | 2026-12-02T02:56:39.658Z |
+| `learn-huggingface-google-gemma-4-31b-it` | `https://huggingface.co/google/gemma-4-31B-it` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-02T03:05:53.987Z |
+| `learn-github-kotest-kotest` | `https://github.com/kotest/kotest` | `834bcc3c` | Multi-dimensional audit evidence | 2026-12-02T03:06:01.211Z |
+| `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `04e5c985` | Multi-dimensional audit evidence | 2026-12-02T03:06:04.665Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `3b5e8ff9` | Multi-dimensional audit evidence | 2026-12-02T03:06:10.616Z |

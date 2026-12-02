@@ -15211,3 +15211,7 @@
 | `CYCLE-20261202-AZGF` | `2026-12-02T02:56:23.295Z` | `BAAI/bge-base-en-v1.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-base-en-v1.5-learnings.md` | Yes (`4f0fd967...`) |
 | `CYCLE-20261202-BA3X` | `2026-12-02T02:56:37.102Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11680` | Yes (`6eab716e...`) |
 | `CYCLE-20261202-BC2U` | `2026-12-02T02:56:39.654Z` | `MariaDB/server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11681` | Yes (`fb149ec8...`) |
+| `CYCLE-20261202-N7ST` | `2026-12-02T03:05:53.981Z` | `google/gemma-4-31B-it` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md` | Yes (`42ddcfa9...`) |
+| `CYCLE-20261202-NDDI` | `2026-12-02T03:06:01.206Z` | `kotest/kotest` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11682` | Yes (`79371a96...`) |
+| `CYCLE-20261202-NG1G` | `2026-12-02T03:06:04.660Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11683` | Yes (`06b3a2b0...`) |
+| `CYCLE-20261202-NKMR` | `2026-12-02T03:06:10.611Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11684` | Yes (`690d1916...`) |

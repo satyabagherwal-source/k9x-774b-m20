@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-UBJN",
-    "timestamp": "2026-11-30T16:39:53.843Z",
-    "repository": "yugabyte/yugabyte-db",
-    "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "87ff258c4bcdb9051af9e0e5bb423cfb8f4a1aaeac14deb66c82687cbc8f921e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-6079",
-    "timestamp": "2026-11-30T16:48:59.013Z",
-    "repository": "Qwen/Qwen3-VL-8B-Instruct",
-    "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-    "contentHash": "48e4a431fb634b1c082dfda9af2e1e5e57d1cf1bf13c8c3a25e59723ea646386",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-69Q9",
-    "timestamp": "2026-11-30T16:49:11.361Z",
-    "repository": "nolabs-ai/nono",
-    "learningId": "learn-github-nolabs-ai-nono",
-    "contentHash": "c1571b836746c0b73b0470b1e39bdd7e4980a0e1d74828cc24ee9d8c4c61a948",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-6CK8",
-    "timestamp": "2026-11-30T16:49:15.032Z",
-    "repository": "GreptimeTeam/greptimedb",
-    "learningId": "learn-github-greptimeteam-greptimedb",
-    "contentHash": "b228897d092d1e415c26700b6e7d2196e91626b8c6e73b0df3c9cec4ba1b1797",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-6D47",
     "timestamp": "2026-11-30T16:49:15.751Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7430,66 @@
     "repository": "MariaDB/server",
     "learningId": "learn-github-mariadb-server",
     "contentHash": "fb149ec809e87874ccf38da56795e7a2644a27b412a0b444bd5c75b606e89045",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-N7ST",
+    "timestamp": "2026-12-02T03:05:53.981Z",
+    "repository": "google/gemma-4-31B-it",
+    "learningId": "learn-huggingface-google-gemma-4-31b-it",
+    "contentHash": "42ddcfa9a7d2c31961aed3e0d8d3857ab6d33f067e1d31a38a216f6264f51e7a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-NDDI",
+    "timestamp": "2026-12-02T03:06:01.206Z",
+    "repository": "kotest/kotest",
+    "learningId": "learn-github-kotest-kotest",
+    "contentHash": "79371a960897157d552eeb224594a97e56da2998e7757f07ed62e0a4399fb309",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-NG1G",
+    "timestamp": "2026-12-02T03:06:04.660Z",
+    "repository": "open-policy-agent/opa",
+    "learningId": "learn-github-open-policy-agent-opa",
+    "contentHash": "06b3a2b06c9b557500c7588b826eb9ce957c8c18c2c6cabc8454b8c3530ced5f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-NKMR",
+    "timestamp": "2026-12-02T03:06:10.611Z",
+    "repository": "vespa-engine/vespa",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "690d1916ff6ddd9f63cd998960dd99cadd7c53150188a976c835131ef1476e54",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

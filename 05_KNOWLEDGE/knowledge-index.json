@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T02:56:45.474Z",
+  "last_updated": "2026-12-02T03:06:18.664Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28797,
+  "total_items": 28804,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -214494,8 +214494,8 @@
       "slug": "open-policy-agent-opa",
       "platform": "github",
       "source_url": "https://github.com/open-policy-agent/opa",
-      "source_version": "60a51746",
-      "content_hash": "909032bb054091ea60c363f1d3a4c7f938782fe1a8134c66966aa645dd6bf3f4",
+      "source_version": "04e5c985",
+      "content_hash": "06b3a2b06c9b557500c7588b826eb9ce957c8c18c2c6cabc8454b8c3530ced5f",
       "dossier_path": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
       "promoted_rules": [
@@ -214548,6 +214548,11 @@
           "number": 11408,
           "title": "parenthesize infix calls in comprehension terms",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11683,
+          "title": "storage/disk: release locks when a Commit trigger panics",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214555,7 +214560,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T18:16:12.116Z",
+      "verified_at": "2026-12-02T03:06:04.390Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214597,10 +214602,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "repository": "open-policy-agent/opa",
-      "source_version": "60a51746",
-      "content_hash": "192079afc17060bad711494858307f28fa28fedad5eb605d3bc93e921b0d709b",
+      "source_version": "04e5c985",
+      "content_hash": "d0a47d16f747b494a1ef8d35ae4afd63e5eb782c92a9dfc2b9f76335ec132a9a",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T18:16:12.896Z"
+      "persisted_at": "2026-12-02T03:06:05.189Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa",
@@ -214609,10 +214614,10 @@
       "relative_path": "08_VERIFICATION/open-policy-agent-opa-verification-protocol-empirical-defect-shield-for-open-pol.md",
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent/opa",
       "repository": "open-policy-agent/opa",
-      "source_version": "60a51746",
-      "content_hash": "ce7305aa8495a22cda9f32a057da30937f022eecc62d1c70bbd03e37f3470683",
+      "source_version": "04e5c985",
+      "content_hash": "b746f1d4fff4efd5e243008282d3e145a4c054a1bd762cf9bb49e96ceded6aee",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:16:13.113Z"
+      "persisted_at": "2026-12-02T03:06:05.414Z"
     },
     "learn-github-cilium-cilium": {
       "learning_id": "learn-github-cilium-cilium",
@@ -215068,9 +215073,9 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "912abd00c173f76b167c2e494be257f76d2b0fb244a03e7d98b99f18c8a96705",
+      "content_hash": "5c16f2d19e8dbedc6209dac13bed9d7a5b57386bca0047980ba212b4414fc07f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T18:16:17.260Z"
+      "persisted_at": "2026-12-02T03:06:18.430Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-open-policy-agent-opa-learning",
@@ -215080,9 +215085,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for open-policy-agent-opa-learnings",
       "repository": "open-policy-agent-opa-learnings",
       "source_version": "HEAD",
-      "content_hash": "7a225c68d0bc0e7fb87155f3c205af67a077aa30529ef21b93fb0d2a548cf07c",
+      "content_hash": "fab62f7cdeb53e8e3de754aeadc479f0b58c3920bec0946140ff7f7d377acf08",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:16:17.476Z"
+      "persisted_at": "2026-12-02T03:06:18.664Z"
     },
     "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
       "learning_id": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
@@ -234966,7 +234971,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/gemma-4-31B-it",
       "source_version": "hf-google-gemma-4-31b-it",
-      "content_hash": "8e5ead32b212775ab2e3e0905e0c8446c9d1d23cd5c763a83fc1db554709197c",
+      "content_hash": "42ddcfa9a7d2c31961aed3e0d8d3857ab6d33f067e1d31a38a216f6264f51e7a",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-gemma-4-31b-it-learnings.md",
       "promoted_rules": [],
@@ -234975,7 +234980,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T18:06:41.960Z",
+      "verified_at": "2026-12-02T03:05:53.691Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234992,9 +234997,9 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-31B-it Core Invariants",
       "repository": "google/gemma-4-31B-it",
       "source_version": "hf-google-gemma-4-31b-it",
-      "content_hash": "15a8676c801259b891c0b8ba2281b835dfba68984a2684d4707aa0d252eef68e",
+      "content_hash": "9653bddfd1179d6cbb4f885c6525e6422f7f46c2f7448fd9f9193e283243ac91",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T18:06:42.732Z"
+      "persisted_at": "2026-12-02T03:05:54.244Z"
     },
     "candidate_directive-nuc-105-list-and-population-sorting-by-key": {
       "item_id": "candidate_directive-nuc-105-list-and-population-sorting-by-key",
@@ -235028,9 +235033,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "repository": "hf-google-gemma-4-31b-it-learnings",
       "source_version": "HEAD",
-      "content_hash": "8567158482ef2334a533b13d6f4745df028c4191082fc82fb6ca4e5ef7a5edae",
+      "content_hash": "661987d376fe05afb4c30aca0a286df7629c4e22b78d544d9f6599700c9b8df5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T18:06:59.101Z"
+      "persisted_at": "2026-12-02T03:06:14.747Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",
@@ -241997,8 +242002,8 @@
       "slug": "vespa-engine-vespa",
       "platform": "github",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "27b1a19b",
-      "content_hash": "e220fe9f63b64dd1af0f086dad905fc14b7225725f6ff14e24f4aa84bbec60b8",
+      "source_version": "3b5e8ff9",
+      "content_hash": "690d1916ff6ddd9f63cd998960dd99cadd7c53150188a976c835131ef1476e54",
       "dossier_path": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "promoted_rules": [
@@ -242066,6 +242071,11 @@
           "number": 11410,
           "title": "Empirical Invariant Guard in tensorattribute_test.cpp",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11684,
+          "title": "Empirical Invariant Guard in ClusterResourceLimits.java",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242073,7 +242083,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T18:26:29.136Z",
+      "verified_at": "2026-12-02T03:06:10.342Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242115,10 +242125,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "repository": "vespa-engine/vespa",
-      "source_version": "27b1a19b",
-      "content_hash": "c0a7380baeeefe1eddb47507384f9b87945e9d068e4881e68752bf2e94c86966",
+      "source_version": "3b5e8ff9",
+      "content_hash": "62aec0174047493c8c38b30b664575252ecce01c6b1da4b691bcd0a756467e8a",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T18:26:30.131Z"
+      "persisted_at": "2026-12-02T03:06:11.115Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona",
@@ -242127,10 +242137,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/vespa-engine-vespa-agent-contract-vespa-engine-vespa-autonomous-specialist-perso.md",
       "title": "Agent Contract: vespa-engine/vespa Autonomous Specialist Persona",
       "repository": "vespa-engine/vespa",
-      "source_version": "27b1a19b",
-      "content_hash": "85cbff17445eac13272756ecef3cd4ac7dc3fc44bdf5aca0b90d18fd889c07a7",
+      "source_version": "3b5e8ff9",
+      "content_hash": "278514b136c43a0201564814c362713c2058aa9e2ca2ffe5d9e63302812bc16b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T18:26:30.421Z"
+      "persisted_at": "2026-12-02T03:06:11.333Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa",
@@ -242139,10 +242149,10 @@
       "relative_path": "08_VERIFICATION/vespa-engine-vespa-verification-protocol-empirical-defect-shield-for-vespa-engin.md",
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine/vespa",
       "repository": "vespa-engine/vespa",
-      "source_version": "27b1a19b",
-      "content_hash": "aaccce809f4ecf3be7f14738ec84d6fd64aa63da0e1898dc89251f858f6bf716",
+      "source_version": "3b5e8ff9",
+      "content_hash": "76419c393bff0011ae09f0045aa9ed836fdca66f5b6c72a2cd82d2142ae393b8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:26:30.681Z"
+      "persisted_at": "2026-12-02T03:06:11.532Z"
     },
     "candidate_directive-update-lock-file": {
       "item_id": "candidate_directive-update-lock-file",
@@ -242987,8 +242997,8 @@
       "slug": "kotest-kotest",
       "platform": "github",
       "source_url": "https://github.com/kotest/kotest",
-      "source_version": "5c90b2af",
-      "content_hash": "8b0aa628337f5ff96f657308c072da5d768974c6d086cd588caf632f392c7bd4",
+      "source_version": "834bcc3c",
+      "content_hash": "79371a960897157d552eeb224594a97e56da2998e7757f07ed62e0a4399fb309",
       "dossier_path": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kotest-kotest-learnings.md",
       "promoted_rules": [
@@ -243016,6 +243026,11 @@
           "number": 11262,
           "title": "reset the pinned spec listener when downstream notification throws",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11682,
+          "title": "support shouldNotBe with power-assert",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243023,7 +243038,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T18:30:16.977Z",
+      "verified_at": "2026-12-02T03:06:00.935Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243077,10 +243092,10 @@
       "relative_path": "08_VERIFICATION/kotest-kotest-verification-protocol-empirical-defect-shield-for-kotest-kotest.md",
       "title": "Verification Protocol: Empirical Defect Shield for kotest/kotest",
       "repository": "kotest/kotest",
-      "source_version": "5c90b2af",
-      "content_hash": "2dcc4f694139bf7c7ecad3961eb830005d695f75d1f12d1f130b45eccf1abcef",
+      "source_version": "834bcc3c",
+      "content_hash": "3e1598524e133ea786c10f1bffccba56cd4408be9dfb75cfb0f5155d2dbacfdb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T18:30:17.988Z"
+      "persisted_at": "2026-12-02T03:06:01.924Z"
     },
     "rule-8536": {
       "learning_id": "rule-8536",
@@ -243304,9 +243319,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kotest-kotest-learnings",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "90610627c2a2f3678b3d52ad9eca8357fa77dbfdab3e603ee38aacdd963e8651",
+      "content_hash": "5b4557f7e468df3d4c8ade7f0ab8d5a58822f648de4acb338d978f42deea4556",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T18:30:26.589Z"
+      "persisted_at": "2026-12-02T03:06:16.454Z"
     },
     "learn-huggingface-microsoft-frognano-4b-2609": {
       "learning_id": "learn-huggingface-microsoft-frognano-4b-2609",
@@ -292523,10 +292538,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-quality-verification-intelligence-kotest-kotest-core-invariants.md",
       "title": "Quality & Verification Intelligence: kotest/kotest Core Invariants",
       "repository": "kotest/kotest",
-      "source_version": "5c90b2af",
-      "content_hash": "7d1330edb85dc4fce8e1f69cb91da200a08bcdca89c886cfc4b3f68f8ebbd52f",
+      "source_version": "834bcc3c",
+      "content_hash": "0d841ebfd09b12c379b48565ddc90862274332bb3ea7c21b268f59cab166f107",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T18:30:17.748Z"
+      "persisted_at": "2026-12-02T03:06:01.712Z"
     },
     "rule-9124": {
       "learning_id": "rule-9124",
@@ -292663,9 +292678,9 @@
       "title": "Quality & Verification Intelligence: kotest-kotest-learnings Core Invariants",
       "repository": "kotest-kotest-learnings",
       "source_version": "HEAD",
-      "content_hash": "d3d92a9592073831b38dd9fbbf99f2f159298fe2cb61b738e5d1e4fd260edb79",
+      "content_hash": "f96219e509cfdaf6af7430e5042f3d092f386474e92265c1057ee42808809a4a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T18:30:26.370Z"
+      "persisted_at": "2026-12-02T03:06:16.237Z"
     },
     "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b": {
       "learning_id": "learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b",
@@ -397584,6 +397599,96 @@
       "content_hash": "d8d98d1afeeb8770ca49dfe39e3932492a9616c7ab347bcd7b910db67dc29af5",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T02:56:44.214Z"
+    },
+    "rule-11682": {
+      "learning_id": "rule-11682",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11682,
+      "title": "support shouldNotBe with power-assert",
+      "source_url": "https://github.com/kotest/kotest",
+      "source_version": "834bcc3c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T03:06:00.935Z"
+    },
+    "candidate_directive-support-shouldnotbe-with-power-assert": {
+      "item_id": "candidate_directive-support-shouldnotbe-with-power-assert",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NDKQ-support-shouldnotbe-with-power-assert.md",
+      "title": "support shouldNotBe with power-assert",
+      "repository": "kotest/kotest",
+      "source_version": "834bcc3c",
+      "content_hash": "3793cb470dd2b65dc9a1af98c9656d6a7055ddd30f3532b6c76db4da09ef74d4",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T03:06:01.467Z"
+    },
+    "rule-11683": {
+      "learning_id": "rule-11683",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11683,
+      "title": "storage/disk: release locks when a Commit trigger panics",
+      "source_url": "https://github.com/open-policy-agent/opa",
+      "source_version": "04e5c985",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T03:06:04.390Z"
+    },
+    "candidate_directive-storage-disk-release-locks-when-a-commit-trigger-panics": {
+      "item_id": "candidate_directive-storage-disk-release-locks-when-a-commit-trigger-panics",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NQHJ-storage-disk-release-locks-when-a-commit-trigger-panics.md",
+      "title": "storage/disk: release locks when a Commit trigger panics",
+      "repository": "open-policy-agent-opa-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8726faff9e02eecc4ae6c5f99e7f0a36278b890a221d5ca98ddb121ff1cca15a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T03:06:18.199Z"
+    },
+    "rule-11684": {
+      "learning_id": "rule-11684",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11684,
+      "title": "Empirical Invariant Guard in ClusterResourceLimits.java",
+      "source_url": "https://github.com/vespa-engine/vespa",
+      "source_version": "3b5e8ff9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T03:06:10.342Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-clusterresourcelimits-java": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-clusterresourcelimits-java",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NKUK-empirical-invariant-guard-in-clusterresourcelimits-java.md",
+      "title": "Empirical Invariant Guard in ClusterResourceLimits.java",
+      "repository": "vespa-engine/vespa",
+      "source_version": "3b5e8ff9",
+      "content_hash": "10e01be45566691a6ebb5daf427fcc06320a31f6e585c14a6cd5e8b82083d989",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T03:06:10.893Z"
+    },
+    "candidate_directive-assertions-support-shouldnotbe-with-power-assert": {
+      "item_id": "candidate_directive-assertions-support-shouldnotbe-with-power-assert",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NOSM-assertions-support-shouldnotbe-with-power-assert.md",
+      "title": "assertions): support shouldNotBe with power-assert",
+      "repository": "kotest-kotest-learnings",
+      "source_version": "HEAD",
+      "content_hash": "acd5b9a025e75934dc69ca4432ce6807e844ac069680ff4529ed6610fe947d15",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T03:06:16.006Z"
     }
   },
   "ai-builder-brain": {

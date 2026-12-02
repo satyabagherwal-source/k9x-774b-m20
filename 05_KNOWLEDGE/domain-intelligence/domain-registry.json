@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T02:56:45.283Z",
+  "last_updated": "2026-12-02T03:06:18.430Z",
   "total_records": 3127,
   "domains": {
     "A": {
@@ -11159,8 +11159,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent/opa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-technical-construction-intelligence-open-policy-agent-opa-.md",
       "repository": "open-policy-agent/opa",
-      "content_hash": "192079afc17060bad711494858307f28fa28fedad5eb605d3bc93e921b0d709b",
-      "created_at": "2026-11-30T18:16:12.896Z"
+      "content_hash": "d0a47d16f747b494a1ef8d35ae4afd63e5eb782c92a9dfc2b9f76335ec132a9a",
+      "created_at": "2026-12-02T03:06:05.189Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-core-invariants",
@@ -11228,8 +11228,8 @@
       "title": "Technical Construction Intelligence: open-policy-agent-opa-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-open-policy-agent-opa-learnings-technical-construction-intelligence-open-policy-.md",
       "repository": "open-policy-agent-opa-learnings",
-      "content_hash": "912abd00c173f76b167c2e494be257f76d2b0fb244a03e7d98b99f18c8a96705",
-      "created_at": "2026-11-30T18:16:17.260Z"
+      "content_hash": "5c16f2d19e8dbedc6209dac13bed9d7a5b57386bca0047980ba212b4414fc07f",
+      "created_at": "2026-12-02T03:06:18.430Z"
     },
     "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-",
@@ -16881,8 +16881,8 @@
       "title": "Research & Knowledge Intelligence: google/gemma-4-31B-it Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-research-knowledge-intelligence-google-gemma-4-31b-it-c.md",
       "repository": "google/gemma-4-31B-it",
-      "content_hash": "15a8676c801259b891c0b8ba2281b835dfba68984a2684d4707aa0d252eef68e",
-      "created_at": "2026-11-30T18:06:42.732Z"
+      "content_hash": "9653bddfd1179d6cbb4f885c6525e6422f7f46c2f7448fd9f9193e283243ac91",
+      "created_at": "2026-12-02T03:05:54.244Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -16941,8 +16941,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-gemma-4-31b-it-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-gemma-4-31b-it-learnings-research-knowledge-intelligence-hf-google-gem.md",
       "repository": "hf-google-gemma-4-31b-it-learnings",
-      "content_hash": "8567158482ef2334a533b13d6f4745df028c4191082fc82fb6ca4e5ef7a5edae",
-      "created_at": "2026-11-30T18:06:59.101Z"
+      "content_hash": "661987d376fe05afb4c30aca0a286df7629c4e22b78d544d9f6599700c9b8df5",
+      "created_at": "2026-12-02T03:06:14.747Z"
     },
     "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nucleoidai-nucleoid-learnings-core-invariant",
@@ -18813,8 +18813,8 @@
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "repository": "vespa-engine/vespa",
-      "content_hash": "c0a7380baeeefe1eddb47507384f9b87945e9d068e4881e68752bf2e94c86966",
-      "created_at": "2026-11-30T18:26:30.131Z"
+      "content_hash": "62aec0174047493c8c38b30b664575252ecce01c6b1da4b691bcd0a756467e8a",
+      "created_at": "2026-12-02T03:06:11.115Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwen-qwen-image-2-1-turbo-core-invariants",
@@ -30797,8 +30797,8 @@
       "title": "Quality & Verification Intelligence: kotest/kotest Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-quality-verification-intelligence-kotest-kotest-core-invariants.md",
       "repository": "kotest/kotest",
-      "content_hash": "7d1330edb85dc4fce8e1f69cb91da200a08bcdca89c886cfc4b3f68f8ebbd52f",
-      "created_at": "2026-11-29T18:30:17.748Z"
+      "content_hash": "0d841ebfd09b12c379b48565ddc90862274332bb3ea7c21b268f59cab166f107",
+      "created_at": "2026-12-02T03:06:01.712Z"
     },
     "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-trailbaseio-trailbase-core-invariants",
@@ -30815,8 +30815,8 @@
       "title": "Quality & Verification Intelligence: kotest-kotest-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-kotest-kotest-learnings-quality-verification-intelligence-kotest-kotest-learning.md",
       "repository": "kotest-kotest-learnings",
-      "content_hash": "d3d92a9592073831b38dd9fbbf99f2f159298fe2cb61b738e5d1e4fd260edb79",
-      "created_at": "2026-11-29T18:30:26.370Z"
+      "content_hash": "f96219e509cfdaf6af7430e5042f3d092f386474e92265c1057ee42808809a4a",
+      "created_at": "2026-12-02T03:06:16.237Z"
     },
     "domain_intelligence-design-intelligence-unhappychoice-gitlogue-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-unhappychoice-gitlogue-core-invariants",
