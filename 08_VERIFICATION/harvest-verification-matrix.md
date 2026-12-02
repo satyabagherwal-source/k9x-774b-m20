@@ -15293,3 +15293,5 @@
 | `CYCLE-20261202-TBP9` | `2026-12-02T07:22:35.517Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11730` | Yes (`b0e17481...`) |
 | `CYCLE-20261202-5E02` | `2026-12-02T07:31:58.370Z` | `AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md` | Yes (`0319163d...`) |
 | `CYCLE-20261202-5S20` | `2026-12-02T07:32:16.584Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11731` | Yes (`6ee66cad...`) |
+| `CYCLE-20261202-MCGV` | `2026-12-02T07:45:09.535Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`89dc3975...`) |
+| `CYCLE-20261202-MPDC` | `2026-12-02T07:45:26.256Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11732` | Yes (`92d37e63...`) |

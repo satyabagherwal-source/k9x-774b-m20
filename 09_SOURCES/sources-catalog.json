@@ -1025,8 +1025,8 @@
     "sourceUrl": "https://huggingface.co/speridlabs/iris-3b",
     "sourceVersion": "hf-speridlabs-iris-3b",
     "license": "Open-Source",
-    "contentHash": "d39abcec99f71d7967f98b39043ec169d7f10f914529b85f6e0d2926ed164574",
-    "lastHarvestedAt": "2026-11-30T22:53:48.716Z",
+    "contentHash": "89dc39756e5deb7b3e32e6c05f9db9ec6efa34d7e630748251bd27d7a48c5526",
+    "lastHarvestedAt": "2026-12-02T07:45:09.541Z",
     "learningId": "learn-huggingface-speridlabs-iris-3b"
   },
   "hf-qwen-qwen3-4b": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "488ea1d6",
+    "sourceVersion": "8220b05c",
     "license": "NOASSERTION",
-    "contentHash": "bb5b2eda191704f002ec5329188363cb0338dded647d9bbadbe8ddc96b1a88b8",
-    "lastHarvestedAt": "2026-12-01T12:24:05.655Z",
+    "contentHash": "92d37e63d71e29eec3e2657732d4be75e61b109087afa67fb1a76f42abc4b8aa",
+    "lastHarvestedAt": "2026-12-02T07:45:26.261Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {

@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-02T07:03:40.067Z",
+    "lastChecked": "2026-12-02T07:45:20.965Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-02T07:03:40.067Z"
+    "lastVerified": "2026-12-02T07:45:20.965Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T07:32:20.039Z",
-    "lastVerified": "2026-12-02T07:32:20.039Z",
+    "lastChecked": "2026-12-02T07:45:29.691Z",
+    "lastVerified": "2026-12-02T07:45:29.691Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -811,14 +811,14 @@
     "officialUrl": "https://github.com/weaviate/weaviate",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T12:24:04.342Z",
-    "lastVerified": "2026-12-01T12:24:04.342Z",
+    "lastChecked": "2026-12-02T07:45:24.929Z",
+    "lastVerified": "2026-12-02T07:45:24.929Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-weaviate-weaviate",
-    "contentHash": "bb5b2eda191704f002ec5329188363cb0338dded647d9bbadbe8ddc96b1a88b8",
+    "contentHash": "92d37e63d71e29eec3e2657732d4be75e61b109087afa67fb1a76f42abc4b8aa",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 8,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1247,8 +1247,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T03:15:41.149Z",
-    "lastVerified": "2026-12-02T03:15:41.149Z",
+    "lastChecked": "2026-12-02T07:45:15.966Z",
+    "lastVerified": "2026-12-02T07:45:15.966Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -1361,12 +1361,12 @@
     "lastVerified": "2026-12-01T13:42:04.871Z"
   },
   "nats-io-nats-server": {
-    "name": "nats-io/nats-server",
+    "name": "nats-server",
     "officialUrl": "https://github.com/nats-io/nats-server",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T13:42:12.947Z",
-    "lastVerified": "2026-12-01T13:42:12.947Z",
+    "lastChecked": "2026-12-02T07:45:13.611Z",
+    "lastVerified": "2026-12-02T07:45:13.611Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nats-io-nats-server",
@@ -1375,7 +1375,8 @@
     "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "eb880abb"
   },
   "lunasec-io-lunasec": {
     "name": "lunasec",
@@ -7397,5 +7398,36 @@
     "lastChecked": "2026-12-02T07:31:59.946Z",
     "revisionIdentifier": "f95cdff4",
     "lastVerified": "2026-12-02T07:31:59.946Z"
+  },
+  "veirt-weathr": {
+    "name": "weathr",
+    "officialUrl": "https://github.com/Veirt/weathr",
+    "lastChecked": "2026-12-02T07:45:05.940Z",
+    "revisionIdentifier": "7d403a0c",
+    "lastVerified": "2026-12-02T07:45:05.940Z"
+  },
+  "hf-speridlabs-iris-3b": {
+    "name": "speridlabs/iris-3b",
+    "officialUrl": "https://huggingface.co/speridlabs/iris-3b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T07:45:08.795Z",
+    "lastVerified": "2026-12-02T07:45:08.795Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-speridlabs-iris-3b",
+    "contentHash": "89dc39756e5deb7b3e32e6c05f9db9ec6efa34d7e630748251bd27d7a48c5526",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "codeeditapp-codeedit": {
+    "name": "CodeEdit",
+    "officialUrl": "https://github.com/CodeEditApp/CodeEdit",
+    "lastChecked": "2026-12-02T07:45:11.137Z",
+    "revisionIdentifier": "fa2aebd8",
+    "lastVerified": "2026-12-02T07:45:11.137Z"
   }
 }

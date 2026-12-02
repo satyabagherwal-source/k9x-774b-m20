@@ -15326,3 +15326,5 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `c51cb93c` | Multi-dimensional audit evidence | 2026-12-02T07:22:35.523Z |
 | `learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-12-02T07:31:58.376Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d2ec3789` | Multi-dimensional audit evidence | 2026-12-02T07:32:16.589Z |
+| `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-02T07:45:09.541Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `8220b05c` | Multi-dimensional audit evidence | 2026-12-02T07:45:26.261Z |

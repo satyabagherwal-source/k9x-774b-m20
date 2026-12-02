@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T07:32:16.595Z",
-  "total_cycles_completed": 14494,
-  "total_learnings_persisted": 14494,
-  "total_rules_promoted": 12711,
+  "last_updated": "2026-12-02T07:45:26.267Z",
+  "total_cycles_completed": 14496,
+  "total_learnings_persisted": 14496,
+  "total_rules_promoted": 12712,
   "history": [
-    {
-      "timestamp": "2026-12-01T19:02:52.347Z",
-      "repository": "google-bert/bert-base-uncased",
-      "learningId": "learn-huggingface-google-bert-bert-base-uncased",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T19:03:03.590Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T19:11:31.446Z",
       "repository": "BAAI/bge-m3",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T07:32:16.595Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T07:45:09.546Z",
+      "repository": "speridlabs/iris-3b",
+      "learningId": "learn-huggingface-speridlabs-iris-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T07:45:26.267Z",
+      "repository": "weaviate/weaviate",
+      "learningId": "learn-github-weaviate-weaviate",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

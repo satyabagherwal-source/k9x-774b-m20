@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T07:32:23.103Z",
+  "last_updated": "2026-12-02T07:45:32.128Z",
   "total_records": 3143,
   "domains": {
     "A": {
@@ -10677,8 +10677,8 @@
       "title": "Architecture Intelligence: weaviate/weaviate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-architecture-intelligence-weaviate-weaviate-core-invariants.md",
       "repository": "weaviate/weaviate",
-      "content_hash": "72588738ed622c1e76a482f88ceceff54a89bc57b2b1b361037d64f372bf8218",
-      "created_at": "2026-12-01T12:24:06.138Z"
+      "content_hash": "e52504dd01fd72e5099e270c84828a0c26b50f07c3a3042b128846cb1bdcdbfb",
+      "created_at": "2026-12-02T07:45:26.768Z"
     },
     "DOM-K-199063A7": {
       "record_id": "DOM-K-199063A7",
@@ -15934,8 +15934,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "4a2e1de3a43c43d3edfc8a6977bf738bfd866414e2b4efe2ff32709c8ed920d2",
-      "created_at": "2026-12-02T02:00:11.243Z"
+      "content_hash": "4bb8ff77a927dc5c45783935e460ed691469cb52b92fd5679f6f597b4988a52b",
+      "created_at": "2026-12-02T07:45:32.128Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -19457,8 +19457,8 @@
       "title": "Research & Knowledge Intelligence: speridlabs/iris-3b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-iris-3b-research-knowledge-intelligence-speridlabs-iris-3b-core-in.md",
       "repository": "speridlabs/iris-3b",
-      "content_hash": "9a68a3547323145c1413825939674b3983b83e0d3264a10fdd31104ca1f65420",
-      "created_at": "2026-11-30T22:53:48.965Z"
+      "content_hash": "eab72c0f2140beb64a66a206b4149d85b4e3df58b4742475d9b0bc2cf801d6ec",
+      "created_at": "2026-12-02T07:45:09.800Z"
     },
     "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-core-invariants",
@@ -19526,8 +19526,8 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-iris-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-iris-3b-learnings-research-knowledge-intelligence-hf-speridlabs-ir.md",
       "repository": "hf-speridlabs-iris-3b-learnings",
-      "content_hash": "4a166b6a493e365f2bfd1822f2fdd8cdcbfabef678229251e150c0668e308c54",
-      "created_at": "2026-11-30T22:54:02.338Z"
+      "content_hash": "0ba28cf91dcff9668d93e5aa533eb8a1f9077cf767473008182cdb7dbc6ec835",
+      "created_at": "2026-12-02T07:45:30.170Z"
     },
     "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-learnings-core-i",
@@ -29363,8 +29363,8 @@
       "title": "Architecture Intelligence: weaviate-weaviate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-weaviate-weaviate-learnings-architecture-intelligence-weaviate-weaviate-learning.md",
       "repository": "weaviate-weaviate-learnings",
-      "content_hash": "51585d4db4c7bed63cadfaa661e99e88fe0918f191d556651149f11df4aa4cd0",
-      "created_at": "2026-12-01T12:24:12.204Z"
+      "content_hash": "0f8701460aca72aaa3c64564e13dc749cb06fc97c4852204b1b90d30c4c3d7a9",
+      "created_at": "2026-12-02T07:45:30.940Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-fibo-2-0-core-invariants",

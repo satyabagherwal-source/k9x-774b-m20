@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T07:32:16.599Z",
+  "last_updated": "2026-12-02T07:45:26.270Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1967,14 +1967,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-speridlabs-iris-3b",
-      "content_hash": "d39abcec99f71d7967f98b39043ec169d7f10f914529b85f6e0d2926ed164574",
-      "verified_at": "2026-11-30T22:53:48.724Z",
+      "content_hash": "89dc39756e5deb7b3e32e6c05f9db9ec6efa34d7e630748251bd27d7a48c5526",
+      "verified_at": "2026-12-02T07:45:09.549Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T22:53:48.724Z"
+      "last_updated": "2026-12-02T07:45:09.549Z"
     },
     "Infisical/infisical": {
       "repository": "Infisical/infisical",
@@ -10341,14 +10341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-weaviate-weaviate",
-      "content_hash": "bb5b2eda191704f002ec5329188363cb0338dded647d9bbadbe8ddc96b1a88b8",
-      "verified_at": "2026-12-01T12:24:05.663Z",
+      "content_hash": "92d37e63d71e29eec3e2657732d4be75e61b109087afa67fb1a76f42abc4b8aa",
+      "verified_at": "2026-12-02T07:45:26.269Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T12:24:05.663Z"
+      "last_updated": "2026-12-02T07:45:26.269Z"
     },
     "topgrade-rs/topgrade": {
       "repository": "topgrade-rs/topgrade",

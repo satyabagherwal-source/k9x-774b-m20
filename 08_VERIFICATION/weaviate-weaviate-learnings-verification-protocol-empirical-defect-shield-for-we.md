@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T12:24:11.853Z",
+  "timestamp": "2026-12-02T07:45:30.562Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-weaviate-weaviate-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [weaviate-weaviate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T12:24:11.853Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T07:45:30.562Z`  
 > **Learning ID**: `LEARN-EVO-weaviate-weaviate-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source**: github ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
-> **Source Version**: `488ea1d6`  
+> **Source Version**: `8220b05c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T12:24:04.348Z  
+> **Timestamp**: 2026-12-02T07:45:24.935Z  
 > **Learning ID**: `learn-github-weaviate-weaviate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T12:24:04.342Z  
+> **Harvest Timestamp**: 2026-12-02T07:45:24.929Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16975 stars
+- **Stars / Engagement**: 16976 stars
 
 ---
 
@@ -1738,11 +1738,11 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #14114** (2026-12-01): **`sum(vector)` accumulates in float32 and silently loses small addends, while `avg(vector)` (float8 state) is correct on the same input**
+  *Symptoms*: ### How to reproduce this bug?  ```sql WITH rows AS (     SELECT '[100000000]'::vector AS v     UNION ALL     SELECT '[1]'::vector FROM generate_series(1, 100) ) SELECT sum(v)::text AS sum_result,        (avg(v) * '[101]'::vector)::text AS avg_times_101 FROM rows; ```  Actual (pgvector 0.8.7, sequential scan):  | sum_result | avg_times_101 | |---|---| | `[1e+08]` | `[1.00000096e+08]` |  The true sum is `100000100`. **Every one of the 100 addends of magnitude 1 vanished** from `sum`, while `avg` (×101) is correct to float4 precision. A second shape shows the absorption threshold: with a running total of `16777216 = 2^24`, ten addends of `0.5` are lost entirely:  ```sql WITH rows AS (     SELECT '[16777216]'::vector AS v     UNION ALL     SELECT '[0.5]'::vector FROM generate_series(1, 10) ) SELECT sum(v)::text AS sum_result,        (avg(v) * '[11]'::vector)::text AS avg_times_11 FROM rows; -- sum = [1.6777216e+07], true value 16777221; avg * 11 = [16777220] (correct to float4) ```  The two aggregates disagree because they accumulate at different precisions on the same data — one of them must be wrong, and it is `sum`.  ### What is the expected behavior?  `sum` over vectors should not silently drop input rows. Either accumulate in `float8[]` (like `vector_accum` already does for `avg`, and like `halfvec_accum` does for `avg(halfvec)`), or document the float32 absorption behavior explicitly. At minimum, `sum` and `avg * n` should not contradict each other on data where the differ
+
 - **Issue #14100** (2026-11-30): **GraphQL nearObject: a beacon that names an alias returns "not found"**
   *Symptoms*: ### How to reproduce this bug?  1. Create a collection `Books` (vectorizer `none`) and add an object with a vector, for example with id `11111111-0000-0000-0000-000000000001`. 2. Create an alias `BooksAlias` that points at `Books`. 3. Run a GraphQL `nearObject` search whose beacon names the alias:  ```graphql {   Get {     Books(       nearObject: { beacon: "weaviate://localhost/BooksAlias/11111111-0000-0000-0000-000000000001" }       limit: 5     ) {       _additional { id }     }   } } ```  The same happens when the searched collection is also addressed through the alias (`Get { BooksAlias(nearObject: {beacon: ".../BooksAlias/<id>"}) }`), with `Aggregate`, and with `Explore`.  ### What is the expected behavior?  The beacon resolves through the alias and the search returns results, the same as with a beacon that names the collection directly (`weaviate://localhost/Books/<id>`). Aliases are accepted in place of the collection name elsewhere in the same request, for example `Get { BooksAlias(nearObject: {id: "<id>"}) }` works.  ### What is the actual behavior?  The request fails with a "not found" error although the object exists, also for an admin user:  ``` explorer: get class: concurrentTargetVectorSearch: explorer: get class: vectorize search vector: nearObject params: nearObject search-object with id 11111111-0000-0000-0000-000000000001 not found ```  With `Explore`:  ``` vectorize params: nearObject params: nearObject search-object with id 22222222-0000-0000-0000-0000000
-
-- **Issue #13975** (2026-11-20): **Pre-1.19 fallbackToSearchable mode is lost on shard reload, races the reindex clear, and has related missing-filterable reindex gaps**
-  *Symptoms*: ## Summary  Classes created before v1.19 can leave the startup filterable→searchable migration with text properties that have no filterable bucket. At every startup `Migrator.AdjustFilterablePropSettings` → `filterableToSearchableMigrator.switchShardsToFallbackMode` reads the migration state file (`MissingFilterableClass2Props`) and calls `setFallbackToSearchable(true)` on each shard of those classes, so filters on those properties use the searchable bucket. The flag is a plain `bool` on the in-memory `*Shard`, set only by that startup pass. It is cleared only by the opt-in `INDEX_MISSING_TEXT_FILTERABLE_AT_STARTUP` reindex (`shardInvertedReindexTaskMissingTextFilterable.OnPostResumeStore`). Without that env var, fallback is meant to be permanent.  Several paths lose or misapply that flag, giving wrong or empty filter results with no error. All of them reproduce on current main with deterministic unit tests.  ## Bugs  1. **Fallback lost on shard reload.** A shard rebuilt after startup comes back with `fallbackToSearchable = false`. Equal/Like filters on the affected properties then read the missing filterable bucket until the next restart. Reproduced on these paths:    - tenant COLD→HOT    - tenant COLD at startup (absent from `index.shards`, so the startup pass skips it), activated later    - `IncomingReinitShard`    - `UnloadLocalShard` followed by a write-path reinit     Any future path that unloads and reloads shards automatically hits this routinely. 2. **Data race on th
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1759,400 +1759,698 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9ac85e40` (2026-12-01)
-**Commit Message**: build(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3 (#13914)
+### Incident Patch 1: `4250042e` (2026-11-30)
+**Commit Message**: fix(db): GetIndex waits on the caller's context, never inside the apply loop
 
-Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.1 to 8.1.3.
-- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
-- [Commits](https://github.com/peter-evans/create-pull-request/compare/5f6978faf089d4d20b00c7766989d076bb2fc7f1...3ffccacd46053766916f087ce41d627c0b8cf2d1)
+GetIndex waited for a missing class version on context.Background(), so
+callers could not cancel it. A wait from inside the RAFT apply loop
+blocked the loop for up to RAFT_CONSISTENCY_WAIT_TIMEOUT (10s): the
+version it waits for is applied only after that apply returns.
 
----
-updated-dependencies:
-- dependency-name: peter-evans/create-pull-request
-  dependency-version: 8.1.3
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
+GetIndex now takes a ctx and waits on it. SchemaManager.apply passes a
+ctx marked with types.WithinApply, and a version wait on a marked ctx
+fails at once with ErrWaitWithinApply. It is logged and counted under the
+within_apply outcome of the wait metric.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/licence_updater.yaml` (modified, +1/-1)
+**File**: `adapters/handlers/rest/handlers_debug.go` (modified, +7/-7)
 ```diff
-@@ -22,7 +22,7 @@ jobs:
-       - name: Run license header update (go run)
-         run: go run ./tools/license_headers/main.go
-       - name: Create PR
--        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8
-+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
-         with:
-           commit-message: "chore: update license headers for ${{ steps.date.outputs.year }}"
-           title: "Update license headers for ${{ steps.date.outputs.year }}"
+@@ -92,7 +92,7 @@ func setupDebugHandlers(appState *state.State) {
+ 
+ 	http.HandleFunc("/debug/index/rebuild/vector", newRebuildVectorIndexHandler(logger, appState.DB.AsyncIndexingEnabled,
+ 		func(name schema.ClassName) debugVectorIndexResetter {
+-			idx := appState.DB.GetIndex(name)
++			idx := appState.DB.GetIndex(context.Background(), name)
+ 			if idx == nil {
+ 				return nil
+ 			}
+@@ -119,7 +119,7 @@ func setupDebugHandlers(appState *state.State) {
+ 			return
+ 		}
+ 
+-		idx := appState.DB.GetIndex(schema.ClassName(colName))
++		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
+ 		if idx == nil {
+ 			logger.WithField("collection", colName).Error("collection not found")
+ 			http.Error(w, "collection not found", http.StatusNotFound)
+@@ -164,7 +164,7 @@ func setupDebugHandlers(appState *state.State) {
+ 			return
+ 		}
+ 
+-		idx := appState.DB.GetIndex(schema.ClassName(colName))
++		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
+ 		if idx == nil {
+ 			logger.WithField("collection", colName).Error("collection not found")
+ 			http.Error(w, "collection not found", http.StatusNotFound)
+@@ -202,7 +202,7 @@ func setupDebugHandlers(appState *state.State) {
+ 	// curl -X POST "localhost:6060/debug/index/reassign/vector?collection=Foo&shard=abc123&vector=default"
+ 	// Omit shard to enqueue all local shards of the collection.
+ 	http.HandleFunc("/debug/index/reassign/vector", newHFreshReassignHandler(logger, func(name schema.ClassName) hfreshReassignIndex {
+-		idx := appState.DB.GetIndex(name)
++		idx := appState.DB.GetIndex(context.Background(), name)
+ 		if idx == nil {
+ 			return nil
+ 		}
+@@ -224,7 +224,7 @@ func setupDebugHandlers(appState *state.State) {
+ 			targetVector = parts[3]
+ 		}
+ 
+-		idx := appState.DB.GetIndex(schema.ClassName(colName))
++		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
+ 		if idx == nil {
+ 			logger.WithField("collection", colName).Error("collection not found")
+ 			http.Error(w, "collection not found", http.StatusNotFound)
+@@ -438,7 +438,7 @@ func setupDebugHandlers(appState *state.State) {
+ 		}
+ 
+ 		className := schema.ClassName(colName)
+-		idx := appState.DB.GetIndex(className)
++		idx := appState.DB.GetIndex(r.Context(), className)
+ 
+ 		if idx == nil {
+ 			logger.WithField("collection", colName).Error("collection not found or not ready")
+@@ -695,7 +695,7 @@ func setupDebugHandlers(appState *state.State) {
+ 		switch r.Method {
+ 		case http.MethodPost:
+ 			// Resolve bucket
+-			idx := appState.DB.GetIndex(schema.ClassName(colName))
++			idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
+ 			if idx == nil {
+ 				writeJSON(w, http.StatusNotFound, map[string]any{"error": "collection not found"})
+ 				return
+```
+
+**File**: `adapters/repos/db/backup.go` (modified, +3/-3)
+```diff
+@@ -98,7 +98,7 @@ func (db *DB) Backupable(ctx context.Context, classes []string) error {
+ 	var errs []error
+ 	for _, c := range classes {
+ 		className := schema.ClassName(c)
+-		idx := db.GetIndex(className)
++		idx := db.GetIndex(ctx, className)
+ 		if idx == nil || idx.Config.ClassName != className {
+ 			// No node/class prefix here: the message already names the
+ 			// class, and the integration test casing-permutation case
+@@ -155,7 +155,7 @@ func (db *DB) BackupDescriptors(ctx context.Context, bakid string, classes []str
+ 			}
+ 			desc := backup.ClassDescriptor{Name: c, BackupID: bakid}
+ 			func() {
+-				idx := db.GetIndex(schema.ClassName(c))
++				idx := db.GetIndex(ctx, schema.ClassName(c))
+ 				if idx == nil {
+ 					desc.Error = fmt.Errorf("class %v doesn't exist any more", c)
+ 					return
+@@ -208,7 +208,7 @@ func (db *DB) ReleaseBackup(ctx context.Context, bakID, class string) (err error
+ 		l.Debug("finish")
+ 	}()
+ 
+-	idx := db.GetIndex(schema.ClassName(class))
++	idx := db.GetIndex(ctx, schema.ClassName(class))
+ 	if idx != nil {
+ 		return idx.ReleaseBackup(ctx, bakID)
+ 	}
+```
+
+**File**: `adapters/repos/db/backup_integration_test.go` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ func TestBackup_DBLevel(t *testing.T) {
+ 		shards, err := db.schemaReader.Shards(className)
+ 		require.Nil(t, err)
+ 		expectedShardName := shards[0]
+-		testShd := db.GetIndex(schema.ClassName(className)).shards.Load(expectedShardName)
++		testShd := db.GetIndex(context.Background(), schema.ClassName(className)).shards.Load(expectedShardName)
+ 		expectedCounterPath, _ := filepath.Rel(testShd.Index().Config.RootPath, testShd.Counter().FileName())
+ 		expectedCounter, err := os.ReadFile(testShd.Counter().FileName())
+ 		require.Nil(t, err)
+```
+
+**File**: `adapters/repos/db/backup_test.go` (modified, +1/-1)
+```diff
+@@ -1625,7 +1625,7 @@ func backupTestDBWithLoadedShards(t *testing.T, classNames []string, state *shar
+ 	db := openTestDatabase(t, t.TempDir(), state, monitoring.GetMetrics(), nil, nil, classes...)
+ 	t.Cleanup(func() { require.NoError(t, db.Shutdown(context.Background())) })
+ 	for _, className := range classNames {
+-		idx := db.GetIndex(schema.ClassName(className))
++		idx := db.GetIndex(context.Background(), schema.ClassName(className))
+ 		require.NotNil(t, idx)
+ 		for _, name := range state.AllPhysicalShards() {
+ 			require.NoError(t, idx.LoadLocalShardForTenantAdd(context.Background(), name))
+```
+
+**File**: `adapters/repos/db/batch.go` (modified, +1/-1)
+```diff
+@@ -204,7 +204,7 @@ func (db *DB) BatchDeleteObjects(ctx context.Context, params objects.BatchDelete
+ 	start := time.Now()
+ 	// get index for a given class
+ 	className := params.ClassName
+-	idx := db.GetIndex(className)
++	idx := db.GetIndex(ctx, className)
+ 	if idx == nil {
+ 		return objects.BatchDeleteResult{}, errors.Errorf("cannot find index for class %v", className)
+ 	}
+```
+
+**File**: `adapters/repos/db/batch_delete_limit_integration_test.go` (modified, +3/-3)
+```diff
+@@ -397,7 +397,7 @@ func shardsAtTheResolveLimit(t *testing.T, repo *DB, className string, limit int
+ 	perShard := perShardResolveLimit(limit)
+ 	require.Positive(t, perShard, "an uncapped resolve caps no shard")
+ 
+-	index := repo.GetIndex(schema.ClassName(className))
++	index := repo.GetIndex(context.Background(), schema.ClassName(className))
+ 	require.NotNil(t, index)
+ 
+ 	atLimit := 0
+@@ -864,7 +864,7 @@ func TestObjectsTTLSweepResolvesPastDeadDocIDs(t *testing.T) {
+ 			repo = newTTLRepo()
+ 			t.Cleanup(func() { require.NoError(t, repo.Shutdown(context.Background())) })
+ 
+-			index := repo.GetIndex(schema.ClassName(batchDeleteTTLClassName))
++			index := repo.GetIndex(context.Background(), schema.ClassName(batchDeleteTTLClassName))
+ 			require.NotNil(t, index)
+ 			logger, ok := repo.logger.(*logrus.Logger)
+ 			require.True(t, ok, "the test DB logs through a *logrus.Logger")
+@@ -1102,7 +1102,7 @@ func corruptObjectRow(t *testing.T, repo *DB, className string, id strfmt.UUID)
+ func loadedShard(t *testing.T, repo *DB, className string) *Shard {
+ 	t.Helper()
+ 
+-	idx := repo.GetIndex(schema.ClassName(className))
++	idx := repo.GetIndex(context.Background(), schema.ClassName(className))
+ 	require.NotNil(t, idx)
+ 
+ 	var found *Shard
+```
+
+**File**: `adapters/repos/db/batch_integration_test.go` (modified, +1/-1)
+```diff
+@@ -1566,7 +1566,7 @@ func testBatchDeleteObjectsJourney(repo *DB, queryMaximumResults int64) func(t *
+ func storedObjectCount(t *testing.T, repo *DB, className string) int {
+ 	t.Helper()
+ 
+-	index := repo.GetIndex(schema.ClassName(className))
++	index := repo.GetIndex(context.Background(), schema.ClassName(className))
+ 	require.NotNil(t, index)
+ 
+ 	stored := 0
+```
+
+**File**: `adapters/repos/db/bm25_block_memtable_prune_test.go` (modified, +1/-1)
+```diff
+@@ -184,7 +184,7 @@ func setupSingleTextClass(t *testing.T, repo *DB, schemaGetter *fakeSchemaGetter
+ 	migrator := NewMigrator(repo, logger, "node1")
+ 	migrator.AddClass(context.Background(), class)
+ 
+-	idx := repo.GetIndex(schema.ClassName(className))
++	idx := repo.GetIndex(context.Background(), schema.ClassName(className))
+ 	require.NotNil(t, idx)
+ 	var shard ShardLike
+ 	require.NoError(t, idx.ForEachShard(func(_ string, s ShardLike) error {
 ```
 
 ---
 
-### Incident Patch 2: `7aca7679` (2026-12-01)
-**Commit Message**: Merge pull request #14103 from weaviate/fix/objects-case-variant-authz
+### Incident Patch 2: `6f960c62` (2026-12-01)
+**Commit Message**: fix(db): a sorted class-less list skips a class a delete took out
 
-fix(objects): refuse REST object requests naming a miscased collection
+Review on #14109: validateSort ran before the class-less list's guard and
+read the schema again, under indexLock. A class a delete had taken out of
+the schema, before its index was dropped, failed the whole sorted list
+with "class does not exist in schema", even for a sort by an internal
+property.
 
-**File**: `test/acceptance/authz/objects_test.go` (modified, +54/-0)
+The list now reads each class once, leaves out classes already gone, and
+validates the sort against that same snapshot before it scans it.
+
+**File**: `adapters/repos/db/lookups_without_class_test.go` (modified, +58/-25)
 ```diff
-@@ -14,6 +14,7 @@ package authz
- import (
- 	"errors"
- 	"fmt"
-+	"strings"
- 	"testing"
- 
- 	"github.com/go-openapi/strfmt"
-@@ -27,6 +28,59 @@ import (
- 	"github.com/weaviate/weaviate/usecases/auth/authorization"
+@@ -31,6 +31,7 @@ import (
+ 	enthnsw "github.com/weaviate/weaviate/entities/vectorindex/hnsw"
+ 	"github.com/weaviate/weaviate/usecases/monitoring"
+ 	"github.com/weaviate/weaviate/usecases/namespaces"
++	schemaUC "github.com/weaviate/weaviate/usecases/schema"
  )
  
-+// A role on a case variant of a collection name must not reach the stored collection.
-+func TestAuthZObjectsCaseVariantCollection(t *testing.T) {
-+	const (
-+		adminKey   = "admin-key"
-+		customUser = "custom-user"
-+		customKey  = "custom-key"
-+		className  = "AuthZCaseVariantSecret"
-+		roleName   = "AuthZCaseVariantRole"
-+	)
-+	variant := strings.ToUpper(className)
-+	adminAuth := helper.CreateAuth(adminKey)
+ // TestLookupsWithoutClass pins that a lookup naming no collection searches
+@@ -153,17 +154,20 @@ func TestObjectSearchWithoutClassRunsOutsideIndexLock(t *testing.T) {
+ 	assert.Equal(t, int64(len(classes)), probe.reads.Load())
+ }
+ 
+-// TestObjectSearchWithoutClassDuringADelete pins that the list, which walks a
+-// copy of the index map, leaves out a collection whose delete has begun.
++// TestObjectSearchWithoutClassDuringADelete pins that the list, sorted or not,
++// which walks a copy of the index map, leaves out a collection whose delete
++// has begun.
+ func TestObjectSearchWithoutClassDuringADelete(t *testing.T) {
+ 	unreadable := func(t *testing.T, idx *Index) {
+ 		wrapShards(t, idx, func(s ShardLike) ShardLike { return unreadableShard{s} })
+ 	}
+ 	cases := []struct {
+-		name    string
+-		second  func(t *testing.T, idx *Index)
+-		want    []string
+-		wantErr error
++		name   string
++		second func(t *testing.T, idx *Index)
++		// leftNodeSchema also takes Second out of the DB's schema
++		leftNodeSchema bool
++		want           []string
++		wantErr        error
+ 	}{
+ 		{
+ 			name: "every collection is listed",
+@@ -182,32 +186,61 @@ func TestObjectSearchWithoutClassDuringADelete(t *testing.T) {
+ 			second: func(_ *testing.T, idx *Index) { idx.getSchema = withoutClass{idx.getSchema} },
+ 			want:   []string{"First"},
+ 		},
++		{
++			// the sort was validated against the node's schema, not the collection's
++			name:           "a collection whose class left the node's schema too is left out",
++			second:         func(_ *testing.T, idx *Index) { idx.getSchema = withoutClass{idx.getSchema} },
++			leftNodeSchema: true,
++			want:           []string{"First"},
++		},
+ 		{
+ 			name:    "a collection that cannot be read fails the list",
+ 			second:  unreadable,
+ 			wantErr: errAlreadyShutdown,
+ 		},
+ 	}
+-	for _, tc := range cases {
+-		t.Run(tc.name, func(t *testing.T) {
+-			db := listTestDB(t, "First", "Second")
+-			if tc.second != nil {
+-				tc.second(t, db.indices[indexID("Second")])
+-			}
+-
+-			results, err := db.ObjectSearch(t.Context(), 0, 10, nil, nil, additional.Properties{}, "")
+-			if tc.wantErr != nil {
+-				require.ErrorIs(t, err, tc.wantErr)
+-				return
+-			}
+-			require.NoError(t, err)
+-			var got []string
+-			for _, res := range results {
+-				got = append(got, res.ClassName)
+-			}
+-			assert.ElementsMatch(t, tc.want, got)
+-		})
++	sorts := map[string][]filters.Sort{
++		"unsorted":       nil,
++		"sorted by time": {{Path: []string{filters.InternalPropCreationTimeUnix}, Order: "asc"}},
++	}
++	for sortName, sort := range sorts {
++		for _, tc := range cases {
++			t.Run(sortName+"/"+tc.name, func(t *testing.T) {
++				db := listTestDB(t, "First", "Second")
++				if tc.second != nil {
++					tc.second(t, db.indices[indexID("Second")])
++				}
++				if tc.leftNodeSchema {
++					db.schemaGetter = withoutClassNamed{SchemaGetter: db.schemaGetter, name: "Second"}
++				}
 +
-+	_, down := composeUpShared(t)
-+	defer down()
-+
-+	deleteObjectClass(t, className, adminAuth)
-+	require.NoError(t, createClass(t, &models.Class{
-+		Class:      className,
-+		Properties: []*models.Property{{Name: "prop", DataType: schema.DataTypeText.PropString()}},
-+	}, adminAuth))
-+	defer deleteObjectClass(t, className, adminAuth)
-+
-+	obj := &models.Object{ID: strfmt.UUID(uuid.New().String()), Class: className, Properties: map[string]interface{}{"prop": "secret"}}
-+	_, err := createObject(t, obj, adminKey)
-+	require.NoError(t, err)
-+
-+	readData, deleteData := authorization.ReadData, authorization.DeleteData
-+	helper.CreateRole(t, adminKey, &models.Role{Name: String(roleName), Permissions: []*models.Permission{
-+		{Action: &readData, Data: &models.PermissionData{Collection: String(variant)}},
-+		{Action: &deleteData, Data: &models.PermissionData{Collection: String(variant)}},
-+	}})
-+	defer helper.DeleteRole(t, adminKey, roleName)
-+	helper.AssignRoleToUser(t, adminKey, roleName, customUser)
-+	defer helper.RevokeRoleFromUser(t, adminKey, roleName, customUser)
-+
-+	_, err = getObject(t, variant, obj.ID, nil, customKey)
-+	var getNotFound *objects.ObjectsClassGetNotFound
-+	require.ErrorAs(t, err, &getNotFound)
-+
-+	_, err = helper.Client(t).Objects.ObjectsList(objects.NewObjectsListParams().WithClass(String(variant)), helper.CreateAuth(customKey))
-+	var listNotFound *objects.ObjectsListNotFound
-+	require.ErrorAs(t, err, &listNotFound)
-+
-+	// A delete from a collection that does not exist is a 500.
-+	_, err = deleteObject(t, variant, obj.ID, nil, customKey)
-+	var deleteMissing *objects.ObjectsClassDeleteInternalServerError
-+	require.ErrorAs(t, err, &deleteMissing)
-+
-+	got, err := getObject(t, className, obj.ID, nil, adminKey)
-+	require.NoError(t, err, "the object must survive the refused delete")
-+	require.Equal(t, "secret", got.Payload.Properties.(map[string]interface{})["prop"])
++				results, err := db.ObjectSearch(t.Context(), 0, 10, nil, sort, additional.Properties{}, "")
++				if tc.wantErr != nil {
++					require.ErrorIs(t, err, tc.wantErr)
++					return
++				}
++				require.NoError(t, err)
++				var got []string
++				for _, res := range results {
++					got = append(got, res.ClassName)
++				}
++				assert.ElementsMatch(t, tc.want, got)
++			})
++		}
++	}
 +}
 +
- func TestAuthZObjectsEndpoints(t *testing.T) {
- 	adminKey := "admin-key"
- 	adminAuth := helper.CreateAuth(adminKey)
++// withoutClassNamed is a schema that no longer holds the class name.
++type withoutClassNamed struct {
++	schemaUC.SchemaGetter
++	name string
++}
++
++func (s withoutClassNamed) ReadOnlyClass(name string) *models.Class {
++	if name == s.name {
++		return nil
+ 	}
++	return s.SchemaGetter.ReadOnlyClass(name)
+ }
+ 
+ type unreadableShard struct{ ShardLike }
 ```
 
-**File**: `usecases/objects/add.go` (modified, +3/-0)
+**File**: `adapters/repos/db/search.go` (modified, +32/-15)
 ```diff
-@@ -176,6 +176,9 @@ func (m *Manager) checkIDOrAssignNew(ctx context.Context, principal *models.Prin
- 	// like filtering are not affected.
- 	// See: https://github.com/weaviate/weaviate/issues/2647
- 	validatedID := strfmt.UUID(strings.ToLower(id.String()))
-+	if m.checkExactClass(className) != nil {
-+		return validatedID, nil
+@@ -385,21 +385,18 @@ func (db *DB) objectSearch(ctx context.Context, offset, limit int,
+ 
+ 	var found []*storobj.Object
+ 
+-	if err := db.validateSort(sort); err != nil {
++	// Not under indexLock: a remote read can wait on a lagging peer, and a
++	// queued collection create/drop then blocks every lookup on this node.
++	collections := db.listedCollections()
++	if err := validateSort(collections, sort); err != nil {
+ 		return nil, errors.Wrap(err, "search")
+ 	}
+ 
+ 	totalLimit := offset + limit
+ 	// TODO: Search in parallel, rather than sequentially or this will be
+ 	// painfully slow on large schemas
+-	// Not under indexLock: a remote read can wait on a lagging peer, and a
+-	// queued collection create/drop then blocks every lookup on this node.
+-	for _, index := range db.copyIndices() {
+-		class := index.getSchema.ReadOnlyClass(string(index.Config.ClassName))
+-		if class == nil {
+-			// a delete took the class out of the schema; the drop follows
+-			continue
+-		}
++	for _, c := range collections {
++		index, class := c.index, c.class
+ 		// TODO support all additional props
+ 		propsNames := make([]string, len(class.Properties))
+ 		for i, prop := range class.Properties {
+@@ -481,18 +478,38 @@ func (db *DB) ResolveReferences(ctx context.Context, objs search.Results,
+ 	return res, nil
+ }
+ 
+-func (db *DB) validateSort(sort []filters.Sort) error {
++// listedCollection is a collection the class-less list reads, with its class
++// read once.
++type listedCollection struct {
++	index *Index
++	class *models.Class
++}
++
++// listedCollections reads each collection's class once, so a delete that lands
++// later cannot fail the list after its sort was validated. A collection whose
++// class already left the schema is left out: the drop follows.
++func (db *DB) listedCollections() []listedCollection {
++	indices := db.copyIndices()
++	collections := make([]listedCollection, 0, len(indices))
++	for _, index := range indices {
++		if class := index.getSchema.ReadOnlyClass(string(index.Config.ClassName)); class != nil {
++			collections = append(collections, listedCollection{index: index, class: class})
++		}
 +	}
- 
- 	exists, err := m.vectorRepo.Exists(ctx, className, validatedID, repl, tenant)
- 	if err != nil {
++	return collections
++}
++
++func validateSort(collections []listedCollection, sort []filters.Sort) error {
+ 	if len(sort) > 0 {
+ 		var errorMsgs []string
+-		db.indexLock.RLock()
+-		for _, index := range db.indices {
+-			err := filters.ValidateSort(db.schemaGetter.ReadOnlyClass, index.Config.ClassName, sort)
++		for _, c := range collections {
++			getClass := func(string) *models.Class { return c.class }
++			err := filters.ValidateSort(getClass, c.index.Config.ClassName, sort)
+ 			if err != nil {
+-				errorMsg := errors.Wrapf(err, "search index %s", index.ID()).Error()
++				errorMsg := errors.Wrapf(err, "search index %s", c.index.ID()).Error()
+ 				errorMsgs = append(errorMsgs, errorMsg)
+ 			}
+ 		}
+-		db.indexLock.RUnlock()
+ 		if len(errorMsgs) > 0 {
+ 			return errors.Errorf("%s", strings.Join(errorMsgs, ", "))
+ 		}
 ```
 
-**File**: `usecases/objects/authorization_test.go` (modified, +153/-0)
+---
+
+### Incident Patch 3: `e2cb0c89` (2026-11-30)
+**Commit Message**: fix(db): list objects without a class outside indexLock
+
+objectSearch held db.indexLock across every collection's reads, remote
+ones included. A collection create or delete queued for the write lock
+then blocked every lookup on the node, the apply loop included, until a
+slow peer answered. Walk copyIndices() as Exists, ObjectsByID and
+MultiGet do, and leave out a collection being dropped.
+
+**File**: `adapters/repos/db/crud_exists_test.go` (modified, +10/-0)
 ```diff
-@@ -16,18 +16,22 @@ import (
- 	"errors"
- 	"fmt"
- 	"reflect"
-+	"strings"
- 	"testing"
- 
- 	"github.com/go-openapi/strfmt"
- 	"github.com/google/uuid"
- 	"github.com/prometheus/client_golang/prometheus"
- 	"github.com/sirupsen/logrus/hooks/test"
- 	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/mock"
+@@ -26,10 +26,12 @@ import (
  	"github.com/stretchr/testify/require"
  
  	"github.com/weaviate/weaviate/entities/additional"
++	"github.com/weaviate/weaviate/entities/filters"
  	"github.com/weaviate/weaviate/entities/models"
+ 	"github.com/weaviate/weaviate/entities/multi"
  	"github.com/weaviate/weaviate/entities/schema"
-+	"github.com/weaviate/weaviate/entities/schema/crossref"
-+	"github.com/weaviate/weaviate/entities/search"
- 	"github.com/weaviate/weaviate/usecases/auth/authorization"
- 	"github.com/weaviate/weaviate/usecases/auth/authorization/mocks"
- 	"github.com/weaviate/weaviate/usecases/config"
-@@ -487,3 +491,152 @@ methodLoop:
+ 	"github.com/weaviate/weaviate/entities/search"
++	"github.com/weaviate/weaviate/entities/searchparams"
+ 	"github.com/weaviate/weaviate/entities/storobj"
+ 	schemaUC "github.com/weaviate/weaviate/usecases/schema"
+ )
+@@ -438,6 +440,14 @@ func (s lockProbeShard) ObjectByID(ctx context.Context, id strfmt.UUID,
+ 	return s.ShardLike.ObjectByID(ctx, id, props, addl)
+ }
  
- 	return methods
++func (s lockProbeShard) ObjectSearch(ctx context.Context, limit int, filters *filters.LocalFilter,
++	keywordRanking *searchparams.KeywordRanking, sort []filters.Sort, cursor *filters.Cursor,
++	addl additional.Properties, properties []string,
++) ([]*storobj.Object, []float32, error) {
++	s.probe.check()
++	return s.ShardLike.ObjectSearch(ctx, limit, filters, keywordRanking, sort, cursor, addl, properties)
++}
++
+ func (s lockProbeShard) MultiObjectByID(ctx context.Context, query []multi.Identifier) ([]*storobj.Object, error) {
+ 	s.probe.check()
+ 	return s.ShardLike.MultiObjectByID(ctx, query)
+```
+
+**File**: `adapters/repos/db/lookups_without_class_test.go` (modified, +111/-0)
+```diff
+@@ -16,14 +16,18 @@ import (
+ 	"testing"
+ 
+ 	"github.com/go-openapi/strfmt"
++	"github.com/google/uuid"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/mock"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/weaviate/weaviate/cluster/proto/api"
+ 	"github.com/weaviate/weaviate/entities/additional"
++	"github.com/weaviate/weaviate/entities/filters"
+ 	"github.com/weaviate/weaviate/entities/models"
+ 	"github.com/weaviate/weaviate/entities/search"
++	"github.com/weaviate/weaviate/entities/searchparams"
++	"github.com/weaviate/weaviate/entities/storobj"
+ 	enthnsw "github.com/weaviate/weaviate/entities/vectorindex/hnsw"
+ 	"github.com/weaviate/weaviate/usecases/monitoring"
+ 	"github.com/weaviate/weaviate/usecases/namespaces"
+@@ -101,3 +105,110 @@ func TestLookupsWithoutClass(t *testing.T) {
+ 		})
+ 	}
  }
 +
-+func Test_Kinds_CaseVariantCollection(t *testing.T) {
-+	ctx := context.Background()
-+	ref := &models.SingleRef{Beacon: strfmt.URI(crossref.NewLocalhost(caseVariantTarget, caseVariantRefID).String())}
-+	wantCode := func(code int) func(*testing.T, error) {
-+		return func(t *testing.T, err error) {
-+			var objErr *Error
-+			require.ErrorAs(t, err, &objErr)
-+			assert.Equal(t, code, objErr.Code, objErr.Error())
-+		}
++// listTestDB holds one object in each of the given collections.
++func listTestDB(t *testing.T, classes ...string) *DB {
++	t.Helper()
++	var classModels []*models.Class
++	for _, name := range classes {
++		classModels = append(classModels, &models.Class{
++			Class:               name,
++			VectorIndexConfig:   enthnsw.NewDefaultUserConfig(),
++			InvertedIndexConfig: invertedConfig(),
++		})
++	}
++	db := createTestDatabaseWithClass(t, monitoring.GetMetrics(), classModels...)
++	for _, name := range classes {
++		require.NoError(t, db.PutObject(t.Context(), &models.Object{Class: name, ID: strfmt.UUID(uuid.NewString())},
++			[]float32{1, 0, 0}, nil, nil, nil, 0))
++	}
++	return db
++}
++
++// wrapShards replaces every shard of the collection with wrap(shard).
++func wrapShards(t *testing.T, idx *Index, wrap func(ShardLike) ShardLike) {
++	t.Helper()
++	var names []string
++	require.NoError(t, idx.ForEachShard(func(name string, _ ShardLike) error {
++		names = append(names, name)
++		return nil
++	}))
++	for _, name := range names {
++		idx.shards.Store(name, wrap(idx.shards.Load(name)))
++	}
++}
++
++// A remote read can wait on a lagging peer, so the list must not hold indexLock.
++func TestObjectSearchWithoutClassRunsOutsideIndexLock(t *testing.T) {
++	classes := []string{"First", "Second", "Third"}
++	db := listTestDB(t, classes...)
++	probe := &indexLockProbe{t: t, db: db}
++	for _, idx := range db.copyIndices() {
++		wrapShards(t, idx, func(s ShardLike) ShardLike { return lockProbeShard{ShardLike: s, probe: probe} })
 +	}
 +
-+	tests := []struct {
-+		method string
-+		call   func(m *Manager) error
-+		// wantMissing asserts what the method returns for a collection that does not exist.
-+		wantMissing func(t *testing.T, err error)
++	results, err := db.ObjectSearch(t.Context(), 0, 10, nil, nil, additional.Properties{}, "")
++	require.NoError(t, err)
++	assert.Len(t, results, len(classes))
++	assert.Equal(t, int64(len(classes)), probe.reads.Load())
++}
++
++// TestObjectSearchWithoutClassDuringADelete pins that the list, which walks a
++// copy of the index map, leaves out a collection whose delete has begun.
++func TestObjectSearchWithoutClassDuringADelete(t *testing.T) {
++	unreadable := func(t *testing.T, idx *Index) {
++		wrapShards(t, idx, func(s ShardLike) ShardLike { return unreadableShard{s} })
++	}
++	cases := []struct {
++		name    string
++		second  func(t *testing.T, idx *Index)
++		want    []string
++		wantErr error
 +	}{
 +		{
-+			method: "GetObject",
-+			call: func(m *Manager) error {
-+				_, err := m.GetObject(ctx, nil, caseVariant, caseVariantID, additional.Properties{}, nil, "")
-+				return err
-+			},
-+			wantMissing: func(t *testing.T, err error) { require.ErrorAs(t, err, &ErrNotFound{}) },
++			name: "every collection is listed",
++			want: []string{"First", "Second"},
 +		},
 +		{
-+			method: "HeadObject",
-+			call: func(m *Manager) error {
-+				ok, err := m.HeadObject(ctx, nil, caseVariant, caseVariantID, nil, "")
-+				if err != nil {
-+					return err
-+				}
-+				if !ok {
-+					return errObjectAbsent
-+				}
-+				return nil
++			name: "a collection being dropped is left out",
++			second: func(t *testing.T, idx *Index) {
++				unreadable(t, idx)
++				idx.signalCloseRequested(errIndexDropped)
 +			},
-+			wantMissing: func(t *testing.T, err error) { require.ErrorIs(t, err, errObjectAbsent) },
++			want: []string{"First"},
 +		},
 +		{
-+			method: "Query",
-+			call: func(m *Manager) error {
-+				_, err := m.Query(ctx, nil, &QueryParams{Class: caseVariant})
-+				return errOf(err)
-+			},
-+			wantMissing: wantCode(StatusNotFound),
-+		},
-+		{
-+			method: "DeleteObject",
-+			call: func(m *Manager) error {
-+				return m.DeleteObject(ctx, nil, caseVariant, caseVariantID, nil, "")
-+			},
-+			wantMissing: func(t *testing.T, err error) { require.ErrorAs(t, err, &ErrInternal{}) },
-+		},
-+		{
-+			method: "UpdateObjectReferences",
-+			call: func(m *Manager) error {
-+				input := &PutReferenceInput{Class: caseVariant, ID: caseVariantID, Property: "friend", Refs: models.MultipleRef{ref}}
-+				return errOf(m.UpdateObjectReferences(ctx, nil, input, nil, ""))
-+			},
-+			wantMissing: wantCode(StatusNotFound),
++			name:    "a collection that cannot be read fails the list",
++			second:  unreadable,
++			wantErr: errAlreadyShutdown,
 +		},
 +	}
-+	for _, tt := range tests {
-+		t.Run(tt.method, func(t *testing.T) {
-+			m, _ := newCaseVariantManager(t)
-+			tt.wantMissing(t, tt.call(m))
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			db := listTestDB(t, "First", "Second")
++			if tc.second != nil {
++				tc.second(t, db.indices[indexID("Second")])
++			}
++
++			results, err := db.ObjectSearch(t.Context(), 0, 10, nil, nil, additional.Properties{}, "")
++			if tc.wantErr != nil {
++				require.ErrorIs(t, err, tc.wantErr)
++				return
++			}
++			require.NoError(t, err)
++			var got []string
++			for _, res := range results {
++				got = append(got, res.ClassName)
++			}
++			assert.ElementsMatch(t, tc.want, got)
 +		})
 +	}
 +}
 +
-+// A write naming a case variant must not reveal whether its id is stored under another spelling.
-+func Test_Kinds_CaseVariantWriteProbe(t *testing.T) {
-+	ctx := context.Background()
-+	newObject := func() *models.Object {
-+		return &models.Object{Class: caseVariant, ID: caseVariantID, Properties: map[string]interface{}{}}
-+	}
-+	tests := []struct {
-+		method string
-+		call   func(m *Manager) error
-+		// wantMissing asserts what the method returns for a collection that does not exist.
-+		wantMissing func(t *testing.T, err error)
-+	}{
-+		{"AddObject", func(m *Manager) error {
-+			_, err := m.AddObject(ctx, nil, newObject(), nil)
-+			return err
-+		}, func(t *testing.T, err error) { require.ErrorAs(t, err, &ErrInvalidUserInput{}) }},
-+		{"UpdateObject", func(m *Manager) error {
-+			_, err := m.UpdateObject(ctx, nil, caseVariant, caseVariantID, newObject(), nil)
-+			return err
-+		}, func(t *testing.T, err error) { require.ErrorAs(t, err, &ErrNotFound{}) }},
-+		{"MergeObject", func(m *Manager) error {
-+			return errOf(m.MergeObject(ctx, nil, newObject(), nil))
-+		}, func(t *testing.T, err error) {
-+			var objErr *Error
-+			require.ErrorAs(t, err, &objErr)
-+			assert.Equal(t, StatusNotFound, objErr.Code, objErr.Error())
-+		}},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.method, func(t *testing.T) {
-+			respond := func(stored bool) error {
-+				m, repo := newCaseVariantManager(t)
-+				// Storage folds the case of the collection name.
-+				folded := mock.MatchedBy(func(class string) bool { return strings.EqualFold(class, storedClass) })
-+				var obj *search.Result
-+				if stored {
-+					obj = &search.Result{ClassName: storedClass, ID: caseVariantID}
++type unreadableShard struct{ ShardLike }
++
++func (unreadableShard) ObjectSearch(context.Context, int, *filters.LocalFilter, *searchparams.KeywordRanking,
++	[]filters.Sort, *filters.Cursor, additional.Properties, []string,
++) ([]*storobj.Object, []float32, error) {
++	return nil, nil, errAlreadyShutdown
++}
+```
+
+**File**: `adapters/repos/db/search.go` (modified, +35/-39)
+```diff
+@@ -392,50 +392,46 @@ func (db *DB) objectSearch(ctx context.Context, offset, limit int,
+ 	totalLimit := offset + limit
+ 	// TODO: Search in parallel, rather than sequentially or this will be
+ 	// painfully slow on large schemas
+-	// wrapped in func to unlock mutex within defer
+-	if err := func() error {
+-		db.indexLock.RLock()
+-		defer db.indexLock.RUnlock()
+-
+-		for _, index := range db.indices {
+-			// TODO support all additional props
+-			props := index.getSchema.ReadOnlyClass(string(index.Config.ClassName)).Properties
+-			propsNames := make([]string, len(props))
+-			for i, prop := range props {
+-				propsNames[i] = prop.Name
+-			}
++	// Not under indexLock: a remote read can wait on a lagging peer, and a
++	// queued collection create/drop then blocks every lookup on this node.
++	for _, index := range db.copyIndices() {
++		// TODO support all additional props
++		props := index.getSchema.ReadOnlyClass(string(index.Config.ClassName)).Properties
++		propsNames := make([]string, len(props))
++		for i, prop := range props {
++			propsNames[i] = prop.Name
++		}
+ 
+-			res, _, err := index.objectSearch(ctx, totalLimit,
+-				filters, nil, sort, nil, additional, nil, tenant, 0, propsNames)
+-			if err != nil {
+-				// Multi tenancy specific errors
+-				if errors.As(err, &objects.ErrMultiTenancy{}) {
+-					// validation failed (either MT class without tenant or non-MT class with tenant)
+-					if strings.Contains(err.Error(), "has multi-tenancy enabled, but request was without tenant") ||
+-						strings.Contains(err.Error(), "has multi-tenancy disabled, but request was with tenant") {
+-						continue
+-					}
+-					// tenant not added to class
+-					if strings.Contains(err.Error(), "no tenant found with key") {
+-						continue
+-					}
+-					// tenant does belong to this class
+-					if errors.Is(err, enterrors.ErrTenantNotFound) {
+-						continue // tenant does belong to this class
+-					}
++		res, _, err := index.objectSearch(ctx, totalLimit,
++			filters, nil, sort, nil, additional, nil, tenant, 0, propsNames)
++		if err != nil {
++			// Multi tenancy specific errors
++			if errors.As(err, &objects.ErrMultiTenancy{}) {
++				// validation failed (either MT class without tenant or non-MT class with tenant)
++				if strings.Contains(err.Error(), "has multi-tenancy enabled, but request was without tenant") ||
++					strings.Contains(err.Error(), "has multi-tenancy disabled, but request was with tenant") {
++					continue
 +				}
-+				repo.On("Exists", folded, caseVariantID).Return(stored, nil).Maybe()
-+				repo.On("Object", folded, caseVariantID, mock.Anything, mock.Anything, "").Return(obj, nil).Maybe()
-+				return tt.call(m)
-+			}
-+			got := respond(true)
-+			tt.wantMissing(t, 
-```
-
-**File**: `usecases/objects/delete.go` (modified, +7/-0)
-```diff
-@@ -71,6 +71,13 @@ func (m *Manager) DeleteObject(ctx context.Context,
- 		return m.deleteObjectFromRepo(ctx, id, time.UnixMilli(m.timeSource.Now()), maxSchemaVersion)
- 	}
- 
-+	// GetCachedClassNoAuth matches className exactly, so a case variant stops here before
-+	// vectorRepo matches it case-insensitively. Unless COLLECTION_RETRIEVAL_STRATEGY is LocalOnly,
-+	// GetCachedClassNoAuth also finds a class not yet applied locally, which checkExactClass misses.
-+	if fetchedClasses[className].Class == nil {
-+		return NewErrInternal("could not delete object from vector repo: delete from non-existing index for %s", className)
-+	}
++				// tenant not added to class
++				if strings.Contains(err.Error(), "no tenant found with key") {
++					continue
++				}
++				// tenant does belong to this class
++				if errors.Is(err, enterrors.ErrTenantNotFound) {
++					continue // tenant does belong to this class
+ 				}
+-				return errors.Wrapf(err, "search index %s", index.ID())
+ 			}
+-
+-			found = append(found, res...)
+-			if len(found) >= totalLimit {
+-				// we are done
+-				break
++			if ctx.Err() == nil && index.beingDropped() {
++				continue
+ 			}
++			return nil, errors.Wrapf(err, "search index %s", index.ID())
++		}
 +
- 	if err = m.vectorRepo.DeleteObject(ctx, className, id, time.UnixMilli(m.timeSource.Now()), repl, tenant, maxSchemaVersion); err != nil {
- 		var e1 ErrMultiTenancy
- 		if errors.As(err, &e1) {
-```
-
-**File**: `usecases/objects/delete_test.go` (modified, +2/-0)
-```diff
-@@ -75,6 +75,7 @@ func Test_DeleteObject(t *testing.T) {
- 		t.Run(tt.name, func(t *testing.T) {
- 			manager, repo, _, smanager := newDeleteDependency()
- 			smanager.ClassVersion = classVersion
-+			smanager.GetSchemaResponse = schemaWithClasses(cls)
- 			repo.On("DeleteObject", cls, id, mock.Anything).Return(tt.repoErr).Once()
- 
- 			err := manager.DeleteObject(context.Background(), nil, cls, id, nil, "")
-@@ -110,6 +111,7 @@ func TestDeleteObject_RbacResolveAlias(t *testing.T) {
- 	// what returned from `resolveAlias`, so that we can confirm, resolveAlias
- 	// always happens before rbac authorize.
- 	schema.resolveAliasTo = class
-+	schema.GetSchemaResponse = schemaWithClasses(class)
- 
- 	err := manager.DeleteObject(ctx, nil, alias, id, nil, "")
- 	require.NoError(t, err)
-```
-
-**File**: `usecases/objects/fakes_for_test.go` (modified, +17/-8)
-```diff
-@@ -101,15 +101,27 @@ func (f *fakeSchemaManager) GetClass(ctx context.Context, principal *models.Prin
- 	name string,
- ) (*models.Class, error) {
- 	f.GetClassCalls = append(f.GetClassCalls, name)
-+	return f.findClass(name), f.GetschemaErr
-+}
-+
-+func schemaWithClasses(names ...string) schema.Schema {
-+	classes := make([]*models.Class, len(names))
-+	for i, name := range names {
-+		classes[i] = &models.Class{Class: name}
-+	}
-+	return schema.Schema{Objects: &models.Schema{Classes: classes}}
-+}
-+
-+func (f *fakeSchemaManager) findClass(name string) *models.Class {
- 	if f.GetSchemaResponse.Objects == nil {
--		return nil, f.GetschemaErr
-+		return nil
- 	}
- 	for _, class := range f.GetSchemaResponse.Objects.Classes {
- 		if class.Class == name {
--			return class, f.GetschemaErr
-+			return class
++		found = append(found, res...)
++		if len(found) >= totalLimit {
++			// we are done
++			break
  		}
- 	}
--	return nil, f.GetschemaErr
-+	return nil
- }
- 
- func (f *fakeSchemaManager) GetConsistentClass(ctx context.Context, principal *models.Principal,
-@@ -146,12 +158,9 @@ func (f *fakeSchemaManager) GetCachedClassNoAuth(ctx context.Context, names ...s
- 	return f.GetCachedClass(ctx, nil, names...)
- }
- 
-+// ReadOnlyClass ignores GetschemaErr, as the local schema read it stands in for cannot fail.
- func (f *fakeSchemaManager) ReadOnlyClass(name string) *models.Class {
--	c, err := f.GetClass(context.TODO(), nil, name)
--	if err != nil {
 -		return nil
--	}
--	return c
-+	return f.findClass(name)
- }
+-	}(); err != nil {
+-		return nil, err
+ 	}
  
- func (f *fakeSchemaManager) AddClass(ctx context.Context, principal *models.Principal,
-```
-
-**File**: `usecases/objects/get.go` (modified, +3/-0)
-```diff
-@@ -44,6 +44,9 @@ func (m *Manager) GetObject(ctx context.Context, principal *models.Principal,
- 	m.metrics.GetObjectInc()
- 	defer m.metrics.GetObjectDec()
- 
-+	if err := m.checkExactClass(class); err != nil {
-+		return nil, err
-+	}
- 	res, err := m.getObjectFromRepo(ctx, class, id, additional, replProps, tenant)
- 	if err != nil {
- 		return nil, err
-```
-
-**File**: `usecases/objects/head.go` (modified, +3/-0)
-```diff
-@@ -37,6 +37,9 @@ func (m *Manager) HeadObject(ctx context.Context, principal *models.Principal, c
- 	m.metrics.HeadObjectInc()
- 	defer m.metrics.HeadObjectDec()
- 
-+	if m.checkExactClass(className) != nil {
-+		return false, nil
-+	}
- 	ok, err := m.vectorRepo.Exists(ctx, className, id, repl, tenant)
- 	if err != nil {
- 		switch {
+ 	return db.getSearchResults(storobj.SearchResults(found, additional, tenant), offset, limit), nil
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14135** (2026-12-01): test(acceptance): stop asserting the transient drop-vector "none" marker (@antas-marcin)
+- **PR #14132** (2026-12-01): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
 - **PR #14123** (2026-12-01): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
 - **PR #14121** (2026-12-01): Merge stable/v1.38 into stable/v1.39 (@antas-marcin)
 - **PR #14120** (2026-12-01): fix(auth): stop reading request bodies when looking up bearer tokens (@antas-marcin)
 - **PR #14118** (2026-12-01): Use OIDC to pull from and push to Dockerhub (@dirkkul)
-- **PR #14117** (closed): dependencies(update): bump github.com/go-openapi/swag from 0.23.0 to 0.29.2 (@dependabot[bot])
-- **PR #14115** (2026-12-01): Declare 410 Gone for GET, HEAD and DELETE /v1/objects/{className}/{id} (@dirkkul)
 
 ---
 
@@ -2172,31 +2470,43 @@ fix(objects): refuse REST object requests naming a miscased collection
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3
+## X. db): GetIndex waits on the caller's context, never inside the apply loop
 
 **RULE**:
-When implementing operations in `.github/workflows/licence_updater.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `adapters/handlers/rest/handlers_debug.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9ac85e40`: build(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4250042e`: db): GetIndex waits on the caller's context, never inside the apply loop. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/licence_updater.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/handlers/rest/handlers_debug.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
+			idx := appState.DB.GetIndex(context.Background(), name)
+		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
+		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
+		idx := appState.DB.GetIndex(context.Background(), name)
+		idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
+		idx := appState.DB.GetIndex(r.Context(), className)
+			idx := appState.DB.GetIndex(r.Context(), schema.ClassName(colName))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8
+			idx := appState.DB.GetIndex(name)
+		idx := appState.DB.GetIndex(schema.ClassName(colName))
+		idx := appState.DB.GetIndex(schema.ClassName(colName))
+		idx := appState.DB.GetIndex(name)
+		idx := appState.DB.GetIndex(schema.ClassName(colName))
+		idx := appState.DB.GetIndex(className)
+			idx := appState.DB.GetIndex(schema.ClassName(colName))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9ac85e40` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4250042e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
