@@ -3373,10 +3373,10 @@
     "repository": "Kuddev/pebrel",
     "platform": "github",
     "sourceUrl": "https://github.com/Kuddev/pebrel",
-    "sourceVersion": "d825a802",
+    "sourceVersion": "bbba1e1c",
     "license": "GPL-3.0",
-    "contentHash": "290d9c902ea203821246aefe4ba397216ab8a69f3300c6fbc146cf09e3617ba3",
-    "lastHarvestedAt": "2026-12-01T15:58:18.567Z",
+    "contentHash": "b6b9438b09da1f311e74349da229f9ce436105de87665698e0c9066766144227",
+    "lastHarvestedAt": "2026-12-02T18:08:01.794Z",
     "learningId": "learn-github-kuddev-pebrel"
   },
   "alibaba-formily": {
@@ -4903,10 +4903,10 @@
     "repository": "encoredev/encore",
     "platform": "github",
     "sourceUrl": "https://github.com/encoredev/encore",
-    "sourceVersion": "4bd01c70",
+    "sourceVersion": "5a6f299e",
     "license": "MPL-2.0",
-    "contentHash": "cba3a969ada7a63c91335a51ec4ff2cb4438eb55f1eb6e6b75ea2358ae6c6b3b",
-    "lastHarvestedAt": "2026-11-25T01:18:28.842Z",
+    "contentHash": "36648098cf272797dc52647344f3aa7940a62cd03205e805cb9e46b0fb42eb27",
+    "lastHarvestedAt": "2026-12-02T18:08:10.977Z",
     "learningId": "learn-github-encoredev-encore"
   },
   "rqlite-rqlite": {

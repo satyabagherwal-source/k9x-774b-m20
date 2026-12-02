@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `d825a802`  
+> **Source Version**: `bbba1e1c`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T15:58:16.735Z  
+> **Timestamp**: 2026-12-02T18:08:00.865Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:58:16.727Z  
+> **Harvest Timestamp**: 2026-12-02T18:08:00.710Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: AI-native, GPU-accelerated terminal emulator for Windows with SSH, persistent sessions, split panes, and first-class AI CLI workflows.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3966 stars
+- **Stars / Engagement**: 3996 stars
 
 ---
 
@@ -1520,7 +1520,7 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c983688f` (2026-12-01)
+### Incident Patch 1: `c9fa5060` (2026-12-01)
 **Commit Message**: Drain the private PTY fixture group before reaping its leader
 
 **File**: `scripts/tests/test_shell_integration.py` (modified, +11/-31)
@@ -1600,695 +1600,196 @@ Observed empirical fixes and code patches:
 
 ---
 
-### Incident Patch 2: `49b0f1d0` (2026-12-01)
-**Commit Message**: Merge main into the shell test cleanup fix
+### Incident Patch 2: `bbba1e1c` (2026-12-02)
+**Commit Message**: Merge pull request #1153 from Life-go-on/fix/provider-svg-line-endings
 
-**File**: `architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md` (added, +93/-0)
+fix(assets): normalize provider SVG line endings
+
+**File**: `pebrel_app/assets/icons/nebula-provider-anthropic.svg` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,93 @@
-+# Separate automatic administrator workspaces
-+
-+## Status
-+
-+Implemented for review on 2026-12-01. The stable implementation passed actual
-+Windows x64 and ARM64 product round trips; main integration validation is pending.
-+
-+## Context
-+
-+Issue #1134 reports that an administrator launch on Windows 2.6.3 never restores
-+its tabs after exit, restart or power loss even with session restoration enabled.
-+The ordinary-session isolation rule also prevented any automatic administrator
-+checkpoint. The update transaction was the only persistent privileged snapshot.
-+
-+## Evidence
-+
-+The stable startup passes elevation as a request for one fresh terminal. Startup
-+geometry returns before loading a privileged window, and SessionPersistence skips
-+its normal writer whenever elevation is detected. PR #1083 removes these guards
-+but would make ordinary and administrator windows replace the same session.json.
-+Its review requests separate ownership and preservation of update handoff.
-+
-+## Decision
-+
-+Keep ordinary automatic workspaces in the existing profile session.json. Resolve
-+administrator automatic storage from the real process token into a separate
-+PebrelAdminWorkspaces root under the native ProgramData known folder. The existing
-+administrator update adapter and this new consumer share one protected-directory
-+implementation with separate namespace roots. Keep the update namespace, scope hash
-+and permission policy intact.
-+
-+The native scope includes token SID and canonical executable/configuration paths.
-+Administrator/SYSTEM ownership, protected DACL, high integrity label, persistent
-+ACL filesystem and reparse-point/ancestor checks remain authoritative. Ordinary
-+writable snapshots are never imported into administrator startup. Cache only a
-+successfully prepared path for the process; checkpointing does not repeat native
-+ACL validation. Temporary files inherit the protected directory's permissions and
-+are atomically replaced using the existing state writer.
-+
-+Route automatic load, checkpoint, final save, boot-attempt recording and crash-loop
-+quarantine through the selected store. Plain startup restores that store; explicit
-+command/directory, hold and elevated handover launches keep their fresh-window
-+semantics. Explicit independent instances on main remain unsaved in both
-+privilege scopes and never load either automatic store. Geometry is read from the same selected snapshot. An armed administrator
-+update receives its existing transaction checkpoint in addition to the automatic
-+workspace; ordinary update reads retain their ordinary-file contract. Both writes
-+are attempted even if one fails. Track which sink saved the current snapshot and
-+retry only the unsuccessful sink, including unchanged or empty-checkpoint retries.
-+Bind update acknowledgement to a monotonic snapshot revision: returning from B to
-+an already saved A still rewrites an update that accepted B. An unarmed check
-+also acknowledges its current revision and keeps unchanged checkpoints free of I/O.
-+Report both failures when both stores fail; a failed final save never latches quit.
-+
-+## Rejected alternatives
-+
-+- Removing elevation checks while retaining one profile snapshot: two privilege
-+  scopes overwrite each other's tabs and ordinary bytes become startup authority.
-+- Using a new filename in the ordinary settings folder: ordinary processes could
-+  still replace the privileged startup commands.
-+- Reimplementing Windows ACL creation for sessions: duplicates the already audited
-+  update policy and its native error handling.
-+- Using scheduled-workspace.json for every checkpoint: conflates user startup state
-+  with the lifetime and authorization of a particular update transaction.
-+
-+## Consequences
-+
-+Ordinary and administrator windows restore their own layouts. Administrator
-+snapshots from previous versions do not exist to migrate. Changing executable or
-+configuration scope chooses another protected store. A permission or token-query
-+failure is logged and returned to the save caller; it never selects ordinary
-+storage as a fallback. Other administrators and SYSTEM remain trusted, matching
-+the existing update directory policy.
-+
-+## Validation
-+
-+Focused tests exercise token-selection failures, separate persistence in both close
-+orders, checkpoint recovery before final exit, and preserved scheduled-update
-+snapshots. Existing protected-directory tests retain actual Windows creation,
-+owner/DACL/integrity rejection and inherited labels. Release acceptance must run
-+these tests on Windows x64 and ARM64 and exercise ordinary and elevated product
-+save/restart and forced-termination recovery with independent synthetic profiles.
-+
-+## Supersedes
-+
-+Extends the ordinary-session isolation decision in
-+[the elevated residency note](../../gpui_shell/workspace/windowing/2026-11-27-elevated-residency.md)
-+by adding a distinct protected automatic workspace. Control-plane and resident
-+handover isolation remain wi
+@@ -1 +1 @@
+-<svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Anthropic</title><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"></path></svg>
++<svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Anthropic</title><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"></path></svg>
 ```
 
-**File**: `pebrel_app/AGENTS.md` (modified, +2/-0)
+**File**: `pebrel_app/assets/icons/nebula-provider-azure.svg` (modified, +1/-1)
 ```diff
-@@ -47,3 +47,5 @@
- - 登录项的启动意图、首窗静默与显式独立实例的运行时和会话归属见 [`启动边界`](../architecture/notes/pebrel_app/platform/startup/)。
- 
- - 全局快捷键的注册事务、事件分派与普通窗口显隐见 [`global window toggle`](../architecture/notes/pebrel_app/gpui_shell/workspace/2026-11-30-global-window-toggle.md)。
-+
-+- Windows 管理员自动会话使用独立受保护目录，普通/管理员存储选择及更新快照边界见 [`管理员会话`](../architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md)。
+@@ -1 +1 @@
+-<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Azure</title><path d="M7.242 1.613A1.11 1.11 0 018.295.857h6.977L8.03 22.316a1.11 1.11 0 01-1.052.755h-5.43a1.11 1.11 0 01-1.053-1.466L7.242 1.613z" fill="url(#lobe-icons-azure-fill-0)"></path><path d="M18.397 15.296H7.4a.51.51 0 00-.347.882l7.066 6.595c.206.192.477.298.758.298h6.226l-2.706-7.775z" fill="#0078D4"></path><path d="M15.272.857H7.497L0 23.071h7.775l1.596-4.73 5.068 4.73h6.665l-2.707-7.775h-7.998L15.272.857z" fill="url(#lobe-icons-azure-fill-1)"></path><path d="M17.193 1.613a1.11 1.11 0 00-1.052-.756h-7.81.035c.477 0 .9.304 1.052.756l6.748 19.992a1.11 1.11 0 01-1.052 1.466h-.12 7.895a1.11 1.11 0 001.052-1.466L17.193 1.613z" fill="url(#lobe-icons-azure-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-0" x1="8.247" x2="1.002" y1="1.626" y2="23.03"><stop stop-color="#114A8B"></stop><stop offset="1" stop-color="#0669BC"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-1" x1="14.042" x2="12.324" y1="15.302" y2="15.888"><stop stop-opacity=".3"></stop><stop offset=".071" stop-opacity=".2"></stop><stop offset=".321" stop-opacity=".1"></stop><stop offset=".623" stop-opacity=".05"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-2" x1="12.841" x2="20.793" y1="1.626" y2="22.814"><stop stop-color="#3CCBF4"></stop><stop offset="1" stop-color="#2892DF"></stop></linearGradient></defs></svg>
++<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Azure</title><path d="M7.242 1.613A1.11 1.11 0 018.295.857h6.977L8.03 22.316a1.11 1.11 0 01-1.052.755h-5.43a1.11 1.11 0 01-1.053-1.466L7.242 1.613z" fill="url(#lobe-icons-azure-fill-0)"></path><path d="M18.397 15.296H7.4a.51.51 0 00-.347.882l7.066 6.595c.206.192.477.298.758.298h6.226l-2.706-7.775z" fill="#0078D4"></path><path d="M15.272.857H7.497L0 23.071h7.775l1.596-4.73 5.068 4.73h6.665l-2.707-7.775h-7.998L15.272.857z" fill="url(#lobe-icons-azure-fill-1)"></path><path d="M17.193 1.613a1.11 1.11 0 00-1.052-.756h-7.81.035c.477 0 .9.304 1.052.756l6.748 19.992a1.11 1.11 0 01-1.052 1.466h-.12 7.895a1.11 1.11 0 001.052-1.466L17.193 1.613z" fill="url(#lobe-icons-azure-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-0" x1="8.247" x2="1.002" y1="1.626" y2="23.03"><stop stop-color="#114A8B"></stop><stop offset="1" stop-color="#0669BC"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-1" x1="14.042" x2="12.324" y1="15.302" y2="15.888"><stop stop-opacity=".3"></stop><stop offset=".071" stop-opacity=".2"></stop><stop offset=".321" stop-opacity=".1"></stop><stop offset=".623" stop-opacity=".05"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-2" x1="12.841" x2="20.793" y1="1.626" y2="22.814"><stop stop-color="#3CCBF4"></stop><stop offset="1" stop-color="#2892DF"></stop></linearGradient></defs></svg>
 ```
 
-**File**: `pebrel_app/src/gpui_shell/workspace/session_persistence.rs` (modified, +151/-22)
+**File**: `pebrel_app/assets/icons/nebula-provider-deepseek.svg` (modified, +1/-1)
 ```diff
-@@ -14,6 +14,10 @@ pub(super) struct SessionPersistence {
-     saved: Option<Session>,
-     quitting: bool,
-     isolated: bool,
-+    transient: bool,
-+    latest_revision: u64,
-+    /// Last snapshot revision either persisted to an armed update or checked unarmed.
-+    update_checkpoint_revision: Option<u64>,
- }
- 
- impl Default for SessionPersistence {
-@@ -23,6 +27,9 @@ impl Default for SessionPersistence {
-             saved: None,
-             quitting: false,
-             isolated: crate::platform::startup::instance::is_private(),
-+            transient: crate::platform::startup::instance::explicitly_requested(),
-+            latest_revision: 0,
-+            update_checkpoint_revision: None,
-         }
-     }
- }
-@@ -34,13 +41,18 @@ impl SessionPersistence {
-     }
- 
-     pub(super) fn update_windows(&self) -> std::io::Result<Vec<Session>> {
--        // 管理员只在显式更新事务中落盘；commit 会在授权安装前持久保存这份内存快照。
-+        // An explicit administrator update can use the current process snapshot before
-+        // its first successful automatic checkpoint. Ordinary updates use saved state.
-         (if self.isolated { &self.latest } else { &self.saved })
-             .clone()
-             .ok_or_else(|| std::io::Error::other("No durable workspace snapshot"))?
-             .into_update_windows()
-     }
- 
-+    fn update_checkpoint_is_current(&self) -> bool {
-+        !self.isolated || self.update_checkpoint_revision == Some(self.latest_revision)
-+    }
-+
-     pub(super) fn cancel_quit(&mut self) {
-         self.quitting = false;
-     }
-@@ -58,6 +70,21 @@ impl SessionPersistence {
-         current: Option<Session>,
-         reason: SaveReason,
-         write: impl FnOnce(&Session) -> std::io::Result<()>,
-+    ) -> std::io::Result<()> {
-+        self.save_with_sinks(
-+            current,
-+            reason,
-+            write,
-+            crate::update_download::handoff::checkpoint_scheduled,
-+        )
-+    }
-+
-+    fn save_with_sinks(
-+        &mut self,
-+        current: Option<Session>,
-+        reason: SaveReason,
-+        write: impl FnOnce(&Session) -> std::io::Result<()>,
-+        update_checkpoint: impl FnOnce(&Session) -> std::io::Result<bool>,
-     ) -> std::io::Result<()> {
-         let retry_checkpoint = reason == SaveReason::Checkpoint
-             && current.as_ref().is_none_or(|session| session.tabs.is_empty());
-@@ -77,7 +104,10 @@ impl SessionPersistence {
-                     current.filter(|session| !session.tabs.is_empty()).or_else(|| {
-                         self.latest
-                             .as_ref()
--                            .filter(|latest| self.saved.as_ref() != Some(latest))
-+                            .filter(|latest| {
-+                                self.saved.as_ref() != Some(latest)
-+                                    || !self.update_checkpoint_is_current()
-+                            })
-                             .cloned()
-                     })
-                 },
-@@ -91,28 +121,64 @@ impl SessionPersistence {
-         if !retry_checkpoint {
-             session.clean_exit = matches!(reason, SaveReason::WindowClose | SaveReason::Quit);
-         }
-+        if self.latest.as_ref() != Some(&session) {
-+            self.latest_revision = self.latest_revision.wrapping_add(1);
-+            if self.latest_revision == 0 {
-+                self.update_checkpoint_revision = None;
-+            }
-+        }
-         self.latest = Some(session.clone());
--        if self.saved.as_ref() == Some(&session) {
-+        if self.saved.as_ref() == Some(&session) && self.update_checkpoint_is_current() {
-+            self.quitting |= reason == SaveReason::Quit && !system_ending;
-+            return Ok(());
-+        }
-+        if self.transient {
-             self.quitting |= reason == SaveReason::Quit && !system_ending;
-             return Ok(());
-         }
-         // A failed final write is cancellable: windows stay live and subsequent
-         // checkpoints must still be able to save newly confirmed identities.
--        if self.isolated {
--            // 未预约更新时只记忆当前会话，绝不写入普通会话文件或开启常规管理员恢复。
--            if !crate::update_download::handoff::checkpoint_scheduled(&session)? {
--                self.quitting |= reason == SaveReason::Quit && !system_ending;
--                return Ok(());
-+        let update_result = if !self.update_checkpoint_is_current() {
-+            let result = update_checkpoint(&session);
-+            if result.is_ok() {
-+                self.update_checkpoint_revision = Some(self.latest_revision);
-             }
-+            result.map(|_| ())
-         } else {
--            write(&session)?;
-+            Ok(())
-+        };
-+        // An update transaction cannot prevent a valid automatic checkpoint.
-+        // Remember each successful sink so retrying the other does not rewrite it.
-+        let write_result =
-+            if self.saved.as_ref() == Some(&session) { Ok(()) } else { write(&session) };
-+        if write_result.is_ok() {
-+            self.saved = Some(session);
-+
+@@ -1 +1 @@
+-<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>DeepSeek</title><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></svg>
++<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>DeepSeek</title><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></svg>
 ```
 
-**File**: `pebrel_app/src/gpui_shell/workspace/session_persistence/scope_native_tests.rs` (added, +144/-0)
+**File**: `pebrel_app/assets/icons/nebula-provider-doubao.svg` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,144 @@
-+//! Real process checkpoint/termination/restart against the selected native store.
-+use super::{SaveReason, SessionPersistence};
-+use crate::session::{Session, TabSession};
-+use std::path::Path;
-+use std::process::{Child, Command, Stdio};
-+use std::time::{Duration, Instant};
-+
-+const PHASE: &str = "PEBREL_SCOPED_SESSION_TEST_PHASE";
-+const FILTER: &str = "gpui_shell::workspace::session_persistence::scope_native_tests::native_scoped_workspace_survives_process_kill_and_normal_quit";
-+
-+fn expected() -> Session {
-+    Session::new(
-+        1,
-+        vec![
-+            TabSession::single("synthetic-first-directory".into(), Some("First".into()), None),
-+            TabSession::single("synthetic-second-directory".into(), Some("Second".into()), None),
-+        ],
-+    )
-+}
-+
-+fn command(config: &Path, phase: &str) -> Command {
-+    let mut command = Command::new(std::env::current_exe().unwrap());
-+    command
-+        .args(["--exact", FILTER, "--nocapture"])
-+        .env(PHASE, phase)
-+        .env("PEBREL_CONFIG_DIR", config)
-+        .env("NEBULA_CONFIG_DIR", config)
-+        .env_remove("PEBREL_UPDATE_RESTORE");
-+    command
-+}
-+
-+struct OwnedChild(Child);
-+impl Drop for OwnedChild {
-+    fn drop(&mut self) {
-+        let _ = self.0.kill();
-+        let _ = self.0.wait();
-+    }
-+}
-+
-+fn run(config: &Path, phase: &str) {
-+    let mut child = OwnedChild(
-+        command(config, phase).stdout(Stdio::inherit()).stderr(Stdio::inherit()).spawn().unwrap(),
-+    );
-+    let deadline = Instant::now() + Duration::from_secs(15);
-+    loop {
-+        if let Some(status) = child.0.try_wait().unwrap() {
-+            assert!(status.success(), "{phase}: {status}");
-+            return;
-+        }
-+        assert!(Instant::now() < deadline, "{phase} did not finish");
-+        std::thread::sleep(Duration::from_millis(20));
-+    }
-+}
-+
-+#[test]
-+fn native_scoped_workspace_survives_process_kill_and_normal_quit() {
-+    if let Ok(phase) = std::env::var(PHASE) {
-+        child(&phase);
-+        return;
-+    }
-+    let config = tempfile::tempdir().unwrap();
-+    let mut writer = OwnedChild(
-+        command(config.path(), "checkpoint-wait")
-+            .stdout(Stdio::null())
-+            .stderr(Stdio::inherit())
-+            .spawn()
-+            .unwrap(),
-+    );
-+    let deadline = Instant::now() + Duration::from_secs(15);
-+    while !config.path().join("checkpoint-ready").exists() {
-+        assert!(
-+            writer.0.try_wait().unwrap().is_none(),
-+            "writer exited before a durable checkpoint"
-+        );
-+        assert!(Instant::now() < deadline, "checkpoint did not finish");
-+        std::thread::sleep(Duration::from_millis(20));
-+    }
-+    writer.0.kill().unwrap();
-+    writer.0.wait().unwrap();
-+    run(config.path(), "read-crash-and-quarantine");
-+    run(config.path(), "save-quit");
-+    run(config.path(), "read-quit-and-clean");
-+}
-+
-+fn child(phase: &str) {
-+    let config = crate::display::nebula_data_dir();
-+    let elevated = crate::platform::elevation::is_elevated().unwrap();
-+    let ordinary = config.join("session.json");
-+    let selected = crate::platform::session_storage::path().unwrap();
-+    let expected = expected();
-+    if elevated {
-+        assert_ne!(selected, ordinary, "administrator selected ordinary workspace storage");
-+    } else {
-+        assert_eq!(selected, ordinary);
-+    }
-+    match phase {
-+        "checkpoint-wait" => {
-+            if elevated {
-+                std::fs::write(&ordinary, b"ordinary workspace sentinel").unwrap();
-+            }
-+            assert!(
-+                crate::session::load().is_none(),
-+                "new isolated scope unexpectedly had a snapshot"
-+            );
-+            let mut state = SessionPersistence::default();
-+            state.save(Some(expected), SaveReason::Checkpoint).unwrap();
-+            std::fs::write(config.join("checkpoint-ready"), b"ready").unwrap();
-+            loop {
-+                std::thread::sleep(Duration::from_secs(1));
-+            }
-+        },
-+        "read-crash-and-quarantine" => {
-+            let mut loaded = crate::session::load().expect("checkpoint survived force termination");
-+            assert_eq!(loaded.tabs, expected.tabs);
-+            assert!(!loaded.clean_exit);
-+            assert!(crate::session::should_restore(&loaded));
-+            crate::session::mark_boot_attempt(&mut loaded);
-+            assert_eq!(crate::session::load().unwrap().boot_attempts, 1);
-+            let quarantine = crate::session::quarantine().unwrap();
-+            assert_eq!(quarantine.parent(), selected.parent());
-+            assert_eq!(crate::session::load_from(&quarantine).unwrap().tabs, expected.tabs);
-+            assert!(!selected.exists());
-+            std::fs::remove_file(quarantine).unwrap();
-+        },
-+        "save-quit" => {
-+            let mut state = SessionPersistence::default();
-+            state.save(Some(expected), SaveReason::Checkpoint).unwrap();
-+            sta
+@@ -1 +1 @@
+-<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Doubao</title><path d="M5.31 15.756c.172-3.75 1.883-5.999 2.549-6.739-3.26 2.058-5.425 5.658-6.358 8.308v1.12C1.501 21.513 4.226 24 7.59 24a6.59 6.59 0 002.2-.375c.353-.12.7-.248 1.039-.378.913-.899 1.65-1.91 2.243-2.992-4.877 2.431-7.974.072-7.763-4.5l.002.001z" fill="#1E37FC"></path><path d="M22.57 10.283c-1.212-.901-4.109-2.404-7.397-2.8.295 3.792.093 8.766-2.1 12.773a12.782 12.782 0 01-2.244 2.992c3.764-1.448 6.746-3.457 8.596-5.219 2.82-2.683 3.353-5.178 3.361-6.66a2.737 2.737 0 00-.216-1.084v-.002z" fill="#37E1BE"></path><path d="M14.303 1.867C12.955.7 11.248 0 9.39 0 7.532 0 5.883.677 4.545 1.807 2.791 3.29 1.627 5.557 1.5 8.125v9.201c.932-2.65 3.097-6.25 6.357-8.307.5-.318 1.025-.595 1.569-.829 1.883-.801 3.878-.932 5.746-.706-.222-2.83-.718-5.002-.87-5.617h.001z" fill="#A569FF"></path><path d="M17.305 4.961a199.47 199.47 0 01-1.08-1.094c-.202-.213-.398-.419-.586-.622l-1.333-1.378c.151.615.648 2.786.869 5.617 3.288.395 6.185 1.898 7.396 2.8-1.306-1.275-3.475-3.487-5.266-5.323z" fill="#1E37FC"></path></svg>
++<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Doubao</title><path d="M5.31 15.756c.172-3.75 1.883-5.999 2.549-6.739-3.26 2.058-5.425 5.658-6.358 8.308v1.12C1.501 21.513 4.226 24 7.59 24a6.59 6.59 0 002.2-.375c.353-.12.7-.248 1.039-.378.913-.899 1.65-1.91 2.243-2.992-4.877 2.431-7.974.072-7.763-4.5l.002.001z" fill="#1E37FC"></path><path d="M22.57 10.283c-1.212-.901-4.109-2.404-7.397-2.8.295 3.792.093 8.766-2.1 12.773a12.782 12.782 0 01-2.244 2.992c3.764-1.448 6.746-3.457 8.596-5.219 2.82-2.683 3.353-5.178 3.361-6.66a2.737 2.737 0 00-.216-1.084v-.002z" fill="#37E1BE"></path><path d="M14.303 1.867C12.955.7 11.248 0 9.39 0 7.532 0 5.883.677 4.545 1.807 2.791 3.29 1.627 5.557 1.5 8.125v9.201c.932-2.65 3.097-6.25 6.357-8.307.5-.318 1.025-.595 1.569-.829 1.883-.801 3.878-.932 5.746-.706-.222-2.83-.718-5.002-.87-5.617h.001z" fill="#A569FF"></path><path d="M17.305 4.961a199.47 199.47 0 01-1.08-1.094c-.202-.213-.398-.419-.586-.622l-1.333-1.378c.151.615.648 2.786.869 5.617 3.288.395 6.185 1.898 7.396 2.8-1.306-1.275-3.475-3.487-5.266-5.323z" fill="#1E37FC"></path></svg>
 ```
 
-**File**: `pebrel_app/src/gpui_shell/workspace/session_persistence/shutdown_tests.rs` (modified, +15/-5)
+**File**: `pebrel_app/assets/icons/nebula-provider-gemini.svg` (modified, +1/-1)
 ```diff
-@@ -181,20 +181,30 @@ fn an_empty_startup_during_system_shutdown_never_erases_storage() {
- }
- 
- #[test]
--fn system_shutdown_does_not_bypass_administrator_isolation() {
-+fn system_shutdown_preserves_administrator_snapshot_without_replacing_ordinary_storage() {
-     let _reset = Reset;
-+    let directory = tempfile::tempdir().unwrap();
-+    let ordinary = directory.path().join("ordinary-session.json");
-+    let protected = directory.path().join("administrator-session.json");
-+    std::fs::write(&ordinary, b"ordinary workspace sentinel").unwrap();
-     let mut state = SessionPersistence::ordinary_for_test();
-     state.isolated = true;
-     let expected = workspace();
-     state
--        .save_with(Some(expected.clone()), SaveReason::Checkpoint, |_| panic!("shared storage"))
-+        .save_with(Some(expected.clone()), SaveReason::Checkpoint, |session| {
-+            crate::session::save_to(&protected, session)
-+        })
-         .unwrap();
-     set_pending(true);
-     state
--        .save_with(Some(Session::new(0, vec![])), SaveReason::WindowClose, |_| {
--            panic!("shared storage")
-+        .save_with(Some(Session::new(0, vec![])), SaveReason::WindowClose, |session| {
-+            crate::session::save_to(&protected, session)
-         })
-         .unwrap();
--    assert!(state.saved.is_none());
-+    let restored = crate::session::load_from(&protected).unwrap();
-+    assert_eq!(restored.tabs, expected.tabs);
-+    assert!(restored.clean_exit);
-+    assert_eq!(std::fs::read(&ordinary).unwrap(), b"ordinary workspace sentinel");
-+    assert_eq!(state.saved.as_ref().unwrap().tabs, expected.tabs);
-     assert_eq!(state.latest.as_ref().unwrap().tabs, expected.tabs);
- }
-```
-
-**File**: `pebrel_app/src/gpui_shell/workspace/session_persistence/update_sink_tests.rs` (added, +336/-0)
-```diff
-@@ -0,0 +1,336 @@
-+//! Automatic workspace durability and scheduled-update retry have distinct outcomes.
-+use super::{SaveReason, SessionPersistence};
-+use crate::session::{Session, TabSession};
-+use std::io;
-+
-+fn snapshot(label: &str) -> Session {
-+    Session::new(0, vec![TabSession::single(label.into(), None, None)])
-+}
-+
-+fn state() -> SessionPersistence {
-+    SessionPersistence { isolated: true, ..SessionPersistence::default() }
-+}
-+
-+fn fail(message: &str) -> io::Error {
-+    io::Error::other(message)
-+}
-+
-+#[test]
-+fn failed_update_checkpoint_does_not_block_automatic_workspace_or_its_retry() {
-+    let mut state = state();
-+    let mut durable = None;
-+    state
-+        .save_with_sinks(
-+            Some(snapshot("old")),
-+            SaveReason::Checkpoint,
-+            |value| {
-+                durable = Some(value.clone());
-+                Ok(())
-+            },
-+            |_| Ok(true),
-+        )
-+        .unwrap();
-+    let changed = snapshot("new-tabs");
-+    let error = state
-+        .save_with_sinks(
-+            Some(changed.clone()),
-+            SaveReason::Checkpoint,
-+            |value| {
-+                durable = Some(value.clone());
-+                Ok(())
-+            },
-+            |_| Err(fail("update unavailable")),
-+        )
-+        .unwrap_err();
-+    assert!(error.to_string().contains("update unavailable"));
-+    assert_eq!(durable.as_ref(), Some(&changed));
-+    assert_eq!(state.saved.as_ref(), Some(&changed));
-+    assert!(!state.update_checkpoint_is_current());
-+    assert!(!state.quitting);
-+
-+    assert!(
-+        state
-+            .save_with_sinks(
-+                None,
-+                SaveReason::Checkpoint,
-+                |_| panic!("successful automatic snapshot was rewritten"),
-+                |_| Err(fail("still unavailable"))
-+            )
-+            .is_err()
-+    );
-+    let mut updated = None;
-+    state
-+        .save_with_sinks(
-+            None,
-+            SaveReason::Checkpoint,
-+            |_| panic!("successful automatic snapshot was rewritten"),
-+            |value| {
-+                updated = Some(value.clone());
-+                Ok(true)
-+            },
-+        )
-+        .unwrap();
-+    assert_eq!(updated.as_ref(), Some(&changed));
-+    assert!(state.update_checkpoint_is_current());
-+    state
-+        .save_with_sinks(
-+            Some(changed),
-+            SaveReason::Checkpoint,
-+            |_| panic!("unchanged automatic snapshot"),
-+            |_| panic!("unchanged update snapshot"),
-+        )
-+        .unwrap();
-+}
-+
-+#[test]
-+fn failed_automatic_workspace_does_not_block_update_or_repeat_its_successful_write() {
-+    let mut state = state();
-+    let expected = snapshot("latest");
-+    let mut updated = None;
-+    assert!(
-+        state
-+            .save_with_sinks(
-+                Some(expected.clone()),
-+                SaveReason::Checkpoint,
-+                |_| Err(fail("automatic unavailable")),
-+                |value| {
-+                    updated = Some(value.clone());
-+                    Ok(true)
-+                }
-+            )
-+            .is_err()
-+    );
-+    assert_eq!(updated.as_ref(), Some(&expected));
-+    assert!(state.saved.is_none());
-+    assert!(state.update_checkpoint_is_current());
-+    assert!(!state.quitting);
-+    let mut durable = None;
-+    state
-+        .save_with_sinks(
-+            None,
-+            SaveReason::Checkpoint,
-+            |value| {
-+                durable = Some(value.clone());
-+                Ok(())
-+            },
-+            |_| panic!("successful update checkpoint was rewritten"),
-+        )
-+        .unwrap();
-+    assert_eq!(durable.as_ref(), Some(&expected));
-+    assert_eq!(state.saved.as_ref(), Some(&expected));
-+}
-+
-+#[test]
-+fn failed_final_update_preserves_clean_snapshot_without_latching_quit() {
-+    let mut state = state();
-+    let mut expected = snapshot("final");
-+    let mut durable = None;
-+    assert!(
-+        state
-+            .save_with_sinks(
-+                Some(expected.clone()),
-+                SaveReason::Quit,
-+                |value| {
-+                    durable = Some(value.clone());
-+                    Ok(())
-+                },
-+                |_| Err(fail("update unavailable"))
-+            )
-+            .is_err()
-+    );
-+    expected.clean_exit = true;
-+    assert_eq!(durable.as_ref(), Some(&expected));
-+    assert!(!state.quitting);
-+    state
-+        .save_with_sinks(
-+            None,
-+            SaveReason::Quit,
-+            |_| panic!("clean automatic snapshot already saved"),
-+            |_| Ok(true),
-+        )
-+        .unwrap();
-+    assert!(state.quitting);
-+}
-+
-+#[test]
-+fn both_sink_errors_are_reported_and_both_can_retry_the_same_snapshot() {
-+    let mut state = state();
-+    let expected = snapshot("both");
-+    let error = state
-+        .save_with_sinks(
-+            Some(expected.clone()),
-+            SaveReason::Checkpoint,
-+            |_| Err(fail("automatic problem")),
-+            |_| E
-```
-
-**File**: `pebrel_app/src/gpui_shell/workspace/windowing/startup.rs` (modified, +4/-4)
-```diff
-@@ -36,7 +36,7 @@ pub(crate) fn open_initial_window(
-             initial_startup(
-                 initial_cwd,
-                 initial_command,
--                crate::platform::startup::instance::is_private() || hold,
-+                crate::platform::startup::instance::explicitly_requested() || hold,
-             )
-         };
-         let startup = startup.with_hold(hold, cx);
-@@ -87,13 +87,13 @@ pub(super) fn runtime_window_startup(
- pub(super) fn initial_startup(
-     cwd: Option<PathBuf>,
-     command: Option<crate::config::ui_config::Program>,
--    isolated: bool,
-+    fresh_window: bool,
- ) -> WorkspaceStartup {
-     if let Some(command) = command {
-         let launch = super::super::shell_launch::command_launch(&command, cwd.as_deref());
-         return WorkspaceStartup::LaunchTerminal { cwd, launch, hold: false };
-     }
--    if cwd.is_some() || isolated {
-+    if cwd.is_some() || fresh_window {
-         WorkspaceStartup::NewTerminal { cwd }
-     } else {
-         WorkspaceStartup::RestoreOrDefault
-@@ -423,7 +423,7 @@ mod startup_tests {
-     }
- 
-     #[test]
--    fn privileged_startup_never_restores_the_ordinary_session() {
-+    fn explicit_startup_skips_restore_and_plain_startup_uses_its_scoped_store() {
-         assert!(matches!(initial_startup(None, None, false), WorkspaceStartup::RestoreOrDefault));
-         assert!(matches!(
-             initial_startup(None, None, true),
-```
-
-**File**: `pebrel_app/src/gpui_shell/workspace/windowing/startup_geometry.rs` (modified, +1/-1)
-```diff
-@@ -101,7 +101,7 @@ pub(super) fn load_restore(
-     let restore_directory_size =
-         crate::platform::CAPABILITIES.restore_directory_window_size && !has_regular_window;
-     load_restore_from(id, startup, restore_directory_size, cx, || {
--        if crate::platform::startup::instance::is_private() {
-+        if crate::platform::startup::instance::explicitly_requested() {
-             return None;
-         }
-         crate::session::load().and_then(|session| session.startup_window_state())
+@@ -1 +1 @@
+-<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-0)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-1)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-0" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-1" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-2" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg>
++<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-0)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-1)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-2)"></path><defs><linearGradie
 ```
 
 ---
 
-### Incident Patch 3: `f0762dcd` (2026-12-01)
-**Commit Message**: Merge pull request #1147 from Kuddev/fix/main-codex-profile-cx-20261201
+### Incident Patch 3: `642dfd83` (2026-12-02)
+**Commit Message**: Merge branch 'main' into fix/provider-svg-line-endings
 
-Restore Codex sessions with their original launch profile
-
-**File**: `architecture/notes/pebrel_app/session/2026-12-01-codex-profile-restore.md` (added, +48/-0)
+**File**: `architecture/notes/pebrel_app/platform/2026-12-01-bash-login-prompt.md` (added, +39/-0)
 ```diff
-@@ -0,0 +1,48 @@
-+# Preserve the selected Codex profile across cold restore
+@@ -0,0 +1,39 @@
++# Restore shell command boundaries in macOS Bash
 +
 +## Status
-+
-+Implemented for #1146.
++Implemented; desktop acceptance is tracked separately from shell tests.
 +
 +## Context
-+
-+A thread ID identifies the conversation, but does not select the
-+configuration profile used to launch the CLI. Profiles may use different servers.
++The default Darwin terminal can launch Bash through `login`. The Linux `--rcfile`
++adapter is not a replacement for a login shell and its profile startup.
 +
 +## Evidence
-+
-+For a named launch, the v2.6.4 snapshot command builder produced
-+`codex resume thread-1`. The profile was absent even when the thread ID survived.
++In the macOS profile restore comparison, both the input mirror and the echoed
++line contained the complete synthetic launch. Enter classified it as input to
++the preceding command, so neither hook nor native thread identification had a
++launch profile to save. The same input was captured on Linux and Windows.
 +
 +## Decision
-+
-+Store the literal name from a direct `-p` or `--profile` launch as
-+an optional pane attribute of the saved agent. Clear the live name at command end.
-+Validate the name again when building the shell command. Keep the profile for
-+both exact restore and the missing-thread chooser.
++For an uncustomized macOS Bash launch, install the existing shell lifecycle
++reports from the first prompt. Keep the login invocation, let profiles run, and
++do not source the user's rc file a second time. An inherited prompt command or
++a profile that replaces it retains ownership.
 +
 +## Rejected alternatives
-+
-+Storing a whole command would also retain prompt text
-+and unrelated options. Looking up a provider name cannot distinguish two profiles
-+with the same provider; loading its settings is unnecessary.
++Accepting a command-shaped line from a foreground process could persist input
++that was never a shell launch. Forcing a different shell would change startup.
 +
 +## Consequences
-+
-+Old snapshots omit the field and retain their previous behavior.
-+Wrappers and profiles expressed through shell expansions are not inferred.
++An owner-supplied prompt hook can still leave the shell without lifecycle
++reports. Foreground input remains subject to the existing capture boundary.
 +
 +## Validation
-+
-+The profile parser tests cover direct options and ambiguous input.
-+The GPUI regression exercises shell submission, hook identity, JSON persistence,
-+PTY restore and a subsequent unprofiled command.
++`scripts/tests/test_shell_integration.py` checks login status, consecutive command
++boundaries, foreground `read`, exit status, and custom prompt ownership over a PTY.
 +
 +## Supersedes
-+
 +None.
 +
 +## Revisit when
++Bash provides a login-safe startup hook that can coexist with arbitrary prompt
++commands without rewriting user startup files.
+```
+
+**File**: `architecture/notes/pebrel_app/session/2026-12-01-agent-launch-options.md` (added, +58/-0)
+```diff
+@@ -0,0 +1,58 @@
++# Restore the launch mode of the exact foreground conversation
 +
-+The CLI reports the active profile through a trusted pane-scoped
-+event, or additional shell invocation forms need to be supported.
++## Status
++
++Candidate for desktop cold restore.
++
++## Context
++
++A provider's resume verb selects a conversation. It does not necessarily select
++the model, sandbox, tool restrictions, or print mode used by the original process.
++
++## Evidence
++
++`claude -p` selects print mode; `codex -p work` selects a named profile. A single
++interpretation of `-p` cannot restore both. A Claude hook may report a permission
++mode different from the one requested when its process started.
++
++## Decision
++
++Capture a direct CLI's recognized literal options on shell submission. Bind them
++to the foreground provider and discard them at command end. Restore them only
++with the saved identity. Prefer the most recent same-session Claude hook mode to
++a startup mode; a missing mode is not a revocation. A bare Codex profile can still
++open the native chooser. Sandbox and approval options require the exact thread.
++
++A Claude print session needs fresh input. Stage its resume command at the restored
++prompt without sending Enter. This avoids replaying an old request or resuming a
++deferred tool without new input. Editing the line into a different command releases
++the staged session identity.
++
++## Rejected alternatives
++
++Saving the entire command could replay a prompt or a second command. Dropping
++an unknown restriction could restart with more permission than the user chose.
++An unrecognized option on a supported direct invocation makes automatic replay
++unavailable instead. The application does not modify OS privileges.
++
++## Consequences
++
++The optional snapshot field is separate from the previous Codex profile field.
++Older snapshots still use the existing recovery path. The current option grammar
++applies to Claude, Codex, Gemini, and OpenCode; other clients retain their native
++session-specific resume adapters. Explicit executable tabs retain their literal argv.
++
++## Validation
++
++The launch option tests check the two meanings of `-p`, mode changes, tool filters,
++unsupported input, and isolation by provider. The GPUI regression serializes a
++Claude pane, reloads it, and checks the bytes sent to the new shell.
++
++## Supersedes
++
++None. Extends the [Codex profile decision](2026-12-01-codex-profile-restore.md).
++
++## Revisit when
++
++A provider can report its effective launch state and exact session identity directly,
++or supports resuming a mode that is not represented in the literal grammar.
 ```
 
 **File**: `pebrel_app/AGENTS.md` (modified, +1/-0)
 ```diff
-@@ -49,3 +49,4 @@
- - 全局快捷键的注册事务、事件分派与普通窗口显隐见 [`global window toggle`](../architecture/notes/pebrel_app/gpui_shell/workspace/2026-11-30-global-window-toggle.md)。
+@@ -50,3 +50,4 @@
  
  - Windows 管理员自动会话使用独立受保护目录，普通/管理员存储选择及更新快照边界见 [`管理员会话`](../architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md)。
-+- Codex 冷恢复保存 profile 名的边界见[会话快照](../architecture/notes/pebrel_app/session/2026-12-01-codex-profile-restore.md)。
+ - Codex 冷恢复保存 profile 名的边界见[会话快照](../architecture/notes/pebrel_app/session/2026-12-01-codex-profile-restore.md)。
++- 多种 CLI 启动选项与同会话权限的恢复边界见[启动模式](../architecture/notes/pebrel_app/session/2026-12-01-agent-launch-options.md)。
+```
+
+**File**: `pebrel_app/res/shell/bash-login-prompt` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++if [[ -n ${PEBREL_BASH_LOGIN_INIT-} ]]; then
++    __pebrel_login_init=$PEBREL_BASH_LOGIN_INIT
++    unset PEBREL_BASH_LOGIN_INIT
++    export -n PROMPT_COMMAND
++    builtin source "$__pebrel_login_init" --after-login-profile
++    unset __pebrel_login_init
++    if declare -F _nebula_precmd >/dev/null; then
++        _nebula_last_status=0
++        _nebula_precmd
++    fi
++fi
+```
+
+**File**: `pebrel_app/res/shell/bashrc` (modified, +3/-1)
+```diff
+@@ -5,7 +5,9 @@ if [[ ${__pebrel_integration_pid:-} == ${BASHPID:-$$} ]]; then
+ fi
+ __pebrel_integration_pid=${BASHPID:-$$}
+ 
+-if [[ ${PEBREL_REMOTE_LOGIN:-0} == 1 ]]; then
++if [[ ${1-} == --after-login-profile && ${__pebrel_login_init-} == "${BASH_SOURCE[0]}" ]]; then
++    : # The real login shell has already run the user's profile.
++elif [[ ${PEBREL_REMOTE_LOGIN:-0} == 1 ]]; then
+     # Startup source observation: Copyright 2026 l0ng-ai, Apache-2.0.
+     # See THIRD-PARTY-NOTICES; Pebrel supplies the lifecycle/prompt integration.
+     unset PEBREL_REMOTE_LOGIN
 ```
 
 **File**: `pebrel_app/src/ai_hook/native_events.rs` (modified, +2/-0)
@@ -2297,18 +1798,18 @@ Restore Codex sessions with their original launch profile
          )
          .unwrap();
          let saved = crate::session::AgentSession {
-+            codex_profile: None,
++            launch_options: None,
+             codex_profile: None,
              permission_mode: None,
              source: event.source,
-             session_id: event.session_id,
-@@ -717,6 +718,7 @@ mod tests {
+@@ -718,6 +719,7 @@ mod tests {
          for id in [None, Some(""), Some("x; calc"), Some("$(id)"), Some("two words"), Some("x\ny")]
          {
              let saved = crate::session::AgentSession {
-+                codex_profile: None,
++                launch_options: None,
+                 codex_profile: None,
                  permission_mode: None,
                  source: "antigravity".into(),
-                 session_id: id.map(str::to_owned),
 ```
 
 **File**: `pebrel_app/src/ai_hook/native_events/subagent_tests.rs` (modified, +1/-0)
@@ -2317,10 +1818,10 @@ Restore Codex sessions with their original launch profile
          assert_eq!(active_session.as_deref(), Some(root_id));
  
          let saved = crate::session::AgentSession {
-+            codex_profile: None,
++            launch_options: None,
+             codex_profile: None,
              permission_mode: None,
              source: "antigravity".into(),
-             session_id: active_session.clone(),
 ```
 
 **File**: `pebrel_app/src/ai_hook/native_tests.rs` (modified, +1/-0)
@@ -2329,59 +1830,19 @@ Restore Codex sessions with their original launch profile
              assert_eq!(event.session_id.as_deref(), Some(THREAD));
              assert_eq!(event.session_file.as_deref(), Some(transcript.as_str()));
              let target = crate::session::AgentSession {
-+                codex_profile: None,
++                launch_options: None,
+                 codex_profile: None,
                  permission_mode: None,
                  source: event.source,
-                 session_id: event.session_id,
-```
-
-**File**: `pebrel_app/src/gpui_shell/session_restore.rs` (modified, +1/-0)
-```diff
-@@ -129,6 +129,7 @@ mod tests {
-             (
-                 "D:/work".to_owned(),
-                 Some(AgentSession {
-+                    codex_profile: None,
-                     permission_mode: None,
-                     session_file: None,
-                     source: "claude".into(),
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view.rs` (modified, +1/-0)
-```diff
-@@ -424,6 +424,7 @@ pub struct TerminalView {
-     /// a result from a previous foreground command.
-     pub(super) ai_session_probe_pending: bool,
-     pub(super) ai_session_from_probe: bool,
-+    active_codex_profile: Option<String>,
-     pub(super) ai_session_probe_epoch: u64,
-     pub(super) last_ai_session_probe: Option<std::time::Instant>,
-     error: Option<String>,
-```
-
-**File**: `pebrel_app/src/gpui_shell/terminal/view/agent_activity.rs` (modified, +5/-0)
-```diff
-@@ -57,6 +57,11 @@ impl TerminalView {
-             event.source == "codex" && event.session_file.is_none() && self.ai_session_from_probe;
-         let target = event.session_id.as_ref().filter(|_| !keep_native_identity).map(|id| {
-             crate::session::AgentSession {
-+                codex_profile: if event.source == "codex" {
-+                    self.active_codex_profile.clone()
-+                } else {
-+                    None
-+                },
-                 permission_mode: (event.source == "claude")
-                     .then_some(event.permission_mode)
-                     .flatten()
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1154** (2026-12-02): Fix app icon synchronization for 2.6.5 (@Kuddev)
+- **PR #1153** (2026-12-02): fix(assets): normalize provider SVG line endings (@Life-go-on)
+- **PR #1149** (2026-12-01): Preserve launch profiles after short commands in macOS Bash (@Kuddev)
+- **PR #1148** (2026-12-02): Restore the CLI launch mode and permissions of the same desktop session (@Kuddev)
 - **PR #1147** (2026-12-01): Restore Codex sessions with their original launch profile (@Kuddev)
 - **PR #1144** (2026-12-01): Wait for a rendered Android selection baseline before comparing copied text (@Kuddev)
-- **PR #1142** (2026-12-01): Reap the shell test process group after closing its PTY (@Kuddev)
-- **PR #1141** (2026-12-01): Restore administrator workspaces without mixing privilege scopes (@Kuddev)
-- **PR #1140** (2026-12-01): Identify the foreground Antigravity job when restoring a terminal session (@Kuddev)
-- **PR #1139** (2026-12-01): Preserve the scrollback reading position during width changes (@Kuddev)
 
 ---
 
@@ -2407,7 +1868,7 @@ Restore Codex sessions with their original launch profile
 When implementing operations in `scripts/tests/test_shell_integration.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c983688f`: Drain the private PTY fixture group before reaping its leader. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9fa5060`: Drain the private PTY fixture group before reaping its leader. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/tests/test_shell_integration.py`.
@@ -2461,4 +1922,4 @@ from scripts.conformance import posix_process
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c983688f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9fa5060` are properly handled with clean fallback behavior.

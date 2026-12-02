@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T17:15:09.291Z",
+  "timestamp": "2026-12-02T18:08:14.833Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kuddev-pebrel-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kuddev-pebrel-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T17:15:09.291Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T18:08:14.833Z`  
 > **Learning ID**: `LEARN-EVO-kuddev-pebrel-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), B (Product Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kuddev-pebrel-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `cda74a88`  
+> **Source Version**: `bbba1e1c`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T17:14:51.917Z  
+> **Timestamp**: 2026-12-02T18:08:00.865Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T17:14:51.911Z  
+> **Harvest Timestamp**: 2026-12-02T18:08:00.710Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI-native, GPU-accelerated terminal emulator for Windows with SSH, persistent sessions, split panes, and first-class AI CLI workflows.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3915 stars
+- **Stars / Engagement**: 3996 stars
 
 ---
 
@@ -1527,11 +1527,11 @@ def destinations(owner, deadline):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1078** (2026-11-21): **[Bug] JumpServer（KoKo）直连 SSH 登录仍卡住，无法进入远端 shell（#856 后续）**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 10 Pro 22H2（19045）  ### Pebrel version / 版本号  2.6.1（本机当前运行版本）  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  bash  ### Program running in the pane / 面板里正在跑的程序  ssh client / remote shell — 远程 shell  ### Connection type / 连接方式  SSH via Pebrel host list / Pebrel 内 SSH 主机  ### Affected area / 影响范围  SSH / proxy / jump host — SSH、代理、跳板  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 在 `~/.ssh/config` 中配置 JumpServer（KoKo）直连目标资产的主机别名，例如：     ```sshconfig    Host my-hpc        HostName <JumpServer 地址>        Port 2222        User <JumpServer 用户>@<资产账号>@<资产 IP>        IdentityFile ~/.ssh/<密钥文件名>    ```  2. 启动 Pebrel，在 SSH 窗格中打开 `my-hpc`。 3. 等待目标主机的 shell 提示符出现。  ### Expected behavior / 期望结果  登录完成后，SSH 窗格应显示目标主机的 shell 提示符，并能执行 `pwd` 等命令。  ### Actual behavior / 实际结果  和 #856 相同的直连配置下，#858 修复后已经看不到 `PEBREL_PTY_…=not a tty:<pid>` 这行输出，但 SSH 窗格仍然卡住，没有出现可用的远端 shell，无法登录服务器。  目前无法从窗格输出判断连接卡在哪一步。希望能用实际的 KoKo 直连会话验证，直到可以在目标主机执行命令。  ### Logs / screenshots / 日志或截图  #856 中记录的旧输出（标识和进程号已省略）：  ```text PEBREL_PTY_<token>=not a tty:<pid> ```  本次卡住时，窗格已不再显示这行输出。暂无本次连接的调试日志。  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 
+- **Issue #1146** (2026-12-01): **[Bug] codex恢复会话不带-p参数**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  indows 11 Pro 26H2 (Build 26300.9974), 100% scaling, 1 monitor  ### Pebrel version / 版本号  2.6.4  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  Not sure / 不确定  ### Program running in the pane / 面板里正在跑的程序  Codex CLI  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Tabs / splits / session restore / window size — 标签页、分屏、会话恢复、窗口尺寸  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  使用codex -p xxx启动codex后 问一个问题 然后直接关闭终端程序 然后打开时会触发会话恢复 但恢复是用的是默认配置，而不是上一次启动的xxx配置 （两者的模型供应商名字相同，但实际配置的baseurl和key都不相同，可以直接/model查看）  ### Expected behavior / 期望结果  恢复的是xxx配置  ### Actual behavior / 实际结果  恢复是用的是默认配置  ### Logs / screenshots / 日志或截图  codex -p 启动的  <img width="1094" height="686" alt="image" src="https://github.com/user-attachments/assets/5527eb01-b32c-4c29-ad4c-69c60a3f9074" />  关闭后恢复会话  <img width="1110" height="665" alt="image" src="https://github.com/user-attachments/assets/2ea447dd-9c61-4abc-8091-32ad4feb8c23" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
-- **Issue #1063** (2026-11-20): **[Bug] 在win11 powershell 7 下执行`ls env:`查看环境变量报错**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 11 Pro 23H2（build 22631）  ### Pebrel version / 版本号  2.6.0 (5ff71de)  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Shell startup / PATH / start directory / context menu — Shell 启动、环境变量、起始目录、右键菜单  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 启动 Pebrel，新开 PowerShell 7 标签页 2. 执行 `ls env:` 3. 每个环境变量报一条 `InvalidOperation`  ❯ ls env: InvalidOperation: ...\pebrel-shell\2.6.0-9b9c4248...\pebrel_prompt.ps1:363  363 |          $date = '{0,12}' -f $i.LastWriteTime.ToString('MMM d HH:mm',  …      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~      | 不能对值为 Null 的表达式调用方法。 -rw-r--r--       1    all_proxy ...  ## 改过的设置  `follow_system_theme=0`、`shell=pwsh`、`refresh_environment=1`；`builtin_ls` 未设置，保持默认 `1`。  ## 补充观察：先执行一次 `pwsh` 就不报错  报错来自 Pebrel 启动时注入的脚本（启动参数 `-Command ". '<temp>\pebrel_prompt.ps1'"`），预先手敲执行的 `pwsh` 子会话不加载它，`ls` 退回原生别名：  | 场景                            | `(Get-Command ls).Definition` | `ls env:` 错误数 | | ------------------------------- | ----------------------------- | ---------------- 
+- **Issue #1131** (2026-11-30): **[Bug] window打开这个软件 右侧一直出不来目录 只有光标**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  window11  ### Pebrel version / 版本号  v2.6.3  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  cmd  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Other / 其他  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  右侧打不开路径  ### Expected behavior / 期望结果  可以看到路径  ### Actual behavior / 实际结果  看不到路径  ### Logs / screenshots / 日志或截图  <img width="1562" height="878" alt="image" src="https://github.com/user-attachments/assets/8d982fc0-568e-4a64-9c80-185b066e7d4a" />  ### Non-default settings / 改过的设置  无  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1548,407 +1548,329 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cda74a88` (2026-11-26)
-**Commit Message**: Merge pull request #1107 from Kuddev/fix/dsh-hook-1105-20261126
+### Incident Patch 1: `c9fa5060` (2026-12-01)
+**Commit Message**: Drain the private PTY fixture group before reaping its leader
 
-feat(agents): support DSH TUI launch and DeepSeek branding
-
-**File**: `extra/logo/LICENSE-deepseek-harness` (added, +21/-0)
+**File**: `scripts/tests/test_shell_integration.py` (modified, +11/-31)
 ```diff
-@@ -0,0 +1,21 @@
-+MIT License
+@@ -13,6 +13,8 @@
+ from unittest import mock
+ from urllib.parse import quote
+ 
++from scripts.conformance import posix_process
 +
-+Copyright (c) 2026 DeepSeek
-+
-+Permission is hereby granted, free of charge, to any person obtaining a copy
-+of this software and associated documentation files (the "Software"), to deal
-+in the Software without restriction, including without limitation the rights
-+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-+copies of the Software, and to permit persons to whom the Software is
-+furnished to do so, subject to the following conditions:
-+
-+The above copyright notice and this permission notice shall be included in all
-+copies or substantial portions of the Software.
-+
-+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-+SOFTWARE.
-```
-
-**File**: `extra/logo/README.md` (modified, +21/-0)
-```diff
-@@ -243,6 +243,27 @@ dims proportionally. The committed bytes keep the source colors. The icon
- identifies running `kimi` and `kimi-code` processes and does not imply
- endorsement by Moonshot AI.
+ SCRIPTS = Path(__file__).resolve().parents[2] / "pebrel_app/res/shell"
+ # Hosted runners ship group/world-writable fpath directories; a native compinit would
+ # stop at compaudit's prompt there too. Drop what compaudit rejects (the directory,
+@@ -70,24 +72,7 @@ def close(self) -> None:
+             os.close(self.master)
+             self.master = -1
+         if self.process.returncode is None:
+-            # start_new_session gives the fixture its own group. Signal it before
+-            # reaping the leader so its PID cannot be reused for another group.
+-            try:
+-                os.killpg(self.process.pid, signal.SIGKILL)
+-            except ProcessLookupError:
+-                pass
+-            except PermissionError:
+-                # Accept a denied signal only if both the leader and group are
+-                # gone. After reaping, probe only: the group ID may be reused.
+-                if self.process.poll() is None:
+-                    raise
+-                try:
+-                    os.killpg(self.process.pid, 0)
+-                except ProcessLookupError:
+-                    pass
+-                else:
+-                    raise
+-        self.process.wait(timeout=5)
++            posix_process.stop_group(self.process, force=True, timeout=5)
  
-+### DeepSeek Harness / DSH TUI
-+
-+`ai_deepseek.svg` is the unchanged DeepSeek whale mark from the official
-+DeepSeek Harness repository, downloaded on 2026-11-26:
-+
-+- Source: https://github.com/deepseek-ai/deepseek-harness/blob/4b399c39a6d1479cd84ca591b4d7c88e24d38a96/apps/web/public/favicon.svg
-+- License: [MIT](LICENSE-deepseek-harness), copyright DeepSeek.
-+- SVG SHA-256: `9e983b4f649c25c6ca0623a50be1a6e705fd8f49f756638b980fa13b40575ab6`.
-+
-+The adjacent SVGZ is lossless gzip with timestamp zero. Both shells render this
-+monochrome mark with theme ink so it remains visible on light and dark surfaces.
-+No PNG is embedded or required for this vector asset.
-+
-+The official npm package `@deepseek-ai/dsh` exposes `dsh` as its executable.
-+The terminal interface uses `@tomowang/dsh-tui`, installed with
-+`dsh plugin --profile tui add @tomowang/dsh-tui` and launched with
-+`dsh --profile tui`. Runtime launches and resumes target that profile;
-+manually entered commands retain the user's own arguments. Sources:
-+https://github.com/deepseek-ai/deepseek-harness/tree/master/apps/cli and
-+https://github.com/tomowang/dsh-tui#install.
-+
- ### Oh My Pi
  
- `ai_omp.svg` is a Pebrel-drawn purple gradient π mark following the maintainer's
-```
-
-**File**: `extra/logo/ai_deepseek.svg` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="50.000000" height="50.000000" viewBox="0 0 50 50" fill="none">
-+	<path id="path" d="M48.8354 10.0479C48.3232 9.79199 48.1025 10.2798 47.8032 10.5278C47.7007 10.6079 47.6143 10.7119 47.5273 10.8076C46.7793 11.624 45.9048 12.1597 44.7622 12.0957C43.0923 12 41.666 12.5356 40.4058 13.8398C40.1377 12.2319 39.2476 11.272 37.8926 10.6558C37.1836 10.3359 36.4668 10.0156 35.9702 9.31982C35.6235 8.82373 35.5293 8.27197 35.356 7.72754C35.2456 7.3999 35.1353 7.06396 34.7651 7.00781C34.3633 6.94385 34.2056 7.2876 34.0479 7.57568C33.418 8.75195 33.1733 10.0479 33.1973 11.3599C33.2524 14.312 34.4736 16.6641 36.8999 18.3359C37.1758 18.5278 37.2466 18.7197 37.1597 19C36.9946 19.5757 36.7974 20.1357 36.624 20.7119C36.5137 21.0801 36.3486 21.1597 35.9624 21C34.6309 20.4321 33.481 19.5918 32.4644 18.5757C30.7393 16.8721 29.1792 14.9917 27.2334 13.52C26.7764 13.1758 26.3193 12.856 25.8467 12.5518C23.8618 10.584 26.1069 8.96777 26.627 8.77588C27.1704 8.57568 26.8159 7.8877 25.0591 7.896C23.3022 7.90381 21.6953 8.50391 19.647 9.30371C19.3477 9.42383 19.0322 9.51172 18.7095 9.58398C16.8501 9.22363 14.9199 9.14355 12.9033 9.37598C9.10596 9.80762 6.07275 11.6396 3.84326 14.7681C1.16455 18.5278 0.53418 22.7998 1.30664 27.2559C2.11768 31.9521 4.46582 35.8398 8.07373 38.8799C11.8159 42.0322 16.1255 43.5762 21.041 43.2803C24.0269 43.104 27.3516 42.6963 31.1016 39.4561C32.0469 39.936 33.0396 40.1279 34.686 40.272C35.9546 40.3921 37.1758 40.208 38.1211 40.0078C39.6021 39.688 39.4995 38.2881 38.9639 38.0322C34.623 35.9678 35.5762 36.8081 34.71 36.1279C36.9155 33.4639 40.2402 30.6958 41.54 21.728C41.6426 21.0161 41.5557 20.5679 41.54 19.9917C41.5322 19.6396 41.6108 19.5039 42.0049 19.4639C43.0923 19.3359 44.1479 19.0317 45.1167 18.4878C47.9292 16.9199 49.064 14.3438 49.3315 11.2559C49.3711 10.7837 49.3237 10.2959 48.8354 10.0479ZM24.3262 37.8398C20.1196 34.4639 18.0791 33.3521 17.2358 33.3999C16.4482 33.4482 16.5898 34.3682 16.7632 34.9678C16.9443 35.5601 17.1812 35.9683 17.5117 36.4878C17.7402 36.832 17.8979 37.3442 17.2832 37.728C15.9282 38.584 13.5728 37.4399 13.4624 37.3838C10.7207 35.7358 8.42822 33.5601 6.81348 30.584C5.25342 27.7197 4.34766 24.6479 4.19775 21.3677C4.1582 20.5757 4.38672 20.2959 5.15869 20.1519C6.17529 19.96 7.22314 19.9199 8.23926 20.0718C12.5327 20.7119 16.1885 22.6719 19.2529 25.7759C21.002 27.5439 22.3252 29.6558 23.6885 31.7202C25.1377 33.9121 26.6978 36 28.6831 37.7119C29.3843 38.312 29.9434 38.7681 30.479 39.104C28.8643 39.2881 26.1699 39.3281 24.3262 37.8398ZM26.3433 24.6001C26.3433 24.248 26.6191 23.9678 26.9658 23.9678C27.0444 23.9678 27.1152 23.9839 27.1782 24.0078C27.2651 24.04 27.3438 24.0879 27.4067 24.1602C27.5171 24.272 27.5801 24.4321 27.5801 24.6001C27.5801 24.9521 27.3042 25.2319 26.9575 25.2319C26.6108 25.2319 26.3433 24.9521 26.3433 24.6001ZM32.6064 27.8799C32.2046 28.0479 31.8027 28.1919 31.4165 28.208C30.8179 28.2397 30.1641 27.9922 29.8096 27.688C29.2583 27.2158 28.8643 26.9521 28.6987 26.1279C28.6279 25.7759 28.6675 25.2319 28.7305 24.9199C28.8721 24.248 28.7144 23.8159 28.2495 23.4238C27.8716 23.104 27.3911 23.0161 26.8633 23.0161C26.666 23.0161 26.4849 22.9277 26.3511 22.856C26.1304 22.7441 25.9492 22.4639 26.1226 22.1201C26.1777 22.0078 26.4458 21.7358 26.5088 21.688C27.2256 21.272 28.0527 21.4077 28.8169 21.7197C29.5259 22.0161 30.0615 22.5601 30.834 23.3281C31.6216 24.2559 31.7632 24.5117 32.2124 25.208C32.5669 25.752 32.8901 26.312 33.1104 26.9521C33.2446 27.3521 33.0713 27.6802 32.6064 27.8799Z" fill="#000" fill-opacity="1.000000" fill-rule="nonzero"/>
-+</svg>
-```
-
-**File**: `pebrel_app/src/ai_agents.rs` (modified, +52/-2)
-```diff
-@@ -54,10 +54,11 @@ pub enum AgentKind {
-     Trae,
-     CodeBuddy,
-     CommandCode,
-+    Dsh,
- }
+ @unittest.skipUnless(os.name == "posix", "requires Unix PTYs")
+@@ -116,27 +101,22 @@ def test_close_releases_a_child_still_holding_the_pty(self) -> None:
+                 self.assertEqual(peer.recv(1), b"")
  
- impl AgentKind {
--    pub const ALL: [Self; 28] = [
-+    pub const ALL: [Self; 29] = [
-         Self::Claude,
-         Self::Codex,
-         Self::Gemini,
-@@ -86,6 +87,7 @@ impl AgentKind {
-         Self::Trae,
-         Self::CodeBuddy,
-         Self::CommandCode,
-+        Self::Dsh,
-     ];
+     def test_close_accepts_a_denied_signal_only_after_the_group_is_gone(self) -> None:
+-        for leader_status, probe, succeeds in (
+-            (0, ProcessLookupError(), True),
+-            (None, None, False),
+-            (0, None, False),
+-            (0, PermissionError(), False),
+-        ):
+-            with self.subTest(leader=leader_status, probe=probe):
++        for leader_status, live, succeeds in ((0, [], True), (None, [41], False), (0, [42], False)):
++            with self.subTest(leader=leader_status, live=live):
+                 session = ShellSession.__new__(ShellSession)
+                 session.master = -1
+                 session.process = mock.Mock(pid=41, returncode=None)
+-                session.process.poll.return_value = leader_status
+-                with mock.patch.object(os, "killpg", side_effect=[PermissionError(), probe]) as send:
++                with mock.patch.object(os, "killpg", side_effect=PermissionError()) as send, \
++                     mock.patch.object(posix_process, "poll_exit", return_value=leader_status), \
++                     mock.patch.object(posix_process, "_live_group_members", return_value=live):
+                     if succeeds:
+                         session.close()
++                        session.process.wait.assert_called_once()
+                     else:
+                         with self.assertRaises(PermissionError):
+                             session.close()
+-                calls = [mock.call(41, signal.SIGKILL)]
+-                if leader_status is not None:
+-                    calls.append(mock.call(41, 0))
+-                self.assertEqual(send.call_args_list, calls)
++                        session.process.wait.assert_not_called()
++                send.assert_called_once_with(41, signal.SIGKILL)
  
-     pub fn slug(self) -> &'static str {
-@@ -118,6 +120,7 @@ impl AgentKind {
-             Self::Trae => "trae-cli",
-             Self::CodeBuddy => "codebuddy",
-             Self::CommandCode => "command-code",
-+            Self::Dsh => "dsh",
-         }
-     }
- 
-@@ -151,6 +154,7 @@ impl AgentKind {
-             Self::Trae => "Trae CLI",
-             Self::CodeBuddy => "CodeBuddy Code",
-             Self::CommandCode => "Command Code",
-+            Self::Dsh => "DeepSeek Harness",
-         }
-     }
- 
-@@ -194,6 +198,7 @@ impl AgentKind {
-             Self::CodeBuddy => &["codebuddy", "cbc", "codebuddy-code", "codebuddy-lowmem"],
-             // The package's `cmd` bin is omitted: it is the Windows Command Prompt.
-             Self::CommandCode => &["command-code", "commandcode", "cmdc"],
-+            Self::Dsh => &["dsh"],
-         }
-     }
- 
-@@ -253,7 +258,14 @@ impl AgentKind {
-             // The prewarm helper also lives inside the codebuddy-code package;
-             // its parent directory alone must not identify it as a live CLI.
-             .filter(|token| launcher_stem(token) != "cbc-prewarm")
--            .find_map(|token| token.split(['/', '\\']).find_map(Self::parse))
-+            .find_map(|token| {
-+                // npm 的版本后缀不属于可执行文件名，只在已知包入口上解析。
-+                if token.strip_prefix("@deepseek-ai/dsh@").is_some_and(|version| !version.is_empty()) {
-+                    Some(Self::Dsh)
-+                } else {
-+                    token.split(['/', '\\']).find_map(Self::parse)
-+                }
-+            })
-     }
- 
-     /// Shell-safe resume command. Session ids are untrusted hook/file input,
-@@ -289,6 +301,7 @@ impl AgentKind {
-             | Self::Trae => return None,
-             Self::Kimi => format!("kimi --session {session_id}"),
-             Self::CommandCode => format!("command-code --resume {session_id}"),
-+            Self::Dsh => format!("dsh --profile tui --resume {session_id}"),
-         })
-     }
- 
-@@ -306,6 +319,8 @@ impl AgentKind {
-             Self::Kimi => Some("kimi".to_owned()),
-             Self::CommandCode => Some("command-code".to_owned()),
-             Self::Hermes => Some("hermes".to_owned()),
-+            // 官方启动器按 profile 选择界面；终端入口使用 dsh-tui 的安装约定。
-+            Self::Dsh => Some("dsh --profile tui".to_owned()),
-             _ => None,
-         }
-     }
-@@ -1043,6 +1058,41 @@ mod tests {
-         assert_eq!(AgentKind::Trae.fork_command("session-1"), None);
-     }
- 
-+    #[test]
-+    fn dsh_cli_entry_points_and_tui_launches() {
-+        for executable in ["dsh", "DSH.CMD", r"C:\tools\dsh.ps1", "/usr/local/bin/dsh"] {
-+            assert_eq!(AgentKind::parse(executable), Some(AgentKind::Dsh), "{executable}");
-+        }
-+        for command in [
-+            "dsh web",
-+            "dsh --profile tui",
-+            "dsh --profile custom --resume session-1",
-+            "npx --yes @deepseek-ai/dsh --profile tui",
-+            "npx @deepseek-ai/dsh@0.2.2-rc.5 --profile tui",
-+            "npm exec @deepseek-ai/dsh -- --profile tui",
-+            "node /opt/node_modules/@deepseek-ai/dsh/lib/bin.js --profile tui",
-+            r"node.exe C:\npm\node_modules\@deepseek-ai\dsh\lib\bin.js --profile tui",
-+        ] {
-+            assert_eq!(AgentKind::parse_command(command), Some(AgentKind::Dsh), "{command}");
-+        }
-+        for command in [
-+            "dsh-helper",
-+            "cat dsh.md",
-+            "npx @tomowang/dsh-tui",
-+            "npx @deepseek-ai/dsh-base",
-+            "node server.js",
-+        ] {
-+            assert_eq!(AgentKind::parse_command(command), None, "{command}");
-+        }
-+        assert_eq!(AgentKind::Dsh.start_command().as_deref(), Some("dsh --profile tui"));
-+        assert_eq!(
-+            AgentKind::Dsh.resume_command("session-1").as_deref(),
-+            Some("dsh --profile tui --resume session-1")
-+        );
-+        assert_eq!(AgentKind::Dsh.resume_command("session; calc"), None);
-+        assert_eq!(AgentKind::Dsh.fork_command("session-1"), None);
-+    }
-+
-     #[test]
-     fn codebuddy_entry_points_identify_the_cli_without_claiming_its_helper() {
-         for command in [
-```
-
-**File**: `pebrel_app/src/ai_hook/integrations.rs` (modified, +17/-1)
-```diff
-@@ -6,7 +6,7 @@ use pebrel_settings::AgentHook;
- 
- use crate::ai_agents::AgentKind;
- 
--pub(crate) const AGENTS: [AgentKind; 15] = [
-+pub(crate) const AGENTS: [AgentKind; 16] = [
-     AgentKind::Claude,
-     AgentKind::Codex,
-     AgentKind::OpenCode,
-@@ -22,6 +22,7 @@ pub(crate) const AGENTS: [AgentKind; 15] = [
-     AgentKind::Droid,
-     AgentKind::Antigravity,
-     AgentKind::Hermes,
-+    AgentKind::Dsh,
- ];
- 
- #[derive(Clone, Debug, Default)]
-@@ -238,4 +239,19 @@ mod tests {
-         assert_eq!(AgentKind::parse_command("hermes"), Some(AgentKind::Hermes));
-         assert_eq!(AgentKind::parse("HERMES.EXE"), Some(AgentKind::Hermes));
-     }
-+
-+    #[test]
-+    fn dsh_discovery_accepts_the_npm_launcher_without_installing_hooks() {
-+        assert!(AGENTS.contains(&AgentKind::Dsh));
-+        assert_eq!(hook_for(AgentKind::Dsh), None);
-+        let dir = tempfile::tempdir().unwrap();
-+        let bin = dir.path().join("npm");
-+        let mut path = executable(&bin, "dsh");
-+        if crate::platform::Platform::current() == crate::platform::Platform::Windows {
-+            let shim = path.with_extension("cmd");
-+            std::fs::rename(&path, &shim).unwrap();
-+            path = shim;
-+        }
-+        assert_eq!(find_executable(AgentKind::Dsh, &[bin]), Some(path));
-+    }
- }
-```
-
-**File**: `pebrel_app/src/display/mod.rs` (modified, +6/-6)
-```diff
-@@ -2210,12 +2210,12 @@ impl Display {
-         // and light marks, selected to match the chrome ink without tinting.
-         let grok_uses_light_mark =
-             u32::from(ink.r) * 299 + u32::from(ink.g) * 587 + u32::from(ink.b) * 114 >= 128_000;
--        let key = match logo {
--            AiLogo::Grok if grok_uses_light_mark => (logo, [255, 255, 255], target_size),
--            AiLogo::OpenAi | AiLogo::OpenCode | AiLogo::Pi | AiLogo::Kimi | AiLogo::Grok => {
--                (logo, [ink.r, ink.g, ink.b], target_size)
--            },
--            _ => (logo, [0, 0, 0], target_size),
-+        let key = if logo == AiLogo::Grok && grok_uses_light_mark {
-+            (logo, [255, 255, 255], target_size)
-+        } else if logo.shares_theme_texture() {
-+            (logo, [0, 0, 0], target_size)
-+        } else {
-+            (logo, [ink.r, ink.g, ink.b], target_size)
-         };
-         if let Some(cached) = self.nebula_ai_logo_cache.get(&key) {
-             return Some(cached.clone());
-```
-
-**File**: `pebrel_app/src/display/program_identity.rs` (modified, +11/-4)
-```diff
-@@ -14,10 +14,11 @@ pub enum AiLogo {
-     OhMyPi,
-     CodeBuddy,
-     Kimi,
-+    DeepSeek,
- }
- 
- impl AiLogo {
--    pub(crate) const ALL: [Self; 10] = [
-+    pub(crate) const ALL: [Self; 11] = [
-         Self::Claude,
-         Self::OpenAi,
-         Self::OpenCode,
-@@ -28,6 +29,7 @@ impl AiLogo {
-         Self::OhMyPi,
-         Self::CodeBuddy,
-         Self::Kimi,
-+        Self::DeepSeek,
-     ];
- 
-     /// 每种标志只嵌入一个无损压缩的矢量源，两个壳按当前 DPI 共用它。
-@@ -43,6 +45,7 @@ impl AiLogo {
-             Self::OhMyPi => include_bytes!("../../../extra/logo/ai_omp.svgz"),
-             Self::CodeBuddy => include_bytes!("../../../extra/logo/ai_codebuddy.svgz"),
-             Self::Kimi => include_bytes!("../../../extra/logo/ai_kimi.svgz"),
-+            Self::DeepSeek => include_bytes!("../../../extra/logo/ai_deepseek.svgz"),
-         }
-     }
- 
-@@ -75,12 +78,14 @@ impl AiLogo {
-             Self::OhMyPi => include_bytes!("../../../extra/logo/ai_omp.png"),
-             Self::CodeBuddy => include_bytes!("../../../extra/logo/ai_codebuddy.png"),
-             Self::Kimi => include_bytes!("../../../extra/logo/ai_kimi.png"),
-+            // 新标志直接采用矢量源，没有历史 PNG 需要核对。
-+            Self::DeepSeek => panic!("DeepSeek has no historical PNG fixture"),
-         }
-     }
- 
-     fn tint_preserves_luma(self) -> Option<bool> {
-         match self {
--            Self::OpenAi | Self::Pi => Some(false),
-+            Self::OpenAi | Self::Pi | Self::DeepSeek => Some(false),
-             // OpenCode stores a luma map: the frame is white, the inner block gray.
-             // Kimi's letterform is solid white with a small blue accent: embedded
-             // unchanged it vanishes on light themes, so it rides the luma map too —
-@@ -210,6 +215,7 @@ pub(crate) fn ai_logo_for_program(program: &str) -> Option<AiLogo> {
-         AgentKind::OhMyPi => Some(AiLogo::OhMyPi),
-         AgentKind::CodeBuddy => Some(AiLogo::CodeBuddy),
-         AgentKind::Kimi => Some(AiLogo::Kimi),
-+        AgentKind::Dsh => Some(AiLogo::DeepSeek),
-         _ => None,
-     }
- }
-@@ -228,7 +234,7 @@ pub(crate) fn program_icon(program: &str) -> &'static str {
-         "gemini" => "\u{f0ce6}",
-         "copilot" => "\u{f4b8}",
-         "cursor" | "cursor-agent" => "\u{f0ec3}",
--        "aider" | "goose" | "crush" | "ollama" => "\u{f06a9}",
-+        "aider" | "goose" | "crush" | "ollama" | "dsh" => "\u{f06a9}",
-         "opencode" | "trae-cli" => "\u{f489}",
-         "pi" | "omp" | "oh-my-pi" => "\u{f135}",
-         "codebuddy" | "cbc" | "codebuddy-code" | "codebuddy-lowmem" => "\u{f06a9}",
-@@ -293,6 +299,7 @@ mod tests {
-         }
- 
-         assert_eq!(logo_for_command("codex"), Some(AiLogo::OpenAi));
-+        assert_eq!(logo_for_command("dsh --profile tui"), Some(AiLogo::DeepSeek));
-         assert_eq!(logo_for_command("C:\\Tools\\CLAUDE.EXE --resume"), Some(AiLogo::Claude));
-         assert_eq!(program_icon("cargo"), "\u{e7a8}");
-         assert_eq!(logo_for_command("unlisted-program"), None);
-@@ -432,7 +439,7 @@ mod tests {
-             logo.tint_pixels(&mut pixels, ink);
-             assert_eq!(pixels, source);
-         }
--        for logo in [AiLogo::OpenAi, AiLogo::Pi] {
-+        for logo in [AiLogo::OpenAi, AiLogo::Pi, AiLogo::DeepSeek] {
-             let mut pixels = source;
-             logo.tint_pixels(&mut pixels, ink);
-             assert_eq!(pixels, [100, 200, 240, 128, 100, 200, 240, 64]);
-```
-
-**File**: `pebrel_app/src/gpui_shell/settings_pane/agents.rs` (modified, +1/-0)
-```diff
-@@ -272,6 +272,7 @@ impl SettingsPane {
-                 | AgentKind::Droid
-                 | AgentKind::Antigravity
-                 | AgentKind::Hermes
-+                | AgentKind::Dsh
-         ) {
-             self.provider_brand(agent)
-         } else if let Some(path) = match agent {
+     def start(self, shell: str, rc: str = "", original_zdotdir: Path | None = None,
+               user_files: bool = True, global_rcs: bool = False, profile: str = "",
 ```
 
 ---
 
-### Incident Patch 2: `2fb959c4` (2026-11-26)
-**Commit Message**: test(ui): account for the DeepSeek theme textures
+### Incident Patch 2: `bbba1e1c` (2026-12-02)
+**Commit Message**: Merge pull request #1153 from Life-go-on/fix/provider-svg-line-endings
 
-**File**: `pebrel_app/src/gpui_shell/workspace/logos.rs` (modified, +5/-1)
+fix(assets): normalize provider SVG line endings
+
+**File**: `pebrel_app/assets/icons/nebula-provider-anthropic.svg` (modified, +1/-1)
 ```diff
-@@ -127,7 +127,11 @@ mod tests {
-             let images = sidebar_logo_images(target, &AtomicBool::new(false)).unwrap();
-             assert_eq!(images.len(), AiLogo::ALL.len() * 2);
-             let unique = images.values().map(Arc::as_ptr).collect::<std::collections::HashSet<_>>();
--            assert_eq!(unique.len(), 15, "five color assets must not be prepared twice");
-+            assert_eq!(
-+                unique.len(),
-+                AiLogo::ALL.len() * 2 - 5,
-+                "five color assets must not be prepared twice"
-+            );
-             for logo in AiLogo::ALL {
-                 let light = &images[&(logo, false)];
-                 let dark = &images[&(logo, true)];
+@@ -1 +1 @@
+-<svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Anthropic</title><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"></path></svg>
++<svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Anthropic</title><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"></path></svg>
+```
+
+**File**: `pebrel_app/assets/icons/nebula-provider-azure.svg` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Azure</title><path d="M7.242 1.613A1.11 1.11 0 018.295.857h6.977L8.03 22.316a1.11 1.11 0 01-1.052.755h-5.43a1.11 1.11 0 01-1.053-1.466L7.242 1.613z" fill="url(#lobe-icons-azure-fill-0)"></path><path d="M18.397 15.296H7.4a.51.51 0 00-.347.882l7.066 6.595c.206.192.477.298.758.298h6.226l-2.706-7.775z" fill="#0078D4"></path><path d="M15.272.857H7.497L0 23.071h7.775l1.596-4.73 5.068 4.73h6.665l-2.707-7.775h-7.998L15.272.857z" fill="url(#lobe-icons-azure-fill-1)"></path><path d="M17.193 1.613a1.11 1.11 0 00-1.052-.756h-7.81.035c.477 0 .9.304 1.052.756l6.748 19.992a1.11 1.11 0 01-1.052 1.466h-.12 7.895a1.11 1.11 0 001.052-1.466L17.193 1.613z" fill="url(#lobe-icons-azure-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-0" x1="8.247" x2="1.002" y1="1.626" y2="23.03"><stop stop-color="#114A8B"></stop><stop offset="1" stop-color="#0669BC"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-1" x1="14.042" x2="12.324" y1="15.302" y2="15.888"><stop stop-opacity=".3"></stop><stop offset=".071" stop-opacity=".2"></stop><stop offset=".321" stop-opacity=".1"></stop><stop offset=".623" stop-opacity=".05"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-2" x1="12.841" x2="20.793" y1="1.626" y2="22.814"><stop stop-color="#3CCBF4"></stop><stop offset="1" stop-color="#2892DF"></stop></linearGradient></defs></svg>
++<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Azure</title><path d="M7.242 1.613A1.11 1.11 0 018.295.857h6.977L8.03 22.316a1.11 1.11 0 01-1.052.755h-5.43a1.11 1.11 0 01-1.053-1.466L7.242 1.613z" fill="url(#lobe-icons-azure-fill-0)"></path><path d="M18.397 15.296H7.4a.51.51 0 00-.347.882l7.066 6.595c.206.192.477.298.758.298h6.226l-2.706-7.775z" fill="#0078D4"></path><path d="M15.272.857H7.497L0 23.071h7.775l1.596-4.73 5.068 4.73h6.665l-2.707-7.775h-7.998L15.272.857z" fill="url(#lobe-icons-azure-fill-1)"></path><path d="M17.193 1.613a1.11 1.11 0 00-1.052-.756h-7.81.035c.477 0 .9.304 1.052.756l6.748 19.992a1.11 1.11 0 01-1.052 1.466h-.12 7.895a1.11 1.11 0 001.052-1.466L17.193 1.613z" fill="url(#lobe-icons-azure-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-0" x1="8.247" x2="1.002" y1="1.626" y2="23.03"><stop stop-color="#114A8B"></stop><stop offset="1" stop-color="#0669BC"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-1" x1="14.042" x2="12.324" y1="15.302" y2="15.888"><stop stop-opacity=".3"></stop><stop offset=".071" stop-opacity=".2"></stop><stop offset=".321" stop-opacity=".1"></stop><stop offset=".623" stop-opacity=".05"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-2" x1="12.841" x2="20.793" y1="1.626" y2="22.814"><stop stop-color="#3CCBF4"></stop><stop offset="1" stop-color="#2892DF"></stop></linearGradient></defs></svg>
+```
+
+**File**: `pebrel_app/assets/icons/nebula-provider-deepseek.svg` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>DeepSeek</title><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></svg>
++<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>DeepSeek</title><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></svg>
+```
+
+**File**: `pebrel_app/assets/icons/nebula-provider-doubao.svg` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Doubao</title><path d="M5.31 15.756c.172-3.75 1.883-5.999 2.549-6.739-3.26 2.058-5.425 5.658-6.358 8.308v1.12C1.501 21.513 4.226 24 7.59 24a6.59 6.59 0 002.2-.375c.353-.12.7-.248 1.039-.378.913-.899 1.65-1.91 2.243-2.992-4.877 2.431-7.974.072-7.763-4.5l.002.001z" fill="#1E37FC"></path><path d="M22.57 10.283c-1.212-.901-4.109-2.404-7.397-2.8.295 3.792.093 8.766-2.1 12.773a12.782 12.782 0 01-2.244 2.992c3.764-1.448 6.746-3.457 8.596-5.219 2.82-2.683 3.353-5.178 3.361-6.66a2.737 2.737 0 00-.216-1.084v-.002z" fill="#37E1BE"></path><path d="M14.303 1.867C12.955.7 11.248 0 9.39 0 7.532 0 5.883.677 4.545 1.807 2.791 3.29 1.627 5.557 1.5 8.125v9.201c.932-2.65 3.097-6.25 6.357-8.307.5-.318 1.025-.595 1.569-.829 1.883-.801 3.878-.932 5.746-.706-.222-2.83-.718-5.002-.87-5.617h.001z" fill="#A569FF"></path><path d="M17.305 4.961a199.47 199.47 0 01-1.08-1.094c-.202-.213-.398-.419-.586-.622l-1.333-1.378c.151.615.648 2.786.869 5.617 3.288.395 6.185 1.898 7.396 2.8-1.306-1.275-3.475-3.487-5.266-5.323z" fill="#1E37FC"></path></svg>
++<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Doubao</title><path d="M5.31 15.756c.172-3.75 1.883-5.999 2.549-6.739-3.26 2.058-5.425 5.658-6.358 8.308v1.12C1.501 21.513 4.226 24 7.59 24a6.59 6.59 0 002.2-.375c.353-.12.7-.248 1.039-.378.913-.899 1.65-1.91 2.243-2.992-4.877 2.431-7.974.072-7.763-4.5l.002.001z" fill="#1E37FC"></path><path d="M22.57 10.283c-1.212-.901-4.109-2.404-7.397-2.8.295 3.792.093 8.766-2.1 12.773a12.782 12.782 0 01-2.244 2.992c3.764-1.448 6.746-3.457 8.596-5.219 2.82-2.683 3.353-5.178 3.361-6.66a2.737 2.737 0 00-.216-1.084v-.002z" fill="#37E1BE"></path><path d="M14.303 1.867C12.955.7 11.248 0 9.39 0 7.532 0 5.883.677 4.545 1.807 2.791 3.29 1.627 5.557 1.5 8.125v9.201c.932-2.65 3.097-6.25 6.357-8.307.5-.318 1.025-.595 1.569-.829 1.883-.801 3.878-.932 5.746-.706-.222-2.83-.718-5.002-.87-5.617h.001z" fill="#A569FF"></path><path d="M17.305 4.961a199.47 199.47 0 01-1.08-1.094c-.202-.213-.398-.419-.586-.622l-1.333-1.378c.151.615.648 2.786.869 5.617 3.288.395 6.185 1.898 7.396 2.8-1.306-1.275-3.475-3.487-5.266-5.323z" fill="#1E37FC"></path></svg>
+```
+
+**File**: `pebrel_app/assets/icons/nebula-provider-gemini.svg` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-0)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-1)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-0" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-1" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-2" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg>
++<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-0)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-1)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-2)"></path><defs><linearGradie
 ```
 
 ---
 
-### Incident Patch 3: `f652d4f3` (2026-11-26)
-**Commit Message**: test(agents): reuse platform identity in DSH discovery fixture
+### Incident Patch 3: `642dfd83` (2026-12-02)
+**Commit Message**: Merge branch 'main' into fix/provider-svg-line-endings
 
-**File**: `pebrel_app/src/ai_hook/integrations.rs` (modified, +1/-1)
+**File**: `architecture/notes/pebrel_app/platform/2026-12-01-bash-login-prompt.md` (added, +39/-0)
 ```diff
-@@ -247,7 +247,7 @@ mod tests {
-         let dir = tempfile::tempdir().unwrap();
-         let bin = dir.path().join("npm");
-         let mut path = executable(&bin, "dsh");
--        if cfg!(windows) {
-+        if crate::platform::Platform::current() == crate::platform::Platform::Windows {
-             let shim = path.with_extension("cmd");
-             std::fs::rename(&path, &shim).unwrap();
-             path = shim;
+@@ -0,0 +1,39 @@
++# Restore shell command boundaries in macOS Bash
++
++## Status
++Implemented; desktop acceptance is tracked separately from shell tests.
++
++## Context
++The default Darwin terminal can launch Bash through `login`. The Linux `--rcfile`
++adapter is not a replacement for a login shell and its profile startup.
++
++## Evidence
++In the macOS profile restore comparison, both the input mirror and the echoed
++line contained the complete synthetic launch. Enter classified it as input to
++the preceding command, so neither hook nor native thread identification had a
++launch profile to save. The same input was captured on Linux and Windows.
++
++## Decision
++For an uncustomized macOS Bash launch, install the existing shell lifecycle
++reports from the first prompt. Keep the login invocation, let profiles run, and
++do not source the user's rc file a second time. An inherited prompt command or
++a profile that replaces it retains ownership.
++
++## Rejected alternatives
++Accepting a command-shaped line from a foreground process could persist input
++that was never a shell launch. Forcing a different shell would change startup.
++
++## Consequences
++An owner-supplied prompt hook can still leave the shell without lifecycle
++reports. Foreground input remains subject to the existing capture boundary.
++
++## Validation
++`scripts/tests/test_shell_integration.py` checks login status, consecutive command
++boundaries, foreground `read`, exit status, and custom prompt ownership over a PTY.
++
++## Supersedes
++None.
++
++## Revisit when
++Bash provides a login-safe startup hook that can coexist with arbitrary prompt
++commands without rewriting user startup files.
+```
+
+**File**: `architecture/notes/pebrel_app/session/2026-12-01-agent-launch-options.md` (added, +58/-0)
+```diff
+@@ -0,0 +1,58 @@
++# Restore the launch mode of the exact foreground conversation
++
++## Status
++
++Candidate for desktop cold restore.
++
++## Context
++
++A provider's resume verb selects a conversation. It does not necessarily select
++the model, sandbox, tool restrictions, or print mode used by the original process.
++
++## Evidence
++
++`claude -p` selects print mode; `codex -p work` selects a named profile. A single
++interpretation of `-p` cannot restore both. A Claude hook may report a permission
++mode different from the one requested when its process started.
++
++## Decision
++
++Capture a direct CLI's recognized literal options on shell submission. Bind them
++to the foreground provider and discard them at command end. Restore them only
++with the saved identity. Prefer the most recent same-session Claude hook mode to
++a startup mode; a missing mode is not a revocation. A bare Codex profile can still
++open the native chooser. Sandbox and approval options require the exact thread.
++
++A Claude print session needs fresh input. Stage its resume command at the restored
++prompt without sending Enter. This avoids replaying an old request or resuming a
++deferred tool without new input. Editing the line into a different command releases
++the staged session identity.
++
++## Rejected alternatives
++
++Saving the entire command could replay a prompt or a second command. Dropping
++an unknown restriction could restart with more permission than the user chose.
++An unrecognized option on a supported direct invocation makes automatic replay
++unavailable instead. The application does not modify OS privileges.
++
++## Consequences
++
++The optional snapshot field is separate from the previous Codex profile field.
++Older snapshots still use the existing recovery path. The current option grammar
++applies to Claude, Codex, Gemini, and OpenCode; other clients retain their native
++session-specific resume adapters. Explicit executable tabs retain their literal argv.
++
++## Validation
++
++The launch option tests check the two meanings of `-p`, mode changes, tool filters,
++unsupported input, and isolation by provider. The GPUI regression serializes a
++Claude pane, reloads it, and checks the bytes sent to the new shell.
++
++## Supersedes
++
++None. Extends the [Codex profile decision](2026-12-01-codex-profile-restore.md).
++
++## Revisit when
++
++A provider can report its effective launch state and exact session identity directly,
++or supports resuming a mode that is not represented in the literal grammar.
+```
+
+**File**: `pebrel_app/AGENTS.md` (modified, +1/-0)
+```diff
+@@ -50,3 +50,4 @@
+ 
+ - Windows 管理员自动会话使用独立受保护目录，普通/管理员存储选择及更新快照边界见 [`管理员会话`](../architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md)。
+ - Codex 冷恢复保存 profile 名的边界见[会话快照](../architecture/notes/pebrel_app/session/2026-12-01-codex-profile-restore.md)。
++- 多种 CLI 启动选项与同会话权限的恢复边界见[启动模式](../architecture/notes/pebrel_app/session/2026-12-01-agent-launch-options.md)。
+```
+
+**File**: `pebrel_app/res/shell/bash-login-prompt` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++if [[ -n ${PEBREL_BASH_LOGIN_INIT-} ]]; then
++    __pebrel_login_init=$PEBREL_BASH_LOGIN_INIT
++    unset PEBREL_BASH_LOGIN_INIT
++    export -n PROMPT_COMMAND
++    builtin source "$__pebrel_login_init" --after-login-profile
++    unset __pebrel_login_init
++    if declare -F _nebula_precmd >/dev/null; then
++        _nebula_last_status=0
++        _nebula_precmd
++    fi
++fi
+```
+
+**File**: `pebrel_app/res/shell/bashrc` (modified, +3/-1)
+```diff
+@@ -5,7 +5,9 @@ if [[ ${__pebrel_integration_pid:-} == ${BASHPID:-$$} ]]; then
+ fi
+ __pebrel_integration_pid=${BASHPID:-$$}
+ 
+-if [[ ${PEBREL_REMOTE_LOGIN:-0} == 1 ]]; then
++if [[ ${1-} == --after-login-profile && ${__pebrel_login_init-} == "${BASH_SOURCE[0]}" ]]; then
++    : # The real login shell has already run the user's profile.
++elif [[ ${PEBREL_REMOTE_LOGIN:-0} == 1 ]]; then
+     # Startup source observation: Copyright 2026 l0ng-ai, Apache-2.0.
+     # See THIRD-PARTY-NOTICES; Pebrel supplies the lifecycle/prompt integration.
+     unset PEBREL_REMOTE_LOGIN
+```
+
+**File**: `pebrel_app/src/ai_hook/native_events.rs` (modified, +2/-0)
+```diff
+@@ -693,6 +693,7 @@ mod tests {
+         )
+         .unwrap();
+         let saved = crate::session::AgentSession {
++            launch_options: None,
+             codex_profile: None,
+             permission_mode: None,
+             source: event.source,
+@@ -718,6 +719,7 @@ mod tests {
+         for id in [None, Some(""), Some("x; calc"), Some("$(id)"), Some("two words"), Some("x\ny")]
+         {
+             let saved = crate::session::AgentSession {
++                launch_options: None,
+                 codex_profile: None,
+                 permission_mode: None,
+                 source: "antigravity".into(),
+```
+
+**File**: `pebrel_app/src/ai_hook/native_events/subagent_tests.rs` (modified, +1/-0)
+```diff
+@@ -202,6 +202,7 @@ fn antigravity_in_process_subagents_never_hijack_primary_conversation_or_turn()
+         assert_eq!(active_session.as_deref(), Some(root_id));
+ 
+         let saved = crate::session::AgentSession {
++            launch_options: None,
+             codex_profile: None,
+             permission_mode: None,
+             source: "antigravity".into(),
+```
+
+**File**: `pebrel_app/src/ai_hook/native_tests.rs` (modified, +1/-0)
+```diff
+@@ -194,6 +194,7 @@ fn codex_native_hooks_resume_the_transcript_thread_not_the_runtime_group() {
+             assert_eq!(event.session_id.as_deref(), Some(THREAD));
+             assert_eq!(event.session_file.as_deref(), Some(transcript.as_str()));
+             let target = crate::session::AgentSession {
++                launch_options: None,
+                 codex_profile: None,
+                 permission_mode: None,
+                 source: event.source,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1107** (2026-11-26): feat(agents): support DSH TUI launch and DeepSeek branding (@Kuddev)
-- **PR #1097** (2026-11-26): Unify light workspace wallpaper composition (@Kuddev)
-- **PR #1085** (2026-11-21): Add cached wallpaper glass and collapsible appearance settings (@Kuddev)
-- **PR #1079** (2026-11-21): Use the interactive SSH shell when the gateway gives exec commands no terminal (@Kuddev)
-- **PR #1076** (2026-11-21): Use the configured imported shell for splits from host panes (@Kuddev)
-- **PR #1075** (2026-11-21): Avoid local web port collisions when restoring multiple CodeBuddy panes (@Kuddev)
+- **PR #1154** (2026-12-02): Fix app icon synchronization for 2.6.5 (@Kuddev)
+- **PR #1153** (2026-12-02): fix(assets): normalize provider SVG line endings (@Life-go-on)
+- **PR #1149** (2026-12-01): Preserve launch profiles after short commands in macOS Bash (@Kuddev)
+- **PR #1148** (2026-12-02): Restore the CLI launch mode and permissions of the same desktop session (@Kuddev)
+- **PR #1147** (2026-12-01): Restore Codex sessions with their original launch profile (@Kuddev)
+- **PR #1144** (2026-12-01): Wait for a rendered Android selection baseline before comparing copied text (@Kuddev)
 
 ---
 
@@ -1968,51 +1890,67 @@ feat(agents): support DSH TUI launch and DeepSeek branding
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in LICENSE-deepseek-harness
+## X. Drain the private PTY fixture group before reaping its leader
 
 **RULE**:
-When implementing operations in `extra/logo/LICENSE-deepseek-harness`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/tests/test_shell_integration.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cda74a88`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9fa5060`: Drain the private PTY fixture group before reaping its leader. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `extra/logo/LICENSE-deepseek-harness`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/tests/test_shell_integration.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-MIT License
+from scripts.conformance import posix_process
 
-Copyright (c) 2026 DeepSeek
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+            posix_process.stop_group(self.process, force=True, timeout=5)
+        for leader_status, live, succeeds in ((0, [], True), (None, [41], False), (0, [42], False)):
+            with self.subTest(leader=leader_status, live=live):
+                with mock.patch.object(os, "killpg", side_effect=PermissionError()) as send, \
+                     mock.patch.object(posix_process, "poll_exit", return_value=leader_status), \
+                     mock.patch.object(posix_process, "_live_group_members", return_value=live):
+                        session.process.wait.assert_called_once()
+                        session.process.wait.assert_not_called()
+                send.assert_called_once_with(41, signal.SIGKILL)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            # start_new_session gives the fixture its own group. Signal it before
+            # reaping the leader so its PID cannot be reused for another group.
+            try:
+                os.killpg(self.process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            except PermissionError:
+                # Accept a denied signal only if both the leader and group are
+                # gone. After reaping, probe only: the group ID may be reused.
+                if self.process.poll() is None:
+                    raise
+                try:
+                    os.killpg(self.process.pid, 0)
+                except ProcessLookupError:
+                    pass
+                else:
+                    raise
+        self.process.wait(timeout=5)
+        for leader_status, probe, succeeds in (
+            (0, ProcessLookupError(), True),
+            (None, None, False),
+            (0, None, False),
+            (0, PermissionError(), False),
+        ):
+            with self.subTest(leader=leader_status, probe=probe):
+                session.process.poll.return_value = leader_status
+                with mock.patch.object(os, "killpg", side_effect=[
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cda74a88` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9fa5060` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

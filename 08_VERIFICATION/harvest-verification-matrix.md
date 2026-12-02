@@ -15422,3 +15422,5 @@
 | `CYCLE-20261202-6J7P` | `2026-12-02T17:48:43.333Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2631` | Yes (`cc382d18...`) |
 | `CYCLE-20261202-6M5B` | `2026-12-02T17:48:47.135Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11816` | Yes (`3f5626cf...`) |
 | `CYCLE-20261202-J7CL` | `2026-12-02T17:58:34.485Z` | `infracost/infracost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11817` | Yes (`9c3dd435...`) |
+| `CYCLE-20261202-VD32` | `2026-12-02T18:08:01.790Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11604` | Yes (`b6b9438b...`) |
+| `CYCLE-20261202-VK65` | `2026-12-02T18:08:10.973Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11818` | Yes (`36648098...`) |

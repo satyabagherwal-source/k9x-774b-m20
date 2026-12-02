@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T17:58:38.216Z",
-    "lastVerified": "2026-12-02T17:58:38.216Z",
+    "lastChecked": "2026-12-02T18:08:14.360Z",
+    "lastVerified": "2026-12-02T18:08:14.360Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -191,9 +191,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T17:25:37.188Z",
+    "lastChecked": "2026-12-02T18:08:09.984Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T17:25:37.188Z"
+    "lastVerified": "2026-12-02T18:08:09.984Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1290,8 +1290,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T13:24:25.588Z",
-    "lastVerified": "2026-12-02T13:24:25.588Z",
+    "lastChecked": "2026-12-02T18:08:05.125Z",
+    "lastVerified": "2026-12-02T18:08:05.125Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -2324,14 +2324,14 @@
     "officialUrl": "https://github.com/Kuddev/pebrel",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T15:58:16.727Z",
-    "lastVerified": "2026-12-01T15:58:16.727Z",
+    "lastChecked": "2026-12-02T18:08:00.710Z",
+    "lastVerified": "2026-12-02T18:08:00.710Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "290d9c902ea203821246aefe4ba397216ab8a69f3300c6fbc146cf09e3617ba3",
+    "contentHash": "b6b9438b09da1f311e74349da229f9ce436105de87665698e0c9066766144227",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 6,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4285,9 +4285,9 @@
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
     "officialUrl": "https://github.com/skyzh/mini-lsm",
-    "lastChecked": "2026-12-01T21:42:58.409Z",
+    "lastChecked": "2026-12-02T18:08:07.592Z",
     "revisionIdentifier": "4c10ba4b",
-    "lastVerified": "2026-12-01T21:42:58.409Z"
+    "lastVerified": "2026-12-02T18:08:07.592Z"
   },
   "gitui-org-gitui": {
     "name": "gitui",
@@ -4737,11 +4737,21 @@
     "lastVerified": "2026-12-01T23:03:10.641Z"
   },
   "encoredev-encore": {
-    "name": "encore",
+    "name": "encoredev/encore",
     "officialUrl": "https://github.com/encoredev/encore",
-    "lastChecked": "2026-12-01T23:03:12.851Z",
-    "revisionIdentifier": "4bd01c70",
-    "lastVerified": "2026-12-01T23:03:12.851Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-02T18:08:09.599Z",
+    "lastVerified": "2026-12-02T18:08:09.599Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-encoredev-encore",
+    "contentHash": "36648098cf272797dc52647344f3aa7940a62cd03205e805cb9e46b0fb42eb27",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "skytable-skytable": {
     "name": "skytable",
@@ -9077,5 +9087,19 @@
     "lastChecked": "2026-12-02T17:58:25.813Z",
     "revisionIdentifier": "f8769ffd",
     "lastVerified": "2026-12-02T17:58:25.813Z"
+  },
+  "indexcraft-ai-seo-audit-agent": {
+    "name": "ai-seo-audit-agent",
+    "officialUrl": "https://github.com/indexcraft/ai-seo-audit-agent",
+    "lastChecked": "2026-12-02T18:07:57.528Z",
+    "revisionIdentifier": "20d2e73081",
+    "lastVerified": "2026-12-02T18:07:57.528Z"
+  },
+  "sayaka-sh-spmp": {
+    "name": "spmp",
+    "officialUrl": "https://github.com/sayaka-sh/spmp",
+    "lastChecked": "2026-12-02T18:08:00.009Z",
+    "revisionIdentifier": "2fb03e84",
+    "lastVerified": "2026-12-02T18:08:00.009Z"
   }
 }

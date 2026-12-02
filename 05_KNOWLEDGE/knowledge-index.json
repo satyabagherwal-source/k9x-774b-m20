@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T17:58:42.437Z",
+  "last_updated": "2026-12-02T18:08:18.007Z",
   "total_verified_learnings": 9191,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29188,
+  "total_items": 29190,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112365,10 +112365,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "repository": "encoredev/encore",
-      "source_version": "8a7465a4",
-      "content_hash": "51149a3282016220e3737bc71b3970544ec40a99e61ae4ffa98dc7135eb28ef4",
+      "source_version": "5a6f299e",
+      "content_hash": "a438b49348435265881c8c92c5dde60b97b70c4d13a47115f3200cb8027f6774",
       "domain_letter": "H",
-      "persisted_at": "2026-11-13T15:18:34.298Z"
+      "persisted_at": "2026-12-02T18:08:11.451Z"
     },
     "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-autonomous-specialist-persona",
@@ -112389,10 +112389,10 @@
       "relative_path": "08_VERIFICATION/encoredev-encore-verification-protocol-empirical-defect-shield-for-encoredev-enc.md",
       "title": "Verification Protocol: Empirical Defect Shield for encoredev/encore",
       "repository": "encoredev/encore",
-      "source_version": "4bd01c70",
-      "content_hash": "b40a33d46de96702e5d6efbe0b7fc9e7b897049b0441a7d27a5aabbcbcbb4a56",
+      "source_version": "5a6f299e",
+      "content_hash": "192b238eea9e3813cb1df9b23b121d5bdb95037b7889e1f47c406f8b4e5210a1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T01:18:29.866Z"
+      "persisted_at": "2026-12-02T18:08:11.649Z"
     },
     "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335": {
       "item_id": "candidate_directive-ipn-ipnlocal-don-t-write-a-netmap-cache-without-cachenetworkmaps-22335",
@@ -112510,9 +112510,9 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "c7556a02b0f16a6acf971032d2c61a00fe6946a95c0a4fdd634ef0989e760424",
+      "content_hash": "9ec4e988626a94dff292e0d86e7996200a9bbc3f72d835d8b074c43f16e7dd43",
       "domain_letter": "H",
-      "persisted_at": "2026-11-13T15:19:17.383Z"
+      "persisted_at": "2026-12-02T18:08:16.309Z"
     },
     "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-encoredev-encore-learnings-autonomous-specialist-persona",
@@ -112534,9 +112534,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for encoredev-encore-learnings",
       "repository": "encoredev-encore-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd23e1adb5a9ad561c5587c965bd5fe3fb3cb93f403ba451033739c87b9def08",
+      "content_hash": "8b9ae348dc46099c5419827c829b2efed69e88ed0f9a27cc76fc592e9c291cc6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T01:18:34.101Z"
+      "persisted_at": "2026-12-02T18:08:16.540Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -242201,9 +242201,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "5f99ef66c68ac3cde3fb3dba702171df1235ab475848c96bb1beff3cbfd1bb3a",
+      "content_hash": "f67f9227c4edcdeb7bf9e2c023b5d7e370798d7c6701250530cdfc1125234713",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:04:51.802Z"
+      "persisted_at": "2026-12-02T18:08:18.007Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -249191,8 +249191,8 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "d825a802",
-      "content_hash": "290d9c902ea203821246aefe4ba397216ab8a69f3300c6fbc146cf09e3617ba3",
+      "source_version": "bbba1e1c",
+      "content_hash": "b6b9438b09da1f311e74349da229f9ce436105de87665698e0c9066766144227",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
@@ -249234,7 +249234,7 @@
         {
           "number": 11604,
           "title": "Drain the private PTY fixture group before reaping its leader",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249242,7 +249242,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T15:58:18.149Z",
+      "verified_at": "2026-12-02T18:08:01.528Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249282,10 +249282,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "d825a802",
-      "content_hash": "b4df9dac6db828a202da359dc492c152087dc4864c0a582d61fe7202a7957f70",
+      "source_version": "bbba1e1c",
+      "content_hash": "8556a012d919e7b3450ec59fca71da1531b2aaf6a7e612508812201620478e8f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T15:58:19.642Z"
+      "persisted_at": "2026-12-02T18:08:02.524Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -249307,9 +249307,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "f574536022670a56c7d0e74cec275936cf95c06461395ab558cd0469568511ba",
+      "content_hash": "14b111f4b856ae223a33821fb1535d6b208fadfc727d695861b7f0a5a9ff4f0f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T15:58:35.271Z"
+      "persisted_at": "2026-12-02T18:08:15.406Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -324160,10 +324160,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-kuddev-pebrel-research-knowledge-intelligence-kuddev-pebrel-core-invariants.md",
       "title": "Research & Knowledge Intelligence: Kuddev/pebrel Core Invariants",
       "repository": "Kuddev/pebrel",
-      "source_version": "76f74be1",
-      "content_hash": "89df73bc1962ebd322bce5348e4cd5a42f592e91324a0a56fb12ac23df54e2c4",
+      "source_version": "bbba1e1c",
+      "content_hash": "ae62a9fe7024692dd4512385c99af134037658c8cf86bf7d26877cdec3b5666f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-21T16:40:04.455Z"
+      "persisted_at": "2026-12-02T18:08:02.318Z"
     },
     "rule-9804": {
       "learning_id": "rule-9804",
@@ -324225,9 +324225,9 @@
       "title": "Research & Knowledge Intelligence: kuddev-pebrel-learnings Core Invariants",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "5175900ba8c5ed692096a98e84c82d6e15bb29a139912b85be71429e8716711c",
+      "content_hash": "5b79e3d414366d11e7cee659faf7bc8d6b978040da41e74644124921a9439e49",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T17:15:09.653Z"
+      "persisted_at": "2026-12-02T18:08:15.199Z"
     },
     "candidate_directive-text-input-place-accessories-and-label-correctly-in-rtl": {
       "item_id": "candidate_directive-text-input-place-accessories-and-label-correctly-in-rtl",
@@ -341849,8 +341849,8 @@
       "slug": "encoredev-encore",
       "platform": "github",
       "source_url": "https://github.com/encoredev/encore",
-      "source_version": "4bd01c70",
-      "content_hash": "cba3a969ada7a63c91335a51ec4ff2cb4438eb55f1eb6e6b75ea2358ae6c6b3b",
+      "source_version": "5a6f299e",
+      "content_hash": "36648098cf272797dc52647344f3aa7940a62cd03205e805cb9e46b0fb42eb27",
       "dossier_path": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/encoredev-encore-learnings.md",
       "promoted_rules": [
@@ -341863,6 +341863,11 @@
           "number": 10414,
           "title": "cli/daemon/engine/trace2/sqlite: write each trace upload in one transaction",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11818,
+          "title": "v2/compiler/build: keep go test's cached results across commits",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -341870,7 +341875,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T01:18:28.561Z",
+      "verified_at": "2026-12-02T18:08:10.715Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -395323,25 +395328,25 @@
       "rule_number": 11604,
       "title": "Drain the private PTY fixture group before reaping its leader",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "d825a802",
+      "source_version": "bbba1e1c",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T15:58:18.149Z"
+      "verified_at": "2026-12-02T18:08:01.528Z"
     },
     "candidate_directive-drain-the-private-pty-fixture-group-before-reaping-its-leader": {
       "item_id": "candidate_directive-drain-the-private-pty-fixture-group-before-reaping-its-leader",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T15L-drain-the-private-pty-fixture-group-before-reaping-its-leader.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-VN97-drain-the-private-pty-fixture-group-before-reaping-its-leader.md",
       "title": "Drain the private PTY fixture group before reaping its leader",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "3313903b9931487a2cb98aa1b963abf1a11485791e8977492a78bf0e4d579708",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-01T15:58:34.526Z"
+      "content_hash": "c26725e7496cf07cacefdfd38be44d71799398f89940e1d5f15e19bc5409c3bb",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T18:08:14.975Z"
     },
     "rule-11605": {
       "learning_id": "rule-11605",
@@ -403338,6 +403343,32 @@
       "content_hash": "8ec69ed42ca9da5d8af02ba360e56be48e39eef0aa30eefa450a469b8b874419",
       "domain_letter": "I",
       "persisted_at": "2026-12-02T17:58:39.114Z"
+    },
+    "rule-11818": {
+      "learning_id": "rule-11818",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11818,
+      "title": "v2/compiler/build: keep go test's cached results across commits",
+      "source_url": "https://github.com/encoredev/encore",
+      "source_version": "5a6f299e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T18:08:10.715Z"
+    },
+    "candidate_directive-v2-compiler-build-keep-go-test-s-cached-results-across-commits": {
+      "item_id": "candidate_directive-v2-compiler-build-keep-go-test-s-cached-results-across-commits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-VO46-v2-compiler-build-keep-go-test-s-cached-results-across-commits.md",
+      "title": "v2/compiler/build: keep go test's cached results across commits",
+      "repository": "encoredev-encore-learnings",
+      "source_version": "HEAD",
+      "content_hash": "33eb81d93f2c5a8816096abd34bb0fd0173d72b8939d7cb9552bec901fd38bfc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T18:08:16.089Z"
     }
   },
   "ai-builder-brain": {

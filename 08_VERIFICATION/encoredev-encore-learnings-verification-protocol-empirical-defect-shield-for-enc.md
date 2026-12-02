@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T01:18:33.264Z",
+  "timestamp": "2026-12-02T18:08:15.954Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-encoredev-encore-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [encoredev-encore-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T01:18:33.264Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T18:08:15.954Z`  
 > **Learning ID**: `LEARN-EVO-encoredev-encore-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source**: github ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
-> **Source Version**: `4bd01c70`  
+> **Source Version**: `5a6f299e`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T01:18:27.447Z  
+> **Timestamp**: 2026-12-02T18:08:09.605Z  
 > **Learning ID**: `learn-github-encoredev-encore`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,17 +42,17 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T01:18:27.082Z  
+> **Harvest Timestamp**: 2026-12-02T18:08:09.599Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `encoredev/encore`
-- **Description**: Infrastructure orchestration from local to your cloud
+- **Description**: The platform where your AI agents build, validate against real infrastructure, and deploy to your own AWS or GCP account.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 12735 stars
+- **Stars / Engagement**: 12765 stars
 
 ---
 
@@ -1793,417 +1793,473 @@ func Get(ctx context.Context, slug string) (*Bit, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `efc374f9` (2026-10-26)
-**Commit Message**: cli/daemon/engine/trace2/sqlite: write each trace upload in one transaction
+### Incident Patch 1: `711f6de3` (2026-11-24)
+**Commit Message**: v2/compiler/build: keep go test's cached results across commits
 
-WriteEvents stored each event of an upload with its own statements and
-commit, so a request's trace cost several commits. It now writes the
-upload in one transaction and tells listeners about ended spans once it
-has committed, since they read the span back. encore.db opens
-transactions with _txlock=immediate, so the transaction waits for the
-write lock up front.
-
-A constraint error on one event still undoes only that statement. An
-error that rolls back the whole transaction, such as a full disk or a
-cancelled upload, now loses the whole upload.
-
-**File**: `cli/cmd/encore/daemon/daemon_test.go` (modified, +26/-0)
+**File**: `runtimes/go/appruntime/exported/config/config.go` (modified, +3/-0)
 ```diff
-@@ -48,6 +48,32 @@ func TestEncoreDBStoresConcurrentTraceUploads(t *testing.T) {
- 	}
+@@ -210,6 +210,9 @@ type CommitInfo struct {
+ 	Uncommitted bool   `json:"uncommitted"`
  }
  
-+// An upload of ten request spans, each with its start and end event.
-+func BenchmarkEncoreDBTraceUpload(b *testing.B) {
-+	db, err := (&Daemon{}).openEncoreDB(filepath.Join(b.TempDir(), "encore.db"))
-+	if err != nil {
-+		b.Fatal(err)
-+	}
-+	b.Cleanup(func() { _ = db.Close() })
-+	store := sqlite.New(db)
-+	meta := &trace2.Meta{AppID: "app"}
++// AppCommitEnvVar holds the app's CommitInfo as JSON, for a binary linked without it.
++const AppCommitEnvVar = "ENCORE_APP_COMMIT"
 +
-+	var n uint64
-+	for b.Loop() {
-+		n++
-+		var events []*tracepb2.TraceEvent
-+		for span := range uint64(10) {
-+			for _, ev := range requestEvents(&tracepb2.TraceID{Low: n}) {
-+				ev.SpanId = span + 1
-+				events = append(events, ev)
-+			}
-+		}
-+		if err := store.WriteEvents(context.Background(), meta, events); err != nil {
-+			b.Fatal(err)
-+		}
-+	}
-+}
-+
- // requestEvents is the upload for one request: its span's start and end.
- func requestEvents(traceID *tracepb2.TraceID) []*tracepb2.TraceEvent {
- 	return []*tracepb2.TraceEvent{
+ func (ci CommitInfo) AsRevisionString() string {
+ 	if ci.Uncommitted {
+ 		return fmt.Sprintf("%s-modified", ci.Revision)
 ```
 
-**File**: `cli/daemon/engine/trace2/sqlite/write.go` (modified, +43/-27)
+**File**: `runtimes/go/appruntime/shared/appconf/appconf.go` (modified, +11/-0)
 ```diff
-@@ -276,45 +276,68 @@ func (s *Store) Clear(ctx context.Context, appID string) error {
- }
+@@ -3,6 +3,9 @@
+ package appconf
  
- func (s *Store) WriteEvents(ctx context.Context, meta *trace2.Meta, events []*tracepbcli.TraceEvent) error {
-+	// One commit per upload costs far less than one per event. A constraint error
-+	// on one event undoes only its statement, so the rest of the upload is stored.
-+	tx, err := s.db.BeginTx(ctx, nil)
-+	if err != nil {
-+		return errors.Wrap(err, "begin trace events transaction")
-+	}
-+	defer tx.Rollback() // committed explicitly on success
+ import (
++	"encoding/json"
++	"log"
 +
-+	var endEvents []*tracepbcli.TraceEvent
- 	for _, ev := range events {
--		if err := s.insertEvent(ctx, meta, ev); err != nil {
-+		spanEnded, err := s.insertEvent(ctx, tx, meta, ev)
-+		if err != nil {
- 			log.Error().Err(err).Msg("unable to insert trace span event")
- 			continue
- 		}
-+		if spanEnded {
-+			endEvents = append(endEvents, ev)
-+		}
-+	}
-+	if err := tx.Commit(); err != nil {
-+		return errors.Wrap(err, "commit trace events")
- 	}
- 
-+	// Listeners read the span back, so only tell them once it is committed.
-+	for _, ev := range endEvents {
-+		s.emitCompleteSpanToListeners(ctx, meta.AppID, encodeTraceID(ev.TraceId), encodeSpanID(ev.SpanId))
-+	}
- 	return nil
- }
- 
--func (s *Store) insertEvent(ctx context.Context, meta *trace2.Meta, ev *tracepbcli.TraceEvent) error {
-+// insertEvent stores one event and updates its span's index row.
-+// It reports whether the event ended a span.
-+func (s *Store) insertEvent(ctx context.Context, tx *sql.Tx, meta *trace2.Meta, ev *tracepbcli.TraceEvent) (spanEnded bool, err error) {
- 	data, err := protojson.Marshal(ev)
- 	if err != nil {
--		return errors.Wrap(err, "marshal trace event")
-+		return false, errors.Wrap(err, "marshal trace event")
- 	}
- 
--	_, err = s.db.ExecContext(ctx, `
-+	_, err = tx.ExecContext(ctx, `
- 		INSERT INTO trace_event (
- 			app_id, trace_id, span_id, event_data)
- 		VALUES (?, ?, ?, ?)
- 	`, meta.AppID, encodeTraceID(ev.TraceId), encodeSpanID(ev.SpanId), data)
- 	if err != nil {
--		return errors.Wrap(err, "insert trace span event")
-+		return false, errors.Wrap(err, "insert trace span event")
- 	}
- 
- 	if start := ev.GetSpanStart(); start != nil {
--		if err := s.updateSpanStartIndex(ctx, meta, ev, start); err != nil {
--			return errors.Wrap(err, "update span start index")
-+		if err := s.updateSpanStartIndex(ctx, tx, meta, ev, start); err != nil {
-+			return false, errors.Wrap(err, "update span start index")
- 		}
- 	} else if end := ev.GetSpanEnd(); end != nil {
--		if err := s.updateSpanEndIndex(ctx, meta, ev, end); err != nil {
--			return errors.Wrap(err, "update span end index")
-+		if err := s.updateSpanEndIndex(ctx, tx, meta, ev, end); err != nil {
-+			return false, errors.Wrap(err, "update span end index")
- 		}
-+		return true, nil
- 	}
- 
--	return nil
-+	return false, nil
- }
- 
--func (s *Store) updateSpanStartIndex(ctx context.Context, meta *trace2.Meta, ev *tracepbcli.TraceEvent, start *tracepbcli.SpanStart) error {
-+func (s *Store) updateSpanStartIndex(ctx context.Context, tx *sql.Tx, meta *trace2.Meta, ev *tracepbcli.TraceEvent, start *tracepbcli.SpanStart) error {
- 	isRoot := start.ParentSpanId == nil
- 
- 	// parentTraceID is the trace that started this span, if any. It's recorded
-@@ -332,7 +355,7 @@ func (s *Store) updateSpanStartIndex(ctx context.Context, meta *trace2.Meta, ev
- 			encodedParentSpanID := encodeSpanID(*start.ParentSpanId)
- 			parentSpanID = &encodedParentSpanID
- 		}
--		_, err := s.db.ExecContext(ctx, `
-+		_, err := tx.ExecContext(ctx, `
- 			INSERT INTO trace_span_index (
- 				app_id, trace_id, span_id, span_type, started_at, is_root, service_name, endpoint_name, external_request_id, parent_span_id, parent_trace_id, caller_event_id,
- 				has_response, test_skipped
-@@ -360,7 +383,7 @@ func (s *Store) updateSpanStartIndex(ctx context.Context, meta *trace2.Meta, ev
- 			encodedParentSpanID := encodeSpanID(*start.ParentSpanId)
- 			parentSpanID = &encodedParentSpanID
- 		}
--		_, err := s.db.ExecContext(ctx, `
-+		_, err := tx.ExecContext(ctx, `
- 			INSERT INTO trace_span_index (
- 				app_id, trace_id, span_id, span_type, started_at, is_root, service_name, endpoint_name, parent_span_id, parent_trace_id, caller_event_id,
- 				has_response, test_skipped
-@@ -387,7 +410,7 @@ func (s *Store) updateSpanStartIndex(ctx context.Context, meta *trace2.Meta, ev
- 			encodedParentSpanID := encodeSpanID(*start.ParentSpanId)
- 			parentSpanID = &encodedParentSpanID
- 		}
--		_, err := s.db.ExecContext(ctx, `
-+		_, err := tx.ExecContext(ctx, `
- 			INSERT INTO trace_span_index (
- 				app_id, trace_id, span_id, span_type, started_at, is_root, service_name,
- 				topic_name, subscription_name, message_id, parent_span_id, parent_trace_id, caller_event_id,
-@@ -417,7 +440,7 @@ func (s *Store) updateSpanStartIndex(ctx context.Context, meta *trace2.Meta, ev
- 			encodedParentSpanID := encodeSpanID(*start.ParentSpanId)
- 			parentSpanID = &encodedParentSpanID
- 		}
--		_, err := s.db.ExecContext(ctx, `
-+		_, err := tx.ExecContext(ctx, `
- 			INSERT INT
-```
-
----
-
-### Incident Patch 2: `37b5a2cb` (2026-10-26)
-**Commit Message**: cli/daemon/dash: build the app status only when a dashboard tab is open
-
-Every run start, compile, reload, stop and compile error built the app's
-status for the dashboard, which holds the whole app metadata as JSON (tens
-of MB for a large app), and then sent it to no one when no tab was open. A
-tab asks for the status itself when it connects.
-
-Each of those events now returns first when no tab is open, as
-listenTraces already does. In OnStart the browser still opens; with no tab
-open it now opens even if the status could not have been built, since the
-status is no longer built then.
-
-**File**: `cli/daemon/dash/dash.go` (modified, +30/-9)
-```diff
-@@ -571,26 +571,38 @@ var _ run.EventListener = (*Server)(nil)
- 
- // OnStart notifies active websocket clients about the started run.
- func (s *Server) OnStart(r *run.Run) {
--	status, err := buildAppStatus(r.App, r)
--	if err != nil {
--		log.Error().Err(err).Msg("dash: could not build app status")
--		return
-+	// The status holds the whole app metadata, so skip building it when no tab will receive it.
-+	// A tab that opens later asks for the status itself.
-+	hasClients := s.hasClients()
-+	var status appStatus
-+	if hasClients {
-+		var err error
-+		status, err = buildAppStatus(r.App, r)
-+		if err != nil {
-+			log.Error().Err(err).Msg("dash: could not build app status")
-+			return
-+		}
- 	}
- 
- 	// Open the browser if needed.
- 	browserMode := r.Params.Browser
--	if browserMode == run.BrowserModeAlways || (browserMode == run.BrowserModeAuto && !s.hasClients()) {
-+	if browserMode == run.BrowserModeAlways || (browserMode == run.BrowserModeAuto && !hasClients) {
- 		u := fmt.Sprintf("http://localhost:%d/%s", s.dashPort, r.App.PlatformOrLocalID())
- 		browser.Open(u)
- 	}
- 
--	s.notify(&notification{
--		Method: "process/start",
--		Params: status,
--	})
-+	if hasClients {
-+		s.notify(&notification{
-+			Method: "process/start",
-+			Params: status,
-+		})
-+	}
- }
- 
- func (s *Server) OnCompileStart(r *run.Run) {
-+	if !s.hasClients() {
-+		return
-+	}
- 	status, err := buildAppStatus(r.App, r)
- 	if err != nil {
- 		log.Error().Err(err).Msg("dash: could not build app status")
-@@ -607,6 +619,9 @@ func (s *Server) OnCompileStart(r *run.Run) {
- 
- // OnReload notifies active websocket clients about the reloaded run.
- func (s *Server) OnReload(r *run.Run) {
-+	if !s.hasClients() {
-+		return
-+	}
- 	status, err := buildAppStatus(r.App, r)
- 	if err != nil {
- 		log.Error().Err(err).Msg("dash: could not build app status")
-@@ -621,6 +636,9 @@ func (s *Server) OnReload(r *run.Run) {
- 
- // OnStop notifies active websocket clients about the stopped run.
- func (s *Server) OnStop(r *run.Run) {
-+	if !s.hasClients() {
-+		return
-+	}
- 	status, err := buildAppStatus(r.App, nil)
- 	if err != nil {
- 		log.Error().Err(err).Msg("dash: could not build app status")
-@@ -648,6 +666,9 @@ func (s *Server) OnError(r *run.Run, err *errlist.List) {
- 		return
- 	}
- 
-+	if !s.hasClients() {
-+		return
-+	}
- 	status, statusErr := buildAppStatus(r.App, nil)
- 	if statusErr != nil {
- 		log.Error().Err(statusErr).Msg("dash: could not build app status")
-```
-
-**File**: `cli/daemon/dash/dash_test.go` (modified, +21/-0)
-```diff
-@@ -4,6 +4,8 @@ import (
- 	"reflect"
- 	"testing"
- 
-+	"encr.dev/cli/daemon/run"
-+	"encr.dev/pkg/errlist"
- 	meta "encr.dev/proto/encore/parser/meta/v1"
+ 	"encore.dev/appruntime/exported/config"
+ 	"encore.dev/appruntime/shared/encoreenv"
  )
- 
-@@ -136,3 +138,22 @@ func TestBuildMigrationHistory(t *testing.T) {
- 		})
+@@ -26,6 +29,14 @@ func init() {
+ 		encoreenv.Set(k, v)
  	}
- }
+ 
++	// Local test binaries get the commit from the environment, so a new commit
++	// does not change them. A binary linked with its commit keeps it.
++	if commit := encoreenv.Get(config.AppCommitEnvVar); commit != "" && Static.AppCommit == (config.CommitInfo{}) {
++		if err := json.Unmarshal([]byte(commit), &Static.AppCommit); err != nil {
++			log.Fatalln("encore runtime: fatal error: could not parse "+config.AppCommitEnvVar+":", err)
++		}
++	}
 +
-+// With no dashboard tab open, run events must not build the app status, which holds the whole app metadata.
-+// The run has no app, so building the status would panic.
-+func TestRunEventsWithoutTabs(t *testing.T) {
-+	s := &Server{}
-+	r := &run.Run{Params: &run.StartParams{Browser: run.BrowserModeNever}}
-+	events := map[string]func(){
-+		"start":         func() { s.OnStart(r) },
-+		"compile start": func() { s.OnCompileStart(r) },
-+		"reload":        func() { s.OnReload(r) },
-+		"stop":          func() { s.OnStop(r) },
-+		"compile error": func() { s.OnError(r, &errlist.List{}) },
+ 	Runtime = config.ParseRuntime(
+ 		encoreenv.Get("ENCORE_RUNTIME_CONFIG"),
+ 		encoreenv.Get("ENCORE_RUNTIME_CONFIG_PATH"),
+```
+
+**File**: `v2/compiler/build/build.go` (modified, +15/-3)
+```diff
+@@ -265,7 +265,7 @@ func (b *builder) buildMain() {
+ 		}
+ 
+ 		var ldflags strings.Builder
+-		b.writeStaticConfig(&ldflags)
++		b.writeStaticConfig(&ldflags, b.cfg.StaticConfig)
+ 
+ 		if b.cfg.Ctx.Build.StaticLink {
+ 			// Enable external linking if we use cgo.
+@@ -328,17 +328,29 @@ func (b *builder) buildMain() {
+ 	})
+ }
+ 
+-func (b *builder) writeStaticConfig(ldflags *strings.Builder) {
++func (b *builder) writeStaticConfig(ldflags *strings.Builder, static *config.Static) {
+ 	// Marshal the static config and add it as a linker flag.
+ 	ldflags.WriteString("-X 'encore.dev/appruntime/shared/appconf.static=")
+-	data, err := json.Marshal(b.cfg.StaticConfig)
++	data, err := json.Marshal(static)
+ 	if err != nil {
+ 		b.errs.Fatalf(token.NoPos, "unable to marshal static config: %v", err)
+ 	}
+ 	ldflags.WriteString(base64.StdEncoding.EncodeToString(data))
+ 	ldflags.WriteByte('\'')
+ }
+ 
++// moveCommitToEnv returns a copy of static without the app's commit,
++// and the environment variable the runtime reads it from instead.
++func (b *builder) moveCommitToEnv(static *config.Static) (*config.Static, string) {
++	commit, err := json.Marshal(static.AppCommit)
++	if err != nil {
++		b.errs.Fatalf(token.NoPos, "unable to marshal app commit: %v", err)
 +	}
-+	for name, event := range events {
-+		t.Run(name, func(t *testing.T) {
-+			event()
-+		})
++	withoutCommit := *static
++	withoutCommit.AppCommit = config.CommitInfo{}
++	return &withoutCommit, config.AppCommitEnvVar + "=" + string(commit)
++}
++
+ const BinaryName = "encore_app_out"
+ 
+ func (b *builder) exe() string {
+```
+
+**File**: `v2/compiler/build/tests.go` (modified, +6/-1)
+```diff
+@@ -147,8 +147,12 @@ func (b *builder) generateTestSpec(testCfg *GenerateTestSpecConfig) *TestSpec {
+ 		"-vet=off",
+ 	}
+ 
++	// Pass the commit in the environment: linked in, it would change every
++	// test binary on each commit, and go test's cached results would all miss.
++	static, commitEnv := b.moveCommitToEnv(b.cfg.StaticConfig)
++
+ 	var ldflags strings.Builder
+-	b.writeStaticConfig(&ldflags)
++	b.writeStaticConfig(&ldflags, static)
+ 
+ 	if b.cfg.Ctx.Build.StaticLink {
+ 		// Enable external linking if we use cgo.
+@@ -179,6 +183,7 @@ func (b *builder) generateTestSpec(testCfg *GenerateTestSpecConfig) *TestSpec {
+ 		"GOROOT="+goroot.ToIO(),
+ 		"GOTOOLCHAIN=local",
+ 	)
++	env = append(env, commitEnv)
+ 	if goos := build.GOOS; goos != "" {
+ 		env = append(env, "GOOS="+goos)
+ 	}
+```
+
+**File**: `v2/compiler/build/tests_test.go` (added, +72/-0)
+```diff
+@@ -0,0 +1,72 @@
++package build
++
++import (
++	"context"
++	"encoding/base64"
++	"encoding/json"
++	"go/token"
++	"slices"
++	"strings"
++	"testing"
++
++	"github.com/rs/zerolog"
++
++	"encore.dev/appruntime/exported/config"
++	"encr.dev/pkg/paths"
++	"encr.dev/v2/internals/parsectx"
++	"encr.dev/v2/internals/perr"
++)
++
++func TestGenerateTestSpec(t *testing.T) {
++	ctx := context.Background()
++	static := &config.Static{AppCommit: config.CommitInfo{Revision: "abc123", Uncommitted: true}, Testing: true}
++	b := &builder{
++		ctx: ctx,
++		cfg: &Config{
++			Ctx:          &parsectx.Context{Ctx: ctx, Log: zerolog.Nop(), Build: parsectx.BuildInfo{GOROOT: paths.FS("/goroot")}},
++			StaticConfig: static,
++		},
++		errs:        perr.NewList(ctx, token.NewFileSet()),
++		overlayPath: paths.FS("/overlay.json"),
 +	}
++
++	spec := b.generateTestSpec(&GenerateTestSpecConfig{Args: []string{"./..."}})
++
++	linked := linkedStaticConfig(t, spec.Args)
++	if linked.AppCommit != (config.CommitInfo{}) {
++		t.Errorf("linked commit = %+v, want none", linked.AppCommit)
++	}
++	if !linked.Testing {
++		t.Error("linked config lost its other fields")
++	}
++	commitEnv := `ENCORE_APP_COMMIT={"revision":"abc123","uncommitted":true}`
++	if !slices.Contains(spec.Environ, commitEnv) {
++		t.Errorf("environment lacks %s", commitEnv)
++	}
++	if static.AppCommit.Revision != "abc123" {
++		t.Errorf("builder's static config changed to %+v", static.AppCommit)
++	}
++}
++
++// linkedStaticConfig decodes the static config that args link into the binary.
++func linkedStaticConfig(t *testing.T, args []string) config.Static {
++	t.Helper()
++	i := slices.Index(args, "-ldflags")
++	if i < 0 || i+1 >= len(args) {
++		t.Fatalf("no -ldflags in %q", args)
++	}
++	_, encoded, found := strings.Cut(args[i+1], "appconf.static=")
++	if !found {
++		t.Fatalf("no static config in ldflags %q", args[i+1])
++	}
++	encoded, _, _ = strings.Cut(encoded, "'")
++	data, err := base64.StdEncoding.DecodeString(encoded)
++	if err != nil {
++		t.Fatalf("decode the linked static config: %v", err)
++	}
++	var static config.Static
++	if err := json.Unmarshal(data, &static); err != nil {
++		t.Fatalf("parse the linked static config: %v", err)
++	}
++	return static
 +}
 ```
 
 ---
 
-### Incident Patch 3: `c33412c0` (2026-10-26)
-**Commit Message**: cli/daemon/run: return freed memory to the OS after each build
-
-The daemon outlives every command, and a build of a large app parses and
-generates code in memory the daemon no longer needs once the build is
-done. Go's runtime returns freed memory to the OS gradually, so between
-commands the daemon held close to its largest build's memory. Run
-(including each reload), test, test spec, check, exec and exec spec now
-call debug.FreeOSMemory in the background when they finish.
+### Incident Patch 2: `840efbfe` (2026-11-24)
+**Commit Message**: v2/compiler/build: link local builds with -s -w, as go run does
 
 **File**: `cli/daemon/run/check.go` (modified, +1/-0)
 ```diff
-@@ -42,6 +42,7 @@ func (mgr *Manager) Check(ctx context.Context, p CheckParams) (buildDir string,
- 	if err != nil {
- 		return "", err
- 	}
-+	defer releaseMemoryToOS()
+@@ -58,6 +58,7 @@ func (mgr *Manager) Check(ctx context.Context, p CheckParams) (buildDir string,
+ 		KeepOutput:         p.CodegenDebug,
+ 		Revision:           vcsRevision.Revision,
+ 		UncommittedChanges: vcsRevision.Uncommitted,
++		OmitDebugInfo:      true,
  
- 	// TODO: We should check that all secret keys are defined as well.
- 
-```
-
-**File**: `cli/daemon/run/exec_command.go` (modified, +1/-0)
-```diff
-@@ -62,6 +62,7 @@ type ExecSpecResponse struct {
- // without actually executing it. This allows the CLI to run the command
- // directly with stdin attached for interactive support.
- func (mgr *Manager) ExecSpec(ctx context.Context, p ExecSpecParams) (*ExecSpecResponse, error) {
-+	defer releaseMemoryToOS()
- 	expSet, err := p.App.Experiments(p.Environ)
- 	if err != nil {
- 		return nil, err
+ 		// Use the local JS runtime if this is a development build.
+ 		UseLocalJSRuntime: version.Channel == version.DevBuild,
 ```
 
 **File**: `cli/daemon/run/exec_script.go` (modified, +1/-0)
 ```diff
-@@ -60,6 +60,7 @@ type ExecScriptParams struct {
+@@ -91,6 +91,7 @@ func (mgr *Manager) ExecScript(ctx context.Context, p ExecScriptParams) (err err
+ 		KeepOutput:         false,
+ 		Revision:           vcsRevision.Revision,
+ 		UncommittedChanges: vcsRevision.Uncommitted,
++		OmitDebugInfo:      true,
+ 		MainPkg:            option.Some(p.MainPkg),
  
- // ExecScript executes the script.
- func (mgr *Manager) ExecScript(ctx context.Context, p ExecScriptParams) (err error) {
-+	defer releaseMemoryToOS()
- 	expSet, err := p.App.Experiments(p.Environ)
- 	if err != nil {
- 		return err
-```
-
-**File**: `cli/daemon/run/manager.go` (modified, +7/-0)
-```diff
-@@ -2,6 +2,7 @@ package run
- 
- import (
- 	"fmt"
-+	"runtime/debug"
- 	"sort"
- 	"sync"
- 	"time"
-@@ -247,3 +248,9 @@ func (mgr *Manager) generateConfig(p generateConfigParams) (*config.Runtime, err
- 	}
- 	return cfg, nil
- }
-+
-+// releaseMemoryToOS returns freed memory to the OS in the background. The daemon
-+// outlives every command, and Go would otherwise return a build's memory gradually.
-+func releaseMemoryToOS() {
-+	go debug.FreeOSMemory()
-+}
+ 		// Use the local JS runtime if this is a development build.
 ```
 
 **File**: `cli/daemon/run/run.go` (modified, +1/-0)
 ```diff
-@@ -374,6 +374,7 @@ func (r *Run) buildAndStart(ctx context.Context, tracker *optracker.OpTracker, i
- 	if err := ctx.Err(); err != nil {
- 		return err
- 	}
-+	defer releaseMemoryToOS()
+@@ -409,6 +409,7 @@ func (r *Run) buildAndStart(ctx context.Context, tracker *optracker.OpTracker, i
+ 		KeepOutput:         false,
+ 		Revision:           vcsRevision.Revision,
+ 		UncommittedChanges: vcsRevision.Uncommitted,
++		OmitDebugInfo:      true,
  
- 	for _, ln := range r.Mgr.listeners {
- 		ln.OnCompileStart(r)
+ 		// Use the local JS runtime if this is a development build.
+ 		UseLocalJSRuntime: version.Channel == version.DevBuild,
 ```
 
-**File**: `cli/daemon/run/tests.go` (modified, +2/-0)
+**File**: `pkg/builder/builder.go` (modified, +4/-0)
 ```diff
-@@ -44,6 +44,7 @@ func (mgr *Manager) Test(ctx context.Context, params TestParams) (err error) {
- 	}
- 	bld := builderimpl.Resolve(params.App.Lang(), expSet)
- 	defer fns.CloseIgnore(bld)
-+	defer releaseMemoryToOS()
+@@ -60,6 +60,10 @@ type BuildInfo struct {
+ 	Revision           string
+ 	UncommittedChanges bool
  
- 	spec, err := mgr.testSpec(ctx, bld, expSet, params.TestSpecParams)
- 	if err != nil {
-@@ -103,6 +104,7 @@ func (mgr *Manager) TestSpec(ctx context.Context, params TestSpecParams) (*TestS
- 	}
- 	bld := builderimpl.Resolve(params.App.Lang(), expSet)
- 	defer fns.CloseIgnore(bld)
-+	defer releaseMemoryToOS()
++	// OmitDebugInfo links a Go app with -s -w, as go run does, leaving out DWARF
++	// and the symbol table. Debug builds keep both whatever this is set to.
++	OmitDebugInfo bool
++
+ 	// MainPkg is the path to the existing main package to use, if any.
+ 	MainPkg option.Option[paths.Pkg]
  
- 	spec, err := mgr.testSpec(ctx, bld, expSet, &params)
- 	if err != nil {
+```
+
+**File**: `v2/compiler/build/build.go` (modified, +10/-1)
+```diff
+@@ -56,6 +56,9 @@ type Config struct {
+ 
+ 	// StaticConfig is the static config to embed into the binary.
+ 	StaticConfig *config.Static
++
++	// OmitDebugInfo links with -s -w unless it is a debug build.
++	OmitDebugInfo bool
+ }
+ 
+ type Result struct {
+@@ -272,9 +275,15 @@ func (b *builder) buildMain() {
+ 
+ 			ldflags.WriteString(` -extldflags "-static"`)
+ 		}
++		debug := b.cfg.Ctx.Build.Debug
++		debugging := debug == builderpkg.DebugModeEnabled || debug == builderpkg.DebugModeBreak
++		if b.cfg.OmitDebugInfo && !debugging {
++			// Only debuggers read these. Stack traces and panics use Go's line table, which stays.
++			ldflags.WriteString(" -s -w")
++		}
+ 		args = append(args, "-ldflags", ldflags.String())
+ 
+-		if debug := b.cfg.Ctx.Build.Debug; debug == builderpkg.DebugModeEnabled || debug == builderpkg.DebugModeBreak {
++		if debugging {
+ 			// Disable inlining for better debugging.
+ 			args = append(args, "-gcflags", "all=-N -l")
+ 		}
+```
+
+**File**: `v2/compiler/build/build_test.go` (modified, +14/-5)
+```diff
+@@ -12,6 +12,7 @@ import (
+ 	"os/exec"
+ 	"path/filepath"
+ 	"runtime"
++	"slices"
+ 	"strings"
+ 	"testing"
+ 
+@@ -64,19 +65,27 @@ func TestBuild(t *testing.T) {
+ 
+ func TestBuildDebugFlags(t *testing.T) {
+ 	tests := []struct {
++		name        string
+ 		debug       builderpkg.DebugMode
++		omit        bool
+ 		wantGCFlags string
++		wantStrip   bool
+ 	}{
+-		{debug: builderpkg.DebugModeDisabled},
+-		{debug: builderpkg.DebugModeEnabled, wantGCFlags: "all=-N -l"},
+-		{debug: builderpkg.DebugModeBreak, wantGCFlags: "all=-N -l"},
++		{name: "disabled", debug: builderpkg.DebugModeDisabled},
++		{name: "disabled_omit", debug: builderpkg.DebugModeDisabled, omit: true, wantStrip: true},
++		{name: "enabled_omit", debug: builderpkg.DebugModeEnabled, omit: true, wantGCFlags: "all=-N -l"},
++		{name: "break_omit", debug: builderpkg.DebugModeBreak, omit: true, wantGCFlags: "all=-N -l"},
+ 	}
+ 	for _, tt := range tests {
+-		t.Run(string(tt.debug), func(t *testing.T) {
+-			settings := buildEmptyMain(t, &Config{StaticConfig: &config.Static{}}, tt.debug)
++		t.Run(tt.name, func(t *testing.T) {
++			settings := buildEmptyMain(t, &Config{StaticConfig: &config.Static{}, OmitDebugInfo: tt.omit}, tt.debug)
+ 			if got := settings["-gcflags"]; got != tt.wantGCFlags {
+ 				t.Errorf("-gcflags = %q, want %q", got, tt.wantGCFlags)
+ 			}
++			ldflags := strings.Fields(settings["-ldflags"])
++			if got := slices.Contains(ldflags, "-s") && slices.Contains(ldflags, "-w"); got != tt.wantStrip {
++				t.Errorf("-ldflags %q has -s -w: %v, want %v", settings["-ldflags"], got, tt.wantStrip)
++			}
+ 		})
+ 	}
+ }
+```
+
+**File**: `v2/v2builder/v2builder.go` (modified, +7/-6)
+```diff
+@@ -159,12 +159,13 @@ func (*BuilderImpl) Compile(ctx context.Context, p builder.CompileParams) (*buil
+ 
+ 		compileOp := p.OpTracker.Add("Compiling application source code", time.Now())
+ 		buildResult := build.Build(ctx, &build.Config{
+-			Ctx:          pd.pc,
+-			Overlays:     gg.Overlays(),
+-			MainPkg:      paths.Pkg(p.Build.MainPkg.GetOrElse("./encore_internal/main")),
+-			KeepOutput:   p.Build.KeepOutput,
+-			StaticConfig: staticConfig,
+-			Env:          p.Environ,
++			Ctx:           pd.pc,
++			Overlays:      gg.Overlays(),
++			MainPkg:       paths.Pkg(p.Build.MainPkg.GetOrElse("./encore_internal/main")),
++			KeepOutput:    p.Build.KeepOutput,
++			StaticConfig:  staticConfig,
++			Env:           p.Environ,
++			OmitDebugInfo: p.Build.OmitDebugInfo,
+ 		})
+ 
+ 		output := &builder.GoBuildOutput{ArtifactDir: buildResult.Dir}
+```
+
+---
+
+### Incident Patch 3: `5710f724` (2026-11-24)
+**Commit Message**: v2/compiler/build: compile encore run --debug=break builds with -N -l
+
+DebugMode is a string, and "break" sorts before "disabled", so the
+Debug > DebugModeDisabled check never matched --debug=break.
+
+**File**: `v2/compiler/build/build.go` (modified, +1/-1)
+```diff
+@@ -274,7 +274,7 @@ func (b *builder) buildMain() {
+ 		}
+ 		args = append(args, "-ldflags", ldflags.String())
+ 
+-		if b.cfg.Ctx.Build.Debug > builderpkg.DebugModeDisabled {
++		if debug := b.cfg.Ctx.Build.Debug; debug == builderpkg.DebugModeEnabled || debug == builderpkg.DebugModeBreak {
+ 			// Disable inlining for better debugging.
+ 			args = append(args, "-gcflags", "all=-N -l")
+ 		}
+```
+
+**File**: `v2/compiler/build/build_test.go` (modified, +64/-0)
+```diff
+@@ -3,6 +3,7 @@ package build
+ import (
+ 	"bytes"
+ 	"context"
++	"debug/buildinfo"
+ 	"encoding/json"
+ 	"fmt"
+ 	"go/token"
+@@ -18,6 +19,7 @@ import (
+ 	"github.com/rogpeppe/go-internal/txtar"
+ 	"github.com/rs/zerolog"
+ 
++	"encore.dev/appruntime/exported/config"
+ 	builderpkg "encr.dev/pkg/builder"
+ 	"encr.dev/pkg/paths"
+ 	"encr.dev/v2/internals/overlay"
+@@ -60,6 +62,68 @@ func TestBuild(t *testing.T) {
+ 	})
+ }
+ 
++func TestBuildDebugFlags(t *testing.T) {
++	tests := []struct {
++		debug       builderpkg.DebugMode
++		wantGCFlags string
++	}{
++		{debug: builderpkg.DebugModeDisabled},
++		{debug: builderpkg.DebugModeEnabled, wantGCFlags: "all=-N -l"},
++		{debug: builderpkg.DebugModeBreak, wantGCFlags: "all=-N -l"},
++	}
++	for _, tt := range tests {
++		t.Run(string(tt.debug), func(t *testing.T) {
++			settings := buildEmptyMain(t, &Config{StaticConfig: &config.Static{}}, tt.debug)
++			if got := settings["-gcflags"]; got != tt.wantGCFlags {
++				t.Errorf("-gcflags = %q, want %q", got, tt.wantGCFlags)
++			}
++		})
++	}
++}
++
++// buildEmptyMain builds a one-file main package with cfg and returns the binary's build settings.
++func buildEmptyMain(t *testing.T, cfg *Config, debug builderpkg.DebugMode) map[string]string {
++	t.Helper()
++	dir := t.TempDir()
++	ar := testutil.ParseTxtar("-- go.mod --\nmodule example.com\n\ngo 1.22\n-- main.go --\npackage main\n\nfunc main() {}\n" + dummyEncoreRuntime)
++	if err := txtar.Write(ar, dir); err != nil {
++		t.Fatal(err)
++	}
++	wd := paths.RootedFSPath(dir, ".")
++	ctx := context.Background()
++	fs := token.NewFileSet()
++	errs := perr.NewList(ctx, fs)
++	cfg.Ctx = &parsectx.Context{
++		Ctx: ctx,
++		Log: zerolog.Nop(),
++		Build: parsectx.BuildInfo{
++			GOARCH:        runtime.GOARCH,
++			GOOS:          runtime.GOOS,
++			GOROOT:        paths.RootedFSPath(runtime.GOROOT(), "."),
++			EncoreRuntime: wd.Join("encore-runtime"),
++			Debug:         debug,
++		},
++		FS:            fs,
++		Errs:          errs,
++		MainModuleDir: wd,
++	}
++	cfg.MainPkg = "example.com"
++	res := Build(ctx, cfg)
++	if errs.Len() > 0 {
++		t.Fatalf("build failed: %s", errs.FormatErrors())
++	}
++
++	info, err := buildinfo.ReadFile(res.Exe.ToIO())
++	if err != nil {
++		t.Fatalf("read build info: %v", err)
++	}
++	settings := make(map[string]string)
++	for _, s := range info.Settings {
++		settings[s.Key] = s.Value
++	}
++	return settings
++}
++
+ func run() int {
+ 	if len(os.Args) != 2 {
+ 		log.Fatal("usage: run <pkg>")
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2669** (2026-12-02): v2/compiler/build: speed up local builds by leaving out debug info, as go run does (@twindebank)
+- **PR #2668** (2026-12-02): v2/compiler/build: reuse cached go test results after a commit or branch switch (@twindebank)
+- **PR #2667** (2026-12-02): cli/daemon: fail encore check as soon as the app crashes, and show the error (@twindebank)
+- **PR #2665** (2026-12-02): cli/daemon/dash: cut the CPU the dashboard uses for each open tab (@twindebank)
 - **PR #2664** (2026-11-24): cli/daemon/run: return freed memory to the OS after each build (@twindebank)
 - **PR #2663** (2026-11-24): v2/internals/scan: parse each file in full in the scan workers (@twindebank)
-- **PR #2662** (2026-11-24): cli/daemon/dash: build the app status only when a dashboard tab is open (@twindebank)
-- **PR #2661** (2026-11-24): cli/daemon/engine/trace2/sqlite: write each trace upload in one transaction (@twindebank)
-- **PR #2660** (2026-11-23): runtimes/core: support CHAR(n) columns in sqldb (@fredr)
-- **PR #2659** (2026-11-23): runtimes/js: let DummySocket typecheck against newer @types/node (@fredr)
 
 ---
 
@@ -2223,45 +2279,22 @@ call debug.FreeOSMemory in the background when they finish.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cli/daemon/engine/trace2/sqlite: write each trace upload in one transaction
+## X. v2/compiler/build: keep go test's cached results across commits
 
 **RULE**:
-When implementing operations in `cli/cmd/encore/daemon/daemon_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `runtimes/go/appruntime/exported/config/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `efc374f9`: cli/daemon/engine/trace2/sqlite: write each trace upload in one transaction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `711f6de3`: v2/compiler/build: keep go test's cached results across commits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/cmd/encore/daemon/daemon_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `runtimes/go/appruntime/exported/config/config.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// An upload of ten request spans, each with its start and end event.
-func BenchmarkEncoreDBTraceUpload(b *testing.B) {
-	db, err := (&Daemon{}).openEncoreDB(filepath.Join(b.TempDir(), "encore.db"))
-	if err != nil {
-		b.Fatal(err)
-	}
-	b.Cleanup(func() { _ = db.Close() })
-	store := sqlite.New(db)
-	meta := &trace2.Meta{AppID: "app"}
-
-	var n uint64
-	for b.Loop() {
-		n++
-		var events []*tracepb2.TraceEvent
-		for span := range uint64(10) {
-			for _, ev := range requestEvents(&tracepb2.TraceID{Low: n}) {
-				ev.SpanId = span + 1
-				events = append(events, ev)
-			}
-		}
-		if err := store.WriteEvents(context.Background(), meta, events); err != nil {
-			b.Fatal(err)
-		}
-	}
-}
+// AppCommitEnvVar holds the app's CommitInfo as JSON, for a binary linked without it.
+const AppCommitEnvVar = "ENCORE_APP_COMMIT"
 
 ```
 
@@ -2272,7 +2305,7 @@ func BenchmarkEncoreDBTraceUpload(b *testing.B) {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `efc374f9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `711f6de3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

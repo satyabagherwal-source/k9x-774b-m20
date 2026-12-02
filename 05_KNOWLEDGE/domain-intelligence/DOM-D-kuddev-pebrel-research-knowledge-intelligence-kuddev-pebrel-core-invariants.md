@@ -4,24 +4,24 @@
 {
   "source_repository": "Kuddev/pebrel",
   "source_url": "https://github.com/Kuddev/pebrel",
-  "source_version": "76f74be1",
+  "source_version": "bbba1e1c",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-21T16:40:04.217Z",
+  "timestamp": "2026-12-02T18:08:02.066Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kuddev-pebrel",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `76f74be1`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-21T16:40:04.217Z`  
+> **Provenance**: Harvested from [Kuddev/pebrel](https://github.com/Kuddev/pebrel) (Revision: `bbba1e1c`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-02T18:08:02.066Z`  
 > **Learning ID**: `learn-github-kuddev-pebrel`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Kuddev/pebrel:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-21T16:40:02.978Z  
+> **Harvest Timestamp**: 2026-12-02T18:08:00.710Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI-native, GPU-accelerated terminal emulator for Windows with SSH, persistent sessions, split panes, and first-class AI CLI workflows.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3861 stars
+- **Stars / Engagement**: 3996 stars
 
 ---
 
@@ -1513,11 +1513,11 @@ def destinations(owner, deadline):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1078** (2026-11-21): **[Bug] JumpServer（KoKo）直连 SSH 登录仍卡住，无法进入远端 shell（#856 后续）**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 10 Pro 22H2（19045）  ### Pebrel version / 版本号  2.6.1（本机当前运行版本）  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  bash  ### Program running in the pane / 面板里正在跑的程序  ssh client / remote shell — 远程 shell  ### Connection type / 连接方式  SSH via Pebrel host list / Pebrel 内 SSH 主机  ### Affected area / 影响范围  SSH / proxy / jump host — SSH、代理、跳板  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 在 `~/.ssh/config` 中配置 JumpServer（KoKo）直连目标资产的主机别名，例如：     ```sshconfig    Host my-hpc        HostName <JumpServer 地址>        Port 2222        User <JumpServer 用户>@<资产账号>@<资产 IP>        IdentityFile ~/.ssh/<密钥文件名>    ```  2. 启动 Pebrel，在 SSH 窗格中打开 `my-hpc`。 3. 等待目标主机的 shell 提示符出现。  ### Expected behavior / 期望结果  登录完成后，SSH 窗格应显示目标主机的 shell 提示符，并能执行 `pwd` 等命令。  ### Actual behavior / 实际结果  和 #856 相同的直连配置下，#858 修复后已经看不到 `PEBREL_PTY_…=not a tty:<pid>` 这行输出，但 SSH 窗格仍然卡住，没有出现可用的远端 shell，无法登录服务器。  目前无法从窗格输出判断连接卡在哪一步。希望能用实际的 KoKo 直连会话验证，直到可以在目标主机执行命令。  ### Logs / screenshots / 日志或截图  #856 中记录的旧输出（标识和进程号已省略）：  ```text PEBREL_PTY_<token>=not a tty:<pid> ```  本次卡住时，窗格已不再显示这行输出。暂无本次连接的调试日志。  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 
+- **Issue #1146** (2026-12-01): **[Bug] codex恢复会话不带-p参数**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  indows 11 Pro 26H2 (Build 26300.9974), 100% scaling, 1 monitor  ### Pebrel version / 版本号  2.6.4  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  Not sure / 不确定  ### Program running in the pane / 面板里正在跑的程序  Codex CLI  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Tabs / splits / session restore / window size — 标签页、分屏、会话恢复、窗口尺寸  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  使用codex -p xxx启动codex后 问一个问题 然后直接关闭终端程序 然后打开时会触发会话恢复 但恢复是用的是默认配置，而不是上一次启动的xxx配置 （两者的模型供应商名字相同，但实际配置的baseurl和key都不相同，可以直接/model查看）  ### Expected behavior / 期望结果  恢复的是xxx配置  ### Actual behavior / 实际结果  恢复是用的是默认配置  ### Logs / screenshots / 日志或截图  codex -p 启动的  <img width="1094" height="686" alt="image" src="https://github.com/user-attachments/assets/5527eb01-b32c-4c29-ad4c-69c60a3f9074" />  关闭后恢复会话  <img width="1110" height="665" alt="image" src="https://github.com/user-attachments/assets/2ea447dd-9c61-4abc-8091-32ad4feb8c23" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
-- **Issue #1063** (2026-11-20): **[Bug] 在win11 powershell 7 下执行`ls env:`查看环境变量报错**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 11 Pro 23H2（build 22631）  ### Pebrel version / 版本号  2.6.0 (5ff71de)  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Shell startup / PATH / start directory / context menu — Shell 启动、环境变量、起始目录、右键菜单  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  1. 启动 Pebrel，新开 PowerShell 7 标签页 2. 执行 `ls env:` 3. 每个环境变量报一条 `InvalidOperation`  ❯ ls env: InvalidOperation: ...\pebrel-shell\2.6.0-9b9c4248...\pebrel_prompt.ps1:363  363 |          $date = '{0,12}' -f $i.LastWriteTime.ToString('MMM d HH:mm',  …      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~      | 不能对值为 Null 的表达式调用方法。 -rw-r--r--       1    all_proxy ...  ## 改过的设置  `follow_system_theme=0`、`shell=pwsh`、`refresh_environment=1`；`builtin_ls` 未设置，保持默认 `1`。  ## 补充观察：先执行一次 `pwsh` 就不报错  报错来自 Pebrel 启动时注入的脚本（启动参数 `-Command ". '<temp>\pebrel_prompt.ps1'"`），预先手敲执行的 `pwsh` 子会话不加载它，`ls` 退回原生别名：  | 场景                            | `(Get-Command ls).Definition` | `ls env:` 错误数 | | ------------------------------- | ----------------------------- | ---------------- 
+- **Issue #1131** (2026-11-30): **[Bug] window打开这个软件 右侧一直出不来目录 只有光标**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  window11  ### Pebrel version / 版本号  v2.6.3  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  cmd  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Other / 其他  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  右侧打不开路径  ### Expected behavior / 期望结果  可以看到路径  ### Actual behavior / 实际结果  看不到路径  ### Logs / screenshots / 日志或截图  <img width="1562" height="878" alt="image" src="https://github.com/user-attachments/assets/8d982fc0-568e-4a64-9c80-185b066e7d4a" />  ### Non-default settings / 改过的设置  无  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1534,602 +1534,329 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9a6e19ed` (2026-11-21)
-**Commit Message**: Merge pull request #1031 from Life-go-on/fix/macos-fullscreen-toolbar
+### Incident Patch 1: `c9fa5060` (2026-12-01)
+**Commit Message**: Drain the private PTY fixture group before reaping its leader
 
-fix(macos): restore app chrome in fullscreen
-
-**File**: `pebrel_app/Cargo.toml` (modified, +1/-0)
+**File**: `scripts/tests/test_shell_integration.py` (modified, +11/-31)
 ```diff
-@@ -210,6 +210,7 @@ objc2-foundation = { version = "0.3.1", default-features = false, features = [
-     "NSString",
-     "NSLocale",
-     "NSBundle",
-+    "NSNotification",
-     "NSUserDefaults",
- ] }
- objc2-app-kit = { version = "0.3.1", default-features = false, features = [
-```
-
-**File**: `pebrel_app/src/gpui_shell/workspace/window_titlebar.rs` (modified, +34/-13)
-```diff
-@@ -233,19 +233,40 @@ mod tests {
-         });
-         let workspace = workspace.unwrap();
-         window.simulate_resize(gpui::size(px(1200.0), px(800.0)));
--        for position in
--            [pebrel_settings::TabsPositionName::Sidebar, pebrel_settings::TabsPositionName::Top]
--        {
--            window.update(|window, cx| {
--                workspace.update(cx, |workspace, cx| {
--                    workspace.tabs_position = position;
--                    cx.notify();
--                });
--                window.draw(cx).clear(cx);
--            });
--            let find = window.debug_bounds("terminal-find").unwrap();
--            let commands = window.debug_bounds("command-manager-toggle").unwrap();
--            assert!(find.right() < commands.left(), "{position:?}");
-+        for mode in [gpui_component::ThemeMode::Dark, gpui_component::ThemeMode::Light] {
-+            for position in
-+                [pebrel_settings::TabsPositionName::Sidebar, pebrel_settings::TabsPositionName::Top]
-+            {
-+                for fullscreen in [false, true, false, true, false] {
-+                    window.update(|window, cx| {
-+                        if window.is_fullscreen() != fullscreen {
-+                            window.toggle_fullscreen();
-+                        }
-+                        gpui_component::Theme::change(mode, Some(window), cx);
-+                        workspace.update(cx, |workspace, cx| {
-+                            workspace.tabs_position = position;
-+                            cx.notify();
-+                        });
-+                        window.draw(cx).clear(cx);
-+                    });
-+                    // The app's controls must keep their row in full screen.
-+                    // TestWindow cannot verify the AppKit overlay's transparency.
-+                    let title = window.debug_bounds("workspace-titlebar").unwrap();
-+                    let find = window.debug_bounds("terminal-find").unwrap();
-+                    let commands = window.debug_bounds("command-manager-toggle").unwrap();
-+                    assert!(find.right() < commands.left(), "{position:?}, {fullscreen}");
-+                    assert!(find.top() >= title.top() && find.bottom() <= title.bottom());
-+                    assert!(commands.top() >= title.top() && commands.bottom() <= title.bottom());
-+                    let expected_height = if crate::platform::Platform::current()
-+                        == crate::platform::Platform::MacOS
-+                    {
-+                        52.0
-+                    } else {
-+                        48.0
-+                    };
-+                    assert_eq!(title.size.height, px(expected_height));
-+                }
-+            }
-         }
-     }
+@@ -13,6 +13,8 @@
+ from unittest import mock
+ from urllib.parse import quote
  
-```
-
-**File**: `pebrel_app/src/platform/window_chrome/macos.rs` (modified, +55/-9)
-```diff
-@@ -2,9 +2,12 @@
- 
- use super::TitleBarLayout;
- use gpui::Window;
--use objc2::{MainThreadOnly, rc::Retained};
--use objc2_app_kit::{NSToolbar, NSView, NSWindow, NSWindowButton, NSWindowToolbarStyle};
--use objc2_foundation::{NSRect, ns_string};
-+use objc2::{MainThreadOnly, define_class, msg_send, rc::Retained, sel};
-+use objc2_app_kit::{
-+    NSToolbar, NSView, NSWindow, NSWindowButton, NSWindowDidEnterFullScreenNotification,
-+    NSWindowDidExitFullScreenNotification, NSWindowToolbarStyle,
-+};
-+use objc2_foundation::{NSNotification, NSNotificationCenter, NSObject, NSRect, ns_string};
- use winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
- 
- fn native_window(window: &Window) -> Option<Retained<NSWindow>> {
-@@ -15,16 +18,59 @@ fn native_window(window: &Window) -> Option<Retained<NSWindow>> {
-     view.window()
- }
- 
-+define_class!(
-+    #[unsafe(super(NSToolbar, NSObject))]
-+    #[thread_kind = MainThreadOnly]
-+    struct PebrelWindowControlsToolbar;
++from scripts.conformance import posix_process
 +
-+    impl PebrelWindowControlsToolbar {
-+        #[unsafe(method(pebrelWindowDidEnterFullScreen:))]
-+        fn did_enter_full_screen(&self, notification: &NSNotification) {
-+            // AppKit draws the empty Unified toolbar in a separate full-screen
-+            // overlay. Transparency on the main window alone cannot remove it.
-+            self.setVisible(false);
-+            if let Some(window) = notification.object().and_then(|object| object.downcast::<NSWindow>().ok()) {
-+                // GPUI 4f2c269f turns transparency off before the transition.
-+                window.setTitlebarAppearsTransparent(true);
-+            }
-+        }
-+
-+        #[unsafe(method(pebrelWindowDidExitFullScreen:))]
-+        fn did_exit_full_screen(&self, _notification: &NSNotification) {
-+            self.setVisible(true);
-+        }
-+    }
-+);
-+
- pub(super) fn configure(window: &Window) {
-     let Some(native) = native_window(window) else { return };
--    let toolbar = NSToolbar::initWithIdentifier(
--        NSToolbar::alloc(native.mtm()),
--        ns_string!("pebrel-window-controls"),
--    );
--    // An empty native toolbar supplies the system's current window-control
--    // treatment. AppKit retains it; GPUI continues to render the app controls.
-+    // SAFETY: initWithIdentifier: is NSToolbar's designated initializer and
-+    // PebrelWindowControlsToolbar adds no instance state or initializer.
-+    let toolbar: Retained<PebrelWindowControlsToolbar> = unsafe {
-+        msg_send![PebrelWindowControlsToolbar::alloc(native.mtm()), initWithIdentifier: ns_string!("pebrel-window-controls")]
-+    };
-     native.setToolbarStyle(NSWindowToolbarStyle::Unified);
-     native.setToolbar(Some(&toolbar));
-+
-+    // AppKit retains the toolbar for this window. Selector observers are weak
-+    // (macOS 10.11+); the observer is not kept alive after the window closes.
-+    let center = NSNotificationCenter::defaultCenter();
-+    // SAFETY: the selectors above accept one NSNotification. The object filter
-+    // limits delivery to AppKit's main-thread transitions of this exact window.
-+    unsafe {
-+        center.addObserver_selector_name_object(
-+            &toolbar,
-+            sel!(pebrelWindowDidEnterFullScreen:),
-+            Some(NSWindowDidEnterFullScreenNotification),
-+            Some(&native),
-+        );
-+        center.addObserver_selector_name_object(
-+            &toolbar,
-+            sel!(pebrelWindowDidExitFullScreen:),
-+            Some(NSWindowDidExitFullScreenNotification),
-+            Some(&native),
-+        );
-+    }
- }
+ SCRIPTS = Path(__file__).resolve().parents[2] / "pebrel_app/res/shell"
+ # Hosted runners ship group/world-writable fpath directories; a native compinit would
+ # stop at compaudit's prompt there too. Drop what compaudit rejects (the directory,
+@@ -70,24 +72,7 @@ def close(self) -> None:
+             os.close(self.master)
+             self.master = -1
+         if self.process.returncode is None:
+-            # start_new_session gives the fixture its own group. Signal it before
+-            # reaping the leader so its PID cannot be reused for another group.
+-            try:
+-                os.killpg(self.process.pid, signal.SIGKILL)
+-            except ProcessLookupError:
+-                pass
+-            except PermissionError:
+-                # Accept a denied signal only if both the leader and group are
+-                # gone. After reaping, probe only: the group ID may be reused.
+-                if self.process.poll() is None:
+-                    raise
+-                try:
+-                    os.killpg(self.process.pid, 0)
+-                except ProcessLookupError:
+-                    pass
+-                else:
+-                    raise
+-        self.process.wait(timeout=5)
++            posix_process.stop_group(self.process, force=True, timeout=5)
  
- pub(super) fn layout(window: &Window) -> TitleBarLayout {
+ 
+ @unittest.skipUnless(os.name == "posix", "requires Unix PTYs")
+@@ -116,27 +101,22 @@ def test_close_releases_a_child_still_holding_the_pty(self) -> None:
+                 self.assertEqual(peer.recv(1), b"")
+ 
+     def test_close_accepts_a_denied_signal_only_after_the_group_is_gone(self) -> None:
+-        for leader_status, probe, succeeds in (
+-            (0, ProcessLookupError(), True),
+-            (None, None, False),
+-            (0, None, False),
+-            (0, PermissionError(), False),
+-        ):
+-            with self.subTest(leader=leader_status, probe=probe):
++        for leader_status, live, succeeds in ((0, [], True), (None, [41], False), (0, [42], False)):
++            with self.subTest(leader=leader_status, live=live):
+                 session = ShellSession.__new__(ShellSession)
+                 session.master = -1
+                 session.process = mock.Mock(pid=41, returncode=None)
+-                session.process.poll.return_value = leader_status
+-                with mock.patch.object(os, "killpg", side_effect=[PermissionError(), probe]) as send:
++                with mock.patch.object(os, "killpg", side_effect=PermissionError()) as send, \
++                     mock.patch.object(posix_process, "poll_exit", return_value=leader_status), \
++                     mock.patch.object(posix_process, "_live_group_members", return_value=live):
+                     if succeeds:
+                         session.close()
++                        session.process.wait.assert_called_once()
+                     else:
+                         with self.assertRaises(PermissionError):
+                             session.close()
+-                calls = [mock.call(41, signal.SIGKILL)]
+-                if leader_status is not None:
+-                    calls.append(mock.call(41, 0))
+-                self.assertEqual(send.call_args_list, calls)
++                        session.process.wait.assert_not_called()
++                send.assert_called_once_with(41, signal.SIGKILL)
+ 
+     def start(self, shell: str, rc: str = "", original_zdotdir: Path | None = None,
+               user_files: bool = True, global_rcs: bool = False, profile: str = "",
 ```
 
 ---
 
-### Incident Patch 2: `b9bf2291` (2026-11-21)
-**Commit Message**: Merge branch 'main' into fix/macos-fullscreen-toolbar
+### Incident Patch 2: `bbba1e1c` (2026-12-02)
+**Commit Message**: Merge pull request #1153 from Life-go-on/fix/provider-svg-line-endings
 
-**File**: `pebrel_app/src/gpui_shell/terminal/view/startup_tests.rs` (modified, +1/-1)
+fix(assets): normalize provider SVG line endings
+
+**File**: `pebrel_app/assets/icons/nebula-provider-anthropic.svg` (modified, +1/-1)
 ```diff
-@@ -1350,7 +1350,7 @@ fn cold_resume_of_supported_clis_waits_for_the_shell_and_preserves_each_target(
-         ("cursor", "agent --resume=saved-conversation"),
-         ("copilot", "copilot --resume saved-conversation"),
-         ("grok", "grok --resume saved-conversation"),
--        ("codebuddy", "codebuddy --resume saved-conversation"),
-+        ("codebuddy", "codebuddy --resume saved-conversation --port 0"),
-         ("omp", "omp --resume saved-conversation"),
-         ("kimi", "kimi --session saved-conversation"),
-     ] {
+@@ -1 +1 @@
+-<svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Anthropic</title><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"></path></svg>
++<svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Anthropic</title><path d="M13.827 3.52h3.603L24 20h-3.603l-6.57-16.48zm-7.258 0h3.767L16.906 20h-3.674l-1.343-3.461H5.017l-1.344 3.46H0L6.57 3.522zm4.132 9.959L8.453 7.687 6.205 13.48H10.7z"></path></svg>
 ```
 
-**File**: `pebrel_app/src/gpui_shell/workspace.rs` (modified, +1/-6)
+**File**: `pebrel_app/assets/icons/nebula-provider-azure.svg` (modified, +1/-1)
 ```diff
-@@ -1275,12 +1275,7 @@ impl NebulaWorkspace {
-         };
-         let (cols, rows, launch) = {
-             let view = anchor.view.read(cx);
--            let (launch, cwd) = tab_duplication::copy_launch(
--                view.session_launch.clone(),
--                tab_duplication::CopyKind::Split,
--                tab_duplication::PaneOrigin::of(view),
--            );
--            let launch = Self::terminal_launch_from_session(&launch, cwd);
-+            let launch = tab_duplication::split_launch(view, cx);
-             (view.grid_cols() as u16, view.grid_rows() as u16, launch)
-         };
-         let grid = match direction {
+@@ -1 +1 @@
+-<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Azure</title><path d="M7.242 1.613A1.11 1.11 0 018.295.857h6.977L8.03 22.316a1.11 1.11 0 01-1.052.755h-5.43a1.11 1.11 0 01-1.053-1.466L7.242 1.613z" fill="url(#lobe-icons-azure-fill-0)"></path><path d="M18.397 15.296H7.4a.51.51 0 00-.347.882l7.066 6.595c.206.192.477.298.758.298h6.226l-2.706-7.775z" fill="#0078D4"></path><path d="M15.272.857H7.497L0 23.071h7.775l1.596-4.73 5.068 4.73h6.665l-2.707-7.775h-7.998L15.272.857z" fill="url(#lobe-icons-azure-fill-1)"></path><path d="M17.193 1.613a1.11 1.11 0 00-1.052-.756h-7.81.035c.477 0 .9.304 1.052.756l6.748 19.992a1.11 1.11 0 01-1.052 1.466h-.12 7.895a1.11 1.11 0 001.052-1.466L17.193 1.613z" fill="url(#lobe-icons-azure-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-0" x1="8.247" x2="1.002" y1="1.626" y2="23.03"><stop stop-color="#114A8B"></stop><stop offset="1" stop-color="#0669BC"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-1" x1="14.042" x2="12.324" y1="15.302" y2="15.888"><stop stop-opacity=".3"></stop><stop offset=".071" stop-opacity=".2"></stop><stop offset=".321" stop-opacity=".1"></stop><stop offset=".623" stop-opacity=".05"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-2" x1="12.841" x2="20.793" y1="1.626" y2="22.814"><stop stop-color="#3CCBF4"></stop><stop offset="1" stop-color="#2892DF"></stop></linearGradient></defs></svg>
++<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Azure</title><path d="M7.242 1.613A1.11 1.11 0 018.295.857h6.977L8.03 22.316a1.11 1.11 0 01-1.052.755h-5.43a1.11 1.11 0 01-1.053-1.466L7.242 1.613z" fill="url(#lobe-icons-azure-fill-0)"></path><path d="M18.397 15.296H7.4a.51.51 0 00-.347.882l7.066 6.595c.206.192.477.298.758.298h6.226l-2.706-7.775z" fill="#0078D4"></path><path d="M15.272.857H7.497L0 23.071h7.775l1.596-4.73 5.068 4.73h6.665l-2.707-7.775h-7.998L15.272.857z" fill="url(#lobe-icons-azure-fill-1)"></path><path d="M17.193 1.613a1.11 1.11 0 00-1.052-.756h-7.81.035c.477 0 .9.304 1.052.756l6.748 19.992a1.11 1.11 0 01-1.052 1.466h-.12 7.895a1.11 1.11 0 001.052-1.466L17.193 1.613z" fill="url(#lobe-icons-azure-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-0" x1="8.247" x2="1.002" y1="1.626" y2="23.03"><stop stop-color="#114A8B"></stop><stop offset="1" stop-color="#0669BC"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-1" x1="14.042" x2="12.324" y1="15.302" y2="15.888"><stop stop-opacity=".3"></stop><stop offset=".071" stop-opacity=".2"></stop><stop offset=".321" stop-opacity=".1"></stop><stop offset=".623" stop-opacity=".05"></stop><stop offset="1" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-azure-fill-2" x1="12.841" x2="20.793" y1="1.626" y2="22.814"><stop stop-color="#3CCBF4"></stop><stop offset="1" stop-color="#2892DF"></stop></linearGradient></defs></svg>
 ```
 
-**File**: `pebrel_app/src/gpui_shell/workspace/tab_duplication.rs` (modified, +13/-0)
+**File**: `pebrel_app/assets/icons/nebula-provider-deepseek.svg` (modified, +1/-1)
 ```diff
-@@ -117,6 +117,19 @@ impl<'a> PaneOrigin<'a> {
-     }
- }
- 
-+pub(super) fn split_launch(
-+    view: &crate::gpui_shell::terminal::view::TerminalView,
-+    cx: &gpui::App,
-+) -> crate::gpui_shell::terminal::view::TerminalLaunch {
-+    let (launch, cwd) =
-+        copy_launch(view.session_launch.clone(), CopyKind::Split, PaneOrigin::of(view));
-+    let launch = match launch {
-+        LaunchSession::Default => super::shell_launch::configured_at(cx, cwd.as_deref()),
-+        launch => launch,
-+    };
-+    NebulaWorkspace::terminal_launch_from_session(&launch, cwd)
-+}
-+
- /// The guest cwd travels through `--cd` only when the copy enters the origin
- /// pane's guest as the same user; otherwise the copy gets the host directory.
- pub(super) fn copy_launch(
+@@ -1 +1 @@
+-<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>DeepSeek</title><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></svg>
++<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>DeepSeek</title><path d="M23.748 4.482c-.254-.124-.364.113-.512.234-.051.039-.094.09-.137.136-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.156-.708-.311-.955-.65-.172-.241-.219-.51-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.093.172.187.129.323-.082.28-.18.552-.266.833-.055.179-.137.217-.329.14a5.526 5.526 0 01-1.736-1.18c-.857-.828-1.631-1.742-2.597-2.458a11.365 11.365 0 00-.689-.471c-.985-.957.13-1.743.388-1.836.27-.098.093-.432-.779-.428-.872.004-1.67.295-2.687.684a3.055 3.055 0 01-.465.137 9.597 9.597 0 00-2.883-.102c-1.885.21-3.39 1.102-4.497 2.623C.082 8.606-.231 10.684.152 12.85c.403 2.284 1.569 4.175 3.36 5.653 1.858 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.133-.284 4.994-1.86.47.234.962.327 1.78.397.63.059 1.236-.03 1.705-.128.735-.156.684-.837.419-.961-2.155-1.004-1.682-.595-2.113-.926 1.096-1.296 2.746-2.642 3.392-7.003.05-.347.007-.565 0-.845-.004-.17.035-.237.23-.256a4.173 4.173 0 001.545-.475c1.396-.763 1.96-2.015 2.093-3.517.02-.23-.004-.467-.247-.588zM11.581 18c-2.089-1.642-3.102-2.183-3.52-2.16-.392.024-.321.471-.235.763.09.288.207.486.371.739.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.167-1.361-.802-2.5-1.86-3.301-3.307-.774-1.393-1.224-2.887-1.298-4.482-.02-.386.093-.522.477-.592a4.696 4.696 0 011.529-.039c2.132.312 3.946 1.265 5.468 2.774.868.86 1.525 1.887 2.202 2.891.72 1.066 1.494 2.082 2.48 2.914.348.292.625.514.891.677-.802.09-2.14.11-3.054-.614zm1-6.44a.306.306 0 01.415-.287.302.302 0 01.2.288.306.306 0 01-.31.307.303.303 0 01-.304-.308zm3.11 1.596c-.2.081-.399.151-.59.16a1.245 1.245 0 01-.798-.254c-.274-.23-.47-.358-.552-.758a1.73 1.73 0 01.016-.588c.07-.327-.008-.537-.239-.727-.187-.156-.426-.199-.688-.199a.559.559 0 01-.254-.078c-.11-.054-.2-.19-.114-.358.028-.054.16-.186.192-.21.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.391.451.462.576.685.914.176.265.336.537.445.848.067.195-.019.354-.25.452z" fill="#4D6BFE"></path></svg>
 ```
 
-**File**: `pebrel_app/src/gpui_shell/workspace/windowing/tab_launch_tests.rs` (modified, +40/-0)
+**File**: `pebrel_app/assets/icons/nebula-provider-doubao.svg` (modified, +1/-1)
 ```diff
-@@ -208,6 +208,46 @@ fn imported_profile(
-     }
- }
- 
-+#[gpui::test]
-+fn splits_resolve_the_imported_default_from_a_host_shell(cx: &mut TestAppContext) {
-+    if isolated("splits_resolve_the_imported_default_from_a_host_shell") {
-+        return;
-+    }
-+    let profile =
-+        imported_profile(&crate::platform::profile_test_isolation::root(), "imported.exe");
-+    let mut store = crate::terminal_profiles::TerminalProfiles::default();
-+    store.upsert(profile.clone()).unwrap();
-+    store.save().unwrap();
-+    initialize_test(cx);
-+    cx.update(|cx| {
-+        let (window_id, workspace) = open_test_window(cx, 1);
-+        let mut settings =
-+            crate::gpui_shell::config::Settings::load(pebrel_settings::ThemeName::Nord);
-+        settings.shell_id = Some(format!("profile:custom|{}", profile.id));
-+        cx.set_global(settings);
-+        for direction in ["left_right", "top_bottom"] {
-+            let command = RuntimeCommand::test_request(
-+                "pane.split",
-+                json!({"window_id": window_id, "direction": direction}),
-+            )
-+            .unwrap();
-+            let (dispatch, reply) = RuntimeDispatch::test(command);
-+            dispatch_runtime(dispatch, cx);
-+            reply.try_recv().unwrap().unwrap();
-+            let workspace = workspace.read(cx);
-+            let view = workspace.tabs[workspace.active].focused_view().unwrap().read(cx);
-+            let crate::session::LaunchSession::Profile { command, args, profile_id, .. } =
-+                &view.session_launch
-+            else {
-+                panic!("the split lost the imported default shell");
-+            };
-+            assert_eq!(command, profile.command.to_str().unwrap());
-+            assert_eq!(args, &profile.args);
-+            assert_eq!(profile_id.as_deref(), Some(profile.id.as_str()));
-+        }
-+    });
-+}
-+
- #[gpui::test]
- fn cli_directory_is_interpreted_by_the_residents_default_or_imported_program(
-     cx: &mut TestAppContext,
+@@ -1 +1 @@
+-<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Doubao</title><path d="M5.31 15.756c.172-3.75 1.883-5.999 2.549-6.739-3.26 2.058-5.425 5.658-6.358 8.308v1.12C1.501 21.513 4.226 24 7.59 24a6.59 6.59 0 002.2-.375c.353-.12.7-.248 1.039-.378.913-.899 1.65-1.91 2.243-2.992-4.877 2.431-7.974.072-7.763-4.5l.002.001z" fill="#1E37FC"></path><path d="M22.57 10.283c-1.212-.901-4.109-2.404-7.397-2.8.295 3.792.093 8.766-2.1 12.773a12.782 12.782 0 01-2.244 2.992c3.764-1.448 6.746-3.457 8.596-5.219 2.82-2.683 3.353-5.178 3.361-6.66a2.737 2.737 0 00-.216-1.084v-.002z" fill="#37E1BE"></path><path d="M14.303 1.867C12.955.7 11.248 0 9.39 0 7.532 0 5.883.677 4.545 1.807 2.791 3.29 1.627 5.557 1.5 8.125v9.201c.932-2.65 3.097-6.25 6.357-8.307.5-.318 1.025-.595 1.569-.829 1.883-.801 3.878-.932 5.746-.706-.222-2.83-.718-5.002-.87-5.617h.001z" fill="#A569FF"></path><path d="M17.305 4.961a199.47 199.47 0 01-1.08-1.094c-.202-.213-.398-.419-.586-.622l-1.333-1.378c.151.615.648 2.786.869 5.617 3.288.395 6.185 1.898 7.396 2.8-1.306-1.275-3.475-3.487-5.266-5.323z" fill="#1E37FC"></path></svg>
++<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Doubao</title><path d="M5.31 15.756c.172-3.75 1.883-5.999 2.549-6.739-3.26 2.058-5.425 5.658-6.358 8.308v1.12C1.501 21.513 4.226 24 7.59 24a6.59 6.59 0 002.2-.375c.353-.12.7-.248 1.039-.378.913-.899 1.65-1.91 2.243-2.992-4.877 2.431-7.974.072-7.763-4.5l.002.001z" fill="#1E37FC"></path><path d="M22.57 10.283c-1.212-.901-4.109-2.404-7.397-2.8.295 3.792.093 8.766-2.1 12.773a12.782 12.782 0 01-2.244 2.992c3.764-1.448 6.746-3.457 8.596-5.219 2.82-2.683 3.353-5.178 3.361-6.66a2.737 2.737 0 00-.216-1.084v-.002z" fill="#37E1BE"></path><path d="M14.303 1.867C12.955.7 11.248 0 9.39 0 7.532 0 5.883.677 4.545 1.807 2.791 3.29 1.627 5.557 1.5 8.125v9.201c.932-2.65 3.097-6.25 6.357-8.307.5-.318 1.025-.595 1.569-.829 1.883-.801 3.878-.932 5.746-.706-.222-2.83-.718-5.002-.87-5.617h.001z" fill="#A569FF"></path><path d="M17.305 4.961a199.47 199.47 0 01-1.08-1.094c-.202-.213-.398-.419-.586-.622l-1.333-1.378c.151.615.648 2.786.869 5.617 3.288.395 6.185 1.898 7.396 2.8-1.306-1.275-3.475-3.487-5.266-5.323z" fill="#1E37FC"></path></svg>
 ```
 
-**File**: `pebrel_app/src/session.rs` (modified, +5/-2)
+**File**: `pebrel_app/assets/icons/nebula-provider-gemini.svg` (modified, +1/-1)
 ```diff
-@@ -119,8 +119,7 @@ pub(crate) fn valid_native_session_file(path: &str) -> bool {
- 
- impl AgentSession {
-     /// 恢复时敲进 shell 的命令行；无法安全构造（未知来源、异形 id、codex
--    /// 缺 id）时返回 `None`，宁可只恢复布局也不上屏可疑字节。命令形状与
--    /// `ai_sessions::AiSession::resume_command`（手动恢复面板）保持一致。
-+    /// 缺 id）时返回 `None`，只恢复布局。
-     pub fn resume_command(&self) -> Option<String> {
-         let agent = crate::ai_agents::AgentKind::parse(&self.source)?;
-         if agent == crate::ai_agents::AgentKind::Codex
-@@ -130,6 +129,10 @@ impl AgentSession {
-         }
-         match self.session_id.as_deref() {
-             Some(id) if agent == crate::ai_agents::AgentKind::Pi && id.starts_with("pid-") => None,
-+            // Concurrent interactive restores otherwise contend for CodeBuddy's saved web port.
-+            Some(id) if agent == crate::ai_agents::AgentKind::CodeBuddy => {
-+                agent.resume_command(id).map(|command| format!("{command} --port 0"))
-+            },
-             Some(id) => agent.resume_command(id),
-             // claude 无 id（hook 未装、OSC 认出的启动）：`--continue` 恢复
-             // 当前目录最近一次对话——pane 的 cwd 已经先被恢复，语义正好。
-```
-
-**File**: `pebrel_app/src/session/recovery_tests.rs` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ fn expected_resume(kind: AgentKind, id: &str) -> Option<String> {
-         Pi => format!("pi --session {id}"),
-         Antigravity => format!("agy --conversation {id}"),
-         Grok => format!("grok --resume {id}"),
--        CodeBuddy => format!("codebuddy --resume {id}"),
-+        CodeBuddy => format!("codebuddy --resume {id} --port 0"),
-         OhMyPi => format!("omp --resume {id}"),
-         Kimi => format!("kimi --session {id}"),
-         CommandCode => format!("command-code --resume {id}"),
-```
-
-**File**: `scripts/conformance/agent_recovery/providers.py` (modified, +3/-1)
-```diff
-@@ -70,7 +70,9 @@ def native_match(agent, file, rows, session_id, marker):
-     for row in rows:
-         if agent in ("claude", "codebuddy") and row.get("sessionId") != session_id:
-             continue
--        message = row.get("message") or row
-+        # CodeBuddy stores the assistant's role and content at the top level;
-+        # its nested message contains token usage.
-+        message = row if agent == "codebuddy" else (row.get("message") or row)
-         role = message.get("role") or row.get("type")
-         content = message.get("content")
-         if role == "user":
-```
-
-**File**: `scripts/conformance/agent_recovery/run.py` (modified, +50/-4)
-```diff
-@@ -81,6 +81,49 @@ def wait_for_editor(ctx, pane, agent):
-         # SessionStart can arrive while the grid still shows the shell command.
-         ctx.poll(lambda: any(row.strip() == "❯" for row in ctx.read(pane)["text"].splitlines()[-8:]),
-                  bool, "Claude did not display its empty composer", timeout=45)
-+    elif agent == "codebuddy":
-+        def ready():
-+            lines = ctx.read(pane)["text"].splitlines()[-8:]
-+            return any(line.strip() == ">" for line in lines) and any(
-+                "for shortcuts" in line for line in lines
-+            )
-+
-+        ctx.poll(ready, bool, "CodeBuddy editor is not ready", timeout=30)
-+
-+
-+def submit_turn(ctx, pane, agent, text):
-+    if agent != "codebuddy":
-+        ctx.prompt(text, pane)
-+        return
-+    ctx.paste(text, pane, submit=False)
-+
-+    def composer_contains_turn():
-+        lines = ctx.read(pane)["text"].splitlines()[-8:]
-+        return any(line.strip() == "> " + text for line in lines)
-+
-+    ctx.poll(composer_contains_turn, bool, "CodeBuddy did not display the input before submission")
-+    ctx.send_key("enter", pane)
-+
-+
-+def codebuddy_project_prompt(ctx, screen):
-+    return (f"> 1. trust folder only ({ctx.work_dir.name.lower()})" in screen
-+            and "enter to confirm" in screen)
-+
-+
-+def confirm_codebuddy_restore(ctx, targets, expected):
-+    accepted = set()
-+
-+    def confirmed():
-+        ids = [live_id(ctx, pane, "codebuddy") for pane in targets]
-+        for pane, session, target_id in zip(targets, ids, expected):
-+            if session == target_id or pane in accepted:
-+                continue
-+            if codebuddy_project_prompt(ctx, ctx.read(pane)["text"].lower()):
-+                ctx.send_key("enter", pane)
-+                accepted.add(pane)
-+        return ids
-+
-+    ctx.poll(confirmed, lambda ids: ids == expected, "CodeBuddy did not restore both native IDs", timeout=60)
- 
- 
- def accept_project_prompt(ctx, pane, agent):
-@@ -94,7 +137,7 @@ def accept_project_prompt(ctx, pane, agent):
-         if "yes, proceed" in screen and "contents of this directory" in screen:
-             ctx.prompt("y", pane, submit=False)
-             return
--        if "trust parent folder" in screen and "enter to confirm" in screen:
-+        if agent == "codebuddy" and codebuddy_project_prompt(ctx, screen):
-             ctx.send_key("enter", pane)
-             return
-         if "for shortcuts" in screen or "ctrl+" in screen:
-@@ -136,7 +179,7 @@ def running():
-             accept_project_prompt(ctx, pane, agent)
-             wait_for_editor(ctx, pane, agent)
-             if agent not in ("pi", "omp"):
--                ctx.prompt(first[index], pane)
-+                submit_turn(ctx, pane, agent, first[index])
-             ctx.poll(lambda: any(first[index] in turn for turn in model.turns), bool,
-                      f"{agent} initial turn did not reach the local model", timeout=40)
-             def initial_id():
-@@ -146,12 +189,15 @@ def initial_id():
-         assert expected[0] != expected[1]
-         for round_index in range(rounds):
-             ctx.restart()
--            for index, pane in enumerate(panes(ctx)):
-+            targets = panes(ctx)
-+            if agent == "codebuddy":
-+                confirm_codebuddy_restore(ctx, targets, expected)
-+            for index, pane in enumerate(targets):
-                 ctx.poll(lambda: live_id(ctx, pane, agent) == expected[index], bool,
-                          f"{agent} did not acknowledge its saved ID in {sides[index]}", timeout=45)
-                 wait_for_editor(ctx, pane, agent)
-                 after = marker()
--                ctx.prompt(after, pane)
-+                submit_turn(ctx, pane, agent, after)
-                 turns = ctx.poll(lambda: [turn for turn in model.turns if after in turn], bool,
-                                  f"{agent} did not submit the restored turn in {sides[index]}", timeout=40)
-                 assert any(first[index] in turn and first[1-index] not in turn for turn in turns), (
+@@ -1 +1 @@
+-<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-0)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-1)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-2)"></path><defs><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-0" x1="7" x2="11" y1="15.5" y2="12"><stop stop-color="#08B962"></stop><stop offset="1" stop-color="#08B962" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-1" x1="8" x2="11.5" y1="5.5" y2="11"><stop stop-color="#F94543"></stop><stop offset="1" stop-color="#F94543" stop-opacity="0"></stop></linearGradient><linearGradient gradientUnits="userSpaceOnUse" id="lobe-icons-gemini-fill-2" x1="3.5" x2="17.5" y1="13.5" y2="12"><stop stop-color="#FABC12"></stop><stop offset=".46" stop-color="#FABC12" stop-opacity="0"></stop></linearGradient></defs></svg>
++<svg height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="#3186FF"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-0)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-1)"></path><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z" fill="url(#lobe-icons-gemini-fill-2)"></path><defs><linearGradie
 ```
 
 ---
 
-### Incident Patch 3: `ed9b2331` (2026-11-21)
-**Commit Message**: Merge commit 'e7dfcf6a' into fix/imported-default-split-1074-1121
+### Incident Patch 3: `642dfd83` (2026-12-02)
+**Commit Message**: Merge branch 'main' into fix/provider-svg-line-endings
 
-**File**: `pebrel_app/src/gpui_shell/terminal/view/startup_tests.rs` (modified, +1/-1)
+**File**: `architecture/notes/pebrel_app/platform/2026-12-01-bash-login-prompt.md` (added, +39/-0)
 ```diff
-@@ -1350,7 +1350,7 @@ fn cold_resume_of_supported_clis_waits_for_the_shell_and_preserves_each_target(
-         ("cursor", "agent --resume=saved-conversation"),
-         ("copilot", "copilot --resume saved-conversation"),
-         ("grok", "grok --resume saved-conversation"),
--        ("codebuddy", "codebuddy --resume saved-conversation"),
-+        ("codebuddy", "codebuddy --resume saved-conversation --port 0"),
-         ("omp", "omp --resume saved-conversation"),
-         ("kimi", "kimi --session saved-conversation"),
-     ] {
+@@ -0,0 +1,39 @@
++# Restore shell command boundaries in macOS Bash
++
++## Status
++Implemented; desktop acceptance is tracked separately from shell tests.
++
++## Context
++The default Darwin terminal can launch Bash through `login`. The Linux `--rcfile`
++adapter is not a replacement for a login shell and its profile startup.
++
++## Evidence
++In the macOS profile restore comparison, both the input mirror and the echoed
++line contained the complete synthetic launch. Enter classified it as input to
++the preceding command, so neither hook nor native thread identification had a
++launch profile to save. The same input was captured on Linux and Windows.
++
++## Decision
++For an uncustomized macOS Bash launch, install the existing shell lifecycle
++reports from the first prompt. Keep the login invocation, let profiles run, and
++do not source the user's rc file a second time. An inherited prompt command or
++a profile that replaces it retains ownership.
++
++## Rejected alternatives
++Accepting a command-shaped line from a foreground process could persist input
++that was never a shell launch. Forcing a different shell would change startup.
++
++## Consequences
++An owner-supplied prompt hook can still leave the shell without lifecycle
++reports. Foreground input remains subject to the existing capture boundary.
++
++## Validation
++`scripts/tests/test_shell_integration.py` checks login status, consecutive command
++boundaries, foreground `read`, exit status, and custom prompt ownership over a PTY.
++
++## Supersedes
++None.
++
++## Revisit when
++Bash provides a login-safe startup hook that can coexist with arbitrary prompt
++commands without rewriting user startup files.
 ```
 
-**File**: `pebrel_app/src/session.rs` (modified, +5/-2)
+**File**: `architecture/notes/pebrel_app/session/2026-12-01-agent-launch-options.md` (added, +58/-0)
 ```diff
-@@ -119,8 +119,7 @@ pub(crate) fn valid_native_session_file(path: &str) -> bool {
+@@ -0,0 +1,58 @@
++# Restore the launch mode of the exact foreground conversation
++
++## Status
++
++Candidate for desktop cold restore.
++
++## Context
++
++A provider's resume verb selects a conversation. It does not necessarily select
++the model, sandbox, tool restrictions, or print mode used by the original process.
++
++## Evidence
++
++`claude -p` selects print mode; `codex -p work` selects a named profile. A single
++interpretation of `-p` cannot restore both. A Claude hook may report a permission
++mode different from the one requested when its process started.
++
++## Decision
++
++Capture a direct CLI's recognized literal options on shell submission. Bind them
++to the foreground provider and discard them at command end. Restore them only
++with the saved identity. Prefer the most recent same-session Claude hook mode to
++a startup mode; a missing mode is not a revocation. A bare Codex profile can still
++open the native chooser. Sandbox and approval options require the exact thread.
++
++A Claude print session needs fresh input. Stage its resume command at the restored
++prompt without sending Enter. This avoids replaying an old request or resuming a
++deferred tool without new input. Editing the line into a different command releases
++the staged session identity.
++
++## Rejected alternatives
++
++Saving the entire command could replay a prompt or a second command. Dropping
++an unknown restriction could restart with more permission than the user chose.
++An unrecognized option on a supported direct invocation makes automatic replay
++unavailable instead. The application does not modify OS privileges.
++
++## Consequences
++
++The optional snapshot field is separate from the previous Codex profile field.
++Older snapshots still use the existing recovery path. The current option grammar
++applies to Claude, Codex, Gemini, and OpenCode; other clients retain their native
++session-specific resume adapters. Explicit executable tabs retain their literal argv.
++
++## Validation
++
++The launch option tests check the two meanings of `-p`, mode changes, tool filters,
++unsupported input, and isolation by provider. The GPUI regression serializes a
++Claude pane, reloads it, and checks the bytes sent to the new shell.
++
++## Supersedes
++
++None. Extends the [Codex profile decision](2026-12-01-codex-profile-restore.md).
++
++## Revisit when
++
++A provider can report its effective launch state and exact session identity directly,
++or supports resuming a mode that is not represented in the literal grammar.
+```
+
+**File**: `pebrel_app/AGENTS.md` (modified, +1/-0)
+```diff
+@@ -50,3 +50,4 @@
  
- impl AgentSession {
-     /// 恢复时敲进 shell 的命令行；无法安全构造（未知来源、异形 id、codex
--    /// 缺 id）时返回 `None`，宁可只恢复布局也不上屏可疑字节。命令形状与
--    /// `ai_sessions::AiSession::resume_command`（手动恢复面板）保持一致。
-+    /// 缺 id）时返回 `None`，只恢复布局。
-     pub fn resume_command(&self) -> Option<String> {
-         let agent = crate::ai_agents::AgentKind::parse(&self.source)?;
-         if agent == crate::ai_agents::AgentKind::Codex
-@@ -130,6 +129,10 @@ impl AgentSession {
-         }
-         match self.session_id.as_deref() {
-             Some(id) if agent == crate::ai_agents::AgentKind::Pi && id.starts_with("pid-") => None,
-+            // Concurrent interactive restores otherwise contend for CodeBuddy's saved web port.
-+            Some(id) if agent == crate::ai_agents::AgentKind::CodeBuddy => {
-+                agent.resume_command(id).map(|command| format!("{command} --port 0"))
-+            },
-             Some(id) => agent.resume_command(id),
-             // claude 无 id（hook 未装、OSC 认出的启动）：`--continue` 恢复
-             // 当前目录最近一次对话——pane 的 cwd 已经先被恢复，语义正好。
+ - Windows 管理员自动会话使用独立受保护目录，普通/管理员存储选择及更新快照边界见 [`管理员会话`](../architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md)。
+ - Codex 冷恢复保存 profile 名的边界见[会话快照](../architecture/notes/pebrel_app/session/2026-12-01-codex-profile-restore.md)。
++- 多种 CLI 启动选项与同会话权限的恢复边界见[启动模式](../architecture/notes/pebrel_app/session/2026-12-01-agent-launch-options.md)。
 ```
 
-**File**: `pebrel_app/src/session/recovery_tests.rs` (modified, +1/-1)
+**File**: `pebrel_app/res/shell/bash-login-prompt` (added, +11/-0)
 ```diff
-@@ -15,7 +15,7 @@ fn expected_resume(kind: AgentKind, id: &str) -> Option<String> {
-         Pi => format!("pi --session {id}"),
-         Antigravity => format!("agy --conversation {id}"),
-         Grok => format!("grok --resume {id}"),
--        CodeBuddy => format!("codebuddy --resume {id}"),
-+        CodeBuddy => format!("codebuddy --resume {id} --port 0"),
-         OhMyPi => format!("omp --resume {id}"),
-         Kimi => format!("kimi --session {id}"),
-         CommandCode => format!("command-code --resume {id}"),
+@@ -0,0 +1,11 @@
++if [[ -n ${PEBREL_BASH_LOGIN_INIT-} ]]; then
++    __pebrel_login_init=$PEBREL_BASH_LOGIN_INIT
++    unset PEBREL_BASH_LOGIN_INIT
++    export -n PROMPT_COMMAND
++    builtin source "$__pebrel_login_init" --after-login-profile
++    unset __pebrel_login_init
++    if declare -F _nebula_precmd >/dev/null; then
++        _nebula_last_status=0
++        _nebula_precmd
++    fi
++fi
 ```
 
-**File**: `scripts/conformance/agent_recovery/providers.py` (modified, +3/-1)
+**File**: `pebrel_app/res/shell/bashrc` (modified, +3/-1)
 ```diff
-@@ -70,7 +70,9 @@ def native_match(agent, file, rows, session_id, marker):
-     for row in rows:
-         if agent in ("claude", "codebuddy") and row.get("sessionId") != session_id:
-             continue
--        message = row.get("message") or row
-+        # CodeBuddy stores the assistant's role and content at the top level;
-+        # its nested message contains token usage.
-+        message = row if agent == "codebuddy" else (row.get("message") or row)
-         role = message.get("role") or row.get("type")
-         content = message.get("content")
-         if role == "user":
-```
-
-**File**: `scripts/conformance/agent_recovery/run.py` (modified, +50/-4)
-```diff
-@@ -81,6 +81,49 @@ def wait_for_editor(ctx, pane, agent):
-         # SessionStart can arrive while the grid still shows the shell command.
-         ctx.poll(lambda: any(row.strip() == "❯" for row in ctx.read(pane)["text"].splitlines()[-8:]),
-                  bool, "Claude did not display its empty composer", timeout=45)
-+    elif agent == "codebuddy":
-+        def ready():
-+            lines = ctx.read(pane)["text"].splitlines()[-8:]
-+            return any(line.strip() == ">" for line in lines) and any(
-+                "for shortcuts" in line for line in lines
-+            )
-+
-+        ctx.poll(ready, bool, "CodeBuddy editor is not ready", timeout=30)
-+
-+
-+def submit_turn(ctx, pane, agent, text):
-+    if agent != "codebuddy":
-+        ctx.prompt(text, pane)
-+        return
-+    ctx.paste(text, pane, submit=False)
-+
-+    def composer_contains_turn():
-+        lines = ctx.read(pane)["text"].splitlines()[-8:]
-+        return any(line.strip() == "> " + text for line in lines)
-+
-+    ctx.poll(composer_contains_turn, bool, "CodeBuddy did not display the input before submission")
-+    ctx.send_key("enter", pane)
-+
-+
-+def codebuddy_project_prompt(ctx, screen):
-+    return (f"> 1. trust folder only ({ctx.work_dir.name.lower()})" in screen
-+            and "enter to confirm" in screen)
-+
-+
-+def confirm_codebuddy_restore(ctx, targets, expected):
-+    accepted = set()
-+
-+    def confirmed():
-+        ids = [live_id(ctx, pane, "codebuddy") for pane in targets]
-+        for pane, session, target_id in zip(targets, ids, expected):
-+            if session == target_id or pane in accepted:
-+                continue
-+            if codebuddy_project_prompt(ctx, ctx.read(pane)["text"].lower()):
-+                ctx.send_key("enter", pane)
-+                accepted.add(pane)
-+        return ids
-+
-+    ctx.poll(confirmed, lambda ids: ids == expected, "CodeBuddy did not restore both native IDs", timeout=60)
+@@ -5,7 +5,9 @@ if [[ ${__pebrel_integration_pid:-} == ${BASHPID:-$$} ]]; then
+ fi
+ __pebrel_integration_pid=${BASHPID:-$$}
  
- 
- def accept_project_prompt(ctx, pane, agent):
-@@ -94,7 +137,7 @@ def accept_project_prompt(ctx, pane, agent):
-         if "yes, proceed" in screen and "contents of this directory" in screen:
-             ctx.prompt("y", pane, submit=False)
-             return
--        if "trust parent folder" in screen and "enter to confirm" in screen:
-+        if agent == "codebuddy" and codebuddy_project_prompt(ctx, screen):
-             ctx.send_key("enter", pane)
-             return
-         if "for shortcuts" in screen or "ctrl+" in screen:
-@@ -136,7 +179,7 @@ def running():
-             accept_project_prompt(ctx, pane, agent)
-             wait_for_editor(ctx, pane, agent)
-             if agent not in ("pi", "omp"):
--                ctx.prompt(first[index], pane)
-+                submit_turn(ctx, pane, agent, first[index])
-             ctx.poll(lambda: any(first[index] in turn for turn in model.turns), bool,
-                      f"{agent} initial turn did not reach the local model", timeout=40)
-             def initial_id():
-@@ -146,12 +189,15 @@ def initial_id():
-         assert expected[0] != expected[1]
-         for round_index in range(rounds):
-             ctx.restart()
--            for index, pane in enumerate(panes(ctx)):
-+            targets = panes(ctx)
-+            if agent == "codebuddy":
-+                confirm_codebuddy_restore(ctx, targets, expected)
-+            for index, pane in enumerate(targets):
-                 ctx.poll(lambda: live_id(ctx, pane, agent) == expected[index], bool,
-                          f"{agent} did not acknowledge its saved ID in {sides[index]}", timeout=45)
-                 wait_for_editor(ctx, pane, agent)
-                 after = marker()
--                ctx.prompt(after, pane)
-+                submit_turn(ctx, pane, agent, after)
-                 turns = ctx.poll(lambda: [turn for turn in model.turns if after in turn], bool,
-                                  f"{agent} did not submit the restored turn in {sides[index]}", timeout=40)
-                 assert any(first[index] in turn and first[1-index] not in turn for turn in turns), (
+-if [[ ${PEBREL_REMOTE_LOGIN:-0} == 1 ]]; then
++if [[ ${1-} == --after-login-profile && ${__pebrel_login_init-} == "${BASH_SOURCE[0]}" ]]; then
++    : # The real login shell has already run the user's profile.
++elif [[ ${PEBREL_REMOTE_LOGIN:-0} == 1 ]]; then
+     # Startup source observation: Copyright 2026 l0ng-ai, Apache-2.0.
+     # See THIRD-PARTY-NOTICES; Pebrel supplies the lifecycle/prompt integration.
+     unset PEBREL_REMOTE_LOGIN
 ```
 
-**File**: `scripts/conformance/tests/test_agent_recovery.py` (modified, +2/-0)
+**File**: `pebrel_app/src/ai_hook/native_events.rs` (modified, +2/-0)
 ```diff
-@@ -40,6 +40,8 @@ def test_native_transcript_must_match_the_pane_and_new_user_message(self):
-                                  "sessionId": wanted, "message": {"role": "assistant", "content": reply}}
-                 else:
-                     assistant = {"type": "assistant", "role": "assistant", "content": reply, "sessionId": wanted}
-+                if provider == "codebuddy":
-+                    assistant.update(type="message", status="completed", message={"usage": {"output_tokens": 5}})
-                 content += json.dumps(assistant) + "\n"
-                 path.write_text(content, encoding="utf-8")
-                 self.assertTrue(provider_confirmed(home, provider, wanted, marker))
+@@ -693,6 +693,7 @@ mod tests {
+         )
+         .unwrap();
+         let saved = crate::session::AgentSession {
++            launch_options: None,
+             codex_profile: None,
+             permission_mode: None,
+             source: event.source,
+@@ -718,6 +719,7 @@ mod tests {
+         for id in [None, Some(""), Some("x; calc"), Some("$(id)"), Some("two words"), Some("x\ny")]
+         {
+             let saved = crate::session::AgentSession {
++                launch_options: None,
+                 codex_profile: None,
+                 permission_mode: None,
+                 source: "antigravity".into(),
+```
+
+**File**: `pebrel_app/src/ai_hook/native_events/subagent_tests.rs` (modified, +1/-0)
+```diff
+@@ -202,6 +202,7 @@ fn antigravity_in_process_subagents_never_hijack_primary_conversation_or_turn()
+         assert_eq!(active_session.as_deref(), Some(root_id));
+ 
+         let saved = crate::session::AgentSession {
++            launch_options: None,
+             codex_profile: None,
+             permission_mode: None,
+             source: "antigravity".into(),
+```
+
+**File**: `pebrel_app/src/ai_hook/native_tests.rs` (modified, +1/-0)
+```diff
+@@ -194,6 +194,7 @@ fn codex_native_hooks_resume_the_transcript_thread_not_the_runtime_group() {
+             assert_eq!(event.session_id.as_deref(), Some(THREAD));
+             assert_eq!(event.session_file.as_deref(), Some(transcript.as_str()));
+             let target = crate::session::AgentSession {
++                launch_options: None,
+                 codex_profile: None,
+                 permission_mode: None,
+                 source: event.source,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1085** (2026-11-21): Add cached wallpaper glass and collapsible appearance settings (@Kuddev)
-- **PR #1079** (2026-11-21): Use the interactive SSH shell when the gateway gives exec commands no terminal (@Kuddev)
-- **PR #1076** (2026-11-21): Use the configured imported shell for splits from host panes (@Kuddev)
-- **PR #1075** (2026-11-21): Avoid local web port collisions when restoring multiple CodeBuddy panes (@Kuddev)
-- **PR #1072** (2026-11-21): Keep the OMP task title through message redraws without hooks (@Kuddev)
-- **PR #1071** (2026-11-20): Request client-side decorations for Pebrel windows on Wayland (@Kuddev)
+- **PR #1154** (2026-12-02): Fix app icon synchronization for 2.6.5 (@Kuddev)
+- **PR #1153** (2026-12-02): fix(assets): normalize provider SVG line endings (@Life-go-on)
+- **PR #1149** (2026-12-01): Preserve launch profiles after short commands in macOS Bash (@Kuddev)
+- **PR #1148** (2026-12-02): Restore the CLI launch mode and permissions of the same desktop session (@Kuddev)
+- **PR #1147** (2026-12-01): Restore Codex sessions with their original launch profile (@Kuddev)
+- **PR #1144** (2026-12-01): Wait for a rendered Android selection baseline before comparing copied text (@Kuddev)
 
 ---
 
@@ -2149,31 +1876,67 @@ fix(macos): restore app chrome in fullscreen
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.toml
+## X. Drain the private PTY fixture group before reaping its leader
 
 **RULE**:
-When implementing operations in `pebrel_app/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/tests/test_shell_integration.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9a6e19ed`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c9fa5060`: Drain the private PTY fixture group before reaping its leader. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pebrel_app/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/tests/test_shell_integration.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    "NSNotification",
+from scripts.conformance import posix_process
+
+            posix_process.stop_group(self.process, force=True, timeout=5)
+        for leader_status, live, succeeds in ((0, [], True), (None, [41], False), (0, [42], False)):
+            with self.subTest(leader=leader_status, live=live):
+                with mock.patch.object(os, "killpg", side_effect=PermissionError()) as send, \
+                     mock.patch.object(posix_process, "poll_exit", return_value=leader_status), \
+                     mock.patch.object(posix_process, "_live_group_members", return_value=live):
+                        session.process.wait.assert_called_once()
+                        session.process.wait.assert_not_called()
+                send.assert_called_once_with(41, signal.SIGKILL)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            # start_new_session gives the fixture its own group. Signal it before
+            # reaping the leader so its PID cannot be reused for another group.
+            try:
+                os.killpg(self.process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            except PermissionError:
+                # Accept a denied signal only if both the leader and group are
+                # gone. After reaping, probe only: the group ID may be reused.
+                if self.process.poll() is None:
+                    raise
+                try:
+                    os.killpg(self.process.pid, 0)
+                except ProcessLookupError:
+                    pass
+                else:
+                    raise
+        self.process.wait(timeout=5)
+        for leader_status, probe, succeeds in (
+            (0, ProcessLookupError(), True),
+            (None, None, False),
+            (0, None, False),
+            (0, PermissionError(), False),
+        ):
+            with self.subTest(leader=leader_status, probe=probe):
+                session.process.poll.return_value = leader_status
+                with mock.patch.object(os, "killpg", side_effect=[
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9a6e19ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c9fa5060` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

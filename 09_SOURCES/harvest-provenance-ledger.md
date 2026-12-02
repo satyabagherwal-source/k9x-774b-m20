@@ -15455,3 +15455,5 @@ Every entry in this ledger must capture:
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `f1e0fd34` | Multi-dimensional audit evidence | 2026-12-02T17:48:43.342Z |
 | `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `1d64d182` | Multi-dimensional audit evidence | 2026-12-02T17:48:47.141Z |
 | `learn-github-infracost-infracost` | `https://github.com/infracost/infracost` | `810220b6` | Multi-dimensional audit evidence | 2026-12-02T17:58:34.489Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `bbba1e1c` | Multi-dimensional audit evidence | 2026-12-02T18:08:01.794Z |
+| `learn-github-encoredev-encore` | `https://github.com/encoredev/encore` | `5a6f299e` | Multi-dimensional audit evidence | 2026-12-02T18:08:10.977Z |

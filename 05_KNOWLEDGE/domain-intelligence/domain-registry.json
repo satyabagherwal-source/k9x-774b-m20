@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T17:58:42.170Z",
+  "last_updated": "2026-12-02T18:08:18.007Z",
   "total_records": 3171,
   "domains": {
     "A": {
@@ -9049,8 +9049,8 @@
       "title": "Technical Construction Intelligence: encoredev/encore Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-technical-construction-intelligence-encoredev-encore-core-invar.md",
       "repository": "encoredev/encore",
-      "content_hash": "51149a3282016220e3737bc71b3970544ec40a99e61ae4ffa98dc7135eb28ef4",
-      "created_at": "2026-11-13T15:18:34.298Z"
+      "content_hash": "a438b49348435265881c8c92c5dde60b97b70c4d13a47115f3200cb8027f6774",
+      "created_at": "2026-12-02T18:08:11.451Z"
     },
     "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tailscale-tailscale-core-invariants",
@@ -9136,8 +9136,8 @@
       "title": "Technical Construction Intelligence: encoredev-encore-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-encoredev-encore-learnings-technical-construction-intelligence-encoredev-encore-.md",
       "repository": "encoredev-encore-learnings",
-      "content_hash": "c7556a02b0f16a6acf971032d2c61a00fe6946a95c0a4fdd634ef0989e760424",
-      "created_at": "2026-11-13T15:19:17.383Z"
+      "content_hash": "9ec4e988626a94dff292e0d86e7996200a9bbc3f72d835d8b074c43f16e7dd43",
+      "created_at": "2026-12-02T18:08:16.309Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apple-lensvlm-9b-core-invariants",
@@ -18821,8 +18821,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "5f99ef66c68ac3cde3fb3dba702171df1235ab475848c96bb1beff3cbfd1bb3a",
-      "created_at": "2026-12-02T17:04:51.802Z"
+      "content_hash": "f67f9227c4edcdeb7bf9e2c023b5d7e370798d7c6701250530cdfc1125234713",
+      "created_at": "2026-12-02T18:08:18.007Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -38832,8 +38832,8 @@
       "title": "Research & Knowledge Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-kuddev-pebrel-research-knowledge-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "89df73bc1962ebd322bce5348e4cd5a42f592e91324a0a56fb12ac23df54e2c4",
-      "created_at": "2026-11-21T16:40:04.455Z"
+      "content_hash": "ae62a9fe7024692dd4512385c99af134037658c8cf86bf7d26877cdec3b5666f",
+      "created_at": "2026-12-02T18:08:02.318Z"
     },
     "domain_intelligence-research-knowledge-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -38841,8 +38841,8 @@
       "title": "Research & Knowledge Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-kuddev-pebrel-learnings-research-knowledge-intelligence-kuddev-pebrel-learnings-.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "5175900ba8c5ed692096a98e84c82d6e15bb29a139912b85be71429e8716711c",
-      "created_at": "2026-11-26T17:15:09.653Z"
+      "content_hash": "5b79e3d414366d11e7cee659faf7bc8d6b978040da41e74644124921a9439e49",
+      "created_at": "2026-12-02T18:08:15.199Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nanbeige-nanbeige4-3-33b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nanbeige-nanbeige4-3-33b-core-invariants",

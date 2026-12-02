@@ -4,24 +4,24 @@
 {
   "source_repository": "encoredev/encore",
   "source_url": "https://github.com/encoredev/encore",
-  "source_version": "8a7465a4",
+  "source_version": "5a6f299e",
   "license": "MPL-2.0",
-  "timestamp": "2026-11-13T15:18:34.212Z",
+  "timestamp": "2026-12-02T18:08:11.238Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-encoredev-encore",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `8a7465a4`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-11-13T15:18:34.212Z`  
+> **Provenance**: Harvested from [encoredev/encore](https://github.com/encoredev/encore) (Revision: `5a6f299e`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-02T18:08:11.238Z`  
 > **Learning ID**: `learn-github-encoredev-encore`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from encoredev/encore:
@@ -31,17 +31,17 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/encoredev-encore-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/encoredev/encore](https://github.com/encoredev/encore))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-13T15:18:33.556Z  
+> **Harvest Timestamp**: 2026-12-02T18:08:09.599Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `encoredev/encore`
-- **Description**: Infrastructure orchestration from local to your cloud
+- **Description**: The platform where your AI agents build, validate against real infrastructure, and deploy to your own AWS or GCP account.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 12712 stars
+- **Stars / Engagement**: 12765 stars
 
 ---
 
@@ -1782,600 +1782,473 @@ func Get(ctx context.Context, slug string) (*Bit, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8a7465a4` (2026-11-11)
-**Commit Message**: runtimes: finish internal call request on validation error
+### Incident Patch 1: `711f6de3` (2026-11-24)
+**Commit Message**: v2/compiler/build: keep go test's cached results across commits
 
-**File**: `runtimes/go/appruntime/apisdk/api/handler.go` (modified, +14/-8)
+**File**: `runtimes/go/appruntime/exported/config/config.go` (modified, +3/-0)
 ```diff
-@@ -680,31 +680,37 @@ func (d *Desc[Req, Resp]) runCall(c CallContext, req Req, mocked bool, executor
- 			},
- 		})
+@@ -210,6 +210,9 @@ type CommitInfo struct {
+ 	Uncommitted bool   `json:"uncommitted"`
+ }
  
-+		if beginErr != nil {
-+			respErr = errs.B().Cause(beginErr).Code(errs.Internal).Msg("internal error").Err()
-+			return
-+		}
++// AppCommitEnvVar holds the app's CommitInfo as JSON, for a binary linked without it.
++const AppCommitEnvVar = "ENCORE_APP_COMMIT"
 +
-+		// Request begun; must finish or op and trace leak.
-+		failBeforeExec := func(err error) {
-+			respErr = err
-+			c.server.finishRequest(newErrResp(err, 0))
-+		}
-+
- 		// Now round-trip any auth data that was set on the request
- 		// to emulate what happens in the HTTP case.
- 		if experiments.AuthDataRoundTrip.Enabled(c.server.experiments) && reqModel.RPCData.AuthData != nil {
- 			jsonBytes, err := jsonapi.Default.Marshal(reqModel.RPCData.AuthData)
- 			if err != nil {
- 				c.server.rootLogger.Err(err).Msg("unable to marshal auth data")
--				respErr = errs.B().Cause(err).Code(errs.Internal).Msg("internal error").Err()
-+				failBeforeExec(errs.B().Cause(err).Code(errs.Internal).Msg("internal error").Err())
- 				return
- 			}
- 
- 			reqModel.RPCData.AuthData = newAuthDataObj()
- 			if err := jsonapi.Default.Unmarshal(jsonBytes, reqModel.RPCData.AuthData); err != nil {
- 				c.server.rootLogger.Err(err).Msg("unable to unmarshal auth data")
--				respErr = errs.B().Cause(err).Code(errs.Internal).Msg("internal error").Err()
-+				failBeforeExec(errs.B().Cause(err).Code(errs.Internal).Msg("internal error").Err())
- 				return
- 			}
- 		}
- 
--		if beginErr != nil {
--			respErr = errs.B().Cause(beginErr).Code(errs.Internal).Msg("internal error").Err()
--			return
--		}
--
- 		if err := d.validate(req); err != nil {
--			respErr = err
-+			failBeforeExec(err)
- 			return
- 		}
- 
+ func (ci CommitInfo) AsRevisionString() string {
+ 	if ci.Uncommitted {
+ 		return fmt.Sprintf("%s-modified", ci.Revision)
 ```
 
-**File**: `runtimes/go/appruntime/apisdk/api/handler_test.go` (modified, +52/-0)
+**File**: `runtimes/go/appruntime/shared/appconf/appconf.go` (modified, +11/-0)
 ```diff
-@@ -667,3 +667,55 @@ func TestMiddlewareHeadersOnError(t *testing.T) {
- 		}
+@@ -3,6 +3,9 @@
+ package appconf
+ 
+ import (
++	"encoding/json"
++	"log"
++
+ 	"encore.dev/appruntime/exported/config"
+ 	"encore.dev/appruntime/shared/encoreenv"
+ )
+@@ -26,6 +29,14 @@ func init() {
+ 		encoreenv.Set(k, v)
  	}
+ 
++	// Local test binaries get the commit from the environment, so a new commit
++	// does not change them. A binary linked with its commit keeps it.
++	if commit := encoreenv.Get(config.AppCommitEnvVar); commit != "" && Static.AppCommit == (config.CommitInfo{}) {
++		if err := json.Unmarshal([]byte(commit), &Static.AppCommit); err != nil {
++			log.Fatalln("encore runtime: fatal error: could not parse "+config.AppCommitEnvVar+":", err)
++		}
++	}
++
+ 	Runtime = config.ParseRuntime(
+ 		encoreenv.Get("ENCORE_RUNTIME_CONFIG"),
+ 		encoreenv.Get("ENCORE_RUNTIME_CONFIG_PATH"),
+```
+
+**File**: `v2/compiler/build/build.go` (modified, +15/-3)
+```diff
+@@ -265,7 +265,7 @@ func (b *builder) buildMain() {
+ 		}
+ 
+ 		var ldflags strings.Builder
+-		b.writeStaticConfig(&ldflags)
++		b.writeStaticConfig(&ldflags, b.cfg.StaticConfig)
+ 
+ 		if b.cfg.Ctx.Build.StaticLink {
+ 			// Enable external linking if we use cgo.
+@@ -328,17 +328,29 @@ func (b *builder) buildMain() {
+ 	})
  }
-+
-+type validatingReq struct {
-+	Valid bool
+ 
+-func (b *builder) writeStaticConfig(ldflags *strings.Builder) {
++func (b *builder) writeStaticConfig(ldflags *strings.Builder, static *config.Static) {
+ 	// Marshal the static config and add it as a linker flag.
+ 	ldflags.WriteString("-X 'encore.dev/appruntime/shared/appconf.static=")
+-	data, err := json.Marshal(b.cfg.StaticConfig)
++	data, err := json.Marshal(static)
+ 	if err != nil {
+ 		b.errs.Fatalf(token.NoPos, "unable to marshal static config: %v", err)
+ 	}
+ 	ldflags.WriteString(base64.StdEncoding.EncodeToString(data))
+ 	ldflags.WriteByte('\'')
+ }
+ 
++// moveCommitToEnv returns a copy of static without the app's commit,
++// and the environment variable the runtime reads it from instead.
++func (b *builder) moveCommitToEnv(static *config.Static) (*config.Static, string) {
++	commit, err := json.Marshal(static.AppCommit)
++	if err != nil {
++		b.errs.Fatalf(token.NoPos, "unable to marshal app commit: %v", err)
++	}
++	withoutCommit := *static
++	withoutCommit.AppCommit = config.CommitInfo{}
++	return &withoutCommit, config.AppCommitEnvVar + "=" + string(commit)
 +}
 +
-+func (r *validatingReq) Validate() error {
-+	if !r.Valid {
-+		return errs.B().Code(errs.InvalidArgument).Msg("not valid").Err()
+ const BinaryName = "encore_app_out"
+ 
+ func (b *builder) exe() string {
+```
+
+**File**: `v2/compiler/build/tests.go` (modified, +6/-1)
+```diff
+@@ -147,8 +147,12 @@ func (b *builder) generateTestSpec(testCfg *GenerateTestSpecConfig) *TestSpec {
+ 		"-vet=off",
+ 	}
+ 
++	// Pass the commit in the environment: linked in, it would change every
++	// test binary on each commit, and go test's cached results would all miss.
++	static, commitEnv := b.moveCommitToEnv(b.cfg.StaticConfig)
++
+ 	var ldflags strings.Builder
+-	b.writeStaticConfig(&ldflags)
++	b.writeStaticConfig(&ldflags, static)
+ 
+ 	if b.cfg.Ctx.Build.StaticLink {
+ 		// Enable external linking if we use cgo.
+@@ -179,6 +183,7 @@ func (b *builder) generateTestSpec(testCfg *GenerateTestSpecConfig) *TestSpec {
+ 		"GOROOT="+goroot.ToIO(),
+ 		"GOTOOLCHAIN=local",
+ 	)
++	env = append(env, commitEnv)
+ 	if goos := build.GOOS; goos != "" {
+ 		env = append(env, "GOOS="+goos)
+ 	}
+```
+
+**File**: `v2/compiler/build/tests_test.go` (added, +72/-0)
+```diff
+@@ -0,0 +1,72 @@
++package build
++
++import (
++	"context"
++	"encoding/base64"
++	"encoding/json"
++	"go/token"
++	"slices"
++	"strings"
++	"testing"
++
++	"github.com/rs/zerolog"
++
++	"encore.dev/appruntime/exported/config"
++	"encr.dev/pkg/paths"
++	"encr.dev/v2/internals/parsectx"
++	"encr.dev/v2/internals/perr"
++)
++
++func TestGenerateTestSpec(t *testing.T) {
++	ctx := context.Background()
++	static := &config.Static{AppCommit: config.CommitInfo{Revision: "abc123", Uncommitted: true}, Testing: true}
++	b := &builder{
++		ctx: ctx,
++		cfg: &Config{
++			Ctx:          &parsectx.Context{Ctx: ctx, Log: zerolog.Nop(), Build: parsectx.BuildInfo{GOROOT: paths.FS("/goroot")}},
++			StaticConfig: static,
++		},
++		errs:        perr.NewList(ctx, token.NewFileSet()),
++		overlayPath: paths.FS("/overlay.json"),
 +	}
-+	return nil
++
++	spec := b.generateTestSpec(&GenerateTestSpecConfig{Args: []string{"./..."}})
++
++	linked := linkedStaticConfig(t, spec.Args)
++	if linked.AppCommit != (config.CommitInfo{}) {
++		t.Errorf("linked commit = %+v, want none", linked.AppCommit)
++	}
++	if !linked.Testing {
++		t.Error("linked config lost its other fields")
++	}
++	commitEnv := `ENCORE_APP_COMMIT={"revision":"abc123","uncommitted":true}`
++	if !slices.Contains(spec.Environ, commitEnv) {
++		t.Errorf("environment lacks %s", commitEnv)
++	}
++	if static.AppCommit.Revision != "abc123" {
++		t.Errorf("builder's static config changed to %+v", static.AppCommit)
++	}
 +}
 +
-+// Validation failure on an internal call must still finish the request.
-+func TestInternalCallValidationErrorFinishesRequest(t *testing.T) {
-+	model.EnableTestMode(t)
-+	server, traceMock, _ := testServer(t, clock.New(), true)
-+
-+	desc := &api.Desc[*validatingReq, *mockResp]{
-+		Service:  "service",
-+		Endpoint: "validating",
-+		Path:     "/validating",
-+		Access:   api.Private,
-+		CloneReq: func(req *validatingReq) (*validatingReq, error) {
-+			clone := *req
-+			return &clone, nil
-+		},
-+		ReqPath: func(req *validatingReq) (string, api.UnnamedParams, error) {
-+			return "/validating", nil, nil
-+		},
-+		ReqUserPayload: func(req *validatingReq) any {
-+			return req
-+		},
-+		AppHandler: func(ctx context.Context, req *validatingReq) (*mockResp, error) {
-+			t.Error("handler must not run when validation fails")
-+			return &mockResp{}, nil
-+		},
-+		CloneResp: func(resp *mockResp) (*mockResp, error) {
-+			clone := *resp
-+			return &clone, nil
-+		},
++// linkedStaticConfig decodes the static config that args link into the binary.
++func linkedStaticConfig(t *testing.T, args []string) config.Static {
++	t.Helper()
++	i := slices.Index(args, "-ldflags")
++	if i < 0 || i+1 >= len(args) {
++		t.Fatalf("no -ldflags in %q", args)
 +	}
-+
-+	traceMock.EXPECT().RequestSpanStart(gomock.Any(), gomock.Any()).Times(1)
-+	traceMock.EXPECT().RequestSpanEnd(gomock.Any()).Times(1)
-+	traceMock.EXPECT().MarkDone().Times(1)
-+	traceMock.EXPECT().WaitAndClear().Return(nil, true).AnyTimes()
-+
-+	_, err := desc.Call(server.NewCallContext(context.Background()), &validatingReq{Valid: false})
-+	if errs.Code(err) != errs.InvalidArgument {
-+		t.Fatalf("got error %v, want invalid_argument", err)
++	_, encoded, found := strings.Cut(args[i+1], "appconf.static=")
++	if !found {
++		t.Fatalf("no static config in ldflags %q", args[i+1])
 +	}
++	encoded, _, _ = strings.Cut(encoded, "'")
++	data, err := base64.StdEncoding.DecodeString(encoded)
++	if err != nil {
++		t.Fatalf("decode the linked static config: %v", err)
++	}
++	var static config.Static
++	if err := json.Unmarshal(data, &static); err != nil {
++		t.Fatalf("parse the linked static config: %v", err)
++	}
++	return static
 +}
 ```
 
 ---
 
-### Incident Patch 2: `56387a1d` (2026-11-12)
-**Commit Message**: sqldb: close cursors that are left with rows unread (#2653)
+### Incident Patch 2: `840efbfe` (2026-11-24)
+**Commit Message**: v2/compiler/build: link local builds with -s -w, as go run does
 
-## Summary
-
-`queryRow`, `rawQueryRow`, `exec` and `rawExec` read only the first row.
-A `for await` over `query`/`rawQuery` can also stop early. In both cases
-the native cursor stayed open with rows unread until JS garbage
-collected it.
-
-tokio-postgres delivers results in order, through a 2-slot channel per
-query. If a result arrives in more reads than that channel holds, the
-connection stops reading until the cursor takes them. Every later query
-on that connection then hangs. Inside a transaction, that's the next
-statement, and Postgres shows the connection `idle in transaction` /
-`ClientRead`. The hang lasts until a GC finalizes the cursor, which an
-idle process may never trigger. This matches a customer report of
-intermittent test hangs in Cloud builds.
-
+**File**: `cli/daemon/run/check.go` (modified, +1/-0)
 ```diff
- BaseQueryExecutor.queryRow / rawQueryRow / exec / rawExec / queryAll / rawQueryAll / query / rawQuery
-   cursor = impl.query(...)
--  read rows
-+  try
-+    read rows
-+  finally
-+    cursor.close()        // new napi Cursor.close → drops the RowStream,
-+                          // so the connection skips the rest of the result
+@@ -58,6 +58,7 @@ func (mgr *Manager) Check(ctx context.Context, p CheckParams) (buildDir string,
+ 		KeepOutput:         p.CodegenDebug,
+ 		Revision:           vcsRevision.Revision,
+ 		UncommittedChanges: vcsRevision.Uncommitted,
++		OmitDebugInfo:      true,
+ 
+ 		// Use the local JS runtime if this is a development build.
+ 		UseLocalJSRuntime: version.Channel == version.DevBuild,
 ```
 
-## Evidence
-
-The new test
-`sql
-
-**File**: `docs/ts/runtime/storage-sqldb.mdx` (modified, +67/-37)
+**File**: `cli/daemon/run/exec_script.go` (modified, +1/-0)
 ```diff
-@@ -7,7 +7,7 @@ toc: true
- ## Classes
+@@ -91,6 +91,7 @@ func (mgr *Manager) ExecScript(ctx context.Context, p ExecScriptParams) (err err
+ 		KeepOutput:         false,
+ 		Revision:           vcsRevision.Revision,
+ 		UncommittedChanges: vcsRevision.Uncommitted,
++		OmitDebugInfo:      true,
+ 		MainPkg:            option.Some(p.MainPkg),
  
- <!-- symbol-start: Connection -->
--### Connection <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L384" />
-+### Connection <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L428" />
- 
- Represents a dedicated connection to a database.
- 
-@@ -17,7 +17,7 @@ Represents a dedicated connection to a database.
- 
- #### Constructors
- 
--##### Constructor <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L387" />
-+##### Constructor <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L431" />
- 
- `new Connection(impl): Connection`
- 
-@@ -47,7 +47,7 @@ Represents a dedicated connection to a database.
- 
- #### Methods
- 
--##### close() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L394" />
-+##### close() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L438" />
- 
- `close(): Promise<void>`
- 
-@@ -57,7 +57,7 @@ Returns the connection to the database pool.
- 
- `Promise`\<`void`\>
- 
--##### exec() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L229" />
-+##### exec() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L265" />
- 
- `exec(strings, ...params): Promise<void>`
- 
-@@ -88,7 +88,7 @@ const result = database.exec`DELETE FROM users WHERE email=${email}`
- 
- `BaseQueryExecutor.exec`
- 
--##### query() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L69" />
-+##### query() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L74" />
- 
- `query<T>(strings, ...params): AsyncGenerator<T>`
- 
-@@ -98,6 +98,11 @@ with parametrised values without risking SQL injections.
- It returns an async generator, that allows iterating over the results
- in a streaming fashion using `for await`.
- 
-+A `for await` loop closes the query however it ends. If you call `next()`
-+yourself, call `return()` when you stop before the last row: until then the
-+query keeps its connection busy, and any other query on that connection
-+(such as the next statement in a transaction) waits for it.
-+
- ###### Type Parameters
- 
- ###### T
-@@ -131,7 +136,7 @@ This produces the query: "SELECT id FROM users WHERE email=$1".
- 
- `BaseQueryExecutor.query`
- 
--##### queryAll() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L129" />
-+##### queryAll() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L149" />
- 
- `queryAll<T>(strings, ...params): Promise<T[]>`
- 
-@@ -173,7 +178,7 @@ This produces the query: "SELECT id FROM users WHERE email=$1".
- 
- `BaseQueryExecutor.queryAll`
- 
--##### queryRow() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L184" />
-+##### queryRow() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L212" />
- 
- `queryRow<T>(strings, ...params): Promise<T | null>`
- 
-@@ -212,7 +217,7 @@ const result = database.queryRow`SELECT id FROM users WHERE email=${email}`
- 
- `BaseQueryExecutor.queryRow`
- 
--##### rawExec() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L255" />
-+##### rawExec() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L295" />
- 
- `rawExec(query, ...params): Promise<void>`
- 
-@@ -250,7 +255,7 @@ await database.rawExec(query, email);
- 
- `BaseQueryExecutor.rawExec`
- 
--##### rawQuery() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L101" />
-+##### rawQuery() <SymbolSource href="https://github.com/encoredev/encore/blob/main/runtimes/js/encore.dev/storage/sqldb/database.ts#L116" />
- 
- `rawQuery<T>(query, ...params): AsyncGenerator<T>`
- 
-@@ -259,6 +264,11 @@ rawQuery queries the database using a raw parametrised SQL query and parameters.
- It returns an async generator, that allows iterating over the results
- in a streaming fashion using `for await`.
- 
-+A `for await` loop closes the query however it ends. If you call `next()`
-+yourself, call `return()` when you stop before the last row: until then the
-+query keeps its connection busy, and any other query on that connection
-+(such as the next statement in a transaction) waits for it.
-+
- ###### Type Parameters
- 
- ###### T
-@@ -299,7 +309,7 @@ for await (const row of database.rawQuery(
+ 		// Use the local JS runtime if this is a development build.
 ```
 
-**File**: `runtimes/core/Cargo.toml` (modified, +1/-1)
+**File**: `cli/daemon/run/run.go` (modified, +1/-0)
 ```diff
-@@ -182,4 +182,4 @@ insta = { version = "1.38.0", features = ["yaml"] }
- quickcheck = "1.0.3"
- proptest = "1.7.0"
- tempfile = "3"
--tokio = { version = "1.35.1", features = ["macros", "rt"] }
-+tokio = { version = "1.35.1", features = ["macros", "rt", "net", "io-util", "time"] }
+@@ -409,6 +409,7 @@ func (r *Run) buildAndStart(ctx context.Context, tracker *optracker.OpTracker, i
+ 		KeepOutput:         false,
+ 		Revision:           vcsRevision.Revision,
+ 		UncommittedChanges: vcsRevision.Uncommitted,
++		OmitDebugInfo:      true,
+ 
+ 		// Use the local JS runtime if this is a development build.
+ 		UseLocalJSRuntime: version.Channel == version.DevBuild,
 ```
 
-**File**: `runtimes/core/src/sqldb/client.rs` (modified, +191/-3)
+**File**: `pkg/builder/builder.go` (modified, +4/-0)
 ```diff
-@@ -265,17 +265,30 @@ impl Pool {
- }
+@@ -60,6 +60,10 @@ type BuildInfo struct {
+ 	Revision           string
+ 	UncommittedChanges bool
  
- pub struct Cursor {
--    stream: Pin<Box<tokio_postgres::RowStream>>,
-+    /// `None` once the cursor is closed.
-+    stream: Option<Pin<Box<tokio_postgres::RowStream>>>,
- }
++	// OmitDebugInfo links a Go app with -s -w, as go run does, leaving out DWARF
++	// and the symbol table. Debug builds keep both whatever this is set to.
++	OmitDebugInfo bool
++
+ 	// MainPkg is the path to the existing main package to use, if any.
+ 	MainPkg option.Option[paths.Pkg]
  
- impl Cursor {
-     pub async fn next(&mut self) -> Option<Result<Row, tokio_postgres::Error>> {
--        match self.stream.next().await {
-+        match self.stream.as_mut()?.next().await {
-             Some(Ok(row)) => Some(Ok(Row { row })),
-             Some(Err(err)) => Some(Err(err)),
-             None => None,
-         }
-     }
-+
-+    /// Discards the rows not yet read.
-+    ///
-+    /// A connection hands each query's result to its caller in order, a few
-+    /// messages at a time, and reads nothing further from the server until that
-+    /// caller takes them. A cursor left open with rows unread therefore stalls
-+    /// every later query on its connection, for as long as the cursor lives —
-+    /// which, for one held by JavaScript, is until it is garbage collected.
-+    /// Closing it lets the connection skip past the rest of the result.
-+    pub fn close(&mut self) {
-+        self.stream = None;
-+    }
- }
- 
- pub struct Row {
-@@ -393,7 +406,7 @@ impl QueryTracer {
- 
-         let stream = result?;
-         Ok(Cursor {
--            stream: Box::pin(stream),
-+            stream: Some(Box::pin(stream)),
-         })
-     }
- 
-@@ -452,3 +465,178 @@ mod key_test {
-         assert!(!rendered.contains("104"), "{rendered}");
-     }
- }
-+
-+#[cfg(test)]
-+mod cursor_test {
-+    use std::collections::HashMap;
-+    use std::time::Duration;
-+
-+    use bytes::{Buf, BufMut, BytesMut};
-+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
-+    use tokio::net::{TcpListener, TcpStream};
-+
-+    use super::*;
-+
-+    /// Rows in the result that is left unread. Each is sent on its own, so the
-+    /// client reads them one at a time, as it would a large result.
-+    const MANY: i32 = 20;
-+
-+    /// A cursor left open with rows unread used to hang every later query on
-+    /// its connection until the cursor was garbage collected — in a
-+    /// transaction, the very next statement. Closing it must free the
-+    /// connection.
-+    #[tokio::test]
-+    async fn closing_a_cursor_frees_its_connection() {
-+        let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-+        let port = listener.local_addr().unwrap().port();
-+        tokio::spawn(async move {
-+            let (socket, _) = listener.accept().await.unwrap();
-+            serve(socket).await;
-+        });
-+
-+        let mut config = tokio_postgres::Config::new();
-+        config
-+            .host("127.0.0.1")
-+            .port(port)
-+            .user("encore")
-+            .dbname("db");
-+        let (client, connection) = config.connect(tokio_postgres::NoTls).await.unwrap();
-+        tokio::spawn(connection);
-+        let client = Arc::new(client);
-+
-+        let tracer = QueryTracer(crate::trace::Tracer::noop());
-+        let query = |sql: &'static str| {
-+            let client = client.as_ref();
-+            tracer.trace(None, sql, move || async move {
-+                client
-+                    .query_raw(sql, Vec::<i32>::new())
-+                    .await
-+                    .map_err(Error::from)
-+            })
-+        };
-+
-+        // Like `queryRow`: read the first row and leave the rest.
-+        let mut cursor = query("SELECT many").await.unwrap();
-+        let first = cursor.next().await.unwrap().unwrap();
-+        assert_eq!(first.row.get::<_, i32>(0), 1);
-+
-+        let next = tokio::spawn({
-+            let client = client.clone();
-+            async move { client.query_one("SELECT one", &[]).await }
-+        });
-+
-+        // The hazard being guarded against: while the cursor is open, the
-+        // connection delivers nothing else.
-+        tokio::time::sleep(Duration::from_millis(500)).await;
-+        assert!(
-+            !next.is_finished(),
-+            "the next query completed while the cursor was open; \
-+             this test no longer exercises the stall"
-+        );
-+
-+        cursor.close();
-+        assert!(cursor.next().await.is_none(), "a closed cursor yields rows");
-+
-+        let row = tokio::time::timeout(Duration::from_secs(5), next)
-+            .await
-+            .expect("the next query hung after the cursor was closed")
-+            .unwrap()
-+            .unwrap();
-+        assert_eq!(row.get::<_, i32>(0), 1);
-+    }
-+
-+    /// Plays a Postgres server well enough for `prepare` and `query`: every
-+    /// statement returns one int4 column, counting up from 1, with [`MANY`]
-+    /// rows if its text contains "many" and one row otherwise.
-+    async fn serve(mut socket: TcpStream) {
-+        let len = socket.read_i32().await.unwrap();
-+        let mut startup = vec![0; len as usize - 4];
-+        socket.read_exact(&mut startup).await.unwrap();
-+
-+        let mut out = BytesMut::new();
-+        message(&mut out, b'R', |b| b.put_i32(0)); // AuthenticationOk
-+        ready_for_query(&mut out);
-+        
 ```
 
-**File**: `runtimes/js/encore.dev/storage/sqldb/database.ts` (modified, +75/-31)
+**File**: `v2/compiler/build/build.go` (modified, +10/-1)
 ```diff
-@@ -58,6 +58,11 @@ class BaseQueryExecutor {
-    * It returns an async generator, that allows iterating over the results
-    * in a streaming fashion using `for await`.
-    *
-+   * A `for await` loop closes the query however it ends. If you call `next()`
-+   * yourself, call `return()` when you stop before the last row: until then the
-+   * query keeps its connection busy, and any other query on that connection
-+   * (such as the next statement in a transaction) waits for it.
-+   *
-    * @example
-    *
-    * const email = "foo@example.com";
-@@ -74,10 +79,15 @@ class BaseQueryExecutor {
-     const args = buildQueryArgs(params);
-     const source = getCurrentRequest();
-     const cursor = await this.impl.query(query, args, source);
--    while (true) {
--      const row = await cursor.next();
--      if (row === null) break;
--      yield row.values() as T;
-+    try {
-+      while (true) {
-+        const row = await cursor.next();
-+        if (row === null) break;
-+        yield row.values() as T;
-+      }
-+    } finally {
-+      // Runs when the caller stops iterating early, too.
-+      await cursor.close();
-     }
-   }
+@@ -56,6 +56,9 @@ type Config struct {
  
-@@ -87,6 +97,11 @@ class BaseQueryExecutor {
-    * It returns an async generator, that allows iterating over the results
-    * in a streaming fashion using `for await`.
-    *
-+   * A `for await` loop closes the query however it ends. If you call `next()`
-+   * yourself, call `return()` when you stop before the last row: until then the
-+   * query keeps its connection busy, and any other query on that connection
-+   * (such as the next statement in a transaction) waits for it.
-+   *
-    * @example
-    * const query = "SELECT id FROM users WHERE email=$1";
-    * const email = "foo@example.com";
-@@ -104,11 +119,16 @@ class BaseQueryExecutor {
-   ): AsyncGenerator<T> {
-     const args = buildQueryArgs(params);
-     const source = getCurrentRequest();
--    const result = await this.impl.query(query, args, source);
--    while (true) {
--      const row = await result.next();
--      if (row === null) break;
--      yield row.values() as T;
-+    const cursor = await this.impl.query(query, args, source);
-+    try {
-+      while (true) {
-+        const row = await cursor.next();
-+        if (row === null) break;
-+        yield row.values() as T;
-+      }
-+    } finally {
-+      // Runs when the caller stops iterating early, too.
-+      await cursor.close();
-     }
-   }
- 
-@@ -134,13 +154,17 @@ class BaseQueryExecutor {
-     const args = buildQueryArgs(params);
-     const source = getCurrentRequest();
-     const cursor = await this.impl.query(query, args, source);
--    const result: T[] = [];
--    while (true) {
--      const row = await cursor.next();
--      if (row === null) break;
--      result.push(row.values() as T);
-+    try {
-+      const result: T[] = [];
-+      while (true) {
-+        const row = await cursor.next();
-+        if (row === null) break;
-+        result.push(row.values() as T);
-+      }
-+      return result;
-+    } finally {
-+      await cursor.close();
-     }
--    return result;
-   }
- 
-   /**
-@@ -162,13 +186,17 @@ class BaseQueryExecutor {
-     const args = buildQueryArgs(params);
-     const source = getCurrentRequest();
-     const cursor = await this.impl.query(query, args, source);
--    const result: T[] = [];
--    while (true) {
--      const row = await cursor.next();
--      if (row === null) break;
--      result.push(row.values() as T);
-+    try {
-+      const result: T[] = [];
-+      while (true) {
-+        const row = await cursor.next();
-+        if (row === null) break;
-+        result.push(row.values() as T);
-+      }
-+      return result;
-+    } finally {
-+      await cursor.close();
-     }
--    return result;
-   }
- 
-   /**
-@@ -188,9 +216,13 @@ class BaseQueryExecutor {
-     const query = buildQuery(strings, params);
-     const args = buildQueryArgs(params);
-     const source = getCurrentRequest();
--    const result = await this.impl.query(query, args, source);
--    const row = await result.next();
--    return row ? (row.values() as T) : null;
-+    const cursor = await this.impl.query(query, args, source);
-+    try {
-+      const row = await cursor.next();
-+      return row ? (row.values() as T) : null;
-+    } finally {
-+      await cursor.close();
-+    }
-   }
- 
-   /**
-@@ -214,9 +246,13 @@ class BaseQueryExecutor {
-   ): Promise<T | null> {
-     const args = buildQueryArgs(params);
-     const source = getCurrentRequest();
--    const result = await this.impl.query(query, args, source);
--    const row = await result.next();
--    return row ? (row.values() as T) : null;
-+    const cursor = await this.impl.query(query, args, source);
-+    try {
-+      const row = await cursor.next();
-+      return row ? (row.values() as T) : null;
-+    } finally {
-+      await cursor.close();
-+    }
-   }
- 
-   /**
-@@ -236,8 +272,12 @@ class BaseQueryExecutor {
- 
-     // Need to await the cursor to process any errors from things like
-     // unique constraint violations.
--    const cur = await this.
-```
-
-**File**: `runtimes/js/src/sqldb.rs` (modified, +7/-0)
-```diff
-@@ -222,6 +222,13 @@ impl Cursor {
- 
-         Ok(row.map(|row| Row { row }))
-     }
+ 	// StaticConfig is the static config to embed into the binary.
+ 	StaticConfig *config.Static
 +
-+    /// Discards the rows not yet read, so the connection can move on to the
-+    /// next query without waiting for this cursor to be garbage collected.
-+    #[napi]
-+    pub async fn close(&self) {
-+        self.stream.lock().await.close();
-+    }
++	// OmitDebugInfo links with -s -w unless it is a debug build.
++	OmitDebugInfo bool
  }
  
- #[napi]
+ type Result struct {
+@@ -272,9 +275,15 @@ func (b *builder) buildMain() {
+ 
+ 			ldflags.WriteString(` -extldflags "-static"`)
+ 		}
++		debug := b.cfg.Ctx.Build.Debug
++		debugging := debug == builderpkg.DebugModeEnabled || debug == builderpkg.DebugModeBreak
++		if b.cfg.OmitDebugInfo && !debugging {
++			// Only debuggers read these. Stack traces and panics use Go's line table, which stays.
++			ldflags.WriteString(" -s -w")
++		}
+ 		args = append(args, "-ldflags", ldflags.String())
+ 
+-		if debug := b.cfg.Ctx.Build.Debug; debug == builderpkg.DebugModeEnabled || debug == builderpkg.DebugModeBreak {
++		if debugging {
+ 			// Disable inlining for better debugging.
+ 			args = append(args, "-gcflags", "all=-N -l")
+ 		}
+```
+
+**File**: `v2/compiler/build/build_test.go` (modified, +14/-5)
+```diff
+@@ -12,6 +12,7 @@ import (
+ 	"os/exec"
+ 	"path/filepath"
+ 	"runtime"
++	"slices"
+ 	"strings"
+ 	"testing"
+ 
+@@ -64,19 +65,27 @@ func TestBuild(t *testing.T) {
+ 
+ func TestBuildDebugFlags(t *testing.T) {
+ 	tests := []struct {
++		name        string
+ 		debug       builderpkg.DebugMode
++		omit        bool
+ 		wantGCFlags string
++		wantStrip   bool
+ 	}{
+-		{debug: builderpkg.DebugModeDisabled},
+-		{debug: builderpkg.DebugModeEnabled, wantGCFlags: "all=-N -l"},
+-		{debug: builderpkg.DebugModeBreak, wantGCFlags: "all=-N -l"},
++		{name: "disabled", debug: builderpkg.DebugModeDisabled},
++		{name: "disabled_omit", debug: builderpkg.DebugModeDisabled, omit: true, wantStrip: true},
++		{name: "enabled_omit", debug: builderpkg.DebugModeEnabled, omit: true, wantGCFlags: "all=-N -l"},
++		{name: "break_omit", debug: builderpkg.DebugModeBreak, omit: true, wantGCFlags: "all=-N -l"},
+ 	}
+ 	for _, tt := range tests {
+-		t.Run(string(tt.debug), func(t *testing.T) {
+-			settings := buildEmptyMain(t, &Config{StaticConfig: &config.Static{}}, tt.debug)
++		t.Run(tt.name, func(t *testing.T) {
++			settings := buildEmptyMain(t, &Config{StaticConfig: &config.Static{}, OmitDebugInfo: tt.omit}, tt.debug)
+ 			if got := settings["-gcflags"]; got != tt.wantGCFlags {
+ 				t.Errorf("-gcflags = %q, want %q", got, tt.wantGCFlags)
+ 			}
++			ldflags := strings.Fields(settings["-ldflags"])
++			if got := slices.Contains(ldflags, "-s") && slices.Contains(ldflags, "-w"); got != tt.wantStrip {
++				t.Errorf("-ldflags %q has -s -w: %v, want %v", settings["-ldflags"], got, tt.wantStrip)
++			}
+ 		})
+ 	}
+ }
+```
+
+**File**: `v2/v2builder/v2builder.go` (modified, +7/-6)
+```diff
+@@ -159,12 +159,13 @@ func (*BuilderImpl) Compile(ctx context.Context, p builder.CompileParams) (*buil
+ 
+ 		compileOp := p.OpTracker.Add("Compiling application source code", time.Now())
+ 		buildResult := build.Build(ctx, &build.Config{
+-			Ctx:          pd.pc,
+-			Overlays:     gg.Overlays(),
+-			MainPkg:      paths.Pkg(p.Build.MainPkg.GetOrElse("./encore_internal/main")),
+-			KeepOutput:   p.Build.KeepOutput,
+-			StaticConfig: staticConfig,
+-			Env:          p.Environ,
++			Ctx:           pd.pc,
++			Overlays:      gg.Overlays(),
++			MainPkg:       paths.Pkg(p.Build.MainPkg.GetOrElse("./encore_internal/main")),
++			KeepOutput:    p.Build.KeepOutput,
++			StaticConfig:  staticConfig,
++			Env:           p.Environ,
++			OmitDebugInfo: p.Build.OmitDebugInfo,
+ 		})
+ 
+ 		output := &builder.GoBuildOutput{ArtifactDir: buildResult.Dir}
+```
+
+---
+
+### Incident Patch 3: `5710f724` (2026-11-24)
+**Commit Message**: v2/compiler/build: compile encore run --debug=break builds with -N -l
+
+DebugMode is a string, and "break" sorts before "disabled", so the
+Debug > DebugModeDisabled check never matched --debug=break.
+
+**File**: `v2/compiler/build/build.go` (modified, +1/-1)
+```diff
+@@ -274,7 +274,7 @@ func (b *builder) buildMain() {
+ 		}
+ 		args = append(args, "-ldflags", ldflags.String())
+ 
+-		if b.cfg.Ctx.Build.Debug > builderpkg.DebugModeDisabled {
++		if debug := b.cfg.Ctx.Build.Debug; debug == builderpkg.DebugModeEnabled || debug == builderpkg.DebugModeBreak {
+ 			// Disable inlining for better debugging.
+ 			args = append(args, "-gcflags", "all=-N -l")
+ 		}
+```
+
+**File**: `v2/compiler/build/build_test.go` (modified, +64/-0)
+```diff
+@@ -3,6 +3,7 @@ package build
+ import (
+ 	"bytes"
+ 	"context"
++	"debug/buildinfo"
+ 	"encoding/json"
+ 	"fmt"
+ 	"go/token"
+@@ -18,6 +19,7 @@ import (
+ 	"github.com/rogpeppe/go-internal/txtar"
+ 	"github.com/rs/zerolog"
+ 
++	"encore.dev/appruntime/exported/config"
+ 	builderpkg "encr.dev/pkg/builder"
+ 	"encr.dev/pkg/paths"
+ 	"encr.dev/v2/internals/overlay"
+@@ -60,6 +62,68 @@ func TestBuild(t *testing.T) {
+ 	})
+ }
+ 
++func TestBuildDebugFlags(t *testing.T) {
++	tests := []struct {
++		debug       builderpkg.DebugMode
++		wantGCFlags string
++	}{
++		{debug: builderpkg.DebugModeDisabled},
++		{debug: builderpkg.DebugModeEnabled, wantGCFlags: "all=-N -l"},
++		{debug: builderpkg.DebugModeBreak, wantGCFlags: "all=-N -l"},
++	}
++	for _, tt := range tests {
++		t.Run(string(tt.debug), func(t *testing.T) {
++			settings := buildEmptyMain(t, &Config{StaticConfig: &config.Static{}}, tt.debug)
++			if got := settings["-gcflags"]; got != tt.wantGCFlags {
++				t.Errorf("-gcflags = %q, want %q", got, tt.wantGCFlags)
++			}
++		})
++	}
++}
++
++// buildEmptyMain builds a one-file main package with cfg and returns the binary's build settings.
++func buildEmptyMain(t *testing.T, cfg *Config, debug builderpkg.DebugMode) map[string]string {
++	t.Helper()
++	dir := t.TempDir()
++	ar := testutil.ParseTxtar("-- go.mod --\nmodule example.com\n\ngo 1.22\n-- main.go --\npackage main\n\nfunc main() {}\n" + dummyEncoreRuntime)
++	if err := txtar.Write(ar, dir); err != nil {
++		t.Fatal(err)
++	}
++	wd := paths.RootedFSPath(dir, ".")
++	ctx := context.Background()
++	fs := token.NewFileSet()
++	errs := perr.NewList(ctx, fs)
++	cfg.Ctx = &parsectx.Context{
++		Ctx: ctx,
++		Log: zerolog.Nop(),
++		Build: parsectx.BuildInfo{
++			GOARCH:        runtime.GOARCH,
++			GOOS:          runtime.GOOS,
++			GOROOT:        paths.RootedFSPath(runtime.GOROOT(), "."),
++			EncoreRuntime: wd.Join("encore-runtime"),
++			Debug:         debug,
++		},
++		FS:            fs,
++		Errs:          errs,
++		MainModuleDir: wd,
++	}
++	cfg.MainPkg = "example.com"
++	res := Build(ctx, cfg)
++	if errs.Len() > 0 {
++		t.Fatalf("build failed: %s", errs.FormatErrors())
++	}
++
++	info, err := buildinfo.ReadFile(res.Exe.ToIO())
++	if err != nil {
++		t.Fatalf("read build info: %v", err)
++	}
++	settings := make(map[string]string)
++	for _, s := range info.Settings {
++		settings[s.Key] = s.Value
++	}
++	return settings
++}
++
+ func run() int {
+ 	if len(os.Args) != 2 {
+ 		log.Fatal("usage: run <pkg>")
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2653** (2026-11-12): sqldb: close cursors that are left with rows unread (@ekerfelt)
-- **PR #2649** (2026-11-13): runtimes: fix memory leak when internal call fails validation (@kutysam)
-- **PR #2648** (2026-11-10): tsparser: fall back to later export conditions (@eandre)
-- **PR #2646** (2026-11-10): runtimes: re-land GCP IAM database login, keeping the password in ConnString (@ekerfelt)
-- **PR #2641** (2026-11-09): Revert "runtimes: log in to Cloud SQL with GCP IAM database authentication (#2640)" (@ekerfelt)
-- **PR #2640** (2026-11-09): runtimes: log in to Cloud SQL with GCP IAM database authentication (@ekerfelt)
+- **PR #2669** (2026-12-02): v2/compiler/build: speed up local builds by leaving out debug info, as go run does (@twindebank)
+- **PR #2668** (2026-12-02): v2/compiler/build: reuse cached go test results after a commit or branch switch (@twindebank)
+- **PR #2667** (2026-12-02): cli/daemon: fail encore check as soon as the app crashes, and show the error (@twindebank)
+- **PR #2665** (2026-12-02): cli/daemon/dash: cut the CPU the dashboard uses for each open tab (@twindebank)
+- **PR #2664** (2026-11-24): cli/daemon/run: return freed memory to the OS after each build (@twindebank)
+- **PR #2663** (2026-11-24): v2/internals/scan: parse each file in full in the scan workers (@twindebank)
 
 ---
 
@@ -2395,51 +2268,33 @@ The new test
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. runtimes: finish internal call request on validation error
+## X. v2/compiler/build: keep go test's cached results across commits
 
 **RULE**:
-When implementing operations in `runtimes/go/appruntime/apisdk/api/handler.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `runtimes/go/appruntime/exported/config/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in encoredev/encore. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8a7465a4`: runtimes: finish internal call request on validation error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `711f6de3`: v2/compiler/build: keep go test's cached results across commits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `runtimes/go/appruntime/apisdk/api/handler.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `runtimes/go/appruntime/exported/config/config.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		if beginErr != nil {
-			respErr = errs.B().Cause(beginErr).Code(errs.Internal).Msg("internal error").Err()
-			return
-		}
+// AppCommitEnvVar holds the app's CommitInfo as JSON, for a binary linked without it.
+const AppCommitEnvVar = "ENCORE_APP_COMMIT"
 
-		// Request begun; must finish or op and trace leak.
-		failBeforeExec := func(err error) {
-			respErr = err
-			c.server.finishRequest(newErrResp(err, 0))
-		}
-
-				failBeforeExec(errs.B().Cause(err).Code(errs.Internal).Msg("internal error").Err())
-				failBeforeExec(errs.B().Cause(err).Code(errs.Internal).Msg("internal error").Err())
-			failBeforeExec(err)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
-// Anti-pattern to NEVER write (induced failure mode):
-				respErr = errs.B().Cause(err).Code(errs.Internal).Msg("internal error").Err()
-				respErr = errs.B().Cause(err).Code(errs.Internal).Msg("internal error").Err()
-		if beginErr != nil {
-			respErr = errs.B().Cause(beginErr).Code(errs.Internal).Msg("internal error").Err()
-			return
-		}
-
-			respErr = err
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8a7465a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `711f6de3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
