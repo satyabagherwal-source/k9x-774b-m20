@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T15:44:42.896Z",
+  "last_updated": "2026-12-02T15:55:36.605Z",
   "total_records": 3164,
   "domains": {
     "A": {
@@ -8979,8 +8979,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "fa672e39dd7c9e3123639a3b19e3ce015011d138cd131edff98ff987981aa8fc",
-      "created_at": "2026-12-02T15:44:42.896Z"
+      "content_hash": "d93d10218c1497bd84baeb5f52843546d06a62271a8be8e6a635c43f4542f703",
+      "created_at": "2026-12-02T15:55:36.605Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9897,8 +9897,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "9c73b1d7f52897629b2968a4256480b69de0650f5b4c6600f030a57cbb233876",
-      "created_at": "2026-12-02T15:44:41.089Z"
+      "content_hash": "65c496d26a8372fc9f2253218e5459bc3c5c29372010f04de977a42701cdf656",
+      "created_at": "2026-12-02T15:55:34.734Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -17005,8 +17005,8 @@
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "da294a68ab60eed99ca80c0e41aec8ca3b83b3a8e3a96992ba2b84611229ea58",
-      "created_at": "2026-12-01T13:23:30.897Z"
+      "content_hash": "47d3386af34664d149430c5814da98cc1e69b44031e7e54f5ea68238d3a5c25c",
+      "created_at": "2026-12-02T15:55:25.865Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -19496,8 +19496,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "5eef93022490811e48b6dd44481335cbc58fbd187b592757118781f6c66394f0",
-      "created_at": "2026-12-01T13:23:46.649Z"
+      "content_hash": "b6931f37b15cbc4fb5de2f42052d970e7c17c615a6aff4fbf19aabccd3ebe9fb",
+      "created_at": "2026-12-02T15:55:32.951Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",

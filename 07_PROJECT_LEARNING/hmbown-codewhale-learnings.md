@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
-> **Source Version**: `06a7cb0a`  
+> **Source Version**: `f1d67379`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T13:23:28.822Z  
+> **Timestamp**: 2026-12-02T15:55:23.368Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T13:23:28.815Z  
+> **Harvest Timestamp**: 2026-12-02T15:55:23.248Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41219 stars
+- **Stars / Engagement**: 41212 stars
 
 ---
 
@@ -1874,11 +1874,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7634** (2026-12-01): **fix(telegram): preserve Markdown link examples in inline code**
-  *Symptoms*: ## Summary  The Telegram bridge preserves Markdown link examples inside inline code. A link outside the code span remains a Telegram link.  ## Reproduction  An assistant reply contains the following text.  ```text Use `[Guide](https://example.invalid/literal)` literally. [Docs](https://example.invalid/real). ```  The previous bridge sent a placeholder where the example belonged. The fixed bridge sent the following Telegram `sendMessage` body.  ```text Use `[Guide](https://example.invalid/literal)` literally\. [Docs](https://example.invalid/real)\. ```  ## Validation  - Ran the bridge entry point with loopback Telegram and Runtime endpoints and compared the outgoing MarkdownV2 payload before and after the fix. - Telegram bridge tests passed 44/44. Shared bridge tests passed 82, with one skipped. - `scripts/preflight.sh --check` and `git diff --check` passed. 
+- **Issue #7639** (2026-12-01): **fix(wecom): finish the open preview on observation timeout**
+  *Symptoms*: ## Problem  When WeCom has already shown part of a turn and observation times out, the bridge sends the timeout notice as a separate reply. The original preview still waits for a finish frame.  ## Change  Pass the accumulated reply through the existing WeCom stream finalizer on timeout. It keeps the partial answer, appends the timeout notice and finishes the same stream ID. This uses the existing message size limit and splitting behavior.  ## Verification  - Ran the shipping bridge against a loopback Runtime that emitted `Partial answer` and kept the event stream open past a one-second timeout. The old bridge left the preview unfinished. The fixed bridge sent `finish: true` on the same ID with the partial answer and timeout notice. - Ran all six chat bridge suites. 242 tests passed and one was skipped. An earlier shared approval fixture failure did not reproduce on the base or on either candidate rerun. - Ran `scripts/preflight.sh --check`, `node --check` on both changed modules and `git diff --check`. 
 
-- **Issue #7632** (2026-12-01): **fix(bridge): accept named choices in multi-select answers**
-  *Symptoms*: ## What and why  Chat bridges tell users they can answer questions in words. For a multi-select question with `Inspect files` and `List tests`, the reply `/answer Inspect files, List tests` repeats the question instead of selecting both choices. The shared parser now accepts comma-separated option names for multi-select questions. It resolves numeric replies and exact single option names first, so an option named `Open, then close` still works as one choice.  ## Where this came from  Independently reproduced with the running Telegram bridge and a local Runtime question fixture.  ## How I tested it  - Before the fix the bridge printed the question twice and submitted zero answers. After the fix it printed the question once, sent both choices together in one request, and confirmed `Answer sent`. - The regression covers English and Chinese commas, case-insensitive labels, numeric replies, an exact label containing a comma, unknown options and a single-select question. Bridge suites passed 126 tests with one skip. Syntax, whitespace and contribution preflight passed. 
+- **Issue #7638** (2026-12-01): **fix(runtime-sdk): honor the last SSE event and valid ID**
+  *Symptoms*: ## What and why  The Runtime SDK now uses the last `event` and last valid `id` when an SSE frame repeats those fields. Previously the first fields could give a Fleet event an earlier status and replay cursor. The parser also ignores IDs containing NUL, as EventSource does.  ## Where this came from  In a loopback Fleet stream, one frame declared `fleet.worker.heartbeat` with ID `fev1_previous`, then `fleet.worker.exited` with ID `fev1_exit`. The old SDK reported the heartbeat and earlier ID. Native EventSource and the updated SDK both report `fleet.worker.exited` with `fev1_exit`.  ## How I tested it  - Ran the regression against the original code and observed the earlier event and cursor. - Replayed the same data over loopback to both SDK versions and native EventSource, including a trailing invalid ID. - `npm --prefix npm/runtime-sdk test` passed 29 tests, syntax validation, and TypeScript checks. - `scripts/preflight.sh --check` passed.  ## Checklist  - [x] Focused fix based on current `main`. - [x] Formatting and regression checks passed. - [x] Feature registry and documentation changes are N/A for this parser correction. - [x] The commit includes the `Behaviour` line. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1895,536 +1895,824 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0f33702b` (2026-12-01)
-**Commit Message**: web: add trust/security aliases, zh-CN/zh-Hans locale folding, and changelog nav link
+### Incident Patch 1: `f1d67379` (2026-12-02)
+**Commit Message**: No-behaviour-change: require the Fleet denial-stop receipt
 
-Behaviour: /security and /trust 404ed, /zh-CN and /zh-Hans fell through to /en/zh-CN/... 404s, prototype-key segments like /constructor could hit Object.prototype in route/locale lookups, and primary navigation omitted /changelog -> /security and /trust permanently redirect (308) to /<locale>/docs/trust, /zh-CN and /zh-Hans (case-insensitive, including subpaths) fold onto /zh with 308 via Map lookup, routeRedirect guards PERMANENT_ROUTE_REDIRECTS with Object.hasOwn, and /<locale>/changelog is included in primary nav with concise es/fr/it labels fitting the 992px lg hit-target floor.
+Hosted Linux job 143445795434 settled the actor in 1.29s. Fleet correctly preserves FLEET_NO_PROGRESS_STOP after repeated permission denials. Assert that authoritative failed status and make the fixture final report describe its blocked work. Keep the parent receipts, model calls and physical denial checks.
 
-Checks:
-- npm --prefix web test: 10 passed; 0 failed (node --test); 1345 passed; 0 failed (93/93 vitest files)
-- npm --prefix web run check:facts: OK
-
-**File**: `web/lib/docs-ia.test.ts` (modified, +1/-1)
+**File**: `crates/engine/src/core/engine/tests/child_host.rs` (modified, +6/-2)
 ```diff
-@@ -208,7 +208,7 @@ describe("navigation parity and accessibility", () => {
-     const reference = buildNavLinks("en", getChrome("en")).map((l) =>
-       l.href.replace(/^\/en\//, ""),
+@@ -2303,7 +2303,9 @@ async fn child_auto_review_blocks_propagate_to_parent_without_retry_grant_or_pau
+             r#"{"risk_level":"high","decision":"deny","reason":"third block no pause"}"#,
+         )
+     });
+-    mock.push_factory(|_| canned::simple_text_turn("Child completed after blocks."));
++    mock.push_factory(|_| {
++        canned::simple_text_turn("No changes made. The requested actions were denied.")
++    });
+ 
+     core.model_client = Some(mock.clone());
+     core.install_child_job(job.clone(), Vec::new()).unwrap();
+@@ -2342,7 +2344,9 @@ async fn child_auto_review_blocks_propagate_to_parent_without_retry_grant_or_pau
+     }
+     assert_eq!(
+         result.status,
+-        crate::tools::subagent::SubAgentStatus::Completed
++        crate::tools::subagent::SubAgentStatus::Failed(
++            crate::core::engine::dispatch::FLEET_NO_PROGRESS_STOP.to_string()
++        )
      );
--    expect(reference).toEqual(["docs", "models", "plugins", "app", "contribute"]);
-+    expect(reference).toEqual(["docs", "models", "plugins", "app", "changelog", "contribute"]);
-     for (const locale of locales) {
-       const links = buildNavLinks(locale, getChrome(locale));
-       expect(
-```
-
-**File**: `web/lib/i18n/dictionaries/es/chrome.ts` (modified, +1/-1)
-```diff
-@@ -55,7 +55,7 @@ export const chrome: ChromeDict = {
-   footerMerch: "Merchandising",
-   footerTerms: "Términos del servicio",
-   footerPrivacy: "Privacidad",
--  footerChangelog: "Registro de cambios",
-+  footerChangelog: "Cambios",
-   footerCanonicalSource: "Fuente canónica: ",
-   footerReleases: " · Lanzamientos: ",
-   footerReleasesLink: "Lanzamientos en GitHub",
-```
-
-**File**: `web/lib/i18n/dictionaries/fr/chrome.ts` (modified, +1/-1)
-```diff
-@@ -59,7 +59,7 @@ export const chrome: ChromeDict = {
-   footerMerch: "Boutique",
-   footerTerms: "Conditions d’utilisation",
-   footerPrivacy: "Confidentialité",
--  footerChangelog: "Journal des modifications",
-+  footerChangelog: "Changements",
-   footerCanonicalSource: "Source canonique : ",
-   footerReleases: " · Versions : ",
-   footerReleasesLink: "Versions GitHub",
-```
-
-**File**: `web/lib/i18n/dictionaries/it/chrome.ts` (modified, +1/-1)
-```diff
-@@ -57,7 +57,7 @@ export const chrome: ChromeDict = {
-   footerMerch: "Merchandise",
-   footerTerms: "Termini di servizio",
-   footerPrivacy: "Privacy",
--  footerChangelog: "Registro delle modifiche",
-+  footerChangelog: "Modifiche",
-   footerCanonicalSource: "Sorgente canonico: ",
-   footerReleases: " · Release: ",
-   footerReleasesLink: "Release di GitHub",
-```
-
-**File**: `web/lib/i18n/links.ts` (modified, +1/-0)
-```diff
-@@ -36,6 +36,7 @@ export function navLinks(locale: string, chrome: ChromeDict): ChromeLink[] {
-     { href: `/${locale}/models`, label: chrome.navModels },
-     { href: `/${locale}/plugins`, label: chrome.navPlugins },
-     { href: `/${locale}/app`, label: chrome.navDesktop },
-+    { href: `/${locale}/changelog`, label: chrome.footerChangelog },
-     { href: `/${locale}/contribute`, label: chrome.navContribute },
-   ];
- }
-```
-
-**File**: `web/lib/i18n/path.ts` (modified, +7/-0)
-```diff
-@@ -10,6 +10,11 @@ import { locales } from "./config";
- 
- const ROUTED = locales as readonly string[];
- 
-+const LOCALE_PATH_ALIASES = new Map<string, string>([
-+  ["zh-cn", "zh"],
-+  ["zh-hans", "zh"],
-+]);
-+
- /**
-  * The routed locale a first path segment names, in canonical casing.
-  *
-@@ -21,6 +26,8 @@ const ROUTED = locales as readonly string[];
- function routedLocale(segment: string | undefined): string | null {
-   if (!segment) return null;
-   const lower = segment.toLowerCase();
-+  const aliased = LOCALE_PATH_ALIASES.get(lower);
-+  if (aliased) return aliased;
-   return ROUTED.find((l) => l.toLowerCase() === lower) ?? null;
- }
- 
-```
-
-**File**: `web/lib/middleware.test.ts` (modified, +32/-0)
-```diff
-@@ -156,6 +156,24 @@ describe("locale prefix", () => {
-     expect(res.status).not.toBe(308);
-     expect(res.headers.get("location")).toBeNull();
-   });
-+
-+  it("folds /zh-CN and /zh-Hans locale path aliases onto /zh with 308", () => {
-+    for (const [path, want] of [
-+      ["/zh-CN", "/zh"],
-+      ["/zh-cn", "/zh"],
-+      ["/zh-Hans", "/zh"],
-+      ["/zh-hans", "/zh"],
-+      ["/zh-CN/install?x=1", "/zh/install?x=1"],
-+      ["/ZH-HANS/docs/guide", "/zh/docs/guide"],
-+    ]) {
-+      const res = middleware(request(`https://codewhale.net${path}`, "codewhale.net"));
-+      expect(res.status, path).toBe(308);
-+      expect(res.headers.get("location"), path).toBe(`https://codewhale.net${want}`);
-+    }
-+    const proto = middleware(request("https://codewhale.net/constructor", "codewhale.net"));
-+    expect(proto.status).toBe(307);
-+    expect(proto.headers.get("location")).toBe("https://codewhale.net/en/constructor");
-+  });
- });
- 
- describe("install aliases (M2, UX-13)", () => {
-@@ -179,13 +197,27 @@ describe("install aliases (M2, UX-13)", () => {
-       ["/zh/download", "/zh/app"],
-       ["/en/pricing", "/en/install"],
-       ["/pt-br/desktop", "/pt-BR/app"],
-+      ["/zh-cn/pricing", "/zh/install"],
-     ]) {
-       const res = middleware(request(`https://codewhale.net${path}`, "codewhale.net"));
-       expect(res.status, path).toBe(307);
-       expect(res.headers.get("location"), path).toBe(`https://codewhale.net${want}`);
-     }
-   });
- 
-+  it("permanently redirects /security and /trust aliases to /docs/trust", () => {
-+    for (const [path, want] of [
-+      ["/security", "/en/docs/trust"],
-+      ["/trust", "/en/docs/trust"],
-+      ["/zh/security", "/zh/docs/trust"],
-+      ["/zh-CN/trust", "/zh/docs/trust"],
-+    ]) {
-+      const res = middleware(request(`https://codewhale.net${path}`, "codewhale.net"));
-+      expect(res.status, path).toBe(308);
-+      expect(res.headers.get("location"), path).toBe(`https://codewhale.net${want}`);
-+    }
-+  });
-+
-   it("leaves deeper paths that merely start with an alias alone", () => {
-     const res = middleware(request("https://codewhale.net/en/docs/pricing", "codewhale.net"));
-     expect(res.headers.get("location")).toBeNull();
-```
-
-**File**: `web/lib/route-redirects.ts` (modified, +5/-2)
-```diff
-@@ -14,6 +14,8 @@ export const PERMANENT_ROUTE_REDIRECTS: Readonly<Record<string, string>> = {
-   runtime: "/docs/runtime-api",
-   constitution: "/docs/constitution",
-   enterprise: "/faq#teams",
-+  security: "/docs/trust",
-+  trust: "/docs/trust",
- };
- 
- export const INSTALL_OR_APP_ROUTES: readonly string[] = ["download"];
-@@ -34,8 +36,9 @@ export function routeRedirect(
-   release: DesktopReleaseFact | null = DESKTOP_RELEASE,
- ): RouteRedirect | null {
-   const key = segment.toLowerCase();
--  const permanent = PERMANENT_ROUTE_REDIRECTS[key];
--  if (permanent !== undefined) return { to: permanent, status: 308 };
-+  if (Object.hasOwn(PERMANENT_ROUTE_REDIRECTS, key)) {
-+    return { to: PERMANENT_ROUTE_REDIRECTS[key], status: 308 };
-+  }
-   if (INSTALL_OR_APP_ROUTES.includes(key)) {
-     return { to: desktopDownload(release) ? "/app" : "/install", status: 307 };
-   }
+     assert_eq!(mock.call_count(), 8);
+     assert!(!dir.path().join(".env").exists());
 ```
 
 ---
 
-### Incident Patch 2: `894a5925` (2026-12-01)
-**Commit Message**: web: fix stale copy/route state, i18n query/hash paths, and search highlight alignment
+### Incident Patch 2: `ea5b31a6` (2026-12-02)
+**Commit Message**: feat(tui): render announced tool cells as Queued until ToolExecutionStarted (L6)
 
-Behaviour: InstallCodeBlock, DocsPreviewPageActions, Ratatui CopyButton, DocsPreviewToc, and MobileMenu retained stale copied/active/open state across prop or route changes (with unmanaged copy timers), i18n path helpers (pathLocale, replacePathLocale, isDocsPath) split on '/' without separating query strings or hashes (causing double-locale nesting on suffixed URLs), and search/highlight helpers (search-utils, doc-search-match, docs-tasks, docs-search, faq-search, docs-preview search-palette) dropped repeated-whitespace normalization or sliced excerpts with lowercased UTF-16 indices after Unicode case-expanding characters -> transient copy, TOC, and mobile-menu state is keyed to prop or pathname identity with cleaned-up timers and no effect-driven setState; i18n path helpers preserve query strings and hashes verbatim; and search/filter/highlight/excerpt helpers collapse repeated whitespace and map Unicode case-folding indices back to source text coordinates.
+Building on d55c27e90c9 (real-dispatch tool clocks and span-split
+removal), tool cells now start in ToolStatus::Queued on ToolCallStarted
+and flip to ToolStatus::Running (with ExecCell.started_at) only when
+ToolExecutionStarted arrives.
 
-Checks:
-- npm --prefix web run prebuild: OK
-- npm --prefix web run check:locales: PASS (check-locales + gt-site check)
-- npm --prefix web
+Changes:
+- Add ToolStatus::Queued and ToolStatus::is_active() in history.rs,
+  rendering Queued with the NEUTRAL glyph, MessageId::ToolStatusQueued,
+  dim ink (TEXT_DIM), and no spinner motion (has_live_motion stays
+  Running-only).
+- Start all announced tool cells in handle_tool_call_started as Queued;
+  add handle_tool_execution_started in tool_routing.rs (wired from
+  EngineEvent::ToolExecutionStarted in event_loop.rs) to flip Queued ->
+  Running and set ExecCell.started_at.
+- Narrow ExecWait to Approval only (delete ExecWait::Queue and the
+  queue half of hold_exec_cards_for_approval), and replace
+  start_exec_card with clear_exec_card_approval_hold in
+  note_human_decision_delivered (apply.rs) so an approved shell returns
+  to Queued until Engine dispatches it.
+- Treat Queued like Running for liveness and interruption/finalisation
+  across active_cell.rs, tool_ro
 
-**File**: `web/components/docs-preview/page-actions.tsx` (modified, +17/-5)
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -1,21 +1,33 @@
- "use client";
- 
--import { useState } from "react";
-+import { useEffect, useRef, useState } from "react";
- import { Icon } from "@/components/icon";
- 
- export function DocsPreviewPageActions({ markdownHref, sourceHref, labels }: { markdownHref: string; sourceHref: string; labels: { copyPage: string; copied: string; viewMarkdown: string; source: string } }) {
--  const [copied, setCopied] = useState(false);
-+  const [copiedHref, setCopiedHref] = useState<string | null>(null);
-+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-+  const copied = copiedHref === markdownHref;
-+
-+  useEffect(
-+    () => () => {
-+      if (timer.current) clearTimeout(timer.current);
-+    },
-+    [],
-+  );
- 
-   const copy = async () => {
-     if (typeof navigator === "undefined" || !navigator.clipboard) return;
-     try {
-       const response = await fetch(markdownHref);
-       if (!response.ok) return;
-       await navigator.clipboard.writeText(await response.text());
--      setCopied(true);
--      setTimeout(() => setCopied(false), 1400);
-+      setCopiedHref(markdownHref);
-+      if (timer.current) clearTimeout(timer.current);
-+      timer.current = setTimeout(() => {
-+        setCopiedHref((current) => (current === markdownHref ? null : current));
-+      }, 1400);
-     } catch {
--      setCopied(false);
-+      setCopiedHref(null);
-     }
-   };
- 
+@@ -121,7 +121,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ - **Action-family telemetry reports canonical per-action names:** `tool_usage` now reports `Git`, `Run`, `Web`, `tasks`, `automation`, and `github` calls under their canonical per-action name (such as `git_status` or `task_gate_run`) instead of the family name.
+ - **A slow verifier no longer holds the turn:** with `background` omitted, `Run` `action: verifiers` starts the built-in gates as background jobs, returns the ones that finish within 30 s and leaves the rest running under their task ids, instead of blocking for up to 10 minutes. Calls with custom commands or a `timeout_ms` still run in the foreground. `level: quick` no longer runs `cargo check --workspace --all-targets` (workflow completion gates still compile Rust), and cancelling a gate kills its process group at once.
+ - **Steering while tools run:** a steer sent during a tool batch skips the calls that have not started and refunds their per-turn budget, and a running read-only call is cancelled and reported as interrupted instead of as never run. Pressing Esc after a steer still drops the steer. Several `tool_search` calls in one response now run alongside the rest of their batch instead of after it.
+-- **Tool lifecycle truth and mid-turn steering:** tool items in the Runtime store stay `queued` until real dispatch (`tool.execution_started`), `exec --output-format stream-json` and TUI session/shell clocks measure execution time excluding queue and approval waits, and unrun skipped/cancelled calls show as `Stopped` in the TUI instead of `Failed`. Steers from any client (TUI, Desktop, mobile, HTTP) now stop running parallel read-only calls, release foreground shell waits, refuse further `execute_tools` / `rlm` nested calls, skip remaining hook/guardian gates, and withdraw unanswered approval cards on owner steer (cancelled receipt, never denied). Dropped unbounded auxiliary review/refutation model calls also record missing-usage rows.
++- **Tool lifecycle truth and mid-turn steering:** tool items in the Runtime store and TUI tool cells stay `queued` (neutral dim glyph, no spinner motion) until real dispatch (`tool.execution_started`), `exec --output-format stream-json` and TUI session/shell clocks measure execution time excluding queue and approval waits, and unrun skipped/cancelled calls show as `Stopped` in the TUI instead of `Failed`. Steers from any client (TUI, Desktop, mobile, HTTP) now stop running parallel read-only calls, release foreground shell waits, refuse further `execute_tools` / `rlm` nested calls, skip remaining hook/guardian gates, and withdraw unanswered approval cards on owner steer (cancelled receipt, never denied). Dropped unbounded auxiliary review/refutation model calls also record missing-usage rows.
+ - `verify` stops after 10 minutes and records its critic request's usage even when the request times out or is cancelled. `Git` status reports the HEAD commit and staged, modified, untracked and conflicted counts, and says when it was limited to a path. `codewhale doctor --brief` works without `--installs`, `codewhale models` prints fetch times as dates, sub-agent rosters call usage complete only after every worker has finished, and the `forget` skill now updates installed copies that were never edited and names both ways to turn memory on. A sub-agent's copy of the MCP status note never includes a server the sub-agent cannot use.
+ - **Verifier auto-backgrounding, steer preemption, accurate tool-running states, and shakeout polish:** `Run { action: "verifiers" }` (`verifiers` card label, separated from `VerifyTool`) no longer runs `cargo check --workspace --all-targets` under `level = "quick"`, auto-backgrounds after 30s, and cancels process trees immediately; `Event::ToolCallStarted` emits per batch so queued `tool_search` calls no longer appear stuck running behind serial barriers or self-conflicting catalog writes; `execute_tools` / `turn_loop` polls `wait_turn_steer()` between batches; `VerifyTool` runs `ReadOnly` with a 120s timeout; `tool_search` preserves fresh query matches under the 16-tool cap; `Git` `status` includes `head_sha` and explicit clean/dirty counts; `codewhale doctor --brief` works standalone; `codewhale models` formats timestamps legibly; sub-agent usage reconciles partial/cancelled workers and configured Fleet routes avoid false `unverified` labels; and `build-lock.py` prints waiting status after 2s contention.
+ - **Verifier auto-backgrounding, steer preemption, accurate tool-running states, and shakeout polish:** `Run { action: "verifiers" }` (`check` family card label, separated from `VerifyTool`) no longer runs `cargo check --workspace --all-targets` under `level = "quick"`, auto-backgrounds after 30s, and cancels process trees immediately; `Event::ToolCallStarted` emits per batch so queued `tool_search` calls no longer appear stuck running behind serial barriers or self-conflicting catalog writes; `e
 ```
 
-**File**: `web/components/docs-preview/search-palette.tsx` (modified, +8/-1)
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -9,7 +9,14 @@ import { highlightSpan } from "@/lib/search-utils";
- interface Labels { search: string; placeholder: string; empty: string; none: string; failed: string; close: string }
+@@ -121,7 +121,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ - **Action-family telemetry reports canonical per-action names:** `tool_usage` now reports `Git`, `Run`, `Web`, `tasks`, `automation`, and `github` calls under their canonical per-action name (such as `git_status` or `task_gate_run`) instead of the family name.
+ - **A slow verifier no longer holds the turn:** with `background` omitted, `Run` `action: verifiers` starts the built-in gates as background jobs, returns the ones that finish within 30 s and leaves the rest running under their task ids, instead of blocking for up to 10 minutes. Calls with custom commands or a `timeout_ms` still run in the foreground. `level: quick` no longer runs `cargo check --workspace --all-targets` (workflow completion gates still compile Rust), and cancelling a gate kills its process group at once.
+ - **Steering while tools run:** a steer sent during a tool batch skips the calls that have not started and refunds their per-turn budget, and a running read-only call is cancelled and reported as interrupted instead of as never run. Pressing Esc after a steer still drops the steer. Several `tool_search` calls in one response now run alongside the rest of their batch instead of after it.
+-- **Tool lifecycle truth and mid-turn steering:** tool items in the Runtime store stay `queued` until real dispatch (`tool.execution_started`), `exec --output-format stream-json` and TUI session/shell clocks measure execution time excluding queue and approval waits, and unrun skipped/cancelled calls show as `Stopped` in the TUI instead of `Failed`. Steers from any client (TUI, Desktop, mobile, HTTP) now stop running parallel read-only calls, release foreground shell waits, refuse further `execute_tools` / `rlm` nested calls, skip remaining hook/guardian gates, and withdraw unanswered approval cards on owner steer (cancelled receipt, never denied). Dropped unbounded auxiliary review/refutation model calls also record missing-usage rows.
++- **Tool lifecycle truth and mid-turn steering:** tool items in the Runtime store and TUI tool cells stay `queued` (neutral dim glyph, no spinner motion) until real dispatch (`tool.execution_started`), `exec --output-format stream-json` and TUI session/shell clocks measure execution time excluding queue and approval waits, and unrun skipped/cancelled calls show as `Stopped` in the TUI instead of `Failed`. Steers from any client (TUI, Desktop, mobile, HTTP) now stop running parallel read-only calls, release foreground shell waits, refuse further `execute_tools` / `rlm` nested calls, skip remaining hook/guardian gates, and withdraw unanswered approval cards on owner steer (cancelled receipt, never denied). Dropped unbounded auxiliary review/refutation model calls also record missing-usage rows.
+ - `verify` stops after 10 minutes and records its critic request's usage even when the request times out or is cancelled. `Git` status reports the HEAD commit and staged, modified, untracked and conflicted counts, and says when it was limited to a path. `codewhale doctor --brief` works without `--installs`, `codewhale models` prints fetch times as dates, sub-agent rosters call usage complete only after every worker has finished, and the `forget` skill now updates installed copies that were never edited and names both ways to turn memory on. A sub-agent's copy of the MCP status note never includes a server the sub-agent cannot use.
+ - **Verifier auto-backgrounding, steer preemption, accurate tool-running states, and shakeout polish:** `Run { action: "verifiers" }` (`verifiers` card label, separated from `VerifyTool`) no longer runs `cargo check --workspace --all-targets` under `level = "quick"`, auto-backgrounds after 30s, and cancels process trees immediately; `Event::ToolCallStarted` emits per batch so queued `tool_search` calls no longer appear stuck running behind serial barriers or self-conflicting catalog writes; `execute_tools` / `turn_loop` polls `wait_turn_steer()` between batches; `VerifyTool` runs `ReadOnly` with a 120s timeout; `tool_search` preserves fresh query matches under the 16-tool cap; `Git` `status` includes `head_sha` and explicit clean/dirty counts; `codewhale doctor --brief` works standalone; `codewhale models` formats timestamps legibly; sub-agent usage reconciles partial/cancelled workers and configured Fleet routes avoid false `unverified` labels; and `build-lock.py` prints waiting status after 2s contention.
+ - **Verifier auto-backgrounding, steer preemption, accurate tool-running states, and shakeout polish:** `Run { action: "verifiers" }` (`check` family card label, separated from `VerifyTool`) no longer runs `cargo check --workspace --all-targets` under `level = "quick"`, auto-backgrounds after 30s, and cancels process trees immediately; `Event::ToolCallStarted` emits per batch so queued `tool_search` calls no longer appear stuck running behind serial barriers or self-conflicting catalog writes; `e
+```
+
+**File**: `crates/tui/src/tui/active_cell.rs` (modified, +29/-8)
+```diff
+@@ -203,32 +203,36 @@ fn mark_running_as_interrupted(cell: &mut HistoryCell) {
+         return;
+     };
+     match tool_cell {
+-        ToolCell::Exec(exec) if exec.status == ToolStatus::Running => {
++        ToolCell::Exec(exec) if exec.status.is_active() => {
+             exec.status = ToolStatus::Stopped;
++            exec.waiting = None;
+         }
+         ToolCell::Exploring(explore) => {
+             for entry in &mut explore.entries {
+-                if entry.status == ToolStatus::Running {
++                if entry.status.is_active() {
+                     entry.status = ToolStatus::Stopped;
+                 }
+             }
+         }
+-        ToolCell::PlanUpdate(plan) if plan.status == ToolStatus::Running => {
++        ToolCell::PlanUpdate(plan) if plan.status.is_active() => {
+             plan.status = ToolStatus::Stopped;
+         }
+-        ToolCell::PatchSummary(patch) if patch.status == ToolStatus::Running => {
++        ToolCell::PatchSummary(patch) if patch.status.is_active() => {
+             patch.status = ToolStatus::Stopped;
+         }
+-        ToolCell::Review(review) if review.status == ToolStatus::Running => {
++        ToolCell::Review(review) if review.status.is_active() => {
+             review.status = ToolStatus::Stopped;
+         }
+-        ToolCell::Mcp(mcp) if mcp.status == ToolStatus::Running => {
++        ToolCell::Mcp(mcp) if mcp.status.is_active() => {
+             mcp.status = ToolStatus::Stopped;
+         }
+-        ToolCell::WebSearch(search) if search.status == ToolStatus::Running => {
++        ToolCell::WebSearch(search) if search.status.is_active() => {
+             search.status = ToolStatus::Stopped;
+         }
+-        ToolCell::Generic(generic) if generic.status == ToolStatus::Running => {
++        ToolCell::DataDisplay(data) if data.status.is_active() => {
++            data.status = ToolStatus::Stopped;
++        }
++        ToolCell::Generic(generic) if generic.status.is_active() => {
+             generic.status = ToolStatus::Stopped;
+         }
+         _ => {}
+@@ -403,4 +407,21 @@ mod tests {
+             "interrupted thinking should stop streaming so the spinner exits"
+         );
+     }
++
++    #[test]
++    fn interrupt_stops_queued_tools_and_clears_approval_hold() {
++        let mut cell = ActiveCell::new();
++        let mut exec = exec_cell("sleep 10");
++        if let HistoryCell::Tool(ToolCell::Exec(ref mut inner)) = exec {
++            inner.status = ToolStatus::Queued;
++            inner.waiting = Some(crate::tui::history::ExecWait::Approval);
++        }
++        cell.push_tool("q-1", exec);
++        cell.mark_in_progress_as_interrupted();
++        let HistoryCell::Tool(ToolCell::Exec(inner)) = &cell.entries()[0] else {
++            panic!("expected exec cell");
++        };
++        assert_eq!(inner.status, ToolStatus::Stopped);
++        assert_eq!(inner.waiting, None);
++    }
+ }
+```
+
+**File**: `crates/tui/src/tui/app.rs` (modified, +2/-2)
+```diff
+@@ -7006,7 +7006,7 @@ impl App {
+                 let HistoryCell::Tool(ToolCell::Generic(tool)) = cell else {
+                     return false;
+                 };
+-                if tool.name != "workflow" || tool.status == ToolStatus::Running {
++                if tool.name != "workflow" || tool.status.is_active() {
+                     return false;
+                 }
+                 let Some(value) = record_of(tool) else {
+@@ -7043,7 +7043,7 @@ impl App {
+             let HistoryCell::Tool(ToolCell::Generic(tool)) = &history[first] else {
+                 return None;
+             };
+-            let still_started = tool.status != ToolStatus::Running
++            let still_started = !tool.status.is_active()
+                 && record_of(tool).is_some_and(|value| {
+                     matches!(
+                         value.get("status").and_then(serde_json::Value::as_str),
+```
+
+**File**: `crates/tui/src/tui/history.rs` (modified, +33/-26)
+```diff
+@@ -326,7 +326,7 @@ impl HistoryCell {
+                 false
+             }
+             HistoryCell::Tool(ToolCell::Exec(exec)) if exec.waiting.is_some() => false,
+-            HistoryCell::Tool(tool) => tool.is_running(),
++            HistoryCell::Tool(tool) => tool.status() == Some(ToolStatus::Running),
+             HistoryCell::User { .. }
+             | HistoryCell::System { .. }
+             | HistoryCell::Error { .. }
+@@ -1029,7 +1029,7 @@ impl ToolCell {
  
- function Marked({ text, query }: { text: string; query: string }) {
--  const span = highlightSpan(text, query.trim().split(/\s+/)[0] ?? "");
-+  const span =
-+    highlightSpan(text, query) ??
-+    query
-+      .trim()
-+      .split(/\s+/)
-+      .map((term) => highlightSpan(text, term))
-+      .find((candidate) => candidate !== null) ??
-+    null;
-   return span ? <>{span.before}<mark>{span.match}</mark>{span.after}</> : <>{text}</>;
+     #[must_use]
+     pub fn is_running(&self) -> bool {
+-        self.status() == Some(ToolStatus::Running)
++        self.status().is_some_and(ToolStatus::is_active)
+     }
+ 
+     #[must_use]
+@@ -1131,6 +1131,7 @@ impl ToolCell {
+ /// Overall status for a tool execution.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum ToolStatus {
++    Queued,
+     Running,
+     Success,
+     Hydrated,
+@@ -1140,10 +1141,16 @@ pub enum ToolStatus {
+     Failed,
  }
  
-```
-
-**File**: `web/components/docs-preview/toc.tsx` (modified, +3/-2)
-```diff
-@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
- export function DocsPreviewToc({ label, headings }: { label: string; headings: readonly { id: string; depth: number; title: string }[] }) {
-   const [current, setCurrent] = useState(headings[0]?.id ?? "");
-   const rail = useRef<HTMLElement>(null);
-+  const active = headings.some((heading) => heading.id === current) ? current : (headings[0]?.id ?? "");
- 
-   useEffect(() => {
-     const targets = headings.map((heading) => document.getElementById(heading.id)).filter((element): element is HTMLElement => element !== null);
-@@ -22,7 +23,7 @@ export function DocsPreviewToc({ label, headings }: { label: string; headings: r
- 
-   useEffect(() => {
-     rail.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest" });
--  }, [current]);
-+  }, [active]);
- 
-   if (headings.length < 2) return null;
-   return (
-@@ -31,7 +32,7 @@ export function DocsPreviewToc({ label, headings }: { label: string; headings: r
-       <ol>
-         {headings.map((heading) => (
-           <li key={heading.id} data-depth={heading.depth}>
--            <a href={`#${heading.id}`} aria-current={heading.id === current ? "location" : undefined}>{heading.title}</a>
-+            <a href={`#${heading.id}`} aria-current={heading.id === active ? "location" : undefined}>{heading.title}</a>
-           </li>
-         ))}
-       </ol>
-```
-
-**File**: `web/components/docs-search.tsx` (modified, +1/-1)
-```diff
-@@ -198,7 +198,7 @@ export function DocsSearch({ locale, compact = false }: { locale: string; compac
-     [q, topicHaystacks],
-   );
-   const filteredFeatures = useMemo(() => q ? FEATURE_CATALOGUE.features.filter((feature) =>
--    [feature.id, feature.name, feature.summary, feature.flag, feature.docs, ...Object.entries(feature.surfaces).flat()].join(" ").toLowerCase().includes(q)
-+    normalizeDocSearchText([feature.id, feature.name, feature.summary, feature.flag, feature.docs, ...Object.entries(feature.surfaces).flat()].filter(Boolean).join(" ")).includes(q)
-   ) : [], [q]);
- 
-   // Group filtered topics by category (preserve DOC_TOPICS order).
-```
-
-**File**: `web/components/faq-search.tsx` (modified, +3/-3)
-```diff
-@@ -4,7 +4,7 @@ import { useState, useMemo, useRef, useCallback, useEffect } from "react";
- import { faqSourceHref } from "@/lib/faq-source";
- import { fill, getFaq } from "@/lib/i18n/dictionaries";
- import { extractText } from "@/lib/react-text";
--import { highlightSpan } from "@/lib/search-utils";
-+import { highlightSpan, normalizeQuery } from "@/lib/search-utils";
- import { isSlashShortcut } from "@/lib/slash-shortcut";
- import { Icon } from "./icon";
- import { WhalePose } from "./whale-pose";
-@@ -58,13 +58,13 @@ export function FaqSearch({
-           extractText(item.a),
-           ...(item.sources ?? []),
-         ];
--        return parts.join(" ").toLowerCase();
-+        return normalizeQuery(parts.join(" "));
-       }),
-     [items],
-   );
- 
-   const filtered = useMemo(() => {
--    const q = query.trim().toLowerCase();
-+    const q = normalizeQuery(query);
-     if (!q) return items.map((item, i) => ({ item, i }));
-     return items
-       .map((item, i) => ({ item, i }))
-```
-
-**File**: `web/components/install-code-block.test.tsx` (modified, +13/-0)
-```diff
-@@ -1,8 +1,12 @@
-+import { readFileSync } from "node:fs";
- import { renderToStaticMarkup } from "react-dom/server";
- import { describe, expect, it } from "vitest";
- import { InstallCodeBlock } from "./install-code-block";
- import { siteCss } from "@/lib/site-css";
- 
-+const webRoot = new URL("../", import.meta.url);
-+const readWeb = (relativePath: string) => readFileSync(new URL(relativePath, webRoot), "utf8");
++impl ToolStatus {
++    #[must_use]
++    pub const fn is_active(self) -> bool {
++        matches!(self, Self::Queued | Self::Running)
++    }
++}
 +
- describe("InstallCodeBlock", () => {
-   it("renders a single-line piped install command without splitting the pipe segment", () => {
-     const cmd = "curl -fsSL https://codewhale.net/install.sh | sh";
-@@ -22,4 +26,13 @@ describe("InstallCodeBlock", () => {
-     expect(mobileBlock).toContain("overflow-wrap: normal;");
-     expect(mobileBlock).toContain("text-indent: 0;");
-   });
-+
-+  it("keys transient copy and route state to prop or pathname identity across interactive surfaces", () => {
-+    expect(readWeb("components/install-code-block.tsx")).toContain("const copied = copiedCmd === cmd;");
-+    expect(readWeb("components/docs-preview/page-actions.tsx")).toContain("const copied = copiedHref === markdownHref;");
-+    expect(readWeb("components/ratatui/explorer.tsx")).toContain("const status = result && result.text === text ? result.kind : \"idle\";");
-+    expect(readWeb("components/docs-preview/toc.tsx")).toContain("const active = headings.some((heading) => heading.id === current)");
-+    expect(readWeb("components/mobile-menu.tsx")).toContain("const open = openPathname !== null && openPathname === pathname;");
-+    expect(readWeb("components/locale-switcher.tsx")).toContain("const { search, hash } = window.location;");
-+  });
- });
-```
-
-**File**: `web/components/install-code-block.tsx` (modified, +16/-4)
-```diff
-@@ -1,6 +1,6 @@
- "use client";
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum ExecWait {
+     Approval,
+-    Queue,
+ }
  
--import { useState } from "react";
-+import { useEffect, useRef, useState } from "react";
- import { Icon } from "./icon";
- import { recordFunnel, recordUsage } from "./usage-counting";
+ /// Shell command execution rendering data.
+@@ -1176,7 +1183,7 @@ impl ExecCell {
  
-@@ -20,18 +20,30 @@ interface Props {
-  * succeeds; a failed write never shows a false confirmation.
-  */
- export function InstallCodeBlock({ cmd, copyLabel = "Copy", copiedLabel = "Copied", copyLocale, installIntent = false, html }: Props) {
--  const [copied, setCopied] = useState(false);
-+  const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
-+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-+  const copied = copiedCmd === cmd;
-+
-+  useEffect(
-+    () => () => {
-+      if (timer.current) clearTimeout(timer.current);
-+    },
-+    [],
-+  );
- 
-   const copy = async () => {
-     if (typeof navigator === "undefined" || !navigator.clipboard) return;
-     try {
-       await navigator.clipboard.writeText(cmd);
--      setCopied(true);
-+      setCopiedCmd(cmd);
-       if (installIntent) {
-         recordUsage("install_copy");
-         recordFunnel("install_intent");
-       }
--      setTimeout(() => setCopied(false), 1400);
-+      if (timer.current) clearTimeout(timer.current);
-+      timer.current = setTimeout(() => {
-+        setCopiedCmd((current) => (current === cmd ? null : current));
-+      }, 1400);
-     } catch {
-       // Clipboard write failed (permissions, non-secure context, or a focused
-       // write race) — never show a false "Copied" confirmation.
-```
-
-**File**: `web/components/mobile-menu.tsx` (modified, +10/-8)
-```diff
-@@ -28,21 +28,22 @@ export function MobileMenu({
-   /** Accessible name for the dialog's navigation landmark. */
-   navAria: string;
- }) {
--  const [open, setOpen] = useState(false);
-+  const [openPathname, setOpenPathname] = useState<string | null>(null);
-   // `closing` holds the panel mounted for a short exit fade; the unmount —
-   // and the focus hand-back in the effect below — then happens on the
-   // timeout, not on the click.
-   const [closing, setClosing] = useState(false);
-   const closeTimer = useRef<number | null>(null);
-   const pathname = usePathname();
-+  const open = openPathname !== null && openPathname === pathname;
-   const currentHref = currentNavHref(signIn ? [...links, signIn] : links, pathname);
-   const toggleRef = useRef<HTMLButtonElement>(null);
-   const menuRef = useRef<HTMLDivElement>(null);
- 
-   const closeImmediately = useCallback(() => {
-     if (closeTimer.current !== null) window.clearTimeout(closeTimer.current);
-     closeTimer.current = null;
--    setOpen(false);
-+    setOpenPathname(null);
-     setClosing(false);
-   }, []);
- 
-@@ -56,14 +57,15 @@ export function MobileMenu({
-     setClosing(true);
-     closeTimer.current = window.setTimeout(() => {
-       closeTimer.current = null;
--      setOpen(false);
-+      setOpenPathname(null);
-       setClosing(false);
-     }, 180);
-   }, [closeImmediately]);
- 
-   const onToggle = () => {
-     if (!open) {
--      setOpen(true);
-+      setClosing(false);
-+      setOpenPathname(pathname);
-       return;
+     /// Foreground `exec_shell` blocking the turn.
+     fn is_foreground_shell_wait(&self) -> bool {
+-        self.status == ToolStatus::Running
++        self.status.is_active()
+             && self.source == ExecSource::Assistant
+             && self.interaction.is_none()
      }
-     if (closing) {
-@@ -189,7 +191,7 @@ export function MobileMenu({
-                   <li key={l.href}>
-                     <Link
-                       href={l.href}
--                      onClick={() => setOpen(false)}
-+                      onClick={closeImmediately}
-                       className="mm-link"
-                       aria-current={isActive ? "page" : undefined}
-                     >
-@@ -205,7 +207,7 @@ export function MobileMenu({
-                   className="mm-link"
-                   aria-label={github.aria}
-                   data-funnel="star_exit"
--                  onClick={() => setOpen(false)}
-+                  onClick={closeImmediately}
-                 >
-                   <span>{github.label}{github.count !== null && <span className="tabular"> · {github.count}</span>}</span>
-                   <Icon name="chevron-right" className="nav-icon mm-link-chevron icon-flip" />
-@@ -215,7 +217,7 @@ export function MobileMenu({
-                 <li>
-                   <Link
-                     href={signIn.href}
--                    onClick={() => setOpen(false)}
-+                    onClick={closeImmediately}
-                     className="mm-link"
-                     aria-current={signIn.href === currentHref ? "page" : undefined}
-                   >
-@@ -228,7 +230,7 @@ export function MobileMenu({
+@@ -1348,7 +1355,7 @@ impl ExecCell {
+                     locale,
+                     true,
+                 ));
+-            } else if self.status != ToolStatus::Running && mode != RenderMode::Live {
++            } else if !self.status.is_active() && mode != RenderMode::Live {
+                 // #3031: Suppress "(no output)" in compact/Live mode;
+                 // the success header is enough signal.
+                 lines.push(Line::from(Span::styled(
+@@ -1390,7 +1397,9 @@ impl ExecCell {
+                 ToolStatus::Failed => {
+                     description.is_some() || headline_clipped || multi_line_command
+                 }
+-                ToolStatus::Running | ToolStatus::Success => multi_line_command,
++                ToolStatus::Queued | ToolStatus::Running | ToolStatus::Success => {
++                    multi_line_command
++                }
+                 ToolStatus::Hydrated | ToolStatus::Stopped | ToolStatus::Warning => false,
+             };
+             if show_command {
+@@ -1574,20 +1583,13 @@ impl ExecCell {
  
-             <Link
-               href={installHref}
--              onClick={() => setOpen(false)}
-+              onClick={closeImmediately}
-               className="mm-action paper-install-cta"
-             >
-               <ArrowLabel text={installLabel} />
-```
-
----
-
-### Incident Patch 3: `584c5fde` (2026-12-01)
-**Commit Message**: fix(tui): deduplicate FleetSetupView::handle_paste after #7616
-
-No-behaviour-change: keep #7616's model_filter_changed()-backed handle_paste implementation and both paste unit tests cleanly.
-
-Checks: cargo test -p codewhale-tui --lib --locked -- model_step_filter_consumes_paste_while_focused fleet_setup_handle_paste (2 passed; 0 failed).
-
-**File**: `crates/tui/src/tui/views/fleet_setup.rs` (modified, +0/-16)
-```diff
-@@ -2096,22 +2096,6 @@ impl ModalView for FleetSetupView {
-         ViewAction::None
+     fn held_status(&self, locale: Locale) -> Option<String> {
+         match (self.waiting, self.status) {
+-            (Some(ExecWait::Approval), ToolStatus::Running) => Some(
++            (Some(ExecWait::Approval), status) if status.is_active() => Some(
+                 codewhale_localization::tr(
+                     locale,
+                     codewhale_localization::MessageId::ToolStatusWaitingForApproval,
+                 )
+                 .into_owned(),
+             ),
+-            (Some(ExecWait::Queue), ToolStatus::Running) => Some(
+-                codewhale_localization::tr(
+-                    locale,
+-                    codewhale_localization::MessageId::ToolStatusQueued,
+-                )
+-                .into_owned(),
+-            ),
+             _ => self
+                 .stale_elapsed_since_output_ms
+                 .map(|ms| stale_shell_status_label(ms, locale)),
+@@ -1617,7 +1619,7 @@ impl ExecCell {
      }
  
--    fn handle_paste(&mut self, text: &str) -> bool {
--        if self.step != Step::Model || !self.model_filter_active {
--            return false;
+     fn finished_duration(&self) -> Option<String> {
+-        if self.status == ToolStatus::Running {
++        if self.status.is_active() {
+             return None;
+         }
+         self.duration_ms
+@@ -1655,6 +1657,8 @@ impl ExploringCell {
+         let any = |wanted: ToolStatus| self.entries.iter().any(|entry| entry.status == wanted);
+         if any(ToolStatus::Running) {
+             ToolStatus::Running
++        } else if any(ToolStatus::Queued) {
++            ToolStatus::Queued
+         } else if any(ToolStatus::Failed) {
+             ToolStatus::Failed
+         } else if any(ToolStatus::Warning) {
+@@ -1693,7 +1697,7 @@ impl ExploringCell {
+     ) -> Vec<Line<'static>> {
+         let mut lines = Vec::new();
+         let status = self.status();
+-        let all_done = status != ToolStatus::Running;
++        let all_done = !status.is_active();
+         let header_summary = exploring_header_summary(&self.entries);
+         let multi_entry = self.entries.len() > 1;
+         let header_state: Cow<'static, str> = if multi_entry {
+@@ -1708,7 +1712,7 @@ impl ExploringCell {
+                 tool_status_label(status, locale)
+             }
+         } else {
+-            tr(locale, MessageId::ToolReceiptRunning)
++            tool_status_label(status, locale)
+         };
+         // Search-only exploration cards read with the `find` verb so a
+         // completed grep renders `find done · Searching for …` instead of the
+@@ -1742,7
+```
+
+**File**: `crates/tui/src/tui/history/tests.rs` (modified, +54/-0)
+```diff
+@@ -3887,3 +3887,57 @@ fn execute_tools_card_renders_call_summary_readable_failures_and_unparsable_fall
+         "{fallback_live}"
+     );
+ }
++
++#[test]
++fn queued_tool_cells_use_neutral_dim_non_animated_state_and_support_approval_hold() {
++    let queued_generic = HistoryCell::Tool(ToolCell::Generic(generic_tool(
++        "read_file",
++        ToolStatus::Queued,
++    )));
++    assert!(!queued_generic.has_live_motion());
++    let HistoryCell::Tool(ref tool) = queued_generic else {
++        panic!("expected tool cell");
++    };
++    assert!(tool.is_running());
++    let rendered = lines_text(&queued_generic.lines(80));
++    assert!(rendered.contains("queued"), "{rendered}");
++    assert!(
++        rendered.contains(codewhale_tui_kit::glyphs::NEUTRAL),
++        "{rendered}"
++    );
++    assert_eq!(
++        super::tool_rail_color(ToolStatus::Queued),
++        crate::tui::palette::TEXT_DIM
++    );
++
++    let mut held_exec = ExecCell {
++        command: "cargo test".to_string(),
++        description: None,
++        status: ToolStatus::Queued,
++        output: None,
++        live_output: None,
++        shell_task_id: None,
++        owner_agent_id: None,
++        owner_agent_name: None,
++        started_at: None,
++        duration_ms: None,
++        stale_elapsed_since_output_ms: None,
++        waiting: Some(super::ExecWait::Approval),
++        source: ExecSource::Assistant,
++        interaction: None,
++        output_summary: None,
++    };
++    let held_rendered = lines_text(&held_exec.lines_with_motion(80, false));
++    assert!(
++        held_rendered.contains("waiting for approval"),
++        "{held_rendered}"
++    );
++    assert!(!HistoryCell::Tool(ToolCell::Exec(held_exec.clone())).has_live_motion());
++
++    held_exec.waiting = None;
++    let queued_exec_rendered = lines_text(&held_exec.lines_with_motion(80, false));
++    assert!(
++        queued_exec_rendered.contains("queued"),
++        "{queued_exec_rendered}"
++    );
++}
+```
+
+**File**: `crates/tui/src/tui/tool_routing.rs` (modified, +199/-47)
+```diff
+@@ -70,7 +70,7 @@ pub(super) fn handle_tool_call_started(
+                 entries: vec![ExploringEntry {
+                     label,
+                     search: semantic_name == "grep_files",
+-                    status: ToolStatus::Running,
++                    status: ToolStatus::Queued,
+                     error: None,
+                 }],
+             })),
+@@ -116,7 +116,7 @@ pub(super) fn handle_tool_call_started(
+                 input,
+                 HistoryCell::Tool(ToolCell::Exec(ExecCell {
+                     command,
+-                    status: ToolStatus::Running,
++                    status: ToolStatus::Queued,
+                     output: None,
+                     live_output: None,
+                     shell_task_id: None,
+@@ -155,7 +155,7 @@ pub(super) fn handle_tool_call_started(
+             input,
+             HistoryCell::Tool(ToolCell::Exec(ExecCell {
+                 command,
+-                status: ToolStatus::Running,
++                status: ToolStatus::Queued,
+                 output: None,
+                 live_output: None,
+                 shell_task_id: None,
+@@ -185,7 +185,7 @@ pub(super) fn handle_tool_call_started(
+             input,
+             HistoryCell::Tool(ToolCell::DataDisplay(DataDisplayCell::from_input(
+                 input,
+-                ToolStatus::Running,
++                ToolStatus::Queued,
+             ))),
+         );
+         return;
+@@ -200,7 +200,7 @@ pub(super) fn handle_tool_call_started(
+             input,
+             HistoryCell::Tool(ToolCell::PlanUpdate(PlanUpdateCell {
+                 snapshot,
+-                status: ToolStatus::Running,
++                status: ToolStatus::Queued,
+             })),
+         );
+         return;
+@@ -216,7 +216,7 @@ pub(super) fn handle_tool_call_started(
+             HistoryCell::Tool(ToolCell::PatchSummary(PatchSummaryCell {
+                 path,
+                 summary,
+-                status: ToolStatus::Running,
++                status: ToolStatus::Queued,
+                 error: None,
+                 receipt: None,
+             })),
+@@ -233,7 +233,7 @@ pub(super) fn handle_tool_call_started(
+             input,
+             HistoryCell::Tool(ToolCell::Review(ReviewCell {
+                 target,
+-                status: ToolStatus::Running,
++                status: ToolStatus::Queued,
+                 output: None,
+                 error: None,
+             })),
+@@ -249,7 +249,7 @@ pub(super) fn handle_tool_call_started(
+             input,
+             HistoryCell::Tool(ToolCell::Mcp(McpToolCell {
+                 tool: name.to_string(),
+-                status: ToolStatus::Running,
++                status: ToolStatus::Queued,
+                 content: None,
+                 is_image: false,
+             })),
+@@ -284,7 +284,7 @@ pub(super) fn handle_tool_call_started(
+             input,
+             HistoryCell::Tool(ToolCell::WebSearch(WebSearchCell {
+                 query,
+-                status: ToolStatus::Running,
++                status: ToolStatus::Queued,
+                 summary: None,
+                 source: None,
+                 degraded: None,
+@@ -325,7 +325,7 @@ pub(super) fn handle_tool_call_started(
+         input,
+         HistoryCell::Tool(ToolCell::Generic(GenericToolCell {
+             name: semantic_name.to_string(),
+-            status: ToolStatus::Running,
++            status: ToolStatus::Queued,
+             input_summary,
+             output: None,
+             prompts: None,
+@@ -357,32 +357,12 @@ fn push_active_tool_cell(
+ }
+ 
+ pub(crate) fn hold_exec_cards_for_approval(app: &mut App, tool_id: &str) {
+-    if !codewhale_engine::tools::subagent::SubAgentManager::is_child_approval_id(tool_id) {
+-        let queued: Vec<usize> = app
+-            .tool_cells
+-            .iter()
+-            .filter(|(id, _)| id.as_str() != tool_id)
+-            .map(|(_, &index)| index)
+-            .filter(|&index| {
+-                matches!(
+-                    app.cell_at_virtual_index(index),
+-                    Some(HistoryCell::Tool(ToolCell::Exec(exec)))
+-                        if exec.status == ToolStatus::Running
+-                            && exec.started_at.is_none()
+-                            && exec.waiting.is_none()
+-                )
+-            })
+-            .collect();
+-        for index in queued {
+-            set_exec_card_waiting(app, index, Some(ExecWait::Queue));
 -        }
--        let sanitized = text
--            .trim_end_matches(['\r', '\n'])
--            .replace("\r\n", "\n")
--            .replace(char::is_control, " ");
--        self.model_query.push_str(&sanitized);
--        self.model_idx = 0;
--        if self.composition_decision != CompositionDecision::Pending {
--            self.composition_decision = CompositionDecision::Edited;
--        }
--        true
 -    }
--
-     fn handle_key(&mut self, key: KeyEvent) -> ViewAction {
-         // Model-step filter input captures keystrokes while active (#4639).
-         if self.step == Step::Model && self.model_filter_active {
+     if let Some(&index) = app.tool_cells.get(tool_id) {
+         set_exec_card_waiting(app, index, Some(ExecWait::Approval));
+     }
+ }
+ 
+-pub(crate) fn start_exec_card(app: &mut App, tool_id: &str) {
++pub(crate) fn clear_exec_card_approval_hold(app: &mut App, tool_id: &str) {
+     if let Some(&index) = app.tool_cells.get(tool_id) {
+         set_exec_card_waiting(app, index, None);
+     }
+@@ -433,19 +413,95 @@ pub(crate) fn record_execute_tools_nested_call(app: &mut App, call_id: &str, act
+     }
+ }
+ 
++pub(crate) fn handle_tool_execution_started(app: &mut App, tool
+```
+
+**File**: `crates/tui/src/tui/ui/activity_detail.rs` (modified, +4/-8)
+```diff
+@@ -239,14 +239,10 @@ fn activity_cell_label(app: &App, cell_index: usize, cell: &HistoryCell) -> Stri
+ fn tool_duration_for_activity(tool: &ToolCell) -> Option<u64> {
+     match tool {
+         ToolCell::Exec(cell) => cell.duration_ms.or_else(|| {
+-            (cell.status == ToolStatus::Running).then(|| {
+-                u64::try_from(
+-                    cell.started_at
+-                        .map(|started| started.elapsed().as_millis())
+-                        .unwrap_or_default(),
+-                )
+-                .unwrap_or(u64::MAX)
+-            })
++            (cell.status == ToolStatus::Running)
++                .then_some(cell.started_at)
++                .flatten()
++                .map(|started| u64::try_from(started.elapsed().as_millis()).unwrap_or(u64::MAX))
+         }),
+         _ => None,
+     }
+```
+
+---
+
+### Incident Patch 3: `4d0ba622` (2026-12-02)
+**Commit Message**: chore(engine,tui): update runtime-contract budget and conformance goldens for Wave 4b surface cuts
+
+Re-lock scripts/runtime-contract-budget.json (55 metrics, 21 identities)
+and regenerate the prompt and event conformance goldens atop combined Wave
+4a + Wave 4b: Plan, Act, and Operate now share one byte-identical 13-tool
+active head (26,062 bytes, execute_tools without tool_search), and
+Act/Operate full catalogs drop from 55 to 46 tools (92,790 -> 85,176 bytes).
+
+No-behaviour-change: refreshes runtime-contract budget ceilings/identities
+and conformance golden baselines to match the landed Wave 4b tool-surface
+cuts and Plan execute_tools unification.
+
+Verified: python3 scripts/check-runtime-contract-budget.py PASS (55 metrics,
+21 identities) and cargo test --locked --all-features -p codewhale-tui --lib
+conformance:: PASS locally.
+
+Co-Authored-By: Gemini 4 Neon <[REDACTED_EMAIL]>
+
+**File**: `crates/tui/tests/fixtures/conformance/prompt/agent_suggest.golden.json` (modified, +5/-6)
+```diff
+@@ -2,9 +2,9 @@
+   "system_sha256": "69ac88e47bff0e07755266896860ad396110c87a4b2cbf3255b5b1dd50379cdb",
+   "system_bytes": 5977,
+   "system_blocks": 4,
+-  "tools_sha256": "a0276aa48359191b364418b74e5afdcc08aca4aeb1e085cd7b1876bf14932d64",
+-  "tools_bytes": 15547,
+-  "tool_count": 13,
++  "tools_sha256": "e5d8dbde2d7a65b1579b11ed6a7e6c23fcacfa91953ec28312c613c4e81eec65",
++  "tools_bytes": 14189,
++  "tool_count": 12,
+   "tool_names": [
+     "bash",
+     "create_goal",
+@@ -17,10 +17,9 @@
+     "read",
+     "todo_write",
+     "write",
+-    "execute_tools",
+-    "tool_search"
++    "execute_tools"
+   ],
+-  "prefix_sha256": "88602f15c45aa94555913d955aca422a12bb660eb65c4b3ca86e8942cb0915f5",
++  "prefix_sha256": "1df04a091c5fe8eda468684dd1c3c9afeb50d39025eaf9a284f76f47ccead2bc",
+   "masks": [
+     "<WORKSPACE>",
+     "<HOME>",
+```
+
+**File**: `crates/tui/tests/fixtures/conformance/prompt/agent_suggest.tools.golden.json` (modified, +1/-38)
+```diff
+@@ -419,7 +419,7 @@
+   {
+     "type": "execute_tools_20260918",
+     "name": "execute_tools",
+-    "description": "Run a JavaScript program composing tool calls via `await tools.call(name, args)` or `await tools.<namespace>.<op>(args)`; returns bounded JSON. Use for dependent, repetitive, MCP, plugin or deferred tool calls: intermediate results stay in the program. Discover tools without loading them: `await tools.list(namespace?, {limit})`, `await tools.search(query, {namespace, limit})` and `await tools.describe(names)` return signatures and summaries. Call entries marked direct_only outside the program. Every nested call passes the same permission checks as a direct call; approval pauses the program until the user decides; denial throws (catch to continue). Results are {content, metadata, truncated}; a bare MCP JSON text block parses into content; check truncated before trusting counts (when set, JSON content keeps only its leading elements; page the rest with retrieve_tool_result {ref: truncated.ref, mode: 'json'}). Not available in programs: agent, workflow, request_user_input, nested execute_tools, interactive shells, sandbox escalation, Computer Use, MCP sign-in; inline images need a direct call. 4 concurrent calls; return capped at 16 KiB.",
++    "description": "Run a JavaScript program over tools; only its return value comes back. Use it for MCP tools, tools not in your list, and dependent or batched calls. `tools.search(query)`, `tools.list(namespace?)` and `tools.describe(names)` return names, TypeScript signatures and summaries; `tools.call(name, args)` or `tools.<server>.<op>(args)` runs one. Entries marked direct_only cannot run in a program: `tools.load(names)` adds their schemas to your next step. Every nested call passes the same permission checks as a direct call; an approval pauses the program and a denial throws. Results are {content, metadata, truncated}; when truncated is set, content is partial: page the rest with retrieve_tool_result {ref: truncated.ref, mode: 'json'}. 4 calls run at once; the return value is capped at 16 KiB.",
+     "input_schema": {
+       "type": "object",
+       "properties": {
+@@ -435,43 +435,6 @@
+     "allowed_callers": [
+       "direct"
+     ],
+-    "defer_loading": false
+-  },
+-  {
+-    "type": "tool_search_20251119",
+-    "name": "tool_search",
+-    "description": "Search deferred tool definitions and return matching references. Deferred tools include `Git`, `Run`, `Web`, `tasks`, `request_user_input`, `github`, `automation`, `review`, `session_search`, `terminal_run`, `apply_patch`, `context_archive_search`, `context_archive_get`, `registry_sync`, `start_registry_mcp_server`, and tools from connected MCP servers. Calling one by name also loads it.",
+-    "input_schema": {
+-      "type": "object",
+-      "properties": {
+-        "query": {
+-          "type": "string",
+-          "description": "Search query for tool discovery."
+-        },
+-        "match": {
+-          "type": "string",
+-          "enum": [
+-            "bm25",
+-            "regex"
+-          ],
+-          "default": "bm25",
+-          "description": "Matching algorithm: bm25 for natural-language matching, regex for a regular expression over tool names/descriptions/schema."
+-        },
+-        "max_results": {
+-          "type": "integer",
+-          "minimum": 1,
+-          "maximum": 8,
+-          "default": 4,
+-          "description": "Maximum number of matching tool references to return."
+-        }
+-      },
+-      "required": [
+-        "query"
+-      ]
+-    },
+-    "allowed_callers": [
+-      "direct"
+-    ],
+     "defer_loading": false,
+     "cache_control": {
+       "type": "ephemeral"
+```
+
+**File**: `crates/tui/tests/fixtures/conformance/prompt/plan_mode.golden.json` (modified, +4/-4)
+```diff
+@@ -2,8 +2,8 @@
+   "system_sha256": "69ac88e47bff0e07755266896860ad396110c87a4b2cbf3255b5b1dd50379cdb",
+   "system_bytes": 5977,
+   "system_blocks": 4,
+-  "tools_sha256": "05e182371c17efbc0ae7434936177f60a2a982fea1f863cfe5461c232a62dbdc",
+-  "tools_bytes": 13886,
++  "tools_sha256": "e5d8dbde2d7a65b1579b11ed6a7e6c23fcacfa91953ec28312c613c4e81eec65",
++  "tools_bytes": 14189,
+   "tool_count": 12,
+   "tool_names": [
+     "bash",
+@@ -17,9 +17,9 @@
+     "read",
+     "todo_write",
+     "write",
+-    "tool_search"
++    "execute_tools"
+   ],
+-  "prefix_sha256": "ed656b4305ea78b1838794eea58536725d1f424bfe1d2833496ded6962926bcb",
++  "prefix_sha256": "1df04a091c5fe8eda468684dd1c3c9afeb50d39025eaf9a284f76f47ccead2bc",
+   "masks": [
+     "<WORKSPACE>",
+     "<HOME>",
+```
+
+**File**: `crates/tui/tests/fixtures/conformance/prompt/plan_mode.tools.golden.json` (modified, +6/-22)
+```diff
+@@ -417,35 +417,19 @@
+     "defer_loading": false
+   },
+   {
+-    "type": "tool_search_20251119",
+-    "name": "tool_search",
+-    "description": "Search deferred tool definitions and return matching references. Deferred tools include `Git`, `Web`, `tasks`, `request_user_input`, `github`, `automation`, `review`, `context_archive_search`, `context_archive_get`, `registry_sync`, `start_registry_mcp_server`, and tools from connected MCP servers. Calling one by name also loads it.",
++    "type": "execute_tools_20260918",
++    "name": "execute_tools",
++    "description": "Run a JavaScript program over tools; only its return value comes back. Use it for MCP tools, tools not in your list, and dependent or batched calls. `tools.search(query)`, `tools.list(namespace?)` and `tools.describe(names)` return names, TypeScript signatures and summaries; `tools.call(name, args)` or `tools.<server>.<op>(args)` runs one. Entries marked direct_only cannot run in a program: `tools.load(names)` adds their schemas to your next step. Every nested call passes the same permission checks as a direct call; an approval pauses the program and a denial throws. Results are {content, metadata, truncated}; when truncated is set, content is partial: page the rest with retrieve_tool_result {ref: truncated.ref, mode: 'json'}. 4 calls run at once; the return value is capped at 16 KiB.",
+     "input_schema": {
+       "type": "object",
+       "properties": {
+-        "query": {
+-          "type": "string",
+-          "description": "Search query for tool discovery."
+-        },
+-        "match": {
++        "code": {
+           "type": "string",
+-          "enum": [
+-            "bm25",
+-            "regex"
+-          ],
+-          "default": "bm25",
+-          "description": "Matching algorithm: bm25 for natural-language matching, regex for a regular expression over tool names/descriptions/schema."
+-        },
+-        "max_results": {
+-          "type": "integer",
+-          "minimum": 1,
+-          "maximum": 8,
+-          "default": 4,
+-          "description": "Maximum number of matching tool references to return."
++          "description": "JavaScript program. The return value (or thrown error) becomes the result; use tools.list/tools.search/tools.describe for discovery and tools.call(name, argsObject) or tools.<namespace>.<op>(argsObject) for tool calls."
+         }
+       },
+       "required": [
+-        "query"
++        "code"
+       ]
+     },
+     "allowed_callers": [
+```
+
+**File**: `crates/tui/tests/fixtures/conformance/prompt/trusted_project_instructions.golden.json` (modified, +5/-6)
+```diff
+@@ -2,9 +2,9 @@
+   "system_sha256": "69ac88e47bff0e07755266896860ad396110c87a4b2cbf3255b5b1dd50379cdb",
+   "system_bytes": 5977,
+   "system_blocks": 4,
+-  "tools_sha256": "a0276aa48359191b364418b74e5afdcc08aca4aeb1e085cd7b1876bf14932d64",
+-  "tools_bytes": 15547,
+-  "tool_count": 13,
++  "tools_sha256": "e5d8dbde2d7a65b1579b11ed6a7e6c23fcacfa91953ec28312c613c4e81eec65",
++  "tools_bytes": 14189,
++  "tool_count": 12,
+   "tool_names": [
+     "bash",
+     "create_goal",
+@@ -17,10 +17,9 @@
+     "read",
+     "todo_write",
+     "write",
+-    "execute_tools",
+-    "tool_search"
++    "execute_tools"
+   ],
+-  "prefix_sha256": "88602f15c45aa94555913d955aca422a12bb660eb65c4b3ca86e8942cb0915f5",
++  "prefix_sha256": "1df04a091c5fe8eda468684dd1c3c9afeb50d39025eaf9a284f76f47ccead2bc",
+   "masks": [
+     "<WORKSPACE>",
+     "<HOME>",
+```
+
+**File**: `crates/tui/tests/fixtures/conformance/prompt/trusted_project_instructions.tools.golden.json` (modified, +1/-38)
+```diff
+@@ -419,7 +419,7 @@
+   {
+     "type": "execute_tools_20260918",
+     "name": "execute_tools",
+-    "description": "Run a JavaScript program composing tool calls via `await tools.call(name, args)` or `await tools.<namespace>.<op>(args)`; returns bounded JSON. Use for dependent, repetitive, MCP, plugin or deferred tool calls: intermediate results stay in the program. Discover tools without loading them: `await tools.list(namespace?, {limit})`, `await tools.search(query, {namespace, limit})` and `await tools.describe(names)` return signatures and summaries. Call entries marked direct_only outside the program. Every nested call passes the same permission checks as a direct call; approval pauses the program until the user decides; denial throws (catch to continue). Results are {content, metadata, truncated}; a bare MCP JSON text block parses into content; check truncated before trusting counts (when set, JSON content keeps only its leading elements; page the rest with retrieve_tool_result {ref: truncated.ref, mode: 'json'}). Not available in programs: agent, workflow, request_user_input, nested execute_tools, interactive shells, sandbox escalation, Computer Use, MCP sign-in; inline images need a direct call. 4 concurrent calls; return capped at 16 KiB.",
++    "description": "Run a JavaScript program over tools; only its return value comes back. Use it for MCP tools, tools not in your list, and dependent or batched calls. `tools.search(query)`, `tools.list(namespace?)` and `tools.describe(names)` return names, TypeScript signatures and summaries; `tools.call(name, args)` or `tools.<server>.<op>(args)` runs one. Entries marked direct_only cannot run in a program: `tools.load(names)` adds their schemas to your next step. Every nested call passes the same permission checks as a direct call; an approval pauses the program and a denial throws. Results are {content, metadata, truncated}; when truncated is set, content is partial: page the rest with retrieve_tool_result {ref: truncated.ref, mode: 'json'}. 4 calls run at once; the return value is capped at 16 KiB.",
+     "input_schema": {
+       "type": "object",
+       "properties": {
+@@ -435,43 +435,6 @@
+     "allowed_callers": [
+       "direct"
+     ],
+-    "defer_loading": false
+-  },
+-  {
+-    "type": "tool_search_20251119",
+-    "name": "tool_search",
+-    "description": "Search deferred tool definitions and return matching references. Deferred tools include `Git`, `Run`, `Web`, `tasks`, `request_user_input`, `github`, `automation`, `review`, `session_search`, `terminal_run`, `apply_patch`, `context_archive_search`, `context_archive_get`, `registry_sync`, `start_registry_mcp_server`, and tools from connected MCP servers. Calling one by name also loads it.",
+-    "input_schema": {
+-      "type": "object",
+-      "properties": {
+-        "query": {
+-          "type": "string",
+-          "description": "Search query for tool discovery."
+-        },
+-        "match": {
+-          "type": "string",
+-          "enum": [
+-            "bm25",
+-            "regex"
+-          ],
+-          "default": "bm25",
+-          "description": "Matching algorithm: bm25 for natural-language matching, regex for a regular expression over tool names/descriptions/schema."
+-        },
+-        "max_results": {
+-          "type": "integer",
+-          "minimum": 1,
+-          "maximum": 8,
+-          "default": 4,
+-          "description": "Maximum number of matching tool references to return."
+-        }
+-      },
+-      "required": [
+-        "query"
+-      ]
+-    },
+-    "allowed_callers": [
+-      "direct"
+-    ],
+     "defer_loading": false,
+     "cache_control": {
+       "type": "ephemeral"
+```
+
+**File**: `scripts/runtime-contract-budget.json` (modified, +26/-47)
+```diff
+@@ -15,6 +15,7 @@
+   "_cw8266_mcp_payloads": "2026-11-18: CW-8266 documents execute_tools unwrapped JSON truncation/ref (+77 B active) and retrieve_tool_result mode=json/jsonpath (+356 B full), reconciled atop v9d toolbox-v3 + automation.rs trim (-8 B Plan full, -61 B Act/Operate full): Act/Operate active 30032 -> 30109 B (7508 -> 7528 est. tokens), Act/Operate full 87653 -> 88025 B (21914 -> 22007 est. tokens), Plan full 58011 -> 58003 B (14503 -> 14501 est. tokens). Measured provider-free on Linux x86_64 Boat farm via print_mode_tool_catalog_metrics; all tool names/counts/identities unchanged. bytes/4 remains an estimate, not provider usage or billing.",
+   "_cw8266_toolbox": "2026-11-18: CW-8266 removes `lsp` from `tool_registry` when LSP is disabled (`!lsp_manager.config().enabled`) and derives `tool_search`'s description from the deferred catalog: Act/Operate full tools 55 -> 54 (identity d67b680503178673d506a71f502e1d7b89087d1a3c6833dda45b14143d6a630e, 88621 -> 87653 B, 22156 -> 21914 est. tokens), Act/Operate active 30093 -> 30032 B (7524 -> 7508 est. tokens), Plan full 58128 -> 58011 B (14532 -> 14503 est. tokens), Plan active 27445 -> 27328 B (6862 -> 6832 est. tokens). Measured provider-free on Linux x86_64 Boat farm via print_mode_tool_catalog_metrics; all other identities and prompt/context/skill ceilings unchanged. bytes/4 remains an estimate, not provider usage or billing.",
+   "_cw_0105_harness_fixes": "2026-12-01: v0.10.5 Wave 1 harness fixes document Code Mode in-VM discovery (tools.list, tools.search, tools.describe, tools.<namespace>.<op> proxies) on execute_tools and tighten verify/Git tool descriptions while moving the tool cache breakpoint to the last eager tool. Measured provider-free on macOS aarch64 from e8cb121b175 via the four runtime-contract metric tests: Act/Operate active 27122 -> 27386 B (+264 B, 6781 -> 6847 est. tokens), Act/Operate full 92252 -> 92790 B (+538 B, 23063 -> 23198 est. tokens), Plan full 59634 -> 59664 B (+30 B, 14909 -> 14916 est. tokens), Plan active 25733 -> 25725 B (-8 B, 6434 -> 6432 est. tokens). All 21 tool-name/stage identities, system-prompt ceilings, representative-context ceilings, and skill-discovery metrics are unchanged. bytes/4 remains an estimate, not provider usage or billing.",
++  "_cw_0105_wave4b_codemode_cuts": "2026-12-01: v0.10.5 Wave 4b admits execute_tools in Plan mode so Plan, Act, and Operate share one 13-tool active head without tool_search on the wire, and cuts deprecated/merged full-surface tools (context_archive_get, diagnostics, finance, harness, note, project_map, session_get, tool_search, verify). Measured provider-free on macOS aarch64 atop Wave 4a+4b via scripts/measure-runtime-contract.py (55 metrics, 21 identities): Plan/Act/Operate active 26062 B (6516 est. tokens, 13 tools; down from Act 27386 B / 14 tools; Plan swaps tool_search for execute_tools +337 B to match Act byte-for-byte), Plan full 59664 -> 59447 B (14862 est. tokens, 32 tools), Act/Operate full 92790 -> 85176 B (-7614 B, 21294 est. tokens, 55 -> 46 tools). Re-lock from a Linux Lint run if CI reports host drift. bytes/4 remains an estimate, not provider usage or billing.",
+   "_lean_harness_20261109": "2026-11-09: the lean harness (CURRENT_DECISIONS \u00a794; CW-7923/CW-7926) intentionally shrinks the prompt core (base representative stage 9063 -> 5749 bytes; total 11707 -> 7181), drops the skills index from the prompt (discovery is load_skill by search), defers context_archive_get, context_archive_search and workflow behind tool_search, moves workspace instructions into a history message, and pages read results in lines only. Every representative-stage identity re-hashes and numeric ceilings move down with the smaller surfaces. Measured provider-free on macOS aarch64 from fdff4514a9 with the existing runtime-contract metric tests through scripts/dev-cargo.sh. bytes/4 remains an estimate, not provider usage or billing.",
+   "_pr7046_jsonpath_description": "2026-10-22: grew by the merged contributor PR #7046 (b961994290), which documented the JSONPath subset the web tool actually accepts. That is one model-visible description string on web_tool's `fields` argument: active catalog +132 bytes, full catalog +295 bytes, the same in act, operate and plan. No tool was added and no identity changed; the growth is the text the model needs to stop sending recursive descent and filters that the parser rejects. Remeasured on afeb9cea31's tree, 55 metrics, 21 identities.",
+   "_sub_20261114_task_shell_wait": "2026-11-14: task_shell_wait adds optional task_ids and until (\"any\"|\"all\") on Act/Operate (Plan does not register task_shell_wait). Measured provider-free on Linux x86_64 atop CW-8215's runtime-contract budget: Act/Operate active tool schemas 29275 -> 29697 B (+422 B), 7319 -> 7425 estimated tokens; Act/Operate full tool schemas 87803 -> 88225 B (+422 B), 21951 -> 22057 estimated tokens. Plan schemas, all tool names/counts/identities, representative-context stages,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7634** (2026-12-01): fix(telegram): preserve Markdown link examples in inline code (@NieZhuZhu)
-- **PR #7633** (2026-12-01): Fix docs search on browsers with older abort APIs (@NieZhuZhu)
-- **PR #7632** (2026-12-01): fix(bridge): accept named choices in multi-select answers (@NieZhuZhu)
-- **PR #7631** (2026-12-01): fix(runtime-sdk): allow cancelling an idle Fleet event stream (@NieZhuZhu)
-- **PR #7630** (2026-12-01): fix(tui): accept pasted model filters in saved fleets (@NieZhuZhu)
-- **PR #7629** (2026-12-01): fix(web): preserve the current section when switching languages (@NieZhuZhu)
+- **PR #7643** (closed): chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates (@dependabot[bot])
+- **PR #7642** (closed): chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 in /crates/engine/extension-host in the npm_and_yarn group across 1 directory (@dependabot[bot])
+- **PR #7639** (2026-12-01): fix(wecom): finish the open preview on observation timeout (@NieZhuZhu)
+- **PR #7638** (2026-12-01): fix(runtime-sdk): honor the last SSE event and valid ID (@NieZhuZhu)
+- **PR #7637** (2026-12-01): Preserve triple backticks inside Telegram code blocks (@NieZhuZhu)
+- **PR #7636** (2026-12-01): docs(bridges): give the Feishu and WeCom group prefix as /ds, not /cw (@divya0795)
 
 ---
 
@@ -2444,28 +2732,34 @@ Checks: cargo test -p codewhale-tui --lib --locked -- model_step_filter_consumes
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web: add trust/security aliases, zh-CN/zh-Hans locale folding, and changelog nav
+## X. No-behaviour-change: require the Fleet denial-stop receipt
 
 **RULE**:
-When implementing operations in `web/lib/docs-ia.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/engine/src/core/engine/tests/child_host.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0f33702b`: web: add trust/security aliases, zh-CN/zh-Hans locale folding, and changelog nav link. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f1d67379`: No-behaviour-change: require the Fleet denial-stop receipt. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/lib/docs-ia.test.ts`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/src/core/engine/tests/child_host.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    expect(reference).toEqual(["docs", "models", "plugins", "app", "changelog", "contribute"]);
+    mock.push_factory(|_| {
+        canned::simple_text_turn("No changes made. The requested actions were denied.")
+    });
+        crate::tools::subagent::SubAgentStatus::Failed(
+            crate::core::engine::dispatch::FLEET_NO_PROGRESS_STOP.to_string()
+        )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    expect(reference).toEqual(["docs", "models", "plugins", "app", "contribute"]);
+    mock.push_factory(|_| canned::simple_text_turn("Child completed after blocks."));
+        crate::tools::subagent::SubAgentStatus::Completed
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0f33702b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f1d67379` are properly handled with clean fallback behavior.

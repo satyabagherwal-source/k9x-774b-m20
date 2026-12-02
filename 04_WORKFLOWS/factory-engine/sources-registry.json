@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T15:44:37.492Z",
-    "lastVerified": "2026-12-02T15:44:37.492Z",
+    "lastChecked": "2026-12-02T15:55:31.819Z",
+    "lastVerified": "2026-12-02T15:55:31.819Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -108,12 +108,12 @@
     "lastVerified": "2026-12-02T06:04:35.806Z"
   },
   "dathere-qsv": {
-    "name": "dathere/qsv",
+    "name": "qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T15:08:31.679Z",
-    "lastVerified": "2026-12-02T15:08:31.679Z",
+    "lastChecked": "2026-12-02T15:55:31.808Z",
+    "lastVerified": "2026-12-02T15:55:31.808Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -122,7 +122,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "1300ae47"
   },
   "rtk-ai-rtk": {
     "name": "rtk",
@@ -257,8 +258,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-02T10:51:51.174Z",
-    "lastVerified": "2026-12-02T10:51:51.174Z",
+    "lastChecked": "2026-12-02T15:55:27.148Z",
+    "lastVerified": "2026-12-02T15:55:27.148Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -1231,14 +1232,14 @@
     "officialUrl": "https://github.com/Hmbown/Codewhale",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T13:23:28.815Z",
-    "lastVerified": "2026-12-01T13:23:28.815Z",
+    "lastChecked": "2026-12-02T15:55:23.248Z",
+    "lastVerified": "2026-12-02T15:55:23.248Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "ea679fab0f92fc5f6675766d7f7664221c6bae86b1ce60b95252ee615b2e2ab3",
+    "contentHash": "1074f37f36f9e7d85251ee3063c65f9b8c60b21364f61575843d31c00957cc59",
     "promotedRulesCount": 1,
-    "recentFixesCount": 23,
+    "recentFixesCount": 20,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3547,9 +3548,9 @@
   "llphant-llphant": {
     "name": "LLPhant",
     "officialUrl": "https://github.com/LLPhant/LLPhant",
-    "lastChecked": "2026-12-01T19:29:52.213Z",
+    "lastChecked": "2026-12-02T15:55:29.385Z",
     "revisionIdentifier": "9f03e7de",
-    "lastVerified": "2026-12-01T19:29:52.213Z"
+    "lastVerified": "2026-12-02T15:55:29.385Z"
   },
   "pemistahl-grex": {
     "name": "grex",
@@ -3971,9 +3972,9 @@
   "sealerio-sealer": {
     "name": "sealer",
     "officialUrl": "https://github.com/sealerio/sealer",
-    "lastChecked": "2026-12-01T20:54:01.402Z",
+    "lastChecked": "2026-12-02T15:55:24.258Z",
     "revisionIdentifier": "e426153a",
-    "lastVerified": "2026-12-01T20:54:01.402Z"
+    "lastVerified": "2026-12-02T15:55:24.258Z"
   },
   "helixdb-helix-db": {
     "name": "HelixDB/helix-db",
@@ -8832,5 +8833,19 @@
     "lastChecked": "2026-12-02T15:44:22.833Z",
     "revisionIdentifier": "b6cfb6d0",
     "lastVerified": "2026-12-02T15:44:22.833Z"
+  },
+  "yuripinto-xseo": {
+    "name": "xseo",
+    "officialUrl": "https://github.com/yuripinto/xseo",
+    "lastChecked": "2026-12-02T15:55:19.274Z",
+    "revisionIdentifier": "d335452f68",
+    "lastVerified": "2026-12-02T15:55:19.274Z"
+  },
+  "jinxiansen-swiftui": {
+    "name": "SwiftUI",
+    "officialUrl": "https://github.com/Jinxiansen/SwiftUI",
+    "lastChecked": "2026-12-02T15:55:21.708Z",
+    "revisionIdentifier": "d8192c12",
+    "lastVerified": "2026-12-02T15:55:21.708Z"
   }
 }

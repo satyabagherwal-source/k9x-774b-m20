@@ -15434,3 +15434,4 @@ Every entry in this ledger must capture:
 | `learn-github-agent-field-agentfield` | `https://github.com/Agent-Field/agentfield` | `c4918f1b` | Multi-dimensional audit evidence | 2026-12-02T15:18:28.271Z |
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `c22f6855` | Multi-dimensional audit evidence | 2026-12-02T15:28:22.855Z |
 | `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `c7b1b2ea` | Multi-dimensional audit evidence | 2026-12-02T15:44:33.599Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `f1d67379` | Multi-dimensional audit evidence | 2026-12-02T15:55:25.117Z |

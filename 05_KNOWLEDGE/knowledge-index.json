@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T15:44:43.228Z",
+  "last_updated": "2026-12-02T15:55:36.917Z",
   "total_verified_learnings": 9191,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29137,
+  "total_items": 29140,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "fa672e39dd7c9e3123639a3b19e3ce015011d138cd131edff98ff987981aa8fc",
+      "content_hash": "d93d10218c1497bd84baeb5f52843546d06a62271a8be8e6a635c43f4542f703",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T15:44:42.896Z"
+      "persisted_at": "2026-12-02T15:55:36.605Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e7ea03e1095f56b7be797afbfa008191a71a7c780dca8475377f373307d99b0",
+      "content_hash": "85173d4062668c66792c800c968f0749354ac99c3e528c6257ab5653e4d2e39d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:44:43.228Z"
+      "persisted_at": "2026-12-02T15:55:36.917Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "9c73b1d7f52897629b2968a4256480b69de0650f5b4c6600f030a57cbb233876",
+      "content_hash": "65c496d26a8372fc9f2253218e5459bc3c5c29372010f04de977a42701cdf656",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:44:41.089Z"
+      "persisted_at": "2026-12-02T15:55:34.734Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1c413e529c54bff32c52305017cb2b53d9e389e4bbb62ccb5ecdda107ab2cc26",
+      "content_hash": "f57184a3794f11bfb409501a07062a5557d23e388318dabb4b071e6fbfa68c3a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:44:41.419Z"
+      "persisted_at": "2026-12-02T15:55:35.075Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -235338,13 +235338,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "d993895c",
-      "content_hash": "332575ab6614b3adac96f5a3095052ce253e24cc9329a23379c4dad4c7c56e6e",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "f1d67379",
+      "content_hash": "1074f37f36f9e7d85251ee3063c65f9b8c60b21364f61575843d31c00957cc59",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -235480,6 +235480,11 @@
           "number": 11733,
           "title": "one fail-closed receipt with usage, success and stop_reason on every run",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11802,
+          "title": "require the Fleet denial-stop receipt",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235487,7 +235492,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T07:55:07.442Z",
+      "verified_at": "2026-12-02T15:55:24.749Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235529,34 +235534,34 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "06a7cb0a",
-      "content_hash": "da294a68ab60eed99ca80c0e41aec8ca3b83b3a8e3a96992ba2b84611229ea58",
+      "source_version": "f1d67379",
+      "content_hash": "47d3386af34664d149430c5814da98cc1e69b44031e7e54f5ea68238d3a5c25c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T13:23:30.897Z"
+      "persisted_at": "2026-12-02T15:55:25.865Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "d993895c",
-      "content_hash": "20c48f84e3ad9043f5dc66d8d73cb1d6c02101987999591d8fcdfea9bc75f4f6",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-02T07:55:08.716Z"
+      "source_version": "f1d67379",
+      "content_hash": "dd301810c5b86c8b49e157e8e5cb47ea3248aabea81410735691c4305636862a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T15:55:26.173Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "d993895c",
-      "content_hash": "d4f662fc86e167a66d22325bc50853b1a61dc1685589bb1423ecf15e1eee3d85",
+      "source_version": "f1d67379",
+      "content_hash": "d3adbbc344e94df71dcdaf08063ef0dc180b337075cd4863906354c40d83fa25",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:55:08.939Z"
+      "persisted_at": "2026-12-02T15:55:26.468Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -245326,9 +245331,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "5eef93022490811e48b6dd44481335cbc58fbd187b592757118781f6c66394f0",
+      "content_hash": "b6931f37b15cbc4fb5de2f42052d970e7c17c615a6aff4fbf19aabccd3ebe9fb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T13:23:46.649Z"
+      "persisted_at": "2026-12-02T15:55:32.951Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -245350,9 +245355,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "94236adc381a56e8183c49ec41ecec17633bf71c77ccceac166cbab8bfa8f9ab",
+      "content_hash": "c6cc05eaa078b2948f3ba28dba027f48bc73f92be1671766e58047bb00c9e252",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T13:23:47.167Z"
+      "persisted_at": "2026-12-02T15:55:33.261Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -245362,9 +245367,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "4995830b744ccf2306ad34818f4c6c75fa0e5564dec9e1750c084f707f68b258",
+      "content_hash": "4df7f68b955656542c0241d77f4354357c4b84a8c0f49dd1b7d1cc397fd91e56",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:23:47.399Z"
+      "persisted_at": "2026-12-02T15:55:33.538Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -365558,13 +365563,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-R0H7-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-50UL-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cebc8e7a40afabf74b55c47aaae276c473caafd9fbd1cda184e5cdd1aa27f96",
+      "content_hash": "c6d6b76a2ecdeaf868b927a76c27294d34111a28d1badb13d72cca3d3cd9665b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:44:40.751Z"
+      "persisted_at": "2026-12-02T15:55:34.419Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -394395,13 +394400,13 @@
       "item_id": "candidate_directive-send_custom_email-fix-crash-when-sending-to-remote-servers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-R1V1-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-529K-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "title": "send_custom_email: Fix crash when sending to remote servers.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e2405204dfa02f0229a2a5a3cd8b02550b5aa82016df35e4de87a8fd1351eb1",
+      "content_hash": "5c63c460d4a09e877c9a2eea2ad636372c3cae370ebdcdc4a0d36991da900c35",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T15:44:42.542Z"
+      "persisted_at": "2026-12-02T15:55:36.249Z"
     },
     "rule-11578": {
       "learning_id": "rule-11578",
@@ -402609,6 +402614,44 @@
       "content_hash": "e70ae89df527701c7f96910dfc2a78ec2c4b9aabd9f0c0890a59695acca219a3",
       "domain_letter": "J",
       "persisted_at": "2026-12-02T15:44:39.223Z"
+    },
+    "rule-11802": {
+      "learning_id": "rule-11802",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11802,
+      "title": "require the Fleet denial-stop receipt",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "f1d67379",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T15:55:24.749Z"
+    },
+    "candidate_directive-require-the-fleet-denial-stop-receipt": {
+      "item_id": "candidate_directive-require-the-fleet-denial-stop-receipt",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4TYZ-require-the-fleet-denial-stop-receipt.md",
+      "title": "require the Fleet denial-stop receipt",
+      "repository": "codewhale-hq/Codewhale",
+      "source_version": "f1d67379",
+      "content_hash": "6fc8e9b2af6557b1cccf37c3c43e10e36e4ffeac986aa8a85988af5ffff23c11",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T15:55:25.507Z"
+    },
+    "candidate_directive-no-behaviour-change-require-the-fleet-denial-stop-receipt": {
+      "item_id": "candidate_directive-no-behaviour-change-require-the-fleet-denial-stop-receipt",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4ZGB-no-behaviour-change-require-the-fleet-denial-stop-receipt.md",
+      "title": "No-behaviour-change: require the Fleet denial-stop receipt",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "25e9317ae7da2a8b5a0b7c9e79ff54416be7bfb6db9714c1b96f01771f71a942",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T15:55:32.611Z"
     }
   },
   "ai-builder-brain": {

@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "06a7cb0a",
+    "sourceVersion": "f1d67379",
     "license": "MIT",
-    "contentHash": "ea679fab0f92fc5f6675766d7f7664221c6bae86b1ce60b95252ee615b2e2ab3",
-    "lastHarvestedAt": "2026-12-01T13:23:30.299Z",
+    "contentHash": "1074f37f36f9e7d85251ee3063c65f9b8c60b21364f61575843d31c00957cc59",
+    "lastHarvestedAt": "2026-12-02T15:55:25.117Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {

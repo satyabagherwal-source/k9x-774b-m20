@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T15:44:33.607Z",
-  "total_cycles_completed": 14597,
-  "total_learnings_persisted": 14597,
-  "total_rules_promoted": 12785,
+  "last_updated": "2026-12-02T15:55:25.125Z",
+  "total_cycles_completed": 14598,
+  "total_learnings_persisted": 14598,
+  "total_rules_promoted": 12786,
   "history": [
-    {
-      "timestamp": "2026-12-02T02:09:20.505Z",
-      "repository": "google/gemma-4-26B-A4B-it",
-      "learningId": "learn-huggingface-google-gemma-4-26b-a4b-it",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T02:09:23.726Z",
       "repository": "Dicklesworthstone/destructive_command_guard",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-02T15:44:33.607Z",
       "repository": "sharkdp/fd",
       "learningId": "learn-github-sharkdp-fd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T15:55:25.125Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
