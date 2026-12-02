@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-8K9O",
-    "timestamp": "2026-12-01T01:42:51.036Z",
-    "repository": "tuist/tuist",
-    "learningId": "learn-github-tuist-tuist",
-    "contentHash": "b5a1c132335a3b67eaed653497577957ac2f7021ec096f6e56e4436c54a98bb4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-8PAJ",
-    "timestamp": "2026-12-01T01:42:57.547Z",
-    "repository": "kgateway-dev/kgateway",
-    "learningId": "learn-github-kgateway-dev-kgateway",
-    "contentHash": "8acf2861c3f72b86a42df9b09713ee636a617d4ac9dd7ef356d287a871b4d692",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-8SY6",
     "timestamp": "2026-12-01T01:43:02.286Z",
     "repository": "databendlabs/databend",
@@ -7490,6 +7460,36 @@
     "repository": "EL4CTEO/fast-anything",
     "learningId": "learn-github-el4cteo-fast-anything",
     "contentHash": "2f6c57087b71aabdda87e5a41834e4132ff3e1e505f0a2de11d079d0f8eddded",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-QKS0",
+    "timestamp": "2026-12-02T13:24:22.320Z",
+    "repository": "indexable-inc/blaze",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "7bf409dea15a29e9ad03005c5157b280bcf010deff6f3b58ab5c7ab8328cee21",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-QPL1",
+    "timestamp": "2026-12-02T13:24:28.549Z",
+    "repository": "dragonflyoss/dragonfly",
+    "learningId": "learn-github-dragonflyoss-dragonfly",
+    "contentHash": "fb4cff69d2dab2e6bc9938888c130cbb3dc62868d8284a4d68032be876534709",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

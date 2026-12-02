@@ -15409,3 +15409,5 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `b51284ea` | Multi-dimensional audit evidence | 2026-12-02T13:01:26.198Z |
 | `learn-dom-d-c2595308` | `project://hf-caveman-so-caveling-2-mini` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md` | 2026-12-02T13:01:59.300Z |
 | `learn-github-el4cteo-fast-anything` | `https://github.com/EL4CTEO/fast-anything` | `c0b520ef` | Multi-dimensional audit evidence | 2026-12-02T13:14:48.791Z |
+| `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `6e984161` | Multi-dimensional audit evidence | 2026-12-02T13:24:22.325Z |
+| `learn-github-dragonflyoss-dragonfly` | `https://github.com/dragonflyoss/dragonfly` | `5073afec` | Multi-dimensional audit evidence | 2026-12-02T13:24:28.554Z |

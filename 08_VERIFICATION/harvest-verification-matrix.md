@@ -15376,3 +15376,5 @@
 | `CYCLE-20261202-X2Y8` | `2026-12-02T13:01:26.192Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11782` | Yes (`df9b5f3b...`) |
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T13:01:59.300Z` | `hf-caveman-so-caveling-2-mini` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C2595308` [Domain D] | Yes (`0607dfb0...`) |
 | `CYCLE-20261202-EA8I` | `2026-12-02T13:14:48.786Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11783` | Yes (`2f6c5708...`) |
+| `CYCLE-20261202-QKS0` | `2026-12-02T13:24:22.320Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11784` | Yes (`7bf409de...`) |
+| `CYCLE-20261202-QPL1` | `2026-12-02T13:24:28.549Z` | `dragonflyoss/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`fb4cff69...`) |

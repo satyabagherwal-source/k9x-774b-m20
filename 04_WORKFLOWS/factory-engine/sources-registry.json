@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T13:14:52.294Z",
-    "lastVerified": "2026-12-02T13:14:52.294Z",
+    "lastChecked": "2026-12-02T13:24:31.928Z",
+    "lastVerified": "2026-12-02T13:24:31.928Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -268,12 +268,12 @@
     "lastVerified": "2026-12-02T06:24:41.137Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T12:42:00.728Z",
-    "lastVerified": "2026-12-02T12:42:00.728Z",
+    "lastChecked": "2026-12-02T13:24:30.601Z",
+    "lastVerified": "2026-12-02T13:24:30.601Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -282,7 +282,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4fe41338"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1248,8 +1249,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T07:45:15.966Z",
-    "lastVerified": "2026-12-02T07:45:15.966Z",
+    "lastChecked": "2026-12-02T13:24:25.588Z",
+    "lastVerified": "2026-12-02T13:24:25.588Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -2715,9 +2716,9 @@
   "liyupi-yu-ai-agent": {
     "name": "yu-ai-agent",
     "officialUrl": "https://github.com/liyupi/yu-ai-agent",
-    "lastChecked": "2026-12-01T17:10:45.906Z",
+    "lastChecked": "2026-12-02T13:24:27.975Z",
     "revisionIdentifier": "8b08b4bd",
-    "lastVerified": "2026-12-01T17:10:45.906Z"
+    "lastVerified": "2026-12-02T13:24:27.975Z"
   },
   "xampprocky-tokei": {
     "name": "tokei",
@@ -3127,11 +3128,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "dragonflyoss-dragonfly": {
-    "name": "dragonfly",
+    "name": "dragonflyoss/dragonfly",
     "officialUrl": "https://github.com/dragonflyoss/dragonfly",
-    "lastChecked": "2026-12-01T18:32:34.799Z",
-    "revisionIdentifier": "6a55ed0f",
-    "lastVerified": "2026-12-01T18:32:34.799Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-02T13:24:27.670Z",
+    "lastVerified": "2026-12-02T13:24:27.670Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dragonflyoss-dragonfly",
+    "contentHash": "fb4cff69d2dab2e6bc9938888c130cbb3dc62868d8284a4d68032be876534709",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "matrixorigin-matrixone": {
     "name": "matrixorigin/matrixone",
@@ -8510,5 +8521,36 @@
     "lastChecked": "2026-12-02T13:11:35.558Z",
     "revisionIdentifier": "06950e25",
     "lastVerified": "2026-12-02T13:11:35.558Z"
+  },
+  "indexable-inc-blaze": {
+    "name": "indexable-inc/blaze",
+    "officialUrl": "https://github.com/indexable-inc/blaze",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T13:24:20.928Z",
+    "lastVerified": "2026-12-02T13:24:20.928Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "7bf409dea15a29e9ad03005c5157b280bcf010deff6f3b58ab5c7ab8328cee21",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "maatify-seo": {
+    "name": "seo",
+    "officialUrl": "https://github.com/Maatify/seo",
+    "lastChecked": "2026-12-02T13:24:18.018Z",
+    "revisionIdentifier": "47d17d7d",
+    "lastVerified": "2026-12-02T13:24:18.018Z"
+  },
+  "amosgyamfi-open-swiftui-animations": {
+    "name": "open-swiftui-animations",
+    "officialUrl": "https://github.com/amosgyamfi/open-swiftui-animations",
+    "lastChecked": "2026-12-02T13:24:20.467Z",
+    "revisionIdentifier": "abc1d4ce",
+    "lastVerified": "2026-12-02T13:24:20.467Z"
   }
 }

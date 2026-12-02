@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T13:14:48.798Z",
-  "total_cycles_completed": 14572,
-  "total_learnings_persisted": 14572,
-  "total_rules_promoted": 12763,
+  "last_updated": "2026-12-02T13:24:28.559Z",
+  "total_cycles_completed": 14574,
+  "total_learnings_persisted": 14574,
+  "total_rules_promoted": 12765,
   "history": [
-    {
-      "timestamp": "2026-12-02T00:25:47.323Z",
-      "repository": "different-ai/openwork",
-      "learningId": "learn-github-different-ai-openwork",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T00:25:50.089Z",
-      "repository": "Ekam/Libra-TTS",
-      "learningId": "learn-huggingface-ekam-libra-tts",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T00:26:06.645Z",
       "repository": "trinodb/trino",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T13:14:48.798Z",
       "repository": "EL4CTEO/fast-anything",
       "learningId": "learn-github-el4cteo-fast-anything",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T13:24:22.332Z",
+      "repository": "indexable-inc/blaze",
+      "learningId": "learn-github-indexable-inc-blaze",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T13:24:28.559Z",
+      "repository": "dragonflyoss/dragonfly",
+      "learningId": "learn-github-dragonflyoss-dragonfly",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

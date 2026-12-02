@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T13:14:57.560Z",
+  "last_updated": "2026-12-02T13:24:35.643Z",
   "total_verified_learnings": 9189,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29074,
+  "total_items": 29078,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220352,9 +220352,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "fbb1d32de2aa994981e7469f55275e19a0dae4353f79ded96e26bf292fe4ae08",
+      "content_hash": "750fe392b5785845c2c62f8b72661f3913ce40ce145c7760d2b6cff050117f8f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T12:51:47.383Z"
+      "persisted_at": "2026-12-02T13:24:35.422Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220364,9 +220364,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9d54b13dcbaa503034418ea2e5c44f6df963e17d11f38c2d096fd9523183203",
+      "content_hash": "b98aa0b23d740f430dca881307fac2f2bddedf9ea060b5b7249beea961fe2dbe",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T12:51:47.623Z"
+      "persisted_at": "2026-12-02T13:24:35.643Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -291803,8 +291803,8 @@
       "slug": "dragonflyoss-dragonfly",
       "platform": "github",
       "source_url": "https://github.com/dragonflyoss/dragonfly",
-      "source_version": "6a55ed0f",
-      "content_hash": "ef790ce4014d774c714daf050a17794af304f50c31ac2bfb79bbd9b501707636",
+      "source_version": "5073afec",
+      "content_hash": "fb4cff69d2dab2e6bc9938888c130cbb3dc62868d8284a4d68032be876534709",
       "dossier_path": "07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md",
       "promoted_rules": [
@@ -291832,6 +291832,11 @@
           "number": 11345,
           "title": "find the task on the seed peer when the scheduler has no available p",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": "EXISTING",
+          "title": "bump actions/setup-go from 7.0.0 to 7.1.0",
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -291839,7 +291844,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T08:26:46.010Z",
+      "verified_at": "2026-12-02T13:24:28.299Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -291881,10 +291886,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-dragonflyoss-dragonfly-content-information-intelligence-dragonflyoss-dragonfly-c.md",
       "title": "Content & Information Intelligence: dragonflyoss/dragonfly Core Invariants",
       "repository": "dragonflyoss/dragonfly",
-      "source_version": "6a55ed0f",
-      "content_hash": "8d7a805bf85bd53227828753afe5c1dfa12ab113ece5fc5c96f97d53dd04f15b",
+      "source_version": "5073afec",
+      "content_hash": "acda450cfd1ad6c077d232b9810297e7d6ba740a439c25ffa17041a817b66101",
       "domain_letter": "I",
-      "persisted_at": "2026-11-30T08:26:47.021Z"
+      "persisted_at": "2026-12-02T13:24:29.019Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly",
@@ -291893,10 +291898,10 @@
       "relative_path": "08_VERIFICATION/dragonflyoss-dragonfly-verification-protocol-empirical-defect-shield-for-dragonf.md",
       "title": "Verification Protocol: Empirical Defect Shield for dragonflyoss/dragonfly",
       "repository": "dragonflyoss/dragonfly",
-      "source_version": "6a55ed0f",
-      "content_hash": "f969e302567a4dd58ac8583ef1f0eaa4eceba9019c4da660e6f3cdc692415a96",
+      "source_version": "5073afec",
+      "content_hash": "a90c3df40179da657ff817d08bcc4a99966966b17e5031115ee3edc98256204b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T08:26:47.296Z"
+      "persisted_at": "2026-12-02T13:24:29.215Z"
     },
     "learn-huggingface-xingchen-agi-xing4-0-29b-a4b": {
       "learning_id": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
@@ -291957,9 +291962,9 @@
       "title": "Content & Information Intelligence: dragonflyoss-dragonfly-learnings Core Invariants",
       "repository": "dragonflyoss-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "0bac8c1b5c13b320db707fee135d5ae1cc5b9bc2713614d7827c55bc571138d6",
+      "content_hash": "e2dbc88b26c5fe078543d611f05c32e45da7b65f0614c1dce621fc7f438b68c1",
       "domain_letter": "I",
-      "persisted_at": "2026-11-30T08:27:39.023Z"
+      "persisted_at": "2026-12-02T13:24:34.389Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dragonflyoss-dragonfly-learnin",
@@ -291969,9 +291974,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dragonflyoss-dragonfly-learnings",
       "repository": "dragonflyoss-dragonfly-learnings",
       "source_version": "HEAD",
-      "content_hash": "0dcb6deccd6035d8d9a615f49b6a7dd076e130eea697aa22235ef6041aa0657e",
+      "content_hash": "35914da863f5f2d7d0a90ba371ad593bcc58e39078411d4742430e441ddf4db1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T08:27:39.308Z"
+      "persisted_at": "2026-12-02T13:24:34.596Z"
     },
     "learn-huggingface-supersoniclabs-julia-1": {
       "learning_id": "learn-huggingface-supersoniclabs-julia-1",
@@ -345156,8 +345161,8 @@
       "slug": "indexable-inc-blaze",
       "platform": "github",
       "source_url": "https://github.com/indexable-inc/blaze",
-      "source_version": "6ccd12aa",
-      "content_hash": "f25b7277e24b14eba4ffead291f4affd1739d3f8a456fcb5e215970570e1c5cd",
+      "source_version": "6e984161",
+      "content_hash": "7bf409dea15a29e9ad03005c5157b280bcf010deff6f3b58ab5c7ab8328cee21",
       "dossier_path": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "promoted_rules": [
@@ -345190,6 +345195,11 @@
           "number": 11492,
           "title": "blaze-ladder front2: fix #[linkage] AttrMeta parsing, wasm64 weak linkage, and c",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11784,
+          "title": "cas,cli): prevent concurrent compaction & stale-root-RMW dangling pointers + DST",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -345197,7 +345207,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T02:40:09.816Z",
+      "verified_at": "2026-12-02T13:24:22.060Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -345239,10 +345249,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "repository": "indexable-inc/blaze",
-      "source_version": "6ccd12aa",
-      "content_hash": "a2f5c959089fc1a02701ba9bac35717202e3657ab33ec0f328a929bfde0b9316",
+      "source_version": "6e984161",
+      "content_hash": "fd6b50437324d88063515db31edcbec3b73285eae1a61a465dd8fbe974ed8c27",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:40:10.765Z"
+      "persisted_at": "2026-12-02T13:24:22.826Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze",
@@ -345251,10 +345261,10 @@
       "relative_path": "12_DECISIONS/ADR-indexable-inc-blaze-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-b.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "6ccd12aa",
-      "content_hash": "1375549ed7a171ecb5365245c1479ed7c961061dc81f27995fd89d30249d247f",
+      "source_version": "6e984161",
+      "content_hash": "f9f1e1cc1cd656c3763506492d85984e7d7cf94afbbcd70cc2ecc02e9ce714c6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:40:11.083Z"
+      "persisted_at": "2026-12-02T13:24:23.055Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze",
@@ -345263,10 +345273,10 @@
       "relative_path": "08_VERIFICATION/indexable-inc-blaze-verification-protocol-empirical-defect-shield-for-indexable-.md",
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "6ccd12aa",
-      "content_hash": "42fb3e4dc669fbbf4f27163a603c64ee4adbaeb424b5fde7c27b4af844626db6",
+      "source_version": "6e984161",
+      "content_hash": "8b3b4ac3a38a8a869766f608d05fe91435b52ea3fa932dd1d280382aa90d5e5c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:40:11.317Z"
+      "persisted_at": "2026-12-02T13:24:23.239Z"
     },
     "rule-10309": {
       "learning_id": "rule-10309",
@@ -345302,9 +345312,9 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "29e20c7418c85455a939d49a70342efa86c597ffe2b5a41bf98cb62e819cccbd",
+      "content_hash": "be039afaa326743cecd98b22978a86c928e6af0b5c545bff73bd94c4d6bea228",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:40:17.424Z"
+      "persisted_at": "2026-12-02T13:24:32.621Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings",
@@ -345314,9 +345324,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "70fa79dce7c1905bd067c7f63768856f09a5ad385cb21d8c8fb4cb7aead298b8",
+      "content_hash": "044f983fc2f5ee8d51f8a211a1e4a423b679d83ed602be33ebecfb8332f87ff0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:40:17.760Z"
+      "persisted_at": "2026-12-02T13:24:32.829Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze-learnings",
@@ -345326,9 +345336,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "e26acb27300cc375ea139193c5e0a57da8edd71d56b01e2515f0d7349cad7303",
+      "content_hash": "8fdfd7890d62abec8443e6fd6618e41ba850aff81581a8fbe07377ed1d729740",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:40:17.976Z"
+      "persisted_at": "2026-12-02T13:24:33.017Z"
     },
     "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo": {
       "item_id": "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo",
@@ -354530,13 +354540,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-EGN3-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QUQ0-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "addc99ad1909f73bb6f8945f0aee3bbb2f4cb3d5d2f51e1dfd394c9b2dec72cc",
+      "content_hash": "8c72d4ba93377074956072dd7d627437cba89c26a189fe025a9a8ca1b2e0ffc2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T13:14:57.087Z"
+      "persisted_at": "2026-12-02T13:24:35.208Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -401690,6 +401700,56 @@
       "content_hash": "767e1bc63fb4f57bdccd80a9e3a4e1e8095bfdbd9f14d1ec450af39490241fa8",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T13:14:54.406Z"
+    },
+    "rule-11784": {
+      "learning_id": "rule-11784",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11784,
+      "title": "cas,cli): prevent concurrent compaction & stale-root-RMW dangling pointers + DST",
+      "source_url": "https://github.com/indexable-inc/blaze",
+      "source_version": "6e984161",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T13:24:22.060Z"
+    },
+    "candidate_directive-cas-cli-prevent-concurrent-compaction-stale-root-rmw-dangling-pointers-dst": {
+      "item_id": "candidate_directive-cas-cli-prevent-concurrent-compaction-stale-root-rmw-dangling-pointers-dst",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QSJZ-cas-cli-prevent-concurrent-compaction-stale-root-rmw-dangling-pointers-dst.md",
+      "title": "cas,cli): prevent concurrent compaction & stale-root-RMW dangling pointers + DST",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e76fd1ce8e389822feac65c99a18bdfb091e4f2d5d11d0706b03124854a29dca",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T13:24:32.403Z"
+    },
+    "candidate_directive-bump-actions-setup-go-from-7-0-0-to-7-1-0": {
+      "item_id": "candidate_directive-bump-actions-setup-go-from-7-0-0-to-7-1-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QPSA-bump-actions-setup-go-from-7-0-0-to-7-1-0.md",
+      "title": "bump actions/setup-go from 7.0.0 to 7.1.0",
+      "repository": "dragonflyoss/dragonfly",
+      "source_version": "5073afec",
+      "content_hash": "b057a8c2dc59da741174573d0535e634a774b329a879534c41d0e80cc316ae83",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T13:24:28.811Z"
+    },
+    "candidate_directive-deps-bump-actions-setup-go-from-7-0-0-to-7-1-0": {
+      "item_id": "candidate_directive-deps-bump-actions-setup-go-from-7-0-0-to-7-1-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QTWQ-deps-bump-actions-setup-go-from-7-0-0-to-7-1-0.md",
+      "title": "deps): bump actions/setup-go from 7.0.0 to 7.1.0",
+      "repository": "dragonflyoss-dragonfly-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5de89d6ac9e6ae953814dfaede98cf12d458008c0e60ca59bd7803412c672082",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T13:24:34.154Z"
     }
   },
   "ai-builder-brain": {

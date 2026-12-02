@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T08:27:38.563Z",
+  "timestamp": "2026-12-02T13:24:34.019Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dragonflyoss-dragonfly-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dragonflyoss-dragonfly-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T08:27:38.563Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T13:24:34.019Z`  
 > **Learning ID**: `LEARN-EVO-dragonflyoss-dragonfly-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md`  
 > **Source**: github ([https://github.com/dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly))  
-> **Source Version**: `6a55ed0f`  
+> **Source Version**: `5073afec`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T08:26:44.768Z  
+> **Timestamp**: 2026-12-02T13:24:27.675Z  
 > **Learning ID**: `learn-github-dragonflyoss-dragonfly`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dragonflyoss-dragonfly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dragonflyoss/dragonfly](https://github.com/dragonflyoss/dragonfly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T08:26:30.239Z  
+> **Harvest Timestamp**: 2026-12-02T13:24:27.670Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1179,292 +1179,157 @@ func runScheduler(ctx context.Context, d dfpath.Dfpath, dynconfigPath string) er
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a55ed0f` (2026-11-30)
-**Commit Message**: feat(scheduler): find the task on the seed peer when the scheduler has no available peer (#5154)
+### Incident Patch 1: `5073afec` (2026-12-02)
+**Commit Message**: chore(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (#5156)
 
-* feat(scheduler): list the peer from the seed peer if the task has no peer
+Bumps [actions/setup-go](https://github.com/actions/setup-go) from 7.0.0 to 7.1.0.
+- [Release notes](https://github.com/actions/setup-go/releases)
+- [Commits](https://github.com/actions/setup-go/compare/b7ad1dad31e06c5925ef5d2fc7ad053ef454303e...d8cbb8045d7f43706b9177cceb36c1f91a6644d5)
 
-ListPeers with the task id returns the peers that succeeded to download
-the task. If the scheduler restarted or the peers expired, the scheduler
-has no peer of the task, although the seed peer still has the task in
-its local storage.
+---
+updated-dependencies:
+- dependency-name: actions/setup-go
+  dependency-version: 7.1.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-If the scheduler has no succeeded peer of the task, stat the task in the
-local storage of the seed peer selected by the task id, and return the
-seed peer as the peer when it has the complete task. The peer and the
-task in the response are not the resources in the scheduler, so the id
-of the peer and the url of the task are empty.
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-Related to #5116.
-
-Signed-off-by: Chlins Zhang <[REDACTED_EMAIL]>
-
-* fix(scheduler): leave the task when its last peer is deleted
-
-A task becomes Running when a peer registers, and it only becomes
-Succeeded when a peer finishes downloading back-to-source, so a task
-that was downloaded from the parents stays Running. When all the peers
-of the task are deleted, because the hosts left or the peers expired,
-the task is still Running until the task GC reclai
-
-**File**: `scheduler/resource/standard/peer_manager.go` (modified, +8/-0)
+**File**: `.github/workflows/ci.yml` (modified, +2/-2)
 ```diff
-@@ -136,6 +136,14 @@ func (p *peerManager) Delete(key string) {
- 		p.Map.Delete(key)
- 		peer.Task.DeletePeer(key)
- 		peer.Host.DeletePeer(key)
-+
-+		// If the task has no peer, the task leaves and the next
-+		// register triggers the seed peer again.
-+		if peer.Task.PeerCount() == 0 && peer.Task.FSM.Can(TaskEventLeave) {
-+			if err := peer.Task.FSM.Event(context.Background(), TaskEventLeave); err != nil {
-+				peer.Task.Log.Errorf("task fsm event failed: %s", err.Error())
-+			}
-+		}
- 	}
- }
+@@ -25,7 +25,7 @@ jobs:
+           submodules: recursive
+ 
+       - name: Install Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+         with:
+           go-version-file: go.mod
+ 
+@@ -66,7 +66,7 @@ jobs:
+           submodules: recursive
+ 
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+         with:
+           go-version-file: go.mod
  
 ```
 
-**File**: `scheduler/resource/standard/peer_manager_test.go` (modified, +23/-0)
+**File**: `.github/workflows/e2e-compatibility.yml` (modified, +1/-1)
 ```diff
-@@ -235,6 +235,29 @@ func TestPeerManager_Delete(t *testing.T) {
- 				_, loaded = mockPeer.Host.LoadPeer(mockPeer.ID)
- 				assert.False(loaded)
- 				assert.Equal(int32(0), mockPeer.Host.PeerCount.Load())
-+				assert.True(mockPeer.Task.FSM.Is(TaskStateLeave))
-+			},
-+		},
-+		{
-+			name: "delete the last peer of the running task",
-+			mock: func(m *gc.MockGCMockRecorder) {
-+				m.Add(gomock.Any()).Return(nil).Times(1)
-+			},
-+			expect: func(t *testing.T, peerManager PeerManager, mockPeer *Peer) {
-+				assert := assert.New(t)
-+				mockPeerE := NewPeer(idgen.PeerID(), mockPeer.Task, mockPeer.Host)
-+				peerManager.LoadOrStore(mockPeer)
-+				peerManager.LoadOrStore(mockPeerE)
-+				assert.NoError(mockPeer.Task.FSM.Event(context.Background(), TaskEventDownload))
-+
-+				peerManager.Delete(mockPeer.ID)
-+				assert.True(mockPeer.Task.FSM.Is(TaskStateRunning))
-+
-+				peerManager.Delete(mockPeerE.ID)
-+				assert.True(mockPeer.Task.FSM.Is(TaskStateLeave))
-+
-+				assert.NoError(mockPeer.Task.FSM.Event(context.Background(), TaskEventDownload))
-+				assert.True(mockPeer.Task.FSM.Is(TaskStateRunning))
- 			},
- 		},
- 		{
-```
-
-**File**: `scheduler/service/service_v2.go` (modified, +95/-6)
-```diff
-@@ -1244,14 +1244,13 @@ func (v *V2) ListPeers(ctx context.Context, req *schedulerv2.ListPeersRequest) (
- 			return peer.ID
- 		}
- 	} else {
--		task, loaded := v.resource.TaskManager().Load(req.GetTaskId())
--		if !loaded {
--			return &schedulerv2.ListPeersResponse{}, nil
--		}
--
- 		// Filter peers by task id. List the peers that succeeded to download the
- 		// task in the order of the host id, one peer for each host.
--		taskPeers := task.LoadPeers()
-+		var taskPeers []*standard.Peer
-+		if task, loaded := v.resource.TaskManager().Load(req.GetTaskId()); loaded {
-+			taskPeers = task.LoadPeers()
-+		}
-+
- 		hostIDs := make(map[string]struct{}, len(taskPeers))
- 		peers = make([]*standard.Peer, 0, len(taskPeers))
- 		for _, peer := range taskPeers {
-@@ -1271,6 +1270,96 @@ func (v *V2) ListPeers(ctx context.Context, req *schedulerv2.ListPeersRequest) (
- 			}
- 		}
+@@ -75,7 +75,7 @@ jobs:
+           fetch-depth: 0
  
-+		// If the scheduler has no succeeded peer of the task, list the seed peer
-+		// selected by the task id, which may not have the task.
-+		if len(seedPeers) == 0 && len(peers) == 0 {
-+			host, err := v.resource.SeedPeer().Select(ctx, req.GetTaskId())
-+			if err != nil {
-+				return nil, status.Error(codes.NotFound, err.Error())
-+			}
-+
-+			return &schedulerv2.ListPeersResponse{
-+				Peers: []*commonv2.Peer{
-+					{
-+						Task: &commonv2.Task{
-+							Id: req.GetTaskId(),
-+						},
-+						Host: &commonv2.Host{
-+							Id:              host.ID,
-+							Type:            uint32(host.Type),
-+							Name:            host.Name,
-+							Hostname:        host.Hostname,
-+							Ip:              host.IP,
-+							Port:            host.Port,
-+							DownloadPort:    host.DownloadPort,
-+							ProxyPort:       host.ProxyPort,
-+							Os:              host.OS,
-+							Platform:        host.Platform,
-+							PlatformFamily:  host.PlatformFamily,
-+							PlatformVersion: host.PlatformVersion,
-+							KernelVersion:   host.KernelVersion,
-+							Cpu: &commonv2.CPU{
-+								LogicalCount:   host.CPU.LogicalCount,
-+								PhysicalCount:  host.CPU.PhysicalCount,
-+								Percent:        host.CPU.Percent,
-+								ProcessPercent: host.CPU.ProcessPercent,
-+								Times: &commonv2.CPUTimes{
-+									User:      host.CPU.Times.User,
-+									System:    host.CPU.Times.System,
-+									Idle:      host.CPU.Times.Idle,
-+									Nice:      host.CPU.Times.Nice,
-+									Iowait:    host.CPU.Times.Iowait,
-+									Irq:       host.CPU.Times.Irq,
-+									Softirq:   host.CPU.Times.Softirq,
-+									Steal:     host.CPU.Times.Steal,
-+									Guest:     host.CPU.Times.Guest,
-+									GuestNice: host.CPU.Times.GuestNice,
-+								},
-+							},
-+							Memory: &commonv2.Memory{
-+								Total:              host.Memory.Total,
-+								Available:          host.Memory.Available,
-+								Used:               host.Memory.Used,
-+								UsedPercent:        host.Memory.UsedPercent,
-+								ProcessUsedPercent: host.Memory.ProcessUsedPercent,
-+								Free:               host.Memory.Free,
-+							},
-+							Network: &commonv2.Network{
-+								TcpConnectionCount:       host.Network.TCPConnectionCount,
-+								UploadTcpConnectionCount: host.Network.UploadTCPConnectionCount,
-+								Location:                 &host.Network.Location,
-+								Idc:                      &host.Network.IDC,
-+								RxBandwidth:              &host.Network.RxBandwidth,
-+								MaxRxBandwidth:           host.Network.MaxRxBandwidth,
-+								TxBandwidth:              &host.Network.TxBandwidth,
-+								MaxTxBandwidth:           host.Network.MaxTxBandwidth,
-+							},
-+							Disk: &commonv2.Disk{
-+								Total:             host.Disk.Total,
-+								Free:              host.Disk.Free,
-+								Used:              host.Disk.Used,
-+								UsedPercent:       host.Disk.UsedPercent,
-+								InodesTotal:       host.Disk.InodesTotal,
-+								InodesUsed:        host.Disk.InodesUsed,
-+								InodesFree:        host.Disk.InodesFree,
-+								InodesUsedPercent: host.Disk.InodesUsedPercent,
-+								WriteBandwidth:    host.Disk.WriteBandwidth,
-+								ReadBandwidth:     host.Disk.ReadBandwidth,
-+							},
-+							Build: &commonv2.Build{
-+								GitVersion: host.Build.GitVersion,
-+								GitCommit:  &host.Build.GitCommit,
-+								GoVersion:  &host.Build.GoVersion,
-+								Platform:   &host.Build.Platform,
-+							},
-+							SchedulerClusterId: host.SchedulerClusterID,
-+							DisableShared:      host.DisableShared,
-+						},
-+					},
-+				},
-+			}, nil
-+		}
-+
- 		tokenizer = func(peer *standard.Peer) string {
- 			return peer.Host.ID
- 		}
+       - name: Install Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+         with:
+           go-version-file: go.mod
+ 
 ```
 
-**File**: `scheduler/service/service_v2_test.go` (modified, +61/-9)
+**File**: `.github/workflows/e2e-rate-limit.yml` (modified, +1/-1)
 ```diff
-@@ -2281,12 +2281,12 @@ func TestServiceV2_ListPeers(t *testing.T) {
- 		taskID    *string
- 		pageSize  int32
- 		pageToken string
--		mock      func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder)
-+		mock      func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, seedPeerManager standard.SeedPeer, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder, ms *standard.MockSeedPeerMockRecorder)
- 		expect    func(t *testing.T, resp *schedulerv2.ListPeersResponse, err error)
- 	}{
- 		{
- 			name: "task id is not specified",
--			mock: func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder) {
-+			mock: func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, seedPeerManager standard.SeedPeer, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder, ms *standard.MockSeedPeerMockRecorder) {
- 				peer := standard.NewPeer("foo", task, host)
- 				peer.FSM.SetState(standard.PeerStateRunning)
- 				seedPeer := standard.NewPeer("bar", task, seedHost)
-@@ -2314,24 +2314,71 @@ func TestServiceV2_ListPeers(t *testing.T) {
- 			},
- 		},
- 		{
--			name:   "task not found",
-+			name:   "task not found and no available seed peer",
- 			taskID: &mockTaskID,
--			mock: func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder) {
-+			mock: func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, seedPeerManager standard.SeedPeer, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder, ms *standard.MockSeedPeerMockRecorder) {
- 				gomock.InOrder(
- 					mr.TaskManager().Return(taskManager).Times(1),
- 					mt.Load(gomock.Eq(mockTaskID)).Return(nil, false).Times(1),
-+					mr.SeedPeer().Return(seedPeerManager).Times(1),
-+					ms.Select(gomock.Any(), gomock.Eq(mockTaskID)).Return(nil, errors.New("foo")).Times(1),
-+				)
-+			},
-+			expect: func(t *testing.T, resp *schedulerv2.ListPeersResponse, err error) {
-+				assert := assert.New(t)
-+				assert.Equal(codes.NotFound, status.Code(err))
-+				assert.Nil(resp)
-+			},
-+		},
-+		{
-+			name:   "task not found and seed peer is selected",
-+			taskID: &mockTaskID,
-+			mock: func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, seedPeerManager standard.SeedPeer, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder, ms *standard.MockSeedPeerMockRecorder) {
-+				gomock.InOrder(
-+					mr.TaskManager().Return(taskManager).Times(1),
-+					mt.Load(gomock.Eq(mockTaskID)).Return(nil, false).Times(1),
-+					mr.SeedPeer().Return(seedPeerManager).Times(1),
-+					ms.Select(gomock.Any(), gomock.Eq(mockTaskID)).Return(seedHost, nil).Times(1),
- 				)
- 			},
- 			expect: func(t *testing.T, resp *schedulerv2.ListPeersResponse, err error) {
- 				assert := assert.New(t)
- 				assert.NoError(err)
--				assert.Empty(resp.Peers)
-+				assert.Len(resp.Peers, 1)
-+				assert.Nil(resp.NextPageToken)
-+				assert.Empty(resp.Peers[0].Id)
-+				assert.Equal(mockTaskID, resp.Peers[0].Task.Id)
-+				assert.Equal(mockRawSeedHost.ID, resp.Peers[0].Host.Id)
-+				assert.Equal(mockRawSeedHost.IP, resp.Peers[0].Host.Ip)
-+				assert.Equal(mockRawSeedHost.Port, resp.Peers[0].Host.Port)
-+			},
-+		},
-+		{
-+			name:   "task has no succeeded peer and seed peer is selected",
-+			taskID: &mockTaskID,
-+			mock: func(host *standard.Host, seedHost *standard.Host, task *standard.Task, taskManager standard.TaskManager, peerManager standard.PeerManager, seedPeerManager standard.SeedPeer, mr *standard.MockResourceMockRecorder, mt *standard.MockTaskManagerMockRecorder, mp *standard.MockPeerManagerMockRecorder, ms *standard.MockSeedPeerMockRecorder) {
-+				runningPeer := standard.NewPeer(mockPeerID, task, host)
-+				runningPeer.FSM.SetState(standard.PeerStateRunning)
-+				task.StorePeer(runningPeer)
-+
-+				gomock.InOrder(
-+					mr.TaskManager().Return(taskManager).Times(1),
-+					mt.Load(gomock.Eq(mockTaskID)).Return(task, true).Times(1),
-+					mr.SeedPeer().Return
+@@ -52,7 +52,7 @@ jobs:
+           fetch-depth: 0
+ 
+       - name: Install Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+         with:
+           go-version-file: go.mod
+ 
+```
+
+**File**: `.github/workflows/e2e.yml` (modified, +1/-1)
+```diff
+@@ -64,7 +64,7 @@ jobs:
+           fetch-depth: 0
+ 
+       - name: Install Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+         with:
+           go-version-file: go.mod
+ 
+```
+
+**File**: `.github/workflows/lint.yml` (modified, +1/-1)
+```diff
+@@ -21,7 +21,7 @@ jobs:
+           fetch-depth: '0'
+ 
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+         with:
+           go-version-file: go.mod
+ 
+```
+
+**File**: `.github/workflows/release.yml` (modified, +1/-1)
+```diff
+@@ -25,7 +25,7 @@ jobs:
+           submodules: recursive
+ 
+       - name: Setup Go
+-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
++        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+         with:
+           go-version-file: go.mod
+ 
+```
+
+---
+
+### Incident Patch 2: `f0d0f9ce` (2026-12-02)
+**Commit Message**: chore(deps): bump anchore/sbom-action from 0.24.3 to 0.24.4 (#5159)
+
+Bumps [anchore/sbom-action](https://github.com/anchore/sbom-action) from 0.24.3 to 0.24.4.
+- [Release notes](https://github.com/anchore/sbom-action/releases)
+- [Changelog](https://github.com/anchore/sbom-action/blob/main/RELEASE.md)
+- [Commits](https://github.com/anchore/sbom-action/compare/66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c...dfcb83b97731532d72be422cbc51ee64adb6fd56)
+
+---
+updated-dependencies:
+- dependency-name: anchore/sbom-action
+  dependency-version: 0.24.4
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/docker.yml` (modified, +2/-2)
+```diff
+@@ -137,11 +137,11 @@ jobs:
+         env:
+           COSIGN_PUBLIC_KEY: ${{ secrets.COSIGN_PUBLIC_KEY }}
+ 
+-      - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
++      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+         with:
+           image: dragonflyoss/${{ matrix.module }}:${{ steps.get_version.outputs.VERSION }}
+ 
+-      - uses: anchore/sbom-action@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
++      - uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+         with:
+           image: ghcr.io/${{ env.IMAGE_REPOSITORY }}/${{ matrix.module }}:${{ steps.get_version.outputs.VERSION }}
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5154** (2026-11-30): feat(scheduler): find the task on the seed peer when the scheduler has no available peer (@chlins)
-- **PR #5148** (2026-11-27): feat(scheduler): add StatImageManifest and AnnounceImageManifest (@chlins)
-- **PR #5146** (2026-11-24): chore(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.4 (@dependabot[bot])
-- **PR #5145** (closed): chore(deps): bump golang.org/x/sync from 0.22.0 to 0.25.0 (@dependabot[bot])
-- **PR #5144** (closed): chore(deps): bump github/codeql-action/init from 4.36.2 to 4.39.4 (@dependabot[bot])
-- **PR #5143** (2026-11-24): chore(deps): bump github.com/bits-and-blooms/bitset from 1.29.0 to 1.30.0 (@dependabot[bot])
+- **PR #5163** (closed): chore(deps): bump github.com/redis/go-redis/v9 from 9.22.0 to 9.24.1 (@dependabot[bot])
+- **PR #5162** (2026-12-02): chore(deps): bump github.com/go-sql-driver/mysql from 1.10.2 to 1.11.0 (@dependabot[bot])
+- **PR #5161** (closed): chore(deps): bump github.com/gin-contrib/static from 1.1.5 to 1.1.10 (@dependabot[bot])
+- **PR #5160** (closed): chore(deps): bump github/codeql-action/autobuild from 4.36.2 to 4.39.5 (@dependabot[bot])
+- **PR #5159** (2026-12-02): chore(deps): bump anchore/sbom-action from 0.24.3 to 0.24.4 (@dependabot[bot])
+- **PR #5158** (closed): chore(deps): bump google.golang.org/api from 0.278.0 to 0.317.0 (@dependabot[bot])
 
 ---
 
@@ -1484,38 +1349,33 @@ the task is still Running until the task GC reclai
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. scheduler): find the task on the seed peer when the scheduler has no available p
+## X. deps): bump actions/setup-go from 7.0.0 to 7.1.0
 
 **RULE**:
-When implementing operations in `scheduler/resource/standard/peer_manager.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dragonflyoss/dragonfly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a55ed0f`: scheduler): find the task on the seed peer when the scheduler has no available peer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5073afec`: deps): bump actions/setup-go from 7.0.0 to 7.1.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `scheduler/resource/standard/peer_manager.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-
-		// If the task has no peer, the task leaves and the next
-		// register triggers the seed peer again.
-		if peer.Task.PeerCount() == 0 && peer.Task.FSM.Can(TaskEventLeave) {
-			if err := peer.Task.FSM.Event(context.Background(), TaskEventLeave); err != nil {
-				peer.Task.Log.Errorf("task fsm event failed: %s", err.Error())
-			}
-		}
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a55ed0f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5073afec` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

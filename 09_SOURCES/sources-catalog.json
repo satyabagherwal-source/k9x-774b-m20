@@ -3513,10 +3513,10 @@
     "repository": "dragonflyoss/dragonfly",
     "platform": "github",
     "sourceUrl": "https://github.com/dragonflyoss/dragonfly",
-    "sourceVersion": "6a55ed0f",
+    "sourceVersion": "5073afec",
     "license": "Apache-2.0",
-    "contentHash": "ef790ce4014d774c714daf050a17794af304f50c31ac2bfb79bbd9b501707636",
-    "lastHarvestedAt": "2026-11-30T08:26:46.345Z",
+    "contentHash": "fb4cff69d2dab2e6bc9938888c130cbb3dc62868d8284a4d68032be876534709",
+    "lastHarvestedAt": "2026-12-02T13:24:28.554Z",
     "learningId": "learn-github-dragonflyoss-dragonfly"
   },
   "sigstore-cosign": {
@@ -13353,10 +13353,10 @@
     "repository": "indexable-inc/blaze",
     "platform": "github",
     "sourceUrl": "https://github.com/indexable-inc/blaze",
-    "sourceVersion": "6ccd12aa",
+    "sourceVersion": "6e984161",
     "license": "Apache-2.0",
-    "contentHash": "f25b7277e24b14eba4ffead291f4affd1739d3f8a456fcb5e215970570e1c5cd",
-    "lastHarvestedAt": "2026-12-01T02:40:10.147Z",
+    "contentHash": "7bf409dea15a29e9ad03005c5157b280bcf010deff6f3b58ab5c7ab8328cee21",
+    "lastHarvestedAt": "2026-12-02T13:24:22.325Z",
     "learningId": "learn-github-indexable-inc-blaze"
   },
   "hf-aleph-alpha-kolibri-1.1": {
