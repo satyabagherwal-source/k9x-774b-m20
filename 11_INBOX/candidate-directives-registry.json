@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T10:06:08.092Z",
+  "last_updated": "2026-12-02T10:20:31.059Z",
   "directives": [
     {
       "id": "CD-001",
@@ -93796,6 +93796,59 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-3AHA",
+      "directive_title": "Match bionic's free_aligned_sized declaration on Android",
+      "source_repo": "meta/folly",
+      "source_commit": "907fc05d",
+      "staged_file": "11_INBOX/candidate-directives/CD-3AHA-match-bionic-s-free_aligned_sized-declaration-on-android.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-64ZZ",
+      "directive_title": "[FIXED] Deadlock when objResult.Close is called while Read is blocked",
+      "source_repo": "nats-io-nats.go-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-64ZZ-fixed-deadlock-when-objresult-close-is-called-while-read-is-blocked.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-3IED",
+      "directive_title": "Build(deps): bump cross-spawn from 7.0.5 to 7.1.2 in /docs",
+      "source_repo": "langchain4j/langchain4j",
+      "source_commit": "b6f4283d",
+      "staged_file": "11_INBOX/candidate-directives/CD-3IED-build-deps-bump-cross-spawn-from-7-0-5-to-7-1-2-in-docs.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-6333",
+      "directive_title": "folly): Match bionic's free_aligned_sized declaration on Android",
+      "source_repo": "facebook-folly-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-6333-folly-match-bionic-s-free_aligned_sized-declaration-on-android.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-31FF75",
+      "directive_title": "[FIXED] Deadlock when objResult.Close is called while Read is blocked",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nats-io-nats.go",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-31FF75--fixed-deadlock-when-objresult-close-is-.md",
+      "staged_date": "2026-12-02"
     }
   ]
 }

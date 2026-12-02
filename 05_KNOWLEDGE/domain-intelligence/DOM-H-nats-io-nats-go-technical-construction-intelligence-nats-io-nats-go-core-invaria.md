@@ -4,24 +4,24 @@
 {
   "source_repository": "nats-io/nats.go",
   "source_url": "https://github.com/nats-io/nats.go",
-  "source_version": "f2242ec2",
+  "source_version": "8ea77b69",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T15:48:10.514Z",
+  "timestamp": "2026-12-02T10:18:23.084Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nats-io-nats-go",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `f2242ec2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T15:48:10.514Z`  
+> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `8ea77b69`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T10:18:23.084Z`  
 > **Learning ID**: `learn-github-nats-io-nats-go`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nats-io/nats.go:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:48:08.438Z  
+> **Harvest Timestamp**: 2026-12-02T10:18:20.985Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Golang client for NATS, the cloud native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 6823 stars
+- **Stars / Engagement**: 6822 stars
 
 ---
 
@@ -1575,625 +1575,671 @@ func endlessPublish(ctx context.Context, nc *nats.Conn, js jetstream.JetStream) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f2242ec2` (2026-12-01)
-**Commit Message**: [FIXED] KV and object store listers blocking after their context is done (#2277)
+### Incident Patch 1: `8ea77b69` (2026-12-02)
+**Commit Message**: [FIXED] Deadlock when objResult.Close is called while Read is blocked (#2278)
 
-* [FIXED] KV and object store listers blocking after their context is done
+Signed-off-by: Tian Fuchao <[REDACTED_EMAIL]>
 
-KeyValueStoreNames, KeyValueStores, ObjectStoreNames and ObjectStores sent on an unbuffered channel without watching the context. A caller that stopped reading and canceled the context left the goroutine blocked forever, Error() stayed nil and the next read still returned a bucket. Select on ctx.Done() and set the error, as ListStreams and ListConsumers already do.
-
-* [FIXED] KV and object store listers hanging without a context deadline
-
-Wrap the context with the default timeout at the start of each lister
-goroutine, as ListStreams, StreamNames and ListConsumers already do, so a
-lister whose caller stops reading still exits when the context has no
-deadline.
----------
-
-Signed-off-by: Dostonbek Soliyev <[REDACTED_EMAIL]>
-
-**File**: `jetstream/kv.go` (modified, +20/-2)
+**File**: `jetstream/object.go` (modified, +15/-4)
 ```diff
-@@ -760,6 +760,10 @@ func (js *jetStream) KeyValueStoreNames(ctx context.Context) KeyValueNamesLister
- 	}
- 	go func() {
- 		defer close(res.kvNames)
-+		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
-+		if cancel != nil {
-+			defer cancel()
-+		}
- 		for {
- 			page, err := l.streamNames(ctx, streamsReq)
- 			if err != nil && !errors.Is(err, ErrEndOfData) {
-@@ -770,7 +774,12 @@ func (js *jetStream) KeyValueStoreNames(ctx context.Context) KeyValueNamesLister
- 				if !strings.HasPrefix(name, kvBucketNamePre) {
- 					continue
- 				}
--				res.kvNames <- strings.TrimPrefix(name, kvBucketNamePre)
-+				select {
-+				case res.kvNames <- strings.TrimPrefix(name, kvBucketNamePre):
-+				case <-ctx.Done():
-+					res.err = ctx.Err()
-+					return
-+				}
- 			}
- 			if errors.Is(err, ErrEndOfData) {
- 				return
-@@ -791,6 +800,10 @@ func (js *jetStream) KeyValueStores(ctx context.Context) KeyValueLister {
- 	}
- 	go func() {
- 		defer close(res.kvs)
-+		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
-+		if cancel != nil {
-+			defer cancel()
-+		}
- 		for {
- 			page, err := l.streamInfos(ctx, streamsReq)
- 			if err != nil && !errors.Is(err, ErrEndOfData) {
-@@ -801,7 +814,12 @@ func (js *jetStream) KeyValueStores(ctx context.Context) KeyValueLister {
- 				if !strings.HasPrefix(info.Config.Name, kvBucketNamePre) {
- 					continue
- 				}
--				res.kvs <- &KeyValueBucketStatus{info: info, bucket: strings.TrimPrefix(info.Config.Name, kvBucketNamePre)}
-+				select {
-+				case res.kvs <- &KeyValueBucketStatus{info: info, bucket: strings.TrimPrefix(info.Config.Name, kvBucketNamePre)}:
-+				case <-ctx.Done():
-+					res.err = ctx.Err()
-+					return
-+				}
- 			}
- 			if errors.Is(err, ErrEndOfData) {
- 				return
-```
-
-**File**: `jetstream/object.go` (modified, +20/-2)
-```diff
-@@ -1548,6 +1548,10 @@ func (js *jetStream) ObjectStoreNames(ctx context.Context) ObjectStoreNamesListe
+@@ -1457,10 +1457,14 @@ func (obs *obs) Status(ctx context.Context) (ObjectStoreStatus, error) {
  
- 	go func() {
- 		defer close(res.obsNames)
-+		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
-+		if cancel != nil {
-+			defer cancel()
-+		}
- 		for {
- 			page, err := l.streamNames(ctx, streamsReq)
- 			if err != nil && !errors.Is(err, ErrEndOfData) {
-@@ -1558,7 +1562,12 @@ func (js *jetStream) ObjectStoreNames(ctx context.Context) ObjectStoreNamesListe
- 				if !strings.HasPrefix(name, "OBJ_") {
- 					continue
- 				}
--				res.obsNames <- strings.TrimPrefix(name, "OBJ_")
-+				select {
-+				case res.obsNames <- strings.TrimPrefix(name, "OBJ_"):
-+				case <-ctx.Done():
-+					res.err = ctx.Err()
-+					return
-+				}
- 			}
- 			if errors.Is(err, ErrEndOfData) {
- 				return
-@@ -1580,6 +1589,10 @@ func (js *jetStream) ObjectStores(ctx context.Context) ObjectStoresLister {
+ // Read impl.
+ func (o *objResult) Read(p []byte) (n int, err error) {
++	// Snapshot the state needed for the read under the lock, then
++	// perform the blocking read without holding the lock so that a
++	// concurrent Close() can cancel the context and close the
++	// connection to unblock this read instead of deadlocking on o.Lock().
+ 	o.Lock()
+-	defer o.Unlock()
+ 	readDeadline := time.Now().Add(defaultAPITimeout)
+-	if ctx := o.ctx; ctx != nil {
++	ctx := o.ctx
++	if ctx != nil {
+ 		if deadline, ok := ctx.Deadline(); ok {
+ 			readDeadline = deadline
+ 		}
+@@ -1475,17 +1479,22 @@ func (o *objResult) Read(p []byte) (n int, err error) {
+ 		}
  	}
- 	go func() {
- 		defer close(res.obs)
-+		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
-+		if cancel != nil {
-+			defer cancel()
-+		}
- 		for {
- 			page, err := l.streamInfos(ctx, streamsReq)
- 			if err != nil && !errors.Is(err, ErrEndOfData) {
-@@ -1590,9 +1603,14 @@ func (js *jetStream) ObjectStores(ctx context.Context) ObjectStoresLister {
- 				if !strings.HasPrefix(info.Config.Name, "OBJ_") {
- 					continue
- 				}
--				res.obs <- &ObjectBucketStatus{
-+				select {
-+				case res.obs <- &ObjectBucketStatus{
- 					nfo:    info,
- 					bucket: strings.TrimPrefix(info.Config.Name, "OBJ_"),
-+				}:
-+				case <-ctx.Done():
-+					res.err = ctx.Err()
-+					return
- 				}
- 			}
- 			if errors.Is(err, ErrEndOfData) {
+ 	if o.err != nil {
+-		return 0, o.err
++		err = o.err
++		o.Unlock()
++		return 0, err
+ 	}
+ 	if o.r == nil {
++		o.Unlock()
+ 		return 0, io.EOF
+ 	}
+ 
+ 	r := o.r.(net.Conn)
++	o.Unlock()
++
+ 	_ = r.SetReadDeadline(readDeadline)
+ 	n, err = r.Read(p)
+ 	if err, ok := err.(net.Error); ok && err.Timeout() {
+-		if ctx := o.ctx; ctx != nil {
++		if ctx != nil {
+ 			select {
+ 			case <-ctx.Done():
+ 				if ctx.Err() == context.Canceled {
+@@ -1500,6 +1509,8 @@ func (o *objResult) Read(p []byte) (n int, err error) {
+ 	}
+ 	if err == io.EOF {
+ 		// Make sure the digest matches.
++		o.Lock()
++		defer o.Unlock()
+ 		sha := o.digest.Sum(nil)
+ 		rsha, decodeErr := DecodeObjectDigest(o.info.Digest)
+ 		if decodeErr != nil {
 ```
 
-**File**: `jetstream/test/kv_test.go` (modified, +95/-0)
+**File**: `jetstream/test/object_test.go` (modified, +59/-0)
 ```diff
-@@ -1517,6 +1517,101 @@ func TestListKeyValueStores(t *testing.T) {
+@@ -1622,3 +1622,62 @@ func TestObjectPutPermissionViolation(t *testing.T) {
+ 		t.Fatalf("Expected at least 100ms timeout, got: %v", elapsed)
  	}
  }
- 
-+func TestListKeyValueStoresStopsWhenContextDone(t *testing.T) {
-+	withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
-+		for i := 0; i < 3; i++ {
-+			_, err := js.CreateKeyValue(context.Background(), jetstream.KeyValueConfig{Bucket: fmt.Sprintf("KVS_%d", i)})
-+			expectOk(t, err)
++
++// TestObjectCloseUnblocksRead is a regression test for
++// https://github.com/nats-io/nats.go/issues/2273: objResult.Read used to
++// hold o.Lock() across the blocking net.Conn.Read, so a concurrent
++// objResult.Close() deadlocked on the same mutex instead of canceling
++// the read. Purging the object's chunks leaves Get with nothing to
++// deliver, so Read blocks waiting for chunk data that never arrives;
++// Close must then return promptly and the blocked Read must fail.
++func TestObjectCloseUnblocksRead(t *testing.T) {
++	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
++		ctx := newTesterCtx(t, 30*time.Second)
++
++		obs, err := js.CreateObjectStore(ctx, jetstream.ObjectStoreConfig{Bucket: "OBJS"})
++		expectOk(t, err)
++
++		_, err = obs.PutString(ctx, "A", "abc")
++		expectOk(t, err)
++
++		// Purge the object's chunks, so Get has nothing to deliver and
++		// Read blocks waiting for chunk data that will never arrive.
++		s, err := js.Stream(ctx, "OBJ_OBJS")
++		expectOk(t, err)
++		expectOk(t, s.Purge(ctx, jetstream.WithPurgeSubject("$O.OBJS.C.>")))
++
++		res, err := obs.Get(ctx, "A")
++		expectOk(t, err)
++		expectOk(t, res.Error())
++
++		readDone := make(chan error, 1)
++		go func() {
++			_, err := res.Read(make([]byte, 64))
++			readDone <- err
++		}()
++		// Give Read a chance to block inside the underlying conn read.
++		time.Sleep(200 * time.Millisecond)
++
++		start := time.Now()
++		closeDone := make(chan error, 1)
++		go func() { closeDone <- res.Close() }()
++		select {
++		case err := <-closeDone:
++			if err != nil {
++				t.Fatalf("Close() returned error: %v", err)
++			}
++		case <-time.After(2 * time.Second):
++			t.Fatalf("Close() blocked for %v while Read() was in progress", time.Since(start))
 +		}
++		t.Logf("Close() returned after %v", time.Since(start))
 +
-+		t.Run("names", func(t *testing.T) {
-+			ctx, cancel := context.WithCancel(context.Background())
-+			defer cancel()
-+			kvNames := js.KeyValueStoreNames(ctx)
-+			// Read one name, then stop reading and cancel the context.
-+			<-kvNames.Name()
-+			cancel()
-+			time.Sleep(100 * time.Millisecond)
-+
-+			select {
-+			case name, ok := <-kvNames.Name():
-+				if ok {
-+					t.Fatalf("Expected no more names after the context is done; got %q", name)
-+				}
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("Timeout waiting for the names list to be closed")
++		select {
++		case err := <-readDone:
++			if err == nil {
++				t.Fatal("expected Read() to fail after Close(), got nil error")
 +			}
-+			if !errors.Is(kvNames.Error(), context.Canceled) {
-+				t.Fatalf("Expected error: %v; got: %v", context.Canceled, kvNames.Error())
-+			}
-+		})
-+
-+		t.Run("statuses", func(t *testing.T) {
-+			ctx, cancel := context.WithCancel(context.Background())
-+			defer cancel()
-+			kvs := js.KeyValueStores(ctx)
-+			// Read one status, then stop reading and cancel the context.
-+			<-kvs.Status()
-+			cancel()
-+			time.Sleep(100 * time.Millisecond)
-+
-+			select {
-+			case status, ok := <-kvs.Status():
-+				if ok {
-+					t.Fatalf("Expected no more statuses after the context is done; got %q", status.Bucket())
-+				}
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("Timeout waiting for the status list to be closed")
-+			}
-+			if !errors.Is(kvs.Error(), context.Canceled) {
-+				t.Fatalf("Expected error: %v; got: %v", context.Canceled, kvs.Error())
-+			}
-+		})
-+
-+		t.Run("names without a deadline", func(t *testing.T) {
-+			js, err := jetstream.New(nc, jetstream.WithDefaultTimeout(200*time.Millisecond))
-+			expectOk(t, err)
-+			list := js.KeyValueStoreNames(context.Background())
-+			// Read one entry, then stop reading. The default timeout must end the lister.
-+			<-list.Name()
-+			time.Sleep(500 * time.Millisecond)
-+
-+			select {
-+			case _, ok := <-list.Name():
-+				if ok {
-+					t.Fatal("Expected no more entries after the default timeout")
-+				}
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("Timeout waiting for the list to be closed")
-+			}
-+			if !errors.Is(list.Error(), context.DeadlineExceeded) {
-+				t.Fatalf("Expected error: %v; got: %v", context.DeadlineExceeded, list.Error())
-+			}
-+		})
-+
-+		t.Run("statuses without a deadline", func(t *testing.T) {
-+			js, err := jetstream.New(nc, jetstream.WithDefaultTimeout(200*time.Millisecond))
-+			expectOk(t, err)
-+			list := js.KeyValueStores(context.Background())
-+			// Read one entry, then stop reading. The default timeout must end the lister.
-+			<-list.Status()
-+			time.Sleep(500 * time.Millisecond)
-+
-+			select {
-+			case _, ok := <-list.Status():
-+				if ok {
-+					t.Fatal("Expected no more entries after the default timeout")
-+				}
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("Timeout waiting for the list to be closed")
-+			}
-+			if !errors.Is(list.Error(), context.DeadlineExceeded) {
-+				t.Fatalf("Expected error: %v; got: %v", context.DeadlineExceeded, list.Error())
-+			}
-+		})
++		case <-time.After(2 * time.Second):
++			t.Fatal("Read() did not return after Close()")
++		}
 +	})
 +}
-+
- func TestKeyValueMirrorCrossDomains(t *testing.T) {
- 	keyExists := func(t *testing.T, kv jetstream.KeyValue, key string, expected string) jetstream.KeyValueEntry {
- 		var e jetstream.KeyValueEntry
 ```
 
-**File**: `jetstream/test/object_test.go` (modified, +95/-0)
+**File**: `object.go` (modified, +15/-4)
 ```diff
-@@ -1159,6 +1159,101 @@ func TestListObjectStores(t *testing.T) {
- 	}
- }
+@@ -1267,10 +1267,14 @@ func (obs *obs) Status() (ObjectStoreStatus, error) {
  
-+func TestListObjectStoresStopsWhenContextDone(t *testing.T) {
-+	withJSServer(t, func(t *testing.T, nc *nats.Conn, js jetstream.JetStream) {
-+		for i := 0; i < 3; i++ {
-+			_, err := js.CreateObjectStore(context.Background(), jetstream.ObjectStoreConfig{Bucket: fmt.Sprintf("OBJS_%d", i)})
-+			expectOk(t, err)
+ // Read impl.
+ func (o *objResult) Read(p []byte) (n int, err error) {
++	// Snapshot the state needed for the read under the lock, then
++	// perform the blocking read without holding the lock so that a
++	// concurrent Close() can close the connection to unblock this
++	// read instead of deadlocking on o.Lock().
+ 	o.Lock()
+-	defer o.Unlock()
+ 	readDeadline := time.Now().Add(o.readTimeout)
+-	if ctx := o.ctx; ctx != nil {
++	ctx := o.ctx
++	if ctx != nil {
+ 		if deadline, ok := ctx.Deadline(); ok {
+ 			readDeadline = deadline
+ 		}
+@@ -1285,17 +1289,22 @@ func (o *objResult) Read(p []byte) (n int, err error) {
+ 		}
+ 	}
+ 	if o.err != nil {
+-		return 0, o.err
++		err = o.err
++		o.Unlock()
++		return 0, err
+ 	}
+ 	if o.r == nil {
++		o.Unlock()
+ 		return 0, io.EOF
+ 	}
+ 
+ 	r := o.r.(net.Conn)
++	o.Unlock()
++
+ 	r.SetReadDeadline(readDeadline)
+ 	n, err = r.Read(p)
+ 	if err, ok := err.(net.Error); ok && err.Timeout() {
+-		if ctx := o.ctx; ctx != nil {
++		if ctx != nil {
+ 			select {
+ 			case <-ctx.Done():
+ 				if ctx.Err() == context.Canceled {
+@@ -1310,6 +1319,8 @@ func (o *objResult) Read(p []byte) (n int, err error) {
+ 	}
+ 	if err == io.EOF {
+ 		// Make sure the digest matches.
++		o.Lock()
++		defer o.Unlock()
+ 		sha := o.digest.Sum(nil)
+ 		rsha, decodeErr := DecodeObjectDigest(o.info.Digest)
+ 		if decodeErr != nil {
+```
+
+**File**: `test/object_test.go` (modified, +58/-0)
+```diff
+@@ -1388,3 +1388,61 @@ func TestObjectStoreMirror(t *testing.T) {
+ 		}
+ 	})
+ }
++
++// TestObjectCloseUnblocksRead is a regression test for
++// https://github.com/nats-io/nats.go/issues/2273: objResult.Read used to
++// hold o.Lock() across the blocking net.Conn.Read, so a concurrent
++// objResult.Close() deadlocked on the same mutex instead of canceling
++// the read. Purging the object's chunks leaves Get with nothing to
++// deliver, so Read blocks waiting for chunk data that never arrives;
++// Close must then return promptly and the blocked Read must fail.
++func TestObjectCloseUnblocksRead(t *testing.T) {
++	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
++		js, err := nc.JetStream(nats.MaxWait(10 * time.Second))
++		expectOk(t, err)
++
++		obs, err := js.CreateObjectStore(&nats.ObjectStoreConfig{Bucket: "OBJS"})
++		expectOk(t, err)
++
++		_, err = obs.PutString("A", "abc")
++		expectOk(t, err)
++
++		// Purge the object's chunks, so Get has nothing to deliver and
++		// Read blocks waiting for chunk data that will never arrive.
++		expectOk(t, js.PurgeStream("OBJ_OBJS", &nats.StreamPurgeRequest{Subject: "$O.OBJS.C.>"}))
++
++		res, err := obs.Get("A")
++		expectOk(t, err)
++		expectOk(t, res.Error())
++
++		readDone := make(chan error, 1)
++		go func() {
++			_, err := res.Read(make([]byte, 64))
++			readDone <- err
++		}()
++		// Give Read a chance to block inside the underlying conn read.
++		time.Sleep(200 * time.Millisecond)
++
++		start := time.Now()
++		closeDone := make(chan error, 1)
++		go func() { closeDone <- res.Close() }()
++		select {
++		case err := <-closeDone:
++			if err != nil {
++				t.Fatalf("Close() returned error: %v", err)
++			}
++		case <-time.After(2 * time.Second):
++			t.Fatalf("Close() blocked for %v while Read() was in progress", time.Since(start))
 +		}
++		t.Logf("Close() returned after %v", time.Since(start))
 +
-+		t.Run("names", func(t *testing.T) {
-+			ctx, cancel := context.WithCancel(context.Background())
-+			defer cancel()
-+			objNames := js.ObjectStoreNames(ctx)
-+			// Read one name, then stop reading and cancel the context.
-+			<-objNames.Name()
-+			cancel()
-+			time.Sleep(100 * time.Millisecond)
-+
-+			select {
-+			case name, ok := <-objNames.Name():
-+				if ok {
-+					t.Fatalf("Expected no more names after the context is done; got %q", name)
-+				}
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("Timeout waiting for the names list to be closed")
++		select {
++		case err := <-readDone:
++			if err == nil {
++				t.Fatal("expected Read() to fail after Close(), got nil error")
 +			}
-+			if !errors.Is(objNames.Error(), context.Canceled) {
-+				t.Fatalf("Expected error: %v; got: %v", context.Canceled, objNames.Error())
-+			}
-+		})
-+
-+		t.Run("statuses", func(t *testing.T) {
-+			ctx, cancel := context.WithCancel(context.Background())
-+			defer cancel()
-+			objStores := js.ObjectStores(ctx)
-+			// Read one status, then stop reading and cancel the context.
-+			<-objStores.Status()
-+			cancel()
-+			time.Sleep(100 * time.Millisecond)
-+
-+			select {
-+			case status, ok := <-objStores.Status():
-+				if ok {
-+					t.Fatalf("Expected no more statuses after the context is done; got %q", status.Bucket())
-+				}
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("Timeout waiting for the status list to be closed")
-+			}
-+			if !errors.Is(objStores.Error(), context.Canceled) {
-+				t.Fatalf("Expected error: %v; got: %v", context.Canceled, objStores.Error())
-+			}
-+		})
-+
-+		t.Run("names without a deadline", func(t *testing.T) {
-+			js, err := jetstream.New(nc, jetstream.WithDefaultTimeout(200*time.Millisecond))
-+			expectOk(t, err)
-+			list := js.ObjectStoreNames(context.Background())
-+			// Read one entry, then stop reading. The default timeout must end the lister.
-+			<-list.Name()
-+			time.Sleep(500 * time.Millisecond)
-+
-+			select {
-+			case _, ok := <-list.Name():
-+				if ok {
-+					t.Fatal("Expected no more entries after the default timeout")
-+				}
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("Timeout waiting for the list to be closed")
-+			}
-+			if !errors.Is(list.Error(), context.DeadlineExceeded) {
-+				t.Fatalf("Expected error: %v; got: %v", context.DeadlineExceeded, list.Error())
-+			}
-+		})
-+
-+		t.Run("statuses without a deadline", func(t *testing.T) {
-+			js, err := jetstream.New(nc, jetstream.WithDefaultTimeout(200*time.Millisecond))
-+			expectOk(t, err)
-+			list := js.ObjectStores(context.Background())
-+			// Read one entry, then stop reading. The default timeout must end the lister.
-+			<-list.Status()
-+			time.Sleep(500 * time.Millisecond)
-+
-+			select {
-+			case _, ok := <-list.Status():
-+				if ok {
-+					t.Fatal("Expected no more entries after the default timeout")
-+				}
-+			case <-time.After(5 * time.Second):
-+				t.Fatal("Timeout waiting for the list to be closed")
-+			}
-+			if !errors.Is(list.Error(), context.DeadlineExceeded) {
-+				t.Fatalf("Expected error: %v; got: %v", context.DeadlineExceeded, list.Error())
-+			}
-+		})
++		case <-time.After(2 * time.Second):
++			t.Fatal("Read() did not return after Close()")
++		}
 +	})
 +}
-+
- func TestGetObjectDigestValue(t *testing.T) {
- 	tests := []struct {
- 		inputFile string
 ```
 
 ---
 
-### Incident Patch 2: `161742d3` (2026-12-01)
-**Commit Message**: [FIXED] Unblock KV key lister when stopped with a full keys channel (#2271)
+### Incident Patch 2: `cd8bbf25` (2026-12-02)
+**Commit Message**: [FIXED] Deadlock when stopping a push consumer from ConsumeErrHandler (#2263)
 
-ListKeys and ListKeysFiltered forward keys from a watcher with a plain
-send on the 256-entry Keys() channel. If the caller stopped reading
-early and then called Stop() or cancelled the context, the forwarding
-goroutine stayed blocked on that send forever.
+Signed-off-by: Yan Chen <[REDACTED_EMAIL]>
 
-The key lister now has its own stop channel, closed by Stop(), and the
-send gives up once the lister is stopped or the context ends. Both
-listers share the same forwarding loop.
-
-Signed-off-by: Sparshal Kothari <[REDACTED_EMAIL]>
-
-**File**: `jetstream/kv.go` (modified, +28/-25)
+**File**: `jetstream/jetstream_test.go` (modified, +29/-0)
 ```diff
-@@ -1443,8 +1443,10 @@ func (kv *kvs) Keys(ctx context.Context, opts ...WatchOpt) ([]string, error) {
+@@ -977,3 +977,32 @@ func TestSerialNumberFromConsumer(t *testing.T) {
+ 		}
+ 	})
+ }
++
++func TestPushSubscriptionHeartbeatTimerDoesNotBlockStop(t *testing.T) {
++	nc := &nats.Conn{}
++	sub := &pushSubscription{
++		errs:              make(chan error, 1),
++		conn:              nc,
++		done:              make(chan struct{}),
++		connStatusChanged: nc.StatusChanged(nats.CONNECTED, nats.RECONNECTING),
++		consumeOpts:       &pushConsumeOpts{},
++	}
++	sub.errs <- ErrNoHeartbeat
++	sub.hbMonitor = sub.scheduleHeartbeatCheck(10 * time.Millisecond)
++	time.Sleep(40 * time.Millisecond)
++
++	done := make(chan struct{})
++	go func() {
++		sub.Lock()
++		close(sub.done)
++		sub.release()
++		sub.Unlock()
++		close(done)
++	}()
++
++	select {
++	case <-done:
++	case <-time.After(time.Second):
++		t.Fatal("heartbeat timer callback deadlocked waiting on full errs channel while holding lock")
++	}
++}
+```
+
+**File**: `jetstream/push.go` (modified, +20/-36)
+```diff
+@@ -95,16 +95,11 @@ func (p *pushConsumer) Consume(handler MessageHandler, opts ...PushConsumeOpt) (
+ 			handler(jsMsg)
+ 			return
+ 		}
+-		sub.Lock()
+-		if err, terminate := sub.handleStatusMsg(msg, status, descr); err != nil {
++		if err := sub.handleStatusMsg(msg, status, descr); err != nil {
+ 			if sub.consumeOpts.ErrHandler != nil {
+ 				sub.consumeOpts.ErrHandler(sub, err)
+ 			}
+-			if terminate {
+-				sub.Stop()
+-			}
+ 		}
+-		sub.Unlock()
+ 	}
+ 
+ 	var err error
+@@ -160,15 +155,15 @@ func (p *pushConsumer) Consume(handler MessageHandler, opts ...PushConsumeOpt) (
+ 				}
+ 			case err := <-sub.errs:
+ 				sub.Lock()
+-				if sub.consumeOpts.ErrHandler != nil {
+-					sub.consumeOpts.ErrHandler(sub, err)
+-				}
+ 				if errors.Is(err, ErrNoHeartbeat) {
+ 					if sub.hbMonitor != nil {
+ 						sub.hbMonitor.Reset(2 * sub.idleHeartbeat)
+ 					}
+ 				}
+ 				sub.Unlock()
++				if sub.consumeOpts.ErrHandler != nil {
++					sub.consumeOpts.ErrHandler(sub, err)
++				}
+ 			case <-sub.done:
+ 				return
+ 			}
+@@ -181,32 +176,20 @@ func (p *pushConsumer) Consume(handler MessageHandler, opts ...PushConsumeOpt) (
+ 
  }
  
- type keyLister struct {
--	watcher KeyWatcher
--	keys    chan string
-+	watcher  KeyWatcher
-+	keys     chan string
-+	stop     chan struct{}
-+	stopOnce sync.Once
+-func (s *pushSubscription) handleStatusMsg(msg *nats.Msg, status, description string) (error, bool) {
+-	switch status {
+-	case statusControlMsg:
+-		switch strings.ToLower(description) {
+-		case idleHeartbeatDescr:
+-			return nil, false
+-		case fcRequestDescr:
+-			if err := msg.Respond(nil); err != nil {
+-				if s.consumeOpts.ErrHandler != nil {
+-					s.consumeOpts.ErrHandler(s, err)
+-				}
+-			}
+-			return nil, false
+-		}
+-	case statusConflict:
+-		if description == consumerDeleted {
+-			return ErrConsumerDeleted, true
+-		}
+-		if description == leadershipChange {
+-			if s.consumeOpts.ErrHandler != nil {
+-				s.consumeOpts.ErrHandler(s, ErrConsumerLeadershipChanged)
+-				return ErrConsumerLeadershipChanged, false
+-			}
++func (s *pushSubscription) handleStatusMsg(msg *nats.Msg, status, description string) error {
++	if status != statusControlMsg {
++		return nil
++	}
++	switch strings.ToLower(description) {
++	case idleHeartbeatDescr:
++		return nil
++	case fcRequestDescr:
++		if err := msg.Respond(nil); err != nil {
++			return err
+ 		}
++		return nil
+ 	}
+-	return nil, false
++	return nil
  }
  
- // ListKeys will return all keys.
-@@ -1456,24 +1458,7 @@ func (kv *kvs) ListKeys(ctx context.Context, opts ...WatchOpt) (KeyLister, error
+ // Stop unsubscribes from the stream and cancels subscription.
+@@ -271,9 +254,10 @@ func (s *pushSubscription) scheduleHeartbeatCheck(dur time.Duration) *hbMonitor
+ 	}
+ 	return &hbMonitor{
+ 		timer: time.AfterFunc(2*dur, func() {
+-			s.Lock()
+-			defer s.Unlock()
+-			s.errs <- ErrNoHeartbeat
++			select {
++			case s.errs <- ErrNoHeartbeat:
++			case <-s.done:
++			}
+ 		}),
+ 	}
+ }
+```
+
+**File**: `jetstream/test/push_test.go` (modified, +54/-0)
+```diff
+@@ -466,3 +466,57 @@ func TestPushConsumerConsume_WithQueue(t *testing.T) {
+ 		}
+ 	})
+ }
++
++func TestPushConsumerErrHandlerStopNoDeadlock(t *testing.T) {
++	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
++		ctx := newTesterCtx(t, 10*time.Second)
++		s, err := js.CreateStream(ctx, jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}})
++		if err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++		c, err := s.CreatePushConsumer(ctx, jetstream.ConsumerConfig{
++			DeliverSubject: nats.NewInbox(),
++			IdleHeartbeat:  100 * time.Millisecond,
++		})
++		if err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++
++		errCh := make(chan error, 1)
++		cc, err := c.Consume(
++			func(jetstream.Msg) {},
++			jetstream.ConsumeErrHandler(func(consumeCtx jetstream.ConsumeContext, err error) {
++				if errors.Is(err, jetstream.ErrNoHeartbeat) {
++					consumeCtx.Stop()
++					select {
++					case errCh <- err:
++					default:
++					}
++				}
++			}),
++		)
++		if err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++		defer cc.Stop()
++
++		if err := s.DeleteConsumer(ctx, c.CachedInfo().Name); err != nil {
++			t.Fatalf("Unexpected error deleting consumer: %v", err)
++		}
++
++		select {
++		case got := <-errCh:
++			if !errors.Is(got, jetstream.ErrNoHeartbeat) {
++				t.Fatalf("Expected ErrNoHeartbeat, got %v", got)
++			}
++		case <-time.After(5 * time.Second):
++			t.Fatal("Timed out waiting for ErrNoHeartbeat in ConsumeErrHandler")
++		}
++
++		select {
++		case <-cc.Closed():
++		case <-time.After(5 * time.Second):
++			t.Fatal("Timed out waiting for ConsumeContext.Closed() after Stop() in ErrHandler")
++		}
++	})
++}
+```
+
+---
+
+### Incident Patch 3: `4aa896a2` (2026-12-02)
+**Commit Message**: [FIXED] Add ObjectStore get helper to correctly call and propagate timeout cancel (#2236)
+
+Signed-off-by: Mattia Barbisan <[REDACTED_EMAIL]>
+
+**File**: `jetstream/object.go` (modified, +21/-12)
+```diff
+@@ -835,6 +835,15 @@ func (info *ObjectInfo) isLink() bool {
+ // Get will pull the object from the underlying stream.
+ func (obs *obs) Get(ctx context.Context, name string, opts ...GetObjectOpt) (ObjectResult, error) {
+ 	ctx, cancel := obs.js.wrapContextWithoutDeadline(ctx)
++
++	result, err := obs.get(ctx, name, cancel, opts...)
++	if err != nil && cancel != nil {
++		cancel()
++	}
++	return result, err
++}
++
++func (ob *obs) get(ctx context.Context, name string, cancel context.CancelFunc, opts ...GetObjectOpt) (ObjectResult, error) {
+ 	var o getObjectOpts
+ 	for _, opt := range opts {
+ 		if opt != nil {
+@@ -849,7 +858,7 @@ func (obs *obs) Get(ctx context.Context, name string, opts ...GetObjectOpt) (Obj
+ 	}
+ 
+ 	// Grab meta info.
+-	info, err := obs.GetInfo(ctx, name, infoOpts...)
++	info, err := ob.GetInfo(ctx, name, infoOpts...)
  	if err != nil {
  		return nil, err
  	}
--	kl := &keyLister{watcher: watcher, keys: make(chan string, 256)}
--
--	go func() {
--		defer close(kl.keys)
--		defer watcher.Stop()
--		for {
--			select {
--			case entry := <-watcher.Updates():
--				if entry == nil {
--					return
--				}
--				kl.keys <- entry.Key()
--			case <-ctx.Done():
--				return
--			}
--		}
--	}()
--	return kl, nil
-+	return newKeyLister(ctx, watcher), nil
- }
+@@ -859,22 +868,21 @@ func (obs *obs) Get(ctx context.Context, name string, opts ...GetObjectOpt) (Obj
  
- // ListKeysFiltered returns a KeyLister for filtered keys in the bucket.
-@@ -1485,8 +1470,14 @@ func (kv *kvs) ListKeysFiltered(ctx context.Context, filters ...string) (KeyList
- 		return nil, err
+ 	// Check for object links. If single objects we do a pass through.
+ 	if info.isLink() {
+-		if info.ObjectMeta.Opts.Link.Name == "" {
++		link := info.ObjectMeta.Opts.Link
++		if link.Name == "" {
+ 			return nil, ErrCantGetBucket
+ 		}
+ 
+-		// is the link in the same bucket?
+-		lbuck := info.ObjectMeta.Opts.Link.Bucket
+-		if lbuck == obs.name {
+-			return obs.Get(ctx, info.ObjectMeta.Opts.Link.Name, opts...)
++		if link.Bucket == ob.name {
++			return ob.get(ctx, link.Name, cancel, opts...)
+ 		}
+ 
+-		// different bucket
+-		lobs, err := obs.js.ObjectStore(ctx, lbuck)
++		bucket, err := ob.js.ObjectStore(ctx, link.Bucket)
+ 		if err != nil {
+ 			return nil, err
+ 		}
+-		return lobs.Get(ctx, info.ObjectMeta.Opts.Link.Name, opts...)
++
++		return bucket.(*obs).get(ctx, link.Name, cancel, opts...)
  	}
  
--	// Reuse the existing keyLister implementation
--	kl := &keyLister{watcher: watcher, keys: make(chan string, 256)}
-+	return newKeyLister(ctx, watcher), nil
-+}
-+
-+// newKeyLister forwards the watcher's initial keys to the lister's channel.
-+// It gives up once the lister is stopped or the context ends, even if nothing
-+// is reading the keys.
-+func newKeyLister(ctx context.Context, watcher KeyWatcher) *keyLister {
-+	kl := &keyLister{watcher: watcher, keys: make(chan string, 256), stop: make(chan struct{})}
- 
- 	go func() {
- 		defer close(kl.keys)
-@@ -1498,22 +1489,34 @@ func (kv *kvs) ListKeysFiltered(ctx context.Context, filters ...string) (KeyList
- 				if entry == nil { // Indicates all initial values are received
- 					return
- 				}
--				kl.keys <- entry.Key()
-+				select {
-+				case kl.keys <- entry.Key():
-+				case <-kl.stop:
-+					return
-+				case <-ctx.Done():
-+					return
-+				}
-+			case <-kl.stop:
-+				return
- 			case <-ctx.Done():
- 				return
- 			}
+ 	result := &objResult{info: info, ctx: ctx, cancel: cancel}
+@@ -937,14 +945,15 @@ func (obs *obs) Get(ctx context.Context, name string, opts ...GetObjectOpt) (Obj
  		}
- 	}()
+ 	}
  
--	return kl, nil
-+	return kl
- }
- 
- func (kl *keyLister) Keys() <-chan string {
- 	return kl.keys
- }
- 
- func (kl *keyLister) Stop() error {
--	return kl.watcher.Stop()
-+	// Stop the watcher before waking the forwarding goroutine, so its deferred
-+	// watcher.Stop() can't race this one to delete the consumer.
-+	err := kl.watcher.Stop()
-+	kl.stopOnce.Do(func() { close(kl.stop) })
-+	return err
- }
- 
- // History will return all historical values for the key.
+-	chunkSubj := fmt.Sprintf(objChunksPreTmpl, obs.name, info.NUID)
+-	streamName := fmt.Sprintf(objNameTmpl, obs.name)
++	chunkSubj := fmt.Sprintf(objChunksPreTmpl, ob.name, info.NUID)
++	streamName := fmt.Sprintf(objNameTmpl, ob.name)
+ 	subscribeOpts := []nats.SubOpt{
+ 		nats.OrderedConsumer(),
+ 		nats.Context(ctx),
+ 		nats.BindStream(streamName),
+ 	}
+-	_, err = obs.pushJS.Subscribe(chunkSubj, processChunk, subscribeOpts...)
++
++	_, err = ob.pushJS.Subscribe(chunkSubj, processChunk, subscribeOpts...)
+ 	if err != nil {
+ 		return nil, err
+ 	}
 ```
 
-**File**: `jetstream/test/kv_test.go` (modified, +70/-0)
+**File**: `jetstream/test/object_test.go` (modified, +101/-0)
 ```diff
-@@ -1169,6 +1169,76 @@ func TestListKeysFiltered(t *testing.T) {
+@@ -26,6 +26,7 @@ import (
+ 	"path/filepath"
+ 	"reflect"
+ 	"strings"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
+ 
+@@ -1359,6 +1360,106 @@ func TestObjectStoreGetObjectContextTimeout(t *testing.T) {
  	})
  }
  
-+func TestKeyValueListKeysStopWithFullBuffer(t *testing.T) {
-+	listers := map[string]func(context.Context, jetstream.KeyValue) (jetstream.KeyLister, error){
-+		"ListKeys": func(ctx context.Context, kv jetstream.KeyValue) (jetstream.KeyLister, error) {
-+			return kv.ListKeys(ctx)
-+		},
-+		"ListKeysFiltered": func(ctx context.Context, kv jetstream.KeyValue) (jetstream.KeyLister, error) {
-+			return kv.ListKeysFiltered(ctx, "key.>")
-+		},
-+	}
-+	for name, list := range listers {
-+		for _, cancelContext := range []bool{false, true} {
-+			t.Run(fmt.Sprintf("%s cancel context %v", name, cancelContext), func(t *testing.T) {
-+				withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
-+					ctx := newTesterCtx(t, 10*time.Second)
++// cancelTrackingCtx counts child cancel contexts attached to it and how many
++// of them were released. Value must not expose a stdlib cancelCtx, otherwise
++// the stdlib bypasses AfterFunc.
++type cancelTrackingCtx struct {
++	done       chan struct{}
++	registered atomic.Int32
++	stopped    atomic.Int32
++}
 +
-+					kv, err := js.CreateKeyValue(ctx, jetstream.KeyValueConfig{Bucket: "LISTSTOP"})
-+					expectOk(t, err)
++func newCancelTrackingCtx() *cancelTrackingCtx {
++	return &cancelTrackingCtx{done: make(chan struct{})}
++}
 +
-+					// One more key than the lister can buffer.
-+					const numKeys = 257
-+					for i := range numKeys {
-+						_, err := kv.PutString(ctx, fmt.Sprintf("key.%d", i), "value")
-+						expectOk(t, err)
-+					}
++func (c *cancelTrackingCtx) Deadline() (time.Time, bool) { return time.Time{}, false }
++func (c *cancelTrackingCtx) Done() <-chan struct{}       { return c.done }
++func (c *cancelTrackingCtx) Err() error                  { return nil }
++func (c *cancelTrackingCtx) Value(any) any               { return nil }
 +
-+					listCtx, cancelList := context.WithCancel(ctx)
-+					defer cancelList()
-+					lister, err := list(listCtx, kv)
-+					expectOk(t, err)
-+					defer func() { _ = lister.Stop() }()
-+
-+					// Nothing reads the keys, so the lister blocks on a full channel.
-+					keys := lister.Keys()
-+					checkFor(t, 5*time.Second, 20*time.Millisecond, func() error {
-+						if len(keys) < cap(keys) {
-+							return errors.New("keys channel is not full")
-+						}
-+						return nil
-+					})
-+					// Let the lister block on the key that does not fit.
-+					time.Sleep(250 * time.Millisecond)
-+
-+					if cancelContext {
-+						cancelList()
-+					} else {
-+						expectOk(t, lister.Stop())
-+					}
-+
-+					// A lister still blocked on that key would deliver it now.
-+					var received int
-+					for {
-+						select {
-+						case _, ok := <-keys:
-+							if !ok {
-+								if received != cap(keys) {
-+									t.Fatalf("Expected %d keys before the channel closed, got %d", cap(keys), received)
-+								}
-+								return
-+							}
-+							received++
-+						case <-time.After(2 * time.Second):
-+							t.Fatal("Keys channel was not closed")
-+						}
-+					}
-+				})
-+			})
-+		}
++func (c *cancelTrackingCtx) AfterFunc(func()) func() bool {
++	c.registered.Add(1)
++	return func() bool {
++		c.stopped.Add(1)
++		return true
 +	}
 +}
 +
- func contains(slice []string, key string) bool {
- 	for _, k := range slice {
- 		if k == key {
-```
-
----
-
-### Incident Patch 3: `88c40743` (2026-12-01)
-**Commit Message**: [FIXED] KV WatchFiltered modifying the caller's keys slice (#2276)
-
-WatchFiltered (and ListKeysFiltered through it) wrote the bucket subject
-prefix into the keys slice it was given, so reusing the slice for another
-call failed with an invalid key error. Prefix a copy instead, in both the
-jetstream and the legacy KV.
-
-Signed-off-by: Dostonbek Soliyev <[REDACTED_EMAIL]>
-
-**File**: `jetstream/kv.go` (modified, +2/-0)
-```diff
-@@ -1264,6 +1264,8 @@ func (kv *kvs) WatchFiltered(ctx context.Context, keys []string, opts ...WatchOp
- 		}
- 	}
- 
-+	// Prefix a copy so the caller's slice is left untouched.
-+	keys = slices.Clone(keys)
- 	// Could be a pattern so don't check for validity as we normally do.
- 	for i, key := range keys {
- 		var b strings.Builder
-```
-
-**File**: `jetstream/test/kv_test.go` (modified, +5/-1)
-```diff
-@@ -1150,11 +1150,15 @@ func TestListKeysFiltered(t *testing.T) {
- 			}
- 		}
- 
-+		// The caller's filters must not be modified.
-+		if filters[0] != "apple" {
-+			t.Fatalf("Expected filters to be unchanged, got %q", filters)
++func (c *cancelTrackingCtx) expectReleased(t *testing.T) {
++	t.Helper()
++	registered, stopped := c.registered.Load(), c.stopped.Load()
++	if registered != 1 || stopped != 1 {
++		t.Fatalf("Expected default timeout to be created and released once; registered: %d, released: %d", registered, stopped)
++	}
++}
++
++func TestObjectStoreGetReleasesDefaultTimeout(t *testing.T) {
++	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
++		ctx := newTesterCtx(t, 10*time.Second)
++
++		targetBucket, err := js.CreateObjectStore(ctx, jetstream.ObjectStoreConfig{Bucket: "TARGET"})
++		expectOk(t, err)
++		linkBucket, err := js.CreateObjectStore(ctx, jetstream.ObjectStoreConfig{Bucket: "LINKS"})
++		expectOk(t, err)
++
++		const targetContents = "target contents"
++		target, err := targetBucket.PutString(ctx, "target", targetContents)
++		expectOk(t, err)
++		_, err = targetBucket.AddLink(ctx, "same-bucket-link", target)
++		expectOk(t, err)
++		_, err = linkBucket.AddLink(ctx, "cross-bucket-link", target)
++		expectOk(t, err)
++
++		deletedTarget, err := targetBucket.PutString(ctx, "deleted-target", "deleted contents")
++		expectOk(t, err)
++		_, err = targetBucket.AddLink(ctx, "link-to-deleted", deletedTarget)
++		expectOk(t, err)
++		expectOk(t, targetBucket.Delete(ctx, "deleted-target"))
++
++		errTests := []struct {
++			name   string
++			obs    jetstream.ObjectStore
++			object string
++		}{
++			{name: "missing object", obs: targetBucket, object: "missing"},
++			{name: "link to deleted object", obs: targetBucket, object: "link-to-deleted"},
++		}
++		for _, test := range errTests {
++			t.Run(test.name, func(t *testing.T) {
++				trk := newCancelTrackingCtx()
++				_, err := test.obs.Get(trk, test.object)
++				expectErr(t, err, jetstream.ErrObjectNotFound)
++				trk.expectReleased(t)
++			})
 +		}
 +
- 		// delete apple so we can ensure we do not see it later after another filtered search
- 		err = kv.Delete(ctx, "apple")
- 		expectOk(t, err)
- 
--		filters = []string{"apple"}
- 		keyLister, err = kv.ListKeysFiltered(ctx, filters...)
- 		expectOk(t, err)
- 
-```
-
-**File**: `kv.go` (modified, +2/-0)
-```diff
-@@ -1089,6 +1089,8 @@ func (kv *kvs) WatchFiltered(keys []string, opts ...WatchOpt) (KeyWatcher, error
- 		}
- 	}
- 
-+	// Prefix a copy so the caller's slice is left untouched.
-+	keys = slices.Clone(keys)
- 	// Could be a pattern so don't check for validity as we normally do.
- 	for i, key := range keys {
- 		var b strings.Builder
-```
-
-**File**: `test/kv_test.go` (modified, +6/-1)
-```diff
-@@ -280,8 +280,13 @@ func TestKeyValueWatch(t *testing.T) {
- 			watcher.Stop()
- 
- 			// test watcher with multiple filters
--			watcher, err = kv.WatchFiltered([]string{"t.name", "name"})
-+			filters := []string{"t.name", "name"}
-+			watcher, err = kv.WatchFiltered(filters)
- 			expectOk(t, err)
-+			// The caller's filters must not be modified.
-+			if filters[0] != "t.name" || filters[1] != "name" {
-+				t.Fatalf("Expected filters to be unchanged, got %q", filters)
-+			}
- 			expectInitDone = expectInitDoneF(t, watcher)
- 			expectUpdate = expectUpdateF(t, watcher)
- 			expectPurge := expectPurgeF(t, watcher)
++		okTests := []struct {
++			name   string
++			obs    jetstream.ObjectStore
++			object string
++		}{
++			{name: "plain object", obs: targetBucket, object: "target"},
++			{name: "same bucket link", obs: targetBucket, object: "same-bucket-link"},
++			{name: "cross bucket link", obs: linkBucket, object: "cross-bucket-link"},
++		}
++		for _, test := range okTests {
++			t.Run(test.name, func(t *testing.T) {
++				trk := newCancelTrackingCtx()
++				result, err := test.obs.Get(trk, test.object)
++				expectOk(t, err)
++				data, err := io.ReadAll(result)
++				expectOk(t, err)
++				if string(data) != targetContents {
++					t.Fatalf("Expected %q, got %q", targetContents, data)
++				}
++				expectOk(t, result.Close())
++				trk.expectReleased(t)
++			})
++		}
++	})
++}
++
+ func TestObjectStoreCompression(t *testing.T) {
+ 	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
+ 		ctx := newTesterCtx(t, 10*time.Second)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2278** (2026-12-02): [FIXED] Deadlock when objResult.Close is called while Read is blocked (@Tidehyc)
 - **PR #2277** (2026-12-01): [FIXED] KV and object store listers blocking after their context is done (@ruziba3vich)
 - **PR #2276** (2026-12-01): [FIXED] KV WatchFiltered modifying the caller's keys slice (@ruziba3vich)
 - **PR #2272** (closed): jetstream: close KV watcher updates when the subscription ends early (@Skavya-06)
 - **PR #2271** (2026-12-01): [FIXED] Unblock KV key lister when stopped with a full keys channel (@spor3006)
 - **PR #2268** (2026-11-26): [IMPROVED] Update CLAUDE.md test placement and contributor conventions (@piotrpio)
-- **PR #2266** (2026-11-30): [FIXED] ListConsumers goroutine blocking after its context is done (@LemonCondor)
 
 ---
 
@@ -2213,51 +2259,48 @@ Signed-off-by: Dostonbek Soliyev <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] KV and object store listers blocking after their context is done
+## X. [FIXED] Deadlock when objResult.Close is called while Read is blocked
 
 **RULE**:
-When implementing operations in `jetstream/kv.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `jetstream/object.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f2242ec2`: [FIXED] KV and object store listers blocking after their context is done. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8ea77b69`: [FIXED] Deadlock when objResult.Close is called while Read is blocked. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/kv.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/object.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
-		if cancel != nil {
-			defer cancel()
-		}
-				select {
-				case res.kvNames <- strings.TrimPrefix(name, kvBucketNamePre):
-				case <-ctx.Done():
-					res.err = ctx.Err()
-					return
-				}
-		ctx, cancel := js.wrapContextWithoutDeadline(ctx)
-		if cancel != nil {
-			defer cancel()
-		}
-				select {
-				case res.kvs <- &KeyValueBucketStatus{info: info, bucket: strings.TrimPrefix(info.Config.Name, kvBucketNamePre)}:
-				case <-ctx.Done():
-					res.err = ctx.Err()
-					return
-				}
+	// Snapshot the state needed for the read under the lock, then
+	// perform the blocking read without holding the lock so that a
+	// concurrent Close() can cancel the context and close the
+	// connection to unblock this read instead of deadlocking on o.Lock().
+	ctx := o.ctx
+	if ctx != nil {
+		err = o.err
+		o.Unlock()
+		return 0, err
+		o.Unlock()
+	o.Unlock()
+
+		if ctx != nil {
+		o.Lock()
+		defer o.Unlock()
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				res.kvNames <- strings.TrimPrefix(name, kvBucketNamePre)
-				res.kvs <- &KeyValueBucketStatus{info: info, bucket: strings.TrimPrefix(info.Config.Name, kvBucketNamePre)}
+	defer o.Unlock()
+	if ctx := o.ctx; ctx != nil {
+		return 0, o.err
+		if ctx := o.ctx; ctx != nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f2242ec2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8ea77b69` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

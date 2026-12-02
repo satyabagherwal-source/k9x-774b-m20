@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T10:06:08.310Z",
+  "last_updated": "2026-12-02T10:20:31.402Z",
   "total_records": 3144,
   "domains": {
     "A": {
@@ -11605,8 +11605,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "d20230f0a5bc114cfe42d9eca294140057e198d9602f80728efee9bd8935ddcd",
-      "created_at": "2026-12-01T14:14:27.414Z"
+      "content_hash": "ac3cc2973f718833325d0840f9986ea3145fc04f58b9f1e90ddb1c10b1ddfbe0",
+      "created_at": "2026-12-02T10:18:28.778Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -20316,8 +20316,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-research-knowledge-intelligence-black-fo.md",
       "repository": "black-forest-labs/flux-3-image-klein",
-      "content_hash": "39306b0f9f4e75d5fc2e3b2f577634f5d32988da89da4716a38ed2b52e3bce7e",
-      "created_at": "2026-12-01T00:44:42.057Z"
+      "content_hash": "fa7b78743a75d273d8b749b03fe5449ca1264915b3ee8f5dea268c4e8f1ac501",
+      "created_at": "2026-12-02T10:20:24.798Z"
     },
     "domain_intelligence-architecture-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tw93-mole-core-invariants",
@@ -20385,8 +20385,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-black-forest-labs-flux-3-image-klein-learnings",
-      "content_hash": "0519b10a9b512ed8006d6765ed595345809c9ed255e7b845a7cb45955227a119",
-      "created_at": "2026-12-01T00:44:53.838Z"
+      "content_hash": "d1dfd3c9f5943875f3ac60dc98014645545b410e1a9b135d5728d0f6009a2b12",
+      "created_at": "2026-12-02T10:20:29.932Z"
     },
     "domain_intelligence-architecture-intelligence-tw93-mole-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tw93-mole-learnings-core-invariants",
@@ -22792,8 +22792,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "repository": "nats-io/nats.go",
-      "content_hash": "7328aa26bce7b18d2fe1c1b64c0ffa03a65c70a1c32af02481ec598b59287ec9",
-      "created_at": "2026-12-01T15:48:10.882Z"
+      "content_hash": "81067f0d3a444363bf0d3d3b6d11d369dea4af7534fc7d909ae3515a6f64e6c2",
+      "created_at": "2026-12-02T10:18:23.463Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -22801,8 +22801,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-learnings-technical-construction-intelligence-nats-io-nats-go-le.md",
       "repository": "nats-io-nats.go-learnings",
-      "content_hash": "323052f450a010ecddd4dea58be8762ab2d0f1b4a0da15c02af50be20bee4084",
-      "created_at": "2026-12-01T15:48:17.012Z"
+      "content_hash": "5e3441222a07cafb38f33bbd112afab7ad78afe8ffb5f5b0dbcb02157aa63af7",
+      "created_at": "2026-12-02T10:20:31.402Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i",
@@ -34778,8 +34778,8 @@
       "title": "Technical Construction Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-technical-construction-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "2a2d78996623753f7839e3cc3f1e146fca35b1ca9de6e28b2f628c693a4ac839",
-      "created_at": "2026-11-22T17:12:16.906Z"
+      "content_hash": "3612329ec651d387fb5573ca3fb40facc4539da282fcba3888d415a49de8ccde",
+      "created_at": "2026-12-02T10:18:18.613Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openbmb-minicpm-v-4-7-35b-a3b-gguf-core-invarian",
@@ -34796,8 +34796,8 @@
       "title": "Technical Construction Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-facebook-folly-learnings-technical-construction-intelligence-facebook-folly-lear.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "e70a920cd7e544644d639f3df84b75a42f4f037b5614f7132eba6ba6cbc39d85",
-      "created_at": "2026-11-22T17:14:12.376Z"
+      "content_hash": "67e8057ce63639f6931d277b1afd096136a524b251fab7e13f1e2230f647789e",
+      "created_at": "2026-12-02T10:20:28.934Z"
     },
     "DOM-D-6FA503EE": {
       "record_id": "DOM-D-6FA503EE",

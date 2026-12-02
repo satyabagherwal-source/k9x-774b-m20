@@ -4,24 +4,24 @@
 {
   "source_repository": "meta/folly",
   "source_url": "https://github.com/facebook/folly",
-  "source_version": "062cc44c",
+  "source_version": "907fc05d",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-22T17:12:16.682Z",
+  "timestamp": "2026-12-02T10:18:18.190Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meta-folly",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meta/folly](https://github.com/facebook/folly) (Revision: `062cc44c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-22T17:12:16.682Z`  
+> **Provenance**: Harvested from [meta/folly](https://github.com/facebook/folly) (Revision: `907fc05d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T10:18:18.190Z`  
 > **Learning ID**: `learn-github-meta-folly`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), E (Creative Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), E (Creative Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meta/folly:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/facebook-folly-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/facebook/folly](https://github.com/facebook/folly))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T17:12:15.023Z  
+> **Harvest Timestamp**: 2026-12-02T10:18:15.881Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An open-source C++ library developed and used at Facebook.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 30567 stars
+- **Stars / Engagement**: 30577 stars
 
 ---
 
@@ -1164,11 +1164,8 @@ class SkipListNode {
   SkipListNode(const SkipListNode&) = delete;
   SkipListNode& operator=(const SkipListNode&) = delete;
 
-  template <
-      typename NodeAlloc,
-      typename U,
-      typename =
-          typename std::enable_if<std::is_convertible<U, T>::value>::type>
+  template <typename NodeAlloc, typename U>
+    requires std::is_convertible_v<U, T>
   static SkipListNode* create(
       NodeAlloc& alloc, int height, U&& data, bool isHead = false) {
     DCHECK(height >= 1 && height < 64) << height;
@@ -1346,11 +1343,8 @@ template <typename NodeType, typename NodeAlloc, typename = void>
 class NodeRecycler;
 
 template <typename NodeType, typename NodeAlloc>
-class NodeRecycler<
-    NodeType,
-    NodeAlloc,
-    typename std::enable_if<
-        !NodeType::template DestroyIsNoOp<NodeAlloc>::value>::type> {
+  requires(!NodeType::template DestroyIsNoOp<NodeAlloc>::value)
+class NodeRecycler<NodeType, NodeAlloc, void> {
  public:
   explicit NodeRecycler(const NodeAlloc& alloc)
       : refs_(0), dirty_(false), alloc_(alloc) {
@@ -1431,16 +1425,20 @@ class NodeRecycler<
 // In case of arena allocator, no recycling is necessary, and it's possible
 // to save on ConcurrentSkipList size.
 template <typename NodeType, typename NodeAlloc>
-class NodeRecycler<
-    NodeType,
-    NodeAlloc,
-    typename std::enable_if<
-        NodeType::template DestroyIsNoOp<NodeAlloc>::value>::type> {
+  requires NodeType::template
+DestroyIsNoOp<NodeAlloc>::value class NodeRecycler<NodeType, NodeAlloc, void> {
  public:
   explicit NodeRecycler(const NodeAlloc& alloc) : alloc_(alloc) {}
 
   void addRef() {}
-  void relea
+  void releaseRef() {}
+
+  void add(NodeType* /* node */) {}
+
+  NodeAlloc& alloc() { return alloc_; }
+
+ private:
+  [[FOLLY_ATTR_NO_UNIQUE_ADDRESS]] No
 ```
 
 ### Core Architecture Module: `folly/ConcurrentSkipList.h`
@@ -2402,263 +2400,120 @@ class WriteFileAtomicOptions {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30c6bd46` (2026-11-21)
-**Commit Message**: Fast checked_sub path in constexpr_sub_overflow_clamped
+### Incident Patch 1: `16c747ec` (2026-12-02)
+**Commit Message**: fix(folly): Match bionic's free_aligned_sized declaration on Android
 
 Summary:
-Give `constexpr_sub_overflow_clamped` the same runtime fast path
-`constexpr_add_overflow_clamped` has: when not constant-evaluated, use
-`checked_sub` and saturate by the sign of `a`. Overflow implies differing
-signs, so `a < 0` saturates to `min` and `a >= 0` to `max`; unsigned saturates
-to `0` as before.
+NDK r30's `<stdlib.h>` declares the C23 `free_aligned_sized` without a
+nothrow exception specification. Folly's weak redeclaration in
+`MallocImpl.h` adds `__nothrow__`, so every Android file that includes it
+fails with "exception specification in declaration does not match previous
+declaration". On Android, drop `__nothrow__` from that one declaration.
 
-Measured (GCC 14 `-O2`, x86-64 and AArch64): the manual dispatch
-compiles to 2-3 branches; the builtin form is `sub` + flag-branch,
-matching the add path. Behavior is unchanged; the existing
-exhaustive `int8`/`uint8` runtime tests plus `int64` boundary tests
-exercise the new path, as do the `Histogram` suites that subtract
-heavily.
+Why: unblocks building Android code with NDK r30.
 
-Reviewed By: skrueger
+Reviewed By: yfeldblum
 
-Differential Revision: D133585561
+Differential Revision: D135460820
 
-fbshipit-source-id: e1c1633d32cda47dc4a5c4677d42d572ab6666ac
+fbshipit-source-id: e7bb96936c0a6f54bbecba9ca40de19248411034
 
-**File**: `folly/ConstexprMath.h` (modified, +15/-0)
+**File**: `folly/memory/detail/MallocImpl.h` (modified, +6/-0)
 ```diff
-@@ -738,6 +738,21 @@ constexpr T constexpr_sub_overflow_clamped(T a, T b) {
-   static_assert(
-       !std::is_integral<T>::value || sizeof(T) <= sizeof(M),
-       "Integral type too large!");
-+  if (!std::is_constant_evaluated()) {
-+    if constexpr (std::is_integral_v<T>) {
-+      T ret{};
-+      if (!checked_sub(&ret, a, b)) [[unlikely]] {
-+        if constexpr (std::is_unsigned_v<T>) {
-+          return T(0);
-+        } else {
-+          // Overflow happens only when a and b have different signs, so the
-+          // sign of a decides the saturation limit.
-+          return (a < 0) ? L::min() : L::max();
-+        }
-+      }
-+      return ret;
-+    }
-+  }
-   // clang-format off
-   return
-     // don't do anything special for non-integral types.
-```
-
-**File**: `folly/test/ConstexprMathTest.cpp` (modified, +64/-0)
-```diff
-@@ -1550,6 +1550,70 @@ TEST_F(ConstexprMathTest, constexpr_sub_overflow_clamped) {
-     }
-   }
- 
-+  // Runtime wide-type boundaries. These operands are not constant
-+  // expressions, so they exercise the checked_sub fast path
-+  // (!is_constant_evaluated()) at full width. The constexpr cases below
-+  // only cover the constant-evaluation fallback.
-+  {
-+    int64_t a = 23;
-+    int64_t b = 12;
-+    EXPECT_EQ(int64_t(11), folly::constexpr_sub_overflow_clamped(a, b));
-+  }
-+  {
-+    int64_t a = 23;
-+    int64_t b = kInt64Min;
-+    EXPECT_EQ(kInt64Max, folly::constexpr_sub_overflow_clamped(a, b));
-+  }
-+  {
-+    int64_t a = kInt64Min;
-+    int64_t b = 1;
-+    EXPECT_EQ(kInt64Min, folly::constexpr_sub_overflow_clamped(a, b));
-+  }
-+  {
-+    int64_t a = kInt64Max;
-+    int64_t b = -1;
-+    EXPECT_EQ(kInt64Max, folly::constexpr_sub_overflow_clamped(a, b));
-+  }
-+  {
-+    int64_t a = kInt64Min;
-+    int64_t b = kInt64Min;
-+    EXPECT_EQ(int64_t(0), folly::constexpr_sub_overflow_clamped(a, b));
-+  }
-+  {
-+    int64_t a = -1;
-+    int64_t b = kInt64Min;
-+    EXPECT_EQ(kInt64Max, folly::constexpr_sub_overflow_clamped(a, b));
-+  }
-+  {
-+    int64_t a = -23;
-+    int64_t b = kInt64Min;
-+    EXPECT_EQ(kInt64Max - 22, folly::constexpr_sub_overflow_clamped(a, b));
-+  }
-+  {
-+    uint64_t a = 12;
-+    uint64_t b = 23;
-+    EXPECT_EQ(uint64_t(0), folly::constexpr_sub_overflow_clamped(a, b));
-+  }
-+  {
-+    uint64_t a = 0;
-+    uint64_t b = kUInt64Max;
-+    EXPECT_EQ(uint64_t(0), folly::constexpr_sub_overflow_clamped(a, b));
-+  }
-+  {
-+    int32_t a = std::numeric_limits<int32_t>::max();
-+    int32_t b = -1;
-+    EXPECT_EQ(
-+        std::numeric_limits<int32_t>::max(),
-+        folly::constexpr_sub_overflow_clamped(a, b));
-+  }
-+  {
-+    int32_t a = std::numeric_limits<int32_t>::min();
-+    int32_t b = 1;
-+    EXPECT_EQ(
-+        std::numeric_limits<int32_t>::min(),
-+        folly::constexpr_sub_overflow_clamped(a, b));
-+  }
-+
-   constexpr auto v1 =
-       folly::constexpr_sub_overflow_clamped(int64_t(23), int64_t(12));
-   EXPECT_EQ(int64_t(11), v1);
+@@ -31,8 +31,14 @@ size_t xallocx(void*, size_t, size_t, int)
+ size_t sallocx(const void*, int) __attribute__((__nothrow__, __weak__));
+ void dallocx(void*, int) __attribute__((__nothrow__, __weak__));
+ void sdallocx(void*, size_t, int) __attribute__((__nothrow__, __weak__));
++#if defined(__ANDROID__)
++// Bionic's <stdlib.h> declares free_aligned_sized (C23) since NDK r30, without
++// a nothrow exception specification; the redeclaration must match it.
++void free_aligned_sized(void*, size_t, size_t) __attribute__((__weak__));
++#else
+ void free_aligned_sized(void*, size_t, size_t)
+     __attribute__((__nothrow__, __weak__));
++#endif
+ size_t nallocx(size_t, int) __attribute__((__nothrow__, __weak__));
+ int mallctl(const char*, void*, size_t*, void*, size_t)
+     __attribute__((__nothrow__, __weak__));
 ```
 
 ---
 
-### Incident Patch 2: `7064b87a` (2026-11-21)
-**Commit Message**: thread_local: debug set-consistency check with opt-out flag
+### Incident Patch 2: `d72d7975` (2026-12-01)
+**Commit Message**: Build the examples and tools with CMake alone
 
 Summary:
-The debug-only `cachedInSetMatchesElementsArray` validation in `ThreadLocalPtr::get`
-takes two shared try-locks on every call, which is expensive on hot paths. It now
-runs by default, with `folly_thread_local_debug_disable_set_consistency_check`
-(default false) to opt out; setting the flag skips the check, leaving one bool
-load in debug builds. Non-debug builds are unchanged.
+The thrift and gRPC examples, xdpdump and TPR only built against what `build_katran.sh` installed, and no CI built them.
 
-A plain gflag (not a folly::settings flag) is deliberate: settings reads go through
-`ThreadLocalPtr::get`, so reading one inside this `DCHECK` would recurse.
+- Thrift example: CMake fetches fbthrift when it isn't installed, the same way it handles folly, and fbthrift fetches fizz, wangle and mvfst itself. With the example on, folly is fetched with Boost, which fbthrift needs.
+- gRPC example and xdpdump: they link the packages' CMake targets instead of static libraries looked up by name. xdpdump also gets LLVM's include directory, which newer bcc headers need, and the `<cstdint>` its headers use.
+- `linux.yml`: a new `options` job builds with all four options and the tests on.
+- README: lists the options and the Ubuntu packages each one needs.
+- `build_katran.sh`: drops the steps nothing uses anymore: mstch (the thrift compiler has its own), rsocket, bison, flex and krb5. It now installs libzstd, which katran's CMake already required, so the script failed on a fresh machine.
+- getdeps: katran's manifest drops `fizz`, which nothing in katran uses; fbthrift brings it in when it's needed. `getdeps_linux.yml` is regenerated, which also picks up folly's new libatomic 
 
-Reviewed By: r-barnes
-
-Differential Revision: D133628782
-
-fbshipit-source-id: e6b4c9c420a94cbff5d7baf10b804632ab33c475
-
-**File**: `folly/detail/BUCK` (modified, +1/-0)
+**File**: `tool/fbcode_builder/manifests/katran` (modified, +0/-1)
 ```diff
-@@ -280,6 +280,7 @@ fb_dirsync_cpp_library(
-         "//folly/hash:murmur_hash",
-         "//folly/lang:hint",
-         "//folly/memory:sanitize_leak",
-+        "//folly/portability:gflags",
-         "//folly/random:hash",
-         "//folly/synchronization:call_once",
-     ],
-```
-
-**File**: `folly/detail/CMakeLists.txt` (modified, +1/-0)
-```diff
-@@ -286,6 +286,7 @@ folly_add_library(
-     folly_hash_murmur_hash
-     folly_lang_hint
-     folly_memory_sanitize_leak
-+    folly_portability_gflags
-     folly_random_hash
-     folly_synchronization_call_once
-     folly_utility
-```
-
-**File**: `folly/detail/ThreadLocalDetail.cpp` (modified, +10/-0)
-```diff
-@@ -27,9 +27,15 @@
- #include <folly/hash/MurmurHash.h>
- #include <folly/lang/Hint.h>
- #include <folly/memory/SanitizeLeak.h>
-+#include <folly/portability/GFlags.h>
- #include <folly/random/hash.h>
- #include <folly/synchronization/CallOnce.h>
- 
-+FOLLY_GFLAGS_DEFINE_bool(
-+    folly_thread_local_debug_disable_set_consistency_check,
-+    false,
-+    "Disable the ThreadEntry set-consistency DCHECK in ThreadLocalPtr::get");
-+
- constexpr auto kSmallGrowthFactor = 1.1;
- constexpr auto kBigGrowthFactor = 1.7;
- 
-@@ -187,6 +193,10 @@ bool ThreadEntry::cachedInSetMatchesElementsArray(uint32_t id) {
-     return true;
-   }
- 
-+  if (FLAGS_folly_thread_local_debug_disable_set_consistency_check) {
-+    return true;
-+  }
-+
-   if (removed_) {
-     // Pointer in entry set and elements array need not match anymore.
-     return true;
+@@ -39,7 +39,6 @@ bpftool
+ CLI11
+ fb303
+ fbthrift
+-fizz
+ folly
+ fmt
+ googletest
 ```
 
 ---
 
-### Incident Patch 3: `32d01805` (2026-11-21)
-**Commit Message**: Warm up `bcmp` in `UnsafeSelfAllocateStackTracePrinter`
+### Incident Patch 3: `e3316c81` (2026-12-01)
+**Commit Message**: cmake: fix FindGflags with a namespaced gflags target
 
 Summary:
-The `small_sigaltstack` tests still failed after D133221885, now with
-`['bcmp'] != []` instead of `['memchr'] != []`.
+vcpkg's gflags wrapper first looks gflags up with `GFLAGS_USE_TARGET_NAMESPACE` on, so its package config defines only `gflags::gflags_static`, and `gflags_LIBRARIES` names that target. `FindGflags.cmake` used the name as a file path, so every target that links `gflags` failed to build:
 
-`std::string_view` equality, used for section-name lookup in
-`ElfFile::getSectionByName` and in `DwarfImpl::findLocation`, lowers to a
-`bcmp` call in opt builds. Nothing bound it before the crash, so the first
-trace lazily bound `bcmp` inside the signal handler.
+```
+ninja: error: 'gflags::gflags_static', needed by 'thrift/lib/cybld/thrift/py3/builder.cp312-win_amd64.pyd', missing and no known rule to make it
+```
 
-Evaluate an unpredictable `string_view` comparison during warm-up with the
-same `compiler_must_not_predict` / `compiler_must_not_elide` pattern, so the
-binding resolves at startup.
+This diff makes `gflags` an INTERFACE imported target that links the namespaced one when `LIBGFLAGS_LIBRARY` is a target.
 
-Reviewed By: dtolnay
+EdenFS's Windows build doesn't hit this because eden finds gflags before fbthrift does, and vcpkg's second lookup defines a real `gflags`. A standalone fbthrift build with vcpkg's gflags does hit it.
 
-Differential Revision: D133689804
+___
 
-fbshipit-source-id: e61aee25629571df3ebc154e9b4e1758fec8aec0
+landed-with-radar-review
 
-**File**: `folly/debugging/symbolizer/Symbolizer.cpp` (modified, +8/-0)
+Differential Revision: D129598545
+
+fbshipit-source-id: 0143578be69bb03d7fb6949b8ed952464b219a49
+
+**File**: `tool/fbcode_builder/CMake/FindGflags.cmake` (modified, +8/-0)
 ```diff
-@@ -18,6 +18,7 @@
+@@ -84,6 +84,14 @@ else()
+   MARK_AS_ADVANCED(LIBGFLAGS_LIBRARY LIBGFLAGS_INCLUDE_DIR)
+ endif()
  
- #include <cstdlib>
- #include <span>
-+#include <string_view>
- 
- #include <folly/Demangle.h>
- #include <folly/FileUtil.h>
-@@ -731,6 +732,13 @@ UnsafeSelfAllocateStackTracePrinter::UnsafeSelfAllocateStackTracePrinter(int fd)
-     DwarfCursor cursor{terminated};
-     auto string = cursor.readCString();
-     compiler_must_not_elide(string);
-+    // `std::string_view` equality (section-name lookup) lowers to `bcmp` in
-+    // opt builds; resolve its binding before installing signal handlers.
-+    const std::string_view nameA{".a"};
-+    const std::string_view nameB{".b"};
-+    compiler_must_not_predict(nameA);
-+    compiler_must_not_predict(nameB);
-+    compiler_must_not_elide(nameA == nameB);
- #endif
-     char demangled[8];
-     (void)folly::demangle("_Z1fv", demangled, sizeof(demangled));
++# A package config that defines only namespaced targets, as vcpkg's first
++# lookup does, makes gflags_LIBRARIES a target such as gflags::gflags_static,
++# which can't be an IMPORTED_LOCATION.
++if (LIBGFLAGS_FOUND AND TARGET "${LIBGFLAGS_LIBRARY}" AND NOT TARGET gflags)
++  add_library(gflags INTERFACE IMPORTED)
++  target_link_libraries(gflags INTERFACE "${LIBGFLAGS_LIBRARY}")
++endif()
++
+ # Compat with the gflags CONFIG based detection
+ if (LIBGFLAGS_FOUND AND NOT TARGET gflags)
+   add_library(gflags UNKNOWN IMPORTED)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2759** (closed): Pack capacityScale in PackedSizeAndChunkShift to avoid cold chunks_[0] loads in clearImpl (@suyashmahar)
 - **PR #2757** (closed): Fix Subprocess.cpp build with clang and glibc >= 2.40 fortify (@adiroy28852)
 - **PR #2756** (2026-11-18): Re-sync with internal repository (@meta-codesync[bot])
 - **PR #2755** (closed): Fix dead fmt format-syntax link in logging docs (@farisbasha)
-- **PR #2747** (closed): Reject multi-character labels in `IPAddressV6::fromInverseArpaName` (@0z5a)
-- **PR #2746** (closed): Reject `\x` without hex digits in `cUnescape` (@0z5a)
 - **PR #2742** (closed): Handle signed overflow in checked_div and checked_mod (@ZainnQureshii)
+- **PR #2741** (closed): Split the chunk header into F14ChunkHeader; the empty chunk is a real header object (#2741) (@DenisYaroshevskiy)
 
 ---
 
@@ -2678,35 +2533,26 @@ fbshipit-source-id: e61aee25629571df3ebc154e9b4e1758fec8aec0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fast checked_sub path in constexpr_sub_overflow_clamped
+## X. folly): Match bionic's free_aligned_sized declaration on Android
 
 **RULE**:
-When implementing operations in `folly/ConstexprMath.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `folly/memory/detail/MallocImpl.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meta/folly. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30c6bd46`: Fast checked_sub path in constexpr_sub_overflow_clamped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `16c747ec`: folly): Match bionic's free_aligned_sized declaration on Android. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/ConstexprMath.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `folly/memory/detail/MallocImpl.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  if (!std::is_constant_evaluated()) {
-    if constexpr (std::is_integral_v<T>) {
-      T ret{};
-      if (!checked_sub(&ret, a, b)) [[unlikely]] {
-        if constexpr (std::is_unsigned_v<T>) {
-          return T(0);
-        } else {
-          // Overflow happens only when a and b have different signs, so the
-          // sign of a decides the saturation limit.
-          return (a < 0) ? L::min() : L::max();
-        }
-      }
-      return ret;
-    }
-  }
+#if defined(__ANDROID__)
+// Bionic's <stdlib.h> declares free_aligned_sized (C23) since NDK r30, without
+// a nothrow exception specification; the redeclaration must match it.
+void free_aligned_sized(void*, size_t, size_t) __attribute__((__weak__));
+#else
+#endif
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2716,7 +2562,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30c6bd46` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `16c747ec` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

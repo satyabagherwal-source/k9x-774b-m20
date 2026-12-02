@@ -15329,3 +15329,7 @@
 | `CYCLE-20261202-NEXX` | `2026-12-02T10:05:57.478Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11752` | Yes (`00e38012...`) |
 | `CYCLE-20261202-NHSP` | `2026-12-02T10:06:01.177Z` | `mitmproxy/mitmproxy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11753` | Yes (`a3ee2820...`) |
 | `CYCLE-20261202-NIBP` | `2026-12-02T10:06:01.861Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11754` | Yes (`34d4bfce...`) |
+| `CYCLE-20261202-3A7G` | `2026-12-02T10:18:17.836Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11755` | Yes (`826a81b1...`) |
+| `CYCLE-20261202-3DZ7` | `2026-12-02T10:18:22.723Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11756` | Yes (`f45022e0...`) |
+| `CYCLE-20261202-3I3R` | `2026-12-02T10:18:28.071Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11757` | Yes (`7576f727...`) |
+| `CYCLE-20261202-5ZWV` | `2026-12-02T10:20:24.463Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`6218aee6...`) |

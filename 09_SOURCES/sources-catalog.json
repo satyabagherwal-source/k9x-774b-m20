@@ -1545,8 +1545,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein",
     "sourceVersion": "hf-black-forest-labs-flux-3-image-klein",
     "license": "Open-Source",
-    "contentHash": "1312f6ea467275b1728c3cc58a4843d6dd5cf6f3748da9a24fef43ed2c2ba78b",
-    "lastHarvestedAt": "2026-12-01T00:44:41.714Z",
+    "contentHash": "6218aee66393f9b0346dcef8a25749606a6dbd5f2c0517b66c9f0d88c952c0ba",
+    "lastHarvestedAt": "2026-12-02T10:20:24.469Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein"
   },
   "hf-pyannote-speaker-diarization-community-1": {
@@ -2563,10 +2563,10 @@
     "repository": "nats-io/nats.go",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats.go",
-    "sourceVersion": "f2242ec2",
+    "sourceVersion": "8ea77b69",
     "license": "Apache-2.0",
-    "contentHash": "4541677d6c36a15f305b11fdc0062e2af4dc0057e262290782c52e02fbb917ad",
-    "lastHarvestedAt": "2026-12-01T15:48:10.130Z",
+    "contentHash": "f45022e03f259ce3249e6d484eb76105bde14e15c50ac0973b2e0dd4122f16a3",
+    "lastHarvestedAt": "2026-12-02T10:18:22.729Z",
     "learningId": "learn-github-nats-io-nats-go"
   },
   "chrispybacon-dev-dockflare": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "d3028248",
+    "sourceVersion": "b6f4283d",
     "license": "Apache-2.0",
-    "contentHash": "251780b7932f9138ff9186aa3a745c9081bc84d6480a75fbf7dcf4f042c70959",
-    "lastHarvestedAt": "2026-12-01T14:14:26.768Z",
+    "contentHash": "7576f7271069b71344d3d42d0eba0fcd9228994c393f5a5a70af5907bbf7af3f",
+    "lastHarvestedAt": "2026-12-02T10:18:28.077Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {
@@ -7663,10 +7663,10 @@
     "repository": "meta/folly",
     "platform": "github",
     "sourceUrl": "https://github.com/facebook/folly",
-    "sourceVersion": "681c93b4",
+    "sourceVersion": "907fc05d",
     "license": "Apache-2.0",
-    "contentHash": "9eee8bb06da447109fb089020406f380d97d562f2a9543ed9849950540d62148",
-    "lastHarvestedAt": "2026-12-01T00:25:15.824Z",
+    "contentHash": "826a81b1cdd6cc96b51cb08452924a8e3a71e184e376e49f39e62c0869b2706a",
+    "lastHarvestedAt": "2026-12-02T10:18:17.842Z",
     "learningId": "learn-github-meta-folly"
   },
   "kotlin-kmp-production-sample": {

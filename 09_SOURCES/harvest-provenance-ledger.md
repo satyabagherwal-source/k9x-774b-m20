@@ -15362,3 +15362,7 @@ Every entry in this ledger must capture:
 | `learn-github-authzed-spicedb` | `https://github.com/authzed/spicedb` | `7ff826b7` | Multi-dimensional audit evidence | 2026-12-02T10:05:57.483Z |
 | `learn-github-mitmproxy-mitmproxy` | `https://github.com/mitmproxy/mitmproxy` | `a8e2fe53` | Multi-dimensional audit evidence | 2026-12-02T10:06:01.183Z |
 | `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `82298e52` | Multi-dimensional audit evidence | 2026-12-02T10:06:01.866Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `907fc05d` | Multi-dimensional audit evidence | 2026-12-02T10:18:17.842Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `8ea77b69` | Multi-dimensional audit evidence | 2026-12-02T10:18:22.729Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `b6f4283d` | Multi-dimensional audit evidence | 2026-12-02T10:18:28.077Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-02T10:20:24.469Z |

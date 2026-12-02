@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T10:06:07.754Z",
+  "updated_at": "2026-12-02T10:20:30.679Z",
   "stats": {
-    "total_discovered": 12868,
-    "approved_pending_harvest": 12216,
+    "total_discovered": 12869,
+    "approved_pending_harvest": 12217,
     "harvested_count": 0,
     "rejected_count": 652,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12256,
+      "COMMUNITY_AND_EXPERT": 12257,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 175,
       "ENGINEERING_BLOGS": 7,
@@ -278562,6 +278562,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
         "fileName": "authzed-spicedb-learnings.md"
+      }
+    },
+    "SRC-C33C933FDE3B": {
+      "id": "SRC-C33C933FDE3B",
+      "url": "https://github.com/nats-io/nats.go/issues/2273",
+      "title": "https://github.com/nats-io/nats.go/issues/2273",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T10:20:30.678Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nats-io-nats.go-learnings.md",
+        "fileName": "nats-io-nats.go-learnings.md"
       }
     }
   }
