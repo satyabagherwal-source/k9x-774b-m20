@@ -15421,3 +15421,4 @@
 | `CYCLE-20261202-6CKB` | `2026-12-02T17:48:34.715Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11815` | Yes (`f478ff31...`) |
 | `CYCLE-20261202-6J7P` | `2026-12-02T17:48:43.333Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2631` | Yes (`cc382d18...`) |
 | `CYCLE-20261202-6M5B` | `2026-12-02T17:48:47.135Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11816` | Yes (`3f5626cf...`) |
+| `CYCLE-20261202-J7CL` | `2026-12-02T17:58:34.485Z` | `infracost/infracost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11817` | Yes (`9c3dd435...`) |

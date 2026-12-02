@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T17:48:47.148Z",
-  "total_cycles_completed": 14616,
-  "total_learnings_persisted": 14616,
-  "total_rules_promoted": 12801,
+  "last_updated": "2026-12-02T17:58:34.495Z",
+  "total_cycles_completed": 14617,
+  "total_learnings_persisted": 14617,
+  "total_rules_promoted": 12802,
   "history": [
-    {
-      "timestamp": "2026-12-02T03:06:10.622Z",
-      "repository": "vespa-engine/vespa",
-      "learningId": "learn-github-vespa-engine-vespa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T03:15:35.167Z",
       "repository": "sentence-transformers/paraphrase-multilingual-mpnet-base-v2",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-02T17:48:47.148Z",
       "repository": "typedb/typedb",
       "learningId": "learn-github-typedb-typedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T17:58:34.495Z",
+      "repository": "infracost/infracost",
+      "learningId": "learn-github-infracost-infracost",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

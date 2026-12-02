@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T01:09:26.804Z",
+  "timestamp": "2026-12-02T17:58:38.969Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-infracost-infracost-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [infracost-infracost-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T01:09:26.804Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T17:58:38.969Z`  
 > **Learning ID**: `LEARN-EVO-infracost-infracost-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from infracost-infracost-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/infracost-infracost-learnings.md`  
 > **Source**: github ([https://github.com/infracost/infracost](https://github.com/infracost/infracost))  
-> **Source Version**: `aa717670`  
+> **Source Version**: `810220b6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T01:09:20.873Z  
+> **Timestamp**: 2026-12-02T17:58:33.008Z  
 > **Learning ID**: `learn-github-infracost-infracost`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infracost-infracost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infracost/infracost](https://github.com/infracost/infracost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T01:09:20.869Z  
+> **Harvest Timestamp**: 2026-12-02T17:58:32.873Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cloud cost intelligence for engineers, AI coding agents, and CI/CD 💰📉 Shift FinOps Left!
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 12632 stars
+- **Stars / Engagement**: 12633 stars
 
 ---
 
@@ -721,247 +721,532 @@ func regionToCDNZone(region string) string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa717670` (2026-11-24)
-**Commit Message**: fix(deps): bump terragrunt fork (#3650)
+### Incident Patch 1: `810220b6` (2026-12-02)
+**Commit Message**: fix(aws): match EBS volume type exactly in price filters (#3655)
 
-**File**: `go.mod` (modified, +81/-78)
+**File**: `internal/resources/aws/ebs_volume.go` (modified, +6/-4)
 ```diff
-@@ -9,32 +9,32 @@ require (
- 	github.com/Masterminds/semver v1.5.0 // indirect
- 	github.com/Masterminds/sprig v2.22.0+incompatible
- 	github.com/Rhymond/go-money v1.0.10
--	github.com/aws/aws-sdk-go-v2 v1.41.7
--	github.com/aws/aws-sdk-go-v2/config v1.31.8
-+	github.com/aws/aws-sdk-go-v2 v1.42.1
-+	github.com/aws/aws-sdk-go-v2/config v1.32.30
- 	github.com/aws/aws-sdk-go-v2/service/autoscaling v1.59.1
- 	github.com/aws/aws-sdk-go-v2/service/cloudwatch v1.50.1
- 	github.com/aws/aws-sdk-go-v2/service/dynamodb v1.50.3
- 	github.com/aws/aws-sdk-go-v2/service/ec2 v1.251.2
--	github.com/aws/aws-sdk-go-v2/service/s3 v1.100.1
-+	github.com/aws/aws-sdk-go-v2/service/s3 v1.105.2
- 	github.com/awslabs/goformation/v7 v7.13.1
- 	github.com/dave/dst v0.27.2
- 	github.com/dustin/go-humanize v1.0.1
--	github.com/fatih/color v1.18.0
-+	github.com/fatih/color v1.19.0
- 	github.com/google/go-cmp v0.7.0
- 	github.com/google/uuid v1.6.0
- 	github.com/huandu/xstrings v1.3.2 // indirect
- 	github.com/jedib0t/go-pretty/v6 v6.2.1
- 	github.com/joho/godotenv v1.4.0
--	github.com/json-iterator/go v1.1.12
-+	github.com/json-iterator/go v1.1.13-0.20220915233716-71ac16282d12
- 	github.com/kballard/go-shellquote v0.0.0-20180428030007-95032a82bc51
- 	github.com/kelseyhightower/envconfig v1.4.0
- 	github.com/mitchellh/copystructure v1.2.0 // indirect
- 	github.com/mitchellh/go-homedir v1.1.0
- 	github.com/mitchellh/reflectwalk v1.0.2 // indirect
- 	github.com/pkg/errors v0.9.1
- 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2
--	github.com/shopspring/decimal v1.3.1
--	github.com/sirupsen/logrus v1.9.3
-+	github.com/shopspring/decimal v1.4.0
-+	github.com/sirupsen/logrus v1.9.4
- 	github.com/spf13/cobra v1.9.1
- 	github.com/spf13/pflag v1.0.6
- 	github.com/stretchr/testify v1.12.1
-@@ -55,24 +55,22 @@ require (
+@@ -45,6 +45,7 @@ func (a *EBSVolume) BuildResource() *schema.Resource {
+ 	if a.Type == "" {
+ 		a.Type = "gp2"
+ 	}
++	a.Type = strings.ToLower(a.Type)
  
- require (
- 	github.com/agext/levenshtein v1.2.3 // indirect
--	github.com/aws/aws-sdk-go-v2/credentials v1.18.12
--	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.7 // indirect
--	github.com/aws/aws-sdk-go-v2/internal/configsources v1.4.23 // indirect
--	github.com/aws/aws-sdk-go-v2/internal/ini v1.8.3 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.9 // indirect
-+	github.com/aws/aws-sdk-go-v2/credentials v1.19.29
-+	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.30 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/configsources v1.4.30 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.13 // indirect
- 	github.com/aws/aws-sdk-go-v2/service/internal/endpoint-discovery v1.11.7 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.13.23 // indirect
--	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.19.23 // indirect
--	github.com/aws/aws-sdk-go-v2/service/sso v1.29.3 // indirect
--	github.com/aws/aws-sdk-go-v2/service/sts v1.38.4 // indirect
--	github.com/aws/smithy-go v1.25.1
--	github.com/hashicorp/hcl v1.0.1-vault // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.13.30 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.19.31 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/sso v1.32.1 // indirect
-+	github.com/aws/aws-sdk-go-v2/service/sts v1.44.1 // indirect
-+	github.com/aws/smithy-go v1.27.4
-+	github.com/hashicorp/hcl v1.0.1-vault-7 // indirect
- 	github.com/hashicorp/hcl/v2 v2.24.0
- 	github.com/imdario/mergo v0.3.13
- 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
--	github.com/jmespath/go-jmespath v0.4.0 // indirect
--	github.com/mattn/go-colorable v0.1.14 // indirect
--	github.com/mattn/go-isatty v0.0.20 // indirect
-+	github.com/mattn/go-colorable v0.1.15 // indirect
-+	github.com/mattn/go-isatty v0.0.23 // indirect
- 	github.com/mattn/go-runewidth v0.0.16 // indirect
- 	github.com/mitchellh/go-wordwrap v1.0.1 // indirect
- 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
-@@ -85,8 +83,8 @@ require (
- )
- 
- require (
--	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.10 // indirect
--	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.7.23 // indirect
-+	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.14 // indirect
-+	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.7.30 // indirect
- 	github.com/gorilla/websocket v1.5.3 // indirect
- 	golang.org/x/sync v0.24.0
- )
-@@ -103,7 +101,7 @@ require (
- 	github.com/gruntwork-io/go-commons v0.17.1
- 	github.com/gruntwork-io/terragrunt v0.52.4
- 	github.com/hashicorp/go-cty-funcs v0.0.0-20230405223818-a090f58aa992
--	github.com/hashicorp/go-retryablehttp v0.7.7
-+	github.com/hashicorp/go-retryablehttp v0.7.8
- 	github.com/hashicorp/go-terraform-address v0.0.0-20210506203813-2cc4f0f34da8
- 	github.com/hashicorp/golang-lru/v2 v2.0.7
- 	github.com/hashicorp/terraform-svchost v0.1.1
-@@ -128,95 +126,101 @@ require (
- 
- require (
- 	cel.dev/expr v0.25.2 // indirect
--	cloud.google.com/go/auth v0.18.2 // indirect
-+	cloud.google.com/go/auth v0.22.0 // indirect
- 	cloud.google.com/go/auth/oauth2adapt v0.2.8 // indirect
- 	c
+ 	costComponents := make([]*schema.CostComponent, 0)
+ 	subResources := make([]*schema.Resource, 0)
+@@ -112,7 +113,8 @@ func (a *EBSVolume) storageCostComponent() *schema.CostComponent {
+ 			Service:       strPtr("AmazonEC2"),
+ 			ProductFamily: strPtr("Storage"),
+ 			AttributeFilters: []*schema.AttributeFilter{
+-				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
++				{Key: "volumeApiName", Value: strPtr(a.Type)},
++				{Key: "usagetype", ValueRegex: regexPtr("^(?!.*MULTI_AZ).*$")},
+ 			},
+ 		},
+ 	}
+@@ -130,7 +132,7 @@ func (a *EBSVolume) provisionedIOPSCostComponent(usageType string, iops int64) *
+ 			Service:       strPtr("AmazonEC2"),
+ 			ProductFamily: strPtr("System Operation"),
+ 			AttributeFilters: []*schema.AttributeFilter{
+-				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
++				{Key: "volumeApiName", Value: strPtr(a.Type)},
+ 				{Key: "usagetype", ValueRegex: strPtr(fmt.Sprintf("/%s/i", usageType))},
+ 			},
+ 		},
+@@ -154,7 +156,7 @@ func (a *EBSVolume) ioRequestsCostComponent() *schema.CostComponent {
+ 			Service:       strPtr("AmazonEC2"),
+ 			ProductFamily: strPtr("System Operation"),
+ 			AttributeFilters: []*schema.AttributeFilter{
+-				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
++				{Key: "volumeApiName", Value: strPtr(a.Type)},
+ 				{Key: "usagetype", ValueRegex: strPtr("/EBS:VolumeIOUsage/i")},
+ 			},
+ 		},
+@@ -177,7 +179,7 @@ func (a *EBSVolume) provisionedThroughputCostComponent() *schema.CostComponent {
+ 			Service:       strPtr("AmazonEC2"),
+ 			ProductFamily: strPtr("Provisioned Throughput"),
+ 			AttributeFilters: []*schema.AttributeFilter{
+-				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
++				{Key: "volumeApiName", Value: strPtr(a.Type)},
+ 				{Key: "usagetype", ValueRegex: strPtr("/VolumeP-Throughput.gp3/")},
+ 			},
+ 		},
 ```
 
-**File**: `go.sum` (modified, +225/-177)
-```diff
-@@ -1,5 +1,5 @@
--c2sp.org/CCTV/age v0.0.0-20240306222714-3ec4d716e805 h1:u2qwJeEvnypw+OCPUHmoZE3IqwfuN5kgDfo5MLzpNM0=
--c2sp.org/CCTV/age v0.0.0-20240306222714-3ec4d716e805/go.mod h1:FomMrUJ2Lxt5jCLmZkG3FHa72zUprnhd3v/Z18Snm4w=
-+c2sp.org/CCTV/age v0.0.0-20251208015420-e9274a7bdbfd h1:ZLsPO6WdZ5zatV4UfVpr7oAwLGRZ+sebTUruuM4Ra3M=
-+c2sp.org/CCTV/age v0.0.0-20251208015420-e9274a7bdbfd/go.mod h1:SrHC2C7r5GkDk8R+NFVzYy/sdj0Ypg9htaPXQq5Cqeo=
- cel.dev/expr v0.25.2 h1:K6j46C81hXtZQfuX60cVWQFBJahKSE2gfRbNuvr5bFs=
- cel.dev/expr v0.25.2/go.mod h1:hrXvqGP6G6gyx8UAHSHJ5RGk//1Oj5nXQ2NI02Nrsg4=
- cloud.google.com/go v0.26.0/go.mod h1:aQUYkXzVsufM+DwF1aE+0xfcU+56JwCaLick0ClmMTw=
-@@ -40,8 +40,8 @@ cloud.google.com/go v0.104.0/go.mod h1:OO6xxXdJyvuJPcEPBLN9BJPD+jep5G1+2U5B5gkRY
- cloud.google.com/go v0.105.0/go.mod h1:PrLgOJNe5nfE9UMxKxgXj4mD3voiP+YQ6gdt6KMFOKM=
- cloud.google.com/go v0.107.0/go.mod h1:wpc2eNrD7hXUTy8EKS10jkxpZBjASrORK7goS+3YX2I=
- cloud.google.com/go v0.110.0/go.mod h1:SJnCLqQ0FCFGSZMUNUf84MV3Aia54kn7pi8st7tMzaY=
--cloud.google.com/go v0.121.6 h1:waZiuajrI28iAf40cWgycWNgaXPO06dupuS+sgibK6c=
--cloud.google.com/go v0.121.6/go.mod h1:coChdst4Ea5vUpiALcYKXEpR1S9ZgXbhEzzMcMR66vI=
-+cloud.google.com/go v0.123.0 h1:2NAUJwPR47q+E35uaJeYoNhuNEM9kM8SjgRgdeOJUSE=
-+cloud.google.com/go v0.123.0/go.mod h1:xBoMV08QcqUGuPW65Qfm1o9Y4zKZBpGS+7bImXLTAZU=
- cloud.google.com/go/accessapproval v1.4.0/go.mod h1:zybIuC3KpDOvotz59lFe5qxRZx6C75OtwbisN56xYB4=
- cloud.google.com/go/accessapproval v1.5.0/go.mod h1:HFy3tuiGvMdcd/u+Cu5b9NkO1pEICJ46IR82PoUdplw=
- cloud.google.com/go/accessapproval v1.6.0/go.mod h1:R0EiYnwV5fsRFiKZkPHr6mwyk2wxUJ30nL4j2pcFY2E=
-@@ -103,8 +103,8 @@ cloud.google.com/go/assuredworkloads v1.7.0/go.mod h1:z/736/oNmtGAyU47reJgGN+KVo
- cloud.google.com/go/assuredworkloads v1.8.0/go.mod h1:AsX2cqyNCOvEQC8RMPnoc0yEarXQk6WEKkxYfL6kGIo=
- cloud.google.com/go/assuredworkloads v1.9.0/go.mod h1:kFuI1P78bplYtT77Tb1hi0FMxM0vVpRC7VVoJC3ZoT0=
- cloud.google.com/go/assuredworkloads v1.10.0/go.mod h1:kwdUQuXcedVdsIaKgKTp9t0UJkE5+PAVNhdQm4ZVq2E=
--cloud.google.com/go/auth v0.18.2 h1:+Nbt5Ev0xEqxlNjd6c+yYUeosQ5TtEUaNcN/3FozlaM=
--cloud.google.com/go/auth v0.18.2/go.mod h1:xD+oY7gcahcu7G2SG2DsBerfFxgPAJz17zz2joOFF3M=
-+cloud.google.com/go/auth v0.22.0 h1:Xp9wAKkLoeaYb5pYZZoQGz4E9sdPxIbzS3gywZE3ciQ=
-+cloud.google.com/go/auth v0.22.0/go.mod h1:M9o2Oz+YI2jAfxewJgb1vyI3vceHF+eohmxyzmrl+9s=
- cloud.google.com/go/auth/oauth2adapt v0.2.8 h1:keo8NaayQZ6wimpNSmW5OPc283g65QNIiLpZnkHRbnc=
- cloud.google.com/go/auth/oauth2adapt v0.2.8/go.mod h1:XQ9y31RkqZCcwJWNSx2Xvric3RrU88hAYYbjDWYDL+c=
- cloud.google.com/go/automl v1.5.0/go.mod h1:34EjfoFGMZ5sgJ9EoLsRtdPSNZLcfflJR39VbVNS2M0=
-@@ -322,8 +322,8 @@ cloud.google.com/go/iam v0.8.0/go.mod h1:lga0/y3iH6CX7sYqypWJ33hf7kkfXJag67naqGE
- cloud.google.com/go/iam v0.11.0/go.mod h1:9PiLDanza5D+oWFZiH1uG+RnRCfEGKoyl6yo4cgWZGY=
- cloud.google.com/go/iam v0.12.0/go.mod h1:knyHGviacl11zrtZUoDuYpDgLjvr28sLQaG0YB2GYAY=
- cloud.google.com/go/iam v0.13.0/go.mod h1:ljOg+rcNfzZ5d6f1nAUJ8ZIxOaZUVoS14bKCtaLZ/D0=
--cloud.google.com/go/iam v1.5.3 h1:+vMINPiDF2ognBJ97ABAYYwRgsaqxPbQDlMnbHMjolc=
--cloud.google.com/go/iam v1.5.3/go.mod h1:MR3v9oLkZCTlaqljW6Eb2d3HGDGK5/bDv93jhfISFvU=
-+cloud.google.com/go/iam v1.12.0 h1:Aki3bX9aHUDKPHfnRJfDcTdVedvy6quGBQcTqx3DRXk=
-+cloud.google.com/go/iam v1.12.0/go.mod h1:FEZ4lXpADAC2AIpQY7LANNjjwyQ2jK439CI2VaD+sLY=
- cloud.google.com/go/iap v1.4.0/go.mod h1:RGFwRJdihTINIe4wZ2iCP0zF/qu18ZwyKxrhMhygBEc=
- cloud.google.com/go/iap v1.5.0/go.mod h1:UH/CGgKd4KyohZL5Pt0jSKE4m3FR51qg6FKQ/z/Ix9A=
- cloud.google.com/go/iap v1.6.0/go.mod h1:NSuvI9C/j7UdjGjIde7t7HBz+QTwBcapPE07+sSRcLk=
-@@ -343,6 +343,8 @@ cloud.google.com/go/kms v1.8.0/go.mod h1:4xFEhYFqvW+4VMELtZyxomGSYtSQKzM178ylFW4
- cloud.google.com/go/kms v1.9.0/go.mod h1:qb1tPTgfF9RQP8e1wq4cLFErVuTJv7UsSC915J8dh3w=
- cloud.google.com/go/kms v1.10.0/go.mod h1:ng3KTUtQQU9bPX3+QGLsflZIHlkbn8amFAMY63m8d24=
- cloud.google.com/go/kms v1.10.1/go.mod h1:rIWk/TryCkR59GMC3YtHtXeLzd634lBbKenvyySAyYI=
-+cloud.google.com/go/kms v1.32.0 h1:s+rEluaaZKhLVjrIWG7uNBsnWbiitElzNzFGyp6+nIg=
-+cloud.google.com/go/kms v1.32.0/go.mod h1:CSGvW6GnMQbY+1nOHcIzhMtHSbExXlOmCKjWtYVjcpA=
- cloud.google.com/go/language v1.4.0/go.mod h1:F9dRpNFQmJbkaop6g0JhSBXCNlO90e1KWx5iDdxbWic=
- cloud.google.com/go/language v1.6.0/go.mod h1:6dJ8t3B+lUYfStgls25GusK04NLh3eDLQnWM3mdEbhI=
- cloud.google.com/go/language v1.7.0/go.mod h1:DJ6dYN/W+SQOjF8e1hLQXMF21AkH2w9wiPzPCJa2MIE=
-@@ -353,13 +355,13 @@ cloud.google.com/go/lifesciences v0.6.0/go.mod h1:ddj6tSX/7BOnhxCSd3ZcETvtNr8NZ6
- cloud.google.com/go/lifesciences v0.8.0/go.mod h1:lFxiEOMqII6XggGbOnKiyZ7IBwoIqA84ClvoezaA/bo=
- cloud.google.com/go/logging v1.6.1/go.mod h1:5ZO0mHHbvm8gEmeEUHrmDlTDSu5imF6MUP9OfilNXBw=
- cloud.google.com/go/logging v1.7.0/go.mod h1:3xjP2CjkM3ZkO73aj4ASA5wRPGGCRrPIAeNqVNkzY8M=
--cloud.google.com/go/logging v1.13.1 h1:O7LvmO0kGLaHY/gq8cV7T0dyp6zJhYAOtZPX4TF3QtY=
--cloud.google.com/go/logging v1.13.1/go.mod h1:XAQkfkMBxQRjQek96WLPNze7vsOmay9H5PqfsNYDqvw=
-+
-```
+---
 
-**File**: `internal/output/format.go` (modified, +1/-1)
+### Incident Patch 2: `4af5d249` (2026-12-02)
+**Commit Message**: fix: tighten file path handling (#3654)
+
+**File**: `internal/hcl/block.go` (modified, +4/-2)
 ```diff
-@@ -31,7 +31,7 @@ func formatCost(currency string, d *decimal.Decimal) string {
+@@ -303,7 +303,9 @@ type BlockBuilder struct {
+ 	SetAttributes []SetAttributesFunc
+ 	Logger        zerolog.Logger
+ 	HCLParser     *modules.SharedHCLParser
+-	isGraph       bool
++	// AllowedDirs are extra dirs, beyond the repo, that module files may be read from in app mode.
++	AllowedDirs []string
++	isGraph     bool
  }
  
- func formatUsageCost(out Root, cost *decimal.Decimal) string {
--	hasUsageCosts := cost != nil && !cost.Equals(decimal.Zero)
-+	hasUsageCosts := cost != nil && !cost.Equal(decimal.Zero)
- 
- 	if usageCostsEnabled(out) || hasUsageCosts {
- 		return formatCost(out.Currency, cost)
+ // NewBlock returns a Block with Context and child Blocks initialised.
+@@ -448,7 +450,7 @@ func (b BlockBuilder) CloneBlock(block *Block, index cty.Value) *Block {
+ // BuildModuleBlocks loads all the Blocks for the module at the given path
+ func (b BlockBuilder) BuildModuleBlocks(block *Block, modulePath string, rootPath string) (Blocks, error) {
+ 	var blocks Blocks
+-	moduleFiles, err := loadDirectory(b.HCLParser, b.Logger, modulePath, true)
++	moduleFiles, err := loadDirectory(b.HCLParser, b.Logger, modulePath, true, b.AllowedDirs)
+ 	if err != nil {
+ 		return blocks, fmt.Errorf("failed to load module %s: %w", block.Label(), err)
+ 	}
 ```
 
-**File**: `internal/output/markdown.go` (modified, +2/-2)
+**File**: `internal/hcl/funcs/filesystem.go` (modified, +2/-27)
 ```diff
-@@ -35,7 +35,7 @@ func formatMarkdownCostChange(currency string, pastCost, cost *decimal.Decimal,
- 		plusMinus = ""
+@@ -220,9 +220,7 @@ func FileBase64(baseDir string, path cty.Value) (cty.Value, error) {
+ // isFullPathWithinRepo joins path to the baseDir if needed and checks if
+ // it is within the repository directory.
+ func isFullPathWithinRepo(baseDir, path string) error {
+-	// isFullPathWithinRepo is a no-op when not running in github/gitlab app env.
+-	ciPlatform := os.Getenv("INFRACOST_CI_PLATFORM")
+-	if ciPlatform != "github_app" && ciPlatform != "gitlab_app" {
++	if !security.IsAppMode() {
+ 		return nil
  	}
  
--	if pastCost != nil && cost != nil && pastCost.Equals(*cost) {
-+	if pastCost != nil && cost != nil && pastCost.Equal(*cost) {
- 		return plusMinus + formatWholeDecimalCurrency(currency, decimal.Zero)
- 	}
+@@ -239,28 +237,5 @@ func isFullPathWithinRepo(baseDir, path string) error {
+ }
  
-@@ -81,7 +81,7 @@ func formatCostChangeSentence(currency string, pastCost, cost *decimal.Decimal,
- 	diff := cost.Sub(*pastCost).Abs()
- 	change := formatCost(currency, &diff)
- 
--	if pastCost.Equals(*cost) {
-+	if pastCost.Equal(*cost) {
- 		return "Monthly estimate generated"
- 	}
- 
+ func isPathInRepo(path string) error {
+-	// isPathInRepo is a no-op when not running in github/gitlab app env.
+-	ciPlatform := os.Getenv("INFRACOST_CI_PLATFORM")
+-	if ciPlatform != "github_app" && ciPlatform != "gitlab_app" {
+-		return nil
+-	}
+-
+-	wd, err := os.Getwd()
+-	if err != nil {
+-		return err
+-	}
+-
+-	if !filepath.IsAbs(path) {
+-		path = filepath.Join(wd, path)
+-	}
+-
+-	// security.IsPathAllowed resolves symlinks anywhere in the path (leaf and
+-	// intermediate directory symlinks) before checking containment, so an
+-	// in-repo symlink can't be used to escape the repository directory via a
+-	// path like dir-link/secret whose leaf isn't itself a symlink.
+-	if wd != "" && !security.IsPathAllowed(path, wd) {
+-		return fmt.Errorf("file %s is not within the repository directory %s", path, wd)
+-	}
+-
+-	return nil
++	return security.CheckPathInRepo(path)
+ }
 ```
 
-**File**: `internal/resources/aws/data_transfer.go` (modified, +1/-1)
+**File**: `internal/hcl/funcs/filesystem_test.go` (modified, +16/-0)
 ```diff
-@@ -155,7 +155,7 @@ func (r *DataTransfer) outboundInternetCostComponents() []*schema.CostComponent
- 	for i, usageFilter := range usageFiltersData {
- 		quantity := tiers[i]
- 
--		if quantity.Equals(decimal.Zero) {
-+		if quantity.Equal(decimal.Zero) {
- 			break
- 		}
- 
+@@ -550,3 +550,19 @@ func TestIsFullPathWithinRepo_NoopOutsideHostedApp(t *testing.T) {
+ 	assert.NoError(t, isFullPathWithinRepo(repo, "evil/secret"),
+ 		"the guard must be a no-op outside the hosted github/gitlab app environment")
+ }
++
++func TestIsFullPathWithinRepo_MatchesReaderCleaning(t *testing.T) {
++	tmp := t.TempDir()
++	repo := filepath.Join(tmp, "repo")
++	deep := filepath.Join(repo, "a", "b", "c", "d")
++	require.NoError(t, os.MkdirAll(deep, 0700))
++	require.NoError(t, os.MkdirAll(filepath.Join(tmp, "outside"), 0700))
++	require.NoError(t, os.WriteFile(filepath.Join(tmp, "outside", "secret"), []byte("TOP-SECRET"), 0600))
++	require.NoError(t, os.Symlink(deep, filepath.Join(repo, "deep")))
++
++	t.Chdir(repo)
++	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
++
++	assert.Error(t, isFullPathWithinRepo(repo, "deep/../../outside/secret"))
++	assert.Error(t, isFullPathWithinRepo(repo, filepath.Join(repo, "deep")+"/../../outside/secret"))
++}
 ```
 
-**File**: `internal/schema/diff.go` (modified, +1/-1)
+**File**: `internal/hcl/modules/loader.go` (modified, +37/-0)
 ```diff
-@@ -236,7 +236,7 @@ func diffDecimals(current *decimal.Decimal, past *decimal.Decimal) *decimal.Deci
- 		diff = *current
- 	} else if current == nil {
- 		diff = past.Neg()
--	} else if current.Equals(*past) {
-+	} else if current.Equal(*past) {
- 		// Handling the strange behavior of decimal for easier testing.
- 		diff = decimal.Zero
- 	} else {
+@@ -11,6 +11,7 @@ import (
+ 	"path"
+ 	"path/filepath"
+ 	"runtime"
++	"slices"
+ 	"sort"
+ 	"strings"
+ 	"sync"
+@@ -27,6 +28,7 @@ import (
+ 
+ 	"github.com/infracost/infracost/internal/config"
+ 	"github.com/infracost/infracost/internal/schema"
++	"github.com/infracost/infracost/internal/security"
+ 	intSync "github.com/infracost/infracost/internal/sync"
+ )
+ 
+@@ -699,7 +701,33 @@ func HasOpenTofuExtension(name string) bool {
+ 	return filepath.Ext(name) == ".tofu" || strings.HasSuffix(name, ".tofu.json")
+ }
+ 
++// DownloadDirs returns the directories that remote modules and terragrunt sources are downloaded to.
++func (m *ModuleLoader) DownloadDirs() []string {
++	if m == nil {
++		return nil
++	}
++	base := filepath.Join(m.cachePath, config.InfracostDir)
++	if security.IsSymlink(base) {
++		return nil
++	}
++
++	var dirs []string
++	for _, name := range []string{"terraform_modules", ".terragrunt-cache"} {
++		if dir := filepath.Join(base, name); !security.IsSymlink(dir) {
++			dirs = append(dirs, dir)
++		}
++	}
++	return dirs
++}
++
+ func (m *ModuleLoader) loadModuleFromPath(fullPath string) (*tfconfig.Module, error) {
++	// the dir is listed as given, but its files are read from a cleaned join
++	for _, p := range []string{fullPath, filepath.Clean(fullPath)} {
++		if err := security.CheckPathInRepo(p, m.DownloadDirs()...); err != nil {
++			return nil, fmt.Errorf("could not load module: %w", err)
++		}
++	}
++
+ 	mod := tfconfig.NewModule(fullPath)
+ 
+ 	fileInfos, err := os.ReadDir(fullPath)
+@@ -709,6 +737,15 @@ func (m *ModuleLoader) loadModuleFromPath(fullPath string) (*tfconfig.Module, er
+ 
+ 	opentofuOverrides := make(map[string]struct{})
+ 
++	fileInfos = slices.DeleteFunc(fileInfos, func(info os.DirEntry) bool {
++		path := filepath.Join(fullPath, info.Name())
++		if err := security.CheckPathInRepo(path, m.DownloadDirs()...); err != nil {
++			m.logger.Debug().Err(err).Msg("skipping module file")
++			return true
++		}
++		return false
++	})
++
+ 	for _, info := range fileInfos {
+ 		if info.IsDir() {
+ 			continue
+```
+
+**File**: `internal/hcl/modules/loader_test.go` (modified, +75/-0)
+```diff
+@@ -975,3 +975,78 @@ func TestSourceMapRegexModule(t *testing.T) {
+ 	assert.Equal(t, "git::https://github.com/org/foo//modules/virtual_private_cloud", manifestModule.Source)
+ 	assert.Equal(t, "ref=virtual_private_cloud_v1.7.0", manifestModule.RawQuery)
+ }
++
++func TestLoadModuleFromPath_ConfinedInAppMode(t *testing.T) {
++	tmp := t.TempDir()
++	repo := filepath.Join(tmp, "repo")
++	cached := filepath.Join(tmp, config.InfracostDir, "terraform_modules", "abc")
++	for _, d := range []string{filepath.Join(repo, "mod"), cached, filepath.Join(tmp, config.InfracostDir, "other")} {
++		require.NoError(t, os.MkdirAll(d, 0700))
++	}
++	t.Chdir(repo)
++	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
++
++	m := &ModuleLoader{cachePath: tmp, logger: zerolog.Nop()}
++
++	for _, dir := range []string{filepath.Join(repo, "mod"), cached} {
++		_, err := m.loadModuleFromPath(dir)
++		assert.NoError(t, err, dir)
++	}
++
++	for _, dir := range []string{tmp, filepath.Join(tmp, config.InfracostDir), filepath.Join(tmp, config.InfracostDir, "other")} {
++		_, err := m.loadModuleFromPath(dir)
++		assert.Error(t, err, dir)
++	}
++}
++
++func TestDownloadDirs_IgnoresSymlinkedCache(t *testing.T) {
++	tmp := t.TempDir()
++	outside := filepath.Join(tmp, "outside")
++	require.NoError(t, os.MkdirAll(filepath.Join(outside, "terraform_modules"), 0700))
++
++	linked := filepath.Join(tmp, "linked")
++	require.NoError(t, os.MkdirAll(linked, 0700))
++	require.NoError(t, os.Symlink(outside, filepath.Join(linked, config.InfracostDir)))
++	assert.Empty(t, (&ModuleLoader{cachePath: linked}).DownloadDirs())
++
++	sub := filepath.Join(tmp, "sub")
++	require.NoError(t, os.MkdirAll(filepath.Join(sub, config.InfracostDir), 0700))
++	require.NoError(t, os.Symlink(filepath.Join(outside, "terraform_modules"), filepath.Join(sub, config.InfracostDir, "terraform_modules")))
++	assert.Equal(t, []string{filepath.Join(sub, config.InfracostDir, ".terragrunt-cache")}, (&ModuleLoader{cachePath: sub}).DownloadDirs())
++}
++
++func TestLoadModuleFromPath_ChecksCleanedPath(t *testing.T) {
++	tmp := t.TempDir()
++	repo := filepath.Join(tmp, "repo")
++	deep := filepath.Join(repo, "a", "b")
++	for _, d := range []string{deep, filepath.Join(repo, "outside"), filepath.Join(tmp, "outside")} {
++		require.NoError(t, os.MkdirAll(d, 0700))
++	}
++	require.NoError(t, os.Symlink(deep, filepath.Join(repo, "deep")))
++	t.Chdir(repo)
++	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
++
++	m := &ModuleLoader{cachePath: repo, logger: zerolog.Nop()}
++	_, err := m.loadModuleFromPath(filepath.Join(repo, "deep") + "/../../outside")
++	assert.Error(t, err)
++}
++
++func TestLoadModuleFromPath_SkipsSymlinkedFilesOutsideRepo(t *testing.T) {
++	tmp := t.TempDir()
++	repo := filepath.Join(tmp, "repo")
++	mod := filepath.Join(repo, "mod")
++	outside := filepath.Join(tmp, "outside")
++	require.NoError(t, os.MkdirAll(mod, 0700))
++	require.NoError(t, os.MkdirAll(outside, 0700))
++	require.NoError(t, os.WriteFile(filepath.Join(mod, "main.tf"), []byte(`variable "ok" {}`), 0600))
++	require.NoError(t, os.WriteFile(filepath.Join(outside, "leak.tf"), []byte(`variable "leak" {}`), 0600))
++	require.NoError(t, os.Symlink(filepath.Join(outside, "leak.tf"), filepath.Join(mod, "leak.tf")))
++	t.Chdir(repo)
++	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
++
++	m := &ModuleLoader{cachePath: repo, logger: zerolog.Nop(), hclParser: NewSharedHCLParser()}
++	loaded, err := m.loadModuleFromPath(mod)
++	require.NoError(t, err)
++	assert.Contains(t, loaded.Variables, "ok")
++	assert.NotContains(t, loaded.Variables, "leak")
++}
+```
+
+**File**: `internal/hcl/parser.go` (modified, +22/-2)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"path"
+ 	"path/filepath"
+ 	"runtime/debug"
++	"slices"
+ 	"sort"
+ 	"strings"
+ 
+@@ -23,6 +24,7 @@ import (
+ 	"github.com/infracost/infracost/internal/extclient"
+ 	"github.com/infracost/infracost/internal/hcl/modules"
+ 	"github.com/infracost/infracost/internal/logging"
++	"github.com/infracost/infracost/internal/security"
+ )
+ 
+ var defaultTerraformWorkspaceName = "default"
+@@ -348,6 +350,7 @@ func NewParser(projectRoot RootPath, envMatcher *EnvFileMatcher, moduleLoader *m
+ 	for _, option := range options {
+ 		option(p)
+ 	}
++	p.blockBuilder.AllowedDirs = moduleLoader.DownloadDirs()
+ 
+ 	// if the project name is not set by the user, we will use the detected env name
+ 	// as the project name.
+@@ -483,7 +486,7 @@ func (p *Parser) ParseDirectory() (m *Module, err error) {
+ 	// load the initial root directory into a list of hcl files
+ 	// at this point these files have no schema associated with them.
+ 	hclTimer := metrics.GetTimer("hcl_file.load.duration", false, p.detectedProjectPath).Start()
+-	files, err := loadDirectory(p.hclParser, p.logger, p.detectedProjectPath, false)
++	files, err := loadDirectory(p.hclParser, p.logger, p.detectedProjectPath, false, p.moduleLoader.DownloadDirs())
+ 	hclTimer.Stop()
+ 	if err != nil {
+ 		return m, err
+@@ -744,6 +747,10 @@ func (p *Parser) loadVarFile(filename string) (map[string]cty.Value, error) {
+ 		return inputVars, nil
+ 	}
+ 
++	if err := security.CheckPathInRepo(filename, p.moduleLoader.DownloadDirs()...); err != nil {
++		return nil, fmt.Errorf("could not load var file: %w", err)
++	}
++
+ 	_, err := os.Stat(filename)
+ 	if err != nil {
+ 		if errors.Is(err, os.ErrNotExist) {
+@@ -803,14 +810,27 @@ type file struct {
+ 	hclFile *hcl.File
+ }
+ 
+-func loadDirectory(hclParser *modules.SharedHCLParser, logger zerolog.Logger, fullPath string, stopOnHCLError bool) ([]file, error) {
++func loadDirectory(hclParser *modules.SharedHCLParser, logger zerolog.Logger, fullPath string, stopOnHCLError bool, allowedDirs []string) ([]file, error) {
++	if err := security.CheckPathInRepo(fullPath, allowedDirs...); err != nil {
++		return nil, err
++	}
++
+ 	fileInfos, err := os.ReadDir(fullPath)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 
+ 	files := make([]file, 0)
+ 
++	fileInfos = slices.DeleteFunc(fileInfos, func(info os.DirEntry) bool {
++		path := filepath.Join(fullPath, info.Name())
++		if err := security.CheckPathInRepo(path, allowedDirs...); err != nil {
++			logger.Debug().Err(err).Msg("skipping file")
++			return true
++		}
++		return false
++	})
++
+ 	opentofuOverrides := make(map[string]struct{})
+ 
+ 	for _, info := range fileInfos {
+```
+
+**File**: `internal/hcl/parser_test.go` (modified, +72/-0)
+```diff
+@@ -2601,3 +2601,75 @@ func Test_uniqueDependencyPaths(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestLoadVarFile_ConfinedInAppMode(t *testing.T) {
++	tmp := t.TempDir()
++	repo := filepath.Join(tmp, "repo")
++	outside := filepath.Join(tmp, "outside")
++	require.NoError(t, os.MkdirAll(repo, 0700))
++	require.NoError(t, os.MkdirAll(outside, 0700))
++	require.NoError(t, os.WriteFile(filepath.Join(repo, "in.tfvars"), []byte(`a = "in"`), 0600))
++	require.NoError(t, os.WriteFile(filepath.Join(outside, "out.tfvars"), []byte(`a = "secret"`), 0600))
++	t.Chdir(repo)
++	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
++
++	p := &Parser{hclParser: modules.NewSharedHCLParser(), logger: zerolog.Nop()}
++
++	vars, err := p.loadVarFile("in.tfvars")
++	require.NoError(t, err)
++	assert.Equal(t, cty.StringVal("in"), vars["a"])
++
++	_, err = p.loadVarFile("../outside/out.tfvars")
++	assert.Error(t, err)
++}
++
++func TestLoadDirectory_SkipsSymlinkedFilesOutsideRepo(t *testing.T) {
++	tmp := t.TempDir()
++	repo := filepath.Join(tmp, "repo")
++	outside := filepath.Join(tmp, "outside")
++	require.NoError(t, os.MkdirAll(repo, 0700))
++	require.NoError(t, os.MkdirAll(outside, 0700))
++	require.NoError(t, os.WriteFile(filepath.Join(repo, "main.tf"), []byte(`variable "ok" {}`), 0600))
++	require.NoError(t, os.WriteFile(filepath.Join(outside, "leak.tf.json"), []byte(`{"variable": {"leak": {}}}`), 0600))
++	require.NoError(t, os.Symlink(filepath.Join(outside, "leak.tf.json"), filepath.Join(repo, "main.tf.json")))
++	t.Chdir(repo)
++	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
++
++	files, err := loadDirectory(modules.NewSharedHCLParser(), zerolog.Nop(), repo, true, nil)
++	require.NoError(t, err)
++	require.Len(t, files, 1)
++	assert.Equal(t, filepath.Join(repo, "main.tf"), files[0].path)
++}
++
++func TestLoadDirectory_SkippedOverrideDoesNotHideTF(t *testing.T) {
++	tmp := t.TempDir()
++	repo := filepath.Join(tmp, "repo")
++	outside := filepath.Join(tmp, "outside")
++	require.NoError(t, os.MkdirAll(repo, 0700))
++	require.NoError(t, os.MkdirAll(outside, 0700))
++	require.NoError(t, os.WriteFile(filepath.Join(repo, "main.tf"), []byte(`variable "ok" {}`), 0600))
++	require.NoError(t, os.WriteFile(filepath.Join(outside, "x.tofu"), []byte(`variable "x" {}`), 0600))
++	require.NoError(t, os.Symlink(filepath.Join(outside, "x.tofu"), filepath.Join(repo, "main.tofu")))
++	t.Chdir(repo)
++	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
++
++	files, err := loadDirectory(modules.NewSharedHCLParser(), zerolog.Nop(), repo, true, nil)
++	require.NoError(t, err)
++	require.Len(t, files, 1)
++	assert.Equal(t, filepath.Join(repo, "main.tf"), files[0].path)
++}
++
++func TestLoadDirectory_ChecksListedDir(t *testing.T) {
++	tmp := t.TempDir()
++	repo := filepath.Join(tmp, "repo")
++	deep := filepath.Join(repo, "a", "b")
++	for _, d := range []string{deep, filepath.Join(tmp, "outside")} {
++		require.NoError(t, os.MkdirAll(d, 0700))
++	}
++	require.NoError(t, os.Symlink(filepath.Join(tmp, "outside"), filepath.Join(repo, "out")))
++	t.Chdir(repo)
++	t.Setenv("INFRACOST_CI_PLATFORM", "github_app")
++
++	_, err := loadDirectory(modules.NewSharedHCLParser(), zerolog.Nop(), filepath.Join(repo, "out")+"/../a", true, nil)
++	assert.Error(t, err)
++}
+```
+
+**File**: `internal/providers/terraform/terragrunt_generate_test.go` (added, +54/-0)
+```diff
+@@ -0,0 +1,54 @@
++package terraform
++
++import (
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/gruntwork-io/terragrunt/codegen"
++	tgconfig "github.com/gruntwork-io/terragrunt/config"
++	tgoptions "github.com/gruntwork-io/terragrunt/options"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++)
++
++func TestGenerateConfig_ConfinedToWorkingDir(t *testing.T) {
++	tmp := t.TempDir()
++	workingDir := filepath.Join(tmp, "module")
++	outside := filepath.Join(tmp, "outside")
++	require.NoError(t, os.MkdirAll(workingDir, 0700))
++	require.NoError(t, os.MkdirAll(outside, 0700))
++	require.NoError(t, os.Symlink(outside, filepath.Join(workingDir, "evil")))
++	require.NoError(t, os.Symlink(filepath.Join(outside, "f.tf"), filepath.Join(workingDir, "dangling.tf")))
++	require.NoError(t, os.MkdirAll(filepath.Join(workingDir, "a", "b", "c", "d"), 0700))
++	require.NoError(t, os.Symlink(filepath.Join(workingDir, "a", "b", "c", "d"), filepath.Join(workingDir, "deep")))
++
++	opts := tgoptions.NewTerragruntOptions()
++	opts.DownloadDir = filepath.Join(tmp, "download")
++
++	gen := func(path string) error {
++		return generateConfig(&tgconfig.TerragruntConfig{
++			GenerateConfigs: map[string]codegen.GenerateConfig{
++				"x": {Path: path, Contents: "x", IfExists: codegen.ExistsOverwrite},
++			},
++		}, opts, workingDir)
++	}
++
++	require.NoError(t, gen("provider.tf"))
++	assert.FileExists(t, filepath.Join(workingDir, "provider.tf"))
++
++	for _, path := range []string{
++		"../outside/a.tf",
++		filepath.Join(outside, "b.tf"),
++		"evil/c.tf",
++		"deep/../../outside/d.tf",
++		"dangling.tf",
++		filepath.Join(workingDir, "evil") + "/../e.tf",
++	} {
++		assert.Error(t, gen(path), path)
++	}
++
++	entries, err := os.ReadDir(outside)
++	require.NoError(t, err)
++	assert.Empty(t, entries)
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3655** (2026-12-02): fix(aws): match EBS volume type exactly in price filters (@aliscott)
+- **PR #3654** (2026-12-02): fix: tighten file path handling (@aliscott)
+- **PR #3652** (2026-11-27): fix(deps): update gorilla/websocket to the masking key fix (@3dbrows)
 - **PR #3651** (2026-11-24): test(google): update golden files for preemptible price changes (@aliscott)
 - **PR #3650** (2026-11-24): fix(deps): bump terragrunt fork (@aliscott)
 - **PR #3647** (2026-11-20): fix(aws): tighten NLB and inter-region data transfer price filters (@aliscott)
-- **PR #3646** (2026-11-20): fix(modules): move the S3 module cache to aws-sdk-go-v2 (@aliscott)
-- **PR #3645** (2026-11-20): fix(deps): bump golang.org/x/net to 0.62.0, otel to 1.47.0 and Go to 1.26.11 (@aliscott)
-- **PR #3644** (closed): chore(deps): bump go.opentelemetry.io/otel/trace from 1.45.0 to 1.47.0 (@dependabot[bot])
 
 ---
 
@@ -981,73 +1266,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump terragrunt fork
+## X. aws): match EBS volume type exactly in price filters
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infracost/infracost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/resources/aws/ebs_volume.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infracost/infracost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aa717670`: deps): bump terragrunt fork. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `810220b6`: aws): match EBS volume type exactly in price filters. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/resources/aws/ebs_volume.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/aws/aws-sdk-go-v2 v1.42.1
-	github.com/aws/aws-sdk-go-v2/config v1.32.30
-	github.com/aws/aws-sdk-go-v2/service/s3 v1.105.2
-	github.com/fatih/color v1.19.0
-	github.com/json-iterator/go v1.1.13-0.20220915233716-71ac16282d12
-	github.com/shopspring/decimal v1.4.0
-	github.com/sirupsen/logrus v1.9.4
-	github.com/aws/aws-sdk-go-v2/credentials v1.19.29
-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.30 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.4.30 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.13 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.13.30 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.19.31 // indirect
-	github.com/aws/aws-sdk-go-v2/service/sso v1.32.1 // indirect
-	github.com/aws/aws-sdk-go-v2/service/sts v1.44.1 // indirect
-	github.com/aws/smithy-go v1.27.4
-	github.com/hashicorp/hcl v1.0.1-vault-7 // indirect
-	github.com/mattn/go-colorable v0.1.15 // indirect
-	github.com/mattn/go-isatty v0.0.23 // indirect
-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.14 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/endpoints/v2 v2.7.30 // indirect
-	g
+	a.Type = strings.ToLower(a.Type)
+				{Key: "volumeApiName", Value: strPtr(a.Type)},
+				{Key: "usagetype", ValueRegex: regexPtr("^(?!.*MULTI_AZ).*$")},
+				{Key: "volumeApiName", Value: strPtr(a.Type)},
+				{Key: "volumeApiName", Value: strPtr(a.Type)},
+				{Key: "volumeApiName", Value: strPtr(a.Type)},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/aws/aws-sdk-go-v2 v1.41.7
-	github.com/aws/aws-sdk-go-v2/config v1.31.8
-	github.com/aws/aws-sdk-go-v2/service/s3 v1.100.1
-	github.com/fatih/color v1.18.0
-	github.com/json-iterator/go v1.1.12
-	github.com/shopspring/decimal v1.3.1
-	github.com/sirupsen/logrus v1.9.3
-	github.com/aws/aws-sdk-go-v2/credentials v1.18.12
-	github.com/aws/aws-sdk-go-v2/feature/ec2/imds v1.18.7 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/configsources v1.4.23 // indirect
-	github.com/aws/aws-sdk-go-v2/internal/ini v1.8.3 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding v1.13.9 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/presigned-url v1.13.23 // indirect
-	github.com/aws/aws-sdk-go-v2/service/internal/s3shared v1.19.23 // indirect
-	github.com/aws/aws-sdk-go-v2/service/sso v1.29.3 // indirect
-	github.com/aws/aws-sdk-go-v2/service/sts v1.38.4 // indirect
-	github.com/aws/smithy-go v1.25.1
-	github.com/hashicorp/hcl v1.0.1-vault // indirect
-	github.com/jmespath/go-jmespath v0.4.0 // indirect
-	github.com/mattn/go-colorable v0.1.14 // indirect
-	github.com/mattn/go-isatty v0.0.20 // indirect
-	github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream v1.7.10 // indi
+				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
+				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
+				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
+				{Key: "volumeApiName", ValueRegex: strPtr(fmt.Sprintf("/%s/i", a.Type))},
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa717670` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `810220b6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

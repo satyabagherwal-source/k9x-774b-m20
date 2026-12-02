@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T17:48:54.543Z",
+  "updated_at": "2026-12-02T17:58:38.704Z",
   "stats": {
-    "total_discovered": 13071,
-    "approved_pending_harvest": 12410,
+    "total_discovered": 13072,
+    "approved_pending_harvest": 12411,
     "harvested_count": 0,
     "rejected_count": 661,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12455,
+      "COMMUNITY_AND_EXPERT": 12456,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 176,
       "ENGINEERING_BLOGS": 7,
@@ -282965,6 +282965,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
         "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-90174B87A353": {
+      "id": "SRC-90174B87A353",
+      "url": "https://github.com/org/foo//modules/virtual_private_cloud",
+      "title": "https://github.com/org/foo//modules/virtual_private_cloud",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T17:58:38.704Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/infracost-infracost-learnings.md",
+        "fileName": "infracost-infracost-learnings.md"
       }
     }
   }

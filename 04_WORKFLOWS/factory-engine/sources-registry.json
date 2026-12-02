@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T17:48:51.040Z",
-    "lastVerified": "2026-12-02T17:48:51.040Z",
+    "lastChecked": "2026-12-02T17:58:38.216Z",
+    "lastVerified": "2026-12-02T17:58:38.216Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T17:14:30.475Z",
-    "lastVerified": "2026-12-02T17:14:30.475Z",
+    "lastChecked": "2026-12-02T17:58:36.095Z",
+    "lastVerified": "2026-12-02T17:58:36.095Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1216,9 +1216,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-02T13:11:40.561Z",
+    "lastChecked": "2026-12-02T17:58:30.861Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-02T13:11:40.561Z"
+    "lastVerified": "2026-12-02T17:58:30.861Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -2257,9 +2257,9 @@
   "tach-org-tach": {
     "name": "tach",
     "officialUrl": "https://github.com/tach-org/tach",
-    "lastChecked": "2026-12-01T15:47:49.132Z",
+    "lastChecked": "2026-12-02T17:58:20.838Z",
     "revisionIdentifier": "7c27c816",
-    "lastVerified": "2026-12-01T15:47:49.132Z"
+    "lastVerified": "2026-12-02T17:58:20.838Z"
   },
   "hf-akhilaaa3-jev-omni": {
     "name": "akhilaaa3/Jev-Omni",
@@ -4230,9 +4230,9 @@
   "qovery-replibyte": {
     "name": "Replibyte",
     "officialUrl": "https://github.com/Qovery/Replibyte",
-    "lastChecked": "2026-12-01T21:34:14.136Z",
+    "lastChecked": "2026-12-02T17:58:33.312Z",
     "revisionIdentifier": "5504db91",
-    "lastVerified": "2026-12-01T21:34:14.136Z"
+    "lastVerified": "2026-12-02T17:58:33.312Z"
   },
   "actix-actix-web": {
     "name": "actix/actix-web",
@@ -4682,11 +4682,21 @@
     "lastVerified": "2026-12-01T22:52:36.868Z"
   },
   "infracost-infracost": {
-    "name": "infracost",
+    "name": "infracost/infracost",
     "officialUrl": "https://github.com/infracost/infracost",
-    "lastChecked": "2026-12-01T22:52:39.243Z",
-    "revisionIdentifier": "a972f623",
-    "lastVerified": "2026-12-01T22:52:39.243Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-02T17:58:32.873Z",
+    "lastVerified": "2026-12-02T17:58:32.873Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-infracost-infracost",
+    "contentHash": "9c3dd4355972ae38f75d3e2cd78c492eb3ee9289254a5ace764594f38884311c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
@@ -9053,5 +9063,19 @@
     "lastChecked": "2026-12-02T17:48:33.281Z",
     "revisionIdentifier": "4fd07daa",
     "lastVerified": "2026-12-02T17:48:33.281Z"
+  },
+  "searchsolved-search-solved-public-seo": {
+    "name": "search-solved-public-seo",
+    "officialUrl": "https://github.com/searchsolved/search-solved-public-seo",
+    "lastChecked": "2026-12-02T17:58:23.329Z",
+    "revisionIdentifier": "591fa023",
+    "lastVerified": "2026-12-02T17:58:23.329Z"
+  },
+  "exyte-popupview": {
+    "name": "PopupView",
+    "officialUrl": "https://github.com/exyte/PopupView",
+    "lastChecked": "2026-12-02T17:58:25.813Z",
+    "revisionIdentifier": "f8769ffd",
+    "lastVerified": "2026-12-02T17:58:25.813Z"
   }
 }
