@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-JOM7",
-    "timestamp": "2026-11-30T13:43:39.871Z",
-    "repository": "meta-llama/Llama-2-7b-chat-hf",
-    "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
-    "contentHash": "cacdfcf54f63771c80198907786b1f6e3e13ff0958d0f9e09177cdf402551c5b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-UJ2S",
-    "timestamp": "2026-11-30T13:52:05.908Z",
-    "repository": "mistralai/Mixtral-8x7B-Instruct-v0.1",
-    "learningId": "learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1",
-    "contentHash": "37e2463de75317091ce9663754efe8932f90a32a27469fc903cd75d300275bb6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-AEDB",
-    "timestamp": "2026-11-30T14:04:26.303Z",
-    "repository": "meta-llama/Llama-2-7b",
-    "learningId": "learn-huggingface-meta-llama-llama-2-7b",
-    "contentHash": "59e42eabeb417c78266a0cc2c9bb564361c04badf087df10b4fa2f2848c27e7e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-WLQE",
-    "timestamp": "2026-11-30T14:21:42.278Z",
-    "repository": "deepseek-ai/DeepSeek-V3",
-    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
-    "contentHash": "86c321d8e4d4e353f65a4ca045aaefa8a9d298e0cd6c7941c875de2744b4e8db",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-WTT0",
     "timestamp": "2026-11-30T14:21:52.740Z",
     "repository": "crossplane/crossplane",
@@ -7490,6 +7430,66 @@
     "repository": "apple/foundationdb",
     "learningId": "learn-github-apple-foundationdb",
     "contentHash": "9ba788c4b580eeb30df357f0cae6bf74c8296ab95f7cf7e12a74bf6f9fd9a945",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-KY5M",
+    "timestamp": "2026-12-02T00:16:10.474Z",
+    "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
+    "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
+    "contentHash": "d1e4fe4438ad0909cfac7fabf18a4654fe4674270e874167b699c11097de173b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-KZRQ",
+    "timestamp": "2026-12-02T00:16:12.566Z",
+    "repository": "NVIDIA/cuda-rust",
+    "learningId": "learn-github-nvidia-cuda-rust",
+    "contentHash": "a7442ea937c9708d28c84a733fe19216159553d6d5289fdef302d7d294fe4cc8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-L79Y",
+    "timestamp": "2026-12-02T00:16:22.294Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "c06caa4ca5456bcf27749c73fa0d939b26bd7188641d8ce5c020e52254f66085",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-L9R2",
+    "timestamp": "2026-12-02T00:16:25.502Z",
+    "repository": "arangodb/arangodb",
+    "learningId": "learn-github-arangodb-arangodb",
+    "contentHash": "5150222c88399f712858bd5d1c8ca2dd94a84663882ee2579000032f6d3e98c5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

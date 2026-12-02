@@ -15196,3 +15196,7 @@ Every entry in this ledger must capture:
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `5d5bfe40` | Multi-dimensional audit evidence | 2026-12-01T23:55:23.816Z |
 | `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-12-02T00:05:39.587Z |
 | `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `fb585669` | Multi-dimensional audit evidence | 2026-12-02T00:05:53.675Z |
+| `learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf` | `https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF` | `hf-venasti` | Multi-dimensional audit evidence | 2026-12-02T00:16:10.479Z |
+| `learn-github-nvidia-cuda-rust` | `https://github.com/NVIDIA/cuda-rust` | `32b93c10` | Multi-dimensional audit evidence | 2026-12-02T00:16:12.571Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `cd4f6213` | Multi-dimensional audit evidence | 2026-12-02T00:16:22.302Z |
+| `learn-github-arangodb-arangodb` | `https://github.com/arangodb/arangodb` | `5ad60d93` | Multi-dimensional audit evidence | 2026-12-02T00:16:25.507Z |

@@ -1075,8 +1075,8 @@
     "sourceUrl": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
     "sourceVersion": "hf-venastine-research-xing4.0-29b-a4b-gguf",
     "license": "Open-Source",
-    "contentHash": "0156847b7e4ed27c12808bc7854ef05c5ad9402375e1ace57f1f3b5ea970e591",
-    "lastHarvestedAt": "2026-11-30T15:18:45.557Z",
+    "contentHash": "d1e4fe4438ad0909cfac7fabf18a4654fe4674270e874167b699c11097de173b",
+    "lastHarvestedAt": "2026-12-02T00:16:10.479Z",
     "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf"
   },
   "hf-naiveai-naive-n0.5-flash": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "4ad3c292",
+    "sourceVersion": "cd4f6213",
     "license": "BSD-3-Clause",
-    "contentHash": "a4ced8b1f63826f6fd4b4a2e6a3cd6600d88acebe6ab9339fa61bba4c387569b",
-    "lastHarvestedAt": "2026-12-01T19:39:54.243Z",
+    "contentHash": "c06caa4ca5456bcf27749c73fa0d939b26bd7188641d8ce5c020e52254f66085",
+    "lastHarvestedAt": "2026-12-02T00:16:22.302Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -5013,10 +5013,10 @@
     "repository": "arangodb/arangodb",
     "platform": "github",
     "sourceUrl": "https://github.com/arangodb/arangodb",
-    "sourceVersion": "d8bd2ec2",
+    "sourceVersion": "5ad60d93",
     "license": "NOASSERTION",
-    "contentHash": "3671ea8cbf1b58fd481bd8a1323d523eb9d50b0757b8b5c67edc17018c7c7ccc",
-    "lastHarvestedAt": "2026-11-30T15:28:43.403Z",
+    "contentHash": "5150222c88399f712858bd5d1c8ca2dd94a84663882ee2579000032f6d3e98c5",
+    "lastHarvestedAt": "2026-12-02T00:16:25.507Z",
     "learningId": "learn-github-arangodb-arangodb"
   },
   "chakra-ui-ark": {
@@ -5773,10 +5773,10 @@
     "repository": "NVIDIA/cuda-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/NVIDIA/cuda-rust",
-    "sourceVersion": "928b8b18",
+    "sourceVersion": "32b93c10",
     "license": "Apache-2.0",
-    "contentHash": "8da23ce70413a265d42cf6e4a3d8fb57eafbf290065aeca2b941d02563bcaefc",
-    "lastHarvestedAt": "2026-11-30T14:40:35.205Z",
+    "contentHash": "a7442ea937c9708d28c84a733fe19216159553d6d5289fdef302d7d294fe4cc8",
+    "lastHarvestedAt": "2026-12-02T00:16:12.571Z",
     "learningId": "learn-github-nvidia-cuda-rust"
   },
   "typestack-routing-controllers": {

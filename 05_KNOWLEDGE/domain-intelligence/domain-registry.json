@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T00:06:01.003Z",
+  "last_updated": "2026-12-02T00:16:32.703Z",
   "total_records": 3116,
   "domains": {
     "A": {
@@ -9003,8 +9003,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "a88ddbf2e6430a71d4dca96730be50b1e4aafccc0d47acf60388969718e3acb4",
-      "created_at": "2026-12-01T19:39:54.744Z"
+      "content_hash": "7601426c8519b4a82abe13620a683b0923263cfc8b5d439a8b206be1082fa80e",
+      "created_at": "2026-12-02T00:16:22.972Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -11844,8 +11844,8 @@
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "repository": "NVIDIA/cuda-rust",
-      "content_hash": "edcc99d1b2481774dfa3e97a9f7d51d9ed39d16bfa9194e0b5f392186f476daa",
-      "created_at": "2026-11-30T14:40:35.694Z"
+      "content_hash": "5b6bb6bb4fd196432c478cc8138220a9700b174a7826a76145036b71aa308ef3",
+      "created_at": "2026-12-02T00:16:13.234Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-core-invariants",
@@ -11880,8 +11880,8 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-learnings-technical-construction-intelligence-nvidia-cuda-rust-.md",
       "repository": "nvidia-cuda-rust-learnings",
-      "content_hash": "ce28ce55e0df454bc370385a713d865d2178478eb147a80ca46a011426462326",
-      "created_at": "2026-11-30T14:40:52.183Z"
+      "content_hash": "bccf3d7da1f648297fe94f86e1e9261a8c8a6000cd1406ff820a012d361cabc7",
+      "created_at": "2026-12-02T00:16:30.415Z"
     },
     "DOM-D-86956AB2": {
       "record_id": "DOM-D-86956AB2",
@@ -14030,8 +14030,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "68922dc71a3a6450e6bf4a846a820f014e15001f09724aae8805391abf259864",
-      "created_at": "2026-12-01T19:39:59.202Z"
+      "content_hash": "3604bff589f8368d87a57cea890e288a03d2587c87d581d02d911f34482fb07e",
+      "created_at": "2026-12-02T00:16:32.703Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -15343,8 +15343,8 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-research-knowledge-intelligence-venas.md",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "content_hash": "98c26b159da8fa6bf230c423d29851a7817edd1ae9728f2b9b4a83ee4ef8a370",
-      "created_at": "2026-11-30T15:18:45.807Z"
+      "content_hash": "a280ed9beef51b46923c45d8373dfb94dd211500b1fb26846db3137d14dfbaae",
+      "created_at": "2026-12-02T00:16:10.828Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-core-invariants",
@@ -15403,8 +15403,8 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-venastine-research-xing4-0-29b-a4b-gguf-learnings-research-knowledge-intellig.md",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
-      "content_hash": "a1d24f98eb20e5750faa5933f53a3f1b18fe296066c66accbfd8348862ea5a99",
-      "created_at": "2026-11-30T15:19:06.815Z"
+      "content_hash": "36962592313a54cf90cc40f4b963ef724e4e618149372a312ace066abad812f5",
+      "created_at": "2026-12-02T00:16:31.356Z"
     },
     "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-helixdb-helix-db-learnings-core-invariants",
@@ -17269,8 +17269,8 @@
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "repository": "arangodb/arangodb",
-      "content_hash": "ee2ba5d07bbcd71a7294b5864325f5b2aa2984ff83cc6f222370f812506b78b6",
-      "created_at": "2026-11-30T15:28:43.986Z"
+      "content_hash": "177b13897ec0e6fe5dab10f9a48a77f03b278925034d8235c54c783313b3f35c",
+      "created_at": "2026-12-02T00:16:26.187Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",

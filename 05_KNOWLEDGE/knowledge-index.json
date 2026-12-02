@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T00:06:01.291Z",
+  "last_updated": "2026-12-02T00:16:32.992Z",
   "total_verified_learnings": 9181,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28726,
+  "total_items": 28731,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112413,10 +112413,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "4ad3c292",
-      "content_hash": "a88ddbf2e6430a71d4dca96730be50b1e4aafccc0d47acf60388969718e3acb4",
+      "source_version": "cd4f6213",
+      "content_hash": "7601426c8519b4a82abe13620a683b0923263cfc8b5d439a8b206be1082fa80e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T19:39:54.744Z"
+      "persisted_at": "2026-12-02T00:16:22.972Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "4ad3c292",
-      "content_hash": "16cc30409b210b38810459231a993713afa8ed71e9469654108e2e284fd62114",
+      "source_version": "cd4f6213",
+      "content_hash": "5ea9768b14e653da5f46ad38ab8dd150b88594927f26b7d13983c4fc99da6ec3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T19:39:54.965Z"
+      "persisted_at": "2026-12-02T00:16:23.282Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -217442,8 +217442,8 @@
       "slug": "nvidia-cuda-rust",
       "platform": "github",
       "source_url": "https://github.com/NVIDIA/cuda-rust",
-      "source_version": "928b8b18",
-      "content_hash": "8da23ce70413a265d42cf6e4a3d8fb57eafbf290065aeca2b941d02563bcaefc",
+      "source_version": "32b93c10",
+      "content_hash": "a7442ea937c9708d28c84a733fe19216159553d6d5289fdef302d7d294fe4cc8",
       "dossier_path": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nvidia-cuda-rust-learnings.md",
       "promoted_rules": [
@@ -217506,6 +217506,11 @@
           "number": 11379,
           "title": "add GPU synchronization bug/fix suite and close Lean 4 soundness ga",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11660,
+          "title": "release(cuda-oxide): v0.5.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217513,7 +217518,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T14:40:34.940Z",
+      "verified_at": "2026-12-02T00:16:12.223Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217555,10 +217560,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nvidia-cuda-rust-technical-construction-intelligence-nvidia-cuda-rust-core-invar.md",
       "title": "Technical Construction Intelligence: NVIDIA/cuda-rust Core Invariants",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "928b8b18",
-      "content_hash": "edcc99d1b2481774dfa3e97a9f7d51d9ed39d16bfa9194e0b5f392186f476daa",
+      "source_version": "32b93c10",
+      "content_hash": "5b6bb6bb4fd196432c478cc8138220a9700b174a7826a76145036b71aa308ef3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T14:40:35.694Z"
+      "persisted_at": "2026-12-02T00:16:13.234Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust",
@@ -217567,10 +217572,10 @@
       "relative_path": "08_VERIFICATION/nvidia-cuda-rust-verification-protocol-empirical-defect-shield-for-nvidia-cuda-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for NVIDIA/cuda-rust",
       "repository": "NVIDIA/cuda-rust",
-      "source_version": "928b8b18",
-      "content_hash": "b4b6027df883140a1778fa02eb98058c1cd655892196b51e8420557b3793cb38",
+      "source_version": "32b93c10",
+      "content_hash": "568a3fbb031b9a60b0015f5ecf32fce3d4427ba8032d10e4a9acd62bc56a3128",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T14:40:35.904Z"
+      "persisted_at": "2026-12-02T00:16:13.528Z"
     },
     "learn-github-infinitered-reactotron": {
       "learning_id": "learn-github-infinitered-reactotron",
@@ -217989,9 +217994,9 @@
       "title": "Technical Construction Intelligence: nvidia-cuda-rust-learnings Core Invariants",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce28ce55e0df454bc370385a713d865d2178478eb147a80ca46a011426462326",
+      "content_hash": "bccf3d7da1f648297fe94f86e1e9261a8c8a6000cd1406ff820a012d361cabc7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T14:40:52.183Z"
+      "persisted_at": "2026-12-02T00:16:30.415Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nvidia-cuda-rust-learnings",
@@ -218001,9 +218006,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nvidia-cuda-rust-learnings",
       "repository": "nvidia-cuda-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "82e212b2fef37938d2db9ad80c5b5c50d9c11727c20bd929946a53c36731fdfe",
+      "content_hash": "74a58e58243846c1fc1310e29c908ef32984ba69ffb4c1a689720fd4e61b207e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T14:40:52.398Z"
+      "persisted_at": "2026-12-02T00:16:30.703Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baai-bge-m3-learnings-core-invariants",
@@ -225545,8 +225550,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "4ad3c292",
-      "content_hash": "a4ced8b1f63826f6fd4b4a2e6a3cd6600d88acebe6ab9339fa61bba4c387569b",
+      "source_version": "cd4f6213",
+      "content_hash": "c06caa4ca5456bcf27749c73fa0d939b26bd7188641d8ce5c020e52254f66085",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -225764,6 +225769,11 @@
           "number": 11631,
           "title": "feature/taildrop: remove Close from FileOps interface",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11661,
+          "title": "don't uninstall the Windows client after a failed update",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225771,7 +225781,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T19:39:53.959Z",
+      "verified_at": "2026-12-02T00:16:21.951Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225862,9 +225872,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "68922dc71a3a6450e6bf4a846a820f014e15001f09724aae8805391abf259864",
+      "content_hash": "3604bff589f8368d87a57cea890e288a03d2587c87d581d02d911f34482fb07e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T19:39:59.202Z"
+      "persisted_at": "2026-12-02T00:16:32.703Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -225874,9 +225884,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "77970f3651cba64b87bd0eb1e5f73b286d7256228408530a669f71e913e7d0dc",
+      "content_hash": "c376aabb3fb5af6bff4f4aa05ae2dba8a53cc866ff9060e9629e2e6953f2ce28",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T19:39:59.426Z"
+      "persisted_at": "2026-12-02T00:16:32.992Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -229944,7 +229954,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Venastine-Research/Xing4.0-29B-A4B-GGUF",
       "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
-      "content_hash": "0156847b7e4ed27c12808bc7854ef05c5ad9402375e1ace57f1f3b5ea970e591",
+      "content_hash": "d1e4fe4438ad0909cfac7fabf18a4654fe4674270e874167b699c11097de173b",
       "dossier_path": "07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md",
       "promoted_rules": [],
@@ -229953,7 +229963,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T15:18:45.268Z",
+      "verified_at": "2026-12-02T00:16:10.109Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229970,9 +229980,9 @@
       "title": "Research & Knowledge Intelligence: Venastine-Research/Xing4.0-29B-A4B-GGUF Core Invariants",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
       "source_version": "hf-venastine-research-xing4.0-29b-a4b-gguf",
-      "content_hash": "98c26b159da8fa6bf230c423d29851a7817edd1ae9728f2b9b4a83ee4ef8a370",
+      "content_hash": "a280ed9beef51b46923c45d8373dfb94dd211500b1fb26846db3137d14dfbaae",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T15:18:45.807Z"
+      "persisted_at": "2026-12-02T00:16:10.828Z"
     },
     "learn-github-helixdb-helix-db": {
       "learning_id": "learn-github-helixdb-helix-db",
@@ -230115,9 +230125,9 @@
       "title": "Research & Knowledge Intelligence: hf-venastine-research-xing4.0-29b-a4b-gguf-learnings Core Invariants",
       "repository": "hf-venastine-research-xing4.0-29b-a4b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "a1d24f98eb20e5750faa5933f53a3f1b18fe296066c66accbfd8348862ea5a99",
+      "content_hash": "36962592313a54cf90cc40f4b963ef724e4e618149372a312ace066abad812f5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T15:19:06.815Z"
+      "persisted_at": "2026-12-02T00:16:31.356Z"
     },
     "candidate_directive-docs-fix-audit-findings-across-helixdb-cloud-cli-and-foundry": {
       "item_id": "candidate_directive-docs-fix-audit-findings-across-helixdb-cloud-cli-and-foundry",
@@ -236299,8 +236309,8 @@
       "slug": "arangodb-arangodb",
       "platform": "github",
       "source_url": "https://github.com/arangodb/arangodb",
-      "source_version": "d8bd2ec2",
-      "content_hash": "3671ea8cbf1b58fd481bd8a1323d523eb9d50b0757b8b5c67edc17018c7c7ccc",
+      "source_version": "5ad60d93",
+      "content_hash": "5150222c88399f712858bd5d1c8ca2dd94a84663882ee2579000032f6d3e98c5",
       "dossier_path": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arangodb-arangodb-learnings.md",
       "promoted_rules": [
@@ -236385,7 +236395,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T15:28:43.061Z",
+      "verified_at": "2026-12-02T00:16:25.165Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236427,10 +236437,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-arangodb-arangodb-technical-construction-intelligence-arangodb-arangodb-core-inv.md",
       "title": "Technical Construction Intelligence: arangodb/arangodb Core Invariants",
       "repository": "arangodb/arangodb",
-      "source_version": "d8bd2ec2",
-      "content_hash": "ee2ba5d07bbcd71a7294b5864325f5b2aa2984ff83cc6f222370f812506b78b6",
+      "source_version": "5ad60d93",
+      "content_hash": "177b13897ec0e6fe5dab10f9a48a77f03b278925034d8235c54c783313b3f35c",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T15:28:43.986Z"
+      "persisted_at": "2026-12-02T00:16:26.187Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arangodb-arangodb",
@@ -236439,10 +236449,10 @@
       "relative_path": "08_VERIFICATION/arangodb-arangodb-verification-protocol-empirical-defect-shield-for-arangodb-ara.md",
       "title": "Verification Protocol: Empirical Defect Shield for arangodb/arangodb",
       "repository": "arangodb/arangodb",
-      "source_version": "d8bd2ec2",
-      "content_hash": "56a8fcc624df9f8c5e034ee5a3b2c5939779260c63fcd1eb409ff3dd0329f332",
+      "source_version": "5ad60d93",
+      "content_hash": "ce3b26246e6f0c8a366b6ffa2cd6a21e9de6d51f3fe892bdfe380065bc3230bc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T15:28:44.287Z"
+      "persisted_at": "2026-12-02T00:16:26.478Z"
     },
     "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jithin-sabu-purge-app-learnings-core-invariants",
@@ -244450,15 +244460,15 @@
       "learning_id": "rule-8545",
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
-      "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "5d5bfe40",
+      "title": "Empirical Invariant Guard in CHANGELOG",
+      "source_url": "https://github.com/arangodb/arangodb",
+      "source_version": "5ad60d93",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T23:55:23.456Z"
+      "verified_at": "2026-12-02T00:16:25.165Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -294671,13 +294681,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8OZD-empirical-invariant-guard-in-changelog.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LA1J-empirical-invariant-guard-in-changelog.md",
       "title": "Empirical Invariant Guard in CHANGELOG",
       "repository": "arangodb/arangodb",
-      "source_version": "38d9d57c",
-      "content_hash": "9969e61a752446da13f7d0358770041c3683c065f1818ed175de8f05754235b5",
+      "source_version": "5ad60d93",
+      "content_hash": "c7668bb5580a3bb9d4a7d183c1c1fb5814af06bcb769049d480b3d29fcee32f3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-18T07:39:09.054Z"
+      "persisted_at": "2026-12-02T00:16:25.887Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy4-flash-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-tencent-hy4-flash-learnings-core-invariants",
@@ -396532,6 +396542,70 @@
       "content_hash": "5e573437a7026dcce537fcb9717dbe6a55df1a0561cc64a3c9299e316ffec9f9",
       "domain_letter": "K",
       "persisted_at": "2026-12-02T00:05:59.177Z"
+    },
+    "rule-11660": {
+      "learning_id": "rule-11660",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11660,
+      "title": "release(cuda-oxide): v0.5.0",
+      "source_url": "https://github.com/NVIDIA/cuda-rust",
+      "source_version": "32b93c10",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T00:16:12.223Z"
+    },
+    "candidate_directive-release-cuda-oxide-v0-5-0": {
+      "item_id": "candidate_directive-release-cuda-oxide-v0-5-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LDAL-release-cuda-oxide-v0-5-0.md",
+      "title": "release(cuda-oxide): v0.5.0",
+      "repository": "nvidia-cuda-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ee9921c835422627b3a549fbaa12064d63518d859a5bbd9e775fd1988f001845",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T00:16:30.100Z"
+    },
+    "rule-11661": {
+      "learning_id": "rule-11661",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11661,
+      "title": "don't uninstall the Windows client after a failed update",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "cd4f6213",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T00:16:21.951Z"
+    },
+    "candidate_directive-don-t-uninstall-the-windows-client-after-a-failed-update": {
+      "item_id": "candidate_directive-don-t-uninstall-the-windows-client-after-a-failed-update",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-L7KE-don-t-uninstall-the-windows-client-after-a-failed-update.md",
+      "title": "don't uninstall the Windows client after a failed update",
+      "repository": "tailscale/tailscale",
+      "source_version": "cd4f6213",
+      "content_hash": "7b6fe758e72b945a64c31d4e29c67823cbb289ab34e18730738c161ff3878024",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T00:16:22.671Z"
+    },
+    "candidate_directive-clientupdate-don-t-uninstall-the-windows-client-after-a-failed-update": {
+      "item_id": "candidate_directive-clientupdate-don-t-uninstall-the-windows-client-after-a-failed-update",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LF2U-clientupdate-don-t-uninstall-the-windows-client-after-a-failed-update.md",
+      "title": "clientupdate: don't uninstall the Windows client after a failed update",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8c75d3203f528b73cf6b6066e82c0f586a335384dbcc05fd34c2f296d191ce71",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T00:16:32.406Z"
     }
   },
   "ai-builder-brain": {

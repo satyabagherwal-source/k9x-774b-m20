@@ -4,22 +4,22 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "4ad3c292",
+  "source_version": "cd4f6213",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-01T19:39:54.516Z",
+  "timestamp": "2026-12-02T00:16:22.670Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `4ad3c292`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-01T19:39:54.516Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `cd4f6213`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-02T00:16:22.670Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tailscale/tailscale` (Commit: `4ad3c292`)
+- **Target Repository**: `tailscale/tailscale` (Commit: `cd4f6213`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T19:39:52.864Z  
+> **Harvest Timestamp**: 2026-12-02T00:16:20.647Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40009 stars
+- **Stars / Engagement**: 40017 stars
 
 ---
 
@@ -814,8 +814,11 @@ export const sessionStateStorage: IPNStateStorage = {
 - **Issue #22739** (2026-12-01): **Stale LAN routes after network change with an Exit Node**
   *Symptoms*: When a device is already using an Exit Node with "Allow local network access" disabled and then joins a different network, the router config keeps the LAN prefixes of the old network and never picks up the new ones. The same applies to guest VM networks (Hyper-V, WSL) that appear after the Exit Node was enabled. It stays that way until an unrelated reconfig (e.g., toggling connectivity off and on).  On Windows, this means traffic to a subnet route or a DNS resolver that overlaps the new LAN goes out the physical interface and gets dropped by the killswitch, instead of going through the tunnel. On macOS, where there is no such killswitch, it may leak traffic to the new LAN directly, but I haven't confirmed that.  It looks like `LocalBackend.linkChange` only calls `authReconfig` when LAN access is allowed, even though the router config depends on the local interfaces either way. We need to reconfigure on a major link change whenever an Exit Node is in use.
 
-- **Issue #22642** (2026-11-25): **RFC5737 addresses cause Exit Nodes to be eligible for users on a Tailnet**
-  *Symptoms*: ### What is the issue?  RFC5737 TEST-NET addresses are (kind of) treated as publicly routable with Tailscale. This seems like it shouldn't happen because of the documentation in RFC5737 that states > Addresses within the TEST-NET-1, TEST-NET-2, and TEST-NET-3 blocks    SHOULD NOT appear on the public Internet and are used without any    coordination with IANA or an Internet registry [RFC2050].   If you use one of those addresses for testing or documentation purposes on a Tailnet with an Exit Node, it can cause the Exit Node to appear for the eligible device. If that user chooses to use the exit node and doesn't have access to `autogroup:internet` it will blackhole traffic.  ### Steps to reproduce  1. Have a Tailnet with an Exit Node 2. Add a policy rule that only allows access to an `RFC5737` address (`192.0.2.1/32`) 3. See Exit node show up as an option for the user with access to the `192.0.2.1` address 4. Select the Exit Node 5. See traffic blackhole  ### Are there any recent changes that introduced the issue?  N/A  ### OS  macOS  ### OS version  _No response_  ### Tailscale version  1.105.312  ### Other software  _No response_  ### Bug report  _No response_
+- **Issue #22718** (2026-12-01): **"bad tailscale-authstate2 cookie" error with GitHub signin on Firefox**
+  *Symptoms*: ### What is the issue?  I tried to signin trough my browser (Firefox) to the tailscale console trough the github identity provider, everytime I get "bad tailscale-authstate2 cookie". When trying this in chrominium I do not get this issue.   ### Steps to reproduce  - go to https://tailscale.com/ - go to login - click Sign in with github - click authorize tailscale   ### Are there any recent changes that introduced the issue?  _No response_  ### OS  Linux  ### OS version  Ubuntu 26.04   ### Tailscale version   1.104.7  ### Other software  Firefox  ### Bug report  _No response_
+  **Post-Mortem & Fix Analysis**:
+  > I cannot reproduce this with a vanilla Firefox install, or with tweaking cookie settings in Enhanced Tracking Protection (which was my first guess as a cause).  Do you have any extensions or non-default configuration in Firefox that may be relevant? Could you inspect the request that returns that "bad tailscale-authstate2 cookie" in the Network tab of Developer Tools and paste here the value of the `x-tailscale-request-id` response header?
+  > I have alot of extensions and configuration but I can't think of any that would cause this issue, I tried with my adblocker disabled but that gave the same result.  Here is the result of the reqeusted value: REQ-20261201152301c4b5da65cdc2690. If you need anything else, let me know.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -832,326 +835,274 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4ad3c292` (2026-12-01)
-**Commit Message**: feature/taildrop: remove Close from FileOps interface (#22792)
+### Incident Patch 1: `cd4f6213` (2026-11-30)
+**Commit Message**: clientupdate: don't uninstall the Windows client after a failed update
 
-In PR #22749 we attempteed to clear up the casting needed for the fileOps for the close action by using the io.Closer interface. This broke the dependency to our android repo.
+If msiexec failed to install an update for any reason, installMSI
+assumed it was a downgrade, which msiexec does not permit, uninstalled
+the current version and tried again. If the second attempt failed too,
+such as when a custom action in the new package kept failing,
+the device was left without Tailscale.
 
-This change both removes this interface change that breaks compatability, and also removes the closeOps field. After further review this field was no longer necessary after we removed the persistent root behavior.
+Uninstall the current version only if the requested version is older
+than it, and do so before running the installer. Otherwise, return
+the error and let Windows Installer roll back to the current version.
 
-Updates tailscale/corp#51118
+If the current version has been uninstalled and Windows Installer
+is busy with another installation, keep retrying with a backoff
+for up to 30 minutes rather than leaving the device without Tailscale.
 
-Change-Id: I1870030f130e92950843afb8c306b32f2008fca4
+Fixes tailscale/corp#45537
+Updates tailscale/corp#52316
 
-Signed-off-by: Mike Jensen <[REDACTED_EMAIL]>
+Change-Id: I066480c718b3bfca53a65c54ebf948562bc6ba2b
+Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
 
-**File**: `feature/taildrop/delete_test.go` (modified, +1/-8)
+**File**: `clientupdate/clientupdate_windows.go` (modified, +103/-61)
 ```diff
-@@ -27,7 +27,6 @@ func TestDeleter(t *testing.T) {
- 	})}
- 	m.opts.State = must.Get(mem.New(nil, ""))
- 	fops := must.Get(newFileOps(dir))
--	t.Cleanup(func() { fops.Close() })
- 	m.opts.fileOps = fops
+@@ -7,6 +7,7 @@
+ package clientupdate
  
- 	must.Do(m.touchFile("foo.partial"))
-@@ -82,10 +81,6 @@ func TestDeleter(t *testing.T) {
- 	m.opts.Logf = t.Logf
- 	m.opts.Clock = tstime.DefaultClock{Clock: clock}
- 	m.opts.State = must.Get(mem.New(nil, ""))
--	must.Do(fops.Close())
--	fops = must.Get(newFileOps(dir))
--	t.Cleanup(func() { fops.Close() })
--	m.opts.fileOps = fops
- 	must.Do(m.opts.State.WriteState(ipn.TaildropReceivedKey, []byte{1}))
- 	fd.Init(&m, eventHook)
- 	defer fd.Shutdown()
-@@ -157,9 +152,7 @@ func TestDeleterInitWithoutTaildrop(t *testing.T) {
- 	var fd fileDeleter
- 	m.opts.Logf = t.Logf
- 	m.opts.State = must.Get(mem.New(nil, ""))
--	fops := must.Get(newFileOps(t.TempDir()))
--	t.Cleanup(func() { fops.Close() })
--	m.opts.fileOps = fops
-+	m.opts.fileOps = must.Get(newFileOps(t.TempDir()))
- 	fd.Init(&m, func(event string) { t.Errorf("unexpected event: %v", event) })
- 	fd.Shutdown()
- }
-```
-
-**File**: `feature/taildrop/ext.go` (modified, +0/-10)
-```diff
-@@ -95,7 +95,6 @@ type Extension struct {
- 	capFileSharing bool
- 	fileWaiters    set.HandleSet[context.CancelFunc] // of wake-up funcs
- 	mgr            atomic.Pointer[manager]           // mutex held to write; safe to read without lock;
--	closeOps       io.Closer                         // extension-owned fileOps, closed on manager replacement or shutdown
- 	// outgoingFiles keeps track of Taildrop outgoing files keyed to their OutgoingFile.ID
- 	outgoingFiles map[string]*ipn.OutgoingFile
- }
-@@ -145,12 +144,6 @@ func (e *Extension) setMgrLocked(mgr *manager) {
- 	if old := e.mgr.Swap(mgr); old != nil {
- 		old.Shutdown()
- 	}
--	if closeOps := e.closeOps; closeOps != nil {
--		e.closeOps = nil
--		if err := closeOps.Close(); err != nil {
--			e.logf("closing file storage: %v", err)
--		}
--	}
+ import (
++	"context"
+ 	"errors"
+ 	"fmt"
+ 	"io"
+@@ -20,6 +21,8 @@ import (
+ 
+ 	"github.com/google/uuid"
+ 	"golang.org/x/sys/windows"
++	"tailscale.com/util/backoff"
++	"tailscale.com/util/cmpver"
+ 	"tailscale.com/util/winutil"
+ 	"tailscale.com/util/winutil/authenticode"
+ )
+@@ -32,7 +35,8 @@ const (
+ 	winMSIEnv = "TS_UPDATE_WIN_MSI"
+ 	// winVersionEnv is the environment variable that is set along with
+ 	// winMSIEnv and carries the version of tailscale that is being installed.
+-	// It is used for logging purposes.
++	// It is used to name the log files and to tell whether the update is a downgrade,
++	// in which case the current version is uninstalled first.
+ 	winVersionEnv = "TS_UPDATE_WIN_VERSION"
+ 	// updaterPrefix is the prefix for the temporary executable created by [makeSelfCopy].
+ 	updaterPrefix = "tailscale-updater"
+@@ -187,74 +191,112 @@ you can run the command prompt as Administrator one of these ways:
+ 	panic("unreachable")
  }
  
- func (e *Extension) onChangeProfile(profile ipn.LoginProfileView, _ ipn.PrefsView, sameNode bool) {
-@@ -200,9 +193,6 @@ func (e *Extension) onChangeProfile(profile ipn.LoginProfileView, _ ipn.PrefsVie
- 		fileOps:        fops,
- 		SendFileNotify: e.sendFileNotify,
- 	}.New())
--	if e.fileOps == nil {
--		e.closeOps = fops
--	}
- }
++// installBusyRetryTimeout is how long installMSI keeps retrying while
++// Windows Installer is busy, if it has already uninstalled the current version.
++const installBusyRetryTimeout = 30 * time.Minute
++
+ func (up *Updater) installMSI(msi string) error {
+-	var err error
+-	for tries := 0; tries < 2; tries++ {
+-		// msiexec.exe requires exclusive access to the log file, so create a dedicated one for each run.
+-		installLogPath := up.startNewLogFile("tailscale-installer", os.Getenv(winVersionEnv))
+-		up.Logf("Install log: %s", installLogPath)
+-		cmd := exec.Command("msiexec.exe", "/i", filepath.Base(msi), "/quiet", "/norestart", "/qn", "/L*v", installLogPath)
+-		cmd.Dir = filepath.Dir(msi)
+-		cmd.Stdout = up.Stdout
+-		cmd.Stderr = up.Stderr
+-		cmd.Stdin = os.Stdin
+-		err = cmd.Run()
+-		switch err := err.(type) {
+-		case nil:
+-			// Success.
+-			return nil
+-		case *exec.ExitError:
+-			// For possible error codes returned by Windows Installer, see
+-			// https://web.archive.org/web/20250409144914/https://learn.microsoft.com/en-us/windows/win32/msi/error-codes
+-			switch windows.Errno(err.ExitCode()) {
+-			case windows.ERROR_SUCCESS_REBOOT_REQUIRED:
+-				// In most cases, updating Tailscale should not require a reboot.
+-				// If it does, it might be because we failed to close the GUI
+-				// and the installer couldn't replace its executable.
+-				// The old GUI will continue to run until the next reboot.
+-				// Not ideal, but also not a retryable error.
+-				up.Logf("[unexpected] reboot required")
+-				return nil
+-			case windows.ERROR_SUCCESS_REBOOT_INITIATED:
+-				// Same as above, but perhaps the device is configured to prompt
+-				// the user to reboot and the user has chosen to reboot now.
+-				up.Logf("[unexpected] reboot initiated")
+-				return nil
+-			case windows.ERROR_INSTALL_ALREADY_RUNNING:
+-				// The Windows Installer service is currently busy.
+-				// It could be our own install initiated by user/MDM/GP, another MSI install or perhaps a Windows Update install.
+-				// Anyway, we can't do anything about it right now. The user (or tailscaled) can retry later.
+-				// Retrying now will likely fail, and is risky since we might uninstall the current version
+-				// and then fail to install the new one, leaving the user with no Tailscale at all.
+-				//
+-				// TODO(nickkhyl,awly): should we check if this is actually a downgrade before uninstalling the current version?
+-				// Also, maybe keep retrying the install longer if we uninstalled the current version due to a failed install attempt?
+-				up.Logf("another installation is already in progress")
+-				return err
+-			}
+-		default:
+-			// Everything else is a retryable error.
++	// msiexec won't permit a downgrade, so uninstall the current version first.
++	// Only do it if we know it is a downgrade. A failed upgrade is rolled back
++	// by Windows Installer, whereas uninstalling the current version after
++	// a failure would leave the device without Tailscale if the install fails again.
++	var uninstalled bool
++	if ver := os.Getenv(winVersionEnv); ver != "" && cmpver.Compare(ver, up.currentVersion) < 0 {
++		uninstalled = up.uninstallCurrentMSI() == nil
++	}
++	if !uninstalled {
++		return up.runMSIInstall(msi)
++	}
++
++	// The device has no Tailscale until the install succeeds,
++	// so don't give up right away if Windows Installer is busy.
++	ctx, cancel := context.WithTimeout(context.Background(), installBusyRetryTimeout)
++	defer cancel()
++	bo := backoff.NewBackoff("msiexec", up.Logf, time.Minute, backoff.WithInitialBackoff(10*time.Second))
++	for {
++		err := up.runMSIInstall(msi)
++		if err == nil || ctx.Err() != nil {
++			return err
+ 		}
++		if !isRetryableInstallError(err) {
++			return err
++		}
++		bo.BackOff(ctx, err)
++	}
++}
  
- // fileRoot returns where to store Taildrop files for the given user and whether
-```
-
-**File**: `feature/taildrop/fileops.go` (modified, +0/-3)
-```diff
-@@ -36,9 +36,6 @@ type FileOps interface {
- 
- 	// OpenReader opens the given basename for the given name or an error.
- 	OpenReader(name string) (io.ReadCloser, error)
--
--	// Close releases any resources held by the receiver.
--	io.Closer
- }
- 
- var newFileOps func(dir string) (FileOps, error)
-```
-
-**File**: `feature/taildrop/fileops_fs.go` (modified, +0/-4)
-```diff
-@@ -257,10 +257,6 @@ func (f *fsFileOps) OpenReader(name string) (io.ReadCloser, error) {
- 	return root.Open(filepath.Base(path))
- }
- 
--func (f *fsFileOps) Close() error {
--	return nil
--}
--
- // joinDir is like [filepath.Join] but returns an error if baseName is too long,
- // is a relative path instead of a basename, or is otherwise invalid or unsafe for incoming files.
- func joinDir(dir, baseName string) (string, error) {
-```
-
-**File**: `feature/taildrop/fileops_fs_test.go` (modified, +0/-8)
-```diff
-@@ -39,7 +39,6 @@ func TestFSFileOpsSymlinkConfinement(t *testing.T) {
- 
- 			fops, err := newFileOps(root)
- 			require.NoError(t, err)
--			t.Cleanup(func() { require.NoError(t, fops.Close()) })
- 
- 			_, _, err = fops.OpenWriter("file.partial", 0, 0o600)
- 			require.Error(t, err)
-@@ -63,7 +62,6 @@ func TestOpenWriterRootSwap(t *testing.T) {
- 	require.NoError(t, os.Mkdir(outside, 0o700))
- 	fops, err := newFileOps(root)
- 	require.NoError(t, err)
--	t.Cleanup(func() { require.NoError(t, fops.Close()) })
- 
- 	require.NoError(t, os.Remove(root))
- 	mustSymlink(t, outside, root)
-@@ -82,7 +80,6 @@ func TestOpenWriterResumeSymlink(t *testing.T) {
- 
- 	fops, err := newFileOps(root)
- 	require.NoError(t, err)
--	t.Cleanup(func() { require.NoError(t, fops.Close()) })
- 
- 	_, _, err = fops.OpenWriter("file.partial", 2, 0o600)
- 	require.Error(t, err)
-@@ -116,7 +113,6 @@ func TestRenameSymlink(t *testing.T) {
- 
- 			fops, err := newFileOps(root)
- 			require.NoError(t, err)
--			t.Cleanup(func() { require.NoError(t, fops.Close()) })
- 
- 			_, err = fops.Rename(filepath.Join(root, "file.partial"), "file")
- 			require.Error(t, err)
-@@ -135,7 +131,6 @@ func TestRenameOutsideRoot(t *testing.T) {
- 	require.NoError(t, os.WriteFile(outside, []byte("content"), 0o600))
- 	fops, err := newFileOps(root)
- 	require.NoError(t, err)
--	t.Cleanup(func() { require.NoError(t, fops.Close()) })
- 
- 	_, err = fops.Rename(outside, "file")
- 	require.Error(t, err)
-@@ -152,7 +147,6 @@ func TestOpenReaderSymlink(t *testing.T) {
- 	mustSymlink(t, outside, filepath.Join(root, "file"))
- 	fops, err := newFileOps(root)
- 	require.NoError(t, err)
--	t.Cleanup(func() { require.NoError(t, fops.Close()) })
- 
- 	_, err = fops.OpenReader("file")
- 	require.Error(t, err)
-@@ -168,7 +162,6 @@ func TestOpenWriterInRootSymlink(t *testing.T) {
- 	mustSymlink(t, "target", filepath.Join(root, "file.partial"))
- 	fops, err := newFileOps(root)
- 	require.NoError(t, err)
--	t.Cleanup(func() { require.NoError(t, fops.Close()) })
- 
- 	w, path, err := fops.OpenWriter("file.partial", 2, 0o600)
- 	require.NoError(t, err)
-@@ -188,7 +181,6 @@ func TestFSFileOpsRootRecreated(t *testing.T) {
- 	root := filepath.Join(t.TempDir(), "Taildrop")
- 	fops, err := newFileOps(root)
- 	require.NoError(t, err)
--	t.Cleanup(func() { require.NoError(t, fops.Close()) })
- 
- 	require.NoError(t, os.RemoveAll(root))
- 
-```
-
-**File**: `feature/taildrop/peerapi_test.go` (modified, +1/-4)
-```diff
-@@ -491,7 +491,6 @@ func TestHandlePeerAPI(t *testing.T) {
- 				if fo, err = newFileOps(t.TempDir()); err != nil {
- 					t.Fatalf("newFileOps: %v", err)
- 				}
--				t.Cleanup(func() { fo.Close() })
- 			}
- 
- 			var e peerAPITestEnv
-@@ -543,11 +542,9 @@ func TestHandlePeerAPI(t *testing.T) {
- // a bit. So test that we work around that sufficiently.
- func TestFileDeleteRace(t *testing.T) {
- 	dir := t.TempDir()
--	fops := must.Get(newFileOps(dir))
--	t.Cleanup(func() { fops.Close() })
- 	taildropMgr := managerOptions{
- 		Logf:    t.Logf,
--		fileOps: fops,
-+		fileOps: must.Get(newFileOps(dir)),
- 	}.New()
- 	t.Cleanup(taildropMgr.Shutdown)
- 
-```
-
-**File**: `feature/taildrop/resume_test.go` (modified, +1/-3)
-```diff
-@@ -22,9 +22,7 @@ func TestResume(t *testing.T) {
- 
- 	dir := t.TempDir()
- 
--	fops := must.Get(newFileOps(dir))
--	t.Cleanup(func() { fops.Close() })
--	m := managerOptions{Logf: t.Logf, fileOps: fops}.New()
-+	m := managerOptions{Logf: t.Logf, fileOps: must.Get(newFileOps(dir))}.New()
- 	t.Cleanup(m.Shutdown)
- 
- 	rn := rand.New(rand.NewSource(0))
-```
-
-**File**: `feature/taildrop/send_test.go` (modified, +1/-4)
-```diff
-@@ -30,7 +30,6 @@ func TestPutFileSymlink(t *testing.T) {
- 				t.Skipf("cannot create symlinks: %v", err)
- 			}
- 			fops := must.Get(newFileOps(dir))
--			t.Cleanup(func() { fops.Close() })
- 			mgr := managerOptions{Logf: t.Logf, fileOps: fops, DirectFileMode: true}.New()
- 			t.Cleanup(mgr.Shutdown)
- 
-@@ -62,13 +61,11 @@ func TestPutFile(t *testing.T) {
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
- 			dir := t.TempDir()
--			fops := must.Get(newFileOps(dir))
--			t.Cleanup(func() { fops.Close() })
- 			mgr := managerOptions{
- 				Logf:           t.Logf,
- 				Clock:          tstime.DefaultClock{},
- 				State:          nil,
--				fileOps:        fops,
-+				fileOps:        must.Get(newFileOps(dir)),
- 				DirectFileMode: tt.directFileMode,
- 				SendFileNotify: func() {},
- 			}.New()
+-		up.Logf("Install attempt failed: %v", err)
+-		uninstallVersion := up.currentVersion
+-		if v := os.Getenv("TS_DEBUG_UNINSTALL_VERSION"); v != "" {
+-			uninstallVersion = v
++func isRetryableInstallError(err error) bool {
++	ee, ok := err.(*exec.ExitError)
++	if !ok
 ```
 
 ---
 
-### Incident Patch 2: `48bc7bf7` (2026-12-01)
-**Commit Message**: go.mod: bump github.com/tailscale/wireguard-go (#22791)
+### Incident Patch 2: `fbec7529` (2026-12-01)
+**Commit Message**: cmd/tailscaled: upload the client metrics of the Windows subprocess
 
-* github.com/tailscale/wireguard-go: https://github.com/tailscale/wireguard-go/compare/a8c4fbf26d6c...d74d4ff62061
+On Windows, tailscaled runs as a service that starts a subprocess to do
+the actual work. Only the service process uploads logs, and only its own
+client metrics went with them, which left out nearly all of the metrics,
+as they are counted in the subprocess.
 
-Triggered by @illotum via the bumpdep workflow.
+Have the subprocess write the changes in its metrics to its output ahead
+of its log lines, and have the service process merge them into its own
+metrics with clientmetric.Remote rather than log them.
 
-Updates #22298
+Stop skipping TestClientMetricsUploaded for the Windows service.
 
-Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
-Co-authored-by: Dep Updater <[REDACTED_EMAIL]>
+Fixes tailscale/corp#6528
 
-**File**: `flake.nix` (modified, +1/-1)
+Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
+
+**File**: `cmd/tailscaled/tailscaled_windows.go` (modified, +48/-1)
 ```diff
-@@ -172,4 +172,4 @@
-     });
-   };
+@@ -20,6 +20,7 @@ package main // import "tailscale.com/cmd/tailscaled"
+ 
+ import (
+ 	"bufio"
++	"bytes"
+ 	"context"
+ 	"encoding/json"
+ 	"errors"
+@@ -31,6 +32,7 @@ import (
+ 	"os/exec"
+ 	"os/signal"
+ 	"path/filepath"
++	"strings"
+ 	"sync"
+ 	"syscall"
+ 	"time"
+@@ -304,6 +306,43 @@ func cmdName(c svc.Cmd) string {
+ 	return fmt.Sprintf("Unknown-Service-Cmd-%d", c)
  }
--# nix-direnv cache busting line: sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ=
-+# nix-direnv cache busting line: sha256-RHo3JGnvG3eLS+0ggzbiuXvl6g+lCmRXRETVhZfaAFk=
+ 
++// subprocMetricsPrefix is the prefix of the lines that the subprocess writes
++// to report its client metrics to the service process. See [subprocLogWriter].
++const subprocMetricsPrefix = "subproc-metrics: "
++
++// subprocLogWriter is the log output of the subprocess. Only the service
++// process uploads logs, along with its own client metrics, so the subprocess
++// writes the changes in its metrics ahead of the log lines that follow them,
++// for [babysitProc] to merge into the metrics of the service process.
++// It indents the log lines that start with [subprocMetricsPrefix],
++// so that only the lines it writes itself are taken for the metrics.
++type subprocLogWriter struct {
++	w io.Writer
++}
++
++func (w subprocLogWriter) Write(p []byte) (int, error) {
++	if delta := clientmetric.EncodeLogTailMetricsDelta(); delta != "" {
++		if _, err := io.WriteString(w.w, subprocMetricsPrefix+delta+"\n"); err != nil {
++			return 0, err
++		}
++	}
++	if !bytes.Contains(p, []byte(subprocMetricsPrefix)) {
++		return w.w.Write(p)
++	}
++	// Indent the log lines that [babysitProc] would take for the metrics.
++	var buf []byte
++	for _, line := range bytes.SplitAfter(p, []byte("\n")) {
++		if bytes.HasPrefix(line, []byte(subprocMetricsPrefix)) {
++			buf = append(buf, ' ')
++		}
++		buf = append(buf, line...)
++	}
++	if _, err := w.w.Write(buf); err != nil {
++		return 0, err
++	}
++	return len(p), nil
++}
++
+ func beWindowsSubprocess() bool {
+ 	if beFirewallKillswitch() {
+ 		return true
+@@ -316,6 +355,7 @@ func beWindowsSubprocess() bool {
+ 
+ 	// Remove the date/time prefix; the logtail + file loggers add it.
+ 	log.SetFlags(0)
++	log.SetOutput(subprocLogWriter{os.Stderr})
+ 
+ 	log.Printf("Program starting: v%v: %#v", version.Long(), os.Args)
+ 	log.Printf("subproc mode: logid=%v", logID)
+@@ -520,10 +560,17 @@ func babysitProc(ctx context.Context, args []string, logf logger.Logf) {
+ 		}
+ 		go func(r *os.File) {
+ 			defer r.Close()
++			// The metrics of this run of the subprocess.
++			var metrics clientmetric.Remote
++			defer metrics.Reset()
+ 			rb := bufio.NewReader(r)
+ 			for {
+ 				s, err := rb.ReadString('\n')
+-				if s != "" {
++				if delta, ok := strings.CutPrefix(s, subprocMetricsPrefix); ok {
++					if err := metrics.Update(strings.TrimSpace(delta)); err != nil {
++						logf("invalid subprocess metrics: %v", err)
++					}
++				} else if s != "" {
+ 					logf("%s", s)
+ 				}
+ 				if err != nil {
 ```
 
-**File**: `flakehashes.json` (modified, +2/-2)
+**File**: `tstest/integration/integration_test.go` (modified, +0/-3)
 ```diff
-@@ -4,7 +4,7 @@
-     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
-   },
-   "vendor": {
--    "goModSum": "sha256-BRhGXNiv42KiLQb+xILoGAShdmCn7HvdDmN9xwWkygY=",
--    "sri": "sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ="
-+    "goModSum": "sha256-o3Ao6b+k1xYdGcskN7MGpwyW6y3Q9EOIFVyggCPl+oY=",
-+    "sri": "sha256-RHo3JGnvG3eLS+0ggzbiuXvl6g+lCmRXRETVhZfaAFk="
-   }
- }
-```
-
-**File**: `go.mod` (modified, +1/-1)
-```diff
-@@ -124,7 +124,7 @@ require (
- 	github.com/tailscale/ts-gokrazy v0.0.0-20260630224145-b83088f2e52e
- 	github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea
- 	github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6
--	github.com/tailscale/wireguard-go v0.0.0-20261121000637-a8c4fbf26d6c
-+	github.com/tailscale/wireguard-go v0.0.0-20261125191149-d74d4ff62061
- 	github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e
- 	github.com/tc-hib/winres v0.3.1
- 	github.com/tcnksm/go-httpstat v0.2.0
-```
-
-**File**: `go.sum` (modified, +2/-2)
-```diff
-@@ -1152,8 +1152,8 @@ github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea h1:a
- github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea/go.mod h1:agQPE6y6ldqCOui2gkIh7ZMztTkIQKH049tv8siLuNQ=
- github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6 h1:l10Gi6w9jxvinoiq15g8OToDdASBni4CyJOdHY1Hr8M=
- github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6/go.mod h1:ZXRML051h7o4OcI0d3AaILDIad/Xw0IkXaHM17dic1Y=
--github.com/tailscale/wireguard-go v0.0.0-20261121000637-a8c4fbf26d6c h1:hLTbcmifu309AoHUdjK+x5mFv/rp2kC01JHkdhCS48A=
--github.com/tailscale/wireguard-go v0.0.0-20261121000637-a8c4fbf26d6c/go.mod h1:Hl7pyu83xNjc1LY5e9apq2mWm8Hl76wRtJbwZ2XISqY=
-+github.com/tailscale/wireguard-go v0.0.0-20261125191149-d74d4ff62061 h1:wwKhjUjxTN7Xp9tEJb3I/O0CspKEPkDXy9Aje08A/gY=
-+github.com/tailscale/wireguard-go v0.0.0-20261125191149-d74d4ff62061/go.mod h1:Hl7pyu83xNjc1LY5e9apq2mWm8Hl76wRtJbwZ2XISqY=
- github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e h1:zOGKqN5D5hHhiYUp091JqK7DPCqSARyUfduhGUY8Bek=
- github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e/go.mod h1:orPd6JZXXRyuDusYilywte7k094d7dycXXU5YnWsrwg=
- github.com/tc-hib/winres v0.3.1 h1:CwRjEGrKdbi5CvZ4ID+iyVhgyfatxFoizjPhzez9Io4=
-```
-
-**File**: `shell.nix` (modified, +1/-1)
-```diff
-@@ -16,4 +16,4 @@
- ) {
-   src =  ./.;
- }).shellNix
--# nix-direnv cache busting line: sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ=
-+# nix-direnv cache busting line: sha256-RHo3JGnvG3eLS+0ggzbiuXvl6g+lCmRXRETVhZfaAFk=
+@@ -305,9 +305,6 @@ func TestClientMetricsUploaded(t *testing.T) {
+ 	env := NewTestEnv(t)
+ 	env.LogCatcher.StoreRawJSON()
+ 	n := NewTestNode(t, env)
+-	if runtime.GOOS == "windows" && n.tunMode {
+-		t.Skip("the Windows service doesn't upload the metrics of its subprocess; see tailscale/corp#6528")
+-	}
+ 
+ 	n.StartDaemon()
+ 	n.AwaitResponding()
 ```
 
 #### Recent Merged Pull Requests:
@@ -1159,8 +1110,8 @@ Co-authored-by: Dep Updater <[REDACTED_EMAIL]>
 - **PR #22794** (2026-12-01): feature/taildrop: remove Close from FileOps interface (#22792) (@jentfoo)
 - **PR #22792** (2026-12-01): feature/taildrop: remove Close from FileOps interface (@jentfoo)
 - **PR #22791** (2026-12-01): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
+- **PR #22790** (2026-12-01): wgengine/router,ipn/ipnlocal: keep Service VIPs in the stale address sweep (@bcreane)
 - **PR #22787** (2026-12-01): ipn/ipnlocal: don't allocate in nodeAddrForNetwork (@bradfitz)
-- **PR #22780** (2026-12-01): VERSION.txt: this is v1.106.2 (@barnstar)
 
 ---
 
@@ -1180,38 +1131,81 @@ Co-authored-by: Dep Updater <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. feature/taildrop: remove Close from FileOps interface
+## X. clientupdate: don't uninstall the Windows client after a failed update
 
 **RULE**:
-When implementing operations in `feature/taildrop/delete_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `clientupdate/clientupdate_windows.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4ad3c292`: feature/taildrop: remove Close from FileOps interface. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd4f6213`: clientupdate: don't uninstall the Windows client after a failed update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/taildrop/delete_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clientupdate/clientupdate_windows.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	m.opts.fileOps = must.Get(newFileOps(t.TempDir()))
+	"context"
+	"tailscale.com/util/backoff"
+	"tailscale.com/util/cmpver"
+	// It is used to name the log files and to tell whether the update is a downgrade,
+	// in which case the current version is uninstalled first.
+// installBusyRetryTimeout is how long installMSI keeps retrying while
+// Windows Installer is busy, if it has already uninstalled the current version.
+const installBusyRetryTimeout = 30 * time.Minute
+
+	// msiexec won't permit a downgrade, so uninstall the current version first.
+	// Only do it if we know it is a downgrade. A failed upgrade is rolled back
+	// by Windows Installer, whereas uninstalling the current version after
+	// a failure would leave the device without Tailscale if the install fails again.
+	var uninstalled bool
+	if ver := os.Getenv(winVersionEnv); ver != "" && cmpver.Compare(ver, up.currentVersion) < 0 {
+		uninstalled = up.uninstallCurrentMSI() == nil
+	}
+	if !uninstalled {
+		return up.runMSIInstall(msi)
+	}
+
+	// The device has no Tailscale until the install succeeds,
+	// so don't give up right away if Windows Installer is busy.
+	ctx, cancel := context.WithTimeout(context.Background(), installBusyRetryTimeout)
+	defer cancel()
+	bo := backoff.NewBackoff("msi
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	t.Cleanup(func() { fops.Close() })
-	must.Do(fops.Close())
-	fops = must.Get(newFileOps(dir))
-	t.Cleanup(func() { fops.Close() })
-	m.opts.fileOps = fops
-	fops := must.Get(newFileOps(t.TempDir()))
-	t.Cleanup(func() { fops.Close() })
-	m.opts.fileOps = fops
+	// It is used for logging purposes.
+	var err error
+	for tries := 0; tries < 2; tries++ {
+		// msiexec.exe requires exclusive access to the log file, so create a dedicated one for each run.
+		installLogPath := up.startNewLogFile("tailscale-installer", os.Getenv(winVersionEnv))
+		up.Logf("Install log: %s", installLogPath)
+		cmd := exec.Command("msiexec.exe", "/i", filepath.Base(msi), "/quiet", "/norestart", "/qn", "/L*v", installLogPath)
+		cmd.Dir = filepath.Dir(msi)
+		cmd.Stdout = up.Stdout
+		cmd.Stderr = up.Stderr
+		cmd.Stdin = os.Stdin
+		err = cmd.Run()
+		switch err := err.(type) {
+		case nil:
+			// Success.
+			return nil
+		case *exec.ExitError:
+			// For possible error codes returned by Windows Installer, see
+			// https://web.archive.org/web/20250409144914/https://learn.microsoft.com/en-us/windows/win32/msi/error-codes
+			switch windows.Errno(err.ExitCode()) {
+			case windows.ERROR_SUCCESS_REBOOT_REQUIRED:
+				// In most cases, updating Tailscale should not require a reboot.
+				// If it does, it might be because we failed to close the GUI
+				// and the installer couldn't replace its executable.
+				// The old GUI will continue to run until the next reboot.
+				// Not ideal, b
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4ad3c292` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd4f6213` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

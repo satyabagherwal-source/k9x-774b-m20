@@ -15163,3 +15163,7 @@
 | `CYCLE-20261201-U882` | `2026-12-01T23:55:23.810Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`c7d14fe4...`) |
 | `CYCLE-20261202-7FCU` | `2026-12-02T00:05:39.582Z` | `pablodawson/MiniMax-H3-360-Orbit-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md` | Yes (`2a41b7f4...`) |
 | `CYCLE-20261202-7Q86` | `2026-12-02T00:05:53.670Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11659` | Yes (`9ba788c4...`) |
+| `CYCLE-20261202-KY5M` | `2026-12-02T00:16:10.474Z` | `Venastine-Research/Xing4.0-29B-A4B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-venastine-research-xing4.0-29b-a4b-gguf-learnings.md` | Yes (`d1e4fe44...`) |
+| `CYCLE-20261202-KZRQ` | `2026-12-02T00:16:12.566Z` | `NVIDIA/cuda-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11660` | Yes (`a7442ea9...`) |
+| `CYCLE-20261202-L79Y` | `2026-12-02T00:16:22.294Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11661` | Yes (`c06caa4c...`) |
+| `CYCLE-20261202-L9R2` | `2026-12-02T00:16:25.502Z` | `arangodb/arangodb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`5150222c...`) |
