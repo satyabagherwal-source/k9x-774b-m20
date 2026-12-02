@@ -1715,8 +1715,8 @@
     "sourceUrl": "https://huggingface.co/datalab-to/indra-ocr",
     "sourceVersion": "hf-datalab-to-indra-ocr",
     "license": "Open-Source",
-    "contentHash": "31b48547e71f0b88d21f870533bb3f98332f3e675ccce4648098634f191615bd",
-    "lastHarvestedAt": "2026-12-01T02:11:11.265Z",
+    "contentHash": "85c8db34875c85892cbc2fec651832374193c39223205bbbd3b9fdda7cf9b923",
+    "lastHarvestedAt": "2026-12-02T12:10:48.726Z",
     "learningId": "learn-huggingface-datalab-to-indra-ocr"
   },
   "chrisryugj-kordoc": {
@@ -12683,10 +12683,10 @@
     "repository": "Folkbench/folkbench",
     "platform": "github",
     "sourceUrl": "https://github.com/Folkbench/folkbench",
-    "sourceVersion": "e98597ed",
+    "sourceVersion": "9c959a13",
     "license": "NOASSERTION",
-    "contentHash": "56a686d49199ee340fd47e136b1a58f8abebd212a3f097ed517308501912d615",
-    "lastHarvestedAt": "2026-12-01T01:52:43.331Z",
+    "contentHash": "f688cac65638002f803052daa44fb2e2f1b504bb6b574c243cee1a0028097e98",
+    "lastHarvestedAt": "2026-12-02T12:10:51.881Z",
     "learningId": "learn-github-folkbench-folkbench"
   },
   "hf-ifm-pan2": {

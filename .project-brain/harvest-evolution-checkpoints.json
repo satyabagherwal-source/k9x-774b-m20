@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T11:56:06.130Z",
+  "last_updated": "2026-12-02T12:11:04.189Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T03:15:48.355Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-02T11:45:49.162Z",
+      "processed_at": "2026-12-02T12:11:02.918Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2903,7 +2903,7 @@
       "staged_for_review": 0
     },
     "hf-datalab-to-indra-ocr-learnings.md": {
-      "processed_at": "2026-12-01T02:11:30.862Z",
+      "processed_at": "2026-12-02T12:11:02.229Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3153,7 +3153,7 @@
       "staged_for_review": 0
     },
     "folkbench-folkbench-learnings.md": {
-      "processed_at": "2026-12-01T01:52:59.461Z",
+      "processed_at": "2026-12-02T12:11:00.138Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4238,7 +4238,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6867,
+  "total_dossiers_evaluated": 6870,
   "total_canonical_promoted": 675,
-  "total_staged_for_review": 5121
+  "total_staged_for_review": 5123
 }

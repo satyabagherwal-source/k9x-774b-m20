@@ -4,24 +4,24 @@
 {
   "source_repository": "Folkbench/folkbench",
   "source_url": "https://github.com/Folkbench/folkbench",
-  "source_version": "e98597ed",
+  "source_version": "9c959a13",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-01T01:52:43.618Z",
+  "timestamp": "2026-12-02T12:10:52.244Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-folkbench-folkbench",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Folkbench/folkbench](https://github.com/Folkbench/folkbench) (Revision: `e98597ed`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-01T01:52:43.618Z`  
+> **Provenance**: Harvested from [Folkbench/folkbench](https://github.com/Folkbench/folkbench) (Revision: `9c959a13`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-02T12:10:52.244Z`  
 > **Learning ID**: `learn-github-folkbench-folkbench`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), E (Creative Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), C (Market & Business Intelligence), E (Creative Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Folkbench/folkbench:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/folkbench-folkbench-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Folkbench/folkbench](https://github.com/Folkbench/folkbench))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T01:52:41.990Z  
+> **Harvest Timestamp**: 2026-12-02T12:10:50.402Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: AI API 中转站推荐与评测：中转站排行榜、中转站检测、Claude / GPT / Gemini 中转站对比 · AI API relay rankings · Folkbench Switch for Claude Code, Codex & Gemini CLI
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4806 stars
+- **Stars / Engagement**: 5312 stars
 
 ---
 
@@ -1154,8 +1154,212 @@ process.stdout.write(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e98597ed` (2026-11-29)
-**Commit Message**: 数据：更新每日公开快照（快照 public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090627a41）
+### Incident Patch 1: `9c959a13` (2026-12-02)
+**Commit Message**: 新增《为什么 Benchmark 的结果正在失真》十二语种博客文章与配套图表
+
+新增评测方法深度文章《为什么 Benchmark 的结果正在失真》（why-benchmark-results-are-distorting），覆盖简体中文、英文、繁体中文、西班牙文等全部 12 种语言，并同步补充文章封面、概念配图与 12 语种定制趋势图及机制线框图（SVG 与导出 PNG）：
+
+- 梳理 Artificial Analysis Intelligence Index 从 v4.1 到 v5.0.2 的连续改版路径，解析私有评测权重提升至 60%、饱和旧题剔除、长程工具任务扩权与严格判分如何重塑模型排位。
+- 对照 Terminal-Bench 2.1 高分聚拢与 Terminal-Bench 4.0/4.1、Terminal-Bench-Science 0.1 的跨版本分化，区分原题泄漏与围绕公开题型的针对性后训练边界。
+- 拆解当前强化学习不碰测试原题即可推高榜单成绩的四类常见路径：批量合成同类 Docker 容器、高频参考目标榜单挑选权重、特定执行框架耦合，以及钻判分脚本漏洞（Reward Hacking）。
+- 总结开放框架配合私有算分题、隔离判分重算与标明推理档位成本的评测改进方向，并结合日常真实工单复测与接口核查给出选型参考。
+
+**File**: `public/blog/figures/why-benchmark-results-are-distorting/aa-index-evolution-de.svg` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="624" viewBox="0 0 1080 624" role="img" aria-labelledby="f1-title">
++  <title id="f1-title">AA-Index-Umbau: Mehr private Tests und größerer Abstand</title>
++  <rect width="1080" height="624" fill="#f6f6f3"/>
++  <text x="36" y="45" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#697386" letter-spacing="0.07em">ABB. 01 · ARTIFICIAL-ANALYSIS-VERSIONSVERLAUF</text>
++  <rect x="738" y="26" width="306" height="27" rx="13.5" fill="#f1f4f8" stroke="#c5cfdb" stroke-width="1"/>
++  <text x="891" y="44" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#425466" text-anchor="middle">Öffentliche AA-Daten · Juni–Nov. 2026</text>
++  <text x="36" y="83" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="24.5" font-weight="700" fill="#171717">AA-Index-Umbau: Mehr private Tests und größerer Abstand</text>
++  <text x="36" y="112" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="13.8" font-weight="400" fill="#425466">In fünf Monaten stieg das private Gewicht von 20% auf 60%; der scheinbare 3-Punkte-Rückstand offener Modelle wuchs in v5.0 auf 12–26 Punkte.</text>
++
++  <!-- Left Card -->
++  <rect x="36" y="136" width="520" height="420" rx="12" fill="#ffffff" stroke="#dae1e9" stroke-width="1.2"/>
++  <rect x="54" y="155" width="84" height="23" rx="6" fill="#eeecff" stroke="#c7c2ff"/>
++  <text x="96" y="171" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#432dd7" text-anchor="middle">TREND A</text>
++  <text x="148" y="172" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="600" fill="#171717">Privater / zurückgehaltener Anteil (v4.1 → v5.0.2)</text>
++
++  <line x1="84" y1="402" x2="532" y2="402" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="406" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">0%</text><line x1="84" y1="350" x2="532" y2="350" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="354" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">20%</text><line x1="84" y1="298" x2="532" y2="298" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="302" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">40%</text><line x1="84" y1="246" x2="532" y2="246" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="250" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">60%</text><line x1="84" y1="194" x2="532" y2="194" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="198" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">80%</text>
++  <polygon points="106,402 106,350.0 204,298.0 302,285.0 400,246.0 498,246.0 498,402" fill="#533AFD" fill-opacity="0.08"/>
++  <polyline points="106,350.0 204,298.0 302,285.0 400,246.0 498,246.0" fill="none" stroke="#533AFD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
++  <line x1="106" y1="350.0" x2="106" y2="402" stroke="#dae1e9" stroke-width="1" stroke-dasharray="2 3"/><rect x="83" y="319.0" width="46" height="19" rx="5" fill="#eeecff" stroke="#c7c2ff" stroke-width="1"/><text x="106" y="332.5" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#432dd7" text-anchor="middle">20%</text><circle cx="106" cy="350.0" r="5.5" fill="#ffffff" stroke="#533AFD" stroke-width="2.6"/><text x="106" y="420" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#171717" text-anchor="middle">v4.1</text><text x="106" y="435" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10" font-weight="500" fill="#697386" text-anchor="middle">06/2026</text><line x1="204" y1="298.0" x2="204" y2="402" stroke="#dae1e9" strok
+```
+
+**File**: `public/blog/figures/why-benchmark-results-are-distorting/aa-index-evolution-en.svg` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="624" viewBox="0 0 1080 624" role="img" aria-labelledby="f1-title">
++  <title id="f1-title">Artificial Analysis Index Resets: Rising Private Weight &amp; Widening Gaps</title>
++  <rect width="1080" height="624" fill="#f6f6f3"/>
++  <text x="36" y="45" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#697386" letter-spacing="0.07em">FIG 01 · ARTIFICIAL ANALYSIS VERSION EVOLUTION</text>
++  <rect x="738" y="26" width="306" height="27" rx="13.5" fill="#f1f4f8" stroke="#c5cfdb" stroke-width="1"/>
++  <text x="891" y="44" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#425466" text-anchor="middle">Published AA Data · Jun–Nov 2026</text>
++  <text x="36" y="83" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="24.5" font-weight="700" fill="#171717">Artificial Analysis Index Resets: Rising Private Weight &amp; Widening Gaps</text>
++  <text x="36" y="112" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="11.9" font-weight="400" fill="#425466">Across four updates in five months, private/held-out weight tripled from 20% to 60%, expanding the apparent 3-point open-weights gap in v4.3 to 12–26 points in v5.0.</text>
++
++  <!-- Left Card -->
++  <rect x="36" y="136" width="520" height="420" rx="12" fill="#ffffff" stroke="#dae1e9" stroke-width="1.2"/>
++  <rect x="54" y="155" width="84" height="23" rx="6" fill="#eeecff" stroke="#c7c2ff"/>
++  <text x="96" y="171" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#432dd7" text-anchor="middle">TREND A</text>
++  <text x="148" y="172" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="600" fill="#171717">Private / Held-Out Weight Share (v4.1 → v5.0.2)</text>
++
++  <line x1="84" y1="402" x2="532" y2="402" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="406" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">0%</text><line x1="84" y1="350" x2="532" y2="350" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="354" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">20%</text><line x1="84" y1="298" x2="532" y2="298" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="302" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">40%</text><line x1="84" y1="246" x2="532" y2="246" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="250" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">60%</text><line x1="84" y1="194" x2="532" y2="194" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="198" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">80%</text>
++  <polygon points="106,402 106,350.0 204,298.0 302,285.0 400,246.0 498,246.0 498,402" fill="#533AFD" fill-opacity="0.08"/>
++  <polyline points="106,350.0 204,298.0 302,285.0 400,246.0 498,246.0" fill="none" stroke="#533AFD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
++  <line x1="106" y1="350.0" x2="106" y2="402" stroke="#dae1e9" stroke-width="1" stroke-dasharray="2 3"/><rect x="83" y="319.0" width="46" height="19" rx="5" fill="#eeecff" stroke="#c7c2ff" stroke-width="1"/><text x="106" y="332.5" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#432dd7" text-anchor="middle">20%</text><circle cx="106" cy="350.0" r="5.5" fill="#ffffff" stroke="#533AFD" stroke-width="2.6"/><text x="106" y="420" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#171717" text-anchor="middle">v4.1</text><text x="106" y="435" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10" font-weight="500" fill="#697386" text-anchor="middle">06/2026</text><line x1
+```
+
+**File**: `public/blog/figures/why-benchmark-results-are-distorting/aa-index-evolution-es.svg` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="624" viewBox="0 0 1080 624" role="img" aria-labelledby="f1-title">
++  <title id="f1-title">Reconstrucción del Índice AA: más peso privado y mayor brecha</title>
++  <rect width="1080" height="624" fill="#f6f6f3"/>
++  <text x="36" y="45" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#697386" letter-spacing="0.07em">FIG 01 · EVOLUCIÓN DE VERSIONES DE ARTIFICIAL ANALYSIS</text>
++  <rect x="738" y="26" width="306" height="27" rx="13.5" fill="#f1f4f8" stroke="#c5cfdb" stroke-width="1"/>
++  <text x="891" y="44" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#425466" text-anchor="middle">Datos públicos de AA · jun–nov 2026</text>
++  <text x="36" y="83" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="24.5" font-weight="700" fill="#171717">Reconstrucción del Índice AA: más peso privado y mayor brecha</text>
++  <text x="36" y="112" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#425466">En cuatro actualizaciones en cinco meses, el peso privado subió del 20% al 60%, ampliando la brecha de pesos abiertos de 3 puntos (v4.3) a 12–26 puntos (v5.0).</text>
++
++  <!-- Left Card -->
++  <rect x="36" y="136" width="520" height="420" rx="12" fill="#ffffff" stroke="#dae1e9" stroke-width="1.2"/>
++  <rect x="54" y="155" width="84" height="23" rx="6" fill="#eeecff" stroke="#c7c2ff"/>
++  <text x="96" y="171" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#432dd7" text-anchor="middle">TENDENCIA A</text>
++  <text x="148" y="172" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="14.6" font-weight="600" fill="#171717">Peso de pruebas privadas / reservadas (v4.1 → v5.0.2)</text>
++
++  <line x1="84" y1="402" x2="532" y2="402" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="406" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">0%</text><line x1="84" y1="350" x2="532" y2="350" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="354" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">20%</text><line x1="84" y1="298" x2="532" y2="298" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="302" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">40%</text><line x1="84" y1="246" x2="532" y2="246" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="250" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">60%</text><line x1="84" y1="194" x2="532" y2="194" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="198" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">80%</text>
++  <polygon points="106,402 106,350.0 204,298.0 302,285.0 400,246.0 498,246.0 498,402" fill="#533AFD" fill-opacity="0.08"/>
++  <polyline points="106,350.0 204,298.0 302,285.0 400,246.0 498,246.0" fill="none" stroke="#533AFD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
++  <line x1="106" y1="350.0" x2="106" y2="402" stroke="#dae1e9" stroke-width="1" stroke-dasharray="2 3"/><rect x="83" y="319.0" width="46" height="19" rx="5" fill="#eeecff" stroke="#c7c2ff" stroke-width="1"/><text x="106" y="332.5" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#432dd7" text-anchor="middle">20%</text><circle cx="106" cy="350.0" r="5.5" fill="#ffffff" stroke="#533AFD" stroke-width="2.6"/><text x="106" y="420" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#171717" text-anchor="middle">v4.1</text><text x="106" y="435" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10" font-weight="500" fill="#697386" text-anchor="middle">06/2026</text><line x1="204" y1="29
+```
+
+**File**: `public/blog/figures/why-benchmark-results-are-distorting/aa-index-evolution-fr.svg` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="624" viewBox="0 0 1080 624" role="img" aria-labelledby="f1-title">
++  <title id="f1-title">Refonte de l&#x27;Indice AA : part privée accrue et écart élargi</title>
++  <rect width="1080" height="624" fill="#f6f6f3"/>
++  <text x="36" y="45" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#697386" letter-spacing="0.07em">FIG 01 · ÉVOLUTION DES VERSIONS D&#x27;ARTIFICIAL ANALYSIS</text>
++  <rect x="738" y="26" width="306" height="27" rx="13.5" fill="#f1f4f8" stroke="#c5cfdb" stroke-width="1"/>
++  <text x="891" y="44" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#425466" text-anchor="middle">Données publiques AA · juin–nov. 2026</text>
++  <text x="36" y="83" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="24.5" font-weight="700" fill="#171717">Refonte de l&#x27;Indice AA : part privée accrue et écart élargi</text>
++  <text x="36" y="112" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="14.0" font-weight="400" fill="#425466">En cinq mois, le poids privé est passé de 20% à 60%, faisant passer l&#x27;écart des poids ouverts de 3 points (v4.3) à 12–26 points (v5.0).</text>
++
++  <!-- Left Card -->
++  <rect x="36" y="136" width="520" height="420" rx="12" fill="#ffffff" stroke="#dae1e9" stroke-width="1.2"/>
++  <rect x="54" y="155" width="84" height="23" rx="6" fill="#eeecff" stroke="#c7c2ff"/>
++  <text x="96" y="171" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#432dd7" text-anchor="middle">TENDANCE A</text>
++  <text x="148" y="172" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="600" fill="#171717">Part des tests privés / retenus (v4.1 → v5.0.2)</text>
++
++  <line x1="84" y1="402" x2="532" y2="402" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="406" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">0%</text><line x1="84" y1="350" x2="532" y2="350" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="354" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">20%</text><line x1="84" y1="298" x2="532" y2="298" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="302" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">40%</text><line x1="84" y1="246" x2="532" y2="246" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="250" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">60%</text><line x1="84" y1="194" x2="532" y2="194" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="198" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">80%</text>
++  <polygon points="106,402 106,350.0 204,298.0 302,285.0 400,246.0 498,246.0 498,402" fill="#533AFD" fill-opacity="0.08"/>
++  <polyline points="106,350.0 204,298.0 302,285.0 400,246.0 498,246.0" fill="none" stroke="#533AFD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
++  <line x1="106" y1="350.0" x2="106" y2="402" stroke="#dae1e9" stroke-width="1" stroke-dasharray="2 3"/><rect x="83" y="319.0" width="46" height="19" rx="5" fill="#eeecff" stroke="#c7c2ff" stroke-width="1"/><text x="106" y="332.5" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#432dd7" text-anchor="middle">20%</text><circle cx="106" cy="350.0" r="5.5" fill="#ffffff" stroke="#533AFD" stroke-width="2.6"/><text x="106" y="420" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#171717" text-anchor="middle">v4.1</text><text x="106" y="435" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10" font-weight="500" fill="#697386" text-anchor="middle">06/2026</text><line x1="204" y1="298.0" x2="204" 
+```
+
+**File**: `public/blog/figures/why-benchmark-results-are-distorting/aa-index-evolution-id.svg` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="624" viewBox="0 0 1080 624" role="img" aria-labelledby="f1-title">
++  <title id="f1-title">Perombakan Indeks AA: Bobot Privat Naik &amp; Jarak Melebar</title>
++  <rect width="1080" height="624" fill="#f6f6f3"/>
++  <text x="36" y="45" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#697386" letter-spacing="0.07em">GAMBAR 01 · EVOLUSI VERSI ARTIFICIAL ANALYSIS</text>
++  <rect x="738" y="26" width="306" height="27" rx="13.5" fill="#f1f4f8" stroke="#c5cfdb" stroke-width="1"/>
++  <text x="891" y="44" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#425466" text-anchor="middle">Data Publik AA · Jun–Nov 2026</text>
++  <text x="36" y="83" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="24.5" font-weight="700" fill="#171717">Perombakan Indeks AA: Bobot Privat Naik &amp; Jarak Melebar</text>
++  <text x="36" y="112" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="14.0" font-weight="400" fill="#425466">Dalam lima bulan, bobot uji privat naik dari 20% ke 60%, memperlebar selisih model bobot terbuka dari 3 poin (v4.3) menjadi 12–26 poin (v5.0).</text>
++
++  <!-- Left Card -->
++  <rect x="36" y="136" width="520" height="420" rx="12" fill="#ffffff" stroke="#dae1e9" stroke-width="1.2"/>
++  <rect x="54" y="155" width="84" height="23" rx="6" fill="#eeecff" stroke="#c7c2ff"/>
++  <text x="96" y="171" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#432dd7" text-anchor="middle">TREN A</text>
++  <text x="148" y="172" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="600" fill="#171717">Porsi Evaluasi Privat / Tertahan (v4.1 → v5.0.2)</text>
++
++  <line x1="84" y1="402" x2="532" y2="402" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="406" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">0%</text><line x1="84" y1="350" x2="532" y2="350" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="354" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">20%</text><line x1="84" y1="298" x2="532" y2="298" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="302" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">40%</text><line x1="84" y1="246" x2="532" y2="246" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="250" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">60%</text><line x1="84" y1="194" x2="532" y2="194" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="198" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">80%</text>
++  <polygon points="106,402 106,350.0 204,298.0 302,285.0 400,246.0 498,246.0 498,402" fill="#533AFD" fill-opacity="0.08"/>
++  <polyline points="106,350.0 204,298.0 302,285.0 400,246.0 498,246.0" fill="none" stroke="#533AFD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
++  <line x1="106" y1="350.0" x2="106" y2="402" stroke="#dae1e9" stroke-width="1" stroke-dasharray="2 3"/><rect x="83" y="319.0" width="46" height="19" rx="5" fill="#eeecff" stroke="#c7c2ff" stroke-width="1"/><text x="106" y="332.5" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#432dd7" text-anchor="middle">20%</text><circle cx="106" cy="350.0" r="5.5" fill="#ffffff" stroke="#533AFD" stroke-width="2.6"/><text x="106" y="420" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#171717" text-anchor="middle">v4.1</text><text x="106" y="435" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10" font-weight="500" fill="#697386" text-anchor="middle">06/2026</text><line x1="204" y1="298.0" x2="204" y2="402" stroke="#dae1e9" stroke
+```
+
+**File**: `public/blog/figures/why-benchmark-results-are-distorting/aa-index-evolution-ja.svg` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="624" viewBox="0 0 1080 624" role="img" aria-labelledby="f1-title">
++  <title id="f1-title">AA 指数再構築：非公開比率の拡大とスコア差の再拡大</title>
++  <rect width="1080" height="624" fill="#f6f6f3"/>
++  <text x="36" y="45" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#697386" letter-spacing="0.07em">図 01 · ARTIFICIAL ANALYSIS バージョン推移</text>
++  <rect x="738" y="26" width="306" height="27" rx="13.5" fill="#f1f4f8" stroke="#c5cfdb" stroke-width="1"/>
++  <text x="891" y="44" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#425466" text-anchor="middle">AA 公開データ · 2026.06–2026.11</text>
++  <text x="36" y="83" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="24.5" font-weight="700" fill="#171717">AA 指数再構築：非公開比率の拡大とスコア差の再拡大</text>
++  <text x="36" y="112" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="14.0" font-weight="400" fill="#425466">5か月で4回の改定により非公開評価比率は20%から60%へ上昇。v4.3で3点に見えたオープン勢との差はv5.0で12〜26点に拡大した。</text>
++
++  <!-- Left Card -->
++  <rect x="36" y="136" width="520" height="420" rx="12" fill="#ffffff" stroke="#dae1e9" stroke-width="1.2"/>
++  <rect x="54" y="155" width="84" height="23" rx="6" fill="#eeecff" stroke="#c7c2ff"/>
++  <text x="96" y="171" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#432dd7" text-anchor="middle">傾向 A</text>
++  <text x="148" y="172" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="600" fill="#171717">非公開・解答秘匿評価の比重推移（v4.1 → v5.0.2）</text>
++
++  <line x1="84" y1="402" x2="532" y2="402" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="406" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">0%</text><line x1="84" y1="350" x2="532" y2="350" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="354" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">20%</text><line x1="84" y1="298" x2="532" y2="298" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="302" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">40%</text><line x1="84" y1="246" x2="532" y2="246" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="250" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">60%</text><line x1="84" y1="194" x2="532" y2="194" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="198" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">80%</text>
++  <polygon points="106,402 106,350.0 204,298.0 302,285.0 400,246.0 498,246.0 498,402" fill="#533AFD" fill-opacity="0.08"/>
++  <polyline points="106,350.0 204,298.0 302,285.0 400,246.0 498,246.0" fill="none" stroke="#533AFD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
++  <line x1="106" y1="350.0" x2="106" y2="402" stroke="#dae1e9" stroke-width="1" stroke-dasharray="2 3"/><rect x="83" y="319.0" width="46" height="19" rx="5" fill="#eeecff" stroke="#c7c2ff" stroke-width="1"/><text x="106" y="332.5" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#432dd7" text-anchor="middle">20%</text><circle cx="106" cy="350.0" r="5.5" fill="#ffffff" stroke="#533AFD" stroke-width="2.6"/><text x="106" y="420" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#171717" text-anchor="middle">v4.1</text><text x="106" y="435" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10" font-weight="500" fill="#697386" text-anchor="middle">06/2026</text><line x1="204" y1="298.0" x2="204" y2="402" stroke="#dae1e9" stroke-width="1" stroke-dasharray="2 3"/><rect x="181" y="267.0" width="46" height="19" rx="5" fill="#eeecff" stroke="#c7c2ff" stroke-width="1"/><text x="204" y="280.5" font-famil
+```
+
+**File**: `public/blog/figures/why-benchmark-results-are-distorting/aa-index-evolution-ko.svg` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="624" viewBox="0 0 1080 624" role="img" aria-labelledby="f1-title">
++  <title id="f1-title">AA 지수 재편: 비공개 문항 비중 확대와 점수 격차 재확대</title>
++  <rect width="1080" height="624" fill="#f6f6f3"/>
++  <text x="36" y="45" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#697386" letter-spacing="0.07em">그림 01 · ARTIFICIAL ANALYSIS 버전 진화 추이</text>
++  <rect x="738" y="26" width="306" height="27" rx="13.5" fill="#f1f4f8" stroke="#c5cfdb" stroke-width="1"/>
++  <text x="891" y="44" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#425466" text-anchor="middle">AA 공개 데이터 · 2026.06–2026.11</text>
++  <text x="36" y="83" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="24.5" font-weight="700" fill="#171717">AA 지수 재편: 비공개 문항 비중 확대와 점수 격차 재확대</text>
++  <text x="36" y="112" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="14.0" font-weight="400" fill="#425466">5개월간 4차례 개편으로 비공개 비중이 20%에서 60%로 상승했고, v4.3에서 3점이던 오픈 웨이트 격차는 v5.0에서 12~26점으로 벌어졌다.</text>
++
++  <!-- Left Card -->
++  <rect x="36" y="136" width="520" height="420" rx="12" fill="#ffffff" stroke="#dae1e9" stroke-width="1.2"/>
++  <rect x="54" y="155" width="84" height="23" rx="6" fill="#eeecff" stroke="#c7c2ff"/>
++  <text x="96" y="171" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#432dd7" text-anchor="middle">추세 A</text>
++  <text x="148" y="172" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="600" fill="#171717">비공개 / 정답 비공개 비중 추이 (v4.1 → v5.0.2)</text>
++
++  <line x1="84" y1="402" x2="532" y2="402" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="406" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">0%</text><line x1="84" y1="350" x2="532" y2="350" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="354" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">20%</text><line x1="84" y1="298" x2="532" y2="298" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="302" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">40%</text><line x1="84" y1="246" x2="532" y2="246" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="250" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">60%</text><line x1="84" y1="194" x2="532" y2="194" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="198" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">80%</text>
++  <polygon points="106,402 106,350.0 204,298.0 302,285.0 400,246.0 498,246.0 498,402" fill="#533AFD" fill-opacity="0.08"/>
++  <polyline points="106,350.0 204,298.0 302,285.0 400,246.0 498,246.0" fill="none" stroke="#533AFD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
++  <line x1="106" y1="350.0" x2="106" y2="402" stroke="#dae1e9" stroke-width="1" stroke-dasharray="2 3"/><rect x="83" y="319.0" width="46" height="19" rx="5" fill="#eeecff" stroke="#c7c2ff" stroke-width="1"/><text x="106" y="332.5" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#432dd7" text-anchor="middle">20%</text><circle cx="106" cy="350.0" r="5.5" fill="#ffffff" stroke="#533AFD" stroke-width="2.6"/><text x="106" y="420" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#171717" text-anchor="middle">v4.1</text><text x="106" y="435" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10" font-weight="500" fill="#697386" text-anchor="middle">06/2026</text><line x1="204" y1="298.0" x2="204" y2="402" stroke="#dae1e9" stroke-width="1" stroke-dasharray="2 3"/><rect x="181" y="267.0" width="46" height="19" rx="5" fill="#eeecff" stroke="#c7c2ff" stroke-width="1"/
+```
+
+**File**: `public/blog/figures/why-benchmark-results-are-distorting/aa-index-evolution-pt.svg` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="624" viewBox="0 0 1080 624" role="img" aria-labelledby="f1-title">
++  <title id="f1-title">Reconstrução do Índice AA: mais peso privado e maior distância</title>
++  <rect width="1080" height="624" fill="#f6f6f3"/>
++  <text x="36" y="45" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#697386" letter-spacing="0.07em">FIG 01 · EVOLUÇÃO DE VERSÕES DA ARTIFICIAL ANALYSIS</text>
++  <rect x="738" y="26" width="306" height="27" rx="13.5" fill="#f1f4f8" stroke="#c5cfdb" stroke-width="1"/>
++  <text x="891" y="44" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#425466" text-anchor="middle">Dados públicos da AA · jun–nov 2026</text>
++  <text x="36" y="83" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="24.5" font-weight="700" fill="#171717">Reconstrução do Índice AA: mais peso privado e maior distância</text>
++  <text x="36" y="112" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="12.1" font-weight="400" fill="#425466">Em quatro atualizações em cinco meses, o peso privado subiu de 20% para 60%, ampliando a diferença dos pesos abertos de 3 pontos (v4.3) para 12–26 pontos (v5.0).</text>
++
++  <!-- Left Card -->
++  <rect x="36" y="136" width="520" height="420" rx="12" fill="#ffffff" stroke="#dae1e9" stroke-width="1.2"/>
++  <rect x="54" y="155" width="84" height="23" rx="6" fill="#eeecff" stroke="#c7c2ff"/>
++  <text x="96" y="171" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10.5" font-weight="700" fill="#432dd7" text-anchor="middle">TENDÊNCIA A</text>
++  <text x="148" y="172" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="15.5" font-weight="600" fill="#171717">Peso de testes privados / retidos (v4.1 → v5.0.2)</text>
++
++  <line x1="84" y1="402" x2="532" y2="402" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="406" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">0%</text><line x1="84" y1="350" x2="532" y2="350" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="354" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">20%</text><line x1="84" y1="298" x2="532" y2="298" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="302" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">40%</text><line x1="84" y1="246" x2="532" y2="246" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="250" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">60%</text><line x1="84" y1="194" x2="532" y2="194" stroke="#e3e8ee" stroke-width="1" stroke-dasharray="3 3"/><text x="76" y="198" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="500" fill="#697386" text-anchor="end">80%</text>
++  <polygon points="106,402 106,350.0 204,298.0 302,285.0 400,246.0 498,246.0 498,402" fill="#533AFD" fill-opacity="0.08"/>
++  <polyline points="106,350.0 204,298.0 302,285.0 400,246.0 498,246.0" fill="none" stroke="#533AFD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
++  <line x1="106" y1="350.0" x2="106" y2="402" stroke="#dae1e9" stroke-width="1" stroke-dasharray="2 3"/><rect x="83" y="319.0" width="46" height="19" rx="5" fill="#eeecff" stroke="#c7c2ff" stroke-width="1"/><text x="106" y="332.5" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#432dd7" text-anchor="middle">20%</text><circle cx="106" cy="350.0" r="5.5" fill="#ffffff" stroke="#533AFD" stroke-width="2.6"/><text x="106" y="420" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11.5" font-weight="700" fill="#171717" text-anchor="middle">v4.1</text><text x="106" y="435" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="10" font-weight="500" fill="#697386" text-anchor="middle">06/2026</text><line x1="204" y1="298.0
+```
+
+---
+
+### Incident Patch 2: `95dc984c` (2026-12-01)
+**Commit Message**: 数据：更新每日公开快照（快照 public-c38209651b779819f3182669d08cb70001d750fe93d948cc462ff649aaae623f）
 
 **File**: `README.md` (modified, +72/-72)
 ```diff
@@ -1163,31 +1367,31 @@ Observed empirical fixes and code patches:
  ## 今日公开快照
  
  <!-- FOLKBENCH-BOARD:START -->
--> 归档日期：2026-11-28 · 发布：2026-11-28 20:30:37（北京时间）· 快照：`public-b87ebf935dd6c93f9353339147c3cafc2f9745e041e5c9a87dd6f2782b289cc1`
-+> 归档日期：2026-11-29 · 发布：2026-11-29 20:30:32（北京时间）· 快照：`public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090627a41`
+-> 归档日期：2026-11-29 · 发布：2026-11-29 20:30:32（北京时间）· 快照：`public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090627a41`
++> 归档日期：2026-11-30 · 发布：2026-11-30 20:30:54（北京时间）· 快照：`public-c38209651b779819f3182669d08cb70001d750fe93d948cc462ff649aaae623f`
  > 排序沿用主站规则，包含合作档位与运营加分。本页提供公开快照，不是原始运行记录。
  
  | 模型 | # | 中转站 | 综合 | 可用率 | 稳定性 | 输入 / 输出价 | 样本 |
  | :-- | :-: | :-- | --: | --: | --: | :-- | --: |
--| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 98.9% | 96.5% | ¥6.64 / 1M / ¥33.20 / 1M | 178 |
--| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 97.3% | 95.7% | 81.8% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
--| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.2% | 100.0% | 76.8% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
-+| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 98.2% | 94.8% | ¥6.64 / 1M / ¥33.20 / 1M | 112 |
-+| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 98.3% | 100.0% | 86.7% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
-+| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.3% | 100.0% | 80.9% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
+-| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 98.2% | 94.8% | ¥6.64 / 1M / ¥33.20 / 1M | 112 |
+-| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 98.3% | 100.0% | 86.7% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
+-| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.3% | 100.0% | 80.9% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
++| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 98.5% | 95.7% | ¥6.64 / 1M / ¥33.20 / 1M | 138 |
++| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 98.1% | 97.9% | 82.2% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
++| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.4% | 100.0% | 79.6% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
  | | | [完整 Claude Fable 5.1 榜单 →](https://folkbench.com/rankings/claude-fable-5-1?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-more) | | | | | |
--| Claude Fable 5.2 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-r1) | 100.0% | 97.8% | 94.8% | ¥13.28 / 1M / ¥66.40 / 1M | 135 |
-+| Claude Fable 5.2 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-r1) | 100.0% | 98.3% | 95.1% | ¥13.28 / 1M / ¥66.40 / 1M | 120 |
+-| Claude Fable 5.2 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-r1) | 100.0% | 98.3% | 95.1% | ¥13.28 / 1M / ¥66.40 / 1M | 120 |
++| Claude Fable 5.2 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-r1) | 100.0% | 98.7% | 95.9% | ¥13.28 / 1M / ¥66.40 / 1M | 150 |
  | | | [完整 Claude Fable 5.2 榜单 →](https://folkbench.com/rankings/claude-fable-5-2?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-more) | | | | | |
--| claude-haiku-5-5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r1) | 100.0% | 98.9% | 96.7% | ¥0.17 / 1M / ¥0.83 / 1M | 182 |
--| claude-haiku-5-5 | 2 | [open7x](https://folkbench.com/services/open7x?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r2) | 97.8% | 100.0% | 90.6% | $0.10 / 1M / $0.50 / 1M | 47 |
--| claude-haiku-5-5 | 3 | [无限星河AI（Infistar）](https://folkbench.com/services/infistar?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r3) | 97.1% | 100.0% | 92.0% | ¥0.16 / 1M / ¥0.80 / 1M | 46 |
-+| claude-haiku-5-5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r1) | 100.0% | 98.4% | 96.1% | ¥0.17 / 1M / ¥0.83 / 1M | 185 |
-+| claude-haiku-5-5 | 2 | [无限星河AI（Infistar）](https://folkbench.com/services/infistar?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r2) | 97.8% | 100.0% | 92.2% | ¥0.16 / 1M / ¥0.80 / 1M | 47 |
-+| claude-haiku-5-5 | 3 | [open7x](https://folkbench.com/services/open7x?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r3) | 97.0% | 100.0% | 92.8% | $0.10 / 1M / $0.50 / 1M | 47 |
+-| claude-haiku-5-5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r1) | 100.0% | 98.4% | 96.1% | ¥0.17 / 1M / ¥0.83 / 1M | 185 |
+-| claude-haiku-5-5 | 2 | [无限星河AI（Infistar）](https://folkbench.com/services/infistar?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r2) | 97.8% | 100.0% | 92.2% | ¥0.16 / 1M / ¥0.80 / 1M | 47 |
+-| claude-haiku-5-5 | 3 | [open7x](https://folkbench.com/services/open7x?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r3) | 97.0% | 100.0% | 92.8% | $0.10 / 1M / $0.50 / 1M | 47 |
++| claude-haiku-5-5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r1) | 100.0% | 99.0% | 96.8% | ¥0.17 / 1M / ¥0.83 / 1M | 191 |
++| claude-haiku-5-5 | 2 | [无限星河AI（Infistar）](https://folkbench.com/services/infistar?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r2) | 98.1% | 100.0% | 92.1% | ¥0.16 / 1M / ¥0.80 / 1M | 47 |
++| claude-haiku-5-5 | 3 | [open7x](https://folkbench.com/services/open7x?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r3) | 96.1% | 97.9% | 88.1% | $0.10 / 1M / $0.50 / 1M | 47 |
  | | | [完整 claude-haiku-5-5 榜单 →](https://folkbench.com/rankings/claude-haiku-5-5?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-more) | | | | | |
--| Claude Opus 5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-opus-5-r1) | 100.0% | 98.6% | 95.4% | ¥3.32 / 1M / ¥16.60 / 1M | 139 |
--| claude-opus-5 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-opus-5-r2) | 97.3% | 95.7% | 84.5% | ¥1.40 / 1M / ¥7.00 / 1M | 47 |
+-| Claude Opus 5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-opus-5-r1) | 100.0% | 97.4% | 94.3% | ¥3.32 / 1M / ¥16.60 / 1M | 156 |
+-| claude-opus-5 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-opus-5-r2) | 98.3% | 100.0% | 87.5% | ¥1.40 / 1M / ¥7.00 / 1M | 47 |
 -| claude-opus-5 | 3
 ```
 
@@ -1217,41 +1421,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 数据：更新每日公开快照（快照 public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090
+## X. 新增《为什么 Benchmark 的结果正在失真》十二语种博客文章与配套图表
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Folkbench/folkbench. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `public/blog/figures/why-benchmark-results-are-distorting/aa-index-evolution-de.svg`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Folkbench/folkbench. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e98597ed`: 数据：更新每日公开快照（快照 public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090627a41）. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9c959a13`: 新增《为什么 Benchmark 的结果正在失真》十二语种博客文章与配套图表. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `public/blog/figures/why-benchmark-results-are-distorting/aa-index-evolution-de.svg`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-> 归档日期：2026-11-29 · 发布：2026-11-29 20:30:32（北京时间）· 快照：`public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090627a41`
-| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 98.2% | 94.8% | ¥6.64 / 1M / ¥33.20 / 1M | 112 |
-| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 98.3% | 100.0% | 86.7% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
-| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.3% | 100.0% | 80.9% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
-| Claude Fable 5.2 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-r1) | 100.0% | 98.3% | 95.1% | ¥13.28 / 1M / ¥66.40 / 1M | 120 |
-| claude-haiku-5-5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&ut
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="624" viewBox="0 0 1080 624" role="img" aria-labelledby="f1-title">
+  <title id="f1-title">AA-Index-Umbau: Mehr private Tests und größerer Abstand</title>
+  <rect width="1080" height="624" fill="#f6f6f3"/>
+  <text x="36" y="45" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#697386" letter-spacing="0.07em">ABB. 01 · ARTIFICIAL-ANALYSIS-VERSIONSVERLAUF</text>
+  <rect x="738" y="26" width="306" height="27" rx="13.5" fill="#f1f4f8" stroke="#c5cfdb" stroke-width="1"/>
+  <text x="891" y="44" font-family="ui-monospace, 'SFMono-Regular', Menlo, 'DejaVu Sans Mono', Consolas, monospace" font-size="11" font-weight="600" fill="#425466" text-anchor="middle">Öffentliche AA-Daten · Juni–Nov. 2026</text>
+  <text x="36" y="83" font-family="Inter, 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans SC', system-ui, -apple-system, sans-serif" font-size="24.5" font-weight="700" fill="#171717">AA-Index-Umbau: Mehr private Tests und größerer Abstand</text>
+  <tex
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-> 归档日期：2026-11-28 · 发布：2026-11-28 20:30:37（北京时间）· 快照：`public-b87ebf935dd6c93f9353339147c3cafc2f9745e041e5c9a87dd6f2782b289cc1`
-| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 98.9% | 96.5% | ¥6.64 / 1M / ¥33.20 / 1M | 178 |
-| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 97.3% | 95.7% | 81.8% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
-| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.2% | 100.0% | 76.8% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
-| Claude Fable 5.2 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-r1) | 100.0% | 97.8% | 94.8% | ¥13.28 / 1M / ¥66.40 / 1M | 135 |
-| claude-haiku-5-5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e98597ed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9c959a13` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

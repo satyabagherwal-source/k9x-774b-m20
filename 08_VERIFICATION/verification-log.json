@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-5RVW",
-    "timestamp": "2026-12-01T00:44:41.708Z",
-    "repository": "black-forest-labs/flux-3-image-klein",
-    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
-    "contentHash": "1312f6ea467275b1728c3cc58a4843d6dd5cf6f3748da9a24fef43ed2c2ba78b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-HJAY",
-    "timestamp": "2026-12-01T00:53:50.458Z",
-    "repository": "pyannote/speaker-diarization-community-1",
-    "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
-    "contentHash": "62f7857e8357ecd877c8890f3b708f04c566ac0ad7cadcfb87263d07f2044538",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-HKY7",
     "timestamp": "2026-12-01T00:53:52.591Z",
     "repository": "tw93/Pake",
@@ -7490,6 +7460,36 @@
     "repository": "infiniflow/infinity",
     "learningId": "learn-github-infiniflow-infinity",
     "contentHash": "c42dc7cf724559ed4d0fec222a91dcbaf5d8fe9bb80ee4b220c04ba25e5f8905",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-3Z81",
+    "timestamp": "2026-12-02T12:10:48.721Z",
+    "repository": "datalab-to/indra-ocr",
+    "learningId": "learn-huggingface-datalab-to-indra-ocr",
+    "contentHash": "85c8db34875c85892cbc2fec651832374193c39223205bbbd3b9fdda7cf9b923",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-41NP",
+    "timestamp": "2026-12-02T12:10:51.877Z",
+    "repository": "Folkbench/folkbench",
+    "learningId": "learn-github-folkbench-folkbench",
+    "contentHash": "f688cac65638002f803052daa44fb2e2f1b504bb6b574c243cee1a0028097e98",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

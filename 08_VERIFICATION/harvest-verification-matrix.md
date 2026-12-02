@@ -15356,3 +15356,5 @@
 | `CYCLE-20261202-K64V` | `2026-12-02T11:55:24.559Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11771` | Yes (`7f86e4c6...`) |
 | `CYCLE-20261202-K8W9` | `2026-12-02T11:55:28.137Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11772` | Yes (`c42dc7cf...`) |
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T11:56:05.468Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-39E6F80B` [Domain D] | Yes (`969e898f...`) |
+| `CYCLE-20261202-3Z81` | `2026-12-02T12:10:48.721Z` | `datalab-to/indra-ocr` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md` | Yes (`85c8db34...`) |
+| `CYCLE-20261202-41NP` | `2026-12-02T12:10:51.877Z` | `Folkbench/folkbench` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11773` | Yes (`f688cac6...`) |

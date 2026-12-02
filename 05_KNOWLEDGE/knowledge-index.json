@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T11:56:05.881Z",
+  "last_updated": "2026-12-02T12:11:03.965Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29034,
+  "total_items": 29036,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a705b4f5ffffcdb2b93096ee64ed3f129e1bed27d22883ff448406a2164b0328",
+      "content_hash": "65b84fded4707f890a8b048f5bc7c3c508814de9739282a8b7a915869aa17a83",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T11:45:50.012Z"
+      "persisted_at": "2026-12-02T12:11:03.634Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "792d1e29a155ee4e5377f47621ce31f661dba8e4382f5bb89ad36e5231044d4e",
+      "content_hash": "19c7bfee65236e7e6f1fdee319ae2ddad3af50062c39f535cc9deb638a1bc9b6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T11:45:50.354Z"
+      "persisted_at": "2026-12-02T12:11:03.965Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -250598,7 +250598,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/datalab-to/indra-ocr",
       "source_version": "hf-datalab-to-indra-ocr",
-      "content_hash": "31b48547e71f0b88d21f870533bb3f98332f3e675ccce4648098634f191615bd",
+      "content_hash": "85c8db34875c85892cbc2fec651832374193c39223205bbbd3b9fdda7cf9b923",
       "dossier_path": "07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-datalab-to-indra-ocr-learnings.md",
       "promoted_rules": [],
@@ -250607,7 +250607,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T02:11:10.959Z",
+      "verified_at": "2026-12-02T12:10:48.312Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250624,9 +250624,9 @@
       "title": "Research & Knowledge Intelligence: datalab-to/indra-ocr Core Invariants",
       "repository": "datalab-to/indra-ocr",
       "source_version": "hf-datalab-to-indra-ocr",
-      "content_hash": "5cae2c3bf01a09c2a4917f5755833dbf5a0d4bad2f56c87aada903b22505b6d9",
+      "content_hash": "406bcddce5376c704a8ee1c3f71b2dbede3e845d36807f81d238c3d9f4ad1bad",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T02:11:11.520Z"
+      "persisted_at": "2026-12-02T12:10:49.036Z"
     },
     "rule-8583": {
       "learning_id": "rule-8583",
@@ -250688,9 +250688,9 @@
       "title": "Research & Knowledge Intelligence: hf-datalab-to-indra-ocr-learnings Core Invariants",
       "repository": "hf-datalab-to-indra-ocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "2c4f907729f0887dea3d86331385f0f70a6e362105b569da4b1c8dfa455c020e",
+      "content_hash": "c65eb723bd5c39b610423569371e966310562b9f5cdc44e6ab8104fd2c2139eb",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T02:11:31.140Z"
+      "persisted_at": "2026-12-02T12:11:02.576Z"
     },
     "candidate_directive-updater-retry-the-update-cache-rename-on-transient-windows-locks": {
       "item_id": "candidate_directive-updater-retry-the-update-cache-rename-on-transient-windows-locks",
@@ -262744,8 +262744,8 @@
       "slug": "folkbench-folkbench",
       "platform": "github",
       "source_url": "https://github.com/Folkbench/folkbench",
-      "source_version": "e98597ed",
-      "content_hash": "56a686d49199ee340fd47e136b1a58f8abebd212a3f097ed517308501912d615",
+      "source_version": "9c959a13",
+      "content_hash": "f688cac65638002f803052daa44fb2e2f1b504bb6b574c243cee1a0028097e98",
       "dossier_path": "07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
       "promoted_rules": [
@@ -262808,6 +262808,11 @@
           "number": 11485,
           "title": "数据：更新每日公开快照（快照 public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11773,
+          "title": "新增《为什么 Benchmark 的结果正在失真》十二语种博客文章与配套图表",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -262815,7 +262820,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T01:52:43.040Z",
+      "verified_at": "2026-12-02T12:10:51.510Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -262857,10 +262862,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-folkbench-folkbench-technical-construction-intelligence-folkbench-folkbench-core.md",
       "title": "Technical Construction Intelligence: Folkbench/folkbench Core Invariants",
       "repository": "Folkbench/folkbench",
-      "source_version": "e98597ed",
-      "content_hash": "b95515c054516c057d9e3b2deaada5fb577f9f2c04de8917f41bf835fcf40189",
+      "source_version": "9c959a13",
+      "content_hash": "30a61a33a3c1f5f79556eeeb833b5ccc2a2de36af64369e7e8706adc188dff21",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T01:52:43.873Z"
+      "persisted_at": "2026-12-02T12:10:52.549Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-folkbench-folkbench": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-folkbench-folkbench",
@@ -262869,10 +262874,10 @@
       "relative_path": "08_VERIFICATION/folkbench-folkbench-verification-protocol-empirical-defect-shield-for-folkbench-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Folkbench/folkbench",
       "repository": "Folkbench/folkbench",
-      "source_version": "e98597ed",
-      "content_hash": "807d4a4d8f2a177637f072adf054dfa8ed0cde7507a1b20c6cc1a0a5f7d976d2",
+      "source_version": "9c959a13",
+      "content_hash": "0164e61a62d49b6a5151b254fac7532821907d15c0ecb986f914ca4ff2f50a86",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:52:44.097Z"
+      "persisted_at": "2026-12-02T12:10:52.798Z"
     },
     "rule-8712": {
       "learning_id": "rule-8712",
@@ -263021,9 +263026,9 @@
       "title": "Technical Construction Intelligence: folkbench-folkbench-learnings Core Invariants",
       "repository": "folkbench-folkbench-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d49fa3c537191fecb7df109c321348073d3cd1b24e5fa39e002d89c89a7a941",
+      "content_hash": "48dd2f7ba068e9715e20f45d155b4e9cd08f486e15f5cce091d58324f006a34f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T01:53:00.762Z"
+      "persisted_at": "2026-12-02T12:11:01.684Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-folkbench-folkbench-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-folkbench-folkbench-learnings",
@@ -263033,9 +263038,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for folkbench-folkbench-learnings",
       "repository": "folkbench-folkbench-learnings",
       "source_version": "HEAD",
-      "content_hash": "a458a5f637ef1ea1973e82b0aac26c9b42ae460e5179f1f4adf1aa7346f3f747",
+      "content_hash": "f105dae3e7dad1b01a79f5e3667e584e23dd88c61696f71cb5157b056d191098",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:53:00.973Z"
+      "persisted_at": "2026-12-02T12:11:01.943Z"
     },
     "domain_intelligence-architecture-intelligence-mariadb-server-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mariadb-server-learnings-core-invariants",
@@ -365418,13 +365423,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7UKE-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4AJ2-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "fcea7bec6a1e13ec02267b2201fe2907d78ccfaf117ef089121b4117a97952bd",
+      "content_hash": "5be30e379b76b1d9323e56ad307c358c4b0977888c8703ac613d6d20d98828fd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T11:45:49.701Z"
+      "persisted_at": "2026-12-02T12:11:03.380Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -401088,6 +401093,32 @@
       "content_hash": "e8dd082179b0d0921820d0d0af129dc6f62b87e9032c69aeadba0037651903d2",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T11:55:32.181Z"
+    },
+    "rule-11773": {
+      "learning_id": "rule-11773",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11773,
+      "title": "新增《为什么 Benchmark 的结果正在失真》十二语种博客文章与配套图表",
+      "source_url": "https://github.com/Folkbench/folkbench",
+      "source_version": "9c959a13",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T12:10:51.510Z"
+    },
+    "candidate_directive-benchmark": {
+      "item_id": "candidate_directive-benchmark",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-48YJ-benchmark.md",
+      "title": "新增《为什么 Benchmark 的结果正在失真》十二语种博客文章与配套图表",
+      "repository": "folkbench-folkbench-learnings",
+      "source_version": "HEAD",
+      "content_hash": "58f577e99600cfd8a9ed4de68b4b72da64ed116454d3acf148b894b8aafa1bf6",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T12:11:01.347Z"
     }
   },
   "ai-builder-brain": {

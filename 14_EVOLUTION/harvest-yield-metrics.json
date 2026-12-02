@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T11:55:28.148Z",
-  "total_cycles_completed": 14555,
-  "total_learnings_persisted": 14555,
-  "total_rules_promoted": 12752,
+  "last_updated": "2026-12-02T12:10:51.888Z",
+  "total_cycles_completed": 14557,
+  "total_learnings_persisted": 14557,
+  "total_rules_promoted": 12753,
   "history": [
-    {
-      "timestamp": "2026-12-01T23:24:53.322Z",
-      "repository": "sqlpage/SQLPage",
-      "learningId": "learn-github-sqlpage-sqlpage",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T23:35:00.144Z",
-      "repository": "Aleph-Alpha/Kolibri-1",
-      "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T23:35:10.753Z",
       "repository": "bridgecrewio/checkov",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T11:55:28.148Z",
       "repository": "infiniflow/infinity",
       "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T12:10:48.732Z",
+      "repository": "datalab-to/indra-ocr",
+      "learningId": "learn-huggingface-datalab-to-indra-ocr",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T12:10:51.888Z",
+      "repository": "Folkbench/folkbench",
+      "learningId": "learn-github-folkbench-folkbench",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

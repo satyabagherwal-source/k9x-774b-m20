@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T11:56:05.881Z",
+  "last_updated": "2026-12-02T12:11:03.634Z",
   "total_records": 3147,
   "domains": {
     "A": {
@@ -9880,8 +9880,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "a705b4f5ffffcdb2b93096ee64ed3f129e1bed27d22883ff448406a2164b0328",
-      "created_at": "2026-12-02T11:45:50.012Z"
+      "content_hash": "65b84fded4707f890a8b048f5bc7c3c508814de9739282a8b7a915869aa17a83",
+      "created_at": "2026-12-02T12:11:03.634Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -21174,8 +21174,8 @@
       "title": "Research & Knowledge Intelligence: datalab-to/indra-ocr Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-datalab-to-indra-ocr-research-knowledge-intelligence-datalab-to-indra-ocr-cor.md",
       "repository": "datalab-to/indra-ocr",
-      "content_hash": "5cae2c3bf01a09c2a4917f5755833dbf5a0d4bad2f56c87aada903b22505b6d9",
-      "created_at": "2026-12-01T02:11:11.520Z"
+      "content_hash": "406bcddce5376c704a8ee1c3f71b2dbede3e845d36807f81d238c3d9f4ad1bad",
+      "created_at": "2026-12-02T12:10:49.036Z"
     },
     "DOM-D-1138A8F2": {
       "record_id": "DOM-D-1138A8F2",
@@ -21225,8 +21225,8 @@
       "title": "Research & Knowledge Intelligence: hf-datalab-to-indra-ocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-datalab-to-indra-ocr-learnings-research-knowledge-intelligence-hf-datalab-to-.md",
       "repository": "hf-datalab-to-indra-ocr-learnings",
-      "content_hash": "2c4f907729f0887dea3d86331385f0f70a6e362105b569da4b1c8dfa455c020e",
-      "created_at": "2026-12-01T02:11:31.140Z"
+      "content_hash": "c65eb723bd5c39b610423569371e966310562b9f5cdc44e6ab8104fd2c2139eb",
+      "created_at": "2026-12-02T12:11:02.576Z"
     },
     "domain_intelligence-technical-construction-intelligence-t8y2-dbx-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-t8y2-dbx-learnings-core-invariants",
@@ -24615,8 +24615,8 @@
       "title": "Technical Construction Intelligence: Folkbench/folkbench Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-folkbench-folkbench-technical-construction-intelligence-folkbench-folkbench-core.md",
       "repository": "Folkbench/folkbench",
-      "content_hash": "b95515c054516c057d9e3b2deaada5fb577f9f2c04de8917f41bf835fcf40189",
-      "created_at": "2026-12-01T01:52:43.873Z"
+      "content_hash": "30a61a33a3c1f5f79556eeeb833b5ccc2a2de36af64369e7e8706adc188dff21",
+      "created_at": "2026-12-02T12:10:52.549Z"
     },
     "domain_intelligence-architecture-intelligence-mariadb-server-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mariadb-server-core-invariants",
@@ -24633,8 +24633,8 @@
       "title": "Technical Construction Intelligence: folkbench-folkbench-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-folkbench-folkbench-learnings-technical-construction-intelligence-folkbench-folk.md",
       "repository": "folkbench-folkbench-learnings",
-      "content_hash": "3d49fa3c537191fecb7df109c321348073d3cd1b24e5fa39e002d89c89a7a941",
-      "created_at": "2026-12-01T01:53:00.762Z"
+      "content_hash": "48dd2f7ba068e9715e20f45d155b4e9cd08f486e15f5cce091d58324f006a34f",
+      "created_at": "2026-12-02T12:11:01.684Z"
     },
     "domain_intelligence-architecture-intelligence-mariadb-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mariadb-server-learnings-core-invariants",

@@ -15389,3 +15389,5 @@ Every entry in this ledger must capture:
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `f9075b79` | Multi-dimensional audit evidence | 2026-12-02T11:55:24.564Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `d2cd0dad` | Multi-dimensional audit evidence | 2026-12-02T11:55:28.142Z |
 | `learn-dom-d-39e6f80b` | `project://momenbasel-puremac` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | 2026-12-02T11:56:05.468Z |
+| `learn-huggingface-datalab-to-indra-ocr` | `https://huggingface.co/datalab-to/indra-ocr` | `hf-datalab` | Multi-dimensional audit evidence | 2026-12-02T12:10:48.726Z |
+| `learn-github-folkbench-folkbench` | `https://github.com/Folkbench/folkbench` | `9c959a13` | Multi-dimensional audit evidence | 2026-12-02T12:10:51.881Z |
