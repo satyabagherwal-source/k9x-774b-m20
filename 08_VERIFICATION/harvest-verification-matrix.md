@@ -15192,3 +15192,5 @@
 | `CYCLE-20261202-LM1E` | `2026-12-02T01:40:40.274Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11671` | Yes (`a26c53cb...`) |
 | `CYCLE-20261202-LM1W` | `2026-12-02T01:40:40.292Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11671` | Yes (`9418f6ce...`) |
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T01:41:18.169Z` | `nezhahq-nezha` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FB0E7299` [Domain D] | Yes (`0d56fefd...`) |
+| `CYCLE-20261202-YDF7` | `2026-12-02T01:50:35.635Z` | `Qwen/Qwen3-VL-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md` | Yes (`7cc7a986...`) |
+| `CYCLE-20261202-YEYU` | `2026-12-02T01:50:37.638Z` | `u-root/u-root` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11672` | Yes (`b5fe07ec...`) |

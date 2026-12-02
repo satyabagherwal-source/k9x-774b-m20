@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T01:41:21.167Z",
+  "last_updated": "2026-12-02T01:50:50.095Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28767,
+  "total_items": 28771,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ebb372460de8dc9e6da32b57617d49ccd68e98470fb01b1d0ed6bf7f0c191b6",
+      "content_hash": "f18b6107ff29e9730996f998304b85020b0d8fddeb4d84e9938de1d3e68d260a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T01:26:10.996Z"
+      "persisted_at": "2026-12-02T01:50:49.854Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "0af9a6b1e31cbc707662c8650082aa1740ad10d9816d095707dd36da0f954cfe",
+      "content_hash": "576c00f971c6e45b3a329e8c614bd2185352d4551ee1d446503913e945124a61",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T01:26:11.235Z"
+      "persisted_at": "2026-12-02T01:50:50.095Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -220305,8 +220305,8 @@
       "slug": "u-root-u-root",
       "platform": "github",
       "source_url": "https://github.com/u-root/u-root",
-      "source_version": "610575b9",
-      "content_hash": "4475e702a205ec7b43f7e292598bab78492662f018b2fe211a5b9aacd8a5f005",
+      "source_version": "93bf83c8",
+      "content_hash": "b5fe07ecebf5e83ad93a3fbe96f6970844296c3e2cc34e1ed04458a2dc1db9b0",
       "dossier_path": "07_PROJECT_LEARNING/u-root-u-root-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/u-root-u-root-learnings.md",
       "promoted_rules": [
@@ -220334,6 +220334,11 @@
           "number": 10069,
           "title": "check the caller can write to the mountpoint",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11672,
+          "title": "tools/mkuinitramfs: use one Go toolchain, not two",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220341,7 +220346,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-23T16:53:31.072Z",
+      "verified_at": "2026-12-02T01:50:37.358Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220395,10 +220400,10 @@
       "relative_path": "08_VERIFICATION/u-root-u-root-verification-protocol-empirical-defect-shield-for-u-root-u-root.md",
       "title": "Verification Protocol: Empirical Defect Shield for u-root/u-root",
       "repository": "u-root/u-root",
-      "source_version": "610575b9",
-      "content_hash": "ded82d5154dd716810960cd6f2840ad9eafbae566dd8eaed159d093bdf648888",
+      "source_version": "93bf83c8",
+      "content_hash": "87b273252815c8f2d268fb4da6601b881459fa8a2379cf34c6f7dea219e7537a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T16:53:31.866Z"
+      "persisted_at": "2026-12-02T01:50:38.377Z"
     },
     "learn-github-openreplay-openreplay": {
       "learning_id": "learn-github-openreplay-openreplay",
@@ -220678,9 +220683,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for u-root-u-root-learnings",
       "repository": "u-root-u-root-learnings",
       "source_version": "HEAD",
-      "content_hash": "14908c2ff07564ec2c0ea00370120e1e964c8ab816c45fcfecc1af051ee5885c",
+      "content_hash": "1b3132cde31972e586dda5e0d3f4f17a9e65ca3f24c5a2bfdb6b426db4275608",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T16:53:48.440Z"
+      "persisted_at": "2026-12-02T01:50:48.462Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-hexgrad-kokoro-82m-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-hexgrad-kokoro-82m-learnings-core-invariants",
@@ -232209,7 +232214,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "48e4a431fb634b1c082dfda9af2e1e5e57d1cf1bf13c8c3a25e59723ea646386",
+      "content_hash": "7cc7a986df1d41eb74192c09495066d7906bc10a8e4586e6398e964354f9b126",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -232218,7 +232223,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T16:48:58.725Z",
+      "verified_at": "2026-12-02T01:50:35.327Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232235,9 +232240,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "8dbb3913ba53544337511f6081fb67f27ef89fd3c0f6a1ef2812ae9007720b44",
+      "content_hash": "6f791733d07c25923cf9f2ca4f3d43eb9df7cc06534611d2d80b396478a578bf",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T16:48:59.268Z"
+      "persisted_at": "2026-12-02T01:50:35.897Z"
     },
     "learn-github-zenbu-labs-terminal-browser": {
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
@@ -233218,9 +233223,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "60a016ef927a9186c2a04c997f01c196bd8308cb4a3377f101eb1696821e0e61",
+      "content_hash": "5f9708f31bbff583183ea6d274d3ca72ba383239662be7595e4849653d3cb6f8",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T16:49:19.686Z"
+      "persisted_at": "2026-12-02T01:50:48.969Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -364938,13 +364943,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-2Z46-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-YO7O-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "30f358b9f9ad5915d064cddbd861c2091a2b8d8c076447e809e22b3af68578bc",
+      "content_hash": "1ea2f3798031d91e9f1e4e7afc72be75fed37cecc8cb38bb2ea1f161f3ad76f1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T01:26:10.762Z"
+      "persisted_at": "2026-12-02T01:50:49.624Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -397154,6 +397159,56 @@
       "content_hash": "8c76a49f7dc63dc76b394de650777da658bfbb9dc7b31683352269e47ca1582d",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T01:41:20.632Z"
+    },
+    "rule-11672": {
+      "learning_id": "rule-11672",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11672,
+      "title": "tools/mkuinitramfs: use one Go toolchain, not two",
+      "source_url": "https://github.com/u-root/u-root",
+      "source_version": "93bf83c8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T01:50:37.359Z"
+    },
+    "candidate_directive-tools-mkuinitramfs-use-one-go-toolchain-not-two": {
+      "item_id": "candidate_directive-tools-mkuinitramfs-use-one-go-toolchain-not-two",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YMY6-tools-mkuinitramfs-use-one-go-toolchain-not-two.md",
+      "title": "tools/mkuinitramfs: use one Go toolchain, not two",
+      "repository": "u-root-u-root-learnings",
+      "source_version": "HEAD",
+      "content_hash": "acac9b05b9074bc8d745a233dfd2942b1e2b57d93f3577766617903f1cee68ce",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T01:50:47.986Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-u-root-u-root-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-u-root-u-root-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-u-root-u-root-research-knowledge-intelligence-u-root-u-root-core-invariants.md",
+      "title": "Research & Knowledge Intelligence: u-root/u-root Core Invariants",
+      "repository": "u-root/u-root",
+      "source_version": "93bf83c8",
+      "content_hash": "4e3c8f43c9cdc1df61ba43f1897fbbd6d2b3d6d771d493f543c6c45baa2234b7",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T01:50:38.147Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-u-root-u-root-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-u-root-u-root-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-u-root-u-root-learnings-research-knowledge-intelligence-u-root-u-root-learnings-.md",
+      "title": "Research & Knowledge Intelligence: u-root-u-root-learnings Core Invariants",
+      "repository": "u-root-u-root-learnings",
+      "source_version": "HEAD",
+      "content_hash": "00f269e4e7012192def69e8e99989ab45d181fe7bc6ea2aaccd9b3c17f954413",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T01:50:48.232Z"
     }
   },
   "ai-builder-brain": {

@@ -1155,8 +1155,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
     "sourceVersion": "hf-qwen-qwen3-vl-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "48e4a431fb634b1c082dfda9af2e1e5e57d1cf1bf13c8c3a25e59723ea646386",
-    "lastHarvestedAt": "2026-11-30T16:48:59.019Z",
+    "contentHash": "7cc7a986df1d41eb74192c09495066d7906bc10a8e4586e6398e964354f9b126",
+    "lastHarvestedAt": "2026-12-02T01:50:35.640Z",
     "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct"
   },
   "hf-nomic-ai-nomic-embed-text-v1.5": {
@@ -6043,10 +6043,10 @@
     "repository": "u-root/u-root",
     "platform": "github",
     "sourceUrl": "https://github.com/u-root/u-root",
-    "sourceVersion": "610575b9",
+    "sourceVersion": "93bf83c8",
     "license": "BSD-3-Clause",
-    "contentHash": "4475e702a205ec7b43f7e292598bab78492662f018b2fe211a5b9aacd8a5f005",
-    "lastHarvestedAt": "2026-11-23T16:53:31.285Z",
+    "contentHash": "b5fe07ecebf5e83ad93a3fbe96f6970844296c3e2cc34e1ed04458a2dc1db9b0",
+    "lastHarvestedAt": "2026-12-02T01:50:37.643Z",
     "learningId": "learn-github-u-root-u-root"
   },
   "shoutem-ui": {

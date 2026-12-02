@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T01:41:18.955Z",
+  "updated_at": "2026-12-02T01:50:47.664Z",
   "stats": {
-    "total_discovered": 12612,
-    "approved_pending_harvest": 11974,
+    "total_discovered": 12613,
+    "approved_pending_harvest": 11975,
     "harvested_count": 0,
     "rejected_count": 638,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12005,
+      "COMMUNITY_AND_EXPERT": 12006,
       "OFFICIAL_DOCUMENTATION": 342,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -273028,6 +273028,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md",
         "fileName": "nezhahq-nezha-learnings.md"
+      }
+    },
+    "SRC-9B8CA0D83F0A": {
+      "id": "SRC-9B8CA0D83F0A",
+      "url": "https://hydra.nixos.org/build/352711190/log",
+      "title": "https://hydra.nixos.org/build/352711190/log",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T01:50:47.664Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/u-root-u-root-learnings.md",
+        "fileName": "u-root-u-root-learnings.md"
       }
     }
   }

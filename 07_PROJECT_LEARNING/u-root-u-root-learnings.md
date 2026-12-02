@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/u-root-u-root-learnings.md`  
 > **Source**: github ([https://github.com/u-root/u-root](https://github.com/u-root/u-root))  
-> **Source Version**: `610575b9`  
+> **Source Version**: `93bf83c8`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T16:53:30.245Z  
+> **Timestamp**: 2026-12-02T01:50:36.282Z  
 > **Learning ID**: `learn-github-u-root-u-root`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/u-root-u-root-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/u-root/u-root](https://github.com/u-root/u-root))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T16:53:30.240Z  
+> **Harvest Timestamp**: 2026-12-02T01:50:36.277Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A fully Go userland with Linux bootloaders! u-root can create a one-binary root file system (initramfs) containing a busybox-like set of tools written in Go.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 3091 stars
+- **Stars / Engagement**: 3096 stars
 
 ---
 
@@ -1265,11 +1265,11 @@ func main() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3838** (2026-12-01): **netstat tests fail on linux >= 7.1 due to udplite removal**
+  *Symptoms*: **Describe the bug** Tests fail on linux >= 7.1 because `udplite` has been removed in upstream linux. in general i think udplite functionality should be removed due to this.  **To Reproduce** Run tests on linux >= 7.1  **Expected behavior** Tests succeed  **Additional context** https://hydra.nixos.org/build/352711190/log 
+
 - **Issue #3575** (2026-05-05): **grub: Fedora-Workstation-Live-43-1.6.x86_64.iso won't boot**
   *Symptoms*: Boot fails with: ``` 01. Test this media & start Fedora-Workstation-Live  02. Start Fedora-Workstation-Live  03. Start Fedora-Workstation-Live in basic graphics mode  04. Reboot  05. Enter a LinuxBoot shell Enter an option ('01' is the default, 'e' to edit kernel cmdline):  >    2026/04/17 20:20:10 Failed to load Start Fedora-Workstation-Live: could not load image LinuxImage(   Name: Start Fedora-Workstation-Live   Kernel: file:///tmp/u-root-mounts1744837055/sda/%28$root%29/boot/x86_64/loader/linux   Initrd: file:///tmp/u-root-mounts1744837055/sda/%28$root%29/boot/x86_64/loader/initrd   Cmdline: quiet rhgb root=live:CDLABEL=Fedora-WS-Live-43 rd.live.image console=ttyS0   DTB: <nil> ) : encountered error open /tmp/u-root-mounts1744837055/sda/($root)/boot/x86_64/loader/linux: no such file or directory with "file:///tmp/u-root-mounts1744837055/sda/%28$root%29/boot/x86_64/loader/linux" ```  The issue is pretty straight forward, the linux/initrd lines have prefix "($root)" in grub.cfg. This gets carried across when we prefix the mount url, and breaks the path.  The issue is not limited to Fedora, but other distros too, such as CentOS and openSUSE. But they might also have syslinux configs that work, while Fedora only has grub.  I think it should be an easy fix, just to strip the prefix. Since we already handle alternative "root" when we parse "set" directive (and as I understand, the root prefix is implied anyway when absent).  ie: ``` pkg/boot/grub/grub.go @@ -310,6 +310,7 @@ fun
-
-- **Issue #3493** (2026-01-30): **TestMarshal in ./pkg/boot/bzimage fails on main branch**
-  *Symptoms*: **Describe the bug**  `TestMarshal` in ./pkg/boot/bzimage fails on main branch commit 0be682ef7f03646bda8efa145db53aab9139bc54  **To Reproduce**  OS: Linux Arch: amd64 Go version: go1.24.8 linux/amd64  ``` go test ./pkg/boot/bzimage -run TestMarshal ```  ``` --- FAIL: TestMarshal (1.29s)     bzimage.go:116: Processing 757712 byte image     bzimage.go:128: Header was 616 bytes     bzimage.go:129: magic 48647253 switch 0     bzimage.go:136: RamDisk image 0 size 0     bzimage.go:137: StartSys 1000     bzimage.go:138: Boot type: Not set(0)     bzimage.go:146: SetupSects 30     bzimage.go:155: Kernel offset is 15872 bytes, low1mcode is 15256 bytes     bzimage.go:160: 15256 bytes of BootCode     bzimage.go:177: Uncompress 611116 bytes     bzimage.go:195: Original length of uncompressed kernel is: 7008336     bzimage_decompress.go:31: Stripped reader is of length 611112 bytes     bzimage.go:225: Kernel at 15872, 7008336 bytes     bzimage.go:226: KernelCode size: 7008336     bzimage.go:232: CRC read from image is: 0x00000000     bzimage.go:423: b is 7008336 bytes     bzimage.go:442: Compressed data is 611120 bytes, starts with 0xfd377a585a0000016922de3604c1f0a525d0e0ab03040021011a00003ee79893     bzimage.go:443: Last 16 bytes: 0xa0de64c19be35140030000000001595a     --- FAIL: TestMarshal/basic_bzImage (0.53s)         bzimage_test.go:134: b header is MBRCode:0xea0500c0078cc88ed88ec08ed031e4fbfcbe2d00ac20c07409b40ebb0700cd10ebf231c0cd16cd19eaf0ff00f0557365206120626f6f74206c6f616465722e0
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1286,98 +1286,750 @@ func main() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `610575b9` (2026-11-21)
-**Commit Message**: fusermount: check the caller can write to the mountpoint
+### Incident Patch 1: `bfbfcc68` (2026-11-13)
+**Commit Message**: tools/mkuinitramfs: use one Go toolchain, not two
 
-fusermount drops to the real uid while checking the mountpoint, so it
-is meant to run setuid root, but MountPointOK only checks that the
-caller can chdir into the mountpoint and doMount always passes
-user_id=0,group_id=0. A non-root user can mount a FUSE filesystem they
-serve over any directory they can traverse, such as /etc, and since
-the mount belongs to uid 0, root processes such as su read passwd and
-shadow from that user's daemon.
+Fetching and listing ran exec.Command("go") while the compile ran
+$GOROOT/bin/go through gobusybox's Environ. On most machines those are
+the same binary, which is why nobody noticed.
 
-Like fusermount(1), require a non-root caller to have write access to
-the mountpoint, and to own it if it is sticky, and pass the caller's
-uid and gid in the mount options.
+They differ exactly where doc.go tells you to make them differ. GOROOT
+is baked in when the command is built, so installing with GOTOOLCHAIN
+set gives the compile that toolchain and leaves the fetch and the
+listing on whatever go is in your PATH. On a command built by go1.27.2
+with go1.26.5 first in PATH, 8 of the go invocations took the one from
+PATH. Now none do.
 
-Signed-off-by: Alhuda Khan <[REDACTED_EMAIL]>
+The go command rescues most of this itself, since GOTOOLCHAIN=auto
+makes an older go re-exec a newer one. But GOTOOLCHAIN=local turns that
+off, and a command installed with go install often runs where there is
+no go in PATH at all. That case failed before and works now.
 
-**File**: `cmds/core/fusermount/fusermount.go` (modified, +15/-1)
+One Environ now carries what every phase has to agree on, so GOWORK and
+CGO_ENABLED no longer need os.Setenv. GO111MODULE goes on it because
+GO111MODULE=off in your environment failed the fetch outright.
+
+GOFLAGS still reaches these commands, and a -mod in it fails the
+listing with "inconsistent vendoring". go get will not
+
+**File**: `tools/mkuinitramfs/doc.go` (modified, +4/-0)
 ```diff
-@@ -93,6 +93,20 @@ func MountPointOK(mpt string) error {
- 	if err := os.Chdir(mpt); err != nil {
- 		return err
- 	}
-+	// As in fusermount(1), a non-root user may only mount on a directory
-+	// they can write to, and must own it if it is sticky.
-+	if uid := unix.Getuid(); uid != 0 {
-+		var st unix.Stat_t
-+		if err := unix.Stat(".", &st); err != nil {
-+			return err
-+		}
-+		if st.Mode&unix.S_ISVTX != 0 && int(st.Uid) != uid {
-+			return fmt.Errorf("mountpoint %q not owned by user", mpt)
-+		}
-+		if err := unix.Access(".", unix.W_OK); err != nil {
-+			return fmt.Errorf("user has no write access to mountpoint %q: %w", mpt, err)
-+		}
-+	}
- 
- 	return nil
- }
-@@ -126,7 +140,7 @@ func doMount(fd int) error {
- 	//		return 0;
- 	// Yeah. You get EINVAL if any one of these is not set.
- 	// Docs? what? Docs?
--	return unix.Mount("nodev", ".", "fuse", flags, fmt.Sprintf("rootmode=%o,user_id=0,group_id=0,fd=%d", unix.S_IFDIR, fd))
-+	return unix.Mount("nodev", ".", "fuse", flags, fmt.Sprintf("rootmode=%o,user_id=%d,group_id=%d,fd=%d", unix.S_IFDIR, unix.Getuid(), unix.Getgid(), fd))
- }
- 
- // returnResult returns the result from earlier operations.
+@@ -27,6 +27,10 @@
+ // the command. Setting it when you run the command does nothing, since by
+ // then the type-checker is already compiled in.
+ //
++// The command then uses that toolchain for everything. Fetching, listing and
++// compiling all run the go sitting beside the type-checker, so you need no go
++// in PATH at all, and there is no second toolchain to disagree with this one.
++//
+ // # Arguments
+ //
+ // Each argument is a package pattern, optionally followed by @ and a version
 ```
 
-**File**: `cmds/core/fusermount/fusermount_linux_test.go` (modified, +23/-0)
+**File**: `tools/mkuinitramfs/main.go` (modified, +106/-37)
 ```diff
-@@ -83,6 +83,29 @@ func TestArgs(t *testing.T) {
+@@ -115,6 +115,44 @@ func (p pattern) fetchSpec() string {
+ 	return p.path + "@" + p.query
+ }
+ 
++// buildEnv is the one Go environment every phase of a build shares.
++//
++// Fetching, listing and compiling must agree about which go they are using
++// and what it is looking at, and the way to make them agree is to give them
++// one Environ, not by setting variables on this process. gobusybox builds
++// both its lookups and its compile as append(os.Environ(), env.Env()...), so
++// what is set here reaches the half this file does not run.
++//
++// Using it is also what stops the two halves running different go commands.
++// Environ runs $GOROOT/bin/go, and GOROOT is baked into this binary when it
++// is built, so a mkuinitramfs installed the way doc.go recommends --
++// GOTOOLCHAIN=go1.N go install, has a GOROOT naming that toolchain.
++// exec.Command("go") would fetch and list with whatever go is in PATH, which
++// is the older one the install was meant to avoid.
++//
++//   - GOWORK: a go.work above the temporary directory would otherwise decide
++//     the build list for a module that is not one of its members.
++//   - CGO_ENABLED: the busybox is built without cgo, so discovery has to run
++//     without it too, or a cgo-only command is listed, never built, and left
++//     as an archive symlink pointing at nothing.
++//   - GO111MODULE: the fetching module is a module, and GO111MODULE=off in
++//     the caller's environment otherwise fails the fetch outright with
++//     "modules disabled by GO111MODULE=off".
++//   - Mod: gobusybox passes this to the compile as a -mod argument, where it
++//     beats anything in GOFLAGS. goCmd does the same job by other means.
++//
++// UROOT_SOURCE needs nothing here: it is read only by findpkg.DefaultEnv,
++// and run passes an empty findpkg.Env instead.
++func buildEnv(modDir string) *golang.Environ {
++	return golang.Default(
++		golang.WithWorkingDir(modDir),
++		golang.DisableCGO(),
++		golang.WithGOWORK("off"),
++		golang.WithGO111MODULE("on"),
++		golang.WithMod(golang.ModOnly),
++	)
++}
++
+ // goCmd returns a go command to run against the fetching module.
+ //
+ // Source comes from the module proxy, never from a version control tool.
+@@ -130,45 +168,75 @@ func (p pattern) fetchSpec() string {
+ // GONOPROXY alone is the split `go help private` documents.
+ //
+ // exec uses the last value for a repeated key, so these override the caller's.
+-func goCmd(dir, gocmd string, args ...string) *exec.Cmd {
+-	cmd := exec.Command("go", append([]string{gocmd}, args...)...)
+-	cmd.Dir = dir
+-	cmd.Env = append(os.Environ(),
++func goCmd(env *golang.Environ, gocmd string, args ...string) *exec.Cmd {
++	cmd := env.GoCmd(gocmd, args...)
++	cmd.Env = append(cmd.Env,
+ 		"GONOPROXY=none",
+ 		"GOVCS=*:off",
++		"GOFLAGS="+withoutModFlag(os.Getenv("GOFLAGS")),
+ 	)
+ 	return cmd
+ }
+ 
+-// fixEnvironment sets, for this process, what every go command has to agree
+-// on. gobusybox runs its own lookups and compiles with
+-// append(os.Environ(), ...), so anything set only on the commands here would
+-// not reach them, and the two halves could disagree about which source they
+-// are looking at.
++// preferOwnToolchain puts this binary's own Go toolchain first on PATH.
+ //
+-//   - GOWORK: a go.work above the temporary directory would otherwise decide
+-//     the build list for a module that is not one of its members.
+-//   - UROOT_SOURCE: findpkg rewrites a u-root package path into a file system
+-//     lookup when it is set, which would quietly build a local checkout.
+-//   - CGO_ENABLED: the busybox is built without cgo, so discovery has to run
+-//     without it too, or a cgo-only command is listed, never built, and left
+-//     as an archive symlink pointing at nothing.
+-func fixEnvironment() error {
+-	for k, v := range map[string]string{
+-		"GOWORK":       "off",
+-		"UROOT_SOURCE": "",
+-		"CGO_ENABLED":  "0",
+-	} {
+-		if err := os.Setenv(k, v); err != nil {
+-			return fmt.Errorf("setting %s: %w", k, err)
+-		}
++// Everything this file runs goes through the Environ and so through
++// $GOROOT/bin/go already. gobusybox's package lookup does not: it is
++// go/packages underneath, which runs exec.Command("go"), and exec resolves a
++// bare name against the PATH of *this* process, not the one it is about to
++// pass to the child. No Environ can reach that, so the only way to make the
++// lookup agree with the fetch, the listing and the compile is to put the
++// toolchain's go first.
++//
++// Prepend, do not replace. Environ.Env() replaces PATH outright for its own
++// children, leaving them without /usr/bin, and we do not want that here.
++//
++// It also makes the command work when you have no go at all. $GOPATH/bin is
++// in PATH far more often than a Go toolchain is.
++func preferOwnToolchain(env *golang.Environ) error {
++	if env.GOROOT == "" {
++		return nil
++	}
++	bin := filepath.Join(env.GOROOT, "bin")
++	if path := os.Getenv("PATH"); path != "" {
++		bin += string(os.PathListSeparator) + path
++	}
++	if err := os.Setenv("PAT
+```
+
+**File**: `tools/mkuinitramfs/main_test.go` (modified, +138/-17)
+```diff
+@@ -18,6 +18,7 @@ import (
+ 	"testing"
+ 	"time"
+ 
++	"github.com/u-root/gobusybox/src/pkg/bb/findpkg"
+ 	"github.com/u-root/u-root/pkg/cpio"
+ )
+ 
+@@ -217,7 +218,7 @@ func TestGoCmdKeepsTheFetchOnTheProxy(t *testing.T) {
+ 	t.Setenv("GONOPROXY", "example.com/*")
+ 
+ 	last := map[string]string{}
+-	for _, kv := range goCmd(t.TempDir(), "list").Env {
++	for _, kv := range goCmd(buildEnv(t.TempDir()), "list").Env {
+ 		if k, v, ok := strings.Cut(kv, "="); ok {
+ 			// exec uses the last value for a repeated key.
+ 			last[k] = v
+@@ -246,7 +247,7 @@ func TestCommandsReportsWhatGoListSaid(t *testing.T) {
+ 	if err := os.WriteFile(filepath.Join(dir, "go.mod"), []byte("module \x00bad\ngo 1.27\n"), 0o644); err != nil {
+ 		t.Fatal(err)
+ 	}
+-	_, err := commands(dir, []pattern{{path: "all"}})
++	_, err := commands(buildEnv(dir), []pattern{{path: "all"}})
+ 	if err == nil {
+ 		t.Fatal("commands on an unparseable go.mod succeeded, want an error")
+ 	}
+@@ -390,33 +391,153 @@ func readBackArchive(t *testing.T, o *opts, cmds []string) []cpio.Record {
+ 	return got
+ }
+ 
+-// The settings every go command has to agree on live in the process
+-// environment, not on the commands this file builds.
++// The settings every phase has to agree on live on one Environ, not on this
++// process.
+ //
+-// gobusybox runs its own lookups and compiles with append(os.Environ(), ...),
+-// so anything set only on the commands here would not reach them. UROOT_SOURCE
+-// would then make findpkg build a local checkout; a stray GOWORK would pick a
+-// workspace over the fetched module; and CGO_ENABLED would let discovery list
++// gobusybox runs its own lookups and compiles with append(os.Environ(),
++// env.Env()...), so an Environ reaches the half this file does not run, which
++// is what makes one shared value possible at all. A stray GOWORK would pick a
++// workspace over the fetched module, and CGO_ENABLED would let discovery list
+ // a cgo-only command the build then skips, leaving a symlink to nothing.
+-func TestFixEnvironmentCoversEveryGoCommand(t *testing.T) {
+-	t.Setenv("UROOT_SOURCE", "/somewhere/with/a/checkout")
++func TestOneEnvironCarriesWhatEveryPhaseMustAgreeOn(t *testing.T) {
+ 	t.Setenv("GOWORK", "/somewhere/go.work")
+ 	t.Setenv("CGO_ENABLED", "1")
++	t.Setenv("GO111MODULE", "off")
+ 
+-	if err := fixEnvironment(); err != nil {
+-		t.Fatalf("fixEnvironment: %v", err)
++	last := map[string]string{}
++	for _, kv := range buildEnv(t.TempDir()).Env() {
++		if k, v, ok := strings.Cut(kv, "="); ok {
++			last[k] = v
++		}
+ 	}
+ 	for k, want := range map[string]string{
+-		"UROOT_SOURCE": "",
+-		"GOWORK":       "off",
+-		"CGO_ENABLED":  "0",
++		"GOWORK":      "off",
++		"CGO_ENABLED": "0",
++		"GO111MODULE": "on",
+ 	} {
+-		if got := os.Getenv(k); got != want {
+-			t.Errorf("%s = %q, want %q", k, got, want)
++		if last[k] != want {
++			t.Errorf("Env() has %s=%q, want %q", k, last[k], want)
+ 		}
  	}
  }
  
-+func TestMountPointOKNeedsWriteAccess(t *testing.T) {
-+	if os.Getuid() == 0 {
-+		t.Skip("root may mount on any directory")
-+	}
-+	dir, err := filepath.EvalSymlinks(t.TempDir())
-+	if err != nil {
++// Every phase must run the same go binary.
++//
++// Environ runs $GOROOT/bin/go, and GOROOT is baked in when this binary is
++// built. doc.go tells you to install with GOTOOLCHAIN=go1.N, because the
++// command type-checks in process, and that makes GOROOT the toolchain's own.
++// exec.Command("go") would fetch and list with whatever is in PATH, the older
++// one the install was meant to avoid.
++func TestEveryPhaseRunsTheSameGo(t *testing.T) {
++	// A decoy first on PATH, so this cannot pass merely because the go on
++	// PATH happens to be the same one. It usually is, and that hides the
++	// divergence until someone installs with GOTOOLCHAIN set.
++	decoyDir := t.TempDir()
++	decoy := filepath.Join(decoyDir, "go")
++	if err := os.WriteFile(decoy, []byte("#!/bin/sh\nexit 1\n"), 0o755); err != nil {
 +		t.Fatal(err)
 +	}
-+	ro := filepath.Join(dir, "ro")
-+	if err := os.Mkdir(ro, 0o555); err != nil {
-+		t.Fatal(err)
-+	}
-+	// MountPointOK changes into the mountpoint.
-+	t.Chdir(dir)
++	t.Setenv("PATH", decoyDir+string(os.PathListSeparator)+os.Getenv("PATH"))
 +
-+	if err := MountPointOK(ro); err == nil {
-+		t.Errorf("MountPointOK(%q) = nil, want error for a directory the user cannot write", ro)
++	env := buildEnv(t.TempDir())
++	if env.GOROOT == "" {
++		t.Fatal("GOROOT is empty, so there is no toolchain to prefer")
 +	}
-+	if err := MountPointOK(dir); err != nil {
-+		t.Errorf("MountPointOK(%q) = %v, want nil", dir, err)
++	want := filepath.Join(env.GOROOT, "bin", "go")
++	got := goCmd(env, "list").Path
++	if got == decoy {
++		t.Errorf("go command = %q, the first go on PATH, want the toolchain's %q", got, want)
++	} else if got != want {
++		t.Errorf("go command = %q, want %q", got, want)
 +	}
 +}
 +
- func TestMount(t *testing.T) {
- 	guest.SkipIfNotInVM(t)
++// The package lookup finds go through PATH, so the toolchain has to be first
++// on it.
++//
++// Everything this file runs goes through the Environ and so through
++// $GOROOT/bin/go. gobusybox's lookup is go/packages underneath, which runs
++// exec.Command("go"), and exec resolves a bare name against this process's
++// PATH, not the environment it passes to the child, so an Environ cannot
++// reach it. Over a whole build with a logging go first in PATH: 8 invocations
++// took it before this, 5 with the Environ alone, and 0 with this as well.
++//
++// Prepended, not replacing: Environ.Env() replaces PATH outright for its own
++// children, and doing that to this process would take /usr/bin away from
++// everything else.
++func TestTheToolchainGoesFirstOnPath(t *testing.T) {
++	t.Setenv("PATH", "
+```
+
+---
+
+### Incident Patch 2: `e87d9ab4` (2026-11-12)
+**Commit Message**: tools/mkuinitramfs: fix the archive modes and the error messages
+
+Four fixes from review.
+
+WriteRecordsAndDirs fills in a parent for every record at 0777, and the
+parent of a top level name like init is ".", so the first record of
+every archive chmodded the root. I booted two archives differing only
+in that record: the rootfs is 01777, and the record leaves it 0777, so
+what you lose is the sticky bit. The skeleton already names every
+parent, so nothing needs filling in and WriteRecords will do. The outer
+NewDedupWriter goes too, since cpio.Newc.Writer is already one.
+
+GetRecord takes the mode from the file the linker wrote, so bbin/bb
+arrived as 0777 &^ umask, and MakeReproducible does not normalize Mode.
+With umask 027 no ordinary user in the guest can run it.
+
+Clearing GOPRIVATE was meant to keep the fetch on the proxy, but
+GONOPROXY=none does that by itself. GOPRIVATE is also the default for
+GONOSUMDB, so clearing it sends private module paths to sum.golang.org.
+
+Output puts the diagnosis in ExitError.Stderr and %w prints none of it,
+so a failed go list said "exit status 1" and nothing more. The output
+file is now closed explicitly, and a failed write removes it.
+
+Smaller things
+
+**File**: `.github/workflows/go.yml` (modified, +1/-1)
+```diff
+@@ -50,7 +50,7 @@ jobs:
+       run: go vet -composites=false -mod=mod ./...
  
+     - name: Test
+-      run: "CGO_ENABLED=0 go env && CGO_ENABLED=0 go test -mod=mod  ./pkg/uroot/..."
++      run: "CGO_ENABLED=0 go env && CGO_ENABLED=0 go test -mod=mod  ./pkg/uroot/... ./tools/mkuinitramfs/..."
+ 
+   badbuild:
+     runs-on: ubuntu-latest
+```
+
+**File**: `tools/mkuinitramfs/main.go` (modified, +125/-28)
+```diff
+@@ -5,13 +5,15 @@
+ package main
+ 
+ import (
++	"errors"
+ 	"flag"
+ 	"fmt"
+ 	"log"
+ 	"os"
+ 	"os/exec"
+ 	"path"
+ 	"path/filepath"
++	"slices"
+ 	"strings"
+ 
+ 	"github.com/u-root/gobusybox/src/pkg/bb"
+@@ -33,13 +35,16 @@ type opts struct {
+ // parseArgs turns an argument list into opts, using a FlagSet of its own so
+ // that a test can call run without touching package state.
+ func parseArgs(args []string) (*opts, error) {
++	if len(args) == 0 {
++		return nil, fmt.Errorf("no arguments, not even a command name")
++	}
+ 	name := filepath.Base(args[0])
+ 	fs := flag.NewFlagSet(name, flag.ContinueOnError)
+ 	o := &opts{}
+ 	fs.StringVar(&o.output, "o", "initramfs.cpio", "Path to write the initramfs to")
+ 	fs.StringVar(&o.initCmd, "initcmd", "init", "Command to symlink /init to, or empty for none")
+ 	fs.StringVar(&o.defaultSh, "defaultsh", "gosh", "Command to symlink /bin/sh to, or empty for none")
+-	fs.StringVar(&o.nameserver, "nameserver", "8.8.8.8", "Nameserver to write into /etc/resolv.conf")
++	fs.StringVar(&o.nameserver, "nameserver", "8.8.8.8", "Nameserver to write into /etc/resolv.conf, or empty for no resolv.conf")
+ 	fs.BoolVar(&o.keepTmp, "keep-tmp", false, "Keep the fetching module and generated source")
+ 	if err := fs.Parse(args[1:]); err != nil {
+ 		return nil, err
+@@ -48,7 +53,11 @@ func parseArgs(args []string) (*opts, error) {
+ 		return nil, fmt.Errorf("usage: %s [flags] <pattern>[@version]...\n\ne.g. %s github.com/u-root/u-root/cmds/core/...@latest", name, name)
+ 	}
+ 	for _, arg := range fs.Args() {
+-		o.patterns = append(o.patterns, parsePattern(arg))
++		p, err := parsePattern(arg)
++		if err != nil {
++			return nil, err
++		}
++		o.patterns = append(o.patterns, p)
+ 	}
+ 	return o, nil
+ }
+@@ -63,7 +72,7 @@ const synthModulePath = "mkuinitramfs.u-root.com/fetch"
+ // the host having zoneinfo. This is copied from mkuimage, not retyped. An
+ // earlier hand-written copy did not parse, and nothing says so at runtime:
+ // Go falls back to UTC in silence.
+-var gmt0 = "TZif2\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00GMT\x00\x00\x00TZif2\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x04\xf8\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00GMT\x00\x00\x00\nGMT0\n"
++const gmt0 = "TZif2\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00GMT\x00\x00\x00TZif2\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x01\x00\x00\x00\x04\xf8\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00GMT\x00\x00\x00\nGMT0\n"
+ 
+ // pattern is one command-line argument, split into the part naming packages
+ // and the part naming a version.
+@@ -77,12 +86,25 @@ type pattern struct {
+ // A Go package path cannot contain "@", so everything after the last one is
+ // the query. Split on the last, not the first, or a path with a major
+ // version suffix like gopkg.in/yaml.v2 loses half of itself.
+-func parsePattern(arg string) pattern {
++//
++// We refuse an argument starting with "-". go get would read it as a flag of
++// its own, so a typo becomes an option to a subprocess you did not know was
++// there.
++func parsePattern(arg string) (pattern, error) {
+ 	p := pattern{path: strings.TrimSpace(arg)}
+ 	if i := strings.LastIndex(p.path, "@"); i >= 0 {
+ 		p.path, p.query = p.path[:i], p.path[i+1:]
++		if p.query == "" {
++			return pattern{}, fmt.Errorf("%q has an empty version query after \"@\"", arg)
++		}
++	}
++	if p.path == "" {
++		return pattern{}, fmt.Errorf("%q names no package", arg)
+ 	}
+-	return p
++	if strings.HasPrefix(p.path, "-") {
++		return pattern{}, fmt.Errorf("%q starts with \"-\": a pattern is a package path, not a flag", arg)
++	}
++	return p, nil
+ }
+ 
+ // fetchSpec is the argument `go get` is given for this pattern.
+@@ -97,18 +119,22 @@ func (p pattern) fetchSpec() string {
+ //
+ // Source comes from the module proxy, never from a version control tool.
+ // GOVCS is what establishes that: it refuses the fetch whatever the proxy is,
+-// and names the rule rather than a missing tool. GOPRIVATE and GONOPROXY are
+-// cleared because both name paths that bypass the proxy and both are read from
+-// the caller's environment. GOPROXY is deliberately left alone, so a caller
+-// with a mirror or an offline cache keeps it.
++// and names the rule, not a missing tool. GONOPROXY=none sends every module
++// through the proxy, including the ones GOPRIVATE marks private.
++// GOPROXY is deliberately left alone, so a caller with a mirror or an offline
++// cache keeps it.
++//
++// GOPRIVATE is left alone too, because it is the default for GONOSUMDB as
++// well as for GONOPROXY: clearing it would send a private
+```
+
+**File**: `tools/mkuinitramfs/main_test.go` (modified, +247/-13)
+```diff
+@@ -6,10 +6,15 @@ package main
+ 
+ import (
+ 	"bytes"
++	"errors"
++	"flag"
++	"io"
+ 	"log"
+ 	"os"
++	"path"
+ 	"path/filepath"
+ 	"strings"
++	"syscall"
+ 	"testing"
+ 	"time"
+ 
+@@ -32,21 +37,49 @@ func TestParsePatternSplitsOnTheLastAt(t *testing.T) {
+ 		{"gopkg.in/yaml.v2@v2.4.0", "gopkg.in/yaml.v2", "v2.4.0"},
+ 		{"  example.com/m@latest  ", "example.com/m", "latest"},
+ 	} {
+-		got := parsePattern(tt.in)
++		got, err := parsePattern(tt.in)
++		if err != nil {
++			t.Errorf("parsePattern(%q): %v", tt.in, err)
++			continue
++		}
+ 		if got.path != tt.path || got.query != tt.query {
+ 			t.Errorf("parsePattern(%q) = {%q, %q}, want {%q, %q}", tt.in, got.path, got.query, tt.path, tt.query)
+ 		}
+ 	}
+ }
+ 
++// A pattern that is not a package path has to be refused here, because go get
++// and go list would read a leading "-" as a flag of their own.
++func TestParsePatternRefusesWhatIsNotAPackagePath(t *testing.T) {
++	for _, in := range []string{
++		"",
++		"   ",
++		// An empty query: `go get pkg@` is not what anyone means.
++		"example.com/m@",
++		// A flag. go get would act on it, not reject it.
++		"-tags=foo",
++		"--",
++	} {
++		if got, err := parsePattern(in); err == nil {
++			t.Errorf("parsePattern(%q) = %+v, want an error", in, got)
++		}
++	}
++}
++
+ // fetchSpec puts the pattern back together for `go get`, and must not leave a
+ // bare "@" when no version was asked for.
+ func TestFetchSpecOmitsAnEmptyQuery(t *testing.T) {
+-	if got := parsePattern("example.com/m").fetchSpec(); got != "example.com/m" {
+-		t.Errorf("fetchSpec with no query = %q, want %q", got, "example.com/m")
+-	}
+-	if got := parsePattern("example.com/m@v1.2.3").fetchSpec(); got != "example.com/m@v1.2.3" {
+-		t.Errorf("fetchSpec with a query = %q, want %q", got, "example.com/m@v1.2.3")
++	for _, tt := range []struct{ in, want string }{
++		{"example.com/m", "example.com/m"},
++		{"example.com/m@v1.2.3", "example.com/m@v1.2.3"},
++	} {
++		p, err := parsePattern(tt.in)
++		if err != nil {
++			t.Fatalf("parsePattern(%q): %v", tt.in, err)
++		}
++		if got := p.fetchSpec(); got != tt.want {
++			t.Errorf("fetchSpec(%q) = %q, want %q", tt.in, got, tt.want)
++		}
+ 	}
+ }
+ 
+@@ -170,8 +203,15 @@ func TestSkeletonCarriesTheExpectedDeviceNodes(t *testing.T) {
+ 	}
+ }
+ 
+-// goCmd must keep the fetch on the module proxy. GOPRIVATE and GONOPROXY both
+-// name paths that bypass it and both are read from the caller's environment.
++// goCmd must keep the fetch on the module proxy, without disturbing the
++// caller's idea of which of its modules are private.
++//
++// GONOPROXY=none is what sends every module through the proxy. GOPRIVATE has
++// to survive, because it is the default for GONOSUMDB as well: clearing it
++// sends a private module path to sum.golang.org, which leaks the name and
++// then fails the fetch with a 404. That split is what `go help private`
++// documents, and `go env GONOSUMDB` reports GOPRIVATE's value when GONOSUMDB
++// is unset.
+ func TestGoCmdKeepsTheFetchOnTheProxy(t *testing.T) {
+ 	t.Setenv("GOPRIVATE", "example.com/*")
+ 	t.Setenv("GONOPROXY", "example.com/*")
+@@ -183,16 +223,173 @@ func TestGoCmdKeepsTheFetchOnTheProxy(t *testing.T) {
+ 			last[k] = v
+ 		}
+ 	}
+-	for _, k := range []string{"GOPRIVATE", "GONOPROXY"} {
+-		if last[k] != "" {
+-			t.Errorf("%s = %q, want it cleared", k, last[k])
++	for k, want := range map[string]string{
++		"GONOPROXY": "none",
++		"GOVCS":     "*:off",
++		"GOPRIVATE": "example.com/*",
++	} {
++		if last[k] != want {
++			t.Errorf("%s = %q, want %q", k, last[k], want)
+ 		}
+ 	}
+-	if last["GOVCS"] != "*:off" {
+-		t.Errorf("GOVCS = %q, want %q", last["GOVCS"], "*:off")
++}
++
++// A failed `go list` has to say why it failed.
++//
++// Output puts the diagnosis in ExitError.Stderr, and %w prints none of it, so
++// wrapping the error alone reports a bare "exit status 1" for every cause
++// there is.
++func TestCommandsReportsWhatGoListSaid(t *testing.T) {
++	dir := t.TempDir()
++	// A go.mod the go command cannot parse: module-level, so -e does not
++	// tolerate it the way it tolerates an unbuildable package.
++	if err := os.WriteFile(filepath.Join(dir, "go.mod"), []byte("module \x00bad\ngo 1.27\n"), 0o644); err != nil {
++		t.Fatal(err)
++	}
++	_, err := commands(dir, []pattern{{path: "all"}})
++	if err == nil {
++		t.Fatal("commands on an unparseable go.mod succeeded, want an error")
++	}
++	if !strings.Contains(err.Error(), "go.mod") {
++		t.Errorf("error = %q, want it to carry what go list wrote to stderr", err)
+ 	}
+ }
+ 
++// The archive must name every parent directory before whatever sits in it,
++// and must not name "." at all.
++//
++// Linux will not create intermediate directories for an initramfs, so a
++// record whose parent never appears is silently dropped. The usual answer is
++// cpio.WriteRecordsAndDirs. But it fills them at 0777, and the parent of a
++// top level name like "init" is ".", so every archive would open by chmodding
++// the root it unpacks into, taking it from the kernel's 01777 to 0777 and
++// losing the sticky bit. The skeleton carries
+```
+
+---
+
+### Incident Patch 3: `2b52db0d` (2026-11-11)
+**Commit Message**: tools/mkuinitramfs: add doc.go
+
+The package comment moves to doc.go and grows. main.go keeps its
+licence header.
+
+Installing comes first, because it is what bites. The command
+type-checks your source in process, so the Go it was built with has to
+be at least as new as the Go your modules declare. GOTOOLCHAIN picks
+that when you build the command. Setting it when you run the command
+does nothing, which is the obvious thing to try.
+
+Four failures get a section each, titled by what is wrong and opening
+with the message you are looking at, so you can find them by searching
+for what you see.
+
+I ran every example. perkeep's cmd/pk gives a 22 MB archive, and
+cmd/... gives 64 MB.
+
+Authored by Claude.
+
+Signed-off-by: Ron Minnich <[REDACTED_EMAIL]>
+
+**File**: `tools/mkuinitramfs/doc.go` (added, +115/-0)
+```diff
+@@ -0,0 +1,115 @@
++// Copyright 2026 the u-root Authors. All rights reserved
++// Use of this source code is governed by a BSD-style
++// license that can be found in the LICENSE file.
++
++// Command mkuinitramfs builds a u-root initramfs from the Go module cache,
++// without a source checkout.
++//
++//	mkuinitramfs -o initramfs.cpio github.com/u-root/u-root/cmds/core/...@v0.16.0
++//
++// It writes a module requiring what you named. That module stands in for the
++// checkout. It holds no source, only the go.mod and go.sum saying what your
++// patterns resolved to, and that is enough for the go command to list the
++// packages and build them. The source stays in the module cache.
++//
++// The archive uses u-root's own pkg/cpio, so fixes that land there reach this
++// tool.
++//
++// # Installing
++//
++// This command type-checks your source in process, so the Go it was built
++// with has to be at least as new as the Go your modules declare. Build it
++// with a current toolchain:
++//
++//	GOTOOLCHAIN=go1.27.2 go install github.com/u-root/u-root/tools/mkuinitramfs@latest
++//
++// GOTOOLCHAIN matters here and nowhere else. It picks the Go that compiles
++// the command. Setting it when you run the command does nothing, since by
++// then the type-checker is already compiled in.
++//
++// # Arguments
++//
++// Each argument is a package pattern, optionally followed by @ and a version
++// query. The query is anything the go command takes: a version, a branch, a
++// commit, or latest.
++//
++//	mkuinitramfs -o initramfs.cpio \
++//		github.com/u-root/u-root/cmds/core/...@v0.16.0
++//
++// Name commands from other modules and they are built into the same binary
++// and linked into /bbin like any other:
++//
++//	mkuinitramfs -o initramfs.cpio \
++//		github.com/u-root/u-root/cmds/core/...@main \
++//		golang.org/x/tools/gopls@latest
++//
++//	mkuinitramfs -o initramfs.cpio \
++//		github.com/u-root/u-root/cmds/core/...@main \
++//		github.com/microsoft/typescript-go/cmd/tsgo@latest
++//
++// A trailing /... takes a whole subtree, and that costs more than it looks.
++// Against the same cmds/core, perkeep's cmd/pk gives a 22 MB archive and
++// cmd/... gives 64 MB, since five more commands come with it:
++//
++//	mkuinitramfs -o initramfs.cpio \
++//		github.com/u-root/u-root/cmds/core/...@main \
++//		perkeep.org/cmd/pk@latest
++//
++// # When it goes wrong
++//
++// These four account for most of what people hit. The first three are not
++// this command refusing to work. They are the Go build rules showing through.
++//
++// # The command itself is too old
++//
++//	package requires newer Go version go1.27 (application built with go1.26)
++//
++// "application" means mkuinitramfs, not the package it is building. Check
++// what it was built with and what it carries, then rebuild it:
++//
++//	go version ./mkuinitramfs
++//	go version -m ./mkuinitramfs
++//
++// Running it under a newer GOTOOLCHAIN will not help, for the reason under
++// Installing. Usually the binary is just old.
++//
++// # A module in the build declares an old Go version
++//
++//	implicit function instantiation requires go1.18 or later
++//
++// Or any other language version error in a module you did not name. That
++// module declares an old go directive and its own source has outgrown it.
++// You usually see this when one argument drags a shared dependency up: the go
++// command takes the highest version anything asks for, and a module pinned to
++// an old language version cannot always compile against it.
++//
++// The go command rejects the same combination and says so more clearly, so
++// ask it. Build with -keep-tmp, then in the module it kept:
++//
++//	go build <the package named in the error>
++//
++// It names the language version it used. Then pick versions that agree: a
++// newer version of the module with the old directive, or an older version of
++// whatever dragged it up.
++//
++// # A build that worked yesterday now fails
++//
++// @latest means the newest semver tag, not the tip of the default branch. If
++// a repository's newest tag is months behind main, you get the tag, with
++// whatever dependencies it had then. Use @main if you want the branch.
++//
++//	go list -m github.com/u-root/u-root@latest
++//	go list -m github.com/u-root/u-root@main
++//
++// These print different versions whenever the tag is not the tip. Only when a
++// module has no tags at all does @latest mean the tip.
++//
++// # The archive has no init
++//
++//	cannot link /init to "init": no such command was built
++//
++// Nothing would run. u-root's cmds/core provides init, and patterns naming
++// only other modules do not. Add a pattern that supplies it, name a different
++// command with -initcmd, or pass -initcmd= to leave /init out. The same goes
++// for -defaultsh and /bin/sh.
++package main
+```
+
+**File**: `tools/mkuinitramfs/main.go` (modified, +0/-14)
+```diff
+@@ -2,20 +2,6 @@
+ // Use of this source code is governed by a BSD-style
+ // license that can be found in the LICENSE file.
+ 
+-// Command mkuinitramfs builds a u-root initramfs from the Go module cache,
+-// without a source checkout.
+-//
+-//	mkuinitramfs -o initramfs.cpio github.com/u-root/u-root/cmds/core/...@v0.16.0
+-//
+-// It writes a module whose only purpose is to require what the patterns name,
+-// which is what turns a package pattern into the module that provides it.
+-// That module stands in for the checkout: it holds no source, only the go.mod
+-// and go.sum recording what the patterns resolved to, which is enough for the
+-// go command to list the packages and build them. The source stays in the
+-// module cache.
+-//
+-// The archive is assembled with u-root's own pkg/cpio rather than a copy of
+-// it, so the fixes that land there reach this tool.
+ package main
+ 
+ import (
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3857** (closed): build(deps): bump html-minifier and @cagov/11ty-build-system in /website (@dependabot[bot])
+- **PR #3855** (2026-12-01): netstat: list no UDP-Lite sockets when the kernel has no UDP-Lite (@ifaizk5)
+- **PR #3854** (closed): build(deps): bump glob and eleventy-plugin-svg-sprite in /website (@dependabot[bot])
+- **PR #3852** (2026-12-01): ci: Add Dockerfile to build RISC-V 64 UniversalPayload FIT image (@AjanZhong)
 - **PR #3851** (2026-11-23): fusermount: check the caller can write to the mountpoint (@alhudz)
 - **PR #3848** (2026-11-20): gzip: don't overwrite or follow an existing output file (@alhudz)
-- **PR #3841** (2026-11-17): vendor: update compress (@binjip978)
-- **PR #3840** (2026-11-16): CI: fix tests.yml after ubuntu-latest moved to ubuntu-26.04 (@brho)
-- **PR #3839** (2026-11-16): vfile: skip revoked and non-signing keys in GetRSAKeysFromRing (@alhudz)
-- **PR #3837** (2026-11-16): mount9p: verify the server host key over ssh (@alhudz)
 
 ---
 
@@ -1397,42 +2049,31 @@ Signed-off-by: Alhuda Khan <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fusermount: check the caller can write to the mountpoint
+## X. tools/mkuinitramfs: use one Go toolchain, not two
 
 **RULE**:
-When implementing operations in `cmds/core/fusermount/fusermount.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tools/mkuinitramfs/doc.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in u-root/u-root. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `610575b9`: fusermount: check the caller can write to the mountpoint. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bfbfcc68`: tools/mkuinitramfs: use one Go toolchain, not two. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmds/core/fusermount/fusermount.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/mkuinitramfs/doc.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// As in fusermount(1), a non-root user may only mount on a directory
-	// they can write to, and must own it if it is sticky.
-	if uid := unix.Getuid(); uid != 0 {
-		var st unix.Stat_t
-		if err := unix.Stat(".", &st); err != nil {
-			return err
-		}
-		if st.Mode&unix.S_ISVTX != 0 && int(st.Uid) != uid {
-			return fmt.Errorf("mountpoint %q not owned by user", mpt)
-		}
-		if err := unix.Access(".", unix.W_OK); err != nil {
-			return fmt.Errorf("user has no write access to mountpoint %q: %w", mpt, err)
-		}
-	}
-	return unix.Mount("nodev", ".", "fuse", flags, fmt.Sprintf("rootmode=%o,user_id=%d,group_id=%d,fd=%d", unix.S_IFDIR, unix.Getuid(), unix.Getgid(), fd))
+// The command then uses that toolchain for everything. Fetching, listing and
+// compiling all run the go sitting beside the type-checker, so you need no go
+// in PATH at all, and there is no second toolchain to disagree with this one.
+//
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	return unix.Mount("nodev", ".", "fuse", flags, fmt.Sprintf("rootmode=%o,user_id=0,group_id=0,fd=%d", unix.S_IFDIR, fd))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `610575b9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bfbfcc68` are properly handled with clean fallback behavior.

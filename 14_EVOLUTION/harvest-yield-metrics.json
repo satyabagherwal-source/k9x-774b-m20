@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T01:40:40.303Z",
-  "total_cycles_completed": 14394,
-  "total_learnings_persisted": 14394,
-  "total_rules_promoted": 12648,
+  "last_updated": "2026-12-02T01:50:37.649Z",
+  "total_cycles_completed": 14396,
+  "total_learnings_persisted": 14396,
+  "total_rules_promoted": 12649,
   "history": [
-    {
-      "timestamp": "2026-12-01T13:03:16.684Z",
-      "repository": "RightNowAI/duplex-v0",
-      "learningId": "learn-huggingface-rightnowai-duplex-v0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T13:03:19.196Z",
-      "repository": "Qwen/Qwen-Image-2.1",
-      "learningId": "learn-huggingface-qwen-qwen-image-2-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T13:03:31.640Z",
       "repository": "pingcap/tidb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T01:40:40.303Z",
       "repository": "ydb-platform/ydb",
       "learningId": "learn-github-ydb-platform-ydb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T01:50:35.646Z",
+      "repository": "Qwen/Qwen3-VL-8B-Instruct",
+      "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T01:50:37.649Z",
+      "repository": "u-root/u-root",
+      "learningId": "learn-github-u-root-u-root",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

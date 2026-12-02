@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T01:41:20.632Z",
+  "last_updated": "2026-12-02T01:50:49.624Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-2Z46",
+      "id": "CD-YO7O",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-2Z46-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-YO7O-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -91905,6 +91905,35 @@
       "source_repo": "ydb-platform-ydb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-AF6B6D-lost-evblock-after-rolling-vdisk-wipe.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-YMY6",
+      "directive_title": "tools/mkuinitramfs: use one Go toolchain, not two",
+      "source_repo": "u-root-u-root-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YMY6-tools-mkuinitramfs-use-one-go-toolchain-not-two.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-C3A93A",
+      "directive_title": "tools/mkuinitramfs: use one Go toolchain, not two",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "u-root-u-root",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C3A93A-tools-mkuinitramfs-use-one-go-toolchain-.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-41C3DD",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-41C3DD-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-02"
     }
   ]
