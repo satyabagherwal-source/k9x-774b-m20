@@ -15274,3 +15274,6 @@
 | `CYCLE-20261202-ES82` | `2026-12-02T06:15:17.858Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11719` | Yes (`383031e6...`) |
 | `CYCLE-20261202-QODL` | `2026-12-02T06:24:32.745Z` | `LoyalAI/Underdog-Saluki-27B-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md` | Yes (`99c278ad...`) |
 | `CYCLE-20261202-QPXT` | `2026-12-02T06:24:34.769Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11720` | Yes (`e7f5df13...`) |
+| `CYCLE-20261202-473N` | `2026-12-02T06:35:03.539Z` | `Qwen/Qwen-Image-2.1-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-turbo-learnings.md` | Yes (`80bc0009...`) |
+| `CYCLE-20261202-4CGP` | `2026-12-02T06:35:10.489Z` | `microsoft/react-native-windows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11721` | Yes (`1cf5fb5a...`) |
+| `CYCLE-20261202-4I81` | `2026-12-02T06:35:17.953Z` | `run-llama/llama_index` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11722` | Yes (`61081b89...`) |

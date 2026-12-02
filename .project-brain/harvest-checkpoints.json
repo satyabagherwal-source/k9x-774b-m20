@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T06:24:34.783Z",
+  "last_updated": "2026-12-02T06:35:17.970Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1820,14 +1820,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen-image-2-1-turbo",
-      "content_hash": "e00acf3269a80975550e801c3bd991dd37440f8521a38ba7a263fb8f0bc9c80d",
-      "verified_at": "2026-11-30T21:45:24.883Z",
+      "content_hash": "80bc00093401177b39a90da02d991ff5f38161c6065dcd86adb201a771144db0",
+      "verified_at": "2026-12-02T06:35:03.556Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T21:45:24.883Z"
+      "last_updated": "2026-12-02T06:35:03.556Z"
     },
     "Phocinae/Phocinae-Largha-150M-v1": {
       "repository": "Phocinae/Phocinae-Largha-150M-v1",
@@ -9906,14 +9906,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-run-llama-llama_index",
-      "content_hash": "0a9c710714aee401d64eab89fa8018f6850178f8fc919bcebfb3e9c02e78518c",
-      "verified_at": "2026-12-01T11:20:06.554Z",
+      "content_hash": "61081b8900fc2e1265171f9f185c7178427a9944ebc2eb5d1d7eb7bec9c3d646",
+      "verified_at": "2026-12-02T06:35:17.969Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T11:20:06.554Z"
+      "last_updated": "2026-12-02T06:35:17.969Z"
     },
     "vercel-labs/opensrc": {
       "repository": "vercel-labs/opensrc",
@@ -11346,14 +11346,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-react-native-windows",
-      "content_hash": "29bcb9f7dfc0c836ef696e2aff2af92d501e147c18a22c9147add220ba90b962",
-      "verified_at": "2026-11-30T21:54:47.813Z",
+      "content_hash": "1cf5fb5a05f0859010b1539b7719c83486481c1e0bffe09ad239721b496efe42",
+      "verified_at": "2026-12-02T06:35:10.505Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T21:54:47.813Z"
+      "last_updated": "2026-12-02T06:35:10.505Z"
     },
     "paradedb/paradedb": {
       "repository": "paradedb/paradedb",

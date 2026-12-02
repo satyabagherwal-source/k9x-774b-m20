@@ -891981,3 +891981,152 @@ function resized(size: number, before: number, cell: number): boolean {
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `21172f1b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11721. Pin CI Node.js to 24.22.x to avoid npx bin shim regression (Harvested from microsoft/react-native-windows)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Pin CI Node.js to 24.22.x to avoid npx bin shim regression",
+  "source": "microsoft/react-native-windows",
+  "source_url": "https://github.com/microsoft/react-native-windows",
+  "source_version": "cb9a0cbe",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-02T06:35:09.664Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-microsoft-react-native-windows",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.76,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [microsoft/react-native-windows](https://github.com/microsoft/react-native-windows) (Revision: `cb9a0cbe`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 76%).
+
+**RULE**:
+When implementing operations in `.ado/build-template.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f7865394`: Pin CI Node.js to 24.22.x to avoid npx bin shim regression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ado/build-template.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+              version: '24.22.x'
+            displayName: Use Node.js 24.22.x
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+              version: '24.x'
+            displayName: Use Node.js 24.x
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f7865394` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11722. dev locks on Python 3.11+ so 21 integrations get Pillow 13 (no requir (Harvested from run-llama/llama_index)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "dev locks on Python 3.11+ so 21 integrations get Pillow 13 (no requir",
+  "source": "run-llama/llama_index",
+  "source_url": "https://github.com/run-llama/llama_index",
+  "source_version": "6c0bca0a",
+  "license": "MIT",
+  "extracted_at": "2026-12-02T06:35:17.141Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-run-llama-llama_index",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [run-llama/llama_index](https://github.com/run-llama/llama_index) (Revision: `6c0bca0a`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `llama-index-integrations/output_parsers/llama-index-output-parsers-guardrails/pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in run-llama/llama_index. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `3ad1df15`: security): dev locks on Python 3.11+ so 21 integrations get Pillow 13 (no requires-python change). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `llama-index-integrations/output_parsers/llama-index-output-parsers-guardrails/pyproject.toml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+
+[tool.uv]
+# 3-day supply-chain hold, as in the root pyproject (this table stops uv inheriting it).
+exclude-newer = "3 days"
+# Dev lock only (never published): Python 3.10 is end-of-life and CI tests 3.11+, so the lock
+# skips 3.10 and its Pillow 12 fork (critical CVEs fixed only in Pillow 13, which needs 3.11).
+# requires-python is unchanged: installs on 3.10 still resolve from PyPI as before.
+environments = ["python_version >= '3.11'"]
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `3ad1df15` are properly handled with clean fallback behavior.

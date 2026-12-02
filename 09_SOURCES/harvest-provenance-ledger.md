@@ -15307,3 +15307,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2744de5d` | Multi-dimensional audit evidence | 2026-12-02T06:15:17.861Z |
 | `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-02T06:24:32.750Z |
 | `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `1510a52e` | Multi-dimensional audit evidence | 2026-12-02T06:24:34.774Z |
+| `learn-huggingface-qwen-qwen-image-2-1-turbo` | `https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-02T06:35:03.545Z |
+| `learn-github-microsoft-react-native-windows` | `https://github.com/microsoft/react-native-windows` | `cb9a0cbe` | Multi-dimensional audit evidence | 2026-12-02T06:35:10.494Z |
+| `learn-github-run-llama-llama_index` | `https://github.com/run-llama/llama_index` | `6c0bca0a` | Multi-dimensional audit evidence | 2026-12-02T06:35:17.958Z |

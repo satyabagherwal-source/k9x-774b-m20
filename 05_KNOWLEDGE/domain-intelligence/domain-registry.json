@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T06:24:46.020Z",
+  "last_updated": "2026-12-02T06:35:27.442Z",
   "total_records": 3139,
   "domains": {
     "A": {
@@ -20137,8 +20137,8 @@
       "title": "Technical Construction Intelligence: run-llama/llama_index Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-run-llama-llama_index-technical-construction-intelligence-run-llama-llama_index-.md",
       "repository": "run-llama/llama_index",
-      "content_hash": "07c13b169f89ff992f5610a5dc46d791d6a4bf513b100c0304c422e543b92af4",
-      "created_at": "2026-12-01T11:20:07.251Z"
+      "content_hash": "cf6c93515fe0f49476d4e54b9f16716a685a87ce05cf6cc22e515832877b118c",
+      "created_at": "2026-12-02T06:35:18.636Z"
     },
     "domain_intelligence-design-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-core-invariants",
@@ -20692,8 +20692,8 @@
       "title": "Technical Construction Intelligence: microsoft/react-native-windows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-technical-construction-intelligence-microsoft-rea.md",
       "repository": "microsoft/react-native-windows",
-      "content_hash": "307ff20059d2685de0ce12b8a45275cb9789d55f4a14b00c6389940c1ce189d4",
-      "created_at": "2026-11-30T21:54:48.456Z"
+      "content_hash": "b31f612ff476a071f588a94c61301b077dd112e9d5f6d3c6dbacb32c4d6f3c0f",
+      "created_at": "2026-12-02T06:35:11.176Z"
     },
     "DOM-D-31A60A1E": {
       "record_id": "DOM-D-31A60A1E",
@@ -20794,8 +20794,8 @@
       "title": "Technical Construction Intelligence: microsoft-react-native-windows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-react-native-windows-learnings-technical-construction-intelligence-mic.md",
       "repository": "microsoft-react-native-windows-learnings",
-      "content_hash": "96e89e34e6d6399aa8be37ddd4cf2a5134aefe569bf0f29b420e316204199fed",
-      "created_at": "2026-11-30T21:54:55.151Z"
+      "content_hash": "05c9f6f260723c9d0e0e6b718e110db1f6bb176904031e7ab1674c68c7a3cb96",
+      "created_at": "2026-12-02T06:35:24.051Z"
     },
     "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-openmoss-team-moss-image-base-core-invariants",
@@ -34296,8 +34296,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1-Turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-turbo-research-knowledge-intelligence-qwen-qwen-image-2-1.md",
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
-      "content_hash": "d88e62395b3d7882050b32478c8d5e8f4f4bf1df4e76d247150389ea105ac38b",
-      "created_at": "2026-11-30T21:45:25.159Z"
+      "content_hash": "af9d49d6205e866d0d0a46e1ce65a5363c9ab044b7fd9b70c94d8bc6b835dcb8",
+      "created_at": "2026-12-02T06:35:03.907Z"
     },
     "DOM-D-8C81E436": {
       "record_id": "DOM-D-8C81E436",
@@ -34347,8 +34347,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-turbo-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen-image-2.1-turbo-learnings",
-      "content_hash": "287a6d16572fd9983b74a9df0a9ae28565bf0cffb3b846176ca64fcbd43ab61e",
-      "created_at": "2026-11-30T21:45:36.829Z"
+      "content_hash": "0d0c495aa16a0901d218a41b3d6356761ea764f78894c371a6fa743c0fa5079f",
+      "created_at": "2026-12-02T06:35:22.482Z"
     },
     "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-vectifyai-pageindex-learnings-core-invariant",
@@ -52821,8 +52821,8 @@
       "title": "Technical Construction Intelligence: run-llama-llama_index-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-run-llama-llama_index-learnings-technical-construction-intelligence-run-llama-ll.md",
       "repository": "run-llama-llama_index-learnings",
-      "content_hash": "da8a1591f9791b652370de0376fb3290bd88f01200d0851b1604c52f0d1797e6",
-      "created_at": "2026-12-01T11:20:39.628Z"
+      "content_hash": "dfa43a5bbd34620cc209b6353f59fc456f67725e0bc0af52ba94ddd86b56e659",
+      "created_at": "2026-12-02T06:35:27.442Z"
     },
     "domain_intelligence-quality-verification-intelligence-baai-bge-small-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-baai-bge-small-en-v1-5-core-invariants",

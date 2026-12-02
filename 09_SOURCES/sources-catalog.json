@@ -375,8 +375,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo",
     "sourceVersion": "hf-qwen-qwen-image-2.1-turbo",
     "license": "Open-Source",
-    "contentHash": "e00acf3269a80975550e801c3bd991dd37440f8521a38ba7a263fb8f0bc9c80d",
-    "lastHarvestedAt": "2026-11-30T21:45:24.874Z",
+    "contentHash": "80bc00093401177b39a90da02d991ff5f38161c6065dcd86adb201a771144db0",
+    "lastHarvestedAt": "2026-12-02T06:35:03.545Z",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1-turbo"
   },
   "hf-xingchen-agi-xing4.0-29b-a4b": {
@@ -6553,10 +6553,10 @@
     "repository": "run-llama/llama_index",
     "platform": "github",
     "sourceUrl": "https://github.com/run-llama/llama_index",
-    "sourceVersion": "cc0d8ed3",
+    "sourceVersion": "6c0bca0a",
     "license": "MIT",
-    "contentHash": "0a9c710714aee401d64eab89fa8018f6850178f8fc919bcebfb3e9c02e78518c",
-    "lastHarvestedAt": "2026-12-01T11:20:06.543Z",
+    "contentHash": "61081b8900fc2e1265171f9f185c7178427a9944ebc2eb5d1d7eb7bec9c3d646",
+    "lastHarvestedAt": "2026-12-02T06:35:17.958Z",
     "learningId": "learn-github-run-llama-llama_index"
   },
   "vercel-labs-opensrc": {
@@ -7533,10 +7533,10 @@
     "repository": "microsoft/react-native-windows",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/react-native-windows",
-    "sourceVersion": "09cae24a",
+    "sourceVersion": "cb9a0cbe",
     "license": "NOASSERTION",
-    "contentHash": "29bcb9f7dfc0c836ef696e2aff2af92d501e147c18a22c9147add220ba90b962",
-    "lastHarvestedAt": "2026-11-30T21:54:47.804Z",
+    "contentHash": "1cf5fb5a05f0859010b1539b7719c83486481c1e0bffe09ad239721b496efe42",
+    "lastHarvestedAt": "2026-12-02T06:35:10.494Z",
     "learningId": "learn-github-microsoft-react-native-windows"
   },
   "paradedb-paradedb": {

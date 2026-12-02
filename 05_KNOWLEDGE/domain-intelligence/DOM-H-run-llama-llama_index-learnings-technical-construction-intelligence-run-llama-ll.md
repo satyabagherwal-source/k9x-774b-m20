@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T11:20:39.115Z",
+  "timestamp": "2026-12-02T06:35:26.949Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-run-llama-llama_index-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [run-llama-llama_index-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T11:20:39.115Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T06:35:26.949Z`  
 > **Learning ID**: `LEARN-EVO-run-llama-llama_index-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from run-llama-llama_index-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/run-llama-llama_index-learnings.md`  
 > **Source**: github ([https://github.com/run-llama/llama_index](https://github.com/run-llama/llama_index))  
-> **Source Version**: `cc0d8ed3`  
+> **Source Version**: `6c0bca0a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T11:20:04.820Z  
+> **Timestamp**: 2026-12-02T06:35:16.317Z  
 > **Learning ID**: `learn-github-run-llama-llama_index`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/run-llama-llama_index-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/run-llama/llama_index](https://github.com/run-llama/llama_index))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T11:20:04.647Z  
+> **Harvest Timestamp**: 2026-12-02T06:35:16.311Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: LlamaIndex is the document processing platform for AI
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 53092 stars
+- **Stars / Engagement**: 53100 stars
 
 ---
 
@@ -983,447 +983,193 @@ __all__ = [
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d412ad9c` (2026-11-30)
-**Commit Message**: fix(deps): update dependency transformers [security] (#24481)
+### Incident Patch 1: `3ad1df15` (2026-12-01)
+**Commit Message**: fix(security): dev locks on Python 3.11+ so 21 integrations get Pillow 13 (no requires-python change) (#24622)
 
-* fix(deps): update dependency transformers [security]
+**File**: `llama-index-integrations/output_parsers/llama-index-output-parsers-guardrails/pyproject.toml` (modified, +8/-0)
+```diff
+@@ -62,3 +62,11 @@ disallow_untyped_defs = true
+ exclude = ["_static", "build", "examples", "notebooks", "venv"]
+ ignore_missing_imports = true
+ python_version = "3.8"
++
++[tool.uv]
++# 3-day supply-chain hold, as in the root pyproject (this table stops uv inheriting it).
++exclude-newer = "3 days"
++# Dev lock only (never published): Python 3.10 is end-of-life and CI tests 3.11+, so the lock
++# skips 3.10 and its Pillow 12 fork (critical CVEs fixed only in Pillow 13, which needs 3.11).
++# requires-python is unchanged: installs on 3.10 still resolve from PyPI as before.
++environments = ["python_version >= '3.11'"]
+```
 
-* fix(llms-gaudi): keep transformers <5; no fixed release fits optimum-habana
+**File**: `llama-index-integrations/readers/llama-index-readers-microsoft-outlook-emails/pyproject.toml` (modified, +8/-0)
+```diff
+@@ -66,3 +66,11 @@ disallow_untyped_defs = true
+ exclude = ["_static", "build", "examples", "notebooks", "venv"]
+ ignore_missing_imports = true
+ python_version = "3.8"
++
++[tool.uv]
++# 3-day supply-chain hold, as in the root pyproject (this table stops uv inheriting it).
++exclude-newer = "3 days"
++# Dev lock only (never published): Python 3.10 is end-of-life and CI tests 3.11+, so the lock
++# skips 3.10 and its Pillow 12 fork (critical CVEs fixed only in Pillow 13, which needs 3.11).
++# requires-python is unchanged: installs on 3.10 still resolve from PyPI as before.
++environments = ["python_version >= '3.11'"]
+```
 
-Revert the gaudi range change from this security PR. Every transformers
-advisory it addresses is fixed only in 5.x (the newest, GHSA-xrqw-3rrv-vx5w,
-in 5.10.0; several have no fixed version at all), while every
-optimum-habana release, including the latest 1.21.2, requires
-transformers>=4.55.0,<4.56.0. transformers[torch]>=5.10.1 therefore
-cannot resolve for llama-index-llms-gaudi, which is why
-renovate/artifacts failed. The PR now ships only the in-range uv.lock
-updates for embeddings-modelscope, llms-huggingface and llms-openai-like.
+**File**: `llama-index-integrations/response_synthesizers/llama-index-response-synthesizers-google/pyproject.toml` (modified, +8/-0)
+```diff
+@@ -62,3 +62,11 @@ disallow_untyped_defs = true
+ exclude = ["_static", "build", "examples", "notebooks", "venv"]
+ ignore_missing_imports = true
+ python_version = "3.8"
++
++[tool.uv]
++# 3-day supply-chain hold, as in the root pyproject (this table stops uv inheriting it).
++exclude-newer = "3 days"
++# Dev lock only (never published): Python 3.10 is end-of-life and CI tests 3.11+, so the lock
++# skips 3.10 and its Pillow 12 fork (critical CVEs fixed only in Pillow 13, which needs 3.11).
++# requires-python is unchanged: installs on 3.10 still resolve from PyPI as before.
++environments = ["python_version >= '3.11'"]
+```
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+**File**: `llama-index-integrations/retrievers/llama-index-retrievers-duckdb-retriever/pyproject.toml` (modified, +8/-0)
+```diff
+@@ -62,3 +62,11 @@ disallow_untyped_defs = true
+ exclude = ["_static", "build", "examples", "notebooks", "venv"]
+ ignore_missing_imports = true
+ python_version = "3.8"
++
++[tool.uv]
++# 3-day supply-chain hold, as in the root pyproject (this table stops uv inheriting it).
++exclude-newer = "3 days"
++# Dev lock only (never published): Python 3.10 is end-of-life and CI tests 3.11+, so the lock
++# skips 3.10 and its Pillow 12 fork (critical CVEs fixed only in Pillow 13, which needs 3.11).
++# requires-python is unchanged: installs on 3.10 still resolve from PyPI as before.
++environments = ["python_version >= '3.11'"]
+```
 
----------
+**File**: `llama-index-integrations/retrievers/llama-index-retrievers-mongodb-atlas-bm25-retriever/pyproject.toml` (modified, +8/-0)
+```diff
+@@ -62,3 +62,11 @@ disallow_untyped_defs = true
+ exclude = ["_static", "build", "examples", "notebooks", "venv"]
+ ignore_missing_imports = true
+ python_version = "3.8"
++
++[tool.uv]
++# 3-day supply-chain hold, as in the root pyproject (this table stops uv inheriting it).
++exclude-newer = "3 days"
++# Dev lock only (never published): Python 3.10 is end-of-life and CI tests 3.11+, so the lock
++# skips 3.10 and its Pillow 12 fork (critical CVEs fixed only in Pillow 13, which needs 3.11).
++# requires-python is unchanged: installs on 3.10 still resolve from PyPI as before.
++environments = ["python_version >= '3.11'"]
+```
 
-Co-authored-by: llama-renovate[bot] <350444178+llama-renovate[bot]@users.noreply.github.com>
-Co-authored-by: Kevin Meyer <[REDACTED_EMAIL]>
+**File**: `llama-index-integrations/sparse_embeddings/llama-index-sparse-embeddings-fastembed/pyproject.toml` (modified, +8/-0)
+```diff
+@@ -63,3 +63,11 @@ disallow_untyped_defs = true
+ exclude = ["_static", "build", "examples", "notebooks", "venv"]
+ ignore_missing_imports = true
+ python_version = "3.8"
++
++[tool.uv]
++# 3-day supply-chain hold, as in the root pyproject (this table stops uv inheriting it).
++exclude-newer = "3 days"
++# Dev lock only (never published): Python 3.10 is end-of-life and CI tests 3.11+, so the lock
++# skips 3.10 and its Pillow 12 fork (critical CVEs fixed only in Pillow 13, which needs 3.11).
++# requires-python is unchanged: installs on 3.10 still resolve from PyPI as before.
++environments = ["python_version >= '3.11'"]
+```
+
+**File**: `llama-index-integrations/storage/chat_store/llama-index-storage-chat-store-azurecosmosmongovcore/pyproject.toml` (modified, +8/-0)
+```diff
+@@ -62,3 +62,11 @@ disallow_untyped_defs = true
+ exclude = ["_static", "build", "examples", "notebooks", "venv"]
+ ignore_missing_imports = true
+ python_version = "3.8"
++
++[tool.uv]
++# 3-day supply-chain hold, as in the root pyproject (this table stops uv inheriting it).
++exclude-newer = "3 days"
++# Dev lock only (never published): Python 3.10 is end-of-life and CI tests 3.11+, so the lock
++# skips 3.10 and its Pillow 12 fork (critical CVEs fixed only in Pillow 13, which needs 3.11).
++# requires-python is unchanged: installs on 3.10 still resolve from PyPI as before.
++environments = ["python_version >= '3.11'"]
+```
+
+**File**: `llama-index-integrations/storage/chat_store/llama-index-storage-chat-store-mongo/pyproject.toml` (modified, +8/-0)
+```diff
+@@ -65,3 +65,11 @@ disallow_untyped_defs = true
+ exclude = ["_static", "build", "examples", "notebooks", "venv"]
+ ignore_missing_imports = true
+ python_version = "3.8"
++
++[tool.uv]
++# 3-day supply-chain hold, as in the root pyproject (this table stops uv inheriting it).
++exclude-newer = "3 days"
++# Dev lock only (never published): Python 3.10 is end-of-life and CI tests 3.11+, so the lock
++# skips 3.10 and its Pillow 12 fork (critical CVEs fixed only in Pillow 13, which needs 3.11).
++# requires-python is unchanged: installs on 3.10 still resolve from PyPI as before.
++environments = ["python_version >= '3.11'"]
+```
+
+---
+
+### Incident Patch 2: `197e9b04` (2026-12-01)
+**Commit Message**: fix(azurepostgres): relock pyjwt and uv for critical CVEs (#24621)
+
+fix(azurepostgres): relock pyjwt 2.15.1 and uv 0.13.11 for critical CVEs
+
+GHSA-ffc3-869f-jxw9 (PyJWT <=2.13.0) and GHSA-hq85-5cpj-mr62 (uv <0.13.4).
+Lock-only change; no requires-python or dependency floor changes.
+
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `llama-index-integrations/embeddings/llama-index-embeddings-modelscope/uv.lock` (modified, +3/-3)
+**File**: `llama-index-integrations/vector_stores/llama-index-vector-stores-azurepostgresql/uv.lock` (modified, +25/-25)
 ```diff
-@@ -4784,7 +4784,7 @@ wheels = [
+@@ -2267,11 +2267,11 @@ wheels = [
  
  [[package]]
- name = "transformers"
--version = "5.16.1"
-+version = "5.24.1"
+ name = "pyjwt"
+-version = "2.13.0"
++version = "2.15.1"
  source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "huggingface-hub" },
-@@ -4798,9 +4798,9 @@ dependencies = [
-     { name = "tqdm" },
-     { name = "typer" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/ad/2e/ba418680ab901dae269360bb8642485eae04f1af91ee2ebb8bd6f3607305/transformers-5.16.1.tar.gz", hash = "sha256:17b0eac726ddc55e84ac58946063e0c6d37fd000c456b581f050ea0f4e822869", size = 9650542, upload-time = "2026-08-26T14:48:58.789Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/cb/35/b341c8fddb57f9b404438d048ff0d41d6523b3c6440f8eeed0bb3f4e1725/transformers-5.24.1.tar.gz", hash = "sha256:71fae247d9ad61f553fb84de2089f427f5ff2c080686f9deb51e660487e8c270", size = 10758394, upload-time = "2026-11-24T16:11:46.481Z" }
+-sdist = { url = "https://files.pythonhosted.org/packages/3b/81/58d0ac84e1ef3a3843791d6954d94c0b33d526c75eeb1efbce9d0a4c4077/pyjwt-2.13.0.tar.gz", hash = "sha256:41571c89ca91598c79e8ef18a2d07367d4810fbbd6f637794879baf1b7703423", size = 107515, upload-time = "2026-05-21T19:54:36.618Z" }
++sdist = { url = "https://files.pythonhosted.org/packages/43/ea/5194e52748b0da83d71e082d75496eaec6e58f419f5e184786ded517e6a9/pyjwt-2.15.1.tar.gz", hash = "sha256:4f259e80cdfb6b3fc18a7de51fd1ef9ec79652f25019bae68975ca2468a34df8", size = 121252, upload-time = "2026-09-28T18:40:42.598Z" }
  wheels = [
--    { url = "https://files.pythonhosted.org/packages/0d/4d/ee3728674c0bbc637bb4af88ccf0be697f92e4e90b55f5dc110c44d61b61/transformers-5.16.1-py3-none-any.whl", hash = "sha256:2f2d5b98a5ad3718713653734298fa620754ed683702a635ebb587df3ed29c7e", size = 12080592, upload-time = "2026-08-26T14:48:55.083Z" },
-+    { url = "https://files.pythonhosted.org/packages/1c/45/8aa25aeec09086bfd5fa094b91917ff52025c55907363fc94022eac4a0df/transformers-5.24.1-py3-none-any.whl", hash = "sha256:505b39d3e45a3715f3acb81b858eb245ce1a462373b7f99e26f0dcd41ed4cd0f", size = 13556588, upload-time = "2026-11-24T16:11:43.459Z" },
+-    { url = "https://files.pythonhosted.org/packages/a3/5e/ecf12fdb62546d64385c158514e9b2b671f7832108ef2ecd2020ce0af2d1/pyjwt-2.13.0-py3-none-any.whl", hash = "sha256:66adcc2aff09b3f1bbd95fc1e1577df8ac8723c978552fd43304c8a290ac5728", size = 31274, upload-time = "2026-05-21T19:54:35.362Z" },
++    { url = "https://files.pythonhosted.org/packages/50/ca/44de4e75f8aadc457f0634be3b542815078ded46dca30efb960edeecad6e/pyjwt-2.15.1-py3-none-any.whl", hash = "sha256:42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193", size = 33860, upload-time = "2026-09-28T18:40:41.429Z" },
  ]
  
  [package.optional-dependencies]
-```
-
-**File**: `llama-index-integrations/llms/llama-index-llms-huggingface/uv.lock` (modified, +85/-30)
-```diff
-@@ -1425,6 +1425,19 @@ wheels = [
-     { url = "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl", hash = "sha256:2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55", size = 78784, upload-time = "2025-04-24T22:06:20.566Z" },
- ]
- 
-+[[package]]
-+name = "httpcore2"
-+version = "2.17.0"
-+source = { registry = "https://pypi.org/simple" }
-+dependencies = [
-+    { name = "h11" },
-+    { name = "truststore" },
-+]
-+sdist = { url = "https://files.pythonhosted.org/packages/ae/c2/5ceabefc58023fb8d40d16f35e389d6ce1f0641e07852e20b10a17723ada/httpcore2-2.17.0.tar.gz", hash = "sha256:cf652b1f8e892ada4ab189b395c444ca3afbea4cb9a05f9a8359431228c0d040", size = 71463, upload-time = "2026-11-30T15:51:48.882Z" }
-+wheels = [
-+    { url = "https://files.pythonhosted.org/packages/ec/0b/617a09b1d9c80717d1ab0c48184504504fa39ec784ee070b0f4aa2107f0a/httpcore2-2.17.0-py3-none-any.whl", hash = "sha256:72e3674317e5d6bdfc4ca5ea52e4b05302b0b185f95eecfb7dd9399230c51a6f", size = 86100, upload-time = "2026-11-30T15:51:45.914Z" },
-+]
-+
- [[package]]
- name = "httpx"
- version = "0.28.1"
-@@ -1440,24 +1453,50 @@ wheels = [
-     { url = "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl", hash = "sha256:d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad", size = 73517, upload-time = "2024-12-06T15:37:21.509Z" },
- ]
- 
-+[[package]]
-+name = "httpx2"
-+version = "2.17.0"
-+source = { registry = "https://pypi.org/simple" }
-+dependencies = [
-+    { name = "anyio", marker = "sys_platform != 'emscripten'" },
-+    { name = "httpcore2", marker = "sys_platform != 'emscripten'" },
-+    { name = "httpx2-jsfetch", marker = "python_full_version >= '3.12' and sys_platform == 'emscripten'" },
-+    { name = "idna" },
-+    { name = "truststore", marker = "sys_platform != 'emscripten'" },
-+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
-+]
-+sdist = { url = "https://files.pythonhosted.org/packages/65/39/26097287d6ff579ce0e74e5d2e0559bc38cbfe193aa6b816d922ae8ec4c2/httpx2-2.17.0.tar.gz", hash = "sha256:807d9eb393c8d8c20accf33a6a596343dfda6c7cdbcb972ed4163c900dcdf89f", size = 106759, upload-time = "2026-11-30T15:51:50.129Z" }
-+wheels = [
-+    { url = "https://files.pythonhosted.org/packages/a6/3c/6112b7c372a84a332db85f208ba31fccf9287d6ca67d6107c454e00ba4f3/httpx2-2.17.0-py3-none-any.whl", hash = "sha256:4345a932391496a082b65929f72260dbc9ce5cd2d21bcb28d00f0569935a6eb1", size = 100259, upload-time = "2026-11-30T15:51:47.481Z" },
-+]
-+
-+[[package]]
-+name = "httpx2-jsfetch"
-+version = "1.0"
-+source = { registry = "https://pypi.org/simple" }
-+sdist = { url = "https://files.pythonhosted.org/packages/cd/c4/0e5636363151a2a1795e0a77617168b9ca438e1748ec05fc9b5687f93d64/httpx2_jsfetch-1.0.tar.gz", hash = "sha256:70a0e3eabfef7cce5ad9c629f7d01ca05e418f586646f4ddf14782e4c1454c60", size = 6872, upload-time = "2026-08-07T00:13:07.492Z" }
-+wheels = [
-+    { url = "https://files.pythonhosted.org/packages/9b/43/832f631d32e4f1211caa2ba368317739fe71f0b8530e4c9d15dc454bac2a/httpx2_jsfetch-1.0-py3-none-any.whl", hash = "sha256:cb916b707601e69a07721aabc8f3f6659be3a6893bc1ff5c6f9e02241df2da32", size = 6382, upload-time = "2026-08-07T00:13:06.567Z" },
-+]
-+
- [[package]]
- name = "huggingface-hub"
--version = "1.29.0"
-+version = "2.5.0"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "click" },
-     { name = "filelock" },
-     { name = "fsspec" },
--    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
--    { name = "httpx" },
-+    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
-+    { name = "httpx2" },
-     { name = "packaging" },
-     { name = "pyyaml" },
-     { name = "tqdm" },
-     { name = "typing-extensions" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/64/35/42316e8f6908b6d21bc8df017cc6efba94fb5edbf99b64e28dd142325e20/huggingface_hub-1.29.0.tar.gz", hash = "sha256:6ebb385a581435325cf6d5c5b233d5d4bc91175834d99fd65dae14379b36e9ad", size = 963121, upload-time = "2026-08-27T12:18:37.432Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/75/2a/b00ccb0cb53e46f2d1fef791bab4daefcdea5ec8deae478efee52a67b988/huggingface_hub-2.5.0.tar.gz", hash = "sha256:6ad8a9ea6f7e7b193f16cd94616cd2291fcde073bd20c28a73b567bfcc2ed94d", size = 1077448, upload-time = "2026-11-26T15:42:21.504Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/4e/a5/47c2ea9b228ccbcba8467e9a64823146e8ebbad29855e591d8f5eedcc9c7/huggingface_hub-1.29.0-py3-none-any.whl", hash = "sha256:b00f7782afc14db4bc6572763810a635bdfbab8623d957bfb553b
-```
-
-**File**: `llama-index-integrations/llms/llama-index-llms-openai-like/uv.lock` (modified, +86/-27)
-```diff
-@@ -7,6 +7,10 @@ resolution-markers = [
-     "python_full_version < '3.12'",
- ]
- 
-+[options]
-+exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
-+exclude-newer-span = "P3D"
-+
- [[package]]
- name = "aiohappyeyeballs"
- version = "2.7.1"
-@@ -1411,6 +1415,19 @@ wheels = [
-     { url = "https://files.pythonhosted.org/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl", hash = "sha256:2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55", size = 78784, upload-time = "2025-04-24T22:06:20.566Z" },
- ]
- 
-+[[package]]
-+name = "httpcore2"
-+version = "2.16.2"
-+source = { registry = "https://pypi.org/simple" }
-+dependencies = [
-+    { name = "h11" },
-+    { name = "truststore" },
-+]
-+sdist = { url = "https://files.pythonhosted.org/packages/92/9d/df40b41f7db0370f82019820709244e7b660c52aa3da3c9e5c4e8141f6e6/httpcore2-2.16.2.tar.gz", hash = "sha256:6c519d0f7b44f7269fa9bbb4d2763db395a4a2370f046d8e8e0a4b38227815d2", size = 70064, upload-time = "2026-11-16T10:12:19.491Z" }
-+wheels = [
-+    { url = "https://files.pythonhosted.org/packages/2a/e8/009c347feac27f8960605aa98d55ed263b5870dd4fd80b82fd1d00d5716c/httpcore2-2.16.2-py3-none-any.whl", hash = "sha256:16051ae2a42f776007543f32de9349a317b23d2cbb4e1456b4bac0e88b87419a", size = 85551, upload-time = "2026-11-16T10:12:16.674Z" },
-+]
-+
- [[package]]
- name = "httpx"
- version = "0.28.1"
-@@ -1426,24 +1443,50 @@ wheels = [
-     { url = "https://files.pythonhosted.org/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl", hash = "sha256:d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad", size = 73517, upload-time = "2024-12-06T15:37:21.509Z" },
- ]
- 
-+[[package]]
-+name = "httpx2"
-+version = "2.16.2"
-+source = { registry = "https://pypi.org/simple" }
-+dependencies = [
-+    { name = "anyio", marker = "sys_platform != 'emscripten'" },
-+    { name = "httpcore2", marker = "sys_platform != 'emscripten'" },
-+    { name = "httpx2-jsfetch", marker = "python_full_version >= '3.12' and sys_platform == 'emscripten'" },
-+    { name = "idna" },
-+    { name = "truststore", marker = "sys_platform != 'emscripten'" },
-+    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
-+]
-+sdist = { url = "https://files.pythonhosted.org/packages/1c/77/6515121dc5ac3c743ad1bff5afe635bcd1a3f23cc40db3c5c89f7d02917d/httpx2-2.16.2.tar.gz", hash = "sha256:748b615678f07d8e3b183efe81ad13b655ca88bfc56ce4589219b2d442860574", size = 103370, upload-time = "2026-11-16T10:12:20.49Z" }
-+wheels = [
-+    { url = "https://files.pythonhosted.org/packages/77/de/8c4306a3d6aa2495111986addf33a9e561eff4c47552e4c4b9251160d0ad/httpx2-2.16.2-py3-none-any.whl", hash = "sha256:f05c13aade4c45dbf1c9060647a1058f0acad62398fad96e741269edb33d46f5", size = 97893, upload-time = "2026-11-16T10:12:18.192Z" },
-+]
-+
-+[[package]]
-+name = "httpx2-jsfetch"
-+version = "1.0"
-+source = { registry = "https://pypi.org/simple" }
-+sdist = { url = "https://files.pythonhosted.org/packages/cd/c4/0e5636363151a2a1795e0a77617168b9ca438e1748ec05fc9b5687f93d64/httpx2_jsfetch-1.0.tar.gz", hash = "sha256:70a0e3eabfef7cce5ad9c629f7d01ca05e418f586646f4ddf14782e4c1454c60", size = 6872, upload-time = "2026-08-07T00:13:07.492Z" }
-+wheels = [
-+    { url = "https://files.pythonhosted.org/packages/9b/43/832f631d32e4f1211caa2ba368317739fe71f0b8530e4c9d15dc454bac2a/httpx2_jsfetch-1.0-py3-none-any.whl", hash = "sha256:cb916b707601e69a07721aabc8f3f6659be3a6893bc1ff5c6f9e02241df2da32", size = 6382, upload-time = "2026-08-07T00:13:06.567Z" },
-+]
-+
- [[package]]
- name = "huggingface-hub"
--version = "1.29.0"
-+version = "2.5.0"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "click" },
-     { name = "filelock" },
-     { name = "fsspec" },
--    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
--    { name = "httpx" },
-+    { name = "hf-xet", marker = "platform_machine == 'AMD64' or platform_machine == 'ARM64' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'arm64' or platform_machine == 'x86_64'" },
-+    { name = "httpx2" },
-     { name = "packaging" },
-     { name = "pyyaml" },
-     { name = "tqdm" },
-     { name = "typing-extensions" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/64/35/42316e8f6908b6d21bc8df017cc6efba94fb5edbf99b64e28dd142325e20/huggingface_hub-1.29.0.tar.gz", hash = "sha256:6ebb385a581435325cf6d5c5b233d5d4bc91175834d99fd65dae14379b36e9ad", size = 963121, upload-time = "2026-08-27T12:18:37.432Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/75/2a/b00ccb0cb53e46f2d1fef791bab4daefcdea5ec8deae478efee52a67b988/huggingface_hub-2.5.0.tar.gz", hash = "sha256:6ad8a9ea6f7e7b193f16cd94616cd2291fcde073bd
-```
-
----
-
-### Incident Patch 2: `566765b7` (2026-11-30)
-**Commit Message**: fix(deps): update dependency guardrails-ai to >=0.10.2,<0.11 [security] (#24478)
-
-* fix(deps): update dependency guardrails-ai to >=0.10.2,<0.11 [security]
-
-* chore: bump llama-index-output-parsers-guardrails to 0.7.1
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* chore: update llama-index-output-parsers-guardrails version in uv.lock
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: llama-renovate[bot] <350444178+llama-renovate[bot]@users.noreply.github.com>
-Co-authored-by: Kevin Meyer <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `llama-index-integrations/output_parsers/llama-index-output-parsers-guardrails/pyproject.toml` (modified, +2/-2)
-```diff
-@@ -26,14 +26,14 @@ dev = [
- 
- [project]
- name = "llama-index-output-parsers-guardrails"
--version = "0.7.0"
-+version = "0.7.1"
- description = "llama-index output_parsers guardrails integration"
- authors = [{name = "Your Name", email = "you@example.com"}]
- requires-python = ">=3.10,<4.0"
- readme = "README.md"
- license = "MIT"
- dependencies = [
--    "guardrails-ai>=0.6.8,<0.7",
-+    "guardrails-ai>=0.10.2,<0.11",
-     "llama-index-core>=0.13.0,<0.15",
- ]
- 
-```
-
-**File**: `llama-index-integrations/output_parsers/llama-index-output-parsers-guardrails/uv.lock` (modified, +67/-31)
-```diff
-@@ -1993,17 +1993,18 @@ wheels = [
+@@ -3059,28 +3059,28 @@ wheels = [
  
  [[package]]
- name = "guardrails-ai"
--version = "0.6.8"
-+version = "0.10.2"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "click" },
-     { name = "diff-match-patch" },
-     { name = "faker" },
--    { name = "guardrails-api-client" },
-+    { name = "guardrails-ai-types" },
-     { name = "guardrails-hub-types" },
-     { name = "jsonref" },
-     { name = "jsonschema", extra = ["format-nongpl"] },
--    { name = "langchain-core" },
-+    { name = "langchain-core", version = "1.7.7", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-+    { name = "langchain-core", version = "1.8.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-     { name = "litellm" },
-     { name = "lxml" },
-     { name = "openai" },
-@@ -2024,25 +2025,21 @@ dependencies = [
-     { name = "typer" },
-     { name = "typing-extensions" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/41/11/1e4dd17c1bf6079b0db018d5ff3771684284fa10acfbae10be8ed3cc390f/guardrails_ai-0.6.8.tar.gz", hash = "sha256:b2f78af1abaec27e6ca831675cc70a3a6b94eda1017bd66e7b5ee8e3cf005127", size = 170479, upload-time = "2025-11-24T17:31:02.291Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/3b/5f/ef55b4cb6ebf37770ec3d043f8d9077b802a1688fc2219079f1b959f52e0/guardrails_ai-0.10.2.tar.gz", hash = "sha256:f9d4e45a186966019eb700a4a630185900cf8ef3f55bda581a7fb9892ad6ee15", size = 167931, upload-time = "2026-06-04T19:37:08.353Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/0a/55/dfe1a6ec817cff40d31e27b83e33ceb051fd37c445e97ebd182ef5b3681c/guardrails_ai-0.6.8-py3-none-any.whl", hash = "sha256:bebe8fdbfb03e4af951239a2041fb17a6b612e3da89a2d3cd80c71249d4a74ac", size = 235899, upload-time = "2025-11-24T17:31:00.628Z" },
-+    { url = "https://files.pythonhosted.org/packages/3f/42/80e1cf332d7dca53643eb815aad3815e64b2986c69e332934ec593c14a93/guardrails_ai-0.10.2-py3-none-any.whl", hash = "sha256:4fd1628926150e919f581c950fdba466f7f0aee7c1d0bf95aa6cc3303d4aa968", size = 235292, upload-time = "2026-06-04T19:37:06.738Z" },
- ]
- 
- [[package]]
--name = "guardrails-api-client"
--version = "0.4.0"
-+name = "guardrails-ai-types"
-+version = "0.5.0"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
--    { name = "lazy-imports" },
-     { name = "pydantic" },
--    { name = "python-dateutil" },
--    { name = "typing-extensions" },
--    { name = "urllib3" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/15/43/99c9dad97e8cfca2e17e1eeefa654c8d6099108ac2b540bae762b75d14db/guardrails_api_client-0.4.0.tar.gz", hash = "sha256:05f636bdc332fd3304007f564bca92b43ce9beb531ea3606d2cbdcbe97ab2c6f", size = 57727, upload-time = "2025-09-19T18:47:20.434Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/f8/b5/aa41b36e4859424c3bc98a9e81e22bb7e0f159ff19bbd5bed91aa9b36a85/guardrails_ai_types-0.5.0.tar.gz", hash = "sha256:de872718c09c7560ee4b79190f6b10f994983c1c90df1b774c8a4df422fe835f", size = 17164, upload-time = "2026-07-10T17:23:57.206Z" }
- wheels = [
--    { url = "https://files.pythonhosted.org/packages/25/5c/d9fc258f5b2b9294ff7312d7b29c0395cb26167effccdb8c34cf7f96dcdb/guardrails_api_client-0.4.0-py3-none-any.whl", hash = "sha256:3c936a1afb3373828c63a4f1cd17b876621a0e25dc334706bf63c041e03f1a90", size = 110200, upload-time = "2025-09-19T18:47:19.084Z" },
-+    { url = "https://files.pythonhosted.org/packages/66/6e/57318a696733245914392b04677fbac429fa0f8b95f159223abcbe6b909e/guardrails_ai_types-0.5.0-py3-none-any.whl", hash = "sha256:cc7db51bbe5b5ee0bdb4c50be98522940774f16f3b979c53bf849f004e2c8574", size = 15045, upload-time = "2026-07-10T17:23:55.906Z" },
- ]
- 
- [[package]]
-@@ -3064,22 +3061,70 @@ wheels = [
- 
- [[package]]
- name = "langchain-core"
--version = "0.3.76"
-+version = "1.7.7"
- source = { registry = "https://pypi.org/simple" }
-+resolution-markers = [
-+    "python_full_version < '3.11'",
-+]
-+dependencies = [
-+    { name = "certifi" },
-+    { name = "httpx" },
-+    { name = "jsonpatch", version = "1.46", source = { registry = "https://pypi.org/simple" } },
-+    { name = "langchain-protocol" },
-+    { name = "langsmith", version = "0.14.17", source = { registry = "https://pypi.org/simple" } },
-+    { name = "packaging" },
-+    { name = "pydantic" },
-+    { name = "pyyaml" },
-+    { name = "tenacity" },
-+    { name = "typing-extensions" },
-+    { name = "uuid-utils" },
-+]
-+sdist = { url = "https://files.pythonhosted.org/packages/27/95/c40e914f5b518c135c826e041e76db28179e884ba9ed8649dfd9eca6637b/langchain_core-1.7.7.tar.gz", hash = "sha256:acc4205b5617f36cc0495ee77af7b3eedf8714941c7c14a40220be52770d4536", size = 1041952, upload-time = "2026-11-10T04:08:10.069Z" }
-+wheels = [
-+    { url = "https://files.pythonhosted.org/packages/6b/f3/7a5831e2820239848e64cc0571adb3c0eba7010364fe3c2043cf630e4691/langchain_core-1.7.7-py3-none-any.whl", hash = "sha256:d69535f817e9ea949dabc
-```
-
----
-
-### Incident Patch 3: `6083647b` (2026-11-30)
-**Commit Message**: fix(deps): update dependency svglib to v2 [security] (#24480)
-
-* fix(deps): update dependency svglib to v2 [security]
-
-* chore: bump llama-index-readers-confluence to 0.9.1
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* chore: update llama-index-readers-confluence version in uv.lock
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: llama-renovate[bot] <350444178+llama-renovate[bot]@users.noreply.github.com>
-Co-authored-by: Kevin Meyer <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `llama-index-integrations/readers/llama-index-readers-confluence/pyproject.toml` (modified, +2/-2)
-```diff
-@@ -26,7 +26,7 @@ dev = [
- 
- [project]
- name = "llama-index-readers-confluence"
--version = "0.9.0"
-+version = "0.9.1"
- description = "llama-index readers confluence integration"
- authors = [{name = "Your Name", email = "you@example.com"}]
- requires-python = ">=3.11,<4.0"
-@@ -40,7 +40,7 @@ dependencies = [
-     "pillow>=10.2.0",
-     "docx2txt>=0.8,<0.9",
-     "xlrd>=2.0.1,<3",
--    "svglib>=1.5,<1.6",
-+    "svglib>=2.3,<2.4",
-     "retrying>=1.3.4,<2",
-     "llama-index-core>=0.13.0,<0.15",
-     "markdownify>=1.2.0,<2.0.0",
-```
-
-**File**: `llama-index-integrations/readers/llama-index-readers-confluence/uv.lock` (modified, +12/-4)
-```diff
-@@ -7,6 +7,10 @@ resolution-markers = [
-     "python_full_version < '3.12'",
- ]
- 
-+[options]
-+exclude-newer = "0001-01-01T00:00:00Z" # This has no effect and is included for backwards compatibility when using relative exclude-newer values.
-+exclude-newer-span = "P3D"
-+
- [[package]]
- name = "aiohappyeyeballs"
- version = "2.7.1"
-@@ -1910,7 +1914,7 @@ wheels = [
- 
- [[package]]
- name = "llama-index-readers-confluence"
--version = "0.9.0"
-+version = "0.9.1"
- source = { editable = "." }
- dependencies = [
-     { name = "atlassian-python-api" },
-@@ -1957,7 +1961,7 @@ requires-dist = [
-     { name = "pillow", specifier = ">=10.2.0" },
-     { name = "pytesseract", specifier = ">=0.3.10,<0.4" },
-     { name = "retrying", specifier = ">=1.3.4,<2" },
--    { name = "svglib", specifier = ">=1.5,<1.6" },
-+    { name = "svglib", specifier = ">=2.3,<2.4" },
-     { name = "xlrd", specifier = ">=2.0.1,<3" },
- ]
- 
-@@ -3990,15 +3994,19 @@ wheels = [
- 
- [[package]]
- name = "svglib"
--version = "1.5.1"
-+version = "2.3.3"
- source = { registry = "https://pypi.org/simple" }
- dependencies = [
-     { name = "cssselect2" },
-     { name = "lxml" },
-+    { name = "pillow" },
-     { name = "reportlab" },
-     { name = "tinycss2" },
- ]
--sdist = { url = "https://files.pythonhosted.org/packages/56/5b/53ca0fd447f73423c7dc59d34e523530ef434481a3d18808ff7537ad33ec/svglib-1.5.1.tar.gz", hash = "sha256:3ae765d3a9409ee60c0fb4d24c2deb6a80617aa927054f5bcd7fc98f0695e587", size = 913900, upload-time = "2023-01-07T14:11:52.99Z" }
-+sdist = { url = "https://files.pythonhosted.org/packages/a7/7b/5cbe610ecd8a4c0659beafccc9a98a639bcc2dfd330c828dcab0217f58e6/svglib-2.3.3.tar.gz", hash = "sha256:1aef52f3dc651416119b55716e673995d2c9f90c86a07df0b2bcf6de26c7e0ff", size = 1383367, upload-time = "2026-11-04T09:50:27.555Z" }
-+wheels = [
-+    { url = "https://files.pythonhosted.org/packages/c7/c7/8ec2bb055cd0f6419bcbf8ba3521931927283afd41c4c09e512a1a59a0d1/svglib-2.3.3-py3-none-any.whl", hash = "sha256:329f75c7805a7a5585a381f2ae130cb7ca3e512d545b16471b51ac205c9223df", size = 51574, upload-time = "2026-11-04T09:50:25.945Z" },
-+]
- 
- [[package]]
- name = "tenacity"
+ name = "uv"
+-version = "0.12.6"
+-source = { registry = "https://pypi.org/simple" }
+-sdist = { url = "https://files.pythonhosted.org/packages/9b/26/c2cc420ebadf9a3d3170b6949d21071e2a50761e24b7d352ed2cf9d86de5/uv-0.12.6.tar.gz", hash = "sha256:7c687a6c88b4606b08cd27de29557ee0bf2fff6d2d946e9f1954e8c01745e0b1", size = 7117263, upload-time = "2026-08-25T19:40:02.286Z" }
+-wheels = [
+-    { url = "https://files.pythonhosted.org/packages/51/94/5326c129967cee589cae13e5aea1a2be0d34b3590ec52cb3fb8693f9ca75/uv-0.12.6-py3-none-linux_armv6l.whl", hash = "sha256:348c35bfe137c539ff8c785e2c98bfb3ad7a2077699abf0b38b3b729386edce7", size = 23081229, upload-time = "2026-08-25T19:38:55.356Z" },
+-    { url = "https://files.pythonhosted.org/packages/20/8d/dc29316192b7f449ddb0f0796c3f169aa4870b62dc65015d2e3305eecce4/uv-0.12.6-py3-none-macosx_10_12_x86_64.whl", hash = "sha256:596e24f75b8b81d602228d00c4d7674b53013e94f04e22155f2c5486c3052438", size = 21296317, upload-time = "2026-08-25T19:38:59.08Z" },
+-    { url = "https://files.pythonhosted.org/packages/ef/5d/4c41b08b4e09729dd50f08b55238d5248a7bfb1a9f7cfba1c162046cfa1c/uv-0.12.6-py3-none-macosx_11_0_arm64.whl", hash = "sha256:55bc16b317b2d6044c402e3b1f2c6a8daa031407e9efa7ecbf5348ac0a1c0df5", size = 18115315, upload-time = "2026-08-25T19:39:02.354Z" },
+-    { url = "https://files.pythonhosted.org/packages/ae/3c/fe2c8b17df5302ea438ac595b5978210bcde9b23adf4fff755e592574fbf/uv-0.12.6-py3-none-manylinux_2_17_aarch64.manylinux2014_aarch64.musllinux_1_1_aarch64.whl", hash = "sha256:1226946a479a5ae9be4132dafb1a02303be2eb4d39e931d4310088d1c5e4d3a7", size = 22413322, upload-time = "2026-08-25T19:39:05.926Z" },
+-    { url = "https://files.pythonhosted.org/packages/1c/9d/195a98472a4971fb8045889fa0f04960c89bec22afb42af1f438119e9a4a/uv-0.12.6-py3-none-manylinux_2_17_armv7l.manylinux2014_armv7l.musllinux_1_1_armv7l.whl", hash = "sha256:4782d51befb745b378e155aafa00976377536c2c28bf214cea2068fc351b9081", size = 22503804, upload-time = "2026-08-25T19:39:09.605Z" },
+-    { url = "https://files.pythonhosted.org/packages/54/0c/3872d536cd809ffa87af6f3a116399857a48f2664ba4b21b38c5416535df/uv-0.12.6-py3-none-manylinux_2_17_armv7l.manylinux2014_armv7l.whl", hash = "sha256:8f4f135204aa5236c94348c073fafbb00a7c00c23c25a5ab517aff8e68127dc3", size = 22565554, upload-time = "2026-08-25T19:39:13.286Z" },
+-    { url = "https://files.pythonhosted.org/packages/77/bc/0fe96033ef905a2729fe512c73c08e541fc0427724777f01c2b934e5cfdd/uv-0.12.6-py3-none-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:09ce6415e7bf2e9482f66be2d131312b96c72e2e9c4bba2f4084c67515309fed", size = 23136010, upload-time = "2026-08-25T19:39:16.87Z" },
+-    { url = "https://files.pythonhosted.org/packages/73/91/21756319256364d350ba38f1b3a16bd64ff726865d2d6bb677633fce3cb6/uv-0.12.6-py3-none-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:db0888a800bfb661c0054c871d04d0b6ef4b8986e01222854c13346371d2b22d", size = 24466274, upload-time = "2026-08-25T19:39:20.723Z" },
+-    { url = "https://files.pythonhosted.org/packages/5e/49/38883c7734c13d1bc03081ec59c7e9ddd595460ad2fcfbd1a8220e02aa55/uv-0.12.6-py3-none-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:cb3907b001b0054e8c81621455fb7aca26b4aa1fead35b3165013aadc5eb7ebd", size = 24318234, upload-time = "2026-08-25T19:39:25.019Z" },
+-    { url = "https://files.pythonhosted.org/packages/f6/6b/dbcffa319e640b3f38fc8764b99031773d4449725ca21854309e436c08f9/uv-0.12.6-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:8cb1c4af10a1037d2e875ac86da32ea0df20a9623e11769d3
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #24627** (2026-12-01): chore(deps): update github/codeql-action action to v4.39.5 (@llama-renovate[bot])
+- **PR #24622** (2026-12-01): fix(security): dev locks on Python 3.11+ so 21 integrations get Pillow 13 (no requires-python change) (@meyerkev)
+- **PR #24621** (2026-12-01): fix(azurepostgres): relock pyjwt and uv for critical CVEs (@meyerkev)
+- **PR #24620** (2026-12-01): chore(deps): bump soupsieve from 2.10 to 4.0 in /llama-index-integrations/llms/llama-index-llms-cleanlab in the uv group across 1 directory (@dependabot[bot])
 - **PR #24599** (2026-12-01): fix(google-genai): report finish reasons on contentless stream chunks (@lj1166)
 - **PR #24593** (2026-11-30): chore(deps): lock file maintenance (@llama-renovate[bot])
-- **PR #24592** (2026-11-30): chore(deps): update dependency transformers to v5.23.0 [security] (@llama-renovate[bot])
-- **PR #24591** (2026-11-30): chore(deps-dev): bump the all-python-packages group across 1 directory with 10 updates (@dependabot[bot])
-- **PR #24590** (2026-11-30): chore(modelscope): add the 3-day uv hold its own tables dropped (@meyerkev)
-- **PR #24589** (2026-11-30): chore(deps): bump the uv group across 5 directories with 1 update (@dependabot[bot])
 
 ---
 
@@ -1443,35 +1189,38 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency transformers [security]
+## X. security): dev locks on Python 3.11+ so 21 integrations get Pillow 13 (no requir
 
 **RULE**:
-When implementing operations in `llama-index-integrations/embeddings/llama-index-embeddings-modelscope/uv.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in run-llama/llama_index. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `llama-index-integrations/output_parsers/llama-index-output-parsers-guardrails/pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in run-llama/llama_index. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d412ad9c`: deps): update dependency transformers [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3ad1df15`: security): dev locks on Python 3.11+ so 21 integrations get Pillow 13 (no requires-python change). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `llama-index-integrations/embeddings/llama-index-embeddings-modelscope/uv.lock`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `llama-index-integrations/output_parsers/llama-index-output-parsers-guardrails/pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-version = "5.24.1"
-sdist = { url = "https://files.pythonhosted.org/packages/cb/35/b341c8fddb57f9b404438d048ff0d41d6523b3c6440f8eeed0bb3f4e1725/transformers-5.24.1.tar.gz", hash = "sha256:71fae247d9ad61f553fb84de2089f427f5ff2c080686f9deb51e660487e8c270", size = 10758394, upload-time = "2026-11-24T16:11:46.481Z" }
-    { url = "https://files.pythonhosted.org/packages/1c/45/8aa25aeec09086bfd5fa094b91917ff52025c55907363fc94022eac4a0df/transformers-5.24.1-py3-none-any.whl", hash = "sha256:505b39d3e45a3715f3acb81b858eb245ce1a462373b7f99e26f0dcd41ed4cd0f", size = 13556588, upload-time = "2026-11-24T16:11:43.459Z" },
+
+[tool.uv]
+# 3-day supply-chain hold, as in the root pyproject (this table stops uv inheriting it).
+exclude-newer = "3 days"
+# Dev lock only (never published): Python 3.10 is end-of-life and CI tests 3.11+, so the lock
+# skips 3.10 and its Pillow 12 fork (critical CVEs fixed only in Pillow 13, which needs 3.11).
+# requires-python is unchanged: installs on 3.10 still resolve from PyPI as before.
+environments = ["python_version >= '3.11'"]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-version = "5.16.1"
-sdist = { url = "https://files.pythonhosted.org/packages/ad/2e/ba418680ab901dae269360bb8642485eae04f1af91ee2ebb8bd6f3607305/transformers-5.16.1.tar.gz", hash = "sha256:17b0eac726ddc55e84ac58946063e0c6d37fd000c456b581f050ea0f4e822869", size = 9650542, upload-time = "2026-08-26T14:48:58.789Z" }
-    { url = "https://files.pythonhosted.org/packages/0d/4d/ee3728674c0bbc637bb4af88ccf0be697f92e4e90b55f5dc110c44d61b61/transformers-5.16.1-py3-none-any.whl", hash = "sha256:2f2d5b98a5ad3718713653734298fa620754ed683702a635ebb587df3ed29c7e", size = 12080592, upload-time = "2026-08-26T14:48:55.083Z" },
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d412ad9c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3ad1df15` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

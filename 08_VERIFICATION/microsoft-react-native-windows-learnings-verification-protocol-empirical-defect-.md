@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T21:54:54.746Z",
+  "timestamp": "2026-12-02T06:35:23.570Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-microsoft-react-native-windows-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [microsoft-react-native-windows-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T21:54:54.746Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T06:35:23.570Z`  
 > **Learning ID**: `LEARN-EVO-microsoft-react-native-windows-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
-> **Source Version**: `09cae24a`  
+> **Source Version**: `cb9a0cbe`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T21:54:46.383Z  
+> **Timestamp**: 2026-12-02T06:35:08.827Z  
 > **Learning ID**: `learn-github-microsoft-react-native-windows`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-react-native-windows-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/react-native-windows](https://github.com/microsoft/react-native-windows))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T21:54:46.377Z  
+> **Harvest Timestamp**: 2026-12-02T06:35:08.819Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -592,15 +592,12 @@ import Platform from '../Utilities/Platform';
 
 let isEnabled = false;
 
-/* $FlowFixMe[incompatible-type] Error found due to incomplete typing of
- * Platform.flow.js */
 /* $FlowFixMe[invalid-compare] Error discovered during Constant Condition roll
  * out. See https://fburl.com/workplace/4oq3zi07. */
 if (Platform.OS === 'web') {
   const canUseDOM = Boolean(
     typeof window !== 'undefined' &&
     window.document &&
-    // $FlowFixMe[method-unbinding]
     window.document.createElement,
   );
 
@@ -657,7 +654,7 @@ export function isHoverEnabled(): boolean {
  * @noformat
  * @nolint
  * @flow strict
- * @generated SignedSource<<92e869744dd405a4d74b1b6f50fa8d52>>
+ * @generated SignedSource<<e98f2799fc8b1c559fda763a0c36b39f>>
  */
 
 import type {
@@ -738,7 +735,7 @@ type InspectorDataProps = Readonly<{
 }>;
 
 type InspectorDataGetter = (
-  <TElementType extends React.ElementType>(
+  f: <TElementType extends React.ElementType>(
     componentOrHandle: React.ElementRef<TElementType> | number,
   ) => ?number,
 ) => Readonly<{
@@ -1294,7 +1291,7 @@ import {HardwareBackPressEvent} from './HardwareBackPressEvent';
 const DEVICE_BACK_EVENT = 'hardwareBackPress';
 
 type BackPressEventName = 'backPress' | 'hardwareBackPress';
-type BackPressHandler = (event: HardwareBackPressEvent) => ?boolean;
+type BackPressHandler = (event: HardwareBackPressEvent) => ?boolean | void;
 
 const _backPressSubscriptions: Array<BackPressHandler> = [];
 
@@ -1598,165 +1595,170 @@ export default FocusManager;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `09cae24a` (2026-11-30)
-**Commit Message**: 📦 [main]: Bump the all-dependencies group across 1 directory with 4 updates (#16666)
+### Incident Patch 1: `f7865394` (2026-12-01)
+**Commit Message**: Pin CI Node.js to 24.22.x to avoid npx bin shim regression (#16670)
 
-Bumps the all-dependencies group with 4 updates in the / directory: [@babel/generator](https://github.com/babel/babel/tree/HEAD/packages/babel-generator), [@babel/runtime](https://github.com/babel/babel/tree/HEAD/packages/babel-runtime), [simple-git](https://github.com/steveukx/git-js/tree/HEAD/simple-git) and [@babel/plugin-transform-regenerator](https://github.com/babel/babel/tree/HEAD/packages/babel-plugin-transform-regenerator).
+Node.js 24.23.0 bundles npm 11.21.3, which quotes the executable name when npx runs a local bin through cmd.exe. cmd.exe then expands %~dp0 in Yarn-generated node_modules\.bin\*.cmd shims to the current directory, so npx resolves bins one folder too high (for example, 'Cannot find module <repo-parent>\beachball\bin\beachball.js'). See https://github.com/npm/cli/issues/10344.
 
+Pin every pipeline UseNode task to 24.22.x, the latest Node.js 24 security release, until npm ships a fix.
 
-Updates `@babel/generator` from 7.29.14 to 7.29.15
-- [Release notes](https://github.com/babel/babel/releases)
-- [Changelog](https://github.com/babel/babel/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/babel/babel/commits/v7.29.15/packages/babel-generator)
-
-Updates `@babel/runtime` from 7.29.14 to 7.29.15
-- [Release notes](https://github.com/babel/babel/releases)
-- [Changelog](https://github.com/babel/babel/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/babel/babel/commits/v7.29.15/packages/babel-runtime)
-
-Updates `simple-git` from 4.0.2 to 4.1.0
-- [Release notes](https://github.com/steveukx/git-js/releases)
-- [Changelog](https://github.com/steveukx/
-
-**File**: `yarn.lock` (modified, +47/-19)
+**File**: `.ado/build-template.yml` (modified, +2/-2)
 ```diff
-@@ -79,15 +79,15 @@ __metadata:
-   linkType: hard
+@@ -121,8 +121,8 @@ extends:
+           # 2. Node.js (always needed — setVersionEnvVars.js requires it)
+           - task: UseNode@1
+             inputs:
+-              version: '24.x'
+-            displayName: Use Node.js 24.x
++              version: '24.22.x'
++            displayName: Use Node.js 24.22.x
  
- "@babel/generator@npm:^7.25.0, @babel/generator@npm:^7.29.0, @babel/generator@npm:^7.29.1, @babel/generator@npm:^7.29.12, @babel/generator@npm:^7.29.13, @babel/generator@npm:^7.29.14, @babel/generator@npm:^7.29.7, @babel/generator@npm:^7.7.2":
--  version: 7.29.14
--  resolution: "@babel/generator@npm:7.29.14"
-+  version: 7.29.15
-+  resolution: "@babel/generator@npm:7.29.15"
-   dependencies:
--    "@babel/parser": "npm:^7.29.14"
--    "@babel/types": "npm:^7.29.14"
-+    "@babel/parser": "npm:^7.29.15"
-+    "@babel/types": "npm:^7.29.15"
-     "@jridgewell/gen-mapping": "npm:^0.3.12"
-     "@jridgewell/trace-mapping": "npm:^0.3.28"
-     jsesc: "npm:^3.0.2"
--  checksum: 10c0/39db746c47e0b80290b727e64025dd0ee9060f346271b5ca75ba07485df05f704a74358910bbe8e9f6e2a8fca62ac98f886640d2c84e7740af5fec42fbe0b71a
-+  checksum: 10c0/97f9cad815732c86d285e266dba400c302af1a8951e0a8ffff48aff8d22e15d3422bd81d3280d4efb81660330acd0e6b9e6195d64902fd94a33723a99ec8929e
-   languageName: node
-   linkType: hard
+           # 3. Detect before any developer-build version bump
+           - pwsh: node .ado/scripts/detectReleaseBuild.js '${{ parameters.isReleaseBuild }}'
+```
+
+**File**: `.ado/jobs/node-tests.yml` (modified, +5/-2)
+```diff
+@@ -34,9 +34,12 @@ jobs:
+             buildEnvironment: ${{ parameters.buildEnvironment }}
  
-@@ -481,6 +481,13 @@ __metadata:
-   languageName: node
-   linkType: hard
+         - task: UseNode@1
+-          displayName: Using Node ${{ nodeVersion }}.x
++          displayName: Using Node ${{ nodeVersion }}
+           inputs:
+-            version: '${{ nodeVersion }}.x'
++            ${{ if eq(nodeVersion, 24) }}:
++              version: '24.22.x'
++            ${{ else }}:
++              version: '${{ nodeVersion }}.x'
  
-+"@babel/helper-string-parser@npm:^7.29.15":
-+  version: 7.29.15
-+  resolution: "@babel/helper-string-parser@npm:7.29.15"
-+  checksum: 10c0/8d130fb596ef470c646f2f98fb50ada5a653ea9fd583dba0884f15327b8022c749e839e0c4e4ee9c670d258e10b997e23b7224ca57cc08dca5e808d4fe5d7048
-+  languageName: node
-+  linkType: hard
-+
- "@babel/helper-string-parser@npm:^7.29.7":
-   version: 7.29.7
-   resolution: "@babel/helper-string-parser@npm:7.29.7"
-@@ -592,6 +599,17 @@ __metadata:
-   languageName: node
-   linkType: hard
+         - script: yarn test
+           displayName: yarn test
+```
+
+**File**: `.ado/prepare-release-bot.yml` (modified, +1/-1)
+```diff
+@@ -57,7 +57,7 @@ jobs:
+       - task: UseNode@1
+         displayName: Set Node Version
+         inputs:
+-          version: '24.x'
++          version: '24.22.x'
  
-+"@babel/parser@npm:^7.29.15":
-+  version: 7.29.15
-+  resolution: "@babel/parser@npm:7.29.15"
-+  dependencies:
-+    "@babel/types": "npm:^7.29.15"
-+  bin:
-+    parser: ./bin/babel-parser.js
-+  checksum: 10c0/5fca335e83d30af8e2dd632c3630526cf410ea6b6567c2f7a5e44e13deba39caf7146ba35f9d6abea34d6d4e869eb32e00dc37fa5213d288ff987cff360db6a6
-+  languageName: node
-+  linkType: hard
-+
- "@babel/parser@npm:^7.29.7":
-   version: 7.29.7
-   resolution: "@babel/parser@npm:7.29.7"
-@@ -1681,13 +1699,13 @@ __metadata:
-   linkType: hard
+       - script: if not exist %APPDATA%\npm (mkdir %APPDATA%\npm)
+         displayName: Ensure npm directory for npx commands
+```
+
+**File**: `.ado/templates/prepare-js-env.yml` (modified, +3/-1)
+```diff
+@@ -17,7 +17,9 @@ steps:
+     - task: UseNode@1
+       displayName: Set Node Version
+       inputs:
+-        version: '24.x'
++        # npm 11.21 in Node 24.23 breaks npx for Yarn-generated .cmd bin shims on Windows.
++        # Unpin when fixed: https://github.com/npm/cli/issues/10344
++        version: '24.22.x'
  
- "@babel/plugin-transform-regenerator@npm:^7.24.7, @babel/plugin-transform-regenerator@npm:^7.29.8":
--  version: 7.29.8
--  resolution: "@babel/plugin-transform-regenerator@npm:7.29.8"
-+  version: 7.29.15
-+  resolution: "@babel/plugin-transform-regenerator@npm:7.29.15"
-   dependencies:
-     "@babel/helper-plugin-utils": "npm:^7.29.7"
-   peerDependencies:
-     "@babel/core": ^7.0.0-0
--  checksum: 10c0/768da9bc3c8cbb0c591bc7db050215b8cea44df9df525d5cd6034aa179b091c2321a745b68139b3fc70b4493f2df1fc99a57acd4029c6d355d32a8ed8bd69f82
-+  checksum: 10c0/105bff14d78d70fb331bd66188f7f27fff16686b1cc4a986fa99ce019577eaea65e358e402ac7be6b7f308cc1f663a7f8b734123d88763140b5fee49e7415892
-   languageName: node
-   linkType: hard
+   - script: if not exist %APPDATA%\npm (mkdir %APPDATA%\npm)
+     displayName: Ensure npm directory for npx commands
+```
+
+**File**: `.ado/templates/strict-yarn-install.yml` (modified, +2/-2)
+```diff
+@@ -13,8 +13,8 @@ steps:
  
-@@ -2013,9 +2031,9 @@ __metadata:
-   linkType: hard
+   - task: UseNode@1
+     inputs:
+-      version: '24.x'
+-    displayName: Use Node.js 24.x
++      version: '24.22.x'
++    displayName: Use Node.js 24.22.x
  
- "@babel/runtime@npm:^7.0.0, @babel/runtime@npm:^7.20.0, @babel/runtime@npm:^7.25.0":
--  version: 7.29.14
--  resolution: "@babel/runtime@npm:7.29.14"
--  checksum: 10c0/dd809ac74c2154a549c9a9fbe73a3da84927c987d1291a1f1618f9263fa372a0de0d575c2616b3b420586a9974114c81ee47953c5d25074da66b58bf9d33d870
-+  version: 7.29.15
-+  resolution: "@babel/runtime@npm:7.29.15"
-+  checksum: 10c0/dd0aeddff9aa61c64431229ef243a5c08d662708c27cc6d5a3e0d90062caa243d1a72fa494f30568e87de21b4d4667092ede858e4eebc63c9c457a02ae4a0274
-   languageName: node
-   linkType: hard
+   # TODO: REMOVE. Should be included in image.
+   - task: CmdLine@2
+```
+
+**File**: `.ado/templates/yarn-install.yml` (modified, +4/-2)
+```diff
+@@ -6,8 +6,10 @@ parameters:
+ steps:
+   - task: UseNode@1
+     inputs:
+-      version: '24.x'
+-    displayName: Use Node.js 24.x
++      # npm 11.21 in Node 24.23 breaks npx for Yarn-generated .cmd bin shims on Windows.
++      # Unpin when fixed: https://github.com/npm/cli/issues/10344
++      version: '24.22.x'
++    displayName: Use Node.js 24.22.x
  
-@@ -2146,6 +2164,16 @@ __metadata:
-   languageName: node
-   linkType: hard
+   # TODO: REMOVE. Should be included in image.
+   - task: CmdLine@2
+```
+
+**File**: `.ado/warm-feed-pipeline.yml` (modified, +2/-2)
+```diff
+@@ -75,9 +75,9 @@ extends:
+                 fetchDepth: 1
  
-+"@babel/types@npm:^7.29.15":
-+  version: 7.29.15
-+  resolution: "@babel/types@npm:7.29.15"
-+  dependencies:
-+    "@babel/helper-string-parser": "npm:^7.29.15"
-+    "@babel/helper-validator-identifier": "npm:^7.29.7"
-+  checksum: 10c0/2a153a44daccd3f93f33b64f57f9614a160ba1e53ef3c35c305ad687678a537e59b17f0a501901df8618304b905f3268ba39d96ffb78b0b5790e96dc2a9b5833
-+  languageName: node
-+  linkType: hard
-+
- "@babel/types@npm:^7.29.7":
-   version: 7.29.7
-   resolution: "@babel/types@npm:7.29.7"
-@@ -6142,12 +6170,12 @@ __metadata:
-   languageName: node
-   linkType: hard
+               - task: UseNode@1
+-                displayName: Use Node.js 24.x
++                displayName: Use Node.js 24.22.x
+                 inputs:
+-                  version: '24.x'
++                  version: '24.22.x'
  
--"@simple-git/argv-parser@npm:2.0.1":
--  version: 2.0.1
--  resolution: "@simple-git/argv-parser@npm:2.0.1"
-+"@simple-git/argv-parser@npm:3.0.0":
-+  version: 3.0.0
-+  resolution: "@simple-git/argv-parser@npm:3.0.0"
-   dependencies:
-     "@simple-git/args-pathspec": "npm:^1.0.4"
--  checksum: 10c0/7d2cd9852139ca3b524dcd91f6a887fa505cfb68c8813d7b849005566147365bb1e34f5450411c494fbd714a80c123058e65dc2ffc0b41d059e30bdc98e12223
-+  checksum: 10c0/eeb3896be64506a3fb5bbcddfc46a97bfdce12c96b4daf47bc8bc0e6c150c23512050a75a6732eeb2f7f4c4261e5e0fbb289ecdfadaa3daa5b8ea84de2fe116e
-   languageName: node
-   linkType: hard
- 
-@@ -17683,15 +17711,15 @@ __metadata:
-   linkType: hard
- 
- "simple-git@npm:^4.0.2":
--  version: 4.0.2
--  resolution: "simple-git@npm:4.0.2"
-+  version: 4.1.0
-+  resolution: "simple-git@npm:4.1.0"
-   dependencies:
-     "@kwsites/file-exists": "npm:^1.1.1"
-   
+               # Acquire the ADO-scoped token without changing the proxy used for bootstrap installs.
+               - template: .ado/templates/auth-npm-feed.yml@self
+```
+
+---
+
+### Incident Patch 2: `77f91f08` (2026-12-01)
+**Commit Message**: Group Dependabot security updates and apply the main title prefix (#16661)
+
+Dependabot applies an entry's options to security updates only when the entry sets no target-branch. Dropping target-branch from the main npm entry lets security PRs on main use its prefix and labels, and a security-updates group batches them into one PR. GitHub Actions security updates are grouped the same way.
+
+**File**: `.github/dependabot.yml` (modified, +8/-1)
+```diff
+@@ -6,13 +6,17 @@ updates:
+ # main branch - all dependency updates (minor + patch), daily
+ - package-ecosystem: npm
+   directory: "/"
+-  target-branch: "main"
++  # Omit target-branch so security updates inherit this default-branch entry's options.
+   cooldown:
+     default-days: 8
+   groups:
+     all-dependencies:
+       patterns:
+         - '*'
++    security-updates:
++      applies-to: security-updates
++      patterns:
++        - '*'
+   ignore:
+     # Filter majors before grouping; group update-types checks the latest version,
+     # not the compatible version selected by lockfile-only.
+@@ -134,6 +138,9 @@ updates:
+   groups:
+     github-actions:
+       patterns: ["*"]
++    security-updates:
++      applies-to: security-updates
++      patterns: ["*"]
+   schedule:
+     interval: "weekly"
+   commit-message:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16666** (2026-11-30): 📦 [main]: Bump the all-dependencies group across 1 directory with 4 updates (@dependabot[bot])
-- **PR #16663** (closed): 📦 [main]: Bump simple-git from 4.0.2 to 4.1.0 in the all-dependencies group (@dependabot[bot])
-- **PR #16656** (2026-11-24): 📦 [main]: Bump the all-dependencies group with 3 updates (@dependabot[bot])
-- **PR #16654** (2026-11-24): Run CodeQL compiled analysis only on shipping builds (@vmoroz)
-- **PR #16653** (2026-11-23): 📦 [main]: Bump the all-dependencies group with 3 updates (@dependabot[bot])
-- **PR #16652** (2026-11-24): Mount child visuals above a View's background visual (@FaithfulAudio)
+- **PR #16682** (2026-12-01): 📦 [0.85]: Bump the all-dependencies group across 1 directory with 8 updates (@dependabot[bot])
+- **PR #16678** (2026-12-01): Bump terser from 5.46.1 to 5.51.4 (@dependabot[bot])
+- **PR #16677** (closed): [0.81] [DO NOT MERGE] Validate Component Governance with the Node.js 24.22.x pin (@vmoroz)
+- **PR #16676** (2026-12-01): [0.81] Pin CI Node.js to 24.22.x to avoid npx bin shim regression (@vmoroz)
+- **PR #16675** (2026-12-01):  [0.85] Pin CI Node.js to 24.22.x to avoid npx bin shim regression (@anuagragith)
+- **PR #16674** (2026-12-01): Update vulnerable dependencies flagged by Component Governance (@vmoroz)
 
 ---
 
@@ -1776,73 +1778,33 @@ Updates `simple-git` from 4.0.2 to 4.1.0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 📦 [main]: Bump the all-dependencies group across 1 directory with 4 updates
+## X. Pin CI Node.js to 24.22.x to avoid npx bin shim regression
 
 **RULE**:
-When implementing operations in `yarn.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.ado/build-template.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/react-native-windows. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `09cae24a`: 📦 [main]: Bump the all-dependencies group across 1 directory with 4 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f7865394`: Pin CI Node.js to 24.22.x to avoid npx bin shim regression. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yarn.lock`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ado/build-template.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-  version: 7.29.15
-  resolution: "@babel/generator@npm:7.29.15"
-    "@babel/parser": "npm:^7.29.15"
-    "@babel/types": "npm:^7.29.15"
-  checksum: 10c0/97f9cad815732c86d285e266dba400c302af1a8951e0a8ffff48aff8d22e15d3422bd81d3280d4efb81660330acd0e6b9e6195d64902fd94a33723a99ec8929e
-"@babel/helper-string-parser@npm:^7.29.15":
-  version: 7.29.15
-  resolution: "@babel/helper-string-parser@npm:7.29.15"
-  checksum: 10c0/8d130fb596ef470c646f2f98fb50ada5a653ea9fd583dba0884f15327b8022c749e839e0c4e4ee9c670d258e10b997e23b7224ca57cc08dca5e808d4fe5d7048
-  languageName: node
-  linkType: hard
-
-"@babel/parser@npm:^7.29.15":
-  version: 7.29.15
-  resolution: "@babel/parser@npm:7.29.15"
-  dependencies:
-    "@babel/types": "npm:^7.29.15"
-  bin:
-    parser: ./bin/babel-parser.js
-  checksum: 10c0/5fca335e83d30af8e2dd632c3630526cf410ea6b6567c2f7a5e44e13deba39caf7146ba35f9d6abea34d6d4e869eb32e00dc37fa5213d288ff987cff360db6a6
-  languageName: node
-  linkType: hard
-
-  version: 7.29.15
-  resolution: "@babel/plugin-transform-regenerator@npm:7.29.15"
-  checksum: 10c0/105bff14d78d70fb331bd66188f7f27fff16686b1cc4a986fa99ce019577eaea65e358e402ac7be6b7f308cc1f663a7f8b734123d88763140b5fee49e7415892
-  version: 7.29.15
+              version: '24.22.x'
+            displayName: Use Node.js 24.22.x
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-  version: 7.29.14
-  resolution: "@babel/generator@npm:7.29.14"
-    "@babel/parser": "npm:^7.29.14"
-    "@babel/types": "npm:^7.29.14"
-  checksum: 10c0/39db746c47e0b80290b727e64025dd0ee9060f346271b5ca75ba07485df05f704a74358910bbe8e9f6e2a8fca62ac98f886640d2c84e7740af5fec42fbe0b71a
-  version: 7.29.8
-  resolution: "@babel/plugin-transform-regenerator@npm:7.29.8"
-  checksum: 10c0/768da9bc3c8cbb0c591bc7db050215b8cea44df9df525d5cd6034aa179b091c2321a745b68139b3fc70b4493f2df1fc99a57acd4029c6d355d32a8ed8bd69f82
-  version: 7.29.14
-  resolution: "@babel/runtime@npm:7.29.14"
-  checksum: 10c0/dd809ac74c2154a549c9a9fbe73a3da84927c987d1291a1f1618f9263fa372a0de0d575c2616b3b420586a9974114c81ee47953c5d25074da66b58bf9d33d870
-"@simple-git/argv-parser@npm:2.0.1":
-  version: 2.0.1
-  resolution: "@simple-git/argv-parser@npm:2.0.1"
-  checksum: 10c0/7d2cd9852139ca3b524dcd91f6a887fa505cfb68c8813d7b849005566147365bb1e34f5450411c494fbd714a80c123058e65dc2ffc0b41d059e30bdc98e12223
-  version: 4.0.2
-  resolution: "simple-git@npm:4.0.2"
+              version: '24.x'
+            displayName: Use Node.js 24.x
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `09cae24a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f7865394` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

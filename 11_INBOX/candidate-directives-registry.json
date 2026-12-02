@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T06:24:45.811Z",
+  "last_updated": "2026-12-02T06:35:27.110Z",
   "directives": [
     {
       "id": "CD-001",
@@ -93043,6 +93043,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FD449F-bump-version-number.md",
       "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-4MON",
+      "directive_title": "Pin CI Node.js to 24.22.x to avoid npx bin shim regression",
+      "source_repo": "microsoft-react-native-windows-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4MON-pin-ci-node-js-to-24-22-x-to-avoid-npx-bin-shim-regression.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-4IIH",
+      "directive_title": "dev locks on Python 3.11+ so 21 integrations get Pillow 13 (no requir",
+      "source_repo": "run-llama/llama_index",
+      "source_commit": "6c0bca0a",
+      "staged_file": "11_INBOX/candidate-directives/CD-4IIH-dev-locks-on-python-3-11-so-21-integrations-get-pillow-13-no-requir.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-084E88",
+      "directive_title": "Pin CI Node.js to 24.22.x to avoid npx bin shim regression",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "microsoft-react-native-windows",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-084E88-pin-ci-node-js-to-24-22-x-to-avoid-npx-b.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-4PAD",
+      "directive_title": "security): dev locks on Python 3.11+ so 21 integrations get Pillow 13 (no requir",
+      "source_repo": "run-llama-llama_index-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4PAD-security-dev-locks-on-python-3-11-so-21-integrations-get-pillow-13-no-requir.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
     }
   ]
 }
