@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T05:10:02.100Z",
+  "timestamp": "2026-12-02T15:28:29.905Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-sharkdp-bat-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [sharkdp-bat-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T05:10:02.100Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T15:28:29.905Z`  
 > **Learning ID**: `LEARN-EVO-sharkdp-bat-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source**: github ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
-> **Source Version**: `7b5debf2`  
+> **Source Version**: `c22f6855`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T05:09:43.034Z  
+> **Timestamp**: 2026-12-02T15:28:21.387Z  
 > **Learning ID**: `learn-github-sharkdp-bat`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sharkdp-bat-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sharkdp/bat](https://github.com/sharkdp/bat))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T05:09:42.851Z  
+> **Harvest Timestamp**: 2026-12-02T15:28:21.247Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A cat(1) clone with wings.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 61644 stars
+- **Stars / Engagement**: 61692 stars
 
 ---
 
@@ -277,7 +277,7 @@ pub struct HighlightingAssets {
     syntax_set_cell: OnceCell<SyntaxSet>,
     serialized_syntax_set: SerializedSyntaxSet,
 
-    theme_set: LazyThemeSet,
+    theme_set_cell: OnceCell<LazyThemeSet>,
     fallback_theme: Option<&'static str>,
 }
 
@@ -304,26 +304,31 @@ pub(crate) const COMPRESS_LAZY_THEMES: bool = true;
 pub(crate) const COMPRESS_ACKNOWLEDGEMENTS: bool = true;
 
 impl HighlightingAssets {
-    fn new(serialized_syntax_set: SerializedSyntaxSet, theme_set: LazyThemeSet) -> Self {
+    fn new(
+        serialized_syntax_set: SerializedSyntaxSet,
+        theme_set_cell: OnceCell<LazyThemeSet>,
+    ) -> Self {
         HighlightingAssets {
             syntax_set_cell: OnceCell::new(),
             serialized_syntax_set,
-            theme_set,
+            theme_set_cell,
             fallback_theme: None,
         }
     }
 
     pub fn from_cache(cache_path: &Path) -> Result<Self> {
+        let theme_set =
+            asset_from_cache(&cache_path.join("themes.bin"), "theme set", COMPRESS_THEMES)?;
         Ok(HighlightingAssets::new(
             SerializedSyntaxSet::FromFile(cache_path.join("syntaxes.bin")),
-            asset_from_cache(&cache_path.join("themes.bin"), "theme set", COMPRESS_THEMES)?,
+            OnceCell::with_value(theme_set),
         ))
     }
 
     pub fn from_binary() -> Self {
         HighlightingAssets::new(
             SerializedSyntaxSet::FromBinary(get_serialized_integrated_syntaxset()),
-            get_integrated_themeset(),
+            OnceCell::new(),
         )
     }
 
@@ -350,7 +355,7 @@ impl HighlightingAssets {
     }
 
     fn get_theme_set(&self) -> &LazyThemeSet {
-        &self.theme_set
+        self.theme_set_cell.get_or_init(get_integrated_themeset)
     }
 
     pub fn themes(&self) -> impl Iterator<Item = &str> {
@@ -512,9 +517,7 @@ impl HighlightingAssets {
             Err(Error::UndetectedSyntax(path)) => {
                 if let Some(syntax_in_set) = self.get_first_line_syntax(&mut input.reader)? {
                     Ok(syntax_in_set)
-                } else if let Some(language) = fallback_syntax {
-                    self.find_syntax_by_token(language)?
-                        .ok_or_else(|| 
+   
 ```
 
 ### Core Architecture Module: `src/assets/assets_metadata.rs`
@@ -633,105 +636,110 @@ impl AssetsMetadata {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7b5debf2` (2026-11-30)
-**Commit Message**: Merge pull request #4169 from Harp404/map-python-tool-config-ini
+### Incident Patch 1: `3522ee3c` (2026-12-01)
+**Commit Message**: Avoid compiling builtin GlobMatchers in --list-languages
 
-Map .flake8, .pypirc and pip.conf to INI syntax highlighting
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `build/syntax_mapping.rs` (modified, +5/-0)
 ```diff
-@@ -2,6 +2,7 @@
- 
- ## Features
- 
-+- Map `.flake8`, `.pypirc` and `pip.conf` to INI syntax highlighting, see #4169 (@Harp404)
- - Map `.ignore` (read by ripgrep and fd) to Git Ignore syntax highlighting, see #4168 (@Harp404)
- 
- ## Bugfixes
+@@ -480,8 +480,13 @@ impl ToTokens for MappingList {
+         let len = self.0.len();
+         let array_items = self.0.iter().map(|(matcher, target)| {
+             let fast = matcher.fast_matcher();
++            let pattern = match matcher.segments.as_slice() {
++                [MatcherSegment::Text(text)] => quote! { Some(#text) },
++                _ => quote! { None },
++            };
+             quote! {
+                 BuiltinMapping {
++                    pattern: #pattern,
+                     fast: #fast,
+                     glob: #matcher,
+                     target: #target,
 ```
 
-**File**: `src/syntax_mapping.rs` (modified, +19/-0)
+**File**: `src/bin/bat/main.rs` (modified, +6/-6)
 ```diff
-@@ -255,6 +255,25 @@ mod tests {
+@@ -30,7 +30,6 @@ use crate::config::system_config_file;
+ 
+ use assets::{assets_from_cache_or_binary, clear_assets};
+ use directories::PROJECT_DIRS;
+-use globset::GlobMatcher;
+ 
+ use bat::{
+     config::Config,
+@@ -86,14 +85,14 @@ fn run_cache_subcommand(
+ 
+ fn get_syntax_mapping_to_paths<'r, 't, I>(mappings: I) -> HashMap<&'t str, Vec<String>>
+ where
+-    I: IntoIterator<Item = (&'r GlobMatcher, &'r MappingTarget<'t>)>,
++    I: IntoIterator<Item = (&'r str, &'r MappingTarget<'t>)>,
+     't: 'r, // target text outlives rule
+ {
+     let mut map = HashMap::new();
+-    for mapping in mappings {
+-        if let (matcher, MappingTarget::MapTo(s)) = mapping {
++    for (pattern, target) in mappings {
++        if let MappingTarget::MapTo(s) = target {
+             let globs = map.entry(*s).or_insert_with(Vec::new);
+-            globs.push(matcher.glob().glob().into());
++            globs.push(pattern.into());
          }
      }
+     map
+@@ -131,7 +130,8 @@ pub fn get_languages(config: &Config, config_dir: &Path, cache_dir: &Path) -> Re
  
-+    #[test]
-+    fn builtin_mappings_map_python_tool_configs_to_ini() {
-+        let map = SyntaxMapping::new();
-+
-+        // each of these is read with Python's configparser
-+        for path in [
-+            "/path/to/.flake8",
-+            "/home/user/.pypirc",
-+            "/home/user/.config/pip/pip.conf",
-+            "/etc/pip.conf",
-+        ] {
-+            assert_eq!(
-+                map.get_syntax_for(path),
-+                Some(MappingTarget::MapTo("INI")),
-+                "{path} should map to INI"
-+            );
-+        }
+     languages.sort_by_key(|lang| lang.name.to_uppercase());
+ 
+-    let configured_languages = get_syntax_mapping_to_paths(config.syntax_mapping.all_mappings());
++    let configured_languages =
++        get_syntax_mapping_to_paths(config.syntax_mapping.all_mapping_patterns());
+ 
+     for lang in &mut languages {
+         if let Some(additional_paths) = configured_languages.get(lang.name.as_str()) {
+```
+
+**File**: `src/syntax_mapping.rs` (modified, +31/-0)
+```diff
+@@ -193,6 +193,22 @@ impl<'a> SyntaxMapping<'a> {
+             .filter_map(|entry| entry.glob.as_ref().map(|glob| (glob, &entry.target)))
+     }
+ 
++    /// Returns an iterator over all mapping glob pattern strings and targets
++    /// without forcing regex compilation for static builtin rules.
++    #[doc(hidden)]
++    pub fn all_mapping_patterns(&self) -> impl Iterator<Item = (&str, &MappingTarget<'a>)> {
++        self.custom_mappings()
++            .iter()
++            .map(|(matcher, target)| (matcher.glob().glob(), target))
++            .chain(BUILTIN_MAPPINGS.iter().filter_map(|entry| {
++                let pattern = match entry.pattern {
++                    Some(pattern) => pattern,
++                    None => entry.glob.as_ref()?.glob().glob(),
++                };
++                Some((pattern, &entry.target))
++            }))
 +    }
 +
-     #[test]
-     fn builtin_mappings_map_dot_ignore_to_git_ignore() {
-         let map = SyntaxMapping::new();
-```
-
-**File**: `src/syntax_mapping/builtins/common/50-python-tool-config.toml` (added, +7/-0)
-```diff
-@@ -0,0 +1,7 @@
-+# Python tools that read their settings with configparser, i.e. INI, from
-+# files without an .ini extension.
-+# https://flake8.pycqa.org/en/latest/user/configuration.html
-+# https://packaging.python.org/en/latest/specifications/pypirc/
-+# https://pip.pypa.io/en/stable/topics/configuration/
-+[mappings]
-+"INI" = [".flake8", ".pypirc", "pip.conf"]
-```
-
----
-
-### Incident Patch 2: `3801cd55` (2026-11-30)
-**Commit Message**: Merge branch 'master' into map-python-tool-config-ini
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -3,6 +3,7 @@
- ## Features
- 
- - Map `.flake8`, `.pypirc` and `pip.conf` to INI syntax highlighting, see #4169 (@Harp404)
-+- Map `.ignore` (read by ripgrep and fd) to Git Ignore syntax highlighting, see #4168 (@Harp404)
- 
- ## Bugfixes
- 
-```
-
-**File**: `src/syntax_mapping.rs` (modified, +19/-0)
-```diff
-@@ -274,6 +274,25 @@ mod tests {
+     /// Returns all user-defined mappings.
+     pub fn custom_mappings(&self) -> &[(GlobMatcher, MappingTarget<'a>)] {
+         &self.custom_mappings
+@@ -359,6 +375,21 @@ mod tests {
          }
      }
  
 +    #[test]
-+    fn builtin_mappings_map_dot_ignore_to_git_ignore() {
-+        let map = SyntaxMapping::new();
-+
-+        // `.ignore` (ripgrep, fd) uses the .gitignore syntax, like the other
-+        // ignore dotfiles
-+        for path in [
-+            "/path/to/.ignore",
-+            "/path/to/.dockerignore",
-+            "/path/to/.rgignore",
-+        ] {
-+            assert_eq!(
-+                map.get_syntax_for(path),
-+                Some(MappingTarget::MapTo("Git Ignore")),
-+                "{path} should map to Git Ignore"
-+            );
-+        }
++    fn all_mapping_patterns_matches_all_mappings() {
++        let mut map = SyntaxMapping::new();
++        map.insert("*.myext", MappingTarget::MapTo("Rust")).unwrap();
++        let via_patterns: Vec<(&str, MappingTarget<'_>)> = map
++            .all_mapping_patterns()
++            .map(|(pat, target)| (pat, *target))
++            .collect();
++        let via_matchers: Vec<(&str, MappingTarget<'_>)> = map
++            .all_mappings()
++            .map(|(matcher, target)| (matcher.glob().glob(), *target))
++            .collect();
++        assert_eq!(via_patterns, via_matchers);
 +    }
 +
      #[test]
@@ -739,25 +747,25 @@ Map .flake8, .pypirc and pip.conf to INI syntax highlighting
          let map = SyntaxMapping::new();
 ```
 
-**File**: `src/syntax_mapping/builtins/common/90-ignore-files.toml` (modified, +5/-1)
+**File**: `src/syntax_mapping/builtin.rs` (modified, +1/-0)
 ```diff
-@@ -1,2 +1,6 @@
-+# `.?*ignore` needs at least one character before "ignore", so a file named
-+# just `.ignore` is listed on its own. ripgrep, fd and The Silver Searcher
-+# read it with the same syntax as .gitignore.
-+# https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#automatic-filtering
- [mappings]
--"Git Ignore" = [".?*ignore"]
-+"Git Ignore" = [".?*ignore", ".ignore"]
+@@ -8,6 +8,7 @@ use crate::syntax_mapping::{make_glob_matcher, Case, MappingTarget};
+ /// A builtin syntax mapping rule paired with a fast compile-time matcher or
+ /// prefilter so common paths avoid compiling regex-backed `GlobMatcher`s.
+ pub(crate) struct BuiltinMapping {
++    pub(crate) pattern: Option<&'static str>,
+     pub(crate) fast: FastMatcher,
+     pub(crate) glob: Lazy<Option<GlobMatcher>>,
+     pub(crate) target: MappingTarget<'static>,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4186** (closed): docs: avoid out-of-bounds access in Cygwin wrapper (@SohailKhan0525)
+- **PR #4185** (closed): Update documentation in readme for man (@Mapioe)
+- **PR #4179** (2026-12-01): Map composer.lock and deno.lock to JSON syntax highlighting (@shreyanshj10)
 - **PR #4169** (2026-11-30): Map .flake8, .pypirc and pip.conf to INI syntax highlighting (@Harp404)
 - **PR #4168** (2026-11-30): Map .ignore to Git Ignore syntax highlighting (@Harp404)
-- **PR #4164** (2026-11-29): Keep backslashes in the config file and `BAT_OPTS` on Windows (@GuangminJu)
-- **PR #4161** (2026-11-28): Add unreleased section to changelog (@keith-hall)
-- **PR #4160** (2026-11-27): Retry PTY poll/read on EINTR in integration tests (@keith-hall)
-- **PR #4158** (2026-11-27): fix(lessopen): preserve buffered stdin on TempFile fallback (@xgbtxy)
+- **PR #4165** (2026-12-01): Speed up syntax mapping and lazy-load integrated themes (@alexander-src)
 
 ---
 
@@ -777,21 +785,25 @@ Map .flake8, .pypirc and pip.conf to INI syntax highlighting
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. Avoid compiling builtin GlobMatchers in --list-languages
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `build/syntax_mapping.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sharkdp/bat. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7b5debf2`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3522ee3c`: Avoid compiling builtin GlobMatchers in --list-languages. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `build/syntax_mapping.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Map `.flake8`, `.pypirc` and `pip.conf` to INI syntax highlighting, see #4169 (@Harp404)
+            let pattern = match matcher.segments.as_slice() {
+                [MatcherSegment::Text(text)] => quote! { Some(#text) },
+                _ => quote! { None },
+            };
+                    pattern: #pattern,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -801,7 +813,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7b5debf2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3522ee3c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

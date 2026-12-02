@@ -15432,3 +15432,4 @@ Every entry in this ledger must capture:
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `692b9885` | Multi-dimensional audit evidence | 2026-12-02T15:08:31.086Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `1300ae47` | Multi-dimensional audit evidence | 2026-12-02T15:08:33.111Z |
 | `learn-github-agent-field-agentfield` | `https://github.com/Agent-Field/agentfield` | `c4918f1b` | Multi-dimensional audit evidence | 2026-12-02T15:18:28.271Z |
+| `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `c22f6855` | Multi-dimensional audit evidence | 2026-12-02T15:28:22.855Z |

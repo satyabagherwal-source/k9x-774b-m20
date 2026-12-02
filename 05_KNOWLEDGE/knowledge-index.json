@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T15:18:38.219Z",
+  "last_updated": "2026-12-02T15:28:33.554Z",
   "total_verified_learnings": 9191,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29133,
+  "total_items": 29135,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "36e8142b84513a30c30eeb213b97fcb9d8a1b858a045d43d51edd1292aa459c0",
+      "content_hash": "c3b17da61c80d0d7747cccc4348540979b14c77494b9ca8a26794035a18ff3ef",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:18:37.954Z"
+      "persisted_at": "2026-12-02T15:28:33.301Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3806b3b29dde65a51fd309cb75e90a614a28f65e3f6510dc50acfa49f10a3b85",
+      "content_hash": "1c5f0ddac93ae38334c0155c6726fcc94d366c5b19083f28364c3d1b3bc670c2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:18:38.219Z"
+      "persisted_at": "2026-12-02T15:28:33.554Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -220362,9 +220362,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "1614e42e6c9dad39c1f1a4e4861af0e958ca10cab1a32f4d07dd1f13e31d6c4b",
+      "content_hash": "cb0a9edab0848b2922c577015d1851ec1ce93ef17cbb7e5f3ce407f637947458",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:18:36.698Z"
+      "persisted_at": "2026-12-02T15:28:31.876Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220374,9 +220374,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "8bbf6669a3484dac70cd0db7b1a637eeaa65d97988e7340174e96b032c0665d1",
+      "content_hash": "72fd62d4660b4c9eb1b5905b1f1bafcc1c66d6953a8f2bc4bfc38115b04b52d6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:18:36.945Z"
+      "persisted_at": "2026-12-02T15:28:32.232Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -269276,8 +269276,8 @@
       "slug": "sharkdp-bat",
       "platform": "github",
       "source_url": "https://github.com/sharkdp/bat",
-      "source_version": "7b5debf2",
-      "content_hash": "05c78c74281c059df8e5fc8e6126d8c5125f1f036f4c173e6aea032fb2e52f33",
+      "source_version": "c22f6855",
+      "content_hash": "77d428e6cfb63b24f73c10a68a9ee6050e9273861ea6f13ec8d1aa0255a12d89",
       "dossier_path": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
       "promoted_rules": [
@@ -269295,6 +269295,11 @@
           "number": 10916,
           "title": "preserve buffered stdin on TempFile fallback",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11800,
+          "title": "Avoid compiling builtin GlobMatchers in --list-languages",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -269302,7 +269307,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T05:09:43.838Z",
+      "verified_at": "2026-12-02T15:28:22.542Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -269344,10 +269349,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "repository": "sharkdp/bat",
-      "source_version": "7b5debf2",
-      "content_hash": "d6159ed34b44cc93644f64af2ca1b20cdf82e9b37ffc3ebc52fd9fb951f321e3",
+      "source_version": "c22f6855",
+      "content_hash": "6982e59ba6181c5031f3016d81de53fa68bb00f0ed96fbd3dd0dce9d241aec50",
       "domain_letter": "F",
-      "persisted_at": "2026-12-01T05:09:44.835Z"
+      "persisted_at": "2026-12-02T15:28:23.495Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat",
@@ -269356,10 +269361,10 @@
       "relative_path": "08_VERIFICATION/sharkdp-bat-verification-protocol-empirical-defect-shield-for-sharkdp-bat.md",
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp/bat",
       "repository": "sharkdp/bat",
-      "source_version": "7b5debf2",
-      "content_hash": "9148a1f841e0c2fc6920abade5cab6ec14143bf4e8b5603230d3e807a0d4929b",
+      "source_version": "c22f6855",
+      "content_hash": "8155f6710501274f329d5d9b83d9fdf7e6f9ee33f6f50bab3ab1b9dba54a877f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:09:45.130Z"
+      "persisted_at": "2026-12-02T15:28:23.799Z"
     },
     "candidate_directive-release-0-17-0": {
       "item_id": "candidate_directive-release-0-17-0",
@@ -269499,9 +269504,9 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "ccb5eabc2650029d5c4aa26d2daad486bfbe1b4e98637e566ad2859aa3d91381",
+      "content_hash": "e2b8c210620c0c9ed577ece30e4ed07d8987369244191b2666f6498c21fb4e3c",
       "domain_letter": "F",
-      "persisted_at": "2026-12-01T05:10:02.564Z"
+      "persisted_at": "2026-12-02T15:28:30.525Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sharkdp-bat-learnings",
@@ -269511,9 +269516,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sharkdp-bat-learnings",
       "repository": "sharkdp-bat-learnings",
       "source_version": "HEAD",
-      "content_hash": "4eeb0fdcf412f95c96d599a8f9fe117ccd57d56399c0aabdf1e32d83280f3fb1",
+      "content_hash": "fd32f590f9b4d8ab5c0a7c5a57cbceb840b971f0a22687b35ca8d3c9d854c7af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:10:02.868Z"
+      "persisted_at": "2026-12-02T15:28:30.826Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "item_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",
@@ -354605,13 +354610,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-THEA-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-68OI-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3f1ab97fee49728ae09d2fb9036238d6b1b59417d570766f32531de5c4f8016",
+      "content_hash": "2bc4f353fa43177a562a002353b20c5bf7dde75c7ccc3ae486ef82a79ebd5ab4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:18:36.371Z"
+      "persisted_at": "2026-12-02T15:28:31.603Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -365548,13 +365553,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TIE1-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-69PX-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "394e1e091371dfb1bae6fae7f539468b181e7d02df0f6b52f99b3b65c9cc349f",
+      "content_hash": "4c8cfe4ccc5073cde60a33fd41555de982baa876eccfa51214632553d032ee49",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:18:37.663Z"
+      "persisted_at": "2026-12-02T15:28:32.955Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -402547,6 +402552,32 @@
       "content_hash": "f94db2dc8b107c6562120b8a94f6d252af42dc7473b15562a4559053af7abe61",
       "domain_letter": "I",
       "persisted_at": "2026-12-02T15:18:34.780Z"
+    },
+    "rule-11800": {
+      "learning_id": "rule-11800",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11800,
+      "title": "Avoid compiling builtin GlobMatchers in --list-languages",
+      "source_url": "https://github.com/sharkdp/bat",
+      "source_version": "c22f6855",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T15:28:22.542Z"
+    },
+    "candidate_directive-avoid-compiling-builtin-globmatchers-in-list-languages": {
+      "item_id": "candidate_directive-avoid-compiling-builtin-globmatchers-in-list-languages",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-67HD-avoid-compiling-builtin-globmatchers-in-list-languages.md",
+      "title": "Avoid compiling builtin GlobMatchers in --list-languages",
+      "repository": "sharkdp-bat-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f3dabee30b4b58034dc0babaf6aea84547f76b5da3015864eb92acb5ddaac713",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-02T15:28:30.050Z"
     }
   },
   "ai-builder-brain": {

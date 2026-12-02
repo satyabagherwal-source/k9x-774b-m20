@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T15:18:32.204Z",
-    "lastVerified": "2026-12-02T15:18:32.204Z",
+    "lastChecked": "2026-12-02T15:28:29.428Z",
+    "lastVerified": "2026-12-02T15:28:29.428Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -96,9 +96,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-02T10:29:24.242Z",
+    "lastChecked": "2026-12-02T15:28:24.709Z",
     "revisionIdentifier": "26c04faf",
-    "lastVerified": "2026-12-02T10:29:24.242Z"
+    "lastVerified": "2026-12-02T15:28:24.709Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -282,8 +282,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T14:47:40.267Z",
-    "lastVerified": "2026-12-02T14:47:40.267Z",
+    "lastChecked": "2026-12-02T15:28:29.418Z",
+    "lastVerified": "2026-12-02T15:28:29.418Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -979,11 +979,21 @@
     "lastVerified": "2026-12-02T08:10:33.301Z"
   },
   "sharkdp-bat": {
-    "name": "bat",
+    "name": "sharkdp/bat",
     "officialUrl": "https://github.com/sharkdp/bat",
-    "lastChecked": "2026-12-01T12:53:15.121Z",
-    "revisionIdentifier": "7b5debf2",
-    "lastVerified": "2026-12-01T12:53:15.121Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T15:28:21.247Z",
+    "lastVerified": "2026-12-02T15:28:21.247Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-sharkdp-bat",
+    "contentHash": "77d428e6cfb63b24f73c10a68a9ee6050e9273861ea6f13ec8d1aa0255a12d89",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-xingchen-agi-teleocr": {
     "name": "XingChen-AGI/TeleOCR",
@@ -3416,9 +3426,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-12-01T19:11:40.613Z",
+    "lastChecked": "2026-12-02T15:28:26.926Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-12-01T19:11:40.613Z"
+    "lastVerified": "2026-12-02T15:28:26.926Z"
   },
   "mfontanini-presenterm": {
     "name": "presenterm",
@@ -3851,9 +3861,9 @@
   "go-eagle-eagle": {
     "name": "eagle",
     "officialUrl": "https://github.com/go-eagle/eagle",
-    "lastChecked": "2026-12-01T20:33:45.266Z",
+    "lastChecked": "2026-12-02T15:28:21.922Z",
     "revisionIdentifier": "b1301b09",
-    "lastVerified": "2026-12-01T20:33:45.266Z"
+    "lastVerified": "2026-12-02T15:28:21.922Z"
   },
   "erikgrinaker-toydb": {
     "name": "toydb",
@@ -8784,5 +8794,19 @@
     "lastChecked": "2026-12-02T15:18:18.588Z",
     "revisionIdentifier": "719a5800",
     "lastVerified": "2026-12-02T15:18:18.588Z"
+  },
+  "booltools-booltools-seo-crawler": {
+    "name": "booltools-seo-crawler",
+    "officialUrl": "https://github.com/booltools/booltools-seo-crawler",
+    "lastChecked": "2026-12-02T15:28:16.968Z",
+    "revisionIdentifier": "e5394ed024",
+    "lastVerified": "2026-12-02T15:28:16.968Z"
+  },
+  "modelcontextprotocol-kotlin-sdk": {
+    "name": "kotlin-sdk",
+    "officialUrl": "https://github.com/modelcontextprotocol/kotlin-sdk",
+    "lastChecked": "2026-12-02T15:28:19.629Z",
+    "revisionIdentifier": "8a70f583",
+    "lastVerified": "2026-12-02T15:28:19.629Z"
   }
 }

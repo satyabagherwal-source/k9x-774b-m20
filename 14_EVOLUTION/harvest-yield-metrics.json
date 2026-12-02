@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T15:18:28.331Z",
-  "total_cycles_completed": 14595,
-  "total_learnings_persisted": 14595,
-  "total_rules_promoted": 12783,
+  "last_updated": "2026-12-02T15:28:22.862Z",
+  "total_cycles_completed": 14596,
+  "total_learnings_persisted": 14596,
+  "total_rules_promoted": 12784,
   "history": [
-    {
-      "timestamp": "2026-12-02T01:50:37.649Z",
-      "repository": "u-root/u-root",
-      "learningId": "learn-github-u-root-u-root",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T01:59:56.434Z",
       "repository": "nomic-ai/nomic-embed-text-v1.5",
@@ -1403,6 +1396,13 @@
       "repository": "Agent-Field/agentfield",
       "learningId": "learn-github-agent-field-agentfield",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T15:28:22.862Z",
+      "repository": "sharkdp/bat",
+      "learningId": "learn-github-sharkdp-bat",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
