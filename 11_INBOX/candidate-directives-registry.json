@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T04:33:46.010Z",
+  "last_updated": "2026-12-02T04:43:41.191Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92607,6 +92607,46 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C8CCAA-bump-version-number.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-4XAT",
+      "directive_title": "Upgrading Cargo.lock",
+      "source_repo": "medialab-xan-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4XAT-upgrading-cargo-lock.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-4YYP",
+      "directive_title": "a data agent question that fails says why, in the reply and the log",
+      "source_repo": "dosco-deeporg-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4YYP-a-data-agent-question-that-fails-says-why-in-the-reply-and-the-log.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-91FDD5",
+      "directive_title": "Upgrading Cargo.lock",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "medialab-xan",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-91FDD5-upgrading-cargo-lock.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-EDC3C2",
+      "directive_title": "a data agent question that fails says why, in the reply and the log",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "dosco-deeporg",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EDC3C2-a-data-agent-question-that-fails-says-wh.md",
       "staged_date": "2026-12-02"
     }
   ]

@@ -15274,3 +15274,6 @@ Every entry in this ledger must capture:
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `453b59dc` | Multi-dimensional audit evidence | 2026-12-02T04:24:15.762Z |
 | `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-02T04:33:32.140Z |
 | `learn-github-topgrade-rs-topgrade` | `https://github.com/topgrade-rs/topgrade` | `b7691a05` | Multi-dimensional audit evidence | 2026-12-02T04:33:35.303Z |
+| `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-02T04:43:25.178Z |
+| `learn-github-medialab-xan` | `https://github.com/medialab/xan` | `b3b173ae` | Multi-dimensional audit evidence | 2026-12-02T04:43:27.062Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `5cfc5e56` | Multi-dimensional audit evidence | 2026-12-02T04:43:34.553Z |

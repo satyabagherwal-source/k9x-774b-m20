@@ -15241,3 +15241,6 @@
 | `CYCLE-20261202-FZPQ` | `2026-12-02T04:24:15.758Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11700` | Yes (`01b5cc8b...`) |
 | `CYCLE-20261202-RX0M` | `2026-12-02T04:33:32.134Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | Yes (`ecfad6eb...`) |
 | `CYCLE-20261202-RZGI` | `2026-12-02T04:33:35.298Z` | `topgrade-rs/topgrade` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11701` | Yes (`3fe47d7a...`) |
+| `CYCLE-20261202-4MLX` | `2026-12-02T04:43:25.173Z` | `google/embeddinggemma-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md` | Yes (`2ebba7a0...`) |
+| `CYCLE-20261202-4O29` | `2026-12-02T04:43:27.057Z` | `medialab/xan` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11702` | Yes (`44d6e585...`) |
+| `CYCLE-20261202-4TUC` | `2026-12-02T04:43:34.548Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11703` | Yes (`8d9458ee...`) |

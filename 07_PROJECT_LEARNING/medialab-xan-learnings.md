@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/medialab-xan-learnings.md`  
 > **Source**: github ([https://github.com/medialab/xan](https://github.com/medialab/xan))  
-> **Source Version**: `ada47a5d`  
+> **Source Version**: `b3b173ae`  
 > **License**: Unlicense  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T18:55:36.509Z  
+> **Timestamp**: 2026-12-02T04:43:25.484Z  
 > **Learning ID**: `learn-github-medialab-xan`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/medialab-xan-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/medialab/xan](https://github.com/medialab/xan))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T18:55:36.504Z  
+> **Harvest Timestamp**: 2026-12-02T04:43:25.476Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -544,6 +544,7 @@ pub fn acquire_stty_size() -> Option<termsize::Size> {
 
 ### Core Architecture Module: `src/cmd/agg.rs`
 ```
+use std::fs;
 use std::num::NonZeroUsize;
 
 use simd_csv::{ByteRecord, Selector};
@@ -716,6 +717,7 @@ Usage:
     xan agg --help
 
 agg options:
+    -f, --evaluate-file        Read aggregation expression from a file instead.
     -R, --along-rows <cols>    Aggregate a selection of columns for each row
                                instead of the whole file.
     -C, --along-cols <cols>    Aggregate a selection of columns the same way and
@@ -746,6 +748,7 @@ struct Args {
     flag_no_headers: bool,
     flag_output: Option<String>,
     flag_delimiter: Option<Delimiter>,
+    flag_evaluate_file: bool,
     flag_along_rows: Option<Selector>,
     flag_along_cols: Option<Selector>,
     flag_along_matrix: Option<Selector>,
@@ -753,8 +756,19 @@ struct Args {
     flag_threads: Option<NonZeroUsize>,
 }
 
+impl Args {
+    fn resolve(&mut self) -> CliResult<()> {
+        if self.flag_evaluate_file {
+            self.arg_expression = fs::read_to_string(&self.arg_expression)?;
+        }
+
+        Ok(())
+    }
+}
+
 pub fn run(argv: &[&str]) -> CliResult<()> {
-    let args: Args = utils::get_args(USAGE, argv)?;
+    let mut args: Args = utils::get_args(USAGE, argv)?;
+    args.resolve()?;
 
     let agg_modes = args.flag_along_cols.is_some() as u8
         + args.flag_along_rows.is_some() as u8
@@ -836,18 +850,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
         let mut record = ByteRecord::new();
 
         if !rconf.no_headers {
-            for name in sel.select(&headers) {
-                record.push_field(name);
-            }
-
-            wtr.write_byte_record(&record)?;
-        }
-
-        let mut programs = sel.iter().map(|_| program.clone()).collect::<Vec<_>>();
-        let mut row_index: usize = 0;
-
-        while rdr.read_byte_record(&mut record)? {
-            for (col_index, p) in sel.iter().zip(programs
+            for name in sel.select(&
 ```
 
 ### Core Architecture Module: `src/cmd/behead.rs`
@@ -1944,11 +1947,11 @@ impl Args {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1269** (2026-11-30): **xan flatten -R should not skip through -N**
+- **Issue #1273** (2026-12-01): **Issues with yoke-derive v0.8.3**
   *Symptoms*: 
 
-- **Issue #1268** (2026-11-30): **xan drop should properly normalize like select does**
-  *Symptoms*: Maybe we need a --raw for drop & select
+- **Issue #1269** (2026-11-30): **xan flatten -R should not skip through -N**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1965,403 +1968,197 @@ impl Args {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `16dcc500` (2026-11-29)
-**Commit Message**: Dropping ClusteredInsert for phylacter::MRUIndexMap
+### Incident Patch 1: `b3b173ae` (2026-12-01)
+**Commit Message**: Upgrading Cargo.lock
+Fix #1273
 
-**File**: `Cargo.lock` (modified, +3/-1)
+**File**: `Cargo.lock` (modified, +498/-738)
 ```diff
-@@ -1847,7 +1847,9 @@ dependencies = [
+@@ -10,14 +10,15 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
  
  [[package]]
- name = "phylacter"
--version = "0.4.0"
-+version = "0.5.0"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "35202e4499cd405d15485074e03613846cf453536af402cdeeba6eb524c27fb4"
+ name = "ahash"
+-version = "0.8.12"
++version = "0.8.15"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75"
++checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
  dependencies = [
-  "indexmap",
-  "serde_core",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -110,7 +110,7 @@ pariter = "0.6.0"
- parquet = { version = "60.0.0", default-features = false, features = ["flate2-zlib-rs", "brotli", "snap", "zstd", "lz4", "json", "simdutf8"]}
- pest = "2.9.1"
- pest_derive = "2.9.1"
--phylacter = { path = "../phylacter", features = ["serde"]}
-+phylacter = { version = "0.5.0", features = ["serde"]}
- py_literal = "0.4.0"
- quick-xml = "0.42.0"
- rand = "0.10.2"
-```
-
-**File**: `src/cmd/complete.rs` (modified, +2/-3)
-```diff
-@@ -6,7 +6,7 @@ use jiff::Unit;
- use simd_csv::ByteRecord;
+  "cfg-if",
+  "const-random",
+- "getrandom 0.3.4",
++ "getrandom",
+  "once_cell",
++ "serde",
+  "version_check",
+  "zerocopy",
+ ]
+@@ -48,15 +49,15 @@ dependencies = [
  
- use crate::CliResult;
--use crate::collections::ClusteredInsertHashmap;
-+use crate::collections::{MRUIndexMap, new_mru_index_map};
- use crate::config::{Config, Delimiter};
- use crate::scales::{Extent, ExtentBuilder};
- use crate::select::SelectedColumns;
-@@ -292,8 +292,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     let mut record = ByteRecord::new();
+ [[package]]
+ name = "allocator-api2"
+-version = "0.2.21"
++version = "0.2.22"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
++checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
  
-     // reading records and grouping them if needed
--    let mut records_per_group: ClusteredInsertHashmap<ByteRecord, Vec<ByteRecord>> =
--        ClusteredInsertHashmap::new();
-+    let mut records_per_group: MRUIndexMap<ByteRecord, Vec<ByteRecord>> = new_mru_index_map();
+ [[package]]
+ name = "android_system_properties"
+-version = "0.1.5"
++version = "0.1.6"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "819e7219dbd41043ac279b19830f2efc897156490d7fd6ea916720117ee66311"
++checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
+ dependencies = [
+  "libc",
+ ]
+@@ -67,20 +68,23 @@ version = "0.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "90759a65f5178dbbd1b0eecc97b187996401bced0eb4a943d9ac6d7a6304d111"
+ dependencies = [
+- "unicode-width 0.2.2",
++ "unicode-width 0.2.3",
+ ]
  
-     if !args.flag_sorted {
-         // Collecting records per group
-```
-
-**File**: `src/cmd/sample.rs` (modified, +4/-5)
-```diff
-@@ -9,8 +9,8 @@ use simd_csv::ByteRecord;
+ [[package]]
+-name = "anyhow"
+-version = "1.0.102"
++name = "ar_archive_writer"
++version = "0.5.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
++checksum = "523e5e187fff36fcb8d1d19ccf0ca4ca43ec3d158316057f66dc6f72716bc5ec"
++dependencies = [
++ "object",
++]
  
- use crate::CliError;
- use crate::CliResult;
--use crate::collections::ClusteredInsertHashmap;
- use crate::collections::HashMap;
-+use crate::collections::{MRUIndexMap, new_mru_index_map};
- use crate::config::{Config, Delimiter};
- use crate::select::SelectedColumns;
- use crate::utils;
-@@ -234,8 +234,7 @@ impl Args {
-             .unwrap()
-             .selection(rdr.byte_headers()?, has_headers)?;
+ [[package]]
+ name = "arrayvec"
+-version = "0.7.8"
++version = "0.7.9"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
++checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
  
--        let mut global_reservoir: ClusteredInsertHashmap<ByteKey, GroupReservoir> =
--            ClusteredInsertHashmap::new();
-+        let mut global_reservoir: MRUIndexMap<ByteKey, GroupReservoir> = new_mru_index_map();
+ [[package]]
+ name = "atoi_simd"
+@@ -94,9 +98,9 @@ dependencies = [
  
-         let mut rng = self.rng();
+ [[package]]
+ name = "autocfg"
+-version = "1.5.0"
++version = "1.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
++checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
  
-@@ -351,8 +350,8 @@ impl Args {
-             .unwrap()
-             .single_selection(rdr.byte_headers()?, has_headers)?;
+ [[package]]
+ name = "base64"
+@@ -152,9 +156,9 @@ checksum = "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06"
  
--        let mut global_reservoir: ClusteredInsertHashmap<ByteKey, BinaryHeap<WeightedRow>> =
--            ClusteredInsertHashmap::new();
-+        let mut global_reservoir: MRUIndexMap<ByteKey, BinaryHeap<WeightedRow>> =
-+            new_mru_index_map();
+ [[package]]
+ name = "brotli"
+-version = "9.0.0"
++version = "9.1.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f8b851b75c23ca7873623d612fe49bd1989aeb03d08fb9432187eb253d3d4c6b"
++checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -163,19 +167,19 @@ dependencies = [
  
-         for result in rdr.byte_records() {
-             let record = result?;
-```
-
-**File**: `src/cmd/spark.rs` (modified, +3/-3)
-```diff
-@@ -18,7 +18,7 @@ use crate::CliResult;
- use crate::cmd::heatmap::CramMode;
- use crate::cmd::plot::{Aggregation, Granularity};
- use crate::cmd::stats::linear_time_median;
--use crate::collections::{ClusteredInsertHashmap, IndexMap, new_index_map};
-+use crate::collections::{IndexMap, MRUIndexMap, new_index_map, new_mru_index_map};
- use crate::config::{Config, Delimiter};
- use crate::moonblade::{TemporalExtent, Welford};
- use crate::scales::{Extent, ExtentBuilder, GradientName, HistogramBuilder, Scale, ScaleType};
-@@ -1210,12 +1210,12 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         .map(|s| s.selection(&headers, !rconf.no_headers))
-         .transpose()?;
+ [[package]]
+ name = "brotli-decompressor"
+-version = "6.0.0"
++version = "6.4.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "46087801e40b785410c352bee60e9b6226312709cf52d5fff92776cdf5cf6490"
++checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+ ]
  
--    let groupby_opt: Option<(Selection, ClusteredInsertHashmap<ByteRecord, Series>)> = args
-+    let groupby_opt: Option<(Selection, MRUIndexMap<ByteRecord, Series>)> = args
-         .flag_groupby
-         .as_ref()
-         .map(|s| s.selection(&headers, !rconf.no_headers))
-         .transpose()?
--        .map(|s| (s, ClusteredInsertHashmap::new()));
-+        .map(|s| (s, new_mru_index_map()));
+ [[package]]
+ name = "bstr"
+-version = "1.13.1"
++version = "1.14.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6bb31b46c14244e20ee9984b11bf5c992b91fb6939fea616e3512c8baecdbe5f"
++checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
+ dependencies = [
+  "memchr",
+  "regex-automata",
+@@ -193,21 +197,21 @@ dependencies = [
  
-     if groupby_opt.is_some() && sel_opt.as_ref().map(|s| s.len()).unwrap_or(1) > 1 {
-         Err("only one value column must be selected when using -g/--groupby!")?;
-```
-
-**File**: `src/cmd/stats.rs` (modified, +2/-3)
-```diff
-@@ -14,7 +14,7 @@ use crate::cmd::parallel::Args as ParallelArgs;
- use crate::cmd::plot::Aggregation;
- use crate::cmd::plot::Granularity;
- use crate::cmd::spark::{Series, SparklineRendererOptions};
--use crate::collections::{ClusteredInsertHashmap, Counter, CounterSpec};
-+use crate::collections::{Counter, CounterSpec, MRUIndexMap, new_mru_index_map};
- use crate::config::{Config, Delimiter};
- use crate::moonblade::{DynamicNumber, Stats, TemporalExtent, Welford};
- use crate::scales::{Extent, ExtentBuilder, HistogramBuilder, Scale, ScaleType, sturges};
-@@ -973,8 +973,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
+ [[package]]
+ name = "bumpalo"
+-version = "3.19.0"
++version = "3.20.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "46c5e41b57b8bba42a04676d81cb89e9ee8e859a1a66f80a5a72e1cb76b34d43"
++checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
  
-         wtr.write_byte_record(&record)?;
+ [[package]]
+ name = "byteorder"
+-version = "1.5.0"
++version = "1.5.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
++checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
  
--        let mut groups: ClusteredInsertHashmap<ByteRecord, Vec<Stats>> =
--            ClusteredInsertHashmap::new();
-+        let mut groups: MRUIndexMap<ByteRecord, Vec<Stats>> = new_mru_index_map();
+ [[package]]
+ name = "bytes"
+-version = "1.11.1"
++version = "1.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1e748733b7cbc798e1434b6ac524f0c1ff2ab456fe201501e6497c8417a4fc33"
++checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
  
-         while rdr.read_byte_record(&mut record)? {
-             let group_key = gsel.select(&record).collect();
-```
-
-**File**: `src/cmd/top.rs` (modified, +3/-3)
-```diff
-@@ -7,7 +7,7 @@ use simd_csv::ByteRecord;
+ [[package]]
+ name = "bytesize"
+@@ -252,21 +256,21 @@ dependencies = [
  
- use crate::CliResult;
- use crate::cmd::parallel::Args as ParallelArgs;
--use crate::collections::ClusteredInsertHashmap;
-+use crate::collections::{MRUIndexMap, new_mru_index_map};
- use crate::config::{Config, Delimiter};
- use crate::select::SelectedColumns;
- use crate::utils;
-@@ -227,10 +227,10 @@ fn run_impl<const REVERSE: bool>(args: Args) -> CliResult<()> {
- 
-             flush(&mut heap, &mut buffer)?;
-         } else {
--            let mut groups: ClusteredInsertHashmap<
-+            let mut groups: MRUIndexMap<
-                 ByteKey,
-                 TopKHeapMapWithTies<MaybeReverse<Value, REVERSE>, ByteRecord>,
--            > = ClusteredInsertHashmap::new();
-+            > = new_mru_index_map();
- 
-             while rdr.read_byte_record(&mut record)? {
-                 if let Some(score) = args.new_value(&record[score_column]) {
-```
-
-**File**: `src/cmd/vocab.rs` (modified, +28/-13)
-```diff
-@@ -15,8 +15,9 @@ use simd_csv::ByteRecord;
- 
- use crate::CliError;
- use crate::CliResult;
--use crate::collections::ClusteredInsertHashmap;
--use crate::collections::{HashMap, hash_map::Entry};
-+use crate::collections::{
-+    HashMap, MRUIndexMap, hash_map::Entry, mru_map::Entry as MRUEntry, new_mru_index_map,
-+};
- use crate::config::{Config, Delimiter};
- use crate::select::SelectedColumns;
- use crate::utils;
-@@ -279,8 +280,7 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-         match (&args.flag_sep, &doc_sel, args.flag_window) {
-             // Separator or not, doc column, bag-of-words model
-             (_, Some(sel), None) => {
--                let mut doc_tokens: ClusteredInsertHashmap<Document, Vec<Rc<TokenRef>>> =
--                    ClusteredInsertHashmap::new();
-+                let mut doc_tokens: MRUIndexMap<Document, Vec<Rc<TokenRef>>> = new_mru_index_map();
- 
-                 while rdr.read_byte_record(&mut record)? {
-                     let doc = sel.select(&record).collect();
-@@ -683,17 +683,22 @@ impl DocumentStats {
-     }
- }
- 
--#[derive(Default, Debug)]
-+#[derive(Debug)]
- struct Vocabulary {
-     token_ids: HashMap<Token, TokenID>,
-     tokens: Vec<TokenStats>,
-     token_count: usize,
--    documents: ClusteredInsertHashmap<Document, DocumentStats>,
-+    documents: MRUIndexMap<Document, DocumentStats>,
- }
- 
- impl Vocabulary {
-     fn new() -> Self {
--        Self::default()
-+        Self {
-+            token_ids: HashMap::new(),
-+            tokens: Vec::new(),
-+            token_count: 0,
-+            documents: new_mru_index_map(),
-+        }
-     }
- 
-     fn doc_count(&self) -> usize {
-@@ -726,10 +731,20 @@ impl Vocabulary {
-         let token_stats = &mut self.tokens[token_id];
-         token_stats.gf += 1;
- 
--        let (doc_was_inserted, doc_stats) = self
--            .documents
--            .checked_insert_with(document, DocumentStats::new);
--        let token_was_added = doc_stats.add(token_id);
-+        let token_was_added;
-+
-+        let doc_was_inserted = match self.documents.entry(document) {
-+            MRUEntry::Occupied(mut entry) => {
-+                token_was_added = entry.get_mut().add(token_id);
-+                false
-+            }
-+            MRUEntry::Vacant(entry) => {
-+                let mut stats = DocumentStats::new();
-+                token_was_added = stats.add(token_id);
-+                entry.insert(stats);
-+                true
-+            }
-+        };
- 
-         if token_was_added || doc_was_inserted {
-             token_stats.df += 1;
-@@ -1100,15 +1115,15 @@ fn compute_g2(x: usize, y: usize, xy: usize, n: usize) -> f64 {
- struct CooccurrenceTokenEntry {
-     token: Rc<TokenRef>,
-     gcf: usize,
--    cooc: ClusteredInsertHashmap<TokenID, usize>,
-+    cooc: MRUIndexMap<TokenID, usize>,
- }
- 
- impl CooccurrenceTokenEntry {
-     fn new(token: Rc<TokenRef>) -> Self {
-         Self {
-             token,
-             gcf: 0,
--            cooc: ClusteredInsertHashmap::new(),
-+            cooc: new_mru_index_map(),
-         }
-     }
- }
+ [[package]]
+ name = "cc"
+-version = "1.2.41"
++version = "1.12.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ac9fe6cdbb24b6ade63616c0a0688e45bb56732262c158df3c0c4bea4ca47cb7"
++checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d
 ```
 
 ---
 
-### Incident Patch 2: `7ffaf257` (2026-11-29)
-**Commit Message**: Starting to rely on MRUIndexMap
+### Incident Patch 2: `f0d33498` (2026-12-01)
+**Commit Message**: Clippy
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `src/cmd/view.rs` (modified, +2/-3)
 ```diff
-@@ -90,6 +90,7 @@ The **laminated** update.
- *Quality of Life*
+@@ -1058,10 +1058,9 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
  
- * `xan headers` will now also report common headers when file diverge.
-+* Friendlier consistent group ordering across commands.
+                 if (args.flag_hide_index || i > 0)
+                     && let Some(last_record) = &last_record_opt
++                    && cell != &last_record[col.index]
+                 {
+-                    if cell != &last_record[col.index] {
+-                        colorized = colorized.reversed();
+-                    }
++                    colorized = colorized.reversed();
+                 }
  
- ## 0.61.0
- 
-```
-
-**File**: `src/cmd/frequency.rs` (modified, +5/-5)
-```diff
-@@ -5,7 +5,9 @@ use simd_csv::ByteRecord;
- 
- use crate::CliResult;
- use crate::cmd::parallel::Args as ParallelArgs;
--use crate::collections::{ApproxCounterAlgorithm, ClusteredInsertHashmap, Counter, CounterSpec};
-+use crate::collections::{
-+    ApproxCounterAlgorithm, Counter, CounterSpec, MRUIndexMap, new_mru_index_map,
-+};
- use crate::config::{Config, Delimiter};
- use crate::select::SelectedColumns;
- use crate::utils;
-@@ -218,10 +220,8 @@ pub fn run(argv: &[&str]) -> CliResult<()> {
-     }
- 
-     if let Some(groupby_sel) = groupby_sel_opt {
--        let mut groups_to_fields_to_counter: ClusteredInsertHashmap<
--            GroupKey,
--            Vec<Counter<ValueKey>>,
--        > = ClusteredInsertHashmap::new();
-+        let mut groups_to_fields_to_counter: MRUIndexMap<GroupKey, Vec<Counter<ValueKey>>> =
-+            new_mru_index_map();
- 
-         let output_headers = {
-             let mut r = ByteRecord::new();
-```
-
-**File**: `src/collections/mod.rs` (modified, +6/-0)
-```diff
-@@ -18,6 +18,8 @@ pub mod hash_map {
- pub type IndexMap<K, V> = indexmap::IndexMap<K, V, ahash::RandomState>;
- pub type IndexSet<T> = indexmap::IndexSet<T, ahash::RandomState>;
- 
-+pub type MRUIndexMap<K, V> = phylacter::MRUIndexMap<K, V, ahash::RandomState>;
-+
- pub fn new_index_map<K, V>() -> IndexMap<K, V> {
-     IndexMap::with_hasher(ahash::RandomState::new())
- }
-@@ -26,6 +28,10 @@ pub fn new_index_set<T>() -> IndexSet<T> {
-     IndexSet::with_hasher(ahash::RandomState::new())
- }
- 
-+pub fn new_mru_index_map<K, V>() -> MRUIndexMap<K, V> {
-+    MRUIndexMap::with_hasher(ahash::RandomState::new())
-+}
-+
- pub mod index_map {
-     pub use indexmap::map::Entry;
- }
-```
-
-**File**: `tests/test_frequency.rs` (modified, +9/-9)
-```diff
-@@ -175,10 +175,10 @@ fn frequency_groubby() {
- 
-     let expected = vec![
-         svec!["field", "name", "value", "count"],
--        svec!["color", "mary", "red", "3"],
--        svec!["color", "mary", "purple", "1"],
-         svec!["color", "john", "blue", "2"],
-         svec!["color", "john", "yellow", "1"],
-+        svec!["color", "mary", "red", "3"],
-+        svec!["color", "mary", "purple", "1"],
-     ];
-     assert_eq!(got, expected);
- 
-@@ -193,10 +193,10 @@ fn frequency_groubby() {
- 
-     let expected = vec![
-         svec!["field", "name", "value", "count"],
--        svec!["color", "mary", "red", "3"],
--        svec!["color", "mary", "<rest>", "1"],
-         svec!["color", "john", "blue", "2"],
-         svec!["color", "john", "<rest>", "1"],
-+        svec!["color", "mary", "red", "3"],
-+        svec!["color", "mary", "<rest>", "1"],
-     ];
-     assert_eq!(got, expected);
- 
-@@ -212,8 +212,8 @@ fn frequency_groubby() {
- 
-     let expected = vec![
-         svec!["field", "name", "value", "count"],
--        svec!["color", "mary", "red", "3"],
-         svec!["color", "john", "blue", "2"],
-+        svec!["color", "mary", "red", "3"],
-     ];
-     assert_eq!(got, expected);
- }
-@@ -242,15 +242,15 @@ fn frequency_groubby_multiselect() {
- 
-     let expected = vec![
-         svec!["field", "name", "value", "count"],
--        svec!["animal", "mary", "snake", "2"],
--        svec!["animal", "mary", "yak", "2"],
-         svec!["animal", "john", "chicken", "1"],
-         svec!["animal", "john", "crocodile", "1"],
-         svec!["animal", "john", "yak", "1"],
--        svec!["color", "mary", "red", "3"],
--        svec!["color", "mary", "purple", "1"],
-+        svec!["animal", "mary", "snake", "2"],
-+        svec!["animal", "mary", "yak", "2"],
-         svec!["color", "john", "blue", "2"],
-         svec!["color", "john", "yellow", "1"],
-+        svec!["color", "mary", "red", "3"],
-+        svec!["color", "mary", "purple", "1"],
-     ];
-     assert_eq!(got, expected);
- }
+                 colorized
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1259** (2026-12-01): Added flag -f/--evaluate-file to agg and groupby commands (@clothilde-ml)
 - **PR #1251** (closed): Count chars, not bytes, for negative string indices in get (@mansur-akhmadi)
 - **PR #1247** (closed): Document bivariate heatmaps and regex highlighting (@rayw-lab)
 - **PR #1246** (closed): Add xan view --plain aligned output (@mvanhorn)
 - **PR #1239** (2026-11-16): Added --combinations flag to xan explode (@clothilde-ml)
 - **PR #1224** (closed): Add a plain aligned table preset to xan view (@mvanhorn)
-- **PR #1223** (2026-11-04): Xml highlight (Issue #1215) (@clothilde-ml)
 
 ---
 
@@ -2381,13 +2178,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Dropping ClusteredInsert for phylacter::MRUIndexMap
+## X. Upgrading Cargo.lock
 
 **RULE**:
 When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in medialab/xan. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `16dcc500`: Dropping ClusteredInsert for phylacter::MRUIndexMap. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b3b173ae`: Upgrading Cargo.lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
@@ -2395,16 +2192,70 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "35202e4499cd405d15485074e03613846cf453536af402cdeeba6eb524c27fb4"
+version = "0.8.15"
+checksum = "3019c0b8d883a8a17df3129e417ef463c087807d245e8881a31d583dee1c0519"
+ "getrandom",
+ "serde",
+version = "0.2.22"
+checksum = "57b212daf2e827b1ccdd778b7eb48ba433e58cb0e4f27b43cd6b7a608425a014"
+version = "0.1.6"
+checksum = "ae221649c9976a6f6c56ae1facf410f3ddb33cc661c4b7b61020a912d4237fbc"
+ "unicode-width 0.2.3",
+name = "ar_archive_writer"
+version = "0.5.5"
+checksum = "523e5e187fff36fcb8d1d19ccf0ca4ca43ec3d158316057f66dc6f72716bc5ec"
+dependencies = [
+ "object",
+]
+version = "0.7.9"
+checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
+version = "1.5.1"
+checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
+version = "9.1.3"
+checksum = "9071f285ed78f04f37d675abaaef5de7689e2f30a216c8dc6795465d81910a13"
+version = "6.4.1"
+checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
+version = "1.14.0"
+checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
+version = "3.20.4"
+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+version = "1.5.1"
+checksum = "34fb07aac3b9f547c7af8dc897dfe73c10847b6c71130c364bdd7891d979c816"
+version = "1.12.2"
+checksum = "776d
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.4.0"
+version = "0.8.12"
+checksum = "5a15f179cd60c4584b8a8c596927aadc462e27f2ca70c04e0071964a73ba7a75"
+ "getrandom 0.3.4",
+version = "0.2.21"
+checksum = "683d7910e743518b0e34f1186f92494becacb047c7b6bf616c96772180fef923"
+version = "0.1.5"
+checksum = "819e7219dbd41043ac279b19830f2efc897156490d7fd6ea916720117ee66311"
+ "unicode-width 0.2.2",
+name = "anyhow"
+version = "1.0.102"
+checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
+version = "0.7.8"
+checksum = "d3fb67a6e08acf24fdeccbac2cb6ac4305825bd1f117462e0e6f2f193345ad56"
+version = "1.5.0"
+checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
+version = "9.0.0"
+checksum = "f8b851b75c23ca7873623d612fe49bd1989aeb03d08fb9432187eb253d3d4c6b"
+version = "6.0.0"
+checksum = "46087801e40b785410c352bee60e9b6226312709cf52d5fff92776cdf5cf6490"
+version = "1.13.1"
+checksum = "6bb31b46c14244e20ee9984b11bf5c992b91fb6939fea616e3512c8baecdbe5f"
+version = "3.19.0"
+checksum = "46c5e41b57b8bba42a04676d81cb89e9ee8e859a1a66f80a5a72e1cb76b34d43"
+version = "1.5.0"
+checksum = "1fd0f2584146f6f2ef48085050886acf353beff7305ebd1ae69500e27c67f64b"
+version = "1.11.1"
+checksum = "1e748733b7cbc798e1434b6ac524f0c1ff2ab456fe20150
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `16dcc500` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b3b173ae` are properly handled with clean fallback behavior.

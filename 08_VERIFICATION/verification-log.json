@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-DO95",
-    "timestamp": "2026-11-30T18:46:55.241Z",
-    "repository": "topgrade-rs/topgrade",
-    "learningId": "learn-github-topgrade-rs-topgrade",
-    "contentHash": "29f446713fd648103fc0a1f8b5c92ad276134719f4e81b8f5e37911e4dd34b6e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-DUOH",
-    "timestamp": "2026-11-30T18:47:03.569Z",
-    "repository": "opentofu/opentofu",
-    "learningId": "learn-github-opentofu-opentofu",
-    "contentHash": "695a118938e4e78511cca49a82dc5ae06124d017deba3f0964a1751b58fa812d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-DZ5Z",
-    "timestamp": "2026-11-30T18:47:09.383Z",
-    "repository": "genkit-ai/genkit",
-    "learningId": "learn-github-genkit-ai-genkit",
-    "contentHash": "3e32b4a546ffee407b337ffc6fffcdfe6be773c32d0ee94473b7ef047b72d182",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-DZUA",
     "timestamp": "2026-11-30T18:47:10.258Z",
     "repository": "NucleoidAI/Nucleoid",
@@ -7490,6 +7445,51 @@
     "repository": "topgrade-rs/topgrade",
     "learningId": "learn-github-topgrade-rs-topgrade",
     "contentHash": "3fe47d7a20c87c04ec5e461aedc4f8c4e53d32cf1cb6e18a415d94e33759f9b3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-4MLX",
+    "timestamp": "2026-12-02T04:43:25.173Z",
+    "repository": "google/embeddinggemma-2",
+    "learningId": "learn-huggingface-google-embeddinggemma-2",
+    "contentHash": "2ebba7a06cae97aeb20cf5b91c7e53e95f541c0e304dded2ee92e9c7d1e14d74",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-4O29",
+    "timestamp": "2026-12-02T04:43:27.057Z",
+    "repository": "medialab/xan",
+    "learningId": "learn-github-medialab-xan",
+    "contentHash": "44d6e5857a393d428147e01f7f8bfb6b47a6c45b674bbb3bdd2bf28a76ec0b89",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-4TUC",
+    "timestamp": "2026-12-02T04:43:34.548Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "8d9458ee15db081c78b101df59985885f26a9d8b21f482881e32eb2fd3f1d92f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
