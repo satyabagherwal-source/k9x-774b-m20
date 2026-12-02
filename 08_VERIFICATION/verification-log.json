@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-DZUA",
-    "timestamp": "2026-11-30T18:47:10.258Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "43f5462328712bc040493c9352302ea282086d2f15eb85842afd55e63e45eb34",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-OTHC",
-    "timestamp": "2026-11-30T18:55:35.232Z",
-    "repository": "zai-org/GLM-5.3",
-    "learningId": "learn-huggingface-zai-org-glm-5-3",
-    "contentHash": "3892e7c121ca86dbdd69388aa5906512115a9b2aa53df3a8a30537dd1474fd0d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-OVEU",
-    "timestamp": "2026-11-30T18:55:37.734Z",
-    "repository": "medialab/xan",
-    "learningId": "learn-github-medialab-xan",
-    "contentHash": "5553bafb611f725303b50e1ebf3ceb2e607f99d68aa1b878b2ab1f3b3421f831",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-P1HV",
     "timestamp": "2026-11-30T18:55:45.619Z",
     "repository": "temporalio/temporal",
@@ -7490,6 +7445,51 @@
     "repository": "dosco/deeporg",
     "learningId": "learn-github-dosco-deeporg",
     "contentHash": "8d9458ee15db081c78b101df59985885f26a9d8b21f482881e32eb2fd3f1d92f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-GRHZ",
+    "timestamp": "2026-12-02T04:52:51.383Z",
+    "repository": "canberkkkkkk/ema-lightning",
+    "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
+    "contentHash": "e03a8025bdba4b75f4fc2445d9179514b1fd275a92da0857c173e027a56f1058",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-GTPG",
+    "timestamp": "2026-12-02T04:52:54.244Z",
+    "repository": "restatedev/restate",
+    "learningId": "learn-github-restatedev-restate",
+    "contentHash": "a4707966fb9f3ab20a8c586dea22b5fed72cad0fd95c4163148b88b5aeb474ed",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-GXZE",
+    "timestamp": "2026-12-02T04:52:59.786Z",
+    "repository": "Tencent-TDS/KuiklyUI",
+    "learningId": "learn-github-tencent-tds-kuiklyui",
+    "contentHash": "ef880545ab0d14feb01f61f701c6c4188f3d84fdcaabd0537e19a0267538796b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

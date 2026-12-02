@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source**: github ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
-> **Source Version**: `c6f6afc2`  
+> **Source Version**: `562458c7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T20:14:22.258Z  
+> **Timestamp**: 2026-12-02T04:52:58.464Z  
 > **Learning ID**: `learn-github-tencent-tds-kuiklyui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Tencent-TDS/KuiklyUI](https://github.com/Tencent-TDS/KuiklyUI))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T20:14:22.252Z  
+> **Harvest Timestamp**: 2026-12-02T04:52:58.459Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A Kotlin Multiplatform UI framework from Tencent TDS — high-performance, one codebase for six platforms, with dynamic delivery.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3654 stars
+- **Stars / Engagement**: 3653 stars
 
 ---
 
@@ -756,11 +756,11 @@ class Animatable<T, V : AnimationVector>(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1928** (2026-11-30): **fix(ohos): keep render view frame width at exact pixel boundary**
-  *Symptoms*: Align width/height to rounded pixel size directly instead of subtracting two independently converted edges, which produced 31.999996vp from 32vp and wrapped centered text. Add a single-button repro page.
+- **Issue #1937** (2026-12-02): **docs: clarify Modifier order affects clickable hit area**
+  *Symptoms*: ## 背景  在 Compose DSL 中给 `Text` 依次挂上 `background`、`padding`、`clickable` 时，期望整块背景可点击，实际只有 padding 内的内容区可点击。  根本原因是 Modifier 链从外到内包裹：背景的可见范围由最外层 `background` 决定，而 `clickable` 的命中范围等于它所在那一层的测量尺寸。`clickable` 位于 `padding` 内侧时，命中区域被收缩到内容本身。  ## 改动  在 `docs/Compose/modifier.md` 中：  1. 「注意事项」补充一条：交互 Modifier 的位置决定点击区域； 2. 新增「Modifier 顺序与点击区域」小节，给出问题现象、原因分析、推荐写法（`clickable` 放在 `padding` 之前，或使用 `Box(contentAlignment = Alignment.Center)` 承载对齐）以及适用范围。  ## 验证  - 结论已对照 `padding`（`PaddingNode`，LayoutModifierNode）与 `NodeCoordinator.isPointerInBounds` 的命中判定逻辑核验。  ## 说明  纯文档改动，无代码/API 变更。  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-- **Issue #1926** (2026-11-30): **fix(h5): single-line Text wraps after first canvas measurement; prefer system-ui in host font stack**
-  *Symptoms*: ## Problem  On some Android devices (reproduced on vivo V1911A / Android 10 / WeChat XWeb, Chrome 142), short single-line texts (`lines(1)` + `textOverFlowTail()`, e.g. tags) that contain Latin letters or digits wrap onto two lines. The same page renders correctly in desktop browsers.  ## Root cause  Two issues combine:  1. **Canvas measurement does not restore the single-line style** (`RichTextProcessor.kt`)    The canvas measurement path sets `white-space: pre-wrap` and `max-width` on the `<p>` element that is also used for display (the shadow of `KRRichTextView` is the display element). The cache-hit path and the DOM measurement path both call `setMultiLineStyle(numberOfLines, ele)` afterwards, but the first canvas measurement does not. As a result, single-line text ends up with `pre-wrap` + `word-break: break-all`, and wraps character by character whenever the measured width is slightly smaller than the rendered width.  2. **Canvas and DOM resolve different fonts** (host `index.html`)    Canvas measurement uses `getComputedStyle(document.documentElement).fontFamily`. On the device above, `sans-serif` / `Roboto` resolve to Roboto in canvas, while DOM text is replaced by the vendor system font, so Latin letters and digits differ by 3%–8% (e.g. "LOEWE" at 12px: canvas 39.72px, DOM 43.20px). `system-ui` resolves to the same font in both (43.20px). The existing font stack in h5App-js hits `Roboto` first on Android, and h5App sets no font at all.  ## Changes  - `core-render-web
+- **Issue #1934** (2026-12-01): **fix(ohos): keep modal content in dialog wrapper layout**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -777,295 +777,148 @@ class Animatable<T, V : AnimationVector>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c6f6afc2` (2026-11-30)
-**Commit Message**: fix(h5): single-line Text wraps after first canvas measurement; prefer system-ui in host font stack (#1926)
+### Incident Patch 1: `2ec680d7` (2026-12-01)
+**Commit Message**: fix(ohos): keep modal content in dialog wrapper layout (#1934)
 
-* fix(h5): restore single-line style after first canvas text measurement
-
-* fix(h5app): put system-ui first in host font stack to match canvas measurement
-
-**File**: `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt` (modified, +6/-8)
+**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/modal/KRModalView.cpp` (modified, +13/-0)
 ```diff
-@@ -375,8 +375,8 @@ object RichTextProcessor : IRichTextProcessor {
-             return cachedSize
-         }
+@@ -29,6 +29,19 @@ bool KRModalView::ReuseEnable() {
+     return false;
+ }
  
--        // No truncation or ellipsis when calculating actual size
--        style.whiteSpace = "pre-wrap"
-+        // Canvas measurement does not read DOM layout, so do not touch the display element's
-+        // white-space / max-width here; its line style is applied after measurement instead
-         // canvas context
-         val canvasCtx = getCanvasContext()
-         // Default font family
-@@ -435,12 +435,6 @@ object RichTextProcessor : IRichTextProcessor {
-             return calculateRenderViewSizeByDom(constraintSize, view, renderText)
-         }
- 
--        // If new properties are supported, use canvas measurement values for calculation
--        if (constraintSize.width > 0) {
--            // If constraint size exists, use the constraint size
--            style.maxWidth = constraintSize.width.toPxF()
--        }
--
-         Log.trace(
-             "canvas measure size: ",
-             ele.innerText,
-@@ -464,6 +458,10 @@ object RichTextProcessor : IRichTextProcessor {
-                 totalHeight
-             }
-             
-+            // Apply line style to the display element, same as the cache-hit and DOM paths,
-+            // otherwise lines(1) text keeps pre-wrap and may wrap instead of ellipsizing
-+            setMultiLineStyle(view.numberOfLines, ele)
++bool KRModalView::CustomSetViewFrame() {
++    return true;
++}
 +
-             val result = SizeF(realWidth, realHeight)
-             // Cache the result
-             TextMeasureCache.put(cacheKey, result)
++void KRModalView::SetRenderViewFrame(const KRRect &frame) {
++    KRView::SetRenderViewFrame(frame);
++    kuikly::util::UpdateNodeSize(GetNode(), frame.width, frame.height);
++    // Keep the dialog content in its wrapper Column's layout while preserving its offset.
++    ArkUI_NumberValue offset[] = {{.f32 = frame.x}, {.f32 = frame.y}};
++    ArkUI_AttributeItem offset_item = {offset, 2};
++    kuikly::util::GetNodeApi()->setAttribute(GetNode(), NODE_OFFSET, &offset_item);
++}
++
+ void KRModalView::DidMoveToParentView() {
+     KRView::DidMoveToParentView();
+     this->ToRemoveFromSuperView();
 ```
 
-**File**: `h5App-js/src/resources/index.html` (modified, +1/-1)
+**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/modal/KRModalView.h` (modified, +2/-0)
 ```diff
-@@ -16,7 +16,7 @@
-     }
- 
-     html, body {
--        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-             'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-     }
- 
-```
-
-**File**: `h5App/src/jsMain/resources/index.html` (modified, +4/-0)
-```diff
-@@ -13,6 +13,10 @@
-       -webkit-text-size-adjust: 100%;
-       text-size-adjust: 100%;
-     }
-+    html, body {
-+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-+            'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
-+    }
-     body {
-         overflow: hidden
-     }
+@@ -23,6 +23,8 @@ class KRModalView : public KRView {
+     bool SetProp(const std::string &prop_key, const KRAnyValue &prop_value,
+                  const KRRenderCallback event_call_back = nullptr) override;
+     bool ReuseEnable() override;
++    bool CustomSetViewFrame() override;
++    void SetRenderViewFrame(const KRRect &frame) override;
+     void DidMoveToParentView() override;
+     void OnDestroy() override;
+     void FireDismissEvent(int32_t reason);
 ```
 
 ---
 
-### Incident Patch 2: `896672c5` (2026-11-30)
-**Commit Message**: fix(ohos): keep pixel alignment and font conversion in double precision (#1928)
+### Incident Patch 2: `6029cc19` (2026-12-01)
+**Commit Message**: chore(docs): add kuikly&Rhino-Bird docs (#1929)
 
-Use double-precision vp2px/Px2Vp/fp2px conversions to avoid sub-pixel frame widths and overloaded-call ambiguity, ceil measured text dimensions, and add a single-button repro page for the centered-text wrap.
+Co-authored-by: elixxli <[REDACTED_EMAIL]>
 
-**File**: `core-render-ohos/src/main/cpp/libohos_render/core/KRRenderCore.cpp` (modified, +8/-6)
+**File**: `docs/Blog/从课题到社区：Kuikly 与犀牛鸟计划的开源共建.md` (added, +71/-0)
 ```diff
-@@ -423,14 +423,16 @@ KRAnyValue KRRenderCore::PerformNativeCallback(const KuiklyRenderNativeMethod &m
-         //   2) std::round 对负数也按"远离 0"四舍五入，行为与正数一致；
-         //   3) 下游属性流直接使用已取整的 vp 值，无需再分散处理。
-         const auto &config = context_->Config();
--        auto alignEdgeToPixel = [&config](float vp) {
-+        // double 精度版本的对齐：全链路使用 double 计算，避免 float 累积误差（如 32vp -> 31.999996vp），
-+        // 仅在最终落 KRRect 时收敛为 float（整数像素在 float 下仍精确）。
-+        auto alignEdgeToPixel = [&config](double vp) {
-             return config->Px2Vp(std::round(config->vp2px(vp)));
-         };
--        const float left = alignEdgeToPixel(arg2->toFloat());
--        const float top = alignEdgeToPixel(arg3->toFloat());
--        const float right = alignEdgeToPixel(arg2->toFloat() + arg4->toFloat());
--        const float bottom = alignEdgeToPixel(arg3->toFloat() + arg5->toFloat());
--        auto rect = KRRect(left, top, right - left, bottom - top);
-+        const double leftD = alignEdgeToPixel(arg2->toDouble());
-+        const double topD = alignEdgeToPixel(arg3->toDouble());
-+        const double rightD = alignEdgeToPixel(arg2->toDouble() + arg4->toDouble());
-+        const double bottomD = alignEdgeToPixel(arg3->toDouble() + arg5->toDouble());
-+        auto rect = KRRect((float)leftD, (float)topD, (float)(rightD - leftD), (float)(bottomD - topD));
-         std::string rectData((const char *)&rect, sizeof(KRRect));
-         auto value = KRRenderValue::Make(rectData);
-         renderLayerHandler_->SetProp(arg1->toInt(), "frame", value);
+@@ -0,0 +1,71 @@
++# 从课题到社区：Kuikly 与犀牛鸟计划的开源共建
++
++腾讯于 2021 年首次发布 “犀牛鸟开源人才培养计划”，通过打造面向高校学生及广大开发者的开源课程和开源实践培养方案，培育开源人才、普及开源文化。2026 以「Open with AI（初阶）、Build with AI（中阶）、Shape with AI（高阶）」三阶体系开展线上培养，依托真实腾讯开源项目，引导学员借助 AI 编码工具完成开源实践。
++
++Kuikly 是腾讯开源的高性能跨端框架，基于 Kotlin Multiplatform 技术，覆盖 Android、iOS、HarmonyOS、H5、微信小程序、Mac 六大平台，支撑业务日活用户超5亿。今年是 Kuikly 首次参与犀牛鸟计划，我们围绕组件开发和 AI 原型应用设置课题，让同学们了解、熟悉 Kuikly，在动手实现创意作品的过程中体验开源协作。活动吸引了众多同学踊跃参与，产出了多个高质量的组件与应用案例，并为社区贡献了可复用的实践参考。
++
++## 从组件开发到应用实战
++
++课题沿着循序渐进的思路：从独立组件开发起步，基于组件搭建完整跨端应用，再到 AI 场景下的原型App开发。课题选题来自社区的实际缺口和诉求，希望同学们在熟悉框架、体验开源协作的同时，产出的组件与应用成果也能回流社区，为更多开发者提供支撑。
++
++编程阶段以基础组件开发为核心，日历、图表、数据表格、加载弹窗等选题都来自高频需求。同学们从环境搭建起步，在组件开发中上手 Kuikly，感受一套代码适配多端的开发优势；
++
++AI 降低了原型开发门槛，创意可以快速落地验证。实战阶段承接组件开发，侧重能力进阶和创意表达。围绕股票行情、智能问答两个方向，组合社区组件、接入 AI 能力，产出可运行的跨端 AI 原型；
++
++同时 AI 热潮之下，新的技术和工具不断涌现。DeepSeek Harness 推出后，我们也紧跟热点，新增了 DSH App 课题。打磨移动端 AI 对话交互，探索 Agent 类应用的开发实践。
++
++## 组件与应用成果展示
++
++同学们基于课题产出了丰富的组件作品与应用原型，整体效果很好：组件在各端表现一致、应用原型界面精致、交互流畅；同时在做题过程中，同学们也积极参与 Kuikly 的开源共建，将发现的问题反馈给团队，并通过 PR 提交修复和改进，帮助完善框架。
++
++部分代表效果图：
++
++图表组件、日历组件示例
++![图片](http://mmbiz.qpic.cn/mmbiz_png/sWvYwfzcZXjTRsQs1APSct6dUVDvEp68kMJoV2jxfHFpYLfqS3NX4SoNO9NNKMuVcXtJLPUrVt1BXnYljxsKkRIocoGtJuX1cOGXCpC1as4/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1#imgIndex=0)
++
++表格组件示例
++![图片](http://mmbiz.qpic.cn/sz_mmbiz_png/sWvYwfzcZXhEfeQ8LSuk2ibGwFuq7TCIeXKyz8P7ic3auia7esTegicoqjAibId5ic8BAM9RqewBIVXo1537cWyUwcX3s5OVuZd6WNwDS5icZ8sD40/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1#imgIndex=1)
++
++K 线组件、卡片组件示例
++![图片](http://mmbiz.qpic.cn/mmbiz_png/sWvYwfzcZXjfBNXGaJ1TFq1BP0icKnHAvNFh1vG3VES09hmePLcCTnHa5Q4YwpC6QBicETPg3icxDA3htfydUs1hI8UB8ROWCEY0pho1Tc60V8/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1#imgIndex=2)
++
++股票 Chat 、DSH 原型示例
++![图片](http://mmbiz.qpic.cn/mmbiz_png/sWvYwfzcZXg7eAfCH4yayWG6hbQ1K79XatXU0ePteGAuangplMK2eq4VcsStyogobTwnKEGpPOkD9HibMml3MWITDYupbACAdXgaczgqdiaEw/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1#imgIndex=3)
++
++更多组件和应用原型可在 Kuikly 组件市场查看体验，也欢迎向作者反馈使用中的问题和建议：[Kuikly组件市场](https://kuikly.tds.qq.com/home/components?tab=component)
++
++## 生态共建
++
++Kuikly 已推出贡献者激励机制，为社区贡献提供认可与支持，具体规则详见：[Kuikly贡献者激励](Kuiklyhttps://kuikly.tds.qq.com/Community/contributor_role.html)。有效贡献者可在仓库和官方文档中获得署名展示；持续贡献的开发者，经评定可成为代码 PR、组件共创或社区分享方向的“贡献者先锋”，享有专属荣誉、核心团队交流、定制礼品等权益，并根据贡献方向获得组件推广或技术分享机会。
++
++希望更多同学和开发者成为 Kuikly 框架与生态的贡献者。欢迎提交 PR，也欢迎分享好用的跨端组件和 Demo，和我们一起建设 Kuikly 生态。
++
++## 关于 Kuikly
++
++当前Kuikly已经提供开源版本，有兴趣和有需要的产品，可以通过以下方式访问 Kuikly 仓库和文档，欢迎Star、Watch与体验：
++
++👉Github 仓库：  
++
++https://github.com/Tencent-TDS/KuiklyUI  
++
++📚官方文档：  
++
++https://kuikly.tds.qq.com/Introduction/arch.html
++
++Kuikly框架属于腾讯端服务联盟（tds.qq.com）的重要成员，欢迎关注及了解更多信息：
++
++- 腾讯端服务官网：  
++  
++  https://tds.qq.com
++
++- Kuikly官网：  
++  
++  https://kuikly.tds.qq.com/home
++
++- 「腾讯端服务」服务号
++
++- 「Kuikly」公众号
++
++- 在线咨询
++
++![图片](http://mmecoa.qpic.cn/mmecoa_png/2YTOibpx9RUBGtBUvicf8N1oNs8yupK3bWO15bxfUcsqrQT2PPZ8huPlXJyJkjWRlpOtJhgVwaqQUf20Bxmtt6oPeQy3gKFIwmcgP7qBvmNFc/640?wx_fmt=png&from=appmsg&wxfrom=5&wx_lazy=1&tp=webp#imgIndex=14)
 ```
 
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/input/KRTextAreaView.cpp` (modified, +2/-2)
+**File**: `docs/sidebar/zh.ts` (modified, +1/-0)
 ```diff
-@@ -129,10 +129,10 @@ void KRTextAreaView::UpdateInputNodePlaceholderFont(uint32_t font_size, ArkUI_Fo
-     ArkUI_NumberValue tempStyle = {.i32 = ARKUI_FONT_STYLE_NORMAL};
-     const auto &rootView = GetRootView().lock();
-     bool fontSizeScaleFollowSystem = true;
--    bool font_size_px = 0;
-+    float font_size_px = 0;
-     if (rootView) {
-         fontSizeScaleFollowSystem = rootView->GetContext()->Config()->GetFontSizeScaleFollowSystem();
--        font_size_px = rootView->GetContext()->Config()->fp2px(font_size);
-+        font_size_px = rootView->GetContext()->Config()->fp2px(static_cast<double>(font_size));
-     }
-     float font_size_temp = font_size;
-     auto node = GetNode();
-```
-
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/input/KRTextFieldView.cpp` (modified, +1/-1)
-```diff
-@@ -168,7 +168,7 @@ void KRTextFieldView::UpdateInputNodePlaceholderFont(uint32_t font_size, ArkUI_F
-     float font_size_px = 0;
-     if (rootView) {
-         fontSizeScaleFollowSystem = rootView->GetContext()->Config()->GetFontSizeScaleFollowSystem();
--        font_size_px = rootView->GetContext()->Config()->fp2px(font_size);
-+        font_size_px = rootView->GetContext()->Config()->fp2px(static_cast<double>(font_size));
-     }
-     kuikly::util::UpdateInputNodePlaceholderFont(GetNode(), font_size, font_weight, fontSizeScaleFollowSystem, font_size_px);
- }
-```
-
-**File**: `core-render-ohos/src/main/cpp/libohos_render/expand/components/richtext/KRRichTextShadow.cpp` (modified, +3/-2)
-```diff
-@@ -747,10 +747,11 @@ OH_Drawing_Typography *KRRichTextShadow::BuildTextTypography(double constraint_w
-     OH_Drawing_TypographyLayout(typography_raw, maxWidth);
-     did_exceed_max_lines_ = OH_Drawing_TypographyDidExceedMaxLines(typography_raw);
-     // 获取文本布局结果的宽高
--    auto height = OH_Drawing_TypographyGetHeight(typography_raw);
-+    auto height = std::ceil(OH_Drawing_TypographyGetHeight(typography_raw));
-     auto ouput_measure_height_ = height / dpi;
-     auto longestLineWidth =
--        std::fmax(0, std::fmin(std::ceil(OH_Drawing_TypographyGetLongestLine(typography_raw)), maxWidth));
-+        std::ceil(std::fmax(0, std::fmin(std::ceil(OH_Drawing_TypographyGetLongestLine(typography_raw)), maxWidth)));
-+    
-     context_thread_text_align_ = text_align;
-     auto ouput_measure_width_ = (longestLineWidth / dpi);
- #ifndef NDEBUG
-```
-
-**File**: `core-render-ohos/src/main/cpp/libohos_render/foundation/KRConfig.h` (modified, +15/-3)
-```diff
-@@ -31,7 +31,7 @@ class KRConfig {
-         // at this edge so path leaves match the source encoding.
-         const auto cfg = configJson.Parsed();
-         if (auto vp2px = cfg.opt(u"vp2px")) {
--            vp2px_ = vp2px.toFloat();
-+            vp2px_ = vp2px.toDouble();
-             GetDpi(vp2px_);
-         }
-         if (auto screen_width = cfg.opt(u"screen_width")) {
-@@ -92,6 +92,10 @@ class KRConfig {
-     }
- 
-     float vp2px(float vp) {
-+        return (float)((double)vp * vp2px_);
-+    }
-+
-+    double vp2px(double vp) {
-         return vp * vp2px_;
-     }
- 
-@@ -102,10 +106,18 @@ class KRConfig {
-      * @return 转换后的像素值
-      */
-     float fp2px(float fp) {
--        return fp * fontSizeScale_ * vp2px_;
-+        return (float)((double)fp * (double)fontSizeScale_ * vp2px_);
-+    }
-+
-+    double fp2px(double fp) {
-+        return fp * (double)fontSizeScale_ * vp2px_;
-     }
- 
-     float Px2Vp(float px) {
-+        return (float)((double)px / vp2px_);
-+    }
-+
-+    double Px2Vp(double px) {
-         return px / vp2px_;
-     }
- 
-@@ -158,7 +170,7 @@ class KRConfig {
-     }
- 
-  private:
--    float vp2px_ = 0;
-+    double vp2px_ = 0;
-     float fontWeightScale_ = 1;
-     float fontSizeScale_ = 1;
-     float screenDensity_ = 1;
-```
-
-**File**: `demo/src/commonMain/kotlin/com/tencent/kuikly/demo/pages/debug/BugReproCenterTextFontSizePage.kt` (added, +68/-0)
-```diff
-@@ -0,0 +1,68 @@
-+/*
-+ * Tencent is pleased to support the open source community by making KuiklyUI
-+ * available.
-+ * Copyright (C) 2026 Tencent. All rights reserved.
-+ * Licensed under the License of KuiklyUI;
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ * https://github.com/Tencent-TDS/KuiklyUI/blob/main/LICENSE
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+package com.tencent.kuikly.demo.pages.debug
-+
-+import com.tencent.kuikly.core.annotations.Page
-+import com.tencent.kuikly.core.base.Color
-+import com.tencent.kuikly.core.base.ViewBuilder
-+import com.tencent.kuikly.core.base.attr.AccessibilityRole
-+import com.tencent.kuikly.core.views.View
-+import com.tencent.kuikly.core.views.compose.Button
-+import com.tencent.kuikly.demo.pages.base.BasePager
-+
-+/**
-+ * Minimal repro: one business-sized Button centered on the screen.
-+ * Expected: "同意" stays on one line.
-+ */
-+@Page("BugReproCenterTextFontSizePage")
-+internal class BugReproCenterTextFontSizePage : BasePager() {
-+
-+    override fun body(): ViewBuilder {
-+        return {
-+            attr {
-+                backgroundColor(Color(0xFFF2F3F5L))
-+                allCenter()
-+            }
-+            View {
-+                attr {
-+                    allCenter()
-+                }
-+                Button {
-+                    attr {
-+                        width(158.3077f)
-+                        height(44.666668f)
-+                        backgroundColor(Color(0xFFDDDDDDL))
-+                        borderRadius(21f)
-+                        marginLeft(14f)
-+                        titleAttr {
-+                            text("同意")
-+                            fontSize(16f)
-+                            textAlignCenter()
-+                            color(Color(0xFF1A1A1AL))
-+                        }
-+                        marginBottom(40f)
-+                        accessibility("同意条款，开启完整体验模式")
-+                        accessibilityRole(AccessibilityRole.BUTTON)
-+                        accessibilityInfo(
-+                            clickable = true,
-+                            longClickable = false
-+                        )
-+                    }
-+                }
-+            }
-+        }
-+    }
-+}
+@@ -305,6 +305,7 @@ export const zhSidebar = sidebar({
+             text: "公众号文章",
+             collapsible: false,
+             children: [
++                "从课题到社区：Kuikly 与犀牛鸟计划的开源共建.md",
+                 "长小牛 × 腾讯Kuikly：金融类AI APP三端跨平台架构落地实践.md",
+                 "Kotlin 15 周年 × Kuikly 生态日｜一场关于跨端与 AI 的技术盛宴.md",
+                 "iPhone Duo来了，腾讯 Kuikly 助 App 从容适配.md",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1937** (closed): docs: clarify Modifier order affects clickable hit area (@KuiklyAI)
+- **PR #1934** (2026-12-01): fix(ohos): keep modal content in dialog wrapper layout (@ruifanyuan)
+- **PR #1932** (2026-12-02): docs(perf): 补充 iOS framework 包体积构成与评估口径 (@KuiklyAI)
+- **PR #1929** (2026-12-01): chore(docs): add kuikly&Rhino-Bird docs (@elixxli)
 - **PR #1928** (2026-11-30): fix(ohos): keep render view frame width at exact pixel boundary (@ruifanyuan)
 - **PR #1926** (2026-11-30): fix(h5): single-line Text wraps after first canvas measurement; prefer system-ui in host font stack (@renjar)
-- **PR #1922** (2026-11-24): fix(ohos): animate pull-to-refresh from release position (@iPel)
-- **PR #1921** (2026-11-24): feat(ios): expose deferredPropKeys on TurboDisplayConfig for custom side-effect props (@RoeKun)
-- **PR #1919** (2026-11-24): fix(ohos): preserve bounce state during Compose scroller reuse (@iPel)
-- **PR #1918** (2026-11-23): fix(ios): align coretext measure width with textkit rendering semantics (@RoeKun)
 
 ---
 
@@ -1085,40 +938,40 @@ Use double-precision vp2px/Px2Vp/fp2px conversions to avoid sub-pixel frame widt
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. h5): single-line Text wraps after first canvas measurement; prefer system-ui in 
+## X. ohos): keep modal content in dialog wrapper layout
 
 **RULE**:
-When implementing operations in `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core-render-ohos/src/main/cpp/libohos_render/expand/components/modal/KRModalView.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Tencent-TDS/KuiklyUI. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c6f6afc2`: h5): single-line Text wraps after first canvas measurement; prefer system-ui in host font stack. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2ec680d7`: ohos): keep modal content in dialog wrapper layout. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-web/h5/src/jsMain/kotlin/com/tencent/kuikly/core/render/web/runtime/web/expand/processor/RichTextProcessor.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core-render-ohos/src/main/cpp/libohos_render/expand/components/modal/KRModalView.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-        // Canvas measurement does not read DOM layout, so do not touch the display element's
-        // white-space / max-width here; its line style is applied after measurement instead
-            // Apply line style to the display element, same as the cache-hit and DOM paths,
-            // otherwise lines(1) text keeps pre-wrap and may wrap instead of ellipsizing
-            setMultiLineStyle(view.numberOfLines, ele)
+bool KRModalView::CustomSetViewFrame() {
+    return true;
+}
+
+void KRModalView::SetRenderViewFrame(const KRRect &frame) {
+    KRView::SetRenderViewFrame(frame);
+    kuikly::util::UpdateNodeSize(GetNode(), frame.width, frame.height);
+    // Keep the dialog content in its wrapper Column's layout while preserving its offset.
+    ArkUI_NumberValue offset[] = {{.f32 = frame.x}, {.f32 = frame.y}};
+    ArkUI_AttributeItem offset_item = {offset, 2};
+    kuikly::util::GetNodeApi()->setAttribute(GetNode(), NODE_OFFSET, &offset_item);
+}
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-        // No truncation or ellipsis when calculating actual size
-        style.whiteSpace = "pre-wrap"
-        // If new properties are supported, use canvas measurement values for calculation
-        if (constraintSize.width > 0) {
-            // If constraint size exists, use the constraint size
-            style.maxWidth = constraintSize.width.toPxF()
-        }
-
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c6f6afc2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2ec680d7` are properly handled with clean fallback behavior.

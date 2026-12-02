@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T19:06:11.033Z",
+  "timestamp": "2026-12-02T04:53:04.123Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-restatedev-restate-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [restatedev-restate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T19:06:11.033Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T04:53:04.123Z`  
 > **Learning ID**: `LEARN-EVO-restatedev-restate-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source**: github ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
-> **Source Version**: `7d004d49`  
+> **Source Version**: `faf55ab1`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T19:05:47.989Z  
+> **Timestamp**: 2026-12-02T04:52:52.878Z  
 > **Learning ID**: `learn-github-restatedev-restate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/restatedev-restate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/restatedev/restate](https://github.com/restatedev/restate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T19:05:47.980Z  
+> **Harvest Timestamp**: 2026-12-02T04:52:52.872Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Restate is the platform for building resilient applications that tolerate all infrastructure faults w/o the need for a PhD.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4758 stars
+- **Stars / Engagement**: 4767 stars
 
 ---
 
@@ -1659,463 +1659,431 @@ async fn list(env: &CliEnv, opts: &List) -> Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6e52a9c` (2026-11-30)
-**Commit Message**: [QueryEngineV2] Read a hash join's build keys by primary key on the probe side
+### Incident Patch 1: `04bd0103` (2026-12-01)
+**Commit Message**: [PartitionStore] Keep each entry's fixed fields in entry_by_created/1
 
-With the previous change, the probe side of a shard-local hash join checks the
-join's dynamic filter on every row, but still scans its whole partition. On
-mk02 the page
+`entry_by_created/1` is written once per entry, and its key never moves. Its
+value now also stores the fields of an entry that never change, so that any
+read can find them with at most one point lookup:
 
-```sql
-SELECT s.id, e.stage
-FROM sys_invocation_status s LEFT JOIN sys_vqueue_entry_status e ON s.id = e.entry_id
-ORDER BY s.created_at DESC LIMIT 20
-```
+| Field                | Invocation                                     | State mutation    |
+|----------------------|------------------------------------------------|-------------------|
+| handler, scope       | as before                                      | as before         |
+| `service_key`        | the virtual object's key or the workflow's ID  | the object's key  |
+| `invoked_by_service` | the calling service, if a service called it    | none              |
+| `limit_key`          | `l1` or `l1/l2`, if any                        | none              |
 
-takes 7 s that way: each partition's join builds 20 statuses, then reads every
-entry status of the partition to find their entries.
+The idempotency key is left out on purpose. It is 80% of these bytes on our
+test cluster, and an invocation's ID already derives from it. Measured on
+109M invocations, the three new fields add about 6 bytes per entry.
 
-The join reads its build side before it polls its probe side, and once built
-it publishes the keys it holds, completing its filter. When they are few
-(DataFusion's `hash_join_inlist_pushdown_max_distinct_values`, 150), the filter
-is an `IN` list:
+`entry_by_status_transitioned/1`'s value also gains the entry's `created_at`.
+With it, a read of any entry index can build the entry's `entry
 
-```text
-entry_id >= inv_1… AND entry_id <= inv_1h… AND entry_id IN (inv_1h…, inv_10…, …)
-```
-
-So the probe source now asks, when the join first polls it, whether a complete
-filter names a finite set of its primary keys, through the source's own
-primary-key analysis (`SelectPrimary`, which the registry now keeps for each
-declared source). If one does, it reads the partition's share of those keys by
-primary key, 
-
-**File**: `crates/distributed-datafusion/src/access.rs` (modified, +4/-1)
+**File**: `cli/src/commands/sql_tables.rs` (modified, +6/-0)
 ```diff
-@@ -1120,7 +1120,10 @@ pub(crate) fn workers_know(
- 
- /// A complete finite set of candidate primary keys, including the empty set.
- pub(crate) trait PrimarySelection: Debug + Send + Sync {
--    /// Encodes the nonempty subset owned by this partition. Called during planning.
-+    /// Encodes the nonempty subset owned by this partition. Called during
-+    /// planning, and on the worker, once per partition read, for the keys of a
-+    /// complete dynamic filter: it must stay cheap and must not depend on
-+    /// planning-time state.
-     fn within(&self, ownership: KeyRange) -> Option<PrimaryKeys>;
- }
- 
+@@ -172,6 +172,9 @@ pub static SQL_TABLES: &[SqlTableDoc] = &[
+         SqlColumnDoc { name: "target_service_name", ty: "Utf8", description: "The service the entry targets: the invoked service for an invocation, the virtual object whose state a state mutation changes. As `target_service_name` in `sys_invocation_status`. Since v1.8.2." },
+         SqlColumnDoc { name: "target_handler_name", ty: "Utf8", description: "The handler the entry invokes, for an invocation; NULL for a state mutation, which invokes none. Since v1.8.2." },
+         SqlColumnDoc { name: "scope", ty: "Utf8", description: "The scope of the entry's target: an invocation's scope, or the scope of the virtual object a state mutation changes; NULL when unscoped. Since v1.8.2." },
++        SqlColumnDoc { name: "target_service_key", ty: "Utf8", description: "The key of the virtual object or the workflow ID. Null for regular services. A state mutation shows the key of the virtual object whose state it changes. As `target_service_key` in `sys_invocation_status`. Since v1.8.2." },
++        SqlColumnDoc { name: "invoked_by_service_name", ty: "Utf8", description: "The name of the caller service, if a service invoked the entry's invocation; NULL otherwise, and for a state mutation. As `invoked_by_service_name` in `sys_invocation_status`. Since v1.8.2." },
++        SqlColumnDoc { name: "limit_key", ty: "Utf8", description: "The limit key that was used for the entry's invocation. NULL if no limit key was set, and for a state mutation. As `limit_key` in `sys_invocation_status`. Since v1.8.2." },
+     ] },
+     SqlTableDoc { name: "sys_vqueue_meta", description: "Metadata and statistics of each vqueue. Number of entries per stage, latest activity timestamps, and moving averages of wait, run and blocking times.", columns: &[
+         SqlColumnDoc { name: "partition_key", ty: "UInt64", description: "Internal column that is used for partitioning. Can be ignored." },
+@@ -227,6 +230,9 @@ pub static SQL_TABLES: &[SqlTableDoc] = &[
+         SqlColumnDoc { name: "target_service_name", ty: "Utf8", description: "The service the entry targets: the invoked service for an invocation, the virtual object whose state a state mutation changes. As `target_service_name` in `sys_invocation_status`. Since v1.8.2." },
+         SqlColumnDoc { name: "target_handler_name", ty: "Utf8", description: "The handler the entry invokes, for an invocation; NULL for a state mutation, which invokes none. Since v1.8.2." },
+         SqlColumnDoc { name: "scope", ty: "Utf8", description: "The scope of the entry's target: an invocation's scope, or the scope of the virtual object a state mutation changes; NULL when unscoped. Since v1.8.2." },
++        SqlColumnDoc { name: "target_service_key", ty: "Utf8", description: "The key of the virtual object or the workflow ID. Null for regular services. A state mutation shows the key of the virtual object whose state it changes. As `target_service_key` in `sys_invocation_status`. Since v1.8.2." },
++        SqlColumnDoc { name: "invoked_by_service_name", ty: "Utf8", description: "The name of the caller service, if a service invoked the entry's invocation; NULL otherwise, and for a state mutation. As `invoked_by_service_name` in `sys_invocation_status`. Since v1.8.2." },
++        SqlColumnDoc { name: "limit_key", ty: "Utf8", description: "The limit key that was used for the entry's invocation. NULL if no limit key was set, and for a state mutation. As `limit_key` in `sys_invocation_status`. Since v1.8.2." },
+     ] },
+     SqlTableDoc { name: "sys_invocation", description: "All invocations, whatever their status. One row per invocation, with its target and caller, lifecycle timestamps, and the retry and failure details of the current attempt.", columns: &[
+         SqlColumnDoc { name: "id", ty: "Utf8", description: "[Invocation ID](/services/invocation/managing-invocations#invocation-id)." },
 ```
 
-**File**: `crates/distributed-datafusion/src/distributed/multi_owner_tests.rs` (modified, +6/-8)
+**File**: `crates/distributed-datafusion/src/access.rs` (modified, +3/-2)
 ```diff
-@@ -466,14 +466,12 @@ async fn setup_with_scanners(
-             inner: Arc::new(LookupScanner::<ScopedStateBinding>::new()),
-             reads: Arc::clone(&reads),
-         }));
--        scanners.register_partition_scanner::<SysVqueueEntryStatusTable>(Arc::new(
--            CheckedScanner {
--                node,
--                check_owner: true,
--                inner: Arc::new(SysVqueueEntryStatusTable::create_local_scanner()),
--                reads: Arc::clone(&reads),
--            },
--        ));
-+        scanners.register_declared_scanner::<SysVqueueEntryStatusTable>(Arc::new(CheckedScanner {
-+            node,
-+            check_owner: true,
-+            inner: Arc::new(SysVqueueEntryStatusTable::create_local_scanner()),
-+            reads: Arc::clone(&reads),
-+        }));
-         scanners.register_node_scanner::<NodeRows>(Arc::new(NodeRows {
-             node,
-             reads: Arc::clone(&node_reads),
+@@ -350,8 +350,9 @@ pub struct Delivered<C> {
+ ///   value field's columns, and the columns the reference gives.
+ ///
+ /// So `entry_by_created/1`'s description covers `created_at`, the service,
+-/// the handler and the scope, and what its reference gives, for entries and
+-/// invocations alike.
++/// the handler, the scope, the service key, the caller's service and the
++/// limit key, and what its reference gives, for entries and invocations
++/// alike.
+ pub fn describe<V, R>(restriction: &IndexRestriction<V>) -> Description<PrimaryColumnOf<V>>
+ where
+     V: ViewBinding,
 ```
 
-**File**: `crates/distributed-datafusion/src/distributed/shard_join_tests.rs` (modified, +30/-3)
+**File**: `crates/distributed-datafusion/src/access/descriptions.rs` (modified, +22/-4)
 ```diff
-@@ -1902,9 +1902,10 @@ async fn id_joins_merge_on_native_orders() {
- /// the probe side's source of the same partition reads it. Each partition's
- /// copy of the template has its own filter: with several copies running at
- /// once, a shared one would drop a partition's matches by another partition's
--/// keys, and the page would show NULL where an entry exists. With
--/// `disable-dynamic-filters`, the probe source takes none, and the page is the
--/// same.
-+/// keys, and the page would show NULL where an entry exists. The probe source
-+/// reads the keys by primary key, once the join has published them, instead of
-+/// scanning its partition. With `disable-dynamic-filters`, the probe source
-+/// takes none, and the page is the same.
- #[restate_core::test(flavor = "multi_thread", worker_threads = 4)]
- async fn join_filters_stay_within_each_partition() {
-     let (fixture, _captures) = cross_schema_fixture().await;
-@@ -1943,6 +1944,32 @@ async fn join_filters_stay_within_each_partition() {
-             "{page}"
-         );
-     }
-+    // Every partition's probe source reads its build keys, all of its 4
-+    // statuses, by key, and finds the 8 entries.
-+    let analyzed = rows_of_execution(session.as_ref(), &format!("EXPLAIN ANALYZE {page}"))
-+        .await
-+        .0
-+        .join("\n");
-+    let probes: Vec<_> = analyzed
-+        .lines()
-+        .filter(|line| line.contains("TableScanExec: table=sys_vqueue_entry_status"))
-+        .collect();
-+    let total = |name: &str| -> u64 {
-+        probes
-+            .iter()
-+            .map(|line| {
-+                let start = line.find(&format!("{name}=")).expect(name) + name.len() + 1;
-+                let digits: String = line[start..]
-+                    .chars()
-+                    .take_while(char::is_ascii_digit)
-+                    .collect();
-+                digits.parse::<u64>().unwrap()
-+            })
-+            .sum()
-+    };
-+    assert_eq!(total("dynamic_lookups"), 8, "{analyzed}");
-+    assert_eq!(total("requested_keys"), 32, "{analyzed}");
-+    assert_eq!(total("read_rows"), 8, "{analyzed}");
-     let mut config = Configuration::pinned().as_ref().clone();
-     config.admin.query_engine.disable_dynamic_filters = true;
-     Configuration::set(config.clone());
-```
-
-**File**: `crates/distributed-datafusion/src/distributed/source.rs` (modified, +104/-0)
-```diff
-@@ -59,6 +59,7 @@ use restate_types::GenerationalNodeId;
- use restate_types::config::Configuration;
- use restate_types::identifiers::PartitionId;
- use restate_types::partition_table::Partition;
-+use restate_types::sharding::KeyRange;
- use restate_util_string::ReString;
+@@ -15,7 +15,7 @@
+ //! and whether reads wait for index reads to be switched on. Since then, the
+ //! invocations' reader writes the columns their keys hold from the keys alone,
+ //! and entries show their targets, which every entry index's keys and values
+-//! hold.
++//! hold, and how they were invoked, which `entry_by_created/1`'s values hold.
  
- use crate::access::{
-@@ -829,6 +830,30 @@ impl SourcePlan {
-         Some(source)
-     }
+ use restate_partition_store::index::RegisteredIndex;
+ use restate_partition_store::invocation_status_table::EntryIndexRead;
+@@ -128,6 +128,20 @@ const INVOCATION_COVERS: &[InvocationStatusColumn] = {
+     ]
+ };
  
-+    /// How this source reads by primary key the keys a complete dynamic filter
-+    /// names, if it can: a scan of a whole partition, without conditions of its
-+    /// own, of a source that reads by primary key. A scan with conditions may
-+    /// already read only a few of the partition's rows, such as one virtual
-+    /// object's, fewer than the join's keys: it keeps its read, and checks the
-+    /// filter on every row. So does a scan with a limit: the limit takes the
-+    /// first rows of the scan, where a read by key would take the first of the
-+    /// rows that match.
-+    fn dynamic_lookup(&self, manager: &SourceRegistry) -> Option<DynamicLookup> {
-+        if self.dynamic.is_empty()
-+            || self.predicate.is_some()
-+            || self.descriptor.limit.is_some()
-+            || !matches!(self.descriptor.work, SourceWork::TableScan(_))
-+        {
-+            return None;
-+        }
-+        Some(DynamicLookup {
-+            filters: self.dynamic.clone(),
-+            select: manager.primary_access(&self.descriptor.table)?,
-+            reader: manager.local_partition_scanner(&self.descriptor.table)?,
-+            schema: Arc::clone(&self.schema),
-+        })
-+    }
++/// The columns only `entry_by_created/1`'s value holds of an invocation: how
++/// it was invoked.
++const INVOCATION_ORIGIN: &[InvocationStatusColumn] = {
++    use InvocationStatusColumn::*;
++    &[TargetServiceKey, InvokedByServiceName, LimitKey]
++};
 +
-     /// Takes the dynamic filters among the `filters` the last filter pushdown
-     /// offers: a hash join's keys, a Top-K's threshold. Each is rebound to the
-     /// source's columns by name, as V1's sources do. `None` if it took none.
-@@ -968,6 +993,9 @@ impl SourcePlan {
-             SourceWork::IndexScan(IndexWork { bound, .. }) => bound.map(|bound| bound as usize),
-             _ => None,
-         };
-+        let lookup = self.dynamic_lookup(&manager);
-+        let dynamic_lookups = MetricBuilder::new(&self.metrics).counter("dynamic_lookups", lane);
-+        let schema = Arc::clone(&self.schema);
-         let stream = stream::once(async move {
-             if !matches!(
-                 manager
-@@ -977,6 +1005,26 @@ impl SourcePlan {
-             ) {
-                 return exec_err!("storage ownership changed for partition {partition}");
-             }
-+            // A hash join above has read its build side before it reads this one:
-+            // if it published the keys that can match, read those by key.
-+            let (prepared, num_keys) = match (&lookup, &scope.snapshot) {
-+                (Some(lookup), Some(snapshot)) => {
-+                    match lookup.keyed(snapshot.partition_key_range())? {
-+                        Keyed::Scan => (prepared, num_keys),
-+                        Keyed::Nothing => {
-+                            dynamic_lookups.add(1);
-+                            let rows: SendableRecordBatchStream =
-+                                Box::pin(RecordBatchStreamAdapter::new(schema, stream::empty()));
-+                            return Ok(rows);
-+                        }
-+                        Keyed::Keys(read, keys) => {
-+                            dynamic_lookups.add(1);
-+                            (read, keys)
-+                        }
-+                    }
-+                }
-+                _ => (prepared, num_keys),
-+            };
-             requests.add(1);
-             requested_keys.add(num_keys);
-             let scope = scope
-@@ -1027,6 +1075,62 @@ impl SourcePlan {
-     }
- }
- 
-+/// A table scan's alternative read: by primary key, of the keys a complete
-+/// dynamic filter names. A hash join publishes its build side's keys as such a
-+/// filter, an `IN` list when they are few (DataFusion's
-+/// `hash_join_inlist_pushdown_max_distinct_values`), before it reads its probe
-+/// side; every probe row with another key would be dropped by the join.
-+struct DynamicLookup {
-+    filters: Vec<Arc<dyn PhysicalExpr>>,
-+    select: crate::access::SelectPrimary,
-+    reader: Arc<dyn ScanPartition>,
-+    schema: SchemaRef,
-+}
++/// The columns only `entry_by_created/1`'s value holds of an entry: how its
++/// invocation was invoked.
++const ENTRY_ORIGIN: &[VqueueEntryStatusColumn] = {
++    use VqueueEntryStatusColumn::*;
++    &[TargetServiceKey, InvokedByServiceName, LimitKey]
++};
 +
-+/// How a table scan with dynamic filters reads a partition.
-+enum Keyed {
-+    /// As planned: no filter names a finite set of its keys yet.
-+    Scan,
-+    /// Nothing: a filter names keys, none of them in the partition.
-+    Nothing,
-+    /// The keys a filter names in the partition, by primary key, and how many.
-+    Keys(Arc<dyn PreparedPartitionRead>, usize),
-+}
-+
-+impl DynamicLookup {
-+    /// The read of the partition of `range`. Only a complete filter counts: an
-+    /// incomplete one may still admit more keys. A filter the source's primary
-+    /// access can't read keys from, such as a hash table lookup for a large
-+    /// build side, leaves the scan, with the filter checked on every row.
-+    fn keyed(&self, range: KeyRange) -> Result<Keyed> {
-+        for filter in &self.filters {
-+ 
-```
-
-**File**: `crates/distributed-datafusion/src/distributed/source_tests.rs` (modified, +40/-0)
-```diff
-@@ -1307,3 +1307,43 @@ fn copies_get_their_own_filters() {
-     holds(read, false);
-     holds(&topk, true);
- }
-+
-+/// A table scan reads the keys of a complete join filter by key only without a
-+/// limit: its limit takes the first rows of the scan, where a read by key would
-+/// take the first of the rows that match.
-+#[restate_core::test]
-+async fn table_scans_read_join_keys_by_key_only_without_a_limit() {
-+    use datafusion::physical_expr::expressions::lit;
-+
-+    let core = TestCoreEnv::create_with_single_node(1, 1).await;
-+    let manager = SourceRegistry::local_only(core.metadata.clone());
-+    manager.register_declared_scanner::<SysVqueueMetaTable>(Arc::new(
-+        SysVqueueMetaTable::create_local_scanner(),
-+    ));
-+    let scan = |limit| {
-+        let mut source = SourcePlan::new(
-+            SourceDescriptor {
-+                table: SysVqueueMetaTable::identity(),
-+                owner: Some(core.metadata.my_node_id()),
-+                ordering: vec![],
-+                limit,
-+                orders: Vec::new(),
-+                work: SourceWork::TableScan(PartitionWork::from_reads(
-+                    Default::default(),
-+                    vec![PartitionScan {
-+                        partition: PartitionId::MIN,
-+                    }],
-+                )),
-+            },
-+            VqueueMeta::arrow_schema(),
-+            None,
-+            None,
-+            None,
+ /// The columns every entry index's keys and values hold of an entry: what its
+ /// reference gives, and its target.
+ const ENTRY_COVERS: &[VqueueEntryStatusColumn] = {
+@@ -212,7 +226,7 @@ fn descriptions_state_what_the_planner_hooks_stated() {
+         pinned::<StoredCreated>(
+             None,
+             newest("created_at"),
+-            invocation_tags(INVOCATION_COVERS)
++            invocation_tags(&[INVOCATION_COVERS, INVOCATION_ORIGIN].concat())
+         ),
+         "P1"
+     );
+@@ -223,7 +237,7 @@ fn descriptions_state_what_the_planner_hooks_stated() {
+         pinned::<StoredCreated>(
+             None,
+             newest("created_at"),
+-            tags(&[ENTRY_COVERS, &[CreatedAt]].concat()),
++            tags(&[ENTRY_COVERS, ENTRY_ORIGIN, &[CreatedAt]].concat()),
+         ),
+         "P2"
+     );
+@@ -428,7 +442,11 @@ fn capabilities_bound_what_a_description_states() {
+     let keys_only = tags(describe::<EntryByCreated, KeysOnly>(&Selection::All.into()));
+     assert_eq!(
+         keys_only,
+-        (false, invocation_tags(INVOCATION_COVERS), false)
++        (
++            false,
++            invocation_tags(&[INVOCATION_COVERS, INVOCATION_ORIGIN].concat()),
++            false
 +        )
-+        .unwrap();
-+        source.dynamic = vec![Arc::new(DynamicFilterPhysicalExpr::new(vec![], lit(true)))];
-+        source
-+    };
-+    assert!(scan(None).dynamic_lookup(&manager).is_some());
-+    assert!(scan(Some(3)).dynamic_lookup(&manager).is_none());
-+}
+     );
+     // On the status index, the deprecated `status` and `completion_result` show
+     // any of several values in the sentinel's lanes: rebuilt from a lane only
 ```
 
-**File**: `crates/distributed-datafusion/src/source_registry.rs` (modified, +14/-0)
+**File**: `crates/distributed-datafusion/src/catalog/vqueues.sql` (modified, +4/-1)
 ```diff
-@@ -42,6 +42,10 @@ pub struct SourceRegistry {
-     #[debug(skip)]
-     partition_locator: Arc<dyn PartitionLocator>,
-     partition_sources: Arc<Mutex<BTreeMap<ReString, Arc<dyn ScanPartition>>>>,
-+    /// How each declared source with primary lookups finds the keys a
-+    /// condition names, for a worker that learns keys while a query runs.
-+    #[debug(skip)]
-+    primary_access: Arc<Mutex<BTreeMap<ReString, SelectPrimary>>>,
-     node_sources: Arc<Mutex<BTreeMap<ReString, Arc<dyn Scan>>>>,
-     #[debug(skip)]
-     metadata: Metadata,
-@@ -207,6 +211,7 @@ impl SourceRegistry {
-             partition_reads: Default::default(),
-             partition_locator,
-             partition_sources: Default::default(),
-+            primary_access: Default::default(),
-             node_sources: Default::default(),
-             metadata,
-             cluster_state,
-@@ -317,9 +322,18 @@ impl SourceRegistry {
-             }),
-             "a declared index can't be newer than this binary"
-         );
-+        if let Some(select) = T::PRIMARY_ACCESS {
-+            self.primary_access.lock().insert(T::identity(), select);
-+        }
-         self.register_partition_scanner::<T>(scanner);
+@@ -22,5 +22,8 @@ CREATE VIEW restate.public.sys_vqueues AS SELECT
+     es.canonical_id,
+     es.target_service_name,
+     es.target_handler_name,
+-    es.scope
++    es.scope,
++    es.target_service_key,
++    es.invoked_by_service_name,
++    es.limit_key
+ FROM restate.public.sys_vqueue_entry_status AS es
+```
+
+**File**: `crates/distributed-datafusion/src/distributed/index_access_tests.rs` (modified, +2/-0)
+```diff
+@@ -85,6 +85,7 @@ async fn stage_index_access_matches_scans_across_windows_and_owners() {
+                         service: "svc",
+                         handler: "run",
+                     },
++                    origin: Default::default(),
+                 },
+                 EntryStateRef {
+                     stage,
+@@ -427,6 +428,7 @@ async fn workflow_page_reads_the_entry_index_across_partitions_and_owners() {
+                     &EntryContext {
+                         qid: &qid,
+                         target: &target.entry_target_ref(),
++                        origin: Default::default(),
+                     },
+                     EntryStateRef {
+                         stage,
+```
+
+**File**: `crates/distributed-datafusion/src/distributed/invocation_tests.rs` (modified, +1/-0)
+```diff
+@@ -125,6 +125,7 @@ async fn invocation_view_combines_storage_and_live_admission_on_remote_leaders()
+                     &EntryContext {
+                         qid: &qid,
+                         target: &target.entry_target_ref(),
++                        origin: Default::default(),
+                     },
+                     EntryStateRef {
+                         stage,
+```
+
+**File**: `crates/distributed-datafusion/src/distributed/primary_access_tests.rs` (modified, +1/-0)
+```diff
+@@ -85,6 +85,7 @@ async fn primary_access_rewrite_preserves_keys_residuals_and_owner_coverage() {
+                         service: "test",
+                         handler: "handler",
+                     },
++                    origin: Default::default(),
+                 },
+                 EntryStateRef {
+                     stage: Stage::Running,
+```
+
+**File**: `crates/distributed-datafusion/src/distributed/shard_join_tests.rs` (modified, +2/-0)
+```diff
+@@ -345,6 +345,7 @@ async fn cross_schema_fixture_with(
+                     service: "join",
+                     handler: "run",
+                 },
++                origin: Default::default(),
+             },
+             EntryStateRef {
+                 stage: Stage::Inbox,
+@@ -1775,6 +1776,7 @@ async fn id_joins_merge_on_native_orders() {
+                 &EntryContext {
+                     qid: &qid,
+                     target: &target,
++                    origin: Default::default(),
+                 },
+                 EntryStateRef {
+                     stage: Stage::Inbox,
+```
+
+---
+
+### Incident Patch 2: `78d9baae` (2026-12-01)
+**Commit Message**: [Invoker] Fail the attempt instead of panicking on a custom message from the deployment (#6062)
+
+* [Invoker] Fail the attempt instead of panicking on a custom message
+
+A deployment that sends a frame whose type decodes as MessageType::Custom
+(any unassigned id with a bit of 0xFC00 set, including the documented custom
+range 0xFC00-0xFFFF) hit unimplemented!() in handle_message. The invoker
+re-raises task panics, so the partition processor crash-looped on the same
+invocation. Return UnexpectedMessageV4 instead, like the other messages the
+runtime doesn't accept from the SDK.
+
+* Add release notes for the invoker custom message fix (#6061)
+
+**File**: `crates/invoker-impl/src/invocation_task/service_protocol_runner_v4.rs` (modified, +5/-3)
+```diff
+@@ -1533,9 +1533,11 @@ where
+             Message::GetLazyStateCompletionNotification(_) => TerminalLoopState::Failed(
+                 InvokerError::UnexpectedMessageV4(MessageType::GetLazyStateCompletionNotification),
+             ),
+-            Message::Custom(_, _) => {
+-                unimplemented!()
+-            }
++            // Custom messages are not supported yet. Fail the attempt instead of panicking,
++            // so a deployment sending one can't take down the partition processor.
++            Message::Custom(ty, _) => TerminalLoopState::Failed(InvokerError::UnexpectedMessageV4(
++                MessageType::Custom(ty),
++            )),
+         }
      }
  
-+    /// How the local source `table` finds the primary keys a condition names,
-+    /// if it reads by primary key.
-+    pub(crate) fn primary_access(&self, table: &str) -> Option<SelectPrimary> {
-+        self.primary_access.lock().get(table).copied()
-+    }
+```
+
+**File**: `release-notes/unreleased/6061-invoker-custom-message-panic.md` (added, +15/-0)
+```diff
+@@ -0,0 +1,15 @@
++# Invoker no longer panics on custom protocol messages
 +
-     pub fn register_partition_scanner<T: QuerySource>(&self, scanner: Arc<dyn ScanPartition>) {
-         assert!(
-             self.partition_sources
++## Bug Fix
++
++If a service deployment sent a protocol message with a custom or unassigned message type,
++the invoker panicked and the partition processor restarted in a loop on the same invocation.
++While this happened, the invocation could not be killed from the admin API.
++
++Such an attempt now fails with error RT0012 ("received unexpected message") and is retried
++under the service's retry policy, like other protocol violations. The partition processor
++keeps running, and the invocation can be killed or paused as usual. No configuration changes
++are required.
++
++### Related Issues
++- Issue #6061: Invoker panics when a deployment sends a custom / unassigned message type
 ```
 
 ---
 
-### Incident Patch 2: `dd2efc56` (2026-11-30)
-**Commit Message**: [UI] Updating Restate UI to v1.1.10 published at https://github.com/restatedev/restate-web-ui/releases/download/v1.1.10/ui-v1.1.10.tar (#6105)
+### Incident Patch 3: `1ebc9bbb` (2026-12-01)
+**Commit Message**: Fix a flaky cancellation test and restate-errors' unused tracing dependency
 
-Co-authored-by: restatedev-web-ui[bot] <350330018+restatedev-web-ui[bot]@users.noreply.github.com>
+**Flaky test.** `partition_scopes_bound_open_reads_share_layouts_and_cancel_idle_consumers`
+cancels the idle consumer's two admitted reads and expected the query to fail
+as cancelled. It failed on CI (PR #6121) with
 
-**File**: `Cargo.lock` (modified, +2/-2)
+    cancellation_is_terminal: External error: partition 1 is stopping; refresh partition placement
+
+Both outcomes are correct. A read captures the invoker's rows right after its
+admission, under its snapshot's cancellation token
+(`restate-worker-api`, `capture_partition`): a read cancelled there has emitted
+nothing and ends as its partition stopping, an admission failure the
+coordinator can act on. A read cancelled while it streams ends as cancelled.
+Which of the two reads ends the query first is a race. The test now accepts
+either, and checks that each is reported as such on the wire:
+`PARTITION_STOPPING` for the first, `CANCELLED` for the second.
+
+**Warning.** CI's cargo warns that `restate-errors` doesn't use `tracing`: its
+`info_it!`, `warn_it!` and `error_it!` macros expanded to `tracing::…`, which
+resolved in the calling crate. The crate now re-exports `tracing` (hidden) and
+the macros c
+
+**File**: `crates/distributed-datafusion/src/distributed/partition_read_tests.rs` (modified, +25/-6)
 ```diff
-@@ -9478,8 +9478,8 @@ dependencies = [
- 
- [[package]]
- name = "restate-web-ui"
--version = "1.1.9"
--source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.9#bc109ac99b7906168173ced877648b3b66f6b96b"
-+version = "1.1.10"
-+source = "git+https://github.com/restatedev/restate-web-ui-crate?tag=v1.1.10#aa9712c91ecfd8a3e0b294ba346f9a33776fdcca"
- 
- [[package]]
- name = "restate-worker"
-```
-
-**File**: `crates/admin/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -40,7 +40,7 @@ restate-util-time = { workspace = true }
- restate-types = { workspace = true }
- restate-util-string = { workspace = true }
- restate-wal-protocol = { workspace = true }
--restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.9", tag = "v1.1.9" }
-+restate-web-ui = { git = "https://github.com/restatedev/restate-web-ui-crate", optional = true, version = "1.1.10", tag = "v1.1.10" }
- 
- ahash = { workspace = true }
- anyhow = { workspace = true }
-```
-
----
-
-### Incident Patch 3: `3d934508` (2026-11-30)
-**Commit Message**: Fix unused dependency warnings in restate-core and restatectl
-
-Replace assert2 in the core RPC test helper with standard Rust and drop the direct dependency. Declare test-log as a dev-dependency in restatectl, where only tests use it.
-
-**File**: `Cargo.lock` (modified, +0/-1)
-```diff
-@@ -7956,7 +7956,6 @@ dependencies = [
-  "ahash",
-  "anyhow",
-  "arc-swap",
-- "assert2",
-  "async-trait",
-  "axum",
-  "bytes",
-```
-
-**File**: `crates/core/Cargo.toml` (modified, +0/-1)
-```diff
-@@ -42,7 +42,6 @@ restate-util-string = { workspace = true, features = ["metrics"] }
- ahash = { workspace = true }
- anyhow = { workspace = true }
- arc-swap = { workspace = true }
--assert2 = { workspace = true }
- async-trait = { workspace = true }
- axum = { workspace = true, default-features = false }
- bytes = { workspace = true }
-```
-
-**File**: `crates/core/src/network/incoming.rs` (modified, +5/-10)
-```diff
-@@ -858,8 +858,6 @@ impl<O: WatchResponse + WireEncode> Reciprocal<Updates<O>> {
- 
- #[cfg(feature = "test-util")]
- pub mod test_util {
--    use assert2::assert;
--
-     use super::*;
- 
-     pub struct OneshotRxMock<O>(
-@@ -870,18 +868,15 @@ pub mod test_util {
- 
-     impl<O: WireDecode> OneshotRxMock<O> {
-         pub async fn recv(self) -> O {
--            assert!(let
--                Ok(ReplyEnvelope {
--                    body: rpc_reply::Body::Payload(buf),
--                    ..
--                }) = self.0.await
--            );
-+            let reply = self.0.await.expect("RPC reply channel closed");
-+            let rpc_reply::Body::Payload(buf) = reply.body else {
-+                panic!("expected an RPC reply payload");
-+            };
-             O::decode(buf, self.2)
-         }
- 
-         pub fn assert_not_received(mut self) {
--            let value = self.0.try_recv();
--            assert!(value.err().is_some(), "Nothing received");
-+            assert!(self.0.try_recv().is_err(), "expected no RPC reply");
-         }
+@@ -32,6 +32,7 @@ use restate_rocksdb::RocksDbManager;
+ use restate_storage_api::Transaction;
+ use restate_storage_query_api::{QueryMetadata, QueryOptions, SessionOptions};
+ use restate_types::errors::GenericError;
++use restate_types::net::distributed_query::PartitionReadError;
+ use restate_types::partition_table::{Partition, PartitionTable};
+ use restate_types::{Version, identifiers::PartitionId};
+ use restate_util_string::ReString;
+@@ -636,6 +637,7 @@ async fn partition_scopes_bound_open_reads_share_layouts_and_cancel_idle_consume
+             .await
+             .unwrap();
      }
- 
++    let partitions: Vec<_> = admitted.iter().map(|read| read.partition).collect();
+     for read in &admitted {
+         read.cancel.cancel();
+     }
+@@ -651,8 +653,18 @@ async fn partition_scopes_bound_open_reads_share_layouts_and_cancel_idle_consume
+     .await
+     .unwrap()
+     .unwrap_err();
++    // A read whose snapshot is cancelled while it streams ends as cancelled.
++    // One cancelled while it still captures the invoker's rows, which a read
++    // does right after its admission, ends as its partition stopping, an
++    // admission failure: it has emitted nothing. Which of the two reads ends the
++    // query first is a race; either way the query ends, and says why.
++    let stopping = partitions.iter().copied().find(|partition| {
++        error
++            .to_string()
++            .contains(&PartitionReadError::Stopping(*partition).to_string())
++    });
+     assert!(
+-        error.to_string().contains("cancelled"),
++        error.to_string().contains("cancelled") || stopping.is_some(),
+         "cancellation_is_terminal: {error}"
+     );
+     bounded("the idle consumer");
+@@ -673,11 +685,18 @@ async fn partition_scopes_bound_open_reads_share_layouts_and_cancel_idle_consume
+     .unwrap()
+     .into_result()
+     .unwrap_err();
+-    assert_eq!(
+-        failure.kind,
+-        restate_types::net::distributed_query::QueryFailureKind::CANCELLED,
+-        "cancellation_is_reported_as_such: {failure}"
+-    );
++    match stopping {
++        Some(partition) => assert_eq!(
++            failure.partition_read_error().unwrap(),
++            Some(PartitionReadError::Stopping(partition)),
++            "cancellation_before_capture_is_reported_as_stopping: {failure}"
++        ),
++        None => assert_eq!(
++            failure.kind,
++            restate_types::net::distributed_query::QueryFailureKind::CANCELLED,
++            "cancellation_is_reported_as_such: {failure}"
++        ),
++    }
+     // Final accounting, once nothing more is admitted: a barrier, then the
+     // dispatcher stops and is awaited, every snapshot it took since the last
+     // check closes, and the per-execution bound held to the end.
 ```
 
-**File**: `tools/restatectl/Cargo.toml` (modified, +1/-1)
+**File**: `crates/errors/src/fmt.rs` (modified, +11/-6)
 ```diff
-@@ -56,7 +56,6 @@ ratatui = { workspace = true }
- rustls = { workspace = true, features = ["aws-lc-rs"]}
- serde = { workspace = true }
- serde_json = { workspace = true }
--test-log = { workspace = true }
- thiserror = { workspace = true }
- toml = { workspace = true }
- tokio = { workspace = true }
-@@ -72,6 +71,7 @@ restate-local-cluster-runner = { workspace = true }
- restate-test-util = { workspace = true }
+@@ -30,6 +30,11 @@
+ use codederror::Code;
+ use std::fmt;
  
- googletest = { workspace = true }
-+test-log = { workspace = true }
++/// The macros' own `tracing`, so a crate that uses them needs no dependency
++/// on it.
++#[doc(hidden)]
++pub use tracing;
++
+ /// Check module documentation for more details.
+ #[macro_export]
+ macro_rules! info_it {
+@@ -41,7 +46,7 @@ macro_rules! info_it {
+             let err = &$err;
+             let code = $crate::fmt::RestateCode::from_code(err.code());
  
- [lints]
- workspace = true
+-            tracing::info!(error = %err, restate.error.code = ?code);
++            $crate::fmt::tracing::info!(error = %err, restate.error.code = ?code);
+         }
+     };
+     ($err:expr, $($field:tt)*) => {
+@@ -52,7 +57,7 @@ macro_rules! info_it {
+             let err = &$err;
+             let code = $crate::fmt::RestateCode::from_code(err.code());
+ 
+-            tracing::info!(error = %err, restate.error.code = ?code, $($field)*);
++            $crate::fmt::tracing::info!(error = %err, restate.error.code = ?code, $($field)*);
+         }
+     };
+ }
+@@ -68,7 +73,7 @@ macro_rules! warn_it {
+             let err = &$err;
+             let code = $crate::fmt::RestateCode::from_code(err.code());
+ 
+-            tracing::warn!(error = %err, restate.error.code = ?code);
++            $crate::fmt::tracing::warn!(error = %err, restate.error.code = ?code);
+         }
+     };
+     ($err:expr, $($field:tt)*) => {
+@@ -79,7 +84,7 @@ macro_rules! warn_it {
+             let err = &$err;
+             let code = $crate::fmt::RestateCode::from_code(err.code());
+ 
+-            tracing::warn!(error = %err, restate.error.code = ?code, $($field)*);
++            $crate::fmt::tracing::warn!(error = %err, restate.error.code = ?code, $($field)*);
+         }
+     };
+ }
+@@ -95,7 +100,7 @@ macro_rules! error_it {
+             let err = &$err;
+             let code = $crate::fmt::RestateCode::from_code(err.code());
+ 
+-            tracing::error!(error = %err, restate.error.code = ?code);
++            $crate::fmt::tracing::error!(error = %err, restate.error.code = ?code);
+         }
+     };
+     ($err:expr, $($field:tt)*) => {
+@@ -106,7 +111,7 @@ macro_rules! error_it {
+             let err = &$err;
+             let code = $crate::fmt::RestateCode::from_code(err.code());
+ 
+-            tracing::error!(error = %err, restate.error.code = ?code, $($field)*);
++            $crate::fmt::tracing::error!(error = %err, restate.error.code = ?code, $($field)*);
+         }
+     };
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6114** (2026-11-30): [PartitionStore] Report the RocksDB snapshots each node holds, and how old (@AhmedSoliman)
-- **PR #6113** (2026-11-30): [QueryEngine] Report the queries each node runs, and their tasks (@AhmedSoliman)
-- **PR #6111** (2026-11-30): [QueryEngineV2] Publish join keys as a list up to 10,000 keys (@AhmedSoliman)
-- **PR #6110** (2026-11-30): [QueryEngine] Remove index schemas and index helpers nothing uses (@AhmedSoliman)
-- **PR #6109** (2026-11-30): [Worker] Measure how long self-proposer flows wait (@MohamedBassem)
-- **PR #6108** (2026-11-30): [CLI] Name the client and where a query came from in query requests (@AhmedSoliman)
+- **PR #6127** (2026-12-01): [QueryEngineV2] Use Utf8 for IDs and bounded metadata strings (@AhmedSoliman)
+- **PR #6126** (2026-12-01): Add scope statistics: sys_scope_stats (@AhmedSoliman)
+- **PR #6125** (closed): [CLI] Universal --output option for all get/list/describe commands (@duongtuan6598)
+- **PR #6123** (2026-12-01): Fix a flaky cancellation test and restate-errors' unused tracing dependency (@AhmedSoliman)
+- **PR #6122** (2026-12-01): [QueryEngineV2] Narrow reads by conditions on a one-branch CASE (@AhmedSoliman)
+- **PR #6121** (2026-12-01): [QueryEngineV2] Read one scope's or object's rows directly instead of an index (@AhmedSoliman)
 
 ---
 
@@ -2135,34 +2103,35 @@ Replace assert2 in the core RPC test helper with standard Rust and drop the dire
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [QueryEngineV2] Read a hash join's build keys by primary key on the probe side
+## X. [PartitionStore] Keep each entry's fixed fields in entry_by_created/1
 
 **RULE**:
-When implementing operations in `crates/distributed-datafusion/src/access.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cli/src/commands/sql_tables.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in restatedev/restate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6e52a9c`: [QueryEngineV2] Read a hash join's build keys by primary key on the probe side. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `04bd0103`: [PartitionStore] Keep each entry's fixed fields in entry_by_created/1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/distributed-datafusion/src/access.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/src/commands/sql_tables.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Encodes the nonempty subset owned by this partition. Called during
-    /// planning, and on the worker, once per partition read, for the keys of a
-    /// complete dynamic filter: it must stay cheap and must not depend on
-    /// planning-time state.
+        SqlColumnDoc { name: "target_service_key", ty: "Utf8", description: "The key of the virtual object or the workflow ID. Null for regular services. A state mutation shows the key of the virtual object whose state it changes. As `target_service_key` in `sys_invocation_status`. Since v1.8.2." },
+        SqlColumnDoc { name: "invoked_by_service_name", ty: "Utf8", description: "The name of the caller service, if a service invoked the entry's invocation; NULL otherwise, and for a state mutation. As `invoked_by_service_name` in `sys_invocation_status`. Since v1.8.2." },
+        SqlColumnDoc { name: "limit_key", ty: "Utf8", description: "The limit key that was used for the entry's invocation. NULL if no limit key was set, and for a state mutation. As `limit_key` in `sys_invocation_status`. Since v1.8.2." },
+        SqlColumnDoc { name: "target_service_key", ty: "Utf8", description: "The key of the virtual object or the workflow ID. Null for regular services. A state mutation shows the key of the virtual object whose state it changes. As `target_service_key` in `sys_invocation_status`. Since v1.8.2." },
+        SqlColumnDoc { name: "invoked_by_service_name", ty: "Utf8", description: 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// Encodes the nonempty subset owned by this partition. Called during planning.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6e52a9c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `04bd0103` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

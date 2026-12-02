@@ -15277,3 +15277,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-02T04:43:25.178Z |
 | `learn-github-medialab-xan` | `https://github.com/medialab/xan` | `b3b173ae` | Multi-dimensional audit evidence | 2026-12-02T04:43:27.062Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `5cfc5e56` | Multi-dimensional audit evidence | 2026-12-02T04:43:34.553Z |
+| `learn-huggingface-canberkkkkkk-ema-lightning` | `https://huggingface.co/canberkkkkkk/ema-lightning` | `hf-canberk` | Multi-dimensional audit evidence | 2026-12-02T04:52:51.389Z |
+| `learn-github-restatedev-restate` | `https://github.com/restatedev/restate` | `faf55ab1` | Multi-dimensional audit evidence | 2026-12-02T04:52:54.248Z |
+| `learn-github-tencent-tds-kuiklyui` | `https://github.com/Tencent-TDS/KuiklyUI` | `562458c7` | Multi-dimensional audit evidence | 2026-12-02T04:52:59.791Z |

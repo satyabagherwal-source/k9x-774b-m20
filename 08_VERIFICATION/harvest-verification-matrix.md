@@ -15244,3 +15244,6 @@
 | `CYCLE-20261202-4MLX` | `2026-12-02T04:43:25.173Z` | `google/embeddinggemma-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md` | Yes (`2ebba7a0...`) |
 | `CYCLE-20261202-4O29` | `2026-12-02T04:43:27.057Z` | `medialab/xan` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11702` | Yes (`44d6e585...`) |
 | `CYCLE-20261202-4TUC` | `2026-12-02T04:43:34.548Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11703` | Yes (`8d9458ee...`) |
+| `CYCLE-20261202-GRHZ` | `2026-12-02T04:52:51.383Z` | `canberkkkkkk/ema-lightning` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md` | Yes (`e03a8025...`) |
+| `CYCLE-20261202-GTPG` | `2026-12-02T04:52:54.244Z` | `restatedev/restate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11704` | Yes (`a4707966...`) |
+| `CYCLE-20261202-GXZE` | `2026-12-02T04:52:59.786Z` | `Tencent-TDS/KuiklyUI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11705` | Yes (`ef880545...`) |

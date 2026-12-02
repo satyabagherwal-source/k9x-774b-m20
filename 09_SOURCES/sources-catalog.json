@@ -655,8 +655,8 @@
     "sourceUrl": "https://huggingface.co/canberkkkkkk/ema-lightning",
     "sourceVersion": "hf-canberkkkkkk-ema-lightning",
     "license": "Open-Source",
-    "contentHash": "12ceb217585f0911492977d4788fe5e1621de6f9b891175ef4215c325980ae61",
-    "lastHarvestedAt": "2026-11-30T20:03:40.482Z",
+    "contentHash": "e03a8025bdba4b75f4fc2445d9179514b1fd275a92da0857c173e027a56f1058",
+    "lastHarvestedAt": "2026-12-02T04:52:51.389Z",
     "learningId": "learn-huggingface-canberkkkkkk-ema-lightning"
   },
   "hf-google-embeddinggemma-2": {
@@ -6983,10 +6983,10 @@
     "repository": "restatedev/restate",
     "platform": "github",
     "sourceUrl": "https://github.com/restatedev/restate",
-    "sourceVersion": "7d004d49",
+    "sourceVersion": "faf55ab1",
     "license": "NOASSERTION",
-    "contentHash": "21d8ed3d978d919b41364f294e968ceaeabf5ca4bed6ecf0b10be47746713255",
-    "lastHarvestedAt": "2026-11-30T19:05:49.817Z",
+    "contentHash": "a4707966fb9f3ab20a8c586dea22b5fed72cad0fd95c4163148b88b5aeb474ed",
+    "lastHarvestedAt": "2026-12-02T04:52:54.248Z",
     "learningId": "learn-github-restatedev-restate"
   },
   "kong-kubernetes-ingress-controller": {
@@ -7233,10 +7233,10 @@
     "repository": "Tencent-TDS/KuiklyUI",
     "platform": "github",
     "sourceUrl": "https://github.com/Tencent-TDS/KuiklyUI",
-    "sourceVersion": "c6f6afc2",
+    "sourceVersion": "562458c7",
     "license": "NOASSERTION",
-    "contentHash": "d7fa0455d939f89e426690039a4ba992fb36751bfb6987bd1b5eb7cdaced72cb",
-    "lastHarvestedAt": "2026-11-30T20:14:23.925Z",
+    "contentHash": "ef880545ab0d14feb01f61f701c6c4188f3d84fdcaabd0537e19a0267538796b",
+    "lastHarvestedAt": "2026-12-02T04:52:59.791Z",
     "learningId": "learn-github-tencent-tds-kuiklyui"
   },
   "seaql-sea-orm": {

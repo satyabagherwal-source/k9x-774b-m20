@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T04:33:43.890Z",
+  "updated_at": "2026-12-02T04:53:06.615Z",
   "stats": {
-    "total_discovered": 12744,
-    "approved_pending_harvest": 12101,
+    "total_discovered": 12754,
+    "approved_pending_harvest": 12106,
     "harvested_count": 0,
-    "rejected_count": 643,
+    "rejected_count": 648,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12137,
+      "COMMUNITY_AND_EXPERT": 12147,
       "OFFICIAL_DOCUMENTATION": 342,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -275897,6 +275897,191 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/topgrade-rs-topgrade-learnings.md",
         "fileName": "topgrade-rs-topgrade-learnings.md"
+      }
+    },
+    "SRC-9ED27AF82A5C": {
+      "id": "SRC-9ED27AF82A5C",
+      "url": "http://mmbiz.qpic.cn/mmbiz_png/sWvYwfzcZXjTRsQs1APSct6dUVDvEp68kMJoV2jxfHFpYLfqS3NX4SoNO9NNKMuVcXtJLPUrVt1BXnYljxsKkRIocoGtJuX1cOGXCpC1as4/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1",
+      "title": "http://mmbiz.qpic.cn/mmbiz_png/sWvYwfzcZXjTRsQs1APSct6dUVDvEp68kMJoV2jxfHFpYLfqS3NX4SoNO9NNKMuVcXtJLPUrVt1BXnYljxsKkRIocoGtJuX1cOGXCpC1as4/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-02T04:53:05.757Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
+      }
+    },
+    "SRC-CAE18D9DA251": {
+      "id": "SRC-CAE18D9DA251",
+      "url": "http://mmbiz.qpic.cn/sz_mmbiz_png/sWvYwfzcZXhEfeQ8LSuk2ibGwFuq7TCIeXKyz8P7ic3auia7esTegicoqjAibId5ic8BAM9RqewBIVXo1537cWyUwcX3s5OVuZd6WNwDS5icZ8sD40/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1",
+      "title": "http://mmbiz.qpic.cn/sz_mmbiz_png/sWvYwfzcZXhEfeQ8LSuk2ibGwFuq7TCIeXKyz8P7ic3auia7esTegicoqjAibId5ic8BAM9RqewBIVXo1537cWyUwcX3s5OVuZd6WNwDS5icZ8sD40/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-02T04:53:05.848Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
+      }
+    },
+    "SRC-0DD698C2049C": {
+      "id": "SRC-0DD698C2049C",
+      "url": "http://mmbiz.qpic.cn/mmbiz_png/sWvYwfzcZXjfBNXGaJ1TFq1BP0icKnHAvNFh1vG3VES09hmePLcCTnHa5Q4YwpC6QBicETPg3icxDA3htfydUs1hI8UB8ROWCEY0pho1Tc60V8/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1",
+      "title": "http://mmbiz.qpic.cn/mmbiz_png/sWvYwfzcZXjfBNXGaJ1TFq1BP0icKnHAvNFh1vG3VES09hmePLcCTnHa5Q4YwpC6QBicETPg3icxDA3htfydUs1hI8UB8ROWCEY0pho1Tc60V8/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-02T04:53:05.942Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
+      }
+    },
+    "SRC-94B5841ED2E4": {
+      "id": "SRC-94B5841ED2E4",
+      "url": "http://mmbiz.qpic.cn/mmbiz_png/sWvYwfzcZXg7eAfCH4yayWG6hbQ1K79XatXU0ePteGAuangplMK2eq4VcsStyogobTwnKEGpPOkD9HibMml3MWITDYupbACAdXgaczgqdiaEw/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1",
+      "title": "http://mmbiz.qpic.cn/mmbiz_png/sWvYwfzcZXg7eAfCH4yayWG6hbQ1K79XatXU0ePteGAuangplMK2eq4VcsStyogobTwnKEGpPOkD9HibMml3MWITDYupbACAdXgaczgqdiaEw/640?wx_fmt=png&from=appmsg&tp=webp&wxfrom=5&wx_lazy=1",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-02T04:53:06.038Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
+      }
+    },
+    "SRC-716BAB2830B6": {
+      "id": "SRC-716BAB2830B6",
+      "url": "https://kuikly.tds.qq.com/home/components?tab=component",
+      "title": "https://kuikly.tds.qq.com/home/components?tab=component",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T04:53:06.132Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
+      }
+    },
+    "SRC-D4E6E0E33752": {
+      "id": "SRC-D4E6E0E33752",
+      "url": "https://kuikly.tds.qq.com/Community/contributor_role.html",
+      "title": "https://kuikly.tds.qq.com/Community/contributor_role.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T04:53:06.227Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
+      }
+    },
+    "SRC-7CB63FFFBAC1": {
+      "id": "SRC-7CB63FFFBAC1",
+      "url": "https://kuikly.tds.qq.com/Introduction/arch.html",
+      "title": "https://kuikly.tds.qq.com/Introduction/arch.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T04:53:06.323Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
+      }
+    },
+    "SRC-F4961C4E7663": {
+      "id": "SRC-F4961C4E7663",
+      "url": "https://tds.qq.com/",
+      "title": "https://tds.qq.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T04:53:06.429Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
+      }
+    },
+    "SRC-825059D63D10": {
+      "id": "SRC-825059D63D10",
+      "url": "https://kuikly.tds.qq.com/home",
+      "title": "https://kuikly.tds.qq.com/home",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T04:53:06.526Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
+      }
+    },
+    "SRC-69D869745B37": {
+      "id": "SRC-69D869745B37",
+      "url": "http://mmecoa.qpic.cn/mmecoa_png/2YTOibpx9RUBGtBUvicf8N1oNs8yupK3bWO15bxfUcsqrQT2PPZ8huPlXJyJkjWRlpOtJhgVwaqQUf20Bxmtt6oPeQy3gKFIwmcgP7qBvmNFc/640?wx_fmt=png&from=appmsg&wxfrom=5&wx_lazy=1&tp=webp",
+      "title": "http://mmecoa.qpic.cn/mmecoa_png/2YTOibpx9RUBGtBUvicf8N1oNs8yupK3bWO15bxfUcsqrQT2PPZ8huPlXJyJkjWRlpOtJhgVwaqQUf20Bxmtt6oPeQy3gKFIwmcgP7qBvmNFc/640?wx_fmt=png&from=appmsg&wxfrom=5&wx_lazy=1&tp=webp",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-02T04:53:06.615Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tencent-tds-kuiklyui-learnings.md",
+        "fileName": "tencent-tds-kuiklyui-learnings.md"
       }
     }
   }

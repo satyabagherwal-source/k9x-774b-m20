@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T04:43:41.515Z",
-  "total_records": 3130,
+  "last_updated": "2026-12-02T04:53:07.131Z",
+  "total_records": 3132,
   "domains": {
     "A": {
       "total": 30,
@@ -2676,7 +2676,7 @@
       ]
     },
     "I": {
-      "total": 183,
+      "total": 185,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2860,7 +2860,9 @@
         "domain_intelligence-content-information-intelligence-android-kotlin-multiplatform-samples-core-invar",
         "domain_intelligence-content-information-intelligence-android-kotlin-multiplatform-samples-learnings-",
         "domain_intelligence-content-information-intelligence-crate-crate-core-invariants",
-        "domain_intelligence-content-information-intelligence-crate-crate-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-crate-crate-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-tencent-tds-kuiklyui-core-invariants",
+        "domain_intelligence-content-information-intelligence-tencent-tds-kuiklyui-learnings-core-invariants"
       ]
     },
     "J": {
@@ -14588,8 +14590,8 @@
       "title": "Architecture Intelligence: restatedev/restate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-architecture-intelligence-restatedev-restate-core-invariants.md",
       "repository": "restatedev/restate",
-      "content_hash": "2c1f9ecf23a615b0ae89c328e7f2b650ae85505f2112b594fbda6c2e2900a511",
-      "created_at": "2026-11-30T19:05:50.556Z"
+      "content_hash": "8e3c12b243d38ab9dec0880786cd29148e8e61302e7cd2fd76542df20a93c175",
+      "created_at": "2026-12-02T04:52:54.789Z"
     },
     "DOM-H-948029CF": {
       "record_id": "DOM-H-948029CF",
@@ -14665,8 +14667,8 @@
       "title": "Architecture Intelligence: restatedev-restate-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-restatedev-restate-learnings-architecture-intelligence-restatedev-restate-learni.md",
       "repository": "restatedev-restate-learnings",
-      "content_hash": "eb84eb1fd7f42bded8e323ffe0ae9879f4ff4b5471e2ec7736f7699d9fe43a0c",
-      "created_at": "2026-11-30T19:06:11.513Z"
+      "content_hash": "82da92d3f152c7500b83cc3f0adafeed064dd290fcea554fa7c19317a2f07118",
+      "created_at": "2026-12-02T04:53:04.523Z"
     },
     "DOM-H-C33FF226": {
       "record_id": "DOM-H-C33FF226",
@@ -18003,8 +18005,8 @@
       "title": "Research & Knowledge Intelligence: canberkkkkkk/ema-lightning Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-research-knowledge-intelligence-canberkkkkkk-ema-l.md",
       "repository": "canberkkkkkk/ema-lightning",
-      "content_hash": "22efeeb4c68298436a33bc897361045d886f483e6c687c431aae7c8cc79a1e4f",
-      "created_at": "2026-11-30T20:03:40.798Z"
+      "content_hash": "af71672055c1f8af2b4fd894225dcc045724304fcdc1a3cbc6a86a35fe86bd90",
+      "created_at": "2026-12-02T04:52:51.644Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants",
@@ -18081,8 +18083,8 @@
       "title": "Research & Knowledge Intelligence: hf-canberkkkkkk-ema-lightning-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-learnings-research-knowledge-intelligence-hf-canbe.md",
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
-      "content_hash": "a6dc627f40ff84f67fbf3f6a9142068b4d6d1ef955e4a02e0c099a606e46e041",
-      "created_at": "2026-11-30T20:04:00.686Z"
+      "content_hash": "557738b56f1e3d547ccd7794fd6587779522721e5e1431ae4569d9e33b9b0e1f",
+      "created_at": "2026-12-02T04:53:05.255Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -53885,6 +53887,24 @@
       "repository": "medialab-xan-learnings",
       "content_hash": "89a8ee708ed1a9307ac08cefb189e201ed27cb7eb369bc097db5ea6292ab60c4",
       "created_at": "2026-12-02T04:43:39.354Z"
+    },
+    "domain_intelligence-content-information-intelligence-tencent-tds-kuiklyui-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-tencent-tds-kuiklyui-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: Tencent-TDS/KuiklyUI Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tencent-tds-kuiklyui-content-information-intelligence-tencent-tds-kuiklyui-core-.md",
+      "repository": "Tencent-TDS/KuiklyUI",
+      "content_hash": "3b76b4d8d009edb4adf88fbaea5364c64bcecead283dd8dac320bf0fdd9708e2",
+      "created_at": "2026-12-02T04:53:00.335Z"
+    },
+    "domain_intelligence-content-information-intelligence-tencent-tds-kuiklyui-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: tencent-tds-kuiklyui-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-tencent-tds-kuiklyui-learnings-content-information-intelligence-tencent-tds-kuik.md",
+      "repository": "tencent-tds-kuiklyui-learnings",
+      "content_hash": "d229410a4b6c814d6e270ad529e3226f081d455a993cff045f31c3e9ac850f7d",
+      "created_at": "2026-12-02T04:53:07.131Z"
     }
   }
 }
