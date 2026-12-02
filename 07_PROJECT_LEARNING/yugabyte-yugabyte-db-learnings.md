@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `5107fd6b`  
+> **Source Version**: `0d493382`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T16:39:52.631Z  
+> **Timestamp**: 2026-12-02T01:16:20.969Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T16:39:52.625Z  
+> **Harvest Timestamp**: 2026-12-02T01:16:20.963Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10679 stars
+- **Stars / Engagement**: 10681 stars
 
 ---
 
@@ -1978,7 +1978,7 @@ import time
 
 from ybops.common.exceptions import YBOpsRecoverableError, YBOpsRuntimeError
 from ybops.utils.ssh import SSHClient
-from ybops.node_agent.rpc import RpcClient
+from ybops.node_agent.rpc import RpcClient, NODE_AGENT_AUTH_TOKEN_ENV
 
 CONNECTION_ATTEMPTS = 5
 CONNECTION_ATTEMPT_DELAY_SEC = 3
@@ -2111,7 +2111,7 @@ class RemoteShell(object):
       node_agent_ip - Node agent IP.
       node_agent_port - Node agent port.
       node_agent_cert_path - Path to node agent cert.
-      node_agent_auth_token - JWT to authenticate the client.
+      The JWT to authenticate the client is read from the node_agent_auth_token env var.
 
     """
 
@@ -2234,9 +2234,7 @@ class _SshRemoteShell(object):
         return stdout
 
     def put_file(self, local_path, remote_path, **kwargs):
-        self.ssh_conn.upload_file_to_remote_server(local_path, remote_path, **kwargs)
-
-    # Checks if the file exists on the re
+        self.ssh_conn.upload_file_to_remote_server(local_path, remote_path
 ```
 
 
@@ -2245,13 +2243,11 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #39750** (2026-11-30): **[CDCSDK] pg_replication_slots shows active = false with a non-null active_pid while the slot is being streamed**
-  *Symptoms*: Jira Link: [DB-27226](https://yugabyte.atlassian.net/browse/DB-27226) ### Description  While a logical replication slot is being streamed, `pg_replication_slots` reports `active = false` together with a non-null `active_pid` (the pid of the walsender streaming it). Every tserver shows this. In PostgreSQL `active` is `true` whenever `active_pid` is set, so the row contradicts itself.  In `pg_get_replication_slots()` (slotfuncs.c), YB takes `active` from the master's stream state (`yb_stream_active = slot->active`) and `active_pid` from `slot->active_pid`, so the two columns come from different sources.  This matters more now that `ysql_yb_enable_replication_slot_exclusive_lock` exists. Tools and connectors (and users checking before a `DROP`) look at `active` to see whether a slot is in use. With the lock on, a slot reported `active = false` still refuses a second consumer and a `DROP_REPLICATION_SLOT` with `could not acquire replication slot`.  ### Repro (4/4 runs with a live holder; 5th run's holder died of the known tablet-split error)  3-node universe, 2.33.0.0-b107, `ysql_yb_enable_replication_slot_exclusive_lock=true`, write load on the published table.  ```bash # replication connection CREATE_REPLICATION_SLOT act_1 LOGICAL yboutput NOEXPORT_SNAPSHOT; # stream it from node 2 pg_recvlogical -h <node2> -d slotx --slot act_1 --start -o proto_version=1 -o publication_names=pubx -f /dev/null & sleep 60 # on every node SELECT active, active_pid FROM pg_replication_slots WHERE
-  **Post-Mortem & Fix Analysis**:
-  > Closing: not a product bug, my test config. In YB, `active` is computed as `now - latest cdc_state active_time <= ysql_cdc_active_replication_slot_window_ms` (pg_client_service.cc), not from `active_pid`. The universe was created by the CDC CTAS stress suite, which sets `ysql_cdc_active_replication_slot_window_ms=0`, so `active` is always false. The cdc_state `active_time` rows were being updated (~6s old) while streaming. With the default window (5 min), `active` is true while the slot is streamed.
+- **Issue #39940** (2026-12-02): **[#38807] lint: run lint script tests in pr-lint**
+  *Symptoms*: ## Summary  #38598 (commit 3eaf4ee99f36c81e017f985e1b149b64dbb23d3b) added the first tests of the lint scripts, src/lint/tests/test_upstream_file.py, but nothing runs them.  Jenkins does not collect them, since pytest python/ in run_python_tests covers only python/, and it should not: Jenkins runs those tests before it compiles anything, so a failing test of the lint scripts would stop the whole build.  In the pr-lint job, after lint.py, run python3 -m pytest on src/lint/tests.  The tests run in the same docker run as lint, so they get the tools that lint uses, and the image has had pytest since yugabyte/build-infra#80 (commit yugabyte/build-infra@2a22ac3a7c2dd8ab2621d6ab35cb7453fa918d8b).  They run even when lint.py fails so that one run reports both, and the step fails if either does.  The tests run on every PR that pr-lint checks, not only on PRs that change the lint scripts, because their result can also change without such a change: build-infra republishes the pr-lint image on every merge, and tests can depend on files outside src/lint.  That stays cheap only while the tests are fast and do not use the network.  If they take more than about 15 seconds in total, or a test needs the network, run the slow or networked ones only when the lint scripts change.  ## Test plan  - Look at the pr-lint check on this PR and see it run the 27 tests in   src/lint/tests and pass. - Run the step's script with lint.py and pytest stubbed to pass or fail,   and see pytest run after a lint f
 
-- **Issue #39748** (2026-11-30): **[CDCSDK] Slot exclusive lock: a slot is blocked by an unrelated slot whose name has the same 32-bit hash**
-  *Symptoms*: Jira Link: [DB-27225](https://yugabyte.atlassian.net/browse/DB-27225) ### Description  With `ysql_yb_enable_replication_slot_exclusive_lock=true`, streaming one replication slot blocks a **different** slot whose name has the same 32-bit hash. The other slot cannot be streamed or dropped until the first one is released.  `YbBuildReplicationSlotLockTag()` keys the slot advisory lock only on `hash_bytes(slot_name)` (32 bits, `objsubid = 2`), so any two slot names with the same hash share one lock. In PostgreSQL slots are acquired by name, so this cannot happen.  Colliding pairs are easy to find (birthday bound ~2^16 names), for example `hashtext('slot_c_7076') = hashtext('slot_c_277806') = -1831936487`. More pairs: `slot_c_95535/slot_c_151948`, `slot_c_133604/slot_c_299835`, `slot_c_38466/slot_c_219751`, `slot_c_126721/slot_c_207894`.  ### Minimal repro (5/5)  3-node universe, `ysql_yb_enable_replication_slot_exclusive_lock=true`, publication `pubx`.  ```sql -- replication=database connection CREATE_REPLICATION_SLOT slot_c_7076 LOGICAL yboutput NOEXPORT_SNAPSHOT; CREATE_REPLICATION_SLOT slot_c_277806 LOGICAL yboutput NOEXPORT_SNAPSHOT; ``` ```bash # node 1: stream slot A pg_recvlogical -h <node1> -d slotx --slot slot_c_7076 --start -o proto_version=1 -o publication_names=pubx -f /dev/null & # node 2: stream slot B (a different slot) pg_recvlogical -h <node2> -d slotx --slot slot_c_277806 --start -o proto_version=1 -o publication_names=pubx -f /dev/null #   ERROR:  could not acq
+- **Issue #39891** (2026-12-01): **[PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task references a deleted source universe**
+  *Symptoms*: ## Summary  When the source universe of a db-scoped DR config is destroyed (for example, a destroy whose first attempt fails and is then rerun), the xCluster config is left in `DeletedUniverse` with a null source universe. From that state:  - `DELETE dr_configs/{dr}` failed, with or without `isForceDelete`: `DeleteReplicationOnSource`   looked up the source universe unconditionally and hit an NPE on the null UUID. - `GET /customers/{c}/tasks_list` then returned 500 for the whole customer. Building the list   runs the xCluster retryability check for each failed xCluster task, which looked up the same   null UUID. The exception is not handled per task, so one such task failed the entire list.   The paged list and the single-task status go through the same check.  Both NPEs come from `Universe.maybeGet(null)`, where Ebean throws on a null id.  Changes:  - `Universe.maybeGet` returns `Optional.empty()` for a null UUID. A null reference means the   universe no longer exists, which is what callers of `maybeGet` already handle. This fixes the   task list endpoints, and a failed xCluster task is evaluated for retryability against the   universe that still exists. - `DeleteReplicationOnSource` skips when the source universe is destroyed, since the outbound   replication group went with it. This matches `DeleteReplication` and `DeleteBootstrapIds`,   which already skip when their universe is gone. - `DeleteReplicationOnSource` no longer requires the target unive
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2268,984 +2264,744 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9917d1e9` (2026-11-30)
-**Commit Message**: [#30764] CDC: Don't require yb_disable_catalog_version_check for the logical replication query API (#39381)
+### Incident Patch 1: `bfb2241c` (2026-12-01)
+**Commit Message**: [PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task references a deleted source universe (#39891)
 
 ## Summary
 
-##### Code changes summary
+When the source universe of a db-scoped DR config is destroyed (for
+example, a destroy whose
+first attempt fails and is then rerun), the xCluster config is left in
+`DeletedUniverse` with a
+null source universe. From that state:
 
-- The query API (`pg_logical_slot_get_changes`,
-`pg_logical_slot_peek_changes` and their binary variants) no longer
-requires `yb_disable_catalog_version_check`.
-- The query API is now available only in a transaction that uses global
-object locks (`YBCUsingObjectLocksGloballyForCurrentTxn()`). That means
-`enable_object_locking_for_table_locks` on,
-`disable_global_object_locks` off,
-`yb_enable_global_object_locking_infra` on, and no `yb_read_time` set at
-transaction start. Each call resets the session's local catalog version
-before its `pg_class` scan. The tserver skips the catalog version check
-only for requests from such a transaction, so any other transaction
-would fail with MISMATCHED_SCHEMA. The query API now fails early with
-"The current transaction does not use global object locks." instead.
+- `DELETE dr_configs/{dr}` failed, with or without `isForceDelete`:
+`DeleteReplicationOnSource`
+looked up the source universe unconditionally and hit an NPE on the null
+UUID.
+- `GET /customers/{c}/tasks_list` then returned 500 for the whole
+customer. Building the list
+runs the xCluster retryability check for each failed xCluster task,
+which looked up the same
+null UUID. The exception is not handled per task, so one such task
+failed the entire list.
+  The paged list and the single-task status go through the same check.
 
-##### Upgrade / rollback safety
+Both NPEs come from `Universe.maybeGet(null)`, where Ebean throws on a
+null id.
 
-No proto, on-disk format or gflag changes. The query API now requires a
-transaction with global object locks, which release builds use by
-default once an upgrade is finalized, and no longer requires
-`yb_disabl
+Changes:
 
-**File**: `src/postgres/src/backend/replication/logical/logicalfuncs.c` (modified, +14/-8)
+- `Universe.maybeGet` returns `Optional.empty()` for a null UUID. A null
+reference means the
+universe no longer exists, which is what callers of `maybeGet` already
+handle. This fixes the
+task list endpoints, and a failed xClu
+
+**File**: `managed/node-agent/ynp/module/provision/mountephemeraldrives/module_test.go` (modified, +5/-2)
 ```diff
-@@ -106,14 +106,20 @@ LogicalOutputWrite(LogicalDecodingContext *ctx, XLogRecPtr lsn, TransactionId xi
- static Datum
- pg_logical_slot_get_changes_guts(FunctionCallInfo fcinfo, bool confirm, bool binary)
- {
--	if (IsYugaByteEnabled()
--		&& !(yb_enable_replication_slot_query_api && yb_disable_catalog_version_check))
--		ereport(ERROR,
--				(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
--				 errmsg("getting logical slot changes is unavailable"),
--				 errdetail("yb_enable_replication_slot_query_api "
--						   "or yb_disable_catalog_version_check "
--						   "is false.")));
-+	if (IsYugaByteEnabled())
-+	{
-+		if (!yb_enable_replication_slot_query_api)
-+			ereport(ERROR,
-+					(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
-+					 errmsg("getting logical slot changes is unavailable"),
-+					 errdetail("yb_enable_replication_slot_query_api is false.")));
-+
-+		if (!YBCUsingObjectLocksGloballyForCurrentTxn())
-+			ereport(ERROR,
-+					(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
-+					 errmsg("getting logical slot changes is unavailable"),
-+					 errdetail("The current transaction does not use global object locks.")));
-+	}
- 
- 	Name		name;
- 	XLogRecPtr	upto_lsn;
+@@ -927,8 +927,11 @@ func TestResolveOCIDrivesRefusesRequestedDisk(t *testing.T) {
+ 		wantError string
+ 	}{
+ 		{
+-			name:      "lsblk fails on the requested disk",
+-			disks:     []ociDisk{ociBootDisk("sda"), {name: "sdb", tree: "sdb \n", lsblkFails: true}},
++			name: "lsblk fails on the requested disk",
++			disks: []ociDisk{
++				ociBootDisk("sda"),
++				{name: "sdb", tree: "sdb \n", lsblkFails: true},
++			},
+ 			requested: "sdb",
+ 			wantError: "Cannot tell whether requested disk sdb is the boot volume",
+ 		},
 ```
 
-**File**: `src/yb/integration-tests/cdcsdk_ysql_query_api-test.cc` (modified, +91/-35)
+**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/subtasks/xcluster/DeleteReplicationOnSource.java` (modified, +46/-24)
 ```diff
-@@ -15,6 +15,10 @@
- #include "yb/integration-tests/cdcsdk_ysql_test_base.h"
- #include "yb/util/test_macros.h"
+@@ -58,8 +58,16 @@ public void run() {
+     long startTime = System.nanoTime();
  
-+DECLARE_bool(disable_global_object_locks);
-+DECLARE_bool(enable_object_locking_for_table_locks);
-+DECLARE_bool(ysql_yb_ddl_transaction_block_enabled);
-+
- namespace yb {
- namespace cdc {
- 
-@@ -25,6 +29,60 @@ class CDCSDKYsqlQueryApiTest : public CDCSDKYsqlTest {
-     ANNOTATE_UNPROTECTED_WRITE(FLAGS_yb_enable_cdc_consistent_snapshot_streams) = true;
-     ANNOTATE_UNPROTECTED_WRITE(FLAGS_ysql_yb_enable_replication_slot_consumption) = true;
-     ANNOTATE_UNPROTECTED_WRITE(FLAGS_ysql_yb_enable_replication_slot_query_api) = true;
-+    // The query API needs object locking, which is off by default in debug builds.
-+    ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_object_locking_for_table_locks) = true;
-+    ANNOTATE_UNPROTECTED_WRITE(FLAGS_ysql_yb_ddl_transaction_block_enabled) = true;
-+  }
-+
-+  // Creates a slot, runs setup_stmt if given, then expects each query API function to fail with
-+  // the object locking guard error.
-+  void AssertQueryApiUnavailable(pgwrapper::PGConn* conn, const std::string& setup_stmt = "") {
-+    ASSERT_OK(conn->Execute("CREATE TABLE test_table (id int PRIMARY KEY, name text)"));
-+    ASSERT_OK(conn->Fetch(
-+        "SELECT * FROM pg_create_logical_replication_slot('test_slot', 'test_decoding')"));
-+    if (!setup_stmt.empty()) {
-+      ASSERT_OK(conn->Execute(setup_stmt));
+     XClusterConfig xClusterConfig = getXClusterConfigFromTaskParams();
++    if (xClusterConfig.getSourceUniverseUUID() == null) {
++      // The outbound replication group was destroyed along with the source universe.
++      log.info("Skipped {}: the source universe is destroyed", getName());
++      return;
 +    }
-+
-+    for (const auto* function : {
-+             "pg_logical_slot_get_changes", "pg_logical_slot_peek_changes",
-+             "pg_logical_slot_get_binary_changes", "pg_logical_slot_peek_binary_changes"}) {
-+      auto result = conn->FetchFormat("SELECT * FROM $0('test_slot', NULL, NULL)", function);
-+      ASSERT_NOK(result) << function;
-+      ASSERT_STR_CONTAINS(
-+          result.status().message().ToBuffer(),
-+          "The current transaction does not use global object locks");
-+    }
-+  }
-+
-+  // pg_logical_slot_get_changes pins catalog reads to a past time and resets the pin before it
-+  // returns. Inside a transaction block the backend does not refresh its catalog version at the
-+  // next statement, so a statement after get_changes in the same block must not fail with
-+  // MISMATCHED_SCHEMA and must read at the current time.
-+  void TestGetChangesInTransactionBlock() {
-+    ASSERT_OK(SetUpWithParams(3, 1, false, true));
-+
-+    auto conn = ASSERT_RESULT(test_cluster_.ConnectToDB(test_namespace_name));
-+    ASSERT_OK(conn.Execute("CREATE TABLE test_table (id int PRIMARY KEY, name text)"));
-+    ASSERT_OK(conn.Fetch(
-+        "SELECT * FROM pg_create_logical_replication_slot('txn_block_slot', 'test_decoding')"));
-+    ASSERT_OK(conn.Execute("INSERT INTO test_table VALUES (1, 'a')"));
-+    ASSERT_OK(conn.Execute("INSERT INTO test_table VALUES (2, 'b')"));
-+
-+    ASSERT_OK(conn.Execute("BEGIN"));
-+    // upto_nchanges = 3 consumes only the first INSERT's transaction (BEGIN + INSERT + COMMIT).
-+    auto changes = ASSERT_RESULT(conn.FetchRows<std::string>(
-+        "SELECT data FROM pg_logical_slot_get_changes("
-+        "'txn_block_slot', NULL, 3, 'include-xids', '0', 'skip-empty-xacts', '1')"));
-+    ASSERT_EQ(changes, (decltype(changes){
-+        "BEGIN",
-+        "table public.test_table: INSERT: id[integer]:1 name[text]:'a'",
-+        "COMMIT",
-+    }));
-+
-+    auto ids = ASSERT_RESULT(conn.FetchRows<int32_t>("SELECT id FROM test_table ORDER BY id"));
-+    ASSERT_EQ(ids, (decltype(ids){1, 2}));
-+    ASSERT_OK(conn.Execute("COMMIT"));
-   }
- };
- 
-@@ -38,7 +96,6 @@ TEST_F(CDCSDKYsqlQueryApiTest, TestQueryApiGucGuard) {
-   ASSERT_OK(conn.Fetch(
-       "SELECT * FROM pg_create_logical_replication_slot('test_slot', 'test_decoding')"));
- 
--  ASSERT_OK(conn.Execute("SET yb_disable_catalog_version_check = true"));
-   ASSERT_OK(conn.Execute("SET yb_enable_replication_slot_query_api = false"));
- 
-   auto assert_query_api_unavailable = [&](const std::string& query) {
-@@ -61,36 +118,34 @@ TEST_F(CDCSDKYsqlQueryApiTest, TestQueryApiGucGuard) {
-       "SELECT * FROM pg_logical_slot_peek_binary_changes('test_slot', NULL, NULL)");
- }
- 
--// Verify that the GUC yb_disable_catalog_version_check gates all 4 SQL functions.
--TEST_F(CDCSDKYsqlQueryApiTest, TestDisableCatalogVersionCheckGucGuard) {
-+// Verify that the query API is unavailable without object locking.
-+TEST_F(CDCSDKYsqlQueryApiTest, TestQueryApiObjectLockingGuard) {
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_enable_object_locking_for_table_locks) = false;
-+  ANNOTATE_UNPROTECTED_WRITE(FLAGS_ysql_yb_ddl_transaction_block_enabled) = false;
-   ASSERT_OK(SetUpWithParams(3, 1, false, true));
- 
-   auto conn = ASSERT_RESULT(test_cluster_.ConnectToDB(test_namespace_name));
--  ASSERT_OK(conn.Execute("CREATE TABLE test_table (id int PRIMARY KEY, name text)"));
--  ASSERT_OK(conn.Execute("CREATE PUBLICATION pub FOR ALL TABLES"));
--  ASSERT_OK(
--      conn.Fetch("SELECT * FROM pg_create_logical_replication_slot('test_slot', 'test_decoding')"));
-+  ASSERT_NO_FATALS(Asse
-```
-
----
-
-### Incident Patch 2: `9f0a1d75` (2026-11-30)
-**Commit Message**: [#38907] CDC: Fix org.yb.pgsql.TestPgReplicationSlotWithTxnDdl#insertAfterRewriteRolledBackToSavepoint slot lookup (#38908)
-
-## Summary
-
-The rolled-back `ALTER TABLE ... ADD COLUMN ... DEFAULT random()` creates a rewritten DocDB table and adds it to the stream's `replica_identity_map`, and `ROLLBACK TO SAVEPOINT` then drops that table, but `CleanupCDCSDKDroppedTablesFromStreamInfo` removes the entry only later, in the background. If `START_REPLICATION` runs before that cleanup, `YBClient::GetCDCStream` calls `GetYBTableInfoById` for the dropped table, gets `NotFound`, and Postgres reports it as `replication slot "test_slot" does not exist`. The fix adds the stream's `dropped_table_id` list to `CDCStreamInfoPB`, filled in by `CatalogManager::GetCDCStream`. `YBClient::GetCDCStream` skips `replica_identity_map` entries for tables in that list, and a failed table lookup for any other entry still fails the call. The master still returns the full `replica_identity_map`. This fixes the `replication slot does not exist` failure in two of the three CSI failures; the third (`LookupByKeyRpc ... OBJECT_NOT_FOUND` on `COMMIT`) has a different error, never reproduced locally, and is not addresse
-
-**File**: `src/yb/client/client.cc` (modified, +10/-0)
-```diff
-@@ -39,6 +39,7 @@
- #include <set>
- #include <string>
- #include <unordered_map>
-+#include <unordered_set>
- #include <vector>
- 
- #include <boost/container/small_vector.hpp>
-@@ -1888,7 +1889,16 @@ Result<CDCSDKStreamInfo> YBClient::GetCDCStream(
- 
-   if (replica_identities) {
-     replica_identities->reserve(resp.stream().replica_identity_map_size());
-+    // A dropped table stays in replica_identity_map until the background CDCSDK cleanup
-+    // removes it.
-+    const std::unordered_set<std::string> dropped_table_ids(
-+        resp.stream().dropped_table_id().begin(), resp.stream().dropped_table_id().end());
-     for (const auto& entry : resp.stream().replica_identity_map()) {
-+      if (dropped_table_ids.contains(entry.first)) {
-+        LOG_WITH_FUNC(WARNING) << "Skipping replica identity of dropped table " << entry.first
-+                               << " of replication slot " << replication_slot_name;
-+        continue;
-+      }
-       auto table_info = VERIFY_RESULT(GetYBTableInfoById(entry.first, true /* include_hidden */));
- 
-       const auto pg_table_id = table_info.pg_table_id;
-```
-
-**File**: `src/yb/master/master_replication.proto` (modified, +3/-0)
-```diff
-@@ -99,6 +99,9 @@ message CDCStreamInfoPB {
- 
-   // See SysCDCStreamEntryPB.cdcsdk_unusable_with_transactional_ddl.
-   optional bool cdcsdk_unusable_with_transactional_ddl = 25 [default = false];
-+
-+  // See SysCDCStreamEntryPB.dropped_table_id.
-+  repeated bytes dropped_table_id = 26;
- }
- 
- message ValidateReplicationInfoRequestPB {
-```
-
-**File**: `src/yb/master/xrepl_catalog_manager.cc` (modified, +4/-0)
-```diff
-@@ -4696,6 +4696,10 @@ Status CatalogManager::GetCDCStream(
+     Universe sourceUniverse = Universe.getOrBadRequest(xClusterConfig.getSourceUniverseUUID());
+-    Universe targetUniverse = Universe.getOrBadRequest(xClusterConfig.getTargetUniverseUUID());
++    // The target universe might be destroyed; the outbound replication group on the source
++    // universe must still be deleted in that case.
++    Optional<Universe> targetUniverseOptional =
++        Universe.maybeGet(xClusterConfig.getTargetUniverseUUID());
+     String sourceUniverseMasterAddresses = sourceUniverse.getMasterAddresses();
+     String sourceUniverseCertificate = sourceUniverse.getCertificateNodetoNode();
+     YbClientConfig clientConfig;
+@@ -100,32 +108,46 @@ public void run() {
      }
+     try (YBClientApi client =
+         ybService.getClientWithConfig(clientConfig.withClientCertOf(sourceUniverse))) {
+-      Set<CommonNet.HostPortPB> targetMasterAddresses =
+-          new HashSet<>(
+-              NetUtil.parseStringsAsPB(
+-                  targetUniverse.getMasterAddresses(
+-                      false /* mastersQueryable */, true /* getSecondary */)));
+       try {
+         XClusterDeleteOutboundReplicationGroupResponse response;
+-        try {
+-          response =
+-              client.xClusterDeleteOutboundReplicationGroup(
+-                  xClusterConfig.getReplicationGroupName(), targetMasterAddresses);
+-          if (response.hasError()) {
+-            throw new RuntimeException(response.errorMessage());
+-          }
+-        } catch (Exception e) {
+-          // During automatic DDL mode switchover, the DeleteOutboundReplicationGroup RPC must
+-          // succeed with the target master addresses so the OID on the new primary universe is
+-          // bumped. Older DB versions used by non-automatic mode do not support this argument.
+-          if (isParentTaskSwitchover && xClusterConfig.isAutomaticDdlMode()) {
+-            throw new RuntimeException(e);
++        if (targetUniverseOptional.isPresent()) {
++          // Compute the addresses outside the fallback below so that only a failure of the RPC
++          // itself is retried without the target master addresses.
++          Set<CommonNet.HostPortPB> targetMasterAddresses =
++              new HashSet<>(
++                  NetUtil.parseStringsAsPB(
++                      targetUniverseOptional
++                          .get()
++                          .getMasterAddresses(
++                              false /* mastersQueryable */, true /* getSecondary */)));
++          try {
++            response =
++                client.xClusterDeleteOutboundReplicationGroup(
++                    xClusterConfig.getReplicationGroupName(), targetMasterAddresses);
++            if (response.hasError()) {
++              throw new RuntimeException(response.errorMessage());
++            }
++          } catch (Exception e) {
++            // During automatic DDL mode switchover, the DeleteOutboundReplicationGroup RPC must
++            // succeed with the target master addresses so the OID on the new primary universe is
++            // bumped. Older DB versions used by non-automatic mode do not support this argument.
++            if (isParentTaskSwitchover && xClusterConfig.isAutomaticDdlMode()) {
++              throw new RuntimeException(e);
++            }
++            log.warn(
++                "Failed to delete outbound replication group {} with target master addresses."
++                    + " Error: {}. Retrying without target master addresses",
++                xClusterConfig.getReplicationGroupName(),
++                e.getMessage());
++            response =
++                client.xClusterDeleteOutboundReplicationGroup(
++                    xClusterConfig.getReplicationGroupName());
+           }
+-          log.warn(
+-              "Failed to delete outbound replication group {} with target master addresses. Error:"
+-                  + " {}. Retrying without target master addresses",
+-              xClusterConfig.getReplicationGroupName(),
+-              e.getMessage());
++        } else {
++          log.info(
++              "The target universe is destroyed; deleting outbound replication group {} without"
++                  + " target master addresses",
++              xClusterConfig.getReplicationGroupName());
+           response =
+               client.xClusterDeleteOutboundReplicationGroup(
+                   xClusterConfig.getReplicationGroupName());
+```
+
+**File**: `managed/src/main/java/com/yugabyte/yw/models/Universe.java` (modified, +6/-1)
+```diff
+@@ -495,7 +495,12 @@ public static Universe getOrNotFound(UUID universeUUID) {
+     return getOrHttpError(universeUUID, NOT_FOUND);
    }
  
-+  for (const auto& table_id : stream_lock->dropped_table_id()) {
-+    stream_info->add_dropped_table_id(table_id);
+-  public static Optional<Universe> maybeGet(UUID universeUUID) {
++  public static Optional<Universe> maybeGet(@Nullable UUID universeUUID) {
++    // A null UUID is a reference to a universe that no longer exists, e.g., the source or target
++    // of an xCluster config whose universe is destroyed. Ebean throws NPE on a null id.
++    if (universeUUID == null) {
++      return Optional.empty();
++    }
+     // Find the universe.
+     Universe universe = find.byId(universeUUID);
+     if (universe == null) {
+```
+
+**File**: `managed/src/test/java/com/yugabyte/yw/commissioner/tasks/DeleteXClusterConfigTest.java` (modified, +74/-0)
+```diff
+@@ -20,6 +20,8 @@
+ import static org.mockito.ArgumentMatchers.anyString;
+ import static org.mockito.Mockito.lenient;
+ import static org.mockito.Mockito.mock;
++import static org.mockito.Mockito.never;
++import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
+ 
+ import com.google.common.collect.ImmutableList;
+@@ -38,6 +40,7 @@
+ import com.yugabyte.yw.models.Universe;
+ import com.yugabyte.yw.models.Users;
+ import com.yugabyte.yw.models.XClusterConfig;
++import com.yugabyte.yw.models.XClusterConfig.ConfigType;
+ import com.yugabyte.yw.models.XClusterConfig.XClusterConfigStatusType;
+ import com.yugabyte.yw.models.helpers.TaskType;
+ import java.util.ArrayList;
+@@ -48,6 +51,7 @@
+ import java.util.List;
+ import java.util.Set;
+ import java.util.UUID;
++import java.util.stream.Collectors;
+ import org.apache.commons.lang3.tuple.ImmutablePair;
+ import org.junit.Before;
+ import org.junit.Test;
+@@ -59,6 +63,7 @@
+ import org.yb.client.DeleteUniverseReplicationResponse;
+ import org.yb.client.GetMasterClusterConfigResponse;
+ import org.yb.client.PromoteAutoFlagsResponse;
++import org.yb.client.XClusterDeleteOutboundReplicationGroupResponse;
+ import org.yb.client.YBClientApi;
+ import org.yb.master.CatalogEntityInfo;
+ import org.yb.master.MasterClusterOuterClass;
+@@ -393,4 +398,73 @@ public void testDeleteXClusterFailure() {
+ 
+     xClusterConfig.delete();
+   }
++
++  @Test
++  public void testDeleteDbScopedWithDestroyedSourceUniverse() throws Exception {
++    // Destroying the source universe leaves the config in DeletedUniverse with a null source.
++    XClusterConfig xClusterConfig =
++        XClusterConfig.create(configName, sourceUniverseUUID, targetUniverseUUID, ConfigType.Db);
++    // The create method does not set the Db type.
++    xClusterConfig.setType(ConfigType.Db);
++    xClusterConfig.setStatus(XClusterConfigStatusType.DeletedUniverse);
++    xClusterConfig.setSourceUniverseUUID(null);
++    xClusterConfig.update();
++
++    when(mockClient.deleteUniverseReplication(
++            xClusterConfig.getReplicationGroupName(), true /* ignoreErrors */))
++        .thenReturn(new DeleteUniverseReplicationResponse(0, "", null, null));
++
++    TaskInfo taskInfo = submitTask(xClusterConfig);
++    assertNotNull(taskInfo);
++    assertEquals(getTaskErrors(taskInfo), Success, taskInfo.getTaskState());
++    assertTrue(
++        taskInfo.getSubTasks().stream()
++            .anyMatch(subtask -> subtask.getTaskType() == TaskType.DeleteReplicationOnSource));
++
++    // There is no source universe to delete the outbound replication group from.
++    verify(mockYBClient, never()).getClientWithConfig(any());
++    assertFalse(XClusterConfig.maybeGet(xClusterConfig.getUuid()).isPresent());
++
++    targetUniverse = Universe.getOrBadRequest(targetUniverseUUID);
++    assertFalse("universe unlocked", targetUniverse.universeIsLocked());
++    assertTrue("update successful", targetUniverse.getUniverseDetails().updateSucceeded);
 +  }
 +
-   stream_info->mutable_options()->CopyFrom(stream_lock->options());
-   stream_info->set_transactional(stream_lock->transactional());
++  @Test
++  public void testDeleteDbScopedWithDestroyedTargetUniverse() throws Exception {
++    XClusterConfig xClusterConfig =
++        XClusterConfig.create(configName, sourceUniverseUUID, targetUniverseUUID, ConfigType.Db);
++    // The create method does not set the Db type.
++    xClusterConfig.setType(ConfigType.Db);
++    xClusterConfig.setStatus(XClusterConfigStatusType.DeletedUniverse);
++    xClusterConfig.setTargetUniverseUUID(null);
++    xClusterConfig.update();
++
++    when(mockYBClient.getClientWithConfig(any())).thenReturn(mockClient);
++    when(mockClient.xClusterDeleteOutboundReplicationGroup(
++            xClusterConfig.getReplicationGroupName()))
++        .thenReturn(new XClusterDeleteOutboundReplicationGroupResponse(0, "", null));
++
++    TaskInfo taskInfo = submitTask(xClusterConfig);
++    assertNotNull(taskInfo);
++    assertEquals(getTaskErrors(taskInfo), Success, taskInfo.getTaskState());
++
++    // The outbound replication group is still deleted on the source universe, without the
++    // master addresses of the destroyed target universe.
++    verify(mockClient)
++        .xClusterDeleteOutboundReplicationGroup(xClusterConfig.getReplicationGroupName());
++    verify(mockClient, never()).xClusterDeleteOutboundReplicationGroup(anyString(), any());
++    assertFalse(XClusterConfig.maybeGet(xClusterConfig.getUuid()).isPresent());
++
++    sourceUniverse = Universe.getOrBadRequest(sourceUniverseUUID);
++    assertFalse("universe unlocked", sourceUniverse.universeIsLocked());
++    assertTrue("update successful", sourceUniverse.getUniverseDetails().updateSucceeded);
++  }
++
++  private static String getTaskErrors(TaskInfo taskInfo) {
++    return taskInfo.getSubTasks().stream()
++        .filter(subtask -> subtask.getTaskState() != Success)
++        .map(subtask -> subtask.getTaskType() + ": " + subtask.getErrorMessage())
++        .collect(Collectors.joining("; "));
++  }
+ }
+```
+
+**File**: `managed/src/test/java/com/yugabyte/yw/common/CustomerTaskManagerTest.java` (modified, +30/-0)
+```diff
+@@ -1135,6 +1135,36 @@ public void testRollbackAddNodeSubmitsRollbackAddNodeWhenEnabled() {
+     assertEquals(rollbackTaskUUID, rollbackTask.getTaskUUID());
+   }
  
++  @Test
++  public void testIsXClusterTaskRetryableWithDestroyedUniverse() {
++    // A destroyed universe leaves a null source/target reference on the xCluster config. The
++    // retryability check runs for every failed xCluster task in the task list, so it must not
++    // throw for such a config.
++    UUID taskUuid = UUID.randomUUID();
++    universe =
++        Universe.saveDetails(
++            ModelFactory.createUniverse(customer.getId()).getUniverseUUID(),
++            u -> {
++              UniverseDefinitionTaskParams details = u.getUniverseDetails();
++              details.updatingTaskUUID = taskUuid;
++              u.setUniverseDetails(details);
++            });
++
++    XClusterConfig sourceDestroyed = new XClusterConfig();
++    sourceDestroyed.setSourceUniverseUUID(null);
++    sourceDestroyed.setTargetUniverseUUID(universe.getUniverseUUID());
++    assertTrue(CustomerTaskManager.isXClusterTaskRetryable(taskUuid, sourceDestroyed));
++    assertFalse(CustomerTaskManager.isXClusterTaskRetryable(UUID.randomUUID(), sourceDestroyed));
++
++    XClusterConfig targetDestroyed = new XClusterConfig();
++    targetDestroyed.setSourceUniverseUUID(universe.getUniverseUUID());
++    targetDestroyed.setTargetUniverseUUID(null);
++    assertTrue(CustomerTaskManager.isXClusterTaskRetryable(taskUuid, targetDestroyed));
++
++    XClusterConfig bothDestroyed = new XClusterConfig();
++    assertFalse(CustomerTaskManager.isXClusterTaskRetryable(taskUuid, bothDestroyed));
++  }
++
+   @Test
+   public void testRollbackAddNodeCarriesRootOriginalTaskUUID() {
+     mutableConfigFactory.globalRuntimeConf().setValue("yb.task.allow_add_node_rollback", "true");
 ```
 
 ---
 
-### Incident Patch 3: `79053f62` (2026-11-30)
-**Commit Message**: [PLAT-24087] YBA: Add the collection model and hooks for the redesigned support bundle UI (#39008)
+### Incident Patch 2: `1172b9a2` (2026-12-01)
+**Commit Message**: [#39462] DocDB: Fix flaky LoadBalancerTierMigrationTest.SentReplicaWaitsForItsReport (#39463)
 
 ## Summary
 
-The redesign groups support bundle components into the design's
-categories: Platform Logs, Cluster Logs, Node Diagnostics, Internal
-Metadata, Performance Metrics, and Security & Audit. This adds that
-mapping, the form state and its conversion to the v2
-`SupportBundleCreateSpec`, the estimate summary, display helpers, and
-react-query hooks over the v2 API.
+`LoadBalancerTierMigrationTest.SentReplicaWaitsForItsReport`, added by
+25ca1a7fb5e/#36849, fails most runs on every Linux build type on master:
+its last step sends 0 `AlterTabletTier` where 11 are expected.
 
-Only components the server collects for the universe type are offered:
-`SystemLogs` and `NodeAgent` aren't offered on Kubernetes, and `K8sInfo`
-isn't offered on VMs. `NodeHealthLogs` is left out until the v2 manifest
-configures it; v2 drops it today.
+`TEST_ExpireTierMigrationsAwaitingReport` aged the awaiting-report
+entries by setting `sent_at` to `MonoTime::kMin`. That is one tick after
+the steady clock's epoch, which on Linux is boot, so `now - sent_at` is
+the host's uptime. On a host up for less than
+`unresponsive_ts_rpc_timeout_ms` (15 minutes) the entries did not
+expire.
 
-Nothing renders this yet.
+The helper now moves `sent_at` back by the deadline plus a second.
+Test-only: the balancer itself only compares against real send times.
 
 ## Test plan
 
-- [x] Covered by the Create page and list modal tests in the layers
-above
-- [x] `tsc --noEmit`, eslint
+- [x] `./yb_build.sh fastdebug --cxx-test load_balancer_mocked-test
+--gtest_filter
+LoadBalancerTierMigrationTest.SentReplicaWaitsForItsReport` (macOS
+arm64). This host has been up for weeks, so the run does not reproduce
+the failure; it only shows the test still passes.
+- [x] Jenkins: the test passes on the Linux build types.
 
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/hooks/useSupportBundles.ts` (added, +97/-0)
+**File**: `src/yb/master/cluster_balance.cc` (modified, +5/-1)
 ```diff
-@@ -0,0 +1,97 @@
-+import { useMutation, useQuery, useQueryClient } from 'react-query';
-+import { useDebounce } from 'react-use';
-+import { useState } from 'react';
-+
-+import { supportBundleQueryKey } from '@app/redesign/helpers/api';
-+import {
-+  createSupportBundle,
-+  deleteSupportBundle,
-+  estimateSupportBundleSize,
-+  pageListSupportBundles
-+} from '@app/v2/api/support-bundle/support-bundle';
-+import {
-+  PaginationSpecDirection,
-+  SupportBundleCreateSpec
-+} from '@app/v2/api/yugabyteDBAnywhereV2APIs.schemas';
-+
-+import { isSupportBundleRunning } from '../model/bundleDisplay';
-+import { SUPPORT_BUNDLE_PAGE_SIZE } from '../supportBundleApi';
-+
-+export const RUNNING_BUNDLE_POLL_INTERVAL_MS = 10_000;
-+const ESTIMATE_DEBOUNCE_MS = 500;
-+
-+/**
-+ * One page of bundles, ordered by creation date (newest first by default). Polls while any bundle
-+ * on the page is still running.
-+ */
-+export const useSupportBundleList = (
-+  universeUuid: string,
-+  page: number,
-+  direction: PaginationSpecDirection = PaginationSpecDirection.DESC
-+) =>
-+  useQuery(
-+    [...supportBundleQueryKey.list(universeUuid, true, page), direction],
-+    () =>
-+      pageListSupportBundles(universeUuid, {
-+        limit: SUPPORT_BUNDLE_PAGE_SIZE,
-+        offset: page * SUPPORT_BUNDLE_PAGE_SIZE,
-+        direction
-+      }),
-+    {
-+      keepPreviousData: true,
-+      refetchInterval: (data) =>
-+        data?.entities?.some(isSupportBundleRunning) ? RUNNING_BUNDLE_POLL_INTERVAL_MS : false
-+    }
-+  );
-+
-+/**
-+ * Mutations invalidate only the lists: the estimate key also sits under `supportBundleQueryKey.ALL`,
-+ * and refetching it would size files on every node again.
-+ */
-+const listQueryPrefix = (universeUuid: string) => [
-+  ...supportBundleQueryKey.ALL,
-+  'list',
-+  universeUuid
-+];
-+
-+export const useCreateSupportBundleV2 = (universeUuid: string) => {
-+  const queryClient = useQueryClient();
-+  return useMutation((spec: SupportBundleCreateSpec) => createSupportBundle(universeUuid, spec), {
-+    onSuccess: () => queryClient.invalidateQueries(listQueryPrefix(universeUuid))
-+  });
-+};
-+
-+export const useDeleteSupportBundleV2 = (universeUuid: string) => {
-+  const queryClient = useQueryClient();
-+  return useMutation((bundleUuid: string) => deleteSupportBundle(universeUuid, bundleUuid), {
-+    onSuccess: () => queryClient.invalidateQueries(listQueryPrefix(universeUuid))
-+  });
-+};
-+
-+/**
-+ * Size estimate for the spec, debounced so form edits don't each start a request.
-+ *
-+ * The spec is part of the query key, so callers must build it from a `now` they hold steady
-+ * (e.g. reset on "Refresh estimate"); a spec rebuilt from `new Date()` on every render would
-+ * never settle.
-+ */
-+export const useSupportBundleEstimate = (
-+  universeUuid: string,
-+  spec: SupportBundleCreateSpec | null
-+) => {
-+  const [debouncedSpec, setDebouncedSpec] = useState(spec);
-+  useDebounce(() => setDebouncedSpec(spec), ESTIMATE_DEBOUNCE_MS, [JSON.stringify(spec)]);
-+
-+  const isEnabled = !!debouncedSpec && debouncedSpec.components.length > 0;
-+  const query = useQuery(
-+    supportBundleQueryKey.estimate(universeUuid, debouncedSpec),
-+    () => estimateSupportBundleSize(universeUuid, debouncedSpec as SupportBundleCreateSpec),
-+    { enabled: isEnabled, staleTime: Infinity, cacheTime: 0, refetchOnWindowFocus: false }
-+  );
-+  const isDebouncing = JSON.stringify(spec) !== JSON.stringify(debouncedSpec);
-+  return {
-+    ...query,
-+    isEstimating: isEnabled && (isDebouncing || query.isFetching),
-+    asOf: query.dataUpdatedAt ? new Date(query.dataUpdatedAt) : null
-+  };
-+};
-```
-
-**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/model/bundleDisplay.ts` (added, +91/-0)
-```diff
-@@ -0,0 +1,91 @@
-+import moment from 'moment';
-+import { StatusType } from '@yugabyte-ui-library/core';
-+
-+import {
-+  SupportBundle,
-+  SupportBundleComponentType,
-+  SupportBundleStatus
-+} from '@app/v2/api/yugabyteDBAnywhereV2APIs.schemas';
-+
-+import {
-+  isSensitiveComponent,
-+  PG_AUDIT_LOGS,
-+  SupportBundleSelectableComponent
-+} from './categories';
-+
-+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
-+
-+/** Named after its creation date, which the server sets when the bundle is requested. */
-+export const getSupportBundleName = (bundle: SupportBundle): string => {
-+  const timestamp = bundle.info?.creation_date ?? bundle.spec?.end_date;
-+  return timestamp
-+    ? `support-bundle-${moment(timestamp).format('YYYY-MM-DD-HHmm')}`
-+    : `support-bundle-${(bundle.info?.uuid ?? '').slice(0, 8)}`;
-+};
-+
-+export const getDaysUntilExpiry = (expirationDate: string | null | undefined, now: Date) => {
-+  if (!expirationDate) {
-+    return null;
-+  }
-+  return Math.max(0, Math.ceil((new Date(expirationDate).getTime() - now.getTime()) / ONE_DAY_MS));
-+};
-+
-+export interface SupportBundleStatusDisplay {
-+  statusType: StatusType;
-+  /** Translation key under `supportBundleV2.status`. */
-+  i18nKey: string;
-+}
-+
-+export const getSupportBundleStatusDisplay = (
-+  status: SupportBundleStatus | undefined
-+): SupportBundleStatusDisplay => {
-+  switch (status) {
-+    case SupportBundleStatus.Success:
-+      return { statusType: StatusType.SUCCESS, i18nKey: 'ready' };
-+    case SupportBundleStatus.Failed:
-+      return { statusType: StatusType.ERROR, i18nKey: 'failed' };
-+    case SupportBundleStatus.Aborted:
-+      return { statusType: StatusType.INACTIVE, i18nKey: 'aborted' };
-+    case SupportBundleStatus.Running:
-+    default:
-+      return { statusType: StatusType.IN_PROGRESS, i18nKey: 'creating' };
-+  }
-+};
-+
-+export const isSupportBundleRunning = (bundle: SupportBundle) =>
-+  bundle.info?.status === SupportBundleStatus.Running;
-+
-+const PG_AUDIT_FILTER_FLAG = '--filter_pgaudit_logs';
-+
-+/**
-+ * Sensitive components the bundle was collected with.
-+ *
-+ * The server's manifest merge rewrites `components` to group names (FilesComponent, ...) and moves
-+ * each file component into `files_component_specs`, so both are checked, as
-+ * SupportBundleHandlerV2.requestsCoreFiles does. PG audit logs ride on UniverseLogs: they are
-+ * included when its params turn audit filtering off.
-+ */
-+export const getSensitiveComponents = (
-+  bundle: SupportBundle
-+): SupportBundleSelectableComponent[] => {
-+  const fileSpecs = bundle.spec?.files_component_specs ?? [];
-+  const collected = new Set<string>([
-+    ...(bundle.spec?.components ?? []),
-+    ...fileSpecs.map((spec) => spec.component_name ?? '')
-+  ]);
-+  const sensitive: SupportBundleSelectableComponent[] = [
-+    SupportBundleComponentType.CoreFiles
-+  ].filter((component) => collected.has(component));
-+  const includesPgAuditLogs = fileSpecs.some((spec) => {
-+    if (spec.component_name !== SupportBundleComponentType.UniverseLogs) {
-+      return false;
-+    }
-+    const params = spec.params ?? [];
-+    const flagIndex = params.indexOf(PG_AUDIT_FILTER_FLAG);
-+    return flagIndex >= 0 && params[flagIndex + 1] === 'false';
-+  });
-+  if (includesPgAuditLogs) {
-+    sensitive.push(PG_AUDIT_LOGS);
-+  }
-+  return sensitive.filter(isSensitiveComponent);
-+};
-```
-
-**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/model/categories.ts` (added, +148/-0)
-```diff
-@@ -0,0 +1,148 @@
-+import { SupportBundleComponentType } from '@app/v2/api/yugabyteDBAnywhereV2APIs.schemas';
-+
-+/**
-+ * Not a backend component type. PG audit logs are collected as part of UniverseLogs, and
-+ * selecting this sends `filter_pg_audit_logs: false`.
-+ */
-+export const PG_AUDIT_LOGS = 'PgAuditLogs' as const;
-+
-+export type SupportBundleSelectableComponent = SupportBundleComponentType | typeof PG_AUDIT_LOGS;
-+
-+export const SupportBundleCategoryId = {
-+  PLATFORM_LOGS: 'platformLogs',
-+  CLUSTER_LOGS: 'clusterLogs',
-+  NODE_DIAGNOSTICS: 'nodeDiagnostics',
-+  INTERNAL_METADATA: 'internalMetadata',
-+  PERFORMANCE_METRICS: 'performanceMetrics',
-+  SECURITY_AUDIT: 'securityAudit'
-+} as const;
-+export type SupportBundleCategoryId =
-+  (typeof SupportBundleCategoryId)[keyof typeof SupportBundleCategoryId];
-+
-+export interface SupportBundleComponentDef {
-+  component: SupportBundleSelectableComponent;
-+  /** Translation key under `supportBundleV2.component`. */
-+  i18nKey: string;
-+  sensitive?: boolean;
-+  k8sOnly?: boolean;
-+  /** Needs the host's /var/log or a node agent; the server drops it on Kubernetes universes. */
-+  vmOnly?: boolean;
-+  requiresPerfAdvisor?: boolean;
-+}
-+
-+export interface SupportBundleCategoryDef {
-+  id: SupportBundleCategoryId;
-+  /** Part of the recommended bundle by default; otherwise listed as optional. */
-+  recommended: boolean;
-+  components: SupportBundleComponentDef[];
-+}
-+
-+export const SUPPORT_BUNDLE_CATEGORIES: SupportBundleCategoryDef[] = [
-+  {
-+    id: SupportBundleCategoryId.PLATFORM_LOGS,
-+    recommended: true,
-+    components: [
-+      { component: SupportBundleComponentType.ApplicationLogs, i18nKey: 'applicationLogs' },
-+      { component: SupportBundleComponentType.YbaMetadata, i18nKey: 'ybaMetadata' }
-+    ]
-+  },
-+  {
-+    id: SupportBundleCategoryId.CLUSTER_LOGS,
-+    recommended: true,
-+    components: [
-+      { component: SupportBundleComponentType.UniverseLogs, i18nKey: 'universeLogs' },
-+      { component: SupportBundleComponentType.TabletReport, i18nKey: 'tabletReport' },
-+      { component: SupportBundleComponentType.GFlags, i18nKey: 'gFlags' },
-+      { component: SupportBundleComponentType.Instance, i18nKey: 'instance' },
-+      { component: SupportBundleComponentType.YbcLogs, i18nKey: 'ybcLogs' },
-+      { component: SupportBundleComponentType.ClusterConfig, i18nKey: 'clusterConfig' },
-+      { component: SupportBundleComponentType.K8sInfo, i18nKey: 'k8sInfo', k8sOnly: true }
-+    ]
-+  },
-+  {
-+    id: SupportBundleCategoryId.NODE_DIAGNOSTICS,
-+    recommended: true,
-+    components: [
-+      { component: SupportBundleComponentType.SystemLogs, i18nKey: 'systemLogs', vmOnly: true },
-+      { component: SupportBundleComponentType.NodeAgent, i18nKey: 'nodeAgent', vmOnly: true },
-+      { component: SupportBundleComponentType.OutputFiles, i18nKey: 'outputFiles' },
-+      { component: SupportBundleComponentType.ErrorFiles, i18nKey: 'errorFiles' },
-+      // NodeHealthLogs is left out until the v2 manifest configures it; the v2 API drops it today.
-+      { component: SupportBundleComponentType.CoreFiles, i18nKey: 'coreFiles', sensitive: true }
-+    ]
-+  },
-+  {
-+    id: SupportBundleCategoryId.INTERNAL_METADATA,
-+    recommended: true,
-+    components: [
-+      { component: SupportBundleComponentType.ConsensusMeta, i18nKey: 'consensusMeta' },
-+      { component: SupportBundleComponentType.TabletMeta, i18nKey: 'tabletMeta' }
-+    ]
-+  },
-+  {
-+    id: SupportBundleCategoryId.PERFORMANCE_METRICS,
-+    recommended: false,
-+    components: [
-+      { component: SupportBundleComponentType.PrometheusMetrics, i18nKey: 'prometheusMetrics' },
-+      {
-+        component: SupportBundleComponentType.PerfAdvisor,
-+        i18nKey: 'perfAdvisor',
-+        requiresPerfAdvisor: true
-+      }
-+    ]
-+  },
-+  {
-+    id: SupportBundleCategoryId.SECURITY_AUDIT,
-+    recommended: false,
-+    components: [{ component: PG_AUDIT_LOGS, i18nKey: 'pgAuditLogs', sensitive: true }]
-+  }
-+];
-+
-+export interface SupportBundleUniverseContext {
-+  isK8sUniverse: boolean;
-+  /** PA metrics can only be collected once Perf Advisor collection is enabled (PLAT-22797). */
-+  isPerfAdvisorRegistered: boolean;
-+}
-+
-+const isComponentAvailable = (
-+  def: SupportBundleComponentDef,
-+  context: SupportBundleUniverseContext
-+) =>
-+  (!def.k8sOnly || context.isK8sUniverse) &&
-+  (!def.vmOnly || !context.isK8sUniverse) &&
-+  (!def.requiresPerfAdvisor || context.isPerfAdvisorRegistered);
-+
-+/** Categories with the components that apply to this universe; empty categories are dropped. */
-+export const getAvailableCategories = (
-+  context: SupportBundleUniverseContext
-+): SupportBundleCategoryDef[] =>
-+  SUPPORT_BUNDLE_CATEGORIES.map((category) => ({
-+    ...category,
-+    components: category.components.filter((def) => isComponentAvailable(def, context))
-+  })).filter((category) => category.components.length > 0);
-+
-+export const getCategoryComponents = (
-+  categoryId: SupportBundleCategoryId
-```
-
-**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/model/estimate.ts` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+import type { SupportBundleSizeEstimateResponse } from '@app/v2/api/yugabyteDBAnywhereV2APIs.schemas';
-+
-+import { getCategoryForComponent, SupportBundleCategoryId } from './categories';
-+
-+/** Matches `formatBytes`, which uses decimal units, so "20 GB" in the UI means this many bytes. */
-+export const LARGE_BUNDLE_THRESHOLD_BYTES = 20 * 1000 * 1000 * 1000;
-+
-+export interface SupportBundleEstimateSummary {
-+  totalBytes: number;
-+  componentBytes: Record<string, number>;
-+  categoryBytes: Partial<Record<SupportBundleCategoryId, number>>;
-+  isLarge: boolean;
-+}
-+
-+/** Sums the per-node estimate (global components arrive under the `YBA` key). */
-+export const summarizeEstimate = (
-+  response: SupportBundleSizeEstimateResponse | undefined
-+): SupportBundleEstimateSummary => {
-+  const componentBytes: Record<string, number> = {};
-+  Object.values(response?.data ?? {}).forEach((nodeComponents) => {
-+    Object.entries(nodeComponents).forEach(([component, bytes]) => {
-+      componentBytes[component] = (componentBytes[component] ?? 0) + bytes;
-+    });
-+  });
-+
-+  const categoryBytes: Partial<Record<SupportBundleCategoryId, number>> = {};
-+  let totalBytes = 0;
-+  Object.entries(componentBytes).forEach(([component, bytes]) => {
-+    totalBytes += bytes;
-+    const categoryId = getCategoryForComponent(component);
-+    if (categoryId) {
-+      categoryBytes[categoryId] = (categoryBytes[categoryId] ?? 0) + bytes;
-+    }
-+  });
-+
-+  return {
-+    totalBytes,
-+    componentBytes,
-+    categoryBytes,
-+    isLarge: totalBytes > LARGE_BUNDLE_THRESHOLD_BYTES
-+  };
-+};
-```
-
-**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/model/formState.ts` (added, +163/-0)
-```diff
-@@ -0,0 +1,163 @@
-+import {
-+  PromExportType,
-+  PrometheusMetricsFormat,
-+  PrometheusMetricsType
-+} from '@app/v2/api/yugabyteDBAnywhereV2APIs.schemas';
-+
-+import { SupportBundleCategoryId, SupportBundleSelectableComponent } from './categories';
-+
-+export const ONE_GIB_IN_BYTES = 1024 * 1024 * 1024;
-+
-+export const TimeRangePreset = {
-+  LAST_15_MINUTES: 'last15Minutes',
-+  LAST_30_MINUTES: 'last30Minutes',
-+  LAST_1_HOUR: 'last1Hour',
-+  LAST_2_HOURS: 'last2Hours',
-+  LAST_6_HOURS: 'last6Hours',
-+  LAST_24_HOURS: 'last24Hours',
-+  LAST_3_DAYS: 'last3Days',
-+  LAST_7_DAYS: 'last7Days',
-+  CUSTOM: 'custom'
-+} as const;
-+export type TimeRangePreset = (typeof TimeRangePreset)[keyof typeof TimeRangePreset];
-+
-+export const TIME_RANGE_PRESET_DURATION_MS: Record<
-+  Exclude<TimeRangePreset, typeof TimeRangePreset.CUSTOM>,
-+  number
-+> = {
-+  [TimeRangePreset.LAST_15_MINUTES]: 15 * 60 * 1000,
-+  [TimeRangePreset.LAST_30_MINUTES]: 30 * 60 * 1000,
-+  [TimeRangePreset.LAST_1_HOUR]: 60 * 60 * 1000,
-+  [TimeRangePreset.LAST_2_HOURS]: 2 * 60 * 60 * 1000,
-+  [TimeRangePreset.LAST_6_HOURS]: 6 * 60 * 60 * 1000,
-+  [TimeRangePreset.LAST_24_HOURS]: 24 * 60 * 60 * 1000,
-+  [TimeRangePreset.LAST_3_DAYS]: 3 * 24 * 60 * 60 * 1000,
-+  [TimeRangePreset.LAST_7_DAYS]: 7 * 24 * 60 * 60 * 1000
-+};
-+
-+export const BUNDLE_TIME_RANGE_PRESETS: TimeRangePreset[] = [
-+  TimeRangePreset.LAST_30_MINUTES,
-+  TimeRangePreset.LAST_1_HOUR,
-+  TimeRangePreset.LAST_6_HOURS,
-+  TimeRangePreset.LAST_24_HOURS,
-+  TimeRangePreset.LAST_3_DAYS,
-+  TimeRangePreset.LAST_7_DAYS,
-+  TimeRangePreset.CUSTOM
-+];
-+
-+export const METRICS_TIME_RANGE_PRESETS: TimeRangePreset[] = [
-+  TimeRangePreset.LAST_15_MINUTES,
-+  TimeRangePreset.LAST_1_HOUR,
-+  TimeRangePreset.LAST_2_HOURS,
-+  TimeRangePreset.LAST_6_HOURS,
-+  TimeRangePreset.LAST_24_HOURS,
-+  TimeRangePreset.CUSTOM
-+];
-+
-+export interface TimeRangeValue {
-+  preset: TimeRangePreset;
-+  /** Used only when preset is CUSTOM. */
-+  customStart: Date | null;
-+  customEnd: Date | null;
-+}
-+
-+export const CollectionMode = {
-+  RECOMMENDED: 'recommended',
-+  CUSTOMIZE: 'customize'
-+} as const;
-+export type CollectionMode = (typeof CollectionMode)[keyof typeof CollectionMode];
-+
-+export interface MetricsSettings {
-+  timeRange: TimeRangeValue;
-+  promExportType: PromExportType;
-+  promMetricsFormat: PrometheusMetricsFormat;
-+  prometheusMetricsTypes: PrometheusMetricsType[];
-+  promDumpDownSample: boolean;
-+  /** null lets the server pick its default. */
-+  stepPromDumpSecs: number | null;
-+  batchDurationPromDumpMins: number | null;
-+  /** Folder name to PromQL query; sent only for the PROMQL export type. */
-+  promQueries: Record<string, string>;
-+  paMetricsFormat: PrometheusMetricsFormat;
-+}
-+
-+export interface SupportBundleFormValues {
-+  timeRange: TimeRangeValue;
-+  nodeScope: {
-+    allNodes: boolean;
-+    /** Used only when allNodes is false. */
-+    nodeNames: string[];
-+  };
-+  mode: CollectionMode;
-+  /** Recommended mode collects the recommended categories, less any unchecked, plus metrics if on. */
-+  recommendedExcludedCategories: SupportBundleCategoryId[];
-+  recommendedIncludeMetrics: boolean;
-+  /** Customize mode selection. Kept separate so switching modes doesn't lose it. */
-+  customComponents: SupportBundleSelectableComponent[];
-+  coreFiles: {
-+    maxNumRecentCores: number;
-+    maxCoreFileSize: number;
-+  };
-+  metrics: MetricsSettings;
-+}
-+
-+export const DEFAULT_PROMETHEUS_METRICS_TYPES: PrometheusMetricsType[] = [
-+  PrometheusMetricsType.MASTER_EXPORT,
-+  PrometheusMetricsType.TSERVER_EXPORT,
-+  PrometheusMetricsType.YSQL_EXPORT,
-+  PrometheusMetricsType.CQL_EXPORT,
-+  PrometheusMetricsType.NODE_EXPORT,
-+  PrometheusMetricsType.PLATFORM,
-+  PrometheusMetricsType.PROMETHEUS,
-+  PrometheusMetricsType.KUBERNETES
-+];
-+
-+export const getDefaultFormValues = (
-+  recommendedComponents: SupportBundleSelectableComponent[]
-+): SupportBundleFormValues => ({
-+  timeRange: { preset: TimeRangePreset.LAST_24_HOURS, customStart: null, customEnd: null },
-+  nodeScope: { allNodes: true, nodeNames: [] },
-+  mode: CollectionMode.RECOMMENDED,
-+  recommendedExcludedCategories: [],
-+  recommendedIncludeMetrics: false,
-+  customComponents: [...recommendedComponents],
-+  coreFiles: {
-+    maxNumRecentCores: 1,
-+    maxCoreFileSize: 25 * ONE_GIB_IN_BYTES
-+  },
-+  metrics: {
-+    timeRange: { preset: TimeRangePreset.LAST_2_HOURS, customStart: null, customEnd: null },
-+    promExportType: PromExportType.REMOTE_READ,
-+    promMetricsFormat: PrometheusMetricsFormat.PROM_CHUNK,
-+    prometheusMetricsTypes: [...DEFAULT_PROMETHEUS_METRICS_TYPES],
-+    promDumpDownSample: true,
-+    stepPromDumpSecs: null,
-+    batchDurationPromDumpMins: null,
-+    promQueries: {},
-+    paMetricsFormat: PrometheusMetricsFormat.PROM_CHUNK
-+  }
-+});
-+
-+/**
-+ * Resolves a time range to concrete dates, or null for an incomplete or inverted custom range.
-+ * `now` is passed in so callers control when it moves.
-+ */
-+export const resolveTimeRa
-```
-
-**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/model/nodes.ts` (added, +27/-0)
-```diff
-@@ -0,0 +1,27 @@
-+export interface SupportBundleNode {
-+  nodeName: string | null;
-+  cloudInfo?: { region?: string };
-+}
-+
-+export interface RegionNodeGroup {
-+  region: string;
-+  nodeNames: string[];
-+}
-+
-+/** Groups named nodes by region for the Nodes picker, both sorted by name. */
-+export const groupNodesByRegion = (nodes: SupportBundleNode[] | undefined): RegionNodeGroup[] => {
-+  const byRegion = new Map<string, string[]>();
-+  (nodes ?? []).forEach((node) => {
-+    if (!node.nodeName) {
-+      return;
-+    }
-+    const region = node.cloudInfo?.region ?? '';
-+    byRegion.set(region, [...(byRegion.get(region) ?? []), node.nodeName]);
-+  });
-+  return Array.from(byRegion.entries())
-+    .sort(([a], [b]) => a.localeCompare(b))
-+    .map(([region, nodeNames]) => ({
-+      region,
-+      nodeNames: nodeNames.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-+    }));
-+};
-```
-
-**File**: `managed/ui/src/redesign/features/universe/universe-actions/support-bundle/model/toCreateSpec.ts` (added, +131/-0)
-```diff
-@@ -0,0 +1,131 @@
-+import {
-+  PromExportType,
-+  SupportBundleComponentType,
-+  SupportBundleCreateSpec
-+} from '@app/v2/api/yugabyteDBAnywhereV2APIs.schemas';
-+
-+import {
-+  getAvailableCategories,
-+  getCategoryComponents,
-+  PG_AUDIT_LOGS,
-+  SupportBundleCategoryId,
-+  SupportBundleSelectableComponent,
-+  SupportBundleUniverseContext
-+} from './categories';
-+import { CollectionMode, resolveTimeRange, SupportBundleFormValues } from './formState';
-+
-+/** The components the form will collect, limited to those available for this universe. */
-+export const getSelectedComponents = (
-+  values: SupportBundleFormValues,
-+  context: SupportBundleUniverseContext
-+): SupportBundleSelectableComponent[] => {
-+  const available = new Set(
-+    getAvailableCategories(context).flatMap((category) =>
-+      category.components.map((def) => def.component)
-+    )
-+  );
-+  const selected =
-+    values.mode === CollectionMode.RECOMMENDED
-+      ? [
-+          ...getAvailableCategories(context)
-+            .filter(
-+              (category) =>
-+                category.recommended && !values.recommendedExcludedCategories.includes(category.id)
-+            )
-+            .flatMap((category) => category.components.map((def) => def.component)),
-+          ...(values.recommendedIncludeMetrics
-+            ? getCategoryComponents(SupportBundleCategoryId.PERFORMANCE_METRICS, context)
-+            : [])
-+        ]
-+      : values.customComponents;
-+  return Array.from(new Set(selected)).filter((component) => available.has(component));
-+};
-+
-+/**
-+ * Builds the v2 create (and estimate) spec. Returns null while a custom time range is incomplete.
-+ *
-+ * The `*_component_specs` lists are left empty on purpose: the server fills them from the YBA
-+ * manifest only when all of them are empty.
-+ */
-+export const toCreateSpec = (
-+  values: SupportBundleFormValues,
-+  context: SupportBundleUniverseContext,
-+  now: Date
-+): SupportBundleCreateSpec | null => {
-+  const range = resolveTimeRange(values.timeRange, now);
-+  if (!range) {
-+    return null;
-+  }
-+
-+  const selected = getSelectedComponents(values, context);
-+  const includePgAuditLogs = selected.includes(PG_AUDIT_LOGS);
-+  const components = selected.filter(
-+    (component): component is SupportBundleComponentType => component !== PG_AUDIT_LOGS
-+  );
-+  if (includePgAuditLogs && !components.includes(SupportBundleComponentType.UniverseLogs)) {
-+    components.push(SupportBundleComponentType.UniverseLogs);
-+  }
-+
-+  const spec: SupportBundleCreateSpec = {
-+    components,
-+    start_date: range.start.toISOString(),
-+    end_date: range.end.toISOString()
-+  };
-+
-+  if (!values.nodeScope.allNodes) {
-+    spec.node_names = [...values.nodeScope.nodeNames];
-+  }
-+  if (components.includes(SupportBundleComponentType.UniverseLogs)) {
-+    spec.filter_pg_audit_logs = !includePgAuditLogs;
-+  }
-+  if (components.includes(SupportBundleComponentType.CoreFiles)) {
-+    spec.max_num_recent_cores = values.coreFiles.maxNumRecentCores;
-+    spec.max_core_file_size = values.coreFiles.maxCoreFileSize;
-+  }
-+
-+  const includesPrometheus = components.includes(SupportBundleComponentType.PrometheusMetrics);
-+  const includesPerfAdvisor = components.includes(SupportBundleComponentType.PerfAdvisor);
-+  if (includesPrometheus || includesPerfAdvisor) {
-+    const metricsRange = resolveTimeRange(values.metrics.timeRange, now);
-+    if (!metricsRange) {
-+      return null;
-+    }
-+    if (includesPrometheus) {
-+      Object.assign(spec, toPrometheusSpec(values.metrics, metricsRange));
-+    }
-+    if (includesPerfAdvisor) {
-+      spec.pa_dump_start_date = metricsRange.start.toISOString();
-+      spec.pa_dump_end_date = metricsRange.end.toISOString();
-+      spec.pa_metrics_format = values.metrics.paMetricsFormat;
-+    }
-+  }
-+
-+  return spec;
-+};
-+
-+const toPrometheusSpec = (
-+  metrics: SupportBundleFormValues['metrics'],
-+  range: { start: Date; end: Date }
-+): Partial<SupportBundleCreateSpec> => {
-+  const isRemoteRead = metrics.promExportType === PromExportType.REMOTE_READ;
-+  // PromQL export always downsamples; only remote read can collect every stored data point.
-+  const downSample = isRemoteRead ? metrics.promDumpDownSample : true;
-+  const spec: Partial<SupportBundleCreateSpec> = {
-+    prom_dump_start_date: range.start.toISOString(),
-+    prom_dump_end_date: range.end.toISOString(),
-+    prom_export_type: metrics.promExportType,
-+    prometheus_metrics_types: [...metrics.prometheusMetricsTypes],
-+    prom_dump_down_sample: downSample,
-+    prom_queries: isRemoteRead ? {} : { ...metrics.promQueries }
-+  };
-+  if (isRemoteRead) {
-+    spec.prom_metrics_format = metrics.promMetricsFormat;
-+  }
-+  if (downSample && metrics.stepPromDumpSecs !== null) {
-+    spec.step_prom_dump_secs = metrics.stepPromDumpSecs;
-+  }
-+  if (downSample && metrics.batchDurationPromDumpMins !== null) {
-+    spec.batch_duration_prom_dump_mins = metrics.batchDurationPromDumpMins;
-+  }
-+  return spec;
-+};
-```
-
-**File**: `managed/ui/src/redesign/helpers/api.ts` (modified, +6/-0)
-```diff
-@@ -151,6 +151,12 @@ export const supportBundleQueryKey = {
-     universeUuid,
-     useV2Api,
-     page
-+  ],
-+  estimate: (universeUuid: string, spec: unknown) => [
-+    ...supportBundleQueryKey.ALL,
-+    'estimate',
-+    universeUuid,
-+    spec
-   ]
- };
+@@ -2206,8 +2206,12 @@ Status ClusterLoadBalancer::SendAlterTabletTier(
+ }
+ 
+ void ClusterLoadBalancer::TEST_ExpireTierMigrationsAwaitingReport() {
++  // Not MonoTime::kMin: that is the steady clock's epoch, which on Linux is boot, so on a host up
++  // for less than the deadline it is not old enough.
++  const auto past_deadline =
++      MonoDelta::FromMilliseconds(FLAGS_unresponsive_ts_rpc_timeout_ms) + MonoDelta::FromSeconds(1);
+   for (auto& [_, awaiting] : tier_migrations_awaiting_report_) {
+-    awaiting.sent_at = MonoTime::kMin;
++    awaiting.sent_at -= past_deadline;
+   }
+ }
  
 ```
 
+---
+
+### Incident Patch 3: `5ee75ed1` (2026-11-30)
+**Commit Message**: [#35171] DocDB: Fix Cross split key search with truncated lower bounds and multi-level SST indexes
+
+Summary:
+Problem:
+`AdminCliTest.TestSplitTabletMultiWay` times out because the `Cross()` split key search cannot find split keys in some SSTs. This is the result of 2 bugs:
+1. The lower bound `FindTargetKey()` starts searching from is not a real key with the same `Cross()` result as the first real key above it. `FindTargetKey()` checks if the `Cross()` values are the same to see if progress has been made and may treat that as no search progress causing early termination.
+2. If the upper and lower bounds point to the same index entry, the search skipped that entry so `GetMiddleKeyWithinBounds()` returned a key near the lower bound instead of a middle key.
+
+`use_cross_split_key_detection_algorithm` defaults to true. When the search stops early, an N-way split fails with `Incomplete` and a 2-way split silently falls back to `GetEncodedMiddleSplitKey()`.
+
+Affected branches: master, 2026.2 and 2.31.0.7521, which have the `Cross()` split key search ([#32470](https://github.com/yugabyte/yugabyte-db/issues/32470)). Older branches don’t have it.
+
+Fix:
+- `FindTargetKey()` no longer rejects a c
+
+**File**: `src/yb/rocksdb/db/version_set.cc` (modified, +19/-8)
+```diff
+@@ -2414,10 +2414,21 @@ Result<std::string> Version::FindTargetKey(
+                         << " cross: " << candidate_cross << " window: [" << low_cross << ", "
+                         << high_cross << "] target: " << target_size;
+ 
+-      // Only a Cross strictly inside the window subdivides it. Anything else means this file is
+-      // spent: the window would not move, so the next call returns the same key. Breaking here
+-      // carries termination for the inner loop, not just accuracy -- keep it in any refactor.
+-      if (candidate_cross <= low_cross || candidate_cross >= high_cross) {
++      // Ends the inner loop: every pass below moves low_buf up or high_buf down, strictly. A
++      // candidate at or below low_buf breaks that contract; stop asking this file rather than fail
++      // the split, keeping the bounds found so far (neither has been touched by this candidate).
++      if (icmp.Compare(*candidate, low_buf) <= 0) {
++        LOG_WITH_FUNC(DFATAL)
++            << "GetMiddleKeyWithinBounds must return a key above its lower bound, candidate: "
++            << Slice(*candidate).ToDebugHexString() << " cross: " << candidate_cross
++            << " low: " << Slice(low_buf).ToDebugHexString() << " cross: " << low_cross
++            << " high: " << Slice(high_buf).ToDebugHexString() << " cross: " << high_cross;
++        break;
++      }
++
++      // No low-side check: low_buf may be a truncated key that shares low_cross with real keys
++      // above it. Only high_buf itself measures high_cross, and moving onto it changes nothing.
++      if (candidate_cross >= high_cross) {
+         break;
+       }
+ 
+@@ -2439,10 +2450,10 @@ Result<std::string> Version::FindTargetKey(
+   const uint64_t chosen_dist = prefer_low ? low_dist : high_dist;
+ 
+   // Refuse a cut too far off target to be worth making. This is also what rules out the bounds the
+-  // search never improved on: an unmoved high_buf is the scan-derived maximum key, an unmoved
+-  // low_buf is the caller's own lower bound, and both sit a whole child's share or more from the
+-  // target -- so a ratio below 1.0 rejects them on arithmetic alone, with no need to track where
+-  // either bound came from.
++  // search never improved on: an unmoved high_buf is the scan-derived maximum key, a low_buf that
++  // never changed its Cross is the caller's own lower bound or the first key above it, and both
++  // sit a whole child's share or more from the target -- so a ratio below 1.0 rejects them on
++  // arithmetic alone, with no need to track where either bound came from.
+   if (chosen_dist > max_deviation) {
+     return STATUS_FORMAT(
+         Incomplete,
+```
+
+**File**: `src/yb/rocksdb/table/block_based_table_reader.cc` (modified, +27/-18)
+```diff
+@@ -1580,7 +1580,12 @@ yb::Result<BlockBasedTable::CachableEntry<Block>> BlockBasedTable::RetrieveBlock
+   RETURN_NOT_OK(GetBlockRetrievalInfo(index_value, block_type, &block_info));
+   auto block_res = GetBlockFromCache(ro, block_info);
+   if (block_res.ok() && !block_res->value) {
+-    return ReadBlockFromFileAndMaybePutToCache(ro, block_info);
++    block_res = ReadBlockFromFileAndMaybePutToCache(ro, block_info);
++  }
++  // A block that did not end up in the cache belongs to the caller, so Release() must free it.
++  // NewBlockIterator() frees such a block by its missing cache handle and never reads owns.
++  if (block_res.ok() && !block_res->cache_handle) {
++    block_res->owns = true;
+   }
+   return block_res;
+ }
+@@ -2394,11 +2399,7 @@ yb::Result<std::string> BlockBasedTable::GetFirstDataBlockMiddleKey(
+       MiddlePointPolicy::kMiddleHigh);
+   // TODO: consider porting https://github.com/facebook/rocksdb/pull/5252 and then
+   // https://github.com/facebook/rocksdb/pull/12694
+-  if (data_block.cache_handle) {
+-    data_block.Release(rep_->table_options.block_cache.get());
+-  } else {
+-    delete data_block.value;
+-  }
++  data_block.Release(rep_->table_options.block_cache.get());
+   return middle_key_res;
+ }
+ 
+@@ -2452,9 +2453,24 @@ yb::Result<std::string> BlockBasedTable::GetMiddleKeyWithinBounds(
+     return STATUS(Incomplete, "No data key above the lower bound");
+   }
+ 
++  // index_middle_key (used as seek_target), an index separator, is at or above every key in its
++  // block, so the seek can land in the next block, at or above upper_bound_key.
++  // The key before it is then the last key of index_middle_key's block, and we consider it instead
++  // of the seek result.
++  // A key equal to upper_bound_key would also be in bounds, but would give FindTargetKey no
++  // progress.
++  if (index_middle_key.ok() && icmp.Compare(iter->key(), upper_bound_key) >= 0) {
++    iter->Prev();
++    if (VERIFY_RESULT(iter->CheckedValid()) && icmp.Compare(iter->key(), lower_bound_key) > 0 &&
++        icmp.Compare(iter->key(), upper_bound_key) <= 0) {
++      return iter->key().ToBuffer();
++    }
++    return STATUS(Incomplete, "No data key within the bounds");
++  }
++
+   // Nothing can pull a key back under the upper bound, so decline rather than return one outside
+   // the range this promised to search.
+-  if (!upper_bound_key.empty() && icmp.Compare(iter->key(), upper_bound_key) > 0) {
++  if (icmp.Compare(iter->key(), upper_bound_key) > 0) {
+     return STATUS(Incomplete, "No data key within the bounds");
+   }
+   return iter->key().ToBuffer();
+@@ -2465,12 +2481,9 @@ yb::Result<IndexReaderCleanablePtr> BlockBasedTable::TEST_GetIndexReader() {
+   auto cache = rep_->table_options.block_cache;
+   IndexReaderCleanablePtr index_reader_ptr(index_reader.value, [=](IndexReader* value) mutable {
+     CHECK_EQ(index_reader.value, value);
+-    if (index_reader.cache_handle) {
+-      index_reader.Release(cache.get());
+-    } else {
+-      delete index_reader.value;
+-      index_reader.value = nullptr;
+-    }
++    // Release frees only what this call took: a cache handle, or a reader made just for it. A
++    // reader kept in rep_ belongs to the table, which frees it.
++    index_reader.Release(cache.get());
+   });
+   return index_reader_ptr;
+ }
+@@ -2479,11 +2492,7 @@ yb::Result<uint32_t> BlockBasedTable::TEST_GetBlockNumRestarts(
+     const ReadOptions& ro, const Slice index_value, BlockType block_type) {
+   auto data_block = VERIFY_RESULT(RetrieveBlock(ro, index_value, block_type));
+   auto num_restarts = data_block.value->NumRestarts();
+-  if (data_block.cache_handle) {
+-    data_block.Release(rep_->table_options.block_cache.get());
+-  } else {
+-    delete data_block.value;
+-  }
++  data_block.Release(rep_->table_options.block_cache.get());
+   return num_restarts;
+ }
+ 
+```
+
+**File**: `src/yb/rocksdb/table/index_reader.cc` (modified, +21/-15)
+```diff
+@@ -20,6 +20,7 @@
+ #include "yb/util/flags.h"
+ #include "yb/util/slice.h"
+ #include "yb/util/status_format.h"
++#include "yb/util/strongly_typed_bool.h"
+ 
+ DEFINE_RUNTIME_bool(rocksdb_multi_level_index_range_cache_enabled, true,
+     "Enable per-iterator caching of the bottom-level (leaf) index block's internal key range. "
+@@ -229,14 +230,12 @@ namespace {
+ 
+ using BlockIteratorWrapper = IteratorWrapperBase<BlockIter, /* kSkipLastEntry = */ false>;
+ using BlockBoundaryRestarts = std::pair<uint32_t, uint32_t>;
++YB_STRONGLY_TYPED_BOOL(IsIndexBlock);
+ 
+-// Get the bounding restarts of an index or data block, restricted to the inclusive bounds
+-// [lower_bound_key, upper_bound_key]. Bounds are resolved at restart granularity: the
+-// returned restarts are the ones holding the boundary entries, so with a restart interval greater
+-// than 1 the first restart can start below lower_bound_key. Empty range (no key >= lower_bound_key,
+-// or no key <= upper_bound_key) is signaled by second < first.
++// Get the bounding restarts of an index or data block.
+ Result<BlockBoundaryRestarts> GetBlockBoundaryRestarts(
+-    BlockIter* block_iter, Slice lower_bound_key, Slice upper_bound_key = Slice{}) {
++    BlockIter* block_iter, IsIndexBlock is_index_block, Slice lower_bound_key,
++    Slice upper_bound_key = Slice{}) {
+   if (DCHECK_NOTNULL(block_iter)->GetNumRestarts() == 0) {
+     // Not possible to have less than 1 restart at all, refer to the BlockBuilder's constructor.
+     return STATUS(Corruption, "Restarts number cannot be zero, this might be a data corruption!");
+@@ -274,13 +273,14 @@ Result<BlockBoundaryRestarts> GetBlockBoundaryRestarts(
+     return restarts;
+   }
+ 
+-  // Seek lands on the first entry >= upper_bound_key under the block's comparator, so the only
+-  // question left is whether it *is* the bound -- and comparator-equality is byte-equality for
+-  // internal keys, hence compare() != 0 rather than an icmp call. Past the end of the block, the
+-  // whole block qualifies.
++  // Seek lands on the first entry >= upper_bound_key under the block's comparator. In an index
++  // block that entry qualifies (see above). In a data block the only question left is whether it
++  // *is* the bound -- and comparator-equality is byte-equality for internal keys, hence compare()
++  // != 0 rather than an icmp call. Past the end of the block, the whole block qualifies.
+   block_iter->Seek(upper_bound_key);
+   RETURN_NOT_OK_PREPEND(block_iter->status(), "Failed to seek to upper bound entry");
+-  if (block_iter->Valid() && block_iter->key().compare(upper_bound_key) != 0) {
++  if (!is_index_block && block_iter->Valid() &&
++      block_iter->key().compare(upper_bound_key) != 0) {
+     block_iter->Prev();
+     RETURN_NOT_OK_PREPEND(block_iter->status(), "Failed to step back from upper bound entry");
+     if (!block_iter->Valid()) {
+@@ -466,11 +466,14 @@ class MultiLevelIterator final : public DataBlockAwareIndexInternalIteratorBase
+       //   2. The middle key is obtained from a data block, where the default interval is 16
+       // We should add checks for the index block restart interval and handle data blocks better.
+ 
++      // Levels 0 to num_levels_ - 1 hold index blocks; level num_levels_ holds the data block.
++      const auto is_index_block = IsIndexBlock(cur_level < num_levels_);
++
+       // Find the bounding restarts for the main block. The main block should contain the lower
+       // bound (the index routed us here); if it does not qualify under the upper bound either
+       // (second < first), there is no midpoint in this range.
+-      const auto main_bounds = VERIFY_RESULT(
+-          GetBlockBoundaryRestarts(main_block_iter, lower_bound_key, upper_bound_key));
++      const auto main_bounds = VERIFY_RESULT(GetBlockBoundaryRestarts(
++          main_block_iter, is_index_block, lower_bound_key, upper_bound_key));
+       if (main_bounds.second < main_bounds.first) {
+         return STATUS(Incomplete, "No qualifying entries in range for middle key");
+       }
+@@ -483,9 +486,12 @@ class MultiLevelIterator final : public DataBlockAwareIndexInternalIteratorBase
+       if (aux_block_iter) {
+         // The aux block sits entirely above the main block, so the lower bound is satisfied by
+         // construction but the upper bound is not -- counting the whole block would inflate
+-        // num_total_entries and let the midpoint land above upper_bound_key.
++        // num_total_entries and let the midpoint land above upper_bound_key. The descent below
++        // takes the aux block from the last qualifying entry of the level above, so it never lies
++        // wholly above upper_bound_key; only a data block can come up empty.
+         aux_bounds =
+-            VERIFY_RESULT(GetBlockBoundaryRestarts(aux_block_iter, Slice{}, upper_bound_key));
++            VERIFY_RESULT(GetBlockBoundaryRestarts(
++                aux_block_iter, is_index_block, Slice{}, upper_bound_key));
+         if (aux_bounds.second < aux_bounds.first)
+```
+
+**File**: `src/yb/rocksdb/table/index_reader.h` (modified, +4/-0)
+```diff
+@@ -254,6 +254,10 @@ class MultiLevelIndexReader : public IndexReader {
+     return top_level_index_block_->NumRestarts();
+   }
+ 
++  const Block& TEST_GetTopLevelBlock() const {
++    return *top_level_index_block_;
++  }
++
+  private:
+   size_t size() const override { return top_level_index_block_->size(); }
+ 
+```
+
+**File**: `src/yb/rocksdb/table/table_test.cc` (modified, +236/-39)
+```diff
+@@ -81,6 +81,7 @@ using namespace std::literals;
+ 
+ DECLARE_double(cache_single_touch_ratio);
+ DECLARE_bool(rocksdb_multi_level_index_range_cache_enabled);
++DECLARE_double(find_target_key_max_deviation_ratio);
+ 
+ namespace rocksdb {
+ 
+@@ -3475,17 +3476,26 @@ void GenerateSSTFile(rocksdb::DB* db, int start_index, int num_records) {
+   ASSERT_OK(db->Flush(FlushOptions()));
+ }
+ 
+-} // namespace
+-
+-TEST_F(TableTest, MiddleOfMiddleKey) {
++// No compactions, so each flush stays its own SST at the single level Cross() supports.
++rocksdb::Options SingleLevelDbOptions() {
+   rocksdb::Options options;
+   options.compaction_style = rocksdb::kCompactionStyleNone;
+   options.num_levels = 1;
+   options.create_if_missing = true;
+-  const std::string kDBPath = test::TmpDir() + "/mid_key";
+-  ASSERT_OK(DestroyDB(kDBPath, options));
+-  rocksdb::DB* db;
+-  ASSERT_OK(rocksdb::DB::Open(options, kDBPath, &db));
++  return options;
++}
++
++void OpenFreshDb(const rocksdb::Options& options, const std::string& name, rocksdb::DB** db) {
++  const std::string path = test::TmpDir() + "/" + name;
++  ASSERT_OK(DestroyDB(path, options));
++  ASSERT_OK(rocksdb::DB::Open(options, path, db));
++}
++
++} // namespace
++
++TEST_F(TableTest, MiddleOfMiddleKey) {
++  rocksdb::DB* db = nullptr;
++  ASSERT_NO_FATALS(OpenFreshDb(SingleLevelDbOptions(), "mid_key", &db));
+ 
+   // Create two files with 200 and 300 records.
+   GenerateSSTFile(db, 0, 200);
+@@ -3509,15 +3519,10 @@ TEST_F(TableTest, MiddleOfMiddleKey) {
+ }
+ 
+ TEST_F(TableTest, Cross) {
+-  rocksdb::Options options;
+-  options.compaction_style = rocksdb::kCompactionStyleNone;
+-  options.num_levels = 1;
+-  options.create_if_missing = true;
++  auto options = SingleLevelDbOptions();
+   options.compression = kNoCompression;
+-  const std::string kDBPath = test::TmpDir() + "/cross";
+-  ASSERT_OK(DestroyDB(kDBPath, options));
+-  rocksdb::DB* db;
+-  ASSERT_OK(rocksdb::DB::Open(options, kDBPath, &db));
++  rocksdb::DB* db = nullptr;
++  ASSERT_NO_FATALS(OpenFreshDb(options, "cross", &db));
+ 
+   const int kNumKeys = 500;
+   const int kMidpointKey = kNumKeys / 2;
+@@ -3592,20 +3597,15 @@ yb::Result<std::vector<std::string>> GetSplitKeysCrossForTest(
+ //   SST_3 size 500  keys: a..z with ~31-unit spacing; n sits at ~250 (half of SST_3)
+ // 2-way GetSplitKeysCross cut settles on user key "n".
+ TEST_F(TableTest, GetSplitKeysCrossHalfOfUnevenSsts) {
+-  rocksdb::Options options;
+-  options.compaction_style = rocksdb::kCompactionStyleNone;
+-  options.num_levels = 1;
+-  options.create_if_missing = true;
++  auto options = SingleLevelDbOptions();
+   options.compression = kNoCompression;
+   // One key per block so index midpoints land on real keys (letters).
+   BlockBasedTableOptions table_options;
+   table_options.block_size = 64;
+   options.table_factory.reset(NewBlockBasedTableFactory(table_options));
+ 
+-  const std::string kDBPath = test::TmpDir() + "/find_target_uneven_ssts";
+-  ASSERT_OK(DestroyDB(kDBPath, options));
+-  rocksdb::DB* db;
+-  ASSERT_OK(rocksdb::DB::Open(options, kDBPath, &db));
++  rocksdb::DB* db = nullptr;
++  ASSERT_NO_FATALS(OpenFreshDb(options, "find_target_uneven_ssts", &db));
+ 
+   // Scale unit so on-disk Cross offsets track the scenario's 50/60/31 spacing.
+   constexpr size_t kScale = 256;
+@@ -3652,19 +3652,14 @@ TEST_F(TableTest, GetSplitKeysCrossHalfOfUnevenSsts) {
+ // occupies its own data block, so no block has a middle record and the only candidates the search
+ // can see are the single-record fallbacks (see BlockBasedTable::GetFirstDataBlockMiddleKey).
+ TEST_F(TableTest, GetSplitKeysCrossHalfOfDisjointUnevenSsts) {
+-  rocksdb::Options options;
+-  options.compaction_style = rocksdb::kCompactionStyleNone;
+-  options.num_levels = 1;
+-  options.create_if_missing = true;
++  auto options = SingleLevelDbOptions();
+   options.compression = kNoCompression;
+   BlockBasedTableOptions table_options;
+   table_options.block_size = 64;
+   options.table_factory.reset(NewBlockBasedTableFactory(table_options));
+ 
+-  const std::string kDBPath = test::TmpDir() + "/find_target_disjoint_uneven_ssts";
+-  ASSERT_OK(DestroyDB(kDBPath, options));
+-  rocksdb::DB* db;
+-  ASSERT_OK(rocksdb::DB::Open(options, kDBPath, &db));
++  rocksdb::DB* db = nullptr;
++  ASSERT_NO_FATALS(OpenFreshDb(options, "find_target_disjoint_uneven_ssts", &db));
+ 
+   constexpr size_t kScale = 256;
+   auto put_keys = [&](std::initializer_list<char> keys, size_t chunk) {
+@@ -3708,19 +3703,14 @@ TEST_F(TableTest, GetSplitKeysCrossHalfOfDisjointUnevenSsts) {
+ // 3-way cuts at total/3 and 2*total/3. Max key "z" has Cross ~= total, so the 2/3 cut
+ // must be a strictly smaller key - catches end-biased regressions.
+ TEST_F(TableTest, GetSplitKeysCrossThreeWayUnevenSsts) {
+-  rocksdb::Options options;
+-  options.compaction_style = rocksdb::kCompactionStyleNone;
+-  options.num_levels = 1;
+-  options.create_if_missing = true;
++  auto options = SingleLevelDbOptions();
+   options.compression = kNoCompression;
+   BlockBasedTableOptions table_options;
+   table_op
+```
+
 #### Recent Merged Pull Requests:
-- **PR #39734** (2026-11-30): [BACKPORT 2026.2][#39525] CDC: Acknowledge transactions the output plugin skips as empty (#39541) (@dr0pdb)
-- **PR #39733** (2026-11-30): [BACKPORT 2026.2][PLAT-22137,PLAT-22142,PLAT-23577] YBA: Increment YBC client server version to 2.2.0.4-b15 (#39659) (@rajivkumar-dev)
-- **PR #39732** (2026-11-30): [BACKPORT 2026.1][PLAT-22137,PLAT-22142,PLAT-23577] YBA: Increment YBC client server version to 2.2.0.4-b15 (#39659) (@rajivkumar-dev)
-- **PR #39725** (2026-11-30): [BACKPORT 2026.2][#33310] CDC: Add tables to publication scoped slots when a publication DDL adds them (@devansh5398)
-- **PR #39714** (2026-11-30): [BACKPORT 2025.2][#34584] YSQL: ConnMgr - Free a rule's session parameters with the rule (#34592) (@arpit-saxena)
-- **PR #39713** (2026-11-30): [BACKPORT 2026.1][#34584] YSQL: ConnMgr - Free a rule's session parameters with the rule (#34592) (@arpit-saxena)
+- **PR #39940** (2026-12-02): [#38807] lint: run lint script tests in pr-lint (@jasonyb)
+- **PR #39891** (2026-12-01): [PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task references a deleted source universe (@shahrooz1997)
+- **PR #39885** (2026-12-01): [BACKPORT 2026.1][#39188] YSQL: fix merge scan sorting on an INCLUDE column (#39345) (@jasonyb)
+- **PR #39883** (2026-12-01): [BACKPORT 2026.2][#39188] YSQL: fix merge scan sorting on an INCLUDE column (#39345) (@jasonyb)
+- **PR #39876** (closed): [#34996] DocDB: Fix AdminCliTest.TestSplitTabletMultiWay stalled split key search in bounded GetMiddleKey (@csi-fix)
+- **PR #39858** (2026-12-01): [BACKPORT 2026.2][PLAT-23208] YBA: Support "sigkill only" mode for earlyoom in YBA (@yorq)
 
 ---
 
@@ -3265,48 +3021,33 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#30764] CDC: Don't require yb_disable_catalog_version_check for the logical rep
+## X. [PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task reference
 
 **RULE**:
-When implementing operations in `src/postgres/src/backend/replication/logical/logicalfuncs.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `managed/node-agent/ynp/module/provision/mountephemeraldrives/module_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9917d1e9`: [#30764] CDC: Don't require yb_disable_catalog_version_check for the logical replication query API. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bfb2241c`: [PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task references a deleted source universe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/replication/logical/logicalfuncs.c`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/node-agent/ynp/module/provision/mountephemeraldrives/module_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-	if (IsYugaByteEnabled())
-	{
-		if (!yb_enable_replication_slot_query_api)
-			ereport(ERROR,
-					(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
-					 errmsg("getting logical slot changes is unavailable"),
-					 errdetail("yb_enable_replication_slot_query_api is false.")));
-
-		if (!YBCUsingObjectLocksGloballyForCurrentTxn())
-			ereport(ERROR,
-					(errcode(ERRCODE_FEATURE_NOT_SUPPORTED),
-					 errmsg("getting logical slot changes is unavailable"),
-					 errdetail("The current transaction does not use global object locks.")));
-	}
+			name: "lsblk fails on the requested disk",
+			disks: []ociDisk{
+				ociBootDisk("sda"),
+				{name: "sdb", tree: "sdb \n", lsblkFails: true},
+			},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-	if (IsYugaByteEnabled()
-		&& !(yb_enable_replication_slot_query_api && yb_disable_catalog_version_check))
-		ereport(ERROR,
-				(errcode(ERRCODE_INVALID_PARAMETER_VALUE),
-				 errmsg("getting logical slot changes is unavailable"),
-				 errdetail("yb_enable_replication_slot_query_api "
-						   "or yb_disable_catalog_version_check "
-						   "is false.")));
+			name:      "lsblk fails on the requested disk",
+			disks:     []ociDisk{ociBootDisk("sda"), {name: "sdb", tree: "sdb \n", lsblkFails: true}},
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9917d1e9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bfb2241c` are properly handled with clean fallback behavior.

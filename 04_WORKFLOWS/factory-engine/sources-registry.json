@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T01:06:55.263Z",
-    "lastVerified": "2026-12-02T01:06:55.263Z",
+    "lastChecked": "2026-12-02T01:16:25.763Z",
+    "lastVerified": "2026-12-02T01:16:25.763Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T00:36:19.821Z",
-    "lastVerified": "2026-12-02T00:36:19.821Z",
+    "lastChecked": "2026-12-02T01:16:17.567Z",
+    "lastVerified": "2026-12-02T01:16:17.567Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -326,9 +326,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-01T20:44:18.888Z",
+    "lastChecked": "2026-12-02T01:16:12.475Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-01T20:44:18.888Z"
+    "lastVerified": "2026-12-02T01:16:12.475Z"
   },
   "run-llama-llama_index": {
     "name": "run-llama/llama_index",
@@ -5293,5 +5293,60 @@
     "lastChecked": "2026-12-02T01:06:52.729Z",
     "revisionIdentifier": "8e91311a",
     "lastVerified": "2026-12-02T01:06:52.729Z"
+  },
+  "xudong-huang-may": {
+    "name": "may",
+    "officialUrl": "https://github.com/Xudong-Huang/may",
+    "lastChecked": "2026-12-02T01:16:02.448Z",
+    "revisionIdentifier": "cc8fdfa5",
+    "lastVerified": "2026-12-02T01:16:02.448Z"
+  },
+  "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese": {
+    "name": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "officialUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T01:16:05.283Z",
+    "lastVerified": "2026-12-02T01:16:05.283Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
+    "contentHash": "52eaf6603c59a868e565ed27f1045cf62ee10e6cea89867b609b9f39b8edcc96",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gkd-kit-gkd": {
+    "name": "gkd",
+    "officialUrl": "https://github.com/gkd-kit/gkd",
+    "lastChecked": "2026-12-02T01:16:07.584Z",
+    "revisionIdentifier": "301e7e0a",
+    "lastVerified": "2026-12-02T01:16:07.584Z"
+  },
+  "snyk-driftctl": {
+    "name": "driftctl",
+    "officialUrl": "https://github.com/snyk/driftctl",
+    "lastChecked": "2026-12-02T01:16:09.953Z",
+    "revisionIdentifier": "724f896a",
+    "lastVerified": "2026-12-02T01:16:09.953Z"
+  },
+  "yugabyte-yugabyte-db": {
+    "name": "yugabyte/yugabyte-db",
+    "officialUrl": "https://github.com/yugabyte/yugabyte-db",
+    "sourceType": "github",
+    "technology": "C",
+    "lastChecked": "2026-12-02T01:16:20.963Z",
+    "lastVerified": "2026-12-02T01:16:20.963Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "200aa6a0f378b790383288f78d91a4cf11d8dcbb3803afd56bb6c70081ccf84d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

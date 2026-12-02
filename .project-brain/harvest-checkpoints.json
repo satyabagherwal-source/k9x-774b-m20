@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T01:06:46.992Z",
+  "last_updated": "2026-12-02T01:16:22.322Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1490,14 +1490,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "dd98233fd9a96ef49192d1761e9652a5fafd4672b4bc1cabb7ed52fb6a1cd1ec",
-      "verified_at": "2026-11-30T16:16:10.709Z",
+      "content_hash": "52eaf6603c59a868e565ed27f1045cf62ee10e6cea89867b609b9f39b8edcc96",
+      "verified_at": "2026-12-02T01:16:06.083Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T16:16:10.709Z"
+      "last_updated": "2026-12-02T01:16:06.083Z"
     },
     "FacebookAI/xlm-roberta-base": {
       "repository": "FacebookAI/xlm-roberta-base",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "87ff258c4bcdb9051af9e0e5bb423cfb8f4a1aaeac14deb66c82687cbc8f921e",
-      "verified_at": "2026-11-30T16:39:53.856Z",
+      "content_hash": "200aa6a0f378b790383288f78d91a4cf11d8dcbb3803afd56bb6c70081ccf84d",
+      "verified_at": "2026-12-02T01:16:22.322Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T16:39:53.856Z"
+      "last_updated": "2026-12-02T01:16:22.322Z"
     },
     "React95/React95": {
       "repository": "React95/React95",

@@ -1125,8 +1125,8 @@
     "sourceUrl": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
     "sourceVersion": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
     "license": "Open-Source",
-    "contentHash": "dd98233fd9a96ef49192d1761e9652a5fafd4672b4bc1cabb7ed52fb6a1cd1ec",
-    "lastHarvestedAt": "2026-11-30T16:16:10.701Z",
+    "contentHash": "52eaf6603c59a868e565ed27f1045cf62ee10e6cea89867b609b9f39b8edcc96",
+    "lastHarvestedAt": "2026-12-02T01:16:06.075Z",
     "learningId": "learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese"
   },
   "hf-facebookai-xlm-roberta-base": {
@@ -5323,10 +5323,10 @@
     "repository": "yugabyte/yugabyte-db",
     "platform": "github",
     "sourceUrl": "https://github.com/yugabyte/yugabyte-db",
-    "sourceVersion": "5107fd6b",
+    "sourceVersion": "0d493382",
     "license": "NOASSERTION",
-    "contentHash": "87ff258c4bcdb9051af9e0e5bb423cfb8f4a1aaeac14deb66c82687cbc8f921e",
-    "lastHarvestedAt": "2026-11-30T16:39:53.848Z",
+    "contentHash": "200aa6a0f378b790383288f78d91a4cf11d8dcbb3803afd56bb6c70081ccf84d",
+    "lastHarvestedAt": "2026-12-02T01:16:22.313Z",
     "learningId": "learn-github-yugabyte-yugabyte-db"
   },
   "react95-react95": {

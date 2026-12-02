@@ -15216,3 +15216,5 @@ Every entry in this ledger must capture:
 | `learn-dom-d-0c2c90f0` | `project://hf-oracomputing-inkling-2-mini-ora-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md` | 2026-12-02T00:57:14.581Z |
 | `learn-huggingface-baai-bge-reranker-v2-m3` | `https://huggingface.co/BAAI/bge-reranker-v2-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-02T01:06:43.971Z |
 | `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `1c20d9ef` | Multi-dimensional audit evidence | 2026-12-02T01:06:46.982Z |
+| `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese` | `https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | `hf-jonatas` | Multi-dimensional audit evidence | 2026-12-02T01:16:06.075Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `0d493382` | Multi-dimensional audit evidence | 2026-12-02T01:16:22.313Z |

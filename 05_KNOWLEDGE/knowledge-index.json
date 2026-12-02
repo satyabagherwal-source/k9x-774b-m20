@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T01:06:58.509Z",
+  "last_updated": "2026-12-02T01:16:28.937Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28760,
+  "total_items": 28762,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b98368b1fd30d99ea2bb9b99e15e943ce93028638f6bade551c5c94a61d30c3e",
+      "content_hash": "bf2066d6fcd278746960a4a31bf8fee3e7a9c589489f0c468f57d032774caffd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T23:44:50.817Z"
+      "persisted_at": "2026-12-02T01:16:28.711Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "b04b3d1459a6f684b59274b8de1a9cca360f44a66d45b3efc7a39a89364bd2e8",
+      "content_hash": "a33022ea34196202165182f024d5ac32d0d6803828f9953d8fc6c71313ecfd1c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T23:44:51.058Z"
+      "persisted_at": "2026-12-02T01:16:28.937Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -231377,7 +231377,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "dd98233fd9a96ef49192d1761e9652a5fafd4672b4bc1cabb7ed52fb6a1cd1ec",
+      "content_hash": "52eaf6603c59a868e565ed27f1045cf62ee10e6cea89867b609b9f39b8edcc96",
       "dossier_path": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md",
       "promoted_rules": [],
@@ -231386,7 +231386,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T16:16:10.403Z",
+      "verified_at": "2026-12-02T01:16:05.761Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231403,9 +231403,9 @@
       "title": "Research & Knowledge Intelligence: jonatasgrosman/wav2vec2-large-xlsr-53-japanese Core Invariants",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
       "source_version": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese",
-      "content_hash": "ccf1cbe73f22507df4e4805699fba8c7b3194ef1dc12edaf607fbd029404bb88",
+      "content_hash": "d4f290d27529fd6fc44a30eea53e3528c8eda209fb52d82f72a1997ec427419f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T16:16:10.945Z"
+      "persisted_at": "2026-12-02T01:16:06.337Z"
     },
     "learn-huggingface-laion-clap-htsat-fused": {
       "learning_id": "learn-huggingface-laion-clap-htsat-fused",
@@ -231466,9 +231466,9 @@
       "title": "Research & Knowledge Intelligence: hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings Core Invariants",
       "repository": "hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings",
       "source_version": "HEAD",
-      "content_hash": "a55ea003cbed28020782b5920d138494c1afdb77d6644bc9fa1053ee688dd64d",
+      "content_hash": "cacc1f1442116753c4631ea271e855f49fef63de9988805092db455b7c97df8f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T16:16:30.189Z"
+      "persisted_at": "2026-12-02T01:16:26.239Z"
     },
     "learn-huggingface-facebookai-xlm-roberta-base": {
       "learning_id": "learn-huggingface-facebookai-xlm-roberta-base",
@@ -238960,8 +238960,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "5107fd6b",
-      "content_hash": "87ff258c4bcdb9051af9e0e5bb423cfb8f4a1aaeac14deb66c82687cbc8f921e",
+      "source_version": "0d493382",
+      "content_hash": "200aa6a0f378b790383288f78d91a4cf11d8dcbb3803afd56bb6c70081ccf84d",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -239044,6 +239044,11 @@
           "number": 11397,
           "title": "[#30764] CDC: Don't require yb_disable_catalog_version_check for the logical rep",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11669,
+          "title": "[PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task reference",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239051,7 +239056,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T16:39:53.591Z",
+      "verified_at": "2026-12-02T01:16:22.032Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239117,10 +239122,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "5107fd6b",
-      "content_hash": "2d4c9211dff7816390226aa602ce0a351bb0aed3df1b4e822deee720f6d8974b",
+      "source_version": "0d493382",
+      "content_hash": "f736e568b162adb6c8310aa0129114b653fcc51a94b9016bdf0f32d4ed5114ca",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T16:39:54.552Z"
+      "persisted_at": "2026-12-02T01:16:23.028Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -239190,9 +239195,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "690ae3157f40153a5be39abe0e5f9dd5a84715806da949e12eeb01c637d6c73a",
+      "content_hash": "b082ac7c2126d5a737d62491ea52ce9bc1f56d5a68e9438ce36be91af0c16a4a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T16:40:00.206Z"
+      "persisted_at": "2026-12-02T01:16:27.878Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -280851,10 +280856,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-yugabyte-yugabyte-db-quality-verification-intelligence-yugabyte-yugabyte-db-core.md",
       "title": "Quality & Verification Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "9af8d525",
-      "content_hash": "5878677100c167f385951bb2f8fd11ea1a4ef81cb45c175c5a19676bbe663680",
+      "source_version": "0d493382",
+      "content_hash": "e2421d52b66e9e8e117d6610c241f2ad0ccf0a74a2ca34172bdf88f860cdf308",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T00:28:33.432Z"
+      "persisted_at": "2026-12-02T01:16:22.809Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-idol-learnings-core-invariants",
@@ -295802,9 +295807,9 @@
       "title": "Quality & Verification Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "88912c5b6ff5ad18d3edeb99ddf0aea58ff2dded314834459eb13e7903aeca90",
+      "content_hash": "46c55ca89ebd51f616927a7351cd4772842900664a061e050e95d4a6f288dc4f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T00:28:41.143Z"
+      "persisted_at": "2026-12-02T01:16:27.658Z"
     },
     "rule-9183": {
       "learning_id": "rule-9183",
@@ -364923,13 +364928,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GNMJ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-QHTU-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "baf010aecc1af6d3cffc604c60f0a0bcde37acdb087c409e6f5aab768def8968",
+      "content_hash": "2e18ca66b086eb383930a3221971fe0da09cbd60329ed34683c972b9baee37e3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T23:44:50.590Z"
+      "persisted_at": "2026-12-02T01:16:28.486Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -397049,6 +397054,32 @@
       "content_hash": "12ae4f9d62a4255bb56a5785aebafcbf5a7f7fc8529090343e0a6c39a3002367",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T01:06:56.066Z"
+    },
+    "rule-11669": {
+      "learning_id": "rule-11669",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11669,
+      "title": "[PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task reference",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "0d493382",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T01:16:22.032Z"
+    },
+    "candidate_directive-plat-23497-xcluster-fix-tasks_list-returning-500-when-a-failed-task-reference": {
+      "item_id": "candidate_directive-plat-23497-xcluster-fix-tasks_list-returning-500-when-a-failed-task-reference",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QH0I-plat-23497-xcluster-fix-tasks_list-returning-500-when-a-failed-task-reference.md",
+      "title": "[PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task reference",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "65028450d0aac80b2b4103e9d1cd9f01f510f40d3641832cde29567dcdc3e79c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T01:16:27.429Z"
     }
   },
   "ai-builder-brain": {

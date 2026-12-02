@@ -15183,3 +15183,5 @@
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T00:57:14.581Z` | `hf-oracomputing-inkling-2-mini-ora-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0C2C90F0` [Domain D] | Yes (`828db235...`) |
 | `CYCLE-20261202-DYTA` | `2026-12-02T01:06:43.966Z` | `BAAI/bge-reranker-v2-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md` | Yes (`aa7074f2...`) |
 | `CYCLE-20261202-E14X` | `2026-12-02T01:06:46.977Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11668` | Yes (`a2811989...`) |
+| `CYCLE-20261202-Q0J9` | `2026-12-02T01:16:06.069Z` | `jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jonatasgrosman-wav2vec2-large-xlsr-53-japanese-learnings.md` | Yes (`52eaf660...`) |
+| `CYCLE-20261202-QD2C` | `2026-12-02T01:16:22.308Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11669` | Yes (`200aa6a0...`) |
