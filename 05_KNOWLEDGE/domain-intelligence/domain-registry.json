@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T03:43:43.039Z",
+  "last_updated": "2026-12-02T03:53:22.248Z",
   "total_records": 3128,
   "domains": {
     "A": {
@@ -9024,8 +9024,8 @@
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "repository": "duckdb/duckdb",
-      "content_hash": "91c428a50acd6cfe0ba3d034087b9f9d6cb80148094f94a659b68508a125d03b",
-      "created_at": "2026-11-30T19:15:43.897Z"
+      "content_hash": "0415fced515a2f100c221a57072f1d6c2216865b8992c21264146d1395fb30c1",
+      "created_at": "2026-12-02T03:53:11.736Z"
     },
     "DOM-D-A827EB1D": {
       "record_id": "DOM-D-A827EB1D",
@@ -11580,8 +11580,8 @@
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "repository": "envoyproxy/envoy",
-      "content_hash": "4577a63f95ad590cc71845f6f6968e08cc2457421eaba3cbc044155a94984f5a",
-      "created_at": "2026-11-30T19:05:59.440Z"
+      "content_hash": "f5ab974ff413ae3053a82396661f267c2ed206e434758191fad24306d1c86c8e",
+      "created_at": "2026-12-02T03:53:06.648Z"
     },
     "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-langchain4j-langchain4j-core-invariants",
@@ -11700,8 +11700,8 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-learnings-technical-construction-intelligence-envoyproxy-envoy-.md",
       "repository": "envoyproxy-envoy-learnings",
-      "content_hash": "00828afbb2990a382e85c5195a7e53e365adbfbbd47f97324eba2fd99200750a",
-      "created_at": "2026-11-28T13:56:02.768Z"
+      "content_hash": "5c03024c23442dbd8f971c9f12e2ef83b8ca6f008f5a1923d8d0439fc32b5aff",
+      "created_at": "2026-12-02T03:53:16.133Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-bert-bert-base-uncased-core-invariants",
@@ -17359,8 +17359,8 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-3-research-knowledge-intelligence-zai-org-glm-5-3-core-invarian.md",
       "repository": "zai-org/GLM-5.3",
-      "content_hash": "135e415edf24992d9c44eaa641769445764b4aa6d54f3b8609c1ea7c8664ada8",
-      "created_at": "2026-11-30T18:55:35.489Z"
+      "content_hash": "69b88e75101df8c699e1b0d23b30a967827b049c93f0110b6e6058ff923551a3",
+      "created_at": "2026-12-02T03:52:55.692Z"
     },
     "domain_intelligence-architecture-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-oxc-project-oxc-core-invariants",
@@ -17446,8 +17446,8 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-3-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-3-.md",
       "repository": "hf-zai-org-glm-5.3-learnings",
-      "content_hash": "0e0f52178e859797d0549b9412fdd9ee36402fc60bb736e923ce235b354dbfca",
-      "created_at": "2026-11-30T18:55:55.380Z"
+      "content_hash": "259de8c5165f49536505cc449d0af2df4d501f1cc60ad2f9896623b7b6dda119",
+      "created_at": "2026-12-02T03:53:15.144Z"
     },
     "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-agent-field-agentfield-learnings-core-invari",
@@ -19301,8 +19301,8 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-learnings-architecture-intelligence-duckdb-duckdb-learnings-core-i.md",
       "repository": "duckdb-duckdb-learnings",
-      "content_hash": "6f08ed35f9852088427c2e9c65cb837ed78dbdc0725b4e9619c12b4c0bbc21f2",
-      "created_at": "2026-11-30T19:15:48.507Z"
+      "content_hash": "f8582d56fd661cf8d5596265d937234cf1185308e8be5a74ed80241e5ed7ce6f",
+      "created_at": "2026-12-02T03:53:22.248Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam3-core-invariants",

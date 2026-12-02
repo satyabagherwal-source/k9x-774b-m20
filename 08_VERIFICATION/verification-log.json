@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-75YS",
-    "timestamp": "2026-11-30T17:45:52.372Z",
-    "repository": "google/vit-base-patch16-224",
-    "learningId": "learn-huggingface-google-vit-base-patch16-224",
-    "contentHash": "189576123bf91d25a1879bee0779501fe995b24bd95cec1cad8d1b466b75dd67",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-7EYY",
-    "timestamp": "2026-11-30T17:46:04.042Z",
-    "repository": "juicedata/juicefs",
-    "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "7bfc20b3e71f7f3ad143c0a8f427b9535bec895dccfc1b35b65f678e891e2f9a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-K8OV",
-    "timestamp": "2026-11-30T17:56:02.431Z",
-    "repository": "BAAI/bge-base-en-v1.5",
-    "learningId": "learn-huggingface-baai-bge-base-en-v1-5",
-    "contentHash": "0fe974c23f10dead14a4e639e0b5e2795cbdebe9a691c429d70a83ee5a8174a8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-KFYD",
     "timestamp": "2026-11-30T17:56:11.845Z",
     "repository": "rook/rook",
@@ -7490,6 +7445,51 @@
     "repository": "dragonflydb/dragonfly",
     "learningId": "learn-github-dragonflydb-dragonfly",
     "contentHash": "12ae3a9923ec7b2309aff378457b66331428351ccfef366eb9a90503870f1902",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-BOUP",
+    "timestamp": "2026-12-02T03:52:55.441Z",
+    "repository": "zai-org/GLM-5.3",
+    "learningId": "learn-huggingface-zai-org-glm-5-3",
+    "contentHash": "dbba9ae5f6ff3c4d6eb3778f697db1b69244946c7d276184405e7a94eae46f1a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-BX4D",
+    "timestamp": "2026-12-02T03:53:06.157Z",
+    "repository": "envoyproxy/envoy",
+    "learningId": "learn-github-envoyproxy-envoy",
+    "contentHash": "cac91749d5c8c122d3278073ab757e728391dbf0377c6a4ee8a1287d1b39fb6d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-C126",
+    "timestamp": "2026-12-02T03:53:11.262Z",
+    "repository": "duckdb/duckdb",
+    "learningId": "learn-github-duckdb-duckdb",
+    "contentHash": "eb1a6c0f0667af3866fdb8b1e1e240334b1cd59531de5c7ff719a6be879dd28b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

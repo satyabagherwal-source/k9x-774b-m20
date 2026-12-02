@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T13:56:02.413Z",
+  "timestamp": "2026-12-02T03:53:15.769Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-envoyproxy-envoy-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [envoyproxy-envoy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T13:56:02.413Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T03:53:15.769Z`  
 > **Learning ID**: `LEARN-EVO-envoyproxy-envoy-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `e4fa4448`  
+> **Source Version**: `2dfd2a37`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T13:55:48.875Z  
+> **Timestamp**: 2026-12-02T03:53:04.874Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T13:55:48.870Z  
+> **Harvest Timestamp**: 2026-12-02T03:53:04.870Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29313 stars
+- **Stars / Engagement**: 29334 stars
 
 ---
 
@@ -1049,13 +1049,11 @@ public:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #49689** (2026-11-30): **docs: broken link to "IP-address lookup using LC-tries" paper in IP Tagging filter docs**
+  *Symptoms*: *Title*: *docs: broken link to "IP-address lookup using LC-tries" paper in IP Tagging filter docs*  *Description*:  In the IP Tagging HTTP filter documentation, the reference link for **"IP-address lookup using LC-tries"** (originally pointing to a KTH page) is no longer available at that location.      * **Documentation page:** https://www.envoyproxy.io/docs/envoy/latest/configuration/http/http_filters/ip_tagging_filter#ip-tagging   *i am willing to submit a PR*
+
 - **Issue #49165** (2026-11-12): **compat/openssl: prefixer fails to link on aarch64 hosts (x86_64 libstdc++.a)**
   *Symptoms*: *Title*: *compat/openssl: prefixer fails to link on aarch64 hosts (x86_64 libstdc++.a)*  *Description*:  `bazel build --config=openssl` cannot build the `compat/openssl` `prefixer` tool on a Linux aarch64 host. The tool is compiled for aarch64 but linked against the **x86_64** `libstdc++.a`:  ``` ld.lld: error: external/envoy_toolshed++gcc_extension+gcc_runtime_linux_x86_64/lib64/libstdc++.a(compatibility.o) is incompatible with elf64-littleaarch64 ld.lld: error: external/envoy_toolshed++gcc_extension+gcc_runtime_linux_x86_64/lib64/libstdc++.a(compatibility-debug_list.o) is incompatible with elf64-littleaarch64 ... (repeated for every object) ld.lld: error: too many errors emitted, stopping now (use --error-limit=0 to see all errors) Target //compat/openssl/prefixer:prefixer failed to build ```  `//compat/openssl:prefixed_ossl_source` runs the `prefixer`, so this blocks every `--config=openssl` build (including `//source/exe:envoy-static`) on aarch64, although `bazel/SSL.md` lists "Supported architectures: Linux x86_64, aarch64, ppc64le" for OpenSSL.  *Repro steps*:  * Host: Linux aarch64 (I used an NVIDIA BlueField-3 DPU). Build container: the  `docker.io/envoyproxy/envoy-build` image pinned in `.github/config.yml`. Bazel 9.3.2. * Source: `main` at 93aab937d9074b05c1b1d86dcfa85367a4cebf20 (`VERSION.txt` = 1.41.0-dev).  ``` bazel build -c opt --config=openssl //compat/openssl/prefixer:prefixer ```  I only reproduced this on the host above. The cause below is independent of th
-
-- **Issue #49003** (2026-11-07): **`connect_grpc_bridge`: update unary HTTP status code mappings to match current Connect spec**
-  *Symptoms*: The `connect_grpc_bridge` filter currently maps gRPC status codes to HTTP status codes using the original Connect protocol specification from when the filter was introduced in #24836  In March 2024, the Connect specification updated the HTTP status mappings for four error codes (https://github.com/connectrpc/connectrpc.com/pull/130):  | Connect Error Code | Current Envoy Mapping | Current Connect Spec | | :--- | :--- | :--- | | `canceled` (1) | `408 Request Timeout` | `499 Client Closed Request` | | `deadline_exceeded` (4) | `408 Request Timeout` | `504 Gateway Timeout` | | `failed_precondition` (9) | `412 Precondition Failed` | `400 Bad Request` | | `unimplemented` (12) | `404 Not Found` | `501 Not Implemented` |  While Connect clients parse the `"code"` field directly from the JSON response body and aren't broken by this, infrastructure and observability tools that rely on raw HTTP status codes (such as access logs, metrics, 5xx alerting rules), and middleware misclassify these responses. Envoy's `connect_grpc_bridge` filter should be updated to match the current specification.  *Repro steps*: 1. Configure an Envoy listener with the `envoy.filters.http.connect_grpc_bridge` HTTP filter enabled in front of an upstream gRPC service. 2. Send a unary Connect request (with header `Connect-Protocol-Version: 1` and `Content-Type: application/proto`). 3. Have the upstream gRPC server respond with `grpc-status: 4` (`DEADLINE_EXCEEDED`), `grpc-status: 1` (`CANCELED`), `grpc-status: 9`
-  **Post-Mortem & Fix Analysis**:
-  > cc: @jchadwick-buf @mattklein123
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1072,457 +1070,373 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `47742b1d` (2026-11-28)
-**Commit Message**: dynamic_modules: document thread requirements for scheduler creation (#49666)
+### Incident Patch 1: `fc354ae8` (2026-12-01)
+**Commit Message**: mobile/test: Fix a flake of ClientIntegrationTest in teardown (#49746)
 
-Commit Message: dynamic_modules: document thread requirements for
-scheduler creation
+Commit Message: mobile/test: Fix a flake of ClientIntegrationTest in
+teardown
+
+A callback that is posted to the thread of a fake upstream connection
+(eg `encodeResetStream()`) is counted as pending until it has run. With
+HTTP/1 the reset closes the connection from the callback, so the test
+thread can see the disconnect, and destroy the connection, before the
+callback has completed: `~FakeConnectionBase()` then asserts that
+`pending_cbs_ == 0`.
+
+Wait for the posted callbacks (`waitForNoPost()`) after the disconnect
+and before the connection is destroyed, as
+`HttpIntegrationTest::cleanupUpstreamAndDownstream()` does.
+
+Fixes #49464
 
 Additional Description:
 
-Clarifies the thread affinity requirements for creating schedulers in
-`abi.h` and both the Rust and Go SDKs:
+`FakeConnectionBase::close()` returns without doing anything when the
+connection is already disconnected. When it is still connected the close
+is run on the thread of the connection, after the callbacks that were
+posted before it, so the failure needs the callback to have closed the
+connection, and not yet completed, when the test thread gets to
+`TearDown()`.
 
-- **Main-thread-only scheduler creation** (configs, bootstrap, cluster,
-TLS certificate selector, stats sink, resource monitor, and health
-checker): must only be called on the main thread (e.g., during
-config/cluster/session creation or main-thread hooks).
-- **Worker-thread-only scheduler creation** (HTTP, network, and listener
-filters): must only be called on the worker thread that processes the
-request or connection.
-- Once created, the returned scheduler can still be used (`commit` /
-`Schedule` / `report`) from any thread, including threads managed by the
-module.
+Reproduced with the deflake workflow for the mobile workspace (#49744):
+1 failure in 1000 runs of `*Re
 
-Risk Level: Low
-Testing: Ran `format` (`check_test`, `check_spelling_pedantic`,
-`abi_bindings_test`, `check_format`).
-Docs Changes: Updated `source/extensions/dynamic_modules/abi/abi.h` and
-Rust/Go SDK scheduler creation docs.
-Release Notes: N/A
-Platform Specific Features: N/A
-
-Signed-off-by: wbpcode <[REDACTED_EMAIL]>
-
-**File**: `source/extensions/dynamic_modules/abi/abi.h` (modified, +36/-1)
+**File**: `mobile/test/common/integration/client_integration_test.cc` (modified, +6/-0)
 ```diff
-@@ -3276,6 +3276,9 @@ void envoy_dynamic_module_callback_http_add_custom_flag(
-  * HTTP filter scheduler. The scheduler is used to dispatch HTTP filter operations from any thread
-  * including the ones managed by the module.
-  *
-+ * This must only be called on the worker thread that processes the request, i.e. from within the
-+ * HTTP filter callbacks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param filter_envoy_ptr is the pointer to the DynamicModuleHttpFilter object of the
-  * corresponding HTTP filter.
-  * @return envoy_dynamic_module_type_http_filter_scheduler_module_ptr is the pointer to the
-@@ -3327,6 +3330,9 @@ void envoy_dynamic_module_callback_http_filter_scheduler_delete(
-  * configuration operations to the main thread from any thread including the ones managed by the
-  * module.
-  *
-+ * This must only be called on the main thread, e.g. during the filter config creation or from the
-+ * main thread hooks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param filter_config_envoy_ptr is the pointer to the DynamicModuleHttpFilterConfig object.
-  * @return envoy_dynamic_module_type_http_filter_config_scheduler_module_ptr is the pointer to the
-  * created HTTP filter configuration scheduler.
-@@ -5929,6 +5935,9 @@ bool envoy_dynamic_module_callback_network_filter_above_high_watermark(
-  * new network filter scheduler. The scheduler is used to dispatch network filter operations from
-  * any thread including the ones managed by the module.
-  *
-+ * This must only be called on the worker thread that processes the connection, i.e. from within
-+ * the network filter callbacks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param filter_envoy_ptr is the pointer to the DynamicModuleNetworkFilter object of the
-  * corresponding network filter.
-  * @return envoy_dynamic_module_type_network_filter_scheduler_module_ptr is the pointer to the
-@@ -5981,6 +5990,9 @@ void envoy_dynamic_module_callback_network_filter_scheduler_delete(
-  * filter configuration operations to the main thread from any thread including the ones managed by
-  * the module.
-  *
-+ * This must only be called on the main thread, e.g. during the filter config creation or from the
-+ * main thread hooks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param filter_config_envoy_ptr is the pointer to the DynamicModuleNetworkFilterConfig object.
-  * @return envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr is the pointer to
-  * the created network filter configuration scheduler.
-@@ -7318,6 +7330,9 @@ envoy_dynamic_module_callback_listener_filter_http_callout(
-  * new listener filter scheduler. The scheduler is used to dispatch listener filter operations from
-  * any thread including the ones managed by the module.
-  *
-+ * This must only be called on the worker thread that processes the connection, i.e. from within
-+ * the listener filter callbacks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param filter_envoy_ptr is the pointer to the DynamicModuleListenerFilter object of the
-  * corresponding listener filter.
-  * @return envoy_dynamic_module_type_listener_filter_scheduler_module_ptr is the pointer to the
-@@ -7370,6 +7385,9 @@ void envoy_dynamic_module_callback_listener_filter_scheduler_delete(
-  * filter configuration operations to the main thread from any thread including the ones managed by
-  * the module.
-  *
-+ * This must only be called on the main thread, e.g. during the filter config creation or from the
-+ * main thread hooks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param filter_config_envoy_ptr is the pointer to the DynamicModuleListenerFilterConfig object.
-  * @return envoy_dynamic_module_type_listener_filter_config_scheduler_module_ptr is the pointer to
-  * the created listener filter configuration scheduler.
-@@ -10182,6 +10200,9 @@ void envoy_dynamic_module_on_bootstrap_extension_xds_update(
-  * bootstrap extension configuration operations to the main thread from any thread including the
-  * ones managed by the module.
-  *
-+ * This must only be called on the main thread, e.g. during the bootstrap extension config creation
-+ * or from the main thread hooks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param extension_config_envoy_ptr is the pointer to the DynamicModuleBootstrapExtensionConfig
-  * object.
-  * @return envoy_dynamic_module_type_bootstrap_extension_config_scheduler_module_ptr is the pointer
-@@ -12641,6 +12662,9 @@ uint32_t envoy_dynamic_module_callback_cluster_lb_get_locality_weight(
-  * envoy_dynamic_module_callback_cluster_scheduler_new creates a new scheduler for the given
-  * cluster. The scheduler allows the module to dispatch events to the main thread from any thread.
-  *
-+ * This must only be called on the main thread, e.g. during the cluster creation or from the main
-+ * thread hooks. Only the returned scheduler can be used from any thread.
-+ *
-  * @param clus
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/bootstrap.go` (modified, +2/-1)
-```diff
-@@ -15,7 +15,8 @@ type BootstrapExtensionConfigHandle interface {
- 	SignalInitComplete()
+@@ -187,6 +187,10 @@ class ClientIntegrationTest : public BaseClientIntegrationTest,
+     if (upstream_connection_) {
+       ASSERT_TRUE(upstream_connection_->close());
+       ASSERT_TRUE(upstream_connection_->waitForDisconnect());
++      // A callback that was posted to the thread of the connection (eg `encodeResetStream()`)
++      // can still be running when the disconnect that it caused is seen here. Wait for it to
++      // complete before the connection is destroyed.
++      ASSERT_TRUE(upstream_connection_->waitForNoPost());
+       upstream_connection_.reset();
+     }
+     BaseClientIntegrationTest::TearDown();
+@@ -1427,6 +1431,7 @@ TEST_P(ClientIntegrationTest, CancelDuringResponse) {
+   if (getCodecType() == Http::CodecType::HTTP3) {
+     ASSERT_TRUE(upstream_connection_->close());
+     ASSERT_TRUE(upstream_connection_->waitForDisconnect());
++    ASSERT_TRUE(upstream_connection_->waitForNoPost());
+     upstream_connection_.reset();
+     ASSERT_TRUE(
+         waitForCounter("http3.upstream.tx.quic_connection_close_error_code_QUIC_NO_ERROR", Ge(1)));
+@@ -1896,6 +1901,7 @@ TEST_P(ClientIntegrationTest, HttpsWithEarlyData) {
+   // Close connection to force reconnect and use session ticket
+   ASSERT_TRUE(upstream_connection_->close());
+   ASSERT_TRUE(upstream_connection_->waitForDisconnect());
++  ASSERT_TRUE(upstream_connection_->waitForNoPost());
+   upstream_connection_.reset();
+   ASSERT_TRUE(waitForCounter("cluster.base.upstream_cx_destroy", Ge(old_upstream_cx_destroy + 1)));
  
- 	// GetScheduler returns a scheduler whose tasks run on the main thread. Obtain it
--	// on the main thread; Schedule may then be called from any goroutine. Tasks that
-+	// strictly on the main thread (e.g. during Create); Schedule may then be called from any
-+	// goroutine. Tasks that
- 	// have not run when the configuration is destroyed are discarded, and scheduling
- 	// after destruction is a no-op.
- 	GetScheduler() Scheduler
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/cluster.go` (modified, +4/-2)
-```diff
-@@ -20,8 +20,10 @@ type ClusterHandle interface {
- 	// drops the call and the cluster stays warming.
- 	PreInitComplete()
- 
--	// GetScheduler returns a scheduler for main-thread tasks. Obtain it on the
--	// main thread before sharing it with goroutines or worker callbacks. Acquire
-+	// GetScheduler returns a scheduler for main-thread tasks. It MUST only be
-+	// called on the main thread; but then the returned Scheduler can be used
-+	// from any thread. Obtain it on the main thread before sharing it with
-+	// goroutines or worker callbacks. Acquire
- 	// it in OnInit for compatibility with hosts that establish native cluster
- 	// ownership after ClusterConfig.Create returns. Envoy discards pending tasks
- 	// at destruction and ignores later scheduling attempts.
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/http.go` (modified, +6/-5)
-```diff
-@@ -522,9 +522,9 @@ type HttpFilterHandle interface {
- 	// GetScheduler retrieves the scheduler related to this stream plugin for asynchronous
- 	// operations.
- 	//
--	// NOTE: This MUST only be called during OnRequest* or OnResponse* callbacks. But then the
--	// returned Scheduler can be used later even outside of the callbacks and even at other
--	// threads.
-+	// NOTE: This MUST only be called on the worker thread that processes the request, i.e. during
-+	// OnRequest* or OnResponse* callbacks. But then the returned Scheduler can be used later even
-+	// outside of the callbacks and even at other threads.
- 	GetScheduler() Scheduler
- 
- 	// Log will log the given message via the host environment's logging mechanism.
-@@ -697,8 +697,9 @@ type HttpFilterConfigHandle interface {
- 	ResetHttpStream(streamID uint64)
- 
- 	// GetScheduler retrieves a scheduler for deferred task execution in the config context.
--	// This should be called only during the plugin configuration phase, and the returned
--	// Scheduler can be used later even outside of the callbacks and at other threads.
-+	// This MUST only be called on the main thread, e.g. during the plugin configuration phase.
-+	// But then the returned Scheduler can be used later even outside of the callbacks and at
-+	// other threads.
- 	GetScheduler() Scheduler
- 
- 	// RecordHistogramValue records the given value to the histogram metric. The order and
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/listener_base.go` (modified, +8/-0)
-```diff
-@@ -149,6 +149,10 @@ type ListenerFilterHandle interface {
- 	IncrementCounterValue(id MetricID, value uint64) MetricsResult
- 
- 	// GetScheduler returns a scheduler bound to this listener filter's worker thread.
-+	//
-+	// NOTE: This MUST only be called on the worker thread that processes the connection, i.e.
-+	// during listener filter callbacks. But then the returned Scheduler can be used later even
-+	// outside of the callbacks and at other threads.
- 	GetScheduler() Scheduler
- 	// GetWorkerIndex returns the Envoy worker index for this listener filter instance.
- 	GetWorkerIndex() uint32
-@@ -183,6 +187,10 @@ type ListenerFilterConfigHandle interface {
- 	RecordHistogramValue(id MetricID, value uint64) MetricsResult
- 
- 	// GetScheduler returns a scheduler bound to the config context.
-+	//
-+	// NOTE: This MUST only be called on the main thread, e.g. during the plugin configuration
-+	// phase. But then the returned Scheduler can be used later even outside of the callbacks and
-+	// at other threads.
- 	GetScheduler() Scheduler
- 	// GetLoadShedPoint returns a load shed point of the overload manager by name, to shed load at
- 	// the plugin's own point of the connection processing. It returns nil if the overload manager
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/network_base.go` (modified, +6/-4)
-```diff
-@@ -295,8 +295,9 @@ type NetworkFilterHandle interface {
- 	// GetScheduler retrieves the scheduler related to this network filter for asynchronous
- 	// operations.
- 	//
--	// NOTE: This MUST only be called during network filter callbacks. But then the returned
--	// Scheduler can be used later even outside of the callbacks and at other threads.
-+	// NOTE: This MUST only be called on the worker thread that processes the connection, i.e.
-+	// during network filter callbacks. But then the returned Scheduler can be used later even
-+	// outside of the callbacks and at other threads.
- 	GetScheduler() Scheduler
- 
- 	// GetWorkerIndex returns the worker index assigned to the current filter instance.
-@@ -340,8 +341,9 @@ type NetworkFilterConfigHandle interface {
- 	RecordHistogramValue(id MetricID, value uint64) MetricsResult
- 
- 	// GetScheduler retrieves a scheduler for deferred task execution in the config context.
--	// This should be called only during the plugin configuration phase, and the returned
--	// Scheduler can be used later even outside of the callbacks and at other threads.
-+	// This MUST only be called on the main thread, e.g. during the plugin configuration phase.
-+	// But then the returned Scheduler can be used later even outside of the callbacks and at
-+	// other threads.
- 	GetScheduler() Scheduler
- 
- 	// GetLoadShedPoint returns a load shed point of the overload manager by name, to shed load at
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/go/shared/stats_sink.go` (modified, +2/-2)
-```diff
-@@ -134,7 +134,7 @@ type StatSinkHandle interface {
- 	// GetScheduler returns a scheduler whose scheduled functions run on the main
- 	// thread. A sink that aggregates metrics off the main thread, for example on a
- 	// goroutine started from OnFlush, uses it to publish results with SetGauge. It
--	// must be called while the sink is being created, from
--	// StatSinkConfigFactory.Create.
-+	// MUST only be called on the main thread while the sink is being created, from
-+	// StatSinkConfigFactory.Create. The returned Scheduler can then be used from any thread.
- 	GetScheduler() Scheduler
- }
-```
-
-**File**: `source/extensions/dynamic_modules/sdk/rust/src/abi.rs` (modified, +36/-1)
-```diff
-@@ -3482,6 +3482,9 @@ unsafe extern "C" {
-  HTTP filter scheduler. The scheduler is used to dispatch HTTP filter operations from any thread
-  including the ones managed by the module.
- 
-+ This must only be called on the worker thread that processes the request, i.e. from within the
-+ HTTP filter callbacks. Only the returned scheduler can be used from any thread.
-+
-  @param filter_envoy_ptr is the pointer to the DynamicModuleHttpFilter object of the
-  corresponding HTTP filter.
-  @return envoy_dynamic_module_type_http_filter_scheduler_module_ptr is the pointer to the
-@@ -3535,6 +3538,9 @@ unsafe extern "C" {
-  configuration operations to the main thread from any thread including the ones managed by the
-  module.
- 
-+ This must only be called on the main thread, e.g. during the filter config creation or from the
-+ main thread hooks. Only the returned scheduler can be used from any thread.
-+
-  @param filter_config_envoy_ptr is the pointer to the DynamicModuleHttpFilterConfig object.
-  @return envoy_dynamic_module_type_http_filter_config_scheduler_module_ptr is the pointer to the
-  created HTTP filter configuration scheduler.
-@@ -6283,6 +6289,9 @@ unsafe extern "C" {
-  new network filter scheduler. The scheduler is used to dispatch network filter operations from
-  any thread including the ones managed by the module.
- 
-+ This must only be called on the worker thread that processes the connection, i.e. from within
-+ the network filter callbacks. Only the returned scheduler can be used from any thread.
-+
-  @param filter_envoy_ptr is the pointer to the DynamicModuleNetworkFilter object of the
-  corresponding network filter.
-  @return envoy_dynamic_module_type_network_filter_scheduler_module_ptr is the pointer to the
-@@ -6337,6 +6346,9 @@ unsafe extern "C" {
-  filter configuration operations to the main thread from any thread including the ones managed by
-  the module.
- 
-+ This must only be called on the main thread, e.g. during the filter config creation or from the
-+ main thread hooks. Only the returned scheduler can be used from any thread.
-+
-  @param filter_config_envoy_ptr is the pointer to the DynamicModuleNetworkFilterConfig object.
-  @return envoy_dynamic_module_type_network_filter_config_scheduler_module_ptr is the pointer to
-  the created network filter configuration scheduler.
-@@ -7729,6 +7741,9 @@ unsafe extern "C" {
-  new listener filter scheduler. The scheduler is used to dispatch listener filter operations from
-  any thread including the ones managed by the module.
- 
-+ This must only be called on the worker thread that processes the connection, i.e. from within
-+ the listener filter callbacks. Only the returned scheduler can be used from any thread.
-+
-  @param filter_envoy_ptr is the pointer to the DynamicModuleListenerFilter object of the
-  corresponding listener filter.
-  @return envoy_dynamic_module_type_listener_filter_scheduler_module_ptr is the pointer to the
-@@ -7783,6 +7798,9 @@ unsafe extern "C" {
-  filter configuration operations to the main thread from any thread including the ones managed by
-  the module.
- 
-+ This must only be called on the main thread, e.g. during the filter config creation or from the
-+ main thread hooks. Only the returned scheduler can be used from any thread.
-+
-  @param filter_config_envoy_ptr is the pointer to the DynamicModuleListenerFilterConfig object.
-  @return envoy_dynamic_module_type_listener_filter_config_scheduler_module_ptr is the pointer to
-  the created listener filter configuration scheduler.
-@@ -10572,6 +10590,9 @@ unsafe extern "C" {
-  bootstrap extension configuration operations to the main thread from any thread including the
-  ones managed by the module.
- 
-+ This must only be called on the main thread, e.g. during the bootstrap extension config creation
-+ or from the main thread hooks. Only the returned scheduler can be used from any thread.
-+
-  @param extension_config_envoy_ptr is the pointer to the DynamicModuleBootstrapExtensionConfig
-  object.
-  @return envoy_dynamic_module_type_bootstrap_extension_config_scheduler_module_ptr is the pointer
-@@ -13052,6 +13073,9 @@ unsafe extern "C" {
-     /** envoy_dynamic_module_callback_cluster_scheduler_new creates a new scheduler for the given
-  cluster. The scheduler allows the module to dispatch events to the main thread from any thread.
- 
-+ This must only be called on the main thread, e.g. during the cluster creation or from the main
-+ thread hooks. Only the returned scheduler can be used from any thread.
-+
-  @param cluster_envoy_ptr is the pointer to the Envoy cluster.
-  @return envoy_dynamic_module_type_cluster_scheduler_module_ptr is the pointer to the scheduler.
-  The module is responsible for deleting the scheduler via
-@@ -16075,6 +16099,9 @@ unsafe extern "C" {
-  selector configuration on the main thread from any thread, including the ones managed by the
-  module.
- 
-+ This must only be called on the main thread, e.g. during the certificate selector config creation
-+ or from the main thread hooks. Only
 ```
 
 ---
 
-### Incident Patch 2: `4bc24ca6` (2026-11-27)
-**Commit Message**: docs: fix duplicate words in HTTP conn manager and fault filter docs (#49650)
+### Incident Patch 2: `685d26a9` (2026-12-01)
+**Commit Message**: xds: Fix a crash on shutdown with xDS failover (#49741)
 
-## Description
+`GrpcMuxFailover` established the stream to the failover source from the
+callback of the primary stream that observes its second consecutive
+failure.
 
-Fixed two duplicate word typos in RST documentation files.
+When Envoy is shut down with a stream to the primary open, after a
+failure of the primary and before the primary responded, the stream is
+closed as the connection pools of the thread local cluster manager are
+destroyed. That is the second failure, and establishing the failover
+stream (`AsyncStreamImpl::initialize()`) then looks up the thread local
+cluster while it is being destroyed, and crashes.
 
-### Changes
+The failover stream is now established from a timer, as the other
+reconnections are, and not from the callback.
 
-- `docs/root/configuration/http/http_conn_man/stats.rst`: `counters that
-that lazily` → `counters that are lazily` (also adds the missing verb
-`are`)
-- `docs/root/configuration/http/http_filters/fault_filter.rst`: `Envoy
-will will inject` → `Envoy will inject`
+Found while reproducing a flake of `xds_failover_integration_test`
+(#49740), where one run in ~3000 segfaulted in
+`InitialResourceVersionsSentAfterAdsReplacementAndFailure` with
+`EnvoyGrpc`, which ends in this state and races the shutdown of the
+server with the close of its connection:
 
-Both are documentation-only changes with no impact on code or behavior.
+```
+#1: Envoy::Grpc::AsyncStreamImpl::initialize()
+#2: Envoy::Grpc::AsyncClientImpl::startRaw()
+#4: Envoy::Config::GrpcStream<>::establishNewStream()
+#5: Envoy::Config::GrpcStream<>::onRemot
 
-Signed-off-by: ag6393163475-lab <[REDACTED_EMAIL]>
-
-**File**: `docs/root/configuration/http/http_conn_man/stats.rst` (modified, +1/-1)
+**File**: `changelogs/current/bug_fixes/xds__failover-crash-on-shutdown.rst` (added, +4/-0)
 ```diff
-@@ -128,7 +128,7 @@ HTTP/3 statistics with the form of ``http3.downstream.<stat_prefix>.``:
-    :widths: 1, 1, 2
- 
-    ``<tx/rx>.quic_connection_close_error_code_<error_code>``, Counter, A collection of counters that are lazily initialized to record each quic connection close error code that's present.
--   ``<tx/rx>.quic_reset_stream_error_code_<error_code>``, Counter, A collection of counters that that lazily initialized to record quic stream reset error codes.
-+   ``<tx/rx>.quic_reset_stream_error_code_<error_code>``, Counter, A collection of counters that are lazily initialized to record quic stream reset error codes.
- 
- 
- .. _config_http_conn_man_stats_per_codec:
+@@ -0,0 +1,4 @@
++Fixed a crash on shutdown when xDS failover is configured, and Envoy is shut down with a stream to the
++primary xDS source open, after a failure to connect to the primary and before the primary responded. The
++stream to the failover source is no longer established from the callback that observes the failure of
++the stream to the primary.
 ```
 
-**File**: `docs/root/configuration/http/http_filters/fault_filter.rst` (modified, +1/-1)
+**File**: `source/extensions/config_subscription/grpc/grpc_mux_failover.h` (modified, +18/-1)
 ```diff
-@@ -179,7 +179,7 @@ fault.http.delay.fixed_duration_ms
-   <envoy_v3_api_field_extensions.filters.http.fault.v3.HTTPFault.delay>`.
+@@ -77,6 +77,7 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
+                       "experimental and may be modified in future Envoy versions!");
+       // Only create the retry timer if failover is supported.
+       complete_retry_timer_ = dispatcher.createTimer([this]() -> void { retryConnections(); });
++      failover_connect_timer_ = dispatcher.createTimer([this]() -> void { connectToFailover(); });
+       failover_callbacks_ = std::make_unique<FailoverGrpcStreamCallbacks>(*this);
+       GrpcStreamCreator& failover_stream_creator_ref = failover_stream_creator.value();
+       failover_grpc_stream_ = std::move(failover_stream_creator_ref(failover_callbacks_.get()));
+@@ -93,6 +94,7 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
+     // is already established or in the process of being established.
+     if (complete_retry_timer_) {
+       complete_retry_timer_->disableTimer();
++      failover_connect_timer_->disableTimer();
+     }
+     // If already connected to one of the source, return.
+     if (connection_state_ == ConnectionState::ConnectedToPrimary ||
+@@ -205,6 +207,12 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
+     primary_grpc_stream_->establishNewStream();
+   }
  
- fault.http.max_active_faults
--  The maximum number of active faults (of all types) that Envoy will will inject via the fault
-+  The maximum number of active faults (of all types) that Envoy will inject via the fault
-   filter. This can be used in cases where it is desired that faults are 100% injected,
-   but the user wants to avoid a situation in which too many unexpected concurrent faulting requests
-   cause resource constraint issues. If not specified, the :ref:`max_active_faults
-```
-
----
-
-### Incident Patch 3: `e8c2ebfb` (2026-11-27)
-**Commit Message**: Fix test symbolizer initialization on Windows (#49646)
-
-Risk Level: low
-Testing: unit tests
-Docs Changes: no
-Release Notes: no
-Platform Specific Features: windows only
-
-Signed-off-by: Yan Avlasov <[REDACTED_EMAIL]>
-
-**File**: `test/test_common/environment.cc` (modified, +18/-1)
-```diff
-@@ -217,9 +217,26 @@ void TestEnvironment::initializeTestMain(char* program_name) {
-   WSADATA wsa_data;
-   const WORD version_requested = MAKEWORD(2, 2);
-   RELEASE_ASSERT(WSAStartup(version_requested, &wsa_data) == 0, "");
--#endif
- 
-+  // SymInitialize(), called by absl::InitializeSymbolizer(), fails when the executable path is 256
-+  // characters or longer, and absl treats that failure as fatal. Test binaries started from a
-+  // runfiles tree (for example by envoy_benchmark_test) can have paths that long, so skip the
-+  // symbolizer for them; stack traces then show addresses instead of symbol names.
-+  constexpr DWORD kMaxSymbolizerPathLength = 255;
-+  std::vector<wchar_t> module_path(32768);
-+  const DWORD module_path_length =
-+      GetModuleFileNameW(nullptr, module_path.data(), static_cast<DWORD>(module_path.size()));
-+  if (module_path_length > kMaxSymbolizerPathLength) {
-+    std::cerr << "Not initializing the symbolizer: the executable path is " << module_path_length
-+              << " characters long, over the " << kMaxSymbolizerPathLength
-+              << " characters SymInitialize() supports. Stack traces will not show symbol names."
-+              << std::endl;
-+  } else {
-+    absl::InitializeSymbolizer(program_name);
++  // Connects to the failover, after the primary failed to establish a connection.
++  void connectToFailover() {
++    ASSERT(connection_state_ == ConnectionState::ConnectingToFailover);
++    failover_grpc_stream_->establishNewStream();
 +  }
-+#else
-   absl::InitializeSymbolizer(program_name);
-+#endif
++
+ private:
+   friend class GrpcMuxFailoverTest;
  
- #ifdef ENVOY_HANDLE_SIGNALS
-   // Enabled by default. Control with "bazel --define=signal_trace=disabled"
+@@ -248,7 +256,10 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
+             parent_.grpc_mux_callbacks_.onEstablishmentFailure(parent_.previously_connected_to_ ==
+                                                                ConnectedTo::Failover);
+             parent_.connection_state_ = ConnectionState::ConnectingToFailover;
+-            parent_.failover_grpc_stream_->establishNewStream();
++            // The failover stream is established from a timer, and not from this callback of
++            // the primary stream: the primary stream can be closed where a stream cannot be
++            // created, e.g. when its connection is closed as the server shuts down.
++            parent_.failover_connect_timer_->enableTimer(std::chrono::milliseconds(0));
+             return;
+           }
+         }
+@@ -408,6 +419,7 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
+       primary_grpc_stream_->closeStream();
+     } else if (connectingToOrConnectedToFailover()) {
+       ENVOY_LOG_MISC(debug, "Intentionally closing the failover gRPC stream");
++      failover_connect_timer_->disableTimer();
+       failover_grpc_stream_->closeStream();
+     }
+   }
+@@ -429,6 +441,11 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
+   // initialized when failover is supported.
+   Event::TimerPtr complete_retry_timer_{nullptr};
+ 
++  // A timer that is used to connect to the failover after the primary failed,
++  // so that it is not done from a callback of the primary stream. Only
++  // initialized when failover is supported.
++  Event::TimerPtr failover_connect_timer_{nullptr};
++
+   enum class ConnectionState {
+     None,
+     ConnectingToPrimary,
 ```
 
-**File**: `tools/spelling/spelling_dictionary.txt` (modified, +2/-0)
+**File**: `test/extensions/config_subscription/grpc/grpc_mux_failover_test.cc` (modified, +90/-10)
 ```diff
-@@ -560,6 +560,7 @@ SUBCOMMAND
- SVG
- SVID
- SXG
-+Sym
- Symbolizer
- TBD
- TCLAP
-@@ -1571,6 +1572,7 @@ superroot
- superset
- supportability
- svc
-+symbolizer
- symlink
- symlinked
- symlinks
+@@ -145,15 +145,20 @@ class GrpcMuxFailoverTest : public testing::Test {
+ 
+   GrpcMuxFailoverTest()
+       // The GrpcMuxFailover test uses a the GrpcMuxFailover with mocked GrpcStream objects.
+-      : timer_(new Event::MockTimer()),
++      : timer_(new Event::MockTimer()), failover_connect_timer_(new Event::MockTimer()),
+         primary_stream_owner_(std::make_unique<MockGrpcStream<RequestType, ResponseType>>()),
+         failover_stream_owner_(std::make_unique<MockGrpcStream<RequestType, ResponseType>>()),
+         primary_stream_(*primary_stream_owner_), failover_stream_(*failover_stream_owner_) {
+-    // Overwrite the timer and keep the callback to emulate its invocations later.
+-    EXPECT_CALL(dispatcher_, createTimer_(_)).WillOnce([this](Event::TimerCb timer_cb) {
+-      timer_cb_ = timer_cb;
+-      return timer_;
+-    });
++    // Overwrite the timers and keep the callbacks to emulate their invocations later.
++    EXPECT_CALL(dispatcher_, createTimer_(_))
++        .WillOnce([this](Event::TimerCb timer_cb) {
++          timer_cb_ = timer_cb;
++          return timer_;
++        })
++        .WillOnce([this](Event::TimerCb timer_cb) {
++          failover_connect_timer_cb_ = timer_cb;
++          return failover_connect_timer_;
++        });
+     grpc_mux_failover_ = std::make_unique<GrpcMuxFailover<RequestType, ResponseType>>(
+         /*primary_stream_creator=*/
+         [this](GrpcStreamCallbacks<ResponseType>* callbacks)
+@@ -170,6 +175,20 @@ class GrpcMuxFailoverTest : public testing::Test {
+         /*grpc_mux_callbacks=*/grpc_mux_callbacks_,
+         /*dispatcher=*/dispatcher_);
+     EXPECT_CALL(*timer_, disableTimer()).Times(testing::AnyNumber());
++    EXPECT_CALL(*failover_connect_timer_, disableTimer()).Times(testing::AnyNumber());
++  }
++
++  // Expects that the failover stream is not established from a callback of the primary stream,
++  // but that the timer that establishes it is enabled.
++  void expectFailoverConnectTimerEnabled() {
++    EXPECT_CALL(failover_stream_, establishNewStream()).Times(0);
++    EXPECT_CALL(*failover_connect_timer_, enableTimer(std::chrono::milliseconds(0), _));
++  }
++
++  // Emulates the expiration of the timer, that should establish the failover stream.
++  void connectToFailoverOnTimer() {
++    EXPECT_CALL(failover_stream_, establishNewStream());
++    failover_connect_timer_cb_();
+   }
+ 
+   // Get to a connecting to primary state.
+@@ -216,8 +235,9 @@ class GrpcMuxFailoverTest : public testing::Test {
+     EXPECT_CALL(primary_stream_, closeStream());
+     EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(false));
+     EXPECT_CALL(primary_stream_, establishNewStream()).Times(0);
+-    EXPECT_CALL(failover_stream_, establishNewStream());
++    expectFailoverConnectTimerEnabled();
+     primary_callbacks_->onEstablishmentFailure(false);
++    connectToFailoverOnTimer();
+   }
+ 
+   // Successfully connect to the failover source.
+@@ -248,6 +268,8 @@ class GrpcMuxFailoverTest : public testing::Test {
+   NiceMock<Event::MockDispatcher> dispatcher_;
+   Event::MockTimer* timer_;
+   Event::TimerCb timer_cb_;
++  Event::MockTimer* failover_connect_timer_;
++  Event::TimerCb failover_connect_timer_cb_;
+ 
+   std::unique_ptr<MockGrpcStream<RequestType, ResponseType>> primary_stream_owner_;
+   std::unique_ptr<MockGrpcStream<RequestType, ResponseType>> failover_stream_owner_;
+@@ -343,8 +365,9 @@ TEST_F(GrpcMuxFailoverTest, AttemptFailoverAfterPrimaryTwoFailures) {
+   EXPECT_CALL(primary_stream_, closeStream());
+   EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(false));
+   EXPECT_CALL(primary_stream_, establishNewStream()).Times(0);
+-  EXPECT_CALL(failover_stream_, establishNewStream());
++  expectFailoverConnectTimerEnabled();
+   primary_callbacks_->onEstablishmentFailure(false);
++  connectToFailoverOnTimer();
+ }
+ 
+ // Validate that starting from the second failure to reach the primary,
+@@ -365,8 +388,9 @@ TEST_F(GrpcMuxFailoverTest, AlternatingBetweenFailoverAndPrimary) {
+       EXPECT_CALL(primary_stream_, closeStream());
+       EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(false));
+       EXPECT_CALL(primary_stream_, establishNewStream()).Times(0);
+-      EXPECT_CALL(failover_stream_, establishNewStream());
++      expectFailoverConnectTimerEnabled();
+       primary_callbacks_->onEstablishmentFailure(false);
++      connectToFailoverOnTimer();
+     } else {
+       // Emulate a failover source failure that will result in an attempt to
+       // connect to the primary. It should close the failover stream, and
+@@ -439,8 +463,9 @@ TEST_F(GrpcMuxFailoverTest, AlternatingPrimaryAndFailoverAttemptsAfterFailoverAv
+       // failover.
+       EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(true));
+       EXPECT_CALL(primary_stream_, establishNewStream()).Times(0);
+-      EXPECT_CALL(failover_stream_, establishNewStream());
++      expectFailoverConnectTimerEnabled();
+       primary_callbacks_->onEstablishmentFailure(true);
++      connectToFailoverOnTimer();
+     }
+   }
+ 
+@
+```
+
+**File**: `test/extensions/config_subscription/grpc/xds_failover_integration_test.cc` (modified, +28/-0)
+```diff
+@@ -369,6 +369,34 @@ TEST_P(XdsFailoverAdsIntegrationTest, StartupPrimaryNotResponding) {
+   validateAllXdsResponsesAndDataplaneRequest(failover_xds_stream_.get());
+ }
+ 
++// Validates that Envoy can be shut down while a stream to the primary is open, after a failure
++// of the primary and before the primary responded. The stream is closed as the server shuts
++// down, which is the second consecutive failure of the primary, and at that point a stream to
++// the failover cannot be established.
++TEST_P(XdsFailoverAdsIntegrationTest, ShutdownWithPrimaryStreamAfterPrimaryFailure) {
++  // With EnvoyGrpc a stream is established using the thread local cluster, which is being
++  // destroyed when the stream is closed.
++  SKIP_IF_GRPC_CLIENT(Grpc::ClientType::GoogleGrpc);
++  initialize();
++
++  // Expect a connection to the primary. Reject the connection immediately.
++  primaryConnectionFailure();
++  ASSERT_TRUE(xds_connection_->waitForDisconnect());
++
++  // The CDS request fails when the primary disconnects. After that fetch the config
++  // dump to ensure that the retry timer kicks in.
++  waitForPrimaryXdsRetryTimer();
++
++  // Expect another connection attempt to the primary. The stream is not responded to.
++  createXdsConnection();
++  ASSERT_TRUE(xds_connection_->waitForNewStream(*dispatcher_, xds_stream_));
++
++  // Shut the server down with the stream open.
++  test_server_.reset();
++  ASSERT_TRUE(xds_connection_->waitForDisconnect());
++  xds_connection_.reset();
++}
++
+ // Validates that when there's a failover defined, and the primary returns a
+ // gRPC failure, then Envoy will use the failover, and will receive a valid config.
+ TEST_P(XdsFailoverAdsIntegrationTest, StartupPrimaryGrpcFailure) {
+```
+
+---
+
+### Incident Patch 3: `94e7f9b9` (2026-12-01)
+**Commit Message**: ci/rbe: Don't throttle building remote actions (#49739)
+
+Commit Message: ci/rbe: Don't throttle building remote actions
+
+Additional Description:
+
+Bazel gates building and uploading each remote action on a semaphore
+sized to the number of cores of the client
+(`--experimental_throttle_remote_action_building`, on by default), and
+holds it across the `findMissingBlobs`/upload round trip to the remote.
+
+CI runs remote execution with `--jobs=200` on 4 core runners, so a cold
+build can only dispatch about 10 actions a second, and most of the job
+slots wait for the semaphore rather than for an executor. This turns the
+throttle off for `--config=remote-exec`.
+
+Measured on the x64 `release.test_only` job (4 core runner):
+
+| | Throttle on | Throttle off |
+|---|---|---|
+| Cold: Bazel wall time | 78.9m | 43.5m |
+| Cold: job time waiting on the semaphore | 288,774s (of 869,038s) | 0s
+|
+| Cold: peak Bazel heap | 3,039MB | 3,052MB |
+| Warm: Bazel elapsed | 413s | 376s |
+| Warm: peak Bazel heap | 2,871MB | 3,010MB |
+
+- Cold, throttle on: the run for #49698 (build image bump),
+[invocation](https://mordenite.cluster.engflow.com/invocation/ab351ef4-d2a9-443e-8b06-8d47beb11793)
+- Cold, throttle off: an
+
+**File**: `ci.bazelrc` (modified, +3/-0)
+```diff
+@@ -56,6 +56,9 @@ common:remote-cache --experimental_remote_downloader=grpcs://mordenite.cluster.e
+ 
+ common:remote-exec --remote_executor=grpcs://mordenite.cluster.engflow.com
+ common:remote-exec --jobs=200
++# Bazel limits building and uploading remote actions to one per client core, and holds that
++# across the round trip to the remote. With few cores and many jobs this starves the executors.
++common:remote-exec --experimental_throttle_remote_action_building=false
+ common:remote-exec --define=engflow_rbe=true
+ common:remote-exec --host_platform=@clang_platform
+ info:remote-exec --host_platform=@platforms//host
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49667** (closed): quic: advertise settings_wt_max_sessions for webtransport (@rafaelgaspar)
-- **PR #49666** (2026-11-28): dynamic_modules: document thread requirements for scheduler creation (@wbpcode)
-- **PR #49662** (2026-11-27): deps: Bump toolshed actions -> actions-v0.4.36 (@dependency-envoy[bot])
-- **PR #49650** (2026-11-27): docs: fix duplicate words in HTTP conn manager and fault filter docs (@ag6393163475-lab)
-- **PR #49647** (2026-11-28): http2: splice the active stream to the front instead of reallocating (@botengyao)
-- **PR #49646** (2026-11-27): Fix test symbolizer initialization on Windows (@yanavlasov)
+- **PR #49759** (2026-12-01): deps: Bump `bazel-registry` -> 8840d10 (+envoy-examples) (@dependency-envoy[bot])
+- **PR #49749** (2026-12-01): mobile/ci: Remove the release validation workflow (@phlax)
+- **PR #49747** (2026-12-01): deps: Bump `bazel-registry` -> 7795bf6 (+envoy_toolshed) (@dependency-envoy[bot])
+- **PR #49746** (2026-12-01): mobile/test: Fix a flake of ClientIntegrationTest in teardown (@phlax)
+- **PR #49745** (closed): [WIP] TEST ONLY: Pin the registry to envoyproxy/bazel-registry#401 (node extracted in an action) (@phlax)
+- **PR #49743** (closed): [WIP] TEST ONLY: Override envoy_toolshed with envoyproxy/toolshed#5668 (wee8 extracted in an action) (@phlax)
 
 ---
 
@@ -1542,39 +1456,26 @@ Signed-off-by: Yan Avlasov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. dynamic_modules: document thread requirements for scheduler creation
+## X. mobile/test: Fix a flake of ClientIntegrationTest in teardown
 
 **RULE**:
-When implementing operations in `source/extensions/dynamic_modules/abi/abi.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mobile/test/common/integration/client_integration_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `47742b1d`: dynamic_modules: document thread requirements for scheduler creation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc354ae8`: mobile/test: Fix a flake of ClientIntegrationTest in teardown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `source/extensions/dynamic_modules/abi/abi.h`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mobile/test/common/integration/client_integration_test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
- * This must only be called on the worker thread that processes the request, i.e. from within the
- * HTTP filter callbacks. Only the returned scheduler can be used from any thread.
- *
- * This must only be called on the main thread, e.g. during the filter config creation or from the
- * main thread hooks. Only the returned scheduler can be used from any thread.
- *
- * This must only be called on the worker thread that processes the connection, i.e. from within
- * the network filter callbacks. Only the returned scheduler can be used from any thread.
- *
- * This must only be called on the main thread, e.g. during the filter config creation or from the
- * main thread hooks. Only the returned scheduler can be used from any thread.
- *
- * This must only be called on the worker thread that processes the connection, i.e. from within
- * the listener filter callbacks. Only the returned scheduler can be used from any thread.
- *
- * This must only be called on the main thread, e.g. during the filter config creation or from the
- * main thread hooks. Only the returned scheduler can be used from any thread.
- *
- * This must only be called on the main thread, e.g. during the bootstrap extension config c
+      // A callback that was posted to the thread of the connection (eg `encodeResetStream()`)
+      // can still be running when the disconnect that it caused is seen here. Wait for it to
+      // complete before the connection is destroyed.
+      ASSERT_TRUE(upstream_connection_->waitForNoPost());
+    ASSERT_TRUE(upstream_connection_->waitForNoPost());
+  ASSERT_TRUE(upstream_connection_->waitForNoPost());
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1584,7 +1485,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `47742b1d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc354ae8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -65,8 +65,8 @@
     "sourceUrl": "https://huggingface.co/zai-org/GLM-5.3",
     "sourceVersion": "hf-zai-org-glm-5.3",
     "license": "Open-Source",
-    "contentHash": "3892e7c121ca86dbdd69388aa5906512115a9b2aa53df3a8a30537dd1474fd0d",
-    "lastHarvestedAt": "2026-11-30T18:55:35.236Z",
+    "contentHash": "dbba9ae5f6ff3c4d6eb3778f697db1b69244946c7d276184405e7a94eae46f1a",
+    "lastHarvestedAt": "2026-12-02T03:52:55.446Z",
     "learningId": "learn-huggingface-zai-org-glm-5-3"
   },
   "hf-mudler-locate-anything.cpp-gguf": {
@@ -6173,10 +6173,10 @@
     "repository": "duckdb/duckdb",
     "platform": "github",
     "sourceUrl": "https://github.com/duckdb/duckdb",
-    "sourceVersion": "06afe915",
+    "sourceVersion": "d1621457",
     "license": "MIT",
-    "contentHash": "26bc880be3fcd629f770aa8c728a19ca766f64ea85545d5cf97c9f412a2e9b8a",
-    "lastHarvestedAt": "2026-11-30T19:15:43.321Z",
+    "contentHash": "eb1a6c0f0667af3866fdb8b1e1e240334b1cd59531de5c7ff719a6be879dd28b",
+    "lastHarvestedAt": "2026-12-02T03:53:11.267Z",
     "learningId": "learn-github-duckdb-duckdb"
   },
   "megh-bari-pattern-craft": {
@@ -6253,10 +6253,10 @@
     "repository": "envoyproxy/envoy",
     "platform": "github",
     "sourceUrl": "https://github.com/envoyproxy/envoy",
-    "sourceVersion": "03868bb4",
+    "sourceVersion": "2dfd2a37",
     "license": "Apache-2.0",
-    "contentHash": "0f5e0f36646634d181f72eed43650a5bfd76b277643597a30d1505405e2971a0",
-    "lastHarvestedAt": "2026-11-30T19:05:58.752Z",
+    "contentHash": "cac91749d5c8c122d3278073ab757e728391dbf0377c6a4ee8a1287d1b39fb6d",
+    "lastHarvestedAt": "2026-12-02T03:53:06.162Z",
     "learningId": "learn-github-envoyproxy-envoy"
   },
   "tursodatabase-limbo": {

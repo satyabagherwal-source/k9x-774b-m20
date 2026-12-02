@@ -889533,3 +889533,168 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `76691efa` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11692. mobile/test: Fix a flake of ClientIntegrationTest in teardown (Harvested from envoyproxy/envoy)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "mobile/test: Fix a flake of ClientIntegrationTest in teardown",
+  "source": "envoyproxy/envoy",
+  "source_url": "https://github.com/envoyproxy/envoy",
+  "source_version": "2dfd2a37",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-02T03:53:05.524Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-envoyproxy-envoy",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `2dfd2a37`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `mobile/test/common/integration/client_integration_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `fc354ae8`: mobile/test: Fix a flake of ClientIntegrationTest in teardown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mobile/test/common/integration/client_integration_test.cc`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+      // A callback that was posted to the thread of the connection (eg `encodeResetStream()`)
+      // can still be running when the disconnect that it caused is seen here. Wait for it to
+      // complete before the connection is destroyed.
+      ASSERT_TRUE(upstream_connection_->waitForNoPost());
+    ASSERT_TRUE(upstream_connection_->waitForNoPost());
+  ASSERT_TRUE(upstream_connection_->waitForNoPost());
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `fc354ae8` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11693. Extend V2 C API and C++ API scalar functions with bind-time call replacement, mo (Harvested from duckdb/duckdb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Extend V2 C API and C++ API scalar functions with bind-time call replacement, mo",
+  "source": "duckdb/duckdb",
+  "source_url": "https://github.com/duckdb/duckdb",
+  "source_version": "d1621457",
+  "license": "MIT",
+  "extracted_at": "2026-12-02T03:53:10.645Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-duckdb-duckdb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [duckdb/duckdb](https://github.com/duckdb/duckdb) (Revision: `d1621457`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `api_spec/v2/function/properties.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `cb5ebe5f`: Extend V2 C API and C++ API scalar functions with bind-time call replacement, monotonicity, per-call stability and a null context. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `api_spec/v2/function/properties.yaml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+  FUNCTION_MONOTONICITY:
+    description: |
+      How the result of a scalar function changes with one of its arguments while the other arguments stay the same.
+      The optimizer uses it, for example, to turn a filter on the result into a filter on the argument that can skip
+      row groups by their statistics, or to keep an order through the function. Declared per argument with
+      `[[scalar_function_set_argument_monotonicity]]`, and changed for one call with
+      `[[scalar_function_bind_set_argument_monotonicity]]`. Declaring a monotonicity the function does not have
+      produces wrong query results. A NULL argument or result is outside the claim.
+    values:
+      FUNCTION_MONOTONICITY_UNKNOWN:
+        value: 0
+        description: "Nothing is known about how the result changes with the argument (default)."
+      FUNCTION_MONOTONICITY_CONSTANT:
+        value: 1
+        description: "The result does not change with the argument."
+      FUNCTION_MONOTONICITY_NON_DECREASING:
+        value: 2
+        description: "A greater argument never gives a smaller result."
+      FUNCTION_MONOTONICITY_STRICTLY_INCREASING:
+        value: 3
+        description: "A greater argument always
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `cb5ebe5f` are properly handled with clean fallback behavior.

@@ -15226,3 +15226,6 @@
 | `CYCLE-20261202-ZFCP` | `2026-12-02T03:43:23.257Z` | `dalance/procs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11689` | Yes (`d6bda9bd...`) |
 | `CYCLE-20261202-ZLJ4` | `2026-12-02T03:43:31.264Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11690` | Yes (`60e90cab...`) |
 | `CYCLE-20261202-ZPI9` | `2026-12-02T03:43:36.417Z` | `dragonflydb/dragonfly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11691` | Yes (`12ae3a99...`) |
+| `CYCLE-20261202-BOUP` | `2026-12-02T03:52:55.441Z` | `zai-org/GLM-5.3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md` | Yes (`dbba9ae5...`) |
+| `CYCLE-20261202-BX4D` | `2026-12-02T03:53:06.157Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11692` | Yes (`cac91749...`) |
+| `CYCLE-20261202-C126` | `2026-12-02T03:53:11.262Z` | `duckdb/duckdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11693` | Yes (`eb1a6c0f...`) |

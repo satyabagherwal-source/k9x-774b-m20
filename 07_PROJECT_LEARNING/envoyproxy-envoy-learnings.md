@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source**: github ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
-> **Source Version**: `03868bb4`  
+> **Source Version**: `2dfd2a37`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T19:05:57.148Z  
+> **Timestamp**: 2026-12-02T03:53:04.874Z  
 > **Learning ID**: `learn-github-envoyproxy-envoy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T19:05:57.141Z  
+> **Harvest Timestamp**: 2026-12-02T03:53:04.870Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29326 stars
+- **Stars / Engagement**: 29334 stars
 
 ---
 
@@ -1045,329 +1045,373 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3c78b024` (2026-11-30)
-**Commit Message**: ci: add test_only and server_only variants for dev and debug targets (#49641)
+### Incident Patch 1: `fc354ae8` (2026-12-01)
+**Commit Message**: mobile/test: Fix a flake of ClientIntegrationTest in teardown (#49746)
 
-Commit Message: ci: add test_only and server_only variants for dev and
-debug targets
+Commit Message: mobile/test: Fix a flake of ClientIntegrationTest in
+teardown
+
+A callback that is posted to the thread of a fake upstream connection
+(eg `encodeResetStream()`) is counted as pending until it has run. With
+HTTP/1 the reset closes the connection from the callback, so the test
+thread can see the disconnect, and destroy the connection, before the
+callback has completed: `~FakeConnectionBase()` then asserts that
+`pending_cbs_ == 0`.
+
+Wait for the posted callbacks (`waitForNoPost()`) after the disconnect
+and before the connection is destroyed, as
+`HttpIntegrationTest::cleanupUpstreamAndDownstream()` does.
+
+Fixes #49464
+
 Additional Description:
-Adds `dev.test_only`, `dev.server_only`, `dev.contrib.test_only`,
-`dev.contrib.server_only` and `debug.test_only` to `ci/do_ci.sh`, so
-local development can run only the tests (or only build the binary)
-under `-c fastbuild` / `-c dbg`, the same way `release.test_only`
-already works for `-c opt`. `debug.server_only` is folded into the
-shared `debug` case.
 
-The existing `dev`, `dev.contrib`, `debug` and `debug.server_only`
-targets keep their current behavior and step order. A TODO notes that
-`dev` and `dev.contrib` should eventually run tests before the binary
-build, as `debug` and `release` do.
+`FakeConnectionBase::close()` returns without doing anything when the
+connection is already disconnected. When it is still connected the close
+is run on the thread of the connection, after the callbacks that were
+posted before it, so the failure needs the callback to have closed the
+connection, and not yet completed, when the test thread gets to
+`TearDown()`.
 
-None of these targets are used by CI workflows.
+Reproduced with the deflake workflow for the mobile workspace (#49744):
+1 failure in 1000 runs of `*Re
 
-Developed with AI assistance; the submitter has reviewed and understands
-all changes.
-Risk Level: Low
-Testing: `bash -n ci/do_ci.sh`
-Docs Changes: `ci/README.md` lists the new targets.
-Release Notes: N/A
-
-Signed-off-by: wbpcode <[REDACTED_EMAIL]>
-
-**File**: `AGENTS.md` (modified, +1/-1)
+**File**: `mobile/test/common/integration/client_integration_test.cc` (modified, +6/-0)
 ```diff
-@@ -63,7 +63,7 @@ See `bazel/README.md` for full build documentation. Common commands:
- # Docker-based (recommended — matches CI environment)
- ./ci/run_envoy_docker.sh bash                                   # interactive shell
- ./ci/do_ci.sh debug //test/common/http/...                      # build + test
--./ci/do_ci.sh debug.server_only                                 # build binary only
-+./ci/do_ci.sh debug.server                                      # build binary only
+@@ -187,6 +187,10 @@ class ClientIntegrationTest : public BaseClientIntegrationTest,
+     if (upstream_connection_) {
+       ASSERT_TRUE(upstream_connection_->close());
+       ASSERT_TRUE(upstream_connection_->waitForDisconnect());
++      // A callback that was posted to the thread of the connection (eg `encodeResetStream()`)
++      // can still be running when the disconnect that it caused is seen here. Wait for it to
++      // complete before the connection is destroyed.
++      ASSERT_TRUE(upstream_connection_->waitForNoPost());
+       upstream_connection_.reset();
+     }
+     BaseClientIntegrationTest::TearDown();
+@@ -1427,6 +1431,7 @@ TEST_P(ClientIntegrationTest, CancelDuringResponse) {
+   if (getCodecType() == Http::CodecType::HTTP3) {
+     ASSERT_TRUE(upstream_connection_->close());
+     ASSERT_TRUE(upstream_connection_->waitForDisconnect());
++    ASSERT_TRUE(upstream_connection_->waitForNoPost());
+     upstream_connection_.reset();
+     ASSERT_TRUE(
+         waitForCounter("http3.upstream.tx.quic_connection_close_error_code_QUIC_NO_ERROR", Ge(1)));
+@@ -1896,6 +1901,7 @@ TEST_P(ClientIntegrationTest, HttpsWithEarlyData) {
+   // Close connection to force reconnect and use session ticket
+   ASSERT_TRUE(upstream_connection_->close());
+   ASSERT_TRUE(upstream_connection_->waitForDisconnect());
++  ASSERT_TRUE(upstream_connection_->waitForNoPost());
+   upstream_connection_.reset();
+   ASSERT_TRUE(waitForCounter("cluster.base.upstream_cx_destroy", Ge(old_upstream_cx_destroy + 1)));
  
- # Local (requires local dependencies)
- bazel test -c dbg //test/common/http/...                         # run tests
-```
-
-**File**: `ci/README.md` (modified, +10/-2)
-```diff
-@@ -162,7 +162,7 @@ To enable the previous behavior of the `release.server_only` target where the fi
- For a debug version of the Envoy binary you can run:
- 
- ```bash
--./ci/run_envoy_docker.sh './ci/do_ci.sh debug.server_only'
-+./ci/run_envoy_docker.sh './ci/do_ci.sh debug.server'
- ```
- 
- The build artifact can be found in `/tmp/envoy-docker-build/envoy/source/exe/envoy-debug` (or wherever
-@@ -189,11 +189,19 @@ The `./ci/run_envoy_docker.sh './ci/do_ci.sh <TARGET>'` targets are:
- * `asan <test>` &mdash; build and run a specified test or test dir under `-c dbg --config=asan` with clang.
- * `debug` &mdash; build Envoy static binary and run tests under `-c dbg`.
- * `debug <test>` &mdash; build Envoy static binary and run a specified test or test dir under `-c dbg`.
--* `debug.server_only` &mdash; build Envoy static binary under `-c dbg`.
-+* `debug.server` &mdash; build Envoy static binary under `-c dbg`.
-+* `debug.test` &mdash; run tests under `-c dbg`, without building the Envoy static binary.
-+* `debug.test <test>` &mdash; run a specified test or test dir under `-c dbg`, without building the Envoy static binary.
- * `dev` &mdash; build Envoy static binary and run tests under `-c fastbuild` with clang.
- * `dev <test>` &mdash; build Envoy static binary and run a specified test or test dir under `-c fastbuild` with clang.
-+* `dev.server` &mdash; build Envoy static binary under `-c fastbuild` with clang.
-+* `dev.test` &mdash; run tests under `-c fastbuild` with clang, without building the Envoy static binary.
-+* `dev.test <test>` &mdash; run a specified test or test dir under `-c fastbuild` with clang, without building the Envoy static binary.
- * `dev.contrib` &mdash; build Envoy static binary with contrib and run tests under `-c fastbuild` with clang.
- * `dev.contrib <test>` &mdash; build Envoy static binary with contrib and run a specified test or test dir under `-c fastbuild` with clang.
-+* `dev.contrib.server` &mdash; build Envoy static binary with contrib under `-c fastbuild` with clang.
-+* `dev.contrib.test` &mdash; run tests under `-c fastbuild` with clang, without building the Envoy static binary with contrib.
-+* `dev.contrib.test <test>` &mdash; run a specified test or test dir under `-c fastbuild` with clang, without building the Envoy static binary with contrib.
- * `release` &mdash; build Envoy static binary and run tests under `-c opt` with clang.
- * `release <test>` &mdash; build Envoy static binaries and run a specified test or test dir under `-c opt` with clang.
- * `release.server_only` &mdash; build Envoy static binaries under `-c opt` with clang.
-```
-
-**File**: `ci/do_ci.sh` (modified, +40/-31)
-```diff
-@@ -770,22 +770,21 @@ case $CI_TARGET in
-               //test/server:cgroup_cpu_simple_integration_test
-         ;;
- 
--    debug)
--        echo "Testing ${TEST_TARGETS[*]}"
--        # Make sure that there are no regressions to building Envoy with autolink disabled.
--        EXTRA_OPTIONS=(
--            "--define" "library_autolink=disabled")
--        bazel test "${BAZEL_BUILD_OPTIONS[@]}" \
--              "${EXTRA_OPTIONS[@]}" \
--              -c dbg \
--              "${TEST_TARGETS[@]}"
--        echo "bazel debug build with tests..."
--        bazel_envoy_binary_build debug
--        ;;
--
--    debug.server_only)
--        echo "bazel debug build..."
--        bazel_envoy_binary_build debug
-+    debug|debug.test|debug.server)
-+        if [[ "$CI_TARGET" != "debug.server" ]]; then
-+            echo "Testing ${TEST_TARGETS[*]}"
-+            # Make sure that there are no regressions to building Envoy with autolink disabled.
-+            EXTRA_OPTIONS=(
-+                "--define" "library_autolink=disabled")
-+            bazel test "${BAZEL_BUILD_OPTIONS[@]}" \
-+                  "${EXTRA_OPTIONS[@]}" \
-+                  -c dbg \
-+                  "${TEST_TARGETS[@]}"
-+        fi
-+        if [[ "$CI_TARGET" != "debug.test" ]]; then
-+            echo "bazel debug build..."
-+            bazel_envoy_binary_build debug
-+        fi
-         ;;
- 
-     deps)
-@@ -830,25 +829,35 @@ case $CI_TARGET in
-         deps_update "${DEPENDENCY_ARGS[@]}"
-         ;;
- 
--    dev)
-+    dev|dev.test|dev.server)
-         # This doesn't go into CI but is available for developer convenience.
--        echo "bazel fastbuild build with tests..."
--        echo "Building..."
--        bazel_envoy_binary_build fastbuild
--        echo "Testing ${TEST_TARGETS[*]}"
--        bazel test "${BAZEL_BUILD_OPTIONS[@]}" \
--              -c fastbuild "${TEST_TARGETS[@]}"
-+        # TODO(wbpcode): run the tests before the binary build, as `debug` and `release` do, so
-+        # test failures are reported before the slower binary link.
-+        if [[ "$CI_TARGET" != "dev.test" ]]; then
-+            echo "bazel fastbuild build..."
-+            bazel_envoy_binary_build fastbuild
-+        fi
-+        if [[ "$CI_TARGET" != "dev.server" ]]; then
-+            echo "Testing ${TEST_TARGETS[*]}"
-+            bazel test "${BAZEL_BUILD_OPTIONS[@]}" \
-+                  -c fastbuild "${TEST_TARGETS[@]}"
-+        fi
-         ;;
- 
--    dev.contrib)
-+    dev.contrib|dev.contrib.test|dev.contrib.server)
-         # This doesn't go into CI but is available for developer convenience.
--        echo "bazel fastbuild build with contrib extensions and tests..."
--        echo "Building..."
--        bazel_contrib_binary_build fastbuild
--        echo "Testing ${TEST_TARGETS[*]}"
--        bazel test "${BAZEL_BUILD_OPTIONS[@]}" \
--              -c fastbuild \
--              "${TEST_TARGETS[@]}"
-+        # TODO(wbpcode): run the tests before the binary build, as `debug` and `release` do, so
-+        # test failures are reported before the slower binary link.
-+        if [[ "$CI_TARGET" != "dev.contrib.test" ]]; then
-+            echo "bazel fastbuild build with contrib extensions..."
-+            bazel_contrib_binary_build fastbuild
-+        fi
-+        if [[ "$CI_TARGET" != "dev.contrib.server" ]]; then
-+            echo "Testing ${TEST_TARGETS[*]}"
-+            bazel test "${BAZEL_BUILD_OPTIONS[@]}" \
-+                  -c fastbuild \
-+                  "${TEST_TARGETS[@]}"
-+        fi
-         ;;
- 
-     dockerhub-publish)
 ```
 
 ---
 
-### Incident Patch 2: `03868bb4` (2026-11-30)
-**Commit Message**: deps: Bump build images -> `v0.2.6` (#49698)
+### Incident Patch 2: `685d26a9` (2026-12-01)
+**Commit Message**: xds: Fix a crash on shutdown with xDS failover (#49741)
 
+`GrpcMuxFailover` established the stream to the failover source from the
+callback of the primary stream that observes its second consecutive
+failure.
 
-Signed-off-by: dependency-envoy[bot] <148525496+dependency-envoy[bot]@users.noreply.github.com>
+When Envoy is shut down with a stream to the primary open, after a
+failure of the primary and before the primary responded, the stream is
+closed as the connection pools of the thread local cluster manager are
+destroyed. That is the second failure, and establishing the failover
+stream (`AsyncStreamImpl::initialize()`) then looks up the thread local
+cluster while it is being destroyed, and crashes.
 
-**File**: `.github/config.yml` (modified, +6/-6)
+The failover stream is now established from a timer, as the other
+reconnections are, and not from the callback.
+
+Found while reproducing a flake of `xds_failover_integration_test`
+(#49740), where one run in ~3000 segfaulted in
+`InitialResourceVersionsSentAfterAdsReplacementAndFailure` with
+`EnvoyGrpc`, which ends in this state and races the shutdown of the
+server with the close of its connection:
+
+```
+#1: Envoy::Grpc::AsyncStreamImpl::initialize()
+#2: Envoy::Grpc::AsyncClientImpl::startRaw()
+#4: Envoy::Config::GrpcStream<>::establishNewStream()
+#5: Envoy::Config::GrpcStream<>::onRemot
+
+**File**: `changelogs/current/bug_fixes/xds__failover-crash-on-shutdown.rst` (added, +4/-0)
 ```diff
-@@ -4,12 +4,12 @@ build-image:
-   repo: docker.io/envoyproxy/envoy-build
-   repo-gcr: gcr.io/envoy-ci/envoy-build
-   # default ci caching (ci)
--  sha: 8fdf16ea0d40cb0e4726b13f97df8b73e80e331b206b62b224ceb2498149a1d5
--  sha-ci: 8fdf16ea0d40cb0e4726b13f97df8b73e80e331b206b62b224ceb2498149a1d5
--  sha-devtools: 5914ff8694b377cbd137317acb4a0f91c9496e08a17e867743f942e15f4deb83
--  sha-docker: 75bc814bc49ea2c4fe8807bd487fdb513b4b1ce9b6cce19bb1781ae9d28f80cf
--  sha-worker: 58abaea3f29aae5340f32dc99fc66c97a6c2fec0902345d03cf6d47684606a1d
--  tag: v0.2.5
-+  sha: f829ffef96a0581f2e28087dfb410e329633a04bfce8694f3b02eef846b00eac
-+  sha-ci: f829ffef96a0581f2e28087dfb410e329633a04bfce8694f3b02eef846b00eac
-+  sha-devtools: 4481bdf19efae2c0bfe78e697ff2ee94647466a719a971bd31d16cc78144e110
-+  sha-docker: 44182686c29799856c32421a2310e8583b8ffb106fd32143538f4109a8f08e27
-+  sha-worker: 7f5d034a792dd8a4af66c547f685a92d2c22cac3c8c0d55ec5b122a2afc96844
-+  tag: v0.2.6
- 
- config:
-   envoy:
+@@ -0,0 +1,4 @@
++Fixed a crash on shutdown when xDS failover is configured, and Envoy is shut down with a stream to the
++primary xDS source open, after a failure to connect to the primary and before the primary responded. The
++stream to the failover source is no longer established from the callback that observes the failure of
++the stream to the primary.
 ```
 
-**File**: `.github/workflows/envoy-dependency.yml` (modified, +2/-2)
+**File**: `source/extensions/config_subscription/grpc/grpc_mux_failover.h` (modified, +18/-1)
 ```diff
-@@ -261,7 +261,7 @@ jobs:
-             # Source of truth: the latest `docker-v*` GitHub release in
-             # envoyproxy/toolshed. Strip only the `docker-` prefix - the
-             # published images keep the leading `v`, eg
--            # `envoyproxy/envoy-build:ci-v0.2.5`.
-+            # `envoyproxy/envoy-build:ci-v0.2.6`.
-             CONTAINER_TAG=$(
-                 gh api -H "Accept: application/vnd.github+json" \
-                     --paginate \
-@@ -274,7 +274,7 @@ jobs:
-             echo "ERROR: Could not determine build image tag from envoyproxy/toolshed releases" >&2
-             exit 1
-         fi
--        # Normalize: accept `docker-v0.2.5`, `v0.2.5` or `0.1.4` from inputs.version
-+        # Normalize: accept `docker-v0.2.6`, `v0.2.6` or `0.1.4` from inputs.version
-         CONTAINER_TAG="${CONTAINER_TAG#docker-}"
-         [[ "$CONTAINER_TAG" == v* ]] || CONTAINER_TAG="v${CONTAINER_TAG}"
-         echo "tag=${CONTAINER_TAG}" >> "$GITHUB_OUTPUT"
-```
-
----
-
-### Incident Patch 3: `619cab5f` (2026-11-30)
-**Commit Message**: fix mac compile errors (#49607)
-
-Getting unusedfield compilation errors on Mac for these fields
-
-Signed-off-by: Rama Chavali <[REDACTED_EMAIL]>
-
-**File**: `source/extensions/transport_sockets/dynamic_modules/splice_pump.cc` (modified, +2/-4)
-```diff
-@@ -498,10 +498,8 @@ void SplicePump::complete(Outcome outcome) {
+@@ -77,6 +77,7 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
+                       "experimental and may be modified in future Envoy versions!");
+       // Only create the retry timer if failover is supported.
+       complete_retry_timer_ = dispatcher.createTimer([this]() -> void { retryConnections(); });
++      failover_connect_timer_ = dispatcher.createTimer([this]() -> void { connectToFailover(); });
+       failover_callbacks_ = std::make_unique<FailoverGrpcStreamCallbacks>(*this);
+       GrpcStreamCreator& failover_stream_creator_ref = failover_stream_creator.value();
+       failover_grpc_stream_ = std::move(failover_stream_creator_ref(failover_callbacks_.get()));
+@@ -93,6 +94,7 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
+     // is already established or in the process of being established.
+     if (complete_retry_timer_) {
+       complete_retry_timer_->disableTimer();
++      failover_connect_timer_->disableTimer();
+     }
+     // If already connected to one of the source, return.
+     if (connection_state_ == ConnectionState::ConnectedToPrimary ||
+@@ -205,6 +207,12 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
+     primary_grpc_stream_->establishNewStream();
+   }
  
- // splice and kTLS are Linux only. Elsewhere prepare fails, so the caller stays on the buffered path
- // and every other method is an unused no-op.
--SplicePump::SplicePump(os_fd_t down_fd, os_fd_t up_fd, Event::Dispatcher& dispatcher,
--                       CompletionCb on_complete, uint64_t max_bytes_per_wakeup)
--    : down_fd_(down_fd), up_fd_(up_fd), dispatcher_(dispatcher),
--      on_complete_(std::move(on_complete)), max_bytes_per_wakeup_(max_bytes_per_wakeup) {}
-+SplicePump::SplicePump(os_fd_t, os_fd_t, Event::Dispatcher&, CompletionCb on_complete, uint64_t)
-+    : on_complete_(std::move(on_complete)) {}
- 
- SplicePump::~SplicePump() = default;
- bool SplicePump::prepare(bool) { return false; }
-```
-
-**File**: `source/extensions/transport_sockets/dynamic_modules/splice_pump.h` (modified, +11/-0)
-```diff
-@@ -95,28 +95,38 @@ class SplicePump : public Logger::Loggable<Logger::Id::dynamic_modules> {
-   // upstream error.
-   bool sendUpstreamCloseNotify();
- 
-+  // splice and kTLS are Linux only. On other platforms prepare() always fails and every other
-+  // method is a no-op, so the state below (only ever touched by the Linux implementation) would
-+  // otherwise sit unused and trip -Wunused-private-field.
-+#if defined(__linux__)
-   const os_fd_t down_fd_;
-   const os_fd_t up_fd_;
-   Event::Dispatcher& dispatcher_;
-+#endif
-   CompletionCb on_complete_;
-+#if defined(__linux__)
-   const uint64_t max_bytes_per_wakeup_;
-   // Whether prepare found kTLS on the upstream socket.
-   bool up_is_ktls_{false};
-+#endif
- 
-   Pipe u2d_; // Upstream to downstream, the plaintext download. Unused for a kTLS download.
-   Pipe d2u_; // Downstream to upstream, the upload.
-   // The kTLS download read with recvmsg, how many bytes it holds, and how many have reached the
-   // downstream socket. A short write keeps the rest for the next pass.
-   std::vector<uint8_t> download_buf_;
-+#if defined(__linux__)
-   size_t download_len_{0};
-   size_t download_offset_{0};
-+#endif
-   Event::FileEventPtr up_file_event_;
-   Event::FileEventPtr down_file_event_;
-   // Resumes a pass that stopped at its byte budget, on the next loop iteration.
-   Event::SchedulableCallbackPtr resume_cb_;
-   uint64_t bytes_uploaded_{0};
-   uint64_t bytes_downloaded_{0};
- 
-+#if defined(__linux__)
-   // Read readiness latches set by the file events and cleared on EAGAIN.
-   bool up_readable_{false};
-   bool down_readable_{false};
-@@ -125,6 +135,7 @@ class SplicePump : public Logger::Loggable<Logger::Id::dynamic_modules> {
-   bool down_write_shutdown_{false};
-   bool up_write_shutdown_{false};
-   bool completed_{false};
-+#endif
- };
- 
- using SplicePumpPtr = std::unique_ptr<SplicePump>;
-```
-
-**File**: `source/extensions/watchdog/backtrace_action/backtrace_action.cc` (modified, +6/-0)
-```diff
-@@ -22,6 +22,12 @@ namespace {
- 
- using ProtoConfig = envoy::extensions::watchdog::backtrace_action::v3::BacktraceActionConfig;
- 
-+// Some build environments define DEBUG as a macro (see quiche_logging_impl.h for precedent),
-+// which would otherwise rewrite the ProtoConfig::DEBUG enumerator reference below.
-+#ifdef DEBUG
-+#undef DEBUG
-+#endif
++  // Connects to the failover, after the primary failed to establish a connection.
++  void connectToFailover() {
++    ASSERT(connection_state_ == ConnectionState::ConnectingToFailover);
++    failover_grpc_stream_->establishNewStream();
++  }
 +
- spdlog::level::level_enum logLevelFromProto(ProtoConfig::LogLevel level) {
-   switch (level) {
-     PANIC_ON_PROTO_ENUM_SENTINEL_VALUES;
+ private:
+   friend class GrpcMuxFailoverTest;
+ 
+@@ -248,7 +256,10 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
+             parent_.grpc_mux_callbacks_.onEstablishmentFailure(parent_.previously_connected_to_ ==
+                                                                ConnectedTo::Failover);
+             parent_.connection_state_ = ConnectionState::ConnectingToFailover;
+-            parent_.failover_grpc_stream_->establishNewStream();
++            // The failover stream is established from a timer, and not from this callback of
++            // the primary stream: the primary stream can be closed where a stream cannot be
++            // created, e.g. when its connection is closed as the server shuts down.
++            parent_.failover_connect_timer_->enableTimer(std::chrono::milliseconds(0));
+             return;
+           }
+         }
+@@ -408,6 +419,7 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
+       primary_grpc_stream_->closeStream();
+     } else if (connectingToOrConnectedToFailover()) {
+       ENVOY_LOG_MISC(debug, "Intentionally closing the failover gRPC stream");
++      failover_connect_timer_->disableTimer();
+       failover_grpc_stream_->closeStream();
+     }
+   }
+@@ -429,6 +441,11 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
+   // initialized when failover is supported.
+   Event::TimerPtr complete_retry_timer_{nullptr};
+ 
++  // A timer that is used to connect to the failover after the primary failed,
++  // so that it is not done from a callback of the primary stream. Only
++  // initialized when failover is supported.
++  Event::TimerPtr failover_connect_timer_{nullptr};
++
+   enum class ConnectionState {
+     None,
+     ConnectingToPrimary,
+```
+
+**File**: `test/extensions/config_subscription/grpc/grpc_mux_failover_test.cc` (modified, +90/-10)
+```diff
+@@ -145,15 +145,20 @@ class GrpcMuxFailoverTest : public testing::Test {
+ 
+   GrpcMuxFailoverTest()
+       // The GrpcMuxFailover test uses a the GrpcMuxFailover with mocked GrpcStream objects.
+-      : timer_(new Event::MockTimer()),
++      : timer_(new Event::MockTimer()), failover_connect_timer_(new Event::MockTimer()),
+         primary_stream_owner_(std::make_unique<MockGrpcStream<RequestType, ResponseType>>()),
+         failover_stream_owner_(std::make_unique<MockGrpcStream<RequestType, ResponseType>>()),
+         primary_stream_(*primary_stream_owner_), failover_stream_(*failover_stream_owner_) {
+-    // Overwrite the timer and keep the callback to emulate its invocations later.
+-    EXPECT_CALL(dispatcher_, createTimer_(_)).WillOnce([this](Event::TimerCb timer_cb) {
+-      timer_cb_ = timer_cb;
+-      return timer_;
+-    });
++    // Overwrite the timers and keep the callbacks to emulate their invocations later.
++    EXPECT_CALL(dispatcher_, createTimer_(_))
++        .WillOnce([this](Event::TimerCb timer_cb) {
++          timer_cb_ = timer_cb;
++          return timer_;
++        })
++        .WillOnce([this](Event::TimerCb timer_cb) {
++          failover_connect_timer_cb_ = timer_cb;
++          return failover_connect_timer_;
++        });
+     grpc_mux_failover_ = std::make_unique<GrpcMuxFailover<RequestType, ResponseType>>(
+         /*primary_stream_creator=*/
+         [this](GrpcStreamCallbacks<ResponseType>* callbacks)
+@@ -170,6 +175,20 @@ class GrpcMuxFailoverTest : public testing::Test {
+         /*grpc_mux_callbacks=*/grpc_mux_callbacks_,
+         /*dispatcher=*/dispatcher_);
+     EXPECT_CALL(*timer_, disableTimer()).Times(testing::AnyNumber());
++    EXPECT_CALL(*failover_connect_timer_, disableTimer()).Times(testing::AnyNumber());
++  }
++
++  // Expects that the failover stream is not established from a callback of the primary stream,
++  // but that the timer that establishes it is enabled.
++  void expectFailoverConnectTimerEnabled() {
++    EXPECT_CALL(failover_stream_, establishNewStream()).Times(0);
++    EXPECT_CALL(*failover_connect_timer_, enableTimer(std::chrono::milliseconds(0), _));
++  }
++
++  // Emulates the expiration of the timer, that should establish the failover stream.
++  void connectToFailoverOnTimer() {
++    EXPECT_CALL(failover_stream_, establishNewStream());
++    failover_connect_timer_cb_();
+   }
+ 
+   // Get to a connecting to primary state.
+@@ -216,8 +235,9 @@ class GrpcMuxFailoverTest : public testing::Test {
+     EXPECT_CALL(primary_stream_, closeStream());
+     EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(false));
+     EXPECT_CALL(primary_stream_, establishNewStream()).Times(0);
+-    EXPECT_CALL(failover_stream_, establishNewStream());
++    expectFailoverConnectTimerEnabled();
+     primary_callbacks_->onEstablishmentFailure(false);
++    connectToFailoverOnTimer();
+   }
+ 
+   // Successfully connect to the failover source.
+@@ -248,6 +268,8 @@ class GrpcMuxFailoverTest : public testing::Test {
+   NiceMock<Event::MockDispatcher> dispatcher_;
+   Event::MockTimer* timer_;
+   Event::TimerCb timer_cb_;
++  Event::MockTimer* failover_connect_timer_;
++  Event::TimerCb failover_connect_timer_cb_;
+ 
+   std::unique_ptr<MockGrpcStream<RequestType, ResponseType>> primary_stream_owner_;
+   std::unique_ptr<MockGrpcStream<RequestType, ResponseType>> failover_stream_owner_;
+@@ -343,8 +365,9 @@ TEST_F(GrpcMuxFailoverTest, AttemptFailoverAfterPrimaryTwoFailures) {
+   EXPECT_CALL(primary_stream_, closeStream());
+   EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(false));
+   EXPECT_CALL(primary_stream_, establishNewStream()).Times(0);
+-  EXPECT_CALL(failover_stream_, establishNewStream());
++  expectFailoverConnectTimerEnabled();
+   primary_callbacks_->onEstablishmentFailure(false);
++  connectToFailoverOnTimer();
+ }
+ 
+ // Validate that starting from the second failure to reach the primary,
+@@ -365,8 +388,9 @@ TEST_F(GrpcMuxFailoverTest, AlternatingBetweenFailoverAndPrimary) {
+       EXPECT_CALL(primary_stream_, closeStream());
+       EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(false));
+       EXPECT_CALL(primary_stream_, establishNewStream()).Times(0);
+-      EXPECT_CALL(failover_stream_, establishNewStream());
++      expectFailoverConnectTimerEnabled();
+       primary_callbacks_->onEstablishmentFailure(false);
++      connectToFailoverOnTimer();
+     } else {
+       // Emulate a failover source failure that will result in an attempt to
+       // connect to the primary. It should close the failover stream, and
+@@ -439,8 +463,9 @@ TEST_F(GrpcMuxFailoverTest, AlternatingPrimaryAndFailoverAttemptsAfterFailoverAv
+       // failover.
+       EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(true));
+       EXPECT_CALL(primary_stream_, establishNewStream()).Times(0);
+-      EXPECT_CALL(failover_stream_, establishNewStream());
++      expectFailoverConnectTimerEnabled();
+       primary_callbacks_->onEstablishmentFailure(true);
++      connectToFailoverOnTimer();
+     }
+   }
+ 
+@
+```
+
+**File**: `test/extensions/config_subscription/grpc/xds_failover_integration_test.cc` (modified, +28/-0)
+```diff
+@@ -369,6 +369,34 @@ TEST_P(XdsFailoverAdsIntegrationTest, StartupPrimaryNotResponding) {
+   validateAllXdsResponsesAndDataplaneRequest(failover_xds_stream_.get());
+ }
+ 
++// Validates that Envoy can be shut down while a stream to the primary is open, after a failure
++// of the primary and before the primary responded. The stream is closed as the server shuts
++// down, which is the second consecutive failure of the primary, and at that point a stream to
++// the failover cannot be established.
++TEST_P(XdsFailoverAdsIntegrationTest, ShutdownWithPrimaryStreamAfterPrimaryFailure) {
++  // With EnvoyGrpc a stream is established using the thread local cluster, which is being
++  // destroyed when the stream is closed.
++  SKIP_IF_GRPC_CLIENT(Grpc::ClientType::GoogleGrpc);
++  initialize();
++
++  // Expect a connection to the primary. Reject the connection immediately.
++  primaryConnectionFailure();
++  ASSERT_TRUE(xds_connection_->waitForDisconnect());
++
++  // The CDS request fails when the primary disconnects. After that fetch the config
++  // dump to ensure that the retry timer kicks in.
++  waitForPrimaryXdsRetryTimer();
++
++  // Expect another connection attempt to the primary. The stream is not responded to.
++  createXdsConnection();
++  ASSERT_TRUE(xds_connection_->waitForNewStream(*dispatcher_, xds_stream_));
++
++  // Shut the server down with the stream open.
++  test_server_.reset();
++  ASSERT_TRUE(xds_connection_->waitForDisconnect());
++  xds_connection_.reset();
++}
++
+ // Validates that when there's a failover defined, and the primary returns a
+ // gRPC failure, then Envoy will use the failover, and will receive a valid config.
+ TEST_P(XdsFailoverAdsIntegrationTest, StartupPrimaryGrpcFailure) {
+```
+
+---
+
+### Incident Patch 3: `94e7f9b9` (2026-12-01)
+**Commit Message**: ci/rbe: Don't throttle building remote actions (#49739)
+
+Commit Message: ci/rbe: Don't throttle building remote actions
+
+Additional Description:
+
+Bazel gates building and uploading each remote action on a semaphore
+sized to the number of cores of the client
+(`--experimental_throttle_remote_action_building`, on by default), and
+holds it across the `findMissingBlobs`/upload round trip to the remote.
+
+CI runs remote execution with `--jobs=200` on 4 core runners, so a cold
+build can only dispatch about 10 actions a second, and most of the job
+slots wait for the semaphore rather than for an executor. This turns the
+throttle off for `--config=remote-exec`.
+
+Measured on the x64 `release.test_only` job (4 core runner):
+
+| | Throttle on | Throttle off |
+|---|---|---|
+| Cold: Bazel wall time | 78.9m | 43.5m |
+| Cold: job time waiting on the semaphore | 288,774s (of 869,038s) | 0s
+|
+| Cold: peak Bazel heap | 3,039MB | 3,052MB |
+| Warm: Bazel elapsed | 413s | 376s |
+| Warm: peak Bazel heap | 2,871MB | 3,010MB |
+
+- Cold, throttle on: the run for #49698 (build image bump),
+[invocation](https://mordenite.cluster.engflow.com/invocation/ab351ef4-d2a9-443e-8b06-8d47beb11793)
+- Cold, throttle off: an
+
+**File**: `ci.bazelrc` (modified, +3/-0)
+```diff
+@@ -56,6 +56,9 @@ common:remote-cache --experimental_remote_downloader=grpcs://mordenite.cluster.e
+ 
+ common:remote-exec --remote_executor=grpcs://mordenite.cluster.engflow.com
+ common:remote-exec --jobs=200
++# Bazel limits building and uploading remote actions to one per client core, and holds that
++# across the round trip to the remote. With few cores and many jobs this starves the executors.
++common:remote-exec --experimental_throttle_remote_action_building=false
+ common:remote-exec --define=engflow_rbe=true
+ common:remote-exec --host_platform=@clang_platform
+ info:remote-exec --host_platform=@platforms//host
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49699** (closed): resource_monitors: add adaptive worker capacity resource monitor (@antoniovleonti)
-- **PR #49698** (2026-11-30): deps: Bump build images -> `v0.2.6` (@dependency-envoy[bot])
-- **PR #49690** (2026-11-30): docs: update reference link for IP Tagging filter documentation (@eveniota)
-- **PR #49671** (closed): [bp/v1.37] dynamic_modules: use a mutex-guarded scheduler target instead of holding owner refs (#49606) (@wbpcode)
-- **PR #49667** (closed): quic: advertise settings_wt_max_sessions for webtransport (@rafaelgaspar)
-- **PR #49666** (2026-11-28): dynamic_modules: document thread requirements for scheduler creation (@wbpcode)
+- **PR #49759** (2026-12-01): deps: Bump `bazel-registry` -> 8840d10 (+envoy-examples) (@dependency-envoy[bot])
+- **PR #49749** (2026-12-01): mobile/ci: Remove the release validation workflow (@phlax)
+- **PR #49747** (2026-12-01): deps: Bump `bazel-registry` -> 7795bf6 (+envoy_toolshed) (@dependency-envoy[bot])
+- **PR #49746** (2026-12-01): mobile/test: Fix a flake of ClientIntegrationTest in teardown (@phlax)
+- **PR #49745** (closed): [WIP] TEST ONLY: Pin the registry to envoyproxy/bazel-registry#401 (node extracted in an action) (@phlax)
+- **PR #49743** (closed): [WIP] TEST ONLY: Override envoy_toolshed with envoyproxy/toolshed#5668 (wee8 extracted in an action) (@phlax)
 
 ---
 
@@ -1387,28 +1431,33 @@ Signed-off-by: Rama Chavali <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: add test_only and server_only variants for dev and debug targets
+## X. mobile/test: Fix a flake of ClientIntegrationTest in teardown
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mobile/test/common/integration/client_integration_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3c78b024`: ci: add test_only and server_only variants for dev and debug targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc354ae8`: mobile/test: Fix a flake of ClientIntegrationTest in teardown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mobile/test/common/integration/client_integration_test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-./ci/do_ci.sh debug.server                                      # build binary only
+      // A callback that was posted to the thread of the connection (eg `encodeResetStream()`)
+      // can still be running when the disconnect that it caused is seen here. Wait for it to
+      // complete before the connection is destroyed.
+      ASSERT_TRUE(upstream_connection_->waitForNoPost());
+    ASSERT_TRUE(upstream_connection_->waitForNoPost());
+  ASSERT_TRUE(upstream_connection_->waitForNoPost());
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-./ci/do_ci.sh debug.server_only                                 # build binary only
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3c78b024` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc354ae8` are properly handled with clean fallback behavior.

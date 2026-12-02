@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T03:43:36.428Z",
+  "last_updated": "2026-12-02T03:53:11.276Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1730,14 +1730,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-zai-org-glm-5-3",
-      "content_hash": "3892e7c121ca86dbdd69388aa5906512115a9b2aa53df3a8a30537dd1474fd0d",
-      "verified_at": "2026-11-30T18:55:35.243Z",
+      "content_hash": "dbba9ae5f6ff3c4d6eb3778f697db1b69244946c7d276184405e7a94eae46f1a",
+      "verified_at": "2026-12-02T03:52:55.454Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T18:55:35.243Z"
+      "last_updated": "2026-12-02T03:52:55.454Z"
     },
     "mudler/locate-anything.cpp-gguf": {
       "repository": "mudler/locate-anything.cpp-gguf",
@@ -9381,14 +9381,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-duckdb-duckdb",
-      "content_hash": "26bc880be3fcd629f770aa8c728a19ca766f64ea85545d5cf97c9f412a2e9b8a",
-      "verified_at": "2026-11-30T19:15:43.330Z",
+      "content_hash": "eb1a6c0f0667af3866fdb8b1e1e240334b1cd59531de5c7ff719a6be879dd28b",
+      "verified_at": "2026-12-02T03:53:11.275Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T19:15:43.330Z"
+      "last_updated": "2026-12-02T03:53:11.275Z"
     },
     "megh-bari/pattern-craft": {
       "repository": "megh-bari/pattern-craft",
@@ -9501,14 +9501,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-envoyproxy-envoy",
-      "content_hash": "0f5e0f36646634d181f72eed43650a5bfd76b277643597a30d1505405e2971a0",
-      "verified_at": "2026-11-30T19:05:58.762Z",
+      "content_hash": "cac91749d5c8c122d3278073ab757e728391dbf0377c6a4ee8a1287d1b39fb6d",
+      "verified_at": "2026-12-02T03:53:06.170Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T19:05:58.762Z"
+      "last_updated": "2026-12-02T03:53:06.170Z"
     },
     "tursodatabase/turso": {
       "repository": "tursodatabase/turso",

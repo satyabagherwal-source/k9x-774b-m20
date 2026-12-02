@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T03:43:43.260Z",
+  "last_updated": "2026-12-02T03:53:22.481Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28821,
+  "total_items": 28825,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112449,10 +112449,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-duckdb-duckdb-architecture-intelligence-duckdb-duckdb-core-invariants.md",
       "title": "Architecture Intelligence: duckdb/duckdb Core Invariants",
       "repository": "duckdb/duckdb",
-      "source_version": "06afe915",
-      "content_hash": "91c428a50acd6cfe0ba3d034087b9f9d6cb80148094f94a659b68508a125d03b",
+      "source_version": "d1621457",
+      "content_hash": "0415fced515a2f100c221a57072f1d6c2216865b8992c21264146d1395fb30c1",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T19:15:43.897Z"
+      "persisted_at": "2026-12-02T03:53:11.736Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb",
@@ -112461,10 +112461,10 @@
       "relative_path": "08_VERIFICATION/duckdb-duckdb-verification-protocol-empirical-defect-shield-for-duckdb-duckdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for duckdb/duckdb",
       "repository": "duckdb/duckdb",
-      "source_version": "06afe915",
-      "content_hash": "8a7a54d934acbe8592db54bfbe52133c0afd21db48216c3116a30069b1296306",
+      "source_version": "d1621457",
+      "content_hash": "e2c4aff55a28de654c6831ce8f77b0fe876739788b9f0d5717d5ee1a37abbc98",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T19:15:44.134Z"
+      "persisted_at": "2026-12-02T03:53:11.942Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-wan-2-2-learnings-core-invariants",
@@ -216493,8 +216493,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "03868bb4",
-      "content_hash": "0f5e0f36646634d181f72eed43650a5bfd76b277643597a30d1505405e2971a0",
+      "source_version": "2dfd2a37",
+      "content_hash": "cac91749d5c8c122d3278073ab757e728391dbf0377c6a4ee8a1287d1b39fb6d",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -216577,6 +216577,11 @@
           "number": 11419,
           "title": "add test_only and server_only variants for dev and debug targets",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11692,
+          "title": "mobile/test: Fix a flake of ClientIntegrationTest in teardown",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216584,7 +216589,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T19:05:58.403Z",
+      "verified_at": "2026-12-02T03:53:05.891Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216626,10 +216631,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "03868bb4",
-      "content_hash": "4577a63f95ad590cc71845f6f6968e08cc2457421eaba3cbc044155a94984f5a",
+      "source_version": "2dfd2a37",
+      "content_hash": "f5ab974ff413ae3053a82396661f267c2ed206e434758191fad24306d1c86c8e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T19:05:59.440Z"
+      "persisted_at": "2026-12-02T03:53:06.648Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -216638,10 +216643,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "03868bb4",
-      "content_hash": "7bc10a8b86bdde31fdcc0b0536103f0252303a9660c7c0b5966bb797097a4176",
+      "source_version": "2dfd2a37",
+      "content_hash": "b293e7856fc9032b880f786f6ed844948d7a529a1bed3d7c8c621b7aac5e42be",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T19:05:59.752Z"
+      "persisted_at": "2026-12-02T03:53:06.863Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -217032,9 +217037,9 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "00828afbb2990a382e85c5195a7e53e365adbfbbd47f97324eba2fd99200750a",
+      "content_hash": "5c03024c23442dbd8f971c9f12e2ef83b8ca6f008f5a1923d8d0439fc32b5aff",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T13:56:02.768Z"
+      "persisted_at": "2026-12-02T03:53:16.133Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings",
@@ -217044,9 +217049,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy-envoy-learnings",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "d2b903cbbfeafeba5690d46503b1140a012e6a9cd4a3ba8a9a43e526e1b979ef",
+      "content_hash": "90a382c5d70e2fcc4308ee1e00a241c2cc90ff99020f52df4ea69b543737defe",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T13:56:02.985Z"
+      "persisted_at": "2026-12-02T03:53:16.360Z"
     },
     "learn-huggingface-google-bert-bert-base-uncased": {
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
@@ -236583,7 +236588,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/zai-org/GLM-5.3",
       "source_version": "hf-zai-org-glm-5.3",
-      "content_hash": "3892e7c121ca86dbdd69388aa5906512115a9b2aa53df3a8a30537dd1474fd0d",
+      "content_hash": "dbba9ae5f6ff3c4d6eb3778f697db1b69244946c7d276184405e7a94eae46f1a",
       "dossier_path": "07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-zai-org-glm-5.3-learnings.md",
       "promoted_rules": [],
@@ -236592,7 +236597,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T18:55:34.958Z",
+      "verified_at": "2026-12-02T03:52:55.165Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -236609,9 +236614,9 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.3 Core Invariants",
       "repository": "zai-org/GLM-5.3",
       "source_version": "hf-zai-org-glm-5.3",
-      "content_hash": "135e415edf24992d9c44eaa641769445764b4aa6d54f3b8609c1ea7c8664ada8",
+      "content_hash": "69b88e75101df8c699e1b0d23b30a967827b049c93f0110b6e6058ff923551a3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T18:55:35.489Z"
+      "persisted_at": "2026-12-02T03:52:55.692Z"
     },
     "learn-github-oxc-project-oxc": {
       "learning_id": "learn-github-oxc-project-oxc",
@@ -237101,9 +237106,9 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.3-learnings Core Invariants",
       "repository": "hf-zai-org-glm-5.3-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e0f52178e859797d0549b9412fdd9ee36402fc60bb736e923ce235b354dbfca",
+      "content_hash": "259de8c5165f49536505cc449d0af2df4d501f1cc60ad2f9896623b7b6dda119",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T18:55:55.380Z"
+      "persisted_at": "2026-12-02T03:53:15.144Z"
     },
     "candidate_directive-python-finish-harness-cleanup-before-propagating-cancellation": {
       "item_id": "candidate_directive-python-finish-harness-cleanup-before-propagating-cancellation",
@@ -244107,8 +244112,8 @@
       "slug": "duckdb-duckdb",
       "platform": "github",
       "source_url": "https://github.com/duckdb/duckdb",
-      "source_version": "06afe915",
-      "content_hash": "26bc880be3fcd629f770aa8c728a19ca766f64ea85545d5cf97c9f412a2e9b8a",
+      "source_version": "d1621457",
+      "content_hash": "eb1a6c0f0667af3866fdb8b1e1e240334b1cd59531de5c7ff719a6be879dd28b",
       "dossier_path": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/duckdb-duckdb-learnings.md",
       "promoted_rules": [
@@ -244176,6 +244181,11 @@
           "number": 11422,
           "title": "LEAD/LAG with secondary ORDER BY: return the default on IGNORE NULLS overflow",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11693,
+          "title": "Extend V2 C API and C++ API scalar functions with bind-time call replacement, mo",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244183,7 +244193,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T19:15:43.003Z",
+      "verified_at": "2026-12-02T03:53:11.008Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244274,9 +244284,9 @@
       "title": "Architecture Intelligence: duckdb-duckdb-learnings Core Invariants",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f08ed35f9852088427c2e9c65cb837ed78dbdc0725b4e9619c12b4c0bbc21f2",
+      "content_hash": "f8582d56fd661cf8d5596265d937234cf1185308e8be5a74ed80241e5ed7ce6f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T19:15:48.507Z"
+      "persisted_at": "2026-12-02T03:53:22.248Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-duckdb-duckdb-learnings",
@@ -244286,9 +244296,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for duckdb-duckdb-learnings",
       "repository": "duckdb-duckdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "7fd9d2bb8468f799afc1a6e0f4dd540e0e866d883f41992364125c0ced1a65c7",
+      "content_hash": "3d41d4fc226fa34e9ded47bb4dd057c2182a2ede3f11bf3a82c64c6a75c48eb3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T19:15:48.773Z"
+      "persisted_at": "2026-12-02T03:53:22.481Z"
     },
     "learn-github-clickhouse-clickhouse": {
       "learning_id": "learn-github-clickhouse-clickhouse",
@@ -397942,6 +397952,58 @@
       "content_hash": "bbb8b8fbf0690339cc1204f816056703990871764276d022485dbd1c0b94a6d5",
       "domain_letter": "A",
       "persisted_at": "2026-12-02T03:43:36.860Z"
+    },
+    "rule-11692": {
+      "learning_id": "rule-11692",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11692,
+      "title": "mobile/test: Fix a flake of ClientIntegrationTest in teardown",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "2dfd2a37",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T03:53:05.891Z"
+    },
+    "candidate_directive-mobile-test-fix-a-flake-of-clientintegrationtest-in-teardown": {
+      "item_id": "candidate_directive-mobile-test-fix-a-flake-of-clientintegrationtest-in-teardown",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C4ND-mobile-test-fix-a-flake-of-clientintegrationtest-in-teardown.md",
+      "title": "mobile/test: Fix a flake of ClientIntegrationTest in teardown",
+      "repository": "envoyproxy-envoy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d3e91d7e9177d78cb4eda30ff97686c716b2d7c74ba20b9931d40f436486bdd2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T03:53:15.913Z"
+    },
+    "rule-11693": {
+      "learning_id": "rule-11693",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11693,
+      "title": "Extend V2 C API and C++ API scalar functions with bind-time call replacement, mo",
+      "source_url": "https://github.com/duckdb/duckdb",
+      "source_version": "d1621457",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T03:53:11.008Z"
+    },
+    "candidate_directive-extend-v2-c-api-and-c-api-scalar-functions-with-bind-time-call-replacement-mo": {
+      "item_id": "candidate_directive-extend-v2-c-api-and-c-api-scalar-functions-with-bind-time-call-replacement-mo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C9D3-extend-v2-c-api-and-c-api-scalar-functions-with-bind-time-call-replacement-mo.md",
+      "title": "Extend V2 C API and C++ API scalar functions with bind-time call replacement, mo",
+      "repository": "duckdb-duckdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "51f4c916fdcc7183e4cdb3e7fad9e63f65be80f05a42fff719d74126c086cdc7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T03:53:22.027Z"
     }
   },
   "ai-builder-brain": {

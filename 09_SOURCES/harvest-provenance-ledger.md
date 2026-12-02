@@ -15259,3 +15259,6 @@ Every entry in this ledger must capture:
 | `learn-github-dalance-procs` | `https://github.com/dalance/procs` | `31039376` | Multi-dimensional audit evidence | 2026-12-02T03:43:23.261Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `07f0225c` | Multi-dimensional audit evidence | 2026-12-02T03:43:31.267Z |
 | `learn-github-dragonflydb-dragonfly` | `https://github.com/dragonflydb/dragonfly` | `36209d8a` | Multi-dimensional audit evidence | 2026-12-02T03:43:36.420Z |
+| `learn-huggingface-zai-org-glm-5-3` | `https://huggingface.co/zai-org/GLM-5.3` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-12-02T03:52:55.446Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `2dfd2a37` | Multi-dimensional audit evidence | 2026-12-02T03:53:06.162Z |
+| `learn-github-duckdb-duckdb` | `https://github.com/duckdb/duckdb` | `d1621457` | Multi-dimensional audit evidence | 2026-12-02T03:53:11.267Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T19:15:48.084Z",
+  "timestamp": "2026-12-02T03:53:21.874Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-duckdb-duckdb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [duckdb-duckdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T19:15:48.084Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T03:53:21.874Z`  
 > **Learning ID**: `LEARN-EVO-duckdb-duckdb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source**: github ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
-> **Source Version**: `06afe915`  
+> **Source Version**: `d1621457`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T19:15:41.950Z  
+> **Timestamp**: 2026-12-02T03:53:10.021Z  
 > **Learning ID**: `learn-github-duckdb-duckdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/duckdb-duckdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/duckdb/duckdb](https://github.com/duckdb/duckdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T19:15:41.944Z  
+> **Harvest Timestamp**: 2026-12-02T03:53:10.016Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: DuckDB is a high-performance analytical database system
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 43522 stars
+- **Stars / Engagement**: 43597 stars
 
 ---
 
@@ -1996,11 +1996,11 @@ struct ModeState {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #29599** (2026-11-30): **Backport 29506 and 29588 to v2.0**
-  *Symptoms*: For more info see #29506 and #29588
+- **Issue #29657** (2026-12-01): **Download duckdb-data files from blobs.duckdb.org instead of GitHub releases**
+  *Symptoms*: Downloads from the `duckdb/duckdb-data` GitHub releases fail intermittently in CI (e.g. the IMDB plan-cost and Bench IMDB jobs). This PR points every benchmark and test that uses them at `https://blobs.duckdb.org/duckdb-data/<file>` instead.  <details><summary>Details</summary>  All 74 references in 22 files used the same prefix, `https://github.com/duckdb/duckdb-data/releases/download/v1.0/`. Each one now uses `https://blobs.duckdb.org/duckdb-data/` instead, and the file names are unchanged. None of the old references are left in the repo.  Affected: - Benchmarks: IMDB and IMDB plan-cost loaders, h2oai group/join, jsonbench and jsonbench-parquet, ALP/ALPRD micro-benchmarks, ldbc download script - Tests: db-benchmark groupby/join, `parquet_long_string_stats`, `test_limit_spinlock`, `read_json`, bitpacking size calculation, ALP/ALPRD reads, external file cache tests, and a URL-only string literal in `sql_format.test`  Verification: - All 33 referenced files are served from the new location, and each has the same Content-Length as its GitHub release original. - With an httpfs build, these pass against the new URLs: `parquet_long_string_stats` (still exactly 1 GET), `read_json`, `bitpacking_size_calculation`, `internal_issue_10700`, `test_limit_spinlock.test_slow` and `alp_read.test_slow`.  </details> 
 
-- **Issue #29598** (2026-11-30): **Buffer managed indexes 7b - Read through pins in ARTMerger and remove old Prefix class **
-  *Symptoms*: https://github.com/duckdblabs/duckdb-internal/issues/10564  Follow-up to https://github.com/duckdb/duckdb/pull/29586: the ARTMerger now also reads through pins. GetBytes and ExtractChildren copy into the arena under a ConstNodeHandle. Previously, BaseLeaf::GetBytes returned a view into an unpinned leaf while MergeLeaves inserted into the other leaf. MergePrefixes reads both prefixes through ConstPrefixHandles and releases them before Split, Reduce or FreeNode.  Prefix::Reduce is ported to PrefixHandle::Reduce. The old version wrote the shifted bytes and the count through a read-only Get, so the buffer was never marked modified. The new one pins with a NodeHandle, which fixes that.  The legacy Prefix class has no callers left and is removed; its layout constants moved to PrefixHandle. The on-disk format is unchanged.
+- **Issue #29650** (2026-12-01): **Read compressed files through a decompression pipeline with parallel frame decoding**
+  *Symptoms*: Compressed files (gzip, zstd) are now read through a decompression pipeline that runs I/O and decompression on background tasks, and decompresses independent frames in parallel.  ```sql -- zstd files written by DuckDB now consist of independent 8 MB frames COPY lineitem TO 'lineitem.csv.zst'; SELECT count(*) FROM 'lineitem.csv.zst';   -- frames are decoded in parallel ```  <details><summary>Details</summary>  ### Problem  `CompressedFile::ReadData` interleaved I/O and decompression on the reading thread: read 32 KB (gzip) / 128 KB (zstd) from the child handle, decompress it, read again. The CSV and JSON readers call it while holding their buffer manager lock, so I/O, decompression and parsing of a compressed file all ran one after another, and decompression never used more than one core.  ### Design  `DecompressionPipeline` (`src/common/decompression_pipeline.cpp`) sits behind `CompressedFile` for reads, so all readers (CSV, JSON, `read_text`, ...) benefit without changes:  - **Read work** reads compressed chunks (256 KB local, 8 MB remote) ahead of the decoder, up to 4 at a time when the child handle supports positional parallel reads. - **Decode work** decodes the input of a *job* into 1 MB blocks. The reader just copies out of ready blocks. - Work runs on the ASYNC task pool. The reader also claims work itself while it waits, so progress never depends on pool threads (and with `async_threads=0` the reader does everything inline). - **Parallel decompression.** The stream st
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2017,843 +2017,849 @@ struct ModeState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `529209fb` (2026-11-30)
-**Commit Message**: Fix LEAD/LAG with secondary ORDER BY: return the default on IGNORE NULLS overflow (#29546)
+### Incident Patch 1: `cb5ebe5f` (2026-12-01)
+**Commit Message**: Extend V2 C API and C++ API scalar functions with bind-time call replacement, monotonicity, per-call stability and a null context (#29559)
 
-Fixes #29538
+Gives scalar functions in the V2 C API and the stable C++ API three
+things built-in functions can already do. A bind callback can replace
+its call with another function. A function can declare per-argument
+monotonicity, and change it or its stability for a single call.
+Init/exec callbacks now also run without a client context (index key
+maintenance) and get a null context handle when that happens.
 
-`LEAD`/`LAG` with a secondary `ORDER BY` inside the aggregate and
-`IGNORE NULLS` returned NULL instead of the explicit default when the
-computed index ran past the non-NULL values of the frame:
+```cpp
+// pick(selector, value): a constant selector 10 rebinds the call as times_ten(value)
+void PickBind(ScalarFunction::BindInput &input) {
+	auto selector = input.TryGetConstantArgument(0);
+	if (selector && !selector->IsNull() && selector->Get<int64_t>() == 10) {
+		input.ReplaceCall("times_ten", {1});
+	}
+}
 
-```sql
-SELECT o, LEAD(v, 1, 999 ORDER BY v IGNORE NULLS)
-       OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
-FROM (VALUES (1, 10), (2, NULL), (3, NULL), (4, NULL)) t(o, v) ORDER BY o;
--- main:  NULL, NULL, NULL, 999
--- fixed: 999,  999,  999,  999
+// monotone at registration, withdrawn per call from the bind callback
+fn.SetArgumentMonotonicity(0, FunctionMonotonicity::NON_DECREASING);
+input.SetArgumentMonotonicity(0, FunctionMonotonicity::UNKNOWN);
 ```
 
-`COALESCE(LEAD(v, 1 ORDER BY v IGNORE NULLS), 999)` already returns
-`999` for the same input, so the explicit-default form should agree.
+<details>
+<summary>Details</summary>
 
-### Root cause
+## Motivation
 
-In `WindowLeadLagExecutor::GetData` the lookup is frame-bounded: an
-index outside the frame returns the default (`has_default`). But when
-the index falls inside the frame and `WindowIndexTree::SelectNth`
-overflows — which happens with `IGNORE NULLS`, because the value tree
-indexes only the non-NULL rows — the overflow branch emitted NULL
-unconditionally.
+Porting real extensions (e.g. ICU) to the stable API needs the bind-time
+control bu
 
-### Fix
-
-Return the explicit default in the overflow branch when one was
-supplied, and NULL otherwise.
-
-
-
-**File**: `src/function/window/window_value_function.cpp` (modified, +5/-1)
+**File**: `api_spec/v2/function/properties.yaml` (modified, +27/-0)
 ```diff
-@@ -710,7 +710,11 @@ void WindowLeadLagExecutor::GetData(ExecutionContext &context, DataChunk &eval_c
- 				// (4) evaluate the expression provided to LEAD/LAG on this row.
- 				if (nth_index.second) {
- 					//	Overflow
--					FlatVector::SetNull(result, i, true);
-+					if (has_default) {
-+						leadlag_default.CopyCell(result, i);
-+					} else {
-+						FlatVector::SetNull(result, i, true);
-+					}
- 				} else {
- 					cursor.CopyCell(0, nth_index.first, result, i);
- 				}
+@@ -112,3 +112,30 @@ enums:
+       FUNCTION_PROPERTY_AGG_DISTINCT_DEPENDENT_NO:
+         value: 0x030101
+         description: "The aggregate's result is not affected by a DISTINCT modifier."
++  FUNCTION_MONOTONICITY:
++    description: |
++      How the result of a scalar function changes with one of its arguments while the other arguments stay the same.
++      The optimizer uses it, for example, to turn a filter on the result into a filter on the argument that can skip
++      row groups by their statistics, or to keep an order through the function. Declared per argument with
++      `[[scalar_function_set_argument_monotonicity]]`, and changed for one call with
++      `[[scalar_function_bind_set_argument_monotonicity]]`. Declaring a monotonicity the function does not have
++      produces wrong query results. A NULL argument or result is outside the claim.
++    values:
++      FUNCTION_MONOTONICITY_UNKNOWN:
++        value: 0
++        description: "Nothing is known about how the result changes with the argument (default)."
++      FUNCTION_MONOTONICITY_CONSTANT:
++        value: 1
++        description: "The result does not change with the argument."
++      FUNCTION_MONOTONICITY_NON_DECREASING:
++        value: 2
++        description: "A greater argument never gives a smaller result."
++      FUNCTION_MONOTONICITY_STRICTLY_INCREASING:
++        value: 3
++        description: "A greater argument always gives a greater result."
++      FUNCTION_MONOTONICITY_NON_INCREASING:
++        value: 4
++        description: "A greater argument never gives a greater result."
++      FUNCTION_MONOTONICITY_STRICTLY_DECREASING:
++        value: 5
++        description: "A greater argument always gives a smaller result."
 ```
 
-**File**: `test/sql/window/test_leadlag_orderby_default.test` (added, +110/-0)
+**File**: `api_spec/v2/function/scalar.yaml` (modified, +126/-2)
 ```diff
-@@ -0,0 +1,110 @@
-+# name: test/sql/window/test_leadlag_orderby_default.test
-+# description: Test LEAD/LAG with secondary ORDER BY and IGNORE NULLS returns the default value (issue #29538)
-+# group: [window]
+@@ -88,7 +88,9 @@ callbacks:
+         description: Borrowed opaque handle providing access to the information available to the callback.
+       context:
+         type: context
+-        description: Borrowed handle to the context of the query currently executing the callback.
++        description: |
++          Borrowed handle to the context of the query currently executing the callback. Null when the function
++          runs without a client context, for example to maintain the keys of an index.
+       err:
+         type: error_info
+         indirection: 1
+@@ -102,7 +104,9 @@ callbacks:
+         description: Borrowed opaque handle providing access to the information available to the callback.
+       context:
+         type: context
+-        description: Borrowed handle to the context of the query currently executing the callback.
++        description: |
++          Borrowed handle to the context of the query currently executing the callback. Null when the function
++          runs without a client context, for example to maintain the keys of an index.
+       err:
+         type: error_info
+         indirection: 1
+@@ -385,6 +389,33 @@ functions:
+         description: Optional. On failure, receives an opaque info handle the caller must destroy via `[[error_info_destroy]]`.
+     return_type: ERROR
+ 
++  scalar_function_set_argument_monotonicity:
++    lifecycle:
++      - [ "unstable", "v2.0.0", "2026-11-27" ]
++    description: |
++      Declares how the function's result changes with one of its arguments, see `[[FUNCTION_MONOTONICITY]]`.
 +
-+statement ok
-+CREATE TABLE t (o INTEGER, v INTEGER);
++      The optimizer relies on the declaration: a filter on the result of a non-decreasing function of a column, for
++      example, can skip the row groups whose statistics rule the argument out. Declaring a monotonicity the function
++      does not have produces wrong query results. A call can withdraw or change the declaration for itself from the
++      bind callback with `[[scalar_function_bind_set_argument_monotonicity]]`. Defaults to
++      `FUNCTION_MONOTONICITY_UNKNOWN` for every argument.
++    parameters:
++      function:
++        type: scalar_function
++        description: The function to declare the monotonicity of.
++      index:
++        type: idx
++        description: The index of the argument, in the order the arguments are passed.
++      monotonicity:
++        type: FUNCTION_MONOTONICITY
++        description: How the result changes with the argument.
++      err:
++        type: error_info
++        indirection: 1
++        description: Optional. On failure, receives an opaque info handle the caller must destroy via `[[error_info_destroy]]`.
++    return_type: ERROR
 +
-+statement ok
-+INSERT INTO t VALUES (1, 10), (2, NULL), (3, NULL), (4, NULL);
+   scalar_function_set_resolve_types_callback:
+     lifecycle:
+       - [ "unstable", "v2.0.0", "2026-10-05" ]
+@@ -552,6 +583,99 @@ functions:
+         description: Optional. On failure, receives an opaque info handle the caller must destroy via `[[error_info_destroy]]`.
+     return_type: ERROR
+ 
++  scalar_function_bind_set_property:
++    lifecycle:
++      - [ "unstable", "v2.0.0", "2026-11-27" ]
++    description: |
++      Sets a property of the call being bound, overriding the one the function was registered with
++      (`[[scalar_function_set_property]]`) for this call only.
 +
-+# the value tree holds a single value, so every forward offset past it overflows
-+query III
-+SELECT o,
-+	LEAD(v, 1, 999 ORDER BY v IGNORE NULLS)
-+		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING),
-+	COALESCE(LEAD(v, 1 ORDER BY v IGNORE NULLS)
-+		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING), 999)
-+FROM t
-+ORDER BY o
-+----
-+1	999	999
-+2	999	999
-+3	999	999
-+4	999	999
++      Only `FUNCTION_PROPERTY_STABILITY` can be set: a function whose result depends on a setting for some
++      arguments only, e.g. on the time zone for some formats, declares `FUNCTION_PROPERTY_STABILITY_CONSISTENT` at
++      registration and `FUNCTION_PROPERTY_STABILITY_CONSISTENT_WITHIN_QUERY` for the calls that read the setting, or
++      the other way around. Any other key, or a value that does not belong to the key, results in an error.
++    parameters:
++      info:
++        type: scalar_function_bind_info
++        description: The bind info handle.
++      key:
++        type: FUNCTION_PROPERTY_KEY
++        description: The property to set. Must be `FUNCTION_PROPERTY_STABILITY`.
++      value:
++        type: FUNCTION_PROPERTY_VALUE
++        description: The value to set for the property. Must belong to `key`.
++      err:
++        type: error_info
++        indirection: 1
++        description: Optional. On failure, receives an opaque info handle the caller must destroy via `[[error_info_destroy]]`.
++    return_type: ERROR
 +
-+# without a default the overflow is NULL
-+query II
-+SELECT o,
-+	LEAD(v, 1 ORDER BY v IGNORE NULLS)
-+		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
-+FROM t
-+ORDER BY o
-+----
-+1	NULL
-+2	NULL
-+3	NULL
-+4	NULL
++  scalar_function_bind_set_argument_monotonicity:
++    lifecycle:
++      - [ "unstable", "v2.0.0", "2026-11-27" ]
++    description: |
++      Changes the monotonicity of the call being bound in one of its arguments, overriding the declaration of
++      `[[scalar_function_set_argument_monotonicity]]` for this call only.
 +
-+statement ok
-+CREATE TABLE u (o INTEGER, v INTEGER);
-+
-+statement ok
-+INSERT INTO u VALUES (1, 10), (2, 20), (3, 30), (4, NULL);
-+
-+# offsets that land on a value are unaffected
-+query IIII
-+SELECT o,
-+	LEAD(v, 2, 999 ORDER BY v IGNORE NULLS)
-+		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING),
-+	LEAD(v, -1, 999 ORDER BY v IGNORE NULLS)
-+		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING),
-+	LAG(v, -1, 999 ORDER BY v IGNORE NULLS)
-+		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
-+FROM u
-+ORDER BY o
-+----
-+1	30	999	20
-+2	999	10	30
-+3	999	20	999
-+4	999	30	999
-+
-+# descending secondary ordering
-+query II
-+SELECT o,
-+	LEAD(v, 1, 999 ORDER BY v DESC IGNORE NULLS)
-+		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
-+FROM u
-+ORDER BY o
-+----
-+1	999
-+2	10
-+3	20
-+4	999
-+
-+# the default is per partition: the all-NULL partition has no values at all
-+statement ok
-+CREATE TABLE p (o INTEGER, g INTEGER, v INTEGER);
-+
-+statement ok
-+INSERT INTO p VALUES (1, 1, 10), (2, 1, 30), (3, 1, NULL), (4, 2, NULL), (5, 2, NULL);
-+
-+query II
-+SELECT o,
-+	LEAD(v, 1, 999 ORDER BY v IGNORE NULLS)
-+		OVER (PARTITION BY g ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
-+FROM p
-+ORDER BY o
-+----
-+1	30
-+2	999
-+3	999
-+4	999
-+5	999
-+
-+statement ok
-+CREATE TABLE s (o INTEGER, v VARCHAR);
-+
-+statement ok
-+INSERT INTO s VALUES (1, 'a'), (2, NULL), (3, NULL);
-+
-+query II
-+SELECT o,
-+	LEAD(v, 1, 'none' ORDER BY v IGNORE NULLS)
-+		OVER (ORDER BY o ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING)
-+FROM s
-+ORDER BY o
-+----
-+1	none
-+2	none
-+3	none
++      A function that is monotone for most of its constant arguments declares the monotonicity at registration, and
++      withdraws it with `FUNCTION_MONOTONICITY_UNKNOWN` for the calls whose constant arguments make it not monotone.
++    parameters:
++      info:
++        type: scalar_function_bind_info
++        description: The bind info handle.
++      index:
++        type: idx
++        des
 ```
 
----
-
-### Incident Patch 2: `e11c9d2f` (2026-11-30)
-**Commit Message**: Buffer managed indexes 7b - Read through pins in ARTMerger and remove old Prefix class  (#29598)
-
-https://github.com/duckdblabs/duckdb-internal/issues/10564
-
-Follow-up to https://github.com/duckdb/duckdb/pull/29586: the ARTMerger
-now also reads through pins. GetBytes and ExtractChildren copy into the
-arena under a ConstNodeHandle. Previously, BaseLeaf::GetBytes returned a
-view into an unpinned leaf while MergeLeaves inserted into the other
-leaf. MergePrefixes reads both prefixes through ConstPrefixHandles and
-releases them before Split, Reduce or FreeNode.
-
-Prefix::Reduce is ported to PrefixHandle::Reduce. The old version wrote
-the shifted bytes and the count through a read-only Get, so the buffer
-was never marked modified. The new one pins with a NodeHandle, which
-fixes that.
-
-The legacy Prefix class has no callers left and is removed; its layout
-constants moved to PrefixHandle. The on-disk format is unchanged.
-
-**File**: `src/execution/index/art/CMakeLists.txt` (modified, +0/-1)
+**File**: `src/include/duckdb/main/capi_v2/extension_api_v2.hpp` (modified, +17/-0)
 ```diff
-@@ -15,7 +15,6 @@ add_library_unity(
-   node256.cpp
-   node256_leaf.cpp
-   node48.cpp
--  prefix.cpp
-   prefix_handle.cpp
-   const_prefix_handle.cpp)
- 
+@@ -1794,6 +1794,18 @@ typedef struct {
+ 	DUCKDB_V2_ERROR(*duckdb_v2_data_source_exec_set_result)
+ 	(duckdb_v2_data_source_exec_info_handle info, DUCKDB_V2_DATA_SOURCE_RESULT result,
+ 	 duckdb_v2_error_info_handle *err);
++	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_bind_replace_call)
++	(duckdb_v2_scalar_function_bind_info_handle info, const char *name, idx_t name_length, const idx_t *arg_indices,
++	 idx_t arg_count, duckdb_v2_error_info_handle *err);
++	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_bind_set_argument_monotonicity)
++	(duckdb_v2_scalar_function_bind_info_handle info, idx_t index, DUCKDB_V2_FUNCTION_MONOTONICITY monotonicity,
++	 duckdb_v2_error_info_handle *err);
++	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_bind_set_property)
++	(duckdb_v2_scalar_function_bind_info_handle info, DUCKDB_V2_FUNCTION_PROPERTY_KEY key,
++	 DUCKDB_V2_FUNCTION_PROPERTY_VALUE value, duckdb_v2_error_info_handle *err);
++	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_set_argument_monotonicity)
++	(duckdb_v2_scalar_function_handle function, idx_t index, DUCKDB_V2_FUNCTION_MONOTONICITY monotonicity,
++	 duckdb_v2_error_info_handle *err);
+ 	DUCKDB_V2_ERROR(*duckdb_v2_table_function_set_property)
+ 	(duckdb_v2_table_function_handle function, DUCKDB_V2_FUNCTION_PROPERTY_KEY key,
+ 	 DUCKDB_V2_FUNCTION_PROPERTY_VALUE value, duckdb_v2_error_info_handle *err);
+@@ -2595,6 +2607,11 @@ inline duckdb_ext_api_v2 CreateAPIv2(void) {
+ 	result.duckdb_v2_copy_from_set_data_source = duckdb_v2_copy_from_set_data_source;
+ 	result.duckdb_v2_data_source_exec_add_task = duckdb_v2_data_source_exec_add_task;
+ 	result.duckdb_v2_data_source_exec_set_result = duckdb_v2_data_source_exec_set_result;
++	result.duckdb_v2_scalar_function_bind_replace_call = duckdb_v2_scalar_function_bind_replace_call;
++	result.duckdb_v2_scalar_function_bind_set_argument_monotonicity =
++	    duckdb_v2_scalar_function_bind_set_argument_monotonicity;
++	result.duckdb_v2_scalar_function_bind_set_property = duckdb_v2_scalar_function_bind_set_property;
++	result.duckdb_v2_scalar_function_set_argument_monotonicity = duckdb_v2_scalar_function_set_argument_monotonicity;
+ 	result.duckdb_v2_table_function_set_property = duckdb_v2_table_function_set_property;
+ 	return result;
+ }
 ```
 
-**File**: `src/execution/index/art/art.cpp` (modified, +10/-9)
+**File**: `src/include/duckdb_extension_v2.h` (modified, +26/-0)
 ```diff
-@@ -17,7 +17,7 @@
- #include "duckdb/execution/index/art/node256.hpp"
- #include "duckdb/execution/index/art/node256_leaf.hpp"
- #include "duckdb/execution/index/art/node48.hpp"
--#include "duckdb/execution/index/art/prefix.hpp"
-+#include "duckdb/execution/index/art/prefix_handle.hpp"
- #include "duckdb/optimizer/matcher/expression_matcher.hpp"
- #include "duckdb/planner/expression/bound_between_expression.hpp"
- #include "duckdb/planner/expression/bound_comparison_expression.hpp"
-@@ -124,7 +124,7 @@ ART::ART(const Identifier &name, const IndexConstraintType index_constraint_type
- 	SetPrefixCount(info);
- 	if (!allocators) {
- 		owns_data = true;
--		auto prefix_size = NumericCast<idx_t>(prefix_count) + NumericCast<idx_t>(Prefix::METADATA_SIZE);
-+		auto prefix_size = NumericCast<idx_t>(prefix_count) + NumericCast<idx_t>(PrefixHandle::METADATA_SIZE);
- 		auto &block_manager = table_io_manager.GetIndexBlockManager();
- 		const auto leaf256_size = GetNode256LeafSegmentSize(info, db.GetStorageManager().GetStorageVersion());
+@@ -1868,6 +1868,18 @@ typedef struct {
+ 	DUCKDB_V2_ERROR(*duckdb_v2_data_source_exec_set_result)
+ 	(duckdb_v2_data_source_exec_info_handle info, DUCKDB_V2_DATA_SOURCE_RESULT result,
+ 	 duckdb_v2_error_info_handle *err);
++	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_bind_replace_call)
++	(duckdb_v2_scalar_function_bind_info_handle info, const char *name, idx_t name_length, const idx_t *arg_indices,
++	 idx_t arg_count, duckdb_v2_error_info_handle *err);
++	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_bind_set_argument_monotonicity)
++	(duckdb_v2_scalar_function_bind_info_handle info, idx_t index, DUCKDB_V2_FUNCTION_MONOTONICITY monotonicity,
++	 duckdb_v2_error_info_handle *err);
++	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_bind_set_property)
++	(duckdb_v2_scalar_function_bind_info_handle info, DUCKDB_V2_FUNCTION_PROPERTY_KEY key,
++	 DUCKDB_V2_FUNCTION_PROPERTY_VALUE value, duckdb_v2_error_info_handle *err);
++	DUCKDB_V2_ERROR(*duckdb_v2_scalar_function_set_argument_monotonicity)
++	(duckdb_v2_scalar_function_handle function, idx_t index, DUCKDB_V2_FUNCTION_MONOTONICITY monotonicity,
++	 duckdb_v2_error_info_handle *err);
+ 	DUCKDB_V2_ERROR(*duckdb_v2_table_function_set_property)
+ 	(duckdb_v2_table_function_handle function, DUCKDB_V2_FUNCTION_PROPERTY_KEY key,
+ 	 DUCKDB_V2_FUNCTION_PROPERTY_VALUE value, duckdb_v2_error_info_handle *err);
+@@ -4248,6 +4260,20 @@ typedef struct {
+ #define duckdb_v2_data_source_exec_set_result duckdb_ext_api.duckdb_v2_data_source_exec_set_result
+ #endif
+ #if DUCKDB_V2_API_ALLOW_UNSTABLE
++#define duckdb_v2_scalar_function_bind_replace_call duckdb_ext_api.duckdb_v2_scalar_function_bind_replace_call
++#endif
++#if DUCKDB_V2_API_ALLOW_UNSTABLE
++#define duckdb_v2_scalar_function_bind_set_argument_monotonicity                                                       \
++	duckdb_ext_api.duckdb_v2_scalar_function_bind_set_argument_monotonicity
++#endif
++#if DUCKDB_V2_API_ALLOW_UNSTABLE
++#define duckdb_v2_scalar_function_bind_set_property duckdb_ext_api.duckdb_v2_scalar_function_bind_set_property
++#endif
++#if DUCKDB_V2_API_ALLOW_UNSTABLE
++#define duckdb_v2_scalar_function_set_argument_monotonicity                                                            \
++	duckdb_ext_api.duckdb_v2_scalar_function_set_argument_monotonicity
++#endif
++#if DUCKDB_V2_API_ALLOW_UNSTABLE
+ #define duckdb_v2_table_function_set_property duckdb_ext_api.duckdb_v2_table_function_set_property
+ #endif
+ // capigen:end appended
+```
+
+**File**: `src/include/duckdb_v2.h` (modified, +133/-0)
+```diff
+@@ -745,6 +745,35 @@ typedef enum DUCKDB_V2_FUNCTION_PROPERTY_VALUE {
+ 	DUCKDB_V2_FUNCTION_PROPERTY_VALUE_MAX_ENUM = 0x7FFFFFFF,
+ } DUCKDB_V2_FUNCTION_PROPERTY_VALUE;
  
-@@ -1131,8 +1131,9 @@ void ART::TransformToDeprecated() {
- 	auto idx = NodePtr::GetAllocatorIdx(NType::PREFIX);
- 	auto &block_manager = (*allocators)[idx]->block_manager;
- 	unsafe_unique_ptr<FixedSizeAllocator> deprecated_allocator = nullptr;
--	if (prefix_count != Prefix::DEPRECATED_COUNT) {
--		auto prefix_size = NumericCast<idx_t>(Prefix::DEPRECATED_COUNT) + NumericCast<idx_t>(Prefix::METADATA_SIZE);
-+	if (prefix_count != PrefixHandle::DEPRECATED_COUNT) {
-+		auto prefix_size =
-+		    NumericCast<idx_t>(PrefixHandle::DEPRECATED_COUNT) + NumericCast<idx_t>(PrefixHandle::METADATA_SIZE);
- 		deprecated_allocator = make_unsafe_uniq<FixedSizeAllocator>(prefix_size, block_manager);
- 	}
++/*!
++ * How the result of a scalar function changes with one of its arguments while the other arguments stay the same. The
++ * optimizer uses it, for example, to turn a filter on the result into a filter on the argument that can skip row groups
++ * by their statistics, or to keep an order through the function. Declared per argument with
++ * `duckdb_v2_scalar_function_set_argument_monotonicity()`, and changed for one call with
++ * `duckdb_v2_scalar_function_bind_set_argument_monotonicity()`. Declaring a monotonicity the function does not have
++ * produces wrong query results. A NULL argument or result is outside the claim.
++ */
++typedef enum DUCKDB_V2_FUNCTION_MONOTONICITY {
++	//! Nothing is known about how the result changes with the argument (default).
++	DUCKDB_V2_FUNCTION_MONOTONICITY_UNKNOWN = 0,
++
++	//! The result does not change with the argument.
++	DUCKDB_V2_FUNCTION_MONOTONICITY_CONSTANT = 1,
++
++	//! A greater argument never gives a smaller result.
++	DUCKDB_V2_FUNCTION_MONOTONICITY_NON_DECREASING = 2,
++
++	//! A greater argument always gives a greater result.
++	DUCKDB_V2_FUNCTION_MONOTONICITY_STRICTLY_INCREASING = 3,
++
++	//! A greater argument never gives a greater result.
++	DUCKDB_V2_FUNCTION_MONOTONICITY_NON_INCREASING = 4,
++
++	//! A greater argument always gives a smaller result.
++	DUCKDB_V2_FUNCTION_MONOTONICITY_STRICTLY_DECREASING = 5,
++	DUCKDB_V2_FUNCTION_MONOTONICITY_MAX_ENUM = 0x7FFFFFFF,
++} DUCKDB_V2_FUNCTION_MONOTONICITY;
++
+ /* --- Struct forward declarations for function properties --- */
  
-@@ -1147,7 +1148,7 @@ void ART::TransformToDeprecated() {
- 	// Replace the prefix allocator with the deprecated allocator.
- 	if (state->HasAllocator()) {
- 		deprecated_allocator = state->TakeAllocator();
--		prefix_count = Prefix::DEPRECATED_COUNT;
-+		prefix_count = PrefixHandle::DEPRECATED_COUNT;
- 
- 		D_ASSERT((*allocators)[idx]->Empty());
- 		(*allocators)[idx]->Reset();
-@@ -1185,7 +1186,7 @@ IndexStorageInfo ART::PrepareSerialize(const ARTSerializationFormat target_forma
- 		D_ASSERT((*allocators)[NodePtr::GetAllocatorIdx(NType::NODE_15_LEAF)]->Empty());
- 		D_ASSERT((*allocators)[NodePtr::GetAllocatorIdx(NType::NODE_256_LEAF)]->Empty());
- 		D_ASSERT((*allocators)[NodePtr::GetAllocatorIdx(NType::PREFIX)]->GetSegmentSize() ==
--		         Prefix::DEPRECATED_COUNT + Prefix::METADATA_SIZE);
-+		         PrefixHandle::DEPRECATED_COUNT + PrefixHandle::METADATA_SIZE);
- 	}
+ /* --- Types for function properties --- */
+@@ -12376,6 +12405,31 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_scalar_function_get_generic_property(duck
+                                                                             duckdb_v2_error_info_handle *err);
  #endif
  
-@@ -1263,12 +1264,12 @@ void ART::Deserialize(const BlockPointer &pointer) {
- 
- void ART::SetPrefixCount(const IndexStorageInfo &info) {
- 	if (info.IsValid() && info.root_block_ptr.IsValid()) {
--		prefix_count = Prefix::DEPRECATED_COUNT;
-+		prefix_count = PrefixHandle::DEPRECATED_COUNT;
- 		return;
- 	}
- 
- 	if (info.IsValid()) {
--		auto serialized_count = info.allocator_infos[0].segment_size - Prefix::METADATA_SIZE;
-+		auto serialized_count = info.allocator_infos[0].segment_size - PrefixHandle::METADATA_SIZE;
- 		prefix_count = NumericCast<uint8_t>(serialized_count);
- 		return;
- 	}
-@@ -1281,7 +1282,7 @@ void ART::SetPrefixCount(const IndexStorageInfo &info) {
- 	// Get the maximum possible prefix size.
- 	// Minus one to index the prefix count (last byte).
- 	auto numeric_max = NumericLimits<uint8_t>().Maximum();
--	uint8_t max_aligned = AlignValueFloor<uint8_t>(numeric_max - Prefix::METADATA_SIZE) - 1;
-+	uint8_t max_aligned = AlignValueFloor<uint8_t>(numeric_max - PrefixHandle::METADATA_SIZE) - 1;
- 
- 	// Ceiling of compound size,
- 	// minus one to index the prefix count (last byte).
-```
-
-**File**: `src/execution/index/art/art_merger.cpp` (modified, +40/-28)
-```diff
-@@ -3,7 +3,7 @@
- #include "duckdb/common/swap.hpp"
- #include "duckdb/execution/index/art/base_leaf.hpp"
- #include "duckdb/execution/index/art/node256_leaf.hpp"
--#include "duckdb/execution/index/art/prefix.hpp"
-+#include "duckdb/execution/index/art/const_prefix_handle.hpp"
- #include "duckdb/execution/index/art/prefix_handle.hpp"
- #include "duckdb/execution/index/art/base_node.hpp"
- #include "duckdb/execution/index/art/node48.hpp"
-@@ -135,13 +135,14 @@ ARTConflictType ARTMerger::MergeNodeAndInlined(NodePtr &left_ptr, NodeEntry &ent
- 
- array_ptr<uint8_t> ARTMerger::GetBytes(NodePtr &leaf_ptr) {
- 	const auto type = leaf_ptr.GetType();
-+	ConstNodeHandle handle(art, leaf_ptr);
- 	switch (type) {
- 	case NType::NODE_7_LEAF:
--		return NodePtr::Ref<Node7Leaf>(art, leaf_ptr, type).GetBytes();
-+		return handle.Get<Node7Leaf>().GetBytes(arena);
- 	case NType::NODE_15_LEAF:
--		return NodePtr::Ref<Node15Leaf>(art, leaf_ptr, type).GetBytes();
-+		return handle.Get<Node15Leaf>().GetBytes(arena);
- 	case NType::NODE_256_LEAF:
--		return NodePtr::Ref<Node256Leaf>(art, leaf_ptr, type).GetBytes(arena);
-+		return handle.Get<Node256Leaf>().GetBytes(arena);
- 	default:
- 		throw InternalException("invalid node type for ARTMerger::GetBytes: %s", EnumUtil::ToString(type));
- 	}
-@@ -172,15 +173,16 @@ void ARTMerger::MergeLeaves(NodePtr &left_ptr, NodeEntry &entry) {
- 
- NodeChildren ARTMerger::ExtractChildren(NodePtr &node_ptr) {
- 	const auto type = node_ptr.GetType();
-+	ConstNodeHandle handle(art, node_ptr);
- 	switch (type) {
- 	case NType::NODE_4:
--		return NodePtr::Ref<Node4>(art, node_ptr, type).ExtractChildren(arena);
-+		return handle.Get<Node4>().ExtractChildren(arena);
- 	case NType::NODE_16:
--		return NodePtr::Ref<Node16>(art, node_ptr, type).ExtractChildren(arena);
-+		return handle.Get<Node16>().ExtractChildren(arena);
- 	case NType::NODE_48:
--		return NodePtr::Ref<Node48>(art, node_ptr, type).ExtractChildren(arena);
-+		return handle.Get<Node48>().ExtractChildren(arena);
- 	case NType::NODE_256:
--		return NodePtr::Ref<Node256>(art, node_ptr, type).ExtractChildren(arena);
-+		return handle.Get<Node256>().ExtractChildren(arena);
- 	default:
- 		throw InternalException("invalid node type for ARTMerger::GetChildren: %s", EnumUtil::ToString(type));
- 	}
-@@ -236,9 +238,9 @@ void ARTMerger::MergeNodeAndPrefix(NodePtr &node_ptr, NodePtr &prefix_ptr, const
- 	D_ASSERT(node_ptr.IsInternalNode());
- 	D_ASSERT(prefix_ptr.GetType() == NType::PREFIX);
- 
--	const auto byte = Prefix::GetByte(art, prefix_ptr, pos);
-+	const auto byte = ConstPrefixHandle(art, prefix_ptr).GetByte(pos);
- 	// Reduce the prefix to the bytes after pos.
--	Prefix::Reduce(art, prefix_ptr, pos);
-+	PrefixHandle::Reduce(art, prefix_ptr, pos);
- 
- 	{
- 		// Get the child at the prefix byte, or nullptr, if there is no child.
-@@ -281,18 +283,31 @@ void ARTMerger::MergePrefixes(NodePtr &left_ptr, NodeEntry &entry) {
- 	// the prefixes are the same. That means, we only need to keep
- 	// one of them around.
- 
--	Prefix l_prefix(art, left_ptr, true);
--	Prefix r_prefix(art, entry.right_ptr, true);
--	const auto count = art.PrefixCount();
--
--	// Find a byte at pos where the prefixes differ.
--	// If they match up to max_count, then pos stays invalid.
--	const auto max_count = MinValue(l_prefix.data[count], r_prefix.data[count]);
-+	uint8_t l_count;
-+	uint8_t r_count;
-+	uint8_t max_count;
- 	optional_idx pos;
--	for (idx_t i = 0; i < max_count; i++) {
--		if (l_prefix.data[i] != r_prefix.data[i]) {
--			pos = i;
--			break;
-+	uint8_t l_byte = 0;
-+	uint8_t r_byte = 0;
-+	NodePtr r_child_ptr;
-+	{
-+		// Release the pins before Split, Reduce, or FreeNode change the prefixes.
-+		ConstPrefixHandle l_prefix(art, left_ptr);
-+		ConstPrefixHandle r_prefix(art, entry.right_ptr);
-+		l_count = l_prefix.GetCount(art);
-+		r_count = r_prefix.GetCount(art);
-+		r_child_ptr = r_prefix.Child(art);
++#if DUCKDB_V2_API_ALLOW_UNSTABLE
++/*!
++ * Declares how the function's result changes with one of its arguments, see `DUCKDB_V2_FUNCTION_MONOTONICITY`.
++ *
++ * The optimizer relies on the declaration: a filter on the result of a non-decreasing function of a column, for
++ * example, can skip the row groups whose statistics rule the argument out. Declaring a monotonicity the function does
++ * not have produces wrong query results. A call can withdraw or change the declaration for itself from the bind
++ * callback with `duckdb_v2_scalar_function_bind_set_argument_monotonicity()`. Defaults to
++ * `FUNCTION_MONOTONICITY_UNKNOWN` for every argument.
++ *
++ * history:
++ * - unstable: v2.0.0
++ *
++ * @param function The function to declare the monotonicity of.
++ * @param index The index of the argument, in the order the arguments are passed.
++ * @param monotonicity How the result changes with the argument.
++ * @param err Optional. On failure, receives an opaque info handle the caller must destroy via
++ * `duckdb_v2_error_info_destroy()`.
++ * @return DUCKDB_V2_ERROR
++ */
++DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_scalar_function_set_argument_monotonicity(
++    duckdb_v2_scalar_function_handle function, idx_t index, DUCKDB_V2_FUNCTION_MONOTONICITY monotonicity,
++    duckdb_v2_error_info_handle *err);
++#endif
 +
-+		// Find a byte at pos where the prefixes differ.
-+		// If they match up to max_count, then pos stays invalid.
-+		max_count = MinValue(l_count, r_count);
-+		for (idx_t i = 0; i < max_count; i++) {
-+			if (l_prefix.GetByte(i) != r_prefix.GetByte(i)) {
-+				pos = i;
-+				l_byte = l_prefix.GetByte(i);
-+				r_byte = r_prefix.GetByte(i);
-+				break;
-+			}
- 		}
+ #if DUCKDB_V2_API_ALLOW_UNSTABLE
+ /*!
+  * Sets the optional resolve types callback of the scalar function.
+@@ -12534,6 +12588,85 @@ DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_scalar_function_bind_set_bind_data(
+     duckdb_v2_scalar_function_bind_info_handle info, duckdb_v2_opaque *data, duckdb_v2_error_info_handle *err);
+ #endif
+ 
++#if DUCKDB_V2_API_ALLOW_UNSTABLE
++/*!
++ * Sets a property of the call being bound, overriding the one the function was registered with
++ * (`duckdb_v2_scalar_function_set_property()`) for this call only.
++ *
++ * Only `FUNCTION_PROPERTY_STABILITY` can be set: a function whose result depends on a setting for some arguments only,
++ * e.g. on the time zone for some formats, declares `FUNCTION_PROPERTY_STABILITY_CONSISTENT` at registration and
++ * `FUNCTION_PROPERTY_STABILITY_CONSISTENT_WITHIN_QUERY` for the calls that read the setting, or the other way around.
++ * Any other key, or a value that does not belong to the key, results in an error.
++ *
++ * history:
++ * - unstable: v2.0.0
++ *
++ * @param info The bind info handle.
++ * @param key The property to set. Must be `FUNCTION_PROPERTY_STABILITY`.
++ * @param value The value to set for the property. Must belong to `key`.
++ * @param err Optional. On failure, receives an opaque info handle the caller must destroy via
++ * `duckdb_v2_error_info_destroy()`.
++ * @return DUCKDB_V2_ERROR
++ */
++DUCKDB_C_API DUCKDB_V2_ERROR duckdb_v2_scalar_function_bind_set_property(
++    duckdb_v2_scalar_function_bind_info_handle info, DUCKDB_V2_FUNCTION_PROPERTY_KEY key,
++    DUCKDB_V2_FUNCTION_PROPERTY_VALUE value, duckdb_v2_error_info_handle *err);
++#endif
++
++#if DUCKDB_V2_API_ALLOW_UNSTABLE
++/*!
++ * Changes the monotonicity of th
+```
+
+**File**: `src/main/capi/v2/capi_v2_func_scalar.cpp` (modified, +263/-5)
+```diff
+@@ -1,7 +1,11 @@
+ #include "duckdb/main/capi_v2/capi_v2_internal.hpp"
+ #include "duckdb/main/capi_v2/capi_v2_function_internal.hpp"
+ #include "duckdb/catalog/catalog.hpp"
++#include "duckdb/catalog/catalog_entry/scalar_function_catalog_entry.hpp"
++#include "duckdb/common/limits.hpp"
++#include "duckdb/function/function_binder.hpp"
+ #include "duckdb/parser/parsed_data/create_scalar_function_info.hpp"
++#include "duckdb/planner/binder.hpp"
+ #include "duckdb/planner/expression/bound_function_expression.hpp"
+ 
+ namespace duckdb::capiv2 {
+@@ -23,11 +27,51 @@ class CV2FunctionData final : public FunctionData {
  	}
+ };
  
-@@ -302,37 +317,34 @@ void ARTMerger::MergePrefixes(NodePtr &left_ptr, NodeEntry &entry) {
- 		// Then, we insert both remainders into a new Node4.
- 		// Then, we are done.
- 		const auto split_pos = UnsafeNumericCast<uint8_t>(pos.GetIndex());
--		const auto l_byte = Prefix::GetByte(art, left_ptr, split_pos);
--		const auto r_byte = Prefix::GetByte(art, entry.right_ptr, split_pos);
++//! The bind data of a call replaced by another call: the bound replacement, which bind_expression emits instead
++class CV2ReplacementData final : public FunctionData {
++public:
++	explicit CV2ReplacementData(unique_ptr<Expression> expression_p) : expression(std::move(expression_p)) {
++	}
++
++	unique_ptr<Expression> expression;
++
++	auto Copy() const -> unique_ptr<FunctionData> override {
++		return make_uniq<CV2ReplacementData>(expression->Copy());
++	}
++
++	auto Equals(const FunctionData &other) const -> bool override {
++		return expression->Equals(*other.Cast<CV2ReplacementData>().expression);
++	}
++};
++
+ class CV2FunctionLocalState final : public FunctionLocalState {
+ public:
+ 	CV2UserData handle;
+ };
  
- 		// Split and reduce.
- 		NodePtr branching_node4_ptr;
- 		Node4::New(art, branching_node4_ptr);
- 		auto l_child_ptr = PrefixHandle::Split(art, left_ptr, branching_node4_ptr, split_pos);
--		Prefix::Reduce(art, entry.right_ptr, split_pos);
-+		PrefixHandle::Reduce(art, entry.right_ptr, split_pos);
++//! How deep replacement calls may nest, so that a function replacing its call with itself fails to bind
++static constexpr idx_t MAX_REPLACEMENT_DEPTH = 32;
++//! The replacement calls being bound on this thread
++static thread_local idx_t replacement_depth = 0;
++
++class CV2ReplacementDepthGuard {
++public:
++	CV2ReplacementDepthGuard() {
++		if (replacement_depth >= MAX_REPLACEMENT_DEPTH) {
++			throw BinderException(
++			    "Scalar function replacements nest more than %llu calls deep: a function replaces its "
++			    "call with itself, directly or through other functions",
++			    MAX_REPLACEMENT_DEPTH);
++		}
++		replacement_depth++;
++	}
++	~CV2ReplacementDepthGuard() {
++		replacement_depth--;
++	}
++	CV2ReplacementDepthGuard(const CV2ReplacementDepthGuard &) = delete;
++	CV2ReplacementDepthGuard &operator=(const CV2ReplacementDepthGuard &) = delete;
++};
++
+ static constexpr const char *SCALAR_BIND_DATA_ERROR =
+     "Scalar functions set the bind data through duckdb_v2_scalar_function_bind_set_bind_data";
  
- 		Node4::InsertChild(art, branching_node4_ptr, l_byte, l_child_ptr);
- 		Node4::InsertChild(art, branching_n
-```
-
-**File**: `src/execution/index/art/base_leaf.cpp` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@
- #include "duckdb/execution/index/art/art_key.hpp"
- #include "duckdb/execution/index/art/base_node.hpp"
- #include "duckdb/execution/index/art/leaf.hpp"
--#include "duckdb/execution/index/art/prefix.hpp"
-+#include "duckdb/execution/index/art/prefix_handle.hpp"
- #include "duckdb/execution/index/art/node256_leaf.hpp"
+@@ -54,8 +98,20 @@ class CV2ResolveTypesBindInfo final : public CV2FunctionBindInfo {
  
- namespace duckdb {
-```
-
-**File**: `src/execution/index/art/iterator.cpp` (modified, +5/-5)
-```diff
-@@ -7,7 +7,7 @@
- #include "duckdb/execution/index/art/const_prefix_handle.hpp"
- #include "duckdb/execution/index/art/node.hpp"
- #include "duckdb/execution/index/art/node_handle.hpp"
--#include "duckdb/execution/index/art/prefix.hpp"
-+#include "duckdb/execution/index/art/prefix_handle.hpp"
+ class CV2BindInfo {
+ public:
++	explicit CV2BindInfo(idx_t arg_count) : arg_count(arg_count) {
++	}
++
++	//! The number of arguments of the call
++	idx_t arg_count;
+ 	//! The bind data the callback set, or nullptr
+ 	shared_ptr<CV2UserData> out_bind_data;
++	//! The stability the callback set for this call, if any
++	optional<FunctionStability> stability;
++	//! The monotonicity the callback set for this call, per argument
++	vector<pair<idx_t, Monotonicity>> monotonicity;
++	//! The function the callback replaced the call with, if any
++	optional<string> replacement_name;
++	vector<idx_t> replacement_args;
+ };
  
- namespace duckdb {
+ static auto Convert(duckdb_v2_scalar_function_bind_info_handle info) -> CV2BindInfo * {
+@@ -144,6 +200,8 @@ class CV2ScalarFunctionInfo : public ScalarFunctionInfo {
+ 	duckdb_v2_scalar_function_exec_callback_fn exec_cb = nullptr;
+ 	duckdb_v2_scalar_function_stats_callback_fn stats_cb = nullptr;
+ 	shared_ptr<CV2UserData> user_data = nullptr;
++	//! The schema the function is registered in, where a replacement call is looked up
++	Identifier schema = Identifier::DefaultSchema();
+ };
  
-@@ -191,7 +191,7 @@ void Iterator::FindMinimum(NodePtr current_ptr) {
- 					if (status == GateStatus::GATE_SET) {
- 						row_id[nested_depth] = data[i];
- 						nested_depth++;
--						D_ASSERT(nested_depth < Prefix::ROW_ID_SIZE);
-+						D_ASSERT(nested_depth < PrefixHandle::ROW_ID_SIZE);
- 					}
- 				}
- 				// Copy the child locator before releasing the prefix handle.
-@@ -212,7 +212,7 @@ void Iterator::FindMinimum(NodePtr current_ptr) {
- 		if (status == GateStatus::GATE_SET) {
- 			row_id[nested_depth] = byte;
- 			nested_depth++;
--			D_ASSERT(nested_depth < Prefix::ROW_ID_SIZE);
-+			D_ASSERT(nested_depth < PrefixHandle::ROW_ID_SIZE);
- 		}
- 		nodes.emplace(current_ptr, byte);
- 		current_ptr = child_ptr.Get();
-@@ -355,7 +355,7 @@ void Iterator::PopNode() {
- 		current_key.Pop(1);
- 		if (status == GateStatus::GATE_SET) {
- 			nested_depth--;
--			D_ASSERT(nested_depth < Prefix::ROW_ID_SIZE);
-+			D_ASSERT(nested_depth < PrefixHandle::ROW_ID_SIZE);
- 		}
- 
- 	} else {
-@@ -367,7 +367,7 @@ void Iterator::PopNode() {
- 
- 		if (status == GateStatus::GATE_SET) {
- 			nested_depth -= prefix_byte_count;
--			D_ASSERT(nested_depth < Prefix::ROW_ID_SIZE);
-+			D_ASSERT(nested_depth < PrefixHandle::ROW_ID_SIZE);
- 		}
+ static auto CV2ScalarResolveTypes(ResolveScalarFunctionTypesInput &input) -> void {
+@@ -163,13 +221,94 @@ static auto CV2ScalarResolveTypes(ResolveScalarFunctionTypesInput &input) -> voi
  	}
- 	nodes.pop();
-```
-
-**File**: `src/execution/index/art/leaf.cpp` (modified, +1/-2)
-```diff
-@@ -7,7 +7,6 @@
- #include "duckdb/execution/index/art/base_node.hpp"
- #include "duckdb/execution/index/art/iterator.hpp"
- #include "duckdb/execution/index/art/node.hpp"
--#include "duckdb/execution/index/art/prefix.hpp"
- #include "duckdb/execution/index/art/prefix_handle.hpp"
- #include "duckdb/execution/index/art/art_operator.hpp"
- 
-@@ -47,7 +46,7 @@ void Leaf::MergeInlined(ArenaAllocator &arena, ART &art, NodePtr &left_ptr, Node
- 	auto right_byte = right_key.data[pos];
- 
- 	NodePtr merged_root_ptr;
--	if (pos == Prefix::ROW_ID_COUNT) {
-+	if (pos == PrefixHandle::ROW_ID_COUNT) {
- 		// The row IDs differ on the last byte.
- 		Node7Leaf::New(art, merged_root_ptr);
- 		Node7Leaf::InsertByte(art, merged_root_ptr, left_byte);
-```
-
-**File**: `src/execution/index/art/node.cpp` (modified, +0/-1)
-```diff
-@@ -13,7 +13,6 @@
- #include "duckdb/execution/index/art/node256_leaf.hpp"
- #include "duckdb/execution/index/art/node48.hpp"
- #include "duckdb/execution/index/art/const_prefix_handle.hpp"
--#include "duckdb/execution/index/art/prefix.hpp"
- #include "duckdb/execution/index/art/prefix_handle.hpp"
- #include "duckdb/storage/table_io_manager.hpp"
- 
-```
-
-**File**: `src/execution/index/art/node256_leaf.cpp` (modified, +2/-3)
-```diff
-@@ -53,14 +53,13 @@ bool Node256Leaf::HasByte(const uint8_t byte) const {
- 	return ValidityMask::RowIsValid(mask[entry_idx], idx_in_entry);
  }
  
--array_ptr<uint8_t> Node256Leaf::GetBytes(ArenaAllocator &arena) {
-+array_ptr<uint8_t> Node256Leaf::GetBytes(ArenaAllocator &arena) const {
- 	auto mem = arena.AllocateAligned(sizeof(uint8_t) * count);
- 	array_ptr<uint8_t> bytes(mem, count);
++//! Emits the bound replacement of a replaced call
++static auto CV2ScalarEmitReplacement(FunctionBindExpressionInput &input) -> unique_ptr<Expression> {
++	return input.bind_data->Cast<CV2ReplacementData>().expression->Copy();
++}
++
++//! How much a stability restricts reuse of the result: VOLATILE restricts most
++static auto StabilityRank(FunctionStability stability) -> idx_t {
++	switch (stability) {
++	case FunctionStability::CONSISTENT:
++		return 0;
++	case FunctionStability::CONSISTENT_WITHIN_QUERY:
++		return 1;
++	case FunctionStability::VOLATILE:
++		return 2;
++	default:
++		throw InternalException("Unknown function stability");
++	}
++}
++
++//! Makes bind_expression emit the bound replacement in place of the call being bound
++static auto CV2ScalarUseReplacement(BindScalarFunctionInput &input, unique_ptr<Expression> expression,
++                                    const optional<FunctionStability> &bind_stability) -> unique_ptr<FunctionData> {
++	// the call is as stable as the expression it is replaced with, which binding it already accounted for
++	auto stability = FunctionStability::CONSISTENT;
++	if (expression->IsVolatile()) {
++		stability = FunctionStability::VOLATILE;
++	} else if (expression->RequiresRebind()) {
++		stability = FunctionStability::CONSIS
+```
+
+**File**: `test/api/capi/v2/test_capi_v2_scalar_function.cpp` (modified, +171/-0)
+```diff
+@@ -1451,4 +1451,175 @@ TEST_CASE("V2 function docs: borrowed from the function, and argument validation
+ 	duckdb_v2_scalar_function_destroy(&function);
+ }
  
--	ValidityMask v_mask(&mask[0], Node256::CAPACITY);
- 	uint16_t ptr_idx = 0;
- 	for (uint16_t i = 0; i < CAPACITY; i++) {
--		if (v_mask.RowIsValid(i)) {
-+		if (HasByte(UnsafeNumericCast<uint8_t>(i))) {
- 			bytes[ptr_idx++] = UnsafeNumericCast<uint8_t>(i);
- 		}
- 	}
++namespace {
++
++// pick(selector, value): a constant selector 10 replaces the call with c_add(value, value)
++void PickBind(duckdb_v2_function_bind_info_handle info, duckdb_v2_scalar_function_bind_info_handle result,
++              duckdb_v2_context_handle, duckdb_v2_error_info_handle *err) {
++	duckdb_v2_value_handle selector = nullptr;
++	if (duckdb_v2_function_bind_get_arg_value(info, 0, &selector, nullptr) != DUCKDB_V2_ERROR_NONE) {
++		return;
++	}
++	int32_t value = 0;
++	bool is_null = true;
++	duckdb_v2_value_is_null(selector, &is_null, nullptr);
++	if (!is_null && duckdb_v2_value_get_int(selector, &value, nullptr) == DUCKDB_V2_ERROR_NONE && value == 10) {
++		const idx_t args[] = {1, 1};
++		duckdb_v2_scalar_function_bind_replace_call(result, "c_add", 5, args, 2, err);
++	}
++	duckdb_v2_value_destroy(&selector);
++}
++
++// Declares the call consistent within a query and withdraws the monotonicity of its argument
++DUCKDB_V2_ERROR bind_property_rc = DUCKDB_V2_ERROR_API;
++DUCKDB_V2_ERROR bind_bad_property_rc = DUCKDB_V2_ERROR_NONE;
++DUCKDB_V2_ERROR bind_monotonicity_rc = DUCKDB_V2_ERROR_API;
++void PropertyBind(duckdb_v2_function_bind_info_handle, duckdb_v2_scalar_function_bind_info_handle result,
++                  duckdb_v2_context_handle, duckdb_v2_error_info_handle *) {
++	bind_property_rc = duckdb_v2_scalar_function_bind_set_property(
++	    result, DUCKDB_V2_FUNCTION_PROPERTY_STABILITY, DUCKDB_V2_FUNCTION_PROPERTY_STABILITY_CONSISTENT_WITHIN_QUERY,
++	    nullptr);
++	bind_bad_property_rc = duckdb_v2_scalar_function_bind_set_property(
++	    result, DUCKDB_V2_FUNCTION_PROPERTY_FALLIBILITY, DUCKDB_V2_FUNCTION_PROPERTY_FALLIBILITY_FALLIBLE, nullptr);
++	bind_monotonicity_rc = duckdb_v2_scalar_function_bind_set_argument_monotonicity(
++	    result, 0, DUCKDB_V2_FUNCTION_MONOTONICITY_UNKNOWN, nullptr);
++}
++
++// out[i] = a[i] + a[i]
++void DoubleExec(duckdb_v2_scalar_function_exec_info_handle info, duckdb_v2_context_handle,
++                duckdb_v2_error_info_handle *err) {
++	duckdb_v2_vector_handle in = nullptr;
++	duckdb_v2_vector_handle out = nullptr;
++	idx_t count = 0;
++	if (duckdb_v2_scalar_function_exec_get_arg(info, 0, &in, err) != DUCKDB_V2_ERROR_NONE ||
++	    duckdb_v2_scalar_function_exec_get_result(info, &out, err) != DUCKDB_V2_ERROR_NONE ||
++	    duckdb_v2_scalar_function_exec_get_row_count(info, &count, err) != DUCKDB_V2_ERROR_NONE) {
++		return;
++	}
++	duckdb_v2_vector_view view {};
++	void *raw = nullptr;
++	if (duckdb_v2_vector_get_view(in, &view, err) != DUCKDB_V2_ERROR_NONE ||
++	    duckdb_v2_vector_get_data_mutable(out, &raw, err) != DUCKDB_V2_ERROR_NONE) {
++		return;
++	}
++	for (idx_t i = 0; i < count; i++) {
++		static_cast<int32_t *>(raw)[i] = 2 * static_cast<const int32_t *>(view.data)[SelAt(view.sel, i)];
++	}
++}
++
++// Runs a statement to completion, returning the code it failed with: execution is lazy
++DUCKDB_V2_ERROR RunToCompletion(duckdb_v2_connection_handle conn, std::string_view sql) {
++	duckdb_v2_result_handle result = nullptr;
++	auto rc = Query(conn, sql, &result);
++	auto status = DUCKDB_V2_RESULT_STEP_STATUS_WAITING;
++	while (rc == DUCKDB_V2_ERROR_NONE) {
++		duckdb_v2_data_chunk_handle chunk = nullptr;
++		rc = duckdb_v2_result_step(result, &chunk, &status, nullptr);
++		if (chunk) {
++			duckdb_v2_data_chunk_destroy(&chunk);
++		}
++		if (rc != DUCKDB_V2_ERROR_NONE || status == DUCKDB_V2_RESULT_STEP_STATUS_FINISHED ||
++		    status == DUCKDB_V2_RESULT_STEP_STATUS_CANCELLED) {
++			break;
++		}
++		if (status == DUCKDB_V2_RESULT_STEP_STATUS_WAITING) {
++			rc = duckdb_v2_result_wait(result, nullptr);
++		}
++	}
++	duckdb_v2_result_destroy(&result);
++	return rc;
++}
++
++duckdb_v2_scalar_function_handle MakeIntFunction(EnvFixture &fx, std::string_view name, idx_t parameters,
++                                                 duckdb_v2_scalar_function_exec_callback_fn exec,
++                                                 duckdb_v2_scalar_function_bind_callback_fn bind = nullptr) {
++	auto integer = MakeType(fx.factory, DUCKDB_V2_LOGICAL_TYPE_ID_INTEGER);
++	auto function = MakeScalar(fx.conn, name);
++	auto sig = SigOf(function);
++	const char *names[] = {"a", "b"};
++	for (idx_t i = 0; i < parameters; i++) {
++		SigParam(sig, names[i], integer);
++	}
++	REQUIRE(duckdb_v2_function_signature_set_return_type(sig, integer, nullptr) == DUCKDB_V2_ERROR_NONE);
++	REQUIRE(duckdb_v2_scalar_function_set_exec_callback(function, exec, nullptr) == DUCKDB_V2_ERROR_NONE);
++	if (bind) {
++		REQUIRE(duckdb_v2_scalar_function_set_bind_callback(function, bind, nullptr) == DUCKDB_V2_ERROR_NONE);
++	}
++	duckdb_v2_logical_type_destroy(&integer);
++	return function;
++}
++
++} // namespace
++
++TEST_CASE("V2 scalar: a bind replaces the call with another function", "[capi_v2][scalar_function]") {
++	EnvFixture fx;
++	auto add = MakeIntFunction(fx, "c_add", 2, AddExec);
++	REQUIRE(duckdb_v2_connection
+```
+
+**File**: `test/api/cpp/CMakeLists.txt` (modified, +1/-0)
+```diff
+@@ -21,6 +21,7 @@ add_library(
+   ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_core.cpp
+   ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_custom_option.cpp
+   ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_file_system.cpp
++  ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_function_binding.cpp
+   ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_log_sink.cpp
+   ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_query_metrics.cpp
+   ${CMAKE_SOURCE_DIR}/tools/cpp/tests/test_cpp_api_pragma_function.cpp
 ```
 
 ---
 
-### Incident Patch 3: `7a721351` (2026-11-30)
-**Commit Message**: Merge upstream main for LIMIT membership fixture integration
+### Incident Patch 2: `b601358f` (2026-12-01)
+**Commit Message**: Merge remote-tracking branch 'origin/main' into fix-29621
 
-**File**: `src/common/settings.json` (modified, +1/-1)
+**File**: `benchmark/h2oai/group/queries/load.sql` (modified, +1/-1)
 ```diff
-@@ -1070,7 +1070,7 @@
-     },
-     {
-         "name": "external_file_cache_request_sizing",
--        "description": "How reads of cached files are sized: AUTO lets each reader choose, GRID reads the aligned blocks of the cache block size around each read, EXACT reads exactly the requested bytes. Reads of files that are not cached are always exact.",
-+        "description": "How external file reads are sized: AUTO lets each reader choose, GRID aligns cached reads to cache block boundaries, and EXACT uses reader-sized ranges. When the external file cache is disabled, EXACT also skips splitting reads at the cache block size.",
-         "type": "ENUM<ExternalFileCacheRequestSizing>",
-         "scope": "global",
-         "default_value": "AUTO"
+@@ -1 +1 @@
+-CREATE TABLE x_group AS SELECT * FROM read_csv_auto('https://github.com/duckdb/duckdb-data/releases/download/v1.0/G1_1e7_1e2_5_0.csv.gz');
++CREATE TABLE x_group AS SELECT * FROM read_csv_auto('https://blobs.duckdb.org/duckdb-data/G1_1e7_1e2_5_0.csv.gz');
 ```
 
-**File**: `src/execution/index/art/art.cpp` (modified, +3/-1)
+**File**: `benchmark/h2oai/join/queries/load.sql` (modified, +4/-4)
 ```diff
-@@ -1489,7 +1489,9 @@ bool ART::MergeIndexes(IndexLock &state, BoundIndex &source_index) {
- 		ArenaAllocator arena(Allocator::Get(db));
- 		ARTMerger merger(arena, *this);
- 		merger.Init(root_ptr, other_art.root_ptr);
--		return merger.Merge() == ARTConflictType::NO_CONFLICT;
-+		const auto conflict_type = merger.Merge();
-+		other_art.root_ptr.Clear();
-+		return conflict_type == ARTConflictType::NO_CONFLICT;
+@@ -1,4 +1,4 @@
+-CREATE TABLE IF NOT EXISTS x AS SELECT * FROM read_csv_auto('https://github.com/duckdb/duckdb-data/releases/download/v1.0/J1_1e7_NA_0_0.csv.gz');
+-CREATE TABLE IF NOT EXISTS small AS SELECT * FROM read_csv_auto('https://github.com/duckdb/duckdb-data/releases/download/v1.0/J1_1e7_1e1_0_0.csv.gz');
+-CREATE TABLE IF NOT EXISTS medium AS SELECT * FROM read_csv_auto('https://github.com/duckdb/duckdb-data/releases/download/v1.0/J1_1e7_1e4_0_0.csv.gz');
+-CREATE TABLE IF NOT EXISTS big AS SELECT * FROM read_csv_auto('https://github.com/duckdb/duckdb-data/releases/download/v1.0/J1_1e7_1e7_0_0.csv.gz');
++CREATE TABLE IF NOT EXISTS x AS SELECT * FROM read_csv_auto('https://blobs.duckdb.org/duckdb-data/J1_1e7_NA_0_0.csv.gz');
++CREATE TABLE IF NOT EXISTS small AS SELECT * FROM read_csv_auto('https://blobs.duckdb.org/duckdb-data/J1_1e7_1e1_0_0.csv.gz');
++CREATE TABLE IF NOT EXISTS medium AS SELECT * FROM read_csv_auto('https://blobs.duckdb.org/duckdb-data/J1_1e7_1e4_0_0.csv.gz');
++CREATE TABLE IF NOT EXISTS big AS SELECT * FROM read_csv_auto('https://blobs.duckdb.org/duckdb-data/J1_1e7_1e7_0_0.csv.gz');
+```
+
+**File**: `benchmark/imdb/init/load.sql` (modified, +21/-21)
+```diff
+@@ -1,21 +1,21 @@
+-CREATE TABLE aka_name AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_aka_name.parquet');
+-CREATE TABLE aka_title AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_aka_title.parquet');
+-CREATE TABLE cast_info AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_cast_info.parquet');
+-CREATE TABLE char_name AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_char_name.parquet');
+-CREATE TABLE comp_cast_type AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_comp_cast_type.parquet');
+-CREATE TABLE company_name AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_company_name.parquet');
+-CREATE TABLE company_type AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_company_type.parquet');
+-CREATE TABLE complete_cast AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_complete_cast.parquet');
+-CREATE TABLE info_type AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_info_type.parquet');
+-CREATE TABLE keyword AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_keyword.parquet');
+-CREATE TABLE kind_type AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_kind_type.parquet');
+-CREATE TABLE link_type AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_link_type.parquet');
+-CREATE TABLE movie_companies AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_companies.parquet');
+-CREATE TABLE movie_info AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_info.parquet');
+-CREATE TABLE movie_info_idx AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_info_idx.parquet');
+-CREATE TABLE movie_keyword AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_keyword.parquet');
+-CREATE TABLE movie_link AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_link.parquet');
+-CREATE TABLE name AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_name.parquet');
+-CREATE TABLE person_info AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_person_info.parquet');
+-CREATE TABLE role_type AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_role_type.parquet');
+-CREATE TABLE title AS SELECT * FROM read_parquet('https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_title.parquet');
+\ No newline at end of file
++CREATE TABLE aka_name AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_aka_name.parquet');
++CREATE TABLE aka_title AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_aka_title.parquet');
++CREATE TABLE cast_info AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_cast_info.parquet');
++CREATE TABLE char_name AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_char_name.parquet');
++CREATE TABLE comp_cast_type AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_comp_cast_type.parquet');
++CREATE TABLE company_name AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_company_name.parquet');
++CREATE TABLE company_type AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_company_type.parquet');
++CREATE TABLE complete_cast AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_complete_cast.parquet');
++CREATE TABLE info_type AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_info_type.parquet');
++CREATE TABLE keyword AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_keyword.parquet');
++CREATE TABLE kind_type AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_kind_type.parquet');
++CREATE TABLE link_type AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_link_type.parquet');
++CREATE TABLE movie_companies AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_movie_companies.parquet');
++CREATE TABLE movie_info AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_movie_info.parquet');
++CREATE TABLE movie_info_idx AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_movie_info_idx.parquet');
++CREATE TABLE movie_keyword AS SELECT * FROM read_parquet('https://blobs.duckdb.org/duckdb-data/job_movie_keyword.parquet');
++CREATE TABLE movie_l
+```
+
+**File**: `benchmark/imdb_plan_cost/init/load.sql` (modified, +21/-21)
+```diff
+@@ -1,21 +1,21 @@
+-INSERT INTO aka_name SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_aka_name.parquet';
+-INSERT INTO aka_title SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_aka_title.parquet';
+-INSERT INTO cast_info SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_cast_info.parquet';
+-INSERT INTO char_name SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_char_name.parquet';
+-INSERT INTO comp_cast_type SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_comp_cast_type.parquet';
+-INSERT INTO company_name SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_company_name.parquet';
+-INSERT INTO company_type SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_company_type.parquet';
+-INSERT INTO complete_cast SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_complete_cast.parquet';
+-INSERT INTO info_type SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_info_type.parquet';
+-INSERT INTO keyword SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_keyword.parquet';
+-INSERT INTO kind_type SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_kind_type.parquet';
+-INSERT INTO link_type SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_link_type.parquet';
+-INSERT INTO movie_companies SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_companies.parquet';
+-INSERT INTO movie_info SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_info.parquet';
+-INSERT INTO movie_info_idx SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_info_idx.parquet';
+-INSERT INTO movie_keyword SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_keyword.parquet';
+-INSERT INTO movie_link SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_movie_link.parquet';
+-INSERT INTO name SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_name.parquet';
+-INSERT INTO person_info SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_person_info.parquet';
+-INSERT INTO role_type SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_role_type.parquet';
+-INSERT INTO title SELECT * FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/job_title.parquet';
++INSERT INTO aka_name SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_aka_name.parquet';
++INSERT INTO aka_title SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_aka_title.parquet';
++INSERT INTO cast_info SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_cast_info.parquet';
++INSERT INTO char_name SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_char_name.parquet';
++INSERT INTO comp_cast_type SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_comp_cast_type.parquet';
++INSERT INTO company_name SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_company_name.parquet';
++INSERT INTO company_type SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_company_type.parquet';
++INSERT INTO complete_cast SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_complete_cast.parquet';
++INSERT INTO info_type SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_info_type.parquet';
++INSERT INTO keyword SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_keyword.parquet';
++INSERT INTO kind_type SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_kind_type.parquet';
++INSERT INTO link_type SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_link_type.parquet';
++INSERT INTO movie_companies SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_movie_companies.parquet';
++INSERT INTO movie_info SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_movie_info.parquet';
++INSERT INTO movie_info_idx SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_movie_info_idx.parquet';
++INSERT INTO movie_keyword SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_movie_keyword.parquet';
++INSERT INTO movie_link SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_movie_link.parquet';
++INSERT INTO name SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_name.parquet';
++INSERT INTO person_info SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_person_info.parquet';
++INSERT INTO role_type SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_role_type.parquet';
++INSERT INTO title SELECT * FROM 'https://blobs.duckdb.org/duckdb-data/job_title.parquet';
+```
+
+**File**: `benchmark/jsonbench-parquet/queries/load.sql` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ create table bluesky_raw(j VARIANT);
+-insert into bluesky_raw from read_json_objects('https://github.com/duckdb/duckdb-data/releases/download/v1.0/jsonbench_file_0001.json.gz');
++insert into bluesky_raw from read_json_objects('https://blobs.duckdb.org/duckdb-data/jsonbench_file_0001.json.gz');
+ copy bluesky_raw to 'duckdb_benchmark_data/jsonbench_shredded.parquet';
+ drop table bluesky_raw;
+ create view bluesky as select j from 'duckdb_benchmark_data/jsonbench_shredded.parquet';
+```
+
+**File**: `benchmark/jsonbench/queries/load.sql` (modified, +1/-1)
+```diff
+@@ -1,2 +1,2 @@
+ create table bluesky(j VARIANT);
+-insert into bluesky from read_json_objects('https://github.com/duckdb/duckdb-data/releases/download/v1.0/jsonbench_file_0001.json.gz');
++insert into bluesky from read_json_objects('https://blobs.duckdb.org/duckdb-data/jsonbench_file_0001.json.gz');
+```
+
+**File**: `benchmark/ldbc/download-benchmark-data.py` (modified, +1/-3)
+```diff
+@@ -6,7 +6,5 @@
+ dirname = os.path.dirname(os.path.realpath(__file__))
+ tf = tempfile.NamedTemporaryFile()
+ 
+-urllib.request.urlretrieve(
+-    'https://github.com/duckdb/duckdb-data/releases/download/v1.0/ldbc-snb-sf0.1.tar.gz', tf.name
+-)
++urllib.request.urlretrieve('https://blobs.duckdb.org/duckdb-data/ldbc-snb-sf0.1.tar.gz', tf.name)
+ tarfile.open(tf.name).extractall(dirname)
+```
+
+**File**: `benchmark/micro/compression/alp/alp_read.benchmark` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ PRAGMA force_compression='alp';
+ CREATE TABLE temperatures (
+ 	temperature DOUBLE
+ );
+-INSERT INTO temperatures SELECT temp FROM 'https://github.com/duckdb/duckdb-data/releases/download/v1.0/city_temperature.parquet' t(temp), range(28);
++INSERT INTO temperatures SELECT temp FROM 'https://blobs.duckdb.org/duckdb-data/city_temperature.parquet' t(temp), range(28);
+ checkpoint;
+ 
+ run
+```
+
+---
+
+### Incident Patch 3: `2ba10971` (2026-12-01)
+**Commit Message**: Fix the warnings ICU's own code now reports: pessimizing and redundant moves, unused variables
+
+**File**: `extension/icu/icu-dateadd.cpp` (modified, +1/-1)
+```diff
+@@ -18,7 +18,7 @@ static duckdb::unique_ptr<FunctionData> ICUBindIntervalMonths(BindScalarFunction
+ 	if (!calendar.SupportsIntervals()) {
+ 		throw NotImplementedException("INTERVALs do not work with 13 month calendars. Try using DATE_DIFF instead.");
+ 	}
+-	return std::move(result);
++	return result;
+ }
+ 
+ struct ICUCalendarAdd {
+```
+
+**File**: `extension/icu/icu-datepart.cpp` (modified, +0/-1)
+```diff
+@@ -521,7 +521,6 @@ struct ICUDatePart : public ICUDateFunc {
+ 	static duckdb::unique_ptr<FunctionData> BindStruct(BindScalarFunctionInput &input) {
+ 		auto &bound_function = input.GetBoundFunction();
+ 		auto &context = input.GetClientContext();
+-		auto &arguments = input.GetArguments();
+ 
+ 		// collect names and deconflict, construct return type
+ 		auto parts_list = input.GetConstant(0);
+```
+
+**File**: `extension/icu/icu-strptime.cpp` (modified, +1/-2)
+```diff
+@@ -178,15 +178,14 @@ struct ICUStrptime : public ICUDateFunc {
+ 	static void Parse(DataChunk &args, ExpressionState &state, Vector &result) {
+ 		D_ASSERT(args.ColumnCount() == 2);
+ 		const auto &str_arg = args.data[0];
+-		const auto &fmt_arg = args.data[1];
+ 
+ 		auto &func_expr = state.expr.Cast<BoundFunctionExpression>();
+ 		auto &info = func_expr.BindInfo()->Cast<ICUStrptimeBindData>();
+ 		auto &cache = ExecuteFunctionState::GetFunctionState(state)->Cast<CalendarCacheState>();
+ 		CalendarPtr calendar_ptr(info.calendar->Copy());
+ 		auto calendar = calendar_ptr.get();
+ 
+-		D_ASSERT(fmt_arg.GetVectorType() == VectorType::CONSTANT_VECTOR);
++		D_ASSERT(args.data[1].GetVectorType() == VectorType::CONSTANT_VECTOR);
+ 		UnaryExecutor::Execute<string_t, T>(str_arg, result, [&](string_t input) {
+ 			T parsed;
+ 			ParseOne(calendar, cache, input, info.formats, parsed);
+```
+
+**File**: `extension/icu/icu-table-range.cpp` (modified, +1/-1)
+```diff
+@@ -172,7 +172,7 @@ struct ICUTableRange {
+ 		} else {
+ 			names.emplace_back("range");
+ 		}
+-		return std::move(result);
++		return result;
  	}
  
- 	root_ptr = other_art.root_ptr;
-```
-
-**File**: `src/execution/index/art/art_merger.cpp` (modified, +78/-49)
-```diff
-@@ -13,8 +13,9 @@
- 
- namespace duckdb {
- 
--void ARTMerger::Init(NodePtr &left_ptr, NodePtr &right_ptr) {
--	Emplace(left_ptr, right_ptr, GateStatus::GATE_NOT_SET, 0);
-+void ARTMerger::Init(NodePtr &left_ptr, const NodePtr right_ptr) {
-+	root_ptr = left_ptr;
-+	Emplace(left_ptr, NodePtr(), 0, right_ptr, GateStatus::GATE_NOT_SET, 0);
- }
- 
- ARTConflictType ARTMerger::Merge() {
-@@ -23,7 +24,11 @@ ARTConflictType ARTMerger::Merge() {
- 		auto entry = s.top();
- 		s.pop();
- 
--		const auto left_type = entry.left_ptr.GetType();
-+		// Pin the location of the left NodePtr for this step.
-+		auto left_ptr_handle = PinLeft(entry);
-+		auto &left_ptr = left_ptr_handle.Get();
-+
-+		const auto left_type = left_ptr.GetType();
- 		const auto right_type = entry.right_ptr.GetType();
- 
- 		// Early-out due to a constraint violation.
-@@ -37,13 +42,13 @@ ARTConflictType ARTMerger::Merge() {
- 		if (left_type == NType::LEAF_INLINED) {
- 			// Both left and right are inlined leaves.
- 			D_ASSERT(right_type == NType::LEAF_INLINED);
--			Leaf::MergeInlined(arena, art, entry.left_ptr, entry.right_ptr, entry.status, entry.depth);
-+			Leaf::MergeInlined(arena, art, left_ptr, entry.right_ptr, entry.status, entry.depth);
- 			continue;
- 		}
- 
- 		if (right_type == NType::LEAF_INLINED) {
- 			// Left is any node except LEAF_INLINED, right is LEAF_INLINED.
--			auto result = MergeNodeAndInlined(entry);
-+			auto result = MergeNodeAndInlined(left_ptr, entry);
- 			if (result != ARTConflictType::NO_CONFLICT) {
- 				return result;
- 			}
-@@ -52,32 +57,33 @@ ARTConflictType ARTMerger::Merge() {
- 
- 		if (entry.right_ptr.IsNestedLeaf()) {
- 			// Both left and right are nested leaves.
--			D_ASSERT(entry.left_ptr.IsNestedLeaf());
--			MergeLeaves(entry);
-+			D_ASSERT(left_ptr.IsNestedLeaf());
-+			MergeLeaves(left_ptr, entry);
- 			continue;
- 		}
- 
--		if (entry.left_ptr.IsInternalNode() && entry.right_ptr.IsInternalNode()) {
-+		if (left_ptr.IsInternalNode() && entry.right_ptr.IsInternalNode()) {
- 			// Both left and right are internal nodes.
--			MergeNodes(entry);
-+			MergeNodes(left_ptr, entry);
- 			continue;
- 		}
- 
- 		D_ASSERT(right_type == NType::PREFIX);
- 		if (left_type == NType::PREFIX) {
- 			// Both left and right are prefixes.
--			MergePrefixes(entry);
-+			MergePrefixes(left_ptr, entry);
- 			continue;
- 		}
- 		// Left is a node, right is a PREFIX.
--		MergeNodeAndPrefix(entry.left_ptr, entry.right_ptr, entry.status, entry.depth);
-+		MergeNodeAndPrefix(left_ptr, entry.right_ptr, entry.status, entry.depth);
- 	}
- 
- 	// We exhausted the stack.
- 	return ARTConflictType::NO_CONFLICT;
- }
- 
--void ARTMerger::Emplace(NodePtr &left_ptr, NodePtr &right_ptr, const GateStatus parent_status, const idx_t depth) {
-+void ARTMerger::Emplace(NodePtr &left_ptr, const NodePtr left_parent_ptr, const uint8_t left_byte, NodePtr right_ptr,
-+                        const GateStatus parent_status, const idx_t depth) {
- 	const auto left_type = left_ptr.GetType();
- 	const auto right_type = right_ptr.GetType();
- 
-@@ -91,23 +97,39 @@ void ARTMerger::Emplace(NodePtr &left_ptr, NodePtr &right_ptr, const GateStatus
- 	// When outside the gate, we propagate the parent_status (GATE_NOT_SET) and the depth.
- 	// When inside the gate, we already reset the depth, and we propagate the parent_status (GATE_SET).
- 	if (left_ptr.GetGateStatus() == GateStatus::GATE_NOT_SET) {
--		s.emplace(left_ptr, right_ptr, parent_status, depth);
-+		s.emplace(left_parent_ptr, left_byte, right_ptr, parent_status, depth);
- 		return;
- 	}
- 
- 	// Enter a gate.
- 	// Reset the depth.
- 	D_ASSERT(parent_status == GateStatus::GATE_NOT_SET);
--	s.emplace(left_ptr, right_ptr, GateStatus::GATE_SET, 0);
-+	s.emplace(left_parent_ptr, left_byte, right_ptr, GateStatus::GATE_SET, 0);
-+}
-+
-+NodePtrHandle ARTMerger::PinLeft(const NodeEntry &entry) {
-+	if (!entry.left_parent_ptr.HasMetadata()) {
-+		return NodePtrHandle::Unpinned(*root_ptr);
-+	}
-+	NodeHandle parent_handle(art, entry.left_parent_ptr);
-+	if (entry.left_parent_ptr.GetType() == NType::PREFIX) {
-+		return NodePtrHandle::PrefixChild(art, std::move(parent_handle));
-+	}
-+	D_ASSERT(entry.left_parent_ptr.IsInternalNode());
-+	auto child_ptr_handle = NodePtrHandle::Child(std::move(parent_handle), entry.left_byte);
-+	if (!child_ptr_handle) {
-+		throw InternalException("ARTMerger: no child at byte %d of the parent of a stack entry", entry.left_byte);
-+	}
-+	return std::move(*child_ptr_handle);
- }
- 
--ARTConflictType ARTMerger::MergeNodeAndInlined(NodeEntry &entry) {
-+ARTConflictType ARTMerger::MergeNodeAndInlined(NodePtr &left_ptr, NodeEntry &entry) {
- 	D_ASSERT(entry.right_ptr.GetType() == NType::LEAF_INLINED);
- 	D_ASSERT(entry.status == GateStatus::GATE_SET);
- 
- 	// We fall back to the ART insertion code.
- 	auto row_id_key = ARTKey::CreateARTKey<row_t>(arena, entry.right_ptr.GetRowId());
--	return ARTOperator::Insert(arena, art, entry.left_ptr, row_id_key, entry.depth, row_id_key, GateStatus::GATE_SET,
-+	return ARTOperator::Insert(arena, art, left_ptr, row_id_key, entry.depth, row_id_key, GateSta
-```
-
-**File**: `src/execution/index/art/node.cpp` (modified, +0/-4)
-```diff
-@@ -230,10 +230,6 @@ const unsafe_optional_ptr<NodePtr> NodePtr::GetChild(ART &art, const uint8_t byt
- 	return GetChildInternal(art, *this, byte, false);
- }
- 
--unsafe_optional_ptr<NodePtr> NodePtr::GetChildMutableUnsafe(ART &art, const uint8_t byte) const {
--	return GetChildInternal(art, *this, byte, false);
--}
--
- OptionalNodePtr NodePtr::GetChildNode(const ART &art, const uint8_t byte) const {
- 	D_ASSERT(HasMetadata());
- 	auto type = GetType();
-```
-
-**File**: `src/function/window/window_value_function.cpp` (modified, +5/-1)
-```diff
-@@ -710,7 +710,11 @@ void WindowLeadLagExecutor::GetData(ExecutionContext &context, DataChunk &eval_c
- 				// (4) evaluate the expression provided to LEAD/LAG on this row.
- 				if (nth_index.second) {
- 					//	Overflow
--					FlatVector::SetNull(result, i, true);
-+					if (has_default) {
-+						leadlag_default.CopyCell(result, i);
-+					} else {
-+						FlatVector::SetNull(result, i, true);
-+					}
- 				} else {
- 					cursor.CopyCell(0, nth_index.first, result, i);
- 				}
-```
-
-**File**: `src/include/duckdb/execution/index/art/art_merger.hpp` (modified, +22/-10)
-```diff
-@@ -10,6 +10,7 @@
- 
- #include "duckdb/common/stack.hpp"
- #include "duckdb/execution/index/art/art.hpp"
-+#include "duckdb/execution/index/art/node_handle.hpp"
- 
- namespace duckdb {
- 
-@@ -26,7 +27,7 @@ class ARTMerger {
- 
- public:
- 	//! Init the merge by setting the initial nodes.
--	void Init(NodePtr &left_ptr, NodePtr &right_ptr);
-+	void Init(NodePtr &left_ptr, const NodePtr right_ptr);
- 	//! Merge until (1) triggering constraint violation or (2) all nodes have been processed.
- 	ARTConflictType Merge();
- 
-@@ -35,13 +36,18 @@ class ARTMerger {
- 	//! The ARTMerger always merges into the left node.
- 	//! If inside a gate, status is always GATE_SET, otherwise, it is GATE_NOT_SET.
- 	//! The depth resets when entering a gate.
-+	//! The left NodePtr is stored as its location: the child at left_byte of the inner node left_parent_ptr,
-+	//! the child of the prefix left_parent_ptr, or the root, if left_parent_ptr is empty.
- 	struct NodeEntry {
- 		NodeEntry() = delete;
--		NodeEntry(NodePtr &left_ptr, NodePtr &right_ptr, const GateStatus status, const idx_t depth)
--		    : left_ptr(left_ptr), right_ptr(right_ptr), status(status), depth(depth) {};
-+		NodeEntry(const NodePtr left_parent_ptr, const uint8_t left_byte, const NodePtr right_ptr,
-+		          const GateStatus status, const idx_t depth)
-+		    : left_parent_ptr(left_parent_ptr), left_byte(left_byte), right_ptr(right_ptr), status(status),
-+		      depth(depth) {};
- 
--		NodePtr &left_ptr;
--		NodePtr &right_ptr;
-+		NodePtr left_parent_ptr;
-+		uint8_t left_byte;
-+		NodePtr right_ptr;
- 		GateStatus status;
- 		idx_t depth;
- 	};
-@@ -50,22 +56,28 @@ class ARTMerger {
- 	ArenaAllocator &arena;
- 	//! The ART holding the node memory.
- 	ART &art;
-+	//! The root of the ART merged into.
-+	optional_ptr<NodePtr> root_ptr;
- 	//! The stack. While merging, NodeEntry elements are pushed onto of the stack.
- 	stack<NodeEntry> s;
- 
- private:
- 	// When pushing anything on the stack, we ensure that:
- 	// - if left is LEAF_INLINED, then right is also LEAF_INLINED.
- 	// - if left is PREFIX, then right is also PREFIX (except for PREFIX + LEAF_INLINED).
--	void Emplace(NodePtr &left_ptr, NodePtr &right_ptr, const GateStatus parent_status, const idx_t depth);
-+	// left_parent_ptr is the node that contains left_ptr. The caller keeps it pinned.
-+	void Emplace(NodePtr &left_ptr, const NodePtr left_parent_ptr, const uint8_t left_byte, NodePtr right_ptr,
-+	             const GateStatus parent_status, const idx_t depth);
-+	//! Pins the location of the entry's left NodePtr.
-+	NodePtrHandle PinLeft(const NodeEntry &entry);
- 
--	ARTConflictType MergeNodeAndInlined(NodeEntry &entry);
-+	ARTConflictType MergeNodeAndInlined(NodePtr &left_ptr, NodeEntry &entry);
- 
- 	array_ptr<uint8_t> GetBytes(NodePtr &leaf_ptr);
--	void MergeLeaves(NodeEntry &entry);
-+	void MergeLeaves(NodePtr &left_ptr, NodeEntry &entry);
- 
- 	NodeChildren ExtractChildren(NodePtr &node_ptr);
--	void MergeNodes(NodeEntry &entry);
-+	void MergeNodes(NodePtr &left_ptr, NodeEntry &entry);
- 
- 	//! Merges a node and a prefix.
- 	//! pos determines up to which position we need to reduce the prefix.
-@@ -75,7 +87,7 @@ class ARTMerger {
- 	                        const idx_t parent_depth, const uint8_t pos);
- 	void MergeNodeAndPrefix(NodePtr &node_ptr, NodePtr &prefix_ptr, const GateStatus parent_status,
- 	                        const idx_t parent_depth);
--	void MergePrefixes(NodeEntry &entry);
-+	void MergePrefixes(NodePtr &left_ptr, NodeEntry &entry);
- };
- 
- } // namespace duckdb
-```
-
-**File**: `src/include/duckdb/execution/index/art/node.hpp` (modified, +0/-2)
-```diff
-@@ -163,8 +163,6 @@ class NodePtr : public IndexPointer {
- 	OptionalNodePtr GetNextChildNode(const ART &art, uint8_t &byte) const;
- 	//! Get the immutable child at byte.
- 	const unsafe_optional_ptr<NodePtr> GetChild(ART &art, const uint8_t byte) const;
--	//! Get the child at byte.
--	unsafe_optional_ptr<NodePtr> GetChildMutableUnsafe(ART &art, const uint8_t byte) const;
- 	//! Get the first immutable child greater than or equal to the byte.
- 	const unsafe_optional_ptr<NodePtr> GetNextChild(ART &art, uint8_t &byte) const;
- 	//! Returns true, if the byte exists, else false.
-```
-
-**File**: `src/include/duckdb/execution/index/art/node_handle.hpp` (modified, +6/-3)
-```diff
-@@ -88,11 +88,14 @@ class ConstNodeHandle {
- 
- //! NodePtrHandle refers to a mutable NodePtr and owns the pin on the node storing it.
- //! NodeHandle pins the node that a NodePtr points to; NodePtrHandle pins the node that contains the NodePtr.
--//! Use it only to pass a NodePtr to a callee that may free the node storing it, as in Delete: the callee releases
--//! the pin before that free. Otherwise, keep a NodeHandle in scope and use a NodePtr reference, as Insert does.
--//! Only ARTOperator can create an unpinned NodePtrHandle, for a NodePtr that no node stores, e.g., the ART root.
-+//! Use it to pass a NodePtr to a callee that may free the node storing it, as in Delete: the callee releases
-+//! the pin before that free. ARTMerger uses it to pin the node that contains the left NodePtr of a merge step.
-+//! Otherwise, keep a NodeHandle in scope and use a NodePtr reference, as Insert does.
-+//! Only ARTOperator and ARTMerger can create an unpinned NodePtrHandle, for a NodePtr that no node stores,
-+//! e.g., the ART root.
- class NodePtrHandle {
- 	friend class ARTOperator;
-+	friend class ARTMerger;
- 
- public:
- 	NodePtrHandle(const NodePtrHandle &) = delete;
+ 	static unique_ptr<LocalTableFunctionState> RangeDateTimeLocalInit(ExecutionContext &context,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #29599** (2026-11-30): Backport 29506 and 29588 to v2.0 (@DinosL)
-- **PR #29598** (2026-11-30): Buffer managed indexes 7b - Read through pins in ARTMerger and remove old Prefix class  (@artjomPlaunov)
-- **PR #29597** (2026-11-30): Reconstruct selected join trees iteratively (@lnkuiper)
-- **PR #29596** (2026-11-30): Share partition-selection bookkeeping between column and tuple data (@lnkuiper)
-- **PR #29595** (2026-11-30): Traverse binding replacement expressions iteratively (@lnkuiper)
-- **PR #29593** (2026-11-30): Improve aggregation and pipeline execution performance (@lnkuiper)
+- **PR #29657** (2026-12-01): Download duckdb-data files from blobs.duckdb.org instead of GitHub releases (@Robinho-MR)
+- **PR #29650** (closed): Read compressed files through a decompression pipeline with parallel frame decoding (@Robinho-MR)
+- **PR #29643** (2026-12-01): Reject positional references in generated column, DEFAULT and CHECK expressions (@carlopi)
+- **PR #29631** (2026-12-01): Support zero-column table scans instead of special-casing read_duckdb (@carlopi)
+- **PR #29630** (2026-12-01): Truncate by explicit size on Windows so concurrent reads cannot move the cut point (@carlopi)
+- **PR #29629** (2026-12-01): Initialize parquet crypto metadata in ColumnReader::InitializeRead so nested readers decrypt AAD files (@carlopi)
 
 ---
 
@@ -2873,35 +2879,51 @@ constants moved to PrefixHandle. The on-disk format is unchanged.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. LEAD/LAG with secondary ORDER BY: return the default on IGNORE NULLS overflow
+## X. Extend V2 C API and C++ API scalar functions with bind-time call replacement, mo
 
 **RULE**:
-When implementing operations in `src/function/window/window_value_function.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api_spec/v2/function/properties.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in duckdb/duckdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `529209fb`: LEAD/LAG with secondary ORDER BY: return the default on IGNORE NULLS overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cb5ebe5f`: Extend V2 C API and C++ API scalar functions with bind-time call replacement, monotonicity, per-call stability and a null context. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/function/window/window_value_function.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `api_spec/v2/function/properties.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-					if (has_default) {
-						leadlag_default.CopyCell(result, i);
-					} else {
-						FlatVector::SetNull(result, i, true);
-					}
+  FUNCTION_MONOTONICITY:
+    description: |
+      How the result of a scalar function changes with one of its arguments while the other arguments stay the same.
+      The optimizer uses it, for example, to turn a filter on the result into a filter on the argument that can skip
+      row groups by their statistics, or to keep an order through the function. Declared per argument with
+      `[[scalar_function_set_argument_monotonicity]]`, and changed for one call with
+      `[[scalar_function_bind_set_argument_monotonicity]]`. Declaring a monotonicity the function does not have
+      produces wrong query results. A NULL argument or result is outside the claim.
+    values:
+      FUNCTION_MONOTONICITY_UNKNOWN:
+        value: 0
+        description: "Nothing is known about how the result changes with the argument (default)."
+      FUNCTION_MONOTONICITY_CONSTANT:
+        value: 1
+        description: "The result does not change with the argument."
+      FUNCTION_MONOTONICITY_NON_DECREASING:
+        value: 2
+        description: "A greater argument never gives a smaller result."
+      FUNCTION_MONOTONICITY_STRICTLY_INCREASING:
+        value: 3
+        description: "A greater argument always
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-					FlatVector::SetNull(result, i, true);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `529209fb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cb5ebe5f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T03:43:42.816Z",
+  "last_updated": "2026-12-02T03:53:22.027Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92399,6 +92399,46 @@
       "source_repo": "temporalio-temporal",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-8716BF-exclude-testdata-fixtures-from-makefile-.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-C4ND",
+      "directive_title": "mobile/test: Fix a flake of ClientIntegrationTest in teardown",
+      "source_repo": "envoyproxy-envoy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-C4ND-mobile-test-fix-a-flake-of-clientintegrationtest-in-teardown.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-C9D3",
+      "directive_title": "Extend V2 C API and C++ API scalar functions with bind-time call replacement, mo",
+      "source_repo": "duckdb-duckdb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-C9D3-extend-v2-c-api-and-c-api-scalar-functions-with-bind-time-call-replacement-mo.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-4BB464",
+      "directive_title": "mobile/test: Fix a flake of ClientIntegrationTest in teardown",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "envoyproxy-envoy",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4BB464-mobile-test-fix-a-flake-of-clientintegra.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-E3B973",
+      "directive_title": "Extend V2 C API and C++ API scalar functions with bind-time call replacement, mo",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "duckdb-duckdb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E3B973-extend-v2-c-api-and-c-api-scalar-functio.md",
       "staged_date": "2026-12-02"
     }
   ]
