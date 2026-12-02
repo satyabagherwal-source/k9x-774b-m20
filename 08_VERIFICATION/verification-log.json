@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-JTD0",
-    "timestamp": "2026-12-01T10:43:28.740Z",
-    "repository": "netease-youdao/LobsterAI",
-    "learningId": "learn-github-netease-youdao-lobsterai",
-    "contentHash": "f3fdcfc0da672376f712364873e395b76d30eeb83b2221cdfdcb96dbbe36f149",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-JUWZ",
     "timestamp": "2026-12-01T10:43:30.755Z",
     "repository": "convaiinnovations/laya",
@@ -7490,6 +7475,21 @@
     "repository": "GreptimeTeam/greptimedb",
     "learningId": "learn-github-greptimeteam-greptimedb",
     "contentHash": "177d53e84f3835b225da2790de359d8b208467459712761e561e2ca0110606fe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-RB9I",
+    "timestamp": "2026-12-02T22:16:49.350Z",
+    "repository": "ydb-platform/ydb",
+    "learningId": "learn-github-ydb-platform-ydb",
+    "contentHash": "a5c5c758fc1416fad209fc47ebcc1e021176cfc0caaa8350d360d63bd14e65e4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

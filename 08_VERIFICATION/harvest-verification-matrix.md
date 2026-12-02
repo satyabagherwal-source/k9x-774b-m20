@@ -15468,3 +15468,4 @@
 | `CYCLE-20261202-D181` | `2026-12-02T22:05:43.153Z` | `rook/rook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9092` | Yes (`2b7ab3ae...`) |
 | `CYCLE-20261202-D6LJ` | `2026-12-02T22:05:50.119Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11844` | Yes (`177d53e8...`) |
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T22:06:36.473Z` | `greptimeteam-greptimedb` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C74CC29F` [Domain H] | Yes (`63e88734...`) |
+| `CYCLE-20261202-RB9I` | `2026-12-02T22:16:49.350Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11845` | Yes (`a5c5c758...`) |
