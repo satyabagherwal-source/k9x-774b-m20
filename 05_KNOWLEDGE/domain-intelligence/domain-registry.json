@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T07:45:32.128Z",
+  "last_updated": "2026-12-02T07:55:18.485Z",
   "total_records": 3143,
   "domains": {
     "A": {
@@ -19542,10 +19542,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "3a981a69bd5ea3859d23a703fb7a764f1f731738be76a6a58ab1017c5034d402",
-      "created_at": "2026-12-01T11:06:52.550Z"
+      "content_hash": "329d3e1510d888efed1a98a710c11de9881fbaccace99994f0584994cc3ace24",
+      "created_at": "2026-12-02T07:55:03.952Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -19562,8 +19562,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-learnings-research-knowledge-in.md",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings",
-      "content_hash": "8717e9c5714a7e7c656d822518fc4dc7bb53f9e731d5b23e53f17e267ea5c950",
-      "created_at": "2026-11-30T23:05:23.162Z"
+      "content_hash": "32ff750f31c336b554f9bc8a6530d1a715cf985c5a36850f01b66f9d23d2dfa1",
+      "created_at": "2026-12-02T07:55:17.043Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-learnings-core-invariants",
@@ -29775,8 +29775,8 @@
       "title": "Technical Construction Intelligence: codewhale-hq/Codewhale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-codewhale-hq-codewhale-technical-construction-intelligence-codewhale-hq-codewhal.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "2cdbdbac741dc70af7520e9c101fd4be44c2fcabe1267b39a2167c098a3b570b",
-      "created_at": "2026-11-28T09:08:20.784Z"
+      "content_hash": "fe7c2a528bee8096fe50f816035bc435c294ea69ae7932f9619a92f551781bc8",
+      "created_at": "2026-12-02T07:55:08.409Z"
     },
     "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-learnings-core-invari",
@@ -29784,8 +29784,8 @@
       "title": "Technical Construction Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-codewhale-hq-codewhale-learnings-technical-construction-intelligence-codewhale-h.md",
       "repository": "codewhale-hq-codewhale-learnings",
-      "content_hash": "8586b866109fd0937dad6f709e7ea76fdbb7707da4ef2d63186da154e06a3080",
-      "created_at": "2026-11-28T09:08:24.905Z"
+      "content_hash": "191e24a65f25885a6e2cbbd49b4090a9937a9bdb9598d1bdb36b53f13f8da0c4",
+      "created_at": "2026-12-02T07:55:15.854Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-small-learnings-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-small-learnings-co",
@@ -53932,8 +53932,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "6f0186b8d986122ca0ac55b0f6f124cd06a788e3be233e8748408d534b2aab00",
-      "created_at": "2026-12-02T07:32:23.103Z"
+      "content_hash": "8c7420529de636bb3b327b691b236b6a69665e2f2baee1f7c762957a14bcc377",
+      "created_at": "2026-12-02T07:55:18.485Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",

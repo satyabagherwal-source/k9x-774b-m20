@@ -15295,3 +15295,5 @@
 | `CYCLE-20261202-5S20` | `2026-12-02T07:32:16.584Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11731` | Yes (`6ee66cad...`) |
 | `CYCLE-20261202-MCGV` | `2026-12-02T07:45:09.535Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`89dc3975...`) |
 | `CYCLE-20261202-MPDC` | `2026-12-02T07:45:26.256Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11732` | Yes (`92d37e63...`) |
+| `CYCLE-20261202-Z2VQ` | `2026-12-02T07:55:03.638Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md` | Yes (`2bf97855...`) |
+| `CYCLE-20261202-Z639` | `2026-12-02T07:55:07.797Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11733` | Yes (`332575ab...`) |

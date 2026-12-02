@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source**: github ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
-> **Source Version**: `616b6f54`  
+> **Source Version**: `d993895c`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T22:25:24.093Z  
+> **Timestamp**: 2026-12-02T07:55:06.292Z  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T22:25:24.087Z  
+> **Harvest Timestamp**: 2026-12-02T07:55:06.286Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41220 stars
+- **Stars / Engagement**: 41217 stars
 
 ---
 
@@ -787,6 +787,10 @@ pub fn events<A>() -> CommandResult<A> {
             "fires when an approval prompt opens, a question is presented, or a goal continuation parks (observer-only)",
         ),
         ("session_busy", "idle / waiting → in_progress"),
+        (
+            "pre_compact",
+            "fires before context compaction summarizes and trims history (observer-only)",
+        ),
     ];
     for (event, desc) in ordered {
         out.push_str(&format!("  - `{event}` — {desc}\n"));
@@ -913,9 +917,7 @@ mod tests {
         } = HooksCmd::handler()
         else {
             panic!("expected contextual handler");
-        };
-        assert_eq!(capabilities, CommandCapabilities::HOOKS);
-        let res: CommandResult<HooksAction> = handler(CommandContexts::
+    
 ```
 
 ### Core Architecture Module: `crates/config/src/hooks.rs`
@@ -972,13 +974,13 @@ pub enum HookEvent {
     /// Triggered when idle or waiting transitions to active work (#6004).
     /// Startup and repeated observations of the same state stay silent.
     SessionBusy,
+    PreCompact,
 }
 
 /// Every event name the runtime actually fires, in the order `/hooks events`
-/// and `docs/HOOKS.md` list them. Tests assert this is exhaustive so a new
-/// variant cannot ship without a documented firing point.
-#[cfg(any(test, feature = "test-support"))]
-pub const ALL_HOOK_EVENTS: [HookEvent; 15] = [
+/// and `codewhale docs-manifest` list them. Tests assert this is exhaustive so
+/// a new variant cannot ship without a documented firing point.
+pub const ALL_HOOK_EVENTS: [HookEvent; 16] = [
     HookEvent::SessionStart,
     HookEvent::SessionEnd,
     HookEvent::TurnEnd,
@@ -994,6 +996,7 @@ pub const ALL_HOOK_EVENTS: [HookEvent; 15] = [
     HookEvent::SessionError,
     HookEvent::WaitingForUser,
     HookEvent::SessionBusy,
+    HookEvent::PreCompact,
 ];
 
 /// How much a hook's result can change what Codewhale does next.
@@ -1033,6 +1036,7 @@ impl HookEvent {
             HookEvent::SessionError => "session_error",
             HookEvent::WaitingForUser => "waiting_for_user",
             HookEvent::SessionBusy => "session_busy",
+            HookEvent::PreCompact => "pre_compact",
         }
     }
 
@@ -1054,7 +1058,8 @@ impl HookEvent {
             | HookEvent::SessionIdle
             | HookEvent::SessionError
             | HookEvent::SessionBusy
-            | HookEvent::WaitingForUser => HookSteering::Observer,
+            | HookEvent::WaitingForUser
+            | HookEvent::PreCompact => HookSteering::Observer,
         }
     }
 
@@ -1172,10 +1177,7 @@ pub struct Hook {
     /// Shell command to execute (platform shell: `sh -c` on Unix, `cmd /C` on Windows)
     pub command: String,
 
-    /// Optional condition for when this hook should run
-    #[serde(default)]
-    pub condition: Option<HookCondition>,
-
+    /// Optional conditi
 ```
 
 ### Core Architecture Module: `crates/config/src/setup_state.rs`
@@ -1872,11 +1874,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7597** (2026-11-30): **fix(tui): accept pasted custom context sizes**
-  *Symptoms*: ## What and why  The terminal drops bracketed paste in `/model` → Context → Custom. Route pasted text to the same input that handles typing and backspace. Paste appends to the current value, and Enter applies the existing numeric validation.  ## Where this came from  An independently found bug in the terminal model picker.  ## How I tested it  - `cargo fmt --all -- --check` and `git diff --check` passed. - `RUST_MIN_STACK=33554432 cargo test --locked -p codewhale-tui --lib tui::model_picker::` passed all 37 picker tests. The regression sends a bracketed paste through the TUI paste handler and presses Enter. - In a Linux terminal running `codewhale`, I pasted `100`, checked the range error, cleared the field, typed `2`, and pasted ` 72k` with a trailing newline. Enter saved the value as `272000`.  Selected lines from the terminal recording and saved configuration  ```text custom [100] 4,096 and 10,000,000 custom [272k] 272000 tokens deepseek-v4-pro = 272000 ```  ## Checklist  - [x] One focused change, started from `main` - [x] Formatting and targeted tests passed - [x] The commit body records the behavior change 
+- **Issue #7639** (2026-12-01): **fix(wecom): finish the open preview on observation timeout**
+  *Symptoms*: ## Problem  When WeCom has already shown part of a turn and observation times out, the bridge sends the timeout notice as a separate reply. The original preview still waits for a finish frame.  ## Change  Pass the accumulated reply through the existing WeCom stream finalizer on timeout. It keeps the partial answer, appends the timeout notice and finishes the same stream ID. This uses the existing message size limit and splitting behavior.  ## Verification  - Ran the shipping bridge against a loopback Runtime that emitted `Partial answer` and kept the event stream open past a one-second timeout. The old bridge left the preview unfinished. The fixed bridge sent `finish: true` on the same ID with the partial answer and timeout notice. - Ran all six chat bridge suites. 242 tests passed and one was skipped. An earlier shared approval fixture failure did not reproduce on the base or on either candidate rerun. - Ran `scripts/preflight.sh --check`, `node --check` on both changed modules and `git diff --check`. 
 
-- **Issue #7590** (2026-11-30): **fix(tui): show the actual transcript spacing options**
-  *Symptoms*: ## What and why  Transcript spacing currently advertises three choices for a two-choice picker. Give it a localized hint for `compact` and `spacious`.  ## Where this came from  Independent settings help fix, reproduced in the Linux TUI.  ## How I tested it  - `cargo test --locked -p codewhale-runtime --lib density_hints_match_selectable_values` passed. The test compares both density hints to their selectable values in all 15 shipped locales. - `cargo fmt --all -- --check` and `git diff --check` passed. - I built `ed0752ce8b03` on Linux and opened `/settings` in a 140×40 terminal. These are excerpts from the recorded frames.  ```text Appearance / Display   Transcript spacing         spacious      ‹ ›   compact | spacious  Edit Transcript spacing [transcript_spacing]      1. compact   ▸  2. spacious  Appearance / Composer   Composer density            comfortable   ‹ ›   compact | comfortable | spacious ```  ## Checklist  - [x] One focused change from current `main` - [x] Formatting and the new regression test pass - [x] Commit body records the user-visible behavior change 
+- **Issue #7638** (2026-12-01): **fix(runtime-sdk): honor the last SSE event and valid ID**
+  *Symptoms*: ## What and why  The Runtime SDK now uses the last `event` and last valid `id` when an SSE frame repeats those fields. Previously the first fields could give a Fleet event an earlier status and replay cursor. The parser also ignores IDs containing NUL, as EventSource does.  ## Where this came from  In a loopback Fleet stream, one frame declared `fleet.worker.heartbeat` with ID `fev1_previous`, then `fleet.worker.exited` with ID `fev1_exit`. The old SDK reported the heartbeat and earlier ID. Native EventSource and the updated SDK both report `fleet.worker.exited` with `fev1_exit`.  ## How I tested it  - Ran the regression against the original code and observed the earlier event and cursor. - Replayed the same data over loopback to both SDK versions and native EventSource, including a trailing invalid ID. - `npm --prefix npm/runtime-sdk test` passed 29 tests, syntax validation, and TypeScript checks. - `scripts/preflight.sh --check` passed.  ## Checklist  - [x] Focused fix based on current `main`. - [x] Formatting and regression checks passed. - [x] Feature registry and documentation changes are N/A for this parser correction. - [x] The commit includes the `Behaviour` line. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1893,173 +1895,733 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `27710bdf` (2026-11-30)
-**Commit Message**: Serialize the three real web-search Node host fixtures in nextest
+### Incident Patch 1: `6b5fcd18` (2026-12-02)
+**Commit Message**: fix(exec): one fail-closed receipt with usage, success and stop_reason on every run
 
-The Windows shard timed out in a Host RPC at its five-second fixture budget. These three Node-launching tests were outside the established extension-host group. Use its single slot for cold startup contention.
+HC-1. The exec --json summary carried success and usage only for --no-tools
+runs, stream-json metadata stamped zero tokens when the provider reported
+none, runs that failed before the turn loop printed nothing on stdout, and
+external agents had a private JSON shape that reported success when the
+event stream closed or lagged.
 
-Validated the sole new expression against all three Node-launching fixtures, checked the configured one-thread group, loaded nextest 0.9.146 configuration and ran git diff --check.
+- ExecSummary: success is a required bool and usage is serialized (null
+  when nothing was reported, via turn_loop::usage_has_reported_data) on
+  every receipt. New usage_status (complete | partial | unreported): partial
+  when TurnComplete.routed_usage_dropped_records > 0, a provider request
+  receipt has Missing/Incomplete coverage, or a spawned child has no usage.
+  New agents [{id, model, usage}] folded from AgentSpawned/AgentComplete,
+  last value per id. New stop_reason from the terminal
+  ToolRequestSnapshot, using the RuntimeTurnStopReason wire names (a new
+  From<TurnStopReason> now also backs the diagnostics conversion).
+- ExecStreamMeta mirrors usage_status and stop_reason and omits token
+  counts when unreported. The terminal session_capture/metadata/done now
+  ru
 
-**File**: `.config/nextest.toml` (modified, +1/-1)
+**File**: `crates/app-server/src/exec_agent.rs` (modified, +342/-173)
 ```diff
-@@ -80,7 +80,7 @@ test-group = 'fleet-manager-lifecycle'
- # DSH preparation also launches the isolated host against the shared hermetic
- # home. OCR/PDF consumers also launch real hosts outside extension_host's
- # namespace. Keep their process lifecycle checks in this existing serial lane.
--filter = '(package(codewhale-engine) | package(codewhale-tui) | package(codewhale-app-server)) & kind(lib) & (test(/^extension_host::/) | test(/^tools::image_ocr::host_tests::/) | test(/^tools::pdf::host_tests::/) | test(/^core::engine::.*extension/) | test(/^core::engine::tests::creator_/) | test(/^plugins::install::dsh::/) | test(/^plugins::tests::dsh_/) | test(/^runtime_api::tests::remote_pairing::/) | test(/^runtime_api::tests::command_catalog::/) | test(/^commands::contract::tests::plugin_adapter_dsh_preview_runs_from_live_runtime$/) | test(/^commands::groups::plugins::tests::dsh_import_reviews_without_installing_then_installs_the_exact_bundle$/)) | (package(codewhale-tui) & test(/plugin_change_/)) | (package(codewhale-app-server) & kind(lib) & (test(/^runtime_api::tests::dsh_package_preview_then_exact_install_over_http$/) | test(/^runtime_api::tests::creator_screen::/))) | binary(cucumber)'
-+filter = '(package(codewhale-engine) | package(codewhale-tui) | package(codewhale-app-server)) & kind(lib) & (test(/^extension_host::/) | test(/^tools::image_ocr::host_tests::/) | test(/^tools::pdf::host_tests::/) | test(/^tools::web_search::host_tests::real_/) | test(/^core::engine::.*extension/) | test(/^core::engine::tests::creator_/) | test(/^plugins::install::dsh::/) | test(/^plugins::tests::dsh_/) | test(/^runtime_api::tests::remote_pairing::/) | test(/^runtime_api::tests::command_catalog::/) | test(/^commands::contract::tests::plugin_adapter_dsh_preview_runs_from_live_runtime$/) | test(/^commands::groups::plugins::tests::dsh_import_reviews_without_installing_then_installs_the_exact_bundle$/)) | (package(codewhale-tui) & test(/plugin_change_/)) | (package(codewhale-app-server) & kind(lib) & (test(/^runtime_api::tests::dsh_package_preview_then_exact_install_over_http$/) | test(/^runtime_api::tests::creator_screen::/))) | binary(cucumber)'
- test-group = 'extension-host'
+@@ -29,6 +29,8 @@ use std::io::Write;
+ use std::path::Path;
+ use std::path::PathBuf;
+ use std::sync::Arc;
++use std::sync::atomic::AtomicBool;
++use std::sync::atomic::Ordering;
+ use std::time::Duration;
+ use std::time::Instant;
  
- [[profile.default.overrides]]
+@@ -244,9 +246,10 @@ pub async fn run_exec_agent(
+     permission_mode: Option<codewhale_engine::runtime_options::PermissionMode>,
+     // #6510: plain `exec` (no tool-surface flag). The caller passes an empty
+     // allowlist; this also skips workspace snapshots, LSP and the automation
+-    // store, and writes the one-shot `--json` receipt shape.
++    // store.
+     one_shot: bool,
+     conversation_mode: Option<String>,
++    receipt_written: &AtomicBool,
+ ) -> Result<()> {
+     use codewhale_config::AppMode;
+     use codewhale_engine::compaction::CompactionConfig;
+@@ -973,6 +976,10 @@ pub async fn run_exec_agent(
+     // zero must remain distinguishable from that missing receipt.
+     let mut observed_retry_count = None;
+     let mut settled_usage: Option<codewhale_models::Usage> = None;
++    let mut routed_usage_dropped_records = 0_u64;
++    let mut usage_coverage_gap = false;
++    let mut saved_session_id: Option<String> = None;
++    let mut tool_catalog_sha256: Option<String> = None;
+ 
+     let mut ends_with_newline = false;
+     // One absolute host deadline includes every autonomous child fan-in turn;
+@@ -996,6 +1003,7 @@ pub async fn run_exec_agent(
+         }
+ 
+         codewhale_engine::tools::subagent::log_subagent_lifecycle_audit(&event);
++        summary.record_agent_event(&event);
+         match event {
+             Event::TurnStarted { turn_id, .. } => {
+                 active_turn_id = Some(turn_id);
+@@ -1140,18 +1148,10 @@ pub async fn run_exec_agent(
+                                 result_metadata: output.metadata,
+                             })?;
+                         } else if !json_output {
+-                            if name == "exec_shell" && !output.content.trim().is_empty() {
+-                                eprintln!("tool {name} completed");
+-                                eprintln!(
+-                                    "--- stdout/stderr ---\n{}\n---------------------",
+-                                    output.content
+-                                );
+-                            } else {
+-                                eprintln!(
+-                                    "tool {name} completed: {}",
+-                                    summarize_tool_output(&output.content)
+-                                );
+-                            }
++                            eprintln!(
++                                "tool {name} completed: {}",
++                                summarize_tool_output(&output.content)
++                            );
+                         }
+                     }
+                     Err(err) => {
+@@ -1343,14 +1343,15 @@ pub async fn run_exec_agent(
+                     )
+                     .ok()
+                 });
+-                let unknown_primary = receipt["primary"].as_bool() == Some(true)
+-                    && matches!(
+-                        coverage,
+-                        Some(
+-                            codewhale_engine::llm_client::ProviderUsageCoverage::Missing
+-                                | codewhale_engine::llm_client::ProviderUsageCoverage::Incomplete
+-                        )
+-                    );
++                let coverage_gap = matches!(
++                    coverage,
++                    Some(
++                        codewhale_engine::llm_client::ProviderUsageCoverage::Missing
++                            | codewhale_engine::llm_client::ProviderUsageCoverage::Incomplete
++                    )
++                );
++                usage_coverage_gap |= coverage_gap;
++                let unknown_primary = receipt["primary"].as_bool() == Some(true) && coverage_gap;
+                 if image_projection || unknown_primary {
+                     should_persist_session = true;
+                     provider_request_receipts.push(receipt.clone());
+@@ -1388,10 +1389,17 @@ pub async fn run_exec_agent(
+                 status,
+                 error,
+                 usage,
++                routed_usage_dropped_records: dropped_records,
+                 tool_catalog,
+                 ..
+             } => {
+                 let _timing = codewhale_runtime::logging::PhaseTimer::start("exec_postprocessing");
++                routed_usage_dropped_records = dropped_records;
++                tool_catalog_sha256 = tool_catalog.as_ref().and_then(|catalog| {
++                    serde_json::to_vec(catalog).ok().map(|bytes| {
++                        format!("sha256:{}", codewhale_runtime::hashing::sha256_hex(&bytes))
++                    })
++                });
+                 let terminal_source = codewhale_engine::core::ops::SessionSnapshotSource::terminal(
+                     turn_id,
+                     submission_id,
+@@ -1474,7 +1482,7 @@ pub async fn run_exec_agent(
+                    
 ```
 
----
-
-### Incident Patch 2: `b2ea818f` (2026-11-30)
-**Commit Message**: fix(tui): accept pasted custom context sizes
-
-Behaviour: the model picker dropped bracketed paste in Context > Custom -> paste appends to the custom input and Enter validates the resulting token count.
-Change-Id: Ic43d167cb8a35ffa8525a975c221f71e1b3d1027
-
-**File**: `crates/tui/src/tui/model_picker.rs` (modified, +32/-11)
+**File**: `crates/engine/src/core/runtime_contract/termination.rs` (modified, +0/-29)
 ```diff
-@@ -1465,6 +1465,11 @@ impl ModelPickerView {
-         !model.trim().is_empty() && !model.trim().eq_ignore_ascii_case("auto")
-     }
+@@ -7,14 +7,12 @@ pub enum RunTerminationReason {
+     Resolved,
+     Unresolved,
+     Canceled,
+-    Stuck,
+     Timeout,
+     BudgetExhausted,
+     ApprovalRequired,
+     ModelError,
+     ToolError,
+     InfrastructureError,
+-    EvidenceMissing,
+ }
  
-+    fn editing_custom_context(&self) -> bool {
-+        self.focus == Pane::Context
-+            && CONTEXT_CHOICES.get(self.selected_context_idx) == Some(&ContextChoice::Custom)
-+    }
-+
-     fn selected_context_override(&self) -> Result<Option<u32>, String> {
-         match CONTEXT_CHOICES
-             .get(self.selected_context_idx)
-@@ -4917,9 +4922,7 @@ impl ModalView for ModelPickerView {
-                 ViewAction::None
-             }
-             KeyCode::Char(ch)
--                if self.focus == Pane::Context
--                    && CONTEXT_CHOICES.get(self.selected_context_idx)
--                        == Some(&ContextChoice::Custom)
-+                if self.editing_custom_context()
-                     && !key
-                         .modifiers
-                         .contains(crossterm::event::KeyModifiers::CONTROL)
-@@ -4930,10 +4933,7 @@ impl ModalView for ModelPickerView {
-                 ViewAction::None
-             }
-             KeyCode::Backspace
--                if self.focus == Pane::Context
--                    && CONTEXT_CHOICES.get(self.selected_context_idx)
--                        == Some(&ContextChoice::Custom)
--                    && !self.custom_context_input.is_empty() =>
-+                if self.editing_custom_context() && !self.custom_context_input.is_empty() =>
-             {
-                 self.custom_context_input.pop();
-                 self.custom_context_error = None;
-@@ -4956,6 +4956,19 @@ impl ModalView for ModelPickerView {
+ impl RunTerminationReason {
+@@ -24,37 +22,19 @@ impl RunTerminationReason {
+             Self::Resolved => "resolved",
+             Self::Unresolved => "unresolved",
+             Self::Canceled => "canceled",
+-            Self::Stuck => "stuck",
+             Self::Timeout => "timeout",
+             Self::BudgetExhausted => "budget_exhausted",
+             Self::ApprovalRequired => "approval_required",
+             Self::ModelError => "model_error",
+             Self::ToolError => "tool_error",
+             Self::InfrastructureError => "infrastructure_error",
+-            Self::EvidenceMissing => "evidence_missing",
          }
      }
  
-+    fn handle_paste(&mut self, text: &str) -> bool {
-+        if !self.editing_custom_context() {
-+            return false;
-+        }
-+        let text = text.trim();
-+        if !text.is_empty() {
-+            self.custom_context_input
-+                .push_str(&text.replace(char::is_control, " "));
-+            self.custom_context_error = None;
-+        }
-+        true
-+    }
-+
-     fn handle_mouse(&mut self, mouse: MouseEvent) -> ViewAction {
-         if let Some(action) = self.offer.mouse_action(self.locale, mouse) {
-             self.last_mouse_selected = None;
-@@ -8072,13 +8085,21 @@ api_key = "fixture-xai-key"
-         ));
-         assert!(picker.custom_context_error.is_some());
- 
--        picker.custom_context_input = "272k".to_string();
-+        picker.custom_context_input.clear();
-+        app.view_stack.push(picker);
-+        crate::tui::paste::handle_paste(
-+            &mut app,
-+            crate::tui::paste::PasteSource::Terminal(" 272k\n"),
-+        );
-+        assert!(app.input.is_empty());
-         assert!(matches!(
--            picker.handle_key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE)),
--            ViewAction::EmitAndClose(ViewEvent::ModelPickerApplied {
-+            app.view_stack
-+                .handle_key(KeyEvent::new(KeyCode::Enter, KeyModifiers::NONE))
-+                .as_slice(),
-+            [ViewEvent::ModelPickerApplied {
-                 context_window_override: Some(Some(272_000)),
-                 ..
--            })
-+            }]
-         ));
+     #[must_use]
+     pub const fn is_success(self) -> bool {
+         matches!(self, Self::Resolved)
      }
+-
+-    #[must_use]
+-    pub const fn process_exit_code(self) -> i32 {
+-        match self {
+-            Self::Resolved => 0,
+-            Self::Unresolved | Self::EvidenceMissing => 2,
+-            Self::ApprovalRequired => 3,
+-            Self::Canceled => 130,
+-            Self::Stuck
+-            | Self::Timeout
+-            | Self::BudgetExhausted
+-            | Self::ModelError
+-            | Self::ToolError
+-            | Self::InfrastructureError => 1,
+-        }
+-    }
  }
+ 
+ /// Reduce the existing Engine outcome plus typed subsystem evidence into the
+@@ -102,15 +82,6 @@ pub fn classify_turn_termination(
+ mod tests {
+     use super::*;
+ 
+-    #[test]
+-    fn approval_required_has_machine_distinct_exit() {
+-        assert_eq!(
+-            RunTerminationReason::ApprovalRequired.process_exit_code(),
+-            3
+-        );
+-        assert!(!RunTerminationReason::ApprovalRequired.is_success());
+-    }
+-
+     #[test]
+     fn failed_turns_keep_model_tool_and_infrastructure_distinct() {
+         use crate::core::events::TurnOutcomeStatus;
+```
+
+**File**: `crates/engine/src/runtime_threads.rs` (modified, +18/-18)
+```diff
+@@ -862,31 +862,31 @@ pub enum RuntimeTurnStopReason {
+     Failed,
+ }
+ 
++impl From<crate::tool_inspection::TurnStopReason> for RuntimeTurnStopReason {
++    fn from(reason: crate::tool_inspection::TurnStopReason) -> Self {
++        match reason {
++            crate::tool_inspection::TurnStopReason::ProviderNoToolCall => Self::ProviderNoToolCall,
++            crate::tool_inspection::TurnStopReason::ProviderToolCallMissing => {
++                Self::ProviderToolCallMissing
++            }
++            crate::tool_inspection::TurnStopReason::StepBudgetExhausted => {
++                Self::StepBudgetExhausted
++            }
++            crate::tool_inspection::TurnStopReason::NoProgress => Self::NoProgress,
++            crate::tool_inspection::TurnStopReason::Interrupted => Self::Interrupted,
++            crate::tool_inspection::TurnStopReason::Failed => Self::Failed,
++        }
++    }
++}
++
+ impl From<&crate::tool_inspection::TurnStopDiagnostics> for RuntimeTurnRequestDiagnostics {
+     fn from(diagnostics: &crate::tool_inspection::TurnStopDiagnostics) -> Self {
+         Self {
+             primary_coverage_recorded: false,
+             primary_usage_reported: 0,
+             primary_usage_unknown: 0,
+             primary_usage_missing: 0,
+-            stop_reason: diagnostics.reason.map(|reason| match reason {
+-                crate::tool_inspection::TurnStopReason::ProviderNoToolCall => {
+-                    RuntimeTurnStopReason::ProviderNoToolCall
+-                }
+-                crate::tool_inspection::TurnStopReason::ProviderToolCallMissing => {
+-                    RuntimeTurnStopReason::ProviderToolCallMissing
+-                }
+-                crate::tool_inspection::TurnStopReason::StepBudgetExhausted => {
+-                    RuntimeTurnStopReason::StepBudgetExhausted
+-                }
+-                crate::tool_inspection::TurnStopReason::NoProgress => {
+-                    RuntimeTurnStopReason::NoProgress
+-                }
+-                crate::tool_inspection::TurnStopReason::Interrupted => {
+-                    RuntimeTurnStopReason::Interrupted
+-                }
+-                crate::tool_inspection::TurnStopReason::Failed => RuntimeTurnStopReason::Failed,
+-            }),
++            stop_reason: diagnostics.reason.map(RuntimeTurnStopReason::from),
+             model_requests_started: diagnostics.model_requests_started,
+             transport_retries: diagnostics.transport_retries,
+             transparent_stream_retries: diagnostics.transparent_stream_retries,
+```
+
+**File**: `crates/telemetry/src/event.rs` (modified, +1/-3)
+```diff
+@@ -352,9 +352,7 @@ impl DurationBucket {
+ /// How the process ended.
+ ///
+ /// Derived from an explicit atomic set by the panic hook, the signal task, and
+-/// the clean path — **never from an exit code**. `RunTerminationReason::Canceled`
+-/// maps to exit 130, the same value the SIGINT path uses, so a code-based
+-/// derivation would report every Esc-cancelled turn as a signal.
++/// the clean path — **never from an exit code**.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+ #[serde(rename_all = "snake_case")]
+ pub enum ExitClass {
+```
+
+**File**: `crates/tui/src/lib.rs` (modified, +503/-436)
+```diff
+@@ -68,10 +68,11 @@ use codewhale_app_server::eval::EvalHarnessConfig;
+ use codewhale_app_server::eval::ScenarioStepKind;
+ use codewhale_app_server::exec_agent::{
+     CliAutoRoute, ExecOutputFormat, ExecStreamEvent, ExecStreamInputAnalysis, ExecStreamMeta,
+-    ONE_SHOT_DEFAULT_MAX_STEPS, admit_cli_saved_operation, cli_reasoning_effort_value,
+-    config_for_cli_route, emit_exec_stream_event, exec_max_steps, exec_stream_provider_route,
+-    exec_stream_session_ref, paths_equal_for_config, resolve_cli_exec_route, run_exec_agent,
+-    start_binary_sha256, tool_artifact_receipt, validate_exec_tool_authority_resume,
++    ExecSummary, ExecUsageStatus, ONE_SHOT_DEFAULT_MAX_STEPS, admit_cli_saved_operation,
++    cli_reasoning_effort_value, config_for_cli_route, emit_exec_stream_event, exec_max_steps,
++    exec_stream_provider_route, exec_stream_session_ref, paths_equal_for_config,
++    resolve_cli_exec_route, run_exec_agent, start_binary_sha256, tool_artifact_receipt,
++    validate_exec_tool_authority_resume, write_exec_failure_receipt, write_exec_json_receipt,
+ };
+ use codewhale_config::descriptors::defaults::DEFAULT_TEXT_MODEL;
+ use codewhale_engine::llm_client::LlmClient;
+@@ -3151,339 +3152,30 @@ async fn run_async_main_dispatch(
+                 run_speech(&config, args).await
+             }
+             Commands::Exec(args) => {
+-                let config = load_config_from_cli(&cli)?;
+-                let plugin_registry = policy_current_registry(plugin_registry);
+-                let workspace = cli.workspace.clone().unwrap_or_else(|| {
+-                    std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."))
+-                });
+-                let mut config = config.clone();
+-                // #4641: `--no-project-config` skips the workspace-specific
+-                // `[workspace]`/`[projects]` user-config overlay so a headless
+-                // launch (e.g. a future Verifiers harness) sees a reproducible
+-                // config surface that depends only on the explicit `--config`.
+-                if !cli.no_project_config {
+-                    merge_user_workspace_config(&mut config, cli.config.clone(), &workspace);
+-                }
+-                if let Some(sandbox) = args.sandbox.as_deref() {
+-                    let _ = parse_sandbox_policy(sandbox, true, Vec::new(), false, false)?;
+-                    config.sandbox_mode = Some(sandbox.to_ascii_lowercase());
+-                }
+-                // Honour CODEWHALE_BASE_URL (forwarded by the CLI dispatcher
+-                // from --base-url) or the user-set legacy DEEPSEEK_BASE_URL.
+-                if let Ok(env_url) = std::env::var("CODEWHALE_BASE_URL")
+-                    .or_else(|_| std::env::var("DEEPSEEK_BASE_URL"))
+-                {
+-                    let trimmed = env_url.trim();
+-                    if !trimmed.is_empty() {
+-                        let identity = config
+-                            .active_provider_identity()
+-                            .map_err(anyhow::Error::msg)?;
+-                        config
+-                            .set_provider_base_url_override(&identity, Some(trimmed.to_string()))
+-                            .map_err(anyhow::Error::msg)?;
+-                    }
+-                }
+-                // Honour `--provider` (#4093): a Fleet worker whose profile pins
+-                // a provider launches on that provider even when the parent
+-                // session is on another one. This sets ONLY the non-secret
+-                // provider identity (`config.provider`); credentials/base URL
+-                // still resolve from the worker's own env/config, and the
+-                // endpoint above stays in the previously active provider's
+-                // own table, so a different pinned provider never reads it.
+-                // Must precede model
+-                // resolution so an `auto`/default model resolves to the
+-                // overridden provider's default.
+-                let explicit_provider = args
+-                    .provider
+-                    .as_deref()
+-                    .map(str::trim)
+-                    .filter(|provider| !provider.is_empty());
+-                if let Some(provider_arg) = explicit_provider {
+-                    apply_exec_provider_override(&mut config, provider_arg)?;
+-                }
+-                let explicit_reasoning = args
+-                    .reasoning_effort
+-                    .as_deref()
+-                    .map(str::trim)
+-                    .filter(|value| !value.is_empty());
+-                if let Some(reasoning_arg) = explicit_reasoning {
+-                    config.reasoning_effort = normalize_cli_reasoning_effort(reasoning_arg)?;
+-                    config.reasoning_effort_inferred_from_legacy_alias = false;
+-                }
+-                initialize_cloud_facts(&config);
+-                // #6705: OpenCode Zen's per-model wire comes from its
+-                // Models.dev catalog. Seed 
+```
+
+**File**: `crates/tui/src/tests/telemetry_surface.rs` (modified, +0/-1)
+```diff
+@@ -239,7 +239,6 @@ fn a_session_end_built_without_arming_writes_nothing() {
+ #[test]
+ fn canceled_run_reports_exit_class_error_not_signal() {
+     use codewhale_engine::core::termination::RunTerminationReason;
+-    assert_eq!(RunTerminationReason::Canceled.process_exit_code(), 130);
+     assert_eq!(
+         codewhale_telemetry::ExitClass::Signal.as_str(),
+         "signal",
+```
+
+**File**: `crates/tui/tests/integration/exec_turn_usage.rs` (modified, +75/-0)
+```diff
+@@ -371,6 +371,8 @@ async fn turn_usage_event_is_emitted_with_reported_fields_and_stream_contract_ho
+     assert_eq!(metadata[0]["meta"]["input_tokens"], 20);
+     assert_eq!(metadata[0]["meta"]["output_tokens"], 8);
+     assert_eq!(metadata[0]["meta"]["reasoning_tokens"], 5);
++    assert_eq!(metadata[0]["meta"]["usage_status"], "complete");
++    assert_eq!(metadata[0]["meta"]["stop_reason"], "provider_no_tool_call");
+ }
+ 
+ #[tokio::test(flavor = "multi_thread")]
+@@ -391,6 +393,79 @@ async fn turn_usage_event_is_skipped_when_provider_reports_no_usage() {
+     assert!(types.contains(&"content"), "content missing: {types:?}");
+     assert_eq!(types.last(), Some(&"done"), "stream must end with done");
+     assert_eq!(types.get(types.len() - 2), Some(&"metadata"));
++
++    let meta = &events_of_type(&events, "metadata")[0]["meta"];
++    assert_eq!(meta["usage_status"], "unreported", "{meta}");
++    for absent in ["input_tokens", "output_tokens"] {
++        assert!(
++            meta.get(absent).is_none(),
++            "{absent} must be omitted when unreported: {meta}"
++        );
++    }
++}
++
++#[tokio::test(flavor = "multi_thread")]
++async fn agent_exec_json_receipt_reports_success_and_usage() {
++    let server = start_mock_llm(answer_sse_with_usage("pong")).await;
++    let json_stdout = run_exec(
++        &server,
++        &["--json", "--model", TEST_MODEL, "answer briefly"],
++    );
++    let receipt: Value = serde_json::from_str(&json_stdout)
++        .unwrap_or_else(|err| panic!("--json receipt should parse: {err}\n{json_stdout}"));
++    assert_eq!(receipt["mode"], "agent", "{receipt}");
++    assert_eq!(receipt["success"], true, "{receipt}");
++    assert_eq!(receipt["status"], "completed", "{receipt}");
++    assert_eq!(receipt["usage"]["input_tokens"], 20, "{receipt}");
++    assert_eq!(receipt["usage"]["output_tokens"], 8, "{receipt}");
++    assert_eq!(receipt["usage_status"], "complete", "{receipt}");
++    assert!(
++        receipt["agents"].as_array().is_some_and(Vec::is_empty),
++        "{receipt}"
++    );
++}
++
++#[tokio::test(flavor = "multi_thread")]
++async fn exec_writes_a_failed_receipt_when_it_fails_before_the_turn() {
++    let server = start_mock_llm(answer_sse_with_usage("pong")).await;
++    let missing = "/codewhale-exec-receipt-missing-add-dir";
++
++    let (success, stdout, stderr) = run_exec_unchecked(
++        &server,
++        &["--json", "--add-dir", missing, "--model", TEST_MODEL, "hi"],
++    );
++    assert!(!success, "stdout:\n{stdout}\nstderr:\n{stderr}");
++    let receipt: Value = serde_json::from_str(&stdout)
++        .unwrap_or_else(|err| panic!("--json receipt should parse: {err}\n{stdout}\n{stderr}"));
++    assert_eq!(receipt["success"], false, "{receipt}");
++    assert_eq!(receipt["status"], "failed", "{receipt}");
++    assert!(receipt["usage"].is_null(), "{receipt}");
++    assert_eq!(receipt["usage_status"], "unreported", "{receipt}");
++    assert!(
++        receipt["error"]
++            .as_str()
++            .is_some_and(|error| error.contains("--add-dir")),
++        "{receipt}"
++    );
++
++    let (success, stdout, stderr) = run_exec_unchecked(
++        &server,
++        &[
++            "--output-format",
++            "stream-json",
++            "--add-dir",
++            missing,
++            "--model",
++            TEST_MODEL,
++            "hi",
++        ],
++    );
++    assert!(!success, "stdout:\n{stdout}\nstderr:\n{stderr}");
++    let event: Value = serde_json::from_str(stdout.trim())
++        .unwrap_or_else(|err| panic!("one stream event should parse: {err}\n{stdout}"));
++    assert_eq!(event["type"], "error", "{event}");
++    assert_eq!(event["schema"], "codewhale.exec-stream", "{event}");
++    assert!(chat_bodies(&server).await.is_empty(), "no model call");
+ }
+ 
+ /// #6510: plain `exec` bypassed the Engine — text mode sent no system prompt,
+```
+
+**File**: `docs/AGENT_RUNTIME.md` (modified, +3/-1)
+```diff
+@@ -217,7 +217,9 @@ request (turn-step) when the provider reported usage for that call:
+ - When a provider reports no usage at all for a call, the whole event is
+   skipped for that call. Latency/convergence analysis should sum
+   `turn_usage` events instead of inferring per-step tokens from wall time;
+-  the terminal `metadata` receipt still carries the cumulative totals.
++  the terminal `metadata` receipt carries the cumulative totals when the
++  provider reported them, and its `usage_status` says whether they are
++  `complete`, `partial` or `unreported`.
+ 
+ ## Convergence with Claude Code (#2972)
+ 
 ```
 
 ---
 
-### Incident Patch 3: `97b8f924` (2026-11-30)
-**Commit Message**: docs(tui): explain composer Vim editing
+### Incident Patch 2: `a0443a40` (2026-12-02)
+**Commit Message**: fix(tui): make doctor --json report memory and plugins from the real config and registry
 
-Change-Id: Ic92e4725960d4140604b4d441bd216009295c9a8
+`memory.enabled` read only the CODEWHALE_MEMORY/DEEPSEEK_MEMORY env var
+through a copy of the parsing that the config loader already folds into
+`[memory]`; a config with `[memory] enabled = true` reported false. Its
+comment said Config::memory_enabled() lived on an unmerged branch. It now
+calls config.memory_enabled(), the authority every other surface uses,
+and the stale comment is deleted.
 
-**File**: `docs/KEYBINDINGS.md` (modified, +10/-0)
+`plugins.count` counted directory entries under ~/.codewhale/plugins
+although the PluginRegistry is already passed in, so it counted disabled
+and untrusted bundles alike and missed workspace and built-in ones. It is
+replaced by `plugins.bundles`, one row per discovered bundle built with
+plugin_cli_record, the row `codewhale plugins status --json` prints
+(name, scope, state, trust, enabled, active, ...). `path` and `present`
+stay. The `tools` block stays: ~/.codewhale/tools is the engine's live
+script-plugin directory (core/engine.rs plugin_tools_dir).
+
+RUNTIME_API.md (en, zh_hans) documents the new field and where
+memory.enabled comes from. codewhale-app does not call doctor --json.
+
+Behaviour: doctor --j
+
+**File**: `crates/tui/src/lib.rs` (modified, +6/-22)
 ```diff
-@@ -92,6 +92,16 @@ distinctly; legacy terminals may report it as plain `Enter`. `Ctrl-J` always
- inserts a newline. Supported `Ctrl-Enter` / `Cmd-Enter` behavior stays unchanged.
- With multiline mode off, `Alt-Enter` and supported `Shift-Enter` insert newlines.
+@@ -8788,29 +8788,9 @@ fn run_doctor_json(
+     let tools_dir = default_tools_dir();
+     let plugins_dir = default_plugins_dir();
  
-+### Vim editing
-+
-+Run `/config composer_vim_mode vim --save` to enable Vim editing. The composer
-+starts in Normal mode. Press `i` to insert at the cursor or `a` to append after
-+it. Press `Esc` to return to Normal mode, where `0` and `$` move to the start
-+and end of the line and `x` deletes the character at the cursor.
-+
-+To restore the default keymap, enter Insert mode and run
-+`/config composer_vim_mode normal --save`.
-+
- ### Selection semantics
- 
- Typing, pasting, `Backspace`, or `Delete` with an active selection replaces or
+-    // Memory feature state (#489). Operators ask "is memory on?" and
+-    // "where does it live?" — surface both here so the question can be
+-    // answered without booting the TUI. Both inputs are checked: the
+-    // config flag and the env-var override that the runtime would
+-    // honour. (The dedicated `Config::memory_enabled()` accessor lives
+-    // on the memory-MVP branch (#518); this duplicates the same logic
+-    // until the two PRs land and it can be replaced with a single
+-    // method call.)
+     let memory_path = config.memory_path();
+-    let memory_enabled_env = std::env::var("CODEWHALE_MEMORY")
+-        .or_else(|_| std::env::var("DEEPSEEK_MEMORY"))
+-        .ok()
+-        .map(|raw| {
+-            matches!(
+-                raw.trim().to_ascii_lowercase().as_str(),
+-                "1" | "on" | "true" | "yes" | "y" | "enabled"
+-            )
+-        })
+-        .unwrap_or(false);
+     let memory_summary = json!({
+-        // The MVP feature is opt-in by default; this defaults to false
+-        // on branches without the [memory] section in `Config`.
+-        "enabled": memory_enabled_env,
++        "enabled": config.memory_enabled(),
+         "path": memory_path.display().to_string(),
+         "file_present": memory_path.exists(),
+     });
+@@ -8916,7 +8896,11 @@ fn run_doctor_json(
+         "plugins": {
+             "path": plugins_dir.display().to_string(),
+             "present": plugins_dir.exists(),
+-            "count": if plugins_dir.exists() { count_dir_entries(&plugins_dir) } else { 0 },
++            "bundles": plugins
++                .list()
++                .iter()
++                .map(|plugin| plugin_cli_record(plugin))
++                .collect::<Vec<_>>(),
+         },
+         "storage": {
+             "spillover": {
 ```
 
-**File**: `docs/zh_hans/KEYBINDINGS.md` (modified, +8/-0)
+**File**: `crates/tui/tests/integration/diagnostic_read_only.rs` (modified, +32/-0)
 ```diff
-@@ -81,6 +81,14 @@
+@@ -731,6 +731,38 @@ fn doctor_json_stash_honors_an_explicit_codewhale_home() {
+     );
+ }
  
- 设置 `composer_multiline_mode = true` 后，`Enter` 插入换行，`Alt-Enter` 发送。终端能够区分 `Shift-Enter` 时，它也会发送；传统终端可能将它报告为普通 `Enter`。`Ctrl-J` 始终插入换行，受支持的 `Ctrl-Enter` / `Cmd-Enter` 行为保持不变。关闭多行模式时，`Alt-Enter` 和受支持的 `Shift-Enter` 插入换行。
++#[test]
++fn doctor_json_reports_memory_enabled_from_config() {
++    let fixture = TempDir::new().expect("fixture root");
++    let workspace = fixture.path().join("workspace");
++    let home = fixture.path().join("home");
++    let codewhale_home = fixture.path().join("isolated-codewhale-home");
++    fs::create_dir_all(&workspace).expect("workspace");
++    let config = workspace.join("memory-on.toml");
++    fs::write(&config, "[memory]\nenabled = true\n").expect("write memory config");
++
++    let mut command = diagnostic_command(&workspace, &home);
++    command
++        .args([
++            "--config",
++            config.to_str().expect("config path"),
++            "doctor",
++            "--json",
++        ])
++        .env("CODEWHALE_HOME", &codewhale_home);
++    let output = command.output().expect("run memory doctor json");
++    assert!(
++        output.status.success(),
++        "memory doctor --json failed\nstdout:\n{}\nstderr:\n{}",
++        String::from_utf8_lossy(&output.stdout),
++        String::from_utf8_lossy(&output.stderr)
++    );
++    let report: serde_json::Value =
++        serde_json::from_slice(&output.stdout).expect("machine-readable doctor report");
++    assert_eq!(report["memory"]["enabled"], true);
++    assert!(report["plugins"]["bundles"].is_array(), "{report}");
++}
++
+ fn run_sealed_diagnostic<const N: usize>(args: [&str; N]) -> Output {
+     let fixture = TempDir::new().expect("fixture root");
+     let workspace = fixture.path().join("workspace");
+```
+
+**File**: `docs/RUNTIME_API.md` (modified, +3/-2)
+```diff
+@@ -1009,7 +1009,7 @@ codewhale doctor --json
+ | `api_key.availability` | string | Literal `present`, `not_required`, `not_probed`, `unavailable`, or `unknown`; only `present` and `not_required` certify structural Setup/Fleet credential readiness |
+ | `base_url` | string | Provider URL authority only (`scheme://host[:explicit-port]`); userinfo, path, query, and fragment are omitted |
+ | `default_text_model` | string | Default model |
+-| `memory.enabled` | bool | Whether the memory feature is on |
++| `memory.enabled` | bool | Whether the memory feature is on, from `[memory]` in config or `CODEWHALE_MEMORY` |
+ | `memory.path` | string | Path to memory file |
+ | `memory.file_present` | bool | Whether memory file exists |
+ | `mcp.config_path` | string | MCP config file path |
+@@ -1025,7 +1025,8 @@ codewhale doctor --json
+ | `skills.opencode.path` / `.present` / `.count` | — | `.opencode/skills/` dir |
+ | `skills.claude.path` / `.present` / `.count` | — | `.claude/skills/` dir |
+ | `tools.path` / `.present` / `.count` | — | Global tools directory |
+-| `plugins.path` / `.present` / `.count` | — | Global plugins directory |
++| `plugins.path` / `.present` | — | Global plugins directory |
++| `plugins.bundles` | array | Discovered plugin bundles, one row each in the `codewhale plugins status --json` shape (`name`, `scope`, `state`, `trust`, `enabled`, `active`, …) |
+ | `sandbox.available` | bool | Whether sandbox is supported on this OS |
+ | `sandbox.kind` | string or null | Sandbox kind (e.g. `"macos_seatbelt"`) |
+ | `storage.spillover.path` / `.present` / `.count` | — | Tool output spillover dir |
+```
+
+**File**: `docs/zh_hans/RUNTIME_API.md` (modified, +3/-2)
+```diff
+@@ -744,7 +744,7 @@ codewhale doctor --json
+ | `api_key.availability` | string | 字面量 `present`、`not_required`、`not_probed`、`unavailable` 或 `unknown`；只有 `present` 与 `not_required` 能证明 Setup/Fleet 凭据在结构上已就绪 |
+ | `base_url` | string | 仅提供商 URL 的授权部分（`scheme://host[:explicit-port]`）；userinfo、path、query 与 fragment 均被省略 |
+ | `default_text_model` | string | 默认模型 |
+-| `memory.enabled` | bool | 记忆功能是否开启 |
++| `memory.enabled` | bool | 记忆功能是否开启，取自配置中的 `[memory]` 或 `CODEWHALE_MEMORY` |
+ | `memory.path` | string | 记忆文件路径 |
+ | `memory.file_present` | bool | 记忆文件是否存在 |
+ | `mcp.config_path` | string | MCP 配置文件路径 |
+@@ -760,7 +760,8 @@ codewhale doctor --json
+ | `skills.opencode.path` / `.present` / `.count` | — | `.opencode/skills/` 目录 |
+ | `skills.claude.path` / `.present` / `.count` | — | `.claude/skills/` 目录 |
+ | `tools.path` / `.present` / `.count` | — | 全局工具目录 |
+-| `plugins.path` / `.present` / `.count` | — | 全局插件目录 |
++| `plugins.path` / `.present` | — | 全局插件目录 |
++| `plugins.bundles` | array | 已发现的插件包，每个一行，形状与 `codewhale plugins status --json` 相同（`name`、`scope`、`state`、`trust`、`enabled`、`active` 等） |
+ | `sandbox.available` | bool | 该操作系统上是否支持沙箱 |
+ | `sandbox.kind` | string or null | 沙箱种类（例如 `"macos_seatbelt"`） |
+ | `storage.spillover.path` / `.present` / `.count` | — | 工具输出溢出目录 |
+```
+
+---
+
+### Incident Patch 3: `a5555d65` (2026-12-02)
+**Commit Message**: fix(exec,changelog): read --json-schema async via tokio::fs and document HC-1 receipts
+
+Use tokio::fs::read_to_string in parse_exec_json_schema so crates/app-server/src/exec_agent.rs stays within the zero blocking-calls budget, and add the missing HC-1 fail-closed exec receipt changelog bullet to CHANGELOG.md (synced to crates/tui/CHANGELOG.md).
+
+No-behaviour-change: async file read replaces sync read at CLI startup and documents already-committed HC-1 behaviour.
+
+Co-Authored-By: Gemini 4 Neon <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -109,6 +109,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
  
-+### Vim 编辑
-+
-+运行 `/config composer_vim_mode vim --save` 后，输入框进入 Vim 的普通模式。按 `i`
-+在光标处开始插入，按 `a` 在光标后开始插入，按 `Esc` 返回普通模式。普通模式下，
-+`0` 和 `$` 分别移到行首和行尾，`x` 删除光标处的字符。
-+
-+要恢复默认按键，可在插入模式下运行 `/config composer_vim_mode normal --save`。
-+
- ### 选择语义
+ ### Fixed
  
- 在存在活动选区时，输入、粘贴、`Backspace` 或 `Delete` 会替换或删除所选文本，与任何 GUI 编辑器一致。纯移动键（方向键、`Home`/`End`、单词移动）会折叠选区。当选区覆盖整个草稿时，删除或在其上输入会像 `Ctrl-U` 一样暂存被移出的文本，因此 `Ctrl-Z`（在空输入框上）或 `Alt-R` 的草稿恢复可以把它找回来。
++- **Fail-closed `codewhale exec` receipts (`--json` and `stream-json`):** every `codewhale exec --json` run (including failures before the model is called) now emits one summary object carrying `success`, `status`, `termination_reason`, `stop_reason`, `usage` (`null` when unreported instead of synthetic zeros), `usage_status` (`complete`, `partial`, or `unreported`), and `agents`; terminal `stream-json` `metadata` events (including `--agent` runs) carry `usage_status`, token counts when reported, and `stop_reason` when observed.
+ - **A slow verifier no longer holds the turn:** with `background` omitted, `Run` `action: verifiers` starts the built-in gates as background jobs, returns the ones that finish within 30 s and leaves the rest running under their task ids, instead of blocking for up to 10 minutes. Calls with custom commands or a `timeout_ms` still run in the foreground. `level: quick` no longer runs `cargo check --workspace --all-targets` (workflow completion gates still compile Rust), and cancelling a gate kills its process group at once.
+ - **Steering while tools run:** a steer sent during a tool batch skips the calls that have not started and refunds their per-turn budget, and a running read-only call is cancelled and reported as interrupted instead of as never run. Pressing Esc after a steer still drops the steer. Several `tool_search` calls in one response now run alongside the rest of their batch instead of after it.
+ - `verify` stops after 10 minutes and records its critic request's usage even when the request times out or is cancelled. `Git` status reports the HEAD commit and staged, modified, untracked and conflicted counts, and says when it was limited to a path. `codewhale doctor --brief` works without `--installs`, `codewhale models` prints fetch times as dates, sub-agent rosters call usage complete only after every worker has finished, and the `forget` skill now updates installed copies that were never edited and names both ways to turn memory on. A sub-agent's copy of the MCP status note never includes a server the sub-agent cannot use.
+```
+
+**File**: `crates/app-server/src/exec_agent.rs` (modified, +3/-2)
+```diff
+@@ -225,13 +225,14 @@ pub struct ExecJsonSchema {
+     pub validator: codewhale_engine::ResponseSchemaValidator,
+ }
+ 
+-pub fn parse_exec_json_schema(raw: &str) -> Result<ExecJsonSchema> {
++pub async fn parse_exec_json_schema(raw: &str) -> Result<ExecJsonSchema> {
+     use anyhow::Context as _;
+     let text = match raw.strip_prefix('@') {
+         Some(path) if path.trim().is_empty() => {
+             anyhow::bail!("exec --json-schema: `@` requires a file path");
+         }
+-        Some(path) => std::fs::read_to_string(path)
++        Some(path) => tokio::fs::read_to_string(path)
++            .await
+             .with_context(|| format!("failed to read --json-schema file `{path}`"))?,
+         None => raw.to_string(),
+     };
+```
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -109,6 +109,7 @@ Codewhale v0.10.5 introduces the unified Agent Board (`/dashboard`), saved Plan
+ 
+ ### Fixed
+ 
++- **Fail-closed `codewhale exec` receipts (`--json` and `stream-json`):** every `codewhale exec --json` run (including failures before the model is called) now emits one summary object carrying `success`, `status`, `termination_reason`, `stop_reason`, `usage` (`null` when unreported instead of synthetic zeros), `usage_status` (`complete`, `partial`, or `unreported`), and `agents`; terminal `stream-json` `metadata` events (including `--agent` runs) carry `usage_status`, token counts when reported, and `stop_reason` when observed.
+ - **A slow verifier no longer holds the turn:** with `background` omitted, `Run` `action: verifiers` starts the built-in gates as background jobs, returns the ones that finish within 30 s and leaves the rest running under their task ids, instead of blocking for up to 10 minutes. Calls with custom commands or a `timeout_ms` still run in the foreground. `level: quick` no longer runs `cargo check --workspace --all-targets` (workflow completion gates still compile Rust), and cancelling a gate kills its process group at once.
+ - **Steering while tools run:** a steer sent during a tool batch skips the calls that have not started and refunds their per-turn budget, and a running read-only call is cancelled and reported as interrupted instead of as never run. Pressing Esc after a steer still drops the steer. Several `tool_search` calls in one response now run alongside the rest of their batch instead of after it.
+ - `verify` stops after 10 minutes and records its critic request's usage even when the request times out or is cancelled. `Git` status reports the HEAD commit and staged, modified, untracked and conflicted counts, and says when it was limited to a path. `codewhale doctor --brief` works without `--installs`, `codewhale models` prints fetch times as dates, sub-agent rosters call usage complete only after every worker has finished, and the `forget` skill now updates installed copies that were never edited and names both ways to turn memory on. A sub-agent's copy of the MCP status note never includes a server the sub-agent cannot use.
+```
+
+**File**: `crates/tui/src/lib.rs` (modified, +4/-5)
+```diff
+@@ -15571,11 +15571,10 @@ async fn run_exec_command(
+     if agent_id.is_some() && args.json_schema.is_some() {
+         bail!("--json-schema cannot be used with --agent.");
+     }
+-    let exec_json_schema = args
+-        .json_schema
+-        .as_deref()
+-        .map(parse_exec_json_schema)
+-        .transpose()?;
++    let exec_json_schema = match args.json_schema.as_deref() {
++        Some(raw) => Some(parse_exec_json_schema(raw).await?),
++        None => None,
++    };
+     if let Some(agent_id) = agent_id {
+         if args.resume.is_some() || args.session_id.is_some() || args.continue_session {
+             bail!("--agent cannot be combined with --resume, --session-id, or --continue.");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7597** (2026-11-30): fix(tui): accept pasted custom context sizes (@NieZhuZhu)
-- **PR #7596** (2026-11-30): docs(zh-hans): explain partial metrics reports (@Lanqiao-Luca)
-- **PR #7595** (2026-11-30): docs(zh-hans): explain saving a startup model (@NieZhuZhu)
-- **PR #7594** (2026-11-30): docs(zh-hans): explain the live terminal dock (@NieZhuZhu)
-- **PR #7593** (2026-11-30): List the terminal panel in /workbar help (@NieZhuZhu)
-- **PR #7592** (2026-11-30): docs(tui): explain composer Vim editing (@NieZhuZhu)
+- **PR #7643** (closed): chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates (@dependabot[bot])
+- **PR #7642** (closed): chore(deps-dev): bump cross-spawn from 7.0.6 to 7.1.2 in /crates/engine/extension-host in the npm_and_yarn group across 1 directory (@dependabot[bot])
+- **PR #7639** (2026-12-01): fix(wecom): finish the open preview on observation timeout (@NieZhuZhu)
+- **PR #7638** (2026-12-01): fix(runtime-sdk): honor the last SSE event and valid ID (@NieZhuZhu)
+- **PR #7637** (2026-12-01): Preserve triple backticks inside Telegram code blocks (@NieZhuZhu)
+- **PR #7636** (2026-12-01): docs(bridges): give the Feishu and WeCom group prefix as /ds, not /cw (@divya0795)
 
 ---
 
@@ -2079,28 +2641,72 @@ Change-Id: Ic92e4725960d4140604b4d441bd216009295c9a8
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Serialize the three real web-search Node host fixtures in nextest
+## X. exec): one fail-closed receipt with usage, success and stop_reason on every run
 
 **RULE**:
-When implementing operations in `.config/nextest.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/app-server/src/exec_agent.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `27710bdf`: Serialize the three real web-search Node host fixtures in nextest. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6b5fcd18`: exec): one fail-closed receipt with usage, success and stop_reason on every run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.config/nextest.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/app-server/src/exec_agent.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-filter = '(package(codewhale-engine) | package(codewhale-tui) | package(codewhale-app-server)) & kind(lib) & (test(/^extension_host::/) | test(/^tools::image_ocr::host_tests::/) | test(/^tools::pdf::host_tests::/) | test(/^tools::web_search::host_tests::real_/) | test(/^core::engine::.*extension/) | test(/^core::engine::tests::creator_/) | test(/^plugins::install::dsh::/) | test(/^plugins::tests::dsh_/) | test(/^runtime_api::tests::remote_pairing::/) | test(/^runtime_api::tests::command_catalog::/) | test(/^commands::contract::tests::plugin_adapter_dsh_preview_runs_from_live_runtime$/) | test(/^commands::groups::plugins::tests::dsh_import_reviews_without_installing_then_installs_the_exact_bundle$/)) | (package(codewhale-tui) & test(/plugin_change_/)) | (package(codewhale-app-server) & kind(lib) & (test(/^runtime_api::tests::dsh_package_preview_then_exact_install_over_http$/) | test(/^runtime_api::tests::creator_screen::/))) | binary(cucumber)'
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::Ordering;
+    // store.
+    receipt_written: &AtomicBool,
+    let mut routed_usage_dropped_records = 0_u64;
+    let mut usage_coverage_gap = false;
+    let mut saved_session_id: Option<String> = None;
+    let mut tool_catalog_sha256: Option<String> = None;
+        summary.record_agent_event(&event);
+                            eprintln!(
+                                "tool {name} completed: {}",
+                                summarize_tool_output(&output.content)
+                            );
+                let coverage_gap = matches!(
+                    coverage,
+                    Some(
+                        codewhale_engine::llm_client::ProviderUsageCoverage::Missing
+                            | codewhale_engine::llm_client::ProviderUsageCoverage::Incomplete
+                    )
+                );
+                usage_coverage_gap |= coverage_gap;
+                let unknown_primary = receipt["primary"].as_bool() == Some(true) && coverage_gap;
+                routed_usage_dropped_records: dropped_records,
+                routed_usage_dropped_records = dropped_records;
+                tool_catalog_sha256 = too
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-filter = '(package(codewhale-engine) | package(codewhale-tui) | package(codewhale-app-server)) & kind(lib) & (test(/^extension_host::/) | test(/^tools::image_ocr::host_tests::/) | test(/^tools::pdf::host_tests::/) | test(/^core::engine::.*extension/) | test(/^core::engine::tests::creator_/) | test(/^plugins::install::dsh::/) | test(/^plugins::tests::dsh_/) | test(/^runtime_api::tests::remote_pairing::/) | test(/^runtime_api::tests::command_catalog::/) | test(/^commands::contract::tests::plugin_adapter_dsh_preview_runs_from_live_runtime$/) | test(/^commands::groups::plugins::tests::dsh_import_reviews_without_installing_then_installs_the_exact_bundle$/)) | (package(codewhale-tui) & test(/plugin_change_/)) | (package(codewhale-app-server) & kind(lib) & (test(/^runtime_api::tests::dsh_package_preview_then_exact_install_over_http$/) | test(/^runtime_api::tests::creator_screen::/))) | binary(cucumber)'
+    // store, and writes the one-shot `--json` receipt shape.
+                            if name == "exec_shell" && !output.content.trim().is_empty() {
+                                eprintln!("tool {name} completed");
+                                eprintln!(
+                                    "--- stdout/stderr ---\n{}\n---------------------",
+                                    output.content
+                                );
+                            } else {
+                                eprintln!(
+                                    "tool {name} completed: {}",
+                                    summarize_tool_output(&output.content)
+                                );
+                            }
+                let unknown_primary = receipt["primary"].as_bool() == Some(true)
+                    && matches!(
+                        coverage,
+                        Some(
+                            codewhale_engine::llm_client::ProviderUsageCoverage::Missing
+                                | codewhale_engine::llm_client::ProviderUsageCoverage::Incomplete
+                        )
+                    );
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `27710bdf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6b5fcd18` are properly handled with clean fallback behavior.

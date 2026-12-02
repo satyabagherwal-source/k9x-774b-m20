@@ -1295,8 +1295,8 @@
     "sourceUrl": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
     "sourceVersion": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
     "license": "Open-Source",
-    "contentHash": "8bf24afa7fe7323aa25c98f3c807b1440c2cc3f8e03b93f51fe5c8be373ffcac",
-    "lastHarvestedAt": "2026-11-30T23:04:26.731Z",
+    "contentHash": "2bf9785550024035fc3f95a0920b7ca5c4c6187d5f42660923a71ff5a5846b7a",
+    "lastHarvestedAt": "2026-12-02T07:55:03.642Z",
     "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized"
   },
   "iliyami-macsai": {
@@ -7803,10 +7803,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/codewhale-hq/Codewhale",
-    "sourceVersion": "616b6f54",
+    "sourceVersion": "d993895c",
     "license": "MIT",
-    "contentHash": "a7bffa47c2ece00d298d4c79b0a3d7c8c155999bd44d96b4582989bca122a030",
-    "lastHarvestedAt": "2026-11-30T22:25:25.574Z",
+    "contentHash": "332575ab6614b3adac96f5a3095052ce253e24cc9329a23379c4dad4c7c56e6e",
+    "lastHarvestedAt": "2026-12-02T07:55:07.802Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "meshtastic-meshtastic-android": {

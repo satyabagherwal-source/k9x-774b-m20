@@ -15328,3 +15328,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `d2ec3789` | Multi-dimensional audit evidence | 2026-12-02T07:32:16.589Z |
 | `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-12-02T07:45:09.541Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `8220b05c` | Multi-dimensional audit evidence | 2026-12-02T07:45:26.261Z |
+| `learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized` | `https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized` | `hf-abenzer` | Multi-dimensional audit evidence | 2026-12-02T07:55:03.642Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `d993895c` | Multi-dimensional audit evidence | 2026-12-02T07:55:07.802Z |

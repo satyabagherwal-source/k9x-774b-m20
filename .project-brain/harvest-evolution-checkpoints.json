@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T07:45:32.534Z",
+  "last_updated": "2026-12-02T07:55:19.196Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T03:15:48.355Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-02T07:32:22.170Z",
+      "processed_at": "2026-12-02T07:55:17.324Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -48,7 +48,7 @@
       "staged_for_review": 1
     },
     "codewhale-hq-codewhale-learnings.md": {
-      "processed_at": "2026-11-30T22:25:41.990Z",
+      "processed_at": "2026-12-02T07:55:15.043Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2798,7 +2798,7 @@
       "staged_for_review": 1
     },
     "hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md": {
-      "processed_at": "2026-11-30T23:05:22.765Z",
+      "processed_at": "2026-12-02T07:55:16.712Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4238,7 +4238,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6810,
+  "total_dossiers_evaluated": 6813,
   "total_canonical_promoted": 673,
-  "total_staged_for_review": 5084
+  "total_staged_for_review": 5087
 }

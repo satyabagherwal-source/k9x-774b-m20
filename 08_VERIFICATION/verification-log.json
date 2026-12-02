@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-FGEJ",
-    "timestamp": "2026-11-30T21:36:16.075Z",
-    "repository": "LoyalAI/Underdog-Saluki-27B-1.0",
-    "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-    "contentHash": "249bce6bc586ff5008c40ef33cf832f69583d6e3aadcac9dd45a3d236daec4f1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-FND5",
-    "timestamp": "2026-11-30T21:36:25.097Z",
-    "repository": "gardener/gardener",
-    "learningId": "learn-github-gardener-gardener",
-    "contentHash": "88515eb28f36733c72a9c3000de95e70d26432b6791e1e70bf5e4f9709c38529",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-FRF0",
     "timestamp": "2026-11-30T21:36:30.348Z",
     "repository": "meilisearch/meilisearch",
@@ -7490,6 +7460,36 @@
     "repository": "weaviate/weaviate",
     "learningId": "learn-github-weaviate-weaviate",
     "contentHash": "92d37e63d71e29eec3e2657732d4be75e61b109087afa67fb1a76f42abc4b8aa",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-Z2VQ",
+    "timestamp": "2026-12-02T07:55:03.638Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+    "contentHash": "2bf9785550024035fc3f95a0920b7ca5c4c6187d5f42660923a71ff5a5846b7a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-Z639",
+    "timestamp": "2026-12-02T07:55:07.797Z",
+    "repository": "codewhale-hq/Codewhale",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "332575ab6614b3adac96f5a3095052ce253e24cc9329a23379c4dad4c7c56e6e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

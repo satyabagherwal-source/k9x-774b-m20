@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T07:45:32.344Z",
+  "last_updated": "2026-12-02T07:55:18.973Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28938,
+  "total_items": 28941,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c004778da804b618224907aa8b5d49863821330bb496048f78ed8d4d70df9d54",
+      "content_hash": "e818407d1d072d0fb07311fd21031a2ae00441986be3378458a997feeedd6a67",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T07:32:23.318Z"
+      "persisted_at": "2026-12-02T07:55:18.750Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "712ba41a76c9a66a190b8ac146cb653270a251db73240b2804c8a3d6df621f28",
+      "content_hash": "3075aed64e31913f839045754a1d9ffb731277dd0963b3ca1c91e0fb3529ed55",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:32:23.509Z"
+      "persisted_at": "2026-12-02T07:55:18.973Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -235188,13 +235188,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "hmbown-codewhale",
+      "slug": "codewhale-hq-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/Hmbown/Codewhale",
-      "source_version": "06a7cb0a",
-      "content_hash": "ea679fab0f92fc5f6675766d7f7664221c6bae86b1ce60b95252ee615b2e2ab3",
-      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "d993895c",
+      "content_hash": "332575ab6614b3adac96f5a3095052ce253e24cc9329a23379c4dad4c7c56e6e",
+      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -235325,6 +235325,11 @@
           "number": 11575,
           "title": "add trust/security aliases, zh-CN/zh-Hans locale folding, and changelog nav",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11733,
+          "title": "one fail-closed receipt with usage, success and stop_reason on every run",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -235332,7 +235337,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:23:29.982Z",
+      "verified_at": "2026-12-02T07:55:07.442Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235383,25 +235388,25 @@
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "06a7cb0a",
-      "content_hash": "9de57226c6967eaf6b911700e7f96747bc23c5f59fa60e70a05ed7b767afc09a",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-01T13:23:31.429Z"
+      "source_version": "d993895c",
+      "content_hash": "20c48f84e3ad9043f5dc66d8d73cb1d6c02101987999591d8fcdfea9bc75f4f6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T07:55:08.716Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
+      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "06a7cb0a",
-      "content_hash": "ff849565471233c4d0cfb6cbabdc0ab85d3e5f975a837d8b639b6de8a6339af2",
+      "source_version": "d993895c",
+      "content_hash": "d4f662fc86e167a66d22325bc50853b1a61dc1685589bb1423ecf15e1eee3d85",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:23:31.660Z"
+      "persisted_at": "2026-12-02T07:55:08.939Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -235435,9 +235440,9 @@
       "title": "Agent Contract: codewhale-hq-codewhale-learnings Autonomous Specialist Persona",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "0674d43502611036ddd2e317bdc39caf3e20cdea031b3ee10c617db213029f95",
-      "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:25:43.058Z"
+      "content_hash": "f429b933fe8076d4a49b7f0db016f651aeeebc857b3a84619458c62af024526e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T07:55:16.162Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale-learnin",
@@ -235447,9 +235452,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq-codewhale-learnings",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "c68a887eabe41352f1a1c7a5f2e4d0f642c351940463a682af2401a57a2430f9",
+      "content_hash": "144b50a3500ee038849d45f32abedbb7f2373aa8a7792b72e4da2c0c07ad8678",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:25:43.284Z"
+      "persisted_at": "2026-12-02T07:55:16.427Z"
     },
     "learn-huggingface-bingsu-adetailer": {
       "learning_id": "learn-huggingface-bingsu-adetailer",
@@ -245191,7 +245196,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/abenzerps/Qwen-Image-2.1-Uncensored-Quantized",
       "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
-      "content_hash": "8bf24afa7fe7323aa25c98f3c807b1440c2cc3f8e03b93f51fe5c8be373ffcac",
+      "content_hash": "2bf9785550024035fc3f95a0920b7ca5c4c6187d5f42660923a71ff5a5846b7a",
       "dossier_path": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings.md",
       "promoted_rules": [],
@@ -245200,7 +245205,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:04:26.361Z",
+      "verified_at": "2026-12-02T07:55:03.296Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245213,13 +245218,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-gguf",
-      "content_hash": "3a981a69bd5ea3859d23a703fb7a764f1f731738be76a6a58ab1017c5034d402",
+      "source_version": "hf-abenzerps-qwen-image-2.1-uncensored-quantized",
+      "content_hash": "329d3e1510d888efed1a98a710c11de9881fbaccace99994f0584994cc3ace24",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T11:06:52.550Z"
+      "persisted_at": "2026-12-02T07:55:03.952Z"
     },
     "learn-github-dnscontrol-dnscontrol": {
       "learning_id": "learn-github-dnscontrol-dnscontrol",
@@ -245352,9 +245357,9 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings Core Invariants",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-quantized-learnings",
       "source_version": "HEAD",
-      "content_hash": "8717e9c5714a7e7c656d822518fc4dc7bb53f9e731d5b23e53f17e267ea5c950",
+      "content_hash": "32ff750f31c336b554f9bc8a6530d1a715cf985c5a36850f01b66f9d23d2dfa1",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T23:05:23.162Z"
+      "persisted_at": "2026-12-02T07:55:17.043Z"
     },
     "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers": {
       "item_id": "candidate_directive-normalize-move-caa-and-openpgpkey-checks-to-their-makers",
@@ -288080,10 +288085,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-codewhale-hq-codewhale-technical-construction-intelligence-codewhale-hq-codewhal.md",
       "title": "Technical Construction Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "98e055e6",
-      "content_hash": "2cdbdbac741dc70af7520e9c101fd4be44c2fcabe1267b39a2167c098a3b570b",
+      "source_version": "d993895c",
+      "content_hash": "fe7c2a528bee8096fe50f816035bc435c294ea69ae7932f9619a92f551781bc8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T09:08:20.784Z"
+      "persisted_at": "2026-12-02T07:55:08.409Z"
     },
     "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-learnings-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-codewhale-hq-codewhale-learnings-core-invari",
@@ -288093,9 +288098,9 @@
       "title": "Technical Construction Intelligence: codewhale-hq-codewhale-learnings Core Invariants",
       "repository": "codewhale-hq-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "8586b866109fd0937dad6f709e7ea76fdbb7707da4ef2d63186da154e06a3080",
+      "content_hash": "191e24a65f25885a6e2cbbd49b4090a9937a9bdb9598d1bdb36b53f13f8da0c4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T09:08:24.905Z"
+      "persisted_at": "2026-12-02T07:55:15.854Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-small-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-thinkingmachines-inkling-2-small-learnings-co",
@@ -398799,13 +398804,13 @@
       "item_id": "candidate_directive-index-stop-failing-a-file-for-records-that-name-nothing",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5WWP-index-stop-failing-a-file-for-records-that-name-nothing.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZE3D-index-stop-failing-a-file-for-records-that-name-nothing.md",
       "title": "index): stop failing a file for records that name nothing",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ad09e591989ca8b6b511010a289ee84baef3b9cd5e96f61aa39e4456e9d4df38",
+      "content_hash": "6ec3ff45bf108e55cd509065bc33e1bdbe8cdf531edb98c1b80f10191e583624",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T07:32:22.877Z"
+      "persisted_at": "2026-12-02T07:55:18.176Z"
     },
     "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -398815,9 +398820,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f0186b8d986122ca0ac55b0f6f124cd06a788e3be233e8748408d534b2aab00",
+      "content_hash": "8c7420529de636bb3b327b691b236b6a69665e2f2baee1f7c762957a14bcc377",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T07:32:23.103Z"
+      "persisted_at": "2026-12-02T07:55:18.485Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -399670,6 +399675,44 @@
       "content_hash": "814378c56b19f5ba4bd4c31672513b4882dc932d50213a6b2e0301237130f165",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T07:45:30.717Z"
+    },
+    "rule-11733": {
+      "learning_id": "rule-11733",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11733,
+      "title": "one fail-closed receipt with usage, success and stop_reason on every run",
+      "source_url": "https://github.com/codewhale-hq/Codewhale",
+      "source_version": "d993895c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T07:55:07.442Z"
+    },
+    "candidate_directive-one-fail-closed-receipt-with-usage-success-and-stop_reason-on-every-run": {
+      "item_id": "candidate_directive-one-fail-closed-receipt-with-usage-success-and-stop_reason-on-every-run",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Z6C1-one-fail-closed-receipt-with-usage-success-and-stop_reason-on-every-run.md",
+      "title": "one fail-closed receipt with usage, success and stop_reason on every run",
+      "repository": "codewhale-hq/Codewhale",
+      "source_version": "d993895c",
+      "content_hash": "ba0c494f685707466ded3f20522bf469817f96088f4a8943eb1100be68947ec3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T07:55:08.120Z"
+    },
+    "candidate_directive-exec-one-fail-closed-receipt-with-usage-success-and-stop_reason-on-every-run": {
+      "item_id": "candidate_directive-exec-one-fail-closed-receipt-with-usage-success-and-stop_reason-on-every-run",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ZC18-exec-one-fail-closed-receipt-with-usage-success-and-stop_reason-on-every-run.md",
+      "title": "exec): one fail-closed receipt with usage, success and stop_reason on every run",
+      "repository": "codewhale-hq-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6904076c399fb35155d75cfe6667133fd2b9deaed89bedd913c1568f33638a91",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T07:55:15.507Z"
     }
   },
   "ai-builder-brain": {

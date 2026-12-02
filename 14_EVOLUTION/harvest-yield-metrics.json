@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T07:45:26.267Z",
-  "total_cycles_completed": 14496,
-  "total_learnings_persisted": 14496,
-  "total_rules_promoted": 12712,
+  "last_updated": "2026-12-02T07:55:07.808Z",
+  "total_cycles_completed": 14498,
+  "total_learnings_persisted": 14498,
+  "total_rules_promoted": 12713,
   "history": [
-    {
-      "timestamp": "2026-12-01T19:11:31.446Z",
-      "repository": "BAAI/bge-m3",
-      "learningId": "learn-huggingface-baai-bge-m3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T19:11:46.042Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T19:20:42.092Z",
       "repository": "Qwen/Qwen3-0.6B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T07:45:26.267Z",
       "repository": "weaviate/weaviate",
       "learningId": "learn-github-weaviate-weaviate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T07:55:03.649Z",
+      "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+      "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-quantized",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T07:55:07.808Z",
+      "repository": "codewhale-hq/Codewhale",
+      "learningId": "learn-github-codewhale-hq-codewhale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
