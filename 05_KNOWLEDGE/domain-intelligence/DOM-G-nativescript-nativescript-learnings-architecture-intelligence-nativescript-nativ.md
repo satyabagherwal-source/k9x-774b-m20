@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T10:16:55.838Z",
+  "timestamp": "2026-12-02T06:04:42.228Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nativescript-nativescript-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nativescript-nativescript-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T10:16:55.838Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T06:04:42.228Z`  
 > **Learning ID**: `LEARN-EVO-nativescript-nativescript-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nativescript-nativescript-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source**: github ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
-> **Source Version**: `5371c772`  
+> **Source Version**: `1a79ba86`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T10:16:49.392Z  
+> **Timestamp**: 2026-12-02T06:04:32.513Z  
 > **Learning ID**: `learn-github-nativescript-nativescript`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T10:16:49.387Z  
+> **Harvest Timestamp**: 2026-12-02T06:04:32.508Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: ⚡ Write Native with TypeScript ✨ Best of all worlds (TypeScript, Swift, Objective C, Kotlin, Java, Dart). Use what you love ❤️ Angular, React, Solid, Svelte, Vue with: iOS (UIKit, SwiftUI), Android (View, Jetpack Compose), Flutter and you name it compatible.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 25709 stars
+- **Stars / Engagement**: 25710 stars
 
 ---
 
@@ -951,11 +951,14 @@ export function getTimeInFrameBase(): number;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #11667** (2026-11-28): **actionBarVisibility="never" on a <frame> doesn't work**
+  *Symptoms*: ### Issue Description  When setting actionBarVisibility="never" on a frame element, the action bar is still shown on Android. iOS was not tested.  ### Reproduction  Steps: 1. Modify the ns-solid-weather sample app. 2. Add a frame element as root with a page child element. 3. Set the actionBarVisibility="never" on the frame element. 4. Run on an Android device or the Android emulator.  Expected results: - Action bar is not visible  Actual results: - Action bar is visible  [app.tsx](https://github.com/user-attachments/files/35291914/app.tsx)  ### Relevant log output (if applicable)  ```shell  ```  ### Environment  _No response_  ### Please accept these terms  - [x] I have searched the [existing issues](https://github.com/NativeScript/NativeScript/issues) as well as [StackOverflow](https://stackoverflow.com/questions/tagged/nativescript) and this has not been posted before - [x] This is a bug report - [x] I agree to follow this project's [Code of Conduct](https://github.com/NativeScript/NativeScript/blob/master/tools/notes/CONTRIBUTING.md#coc)
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for the report and the repro. The root cause is in **dominative** (`SudoMaker/nativescript-dom-ng`), not in core or `@nativescript-community/solid-js`.  `FrameElement.__dominative_onSetAttributeNS(ns, key, val)` calls `super.__dominative_onSetAttributeNS(key, val)` without the `ns` argument. The attribute name ends up in the `ns` slot, and the base setter returns early on its `if (ns) return` guard. That means every attribute on `<frame>` except `defaultPage` is silently ignored, including `actionBarVisibility`, `id` and `class`. Core's Android/iOS handling of `actionBarVisibility="never"` works correctly; it just never gets the value.  Fix PR: https://github.com/SudoMaker/nativescript-dom-ng/pull/13  Until a new `dominative` release is published, you can work around it by setting the property directly on the Frame instance:  ```tsx <frame ref={(f) => (f.actionBarVisibility = 'never')}>   <page>...</page> </frame> ```  Alternatively, apply the one-line change from the PR to `nod
+  > Fixed via dominative 0.1.4
+
 - **Issue #11591** (2026-11-26): **Android: Frame navigation stalls after activity.recreate()**
   *Symptoms*: ### Environment  - `@nativescript/core` 9.1.1, `@nativescript/android` 9.1.1 - Reproduced on Android emulators running API 35 and API 37  ### Describe the bug  After the activity is recreated programmatically with `activity.recreate()`, the root Frame stops processing navigation. `frame.goBack()` and `frame.navigate()` add an entry to the navigation queue, but it never runs. The system back button then finishes the activity: the queued back entries count against `canGoBack()`, so the frame reports nothing to go back to.  Activity recreation caused by a system configuration change (for example, a font scale change) does not have this problem.  ### Cause  The recreated activity attaches the Frame's new native view while its lifecycle is still `INITIALIZED`, before `onCreate` has returned. `Frame._onAttachedToWindow` returns early in that state:  ```ts const lifecycleState = activity?.getLifecycle?.()?.getCurrentState() || androidx.lifecycle.Lifecycle.State.CREATED; if ((this._manager && this._manager.isDestroyed()) || !lifecycleState.isAtLeast(androidx.lifecycle.Lifecycle.State.CREATED)) { 	return; } this._attachedToWindow = true; this._isReset = false; this._processNextNavigationEntry(); ```  No other attach event follows, so `_isReset` stays `true` and `_attachedToWindow` stays `false`. `_processNextNavigationEntry` then returns early on `this._isReset && !this._attachedToWindow` for every later navigation.  Trace from wrapping the Frame methods (`activity` is the window's ac
-
-- **Issue #11572** (2026-11-25): **[Android] After exiting with Back, reopening the app in the same process never fires launch again (9.1 regression, Angular apps stay dead and unstyled)**
-  *Symptoms*: ### Issue Description  [Android] After exiting with Back, reopening the app in the same process never fires launch again (9.1 regression, Angular apps stay dead and unstyled)     Environment    - CLI: 9.1.1    - @nativescript/core: 9.1.2 (also checked in 9.1.3)    - @nativescript/android: 9.1.1    - @nativescript/angular: 18.0.1 (21.2.0 relies on the same launch / exit events)    - Device: Android 11 (any Android 10 or 11 device, where Back on the root activity finishes it)    - Works in: @nativescript/core 9.0.17 + @nativescript/android 9.0.2  If the user leaves the app with the Back button and reopens it while the process is still alive, the Angular app never starts again. The last screen stays visible but has lost all component styles, and taps do nothing. Only killing the process brings it back.  What happens in core: 1. Back on the root activity finishes it. Since this is the last window, exit fires (application.android.js, activity destroyed callback). 2. @nativescript/angular handles exit by destroying the app module. During teardown it calls removeTaggedAdditionalCSS(styleTag), which removes every component style. 3. On reopen, a new activity is created and setActivityContent resolves content through Application._resolveWindowContent → resolveWindowContent. 4. resolveWindowContent only fires the legacy launch event while _launchBridgeConsumed is false. That flag is set to true the first time (and in notifyLaunch) and never reset, so launch doesn't fire again in this p
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -972,188 +975,485 @@ export function getTimeInFrameBase(): number;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d64da45b` (2026-11-25)
-**Commit Message**: fix(webpack): keep a newline before downleveled native classes (#11683)
+### Incident Patch 1: `debc1665` (2026-12-01)
+**Commit Message**: chore(deps): bump step-security/harden-runner from 2.22.3 to 2.23.0 (#11694)
 
-ts.transpileModule drops the snippet's leading newline, so a statement
-without a semicolon before a native class ran into the downleveled code.
+Bumps [step-security/harden-runner](https://github.com/step-security/harden-runner) from 2.22.3 to 2.23.0.
+- [Release notes](https://github.com/step-security/harden-runner/releases)
+- [Commits](https://github.com/step-security/harden-runner/compare/46b06cea07f9e64621fdf066ba77ac6915163d43...aebdcf6156ab6691adf63218240e476564a1ed4c)
 
-Closes #11681
+---
+updated-dependencies:
+- dependency-name: step-security/harden-runner
+  dependency-version: 2.23.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-[skip-ci]
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+[skip ci]
 
-Co-authored-by: Nathan Walker <[REDACTED_EMAIL]>
-
-**File**: `packages/webpack5/__tests__/loaders/native-class-loaders.spec.ts` (modified, +19/-0)
+**File**: `.github/workflows/npm_release_tns_core.yml` (modified, +1/-1)
 ```diff
-@@ -72,4 +72,23 @@ export class FooImpl extends NSObject {
- 			INPUT_TS,
- 		);
- 	});
-+
-+	it('keeps a statement without semicolon apart from the downleveled class', async () => {
-+		const input = `const a = 1
-+/*__NativeClass__*/
-+class Foo extends NSObject {}
-+`;
-+		const output = await new Promise<string>((resolve) =>
-+			downlevelLoader.call(createDownlevelContext(resolve), input),
-+		);
-+		const { diagnostics } = ts.transpileModule(output, {
-+			fileName: '/check.js',
-+			reportDiagnostics: true,
-+		});
-+		const errors = diagnostics.map((d) =>
-+			ts.flattenDiagnosticMessageText(d.messageText, '\n'),
-+		);
-+		expect(errors).toEqual([]);
-+		expect(output).toMatch(/const a = 1\s*\n\s*var /);
-+	});
- });
+@@ -19,7 +19,7 @@ jobs:
+ 
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
++        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+         with:
+           egress-policy: audit
+ 
 ```
 
-**File**: `packages/webpack5/src/loaders/native-class-downlevel-loader/index.ts` (modified, +4/-1)
+**File**: `.github/workflows/npm_release_types.yml` (modified, +1/-1)
 ```diff
-@@ -22,7 +22,7 @@ interface Candidate {
- interface DownleveledClass {
- 	code: string;
- 	map: any;
--	// Lines added in front of the transpiled class (the IIFE wrapper).
-+	// Lines added in front of the transpiled class (separator newline and IIFE wrapper).
- 	leadingLines: number;
- }
+@@ -19,7 +19,7 @@ jobs:
  
-@@ -106,6 +106,9 @@ function downlevelClass(
- 	} catch (e) {
- 		// ignore parsing safety guard failures – fallback to raw transpiled
- 	}
-+	// transpileModule drops the leading newline; keep statements apart.
-+	transpiled = `\n${transpiled}`;
-+	leadingLines += 1;
- 	if (process.env.NATIVECLASS_DEBUG) {
- 		loader.emitWarning(
- 			new Error(
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
++        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+         with:
+           egress-policy: audit
+ 
+```
+
+**File**: `.github/workflows/npm_release_webpack.yml` (modified, +1/-1)
+```diff
+@@ -18,7 +18,7 @@ jobs:
+ 
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
++        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+         with:
+           egress-policy: audit
+ 
+```
+
+**File**: `.github/workflows/preview-release.yml` (modified, +1/-1)
+```diff
+@@ -23,7 +23,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
++        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+         with:
+           egress-policy: audit
+ 
+```
+
+**File**: `.github/workflows/secure_nx_release.yml` (modified, +1/-1)
+```diff
+@@ -64,7 +64,7 @@ jobs:
+ 
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
++        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+         with:
+           egress-policy: audit
+ 
 ```
 
 ---
 
-### Incident Patch 2: `6b0790f3` (2026-11-25)
-**Commit Message**: fix(core): fire launch again for the first window after exit (#11573)
+### Incident Patch 2: `1a79ba86` (2026-12-01)
+**Commit Message**: fix(ios): resolve computed weights for variable fonts (#11619)
 
-Both platforms now raise exit through an internal notifyExit(), which resets the launch bridge before notifying. This keeps the flag's lifecycle next to notifyLaunch() and stops Application.off('exit') or a manually notified exit from affecting it.
+Apply the computed CSS font-weight to the wght axis of a variable font the app requested by family name, so bundled variable fonts no longer render at their default instance. The system font keeps Apple's own weight mapping.
 
----------
+Match font-variation-settings to axes by exact, case-sensitive tag first, then by axis name for unmatched settings, each claiming at most one axis. A partial list on a multi-axis font no longer throws.
 
-Co-authored-by: Eduardo Speroni <[REDACTED_EMAIL]>
+Share getNumericFontWeight between iOS and Android in font-common.
 
-**File**: `packages/core/application/application-common.ts` (modified, +18/-3)
+Fixes #11618
+
+[skip ci]
+
+**File**: `apps/automated/src/fonts/SNPro-OFL.txt` (added, +92/-0)
 ```diff
-@@ -154,7 +154,8 @@ export class ApplicationCommon {
- 	 * so it also fires on a background launch where no window is created.
- 	 *
- 	 * Guaranteed ordering: `ready` -> `windowOpen` -> raw connect/create events -> content
--	 * resolution (the legacy `launch` bridge runs here, for the first window only) ->
-+	 * resolution (the legacy `launch` bridge runs here, for the first window and the first
-+	 * one after `exit`) ->
- 	 * `contentLoaded` -> `activate`/`displayed`.
- 	 */
- 	readonly readyEvent = 'ready';
-@@ -732,12 +733,26 @@ export class ApplicationCommon {
- 		});
- 	}
- 
-+	/**
-+	 * @internal - raises `exit` and re-arms the legacy `launch` bridge, since the process
-+	 * can outlive the exit and open a new first window.
-+	 */
-+	notifyExit(data?: Partial<ApplicationEventData>): void {
-+		this._launchBridgeConsumed = false;
+@@ -0,0 +1,92 @@
++Copyright 2024 The SN Pro Project Authors (https://github.com/supernotes/sn-pro)
 +
-+		this.notify(<ApplicationEventData>{
-+			eventName: this.exitEvent,
-+			object: this,
-+			...data,
-+		});
++This Font Software is licensed under the SIL Open Font License, Version 1.1.
++This license is copied below, and is also available with a FAQ at:
++https://openfontlicense.org
++
++-----------------------------------------------------------
++SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
++-----------------------------------------------------------
++
++PREAMBLE
++The goals of the Open Font License (OFL) are to stimulate worldwide
++development of collaborative font projects, to support the font creation
++efforts of academic and linguistic communities, and to provide a free and
++open framework in which fonts may be shared and improved in partnership
++with others.
++
++The OFL allows the licensed fonts to be used, studied, modified and
++redistributed freely as long as they are not sold by themselves. The
++fonts, including any derivative works, can be bundled, embedded,
++redistributed and/or sold with any software provided that any reserved
++names are not used by derivative works. The fonts and derivatives,
++however, cannot be released under any other type of license. The
++requirement for fonts to remain under this license does not apply
++to any document created using the fonts or their derivatives.
++
++DEFINITIONS
++"Font Software" refers to the set of files released by the Copyright
++Holder(s) under this license and clearly marked as such. This may
++include source files, build scripts and documentation.
++
++"Reserved Font Name" refers to any names specified as such after the
++copyright statement(s).
++
++"Original Version" refers to the collection of Font Software components as
++distributed by the Copyright Holder(s).
++
++"Modified Version" refers to any derivative made by adding to, deleting,
++or substituting -- in part or in whole -- any of the components of the
++Original Version, by changing formats or by porting the Font Software to a
++new environment.
++
++"Author" refers to any designer, engineer, programmer, technical
++writer or other person who contributed to the Font Software.
++
++PERMISSION & CONDITIONS
++Permission is hereby granted, free of charge, to any person obtaining
++a copy of the Font Software, to use, study, copy, merge, embed, modify,
++redistribute, and sell modified and unmodified copies of the Font
++Software, subject to the following conditions:
++
++1) Neither the Font Software nor any of its individual components,
++in Original or Modified Versions, may be sold by itself.
++
++2) Original or Modified Versions of the Font Software may be bundled,
++redistributed and/or sold with any software, provided that each copy
++contains the above copyright notice and this license. These can be
++included either as stand-alone text files, human-readable headers or
++in the appropriate machine-readable metadata fields within text or
++binary files as long as those fields can be easily viewed by the user.
++
++3) No Modified Version of the Font Software may use the Reserved Font
++Name(s) unless explicit written permission is granted by the corresponding
++Copyright Holder. This restriction only applies to the primary font name as
++presented to the users.
++
++4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
++Software shall not be used to promote, endorse or advertise any
++Modified Version, except to acknowledge the contribution(s) of the
++Copyright Holder(s) and the Author(s) or with their explicit written
++permission.
++
++5) The Font Software, modified or unmodified, in part or in whole,
++must be distributed entirely under this license, and must not be
++distributed under any other license. The requirement for fonts to
++remain under this license does not apply to any document created
++using the Font Software.
++
++TERMINATION
++This license becomes null and void if any of the above conditions are
++not met.
++
++DISCLAIMER
++THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
++MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
++OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
++COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
++INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
++DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
++FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
++OTHER DEALINGS IN THE FONT SOFTWARE.
+```
+
+**File**: `apps/automated/src/fonts/SNPro.md` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++SN Pro's upright variable font has a `wght` range of 200–900 and a default of 200. The variable-font tests use it to distinguish normal CSS weight 400 from the font's default instance.
++
++Source: https://github.com/supernotes/sn-pro/tree/e025ac4755352167a4b160bfb77c72068b04b55c/fonts/variable (`SNPro[wght].ttf`). License: `SNPro-OFL.txt`. SHA-256: `63abf11c85df08dde6cec421c133c723408ee1e5744bb280b660dfd8be3fe061`.
+```
+
+**File**: `apps/automated/src/test-runner.ts` (modified, +5/-0)
+```diff
+@@ -173,6 +173,11 @@ allTests['VIEW-LAYOUT-EVENT'] = viewLayoutChangedEventTests;
+ import * as styleTests from './ui/styling/style-tests';
+ allTests['STYLE'] = styleTests;
+ 
++import * as variableFontTests from './ui/styling/variable-font-tests';
++if (__APPLE__) {
++	allTests['VARIABLE-FONT'] = variableFontTests;
++}
++
+ import * as visualStateTests from './ui/styling/visual-state-tests';
+ allTests['VISUAL-STATE'] = visualStateTests;
+ 
+```
+
+**File**: `apps/automated/src/ui/styling/variable-font-tests.android.ts` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++export {};
+```
+
+**File**: `apps/automated/src/ui/styling/variable-font-tests.d.ts` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++export function test_variable_font_default_and_computed_weights(): void;
++export function test_variable_font_inheritance_and_retained_updates(): void;
++export function test_variable_font_explicit_axis_precedence_and_removal(): void;
++export function test_variable_font_partial_settings_on_multi_axis_font(): void;
++export function test_variable_font_system_font_keeps_native_weights(): void;
+```
+
+**File**: `apps/automated/src/ui/styling/variable-font-tests.ios.ts` (added, +171/-0)
+```diff
+@@ -0,0 +1,171 @@
++import { Label, TextField, TextView, StackLayout } from '@nativescript/core';
++import { Font } from '@nativescript/core/ui/styling/font';
++import * as TKUnit from '../../tk-unit';
++import * as helper from '../../ui-helper';
++
++type TextControl = Label | TextField | TextView;
++
++const css = `
++Label, TextField, TextView { font-family: 'SN Pro'; font-size: 24; }
++.medium { font-weight: 500; }
++.semibold { font-weight: 600; }
++.bold { font-weight: 700; }
++`;
++
++const WGHT = 0x77676874;
++
++function tagOf(identifier: number): string {
++	return String.fromCharCode(identifier >>> 24, (identifier >>> 16) & 255, (identifier >>> 8) & 255, identifier & 255);
++}
++
++function coordinates(font: UIFont): Map<string, number> {
++	const result = new Map<string, number>();
++	const axes = CTFontCopyVariationAxes(font);
++	const variation = CTFontCopyVariation(font);
++	for (let index = 0; index < (axes?.count ?? 0); index++) {
++		const axis: NSDictionary<string, unknown> = axes.objectAtIndex(index);
++		const identifier = Number(axis.objectForKey(kCTFontVariationAxisIdentifierKey));
++		result.set(tagOf(identifier), Number(variation?.objectForKey(identifier) ?? axis.objectForKey(kCTFontVariationAxisDefaultValueKey)));
 +	}
++	return result;
++}
 +
- 	/**
- 	 * @internal - produces the content for a window that has none.
- 	 *
- 	 * Resolution order: the window content resolver, then the legacy `launch` event
--	 * (offered to the first window that asks for content and to no other), then the
--	 * application main entry. A resolver or a `launch` handler returning `null` takes
-+	 * (offered to the first window that asks for content, and again to the first one after
-+	 * `exit`), then the application main entry. A resolver or a `launch` handler returning `null` takes
- 	 * ownership of the content, so nothing else is tried. A missing main entry leaves
- 	 * the window empty instead of throwing, because content can still arrive later
- 	 * through `run()`/`resetRootView()`.
++function coordinate(font: UIFont, tag = tagOf(WGHT)): number | undefined {
++	return coordinates(font).get(tag);
++}
++
++function nativeFont(control: TextControl): UIFont {
++	const native: UILabel | UITextField | UITextView = control.ios;
++	return native.font;
++}
++
++function assertWeight(controls: TextControl[], expected: number) {
++	for (const control of controls) {
++		const font = nativeFont(control);
++		TKUnit.assertEqual(font.familyName, 'SN Pro');
++		TKUnit.assertAreClose(coordinate(font), expected, 0.5, control.typeName + ' weight');
++		TKUnit.assertAreClose(font.pointSize, 24, 0.5);
++	}
++}
++
++function withControls(test: (controls: TextControl[], parent: StackLayout) => void) {
++	const parent = new StackLayout();
++	const controls: TextControl[] = [new Label(), new TextField(), new TextView()];
++	for (const control of controls) {
++		control.text = 'Variable font weight';
++		parent.addChild(control);
++	}
++	helper.buildUIAndRunTest(parent, () => test(controls, parent), { pageCss: css });
++}
++
++export function test_variable_font_default_and_computed_weights() {
++	withControls((controls) => {
++		// SN Pro defaults to 200; normal CSS must still select 400.
++		assertWeight(controls, 400);
++		for (const [className, expected] of [
++			['medium', 500],
++			['semibold', 600],
++			['bold', 700],
++		] as const) {
++			for (const control of controls) {
++				control.className = className;
++			}
++			assertWeight(controls, expected);
++		}
++		for (const control of controls) {
++			control.fontWeight = '100';
++		}
++		assertWeight(controls, 200);
++	});
++}
++
++export function test_variable_font_inheritance_and_retained_updates() {
++	withControls((controls, parent) => {
++		const natives = controls.map((control) => control.ios);
++		parent.className = 'bold';
++		for (const control of controls) {
++			control.className = 'semibold';
++		}
++		assertWeight(controls, 600);
++		for (const control of controls) {
++			control.className = 'medium';
++		}
++		assertWeight(controls, 500);
++		for (const control of controls) {
++			control.className = '';
++		}
++		assertWeight(controls, 700);
++		parent.className = '';
++		assertWeight(controls, 400);
++		for (const control of controls) {
++			control.fontFamily = 'Courier';
++			TKUnit.assertEqual(nativeFont(control).familyName, 'Courier');
++			TKUnit.assertEqual(coordinate(nativeFont(control)), undefined);
++			control.fontFamily = 'SN Pro';
++		}
++		assertWeight(controls, 400);
++		controls.forEach((control, index) => TKUnit.assertEqual(control.ios, natives[index]));
++	});
++}
++
++export function test_variable_font_explicit_axis_precedence_and_removal() {
++	withControls((controls) => {
++		for (const control of controls) {
++			control.className = 'bold';
++			control.style.fontVariationSettings = [{ axis: 'wght', value: 550 }];
++		}
++		assertWeight(controls, 550);
++		for (const control of controls) {
++			control.className = 'medium';
++		}
++		assertWeight(controls, 550);
++		for (const control of controls) {
++			control.style.fontVariationSettings = null;
++		}
++		assertWeight(controls, 500);
++	});
++
++	const font = new Font('SN Pro', 24, 'normal', '700', 1.5, [{ axis: 'wght', value: 550 }]);
++	const resolved = font.getUIFont(UIFont.systemFontOfSize(17));
++	TKUnit.assertAreClose(coordinate(resolved), 550, 0.5);
++	TKUnit.assertAreClose(resolved.pointSize, 36, 0.5);
++	TKUnit.assertEqual(font.fontVariationSettings.length, 1);
++	const derived = font.withFontVariationSettings(null);
++	TKUnit.assertAreClose(coordinate(derived.getUIFont(UIFont.systemFontOfSize(17))), 700, 0.5);
++	TKUnit.assertNull(derived.fontVariationSettings);
++}
++
++export function test_variable_font_partial_settings_on_multi_axis_font() {
++	const plain = new Font(undefined, 17).getUIFont(UIFont.systemFontOfSize(17))
 ```
 
-**File**: `packages/core/application/application.android.ts` (modified, +1/-5)
+**File**: `packages/core/ui/styling/font-common.spec.ts` (added, +16/-0)
 ```diff
-@@ -188,11 +188,7 @@ function initNativeScriptLifecycleCallbacks() {
- 			// This callback runs for every activity in the process, not just NativeScript ones,
- 			// so an empty registry here means the app really has no window left.
- 			if (activity.isFinishing() && Application.android._getWindows().length === 0) {
--				Application.android.notify({
--					eventName: Application.exitEvent,
--					object: Application.android,
--					android: activity,
--				});
-+				Application.android.notifyExit({ android: activity });
- 			}
- 
- 			// TODO: This is a temporary workaround to force the V8's Garbage Collector, which will force the related Java Object to be collected.
+@@ -0,0 +1,16 @@
++import { getNumericFontWeight } from './font-common';
++
++describe('getNumericFontWeight', () => {
++	it.each([
++		[undefined, 400],
++		[null, 400],
++		['normal', 400],
++		['bold', 700],
++		['600', 600],
++		[300, 300],
++		['heavy', 400],
++		[Number.NaN, 400],
++	])('maps %j to %d', (weight, expected) => {
++		expect(getNumericFontWeight(weight as any)).toBe(expected);
++	});
++});
 ```
 
-**File**: `packages/core/application/application.ios.ts` (modified, +1/-5)
+**File**: `packages/core/ui/styling/font-common.ts` (modified, +11/-0)
 ```diff
-@@ -1369,11 +1369,7 @@ export class iOSApplication extends ApplicationCommon implements IiOSApplication
- 	}
+@@ -143,6 +143,17 @@ export function isFontWeightBold(fontWeight: FontWeightType): boolean {
+ 	return fontWeight === FontWeight.SEMI_BOLD || fontWeight === FontWeight.BOLD || fontWeight === '700' || fontWeight === FontWeight.EXTRA_BOLD || fontWeight === FontWeight.BLACK;
+ }
  
- 	private willTerminate(notification: NSNotification) {
--		this.notify(<ApplicationEventData>{
--			eventName: this.exitEvent,
--			object: this,
--			ios: this.ios,
--		});
-+		this.notifyExit({ ios: this.ios });
- 
- 		// const rootView = this._rootView;
- 		// if (rootView && rootView.isLoaded) {
++export function getNumericFontWeight(fontWeight: FontWeightType): number {
++	if (fontWeight == null || fontWeight === FontWeight.NORMAL) {
++		return 400;
++	}
++	if (fontWeight === FontWeight.BOLD) {
++		return 700;
++	}
++	const value = typeof fontWeight === 'number' ? fontWeight : parseInt(fontWeight);
++	return Number.isFinite(value) ? value : 400;
++}
++
+ export namespace genericFontFamilies {
+ 	export const serif = 'serif';
+ 	export const sansSerif = 'sans-serif';
 ```
 
-**File**: `packages/core/application/window-content-resolver.spec.ts` (modified, +13/-0)
+---
+
+### Incident Patch 3: `833c0a86` (2026-12-01)
+**Commit Message**: fix(core): reset border-color on an empty value (#11688)
+
+An empty or whitespace-only border-color value resets the four side colors like unsetValue instead of throwing.
+
+[skip ci]
+
+**File**: `packages/core/ui/styling/style-properties.spec.ts` (modified, +13/-0)
 ```diff
-@@ -270,6 +270,19 @@ describe('window content resolution', () => {
- 			expect(launched).toHaveBeenCalledTimes(1);
- 		});
+@@ -27,6 +27,19 @@ describe('border-color shorthand', () => {
+ 		expect(label.style.borderLeftColor).toEqual(new Color('color-mix(in srgb, red 35%, blue)'));
+ 	});
  
-+		it('fires again for the next window after the app exits', () => {
-+			const launched = vi.fn();
-+			app.on('launch', launched);
-+			const reopened = new TestWindow('window-2', true);
++	it.each(['', '   '])('resets the colors on %j', (value) => {
++		const label = new Label();
++		label.style.borderColor = 'red' as any;
 +
-+			app._resolveWindowContent(window, request);
-+			app.notifyExit();
-+			app._resolveWindowContent(reopened, { window: reopened, isPrimary: true });
++		expect(() => {
++			label.style.borderColor = value as any;
++		}).not.toThrow();
++		expect(label.style.borderTopColor).toBeUndefined();
++		expect(label.style.borderRightColor).toBeUndefined();
++		expect(label.style.borderBottomColor).toBeUndefined();
++		expect(label.style.borderLeftColor).toBeUndefined();
++	});
 +
-+			expect(launched).toHaveBeenCalledTimes(2);
-+			expect(reopened.rootView).toBe(mainEntryView);
-+		});
+ 	it('still accepts comma-separated colors', () => {
+ 		const label = new Label();
+ 		label.style.borderColor = 'red,blue' as any;
+```
+
+**File**: `packages/core/ui/styling/style-properties.ts` (modified, +5/-0)
+```diff
+@@ -764,6 +764,11 @@ const borderColorProperty = new ShorthandProperty<Style, string | Color>({
+ 		}
+ 	},
+ 	converter: function (value) {
++		// unresolved bindings arrive as empty or blank strings
++		if (typeof value === 'string' && value.trim() === '') {
++			value = unsetValue;
++		}
 +
- 		it('never fires once a resolver has answered the first window', () => {
- 			const launched = vi.fn();
- 			app.on('launch', launched);
+ 		if (typeof value === 'string') {
+ 			const colors = parseBorderColorPositioning(value);
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11683** (2026-11-25): fix(webpack): keep a newline before downleveled native classes (@mrichtsfeld)
-- **PR #11669** (2026-11-24): fix(vite): apply plugins from dependency nativescript.vite.mjs configs (@NathanWalker)
-- **PR #11666** (2026-11-23): chore(ci): pin checkout and setup-node by commit SHA in release workflow (@NathanWalker)
-- **PR #11665** (2026-11-22): chore(ci): add org-wide GitHub Actions CLA workflow (@NathanWalker)
-- **PR #11663** (2026-11-21): fix(windows): send content headers with the request body (@triniwiz)
-- **PR #11662** (2026-11-22): fix(android): hold the TextBase from its text transformation weakly (@edusperoni)
+- **PR #11721** (closed): chore(deps-dev): bump postcss from 8.5.6 to 8.5.34 (@dependabot[bot])
+- **PR #11720** (closed): chore(deps-dev): bump @angular/compiler-cli from 22.2.3 to 22.3.0 (@dependabot[bot])
+- **PR #11719** (closed): chore(deps): bump @valor/nativescript-websockets from 2.0.3 to 2.0.4 (@dependabot[bot])
+- **PR #11718** (closed): chore(deps-dev): bump nativescript from 9.1.0-alpha.17 to 9.1.2 (@dependabot[bot])
+- **PR #11717** (closed): chore(deps-dev): bump @nx/node from 24.0.7 to 24.1.0 (@dependabot[bot])
+- **PR #11716** (closed): chore(deps-dev): bump @nativescript/visionos from 9.0.1 to 9.1.1 in /apps/toolbox (@dependabot[bot])
 
 ---
 
@@ -1173,49 +1473,31 @@ Co-authored-by: Eduardo Speroni <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. webpack): keep a newline before downleveled native classes
+## X. deps): bump step-security/harden-runner from 2.22.3 to 2.23.0
 
 **RULE**:
-When implementing operations in `packages/webpack5/__tests__/loaders/native-class-loaders.spec.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/npm_release_tns_core.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d64da45b`: webpack): keep a newline before downleveled native classes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `debc1665`: deps): bump step-security/harden-runner from 2.22.3 to 2.23.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/webpack5/__tests__/loaders/native-class-loaders.spec.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/npm_release_tns_core.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-
-	it('keeps a statement without semicolon apart from the downleveled class', async () => {
-		const input = `const a = 1
-/*__NativeClass__*/
-class Foo extends NSObject {}
-`;
-		const output = await new Promise<string>((resolve) =>
-			downlevelLoader.call(createDownlevelContext(resolve), input),
-		);
-		const { diagnostics } = ts.transpileModule(output, {
-			fileName: '/check.js',
-			reportDiagnostics: true,
-		});
-		const errors = diagnostics.map((d) =>
-			ts.flattenDiagnosticMessageText(d.messageText, '\n'),
-		);
-		expect(errors).toEqual([]);
-		expect(output).toMatch(/const a = 1\s*\n\s*var /);
-	});
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d64da45b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `debc1665` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

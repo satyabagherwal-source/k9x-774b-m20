@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T05:55:00.854Z",
+  "last_updated": "2026-12-02T06:04:33.951Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -275,14 +275,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-      "content_hash": "4e2c11e41dd9d78bea291dc329775c69ada9818c00c67e3a0dc5baeb7c74990b",
-      "verified_at": "2026-11-30T21:16:56.944Z",
+      "content_hash": "60eed476748be2a1e1bc3cc4831ebe6300857c6cb9d6b25bbad9a7e058c6a8bb",
+      "verified_at": "2026-12-02T06:04:26.580Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T21:16:56.944Z"
+      "last_updated": "2026-12-02T06:04:26.580Z"
     },
     "deepseek-ai/DeepSeek-R1": {
       "repository": "deepseek-ai/DeepSeek-R1",
@@ -10956,14 +10956,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-str4d-rage",
-      "content_hash": "5f324e0160c15011d92fdf78f08df272d9f6945d2ea4cc46d399f45f3839e079",
-      "verified_at": "2026-11-28T06:40:24.666Z",
+      "content_hash": "102fd8e43f8558f0edb27c94ec2c91d6107b84e57c4dc07d46b6d8987cfbe4b6",
+      "verified_at": "2026-12-02T06:04:28.570Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T06:40:24.666Z"
+      "last_updated": "2026-12-02T06:04:28.570Z"
     },
     "memvid/memvid": {
       "repository": "memvid/memvid",
@@ -11226,14 +11226,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nativescript-nativescript",
-      "content_hash": "c19821ee359225aaac988556a1374a80f4cb17f7bce3f3a8d2624268bf6ece78",
-      "verified_at": "2026-11-29T21:48:55.469Z",
+      "content_hash": "a174b44b8349fa62dbe086476cfd6fd6ff8af2f70fbef2deea2bc2ab991aa3f0",
+      "verified_at": "2026-12-02T06:04:33.950Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T21:48:55.469Z"
+      "last_updated": "2026-12-02T06:04:33.950Z"
     },
     "oramasearch/orama": {
       "repository": "oramasearch/orama",

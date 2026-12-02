@@ -255,8 +255,8 @@
     "sourceUrl": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
     "sourceVersion": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf",
     "license": "Open-Source",
-    "contentHash": "4e2c11e41dd9d78bea291dc329775c69ada9818c00c67e3a0dc5baeb7c74990b",
-    "lastHarvestedAt": "2026-11-30T21:16:56.934Z",
+    "contentHash": "60eed476748be2a1e1bc3cc4831ebe6300857c6cb9d6b25bbad9a7e058c6a8bb",
+    "lastHarvestedAt": "2026-12-02T06:04:26.570Z",
     "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf"
   },
   "hf-deepseek-ai-deepseek-r1": {
@@ -7273,10 +7273,10 @@
     "repository": "str4d/rage",
     "platform": "github",
     "sourceUrl": "https://github.com/str4d/rage",
-    "sourceVersion": "11c93ccd",
+    "sourceVersion": "90d57f84",
     "license": "Apache-2.0",
-    "contentHash": "5f324e0160c15011d92fdf78f08df272d9f6945d2ea4cc46d399f45f3839e079",
-    "lastHarvestedAt": "2026-11-28T06:40:24.654Z",
+    "contentHash": "102fd8e43f8558f0edb27c94ec2c91d6107b84e57c4dc07d46b6d8987cfbe4b6",
+    "lastHarvestedAt": "2026-12-02T06:04:28.560Z",
     "learningId": "learn-github-str4d-rage"
   },
   "memvid-memvid": {
@@ -7453,10 +7453,10 @@
     "repository": "NativeScript/NativeScript",
     "platform": "github",
     "sourceUrl": "https://github.com/NativeScript/NativeScript",
-    "sourceVersion": "5911fbe4",
+    "sourceVersion": "1a79ba86",
     "license": "MIT",
-    "contentHash": "c19821ee359225aaac988556a1374a80f4cb17f7bce3f3a8d2624268bf6ece78",
-    "lastHarvestedAt": "2026-11-29T21:48:55.461Z",
+    "contentHash": "a174b44b8349fa62dbe086476cfd6fd6ff8af2f70fbef2deea2bc2ab991aa3f0",
+    "lastHarvestedAt": "2026-12-02T06:04:33.941Z",
     "learningId": "learn-github-nativescript-nativescript"
   },
   "oramasearch-orama": {

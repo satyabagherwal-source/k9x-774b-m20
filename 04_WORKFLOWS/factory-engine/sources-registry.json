@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T05:55:04.669Z",
-    "lastVerified": "2026-12-02T05:55:04.669Z",
+    "lastChecked": "2026-12-02T06:04:38.144Z",
+    "lastVerified": "2026-12-02T06:04:38.144Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -103,9 +103,9 @@
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
     "officialUrl": "https://github.com/Mintplex-Labs/anything-llm",
-    "lastChecked": "2026-12-01T10:43:39.542Z",
+    "lastChecked": "2026-12-02T06:04:35.806Z",
     "revisionIdentifier": "b0144700",
-    "lastVerified": "2026-12-01T10:43:39.542Z"
+    "lastVerified": "2026-12-02T06:04:35.806Z"
   },
   "dathere-qsv": {
     "name": "qsv",
@@ -190,9 +190,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T05:24:28.378Z",
+    "lastChecked": "2026-12-02T06:04:38.134Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T05:24:28.378Z"
+    "lastVerified": "2026-12-02T06:04:38.134Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -503,8 +503,8 @@
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T01:40:28.368Z",
-    "lastVerified": "2026-12-02T01:40:28.368Z",
+    "lastChecked": "2026-12-02T06:04:33.170Z",
+    "lastVerified": "2026-12-02T06:04:33.170Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -647,12 +647,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kube-rs-kube": {
-    "name": "kube-rs/kube",
+    "name": "kube",
     "officialUrl": "https://github.com/kube-rs/kube",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T12:03:55.670Z",
-    "lastVerified": "2026-12-01T12:03:55.670Z",
+    "lastChecked": "2026-12-02T06:04:30.808Z",
+    "lastVerified": "2026-12-02T06:04:30.808Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-kube-rs-kube",
@@ -661,7 +661,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "e4fac1b5"
   },
   "defguard-defguard": {
     "name": "defguard",
@@ -6995,5 +6996,56 @@
     "lastChecked": "2026-12-02T05:54:43.151Z",
     "revisionIdentifier": "11edd391",
     "lastVerified": "2026-12-02T05:54:43.151Z"
+  },
+  "str4d-rage": {
+    "name": "str4d/rage",
+    "officialUrl": "https://github.com/str4d/rage",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T06:04:27.504Z",
+    "lastVerified": "2026-12-02T06:04:27.504Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-str4d-rage",
+    "contentHash": "102fd8e43f8558f0edb27c94ec2c91d6107b84e57c4dc07d46b6d8987cfbe4b6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf": {
+    "name": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+    "officialUrl": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T06:04:25.714Z",
+    "lastVerified": "2026-12-02T06:04:25.714Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
+    "contentHash": "60eed476748be2a1e1bc3cc4831ebe6300857c6cb9d6b25bbad9a7e058c6a8bb",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nativescript-nativescript": {
+    "name": "NativeScript/NativeScript",
+    "officialUrl": "https://github.com/NativeScript/NativeScript",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-02T06:04:32.508Z",
+    "lastVerified": "2026-12-02T06:04:32.508Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nativescript-nativescript",
+    "contentHash": "a174b44b8349fa62dbe086476cfd6fd6ff8af2f70fbef2deea2bc2ab991aa3f0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

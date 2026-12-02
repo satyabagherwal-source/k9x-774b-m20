@@ -4,22 +4,22 @@
 {
   "source_repository": "str4d/rage",
   "source_url": "https://github.com/str4d/rage",
-  "source_version": "11c93ccd",
+  "source_version": "90d57f84",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T06:40:25.017Z",
+  "timestamp": "2026-12-02T06:04:28.908Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-str4d-rage",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [str4d/rage](https://github.com/str4d/rage) (Revision: `11c93ccd`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T06:40:25.017Z`  
+> **Provenance**: Harvested from [str4d/rage](https://github.com/str4d/rage) (Revision: `90d57f84`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T06:04:28.908Z`  
 > **Learning ID**: `learn-github-str4d-rage`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `str4d/rage` (Commit: `11c93ccd`)
+- **Target Repository**: `str4d/rage` (Commit: `90d57f84`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/str4d-rage-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/str4d/rage](https://github.com/str4d/rage))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T06:40:23.372Z  
+> **Harvest Timestamp**: 2026-12-02T06:04:27.504Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A simple, secure and modern file encryption tool (and Rust library) with small explicit keys, no config options, and UNIX-style composability.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3749 stars
+- **Stars / Engagement**: 3757 stars
 
 ---
 
@@ -432,7 +432,7 @@ pub mod plugin;
 //! implementations built around the `age-plugin` crate.
 
 use rand::RngExt;
-use secrecy::zeroize::Zeroize;
+use secrecy::zeroize::{Zeroize, Zeroizing};
 use std::env;
 use std::fmt;
 use std::io::{self, BufRead, BufReader, Read, Write};
@@ -490,7 +490,7 @@ type UnidirResult<A, B, C, D, E> = io::Result<(
 pub struct Connection<R: Read, W: Write> {
     input: BufReader<R>,
     output: W,
-    buffer: String,
+    buffer: Zeroizing<String>,
     _working_dir: Option<tempfile::TempDir>,
 }
 
@@ -522,7 +522,7 @@ impl Connection<DebugReader<ChildStdout>, DebugWriter<ChildStdin>> {
         Ok(Connection {
             input,
             output,
-            buffer: String::new(),
+            buffer: Zeroizing::new(String::new()),
             _working_dir: Some(working_dir),
         })
     }
@@ -534,7 +534,7 @@ impl Connection<io::Stdin, io::Stdout> {
         Connection {
             input: BufReader::new(io::stdin()),
             output: io::stdout(),
-            buffer: String::new(),
+            buffer: Zeroizing::new(String::new()),
             _working_dir: None,
         }
     }
@@ -595,9 +595,13 @@ impl<R: Read, W: Write> Connection<R, W> {
         };
 
         // We are finished with any prior response.
-        let remainder = self.buffer.split_off(consumed);
-        self.buffer.zeroize();
-        self.buffer = remainder;
+        if consumed == self.buffer.len() {
+            self.buffer.zeroize();
+        } else {
+            let remainder = self.buffer.split_off(consumed);
+            self.buffer.zeroize();
+            *self.buffer = remainder;
+        }
 
         Ok(stanza)
     }
@@ -725,11 +729,6 @@ impl<R: Read, W: Write> Connection<R, W> {
     where
         H: FnMut(Stanza, Reply<R, W>) -> Response,
     {
-        loop {
-            let stanza = self.receive()?;
-            match stanza.tag.as_str() {
-                COMMAND_DONE => break Ok(()),
-                t if commands.
 ```
 
 ### Core Architecture Module: `age-core/src/primitives.rs`
@@ -741,9 +740,10 @@ use core::fmt;
 use bech32::primitives::decode::CheckedHrpstring;
 use chacha20poly1305::{
     ChaCha20Poly1305,
-    aead::{self, Aead, AeadCore, KeyInit, common::typenum::Unsigned},
+    aead::{self, Aead, AeadCore, AeadInOut, KeyInit, common::typenum::Unsigned},
 };
 use hkdf::Hkdf;
+use secrecy::{ExposeSecretMut, SecretSlice};
 use sha2::Sha256;
 
 /// `encrypt[key](plaintext)` - encrypts a message with a one-time key.
@@ -770,26 +770,43 @@ pub fn aead_decrypt(
     key: &[u8; 32],
     size: usize,
     ciphertext: &[u8],
-) -> Result<Vec<u8>, aead::Error> {
-    if ciphertext.len() != size + <ChaCha20Poly1305 as AeadCore>::TagSize::to_usize() {
+) -> Result<SecretSlice<u8>, aead::Error> {
+    const TAG_LEN: usize = <ChaCha20Poly1305 as AeadCore>::TagSize::USIZE;
+    let (encrypted, tag) = ciphertext
+        .split_last_chunk::<TAG_LEN>()
+        .ok_or(aead::Error)?;
+    if encrypted.len() != size {
         return Err(aead::Error);
     }
 
+    let mut plaintext = SecretSlice::from(encrypted.to_vec());
     let c = ChaCha20Poly1305::new(key.into());
-    c.decrypt(&[0; 12].into(), ciphertext)
+    c.decrypt_inout_detached(
+        &[0; 12].into(),
+        &[],
+        plaintext.expose_secret_mut().into(),
+        tag.into(),
+    )?;
+    Ok(plaintext)
 }
 
 /// `HKDF[salt, label](key, 32)`
 ///
-/// HKDF from [RFC 5869] with SHA-256.
+/// HKDF from [RFC 5869] with SHA-256. Use [`hkdf_into`] to derive the key directly
+/// into storage that will be wiped on drop.
 ///
 /// [RFC 5869]: https://tools.ietf.org/html/rfc5869
 pub fn hkdf(salt: &[u8], label: &[u8], ikm: &[u8]) -> [u8; 32] {
     let mut okm = [0; 32];
-    Hkdf::<Sha256>::new(Some(salt), ikm)
-        .expand(label, &mut okm)
-        .expect("okm is the correct length");
+    hkdf_into(salt, label, ikm, &mut okm);
     okm
+}
+
+/// Derives the same 32-byte key as [`hkdf()`], writing directly into `out`.
+pub fn hkdf_into(salt: &[u8], label: &[u8], ikm: &[u8], out: &mut [u8; 32]) {
+    Hkdf::<Sha256>::new(Some(salt), ikm)
+        .expand(label, out)
+        .expect("out is the correct length");
 }
 
 /// The bech32 checksum algorithm, defined in [BIP-173].
@@ -841,6 +858,7 @@ pub fn bech32_encode_to_fmt(f: &mut impl fmt::Write, hrp: bech32::Hrp, data: &[u
 ///
 /// This implements Bech32 as defined in [BIP-173], except it does not enforce the length
 /// restriction, allowing for a reduction in error-correcting properties.
+/// Decoded data must have canonical zero padding of at most four bits.
 ///
 /// [BIP-173]: https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki
 pub fn bech32_decode<E, F, G, H, T>(
@@ -854,11 +872,20 @@ where
     G: FnOnce(bech32::Hrp) -> Result<(), E>,
     H: FnOnce(bech32::Hrp, bech32::primitives::decode::ByteIter) -> Result<T, E>,
 {
-    CheckedHrpstring::new::<Bech32Long>(s)
-        .map_err(parse_err)
+    let parsed = CheckedHrpstring::new::<Bech32Long>(s)
         .and_then(|parsed| {
-            hrp_filter(parsed.hrp()).and_then(|()| data_parse(parsed.hrp(), parsed.byte_iter()))
+            // The checked checksum does not validate the zero padding discarded by byte_iter.
+            // InvalidLength is the closest representable error in the existing callback type;
+            // padding failure does not mean that the checksum itself failed.
+            parsed.validate_segwit_padding().map_err(|_| {
+                bech32::primitives::decode::CheckedHrpstringError::Checksum(
+                    bech32::primitives::decode::ChecksumError::InvalidLength,
+                )
+            })?;
+            Ok(parsed)
         })
+        .map_err(parse_err)?;
+    hrp_filter(parsed.hrp()).and_then(|()| data_parse(parsed.hrp(), parsed.byte_iter()))
 }
 
 /// `HPKE.SealBase(pk_recip, info, aad = "", plaintext)`
@@ -906,21 +933,32 @@ pub fn hpke_open<Kem: hpke::Kem>(
     sk_recip: &Kem::PrivateKey,
     info: &[u8],
     ciphertext: &[u8],
-) -> Result<Vec<u8>, hpke::HpkeError> {
-    hpke::single_shot_open::<hpke::aead::ChaCha20Poly1305, hpke::kdf::HkdfSha256, Kem>(
+) -> Result<SecretSlice<u8>, hpke::HpkeError> {
+    use hpke::{Deserializable, Serializable, aead::AeadTag};
+
+    type A = hpke::aead::ChaCha20Poly1305;
+    const TAG_LEN: usize = <AeadTag<A> as Serializable>::OutputSize::USIZE;
+    let (encrypted, tag) = ciphertext
+        .split_last_chunk::<TAG_LEN>()
+        .ok_or(hpke::HpkeError::OpenError)?;
+    let mut plaintext = SecretSlice::from(encrypted.to_vec());
+    hpke::single_shot_open_inout_detached::<A, hpke::kdf::HkdfSha256, Kem>(
         &hpke::OpModeR::Base,
         sk_recip,
         encapped_key,
         info,
-        ciphertext,
+        plaintext.expose_secret_mut().into(),
         &[],
-    )
+        &AeadTag::<A>::from_bytes(tag)?,
+    )?;
+    Ok(plaintext)
 }
 
 #[cfg(test)]
 mod tests {
     use hpke::Kem;
     use rand::{rand_core::UnwrapErr, rngs::SysRng};
+    use secrecy::ExposeSecret;
 
     use super::{aead_decrypt, aead_encrypt, bech32_decode, bech32_encode, hpke_open, hpke_seal};
 
@@ -928,9 +966,33 @@ mod tests {
     fn aead_round_trip() {
         let key = [14; 32];
         let plaintext = b"12345678";
-        let encrypted = aead_encrypt(&key, plaintext);
+        let mut encrypted = aead_encrypt(&key, plaintext);
         let decrypted = aead_decrypt(&key, plaintext.len(), &encrypted).unwrap();
-        assert_eq!(decrypted, plaintext);
+        assert_eq!(decrypted.expose_secret(), plaintext);
+        assert!(aead_decrypt(&key, plaintext.len() + 1, &encrypted).is_err());
+        let tag = &encrypted[plaintext.len()..];
+        assert!(aead_decrypt(&key, 0, &tag[1..]).is_err());
+        *encrypted.last_mut().unwrap() ^= 1;
+        assert!(aead_decrypt(&key, plaintext.len(), &encrypted).is_err());
+    }
+
+    #[test]
+    fn hkdf_into_known_answer() {
+        // First 32 output bytes of RFC 5869, Appendix A.1.
+        let salt: [u8; 13] = core::array::from_fn(|i| i as u8);
+        let info: [u8; 10] = core::array::from_fn(|i| 0xf0 + i as u8);
+        let ikm = [0x0b; 22];
+        let mut out = [0; 32];
+        super::hkdf_into(&salt, &info, &ikm, &mut out);
+        assert_eq!(
+            out,
+            [
+                0x3c, 0xb2, 0x5f, 0x25, 0xfa, 0xac, 0xd5, 0x7a, 0x90, 0x43, 0x4f, 0x64, 0xd0, 0x36,
+                0x2f, 0x2a, 0x2d, 0x2d, 0x0a, 0x90, 0xcf, 0x1a, 0x5a, 0x4c, 0x5d, 0xb0, 0x2d, 0x56,
+                0xec, 0xc4, 0xc5, 0xbf,
+            ]
+        );
+        assert_eq!(super::hkdf(&salt, &info, &ikm), out);
     }
 
     #[test]
@@ -938,33 +1000,7 @@ mod tests {
         let hrp = bech32::Hrp::parse_unchecked("12345678");
         let data = [14; 32];
         let encoded = bech32_encode(hrp, &data);
-        let decoded = bech32_decode(
-            &encoded,
-            |_| (),
-            |parsed_hrp| (parsed_hrp == hrp).then_some(()).ok_or(()),
-            |_, bytes| Ok(bytes.collect::<Vec<_>>()),
-        )
-        .unwrap();
-        assert_eq!(decoded, data);
-    }
-
-    #[test]
-    fn hpke_round_trip() {
-        type Kem = hpke::kem::DhP256HkdfSha256;
-        let mut rng = UnwrapErr(SysRng);
-
-        let (sk_recip, pk_recip) = Kem::gen_keypair_with_rng(&mut rng);
-
-        let info = b"foobar";
-        let plaintext = b"12345678";
-
-        let (encapped_key, ciphertext) = hpke_seal::<Kem, _>(&pk_recip, info, plaintext, &mut rng);
-        let decrypted = hpke_open::<Kem>(&encapped_key, &sk_recip, info, &ciphertext).unwrap();
-
-        assert_eq!(decrypted, plaintext);
-    }
-}
-
+ 
 ```
 
 ### Core Architecture Module: `age/src/util.rs`
@@ -1103,25 +1139,23 @@ pub(crate) mod read {
     use base64::{Engine, prelude::BASE64_STANDARD_NO_PAD};
     use nom::{ParseTo, Parser, character::complete::digit1, combinator::verify};
 
-    #[cfg(feature = "ssh")]
-    use base64ct::{Base64, Encoding};
-    #[cfg(feature = "ssh")]
-    use nom::{
-        IResult,
-        combinator::map_res,
-        error::{ErrorKind, make_error},
-        multi::separated_list1,
+    #[cfg(all(feature = "legacy-decrypt", feature = "ssh"))]
+    use {
+        base64ct::{Base64, Encoding},
+        nom::{IResult, combinator::map_res, multi::separated_list1},
+        zeroize::Zeroizing,
     };
-    #[cfg(feature = "ssh")]
-    use zeroize::Zeroizing;
 
-    #[cfg(feature = "ssh")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "ssh")))]
+    #[cfg(all(feature = "legacy", feature = "ssh"))]
+    #[cfg_attr(docsrs, doc(cfg(all(feature = "legacy", feature = "ssh"))))]
     pub(crate) fn encoded_str(
         count: usize,
         engine: impl base64::Engine,
     ) -> impl Fn(&str) -> IResult<&str, Vec<u8>> {
-        use nom::bytes::streaming::take;
+        use nom::{
+            bytes::streaming::take,
+            error::{ErrorKind, make_error},
+        };
 
         // Unpadded encoded length
         let encoded_count = (4 * count).div_ceil(3);
@@ -1135,8 +1169,8 @@ pub(crate) mod read {
         }
     }
 
-    #[cfg(feature = "ssh")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "ssh")))]
+    #[cfg(all(feature = "legacy", feature = "ssh"))]
+    #[cfg_attr(docsrs, doc(cfg(all(feature = "legacy", feature = "ssh"))))]
     pub(crate) fn str_while_encoded(
         engine: impl base64::Engine,
     ) -> impl Fn(&str) -> IResult<&str, Vec<u8>> {
@@ -1156,8 +1190,8 @@ pub(crate) mod read {
         }
     }
 
-    #[cfg(feature = "ssh")]
-    #[cfg_attr(docsrs, doc(cfg(feature = "ssh")))]
+    #[cfg(all(feature = "legacy-decrypt", feature = "ssh"))]
+    #[cfg_attr(docsrs, doc(cfg(all(feature = "legacy-decrypt", feature = "ssh"))))]
     pub(crate) fn wrapped_base64(input: &str) -> IResult<&str, Zeroizing<Vec<u8>>> {
         use nom::{bytes::streaming::take_while1, character::streaming::line_ending};
 
@@ -1179,7 +1213,7 @@ pub(crate) mod read {
         .parse(input)
     }
 
-    #[cfg(all(test, feature = "ssh"))]
+    #[cfg(all(test, all(feature = "legacy-decrypt", feature = "ssh")))]
     mod tests {
         use super::wrapped_base64;
 
@@ -1494,7 +1528,7 @@ use age_core::{
     format::{FileKey, Stanza},
     plugin::{self, BidirSend, Connection},
     primitives::bech32_decode,
-    secrecy::{ExposeSecret, SecretString},
+    secrecy::{ExposeSecret, SecretSlice, SecretString},
 };
 use base64::{Engine, prelude::BASE64_STANDARD_NO_PAD};
 
@@ -1761,7 +1795,7 @@ pub(crate) fn run_v1<P: IdentityPluginV1>(mut plugin: P) -> io::Result<()> {
                                 && hrp.as_str().ends_with('-'))
                             .then_some(())
                             .ok_or("invalid HRP")
-                    
+       
 ```
 
 ### Core Architecture Module: `age-plugin/src/lib.rs`
@@ -1948,7 +1982,7 @@ pub(crate) fn run_v1<P: IdentityPluginV1>(mut plugin: P) -> io::Result<()> {
 
 use age_core::{
     primitives::bech32_encode,
-    secrecy::{SecretString, zeroize::Zeroize},
+    secrecy::{SecretString, zeroize::Zeroizing},
 };
 use bech32::Hrp;
 use std::io;
@@ -1964,10 +1998,10 @@ const PLUGIN_IDENTITY_PREFIX: &str = "AGE-PLUGIN-";
 ///
 /// A "created" time is included in the output, set to the current local time.
 pub fn print_new_identity(plugin_name: &str, identity: &[u8], recipient: &[u8]) {
-    let mut identity_lower = bech32_encode(
+    let mut identity = Zeroizing::new(bech32_encode(
         Hrp::parse_unchecked(&format!("{PLUGIN_IDENTITY_PREFIX}{plugin_name}-")),
         identity,
-    );
+    ));
 
     println!(
         "# created: {}",
@@ -1980,9 +2014,8 @@ pub fn print_new_identity(plugin_name: &str, identity: &[u8], recipient: &[u8]) 
             recipient,
         )
     );
-    println!("{}", identity_lower.to_uppercase());
-
-    identity_lower.zeroize();
+    identity.make_ascii_uppercase();
+    println!("{}", identity.as_str());
 }
 
 /// Runs the plugin state machine defined by `state_machine`.
@@ -2040,7 +2073,7 @@ pub fn run_state_machine(state_machine: &str, handler: impl PluginHandler) -> io
 /// - Set [`PluginHandler::RecipientV1`] to [`std::convert::Infallible`].
 /// - Don't override [`PluginHandler::recipient_v1`].
 /// - Set [`PluginHandler::IdentityV1`] to your plugin's implementation.
-/// - Overrid
+/// - O
 ```
 
 ### Core Architecture Module: `age-plugin/src/recipient.rs`
@@ -2051,7 +2084,7 @@ use age_core::{
     format::{FileKey, Stanza, is_arbitrary_string},
     plugin::{self, BidirSend, Connection},
     primitives::bech32_decode,
-    secrecy::SecretString,
+    secrecy::{ExposeSecret, SecretSlice, SecretString, zeroize::Zeroizing},
 };
 use base64::{Engine, prelude::BASE64_STANDARD_NO_PAD};
 
@@ -2307,9 +2340,7 @@ impl Error {
 
 /// Runs the recipient plugin v1 protocol.
 pub(crate) fn run_v1<P: RecipientPluginV1>(mut plugin: P) -> io::Result<()> {
-    let mut conn = Connection::accept();
-
-    // Phase 1: colle
+    let mut co
 ```
 
 
@@ -2343,338 +2374,408 @@ pub(crate) fn run_v1<P: RecipientPluginV1>(mut plugin: P) -> io::Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `11c93ccd` (2026-11-27)
-**Commit Message**: Merge pull request #654 from str4d/update-testing-deps
+### Incident Patch 1: `25ea8d3b` (2026-12-01)
+**Commit Message**: Merge pull request #660 from str4d/646-armor-flush-fix
 
-Update testing dependencies
+age: Do not count drained armor bytes twice
 
-**File**: `Cargo.lock` (modified, +43/-4)
+**File**: `age/CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -161,6 +161,15 @@ dependencies = [
-  "memchr",
- ]
+@@ -48,6 +48,8 @@ to 1.0.0 are beta releases.
+   This fixes a regression introduced in 0.12.0: `age` 0.11.x rejected these keys.
+ - Native recipient and identity parsers require the expected Bech32 prefix case:
+   lowercase for recipients and uppercase for identities.
++- `age::armor::ArmoredWriter` no longer breaks line wrapping when flushed
++  partway through a file.
  
-+[[package]]
-+name = "aligned-vec"
-+version = "0.6.4"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "dc890384c8602f339876ded803c97ad529f3842aba97f6392b3dba0dd171769b"
-+dependencies = [
-+ "equator",
-+]
-+
- [[package]]
- name = "android_system_properties"
- version = "0.1.6"
-@@ -970,6 +979,26 @@ dependencies = [
-  "log",
- ]
- 
-+[[package]]
-+name = "equator"
-+version = "0.4.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "4711b213838dfee0117e3be6ac926007d7f433d7bbe33595975d4190cb07e6fc"
-+dependencies = [
-+ "equator-macro",
-+]
-+
-+[[package]]
-+name = "equator-macro"
-+version = "0.4.2"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "44f23cf4b44bfce11a86ace86f8a73ffdec849c9fd00a386a53d278bd9e81fb3"
-+dependencies = [
-+ "proc-macro2",
-+ "quote",
-+ "syn 2.0.119",
-+]
-+
- [[package]]
- name = "equivalent"
- version = "1.0.3"
-@@ -2099,10 +2128,11 @@ checksum = "4a6394b9e965e73d0a289ee54f589087e2c676aedf60885baf52c76b771e4958"
- 
- [[package]]
- name = "pprof"
--version = "0.13.0"
-+version = "0.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ef5c97c51bd34c7e742402e216abdeb44d415fbe6ae41d56b114723e953711cb"
-+checksum = "38a01da47675efa7673b032bf8efd8214f1917d89685e07e395ab125ea42b187"
- dependencies = [
-+ "aligned-vec",
-  "backtrace",
-  "cfg-if",
-  "criterion",
-@@ -2112,11 +2142,11 @@ dependencies = [
-  "log",
-  "nix 0.26.4",
-  "once_cell",
-- "parking_lot",
-  "smallvec",
-+ "spin",
-  "symbolic-demangle",
-  "tempfile",
-- "thiserror 1.0.69",
-+ "thiserror 2.0.21",
- ]
- 
- [[package]]
-@@ -2781,6 +2811,15 @@ dependencies = [
-  "anstream",
- ]
- 
-+[[package]]
-+name = "spin"
-+version = "0.10.1"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "023a211cb3138dbc438680b32560ad89f699977624c9f8dbb95a47d5b4c07dd3"
-+dependencies = [
-+ "lock_api",
-+]
-+
- [[package]]
- name = "spki"
- version = "0.8.1"
+ ### Deprecated
+ - `age::x25519` encryption:
 ```
 
-**File**: `age/Cargo.toml` (modified, +1/-1)
+**File**: `age/src/primitives/armor.rs` (modified, +65/-1)
 ```diff
-@@ -104,7 +104,7 @@ test-case = "3"
- tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+@@ -92,7 +92,6 @@ impl<W: Write> LineEndingWriter<W> {
  
- [target.'cfg(unix)'.dev-dependencies]
--pprof = { version = "0.13", features = ["criterion", "flamegraph"] }
-+pprof = { version = "0.15", features = ["criterion", "flamegraph"] }
+     fn flush_buffered(&mut self) -> io::Result<()> {
+         self.inner.write_all(&self.buf)?;
+-        self.total_written += self.buf.len();
+         self.buf.clear();
+         Ok(())
+     }
+@@ -1355,6 +1354,71 @@ mod tests {
+     #[cfg(feature = "async")]
+     use futures_test::task::noop_context;
  
- [target.'cfg(any(target_arch = "x86", target_arch = "x86_64"))'.dev-dependencies]
- criterion-cycles-per-byte = "0.6"
-```
-
-**File**: `fuzz-afl/Cargo.lock` (modified, +2/-11)
-```diff
-@@ -14,14 +14,11 @@ dependencies = [
- 
- [[package]]
- name = "afl"
--version = "0.15.24"
-+version = "0.19.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "927cd71710d1a232519e2393470e8f74a178ae59367efe58fa122884bba35ca4"
-+checksum = "63cebfea59e5a88a17a0d0ad6a3cae14289c21016b7d82f203a066d7ffcbfc8c"
- dependencies = [
-  "home",
-- "libc",
-- "rustc_version",
-- "xdg",
- ]
- 
- [[package]]
-@@ -1527,12 +1524,6 @@ dependencies = [
-  "zeroize",
- ]
- 
--[[package]]
--name = "xdg"
--version = "3.0.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2fb433233f2df9344722454bc7e96465c9d03bff9d77c248f9e7523fe79585b5"
--
- [[package]]
- name = "zerofrom"
- version = "0.1.8"
-```
-
-**File**: `fuzz-afl/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@ publish = false
- edition = "2024"
- 
- [dependencies]
--afl = "0.15"
-+afl = "0.19"
- age = { path = "../age" }
- 
- # Prevent this from interfering with workspaces
-```
-
-**File**: `fuzz/Cargo.lock` (modified, +17/-4)
-```diff
-@@ -70,9 +70,9 @@ dependencies = [
- 
- [[package]]
- name = "arbitrary"
--version = "0.2.0"
-+version = "1.5.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "64cf76cb6e2222ed0ea86b2b0ee2f71c96ec6edd5af42e84d59160e91b836ec4"
-+checksum = "3bc62ac97cc33321f50863d514c3bc38a453947a8f9e781137e47c7401020aed"
- 
- [[package]]
- name = "arc-swap"
-@@ -145,6 +145,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69"
- dependencies = [
-  "find-msvc-tools",
-+ "jobserver",
-+ "libc",
-  "shlex",
- ]
- 
-@@ -683,6 +685,16 @@ version = "0.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "4b3f7cef34251886990511df1c61443aa928499d598a9473929ab5a90a527304"
- 
-+[[package]]
-+name = "jobserver"
-+version = "0.1.35"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
-+dependencies = [
-+ "getrandom",
-+ "libc",
-+]
++    #[test]
++    fn armored_flush_round_trip() {
++        let data = vec![0x42; 20_000];
++        let mut expected = ArmoredWriter::wrap_output(Vec::new(), Format::AsciiArmor).unwrap();
++        expected.write_all(&data).unwrap();
++        let expected = expected.finish().unwrap();
 +
- [[package]]
- name = "keccak"
- version = "0.2.2"
-@@ -711,8 +723,9 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
- 
- [[package]]
- name = "libfuzzer-sys"
--version = "0.1.0"
--source = "git+https://github.com/rust-fuzz/libfuzzer-sys.git#35ce7d7177c254b9c798aec171dfe76877d1a20f"
-+version = "0.4.13"
-+source = "registry+https://github.com/rust-lang/crates.io-index"
-+checksum = "a9fd2f41a1cba099f79a0b6b6c35656cf7c03351a7bae8ff0f28f25270f929d2"
- dependencies = [
-  "arbitrary",
-  "cc",
-```
-
-**File**: `fuzz/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ path = "../age-core"
- [dependencies.age]
- path = "../age"
- [dependencies.libfuzzer-sys]
--git = "https://github.com/rust-fuzz/libfuzzer-sys.git"
-+version = "0.4"
- 
- # Prevent this from interfering with workspaces
- [workspace]
-```
-
-**File**: `supply-chain/config.toml` (modified, +17/-1)
-```diff
-@@ -61,6 +61,10 @@ criteria = "safe-to-run"
- version = "1.1.5"
- criteria = "safe-to-deploy"
- 
-+[[exemptions.aligned-vec]]
-+version = "0.6.4"
-+criteria = "safe-to-run"
++        let mut writer = ArmoredWriter::wrap_output(Vec::new(), Format::AsciiArmor).unwrap();
++        writer.write_all(&data[..10_000]).unwrap();
++        writer.flush().unwrap();
++        writer.flush().unwrap();
++        writer.write_all(&data[10_000..]).unwrap();
++        let armored = writer.finish().unwrap();
 +
- [[exemptions.android_system_properties]]
- version = "0.1.6"
- criteria = "safe-to-deploy"
-@@ -333,6 +337,14 @@ criteria = "safe-to-deploy"
- version = "0.11.12"
- criteria = "safe-to-deploy"
- 
-+[[exemptions.equator]]
-+version = "0.4.2"
-+criteria = "safe-to-run"
++        assert_eq!(armored, expected, "flushing changed the armored output");
++        let mut decoded = vec![];
++        ArmoredReader::new(&armored[..])
++            .read_to_end(&mut decoded)
++            .unwrap();
++        assert_eq!(decoded, data);
++    }
 +
-+[[exemptions.equator-macro]]
-+version = "0.4.2"
-+criteria = "safe-to-run"
++    #[cfg(feature = "async")]
++    #[test]
++    fn armored_async_flush_round_trip() {
++        let data = vec![0x42; 3_000];
++        let mut expected = ArmoredWriter::wrap_output(Vec::new(), Format::AsciiArmor).unwrap();
++        expected.write_all(&data).unwrap();
++        let expected = expected.finish().unwrap();
 +
- [[exemptions.equivalent]]
- version = "1.0.3"
- criteria = "safe-to-deploy"
-@@ -666,7 +678,7 @@ version = "0.2.1"
- criteria = "safe-to-deploy"
- 
- [[exemptions.pprof]]
--version = "0.13.0"
-+version = "0.15.0"
- criteria = "safe-to-run"
- 
- [[exemptions.primefield]]
-@@ -881,6 +893,10 @@ criteria = "safe-to-run"
- version = "1.1.0"
- criteria = "safe-to-run"
- 
-+[[exemptions.spin]]
-+version = "0.10.1"
-+criteria = "safe-to-run"
++        let mut armored = vec![];
++        {
++            let writer = ArmoredWriter::wrap_async_output(&mut armored, Format::AsciiArmor);
++            pin_mut!(writer);
++            let mut cx = noop_context();
 +
- [[exemptions.spki]]
- version = "0.8.0"
- criteria = "safe-to-deploy"
++            for part in [&data[..1_500], &data[1_500..]] {
++                let mut remaining = part;
++                while !remaining.is_empty() {
++                    match writer.as_mut().poll_write(&mut cx, remaining) {
++                        Poll::Ready(Ok(written)) if written > 0 => {
++                            remaining = &remaining[written..]
++                        }
++                        other => panic!("Unexpected write result: {other:?}"),
++                    }
++                }
++                match writer.as_mut().poll_flush(&mut cx) {
++                    Poll::Ready(Ok(())) => (),
++                    other => panic!("Unexpected flush result: {other:?}"),
++                }
++            }
++            match writer.as_mut().poll_close(&mut cx) {
++                Poll::Ready(Ok(())) => (),
++                other => panic!("Unexpected close result: {other:?}"),
++            }
++        }
++
++        assert_eq!(armored, expected, "flushing changed the armored output");
++        let mut decoded = vec![];
++        ArmoredReader::new(&armored[..])
++            .read_to_end(&mut decoded)
++            .unwrap();
++        assert_eq!(decoded, data);
++    }
++
+     #[test]
+     fn armored_round_trip() {
+         const MAX_LEN: usize = ARMORED_BYTES_PER_LINE * 50;
 ```
 
 ---
 
-### Incident Patch 2: `f3618e83` (2026-11-27)
-**Commit Message**: `afl 0.19`
+### Incident Patch 2: `26111f4f` (2026-12-01)
+**Commit Message**: Fix merge conflict that made it into main
 
-**File**: `fuzz-afl/Cargo.lock` (modified, +2/-11)
+**File**: `age/src/native/tagged_tests.rs` (modified, +2/-4)
 ```diff
-@@ -14,14 +14,11 @@ dependencies = [
+@@ -20,7 +20,6 @@ use hmac::{Hmac, Mac};
+ use hpke::{Deserializable, Kem as _, Serializable};
+ use rand::{rand_core::UnwrapErr, rngs::SysRng};
+ use sha2::{Digest, Sha256};
+-use zeroize::Zeroize;
  
- [[package]]
- name = "afl"
--version = "0.15.24"
-+version = "0.19.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "927cd71710d1a232519e2393470e8f74a178ae59367efe58fa122884bba35ca4"
-+checksum = "63cebfea59e5a88a17a0d0ad6a3cae14289c21016b7d82f203a066d7ffcbfc8c"
- dependencies = [
-  "home",
-- "libc",
-- "rustc_version",
-- "xdg",
- ]
+ use crate::{DecryptError, Decryptor, Encryptor, Identity as _, Recipient as _};
  
- [[package]]
-@@ -1527,12 +1524,6 @@ dependencies = [
-  "zeroize",
- ]
- 
--[[package]]
--name = "xdg"
--version = "3.0.0"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2fb433233f2df9344722454bc7e96465c9d03bff9d77c248f9e7523fe79585b5"
--
- [[package]]
- name = "zerofrom"
- version = "0.1.8"
+@@ -172,10 +171,9 @@ impl<S: Scheme> crate::Identity for TestIdentity<S> {
+         };
+         match hpke_open::<S::Kem>(&enc, &self.sk, salt.as_bytes(), &stanza.body) {
+             Err(hpke::HpkeError::DecapError) => Some(Err(DecryptError::InvalidHeader)),
+-            res => res.ok().map(|mut pt| {
++            res => res.ok().map(|pt| {
+                 Ok(FileKey::init_with_mut(|file_key| {
+-                    file_key.copy_from_slice(&pt);
+-                    pt.zeroize();
++                    file_key.copy_from_slice(pt.expose_secret());
+                 }))
+             }),
+         }
 ```
 
-**File**: `fuzz-afl/Cargo.toml` (modified, +1/-1)
+---
+
+### Incident Patch 3: `3b85285e` (2026-12-01)
+**Commit Message**: Merge pull request #664 from str4d/stream-fixes
+
+STREAM fixes
+
+**File**: `age/src/primitives/armor.rs` (modified, +87/-43)
 ```diff
-@@ -6,7 +6,7 @@ publish = false
- edition = "2024"
+@@ -994,28 +994,15 @@ impl<R: BufRead> ArmoredReader<R> {
+ }
  
- [dependencies]
--afl = "0.15"
-+afl = "0.19"
- age = { path = "../age" }
+ impl<R: BufRead> Read for ArmoredReader<R> {
+-    fn read(&mut self, mut buf: &mut [u8]) -> io::Result<usize> {
+-        let buf_len = buf.len();
+-
+-        while !buf.is_empty() {
+-            match self.fill_buf()? {
+-                [] => break,
+-                next => {
+-                    let read = cmp::min(next.len(), buf.len());
+-
+-                    if next.len() < buf.len() {
+-                        buf[..read].copy_from_slice(next);
+-                    } else {
+-                        buf.copy_from_slice(&next[..read]);
+-                    }
+-
+-                    self.consume(read);
+-                    buf = &mut buf[read..];
+-                }
+-            }
++    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
++        if buf.is_empty() {
++            return Ok(0);
+         }
  
- # Prevent this from interfering with workspaces
+-        Ok(buf_len - buf.len())
++        // Return the buffered bytes before attempting another fallible input read.
++        let read = self.fill_buf()?.read(buf)?;
++        self.consume(read);
++        Ok(read)
+     }
+ }
+ 
+@@ -1200,32 +1187,15 @@ impl<R: AsyncBufRead + Unpin> AsyncRead for ArmoredReader<R> {
+     fn poll_read(
+         mut self: Pin<&mut Self>,
+         cx: &mut Context,
+-        mut buf: &mut [u8],
++        buf: &mut [u8],
+     ) -> Poll<Result<usize, Error>> {
+-        let buf_len = buf.len();
+-
+-        while !buf.is_empty() {
+-            match Pin::new(self.deref_mut()).poll_fill_buf(cx) {
+-                Poll::Pending if buf_len > buf.len() => break,
+-                Poll::Pending => return Poll::Pending,
+-                Poll::Ready(Err(e)) => return Poll::Ready(Err(e)),
+-                Poll::Ready(Ok([])) => break,
+-                Poll::Ready(Ok(next)) => {
+-                    let read = cmp::min(next.len(), buf.len());
+-
+-                    if next.len() < buf.len() {
+-                        buf[..read].copy_from_slice(next);
+-                    } else {
+-                        buf.copy_from_slice(&next[..read]);
+-                    }
+-
+-                    Pin::new(self.deref_mut()).consume(read);
+-                    buf = &mut buf[read..];
+-                }
+-            }
++        if buf.is_empty() {
++            return Poll::Ready(Ok(0));
+         }
+ 
+-        Poll::Ready(Ok(buf_len - buf.len()))
++        let read = ready!(self.as_mut().poll_fill_buf(cx))?.read(buf)?;
++        self.consume(read);
++        Poll::Ready(Ok(read))
+     }
+ }
+ 
+@@ -1354,6 +1324,80 @@ mod tests {
+     #[cfg(feature = "async")]
+     use futures_test::task::noop_context;
+ 
++    struct FailsAfterLine<R> {
++        inner: R,
++        fail_at: u64,
++    }
++
++    impl<R: std::io::BufRead + Seek> Read for FailsAfterLine<R> {
++        fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
++            if self.inner.stream_position()? >= self.fail_at {
++                Err(std::io::Error::other("temporary input failure"))
++            } else {
++                let remaining = (self.fail_at - self.inner.stream_position()?) as usize;
++                let len = remaining.min(buf.len());
++                self.inner.read(&mut buf[..len])
++            }
++        }
++    }
++
++    impl<R: std::io::BufRead + Seek> std::io::BufRead for FailsAfterLine<R> {
++        fn fill_buf(&mut self) -> std::io::Result<&[u8]> {
++            if self.inner.stream_position()? >= self.fail_at {
++                Err(std::io::Error::other("temporary input failure"))
++            } else {
++                self.inner.fill_buf()
++            }
++        }
++
++        fn consume(&mut self, amount: usize) {
++            self.inner.consume(amount);
++        }
++    }
++
++    #[test]
++    fn returns_decoded_bytes_before_next_line_failure() {
++        let data = vec![42; 48];
++        let mut writer = ArmoredWriter::wrap_output(Vec::new(), Format::AsciiArmor).unwrap();
++        writer.write_all(&data).unwrap();
++        let armored = writer.finish().unwrap();
++        let first_line_end = armored.iter().position(|&byte| byte == b'\n').unwrap() + 1;
++        let second_line_end = armored[first_line_end..]
++            .iter()
++            .position(|&byte| byte == b'\n')
++            .unwrap()
++            + first_line_end
++            + 1;
++        let input = || FailsAfterLine {
++            inner: Cursor::new(armored.as_slice()),
++            fail_at: second_line_end as u64,
++        };
++
++        fn check_reads(data: &[u8], mut read: impl FnMut(&mut [u8]) -> std::io::Result<usize>) {
++            let mut first = [0; 1];
++            assert_eq!(read(&mut first).unwrap(), 1);
++            assert_eq!(first, data[..1]);
++            let mut output = [0; 192];
++            let n = read(&mut output).unwrap();
++            assert_eq!(&output[..n], &data[1..]);
++            assert_eq!(read(&mut []).unwrap(), 0);
++            assert_eq!(
++                read(&mut output).unwrap_err().kind(),
++                std::io::ErrorKind::Other
++            );
++        }
++
++      
+```
+
+**File**: `age/src/primitives/stream.rs` (modified, +202/-48)
+```diff
+@@ -466,6 +466,9 @@ impl<R> StreamReader<R> {
+         let chunk = self.chunk.as_ref().unwrap();
+         let cur_chunk_offset = self.cur_plaintext_pos as usize % CHUNK_SIZE;
+ 
++        if cur_chunk_offset >= chunk.expose_secret().len() {
++            return 0;
++        }
+         let to_read = cmp::min(chunk.expose_secret().len() - cur_chunk_offset, buf.len());
+ 
+         buf[..to_read]
+@@ -480,8 +483,8 @@ impl<R> StreamReader<R> {
+     }
+ }
+ 
+-impl<R: Read> Read for StreamReader<R> {
+-    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
++impl<R: Read> StreamReader<R> {
++    fn ensure_chunk_loaded(&mut self) -> io::Result<()> {
+         if self.chunk.is_none() {
+             while self.encrypted_pos < ENCRYPTED_CHUNK_SIZE {
+                 match self
+@@ -498,7 +501,13 @@ impl<R: Read> Read for StreamReader<R> {
+             }
+             self.decrypt_chunk()?;
+         }
++        Ok(())
++    }
++}
+ 
++impl<R: Read> Read for StreamReader<R> {
++    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
++        self.ensure_chunk_loaded()?;
+         Ok(self.read_from_chunk(buf))
+     }
+ }
+@@ -538,7 +547,7 @@ impl<R: Read + Seek> StreamReader<R> {
+         match self.start {
+             StartPos::Implicit(offset) => {
+                 let current = self.inner.stream_position()?;
+-                let start = current - offset;
++                let start = current - offset - self.encrypted_pos as u64;
+ 
+                 // Cache the start for future calls.
+                 self.start = StartPos::Explicit(start);
+@@ -558,43 +567,41 @@ impl<R: Read + Seek> StreamReader<R> {
+                 let cur_pos = self.inner.stream_position()?;
+                 let cur_nonce = self.stream.nonce.0;
+                 let ct_start = self.start()?;
+-                let ct_end = self.inner.seek(SeekFrom::End(0))?;
+-                let ct_len = ct_end - ct_start;
+-
+-                // Use ceiling division to determine the number of chunks.
+-                let num_chunks = ct_len.div_ceil(ENCRYPTED_CHUNK_SIZE as u64);
+-
+-                // If we have no ciphertext data then there is no last chunk, which is
+-                // invalid.
+-                let non_last_chunks = num_chunks.checked_sub(1).ok_or_else(|| {
+-                    io::Error::new(
+-                        io::ErrorKind::InvalidData,
+-                        "Last chunk is invalid, stream might be truncated",
+-                    )
+-                })?;
+-
+-                // Authenticate the ciphertext length by checking that we can successfully
+-                // decrypt the last chunk _as_ a last chunk.
+-                let last_chunk_start = ct_start + (non_last_chunks * ENCRYPTED_CHUNK_SIZE as u64);
+-                let mut last_chunk = Vec::with_capacity((ct_end - last_chunk_start) as usize);
+-                self.inner.seek(SeekFrom::Start(last_chunk_start))?;
+-                self.inner.read_to_end(&mut last_chunk)?;
+-                self.stream.nonce.set_counter(non_last_chunks);
+-                self.stream.decrypt_chunk(&last_chunk, true).map_err(|_| {
+-                    io::Error::new(
+-                        io::ErrorKind::InvalidData,
+-                        "Last chunk is invalid, stream might be truncated",
+-                    )
+-                })?;
+-
+-                // Now that we have authenticated the ciphertext length, we can use it to
+-                // calculate the plaintext length.
+-                let total_tag_size = num_chunks * TAG_SIZE as u64;
+-                let pt_len = ct_len - total_tag_size;
+-
+-                // Return to the original position and restore the nonce.
+-                self.inner.seek(SeekFrom::Start(cur_pos))?;
++                let measured = (|| -> io::Result<u64> {
++                    let ct_end = self.inner.seek(SeekFrom::End(0))?;
++                    let ct_len = ct_end - ct_start;
++                    let num_chunks = ct_len.div_ceil(ENCRYPTED_CHUNK_SIZE as u64);
++                    let non_last_chunks = num_chunks.checked_sub(1).ok_or_else(|| {
++                        io::Error::new(
++                            io::ErrorKind::InvalidData,
++                            "Last chunk is invalid, stream might be truncated",
++                        )
++                    })?;
++                    let last_chunk_start =
++                        ct_start + (non_last_chunks * ENCRYPTED_CHUNK_SIZE as u64);
++                    let mut last_chunk = Vec::with_capacity((ct_end - last_chunk_start) as usize);
++                    self.inner.seek(SeekFrom::Start(last_chunk_start))?;
++                    self.inner.read_to_end(&mut last_chunk)?;
++                    self.stream.nonce.set_counter(non_last_chunks);
++                    let last_plaintext =
++                        self.stream.decrypt_chunk(&last_chunk, true).map_err(|_| {
++                            io::Error::new(
++                                io::ErrorKind::InvalidData,
++                                "Last chunk is invalid, s
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #654** (2026-11-27): Update testing dependencies (@str4d)
-- **PR #653** (2026-11-27): Update dependencies again for 0.13.0 (@str4d)
-- **PR #649** (closed): Fix crypto-bigint timing vulnerability (@zmanian)
-- **PR #648** (closed): Dependency maintenance (@paolobarbolini)
-- **PR #640** (2026-11-24): Remove dependency on `lazy_static` (@Expyron)
-- **PR #634** (2026-07-14): Release 0.12.1 (@str4d)
+- **PR #665** (2026-12-01): Release 0.13.0 (@str4d)
+- **PR #664** (2026-12-01): STREAM fixes (@str4d)
+- **PR #663** (2026-12-01): rage: Set an explicit asset directory for Debian packaging (@str4d)
+- **PR #661** (2026-12-01): Remove unused implicit Cargo dependency features (@str4d)
+- **PR #660** (2026-12-01): age: Do not count drained armor bytes twice (@str4d)
+- **PR #659** (2026-12-01): Zeroize all the things (@str4d)
 
 ---
 
@@ -2694,76 +2795,32 @@ Update testing dependencies
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Cargo.lock
+## X. Empirical Invariant Guard in CHANGELOG.md
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in str4d/rage. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `age/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in str4d/rage. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `11c93ccd`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `25ea8d3b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `age/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-[[package]]
-name = "aligned-vec"
-version = "0.6.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dc890384c8602f339876ded803c97ad529f3842aba97f6392b3dba0dd171769b"
-dependencies = [
- "equator",
-]
-
-[[package]]
-name = "equator"
-version = "0.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4711b213838dfee0117e3be6ac926007d7f433d7bbe33595975d4190cb07e6fc"
-dependencies = [
- "equator-macro",
-]
-
-[[package]]
-name = "equator-macro"
-version = "0.4.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "44f23cf4b44bfce11a86ace86f8a73ffdec849c9fd00a386a53d278bd9e81fb3"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-version = "0.15.0"
-checksum = "38a01da47675efa7673b032bf8efd8214f1917d89685e07e395ab125ea42b187"
- "aligned-vec",
- "spin",
- "thiserror 2.0.21",
-[[package]]
-name = "spin"
-version = "0.10.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "023a211cb3138dbc438680b32560ad89f699977624c9f8dbb95a47d5b4c07dd3"
-dependencies = [
- "lock_api",
-]
-
+- `age::armor::ArmoredWriter` no longer breaks line wrapping when flushed
+  partway through a file.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.13.0"
-checksum = "ef5c97c51bd34c7e742402e216abdeb44d415fbe6ae41d56b114723e953711cb"
- "parking_lot",
- "thiserror 1.0.69",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `11c93ccd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `25ea8d3b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T05:44:25.794Z",
+  "updated_at": "2026-12-02T06:04:42.025Z",
   "stats": {
-    "total_discovered": 12792,
-    "approved_pending_harvest": 12140,
+    "total_discovered": 12796,
+    "approved_pending_harvest": 12144,
     "harvested_count": 0,
     "rejected_count": 652,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12183,
+      "COMMUNITY_AND_EXPERT": 12187,
       "OFFICIAL_DOCUMENTATION": 344,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -276890,6 +276890,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-gatekeeper-learnings.md",
         "fileName": "open-policy-agent-gatekeeper-learnings.md"
+      }
+    },
+    "SRC-DA2926C46951": {
+      "id": "SRC-DA2926C46951",
+      "url": "https://github.com/step-security/harden-runner/compare/46b06cea07f9e64621fdf066ba77ac6915163d43...aebdcf6156ab6691adf63218240e476564a1ed4c",
+      "title": "https://github.com/step-security/harden-runner/compare/46b06cea07f9e64621fdf066ba77ac6915163d43...aebdcf6156ab6691adf63218240e476564a1ed4c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T06:04:41.581Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
+        "fileName": "nativescript-nativescript-learnings.md"
+      }
+    },
+    "SRC-134CF36962A2": {
+      "id": "SRC-134CF36962A2",
+      "url": "https://github.com/supernotes/sn-pro",
+      "title": "https://github.com/supernotes/sn-pro",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T06:04:41.691Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
+        "fileName": "nativescript-nativescript-learnings.md"
+      }
+    },
+    "SRC-DB6DDD7180CC": {
+      "id": "SRC-DB6DDD7180CC",
+      "url": "https://openfontlicense.org/",
+      "title": "https://openfontlicense.org/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T06:04:41.906Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
+        "fileName": "nativescript-nativescript-learnings.md"
+      }
+    },
+    "SRC-F9BC3D9835DD": {
+      "id": "SRC-F9BC3D9835DD",
+      "url": "https://github.com/supernotes/sn-pro/tree/e025ac4755352167a4b160bfb77c72068b04b55c/fonts/variable",
+      "title": "https://github.com/supernotes/sn-pro/tree/e025ac4755352167a4b160bfb77c72068b04b55c/fonts/variable",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T06:04:42.025Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nativescript-nativescript-learnings.md",
+        "fileName": "nativescript-nativescript-learnings.md"
       }
     }
   }

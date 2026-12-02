@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source**: github ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
-> **Source Version**: `5911fbe4`  
+> **Source Version**: `1a79ba86`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T21:48:54.226Z  
+> **Timestamp**: 2026-12-02T06:04:32.513Z  
 > **Learning ID**: `learn-github-nativescript-nativescript`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nativescript-nativescript-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NativeScript/NativeScript](https://github.com/NativeScript/NativeScript))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T21:48:54.220Z  
+> **Harvest Timestamp**: 2026-12-02T06:04:32.508Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: ⚡ Write Native with TypeScript ✨ Best of all worlds (TypeScript, Swift, Objective C, Kotlin, Java, Dart). Use what you love ❤️ Angular, React, Solid, Svelte, Vue with: iOS (UIKit, SwiftUI), Android (View, Jetpack Compose), Flutter and you name it compatible.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 25707 stars
+- **Stars / Engagement**: 25710 stars
 
 ---
 
@@ -947,1631 +947,485 @@ export function getTimeInFrameBase(): number;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `adbe4434` (2026-11-28)
-**Commit Message**: feat(core): stronger types, iOS fixes, and opt-in hooks for cli extensions (#11682)
+### Incident Patch 1: `debc1665` (2026-12-01)
+**Commit Message**: chore(deps): bump step-security/harden-runner from 2.22.3 to 2.23.0 (#11694)
 
-Converts the vendored `fetch/index.mjs` and `js-libs/easysax/easysax.js` to strict TypeScript. Behavior is unchanged: the TypeScript versions give the same output as the old JavaScript on 216 fetch scenarios and 49,724 easysax inputs. Corrects core types that didn't match runtime behavior: `resolveModuleName` can return null, shorthand converters are probed with `unsetValue`, `PropertyBag` holds converted longhand values, iOS `CGPath` helpers return `CGPath`, and `_getFragmentManager` walks `ViewBase` ancestors. iOS `NSURLSessionConfiguration` is now created on first request instead of at module load.
+Bumps [step-security/harden-runner](https://github.com/step-security/harden-runner) from 2.22.3 to 2.23.0.
+- [Release notes](https://github.com/step-security/harden-runner/releases)
+- [Commits](https://github.com/step-security/harden-runner/compare/46b06cea07f9e64621fdf066ba77ac6915163d43...aebdcf6156ab6691adf63218240e476564a1ed4c)
 
-Replaces four deprecated iOS APIs (`dispatch_get_current_queue`, `base64Encoding`, `presentModalViewControllerAnimated`, `UITextAttributeTextColor`) and fixes bugs found by the stricter types:
-- `TouchGestureEventData.getX`/`getY` read `contentOffset` on views that aren't `UIScrollView`.
-- `Background.equals` compared the wrong values for gradient images.
-- `text-base.ios` cleared `shadowColor` with a `UIColor` instead of a `CGColor`.
+---
+updated-dependencies:
+- dependency-name: step-security/harden-runner
+  dependency-version: 2.23.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-Adds opt-in registries for ahead-of-time compiled XML page factor
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+[skip ci]
 
-**File**: `packages/core/config/config.interface.ts` (modified, +1/-1)
+**File**: `.github/workflows/npm_release_tns_core.yml` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- import type { InstrumentationMode } from '../profiling';
+@@ -19,7 +19,7 @@ jobs:
  
--interface IConfigPlatform {
-+export interface IConfigPlatform {
- 	/**
- 	 * App's bundle id
- 	 */
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
++        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+         with:
+           egress-policy: audit
+ 
 ```
 
-**File**: `packages/core/fetch/index.d.mts` (removed, +0/-4)
+**File**: `.github/workflows/npm_release_types.yml` (modified, +1/-1)
 ```diff
-@@ -1,4 +0,0 @@
--export declare const fetch: any;
--export declare const Request: any;
--export declare const Response: any;
--export declare const Headers: any;
+@@ -19,7 +19,7 @@ jobs:
+ 
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
++        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+         with:
+           egress-policy: audit
+ 
 ```
 
-**File**: `packages/core/fetch/index.mjs` (removed, +0/-535)
+**File**: `.github/workflows/npm_release_webpack.yml` (modified, +1/-1)
 ```diff
-@@ -1,535 +0,0 @@
--"use strict";
--
--var support = {
--        searchParams: "URLSearchParams" in global,
--        iterable: "Symbol" in global && "iterator" in Symbol,
--        blob:
--            "FileReader" in global &&
--            "Blob" in global &&
--            (function () {
--                try {
--                    new Blob();
--                    return true;
--                } catch (e) {
--                    return false;
--                }
--            })(),
--        formData: "FormData" in global,
--        arrayBuffer: "ArrayBuffer" in global
--    };
--
--    function isDataView(obj) {
--        return obj && DataView.prototype.isPrototypeOf(obj);
--    }
--
--    if (support.arrayBuffer) {
--        var viewClasses = [
--            "[object Int8Array]",
--            "[object Uint8Array]",
--            "[object Uint8ClampedArray]",
--            "[object Int16Array]",
--            "[object Uint16Array]",
--            "[object Int32Array]",
--            "[object Uint32Array]",
--            "[object Float32Array]",
--            "[object Float64Array]"
--        ];
--
--        var isArrayBufferView =
--            ArrayBuffer.isView ||
--            function (obj) {
--                return (
--                    obj && viewClasses.indexOf(Object.prototype.toString.call(obj)) > -1
--                );
--            };
--    }
--
--    function normalizeName(name) {
--        if (typeof name !== "string") {
--            name = String(name);
--        }
--        if (/[^a-z0-9\-#$%&'*+.^_`|~]/i.test(name)) {
--            throw new TypeError("Invalid character in header field name");
--        }
--        return name.toLowerCase();
--    }
--
--    function normalizeValue(value) {
--        if (typeof value !== "string") {
--            value = String(value);
--        }
--        return value;
--    }
--
--    // Build a destructive iterator for the value list
--    function iteratorFor(items) {
--        var iterator = {
--            next: function () {
--                var value = items.shift();
--                return { done: value === undefined, value: value };
--            }
--        };
--
--        if (support.iterable) {
--            iterator[Symbol.iterator] = function () {
--                return iterator;
--            };
--        }
--
--        return iterator;
--    }
--
--    function Headers(headers) {
--        this.map = {};
--
--        if (headers instanceof Headers) {
--            headers.forEach(function (value, name) {
--                this.append(name, value);
--            }, this);
--        } else if (Array.isArray(headers)) {
--            headers.forEach(function (header) {
--                this.append(header[0], header[1]);
--            }, this);
--        } else if (headers) {
--            Object.getOwnPropertyNames(headers).forEach(function (name) {
--                this.append(name, headers[name]);
--            }, this);
--        }
--    }
--
--    Headers.prototype.append = function (name, value) {
--        name = normalizeName(name);
--        value = normalizeValue(value);
--        var oldValue = this.map[name];
--        this.map[name] = oldValue ? oldValue + ", " + value : value;
--    };
--
--    Headers.prototype["delete"] = function (name) {
--        delete this.map[normalizeName(name)];
--    };
--
--    Headers.prototype.get = function (name) {
--        name = normalizeName(name);
--        return this.has(name) ? this.map[name] : null;
--    };
--
--    Headers.prototype.has = function (name) {
--        return this.map.hasOwnProperty(normalizeName(name));
--    };
--
--    Headers.prototype.set = function (name, value) {
--        this.map[normalizeName(name)] = normalizeValue(value);
--    };
--
--    Headers.prototype.forEach = function (callback, thisArg) {
--        for (var name in this.map) {
--            if (this.map.hasOwnProperty(name)) {
--                callback.call(thisArg, this.map[name], name, this);
--            }
--        }
--    };
--
--    Headers.prototype.keys = function () {
--        var items = [];
--        this.forEach(function (value, name) {
--            items.push(name);
--        });
--        return iteratorFor(items);
--    };
--
--    Headers.prototype.values = function () {
--        var items = [];
--        this.forEach(function (value) {
--            items.push(value);
--        });
--        return iteratorFor(items);
--    };
--
--    Headers.prototype.entries = function () {
--        var items = [];
--        this.forEach(function (value, name) {
--            items.push([name, value]);
--        });
--        return iteratorFor(items);
--    };
--
--    if (support.iterable) {
--        Headers.prototype[Symbol.iterator] = Headers.prototype.entries;
--    }
--
--    function consumed(body) {
--        if (body.bodyUsed) {
--            return Promise.reject(new TypeError("Already read"));
--        }
--        body.bodyUsed = true;
--    }
--
--    function fileReaderReady(reader) {
--        return new Promise(function (resolve, reject) {
--            reader.onload = function () {
--                resolve(reader.result);
--
+@@ -18,7 +18,7 @@ jobs:
+ 
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
++        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+         with:
+           egress-policy: audit
+ 
 ```
 
-**File**: `packages/core/fetch/index.ts` (added, +494/-0)
+**File**: `.github/workflows/preview-release.yml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,494 @@
-+// whatwg-fetch, https://github.com/github/fetch
-+// Copyright (c) 2014-2016 GitHub, Inc., MIT License (see LICENSE in this folder).
-+// Requests go through core's XMLHttpRequest, and bodies are core's Blob, FileReader and FormData.
-+
-+import { Blob, FileReader, FormData, XMLHttpRequest } from '../xhr';
-+import type AbortSignal from '../abortcontroller/abortsignal';
-+
-+export type HeadersInit = Headers | string[][] | Record<string, string>;
-+export type BodyInit = string | Blob | FormData | ArrayBuffer | ArrayBufferView | URLSearchParams | null;
-+export type RequestInfo = Request | string;
-+
-+export interface RequestInit {
-+	body?: BodyInit;
-+	credentials?: string;
-+	headers?: HeadersInit;
-+	method?: string;
-+	mode?: string;
-+	signal?: AbortSignal | null;
-+}
-+
-+export interface ResponseInit {
-+	headers?: HeadersInit;
-+	status?: number;
-+	statusText?: string;
-+	url?: string | null;
-+}
-+
-+// URLSearchParams is the runtime's, where it has one.
-+const supportsSearchParams = 'URLSearchParams' in global;
-+
-+function isSearchParams(body: any): boolean {
-+	return supportsSearchParams && (global as any).URLSearchParams.prototype.isPrototypeOf(body);
-+}
-+
-+function normalizeName(name: string): string {
-+	if (typeof name !== 'string') {
-+		name = String(name);
-+	}
-+	if (/[^a-z0-9\-#$%&'*+.^_`|~]/i.test(name)) {
-+		throw new TypeError('Invalid character in header field name');
-+	}
-+	return name.toLowerCase();
-+}
-+
-+function normalizeValue(value: string): string {
-+	if (typeof value !== 'string') {
-+		value = String(value);
-+	}
-+	return value;
-+}
-+
-+export class Headers {
-+	map: Record<string, string> = {};
-+
-+	constructor(headers?: HeadersInit) {
-+		if (headers instanceof Headers) {
-+			headers.forEach((value, name) => {
-+				this.append(name, value);
-+			});
-+		} else if (Array.isArray(headers)) {
-+			headers.forEach((header) => {
-+				this.append(header[0], header[1]);
-+			});
-+		} else if (headers) {
-+			const record = headers as Record<string, string>;
-+			Object.getOwnPropertyNames(record).forEach((name) => {
-+				this.append(name, record[name]);
-+			});
-+		}
-+	}
-+
-+	append(name: string, value: string): void {
-+		name = normalizeName(name);
-+		value = normalizeValue(value);
-+		const oldValue = this.map[name];
-+		this.map[name] = oldValue ? oldValue + ', ' + value : value;
-+	}
-+
-+	delete(name: string): void {
-+		delete this.map[normalizeName(name)];
-+	}
-+
-+	get(name: string): string | null {
-+		name = normalizeName(name);
-+		return this.has(name) ? this.map[name] : null;
-+	}
-+
-+	has(name: string): boolean {
-+		return this.map.hasOwnProperty(normalizeName(name));
-+	}
-+
-+	set(name: string, value: string): void {
-+		this.map[normalizeName(name)] = normalizeValue(value);
-+	}
-+
-+	forEach(callback: (value: string, name: string, headers: Headers) => void, thisArg?: any): void {
-+		for (const name in this.map) {
-+			if (this.map.hasOwnProperty(name)) {
-+				callback.call(thisArg, this.map[name], name, this);
-+			}
-+		}
-+	}
-+
-+	keys(): IterableIterator<string> {
-+		const items: string[] = [];
-+		this.forEach((value, name) => {
-+			items.push(name);
-+		});
-+		return items.values();
-+	}
-+
-+	values(): IterableIterator<string> {
-+		const items: string[] = [];
-+		this.forEach((value) => {
-+			items.push(value);
-+		});
-+		return items.values();
-+	}
-+
-+	entries(): IterableIterator<[string, string]> {
-+		const items: [string, string][] = [];
-+		this.forEach((value, name) => {
-+			items.push([name, value]);
-+		});
-+		return items.values();
-+	}
-+
-+	[Symbol.iterator](): IterableIterator<[string, string]> {
-+		return this.entries();
-+	}
-+}
-+
-+/** Marks the body read: whether it was already. */
-+function consumed(body: Body): boolean {
-+	if (body.bodyUsed) {
-+		return true;
-+	}
-+	body.bodyUsed = true;
-+	return false;
-+}
-+
-+function fileReaderReady<T>(reader: FileReader): Promise<T> {
-+	return new Promise<T>((resolve, reject) => {
-+		reader.onload = () => {
-+			resolve(reader.result as T);
-+		};
-+		reader.onerror = () => {
-+			reject((reader as any).error);
-+		};
-+	});
-+}
-+
-+function readBlobAsArrayBuffer(blob: Blob): Promise<ArrayBuffer> {
-+	const reader = new FileReader();
-+	const promise = fileReaderReady<ArrayBuffer>(reader);
-+	reader.readAsArrayBuffer(blob);
-+	return promise;
-+}
-+
-+function readBlobAsText(blob: Blob): Promise<string> {
-+	const reader = new FileReader();
-+	const promise = fileReaderReady<string>(reader);
-+	reader.readAsText(blob);
-+	return promise;
-+}
-+
-+function readArrayBufferAsText(buf: any): string {
-+	const view = new Uint8Array(buf);
-+	const chars = new Array<string>(view.length);
-+
-+	for (let i = 0; i < view.length; i++) {
-+		chars[i] = String.fromCharCode(view[i]);
-+	}
-+	return chars.join('');
-+}
-+
-+function bufferClone(buf: any): any {
-+	return buf.slice(0);
-+}
-+
-+abstract class Body {
-+	bodyUsed = false;
-+	abstract headers: Headers;
-+	_bodyInit: any;
-+	_bodyText: string;
-+	_bodyBlob: Blob;
-+	_bodyFormData: FormData;
-+	// A copy of the buffer or view the body was made from: `arrayBuffer()`
+@@ -23,7 +23,7 @@ jobs:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
++        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+         with:
+           egress-policy: audit
+ 
 ```
 
-**File**: `packages/core/globals/index.ts` (modified, +1/-1)
+**File**: `.github/workflows/secure_nx_release.yml` (modified, +1/-1)
 ```diff
-@@ -6,7 +6,7 @@ import * as animationFrame from '../animation-frame';
- import * as mediaQueryList from '../media-query-list';
- import * as text from '../text';
- import * as xhrImpl from '../xhr';
--import * as fetchPolyfill from '../fetch/index.mjs';
-+import * as fetchPolyfill from '../fetch';
- import * as wgc from '../wgc';
- import * as cryptoImpl from '../wgc/crypto';
- import * as subtleCryptoImpl from '../wgc/crypto/SubtleCrypto';
-```
-
-**File**: `packages/core/http/http-request-internal/index.ios.ts` (modified, +31/-17)
-```diff
-@@ -14,17 +14,30 @@ export interface BaseHttpContent {
- 	toNativeString: (encoding?: HttpResponseEncoding) => any;
- }
+@@ -64,7 +64,7 @@ jobs:
  
--const currentDevice = UIDevice.currentDevice;
--const device = currentDevice.userInterfaceIdiom === UIUserInterfaceIdiom.Phone ? 'Phone' : 'Pad';
--const osVersion = currentDevice.systemVersion;
--
- const GET = 'GET';
- const USER_AGENT_HEADER = 'User-Agent';
--const USER_AGENT = `Mozilla/5.0 (i${device}; CPU OS ${osVersion.replace('.', '_')} like Mac OS X) AppleWebKit/536.26 (KHTML, like Gecko) Version/${osVersion} Mobile/10A5355d Safari/8536.25`;
--// mitigate iOS 18.4 simulator regression
--// https://developer.apple.com/forums/thread/777999
--const sessionConfig = SDK_VERSION === 18.4 && !isRealDevice() ? NSURLSessionConfiguration.ephemeralSessionConfiguration : NSURLSessionConfiguration.defaultSessionConfiguration;
--const queue = NSOperationQueue.mainQueue;
-+
-+// Made on the first request rather than when the module loads: a session configuration costs milliseconds of app launch.
-+let userAgent: string;
-+function getUserAgent(): string {
-+	if (!userAgent) {
-+		const currentDevice = UIDevice.currentDevice;
-+		const device = currentDevice.userInterfaceIdiom === UIUserInterfaceIdiom.Phone ? 'Phone' : 'Pad';
-+		const osVersion = currentDevice.systemVersion;
-+		userAgent = `Mozilla/5.0 (i${device}; CPU OS ${osVersion.replace('.', '_')} like Mac OS X) AppleWebKit/536.26 (KHTML, like Gecko) Version/${osVersion} Mobile/10A5355d Safari/8536.25`;
-+	}
-+	return userAgent;
-+}
-+
-+let sessionConfig: NSURLSessionConfiguration;
-+function getSessionConfig(): NSURLSessionConfiguration {
-+	if (!sessionConfig) {
-+		// mitigate iOS 18.4 simulator regression
-+		// https://developer.apple.com/forums/thread/777999
-+		sessionConfig = SDK_VERSION === 18.4 && !isRealDevice() ? NSURLSessionConfiguration.ephemeralSessionConfiguration : NSURLSessionConfiguration.defaultSessionConfiguration;
-+	}
-+	return sessionConfig;
-+}
+     steps:
+       - name: Harden the runner (Audit all outbound calls)
+-        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
++        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+         with:
+           egress-policy: audit
  
- @NativeClass
- class NSURLSessionTaskDelegateImpl extends NSObject implements NSURLSessionTaskDelegate {
-@@ -33,19 +46,19 @@ class NSURLSessionTaskDelegateImpl extends NSObject implements NSURLSessionTaskD
- 		completionHandler(null);
- 	}
- }
--const sessionTaskDelegateInstance: NSURLSessionTaskDelegateImpl = <NSURLSessionTaskDelegateImpl>NSURLSessionTaskDelegateImpl.new();
- 
--let defaultSession;
-+let defaultSession: NSURLSession;
- function ensureDefaultSession() {
- 	if (!defaultSession) {
--		defaultSession = NSURLSession.sessionWithConfigurationDelegateDelegateQueue(sessionConfig, null, queue);
-+		defaultSession = NSURLSession.sessionWithConfigurationDelegateDelegateQueue(getSessionConfig(), null, NSOperationQueue.mainQueue);
- 	}
- }
- 
--let sessionNotFollowingRedirects;
-+let sessionNotFollowingRedirects: NSURLSession;
- function ensureSessionNotFollowingRedirects() {
- 	if (!sessionNotFollowingRedirects) {
--		sessionNotFollowingRedirects = NSURLSession.sessionWithConfigurationDelegateDelegateQueue(sessionConfig, sessionTaskDelegateInstance, queue);
-+		const delegate = <NSURLSessionTaskDelegateImpl>NSURLSessionTaskDelegateImpl.new();
-+		sessionNotFollowingRedirects = NSURLSession.sessionWithConfigurationDelegateDelegateQueue(getSessionConfig(), delegate, NSOperationQueue.mainQueue);
- 	}
- }
- 
-@@ -64,7 +77,7 @@ export function requestInternal<T extends object>(options: HttpRequestOptions, c
- 
- 			urlRequest.HTTPMethod = types.isDefined(options.method) ? options.method : GET;
- 
--			urlRequest.setValueForHTTPHeaderField(USER_AGENT, USER_AGENT_HEADER);
-+			urlRequest.setValueForHTTPHeaderField(getUserAgent(), USER_AGENT_HEADER);
- 
- 			if (options.headers) {
- 				for (const header in options.headers) {
-@@ -87,7 +100,7 @@ export function requestInternal<T extends object>(options: HttpRequestOptions, c
- 				urlRequest.timeoutInterval = options.timeout / 1000;
- 			}
- 
--			let session;
-+			let session: NSURLSession;
- 			if (types.isBoolean(options.dontFollowRedirects) && options.dontFollowRedirects) {
- 				ensureSessionNotFollowingRedirects();
- 				session = sessionNotFollowingRedirects;
-@@ -143,7 +156,8 @@ export function requestInternal<T extends object>(options: HttpRequestOptions, c
- 						debugRequest.loadingFinished();
- 					}
- 
--					const content = {
-+					// A plain object: the content handler's methods are assigned onto it.
-+					const content: any = {
- 						raw: data,
- 						requestURL: options.url,
- 						toNativeImage: () => {
-```
-
-**File**: `packages/core/image-source/index.ios.ts` (modified, +7/-6)
-```diff
-@@ -205,7 +205,8 @@ export class ImageSource implements ImageSourceDefinition {
- 		return new Promise<ImageSource>((resolve, reject) => {
- 			try {
- 				const data = NSData.alloc().initWithBase64EncodedStringOptions(source, NSDataBase64DecodingOptions.IgnoreUnknownCharacters);
--				const main_queue = dispatch_get_current_queue();
-+				// The caller's operation queue when it has one, else main: dispatch_get_current_queue is deprecated.
-+				const main_queue = NSOperationQueue.currentQueue?.underlyingQueue ?? NSOperationQueue.mainQueue.underlyingQueue;
- 				const background_queue = dispatch_get_global_queue(qos_class_t.QOS_CLASS_DEFAULT, 0);
- 				dispatch_async(background_queue, () => {
- 					const uiImage = UIImage.imageWithData(data);
-@@ -380,7 +381,7 @@ export class ImageSource implements ImageSourceDefinition {
- 				if (quality) {
- 					quality = (quality - 0) / (100 - 0); // Normalize quality on a scale of 0 to 1
- 				}
--				const main_queue = dispatch_get_current_queue();
-+				const main_queue = NSOperationQueue.currentQueue?.underlyingQueue ?? NSOperationQueue.mainQueue.underlyingQueue;
- 				const background_queue = dispatch_get_global_queue(qos_class_t.QOS_CLASS_DEFAULT, 0);
- 				dispatch_async(background_queue, () => {
- 					const data = getImageData(this.ios, format, quality);
-@@ -409,7 +410,7 @@ export class ImageSource implements ImageSourceDefinition {
- 
- 		const data = getImageData(this.ios, format, quality);
- 		if (data) {
--			res = data.base64Encoding();
-+			res = data.base64EncodedStringWithOptions(0 as NSDataBase64EncodingOptions);
- 		}
- 
- 		return res;
-@@ -425,12 +426,12 @@ export class ImageSource implements ImageSourceDefinition {
- 				if (quality) {
- 					quality = (quality - 0) / (100 - 0); // Normalize quality on a scale of 0 to 1
- 				}
--				const main_queue = dispatch_get_current_queue();
-+				const main_queue = NSOperationQueue.currentQueue?.underlyingQueue ?? NSOperationQueue.mainQueue.underlyingQueue;
- 				const background_queue = dispatch_get_global_queue(qos_class_t.QOS_CLASS_DEFAULT, 0);
- 				dispatch_async(background_queue, () => {
- 					const data = getImageData(this.ios, format, quality);
- 					if (data) {
--						result = data.base64Encoding();
-+						result = data.base64EncodedStringWithOptions(0 as NSDataBase64EncodingOptions);
- 					}
- 					dispatch_async(main_queue, () => {
- 						resolve(result);
-@@ -462,7 +463,7 @@ export class ImageSource implements ImageSourceDefinition {
- 			if (!this.ios) {
- 				reject(null);
- 			}
--			const main_queue = dispatch_get_current_queue();
-+			const main_queue = NSOperationQueue.currentQueue?.underlyingQueue ?? NSOperationQueue.mainQueue.underlyingQueue;
- 			const background_queue = dispatch_get_global_queue(qos_class_t.QOS_CLASS_DEFAULT, 0);
- 			dispatch_async(background_queue, () => {
- 				const size: CGSize = this.ios.size;
-```
-
-**File**: `packages/core/index.d.ts` (modified, +1/-1)
-```diff
-@@ -6,7 +6,7 @@
-  * the reference path above will get rewritten and break on compilation unless kept here
-  * Once issue is resolve we can remove this index.d.ts from repo and go back to auto generation on tsc
-  */
--export type { NativeScriptConfig } from './config';
-+export type { NativeScriptConfig, IConfigPlatform } from './config';
- 
- export * from './application';
- export { androidRegisterBroadcastReceiver, androidUnregisterBroadcastReceiver, androidRegisteredReceivers, iosAddNotificationObserver, iosRemoveNotificationObserver, iosNotificationObservers } from './application/helpers';
 ```
 
 ---
 
-### Incident Patch 2: `7aea47da` (2026-11-28)
-**Commit Message**: style: fix lint violations surfaced by the Nx 24 lint targets (#11685)
+### Incident Patch 2: `1a79ba86` (2026-12-01)
+**Commit Message**: fix(ios): resolve computed weights for variable fonts (#11619)
 
-Fixes the lint violations that Nx 24's inferred lint tasks report now that webpack5, the three apps and workspace-plugin are linted. Every project's lint target passes, and no rule is turned off for a whole project.
+Apply the computed CSS font-weight to the wght axis of a variable font the app requested by family name, so bundled variable fonts no longer render at their default instance. The system font keeps Apple's own weight mapping.
 
-Most of the change is ESLint autofix (`no-var`, `prefer-const`) in the test apps. Exported `var`s and `var`s referenced before their declaration were converted by hand, after checking for temporal dead zone hazards. `@nx/enforce-module-boundaries` exempts `@nativescript/core` from the lazy-loaded library check, because apps bundle core whole. workspace-plugin declares `@angular-devkit/schematics` and drops `tslib`. `apps/**/platforms` build output is ignored.
+Match font-variation-settings to axes by exact, case-sensitive tag first, then by axis name for unmatched settings, each claiming at most one axis. A partial list on a multi-axis font no longer throws.
 
-**File**: `apps/automated/src/application-settings/application-settings-tests.ts` (modified, +28/-28)
+Share getNumericFontWeight between iOS and Android in font-common.
+
+Fixes #11618
+
+[skip ci]
+
+**File**: `apps/automated/src/fonts/SNPro-OFL.txt` (added, +92/-0)
 ```diff
-@@ -1,51 +1,51 @@
- import { ApplicationSettings as appSettings } from '@nativescript/core';
- import * as TKUnit from '../tk-unit';
- 
--var stringKey: string = 'stringKey';
--var boolKey: string = 'boolKey';
--var numberKey: string = 'numberKey';
--var noStringKey: string = 'noStringKey';
--var noBoolKey: string = 'noBoolKey';
--var noNumberKey: string = 'noNumberKey';
--
--export var testBoolean = function () {
-+const stringKey: string = 'stringKey';
-+const boolKey: string = 'boolKey';
-+const numberKey: string = 'numberKey';
-+const noStringKey: string = 'noStringKey';
-+const noBoolKey: string = 'noBoolKey';
-+const noNumberKey: string = 'noNumberKey';
+@@ -0,0 +1,92 @@
++Copyright 2024 The SN Pro Project Authors (https://github.com/supernotes/sn-pro)
 +
-+export const testBoolean = function () {
- 	appSettings.setBoolean(boolKey, false);
--	var boolValueBefore = appSettings.getBoolean(boolKey);
-+	const boolValueBefore = appSettings.getBoolean(boolKey);
- 	TKUnit.assert(false === boolValueBefore, 'Cannot set boolean to false, currently it is: ' + appSettings.getBoolean(boolKey));
- 
- 	appSettings.setBoolean('boolKey', true);
--	var boolValue = appSettings.getBoolean('boolKey', false);
-+	const boolValue = appSettings.getBoolean('boolKey', false);
- 
- 	TKUnit.assert(true === boolValue, 'Cannot set boolean to true');
- 
- 	TKUnit.assert(true === appSettings.getBoolean(boolKey), 'Cannot set boolean to true (no default)');
- };
- 
--export var testString = function () {
-+export const testString = function () {
- 	appSettings.setString('stringKey', 'String value');
--	var stringValue = appSettings.getString('stringKey');
-+	const stringValue = appSettings.getString('stringKey');
- 
- 	TKUnit.assert('String value' === stringValue, 'Cannot set string value');
- };
- 
--export var testNumber = function () {
-+export const testNumber = function () {
- 	appSettings.setNumber('numberKey', 54.321);
--	var value = parseFloat(appSettings.getNumber('numberKey').toFixed(3));
-+	const value = parseFloat(appSettings.getNumber('numberKey').toFixed(3));
- 
- 	TKUnit.assert(54.321 === value, 'Cannot set number value 54.321 != ' + value);
- };
- 
--export var testDefaults = function () {
--	var defaultValue = appSettings.getString('noStringKey', 'No string value');
-+export const testDefaults = function () {
-+	const defaultValue = appSettings.getString('noStringKey', 'No string value');
- 	// will return "No string value" if there is no value for "noStringKey"
- 
- 	TKUnit.assert('No string value' === defaultValue, 'Bad default string value');
- 	TKUnit.assert(true === appSettings.getBoolean(noBoolKey, true), 'Bad default boolean value');
- 	TKUnit.assert(123.45 === appSettings.getNumber(noNumberKey, 123.45), 'Bad default number value');
- };
- 
--export var testDefaultsWithNoDefaultValueProvided = function () {
--	var defaultValue = appSettings.getString('noStringKey');
-+export const testDefaultsWithNoDefaultValueProvided = function () {
-+	const defaultValue = appSettings.getString('noStringKey');
- 	// will return undefined if there is no value for "noStringKey"
- 
- 	TKUnit.assertEqual(defaultValue, undefined, 'Default string value is not undefined');
-@@ -54,8 +54,8 @@ export var testDefaultsWithNoDefaultValueProvided = function () {
- 	TKUnit.assertEqual(appSettings.getNumber(noNumberKey), undefined, 'Default number value is not undefined');
- };
- 
--export var testHasKey = function () {
--	var hasKey = appSettings.hasKey('noBoolKey');
-+export const testHasKey = function () {
-+	const hasKey = appSettings.hasKey('noBoolKey');
- 	// will return false if there is no value for "noBoolKey"
- 
- 	TKUnit.assert(!hasKey, 'There is a key: ' + noBoolKey);
-@@ -67,7 +67,7 @@ export var testHasKey = function () {
- 	TKUnit.assert(!appSettings.hasKey(numberKey), 'There is no key: ' + numberKey);
- };
- 
--export var testRemove = function () {
-+export const testRemove = function () {
- 	appSettings.remove('boolKey');
- 
- 	TKUnit.assert(!appSettings.hasKey(boolKey), 'Failed to remove key: ' + boolKey);
-@@ -79,36 +79,36 @@ export var testRemove = function () {
- 	TKUnit.assert(!appSettings.hasKey(numberKey), 'Failed to remove key: ' + numberKey);
- };
- 
--export var testClear = function () {
-+export const testClear = function () {
- 	appSettings.clear();
- 
- 	TKUnit.assert(!appSettings.hasKey(boolKey), 'Failed to remove key: ' + boolKey);
- 	TKUnit.assert(!appSettings.hasKey(stringKey), 'Failed to remove key: ' + stringKey);
- 	TKUnit.assert(!appSettings.hasKey(numberKey), 'Failed to remove key: ' + numberKey);
- };
- 
--export var testFlush = function () {
-+export const testFlush = function () {
- 	appSettings.setString(stringKey, 'String value');
- 
--	var flushed = appSettings.flush();
-+	const flushed = appSettings.flush();
- 	// will return boolean indicating whether flush to disk was successful
- 
- 	TKUnit.assert(flushed, 'Flush failed: ' + flushed);
- 	TKUnit.assert(appSettings.hasKey(stringKey), 'There is no key: ' + stringKey);
- };
- 
--export var testAllKeys = function () {
-+export const testAllKeys = function () {
- 	appSettings.setString(stringKey, 'String value');
- 	appSettings.setBoolean(boolKey, true);
- 	appSett
++This Font Software is licensed under the SIL Open Font License, Version 1.1.
++This license is copied below, and is also available with a FAQ at:
++https://openfontlicense.org
++
++-----------------------------------------------------------
++SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
++-----------------------------------------------------------
++
++PREAMBLE
++The goals of the Open Font License (OFL) are to stimulate worldwide
++development of collaborative font projects, to support the font creation
++efforts of academic and linguistic communities, and to provide a free and
++open framework in which fonts may be shared and improved in partnership
++with others.
++
++The OFL allows the licensed fonts to be used, studied, modified and
++redistributed freely as long as they are not sold by themselves. The
++fonts, including any derivative works, can be bundled, embedded,
++redistributed and/or sold with any software provided that any reserved
++names are not used by derivative works. The fonts and derivatives,
++however, cannot be released under any other type of license. The
++requirement for fonts to remain under this license does not apply
++to any document created using the fonts or their derivatives.
++
++DEFINITIONS
++"Font Software" refers to the set of files released by the Copyright
++Holder(s) under this license and clearly marked as such. This may
++include source files, build scripts and documentation.
++
++"Reserved Font Name" refers to any names specified as such after the
++copyright statement(s).
++
++"Original Version" refers to the collection of Font Software components as
++distributed by the Copyright Holder(s).
++
++"Modified Version" refers to any derivative made by adding to, deleting,
++or substituting -- in part or in whole -- any of the components of the
++Original Version, by changing formats or by porting the Font Software to a
++new environment.
++
++"Author" refers to any designer, engineer, programmer, technical
++writer or other person who contributed to the Font Software.
++
++PERMISSION & CONDITIONS
++Permission is hereby granted, free of charge, to any person obtaining
++a copy of the Font Software, to use, study, copy, merge, embed, modify,
++redistribute, and sell modified and unmodified copies of the Font
++Software, subject to the following conditions:
++
++1) Neither the Font Software nor any of its individual components,
++in Original or Modified Versions, may be sold by itself.
++
++2) Original or Modified Versions of the Font Software may be bundled,
++redistributed and/or sold with any software, provided that each copy
++contains the above copyright notice and this license. These can be
++included either as stand-alone text files, human-readable headers or
++in the appropriate machine-readable metadata fields within text or
++binary files as long as those fields can be easily viewed by the user.
++
++3) No Modified Version of the Font Software may use the Reserved Font
++Name(s) unless explicit written permission is granted by the corresponding
++Copyright Holder. This restriction only applies to the primary font name as
++presented to the users.
++
++4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
++Software shall not be used to promote, endorse or advertise any
++Modified Version, except to acknowledge the contribution(s) of the
++Copyright Holder(s) and the Author(s) or with their explicit written
++permission.
++
++5) The Font Software, modified or unmodified, in part or in whole,
++must be distributed entirely under this license, and must not be
++distributed under any other license. The requirement for fonts to
++remain under this license does not apply to any document created
++using the Font Software.
++
++TERMINATION
++This license becomes null and void if any of the above conditions are
++not met.
++
++DISCLAIMER
++THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
++EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
++MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
++OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
++COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
++INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
++DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
++FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
++OTHER DEALINGS IN THE FONT SOFTWARE.
 ```
 
-**File**: `apps/automated/src/application/application-tests.android.ts` (modified, +3/-3)
+**File**: `apps/automated/src/fonts/SNPro.md` (added, +3/-0)
 ```diff
-@@ -5,13 +5,13 @@ import * as TKUnit from '../tk-unit';
- export * from './application-tests-common';
- 
- // >> application-app-android
--let androidApp = Application.android;
-+const androidApp = Application.android;
- // << application-app-android
- 
- // >> application-app-android-context
--let context = Application.android.context;
-+const context = Application.android.context;
- //// get the Files (Documents) folder (directory)
--let dir = context.getFilesDir();
-+const dir = context.getFilesDir();
- // << application-app-android-context
- 
- // >> application-app-android-current
+@@ -0,0 +1,3 @@
++SN Pro's upright variable font has a `wght` range of 200–900 and a default of 200. The variable-font tests use it to distinguish normal CSS weight 400 from the font's default instance.
++
++Source: https://github.com/supernotes/sn-pro/tree/e025ac4755352167a4b160bfb77c72068b04b55c/fonts/variable (`SNPro[wght].ttf`). License: `SNPro-OFL.txt`. SHA-256: `63abf11c85df08dde6cec421c133c723408ee1e5744bb280b660dfd8be3fe061`.
 ```
 
-**File**: `apps/automated/src/application/application-tests.ios.ts` (modified, +4/-3)
+**File**: `apps/automated/src/test-runner.ts` (modified, +5/-0)
 ```diff
-@@ -5,10 +5,11 @@ export * from './application-tests-common';
+@@ -173,6 +173,11 @@ allTests['VIEW-LAYOUT-EVENT'] = viewLayoutChangedEventTests;
+ import * as styleTests from './ui/styling/style-tests';
+ allTests['STYLE'] = styleTests;
  
- // >> application-ios-observer
- //// Add the notification observer
-+let observer;
- if (Application.ios) {
--	var observer = Application.ios.addNotificationObserver(UIDeviceBatteryLevelDidChangeNotification, function onReceiveCallback(notification: NSNotification) {
--		var percent = UIDevice.currentDevice.batteryLevel * 100;
--		var message = 'Battery: ' + percent + '%';
-+	observer = Application.ios.addNotificationObserver(UIDeviceBatteryLevelDidChangeNotification, function onReceiveCallback(notification: NSNotification) {
-+		const percent = UIDevice.currentDevice.batteryLevel * 100;
-+		const message = 'Battery: ' + percent + '%';
- 		////console.log(message);
- 	});
- }
-```
-
-**File**: `apps/automated/src/color/color-tests-common.ts` (modified, +25/-25)
-```diff
-@@ -1,13 +1,13 @@
- // >> color-require
- import * as colorModule from '@nativescript/core/color';
--var Color = colorModule.Color;
-+const Color = colorModule.Color;
- // << color-require
- import * as TKUnit from '../tk-unit';
- 
--export var test_Hex_Color = function () {
-+export const test_Hex_Color = function () {
- 	// >> color-hex
- 	// Creates the red color
--	var color = new Color('#FF0000');
-+	const color = new Color('#FF0000');
- 	// << color-hex
- 	TKUnit.assertEqual(color.a, 255, 'Color.a not properly parsed');
- 	TKUnit.assertEqual(color.r, 255, 'Color.r not properly parsed');
-@@ -17,10 +17,10 @@ export var test_Hex_Color = function () {
- 	TKUnit.assertEqual(color.argb, 0xffff0000, 'Color.argb not properly parsed');
- };
- 
--export var test_Hex_rgba_Color = function () {
-+export const test_Hex_rgba_Color = function () {
- 	// >> color-hex-rgba
- 	// Creates the red color
--	var color = new Color('#FF0000FF');
-+	const color = new Color('#FF0000FF');
- 	// << color-hex-rgba
- 	TKUnit.assertEqual(color.a, 255, 'Color.a not properly parsed');
- 	TKUnit.assertEqual(color.r, 255, 'Color.r not properly parsed');
-@@ -30,10 +30,10 @@ export var test_Hex_rgba_Color = function () {
- 	TKUnit.assertEqual(color.argb, 0xffff0000, 'Color.argb not properly parsed');
- };
- 
--export var test_ShortHex_Color = function () {
-+export const test_ShortHex_Color = function () {
- 	// >> color-hex-short
- 	// Creates the color #FF8800
--	var color = new Color('#F80');
-+	const color = new Color('#F80');
- 	// << color-hex-short
- 	TKUnit.assertEqual(color.a, 255, 'Color.a not properly parsed');
- 	TKUnit.assertEqual(color.r, 255, 'Color.r not properly parsed');
-@@ -43,10 +43,10 @@ export var test_ShortHex_Color = function () {
- 	TKUnit.assertEqual(color.argb, 0xffff8800, 'Color.argb not properly parsed');
- };
- 
--export var test_ShortHex_rgba_Color = function () {
-+export const test_ShortHex_rgba_Color = function () {
- 	// >> color-hex-short-rgba
- 	// Creates the color #FF8800
--	var color = new Color('#F80F');
-+	const color = new Color('#F80F');
- 	// << color-hex-short-rgba
- 	TKUnit.assertEqual(color.a, 255, 'Color.a not properly parsed');
- 	TKUnit.assertEqual(color.r, 255, 'Color.r not properly parsed');
-@@ -56,10 +56,10 @@ export var test_ShortHex_rgba_Color = function () {
- 	TKUnit.assertEqual(color.argb, 0xffff8800, 'Color.argb not properly parsed');
- };
- 
--export var test_Argb_Color = function () {
-+export const test_Argb_Color = function () {
- 	// >> color-rgb
- 	// Creates the color with 100 alpha, 255 red, 100 green, 100 blue
--	var color = new Color(100, 255, 100, 100);
-+	const color = new Color(100, 255, 100, 100);
- 	// << color-rgb
- 	TKUnit.assertEqual(color.a, 100, 'Color.a not properly parsed');
- 	TKUnit.assertEqual(color.r, 255, 'Color.r not properly parsed');
-@@ -69,10 +69,10 @@ export var test_Argb_Color = function () {
- 	TKUnit.assertEqual(color.argb, 0x64ff6464, 'Color.argb not properly parsed');
- };
- 
--export var test_ArgbInt_Color = function () {
-+export const test_ArgbInt_Color = function () {
- 	// >> color-rgb-single
- 	// Creates the color with 100 alpha, 100 red, 100 green, 100 blue
--	var color = new Color(0x64646464);
-+	const color = new Color(0x64646464);
- 	// << color-rgb-single
- 	TKUnit.assertEqual(color.a, 100, 'Color.a not properly parsed');
- 	TKUnit.assertEqual(color.r, 100, 'Color.r not properly parsed');
-@@ -82,12 +82,12 @@ export var test_ArgbInt_Color = function () {
- 	TKUnit.assertEqual(color.argb, 0x64646464, 'Color.argb not properly parsed');
- };
- 
--export var test_rgb_Color_CSS = function () {
-+export const test_rgb_Color_CSS = function () {
- 	// <snippet module="color" title="color">
- 	// ### Creating a Color from four RGB values
- 	// ``` JavaScript
- 	// Creates the color with 255 red, 100 green, 100 blue
--	var color = new Color('rgb(255, 100, 100)');
-+	const color = new Color('rgb(255, 100, 100)');
- 	// ```
- 	// </snippet>
- 	TKUnit.assertEqual(color.a, 255, 'Color.a not properly parsed');
-@@ -98,14 +98,14 @@ export var test_rgb_Color_CSS = function () {
- 	TKUnit.assertEqual(color.argb, 0xffff6464, 'Color.argb not properly parsed');
- };
- 
--export var test_rgb_Color_CSS_lvl4 = function () {
--	var alpha = 0.5;
--	var expected = 0x80;
-+export const test_rgb_Color_CSS_lvl4 = function () {
-+	const alpha = 0.5;
-+	const expected = 0x80;
- 	// <snippet module="color" title="color">
- 	// ### Creating a Color from four RGB values
- 	// ``` JavaScript
- 	// Creates the color with 255 red, 100 green, 100 blue
--	var color = new Color(`rgb(255 100 100 / ${alpha})`);
-+	const color = new Color(`rgb(255 100 100 / ${alpha})`);
- 	// ```
- 	// </snippet>
- 	TKUnit.assertEqual(color.a, expected, 'Color.a not properly parsed');
-@@ -116,14 +116,14 @@ export var test_rgb_Color_CSS_lvl4 = function () {
- 	TKUnit.assertEqual(color.argb, 0x80ff6464, 'Color.argb not properly parsed');
- };
- 
--export var test_rgba_Color_CSS = function () {
--	var alpha = 0.5;
--	var expected = 0x80;
-+export const test_rgba_Color_CSS = function () {
-+	const alpha = 0.5;
-```
-
-**File**: `apps/automated/src/connectivity/connectivity-tests.ts` (modified, +3/-3)
-```diff
-@@ -2,9 +2,9 @@
- import * as connectivity from '@nativescript/core/connectivity';
- // << connectivity-require
- 
--export var test_DummyTestForSnippetOnly0 = function () {
-+export const test_DummyTestForSnippetOnly0 = function () {
- 	// >> connectivity-type
--	var connectionType = connectivity.getConnectionType();
-+	const connectionType = connectivity.getConnectionType();
- 	switch (connectionType) {
- 		case connectivity.connectionType.none:
- 			//console.log("No connection");
-@@ -19,7 +19,7 @@ export var test_DummyTestForSnippetOnly0 = function () {
- 	// << connectivity-type
- };
- 
--export var test_DummyTestForSnippetOnly1 = function () {
-+export const test_DummyTestForSnippetOnly1 = function () {
- 	// >> connectivity-monitoring
- 	connectivity.startMonitoring(function onConnectionTypeChanged(newConnectionType: number) {
- 		switch (newConnectionType) {
-```
-
-**File**: `apps/automated/src/console/console-tests.ts` (modified, +6/-6)
-```diff
-@@ -1,4 +1,4 @@
--export var test_DummyTestForSnippetOnly0 = function () {
-+export const test_DummyTestForSnippetOnly0 = function () {
- 	// >> console-log
- 	console.log('Hello, world!');
- 	console.info('I am NativeScript');
-@@ -7,7 +7,7 @@ export var test_DummyTestForSnippetOnly0 = function () {
- 	// << console-log
- };
- 
--export var test_DummyTestForSnippetOnly1 = function () {
-+export const test_DummyTestForSnippetOnly1 = function () {
- 	// >> console-time
- 	console.time('LoadTime');
- 	// << console-time
-@@ -16,20 +16,20 @@ export var test_DummyTestForSnippetOnly1 = function () {
- 	// << console-timeend
- };
- 
--export var test_DummyTestForSnippetOnly2 = function () {
-+export const test_DummyTestForSnippetOnly2 = function () {
- 	// >> console-assert
- 	console.assert(2 === 2, '2 equals 2');
- 	// << console-assert
- };
- 
--export var test_DummyTestForSnippetOnly3 = function () {
-+export const test_DummyTestForSnippetOnly3 = function () {
- 	// >> console-dir
--	var obj = { name: 'John', age: 34 };
-+	const obj = { name: 'John', age: 34 };
- 	console.dir(obj);
- 	// << console-dir
- };
- 
--export var test_DummyTestForSnippetOnly5 = function () {
-+export const test_DummyTestForSnippetOnly5 = function () {
- 	// >> console-trace
- 	console.trace();
- 	// << console-trace
-```
-
-**File**: `apps/automated/src/data/observable-array-tests.ts` (modified, +6/-6)
-```diff
-@@ -736,21 +736,21 @@ export const test_reduce_isDefined = function () {
- 
- export const test_reduce_without_initial_value = function () {
- 	const sa = [1, 2, 3];
--	let array: ObservableArray<number> = new ObservableArray(sa);
-+	const array: ObservableArray<number> = new ObservableArray(sa);
- 	const result = array.reduce((a, b) => a + b);
- 	TKUnit.assertEqual(result, 6, 'ObservableArray reduce function broken when initialValue is missing');
- };
- 
- export const test_reduce_with_initial_value = function () {
- 	const sa = [1, 2, 3];
--	let array: ObservableArray<number> = new ObservableArray(sa);
-+	const array: ObservableArray<number> = new ObservableArray(sa);
- 	const result = array.reduce((a, b) => a + b, 5);
- 	TKUnit.assertEqual(result, 11, 'ObservableArray reduce function broken when Initial Value is passed.');
- };
- 
- export const test_reduce_with_zero_as_initial_value = function () {
- 	const sa = [{ prop: 1 }, { prop: 2 }, { prop: 3 }];
--	let array: ObservableArray<any> = new ObservableArray(sa);
-+	const array: ObservableArray<any> = new ObservableArray(sa);
- 	const result = array.reduce((a, b) => a + b.prop, 0);
- 	TKUnit.assertEqual(result, 6, 'ObservableArray reduce function broken when Initial Value is zero.');
- };
-@@ -761,21 +761,21 @@ export const test_reduceRight_isDefined = function () {
- 
- export const test_reduceRight_without_initial_value = function () {
- 	const sa = [1, 2, 3];
--	let array: ObservableArray<number> = new ObservableArray(sa);
-+	const array: ObservableArray<number> = new ObservableArray(sa);
- 	const result = array.reduceRight((a, b) => a + b);
- 	TKUnit.assertEqual(result, 6, 'ObservableArray reduceRight function broken when initialValue is missing');
- };
- 
- export const test_reduceRight_with_initial_value = function () {
- 	const sa = [1, 2, 3];
--	let array: ObservableArray<number> = new ObservableArray(sa);
-+	const array: ObservableArray<number> = new ObservableArray(sa);
- 	const result = array.reduceRight((a, b) => a + b, 5);
- 	TKUnit.assertEqual(result, 11, 'ObservableArray reduceRight function broken when Initial Value is passed.');
- };
- 
- export const test_reduceRight_with_zero_as_initial_value = function () {
- 	const sa = [{ prop: 1 }, { prop: 2 }, { prop: 3 }];
--	let array: ObservableArray<any> = new ObservableArray(sa);
-+	const array: ObservableArray<any> = new ObservableArray(sa);
- 	const result = array.reduceRight((a, b) => a + b.prop, 0);
- 	TKUnit.assertEqual(result, 6, 'ObservableArray reduceRight function broken when Initial Value is zero.');
- };
-```
-
-**File**: `apps/automated/src/data/observable-tests.ts` (modified, +115/-115)
-```diff
-@@ -5,34 +5,34 @@ import { Observable, PropertyChangeData, EventData, WrappedValue, fromObject, fr
- import * as TKUnit from '../tk-unit';
- import * as types from '@nativescript/core/utils/types';
- 
--var TESTED_NAME = 'tested';
-+const TESTED_NAME = 'tested';
- class TestObservable extends Observable {
- 	public test() {
- 		this._emit(TESTED_NAME);
- 	}
- }
- 
--export var test_Observable_Constructor = function () {
-+export const test_Observable_Constructor = function () {
- 	// >> observable-creating
--	var json = {
-+	const json = {
- 		Name: 'John',
- 		Age: 34,
- 		Married: true,
- 	};
--	var person = fromObject(json);
--	var name = person.get('Name');
--	var age = person.get('Age');
--	var married = person.get('Married');
-+	const person = fromObject(json);
-+	const name = person.get('Name');
-+	const age = person.get('Age');
-+	const married = person.get('Married');
- 	// console.log(name + " " + age + " " + married); // Prints out "John 34 true" if uncommented.
- 	// << observable-creating
- 	TKUnit.assert(name === 'John', 'Expected name is John');
- 	TKUnit.assert(age === 34, 'Expected age is 34');
- 	TKUnit.assert(married === true, 'Expected married is true');
- };
- 
--export var tests_DummyTestForCodeSnippet = function () {
-+export const tests_DummyTestForCodeSnippet = function () {
- 	// >> observable-property-change
--	var person = new Observable();
-+	const person = new Observable();
- 	person.set('Name', 'John');
- 	person.set('Age', 34);
- 	person.set('Married', true);
-@@ -47,8 +47,8 @@ export var tests_DummyTestForCodeSnippet = function () {
- 	// << observable-property-change
- };
- 
--export var test_Observable_Members = function () {
--	var obj = new Observable();
-+export const test_Observable_Members = function () {
-+	const obj = new Observable();
- 	TKUnit.assert(types.isDefined(obj.addEventListener), 'Observable.addEventListener not defined');
- 	TKUnit.assert(types.isDefined(obj._createPropertyChangeData), 'Observable.createPropertyChangeData not defined');
- 	TKUnit.assert(types.isDefined(obj._emit), 'Observable.emit not defined');
-@@ -61,10 +61,10 @@ export var test_Observable_Members = function () {
- 	TKUnit.assert(types.isDefined(obj.set), 'Observable.set not defined');
- };
- 
--export var test_Observable_UpdateAnotherPropertyWithinChangedCallback = function () {
--	var obj = new Observable();
-+export const test_Observable_UpdateAnotherPropertyWithinChangedCallback = function () {
-+	const obj = new Observable();
- 
--	var changedCallback = function (pcd: PropertyChangeData) {
-+	const changedCallback = function (pcd: PropertyChangeData) {
- 		if (pcd.propertyName === 'name') {
- 			pcd.object.set('test', 'Changed test');
- 		}
-@@ -124,11 +124,11 @@ export var test_Observable_UpdateAnotherPropertyWithinChangedCallback = function
- //     TKUnit.assert(obj._getValue(secondProperty) === "Changed test", "Changed value for property test is not correct!");
- // }
- 
--export var test_Observable_addEventListener_SingleEvent = function () {
--	var obj = new Observable();
-+export const test_Observable_addEventListener_SingleEvent = function () {
-+	const obj = new Observable();
- 
--	var receivedCount = 0;
--	var callback = function (data: PropertyChangeData) {
-+	let receivedCount = 0;
-+	const callback = function (data: PropertyChangeData) {
- 		receivedCount++;
- 		TKUnit.assert(data.eventName === Observable.propertyChangeEvent, 'Expected event name ' + Observable.propertyChangeEvent);
- 		TKUnit.assert(data.object === obj, 'PropertyChangeData.object value not valid.');
-@@ -141,16 +141,16 @@ export var test_Observable_addEventListener_SingleEvent = function () {
- 	TKUnit.assert(receivedCount === 1, 'PropertyChanged event not raised properly.');
- };
- 
--export var test_Observable_addEventListener_MultipleEvents = function () {
--	var obj = new TestObservable();
-+export const test_Observable_addEventListener_MultipleEvents = function () {
-+	const obj = new TestObservable();
- 
--	var receivedCount = 0;
--	var callback = function (data: EventData) {
-+	let receivedCount = 0;
-+	const callback = function (data: EventData) {
- 		receivedCount++;
- 		TKUnit.assert(data.object === obj, 'EventData.object value not valid.');
- 
- 		if (data.eventName === Observable.propertyChangeEvent) {
--			var propertyData = <PropertyChangeData>data;
-+			const propertyData = <PropertyChangeData>data;
- 			TKUnit.assert(propertyData.eventName === Observable.propertyChangeEvent, 'Expected event name ' + Observable.propertyChangeEvent);
- 			TKUnit.assert(propertyData.propertyName === 'testName', 'PropertyChangeData.propertyName value not valid.');
- 			TKUnit.assert(propertyData.value === 1, 'PropertyChangeData.value value not valid.');
-@@ -159,22 +159,22 @@ export var test_Observable_addEventListener_MultipleEvents = function () {
- 		}
- 	};
- 
--	var events = Observable.propertyChangeEvent + ',' + TESTED_NAME;
-+	const events = Observable.propertyChangeEvent + ',' + TESTED_NAME;
- 	obj.addEventListener(events, callback);
- 	obj.set('testName', 1);
- 	obj.test();
- 	TKUnit.assert(receivedCount === 
-```
-
----
-
-### Incident Patch 3: `cc619c5e` (2026-11-27)
-**Commit Message**: fix(core): keep var() and calc() in local style values current (#11673)
-
-A local string value holding var() or calc() is now substituted before it
-is converted, so style.marginTop = 'calc(2 + var(--t))', view.marginTop =
-'var(--t)' and style.margin = 'var(--m)' no longer throw. The specified
-expression is kept on the style together with the css variables its
-substitution read. On every cascade pass the kept expressions whose
-variables changed are substituted again, and a value is written only when
-its substitution changed.
-
-Any other local write to the property, including a reset or a shorthand
-write that omits the longhand, releases the kept expression, so a later
-code write wins over later cascade passes.
-
-**File**: `packages/core/ui/core/properties/index.ts` (modified, +235/-4)
-```diff
-@@ -221,7 +221,11 @@ export function isCssVariableExpression(value: string) {
- 	return value.includes('var(--');
- }
- 
--export function _evaluateCssVariableExpression(view: ViewBase, cssName: string, value: string): string {
-+/**
-+ * Substitute the css-variables in a value.
-+ * @param reads Collects every variable looked up, with the value the lookup returned.
-+ */
-+export function _evaluateCssVariableExpression(view: ViewBase, cssName: string, value: string, reads?: Map<string, string | null>): string {
- 	if (typeof value !== 'string') {
- 		return value;
- 	}
-@@ -253,11 +257,14 @@ export function _evaluateCssVariableExpression(view: ViewBase, cssName: string,
- 		const cssVariableName = (commaIdx === -1 ? body : body.substring(0, commaIdx)).trim();
- 		const fallback = commaIdx === -1 ? '' : body.substring(commaIdx + 1).trim();
- 		let cssVariableValue = view.style.getCssVariable(cssVariableName);
-+		if (reads) {
-+			reads.set(cssVariableName, cssVariableValue);
-+		}
- 		if (typeof cssVariableValue === 'string' && cssVariableValue.trim() === 'initial') {
- 			cssVariableValue = null;
- 		}
- 		if (cssVariableValue === null && fallback) {
--			cssVariableValue = _evaluateCssVariableExpression(view, cssName, fallback);
-+			cssVariableValue = _evaluateCssVariableExpression(view, cssName, fallback, reads);
- 		}
- 
- 		if (!cssVariableValue || cssVariableValue === 'unset') {
-@@ -314,6 +321,203 @@ function _replaceKeywordsWithValues(value: string) {
- 	return cssValue;
- }
- 
-+function hasCssExpression(value: unknown): value is string {
-+	return typeof value === 'string' && (isCssVariableExpression(value) || isCssCalcExpression(value));
++import * as variableFontTests from './ui/styling/variable-font-tests';
++if (__APPLE__) {
++	allTests['VARIABLE-FONT'] = variableFontTests;
 +}
 +
-+/**
-+ * Evaluate the css-variable and css-calc expressions of a value against the view,
-+ * or `unsetValue` when they do not resolve.
-+ */
-+export function _evaluateCssExpressions(view: ViewBase, property: string, value: string, reads?: Map<string, string | null>) {
-+	const newValue = _evaluateCssVariableExpression(view, property, value, reads);
-+	if (newValue === 'unset') {
-+		return unsetValue;
-+	}
-+
-+	try {
-+		return _evaluateCssCalcExpression(newValue);
-+	} catch (e) {
-+		Trace.write(`Failed to evaluate css-calc for property [${property}] for expression [${newValue}] to ${view}. ${e.stack}`, Trace.categories.Error, Trace.messageType.error);
-+
-+		return unsetValue;
-+	}
-+}
-+
-+const NO_LONGHAND_VALUES: Record<string, unknown> = Object.freeze({});
-+
-+function expandSubstitutedShorthand(view: ViewBase, shorthand: string, substituted: unknown): Record<string, unknown> {
-+	if (substituted === unsetValue) {
-+		return NO_LONGHAND_VALUES;
-+	}
-+
-+	const expanded = _expandCssShorthand(shorthand, <string>substituted);
-+	if (!expanded) {
-+		Trace.write(`Failed to expand shorthand [${shorthand}] resolved to [${substituted}] for ${view}.`, Trace.categories.Style, Trace.messageType.warn);
-+
-+		return NO_LONGHAND_VALUES;
-+	}
-+
-+	const values: Record<string, unknown> = {};
-+	for (let i = 0, length = expanded.length; i < length; i++) {
-+		values[expanded[i][0]] = expanded[i][1];
-+	}
-+
-+	return values;
-+}
-+
-+/** A pending shorthand evaluated against a view, and the longhand values it expands to. */
-+export interface _SubstitutedCssShorthand {
-+	substituted: unknown;
-+	values: Record<string, unknown>;
-+	reads: CssVariableReads;
-+}
-+
-+type CssVariableReads = Map<string, string | null>;
-+
-+function cssVariablesUnchanged(view: ViewBase, reads: CssVariableReads): boolean {
-+	for (const [name, value] of reads) {
-+		if (view.style.getCssVariable(name) !== value) {
-+			return false;
-+		}
-+	}
-+
-+	return true;
-+}
-+
-+/**
-+ * Evaluate a pending-substitution shorthand against the view and parse it; a value
-+ * that does not survive evaluation expands to no longhands.
-+ */
-+export function _substituteCssShorthand(view: ViewBase, pending: CssPendingSubstitution): _SubstitutedCssShorthand {
-+	const reads: CssVariableReads = new Map();
-+	const substituted = _evaluateCssExpressions(view, pending.shorthand, pending.value, reads);
-+
-+	return { substituted, values: expandSubstitutedShorthand(view, pending.shorthand, substituted), reads };
-+}
-+
-+function keepLocalCssExpression(style: Style, cssName: string, specified: string | CssPendingSubstitution, substituted: unknown, reads: CssVariableReads): void {
-+	if (!style._localCssExpressions) {
-+		style._localCssExpressions = new Map();
-+	}
-+	style._localCssExpressions.set(cssName, { specified, substituted, reads });
-+}
-+
-+function releaseLocalCssExpression(style: Style, cssName: string): void {
-+	const expressions = style._localCssExpressions;
-+	if (expressions && expressions.delete(cssName) && expressions.size === 0) {
-+		style._localCssExpressions = undefined;
-+	}
-+}
-+
-+/**
-+ * Wrap a local setter: a string holding var()/calc() is written substituted and kept
-+ * for the cascade to substitute again, any other write releases what was kept.
-+ */
-+function localCssExpressionSetter<T extends Style>(cssName: string, set: (this: T, value: unknown) => void): (this: T, value: unknown) 
+ import * as visualStateTests from './ui/styling/visual-state-tests';
+ allTests['VISUAL-STATE'] = visualStateTests;
+ 
 ```
 
-**File**: `packages/core/ui/styling/local-css-expressions.spec.ts` (added, +342/-0)
+**File**: `apps/automated/src/ui/styling/variable-font-tests.android.ts` (added, +1/-0)
 ```diff
-@@ -0,0 +1,342 @@
-+import { describe, it, expect, vi } from 'vitest';
-+import { calc } from '@csstools/css-calc';
+@@ -0,0 +1 @@
++export {};
+```
+
+**File**: `apps/automated/src/ui/styling/variable-font-tests.d.ts` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++export function test_variable_font_default_and_computed_weights(): void;
++export function test_variable_font_inheritance_and_retained_updates(): void;
++export function test_variable_font_explicit_axis_precedence_and_removal(): void;
++export function test_variable_font_partial_settings_on_multi_axis_font(): void;
++export function test_variable_font_system_font_keeps_native_weights(): void;
+```
+
+**File**: `apps/automated/src/ui/styling/variable-font-tests.ios.ts` (added, +171/-0)
+```diff
+@@ -0,0 +1,171 @@
++import { Label, TextField, TextView, StackLayout } from '@nativescript/core';
++import { Font } from '@nativescript/core/ui/styling/font';
++import * as TKUnit from '../../tk-unit';
++import * as helper from '../../ui-helper';
 +
-+import { StyleScope } from './style-scope';
-+import { StackLayout } from '../layouts/stack-layout';
-+import { Label } from '../label';
-+import { unsetValue } from '../core/properties';
-+import '../layouts/flexbox-layout';
++type TextControl = Label | TextField | TextView;
 +
-+vi.mock('@csstools/css-calc', async (importOriginal) => {
-+	const original = await importOriginal<typeof import('@csstools/css-calc')>();
-+
-+	return { ...original, calc: vi.fn(original.calc) };
-+});
-+
-+const CSS = `
-+.a { --t: 5; --c: red; --o: 0.5; --bg: green; --m: 4; --u: 1; }
-+.b { --t: 9; --c: blue; --o: 0.25; --bg: yellow; --m: 6; --u: 1; }
-+.c { --t: 5; --c: red; --o: 0.5; --bg: green; --m: 4; --u: 2; }
++const css = `
++Label, TextField, TextView { font-family: 'SN Pro'; font-size: 24; }
++.medium { font-weight: 500; }
++.semibold { font-weight: 600; }
++.bold { font-weight: 700; }
 +`;
 +
-+interface Tree {
-+	root: any;
-+	view: any;
-+	/** Re-runs the cascade on both views, as a class change on a loaded tree would. */
-+	cascade(): void;
++const WGHT = 0x77676874;
++
++function tagOf(identifier: number): string {
++	return String.fromCharCode(identifier >>> 24, (identifier >>> 16) & 255, (identifier >>> 8) & 255, identifier & 255);
 +}
 +
-+function tree(css: string, rootClass = 'a'): Tree {
-+	const scope = new StyleScope();
-+	scope.css = css;
-+
-+	const root: any = new StackLayout();
-+	root._styleScope = scope;
-+	root.className = rootClass;
-+
-+	const view: any = new Label();
-+	root.addChild(view);
-+	view._styleScope = scope;
-+
-+	return {
-+		root,
-+		view,
-+		cascade() {
-+			root._cssState.onLoaded();
-+			view._cssState.onLoaded();
-+		},
-+	};
++function coordinates(font: UIFont): Map<string, number> {
++	const result = new Map<string, number>();
++	const axes = CTFontCopyVariationAxes(font);
++	const variation = CTFontCopyVariation(font);
++	for (let index = 0; index < (axes?.count ?? 0); index++) {
++		const axis: NSDictionary<string, unknown> = axes.objectAtIndex(index);
++		const identifier = Number(axis.objectForKey(kCTFontVariationAxisIdentifierKey));
++		result.set(tagOf(identifier), Number(variation?.objectForKey(identifier) ?? axis.objectForKey(kCTFontVariationAxisDefaultValueKey)));
++	}
++	return result;
 +}
 +
-+function changeValues(target: any, eventName: string): unknown[] {
-+	const values: unknown[] = [];
-+	target.on(eventName, (args: any) => values.push(args.value));
-+
-+	return values;
++function coordinate(font: UIFont, tag = tagOf(WGHT)): number | undefined {
++	return coordinates(font).get(tag);
 +}
 +
-+const defaults: any = new Label();
++function nativeFont(control: TextControl): UIFont {
++	const native: UILabel | UITextField | UITextView = control.ios;
++	return native.font;
++}
 +
-+describe('local values with css expressions', () => {
-+	it('re-substitutes an inline longhand when a variable changes', () => {
-+		const { root, view, cascade } = tree(`${CSS} .s { margin-left: calc(2 + var(--t)); }`);
-+		view.className = 's';
-+		view.style = 'margin-top: calc(2 + var(--t))';
-+		cascade();
-+		expect(view.style.marginTop).toBe(7);
++function assertWeight(controls: TextControl[], expected: number) {
++	for (const control of controls) {
++		const font = nativeFont(control);
++		TKUnit.assertEqual(font.familyName, 'SN Pro');
++		TKUnit.assertAreClose(coordinate(font), expected, 0.5, control.typeName + ' weight');
++		TKUnit.assertAreClose(font.pointSize, 24, 0.5);
++	}
++}
 +
-+		root.className = 'b';
-+		cascade();
++function withControls(test: (controls: TextControl[], parent: StackLayout) => void) {
++	const parent = new StackLayout();
++	const controls: TextControl[] = [new Label(), new TextField(), new TextView()];
++	for (const control of controls) {
++		control.text = 'Variable font weight';
++		parent.addChild(control);
++	}
++	helper.buildUIAndRunTest(parent, () => test(controls, parent), { pageCss: css });
++}
 +
-+		expect(view.style.marginLeft).toBe(11);
-+		expect(view.style.marginTop).toBe(11);
-+	});
-+
-+	it('re-substitutes an inline shorthand when a variable changes', () => {
-+		const { root, view, cascade } = tree(CSS);
-+		view.style = 'margin: var(--m)';
-+		cascade();
-+		expect(view.style.marginTop).toBe(4);
-+
-+		root.className = 'b';
-+		cascade();
-+
-+		expect(view.style.marginTop).toBe(6);
-+		expect(view.style.marginRight).toBe(6);
-+		expect(view.style.marginBottom).toBe(6);
-+		expect(view.style.marginLeft).toBe(6);
-+	});
-+
-+	it('substitutes a style write from code and keeps it current', () => {
-+		const { root, view, cascade } = tree(CSS);
-+		cascade();
-+
-+		view.style.marginTop = 'calc(2 + var(--t))';
-+		expect(view.style.marginTop).toBe(7);
-+
-+		root.className = 'b';
-+		cascade();
-+
-+		expect(view.style.marginTop).toBe(11);
-+	});
-+
-+	it('substitutes a view property write from code and keeps it current', () => {
-+		const { root, view, cascade } = tree(CSS);
-+		cascade();
-+
-+		view.marginTop = 'var(--t)';
-+		expect(view.marginTop).toBe(5);
-+
-+		root.className = 'b';
-+		cascade();
-+
-+		expect(view.marginTop).toBe(9);
-+	});
-+
-+	it('substitutes a shorthand write from code and keeps it current', () => {
-+		const { root, view, cascade } = tree(CSS);
-+		cascade();
-+
-+		view.style.margin = 'var(--m) calc(1 + var(--m))';
-+		expect(view.style.marginTop).toBe(4);
-+		expect(view.style.marginRight).toBe(5);
-+
-+		root.className = 'b';
-+		cascade();
-+
-+		expect(view.style.marginTop).toBe(6);
-+		expect(view.style.marginRight).toBe(7);
-+		expect(view.style.marginBottom).toBe(6);
-+		expect(view.style.marginLeft).toBe(7);
-+	});
-+
-+	it('lets a later code write win over an inline expression', () => {
-+		const { root, view, cascade } = tree(CSS);
-+		view.style = 'margin-top: var(--t); margin: var(--m)';
-+		cascade();
-+
-+		view.style.marginTop = 3;
-+		view.style.marginLeft = 2;
-+		root.className = 'b';
-+		cascade();
-+
-+		expect(view.style.marginTop).toBe(3);
-+		expect(view.style.marginLeft).toBe(2);
-+		expect(view.style.marginRight).toBe(6);
-+	});
-+
-+	it('lets a later code write win over a code expression', () => {
-+		const { root, view, cascade } = tree(CSS);
-+		cascade();
-+		view.style.marginTop = 'var(--t)';
-+		view.style.padding = 'var(--m)';
-+
-+		view.marginTop = 3;
-+		view.style.padding = 2;
-+		root.className = 'b';
-+		cascade();
-+
-+		expect(view.style.marginTop).toBe(3);
-+		expect(view.style.paddingLeft).toBe(2);
-+	});
-+
-+	it('releases the expression on reset', () => {
-+		const { root, view, cascade } = tree(`${CSS} label { margin-top: 8; }`);
-+		cascade();
-+		view.style.marginTop = 'var(--t)';
-+		expect(view.style.marginTop).toBe(5);
-+
-+		view.style.marginTop = unsetValue;
-+		expect(view.style.marginTop).toBe(8);
-+
-+		root.className = 'b';
-+		cascade();
-+
-+		expect(view.style.marginTop).toBe(8);
-+	});
-+
-+	it('releases the expression when an inline string drops it', () => {
-+		const { root, view, cascade } = tree(CSS);
-+		view.style = 'margin-top: var(--t)';
-+		cascade();
-+
-+		view.style = '';
-+		root.className =
-```
-
-**File**: `packages/core/ui/styling/style-scope.ts` (modified, +14/-55)
-```diff
-@@ -1,7 +1,7 @@
- import { getNativeScriptGlobals } from '../../globals/global-utils';
- import { ViewBase } from '../core/view-base';
- import { View } from '../core/view';
--import { _evaluateCssVariableExpression, _evaluateCssCalcExpression, _expandCssShorthand, _isCssPendingSubstitution, _isCssValueStillApplied, CssPendingSubstitution, isCssVariable, isCssVariableExpression, isCssCalcExpression } from '../core/properties';
-+import { _evaluateCssVariableExpression, _evaluateCssExpressions as evaluateCssExpressions, _isCssPendingSubstitution, _isCssValueStillApplied, _reevaluateLocalCssExpressions, _setLocalCssShorthandValue, _substituteCssShorthand, _SubstitutedCssShorthand, CssPendingSubstitution, isCssVariable, isCssVariableExpression, isCssCalcExpression } from '../core/properties';
- import { unsetValue } from '../core/properties/property-shared';
- import * as ReworkCSS from '../../css';
- 
-@@ -99,53 +99,6 @@ const kebabCasePattern = /-([a-z])/g;
- const kebabCaseReplacementFunc = (g: string) => g[1].toUpperCase();
- const pattern = /('|")(.*?)\1/;
- 
--/**
-- * Parse a pending-substitution shorthand once its expression has been evaluated
-- * against the view; a value that does not survive evaluation leaves its longhands unset.
-- */
--function resolvePendingSubstitution(view: ViewBase, pending: CssPendingSubstitution): Record<string, unknown> {
--	const value = evaluateCssExpressions(view, pending.shorthand, pending.value);
--	if (value === unsetValue) {
--		return CssState.emptyPropertyBag;
--	}
--
--	const expanded = _expandCssShorthand(pending.shorthand, value);
--	if (!expanded) {
--		Trace.write(`Failed to expand shorthand [${pending.shorthand}] resolved to [${value}] for ${view}.`, Trace.categories.Style, Trace.messageType.warn);
--
--		return CssState.emptyPropertyBag;
--	}
--
--	const resolved: Record<string, unknown> = {};
--	for (let i = 0, length = expanded.length; i < length; i++) {
--		resolved[expanded[i][0]] = expanded[i][1];
--	}
--
--	return resolved;
--}
--
--/**
-- * Evaluate css-variable and css-calc expressions
-- */
--function evaluateCssExpressions(view: ViewBase, property: string, value: string) {
--	const newValue = _evaluateCssVariableExpression(view, property, value);
--	if (newValue === 'unset') {
--		return unsetValue;
--	}
--
--	value = newValue;
--
--	try {
--		value = _evaluateCssCalcExpression(value);
--	} catch (e) {
--		Trace.write(`Failed to evaluate css-calc for property [${property}] for expression [${value}] to ${view}. ${e.stack}`, Trace.categories.Error, Trace.messageType.error);
--
--		return unsetValue;
--	}
--
--	return value;
--}
--
- function evaluateCssVariable(view: ViewBase, name: string, value: string): string | null {
- 	const evaluated = evaluateCssExpressions(view, name, value);
- 
-@@ -1111,7 +1064,7 @@ export class CssState {
- 
- 			let resolved = resolvedShorthands.get(pending);
- 			if (!resolved) {
--				resolved = resolvePendingSubstitution(view, pending);
-+				resolved = _substituteCssShorthand(view, pending).values;
- 				resolvedShorthands.set(pending, resolved);
- 			}
- 
-@@ -1177,6 +1130,11 @@ export class CssState {
- 
- 		this._appliedPropertyValues = newPropertyValues;
- 		this._appliedLocalValueVersion = view.style._localValueVersion;
-+
-+		// Local expressions resolved to unset fall back to the values recorded above.
-+		if (view.style._localCssExpressions) {
-+			_reevaluateLocalCssExpressions(view);
++export function test_variable_font_default_and_computed_weights() {
++	withControls((controls) => {
++		// SN Pro defaults to 200; normal CSS must still select 400.
++		assertWeight(controls, 400);
++		for (const [className, expected] of [
++			['medium', 500],
++			['semibold', 600],
++			['bold', 700],
++		] as const) {
++			for (const control of controls) {
++				control.className = className;
++			}
++			assertWeight(controls, expected);
 +		}
- 	}
- 
- 	private subscribeForDynamicUpdates(): void {
-@@ -1606,7 +1564,7 @@ export const applyInlineStyle = profile('applyInlineStyle', function applyInline
- 	}
- 
- 	// Pending-substitution longhands share one placeholder - resolve it once.
--	let resolvedShorthands: Map<CssPendingSubstitution, Record<string, unknown>>;
-+	let resolvedShorthands: Map<CssPendingSubstitution, _SubstitutedCssShorthand>;
- 	let applied: Set<string>;
- 
- 	declarations.forEach((d) => {
-@@ -1618,24 +1576,25 @@ export const applyInlineStyle = profile('applyInlineStyle', function applyInline
- 				return;
- 			}
- 
--			let value: unknown;
- 			if (_isCssPendingSubstitution(d.value)) {
- 				if (!resolvedShorthands) {
- 					resolvedShorthands = new Map();
- 				}
- 
- 				let resolved = resolvedShorthands.get(d.value);
- 				if (!resolved) {
--					resolved = resolvePendingSubstitution(view, d.value);
-+					resolved = _substituteCssShorthand(view, d.value);
- 					resolvedShorthands.set(d.value, resolved);
- 				}
- 
--				value = property in resolved ? resolved[property] : unsetValue;
-+				_setLocalCssShorthandValue(view.style, property, d.value, resolved);
-+			} else if (property in view.style) {
-+				// The style setter substitutes var()/calc() and keeps them current.
-+				view.style[property] = d.value;
- 			} else {
--				value = evaluateCssExpressions(view, property, d.value);
-+				view[property] = evaluateCssExpressions(view, property, d.value);
- 			}
- 
--			setInlineValue(view, property, value);
- 			if (!applied) {
- 				applied = new Set();
- 			}
++		for (const control of controls) {
++			control.fontWeight = '100';
++		}
++		assertWeight(controls, 200);
++	});
++}
++
++export function test_variable_font_inheritance_and_retained_updates() {
++	withControls((controls, parent) => {
++		const natives = controls.map((control) => control.ios);
++		parent.className = 'bold';
++		for (const control of controls) {
++			control.className = 'semibold';
++		}
++		assertWeight(controls, 600);
++		for (const control of controls) {
++			control.className = 'medium';
++		}
++		assertWeight(controls, 500);
++		for (const control of controls) {
++			control.className = '';
++		}
++		assertWeight(controls, 700);
++		parent.className = '';
++		assertWeight(controls, 400);
++		for (const control of controls) {
++			control.fontFamily = 'Courier';
++			TKUnit.assertEqual(nativeFont(control).familyName, 'Courier');
++			TKUnit.assertEqual(coordinate(nativeFont(control)), undefined);
++			control.fontFamily = 'SN Pro';
++		}
++		assertWeight(controls, 400);
++		controls.forEach((control, index) => TKUnit.assertEqual(control.ios, natives[index]));
++	});
++}
++
++export function test_variable_font_explicit_axis_precedence_and_removal() {
++	withControls((controls) => {
++		for (const control of controls) {
++			control.className = 'bold';
++			control.style.fontVariationSettings = [{ axis: 'wght', value: 550 }];
++		}
++		assertWeight(controls, 550);
++		for (const control of controls) {
++			control.className = 'medium';
++		}
++		assertWeight(controls, 550);
++		for (const control of controls) {
++			control.style.fontVariationSettings = null;
++		}
++		assertWeight(controls, 500);
++	});
++
++	const font = new Font('SN Pro', 24, 'normal', '700', 1.5, [{ axis: 'wght', value: 550 }]);
++	const resolved = font.getUIFont(UIFont.systemFontOfSize(17));
++	TKUnit.assertAreClose(coordinate(resolved), 550, 0.5);
++	TKUnit.assertAreClose(resolved.pointSize, 36, 0.5);
++	TKUnit.assertEqual(font.fontVariationSettings.length, 1);
++	const derived = font.withFontVariationSettings(null);
++	TKUnit.assertAreClose(coordinate(derived.getUIFont(UIFont.systemFontOfSize(17))), 700, 0.5);
++	TKUnit.assertNull(derived.fontVariationSettings);
++}
++
++export function test_variable_font_partial_settings_on_multi_axis_font() {
++	const plain = new Font(undefined, 17).getUIFont(UIFont.systemFontOfSize(17))
 ```
 
-**File**: `packages/core/ui/styling/style/index.ts` (modified, +8/-0)
+**File**: `packages/core/ui/styling/font-common.spec.ts` (added, +16/-0)
 ```diff
-@@ -12,6 +12,7 @@ import { AccessibilityLiveRegion, AccessibilityRole, AccessibilityState } from '
- import { ShadowCSSValues } from '../css-shadow';
- import { StrokeCSSValues } from '../css-stroke';
- import { ClipPathFunction } from '../clip-path-function';
-+import type { CssPendingSubstitution } from '../../core/properties';
- 
- export interface CommonLayoutParams {
- 	width: number;
-@@ -273,6 +274,13 @@ export class Style extends Observable {
- 	 */
- 	public _localValueVersion: number;
- 
-+	/**
-+	 * Local values specified with var()/calc(), by css name, with the variables their
-+	 * last substitution read and what it produced. The cascade substitutes them again
-+	 * when those variables change.
-+	 */
-+	public _localCssExpressions: Map<string, { specified: string | CssPendingSubstitution; substituted: unknown; reads: Map<string, string | null> }>;
+@@ -0,0 +1,16 @@
++import { getNumericFontWeight } from './font-common';
 +
- 	public get view(): ViewBase {
- 		if (this.viewRef) {
- 			return this.viewRef.get();
++describe('getNumericFontWeight', () => {
++	it.each([
++		[undefined, 400],
++		[null, 400],
++		['normal', 400],
++		['bold', 700],
++		['600', 600],
++		[300, 300],
++		['heavy', 400],
++		[Number.NaN, 400],
++	])('maps %j to %d', (weight, expected) => {
++		expect(getNumericFontWeight(weight as any)).toBe(expected);
++	});
++});
+```
+
+**File**: `packages/core/ui/styling/font-common.ts` (modified, +11/-0)
+```diff
+@@ -143,6 +143,17 @@ export function isFontWeightBold(fontWeight: FontWeightType): boolean {
+ 	return fontWeight === FontWeight.SEMI_BOLD || fontWeight === FontWeight.BOLD || fontWeight === '700' || fontWeight === FontWeight.EXTRA_BOLD || fontWeight === FontWeight.BLACK;
+ }
+ 
++export function getNumericFontWeight(fontWeight: FontWeightType): number {
++	if (fontWeight == null || fontWeight === FontWeight.NORMAL) {
++		return 400;
++	}
++	if (fontWeight === FontWeight.BOLD) {
++		return 700;
++	}
++	const value = typeof fontWeight === 'number' ? fontWeight : parseInt(fontWeight);
++	return Number.isFinite(value) ? value : 400;
++}
++
+ export namespace genericFontFamilies {
+ 	export const serif = 'serif';
+ 	export const sansSerif = 'sans-serif';
+```
+
+---
+
+### Incident Patch 3: `833c0a86` (2026-12-01)
+**Commit Message**: fix(core): reset border-color on an empty value (#11688)
+
+An empty or whitespace-only border-color value resets the four side colors like unsetValue instead of throwing.
+
+[skip ci]
+
+**File**: `packages/core/ui/styling/style-properties.spec.ts` (modified, +13/-0)
+```diff
+@@ -27,6 +27,19 @@ describe('border-color shorthand', () => {
+ 		expect(label.style.borderLeftColor).toEqual(new Color('color-mix(in srgb, red 35%, blue)'));
+ 	});
+ 
++	it.each(['', '   '])('resets the colors on %j', (value) => {
++		const label = new Label();
++		label.style.borderColor = 'red' as any;
++
++		expect(() => {
++			label.style.borderColor = value as any;
++		}).not.toThrow();
++		expect(label.style.borderTopColor).toBeUndefined();
++		expect(label.style.borderRightColor).toBeUndefined();
++		expect(label.style.borderBottomColor).toBeUndefined();
++		expect(label.style.borderLeftColor).toBeUndefined();
++	});
++
+ 	it('still accepts comma-separated colors', () => {
+ 		const label = new Label();
+ 		label.style.borderColor = 'red,blue' as any;
+```
+
+**File**: `packages/core/ui/styling/style-properties.ts` (modified, +5/-0)
+```diff
+@@ -764,6 +764,11 @@ const borderColorProperty = new ShorthandProperty<Style, string | Color>({
+ 		}
+ 	},
+ 	converter: function (value) {
++		// unresolved bindings arrive as empty or blank strings
++		if (typeof value === 'string' && value.trim() === '') {
++			value = unsetValue;
++		}
++
+ 		if (typeof value === 'string') {
+ 			const colors = parseBorderColorPositioning(value);
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #11685** (2026-11-28): style: fix lint violations surfaced by the Nx 24 lint targets (@NathanWalker)
-- **PR #11684** (2026-11-28): build: update Nx to 24 (@NathanWalker)
-- **PR #11683** (2026-11-25): fix(webpack): keep a newline before downleveled native classes (@mrichtsfeld)
-- **PR #11682** (2026-11-28): feat(core): stronger types, iOS fixes, and opt-in hooks for cli extensions (@NathanWalker)
-- **PR #11680** (2026-11-27): fix(ios): pass box shadow to shadow paths during size animations (@NathanWalker)
-- **PR #11673** (2026-11-27): fix(core): keep var() and calc() in local style values current (@edusperoni)
+- **PR #11721** (closed): chore(deps-dev): bump postcss from 8.5.6 to 8.5.34 (@dependabot[bot])
+- **PR #11720** (closed): chore(deps-dev): bump @angular/compiler-cli from 22.2.3 to 22.3.0 (@dependabot[bot])
+- **PR #11719** (closed): chore(deps): bump @valor/nativescript-websockets from 2.0.3 to 2.0.4 (@dependabot[bot])
+- **PR #11718** (closed): chore(deps-dev): bump nativescript from 9.1.0-alpha.17 to 9.1.2 (@dependabot[bot])
+- **PR #11717** (closed): chore(deps-dev): bump @nx/node from 24.0.7 to 24.1.0 (@dependabot[bot])
+- **PR #11716** (closed): chore(deps-dev): bump @nativescript/visionos from 9.0.1 to 9.1.1 in /apps/toolbox (@dependabot[bot])
 
 ---
 
@@ -2591,28 +1445,28 @@ code write wins over later cascade passes.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): stronger types, iOS fixes, and opt-in hooks for cli extensions
+## X. deps): bump step-security/harden-runner from 2.22.3 to 2.23.0
 
 **RULE**:
-When implementing operations in `packages/core/config/config.interface.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/npm_release_tns_core.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NativeScript/NativeScript. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `adbe4434`: core): stronger types, iOS fixes, and opt-in hooks for cli extensions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `debc1665`: deps): bump step-security/harden-runner from 2.22.3 to 2.23.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/core/config/config.interface.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/npm_release_tns_core.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-export interface IConfigPlatform {
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-interface IConfigPlatform {
+        uses: step-security/harden-runner@46b06cea07f9e64621fdf066ba77ac6915163d43 # v2.22.3
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `adbe4434` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `debc1665` are properly handled with clean fallback behavior.

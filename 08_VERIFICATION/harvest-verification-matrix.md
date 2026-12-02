@@ -15265,3 +15265,6 @@
 | `CYCLE-20261202-AWQM` | `2026-12-02T05:44:17.470Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11714` | Yes (`06379e5d...`) |
 | `CYCLE-20261202-OADJ` | `2026-12-02T05:54:41.671Z` | `autotrust/GEV-26B-Decide-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-nvfp4-learnings.md` | Yes (`c6ade85b...`) |
 | `CYCLE-20261202-OP5X` | `2026-12-02T05:55:00.837Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11715` | Yes (`a63e6e40...`) |
+| `CYCLE-20261202-0TOL` | `2026-12-02T06:04:26.565Z` | `SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings.md` | Yes (`60eed476...`) |
+| `CYCLE-20261202-0V7V` | `2026-12-02T06:04:28.555Z` | `str4d/rage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`102fd8e4...`) |
+| `CYCLE-20261202-0ZDC` | `2026-12-02T06:04:33.936Z` | `NativeScript/NativeScript` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11716` | Yes (`a174b44b...`) |

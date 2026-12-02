@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T05:55:07.866Z",
-  "total_records": 3135,
+  "last_updated": "2026-12-02T06:04:42.626Z",
+  "total_records": 3137,
   "domains": {
     "A": {
       "total": 30,
@@ -1910,7 +1910,7 @@
       ]
     },
     "H": {
-      "total": 762,
+      "total": 764,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2673,7 +2673,9 @@
         "DOM-H-8DE659EC",
         "DOM-H-A21967DF",
         "DOM-H-91A47097",
-        "DOM-H-918FF851"
+        "DOM-H-918FF851",
+        "domain_intelligence-technical-construction-intelligence-str4d-rage-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-str4d-rage-learnings-core-invariants"
       ]
     },
     "I": {
@@ -18629,8 +18631,8 @@
       "title": "Research & Knowledge Intelligence: SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-research-knowledge-intellig.md",
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-      "content_hash": "46e4e527e72d302eed39a81a986df98bf50f1ceb5885a38ee1ea1dd36aeece2c",
-      "created_at": "2026-11-30T21:16:57.254Z"
+      "content_hash": "477bb6cbabec33c7ad19449ffcae0a147615c4fd26f826e3ecc595a0b3c91910",
+      "created_at": "2026-12-02T06:04:26.910Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-",
@@ -18638,8 +18640,8 @@
       "title": "Research & Knowledge Intelligence: hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf-learnings-research-knowledg.md",
       "repository": "hf-sc117-qwen3.8-flash-next-gsq-rco-abliterated-gguf-learnings",
-      "content_hash": "f14f97410b67474e10bbb1c67294067b84ac5ddc6364a22e54d492de3c686679",
-      "created_at": "2026-11-30T21:17:13.462Z"
+      "content_hash": "c94c43f4f34155126e2f5a92067e02380b9d05e167bcaddee0c426c49cd3d0fd",
+      "created_at": "2026-12-02T06:04:40.664Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-aws-cdk-core-invariants",
@@ -20481,8 +20483,8 @@
       "title": "Architecture Intelligence: NativeScript/NativeScript Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nativescript-nativescript-architecture-intelligence-nativescript-nativescript-co.md",
       "repository": "NativeScript/NativeScript",
-      "content_hash": "bc9258d3dcbc80517cab582e9534274d743466122d92241452af48e547e078b7",
-      "created_at": "2026-11-27T10:16:51.002Z"
+      "content_hash": "6858a7d88f20e0840c5d0137737845dd37b2f6c0bbbdf9b573e321f48b9a0259",
+      "created_at": "2026-12-02T06:04:34.513Z"
     },
     "DOM-J-6AB1B121": {
       "record_id": "DOM-J-6AB1B121",
@@ -20547,8 +20549,8 @@
       "title": "Architecture Intelligence: nativescript-nativescript-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nativescript-nativescript-learnings-architecture-intelligence-nativescript-nativ.md",
       "repository": "nativescript-nativescript-learnings",
-      "content_hash": "7713a32ae4d7dbf30bcb8cb6d6a5815c235db9bcb0cf0aece2f6923c7c59677e",
-      "created_at": "2026-11-27T10:16:56.163Z"
+      "content_hash": "8cd068edd0836c892c1ea6931e94b72b117f9504922c868b6571d93888af9d52",
+      "created_at": "2026-12-02T06:04:42.626Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rook-rook-learnings-core-invariants",
@@ -53960,6 +53962,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-02T05:34:32.702Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-str4d-rage-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-str4d-rage-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: str4d/rage Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-str4d-rage-technical-construction-intelligence-str4d-rage-core-invariants.md",
+      "repository": "str4d/rage",
+      "content_hash": "d83a58542d9f84e234326dfeefb96aa3210c47b33b4e90a2f9174c008cc2f97d",
+      "created_at": "2026-12-02T06:04:29.220Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-str4d-rage-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-str4d-rage-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: str4d-rage-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-str4d-rage-learnings-technical-construction-intelligence-str4d-rage-learnings-co.md",
+      "repository": "str4d-rage-learnings",
+      "content_hash": "57d4f4bc40992d34098c7c13a3a5e91b99a2ac3b97c020e1397322447b61fe8d",
+      "created_at": "2026-12-02T06:04:39.788Z"
     }
   }
 }

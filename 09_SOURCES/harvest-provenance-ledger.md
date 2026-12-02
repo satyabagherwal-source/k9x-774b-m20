@@ -15298,3 +15298,6 @@ Every entry in this ledger must capture:
 | `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `9905c582` | Multi-dimensional audit evidence | 2026-12-02T05:44:17.474Z |
 | `learn-huggingface-autotrust-gev-26b-decide-nvfp4` | `https://huggingface.co/autotrust/GEV-26B-Decide-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-02T05:54:41.676Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `d5eee9d2` | Multi-dimensional audit evidence | 2026-12-02T05:55:00.842Z |
+| `learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf` | `https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF` | `hf-sc117-q` | Multi-dimensional audit evidence | 2026-12-02T06:04:26.570Z |
+| `learn-github-str4d-rage` | `https://github.com/str4d/rage` | `90d57f84` | Multi-dimensional audit evidence | 2026-12-02T06:04:28.560Z |
+| `learn-github-nativescript-nativescript` | `https://github.com/NativeScript/NativeScript` | `1a79ba86` | Multi-dimensional audit evidence | 2026-12-02T06:04:33.941Z |
