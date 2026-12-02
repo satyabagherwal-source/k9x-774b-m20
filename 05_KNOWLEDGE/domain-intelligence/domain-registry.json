@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T16:45:19.218Z",
+  "last_updated": "2026-12-02T16:55:04.380Z",
   "total_records": 3166,
   "domains": {
     "A": {
@@ -8981,8 +8981,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "d93d10218c1497bd84baeb5f52843546d06a62271a8be8e6a635c43f4542f703",
-      "created_at": "2026-12-02T15:55:36.605Z"
+      "content_hash": "4a0783f4f3bdf65a7943fe6b20ac18a15cd9517aece31f5e0ee79472c5d0d4ea",
+      "created_at": "2026-12-02T16:55:03.124Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9899,8 +9899,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "d4f1bb23745825c8c2e3b8ce98392845223a7f74216e9e3f6a013d40e5792b2d",
-      "created_at": "2026-12-02T16:25:51.713Z"
+      "content_hash": "dd37f8e18b4053485a5f10ab5270a445242f9871f1c0ebb26a39165055edf39d",
+      "created_at": "2026-12-02T16:55:01.962Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -53955,8 +53955,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "b57328b4f6417eb3953790c9d472c3e645cf78573d26d7539463a4fafa5eca71",
-      "created_at": "2026-12-02T16:45:17.275Z"
+      "content_hash": "6255fc8623f328627a44238af817819b85ae68b26fab0b4273c8465fbe849a67",
+      "created_at": "2026-12-02T16:55:04.380Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",
