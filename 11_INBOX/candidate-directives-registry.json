@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T10:20:31.059Z",
+  "last_updated": "2026-12-02T10:29:34.161Z",
   "directives": [
     {
       "id": "CD-001",
@@ -93848,6 +93848,46 @@
       "source_repo": "nats-io-nats.go",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-31FF75--fixed-deadlock-when-objresult-close-is-.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-HQSV",
+      "directive_title": "realloc moving sampled partition-1 allocations into partition 0.",
+      "source_repo": "google-tcmalloc-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HQSV-realloc-moving-sampled-partition-1-allocations-into-partition-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-HS29",
+      "directive_title": "run binary compression on the build host",
+      "source_repo": "goodrain-rainbond-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HS29-run-binary-compression-on-the-build-host.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-098357",
+      "directive_title": "realloc moving sampled partition-1 allocations into partition 0.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "google-tcmalloc",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-098357-realloc-moving-sampled-partition-1-alloc.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-FCFB59",
+      "directive_title": "run binary compression on the build host",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "goodrain-rainbond",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FCFB59-run-binary-compression-on-the-build-host.md",
       "staged_date": "2026-12-02"
     }
   ]

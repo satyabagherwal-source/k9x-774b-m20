@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T10:20:31.402Z",
+  "last_updated": "2026-12-02T10:29:34.388Z",
   "total_records": 3144,
   "domains": {
     "A": {
@@ -20403,8 +20403,8 @@
       "title": "Research & Knowledge Intelligence: pyannote/speaker-diarization-community-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-community-1-research-knowledge-intelligence-pyan.md",
       "repository": "pyannote/speaker-diarization-community-1",
-      "content_hash": "79b94b8a9cb8c0f9096d1b19f110ce9dba1646e6542d11e64fd1b7aa3444bec1",
-      "created_at": "2026-12-01T00:53:50.717Z"
+      "content_hash": "afaf7a46fb20f6ef6cca500e673b95e6020aec89deb1c0fac0cdf075f443b188",
+      "created_at": "2026-12-02T10:29:17.682Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-core-invariants",
@@ -20472,8 +20472,8 @@
       "title": "Research & Knowledge Intelligence: hf-pyannote-speaker-diarization-community-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-community-1-learnings-research-knowledge-intelli.md",
       "repository": "hf-pyannote-speaker-diarization-community-1-learnings",
-      "content_hash": "d307e4a3ff99f1ac5abddae9b9c74f0965325bf38c75403c989fcaad973c110d",
-      "created_at": "2026-12-01T00:54:13.431Z"
+      "content_hash": "cbdacebaf5c332dddd18f2934a3d9622fc6c4d8da081eb2ae42dff4f7d13426d",
+      "created_at": "2026-12-02T10:29:33.484Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-core-invar",
@@ -22828,8 +22828,8 @@
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "fe4641de1af7e8461472748ebcaba442c4769db89fd5e5c0144f7127e55fcb6b",
-      "created_at": "2026-12-01T15:58:24.443Z"
+      "content_hash": "789ac056b445ef742205f226172ad36cf4f42313e7b68e686eaeee4288517503",
+      "created_at": "2026-12-02T10:29:29.132Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -22897,8 +22897,8 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-learnings-technical-construction-intelligence-goodrain-rainbon.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "c463e551781c00ec1fc502615ba78470e526571c02e6479d341c809fa731a833",
-      "created_at": "2026-12-01T15:58:37.478Z"
+      "content_hash": "2783a0c073fd9413520a878b67828fc96d50abc85edef1bb3f5db326cfc94deb",
+      "created_at": "2026-12-02T10:29:34.388Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -40555,8 +40555,8 @@
       "title": "Architecture Intelligence: google/tcmalloc Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-google-tcmalloc-architecture-intelligence-google-tcmalloc-core-invariants.md",
       "repository": "google/tcmalloc",
-      "content_hash": "cd9817626a2605121b00a4500acf0ec275d9be868b42d832680318163ef74a39",
-      "created_at": "2026-11-22T17:22:02.780Z"
+      "content_hash": "ff79758808fdd0b14656bd0cc22b3a70454b1efdbffd73ad9848f22533665061",
+      "created_at": "2026-12-02T10:29:20.670Z"
     },
     "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-core-invariants",
@@ -40573,8 +40573,8 @@
       "title": "Architecture Intelligence: google-tcmalloc-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-google-tcmalloc-learnings-architecture-intelligence-google-tcmalloc-learnings-co.md",
       "repository": "google-tcmalloc-learnings",
-      "content_hash": "2351bcac0a5d07f663b5c4b45405df97760e0151e0d65b459bfcfa21ac57f281",
-      "created_at": "2026-11-22T17:22:13.865Z"
+      "content_hash": "4d924787592f3580960df16ad25101976c0f73f157d01985afc37cd1421debcf",
+      "created_at": "2026-12-02T10:29:32.803Z"
     },
     "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-meshtastic-meshtastic-android-learnings-core-invariants",

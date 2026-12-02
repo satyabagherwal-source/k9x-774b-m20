@@ -15366,3 +15366,6 @@ Every entry in this ledger must capture:
 | `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `8ea77b69` | Multi-dimensional audit evidence | 2026-12-02T10:18:22.729Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `b6f4283d` | Multi-dimensional audit evidence | 2026-12-02T10:18:28.077Z |
 | `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-02T10:20:24.469Z |
+| `learn-huggingface-pyannote-speaker-diarization-community-1` | `https://huggingface.co/pyannote/speaker-diarization-community-1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-02T10:29:17.424Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `f3e085da` | Multi-dimensional audit evidence | 2026-12-02T10:29:20.224Z |
+| `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `3e228ac5` | Multi-dimensional audit evidence | 2026-12-02T10:29:28.642Z |

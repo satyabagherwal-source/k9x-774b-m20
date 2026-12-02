@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T10:20:24.476Z",
-  "total_cycles_completed": 14533,
-  "total_learnings_persisted": 14533,
-  "total_rules_promoted": 12737,
+  "last_updated": "2026-12-02T10:29:28.646Z",
+  "total_cycles_completed": 14536,
+  "total_learnings_persisted": 14536,
+  "total_rules_promoted": 12739,
   "history": [
-    {
-      "timestamp": "2026-12-01T22:01:45.010Z",
-      "repository": "hashicorp/terraform",
-      "learningId": "learn-github-hashicorp-terraform",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T22:12:07.816Z",
-      "repository": "openai/gpt-oss-20b",
-      "learningId": "learn-huggingface-openai-gpt-oss-20b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T22:12:10.992Z",
-      "repository": "grpc/grpc-rust",
-      "learningId": "learn-github-grpc-grpc-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T22:12:17.779Z",
       "repository": "aquasecurity/trivy",
@@ -1403,6 +1382,27 @@
       "repository": "black-forest-labs/flux-3-image-klein",
       "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T10:29:17.429Z",
+      "repository": "pyannote/speaker-diarization-community-1",
+      "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T10:29:20.229Z",
+      "repository": "google/tcmalloc",
+      "learningId": "learn-github-google-tcmalloc",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T10:29:28.646Z",
+      "repository": "goodrain/rainbond",
+      "learningId": "learn-github-goodrain-rainbond",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -1555,8 +1555,8 @@
     "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-community-1",
     "sourceVersion": "hf-pyannote-speaker-diarization-community-1",
     "license": "Open-Source",
-    "contentHash": "62f7857e8357ecd877c8890f3b708f04c566ac0ad7cadcfb87263d07f2044538",
-    "lastHarvestedAt": "2026-12-01T00:53:50.464Z",
+    "contentHash": "25f157eb1b634a9aefb5f54877dfd4ba26a60205d8e8ddabab9e73f2b8ab0f60",
+    "lastHarvestedAt": "2026-12-02T10:29:17.424Z",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1"
   },
   "hf-meta-models-muse-spark-open-816b-a42b": {
@@ -2623,10 +2623,10 @@
     "repository": "goodrain/rainbond",
     "platform": "github",
     "sourceUrl": "https://github.com/goodrain/rainbond",
-    "sourceVersion": "94bf84ee",
+    "sourceVersion": "3e228ac5",
     "license": "NOASSERTION",
-    "contentHash": "56d510920e08de6c1c3dab25e723b0eae952153e4426f7d9778d2dd5c15ef7e6",
-    "lastHarvestedAt": "2026-12-01T15:58:23.713Z",
+    "contentHash": "98e29e825fc76105f9ab68149bec3f834852e0e79b9fe21c535f74f6b448ab7d",
+    "lastHarvestedAt": "2026-12-02T10:29:28.642Z",
     "learningId": "learn-github-goodrain-rainbond"
   },
   "bee-san-ciphey": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "58c01ab9",
+    "sourceVersion": "f3e085da",
     "license": "Apache-2.0",
-    "contentHash": "c65b7700ed11502002554e8322418275d877b557eac76358e04101a7bed681e5",
-    "lastHarvestedAt": "2026-12-01T00:34:31.631Z",
+    "contentHash": "ecbc2112eaccae27a4fe715119567ae05900f8910b0bf9dca5ff18c389eccea8",
+    "lastHarvestedAt": "2026-12-02T10:29:20.224Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {

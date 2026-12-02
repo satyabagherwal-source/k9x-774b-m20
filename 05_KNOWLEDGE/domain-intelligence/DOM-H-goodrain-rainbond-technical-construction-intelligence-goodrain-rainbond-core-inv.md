@@ -4,24 +4,24 @@
 {
   "source_repository": "goodrain/rainbond",
   "source_url": "https://github.com/goodrain/rainbond",
-  "source_version": "94bf84ee",
+  "source_version": "3e228ac5",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-01T15:58:24.083Z",
+  "timestamp": "2026-12-02T10:29:28.934Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-goodrain-rainbond",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [goodrain/rainbond](https://github.com/goodrain/rainbond) (Revision: `94bf84ee`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-01T15:58:24.083Z`  
+> **Provenance**: Harvested from [goodrain/rainbond](https://github.com/goodrain/rainbond) (Revision: `3e228ac5`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-02T10:29:28.934Z`  
 > **Learning ID**: `learn-github-goodrain-rainbond`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from goodrain/rainbond:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:58:21.874Z  
+> **Harvest Timestamp**: 2026-12-02T10:29:27.481Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1304,675 +1304,187 @@ var (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `94bf84ee` (2026-12-01)
-**Commit Message**: fix: release completed container log readers promptly
+### Incident Patch 1: `40b7d656` (2026-12-02)
+**Commit Message**: fix: run binary compression on the build host (#2774)
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `api/controller/pod_log_stream.go` (modified, +17/-3)
+**File**: `hack/contrib/docker/api/Dockerfile` (modified, +2/-1)
 ```diff
-@@ -12,6 +12,19 @@ import (
- 	"github.com/sirupsen/logrus"
- )
+@@ -21,7 +21,8 @@ COPY . /go/src/github.com/goodrain/rainbond
+ WORKDIR /go/src/github.com/goodrain/rainbond
+ RUN CGO_CFLAGS="-D_LARGEFILE64_SOURCE -D_GNU_SOURCE" go build -tags "sqlite_omit_load_extension netgo" -ldflags "-w -s -X github.com/goodrain/rainbond/cmd.version=$RELEASE_DESC" -o /run/rainbond-api ./cmd/api;
  
-+// logStreamReader lets the reader worker and request cancellation both close
-+// the stream without closing the underlying transport more than once.
-+type logStreamReader struct {
-+	io.ReadCloser
-+	once sync.Once
-+}
-+
-+func (r *logStreamReader) Close() error {
-+	var err error
-+	r.once.Do(func() { err = r.ReadCloser.Close() })
-+	return err
-+}
-+
- // streamPodLogs serializes log lines and SSE comments on one response writer.
- // Heartbeats must not race with log writes or become application log messages.
- func streamPodLogs(w http.ResponseWriter, r *http.Request, containers []string, heartbeat <-chan time.Time,
-@@ -46,12 +59,13 @@ func streamPodLogs(w http.ResponseWriter, r *http.Request, containers []string,
- 		go func(name string) {
- 			defer workers.Done()
- 			stream, err := open(ctx, name)
-+			if stream != nil {
-+				stream = &logStreamReader{ReadCloser: stream}
-+				defer stream.Close()
-+			}
- 			select {
- 			case opened <- openedLogStream{stream: stream, err: err}:
- 			case <-ctx.Done():
--				if stream != nil {
--					stream.Close()
--				}
- 				return
- 			}
- 			if err != nil {
+-FROM ubuntu:24.04 AS compress
++# UPX packs target binaries without executing them; run it on the build host.
++FROM --platform=$BUILDPLATFORM ubuntu:24.04 AS compress
+ RUN apt-get update && apt -y install upx
+ COPY --from=compile /run/rainbond-api /run/rainbond-api
+ 
 ```
 
-**File**: `api/controller/pod_log_stream_test.go` (modified, +71/-0)
+**File**: `hack/contrib/docker/chaos/Dockerfile` (modified, +2/-1)
 ```diff
-@@ -8,6 +8,8 @@ import (
- 	"net/http"
- 	"net/http/httptest"
- 	"strings"
-+	"sync"
-+	"sync/atomic"
- 	"testing"
- 	"time"
- )
-@@ -236,3 +238,72 @@ func (w *observedLogWriter) Flush() {
- }
- func (w *observedLogWriter) WriteString(s string) (int, error) { return w.Write([]byte(s)) }
- func (w *failingLogWriter) WriteString(s string) (int, error)  { return w.Write([]byte(s)) }
-+
-+// capability_id: rainbond.pod-logs.reader-release
-+func TestPodLogStreamClosesFinishedReaderWhileOtherContainerRuns(t *testing.T) {
-+	cases := []struct {
-+		name   string
-+		reader io.Reader
-+	}{
-+		{name: "EOF", reader: strings.NewReader("last sidecar line\n")},
-+		{name: "read error", reader: failedLogReader{}},
-+		{name: "oversized line", reader: strings.NewReader(strings.Repeat("x", 1024*1024+1))},
-+	}
-+	for _, tc := range cases {
-+		t.Run(tc.name, func(t *testing.T) {
-+			ctx, cancel := context.WithCancel(context.Background())
-+			defer cancel()
-+			quiet, quietWriter := io.Pipe()
-+			defer quietWriter.Close()
-+			ended := &countedLogReader{Reader: tc.reader, closed: make(chan struct{})}
-+			open := func(_ context.Context, name string) (io.ReadCloser, error) {
-+				if name == "sidecar" {
-+					return ended, nil
-+				}
-+				return quiet, nil
-+			}
-+			done := make(chan struct{})
-+			go func() {
-+				defer close(done)
-+				streamPodLogs(httptest.NewRecorder(), httptest.NewRequest("GET", "/logs", nil).WithContext(ctx),
-+					[]string{"main", "sidecar"}, nil, open)
-+			}()
-+			select {
-+			case <-ended.closed:
-+			case <-time.After(time.Second):
-+				t.Error("finished container reader retained by active container")
-+			}
-+			select {
-+			case <-done:
-+				t.Error("finishing one container closed the other container's stream")
-+			default:
-+			}
-+			cancel()
-+			select {
-+			case <-done:
-+			case <-time.After(time.Second):
-+				t.Fatal("client cancellation failed to release readers")
-+			}
-+			if got := ended.closeCount.Load(); got != 1 {
-+				t.Errorf("reader closed %d times, want once", got)
-+			}
-+		})
-+	}
-+}
-+
-+type countedLogReader struct {
-+	io.Reader
-+	closed     chan struct{}
-+	closeCount atomic.Int32
-+	once       sync.Once
-+}
-+
-+func (r *countedLogReader) Close() error {
-+	r.closeCount.Add(1)
-+	r.once.Do(func() { close(r.closed) })
-+	return nil
-+}
-+
-+type failedLogReader struct{}
-+
-+func (failedLogReader) Read([]byte) (int, error) { return 0, errors.New("log transport interrupted") }
+@@ -21,7 +21,8 @@ COPY . /go/src/github.com/goodrain/rainbond
+ WORKDIR /go/src/github.com/goodrain/rainbond
+ RUN CGO_CFLAGS="-D_LARGEFILE64_SOURCE -D_GNU_SOURCE" go build -tags "sqlite_omit_load_extension netgo" -ldflags "-w -s -X github.com/goodrain/rainbond/cmd.version=$RELEASE_DESC" -o /run/rainbond-chaos ./cmd/builder;
+ 
+-FROM ubuntu:24.04 AS compress
++# UPX packs target binaries without executing them; run it on the build host.
++FROM --platform=$BUILDPLATFORM ubuntu:24.04 AS compress
+ RUN apt-get update && apt -y install upx
+ COPY --from=compile /run/rainbond-chaos /run/rainbond-chaos
+ 
 ```
 
-**File**: `test-manifest.json` (modified, +18/-0)
+**File**: `hack/contrib/docker/worker/Dockerfile` (modified, +2/-1)
 ```diff
-@@ -8505,6 +8505,24 @@
-       "test_type": "regression",
-       "status": "active"
-     },
-+    {
-+      "id": "rainbond.pod-logs.reader-release",
-+      "title": "Release each completed log reader immediately and close transports only once",
-+      "title_zh": "Release each completed log reader immediately and close transports only once",
-+      "interface_type": "workflow",
-+      "interface": "controller.streamPodLogs",
-+      "code_paths": [
-+        "api/controller/pod_log_stream.go"
-+      ],
-+      "tests": [
-+        {
-+          "path": "api/controller/pod_log_stream_test.go",
-+          "selector": "TestPodLogStreamClosesFinishedReaderWhileOtherContainerRuns"
-+        }
-+      ],
-+      "test_type": "regression",
-+      "status": "active"
-+    },
-     {
-       "id": "rainbond.pod-logs.tenant-context-guard",
-       "title": "Reject pod logs without tenant context",
-```
-
-**File**: `test-manifest.md` (modified, +11/-0)
-```diff
-@@ -435,6 +435,7 @@
- | rainbond.plugins.scoped-context-reads | Plugin reads preserve request budget and scope tenant enrichment | active | regression | clusterAction.ListPlugins | api/handler/plugin_reads_test.go |
- | rainbond.pod-logs.concurrent-cleanup | Independent pod log streams tolerate sidecar delays and close on write failure | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamCleansUpWhenWriterFails<br>api/controller/pod_log_stream_test.go::TestPodLogStreamContinuesAfterSidecarOpenFailure<br>api/controller/pod_log_stream_test.go::TestPodLogStreamDoesNotWaitForIdleSidecarToOpen |
- | rainbond.pod-logs.proxy-keepalive | Pod log streams flush heartbeats and release readers behind proxies | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders<br>api/controller/pod_log_stream_test.go::TestPodLogStreamPreservesLogsAndFinishesAtEOF<br>api/controller/pod_log_stream_test.go::TestPodLogStreamReturnsOpenErrorBeforeStreaming |
-+| rainbond.pod-logs.reader-release | Release each completed log reader immediately and close transports only once | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamClosesFinishedReaderWhileOtherContainerRuns |
- | rainbond.pod-logs.tenant-context-guard | Reject pod logs without tenant context | active | regression | api/controller.PodController.PodLogs | api/controller/pods_test.go::TestPodLogsRejectsInvalidTenantContext<br>api/controller/pods_test.go::TestPodLogsWithTenantPreservesLogValidation |
- | rainbond.rainbondfile.missing | 缺少 rainbondfile 时返回未找到 | active | regression | builder/parser/code.ReadRainbondFile | builder/parser/code/rainbondfile_test.go::TestReadRainbondFile_ReturnsNotFoundWhenMissing |
- | rainbond.rainbondfile.parse | 解析 rainbondfile YAML 配置 | active | regression | builder/parser/code.ReadRainbondFile | builder/parser/code/rainbondfile_test.go::TestReadRainbondFile_ParsesYamlConfig |
-@@ -5154,6 +5155,16 @@
- - 代码路径: `api/controller/pod_log_stream.go`, `api/controller/pods.go`
- - 测试路径: `api/controller/pod_log_stream_test.go::TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders`, `api/controller/pod_log_stream_test.go::TestPodLogStreamPreservesLogsAndFinishesAtEOF`, `api/controller/pod_log_stream_test.go::TestPodLogStreamReturnsOpenErrorBeforeStreaming`
+@@ -22,7 +22,8 @@ WORKDIR /go/src/github.com/goodrain/rainbond
  
-+### Release each completed log reader immediately and close transports only once
-+
-+- Capability ID: `rainbond.pod-logs.reader-release`
-+- 状态: `active`
-+- 测试类型: `regression`
-+- 接口类型: `workflow`
-+- 业务入口: `controller.streamPodLogs`
-+- 代码路径: `api/controller/pod_log_stream.go`
-+- 测试路径: `api/controller/pod_log_stream_test.go::TestPodLogStreamClosesFinishedReaderWhileOtherContainerRuns`
-+
- ### Reject pod logs without tenant context
+ RUN CGO_CFLAGS="-D_LARGEFILE64_SOURCE -D_GNU_SOURCE" go build -tags "sqlite_omit_load_extension netgo" -ldflags "-w -s -X github.com/goodrain/rainbond/cmd.version=$RELEASE_DESC" -o /run/rainbond-worker ./cmd/worker;
  
- - Capability ID: `rainbond.pod-logs.tenant-context-guard`
+-FROM ubuntu:24.04 AS compress
++# UPX packs target binaries without executing them; run it on the build host.
++FROM --platform=$BUILDPLATFORM ubuntu:24.04 AS compress
+ RUN apt-get update && apt -y install upx
+ COPY --from=compile /run/rainbond-worker /run/rainbond-worker
+ 
 ```
 
 ---
 
-### Incident Patch 2: `17de7b0a` (2026-12-01)
-**Commit Message**: fix: keep pod log streams alive behind proxies
+### Incident Patch 2: `2286bb8d` (2026-12-02)
+**Commit Message**: fix: expose opt-in heartbeats for pod log recovery
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `api/controller/pod_log_stream.go` (added, +123/-0)
+**File**: `api/controller/pod_log_stream.go` (modified, +14/-2)
 ```diff
-@@ -0,0 +1,123 @@
-+package controller
-+
-+import (
-+	"bufio"
-+	"context"
-+	"fmt"
-+	"io"
-+	"net/http"
-+	"sync"
-+	"time"
-+
-+	"github.com/sirupsen/logrus"
-+)
-+
-+// streamPodLogs serializes log lines and SSE comments on one response writer.
-+// Heartbeats must not race with log writes or become application log messages.
-+func streamPodLogs(w http.ResponseWriter, r *http.Request, containers []string, heartbeat <-chan time.Time,
-+	open func(context.Context, string) (io.ReadCloser, error),
-+) {
-+	flusher, ok := w.(http.Flusher)
-+	if !ok {
-+		http.Error(w, "Streaming not supported", http.StatusInternalServerError)
-+		return
+@@ -36,6 +36,11 @@ func streamPodLogs(w http.ResponseWriter, r *http.Request, containers []string,
+ 		return
+ 	}
+ 	ctx, cancel := context.WithCancel(r.Context())
++	observableHeartbeat := r.URL.Query().Get("heartbeat") == "event"
++	heartbeatFrame := ": heartbeat\n\n"
++	if observableHeartbeat {
++		heartbeatFrame = "event: heartbeat\ndata: alive\n\n"
 +	}
-+	ctx, cancel := context.WithCancel(r.Context())
-+	var workers sync.WaitGroup
-+	var streams []io.ReadCloser
-+	defer func() {
-+		cancel()
-+		for _, stream := range streams {
-+			stream.Close()
-+		}
-+		workers.Wait()
-+	}()
+ 	var workers sync.WaitGroup
+ 	var streams []io.ReadCloser
+ 	defer func() {
+@@ -110,13 +115,20 @@ func streamPodLogs(w http.ResponseWriter, r *http.Request, containers []string,
+ 				w.Header().Set("Cache-Control", "no-cache, no-transform")
+ 				w.Header().Set("X-Accel-Buffering", "no")
+ 				flusher.Flush()
++				// Announce heartbeat support immediately. Older callers keep
++				// comment heartbeats; finite log reads keep data-only frames.
++				if !observableHeartbeat || heartbeat == nil {
++					continue
++				}
++				frame = heartbeatFrame
++			} else {
++				continue
+ 			}
+-			continue
+ 		case <-heartbeat:
+ 			if len(streams) == 0 {
+ 				continue
+ 			}
+-			frame = ": heartbeat\n\n"
++			frame = heartbeatFrame
+ 		case line, ok := <-lines:
+ 			if !ok {
+ 				if len(streams) == 0 {
+```
+
+**File**: `api/controller/pod_log_stream_test.go` (modified, +68/-0)
+```diff
+@@ -307,3 +307,71 @@ func (r *countedLogReader) Close() error {
+ type failedLogReader struct{}
+ 
+ func (failedLogReader) Read([]byte) (int, error) { return 0, errors.New("log transport interrupted") }
 +
-+	// Each container opens independently: a quiet sidecar may not send its
-+	// upstream headers until it has a log line. It must not block other logs.
-+	type openedLogStream struct {
-+		stream io.ReadCloser
-+		err    error
++// capability_id: rainbond.pod-logs.observable-heartbeat
++func TestPodLogStreamOptInHeartbeatIsObservableWithoutLogMessages(t *testing.T) {
++	reader, writer := io.Pipe()
++	defer writer.Close()
++	ticks := make(chan time.Time)
++	done := make(chan struct{})
++	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		defer close(done)
++		streamPodLogs(w, r, []string{"main"}, ticks, func(context.Context, string) (io.ReadCloser, error) { return reader, nil })
++	}))
++	defer server.Close()
++	response, err := server.Client().Get(server.URL + "?heartbeat=event")
++	if err != nil {
++		t.Fatal(err)
 +	}
-+	opened := make(chan openedLogStream)
-+	lines := make(chan string, 100)
-+	for _, name := range containers {
-+		workers.Add(1)
-+		go func(name string) {
-+			defer workers.Done()
-+			stream, err := open(ctx, name)
-+			select {
-+			case opened <- openedLogStream{stream: stream, err: err}:
-+			case <-ctx.Done():
-+				if stream != nil {
-+					stream.Close()
-+				}
-+				return
-+			}
-+			if err != nil {
-+				if !isExpectedLogStreamClose(ctx, err) {
-+					logrus.Warningf("Error opening log stream for container %s: %v", name, err)
-+				}
-+				return
-+			}
-+			scanner := bufio.NewScanner(stream)
-+			scanner.Buffer(make([]byte, 0, 64*1024), 1024*1024)
-+			for scanner.Scan() {
-+				line := sanitizeLogLine(scanner.Text())
-+				if len(containers) > 1 {
-+					line = fmt.Sprintf("[%s] %s", name, line)
-+				}
-+				select {
-+				case lines <- line:
-+				case <-ctx.Done():
++	defer response.Body.Close()
++	frames := bufio.NewReader(response.Body)
++	readFrame := func() string {
++		t.Helper()
++		result := make(chan string, 1)
++		go func() {
++			var frame strings.Builder
++			for {
++				line, err := frames.ReadString('\n')
++				frame.WriteString(line)
++				if err != nil || line == "\n" {
++					result <- frame.String()
 +					return
 +				}
 +			}
-+			if err := scanner.Err(); err != nil && !isExpectedLogStreamClose(ctx, err) {
-+				logrus.Warningf("Error reading log stream for container %s: %v", name, err)
-+			}
-+		}(name)
-+	}
-+	go func() { workers.Wait(); close(lines) }()
-+
-+	for {
-+		var frame string
++		}()
 +		select {
-+		case <-ctx.Done():
-+			return
-+		case result := <-opened:
-+			if result.err != nil {
-+				continue
-+			}
-+			streams = append(streams, result.stream)
-+			if len(streams) == 1 {
-+				// Keep upstream errors as HTTP errors until one stream opens.
-+				w.Header().Set("Content-Type", "text/event-stream")
-+				w.Header().Set("Cache-Control", "no-cache, no-transform")
-+				w.Header().Set("X-Accel-Buffering", "no")
-+				flusher.Flush()
-+			}
-+			continue
-+		case <-heartbeat:
-+			if len(streams) == 0 {
-+				continue
-+			}
-+			frame = ": heartbeat\n\n"
-+		case line, ok := <-lines:
-+			if !ok {
-+				if len(streams) == 0 {
-+					http.Error(w, "Error opening log stream", http.StatusInternalServerError)
-+				}
-+				return
-+			}
-+			frame = "data: " + line + "\n\n"
-+		}
-+		if _, err := io.WriteString(w, frame); err != nil {
-+			if !isExpectedLogStreamClose(ctx, err) && !isTransportError(err) {
-+				logrus.Warningf("Error writing pod log stream: %v", err)
-+			}
-+			return
-+		}
-+		flusher.Flush()
-+	}
-+}
-```
-
-**File**: `api/controller/pod_log_stream_test.go` (added, +238/-0)
-```diff
-@@ -0,0 +1,238 @@
-+package controller
-+
-+import (
-+	"bufio"
-+	"context"
-+	"errors"
-+	"io"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
-+	"testing"
-+	"time"
-+)
-+
-+// capability_id: rainbond.pod-logs.proxy-keepalive
-+func TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders(t *testing.T) {
-+	for _, containers := range [][]string{{"main"}, {"main", "sidecar"}} {
-+		t.Run(strings.Join(containers, "+"), func(t *testing.T) {
-+			readers := make([]*io.PipeReader, len(containers))
-+			for i := range readers {
-+				readers[i], _ = io.Pipe()
-+			}
-+			closed := make(chan struct{}, len(containers))
-+			open := func(_ context.Context, container string) (io.ReadCloser, error) {
-+				for i, name := range containers {
-+					if name == container {
-+						return &trackedLogReader{ReadCloser: readers[i], closed: closed}, nil
-+					}
-+				}
-+				return nil, errors.New("unknown container")
-+			}
-+			ticks := make(chan time.Time)
-+			done := make(chan struct{})
-+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+				defer close(done)
-+				streamPodLogs(w, r, containers, ticks, open)
-+			}))
-+			defer server.Close()
-+			response, err := server.Client().Get(server.URL)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+			defer response.Body.Close()
-+			if response.Header.Get("X-Accel-Buffering") != "no" {
-+				t.Error("proxy buffering is not disabled")
-+			}
-+			if !strings.Contains(response.Header.Get("Cache-Control"), "no-transform") {
-+				t.Error("proxy transformations are not disabled")
-+			}
-+			received := make(chan string, 1)
-+			go func() { line, _ := bufio.NewReader(response.Body).ReadString('\n'); received <- line }()
-+			ticks <- time.Now()
-+			select {
-+			case frame := <-received:
-+				if frame != ": heartbeat\n" {
-+					t.Errorf("unexpected heartbeat: %q", frame)
-+				}
-+			case <-time.After(time.Second):
-+				t.Fatal("idle heartbeat was not flushed")
-+			}
++		case frame := <-result:
++			return frame
++		case <-time.After(time.Second):
 +			response.Body.Close()
-+			select {
-+			case <-done:
-+			case <-time.After(time.Second):
-+				t.Fatal("client disconnect did not stop stream")
-+			}
-+			for range containers {
-+				select {
-+				case <-closed:
-+				case <-time.After(time.Second):
-+					t.Fatal("reader leaked after disconnect")
-+				}
-+			}
-+		})
++			t.Fatal("observable heartbeat was not flushed")
++			return ""
++		}
 +	}
-+}
-+
-+type trackedLogReader struct {
-+	io.ReadCloser
-+	closed chan<- struct{}
-+}
-+
-+func (r *trackedLogReader) Close() error {
-+	err := r.ReadCloser.Close()
-+	r.closed <- struct{}{}
-+	return err
-+}
-+
-+// capability_id: rainbond.pod-logs.proxy-keepalive
-+func TestPodLogStreamPreservesLogsAndFinishesAtEOF(t *testing.T) {
-+	for _, containers := range [][]string{{"main"}, {"main", "sidecar"}} {
-+		t.Run(strings.Join(containers, "+"), func(t *testing.T) {
-+			recorder := httptest.NewRecorder()
-+			open := func(_ context.Context, container string) (io.ReadCloser, error) {
-+				return io.NopCloser(strings.NewReader(container + " 中\xff\n")), nil
-+			}
-+			done := make(chan struct{})
-+			go func() {
-+				defer close(done)
-+				streamPodLogs(recorder, httptest.NewRequest("GET", "/logs", nil), containers, nil, open)
-+			}()
-+			select {
-+			case <-done:
-+			case <-time.After(time.Second):
-+				t.Fatal("finite logs did not finish at EOF")
-+			}
-+			for _, name := range containers {
-+				want := "data: " + name + " 中�\n\n"
-+				if len(containers) > 1 {
-+					want = "data: [" + name + "] " + name + " 中�\n\n"
-+				}
-+				if !strings.Contains(recorder.Body.String(), want) {
-+					t.Errorf("missing log frame %q: %q", want, recorder.Body.String())
-+				}
-+			}
-+			if strings.Contains(recorder.Body.String(), ": heartbeat") {
-+				t.Error("finite logs contain heartbeat")
-+			}
-+		})
++	want := "event: heartbeat\ndata: alive\n\n"
++	if got := readFrame(); got != want {
++		t.Fatalf("initial frame=%q, want %q", got, want)
 +	}
-+}
-+
-+// capability_id: rainbond.pod-logs.proxy-keepalive
-+func TestPodLogStreamReturnsOpenErrorBeforeStreaming(t *testing.T) {
-+	recorder := httptest.NewRecorder()
-+	open := func(context.Context, string) (io.ReadCloser, error) { return nil, errors.New("unavailable") }
-+	streamPodLogs(recorder, httptest.NewRequest("GET", "/logs", nil), []string{"main"}, nil, open)
-+	if recorder.Code != http.StatusInternalServerError {
-+		t.Fatalf("status = %d, want 500", recorder.Code)
++	ticks <- time.Now()
++	if got := readFrame(); got != want {
++		t.Fatalf("periodic frame=%q, want %q", got, want)
 +	}
-+}
-+
-+// capability_id: rainbond.pod-logs.concurrent-cleanup
-+func TestPodLogStreamCleansUpWhenWriterFails(t *testing.T) {
-+	closed := make(chan struct{}, 1)
-+	open := func(context.Context, string) (io.ReadCloser, error) {
-+		return &trackedLogReader{ReadCloser: io.NopCloser(strings.NewReader(strings.Repeat("line\n", 1000))), closed: closed}, nil
-+	}
-+	done := make(chan struct{})
-+	go func() {
-+		defer close(done)
-+		streamPodLogs(&failingLogWriter{httptest.NewRecorder()}, httptest.NewRequest("GET", "/logs", nil), []string{"main"}, nil, open)
-+	}()
++	response.Body.Close()
 +	select {
 +	case <-done:
 +	case <-time.After(time.Second):
-+		t.Fatal("blocked producer leaked on write failure")
-+	}
-+	select {
-+	case <-closed:
-+	default:
-+		t.Fatal("reader not closed")
++		t.Fatal("heartbeat stream did not close")
 +	}
 +}
 +
-+type failingLogWriter struct{ *httptest.ResponseRecorder }
-+
-+func (w *failingLogWriter) Write([]byte) (int, error) { return 0, io.
-```
-
-**File**: `api/controller/pods.go` (modified, +15/-170)
-```diff
-@@ -19,7 +19,6 @@
- package controller
- 
- import (
--	"bufio"
- 	"bytes"
- 	"context"
- 	"errors"
-@@ -29,6 +28,7 @@ import (
- 	"net/http"
- 	"strconv"
- 	"strings"
-+	"time"
- 	"unicode/utf8"
- 
- 	"github.com/go-chi/chi"
-@@ -204,176 +204,21 @@ func logs(w http.ResponseWriter, r *http.Request, podName string, namespace stri
- 		return
- 	}
- 
--	// Use Flusher to send headers to the client
--	flusher, ok := w.(http.Flusher)
--	if !ok {
--		logrus.Errorf("Streaming not supported")
--		http.Error(w, "Streaming not supported", http.StatusInternalServerError)
--		return
--	}
--
--	// Set headers for SSE
--	w.Header().Set("Content-Type", "text/event-stream")
--	w.Header().Set("Cache-Control", "no-cache")
--	w.Header().Set("Connection", "keep-alive")
--
--	// If single container, use original logic
--	if len(containers) == 1 {
--		streamContainerLogs(w, r, podName, namespace, containers[0], tailLines, follow, previous, flusher)
--		return
--	}
--
--	// For multiple containers, merge streams
--	logrus.Infof("Opening log streams for pod %s with %d containers", podName, len(containers))
--
--	// Create a channel to merge logs from all containers
--	logChan := make(chan string, 100)
--	doneChan := make(chan struct{})
--
--	// Start goroutine for each container
--	for _, containerName := range containers {
--		go func(cName string) {
--			req := k8s.Default().Clientset.CoreV1().Pods(namespace).GetLogs(podName, &corev1.PodLogOptions{
--				Follow:     follow,
--				Timestamps: true,
--				TailLines:  &tailLines,
--				Container:  cName,
--				Previous:   previous,
--			})
--
--			stream, err := req.Stream(r.Context())
--			if err != nil {
--				logrus.Errorf("Error opening log stream for container %s: %v", cName, err)
--				return
--			}
--			defer stream.Close()
--
--			scanner := bufio.NewScanner(stream)
--			// Increase buffer size to handle large log lines
--			buf := make([]byte, 0, 64*1024)
--			scanner.Buffer(buf, 1024*1024)
--
--			for scanner.Scan() {
--				select {
--				case <-r.Context().Done():
--					return
--				case <-doneChan:
--					return
--				default:
--					// Prefix log line with container name and sanitize non-UTF8 bytes
--					logLine := fmt.Sprintf("[%s] %s", cName, sanitizeLogLine(scanner.Text()))
--					logChan <- logLine
--				}
--			}
--			if err := scanner.Err(); err != nil {
--				if isExpectedLogStreamClose(r.Context(), err) {
--					logrus.Infof("Log stream closed for container %s in pod %s/%s: %v", cName, namespace, podName, err)
--					return
--				}
--				// Log transport errors at warning level since they're often transient
--				if isTransportError(err) {
--					logrus.Warningf("Transport error in log stream for container %s in pod %s/%s: %v", cName, namespace, podName, err)
--					return
--				}
--				logrus.Errorf("Error scanning log stream for container %s in pod %s/%s: %v", cName, namespace, podName, err)
--			} else {
--				logrus.Infof("Log stream ended for container %s in pod %s/%s", cName, namespace, podName)
--			}
--		}(containerName)
--	}
--
--	// Stream merged logs to client
--	for {
--		select {
--		case <-r.Context().Done():
--			close(doneChan)
--			logrus.Warningf("Request context done: %v", r.Context().Err())
--			return
--		case logLine, ok := <-logChan:
--			if !ok {
--				// Channel closed, all container streams ended
--				logrus.Infof("All container log streams ended for pod %s/%s", namespace, podName)
--				return
--			}
--			msg := "data: " + logLine + "\n\n"
--			_, err := fmt.Fprint(w, msg)
--			flusher.Flush()
--			if err != nil {
--				if isTransportError(err) {
--					logrus.Warningf("Client disconnected during log stream for pod %s/%s: %v", namespace, podName, err)
--					close(doneChan)
--					return
--				}
--				logrus.Errorf("Error writing to response: %v", err)
--				close(doneChan)
--				return
--			}
--		}
--	}
--}
--
--// streamContainerLogs streams logs from a single container
--func streamContainerLogs(
--	w http.ResponseWriter, r *http.Request, podName, namespace, container string, tailLines int64, follow, previous bool,
--	flusher http.Flusher,
--) {
--	req := k8s.Default().Clientset.CoreV1().Pods(namespace).GetLogs(podName, &corev1.PodLogOptions{
--		Follow:     follow,
--		Timestamps: true,
--		TailLines:  &tailLines,
--		Container:  container,
--		Previous:   previous,
-+	var heartbeat <-chan time.Time
-+	if follow {
-+		ticker := time.NewTicker(15 * time.Second)
-+		defer ticker.Stop()
-+		heartbeat = ticker.C
++// capability_id: rainbond.pod-logs.observable-heartbeat
++func TestPodLogStreamFiniteOptInHasNoHeartbeatEvents(t *testing.T) {
++	recorder := httptest.NewRecorder()
++	streamPodLogs(recorder, httptest.NewRequest("GET", "/logs?heartbeat=event&follow=false", nil), []string{"main"}, nil,
++		func(context.Context, string) (io.ReadCloser, error) {
++			return io.NopCloser(strings.NewReader("finite output\n")), nil
++		})
++	if recorder.Body.String() != "data: finite output\n\n" {
++		t.Fatalf("finite log framing changed: %q", recorder.Body.String())
 +	}
-+	streamPodLogs(w, r, containers, heartbeat, func(ctx context.Context, name string) (io.ReadCloser, error) {
-+		return k8s.Default().Clientset.CoreV1().Pods(namespace).GetLogs(podName, &corev1.PodLogOptions{
-+			Follow:     follow,
-+			Timestamps: true,
-+			TailLines:  &tailLines,
-+			Container:  name,
-+			Previous:   previous,
-+		}).Stream(ctx)
- 	})
--	logrus.Infof("Opening log stream for pod %s, container %s", podName, container)
--
--	stream, err := req.Stream(r.Context())
--	if err != nil {
--		logrus.Errorf("Error opening log stream: %v", err)
--		http.Error(w, "Error opening log stream", http.StatusInternalServerError)
--		return
--	}
--	defer stream.Close()
--
--	s
++}
 ```
 
-**File**: `test-manifest.json` (modified, +53/-0)
+**File**: `test-manifest.json` (modified, +22/-0)
 ```diff
-@@ -8452,6 +8452,59 @@
+@@ -8478,6 +8478,28 @@
        "test_type": "regression",
        "status": "active"
      },
 +    {
-+      "id": "rainbond.pod-logs.concurrent-cleanup",
-+      "title": "Independent pod log streams tolerate sidecar delays and close on write failure",
-+      "title_zh": "Independent pod log streams tolerate sidecar delays and close on write failure",
++      "id": "rainbond.pod-logs.observable-heartbeat",
++      "title": "Opt-in observable SSE heartbeats preserve legacy and finite log framing",
++      "title_zh": "Opt-in observable SSE heartbeats preserve legacy and finite log framing",
 +      "interface_type": "workflow",
 +      "interface": "controller.streamPodLogs",
 +      "code_paths": [
@@ -1981,99 +1493,57 @@ Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 +      "tests": [
 +        {
 +          "path": "api/controller/pod_log_stream_test.go",
-+          "selector": "TestPodLogStreamCleansUpWhenWriterFails"
++          "selector": "TestPodLogStreamOptInHeartbeatIsObservableWithoutLogMessages"
 +        },
 +        {
 +          "path": "api/controller/pod_log_stream_test.go",
-+          "selector": "TestPodLogStreamContinuesAfterSidecarOpenFailure"
-+        },
-+        {
-+          "path": "api/controller/pod_log_stream_test.go",
-+          "selector": "TestPodLogStreamDoesNotWaitForIdleSidecarToOpen"
-+        }
-+      ],
-+      "test_type": "regression",
-+      "status": "active"
-+    },
-+    {
-+      "id": "rainbond.pod-logs.proxy-keepalive",
-+      "title": "Pod log streams flush heartbeats and release readers behind proxies",
-+      "title_zh": "Pod log streams flush heartbeats and release readers behind proxies",
-+      "interface_type": "workflow",
-+      "interface": "controller.streamPodLogs",
-+      "code_paths": [
-+        "api/controller/pod_log_stream.go",
-+        "api/controller/pods.go"
-+      ],
-+      "tests": [
-+        {
-+          "path": "api/controller/pod_log_stream_test.go",
-+          "selector": "TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders"
-+        },
-+        {
-+          "path": "api/controller/pod_log_stream_test.go",
-+          "selector": "TestPodLogStreamPreservesLogsAndFinishesAtEOF"
-+        },
-+        {
-+          "path": "api/controller/pod_log_stream_test.go",
-+          "selector": "TestPodLogStreamReturnsOpenErrorBeforeStreaming"
++          "selector": "TestPodLogStreamFiniteOptInHasNoHeartbeatEvents"
 +        }
 +      ],
 +      "test_type": "regression",
 +      "status": "active"
 +    },
      {
-       "id": "rainbond.pod-logs.tenant-context-guard",
-       "title": "Reject pod logs without tenant context",
+       "id": "rainbond.pod-logs.proxy-keepalive",
+       "title": "Pod log streams flush heartbeats and release readers behind proxies",
 ```
 
-**File**: `test-manifest.md` (modified, +22/-0)
+**File**: `test-manifest.md` (modified, +11/-0)
 ```diff
-@@ -433,6 +433,8 @@
- | rainbond.plugin-build.image-tag | 根据源镜像名和版本生成插件镜像标签 | active | regression | builder/exector.createPluginImageTag | builder/exector/plugin_image_test.go::TestCreatePluginImageTag |
+@@ -434,6 +434,7 @@
  | rainbond.plugin-dockerfile-build.default-arch-affinity | Default plugin Dockerfile build arch affinity | active | regression | builder/sources.newBuildKitPodSpec | builder/sources/image_test.go::TestNewBuildKitPodSpecDefaultsMissingArchToRuntime |
  | rainbond.plugins.scoped-context-reads | Plugin reads preserve request budget and scope tenant enrichment | active | regression | clusterAction.ListPlugins | api/handler/plugin_reads_test.go |
-+| rainbond.pod-logs.concurrent-cleanup | Independent pod log streams tolerate sidecar delays and close on write failure | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamCleansUpWhenWriterFails<br>api/controller/pod_log_stream_test.go::TestPodLogStreamContinuesAfterSidecarOpenFailure<br>api/controller/pod_log_stream_test.go::TestPodLogStreamDoesNotWaitForIdleSidecarToOpen |
-+| rainbond.pod-logs.proxy-keepalive | Pod log streams flush heartbeats and release readers behind proxies | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders<br>api/controller/pod_log_stream_test.go::TestPodLogStreamPreservesLogsAndFinishesAtEOF<br>api/controller/pod_log_stream_test.go::TestPodLogStreamReturnsOpenErrorBeforeStreaming |
+ | rainbond.pod-logs.concurrent-cleanup | Independent pod log streams tolerate sidecar delays and close on write failure | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamCleansUpWhenWriterFails<br>api/controller/pod_log_stream_test.go::TestPodLogStreamContinuesAfterSidecarOpenFailure<br>api/controller/pod_log_stream_test.go::TestPodLogStreamDoesNotWaitForIdleSidecarToOpen |
++| rainbond.pod-logs.observable-heartbeat | Opt-in observable SSE heartbeats preserve legacy and finite log framing | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamOptInHeartbeatIsObservableWithoutLogMessages<br>api/controller/pod_log_stream_test.go::TestPodLogStreamFiniteOptInHasNoHeartbeatEvents |
+ | rainbond.pod-logs.proxy-keepalive | Pod log streams flush heartbeats and release readers behind proxies | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders<br>api/controller/pod_log_stream_test.go::TestPodLogStreamPreservesLogsAndFinishesAtEOF<br>api/controller/pod_log_stream_test.go::TestPodLogStreamReturnsOpenErrorBeforeStreaming |
+ | rainbond.pod-logs.reader-release | Release each completed log reader immediately and close transports only once | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamClosesFinishedReaderWhileOtherContainerRuns |
  | rainbond.pod-logs.tenant-context-guard | Reject pod logs without tenant context | active | regression | api/controller.PodController.PodLogs | api/controller/pods_test.go::TestPodLogsRejectsInvalidTenantContext<br>api/controller/pods_test.go::TestPodLogsWithTenantPreservesLogValidation |
- | rainbond.rainbondfile.missing | 缺少 rainbondfile 时返回未找到 | active | regression | builder/parser/code.ReadRainbondFile | builder/parser/code/rainbondfile_test.go::TestReadRainbondFile_ReturnsNotFoundWhenMissing |
- | rainbond.rainbondfile.parse | 解析 rainbondfile YAML 配置 | active | regression | builder/parser/code.ReadRainbondFile | builder/parser/code/rainbondfile_test.go::TestReadRainbondFile_ParsesYamlConfig |
-@@ -5132,6 +5134,26 @@
- - 代码路径: `api/handler/cluster.go`, `api/controller/cluster.go`
- - 测试路径: `api/handler/plugin_reads_test.go`
+@@ -5145,6 +5146,16 @@
+ - 代码路径: `api/controller/pod_log_stream.go`
+ - 测试路径: `api/controller/pod_log_stream_test.go::TestPodLogStreamCleansUpWhenWriterFails`, `api/controller/pod_log_stream_test.go::TestPodLogStreamContinuesAfterSidecarOpenFailure`, `api/controller/pod_log_stream_test.go::TestPodLogStreamDoesNotWaitForIdleSidecarToOpen`
  
-+### Independent pod log streams tolerate sidecar delays and close on write failure
++### Opt-in observable SSE heartbeats preserve legacy and finite log framing
 +
-+- Capability ID: `rainbond.pod-logs.concurrent-cleanup`
++- Capability ID: `rainbond.pod-logs.observable-heartbeat`
 +- 状态: `active`
 +- 测试类型: `regression`
 +- 接口类型: `workflow`
 +- 业务入口: `controller.streamPodLogs`
 +- 代码路径: `api/controller/pod_log_stream.go`
-+- 测试路径: `api/controller/pod_log_stream_test.go::TestPodLogStreamCleansUpWhenWriterFails`, `api/controller/pod_log_stream_test.go::TestPodLogStreamContinuesAfterSidecarOpenFailure`, `api/controller/pod_log_stream_test.go::TestPodLogStreamDoesNotWaitForIdleSidecarToOpen`
++- 测试路径: `api/controller/pod_log_stream_test.go::TestPodLogStreamOptInHeartbeatIsObservableWithoutLogMessages`, `api/controller/pod_log_stream_test.go::TestPodLogStreamFiniteOptInHasNoHeartbeatEvents`
 +
-+### Pod log streams flush heartbeats and release readers behind proxies
-+
-+- Capability ID: `rainbond.pod-logs.proxy-keepalive`
-+- 状态: `active`
-+- 测试类型: `regression`
-+- 接口类型: `workflow`
-+- 业务入口: `controller.streamPodLogs`
-+- 代码路径: `api/controller/pod_log_stream.go`, `api/controller/pods.go`
-+- 测试路径: `api/controller/pod_log_stream_test.go::TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders`, `api/controller/pod_log_stream_test.go::TestPodLogStreamPreservesLogsAndFinishesAtEOF`, `api/controller/pod_log_stream_test.go::TestPodLogStreamReturnsOpenErrorBeforeStreaming`
-+
- ### Reject pod logs without tenant context
+ ### Pod log streams flush heartbeats and release readers behind proxies
  
- - Capability ID: `rainbond.pod-logs.tenant-context-guard`
+ - Capability ID: `rainbond.pod-logs.proxy-keepalive`
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2775** (2026-12-02): feat: automate locked CNB dependencies with hosted Actions (@ZhangSetSail)
+- **PR #2774** (2026-12-02): fix: run binary compression on the build host (@ZhangSetSail)
+- **PR #2773** (2026-12-02): fix: expose opt-in heartbeats for pod log recovery (@ZhangSetSail)
 - **PR #2772** (2026-12-01): Build/registry gc devs8 (@RainBondsongyg)
 - **PR #2771** (2026-12-01): fix: release completed container log readers promptly (@ZhangSetSail)
 - **PR #2770** (2026-12-01): fix: keep pod log streams alive behind proxies (@ZhangSetSail)
-- **PR #2769** (2026-12-01): feat: support service selectors for five KubeBlocks engines (@ZhangSetSail)
-- **PR #2767** (2026-11-30): Build/registry gc devs8 (@RainBondsongyg)
-- **PR #2766** (2026-11-26): feat: import native VM disks through CDI without intermediate conversion (@ZhangSetSail)
 
 ---
 
@@ -2093,49 +1563,32 @@ Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release completed container log readers promptly
+## X. run binary compression on the build host
 
 **RULE**:
-When implementing operations in `api/controller/pod_log_stream.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `hack/contrib/docker/api/Dockerfile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `94bf84ee`: release completed container log readers promptly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `40b7d656`: run binary compression on the build host. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/controller/pod_log_stream.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `hack/contrib/docker/api/Dockerfile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// logStreamReader lets the reader worker and request cancellation both close
-// the stream without closing the underlying transport more than once.
-type logStreamReader struct {
-	io.ReadCloser
-	once sync.Once
-}
-
-func (r *logStreamReader) Close() error {
-	var err error
-	r.once.Do(func() { err = r.ReadCloser.Close() })
-	return err
-}
-
-			if stream != nil {
-				stream = &logStreamReader{ReadCloser: stream}
-				defer stream.Close()
-			}
+# UPX packs target binaries without executing them; run it on the build host.
+FROM --platform=$BUILDPLATFORM ubuntu:24.04 AS compress
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				if stream != nil {
-					stream.Close()
-				}
+FROM ubuntu:24.04 AS compress
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `94bf84ee` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `40b7d656` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

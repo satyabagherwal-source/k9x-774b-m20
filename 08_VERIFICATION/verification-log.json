@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-NY2A",
-    "timestamp": "2026-11-30T23:34:50.674Z",
-    "repository": "clockworklabs/SpacetimeDB",
-    "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "de4f6bfa1fd9e05db1874ea3fd789a623c96c499bf419632dc9f0f9ca099bbdc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-0KZ7",
-    "timestamp": "2026-11-30T23:44:40.243Z",
-    "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
-    "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
-    "contentHash": "088036754682ed67fc9faefd70044c6ae1991f48a24d5dcf2884a5ef47c50cab",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-0N7U",
-    "timestamp": "2026-11-30T23:44:43.146Z",
-    "repository": "oven-sh/bun",
-    "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "0fd7602d42e1bd2f872262848fdd02ecaba100f2036c0656f4451873fe597855",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-0VKE",
     "timestamp": "2026-11-30T23:44:53.966Z",
     "repository": "tursodatabase/turso",
@@ -7492,6 +7447,51 @@
     "contentHash": "6218aee66393f9b0346dcef8a25749606a6dbd5f2c0517b66c9f0d88c952c0ba",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-HF58",
+    "timestamp": "2026-12-02T10:29:17.420Z",
+    "repository": "pyannote/speaker-diarization-community-1",
+    "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
+    "contentHash": "25f157eb1b634a9aefb5f54877dfd4ba26a60205d8e8ddabab9e73f2b8ab0f60",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-HHB0",
+    "timestamp": "2026-12-02T10:29:20.220Z",
+    "repository": "google/tcmalloc",
+    "learningId": "learn-github-google-tcmalloc",
+    "contentHash": "ecbc2112eaccae27a4fe715119567ae05900f8910b0bf9dca5ff18c389eccea8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-HNSU",
+    "timestamp": "2026-12-02T10:29:28.638Z",
+    "repository": "goodrain/rainbond",
+    "learningId": "learn-github-goodrain-rainbond",
+    "contentHash": "98e29e825fc76105f9ab68149bec3f834852e0e79b9fe21c535f74f6b448ab7d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

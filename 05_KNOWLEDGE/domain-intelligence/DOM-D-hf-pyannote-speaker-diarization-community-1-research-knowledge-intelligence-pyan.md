@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/pyannote/speaker-diarization-community-1",
   "source_version": "hf-pyannote-speaker-diarization-community-1",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T00:53:50.717Z",
+  "timestamp": "2026-12-02T10:29:17.681Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-pyannote-speaker-diarization-community-1",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pyannote/speaker-diarization-community-1](https://huggingface.co/pyannote/speaker-diarization-community-1) (Revision: `hf-pyannot`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T00:53:50.717Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T10:29:17.681Z`  
 > **Learning ID**: `learn-huggingface-pyannote-speaker-diarization-community-1`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/pyannote/speaker-diarization-community-1](https://huggingface.co/pyannote/speaker-diarization-community-1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T00:53:49.704Z  
+> **Harvest Timestamp**: 2026-12-02T10:29:16.726Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: automatic-speech-recognition
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 4688260 downloads | 5416 likes
+- **Stars / Engagement**: 4767945 downloads | 5500 likes
 
 ---
 

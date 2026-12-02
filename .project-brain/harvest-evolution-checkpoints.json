@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T10:20:32.003Z",
+  "last_updated": "2026-12-02T10:29:34.762Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T03:15:48.355Z",
@@ -153,7 +153,7 @@
       "staged_for_review": 1
     },
     "google-tcmalloc-learnings.md": {
-      "processed_at": "2026-12-01T00:34:44.734Z",
+      "processed_at": "2026-12-02T10:29:32.214Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2858,7 +2858,7 @@
       "staged_for_review": 0
     },
     "hf-pyannote-speaker-diarization-community-1-learnings.md": {
-      "processed_at": "2026-12-01T00:54:13.149Z",
+      "processed_at": "2026-12-02T10:29:33.204Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -3038,7 +3038,7 @@
       "staged_for_review": 0
     },
     "goodrain-rainbond-learnings.md": {
-      "processed_at": "2026-12-01T15:58:36.389Z",
+      "processed_at": "2026-12-02T10:29:33.704Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4238,7 +4238,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6843,
+  "total_dossiers_evaluated": 6846,
   "total_canonical_promoted": 674,
-  "total_staged_for_review": 5106
+  "total_staged_for_review": 5108
 }

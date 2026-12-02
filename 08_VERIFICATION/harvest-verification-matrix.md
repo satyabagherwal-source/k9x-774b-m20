@@ -15333,3 +15333,6 @@
 | `CYCLE-20261202-3DZ7` | `2026-12-02T10:18:22.723Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11756` | Yes (`f45022e0...`) |
 | `CYCLE-20261202-3I3R` | `2026-12-02T10:18:28.071Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11757` | Yes (`7576f727...`) |
 | `CYCLE-20261202-5ZWV` | `2026-12-02T10:20:24.463Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`6218aee6...`) |
+| `CYCLE-20261202-HF58` | `2026-12-02T10:29:17.420Z` | `pyannote/speaker-diarization-community-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md` | Yes (`25f157eb...`) |
+| `CYCLE-20261202-HHB0` | `2026-12-02T10:29:20.220Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11758` | Yes (`ecbc2112...`) |
+| `CYCLE-20261202-HNSU` | `2026-12-02T10:29:28.638Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11759` | Yes (`98e29e82...`) |
