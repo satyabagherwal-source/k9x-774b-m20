@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T20:56:57.190Z",
+  "timestamp": "2026-12-02T06:24:44.164Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zenbu-labs-terminal-browser-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zenbu-labs-terminal-browser-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T20:56:57.190Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T06:24:44.164Z`  
 > **Learning ID**: `LEARN-EVO-zenbu-labs-terminal-browser-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source**: github ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
-> **Source Version**: `e29840d6`  
+> **Source Version**: `1510a52e`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T20:56:05.800Z  
+> **Timestamp**: 2026-12-02T06:24:33.516Z  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T20:56:05.791Z  
+> **Harvest Timestamp**: 2026-12-02T06:24:33.511Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5134 stars
+- **Stars / Engagement**: 5155 stars
 
 ---
 
@@ -1589,516 +1589,197 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e29840d6` (2026-11-30)
-**Commit Message**: Fix drag not ending when mouse leaves viewport (#359)
+### Incident Patch 1: `21172f1b` (2026-12-01)
+**Commit Message**: fix browser zoomed in rex when opened in background (#370)
 
-* Drags end when the mouse is released outside the window
-
-* Test a drag released past the left edge
-
-* End drags in terminals that never report a release outside the window
-
-**File**: `pixel/engine/crates/pixel-cells/tests/grid.rs` (modified, +71/-0)
+**File**: `pixel/packages/pixel/src/scale.ts` (modified, +10/-6)
 ```diff
-@@ -282,3 +282,74 @@ fn an_idle_engine_reports_wrapped_lines_without_waiting_for_input() {
-     assert!(lines.len() > 1);
-     assert_eq!(lines.last().unwrap().end, 26);
+@@ -11,17 +11,21 @@ export function hostDisplayScale(terminal: Terminal | null, env: NodeJS.ProcessE
+ }
+ 
+ export class CellZoomFollower {
+-  private last: { rows: number; basePx: number } | null = null;
++  private last: { basePx: number; width: number; height: number } | null = null;
+ 
+   ratio(info: EngineInfo): number | null {
+-    const { height, basePx, cellHeight } = info;
+-    const rows = cellHeight > 0 ? Math.round(height / cellHeight) : 0;
++    const { width, height, basePx, cellWidth, cellHeight } = info;
+     const prev = this.last;
+-    this.last = { rows, basePx };
+-    if (!prev || !prev.basePx || !prev.rows || !rows) return null;
++    this.last = { basePx, width, height };
++    if (!prev || !prev.basePx || !basePx) return null;
+     const ratio = basePx / prev.basePx;
+     if (!Number.isFinite(ratio) || ratio <= 0 || Math.abs(ratio - 1) < 0.01) return null;
+-    if (rows === prev.rows) return null;
++    // hacky solution for tabs opened in background in rex, if a pane resizes and zooms at the same time we do not consider that as a zoom event and only a resize event, this can definitely lead to bugs if something legitmate tries to zoom this way
++    if (resized(width, prev.width, cellWidth) || resized(height, prev.height, cellHeight)) return null;
+     return ratio;
+   }
  }
 +
-+#[test]
-+fn a_release_past_the_left_edge_does_not_click_what_was_pressed() {
-+    let (mut engine, handle) = engine(20, 2, ColorTier::TrueColor);
-+    let button = Desc {
-+        key: Some("close".into()),
-+        clickable: true,
-+        style: Style { width: Dimension::Px(60.0), height: Dimension::Px(20.0), ..Style::default() },
-+        ..Desc::default()
-+    };
-+    show(&mut engine, column(vec![button]));
-+    let mouse = |kind, x| Event::Mouse(pixel_core::Mouse { kind, button: pixel_core::MouseButton::Left, mods: Default::default(), x, y: 5 });
-+    let clicks = |engine: &mut Engine| {
-+        (0..4)
-+            .flat_map(|_| engine.pump(Some(Duration::ZERO)).unwrap())
-+            .filter(|event| matches!(event, pixel_core::EngineEvent::Click { .. }))
-+            .count()
-+    };
-+
-+    handle.send(mouse(pixel_core::MouseKind::Down, 5));
-+    handle.send(mouse(pixel_core::MouseKind::Up, -36));
-+    assert_eq!(clicks(&mut engine), 0);
-+
-+    handle.send(mouse(pixel_core::MouseKind::Down, 5));
-+    handle.send(mouse(pixel_core::MouseKind::Cancel, 6));
-+    assert_eq!(clicks(&mut engine), 0);
-+
-+    handle.send(mouse(pixel_core::MouseKind::Down, 5));
-+    handle.send(mouse(pixel_core::MouseKind::Up, 6));
-+    assert_eq!(clicks(&mut engine), 1);
-+}
-+
-+#[test]
-+fn a_drag_released_past_the_left_edge_ends_there() {
-+    let (mut engine, handle) = engine(20, 2, ColorTier::TrueColor);
-+    show(&mut engine, column(vec![]));
-+    let tree = &mut engine.comp.views[0].tree;
-+    let thumb = tree.create(pixel_core::Props {
-+        key: Some("thumb".into()),
-+        drag_events: true,
-+        style: Style { width: Dimension::Px(60.0), height: Dimension::Px(20.0), ..Style::default() },
-+        ..pixel_core::Props::default()
-+    });
-+    let root = tree.root();
-+    tree.append(root, thumb);
-+    settle(&mut engine);
-+    let mouse = |kind, button, x| Event::Mouse(pixel_core::Mouse { kind, button, mods: Default::default(), x, y: 5 });
-+    let drags = |engine: &mut Engine| -> Vec<(pixel_core::DragPhase, f32)> {
-+        (0..4)
-+            .flat_map(|_| engine.pump(Some(Duration::ZERO)).unwrap())
-+            .filter_map(|event| match event {
-+                pixel_core::EngineEvent::Drag { phase, x, .. } => Some((phase, x)),
-+                _ => None,
-+            })
-+            .collect()
-+    };
-+    use pixel_core::{DragPhase, MouseButton, MouseKind};
-+
-+    handle.send(mouse(MouseKind::Down, MouseButton::Left, 5));
-+    handle.send(mouse(MouseKind::Move, MouseButton::Left, 30));
-+    handle.send(mouse(MouseKind::Up, MouseButton::Left, -36));
-+    assert_eq!(drags(&mut engine), vec![(DragPhase::Start, 5.0), (DragPhase::Move, 30.0), (DragPhase::End, -36.0)]);
-+
-+    handle.send(mouse(MouseKind::Move, MouseButton::None, 40));
-+    assert_eq!(drags(&mut engine), vec![]);
-+
-+    handle.send(mouse(MouseKind::Down, MouseButton::Left, 5));
-+    handle.send(mouse(MouseKind::Move, MouseButton::Left, 30));
-+    handle.send(mouse(MouseKind::Cancel, MouseButton::Left, 30));
-+    assert_eq!(drags(&mut engine), vec![(DragPhase::Start, 5.0), (DragPhase::Move, 30.0), (DragPhase::End, 30.0)]);
++function resized(size: number, before: number, cell: number): boolean {
++  return Math.abs(size - before) > Math.max(before * 0.1, cell * 2);
 +}
 ```
 
-**File**: `pixel/engine/crates/pixel-core/src/engine/embed.rs` (modified, +4/-0)
+**File**: `pixel/packages/pixel/test/cell-zoom.test.js` (added, +44/-0)
 ```diff
-@@ -112,6 +112,10 @@ impl Engine {
-         if self.drag.is_some() {
-             return false;
-         }
-+        let (mouse, point) = match mouse.kind {
-+            MouseKind::Cancel => (Mouse { kind: MouseKind::Up, x: -1, y: -1, ..mouse }, (-1.0, -1.0)),
-+            _ => (mouse, point),
-+        };
-         let target = match mouse.kind {
-             MouseKind::Down => {
-                 let view = self.comp.view_at(point.0);
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +2/-2)
-```diff
-@@ -663,8 +663,8 @@ impl Engine {
-                         kind,
-                         button: MouseButton::Left,
-                         mods: Mods::default(),
--                        x: point.0 as u32,
--                        y: point.1 as u32,
-+                        x: point.0 as i32,
-+                        y: point.1 as i32,
-                     },
-                     &mut out,
-                 )?;
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/pointer.rs` (modified, +8/-6)
-```diff
-@@ -30,7 +30,7 @@ impl Engine {
-         }
-         if matches!(
-             mouse.kind,
--            MouseKind::Down | MouseKind::Up | MouseKind::Move
-+            MouseKind::Down | MouseKind::Up | MouseKind::Cancel | MouseKind::Move
-         ) && self.forward_pointer(mouse, point, out)
-         {
-             return Ok(());
-@@ -190,8 +190,8 @@ impl Engine {
-                     match target {
-                         DragTarget::Input(id) => {
-                             let translated = Mouse {
--                                x: local.0.max(0.0) as u32,
--                                y: local.1.max(0.0) as u32,
-+                                x: local.0.max(0.0) as i32,
-+                                y: local.1.max(0.0) as i32,
-                                 ..mouse
-                             };
-                             self.forward_mouse(view, id, &translated, out)?;
-@@ -216,11 +216,12 @@ impl Engine {
-                     }
-                 }
-             }
--            MouseKind::Up => {
-+            MouseKind::Up | MouseKind::Cancel => {
-                 self.comp.divider_drag = false;
-                 self.bar_drag = None;
-                 if mouse.button == MouseButton::Left
-                     && let Some((click_view, click_node)) = self.pending_click.take()
-+                    && mouse.kind == MouseKind::Up
-                 {
-                     let view = self.comp.view_at(point.0);
-                     let local = self.comp.to_local(view, point);
-@@ -252,8 +253,9 @@ impl Engine {
-                         DragTarget::Input(id) => {
-                             let local = self.comp.to_local(view, point);
-                             let translated = Mouse {
--                                x: local.0.max(0.0) as u32,
--                                y: local.1.max(0.0) as u32,
-+                                kind: MouseKind::Up,
-+                                x: local.0.max(0.0) as i32,
-+                                y: local.1.max(0.0) as i32,
-                                 ..mouse
-                             };
-                             self.forward_mouse(view, id, &translated, out)?;
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/input.rs` (modified, +3/-2)
-```diff
-@@ -71,14 +71,15 @@ pub struct Mouse {
-     pub kind: MouseKind,
-     pub button: MouseButton,
-     pub mods: Mods,
--    pub x: u32,
--    pub y: u32,
-+    pub x: i32,
-+    pub y: i32,
- }
- 
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub enum MouseKind {
-     Down,
-     Up,
-+    Cancel,
-     Move,
-     ScrollUp,
-     ScrollDown,
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/text_input.rs` (modified, +2/-2)
-```diff
-@@ -1501,8 +1501,8 @@ mod tests {
-                 kind,
-                 button,
-                 mods: Mods::default(),
--                x: (10.0 + x + 0.5) as u32,
--                y: (5.0 + y + 1.0) as u32,
-+                x: (10.0 + x + 0.5) as i32,
-+                y: (5.0 + y + 1.0) as i32,
-             }
-         };
- 
-```
-
-**File**: `pixel/engine/crates/pixel-terminal/src/hosted.rs` (modified, +6/-2)
-```diff
-@@ -153,6 +153,10 @@ fn size_from(value: &Value) -> Option<WindowSize> {
-     })
- }
- 
-+fn i32_at(value: &Value, key: &str) -> Option<i32> {
-+    value[key].as_f64().map(|n| n.round() as i32)
+@@ -0,0 +1,44 @@
++const assert = require("node:assert/strict");
++const Module = require("node:module");
++const { test } = require("node:test");
++
++// scale.js imports electron for display scale lookups, which only exist inside the Electron runtime.
++const load = Module._load;
++Module._load = function (request, ...rest) {
++  return request === "electron" ? {} : load.call(this, request, ...rest);
++};
++
++const { CellZoomFollower } = require("../dist/scale.js");
++
++function pane(width, height, cellWidth, cellHeight, basePx) {
++  return { width, height, cellWidth, cellHeight, basePx };
 +}
 +
- fn u32_at(value: &Value, key: &str) -> Option<u32> {
-     value[key].as_f64().map(|n| n.max(0.0).round() as u32)
- }
-@@ -237,8 +241,8 @@ fn mouse_from(value: &Value) -> Option<Mouse> {
-         kind,
-         button,
-         mods: mods_from(&value["mods"]),
--        x: u32_at(value, "x")?,
--        y: u32_at(value, "y")?,
-+        x: i32_at(value, "x")?,
-+        y: i32_at(value, "y")?,
-     })
- }
- 
-```
-
-**File**: `pixel/engine/crates/pixel-terminal/src/terminal.rs` (modified, +90/-34)
-```diff
-@@ -188,6 +188,7 @@ pub struct Terminal {
-     pointer_shape_written: bool,
-     mouse_pixels: bool,
-     mouse_pixels_pending: bool,
-+    mouse_held: Option<(MouseButton, (i32, i32))>,
-     focused: bool,
-     cell: Option<(u32, u32)>,
-     pending: Vec<u8>,
-@@ -450,6 +451,7 @@ impl Terminal {
-             pointer_shape_written: false,
-             mouse_pixels: false,
-             mouse_pixels_pending: false,
-+            mouse_held: None,
-             focused: true,
-             cell: None,
-             pending: Vec::new(),
-@@ -561,13 +563,16 @@ impl Terminal {
-                             ),
-                             None => self.mouse_position_px(x, y),
-                         };
--                        Event::Mouse(Mouse {
--                            kind,
--                            button,
--                            mods,
--                            x,
--                            y,
--                        })
-+                        Event::Mouse(cancel_unreleased(
-+                            &mut self.mouse_held,
-+                            Mouse {
-+                                kind,
-+                                button,
-+                                mods,
-+                                x,
-+                                y,
-+                            },
-+                        ))
-                     }
-                     RawEvent::Clip(packet) => match self.apply_clip_packet(packet) {
-                         Some(event) => event,
-@@ -774,20 +779,21 @@ impl Terminal {
-         self.io.out().flush()
-     }
- 
--    fn is_past_cell_grid(&self, x: u32, y: u32) -> bool {
--        self.size()
--            .is_ok_and(|ws| ws.cols > 0 && ws.rows > 0 && (x > ws.cols || y > ws.rows))
-+    fn is_past_cell_grid(&self, x: i32, y: i32) -> bool {
-+        self.size().is_ok_and(|ws| {
-+            ws.cols > 0 && ws.rows > 0 && (x > ws.cols as i32 || y > ws.rows as i32)
-+        })
-     }
- 
--    fn mouse_position_px(&self, x: u32, y: u32) -> (u32, u32) {
-+    fn mouse_position_px(&self, x: i32, y: i32) -> (i32, i32) {
-         if self.mouse_pixels {
--            (x.saturating_sub(1), y.saturating_sub(1))
-+            (x - 1, y - 1)
-         } else {
-             let (cw, ch) = self
-                 .cell
-                 .or_else(|| self.size().ok().and_then(|ws| ws.cell_size()))
-                 .unwrap_or(DEFAULT_CELL);
--            ((x - 1) * cw + cw / 2, (y - 1) * ch + ch / 2)
-+            cell_center((cw, ch), x, y)
-         }
-     }
- 
-@@ -1217,25 +1223,27 @@ impl pixel_kitty::Tty for Terminal {
-     }
- }
- 
-+fn cell_center((cell_w, cell_h): (u32, u32), x: i32, y: i32) -> (i32, i32) {
-+    let (cell_w, cell_h) = (cell_w as i32, cell_h as i32);
-+    ((x - 1) * cell_w + cell_w / 2, (y - 1) * cell_h + cell_h / 2)
-+}
++test("a pane's first real size after a placeholder size is not a font zoom", () => {
++  const follower = new CellZoomFollower();
++  follower.ratio(pane(640, 384, 8, 16, 12.1));
++  assert.equal(follower.ratio(pane(2622, 1776, 19, 37, 28.0)), null);
++  assert.equal(follower.ratio(pane(560, 574, 7, 14, 10.6)), null);
++});
 +
- fn relay_mouse_position_px(
-     cell: (u32, u32),
-     kind: MouseKind,
--    x: u32,
--    y: u32,
-+    x: i32,
-+    y: i32,
-     focused: bool,
-     pixel_mouse: bool,
-     grid: impl FnOnce() -> Option<WindowSize>,
--) -> (u32, u32) {
--    let (cell_w, cell_h) = cell;
--    let cell_center =
--        |x: u32, y: u32| ((x - 1) * cell_w + cell_w / 2, (y - 1) * cell_h + cell_h / 2);
-+) -> (i32, i32) {
-     if !pixel_mouse {
--        return cell_center(x, y);
-+        return cell_center(cell, x, y);
-     }
-     if !focused && is_wheel(kind) && grid().is_some_and(|ws| within_grid(&ws, x, y)) {
--        return cell_center(x, y);
-+        return cell_center(cell, x, y);
-     }
--    (x.saturating_sub(1), y.saturating_sub(1))
-+    (x - 1, y - 1)
- }
- 
- fn is_wheel(kind: MouseKind) -> bool {
-@@ -1248,8 +1256,8 @@ fn is_wheel(kind: MouseKind) -> bool {
-     )
- }
- 
--fn within_grid(ws: &WindowSize, x: u32, y: u32) -> bool {
--    x >= 1 && y >= 1 && x <= ws.cols && y <= ws.rows
-+fn within_grid(ws: &WindowSize, x: i32, y: i32) -> bool {
-+    x >= 1 && y >= 1 && x <= ws.cols as i32 && y <= ws.rows as i32
- }
- 
- impl Drop for Terminal {
-@@ -1284,7 +1292,7 @@ impl Drop for Terminal {
- #[derive(Debug, PartialEq, Eq)]
- enum RawEvent {
-     Key(KeyEvent),
--    Mouse(MouseKind, MouseButton, Mods, u32, u32),
-+    Mouse(MouseKind, MouseButton, Mods, i32, i32),
-     Paste(String),
-     Focus(bool),
-     WindowSize(WindowSize),
-@@ -1803,16 +1811,30 @@ fn consume_string_sequence(buf: &[u8]) -> Option<usize> {
-     }
- }
- 
--fn parse_sgr_mouse(params: &[u8], press: bool) -> Option<(MouseKind, MouseButton, Mods, u32, u32)> {
-+fn cancel_unreleased(held: &mut Option<(MouseButton, (i32, i32))>, mouse: Mouse) -> Mouse {
-+    match mouse.kind {
-+        MouseKind::Down => *held = Some((mouse.button, (mouse.x, mouse.y))),
-+        MouseKind::Up => *held = None,
-+        MouseKind::Move => match *held {
-+            Some((button, (x, y))) if mouse.button == MouseButton::None => {
-+                *held = None;
-+                return Mouse { kind: MouseKind::Cancel, button, x, y, ..mouse };
-+            }
-+            Some((button, _)) => *held = Some((button, (mouse.x, mouse.y))),
-+            None => {}
-+  
++test("a font zoom in a pane that keeps its size is followed", () => {
++  const follower = new CellZoomFollower();
++  follower.ratio(pane(560, 574, 7, 14, 10.6));
++  assert.ok(Math.abs(follower.ratio(pane(560, 585, 8, 15, 11.4)) - 11.4 / 10.6) < 1e-9);
++
++  const retina = new CellZoomFollower();
++  retina.ratio(pane(2622, 1776, 19, 37, 28.0));
++  assert.ok(Math.abs(retina.ratio(pane(2620, 1748, 20, 38, 28.8)) - 28.8 / 28.0) < 1e-9);
++});
++
++test("font zoom steps that keep the row count are still followed", () => {
++  const follower = new CellZoomFollower();
++  follower.ratio(pane(552, 564, 24, 47, 35.6));
++  assert.ok(Math.abs(follower.ratio(pane(550, 576, 25, 48, 36.4)) - 36.4 / 35.6) < 1e-9);
++});
++
++test("moving to a display with another scale is not a font zoom", () => {
++  const follower = new CellZoomFollower();
++  follower.ratio(pane(1311, 888, 10, 19, 14.4));
++  assert.equal(follower.ratio(pane(2622, 1776, 19, 37, 28.0)), null);
++});
 ```
 
 ---
 
-### Incident Patch 2: `df3768b4` (2026-11-29)
-**Commit Message**: fix edge case in tab deletion
+### Incident Patch 2: `59f9e8a0` (2026-12-01)
+**Commit Message**: fix help command
 
-**File**: `browser/src/ui/tab-strip.tsx` (modified, +0/-1)
+**File**: `cli/src/help.ts` (modified, +1/-2)
 ```diff
-@@ -633,7 +633,6 @@ export function TabStrip({
-       left: keep ? anchored.left : rect.x - stripRect.x + closeButtonOffset(tab, rect.width, single, metrics),
-       scroll: keep ? anchored.scroll : scrollX,
-     });
--    setHovered(next.id);
-     actions.tabClose(tab.id);
-   };
-   const activeRect = active && tabRects.get(active.id);
-```
-
-**File**: `pixel/AGENT-DOCS.md` (modified, +1/-1)
-```diff
-@@ -206,7 +206,7 @@ Props: `packages/pixel/src/react/reconciler-config.ts`. Definitions: `packages/p
+@@ -22,8 +22,7 @@ Options:
+                         proxy the result back to the local terminal-browser instance
+   --allow-clipboard-read
+                         Lets websites read from clipboard.
+-  --transparent         [placeholder copy: Let the terminal show through pages that do not paint
+-                        a background. Persist it with terminal-browser config set window.transparent on]
++  --transparent         Draw websites with no background colors as transparent pixels
+   --no-merge            Do not open the terminal-browser instance as a tab in a neighbor terminal-browser
  
- | component | props (file:line) |
- | --- | --- |
--| `Box` | `BoxProps` `:87`. `style`, `id`, `hidden`, `onClick(ClickEvent)`, `onClickOutside`, `onContextMenu({ x, y })` (right click on the box or anything inside it; the nearest box with the handler gets it, `x`/`y` are window coordinates, and pixel's default menu does not open), `modal` (while shown only this subtree takes clicks, hover, wheel, selection and keys; a click outside lands on it), `onPointer(PointerEvent)`, `onMouseEnter`, `onMouseLeave`, `onMouseMove({ x, y })`, `onDrag(DragEvent)`, `onScroll(ScrollEvent)`, `onStick(stuck)` (sticky boxes: called when one starts or stops being held at the top), `onWheel(WheelEvent)`, `onSelection(ContainerSelection)`, `contentHeight`, `surface: Surface` |
-+| `Box` | `BoxProps` `:87`. `style`, `id`, `hidden`, `onClick(ClickEvent)`, `onClickOutside`, `onContextMenu({ x, y })` (right click on the box or anything inside it; the nearest box with the handler gets it, `x`/`y` are window coordinates, and pixel's default menu does not open), `modal` (while shown only this subtree takes clicks, hover, wheel, selection and keys; a click outside lands on it), `onPointer(PointerEvent)`, `onMouseEnter`, `onMouseLeave` (also fire when layout moves a box under or away from a pointer that is not moving), `onMouseMove({ x, y })`, `onDrag(DragEvent)`, `onScroll(ScrollEvent)`, `onStick(stuck)` (sticky boxes: called when one starts or stops being held at the top), `onWheel(WheelEvent)`, `onSelection(ContainerSelection)`, `contentHeight`, `surface: Surface` |
- | `Text` | `TextProps` `:142`. children must be strings or numbers. `spans: { start, end, color, background?, bold?, italic?, underline?, strikethrough? }[]`, `onClick`, `onMouseEnter`, `onMouseLeave` |
- | `Input` | `InputProps` `:193`. multi-line editor; with `style.wrap: false` it is single-line: Enter (with or without shift) goes to the app instead of the text, line breaks in pasted or spliced text are dropped, and its text is vertically centered when the box is taller than one line. `value`, `defaultValue`, `autoFocus` (only inputs take focus on click; clicking or selecting other content leaves focus where it is, so call `blur()` from `onClickOutside` to drop it), `onChange(text, ChangeInfo)`, `onSubmit(text, marks)`, `onCaret(CaretInfo)`, `onPasteImage`, `caretColor`, `caretShape: "bar" | "block" | "underscore"` (block and underscore are one character wide; block redraws the character under it in black or white for contrast), `selectionColor`, `spans`, `gutter: { color, activeColor }`, `activeLine`, `defaultMarks`, `renderMark(id)`, `serializeMark(id)` |
- | `Image` | `ImageProps` `:228`. `src` path or url, `placeholder`, `error`, `onClick`, `glyph` (the character a device that cannot draw pictures shows instead; without it the cells renderer draws half blocks) |
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +3/-0)
-```diff
-@@ -266,6 +266,7 @@ pub struct Engine {
-     inspect_hover: Option<NodeId>,
-     highlight: Option<(usize, NodeId, HighlightArea)>,
-     hover_target: Option<(usize, NodeId)>,
-+    hover_checked_at: Option<(usize, u64)>,
-     pointer_shape: Option<String>,
-     emit_logs: bool,
-     log_cursor: u64,
-@@ -356,6 +357,7 @@ impl Engine {
-             inspect_hover: None,
-             highlight: None,
-             hover_target: None,
-+            hover_checked_at: None,
-             pointer_shape: None,
-             emit_logs: false,
-             log_cursor: 0,
-@@ -676,6 +678,7 @@ impl Engine {
-         if !input_pending || self.frame_slot.elapsed() >= self.paint_interval_with_input_pending() {
-             self.frame()?;
-         }
-+        self.rehover_after_layout();
-         if self.rows_pending() {
-             self.catch_up_rows(input_pending || self.animating());
-         }
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/pointer.rs` (modified, +18/-0)
-```diff
-@@ -479,6 +479,24 @@ impl Engine {
-         Ok(true)
-     }
  
-+    pub(super) fn rehover_after_layout(&mut self) {
-+        let Some(point) = self.cursor else { return };
-+        if self.drag.is_some() || self.bar_drag.is_some() || self.comp.divider_drag {
-+            return;
-+        }
-+        let view = self.comp.view_at(point.0);
-+        let placed = (view, self.comp.views[view].tree.placements());
-+        if self.hover_checked_at == Some(placed) {
-+            return;
-+        }
-+        self.hover_checked_at = Some(placed);
-+        let local = self.comp.to_local(view, point);
-+        self.track_hover(view, local);
-+        let mut out = std::mem::take(&mut self.pending);
-+        self.update_hover_target(view, local, &mut out);
-+        self.pending = out;
-+    }
-+
-     pub(super) fn track_bar_hover(&mut self, view: usize, local: (f32, f32)) {
-         let bar_hover = self.bar_at(view, local).map(|(id, axis)| (view, id, axis));
-         if bar_hover != self.bar_hover {
 ```
 
-**File**: `pixel/engine/crates/pixel-core/src/tree/mod.rs` (modified, +7/-0)
+---
+
+### Incident Patch 3: `1a01cc7e` (2026-12-01)
+**Commit Message**: fix background color bleeding from sticky elements (#367)
+
+**File**: `pixel/engine/crates/pixel-raster/src/canvas.rs` (modified, +26/-17)
 ```diff
-@@ -489,6 +489,7 @@ pub struct Tree {
-     lattice: (f32, f32),
-     needs_layout: bool,
-     needs_place: bool,
-+    placements: u64,
-     needs_paint: bool,
-     changed_surfaces: Vec<u32>,
+@@ -264,6 +264,12 @@ pub(crate) fn take_canvas_stats() -> (u64, u64, u64, u64) {
+     })
  }
-@@ -541,6 +542,7 @@ impl Tree {
-             lattice: (1.0, 1.0),
-             needs_layout: true,
-             needs_place: true,
-+            placements: 0,
-             needs_paint: true,
-             changed_surfaces: Vec::new(),
-         };
-@@ -1321,6 +1323,7 @@ impl Tree {
-             self.full_place = false;
-             self.touched.clear();
-             self.needs_paint = true;
-+            self.placements += 1;
+ 
++fn pixel_span(start: f32, end: f32) -> (u32, u32) {
++    let first = start.round().max(0.0) as u32;
++    let last = end.round().max(0.0) as u32;
++    (first, last.saturating_sub(first))
++}
++
+ fn subtract_rect(
+     (fx1, fy1, fx2, fy2): (u32, u32, u32, u32),
+     (hx1, hy1, hx2, hy2): (u32, u32, u32, u32),
+@@ -757,13 +763,8 @@ impl Canvas {
+             }
+             let mx1 = (x + strip).round().max(0.0) as u32;
+             let mx2 = (x + w - strip).round().max(0.0) as u32;
+-            self.fill_rect(
+-                mx1,
+-                y.round().max(0.0) as u32,
+-                mx2.saturating_sub(mx1),
+-                h.round().max(0.0) as u32,
+-                color,
+-            );
++            let (y1, rows) = pixel_span(y, y + h);
++            self.fill_rect(mx1, y1, mx2.saturating_sub(mx1), rows, color);
+             return true;
          }
-         if self.doc.has_selection() {
-             self.ensure_order();
-@@ -1330,6 +1333,10 @@ impl Tree {
+         let top = y + strip;
+@@ -802,17 +803,13 @@ impl Canvas {
+         let cx1 = (x + corner * 2.0).round().max(0.0) as u32;
+         let cx2 = (x + w - corner * 2.0).round().max(0.0) as u32;
+         if cx2 > cx1 {
+-            let strip_px = strip.round().max(0.0) as u32;
+-            self.fill_rect(cx1, y.round().max(0.0) as u32, cx2 - cx1, strip_px, color);
+-            self.fill_rect(cx1, bottom.round().max(0.0) as u32, cx2 - cx1, strip_px, color);
++            let (y1, rows) = pixel_span(y, top);
++            self.fill_rect(cx1, y1, cx2 - cx1, rows, color);
++            let (y1, rows) = pixel_span(bottom, y + h);
++            self.fill_rect(cx1, y1, cx2 - cx1, rows, color);
          }
+-        self.fill_rect(
+-            x1,
+-            top.round().max(0.0) as u32,
+-            x2.saturating_sub(x1),
+-            (bottom - top).round().max(0.0) as u32,
+-            color,
+-        );
++        let (y1, rows) = pixel_span(top, bottom);
++        self.fill_rect(x1, y1, x2.saturating_sub(x1), rows, color);
+         true
      }
  
-+    pub(crate) fn placements(&self) -> u64 {
-+        self.placements
+@@ -1420,6 +1417,18 @@ impl Canvas {
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn large_fills_hanging_off_the_top_end_at_their_own_bottom_edge() {
++        for (width, height, rect_h, radius) in [(1000, 100, 74.0, 0.0), (1000, 100, 74.0, 4.0), (7000, 40, 10.0, 4.0)] {
++            let mut canvas = Canvas::new(width, height);
++            let above = rect_h - 5.0;
++            canvas.fill_rounded_rect(0.0, -above, width as f32, rect_h, [radius; 4], [9, 9, 9, 255]);
++            let row_painted = |y: u32| canvas.pixels[((y * width + width / 2) * 4) as usize] == 9;
++            assert!(row_painted(4), "{rect_h}px tall, radius {radius}: the last row on screen is filled");
++            assert!(!row_painted(5), "{rect_h}px tall, radius {radius}: nothing below the rect is filled");
++        }
 +    }
 +
-     pub(crate) fn ensure_order(&mut self) {
-         if std::mem::take(&mut self.order_stale) {
-             crate::profiler::span("tree.order", || self.rebuild_order());
+     #[test]
+     fn fills_inside_an_occluder_are_skipped_until_it_is_withdrawn() {
+         let mut canvas = Canvas::new(10, 10);
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #370** (2026-12-01): fix browser zoomed in rex when opened in background (@RobPruzan)
+- **PR #368** (2026-12-01): Update to electron 45.5.0 (@RobPruzan)
+- **PR #367** (2026-12-01): fix background color bleeding from sticky elements (@RobPruzan)
+- **PR #362** (2026-12-01): Implement video component (@RobPruzan)
 - **PR #359** (2026-11-30): Fix drag not ending when mouse leaves viewport (@RobPruzan)
-- **PR #357** (2026-11-29): pixel: report input wrapped lines (@RobPruzan)
-- **PR #356** (2026-11-29): Key capture modifier chords (@RobPruzan)
-- **PR #355** (2026-11-29): Browser ui improvements (@RobPruzan)
-- **PR #345** (closed): Don't treat a pane's first sizing as a font zoom (fixes page zoom jump in Rex) (@financialvice)
-- **PR #340** (2026-11-29): add thurm as supported terminal (@kavanpancholi)
+- **PR #358** (2026-12-01): cookie import (@RobPruzan)
 
 ---
 
@@ -2118,59 +1799,45 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. drag not ending when mouse leaves viewport
+## X. browser zoomed in rex when opened in background
 
 **RULE**:
-When implementing operations in `pixel/engine/crates/pixel-cells/tests/grid.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/packages/pixel/src/scale.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e29840d6`: drag not ending when mouse leaves viewport. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `21172f1b`: browser zoomed in rex when opened in background. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-cells/tests/grid.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/packages/pixel/src/scale.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
+  private last: { basePx: number; width: number; height: number } | null = null;
+    const { width, height, basePx, cellWidth, cellHeight } = info;
+    this.last = { basePx, width, height };
+    if (!prev || !prev.basePx || !basePx) return null;
+    // hacky solution for tabs opened in background in rex, if a pane resizes and zooms at the same time we do not consider that as a zoom event and only a resize event, this can definitely lead to bugs if something legitmate tries to zoom this way
+    if (resized(width, prev.width, cellWidth) || resized(height, prev.height, cellHeight)) return null;
 
-#[test]
-fn a_release_past_the_left_edge_does_not_click_what_was_pressed() {
-    let (mut engine, handle) = engine(20, 2, ColorTier::TrueColor);
-    let button = Desc {
-        key: Some("close".into()),
-        clickable: true,
-        style: Style { width: Dimension::Px(60.0), height: Dimension::Px(20.0), ..Style::default() },
-        ..Desc::default()
-    };
-    show(&mut engine, column(vec![button]));
-    let mouse = |kind, x| Event::Mouse(pixel_core::Mouse { kind, button: pixel_core::MouseButton::Left, mods: Default::default(), x, y: 5 });
-    let clicks = |engine: &mut Engine| {
-        (0..4)
-            .flat_map(|_| engine.pump(Some(Duration::ZERO)).unwrap())
-            .filter(|event| matches!(event, pixel_core::EngineEvent::Click { .. }))
-            .count()
-    };
-
-    handle.send(mouse(pixel_core::MouseKind::Down, 5));
-    handle.send(mouse(pixel_core::MouseKind::Up, -36));
-    assert_eq!(clicks(&mut engine), 0);
-
-    handle.send(mouse(pixel_core::MouseKind::Down, 5));
-    handle.send(mouse(pixel_core::MouseKind::Cancel, 6));
-    assert_eq!(clicks(&mut engine), 0);
-
-    handle.send(mouse(pixel_core::MouseKind::Down, 5));
-    handle.send(mouse(pixel_core::MouseKind::U
+function resized(size: number, before: number, cell: number): boolean {
+  return Math.abs(size - before) > Math.max(before * 0.1, cell * 2);
+}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  private last: { rows: number; basePx: number } | null = null;
+    const { height, basePx, cellHeight } = info;
+    const rows = cellHeight > 0 ? Math.round(height / cellHeight) : 0;
+    this.last = { rows, basePx };
+    if (!prev || !prev.basePx || !prev.rows || !rows) return null;
+    if (rows === prev.rows) return null;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e29840d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `21172f1b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

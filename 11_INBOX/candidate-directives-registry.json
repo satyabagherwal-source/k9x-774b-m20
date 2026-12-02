@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T06:15:24.027Z",
+  "last_updated": "2026-12-02T06:24:45.811Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-OUCS",
+      "id": "CD-QYGI",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-OUCS-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-QYGI-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -93013,6 +93013,35 @@
       "source_repo": "gardener-gardener",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-03EBF0--spec-networks-blockcidrs-field-path-in-.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-QXAF",
+      "directive_title": "browser zoomed in rex when opened in background",
+      "source_repo": "zenbu-labs-terminal-browser-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-QXAF-browser-zoomed-in-rex-when-opened-in-background.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-473D2F",
+      "directive_title": "browser zoomed in rex when opened in background",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zenbu-labs-terminal-browser",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-473D2F-browser-zoomed-in-rex-when-opened-in-bac.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-FD449F",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FD449F-bump-version-number.md",
       "staged_date": "2026-12-02"
     }
   ]

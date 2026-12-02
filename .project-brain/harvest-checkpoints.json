@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T06:15:17.870Z",
+  "last_updated": "2026-12-02T06:24:34.783Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -11001,14 +11001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "60781f5901acb5b0079d249507b2cf6fc61e84f7b7cc1dfdf654b7bc379403ea",
-      "verified_at": "2026-11-30T20:56:07.560Z",
+      "content_hash": "e7f5df136e666e433f1e9195cb109f99ccd0c540ad88daff8e8c82e15db05993",
+      "verified_at": "2026-12-02T06:24:34.782Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T20:56:07.560Z"
+      "last_updated": "2026-12-02T06:24:34.782Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",
@@ -20541,14 +20541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
-      "content_hash": "249bce6bc586ff5008c40ef33cf832f69583d6e3aadcac9dd45a3d236daec4f1",
-      "verified_at": "2026-11-30T21:36:16.092Z",
+      "content_hash": "99c278ad96f5a2dd143a143fc8fc2f96fe9a0fa6ac2dce9d129ce51ac39858c0",
+      "verified_at": "2026-12-02T06:24:32.758Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T21:36:16.092Z"
+      "last_updated": "2026-12-02T06:24:32.758Z"
     },
     "oracle-devrel/oracle-ai-developer-hub": {
       "repository": "oracle-devrel/oracle-ai-developer-hub",

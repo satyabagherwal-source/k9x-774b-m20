@@ -15272,3 +15272,5 @@
 | `CYCLE-20261202-EK0N` | `2026-12-02T06:15:07.223Z` | `linkwarden/linkwarden` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11717` | Yes (`5249e69e...`) |
 | `CYCLE-20261202-EMIW` | `2026-12-02T06:15:10.472Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11718` | Yes (`81925226...`) |
 | `CYCLE-20261202-ES82` | `2026-12-02T06:15:17.858Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11719` | Yes (`383031e6...`) |
+| `CYCLE-20261202-QODL` | `2026-12-02T06:24:32.745Z` | `LoyalAI/Underdog-Saluki-27B-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-conwayresearch-underdog-saluki-27b-1.0-learnings.md` | Yes (`99c278ad...`) |
+| `CYCLE-20261202-QPXT` | `2026-12-02T06:24:34.769Z` | `zenbu-labs/terminal-browser` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11720` | Yes (`e7f5df13...`) |

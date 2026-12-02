@@ -15305,3 +15305,5 @@ Every entry in this ledger must capture:
 | `learn-github-linkwarden-linkwarden` | `https://github.com/linkwarden/linkwarden` | `7edc0198` | Multi-dimensional audit evidence | 2026-12-02T06:15:07.227Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `96ce6d51` | Multi-dimensional audit evidence | 2026-12-02T06:15:10.476Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2744de5d` | Multi-dimensional audit evidence | 2026-12-02T06:15:17.861Z |
+| `learn-huggingface-conwayresearch-underdog-saluki-27b-1-0` | `https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0` | `hf-conwayr` | Multi-dimensional audit evidence | 2026-12-02T06:24:32.750Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `1510a52e` | Multi-dimensional audit evidence | 2026-12-02T06:24:34.774Z |

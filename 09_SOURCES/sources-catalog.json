@@ -1175,8 +1175,8 @@
     "sourceUrl": "https://huggingface.co/ConwayResearch/Underdog-Saluki-27B-1.0",
     "sourceVersion": "hf-conwayresearch-underdog-saluki-27b-1.0",
     "license": "Open-Source",
-    "contentHash": "249bce6bc586ff5008c40ef33cf832f69583d6e3aadcac9dd45a3d236daec4f1",
-    "lastHarvestedAt": "2026-11-30T21:36:16.081Z",
+    "contentHash": "99c278ad96f5a2dd143a143fc8fc2f96fe9a0fa6ac2dce9d129ce51ac39858c0",
+    "lastHarvestedAt": "2026-12-02T06:24:32.750Z",
     "learningId": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0"
   },
   "hf-google-gemma-4-26b-a4b-it": {
@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "e29840d6",
+    "sourceVersion": "1510a52e",
     "license": "MIT",
-    "contentHash": "60781f5901acb5b0079d249507b2cf6fc61e84f7b7cc1dfdf654b7bc379403ea",
-    "lastHarvestedAt": "2026-11-30T20:56:07.550Z",
+    "contentHash": "e7f5df136e666e433f1e9195cb109f99ccd0c540ad88daff8e8c82e15db05993",
+    "lastHarvestedAt": "2026-12-02T06:24:34.774Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {
