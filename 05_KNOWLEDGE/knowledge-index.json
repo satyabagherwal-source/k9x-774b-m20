@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T23:37:54.080Z",
+  "last_updated": "2026-12-02T23:48:42.674Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b21eb675c8c2b5dd705b43619afd51ce2870e6246b64b1f0359fafb0c4f4b92",
+      "content_hash": "fbd335885ee11d3de346fa2a0b4ef4b1c78dd4333392651ba800b52b88c25449",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T22:46:04.734Z"
+      "persisted_at": "2026-12-02T23:48:42.379Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ebcd2b7ea39abeb792ac19ea5bd2456dde23642df9063ebb1e0d578174ee3e23",
+      "content_hash": "585b7647ddcd4548895e1ca62fc6396b22657598da465d30592d685ad9539bcd",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:46:04.974Z"
+      "persisted_at": "2026-12-02T23:48:42.674Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "af9a4a12ce55574bdc2784058cbfade43fef36edb54e6f67b58c54d2677bda53",
+      "content_hash": "9f8140bd887dfa8fd0a9faf9e1bd9d3f4ed9d0ffdf9273986f8952ac487d7e38",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T23:37:53.848Z"
+      "persisted_at": "2026-12-02T23:48:40.613Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e2b8407829697bbb36c6df5132849df1e763e0b305b1db2e21902ea3bf195dc",
+      "content_hash": "68b385e5a6a3b13cbfa75354348898db1e16292b378b61f0d22f75cc25859ba7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T23:37:54.080Z"
+      "persisted_at": "2026-12-02T23:48:40.933Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -242447,15 +242447,15 @@
       "slug": "vespa-engine-vespa",
       "platform": "github",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "3b5e8ff9",
-      "content_hash": "690d1916ff6ddd9f63cd998960dd99cadd7c53150188a976c835131ef1476e54",
+      "source_version": "441ca4e4",
+      "content_hash": "de69672cf6a2fab58f6f222b790a9ee05164d49b12d5205e4332a30435628a1c",
       "dossier_path": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md",
       "promoted_rules": [
         {
           "number": 8529,
           "title": "Empirical Invariant Guard in Gemfile.lock",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 9330,
@@ -242528,7 +242528,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T03:06:10.342Z",
+      "verified_at": "2026-12-02T23:48:33.201Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242543,25 +242543,25 @@
       "rule_number": 8529,
       "title": "Empirical Invariant Guard in Gemfile.lock",
       "source_url": "https://github.com/vespa-engine/vespa",
-      "source_version": "1f5abdb0",
+      "source_version": "441ca4e4",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-14T20:32:38.085Z"
+      "verified_at": "2026-12-02T23:48:33.201Z"
     },
     "candidate_directive-empirical-invariant-guard-in-gemfile-lock": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-gemfile-lock",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8U06-empirical-invariant-guard-in-gemfile-lock.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1E75-empirical-invariant-guard-in-gemfile-lock.md",
       "title": "Empirical Invariant Guard in Gemfile.lock",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "85b9011bd344ad06c159a5f5e7b10d3552a25050a5b8e02bae3d37706ebecc89",
+      "content_hash": "23d43aca34a3763384b66b3d0fcbad1cad5e10aa2e62f909fde3524a8cf7f018",
       "domain_letter": "D",
-      "persisted_at": "2026-11-14T20:36:23.923Z"
+      "persisted_at": "2026-12-02T23:48:38.562Z"
     },
     "domain_intelligence-architecture-intelligence-vespa-engine-vespa-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-vespa-engine-vespa-core-invariants",
@@ -242570,10 +242570,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vespa-engine-vespa-architecture-intelligence-vespa-engine-vespa-core-invariants.md",
       "title": "Architecture Intelligence: vespa-engine/vespa Core Invariants",
       "repository": "vespa-engine/vespa",
-      "source_version": "3b5e8ff9",
-      "content_hash": "62aec0174047493c8c38b30b664575252ecce01c6b1da4b691bcd0a756467e8a",
+      "source_version": "441ca4e4",
+      "content_hash": "faeabe0c15c9d0c996ab70b22b23fad3b0e21d114e3b0962bd1b4b7f92481988",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T03:06:11.115Z"
+      "persisted_at": "2026-12-02T23:48:34.239Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-autonomous-specialist-persona",
@@ -242582,10 +242582,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/vespa-engine-vespa-agent-contract-vespa-engine-vespa-autonomous-specialist-perso.md",
       "title": "Agent Contract: vespa-engine/vespa Autonomous Specialist Persona",
       "repository": "vespa-engine/vespa",
-      "source_version": "3b5e8ff9",
-      "content_hash": "278514b136c43a0201564814c362713c2058aa9e2ca2ffe5d9e63302812bc16b",
+      "source_version": "441ca4e4",
+      "content_hash": "3b44615f3d1ca532fdb55a4b047216ad68a4dfe290b3e7c08274ad973692d550",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T03:06:11.333Z"
+      "persisted_at": "2026-12-02T23:48:34.535Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa",
@@ -242594,10 +242594,10 @@
       "relative_path": "08_VERIFICATION/vespa-engine-vespa-verification-protocol-empirical-defect-shield-for-vespa-engin.md",
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine/vespa",
       "repository": "vespa-engine/vespa",
-      "source_version": "3b5e8ff9",
-      "content_hash": "76419c393bff0011ae09f0045aa9ed836fdca66f5b6c72a2cd82d2142ae393b8",
+      "source_version": "441ca4e4",
+      "content_hash": "c3fff2bb681561234e05ec718b13dd85f6f054f66137ae91a6de13434708071e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:06:11.532Z"
+      "persisted_at": "2026-12-02T23:48:34.802Z"
     },
     "candidate_directive-update-lock-file": {
       "item_id": "candidate_directive-update-lock-file",
@@ -242805,9 +242805,9 @@
       "title": "Architecture Intelligence: vespa-engine-vespa-learnings Core Invariants",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "95eb77508764ab0778a3598ad160d58518f78d66a26b3c194296d555f076c04f",
+      "content_hash": "9186a7a9a7b2fea8c9b92453df291eee1d82e008b0d67d44bf116d0a25169fe2",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T18:26:37.216Z"
+      "persisted_at": "2026-12-02T23:48:38.888Z"
     },
     "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-vespa-engine-vespa-learnings-autonomous-specialist-persona",
@@ -242817,9 +242817,9 @@
       "title": "Agent Contract: vespa-engine-vespa-learnings Autonomous Specialist Persona",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "820b17fbbf4c41951a2a2ec0d2b2d38b4ff9311a71de9265f52f2c0d12a8bc14",
+      "content_hash": "d0fb10aaa295d2e62e1bcbc5604fb500e0883b19a93d2223bb72616874f6caf7",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T18:26:37.503Z"
+      "persisted_at": "2026-12-02T23:48:39.186Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vespa-engine-vespa-learnings",
@@ -242829,9 +242829,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vespa-engine-vespa-learnings",
       "repository": "vespa-engine-vespa-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2ffed1feb19c8f6fa8359e4c9b704a00000f7f9234a90bf75e9d44e14a3e13b",
+      "content_hash": "3248ea2d2a61853ef8f652a2cdb46a21d0fd96da26cd7c4e2adb8a310def5e74",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:26:37.760Z"
+      "persisted_at": "2026-12-02T23:48:39.457Z"
     },
     "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2": {
       "learning_id": "learn-huggingface-autotrust-qwen3-8-flash-next-e384-fp4-v2",
@@ -365858,13 +365858,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-NKJF-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1FJM-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2ee89e3b546ed3493011214aec2ff32f362f58127821c71267ef288fc8535e14",
+      "content_hash": "444cfd039b4496ec484eefeda059e6c3e14a1f875300a8df7abe92b07e06f726",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T23:37:53.598Z"
+      "persisted_at": "2026-12-02T23:48:40.313Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -394695,13 +394695,13 @@
       "item_id": "candidate_directive-send_custom_email-fix-crash-when-sending-to-remote-servers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SXJV-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1GW5-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "title": "send_custom_email: Fix crash when sending to remote servers.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "c306d245dcc33808adc6dc990c1c3b80cb1ae8f0ade5806d871ce3ea4acb3bbf",
+      "content_hash": "afcea411235d3ffdf5e15d3488c7050b20e05a8d182080a13d16dc3c8a089cbb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T22:46:04.508Z"
+      "persisted_at": "2026-12-02T23:48:42.053Z"
     },
     "rule-11578": {
       "learning_id": "rule-11578",

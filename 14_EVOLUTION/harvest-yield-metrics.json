@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T23:37:47.322Z",
-  "total_cycles_completed": 14674,
-  "total_learnings_persisted": 14674,
-  "total_rules_promoted": 12854,
+  "last_updated": "2026-12-02T23:48:33.568Z",
+  "total_cycles_completed": 14675,
+  "total_learnings_persisted": 14675,
+  "total_rules_promoted": 12855,
   "history": [
-    {
-      "timestamp": "2026-12-02T06:24:34.780Z",
-      "repository": "zenbu-labs/terminal-browser",
-      "learningId": "learn-github-zenbu-labs-terminal-browser",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T06:35:03.552Z",
       "repository": "Qwen/Qwen-Image-2.1-Turbo",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-02T23:37:47.322Z",
       "repository": "zama-ai/tfhe-rs",
       "learningId": "learn-github-zama-ai-tfhe-rs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T23:48:33.568Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

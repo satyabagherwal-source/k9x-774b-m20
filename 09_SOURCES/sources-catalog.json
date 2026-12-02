@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "3b5e8ff9",
+    "sourceVersion": "441ca4e4",
     "license": "Apache-2.0",
-    "contentHash": "690d1916ff6ddd9f63cd998960dd99cadd7c53150188a976c835131ef1476e54",
-    "lastHarvestedAt": "2026-12-02T03:06:10.616Z",
+    "contentHash": "de69672cf6a2fab58f6f222b790a9ee05164d49b12d5205e4332a30435628a1c",
+    "lastHarvestedAt": "2026-12-02T23:48:33.561Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {

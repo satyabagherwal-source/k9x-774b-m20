@@ -15517,3 +15517,4 @@ Every entry in this ledger must capture:
 | `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `f36e4cea` | Multi-dimensional audit evidence | 2026-12-02T23:18:27.445Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `f4f7b0b9` | Multi-dimensional audit evidence | 2026-12-02T23:37:45.574Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `5c16aa7c` | Multi-dimensional audit evidence | 2026-12-02T23:37:47.316Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `441ca4e4` | Multi-dimensional audit evidence | 2026-12-02T23:48:33.561Z |

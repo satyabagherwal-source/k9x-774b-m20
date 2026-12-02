@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T23:37:47.325Z",
+  "last_updated": "2026-12-02T23:48:33.572Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "690d1916ff6ddd9f63cd998960dd99cadd7c53150188a976c835131ef1476e54",
-      "verified_at": "2026-12-02T03:06:10.624Z",
+      "content_hash": "de69672cf6a2fab58f6f222b790a9ee05164d49b12d5205e4332a30435628a1c",
+      "verified_at": "2026-12-02T23:48:33.571Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T03:06:10.624Z"
+      "last_updated": "2026-12-02T23:48:33.571Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",

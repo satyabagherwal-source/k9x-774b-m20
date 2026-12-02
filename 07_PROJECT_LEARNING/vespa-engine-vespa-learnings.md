@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source**: github ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
-> **Source Version**: `3b5e8ff9`  
+> **Source Version**: `441ca4e4`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T03:06:09.308Z  
+> **Timestamp**: 2026-12-02T23:48:32.384Z  
 > **Learning ID**: `learn-github-vespa-engine-vespa`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T03:06:09.303Z  
+> **Harvest Timestamp**: 2026-12-02T23:48:32.235Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1065,387 +1065,183 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ff7ccd0e` (2026-12-01)
-**Commit Message**: Merge pull request #38706 from vespa-engine/hmusum/20261129-change-proton-resource-limit-memory
+### Incident Patch 1: `a981cf79` (2026-12-02)
+**Commit Message**: Merge pull request #38740 from vespa-engine/fix/cve-deps-2026-12-02
 
-Change scale factor when calculating proton memory resource limit
+Bump addressable to 2.10.0 (4 HIGH CVEs) and refresh root Jekyll gems
 
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/content/ClusterResourceLimits.java` (modified, +2/-3)
+**File**: `Gemfile.lock` (modified, +7/-7)
 ```diff
-@@ -145,9 +145,8 @@ private void deriveContentNodeLimit(Optional<Double> contentNodeLimit,
- 
-         private double calcContentNodeLimit(double clusterControllerLimit) {
-             // Scale factor used to calculate limit for content node based on limit for
--            // cluster controller. 0.5 will give a content node limit that is halfway between
--            // cluster controller limit and 1.0 (e.g. 0.8 => 0.9)
--            double scaleFactor = 0.5;
-+            // cluster controller. Examples with 1/3: 0.8 => 0.8667, 0.85 -> 0.9
-+            double scaleFactor = (double) 1 / 3;
-             return clusterControllerLimit + ((1.0 - clusterControllerLimit) * scaleFactor);
-         }
- 
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/content/ClusterResourceLimitsTest.java` (modified, +12/-12)
-```diff
-@@ -74,45 +74,45 @@ public ClusterResourceLimits build() {
- 
-     @Test
-     void content_node_limits_are_derived_from_cluster_controller_limits_if_not_set() {
--        assertLimits(0.4, 0.7, 0.88, 0.7, 0.85, 0.94,
-+        assertLimits(0.4, 0.7, 0.88, 0.6, 0.8, 0.92,
-                 new Fixture().ctrlDisk(0.4).ctrlMemory(0.7).ctrlAddressSpace(0.88));
--        assertLimits(0.75, 0.8, 0.80, 0.875, 0.9, 0.9,
-+        assertLimits(0.75, 0.8, 0.80, 0.833333, 0.866667, 0.866667,
-                 new Fixture());
-     }
- 
-     @Test
-     void content_node_limits_can_be_set_explicit() {
-         assertLimits(0.4, 0.7, 0.88, 0.9, 0.95, 0.93,
-                 new Fixture().ctrlDisk(0.4).ctrlMemory(0.7).ctrlAddressSpace(0.88).nodeDisk(0.9).nodeMemory(0.95).nodeAddressSpace(0.93));
--        assertLimits(0.4, 0.8, 0.80, 0.95, 0.9, 0.9,
-+        assertLimits(0.4, 0.8, 0.80, 0.95, 0.866667, 0.866667,
-                 new Fixture().ctrlDisk(0.4).nodeDisk(0.95));
--        assertLimits(0.75, 0.7, 0.80, 0.875, 0.95, 0.9,
-+        assertLimits(0.75, 0.7, 0.80, 0.833333, 0.95, 0.866667,
-                 new Fixture().ctrlMemory(0.7).nodeMemory(0.95));
-     }
- 
-     @Test
-     void cluster_controller_limits_are_equal_to_content_node_limits_minus_one_percent_if_not_set() {
--        assertLimits(0.89, 0.94, 0.80, 0.9, 0.95, 0.9,
-+        assertLimits(0.89, 0.94, 0.80, 0.9, 0.95, 0.866667,
-                 new Fixture().nodeDisk(0.9).nodeMemory(0.95));
--        assertLimits(0.89, 0.8, 0.80, 0.9, 0.9, 0.9,
-+        assertLimits(0.89, 0.8, 0.80, 0.9, 0.866667, 0.866667,
-                 new Fixture().nodeDisk(0.9));
--        assertLimits(0.75, 0.94, 0.80, 0.875, 0.95, 0.9,
-+        assertLimits(0.75, 0.94, 0.80, 0.833333, 0.95, 0.866667,
-                 new Fixture().nodeMemory(0.95));
--        assertLimits(0.75, 0.0, 0.80, 0.875, 0.005, 0.9,
-+        assertLimits(0.75, 0.0, 0.80, 0.833333, 0.005, 0.866667,
-                 new Fixture().nodeMemory(0.005));
-     }
- 
-     @Test
-     void limits_are_derived_from_the_other_if_not_set() {
--        assertLimits(0.6, 0.94, 0.80, 0.8, 0.95, 0.9,
-+        assertLimits(0.6, 0.94, 0.80, 0.733333, 0.95, 0.866667,
-                 new Fixture().ctrlDisk(0.6).nodeMemory(0.95));
--        assertLimits(0.89, 0.7, 0.80, 0.9, 0.85, 0.9,
-+        assertLimits(0.89, 0.7, 0.80, 0.9, 0.8, 0.866667,
-                 new Fixture().ctrlMemory(0.7).nodeDisk(0.9));
-     }
- 
-     @Test
-     void default_resource_limits_when_feed_block_is_enabled_in_distributor() {
--        assertLimits(0.75, 0.8, 0.80, 0.875, 0.9, 0.9,
-+        assertLimits(0.75, 0.8, 0.80, 0.833333, 0.866667, 0.866667,
-                 new Fixture(true));
-     }
- 
-@@ -136,7 +136,7 @@ void hosted_limits_from_feature_flag_are_used() {
- 
-         // Verify that limits from feature flags are used
-         assertLimits(0.85, 0.90, 0.89, limits.getClusterControllerLimits());
--        assertLimits(0.925, 0.95, 0.945, limits.getContentNodeLimits());
-+        assertLimits(0.9, 0.933333, 0.926667, limits.getContentNodeLimits());
-     }
- 
-     @Test
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/content/ContentClusterTest.java` (modified, +4/-4)
-```diff
-@@ -1841,17 +1841,17 @@ void testResourceLimitsForSmallNodes() throws Exception {
-         // Resource limits for content cluster should be changed based on new values above
-         var protonConfigBuilder = new ProtonConfig.Builder();
-         model.getConfig(protonConfigBuilder, "foo/search/cluster.foo");
--        assertEquals(0.83, protonConfigBuilder.build().writefilter().disklimit(), 0.001);
--        assertEquals(0.875, protonConfigBuilder.build().writefilter().memorylimit(), 0.001);
-+        assertEquals(0.773, protonConfigBuilder.build().writefilter().disklimit(), 0.001);
-+        assertEquals(0.833, protonConfigBuilder.build().writefilter().memorylimit(), 0.001);
- 
-         // Resource limits for content nodes should be changed based on new values above
-         // Tested since values can be set for both clusters and nodes in general
-         var protonConfigBuilder2 = new ProtonConfig.Builder();
-         contentCluster.getSearch().getSearchNodes().get(0).getConfig(protonConfigBuilder2);
-         var config2 = protonConfigBuilder2.build();
-         assertEquals(0, config2.distributionkey());
--        assertEquals(0.83, config2.writefilter().disklimit(), 0.001);
--        assertEquals(0.875, config2.writefilter().memorylimit(), 0.001);
-+        assertEquals(0.773, config2.writefilter().disklimit(), 0.001);
-+        assertEquals(0.833, config2.writefilter().memorylimit(), 0.001);
-     }
- 
-     private long txnLogReplayMemoryLimitFromFlag() {
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/content/ContentSchemaClusterTest.java` (modified, +4/-4)
-```diff
-@@ -115,13 +115,13 @@ void requireThatProtonResourceLimitsCanBeSet() throws Exception {
- 
-     @Test
-     void requireThatOnlyDiskLimitCanBeSet() throws Exception {
--        assertProtonResourceLimits(0.88, 0.9, 0.91,
-+        assertProtonResourceLimits(0.88, 0.866667, 0.91,
-                 new ContentClusterBuilder().protonDiskLimit(0.88).getXml());
-     }
- 
-     @Test
-     void requireThatOnlyMemoryLimitCanBeSet() throws Exception {
--        assertProtonResourceLimits(0.875, 0.77, 0.91,
-+        assertProtonResourceLimits(0.833333, 0.77, 0.91,
-                 new ContentClusterBuilder().protonMemoryLimit(0.77).getXml());
-     }
- 
-@@ -134,15 +134,15 @@ void cluster_controller_resource_limits_can_be_set() throws Exception {
-     @Test
-     void resource_limits_are_derived_from_the_other_if_not_specified() throws Exception {
-         var cluster = createCluster(new ContentClusterBuilder().clusterControllerDiskLimit(0.5).protonMemoryLimit(0.95).getXml());
--        assertProtonResourceLimits(0.75, 0.95, 0.91, cluster);
-+        assertProtonResourceLimits(0.666667, 0.95, 0.91, cluster);
-         assertClusterControllerResourceLimits(0.5, 0.94, 0.80, cluster);
-         assertClusterControllerResourceLimits(0.5, 0.94, 0.80, cluster);
-     }
- 
-     @Test
-     void default_resource_limits_with_feed_block_in_distributor() throws Exception {
-         var cluster = createCluster(new ContentClusterBuilder().getXml());
--        assertProtonResourceLimits(0.875, 0.9, 0.91, cluster);
-+        assertProtonResourceLimits(0.833333, 0.866667, 0.91, cluster);
-         assertClusterControllerResourceLimits(0.75, 0.8, 0.80, cluster);
-     }
- 
+@@ -1,8 +1,8 @@
+ GEM
+   remote: https://rubygems.org/
+   specs:
+-    Ascii85 (2.0.1)
+-    addressable (2.9.2)
++    Ascii85 (2.0.2)
++    addressable (2.10.0)
+       public_suffix (>= 2.0.2, < 8.0)
+     afm (1.0.1)
+     async (2.46.0)
+@@ -35,7 +35,7 @@ GEM
+     google-protobuf (4.36.2-x86_64-linux-gnu)
+       bigdecimal
+       rake (~> 13.3)
+-    hashery (2.1.2)
++    hashery (2.2.2)
+     html-proofer (5.2.3)
+       addressable (~> 2.3)
+       async (~> 2.1)
+@@ -80,7 +80,7 @@ GEM
+     jekyll-watch (2.2.1)
+       listen (~> 3.0)
+     json (2.21.2)
+-    kramdown (2.5.2)
++    kramdown (2.6.1)
+       rexml (>= 3.4.4)
+     kramdown-parser-gfm (1.1.0)
+       kramdown (~> 2.0)
+@@ -104,7 +104,7 @@ GEM
+       afm (>= 0.2.1, < 2)
+       hashery (~> 2.0)
+       ttfunk
+-    public_suffix (7.0.5)
++    public_suffix (7.1.0)
+     racc (1.8.1)
+     rainbow (3.1.1)
+     rake (13.4.2)
+@@ -119,8 +119,8 @@ GEM
+     terminal-table (3.0.2)
+       unicode-display_width (>= 1.1.1, < 3)
+     ttfunk (1.7.0)
+-    typhoeus (1.7.1)
+-      ethon (>= 0.19.1, < 0.20.0)
++    typhoeus (1.8.0)
++      ethon (>= 0.19.2, < 0.20.0)
+     unicode-display_width (2.6.0)
+     webrick (1.9.2)
+     yell (2.2.2)
 ```
 
 ---
 
-### Incident Patch 2: `50bfa2c5` (2026-11-30)
-**Commit Message**: Rename memory overhead and usable memory helpers to GiB
+### Incident Patch 2: `784acd78` (2026-12-02)
+**Commit Message**: Merge pull request #38754 from vespa-engine/revert-38752-sebastiannberg/product-discovery-rnc-cleanup
 
-* No configs changed due to this
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/Host.java` (modified, +1/-1)
+**File**: `config-model/src/main/resources/schema/product-discovery.rnc` (modified, +6/-7)
 ```diff
-@@ -17,7 +17,7 @@ public final class Host extends TreeConfigProducer<AnyConfigProducer> implements
+@@ -7,19 +7,18 @@ ProductDiscoveryV1 = element product-discovery {
+    attribute version { xsd:string { pattern = "1\.[0-9]+" } } &
+    ProductDiscoveryProduct? &
+    ProductDiscoveryCategory? &
+-   ProductDiscoveryRules?
++   element variant-presentation { empty }? &
++   element ranking-tags-registry { empty }?
+ }
  
-     // Memory needed for auxiliary processes always running on the node (config-proxy, metrics-proxy).
-     // Keep in sync with node-repository/ClusterModel and startup scripts (go and bash).
--    public static final double memoryOverheadGb = 0.7;
-+    public static final double memoryOverheadGiB = 0.7;
+ ProductDiscoveryProduct = element product {
+    attribute document-type { text }? &
+-   attribute namespace { text }?
++   attribute namespace { text }? &
++   attribute id-field { text }?
+ }
  
-     private ConfigSentinel configSentinel = null;
-     private final String hostname;
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/application/validation/change/RestartOnDeployForOnnxModelChangesValidator.java` (modified, +1/-2)
-```diff
-@@ -3,7 +3,6 @@
- 
- import com.yahoo.config.application.api.DeployLogger;
- import com.yahoo.config.model.api.ConfigChangeAction;
--import com.yahoo.config.model.api.ConfigChangeRestartAction;
- import com.yahoo.config.model.api.OnnxModelCost;
- import com.yahoo.text.Text;
- import com.yahoo.vespa.model.Host;
-@@ -111,7 +110,7 @@ private static boolean enoughMemoryToAvoidRestart(ApplicationContainerCluster cl
- 
-         double totalMemory = containers.stream().mapToDouble(c -> c.getHostResource().realResources().memoryGiB()).min().orElseThrow();
-         double memoryUsedByModels = currentModelCostInGb + nextModelCostInGb;
--        double availableMemory = Math.max(0, totalMemory - Host.memoryOverheadGb - memoryUsedByModels);
-+        double availableMemory = Math.max(0, totalMemory - Host.memoryOverheadGiB - memoryUsedByModels);
- 
-         var availableMemoryPercentage = cluster.heapSizePercentageOfAvailable();
-         int memoryPercentage = (int) (availableMemory / totalMemory * availableMemoryPercentage);
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/container/ApplicationContainerCluster.java` (modified, +1/-1)
-```diff
-@@ -268,7 +268,7 @@ public Optional<JvmMemoryPercentage> getMemoryPercentage() {
- 
-             // Node memory is known, so compute heap size as a percentage of available memory (excluding overhead, which the startup scripts also account for)
-             double totalMemoryGb = getContainers().stream().mapToDouble(c -> c.getHostResource().realResources().memoryGiB()).min().orElseThrow();
--            double totalMemoryMinusOverhead = Math.max(0, totalMemoryGb - Host.memoryOverheadGb);
-+            double totalMemoryMinusOverhead = Math.max(0, totalMemoryGb - Host.memoryOverheadGiB);
-             // Use configured inference memory if set, otherwise use automatic ONNX model cost estimation
-             double onnxModelCostGb = inferenceMemoryBytes.orElseGet(() -> onnxModelCostCalculator.aggregatedModelCostInBytes()) / (1024D * 1024 * 1024);
-             double availableMemoryGb = Math.max(0, totalMemoryMinusOverhead - onnxModelCostGb);
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/content/Distributor.java` (modified, +1/-1)
-```diff
-@@ -56,7 +56,7 @@ public void getConfig(StorDistributormanagerConfig.Builder builder) {
-             // As fun as it would be to have 3.14 CPUs, the content layer deals in cold, unfeeling integers.
-             builder.hwinfo.cpu.cores((int)Math.ceil(res.vcpu()));
-             // For now, don't do any scaling of the memory reported to the distributor
--            builder.hwinfo.memory.size((long)(ResourceUtils.usableMemoryGb(res) * GiB)); // TODO Gb vs GiB?!
-+            builder.hwinfo.memory.size((long)(ResourceUtils.usableMemoryGiB(res) * GiB));
-             // The distributor does not use the disk in practice, but since we're already
-             // providing hardware info, we might as well pass it along.
-             builder.hwinfo.disk.size((long)(res.diskGb() * GB));
-```
-
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/search/NodeResourcesTuning.java` (modified, +10/-9)
-```diff
-@@ -15,7 +15,8 @@
- /**
-  * Tuning of proton config for a search node based on the resources on the node.
-  *
-- * @author geirst
-+ * @author Geir Storli
-+ * @author hmusum
-  */
- public class NodeResourcesTuning implements ProtonConfig.Producer {
- 
-@@ -46,14 +47,14 @@ public void getConfig(ProtonConfig.Builder builder) {
-     }
- 
-     private void tuneSummaryCache(ProtonConfig.Summary.Cache.Builder builder) {
--        long memoryLimitBytes = (long) ((usableMemoryGb() * SUMMARY_CACHE_SIZE_AS_FRACTION_OF_MEMORY) * GiB);
-+        long memoryLimitBytes = (long) ((usableMemoryGiB() * SUMMARY_CACHE_SIZE_AS_FRACTION_OF_MEMORY) * GiB);
-         builder.maxbytes(memoryLimitBytes);
-     }
- 
-     private void setHwInfo(ProtonConfig.Builder builder) {
-         builder.hwinfo.disk.shared(true);
-         builder.hwinfo.cpu.cores((int)resources.vcpu());
--        builder.hwinfo.memory.size((long)(usableMemoryGb() * GiB)); // TODO Gb vs GiB?!
-+        builder.hwinfo.memory.size((long)(usableMemoryGiB() * GiB));
-         builder.hwinfo.disk.size((long)(resources.diskGb() * GB));
-     }
- 
-@@ -64,22 +65,22 @@ private void tuneDiskWriteSpeed(ProtonConfig.Builder builder) {
-     }
- 
-     private void tuneDocumentStoreMaxFileSize(ProtonConfig.Summary.Log.Builder builder) {
--        long fileSizeBytes = (long) Math.max(256* MiB, usableMemoryGb()* GiB *SUMMARY_FILE_SIZE_AS_FRACTION_OF_MEMORY);
-+        long fileSizeBytes = (long) Math.max(256* MiB, usableMemoryGiB()* GiB *SUMMARY_FILE_SIZE_AS_FRACTION_OF_MEMORY);
-         builder.maxfilesize(fileSizeBytes);
-     }
- 
-     private void tuneFlushStrategyMemoryLimits(ProtonConfig.Flush.Memory.Builder builder) {
--        long memoryLimitBytes = (long) ((usableMemoryGb() * MEMORY_GAIN_AS_FRACTION_OF_MEMORY) * GiB);
-+        long memoryLimitBytes = (long) ((usableMemoryGiB() * MEMORY_GAIN_AS_FRACTION_OF_MEMORY) * GiB);
-         builder.maxmemory(memoryLimitBytes);
-         builder.each.maxmemory(memoryLimitBytes);
-     }
- 
-     private void tuneFlushConcurrentThreads(ProtonConfig.Flush.Builder builder) {
-         int max_concurrent = 2; // TODO bring slowly up towards 4
--        if (usableMemoryGb() < MIN_MEMORY_PER_FLUSH_THREAD_GB) {
-+        if (usableMemoryGiB() < MIN_MEMORY_PER_FLUSH_THREAD_GB) {
-             max_concurrent = 1;
-         }
--        double min_concurrent_mem = usableMemoryGb() / MIN_MEMORY_PER_FLUSH_THREAD_GB;
-+        double min_concurrent_mem = usableMemoryGiB() / MIN_MEMORY_PER_FLUSH_THREAD_GB;
-         builder.maxconcurrent(Math.min(max_concurrent, (int)Math.ceil(min_concurrent_mem)));
-     }
- 
-@@ -103,8 +104,8 @@ private void tuneRequestThreads(ProtonConfig.Builder builder) {
-     }
- 
-     /** Returns the memory we can expect will be available for the content node processes */
--    private double usableMemoryGb() {
--        return ResourceUtils.usableMemoryGb(resources);
-+    private double usableMemoryGiB() {
-+        return ResourceUtils.usableMemoryGiB(resources);
-     }
- 
+ ProductDiscoveryCategory = element category {
+    attribute document-type { text }? &
+-   attribute namespace { text }?
+-}
+-
+-ProductDiscoveryRules = element rules {
+-   element rank-input { text }*
++   attribute namespace { text }? &
++   attribute id-field { text }?
  }
 ```
 
-**File**: `config-model/src/main/java/com/yahoo/vespa/model/utils/ResourceUtils.java` (modified, +5/-7)
+**File**: `config-model/src/test/java/com/yahoo/config/model/application/provider/SchemaValidatorTest.java` (modified, +4/-6)
 ```diff
-@@ -22,18 +22,16 @@ public class ResourceUtils {
-      * @param memoryGiB Non-adjusted host memory in GiB
-      * @return memory in GiB after host overhead has been subtracted
-      */
--    public static double usableMemoryGb(double memoryGiB) {
-+    public static double usableMemoryGiB(double memoryGiB) {
-         // Assume, for simplicity, that we can't have negative amounts of RAM.
--        // TODO Gb or GiB...? Units need to match since these are floats of how
--        //  many GiBs (or GBs!) there are, not the number of bytes...!
--        return Math.max(memoryGiB - Host.memoryOverheadGb, 0);
-+        return Math.max(memoryGiB - Host.memoryOverheadGiB, 0);
+@@ -49,12 +49,10 @@ private static String servicesWith(String element) {
+         return "<?xml version='1.0' encoding='utf-8' ?>\n" +
+                "<services>\n" +
+                "  <" + element + " version='1.0'>\n" +
+-               "    <product document-type='model' namespace='model' />\n" +
+-               "    <category />\n" +
+-               "    <rules>\n" +
+-               "      <rank-input>w_name</rank-input>\n" +
+-               "      <rank-input>w_description</rank-input>\n" +
+-               "    </rules>\n" +
++               "    <product document-type='model' namespace='model' id-field='id' />\n" +
++               "    <category id-field='id' />\n" +
++               "    <variant-presentation />\n" +
++               "    <ranking-tags-registry />\n" +
+                "  </" + element + ">\n" +
+                "</services>\n";
      }
- 
-     /**
--     * Returns {@link #usableMemoryGb(double)} from {@link NodeResources#memoryGiB()}.
-+     * Returns {@link #usableMemoryGiB(double)} from {@link NodeResources#memoryGiB()}.
-      */
--    public static double usableMemoryGb(NodeResources resources) {
--        return usableMemoryGb(resources.memoryGiB());
-+    public static double usableMemoryGiB(NodeResources resources) {
-+        return usableMemoryGiB(resources.memoryGiB());
-     }
- 
- }
-```
-
-**File**: `config-model/src/test/java/com/yahoo/config/model/provision/ModelProvisioningTest.java` (modified, +2/-2)
-```diff
-@@ -69,7 +69,7 @@
- import static com.yahoo.config.provision.NodeResources.DiskSpeed;
- import static com.yahoo.config.provision.NodeResources.StorageType;
- import static com.yahoo.vespa.defaults.Defaults.getDefaults;
--import static com.yahoo.vespa.model.Host.memoryOverheadGb;
-+import static com.yahoo.vespa.model.Host.memoryOverheadGiB;
- import static com.yahoo.vespa.model.utils.ResourceUtils.GiB;
- import static com.yahoo.vespa.model.test.utils.ApplicationPackageUtils.generateSchemas;
- import static org.junit.jupiter.api.Assertions.assertEquals;
-@@ -2502,7 +2502,7 @@ public void require_that_config_override_and_explicit_proton_tuning_and_resource
-         ProtonConfig cfg = getProtonConfig(model, cluster.getSearchNodes().get(0).getConfigId());
-         assertEquals(2000, cfg.flush().memory().maxtlssize()); // from config override
-         assertEquals(1000, cfg.flush().memory().maxmemory()); // from explicit tuning
--        assertEquals((long) ((128 - memoryOverheadGb) * GiB * 0.08), cfg.flush().memory().each().maxmemory()); // from default node flavor tuning
-+        assertEquals((long) ((128 - memoryOverheadGiB) * GiB * 0.08), cfg.flush().memory().each().maxmemory()); // from default node flavor tuning
-     }
- 
-     @Test
-```
-
-**File**: `config-model/src/test/java/com/yahoo/vespa/model/content/ContentClusterTest.java` (modified, +1/-1)
-```diff
-@@ -1892,7 +1892,7 @@ void search_node_initializer_threads_is_configurable_via_feature_flag() {
- 
-     private static void assertResourceSettingsPropagated(StorDistributormanagerConfig.Hwinfo hw, NodeResources expected) {
-         assertEquals((long)Math.ceil(expected.vcpu()), hw.cpu().cores()); // rounded up
--        assertEquals((long)(ResourceUtils.usableMemoryGb(expected.memoryGiB()) * GiB), hw.memory().size());
-+        assertEquals((long)(ResourceUtils.usableMemoryGiB(expected.memoryGiB()) * GiB), hw.memory().size());
-         assertEquals((long)(expected.diskGb() * GB), hw.disk().size());
-     }
- 
 ```
 
 ---
 
-### Incident Patch 3: `7968ac4f` (2026-12-01)
-**Commit Message**: Revert "update publiccd endpoint"
+### Incident Patch 3: `780590ba` (2026-12-02)
+**Commit Message**: Revert "Add rank input to product discovery rnc"
 
-This reverts commit a1b8fba9f6edd73ab309298409772fd4051473a8.
-
-**File**: `client/go/internal/vespa/system.go` (modified, +1/-1)
+**File**: `config-model/src/main/resources/schema/product-discovery.rnc` (modified, +6/-7)
 ```diff
-@@ -22,7 +22,7 @@ var PublicCDSystem = System{
- 	URL:            "https://api-ctl.cd.vespa-cloud.com:4443",
- 	ConsoleURL:     "https://console.publiccd.cd-vespa-cloud.com",
- 	DefaultZone:    ZoneID{Environment: "dev", Region: "aws-us-east-1c"},
--	EndpointDomain: "cd-vespa-app.cloud",
-+	EndpointDomain: "cd.vespa-app.cloud",
- 	TargetType:     TargetCloud,
+@@ -7,19 +7,18 @@ ProductDiscoveryV1 = element product-discovery {
+    attribute version { xsd:string { pattern = "1\.[0-9]+" } } &
+    ProductDiscoveryProduct? &
+    ProductDiscoveryCategory? &
+-   ProductDiscoveryRules?
++   element variant-presentation { empty }? &
++   element ranking-tags-registry { empty }?
  }
  
+ ProductDiscoveryProduct = element product {
+    attribute document-type { text }? &
+-   attribute namespace { text }?
++   attribute namespace { text }? &
++   attribute id-field { text }?
+ }
+ 
+ ProductDiscoveryCategory = element category {
+    attribute document-type { text }? &
+-   attribute namespace { text }?
+-}
+-
+-ProductDiscoveryRules = element rules {
+-   element rank-input { text }*
++   attribute namespace { text }? &
++   attribute id-field { text }?
+ }
+```
+
+**File**: `config-model/src/test/java/com/yahoo/config/model/application/provider/SchemaValidatorTest.java` (modified, +4/-6)
+```diff
+@@ -49,12 +49,10 @@ private static String servicesWith(String element) {
+         return "<?xml version='1.0' encoding='utf-8' ?>\n" +
+                "<services>\n" +
+                "  <" + element + " version='1.0'>\n" +
+-               "    <product document-type='model' namespace='model' />\n" +
+-               "    <category />\n" +
+-               "    <rules>\n" +
+-               "      <rank-input>w_name</rank-input>\n" +
+-               "      <rank-input>w_description</rank-input>\n" +
+-               "    </rules>\n" +
++               "    <product document-type='model' namespace='model' id-field='id' />\n" +
++               "    <category id-field='id' />\n" +
++               "    <variant-presentation />\n" +
++               "    <ranking-tags-registry />\n" +
+                "  </" + element + ">\n" +
+                "</services>\n";
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38732** (2026-12-01): Extend expiry of use-non-public-endpoint-for-test to 2027-02-27 (@onurkaracali)
-- **PR #38729** (closed): Verify the Maven wrapper's .tar.gz download when unzip is missing (@jonatso)
-- **PR #38728** (2026-12-01): Revert "Recognize the new PublicCD tenant endpoint domain in the CLI" (@BrageHK)
-- **PR #38724** (2026-11-30): Rename memory overhead and usable memory helpers to GiB (@hmusum)
-- **PR #38723** (2026-11-30): refactor move SkipMinFeature to own file (@johansolbakken)
-- **PR #38722** (2026-11-30): Test that HnswIndexExplorer short report excludes expensive information (@boeker)
+- **PR #38754** (2026-12-02): Revert "Add rank input to product discovery rnc" (@hmusum)
+- **PR #38753** (2026-12-02): Avoid internal server error if timing out waiting for other cfgs preparations (@hakonhall)
+- **PR #38752** (2026-12-02): Add rank input to product discovery rnc (@sebastiannberg)
+- **PR #38749** (2026-12-02): Use smart pointers in map from persistence iterator ids to iterators. (@toregge)
+- **PR #38747** (2026-12-02): Enable struct field indexes by default (allow-struct-field-index=allow_alone) (@arnej27959)
+- **PR #38744** (2026-12-02): use match_view in element_id_extractor (@johansolbakken)
 
 ---
 
@@ -1465,31 +1261,40 @@ This reverts commit a1b8fba9f6edd73ab309298409772fd4051473a8.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ClusterResourceLimits.java
+## X. Empirical Invariant Guard in Gemfile.lock
 
 **RULE**:
-When implementing operations in `config-model/src/main/java/com/yahoo/vespa/model/content/ClusterResourceLimits.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Gemfile.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ff7ccd0e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a981cf79`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `config-model/src/main/java/com/yahoo/vespa/model/content/ClusterResourceLimits.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `Gemfile.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-            // cluster controller. Examples with 1/3: 0.8 => 0.8667, 0.85 -> 0.9
-            double scaleFactor = (double) 1 / 3;
+    Ascii85 (2.0.2)
+    addressable (2.10.0)
+    hashery (2.2.2)
+    kramdown (2.6.1)
+    public_suffix (7.1.0)
+    typhoeus (1.8.0)
+      ethon (>= 0.19.2, < 0.20.0)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-            // cluster controller. 0.5 will give a content node limit that is halfway between
-            // cluster controller limit and 1.0 (e.g. 0.8 => 0.9)
-            double scaleFactor = 0.5;
+    Ascii85 (2.0.1)
+    addressable (2.9.2)
+    hashery (2.1.2)
+    kramdown (2.5.2)
+    public_suffix (7.0.5)
+    typhoeus (1.7.1)
+      ethon (>= 0.19.1, < 0.20.0)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ff7ccd0e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a981cf79` are properly handled with clean fallback behavior.

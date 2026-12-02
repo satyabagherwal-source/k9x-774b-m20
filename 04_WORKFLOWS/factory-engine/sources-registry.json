@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T23:37:50.807Z",
-    "lastVerified": "2026-12-02T23:37:50.807Z",
+    "lastChecked": "2026-12-02T23:48:37.639Z",
+    "lastVerified": "2026-12-02T23:48:37.639Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -191,9 +191,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T23:08:22.201Z",
+    "lastChecked": "2026-12-02T23:48:29.033Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T23:08:22.201Z"
+    "lastVerified": "2026-12-02T23:48:29.033Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1673,8 +1673,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T19:02:01.503Z",
-    "lastVerified": "2026-12-02T19:02:01.503Z",
+    "lastChecked": "2026-12-02T23:48:24.050Z",
+    "lastVerified": "2026-12-02T23:48:24.050Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -4156,9 +4156,9 @@
   "mtkennerly-ludusavi": {
     "name": "ludusavi",
     "officialUrl": "https://github.com/mtkennerly/ludusavi",
-    "lastChecked": "2026-12-01T21:24:19.657Z",
+    "lastChecked": "2026-12-02T23:48:14.033Z",
     "revisionIdentifier": "c4c2ca99",
-    "lastVerified": "2026-12-01T21:24:19.657Z"
+    "lastVerified": "2026-12-02T23:48:14.033Z"
   },
   "hf-deepseek-ai-deepseek-v4-pro": {
     "name": "deepseek-ai/DeepSeek-V4-Pro",
@@ -6230,14 +6230,14 @@
     "officialUrl": "https://github.com/vespa-engine/vespa",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-02T03:06:09.303Z",
-    "lastVerified": "2026-12-02T03:06:09.303Z",
+    "lastChecked": "2026-12-02T23:48:32.235Z",
+    "lastVerified": "2026-12-02T23:48:32.235Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-vespa-engine-vespa",
-    "contentHash": "690d1916ff6ddd9f63cd998960dd99cadd7c53150188a976c835131ef1476e54",
+    "contentHash": "de69672cf6a2fab58f6f222b790a9ee05164d49b12d5205e4332a30435628a1c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 4,
+    "recentFixesCount": 7,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6720,12 +6720,12 @@
     "lastVerified": "2026-12-02T04:23:58.696Z"
   },
   "fabio-rovai-open-ontologies": {
-    "name": "fabio-rovai/open-ontologies",
+    "name": "open-ontologies",
     "officialUrl": "https://github.com/fabio-rovai/open-ontologies",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T04:24:06.090Z",
-    "lastVerified": "2026-12-02T04:24:06.090Z",
+    "lastChecked": "2026-12-02T23:48:21.536Z",
+    "lastVerified": "2026-12-02T23:48:21.536Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-fabio-rovai-open-ontologies",
@@ -6734,7 +6734,8 @@
     "recentFixesCount": 9,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "652a5006"
   },
   "tursodatabase-limbo": {
     "name": "tursodatabase/turso",
@@ -9725,5 +9726,19 @@
     "lastChecked": "2026-12-02T23:37:36.297Z",
     "revisionIdentifier": "68e76907",
     "lastVerified": "2026-12-02T23:37:36.297Z"
+  },
+  "lucky-media-astro-seo": {
+    "name": "astro-seo",
+    "officialUrl": "https://github.com/lucky-media/astro-seo",
+    "lastChecked": "2026-12-02T23:48:16.560Z",
+    "revisionIdentifier": "3d6ff7b4",
+    "lastVerified": "2026-12-02T23:48:16.560Z"
+  },
+  "aakira-napier": {
+    "name": "Napier",
+    "officialUrl": "https://github.com/AAkira/Napier",
+    "lastChecked": "2026-12-02T23:48:19.038Z",
+    "revisionIdentifier": "50835e2e",
+    "lastVerified": "2026-12-02T23:48:19.038Z"
   }
 }

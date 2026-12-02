@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-OBKL",
-    "timestamp": "2026-12-01T11:42:58.197Z",
-    "repository": "VectifyAI/PageIndex",
-    "learningId": "learn-github-vectifyai-pageindex",
-    "contentHash": "fff2e809317210669772c82b9f19e022424b9cf93faa3247becbf219d4c36c52",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-P1X7",
     "timestamp": "2026-12-01T11:43:32.347Z",
     "repository": "BAAI/bge-small-en-v1.5",
@@ -7490,6 +7475,21 @@
     "repository": "zama-ai/tfhe-rs",
     "learningId": "learn-github-zama-ai-tfhe-rs",
     "contentHash": "5b441ad3fbf3bdb98faf6b53e9ff0c3586422a1f6740899e2508511c70130f8a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-1AC3",
+    "timestamp": "2026-12-02T23:48:33.555Z",
+    "repository": "vespa-engine/vespa",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "de69672cf6a2fab58f6f222b790a9ee05164d49b12d5205e4332a30435628a1c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
