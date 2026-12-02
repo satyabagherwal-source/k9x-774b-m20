@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T12:51:37.189Z",
-  "total_cycles_completed": 14568,
-  "total_learnings_persisted": 14568,
-  "total_rules_promoted": 12760,
+  "last_updated": "2026-12-02T13:01:26.204Z",
+  "total_cycles_completed": 14571,
+  "total_learnings_persisted": 14571,
+  "total_rules_promoted": 12762,
   "history": [
-    {
-      "timestamp": "2026-12-02T00:16:10.486Z",
-      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T00:16:12.578Z",
-      "repository": "NVIDIA/cuda-rust",
-      "learningId": "learn-github-nvidia-cuda-rust",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T00:16:22.308Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T00:16:25.514Z",
       "repository": "arangodb/arangodb",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-02T12:51:37.189Z",
       "repository": "apache/maka",
       "learningId": "learn-github-apache-maka",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T13:01:09.695Z",
+      "repository": "caveman-so/caveling-2-mini",
+      "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T13:01:24.066Z",
+      "repository": "skyhook-io/radar",
+      "learningId": "learn-github-skyhook-io-radar",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T13:01:26.204Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

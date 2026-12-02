@@ -5596,3 +5596,7 @@ https://github.com/erkamyaman/unslop-anything
 # --- Automatically Discovered by AI Scout Engine [2026-12-02T12:30:40.386Z] ---
 # [HUGGINGFACE-AI-MODELS] alesha-pro/Looped-Qwen3.8-Flash-Next (760 score) - Verified Hugging Face Model: alesha-pro/Looped-Qwen3.8-Flash-Next (76 likes, 0 d
 https://huggingface.co/alesha-pro/Looped-Qwen3.8-Flash-Next
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-02T13:01:02.976Z] ---
+# [HUGGINGFACE-AI-MODELS] caveman-so/caveling-2-mini (2067 score) - Verified Hugging Face Model: caveman-so/caveling-2-mini (120 likes, 867 download
+https://huggingface.co/caveman-so/caveling-2-mini

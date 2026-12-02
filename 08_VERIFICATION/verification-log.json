@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-V56R",
-    "timestamp": "2026-12-01T01:32:24.963Z",
-    "repository": "yyjeqhc/webcodex",
-    "learningId": "learn-github-yyjeqhc-webcodex",
-    "contentHash": "c589e84a6e1eefb35ad3154502ae681419b614651bf44477299552d11743efde",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-VCHH",
-    "timestamp": "2026-12-01T01:32:34.421Z",
-    "repository": "karmada-io/karmada",
-    "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "f2427888cccf2e9279f6d6b6bd7765b2779a23fb49f55f913dff9538f5b9a213",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-VGCI",
-    "timestamp": "2026-12-01T01:32:39.426Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "548a1fe9500f026a8c141492ce38d2db34d69fddc44b3f5d9229fd7e57c1a4ce",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-8HUP",
     "timestamp": "2026-12-01T01:42:47.905Z",
     "repository": "OpenMOSS-Team/MOSS-Image-Base",
@@ -7490,6 +7445,51 @@
     "repository": "apache/maka",
     "learningId": "learn-github-apache-maka",
     "contentHash": "698b49356288481a202b76c582f504fe96ba576e87a5d175703f36fc0d58a1ab",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-WQ7M",
+    "timestamp": "2026-12-02T13:01:09.682Z",
+    "repository": "caveman-so/caveling-2-mini",
+    "learningId": "learn-huggingface-caveman-so-caveling-2-mini",
+    "contentHash": "2cbf5f43513e26d521522d88e3138fe60baee8109ad8c76746754aa38c2272ba",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-X1AV",
+    "timestamp": "2026-12-02T13:01:24.055Z",
+    "repository": "skyhook-io/radar",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "fef0765b6e19b6d40289658f03bc89b01aaf082ae7aa7129781e135d7c5328f2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-X2Y8",
+    "timestamp": "2026-12-02T13:01:26.192Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "df9b5f3b6f345b93402e1761459a92e1f9d8e375e7c02b959360157b2c6dd18f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

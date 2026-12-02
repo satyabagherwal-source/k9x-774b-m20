@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T12:51:47.383Z",
-  "total_records": 3153,
+  "last_updated": "2026-12-02T13:02:02.229Z",
+  "total_records": 3156,
   "domains": {
     "A": {
       "total": 30,
@@ -84,7 +84,7 @@
       ]
     },
     "D": {
-      "total": 1156,
+      "total": 1159,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1241,7 +1241,10 @@
         "domain_intelligence-research-knowledge-intelligence-alesha-pro-looped-qwen3-8-flash-next-core-invari",
         "DOM-D-A0C79471",
         "domain_intelligence-research-knowledge-intelligence-hf-alesha-pro-looped-qwen3-8-flash-next-learning",
-        "DOM-D-6AE40BA9"
+        "DOM-D-6AE40BA9",
+        "domain_intelligence-research-knowledge-intelligence-caveman-so-caveling-2-mini-core-invariants",
+        "DOM-D-C2595308",
+        "domain_intelligence-research-knowledge-intelligence-hf-caveman-so-caveling-2-mini-learnings-core-inv"
       ]
     },
     "E": {
@@ -10519,8 +10522,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "9c811b2ad68705be22dcbae5b020b32cedadbfd9072acc7c85f71b2397bbfa76",
-      "created_at": "2026-12-02T07:22:36.022Z"
+      "content_hash": "c89ea96652fa95fd489be008b70c27107961ff9cfd314e28302b9e692f63303d",
+      "created_at": "2026-12-02T13:01:26.727Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10597,8 +10600,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "901fd9cb184ebfd4d5e318892692031a882b5b72e15389aac5043bcfd7fcf575",
-      "created_at": "2026-12-02T07:22:40.377Z"
+      "content_hash": "9c92d43c3113238d633659c525b42f25240016d94db03ecbed26b74f9c35c1ce",
+      "created_at": "2026-12-02T13:02:02.229Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -37708,8 +37711,8 @@
       "title": "Research & Knowledge Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-skyhook-io-radar-research-knowledge-intelligence-skyhook-io-radar-core-invariant.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "e5d03bd41a46ec3fc5e6f26e788453fe11df27724febdea46641ebe5205d4adf",
-      "created_at": "2026-12-01T18:11:16.107Z"
+      "content_hash": "59af85afddf425ad1bc593a8ceedd6557b3d54ed5314982a72efd1b5600e6a42",
+      "created_at": "2026-12-02T13:01:24.607Z"
     },
     "DOM-D-6E87E9F5": {
       "record_id": "DOM-D-6E87E9F5",
@@ -37759,8 +37762,8 @@
       "title": "Research & Knowledge Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-skyhook-io-radar-learnings-research-knowledge-intelligence-skyhook-io-radar-lear.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "53a18e676c68ef96a6aa4a58b729a1417f8c3415b2e9bb518291790f324fd663",
-      "created_at": "2026-12-01T18:11:20.425Z"
+      "content_hash": "7390a5e93e2ecabe3d43b4607f62853696a73e2fbb571eb923cc9434fdba5825",
+      "created_at": "2026-12-02T13:02:00.851Z"
     },
     "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-core-invariants",
@@ -54272,6 +54275,66 @@
       "repository": "github-copilotforxcode-learnings",
       "content_hash": "52c3fbbee9d954e8dd9ec8062d03a756db23e65f8dd3b0aa861b6b7315274098",
       "created_at": "2026-12-02T12:32:03.724Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-caveman-so-caveling-2-mini-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-caveman-so-caveling-2-mini-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: caveman-so/caveling-2-mini Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-caveman-so-caveling-2-mini-research-knowledge-intelligence-caveman-so-cavelin.md",
+      "repository": "caveman-so/caveling-2-mini",
+      "content_hash": "fd75b2e0771a6208cea38dc08f27f6123fd029c34083ab8711234913f1e7a3de",
+      "created_at": "2026-12-02T13:01:09.956Z"
+    },
+    "DOM-D-C2595308": {
+      "record_id": "DOM-D-C2595308",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): caveman-so/caveling-2-mini",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/caveman-so/caveling-2-mini](https://huggingface.co/caveman-so/caveling-2-mini))  \n> **Source Version**: `hf-caveman-s`  \n> **License**: Open-Source",
+      "content_hash": "0607dfb0058495ea40b4215fc7d47ee7433c1ff901c798dcf0e6e350604ff63f",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md`  \n> **Source**: huggingface ([https://hu -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md`  \n> **Source**: huggingface ([https://hu",
+      "provenance": {
+        "source_uri": "project://hf-caveman-so-caveling-2-mini/hf-caveman-so-caveling-2-mini-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-02T13:01:29.871Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-caveman-so-caveling-2-mini)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-caveman-so-caveling-2-mini"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-02T13:01:59.254Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-caveman-so-caveling-2-mini-learnings-core-inv": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-caveman-so-caveling-2-mini-learnings-core-inv",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-caveman-so-caveling-2-mini-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-caveman-so-caveling-2-mini-learnings-research-knowledge-intelligence-hf-cavem.md",
+      "repository": "hf-caveman-so-caveling-2-mini-learnings",
+      "content_hash": "b7f77fb312c33613693e4b696c68c2bae33a1aa79f3dc511a1bf77b4787e3b20",
+      "created_at": "2026-12-02T13:01:59.716Z"
     }
   }
 }

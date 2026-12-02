@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T18:11:20.048Z",
+  "timestamp": "2026-12-02T13:02:00.421Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T18:11:20.048Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T13:02:00.421Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `e9c1ef9f`  
+> **Source Version**: `c16220c5`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T18:11:14.313Z  
+> **Timestamp**: 2026-12-02T13:01:22.640Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T18:11:14.307Z  
+> **Harvest Timestamp**: 2026-12-02T13:01:22.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4311 stars
+- **Stars / Engagement**: 4324 stars
 
 ---
 
@@ -2544,733 +2544,975 @@ func DefaultEngine() *Engine {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `383b773e` (2026-12-01)
-**Commit Message**: Keep overflowing corridor labels off the labels that fit (#3034)
-
-## Summary
-
-Follow-up to #3033, which merged one commit before this fix.
-
-`packLabels` places edge labels along a shared corridor. A label that
-fits on no segment went to the middle of the roomiest segment, so it
-could land on top of a label that fit there. Qodo flagged this on #3033
-with labels 60px and 300px wide on a single 200px segment: both landed
-at the midpoint.
-
-Now, on the segment that takes an overflowing label, the labels that fit
-are packed from the segment's start. The overflowing label starts right
-after them and runs toward the segment's end. Its centre stays on the
-segment so the canvas draws it where it was placed. Only a label wider
-than the room left after the fitting labels still reaches back over
-them, by as little as the segment allows.
-
-## Testing
-
-- The `packLabels` test now covers two cases on one 200px segment. With
-widths 60 and 150, the oversized label starts after the fitting one with
-no overlap. With widths 60 and 300, the fitting label sits at the
-segment's start and the oversized one's centre at the segment's end.
-- All 76 topology tests and `make test-changed` (tsc and 253 related
-te
-
-**File**: `packages/k8s-ui/src/components/topology/ElkRoutedEdge.test.ts` (modified, +5/-1)
-```diff
-@@ -210,7 +210,11 @@ describe('ELK routes in a laid-out topology', () => {
-     expect(mixed[0].y).not.toBe(mixed[1].y)
-     // An oversized label never pushes a fitting one off its segment, and every centre stays on the path.
-     const crowded = packLabels([{ x: 0, y: 0 }, { x: 200, y: 0 }], [60, 300])
--    expect(crowded[0].x).toBeCloseTo(100)
-+    expect(crowded[0].x).toBeCloseTo(34)
-+    // The oversized label starts after the fitting one rather than reaching back over it more than it must.
-+    expect(crowded[1].x).toBeCloseTo(200)
-+    const wide = packLabels([{ x: 0, y: 0 }, { x: 200, y: 0 }], [60, 150])
-+    expect(wide[1].x - (150 + 8) / 2).toBeGreaterThanOrEqual(wide[0].x + (60 + 8) / 2 - 0.5)
-     for (const p of [...crowded, ...packLabels([{ x: 0, y: 0 }, { x: 100, y: 0 }], [120, 120])]) {
-       expect(p.x).toBeGreaterThanOrEqual(0)
-       expect(p.x).toBeLessThanOrEqual(200)
-```
-
-**File**: `packages/k8s-ui/src/components/topology/layout.ts` (modified, +17/-8)
-```diff
-@@ -1096,10 +1096,9 @@ export function addInterGroupRoutes(
- }
- 
- // Centres for labels of the given widths along a path's segments: each label
--// goes on the longest segment that still has room for it plus a gap. A label
--// that fits nowhere is put on the segment with the most room left, spread
--// along it without moving the labels that fit; every centre stays on its
--// segment.
-+// goes on the longest segment that still has room for it plus a gap. Labels
-+// that fit nowhere go on the segment with the most room left, starting after
-+// the labels that fit there; every centre stays on its segment.
- export function packLabels(path: Point[], widths: number[]): Point[] {
-   const GAP = 8
-   const segments = path.slice(1).map((b, i) => ({ a: path[i], b, len: Math.hypot(b.x - path[i].x, b.y - path[i].y), horizontal: path[i].y === b.y }))
-@@ -1121,17 +1120,27 @@ export function packLabels(path: Point[], widths: number[]): Point[] {
-     const { a, b } = segments[si]
-     return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }
-   }
-+  // The segment overflowing labels go on, if any: its fitting labels start at
-+  // its beginning and the overflow takes the room after them.
-+  const spill = overflow.length ? segments.reduce((best, seg, k) => seg.len - used[k] > segments[best].len - used[best] ? k : best, 0) : -1
-   segments.forEach((seg, si) => {
--    let offset = (seg.len - used[si]) / 2
-+    let offset = si === spill ? 0 : (seg.len - used[si]) / 2
-     for (const i of fitted[si]) {
-       const s = size(si, widths[i])
-       out[i] = at(si, (offset + s / 2) / seg.len)
-       offset += s
-     }
-   })
--  if (overflow.length) {
--    const si = segments.reduce((best, seg, k) => seg.len - used[k] > segments[best].len - used[best] ? k : best, 0)
--    overflow.forEach((i, k) => { out[i] = at(si, (k + 1) / (overflow.length + 1)) })
-+  if (spill >= 0) {
-+    // Each starts where the previous label ends and runs toward the segment's
-+    // end; its centre stays on the segment, so the canvas draws it there.
-+    const len = segments[spill].len
-+    let offset = used[spill]
-+    for (const i of overflow) {
-+      const s = size(spill, widths[i])
-+      out[i] = at(spill, Math.min(offset + s / 2, len) / len)
-+      offset += s
-+    }
-   }
-   return out
- }
-```
-
----
-
-### Incident Patch 2: `e9d9ed75` (2026-12-01)
-**Commit Message**: Fix tests that fail when run in shuffled order (#3011)
+### Incident Patch 1: `df8d8867` (2026-12-02)
+**Commit Message**: Stop the workload Timeline tab crashing when you pick a second event (#3047)
 
 ## Why
 
-Running `go test ./internal/server ./internal/k8s -shuffle=on -count=3`
-fails tests that pass in the default order. CI runs the default order,
-so these are latent flakes of the same kind as the SSE reader flake
-fixed in #3008: one test leaves shared state behind and a later one
-reads it.
+On a workload's Timeline tab, select one event in the list, then select
+another. The tab crashes with "Maximum update depth exceeded" (minified
+React error #185) and the error boundary replaces it. Any two ordinary
+rows do it, for example a Deployment's Available and Ready changes.
 
-## What changes (tests only)
+`TimelineSwimlanes` kept the selection in two places: the host's
+`selectedEventId` and its own `drawer` state. Two effects copied it
+between them, one in each direction. When the host changed the selection
+from A to B, both effects ran in the same commit. The copy back still
+saw drawer A and sent A to the host, so the effects kept swapping A and
+B. The workload tab hits this because its event list changes the
+selection while the swimlane above it already has an event open. The
+main /timeline page only changes selection from inside the swimlane.
 
-- **Test timeline rows now carry the connection's name.**
-`ActiveClusterContext()` had no production callers. It read the
-package-level context name, which a test can leave set after restoring a
-different connection, while every timeline reader filters on the
-installed connection's name. It now lives in `testing.go` and reads the
-installed connection. That removes the mismatch for the 48 test files
-that seed timeline rows with it.
-`TestCronJobRoutineRunsDoNotCrowdOutUnresolvedWarning` failed this way,
-after `TestWriteKubeconfigSnapshotPreservesDisplayContext` left a
-connection named `staging` installed; that test also restores the
-connection now.
-- **`TestGetDashboardHealth_SchedulingGatedCountsHealthy`** replaced the
-package's shared fixture cache and never restored it, so
-`TestAuditHTTPGlobalViewerSecre
+Patching the two effects would mean more guards on code that is already
+hard to follow, so this removes the second copy instead.
 
-**File**: `internal/k8s/client.go` (modified, +0/-10)
+## What changes
+
+All in `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.tsx`:
+
+- When a host passes `onSelectedEventChange`, it owns the 
+
+**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.scroll.test.tsx` (modified, +7/-4)
 ```diff
-@@ -1116,16 +1116,6 @@ func ClusterSafetySnapshot(ctx context.Context) (display, binding string) {
- 	return display, binding
- }
+@@ -1,5 +1,5 @@
+ // @vitest-environment jsdom
+-import { act } from 'react'
++import { act, useState } from 'react'
+ import { createRoot, type Root } from 'react-dom/client'
+ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+ import type { TimelineEvent } from '../../types'
+@@ -38,10 +38,13 @@ it('scrolls the marker of an event opened from a link into view', () => {
+   expect(scrolled[0].hasAttribute('data-selected-event')).toBe(true)
+ })
  
--// ActiveClusterContext is the cluster-identity stamp for timeline events and
--// the filter value for cluster-scoped timeline reads. In-cluster mode has no
--// kubeconfig context name; the sentinel keeps those events distinguishable
--// from legacy rows recorded before provenance was tracked (empty string).
--func ActiveClusterContext() string {
--	clientMu.RLock()
--	defer clientMu.RUnlock()
--	return TimelineClusterContext(contextName)
--}
--
- // TimelineClusterContext maps a captured kubeconfig context to the identity stamped on timeline records.
- func TimelineClusterContext(contextName string) string {
- 	if contextName != "" {
-```
-
-**File**: `internal/k8s/context_registry_test.go` (modified, +1/-0)
-```diff
-@@ -630,6 +630,7 @@ func TestPickInitialContext_PrefersFirstFileCurrentContext(t *testing.T) {
- }
- 
- func TestWriteKubeconfigSnapshotPreservesDisplayContext(t *testing.T) {
-+	t.Cleanup(SnapshotTestConnection())
- 	dir := t.TempDir()
- 	source := writeKubeconfig(t, dir, "secondary.yaml", "staging", []kubeEntry{
- 		{ctxName: "production", userName: "prod-user", clusterName: "prod-cluster"},
-```
-
-**File**: `internal/k8s/testing.go` (modified, +8/-0)
-```diff
-@@ -447,6 +447,14 @@ func SetTestContextName(name string) string {
- 	return prev
- }
- 
-+// ActiveClusterContext is the cluster identity timeline readers filter on for
-+// the installed connection, for tests that seed timeline rows. It reads the
-+// connection rather than the package-level context name, which a test can
-+// leave set after restoring a different connection.
-+func ActiveClusterContext() string {
-+	return TimelineClusterContext(Current().ContextName())
++function SelectionHost() {
++  const [selected, setSelected] = useState<string | null>(null)
++  return <TimelineSwimlanes events={events} grouping="flat" selectedEventId={selected} onSelectedEventChange={setSelected} />
 +}
 +
- // HoldTestClientWriteLock simulates kubeconfig file I/O under the writer lock.
- func HoldTestClientWriteLock() func() {
- 	clientMu.Lock()
+ it('does not scroll when the user opens an event by clicking its marker', () => {
+-  act(() => root.render(
+-    <TimelineSwimlanes events={events} grouping="flat" selectedEventId={null} onSelectedEventChange={() => {}} />,
+-  ))
++  act(() => root.render(<SelectionHost />))
+   const marker = host.querySelector<HTMLButtonElement>('button[aria-label^="● Modified"]')
+   expect(marker).not.toBeNull()
+   act(() => marker!.click())
 ```
 
-**File**: `internal/server/cloud_connect_self_test.go` (modified, +2/-1)
+**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.selection.test.tsx` (added, +332/-0)
 ```diff
-@@ -163,9 +163,10 @@ func setSelfServiceAccount(t *testing.T, nkp bool) {
- 	// Hide the shared fixture's cache: its namespace list would answer the
- 	// NKP question before the ServiceAccount client is asked.
- 	restore := k8s.SwapResourceCacheForTest(nil)
--	k8s.SetTestClient(client)
-+	previous := k8s.SetTestClient(client)
- 	k8s.InvalidatePlatformCache()
- 	t.Cleanup(func() {
-+		k8s.SetTestClient(previous)
- 		restore()
- 		k8s.InvalidatePlatformCache()
- 	})
+@@ -0,0 +1,332 @@
++// @vitest-environment jsdom
++import { act, useEffect, useState } from 'react'
++import { createRoot, type Root } from 'react-dom/client'
++import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest'
++import type { TimelineEvent } from '../../types'
++import { TimelineSwimlanes, type TimeWindow } from './TimelineSwimlanes'
++import type { PinnedLaneRef } from '../../utils/resource-hierarchy'
++
++const now = Date.now()
++const events: TimelineEvent[] = ['a', 'b', 'c'].map((name, i) => ({
++  id: `ev-${name}`, timestamp: new Date(now - (i + 1) * 10 * 60_000).toISOString(), source: 'informer',
++  kind: 'Deployment', namespace: 'shop', name, eventType: 'update',
++}))
++
++let host: HTMLDivElement
++let root: Root
++let consoleError: MockInstance<typeof console.error>
++let reports: (string | null)[]
++
++// The workload Timeline tab's shape: the host owns the selection, a second
++// surface (the event list) changes it, and the compact swimlane mirrors it.
++function Host({ compact, initial = null, focusOnMount }: { compact: boolean; initial?: string | null; focusOnMount?: string }) {
++  const [selected, setSelected] = useState<string | null>(initial)
++  // Like the workload tab opening a reported event: the host's own mount effect
++  // runs after the swimlane's, so the swimlane first restores `initial`.
++  useEffect(() => { if (focusOnMount) setSelected(focusOnMount) }, [focusOnMount])
++  return (
++    <>
++      {events.map((e) => (
++        <button key={e.id} data-list-row={e.id} onClick={() => setSelected(selected === e.id ? null : e.id)} />
++      ))}
++      <output data-selected={selected ?? ''} />
++      <TimelineSwimlanes
++        events={events}
++        grouping="flat"
++        compact={compact}
++        selectedEventId={selected}
++        onSelectedEventChange={(id) => {
++          reports.push(id)
++          // Inside act() a report/restore ping-pong never trips React's update
++          // depth limit, so without this cap a regression hangs instead of failing.
++          if (reports.length > 20) throw new Error(`selection loop: ${reports.slice(-4).join(' -> ')}`)
++          setSelected(id)
++        }}
++      />
++    </>
++  )
++}
++
++const clickListRow = (id: string) => act(() => host.querySelector<HTMLButtonElement>(`[data-list-row="${id}"]`)!.click())
++const hostSelection = () => host.querySelector('output')!.getAttribute('data-selected') || null
++const highlightedMarkers = () => host.querySelectorAll('[data-selected-event]').length
++
++beforeEach(() => {
++  ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
++  reports = []
++  consoleError = vi.spyOn(console, 'error')
++  globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} } as unknown as typeof ResizeObserver
++  Element.prototype.scrollIntoView = vi.fn()
++  host = document.createElement('div')
++  document.body.appendChild(host)
++  root = createRoot(host)
++})
++
++afterEach(() => {
++  act(() => root.unmount())
++  host.remove()
++  consoleError.mockRestore()
++})
++
++it.each([true, false])('follows each new selection from another surface without bouncing back (compact=%s)', (compact) => {
++  act(() => root.render(<Host compact={compact} />))
++
++  for (const id of ['ev-a', 'ev-b', 'ev-c', 'ev-a']) {
++    clickListRow(id)
++    expect(hostSelection()).toBe(id)
++    expect(highlightedMarkers()).toBe(1)
++  }
++  expect(reports).toEqual([])
++  expect(consoleError).not.toHaveBeenCalled()
++})
++
++it('closes when the other surface clears the selection, and reopens', () => {
++  act(() => root.render(<Host compact />))
++
++  clickListRow('ev-b')
++  clickListRow('ev-b')
++  expect(hostSelection()).toBeNull()
++  expect(highlightedMarkers()).toBe(0)
++
++  clickListRow('ev-b')
++  expect(hostSelection()).toBe('ev-b')
++  expect(highlightedMarkers()).toBe(1)
++  expect(consoleError).not.toHaveBeenCalled()
++})
++
++it('still reports a marker click and its close to the host', () => {
++  act(() => root.render(<Host compact={false} />))
++  const marker = () => host.querySelector<HTMLButtonElement>('button[aria-label^="● Modified"]')!
++
++  act(() => marker().click())
++  const opened = hostSelection()
++  expect(opened).not.toBeNull()
++  expect(reports).toEqual([opened])
++
++  act(() => marker().click())
++  expect(hostSelection()).toBeNull()
++  expect(reports).toEqual([opened, null])
++  expect(consoleError).not.toHaveBeenCalled()
++})
++
++// Events are 10, 20 and 30 minutes old; a marker's accessible name ends with its age.
++const markerFor = (id: string) => {
++  const age = `${(events.findIndex((e) => e.id === id) + 1) * 10}m ago`
++  return [...host.querySelectorAll<HTMLButtonElement>('button[aria-label^="● Modified"]')].find((b) => b.getAttribute('aria-label')!.includes(age))!
++}
++const highlightedIs = (id: string) => markerFor(id).closest('[data-selected-event]') != null || markerFor(id).hasAttribute('data-selected-event')
++
++it('follows the list back to an event it showed before a marker 
 ```
 
-**File**: `internal/server/dashboard_scheduling_gate_test.go` (modified, +1/-7)
+**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.test.tsx` (modified, +0/-82)
 ```diff
-@@ -14,10 +14,6 @@ import (
- // rollup, not as a warning — while an ungated pod stuck Pending past the threshold
- // still counts as a warning.
- func TestGetDashboardHealth_SchedulingGatedCountsHealthy(t *testing.T) {
--	// The server package deliberately leaves the shared global cache connected
--	// between tests (most cache-using tests re-init rather than reset), so don't
--	// ResetTestState here — tearing it down disconnects the cache for every
--	// later-ordered test that relies on a connected cluster.
- 	oldCreate := metav1.NewTime(time.Now().Add(-30 * time.Minute))
+@@ -12,7 +12,6 @@ import {
+   clusterBreakdown,
+   clusterDrawerState,
+   resolveEventCluster,
+-  restoreIsPending,
+   eventSeverityRank,
+   windowInsideGap,
+   computeAutoExpandedLanes,
+@@ -712,87 +711,6 @@ describe('resolveEventCluster (restore a persisted event id to its drawer state)
+   })
+ })
  
- 	container := []corev1.Container{{Name: "app", Image: "app:1"}}
-@@ -31,9 +27,7 @@ func TestGetDashboardHealth_SchedulingGatedCountsHealthy(t *testing.T) {
- 		Spec:       corev1.PodSpec{Containers: container},
- 		Status:     corev1.PodStatus{Phase: corev1.PodPending},
- 	}
--	if err := k8s.InitTestResourceCache(kubernetesfake.NewClientset(gated, ungated)); err != nil {
--		t.Fatalf("InitTestResourceCache: %v", err)
--	}
-+	useTestResourceCache(t, kubernetesfake.NewClientset(gated, ungated))
- 
- 	dh, _ := (&Server{}).getDashboardHealth(k8s.Current(), k8s.GetResourceCache(), "prod")
- 	if dh.Healthy != 1 {
+-describe('restoreIsPending (URL ↔ drawer reconciliation guard)', () => {
+-  // [selectedEventId, drawerSelectedId, settledId, expectedPending, why]
+-  // dismissedId defaults to null (3-arg call) — the pre-dismissal behavior.
+-  const cases: [string | null, string | null, string | null, boolean, string][] = [
+-    [null, null, null, false, 'no id to restore'],
+-    ['X', null, null, true, 'fresh id, drawer closed, never settled — restore must win over strip'],
+-    ['X', null, 'X', false, 'already resolved/ruled-out — report is free to sync the URL'],
+-    ['X', 'X', 'X', false, 'drawer already shows it'],
+-    ['Y', 'X', null, false, 'open drawer (showing X) is authoritative even for a different id'],
+-    ['Y', null, 'X', true, 'a NEW fresh id (Y) is pending even though a prior id (X) settled'],
+-  ]
+-  it.each(cases)('selected=%s drawer=%s settled=%s → pending=%s (%s)', (sel, drawer, settled, want) => {
+-    expect(restoreIsPending(sel, drawer, settled)).toBe(want)
+-  })
+-
+-  // [selectedEventId, drawerSelectedId, settledId, dismissedId, expectedPending, why]
+-  const dismissedCases: [string | null, string | null, string | null, string | null, boolean, string][] = [
+-    ['X', null, null, 'X', false, 'user just dismissed X — the not-yet-stripped ?event=X must NOT read as a pending restore (no reopen; report free to strip)'],
+-    ['X', null, null, 'Y', true, 'a different id (Y) was dismissed — X is still a genuine pending restore'],
+-    ['X', 'X', null, 'X', false, 'open drawer already shows X (dismissed is moot while open)'],
+-    ['X', null, 'X', 'X', false, 'settled AND dismissed — still not pending'],
+-  ]
+-  it.each(dismissedCases)(
+-    'selected=%s drawer=%s settled=%s dismissed=%s → pending=%s (%s)',
+-    (sel, drawer, settled, dismissed, want) => {
+-      expect(restoreIsPending(sel, drawer, settled, dismissed)).toBe(want)
+-    },
+-  )
+-})
+-
+-// The restore effect and the report effect share ONE decision: attempt a restore
+-// (open) exactly when restoreIsPending is true; report/strip the URL exactly when
+-// it's false. The dismissed-id ref set on a user close (and cleared when the
+-// selection settles to null) is what lets a user close win over the ?event= echo
+-// without losing deep-link / history-nav restore. This models the two ref rules
+-// the component applies (set-on-close, clear-on-null) around that shared predicate.
+-describe('drawer close vs echo state machine (dismissed-id)', () => {
+-  // Faithful mirror of the component's two dismissed-id ref rules:
+-  //   - user close records the open id
+-  //   - selection settling to null clears it
+-  const onClose = (openId: string): string => openId
+-  const onSelectionSettledNull = (): string | null => null
+-
+-  it('open → close → echo(same id) stays closed across the not-yet-stripped ?event=', () => {
+-    // Drawer open on D, URL ?event=D. User closes: dismissed := D, drawer closes,
+-    // but selectedEventId is still D (the strip hasn't landed).
+-    let dismissed: string | null = onClose('D')
+-    // Restore effect must NOT reopen; report effect IS free to strip → both driven
+-    // by restoreIsPending === false.
+-    expect(restoreIsPending('D', null, null, dismissed)).toBe(false)
+-    // A live poll re-renders mid-strip with selectedEventId still echoing D — still
+-    // suppressed (the echo can't ride the poll into a reopen).
+-    expect(restoreIsPending('D', null, null, dismissed)).toBe(false)
+-    // Strip lands: selection settles to null → dismissed clears.
+-    dismissed = onSelectionSettledNull()
+-    expect(dismissed).toBeNull()
+-  })
+-
+-  it('close then genuinely re-select the SAME id → restore attempts (opens)', () => {
+-    let dismissed: string | null = onClose('D')
+-    expect(restoreIsPending('D', null, null, dismissed)).toBe(false) // close wins
+-    dismissed = onSelectionSettledNull() // strip settled → cleared
+-    // User selects D again: fresh id, drawer closed, nothing dismissed → restore.
+-    expect(restoreIsPending('D', null, null, dismissed)).toBe(true)
+-  })
+-
+-  it('back/forward to the SAME id after close → restore attempts (history is not an echo)', () => {
+-    let dismissed: string | null = onClose('D')
+-    expect(restoreIsPending('D', null, null, dismissed)).toBe(false)
+-    dismissed = onSelectionSettledNull() // the URL passed through clean, clearing dismissed
+-    // History nav re-drives ?event=D → the cleared dismissal lets it restore.
+-    expect(restoreIsPending('D', null, null, dismissed)).toBe(true)
+-  })
+-
+-  it('ruled-out-id retry (A2) is unaffected: a settled miss stays non-pending regardless of dismissal', () => {
+-    // settledId === want (ruled out) keeps it non-pending; dismissal is or
 ```
 
-**File**: `internal/server/node_certificates_test.go` (modified, +6/-1)
+**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.tsx` (modified, +141/-192)
 ```diff
-@@ -23,10 +23,15 @@ import (
- func TestNodeCertificateResourceSurfacesAndPermissions(t *testing.T) {
- 	now := time.Now().UTC().Truncate(time.Second)
- 	timeline.ResetStore()
--	t.Cleanup(timeline.ResetStore)
- 	if err := timeline.InitStore(timeline.StoreConfig{Type: timeline.StoreTypeMemory, MaxSize: 100}); err != nil {
- 		t.Fatal(err)
- 	}
-+	t.Cleanup(func() {
-+		timeline.ResetStore()
-+		if err := timeline.InitStore(timeline.DefaultStoreConfig()); err != nil {
-+			t.Errorf("restore timeline store: %v", err)
-+		}
-+	})
- 	timeline.SetObservationStartForTest(now.Add(-24 * time.Hour))
- 	var objects []runtime.Object
- 	for _, tc := range []struct {
-```
-
-**File**: `internal/server/pod_debug_access_test.go` (modified, +2/-0)
-```diff
-@@ -93,6 +93,8 @@ func TestPodDebugAccessScopeAndMode(t *testing.T) {
- 	} {
- 		t.Run(tc.name, func(t *testing.T) {
- 			t.Setenv("RADAR_CLOUD_MODE", tc.cloud)
-+			t.Cleanup(k8s.SnapshotTestConnection())
-+			k8s.SetTestClient(nil)
- 			oldPin, oldDisabled := k8s.ForceNamespaceScope, k8s.ForceDisableExec
- 			k8s.ForceNamespaceScope, k8s.ForceDisableExec = tc.pin, tc.disabled
- 			t.Cleanup(func() { k8s.ForceNamespaceScope, k8s.ForceDisableExec = oldPin, oldDisabled })
-```
-
-**File**: `internal/server/pod_environment_test.go` (modified, +3/-1)
-```diff
-@@ -244,7 +244,9 @@ func TestWritePodEnvironmentGetErrorSanitizesLog(t *testing.T) {
- 	)
- 
- 	logged := output.String()
--	if strings.Count(logged, "\n") != 1 || strings.Contains(logged, "\nforged-") || strings.Contains(logged, "\rforged-") {
-+	// Count only this handler's lines: an earlier test's cache shutdown logs
-+	// from a background goroutine into the same global logger.
-+	if strings.Count(logged, "[environment]") != 1 || strings.Contains(logged, "\nforged-") || strings.Contains(logged, "\rforged-") {
- 		t.Fatalf("log contains an injected line: %q", logged)
- 	}
+@@ -510,30 +510,6 @@ export function resolveEventCluster(
+   return null
  }
+ 
+-/** URL ↔ drawer reconciliation guard. A `selectedEventId` (mount deep-link OR a
+- *  post-mount back/forward nav) must win over the "sync the drawer's id back to
+- *  the URL" effect until its restore attempt settles — otherwise a transient
+- *  closed-drawer null strips the param before the (possibly still-loading) rows
+- *  can resolve it. Pending stays true only while the drawer is CLOSED and the id
+- *  hasn't been resolved-or-ruled-out yet (`settledId`); an OPEN drawer is
+- *  authoritative, so the report effect is free to sync the URL to it. A
+- *  `dismissedId` (the id the user just closed) is NOT pending: the close is
+- *  authoritative, so the report effect must be free to strip the param even
+- *  before the URL has caught up — otherwise the still-present ?event=<id> echoes
+- *  back as a fresh restore and reopens the drawer. Pure + exported for tests. */
+-export function restoreIsPending(
+-  selectedEventId: string | null,
+-  drawerSelectedId: string | null,
+-  settledId: string | null,
+-  dismissedId: string | null = null,
+-): boolean {
+-  if (selectedEventId == null) return false
+-  if (drawerSelectedId != null) return false
+-  if (selectedEventId === settledId) return false
+-  if (selectedEventId === dismissedId) return false
+-  return true
+-}
+-
+ export interface TimelineSwimlanesProps {
+   events: TimelineEvent[]
+   isLoading?: boolean
+@@ -610,14 +586,13 @@ export interface TimelineSwimlanesProps {
+   onTogglePin?: (ref: PinnedLaneRef) => void
+   // App-group name click → host navigates to the Applications page (?app=<key>).
+   onAppClick?: (appKey: string) => void
+-  // Observable drawer selection, for URL routing. When the host wires these,
+-  // every drawer open/select/close (cluster row switches included) reports the
+-  // SELECTED event id upward (close → null); and a non-null `selectedEventId` on
+-  // a closed drawer is restored once lanes are built — resolved against the
+-  // current render (same window/filters → same clustering → deterministic) via
+-  // resolveEventCluster. An id absent after data settles reports null once (the
+-  // host strips the stale param). Absent → the drawer stays fully internal and
+-  // behavior is byte-identical.
++  // Host-owned selection, for URL routing. When the host passes
++  // onSelectedEventChange it owns the selection: `selectedEventId` is what the
++  // swimlane shows (resolved against the current render via resolveEventCluster),
++  // and every open, member switch and close calls onSelectedEventChange instead of
++  // changing anything here. An id that is on no rendered row once loading has
++  // settled is reported as null (the host strips the stale param). Without the
++  // callback the selection stays internal.
+   selectedEventId?: string | null
+   onSelectedEventChange?: (id: string | null) => void
+   // True while the retained view is in LIVE mode (window latched to now, polling
+@@ -779,20 +754,28 @@ export function TimelineSwimlanes({ events, isLoading, onResourceClick, viewMode
+   const containerRef = useRef<HTMLDivElement>(null)
+   const [zoom, setZoom] = useState(1)
+   const [panOffset, setPanOffset] = useState(0)
+-  // The detail drawer. A single marker opens a one-event drawer (today's exact
+-  // panel); a cluster pill opens the SAME drawer carrying all N members so none
+-  // is unreachable. `selectedId` is the member whose detail is shown.
+-  const [drawer, setDrawer] = useState<{ events: TimelineEvent[]; selectedId: string } | null>(null)
+-  // The id the user just closed, so the restore effect doesn't reopen it from a
+-  // not-yet-stripped ?event= echo. Set on any user close (X / Escape / re-click),
+-  // cleared when the selection settles to null or a new drawer opens.
+-  const dismissedIdRef = useRef<string | null>(null)
+-  // The member currently detailed — drives the marker/pill highlight so the pill
+-  // whose cluster is open reads as selected.
+-  const selectedEvent = useMemo(
+-    () => (drawer ? drawer.events.find((e) => e.id === drawer.selectedId) ?? null : null),
+-    [drawer],
+-  )
++  // The selected event. A host that passes onSelectedEventChange owns it through
++  // selectedEventId; otherwise it lives here. Every user action goes through
++  // selectEvent and the drawer is derived from the selection, so there is one
++  // copy of it and nothing to keep in sync.
++  const hostOwnsSelection = onSelectedEventChange != null
++  const [internalSelectedId, setInternalSelectedId] = useState<string | null>(null)
++  const selectedId = hostOwnsSelection ? (selectedEventId ?? null) : internalSelectedId
++  // The id the user last picked in this swimlane. Its marker is already in view,
++  // so only a selection made elsewhere (a link, the host's list) scrolls to it.
++  const pickedHereRef = useRef<string | null>(null)
++  const selectEvent = useCallback((id: string | null) => {
++    pickedHereRef.current = id
++    if (onSelectedEventChange) onSelec
 ```
 
 ---
 
-### Incident Patch 3: `be3edb45` (2026-12-01)
-**Commit Message**: Add Flux suspend and resume to the Resource Actions API (#3023)
+### Incident Patch 2: `1a439049` (2026-12-01)
+**Commit Message**: Fix flaky TestDynamicGetRetryHitStandsDuringPromotion (#3054)
 
-## What this delivers
+TestDynamicGetRetryHitStandsDuringPromotion failed once on CI with
+`fixture already synced` and passed on rerun.
 
-An agent can preview and approve suspending or resuming Flux
-reconciliation through the Resource Actions API. The catalog covers
-Kustomization, HelmRelease, GitRepository, OCIRepository,
-HelmRepository, HelmChart, Bucket, and Alert. For Alert, the change
-controls notification delivery.
+**Cause.** The fixture keeps the namespace's dynamic store loading by
+holding its initial list until the test sets `allowNamespace`. It
+matched that list as `Limit == 0`, but client-go's reflector pages its
+initial list (`ResourceVersion="0"`, `Limit: 500` from the pager's
+default page size), so the list was never held. The store synced in the
+background, and the test only passed when its own `IsNamespaceSynced`
+check ran first. Under load it lost that race: either `fixture already
+synced`, or a first read that already saw the synced store (`reads=1`).
 
-## How it works
+**Fix.** Hold every namespaced list except Radar's access probe (`Limit:
+1`), the same condition the sibling fixtures in this file use.
+Test-only; no production change.
 
-Each kind contributes two namespaced actions. Radar resolves the API
-version the cluster serves and requires named get and patch permissions.
-Preview shows the current and proposed `spec.suspend` value. An OCI-type
-HelmRepository is inapplicable because Flux ignores that field for OCI
-repositories.
+**Testing.**
+- Before: 12 failures in 200 runs (4 parallel `GOGC=1 go test -race
+-cpu=2 -count=50` workers under 16 CPU spinners), both failure messages
+seen.
+- After: 0 in 200 under the same load; 40 shuffled `-race` runs of this
+test with its two siblings pass.
 
-Execute uses the existing scalar action engine to validate the approved
-state, patch the live object with its UID and resource version, and
-confirm the stored value. The legacy Flux routes and MCP tools keep
-their existing behavior.
+**File**: `internal/mcp/resource_reads_consistency_test.go` (modified, +3/-1)
+```diff
+@@ -141,7 +141,9 @@ func TestDynamicGetRetryHitStandsDuringPromotion(t *testing.T) {
+ 			if !promote.Load() {
+ 				return true, nil, collectorRefusal(gvr.GroupResource(), "list", "")
+ 			}
+-		} else if a.(ktesting.ListActionImpl).GetListOptions().Limit == 0 && !allowNamespace.Load() {
++		} else if a.(ktesting.ListActionImpl).GetListOptions().Limit != 1 && !allowNamespace.Load() {
++			// Hold every list but Radar's access probe (Limit 1): the
++			// reflector pages its initial list with Limit 500, not 0.
+ 			return true, nil, fmt.Errorf("initial list held")
+ 		}
+ 		return false, nil, nil
+```
+
+---
+
+### Incident Patch 3: `c847bbf8` (2026-12-01)
+**Commit Message**: Expose seven Flux reconcile operations as resource actions (#3043)
+
+## Summary
+
+Allow callers to preview and request reconciliation through the Resource
+Actions API for Flux GitRepository, OCIRepository, HelmRepository,
+HelmChart, Bucket, Kustomization, and HelmRelease.
+
+## Behavior
+
+- The approval binds the object and its configuration. Another
+reconciliation request alone leaves that approval valid. Execution
+writes a new `reconcile.fluxcd.io/requestedAt` annotation through the
+same writer used by existing Radar operations.
+- The receipt confirms Kubernetes stored that marker. Controller pickup
+and convergence remain separate. A suspended object prompts the caller
+to resume it. OCI-type HelmRepository objects and notification Alerts do
+not have an API reconcile operation in this slice.
+- The legacy single-object reconciliation route and existing
+`manage_gitops` MCP tool keep their current behavior.
 
 ## Verification
 
-Focused Go tests and TypeScript checks passed. Mounted API coverage
-exercises all eight kinds, alternate versions, missing APIs, OCI
-refusal, ambiguous stored responses, and legacy wire parity. The
-integration-write inventory covers all 16 namespaced acti
+- Focused Go and contract QA through `make test-changed`.
+- Mounted tests cover named RBAC, CRD discovery, stale approvals, and
+exact marker confirmation.
+- Test EKS exercised all seven objects. The Flux source controller
+reported the stored GitRepository marker in `l
 
-**File**: `docs/resource-actions.md` (modified, +4/-3)
+**File**: `docs/resource-actions.md` (modified, +5/-3)
 ```diff
-@@ -80,7 +80,7 @@ The preview digest has format `v1:sha256:<64-lowercase-hex>` over the determinis
+@@ -85,7 +85,8 @@ The preview digest has format `v1:sha256:<64-lowercase-hex>` over the determinis
+   - `argoproj.io/Workflow/stop`: canonical SHA-256 of the live `spec` (`specHash`), alongside the `/spec/shutdown` change delta and target UID. Excludes `status.phase`, `status.startedAt`, `metadata.generation`, `metadata.resourceVersion`, and node progress so `Pending` -> `Running` transitions and controller status churn on the same unchanged Workflow keep the approval valid.
+   - Restarts: canonical SHA-256 of the live pod template (failing closed with `422` if missing or empty), normalized `spec.replicas` (Deployment, StatefulSet, Rollout), full native `spec.strategy` or `spec.updateStrategy`, `spec.paused` (Deployment, Rollout), raw prior restart marker or cutoff (plus `alreadyCovered` for Rollouts), and for `spec.workloadRef` Rollouts the referenced workload identity/UID, raw `spec.workloadRef`, and referenced pod template hash.
+   - `argoproj.io/Rollout/abort` and `argoproj.io/Rollout/retry`: `/status/abort` before/after transition, `operation`, `metadata.generation`, `status.currentPodHash`, and `status.stableRS` (`metadata.generation` conservatively binds spec changes without duplicating `spec.replicas`, `spec.strategy`, or `spec.paused`; volatile controller status fields such as `conditions`, `phase`, `currentStepIndex`, `pauseConditions`, `observedGeneration`, replica counts, and `resourceVersion` are excluded).
+-- Excluded: `resourceVersion`, `facts`, `warnings`, display strings (`summary`, `message`), caller identity, and execute-time one-off values (generated restart timestamps, derived Job names, `executionId`).
++  - Flux `reconcile`: canonical SHA-256 of the non-empty live `spec` (failing closed with `422` if missing or empty); excludes prior `reconcile.fluxcd.io/requestedAt` annotations and status-only changes so concurrent reconcile requests (for example, from a Flux `Receiver` or another actor) do not invalidate an approved target and spec.
++- Excluded: `resourceVersion`, `facts`, `warnings`, display strings (`summary`, `message`), caller identity, and execute-time one-off values (generated restart or Flux reconcile timestamps, derived Job names, `executionId`).
+ - Normalization rules:
+   - Object keys are sorted lexicographically by UTF-8 byte order; arrays preserve element order.
    - Exact 64-bit signed (`int64`) and unsigned (`uint64`) integers encode in base-10 without fractional or exponent parts. Whole-valued finite `float64` numbers in `[-2^53, 2^53]` (`-9007199254740992` to `9007199254740992`) also encode in base-10 without fractional or exponent parts, and `-0.0` encodes as `0`. Other finite floats (fractional numbers and whole floats outside `[-2^53, 2^53]`) use shortest round-trip Go `%g` formatting. `NaN` and `Inf` are rejected.
-   - Strings use standard JSON escaping with HTML escaping disabled (`<`, `>`, `&` unescaped).
-   - Explicit `null` values encode as `null` while absent optional struct fields are omitted, distinguishing `null` from omitted.
--  - Omitted booleans (`spec.paused`, `spec.suspend`) normalize to `false` for intent; omitted `spec.replicas` normalizes to `1` for intent. All seven scalar actions use fresh `metadata.uid` + `metadata.resourceVersion` merge patches.
-+  - Omitted booleans (`spec.paused`, `spec.suspend`) normalize to `false` for intent; omitted `spec.replicas` normalizes to `1` for intent. All scalar actions (scale, Deployment pause/resume, CronJob suspend/resume, and Flux suspend/resume) use fresh `metadata.uid` + `metadata.resourceVersion` merge patches.
+@@ -94,7 +95,7 @@ The preview digest has format `v1:sha256:<64-lowercase-hex>` over the determinis
+   - Omitted booleans (`spec.paused`, `spec.suspend`, `spec.unschedulable`) normalize to `false` for intent; omitted `spec.replicas` normalizes to `1` for intent. All scalar actions (scale, Deployment pause/resume, CronJob suspend/resume, Flux suspend/resume, and Node cordon/uncordon) use fresh `metadata.uid` + `metadata.resourceVersion` merge patches.
  - The opaque v1 digest binds the internally normalized changes and resolved inputs. A no-op preview retains its observed state in the digest, so drift in that state can still invalidate the approval.
  - Redaction by omission: raw pod templates, secret/env values, arbitrary annotation values, and per-value hashes/lengths are omitted from public `changes`, `detail`, errors, and logs. Rollback previews surface only bounded structural sections, container image transitions, and changed annotation keys.
- - Native restart timestamp display: on `apps/Deployment/restart`, `apps/StatefulSet/restart`, and `apps/DaemonSet/restart`, an existing `kubectl.kubernetes.io/restartedAt` annotation appears in `changes[].deltas[].before` only when it parses as a valid RFC3339 timestamp (including fractional nanoseconds). Invalid or arbitrary strings are suppressed (`before: null`) from preview output, while the raw annotation value remains bound in the canonical digest.
-@@ -97,7 +97,7 @@ Keys are emitted only for applicable action IDs and omitted otherwise:
- | Fact key | Emitted on | Omitted on |
- | --- | --- | --- |
- | `autoscaler` | Scale actions (`apps/Deployment/scale`, `apps/StatefulSet/scale`, `argoproj.io/Rollout/scale`) | All other actions |
--| `gitops` | In-place workload mutations (`apps/Deployment/scale`, `apps/StatefulSet/scale`, `argoproj.io/Rollout/scale`, `apps/Deployment/restart`, `apps/StatefulSet/restart`, `apps/DaemonSet/restart`, `argoproj.io/Rollout/restart`, `apps/Deployment/pause`, `apps/Deployment/resume`, `apps/Deployment/rollback`, `batch/CronJob/suspend`, `batch/CronJob/resume`) | Non-mutating or separate-object actions (e.g. `batch/CronJob/trigger`, which creates a separate Job, and `core/Pod/evict` return `"facts": {}`) |
-+| `gitops` | In-place workload mutations (`apps/Deployment/scale`, `apps/StatefulSet/scale`, `argoproj.io/Rollout/scale`, `apps/Deployment/restart`, `apps/StatefulSet/restart`, `apps/DaemonSet/restart`, `argoproj.io/Rollout/restart`, `apps/Deployment/pause`, `apps/Deployment/resume`, `apps/Deployment/rollback`, `batch/CronJob/suspend`, `batch/CronJob/resume`) | Non-mutating, separate-object, or GitOps control-plane actions (e.g. `batch/CronJob/trigger`, `core/Pod/evict`, and Flux suspend/resume actions return `"facts": {}`) |
- 
- ### Wire Shape
- 
-@@ -242,6 +242,7 @@ Response objects are additive-only and response enums on the wire (including err
- | `apps/Deployment/resume` | PATCH Deployment `spec.paused=false` | Fresh UID + RV merge patch; at most one guarded retry per the 409 rule above. | No attempt marker. `observe: false`. | Already unpaused -> `200 noop`. Verified unpaused (including omitted `spec.paused`) -> `200 applied`. |
- | `batch/CronJob/suspend` | PATCH CronJob `spec.suspend=true` | Fresh UID + RV merge patch; at most one guarded retry per the 409 rule above. | No attempt marker. `observe: false`. | Already suspended -> `200 noop`. Verified suspended -> `200 applied`. |
- | `batch/CronJob/resume` | PATCH CronJob `spec.suspend=false` | Fresh UID + RV merge patch; at most one guarded retry per the 409 rule above. | No attempt marker. `observe: false`. | Already unsuspended -> `200 noop`. Verified unsuspended -> `200 applied`. |
-+| Flux `suspend` / `resume` (`source.toolkit.fluxcd.io/{GitRepository,OCIRepository,HelmRepository,HelmChart,Bucket}`, `kustomize.toolkit.fluxcd.io/Kustomization`, `helm.toolkit.fluxcd.io/HelmRelease`, `notification.toolkit.fluxcd.io/Alert`) | PATCH Flux `spec.suspend=true\|false` via discovered served CRD GVR (`409 api_version_unavailable` when unserved). Named `get` + `patch` RBAC. `notification.toolkit.fluxcd.io/Alert` preview summ
+-- Native restart timestamp display: on `apps/Deployment/restart`, `apps/StatefulSet/restart`, and `apps/DaemonSet/restart`, an existing `kubectl.kubernetes.io/restartedAt` annotation appears in `changes[].deltas[].before` only when it parses as a valid RFC3339 timestamp (including fractional nanoseconds). Invalid or arbitrary strings are suppressed (`before: null`) from preview output, while the raw annotation value remains bound in the canonical digest.
++- Native restart timestamp display: on `apps/Deployment/restart`, `apps/StatefulSet/restart`, and `apps/DaemonSet/restart`, an existing `kubectl.kubernetes.io/restartedAt` annotation appears in `changes[].deltas[].before` only when it parses as a valid RFC3339 timestamp (including fractional nanoseconds). Invalid or arbitrary strings are suppressed (`before: null`) from preview output, while the raw annotation value remains bound in the canonical digest. On Flux `reconcile`, `changes[].deltas[].before` is always `null` (the live prior `reconcile.fluxcd.io/requestedAt` value is read only to generate a distinct execute-time value and is neither shown in preview nor bound in the digest).
+ - Golden digest vectors and consumer wire fixtures live in `pkg/resourceaction
 ```
 
-**File**: `internal/resourceactions/catalog.go` (modified, +1/-1)
+**File**: `internal/resourceactions/engine_catalog_test.go` (modified, +34/-17)
 ```diff
-@@ -25,7 +25,7 @@ const (
- 	FamilyRolloutDelivery   Family = "rollout-delivery"
- 	FamilyArgoWorkflows     Family = "argo-workflows"
- 	FamilyArgoCD            Family = "argocd"
--	FamilyFluxCD            Family = "fluxcd"
-+	FamilyFluxCD            Family = pkgactions.FamilyFluxCD
- 	FamilyCNPG              Family = "cnpg"
- 	FamilyVelero            Family = "velero"
- 	FamilyNode              Family = "node"
-```
-
-**File**: `internal/resourceactions/engine_catalog_test.go` (modified, +68/-0)
-```diff
-@@ -5,8 +5,10 @@ import (
- 	"os"
- 	"path/filepath"
- 	"slices"
-+	"strings"
- 	"testing"
- 
-+	"github.com/skyhook-io/radar/pkg/gitops"
- 	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
- )
- 
-@@ -109,3 +111,69 @@ func TestDefaultEngineCatalogMatchesSharedFixtureAndRegistry(t *testing.T) {
- 		}
+@@ -112,13 +112,19 @@ func TestDefaultEngineCatalogMatchesSharedFixtureAndRegistry(t *testing.T) {
  	}
  }
-+
-+func TestPublicCatalogFluxSuspendResumeBidirectionalParity(t *testing.T) {
-+	// Derive the authoritative Flux suspend/resume action set from pkg/gitops's
-+	// single provider kind table via the internal provider helpers.
-+	wantFluxIDs := append(FluxActionIDs("suspend"), FluxActionIDs("resume")...)
-+	slices.Sort(wantFluxIDs)
-+	if wantCount := len(gitops.FluxKinds()) * 2; len(wantFluxIDs) != wantCount || wantCount != 16 {
-+		t.Fatalf("provider Flux suspend/resume IDs = %d (want %d from %d kinds)", len(wantFluxIDs), wantCount, len(gitops.FluxKinds()))
-+	}
-+
-+	// Collect every Flux entry in the dependency-light public catalog, checking
-+	// both FamilyFluxCD membership and any *.toolkit.fluxcd.io API group.
-+	pub := pkgactions.Catalog()
-+	var gotFluxIDs []ActionID
-+	for _, entry := range pub.Actions {
-+		key, ok := pkgactions.ParseActionID(entry.ID)
-+		if !ok {
-+			t.Fatalf("invalid public catalog ID %q", entry.ID)
+ 
+-func TestPublicCatalogFluxSuspendResumeBidirectionalParity(t *testing.T) {
+-	// Derive the authoritative Flux suspend/resume action set from pkg/gitops's
+-	// single provider kind table via the internal provider helpers.
++func TestPublicCatalogFluxBidirectionalParity(t *testing.T) {
++	// Derive the authoritative public Flux action set from pkg/gitops's
++	// single provider kind table: suspend + resume for all kinds (16) plus
++	// reconcile for kinds where SupportsFluxReconcile is true (7) = 23.
+ 	wantFluxIDs := append(FluxActionIDs("suspend"), FluxActionIDs("resume")...)
++	for _, fk := range gitops.FluxKinds() {
++		if gitops.SupportsFluxReconcile(fk.Kind) {
++			wantFluxIDs = append(wantFluxIDs, ActionKey{Group: fk.GVR.Group, Kind: fk.Kind, Verb: "reconcile"}.ID())
 +		}
-+		isFluxGroup := strings.HasSuffix(key.Group, ".toolkit.fluxcd.io")
-+		if entry.Family == pkgactions.FamilyFluxCD || isFluxGroup {
-+			if entry.Family != pkgactions.FamilyFluxCD || !isFluxGroup {
-+				t.Errorf("public catalog action %q has inconsistent Flux family=%q group=%q", entry.ID, entry.Family, key.Group)
++	}
+ 	slices.Sort(wantFluxIDs)
+-	if wantCount := len(gitops.FluxKinds()) * 2; len(wantFluxIDs) != wantCount || wantCount != 16 {
+-		t.Fatalf("provider Flux suspend/resume IDs = %d (want %d from %d kinds)", len(wantFluxIDs), wantCount, len(gitops.FluxKinds()))
++	if len(wantFluxIDs) != 23 {
++		t.Fatalf("provider public Flux IDs = %d (want 23)", len(wantFluxIDs))
+ 	}
+ 
+ 	// Collect every Flux entry in the dependency-light public catalog, checking
+@@ -143,37 +149,48 @@ func TestPublicCatalogFluxSuspendResumeBidirectionalParity(t *testing.T) {
+ 	}
+ 	slices.Sort(gotFluxIDs)
+ 
+-	// Exact bidirectional parity: public Flux entries == provider-derived suspend/resume IDs.
++	// Exact bidirectional parity: public Flux entries == provider-derived suspend/resume + reconcile IDs.
+ 	if !slices.Equal(gotFluxIDs, wantFluxIDs) {
+-		t.Fatalf("public Flux catalog IDs drifted from provider-derived suspend/resume IDs:\npublic:   %v\nprovider: %v", gotFluxIDs, wantFluxIDs)
++		t.Fatalf("public Flux catalog IDs drifted from provider-derived IDs:\npublic:   %v\nprovider: %v", gotFluxIDs, wantFluxIDs)
+ 	}
+ 
+-	// Internal registry Flux suspend/resume entries must match identically, while
+-	// reconcile and sync-with-source stay out of the public catalog and DefaultEngine.
++	// Internal registry Flux entries must match identically for public actions, while
++	// Alert/reconcile and sync-with-source stay out of the public catalog and DefaultEngine.
+ 	reg := Default()
+ 	eng := DefaultEngine()
+-	var regSuspendResume []ActionID
++	var regPublicFlux []ActionID
+ 	for _, id := range reg.FamilyActionIDs(FamilyFluxCD) {
+ 		entry, ok := reg.LookupByID(id)
+ 		if !ok {
+ 			t.Fatalf("missing registry entry %q", id)
+ 		}
+ 		switch entry.Key.Verb {
+ 		case "suspend", "resume":
+-			regSuspendResume = append(regSuspendResume, id)
+-		case "reconcile", "sync-with-source":
++			regPublicFlux = append(regPublicFlux, id)
++		case "reconcile":
++			if gitops.SupportsFluxReconcile(entry.Key.Kind) {
++				regPublicFlux = append(regPublicFlux, id)
++				continue
 +			}
-+			if entry.ActionVersion != 1 || entry.Scope != pkgactions.ScopeNamespaced || entry.Observe {
-+				t.Errorf("public Flux action %q metadata = (ver=%d scope=%q observe=%v), want 1/namespaced/false", entry.ID, entry.ActionVersion, entry.Scope, entry.Observe)
-+			}
-+			gotFluxIDs = append(gotFluxIDs, entry.ID)
-+		}
-+	}
-+	slices.Sort(gotFluxIDs)
-+
-+	// Exact bidirectional parity: public Flux entries == provider-derived suspend/resume IDs.
-+	if !slices.Equal(gotFluxIDs, wantFluxIDs) {
-+		t.Fatalf("public Flux catalog IDs drifted from provider-derived suspend/resume IDs:\npublic:   %v\nprovider: %v", gotFluxIDs, wantFluxIDs)
-+	}
-+
-+	// Internal registry Flux suspend/resume entries must match identically, while
-+	// reconcile and sync-with-source stay out of the public catalog and DefaultEngine.
-+	reg := Default()
-+	eng := DefaultEngine()
-+	var regSuspendResume []ActionID
-+	for _, id := range reg.FamilyActionIDs(FamilyFluxCD) {
-+		entry, ok := reg.LookupByID(id)
-+		if !ok {
-+			t.Fatalf("missing registry entry %q", id)
-+		}
-+		switch entry.Key.Verb {
-+		case "suspend", "resume":
-+			regSuspendResume = append(regSuspendResume, id)
-+		case "reconcile", "sync-with-source":
 +			if _, ok := pkgactions.LookupCatalogEntry(id); ok {
-+				t.Errorf("non-suspend Flux action %q must not be in public catalog", id)
++				t.Errorf("unsupported Flux reconcile action %q must not be in public catalog", id)
 +			}
 +			if _, ok := eng.Lookup(id); ok {
-+				t.Errorf("non-suspend Flux action %q must not be in DefaultEngine", id)
++				t.Errorf("unsupported Flux reconcile action %q must not be in DefaultEngine", id)
 +			}
-+		default:
-+			t.Errorf("unexpected Flux verb %q for %q", entry.Key.Verb, id)
-+		}
-+	}
-+	slices.Sort(regSuspendResume)
-+	if !slices.Equal(regSuspendResume, gotFluxIDs) {
-+		t.Fatalf("registry Flux suspend/resume IDs = %v, want %v", regSuspendResume, gotFluxIDs)
-+	}
-+}
-```
-
-**File**: `internal/resourceactions/scalar.go` (modified, +89/-16)
-```diff
-@@ -3,10 +3,12 @@ package resourceactions
- import (
- 	"context"
- 	"fmt"
-+	"strings"
- 
- 	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
- 	"k8s.io/apimachinery/pkg/runtime/schema"
- 
-+	"github.com/skyhook-io/radar/pkg/gitops"
- 	"github.com/skyhook-io/radar/pkg/k8score"
- 	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
- 	"github.com/skyhook-io/radar/pkg/rollouts"
-@@ -17,12 +19,13 @@ func init() {
- }
- 
- type scalarActionSpec struct {
--	id         ActionID
--	resource   string
--	fieldPath  []string
--	rolloutCRD bool
--	scale      bool
--	boolTarget bool
-+	id          ActionID
-+	resource    string
-+	fieldPath   []string
-+	discoverCRD bool
-+	scale       bool
-+	boolTarget  bool
-+	checkTarget func(live *unstructured.Unstructured, targetDesc string) error
- }
- 
- type preparedScalarState struct {
-@@ -37,13 +40,36 @@ func registerScalarActions(e *Engine) error {
- 	specs := []scalarActionSpec{
- 		{id: pkgactions.ActionDeploymentScale, resource: "deployments", fieldPath: k8score.ScalePatchPath(), scale: true},
- 		{id: pkgactions.ActionStatefulSetScale, resource: "statefulsets", fieldPath: k8score.ScalePatchPath(), scale: true},
--		{id: pkgactions.ActionRolloutScale, resource: rollouts.GVR.Resource, fieldPath: k8score.ScalePatchPath(), rolloutCRD: true, scale: true},
-+		{id: pkgactions.ActionRolloutScale, resource: rollouts.GVR.Resource, fieldPath: k8score.ScalePatchPath(), discoverCRD: true, scale: true},
- 		{id: pkgactions.ActionDeploymentPause, resource: "deployments", fieldPath: k8score.DeploymentPausedPatchPath(), boolTarget: true},
- 		{id: pkgactions.ActionDeploymentResume, resource: "deployments", fieldPath: k8score.DeploymentPausedPatchPath(), boolTarget: false},
- 		{id: pkgactions.ActionCronJobSuspend, resource: "cronjobs", fieldPath: k8score.CronJobSuspendPatchPath(), boolTarget: true},
- 		{id: pkgactions.ActionCronJobResume, resource: "cronjobs", fieldPath: k8score.CronJobSuspendPatchPath(), boolTarget: false},
- 	}
- 
-+	for _, fk := range gitops.FluxKinds() {
-+		var check func(live *unstructured.Unstructured, targetDesc string) error
-+		if fk.GVR.Group == "source.toolkit.fluxcd.io" && fk.Kind == "HelmRepository" {
-+			check = rejectOCIHelmRepository
-+		}
-+		for _, tc := range []struct {
-+			verb       string
-+			boolTarget bool
-+		}{
-+			{verb: "suspend", boolTarget: true},
-+			{verb: "resume", boolTarget: false},
-+		} {
-+			specs = append(specs, scalarActionSpec{
-+				id:          ActionKey{Group: fk.GVR.Group, Kind: fk.Kind, Verb: tc.verb}.ID(),
-+				resource:    fk.GVR.Resource,
-+				fieldPath:   k8score.CronJobSuspendPatchPath(),
-+				discoverCRD: true,
-+				boolTarget:  tc.boolTarget,
-+				checkTarget: check,
-+			})
-+		}
-+	}
-+
- 	for _, sp := range specs {
- 		def, err := buildScalarActionDefinition(e, sp)
- 		if err != nil {
-@@ -56,13 +82,37 @@ func registerScalarActions(e *Engine) error {
- 	return nil
- }
- 
--func resolveRolloutGVR(resolver GVRResolver) (schema.GroupVersionResource, string, error) {
--	if resolver != nil {
--		if gvr, ok := resolver(rollouts.GVR.Group, "Rollout", rollouts.GVR.Resource); ok && gvr.Group == rollouts.GVR.Group && gvr.Version != "" && gvr.Resource != "" {
--			return gvr, gvr.GroupVersion().String(), nil
-+func resolveServedGVR(group, kind, resource string) func(GVRResolver) (schema.GroupVersionResource, string, error) {
-+	return func(resolver GVRResolver) (schema.GroupVersionResource, string, error) {
-+		if resolver != nil {
-+			if gvr, ok := resolver(group, kind, resource); ok && gvr.Group == group && gvr.Version != "" && gvr.Resource == resource {
-+				return gvr, gvr.GroupVersion().String(), nil
-+			}
++		case "sync-with-source":
+ 			if _, ok := pkgactions.LookupCatalogEntry(id); ok {
+-				t.Errorf("non-suspend Flux action %q must not be in public catalog", id)
++				t.Errorf("Flux sync-with-source action %q must not be in public catalog", id)
+ 			}
+ 			if _, ok := eng.Lookup(id); ok {
+-				t.Errorf("non-suspend Flux action %q must not be in DefaultEngine", id)
++				t.Errorf("Flux sync-with-source action %q must not be in DefaultEngine", id)
+ 			}
+ 		default:
+ 			t.Errorf("unexpected Flux verb %q for %q", entry.Key.Verb, id)
  		}
-+		return schema.GroupVersionResource{}, "", ErrAPIVersionUnavailable(fmt.Sprintf("%s/%s API is not available in this cluster", group, kind))
-+	}
-+}
-+
-+func resolveRolloutGVR(resolver GVRResolver) (schema.GroupVersionResource, string, error) {
-+	return resolveServedGVR(rollouts.GVR.Group, "Rollout", rollouts.GVR.Resource)(resolver)
-+}
-+
-+func rejectOCIHelmRepository(live *unstructured.Unstructured, targetDesc string) error {
-+	val, found, err := unstructured.NestedFieldNoCopy(live.Object, "spec", "type")
-+	if err != nil {
-+		return ErrActionNotApplicable(targetDesc+" has an unreadable /spec/type field", err)
-+	}
-+	if !found || val == nil {
-+		return nil
-+	}
-+	repoType, ok := val.(string)
-+	if !ok {
-+		return ErrActionNotApplicable(targetDesc+" has an unreadable /spec/type field", fmt.Errorf("expected string, got %T", val))
-+	}
-+	if strings.EqualFold(strings.TrimSpace(repoType), "oci") {
-+		return ErrActionNotApplicable(targetDesc+" uses spec.type=oci, where spec.suspend is ignored by Flux", nil)
  	}
--	return schema.GroupVersionResource{}, "", ErrAPIVersionUnavailable("argoproj.io/Rollout API is not available in this cluster")
-+	return nil
+-	slices.Sort(regSuspendResume)
+-	if !slices.Equal(regSuspendResume, gotFluxIDs) {
+-		t.Fatalf("registry Flux suspend/resume IDs = %v, want %v", regSuspendResume, gotFluxIDs)
++	slices.Sort(regPublicFlux)
++	if !slices.Equal(regPublicFlux, gotFluxIDs) {
++		t.Fatalf("registry public Flux IDs = %v, want %v", regPublicFlux, gotFluxIDs)
+ 	}
  }
- 
- func buildScalarActionDefinition(e *Engine, sp scalarActionSpec) (ActionDefinition, error) {
-@@ -73,8 +123,8 @@ func buildScalarActionDefinition(e *Engine, sp scalarActionSpec) (ActionDefiniti
- 	ptr := k8score.JSONPointer(sp.
 ```
 
-**File**: `internal/server/resource_actions_evict_test.go` (modified, +33/-17)
+**File**: `internal/resourceactions/flux_reconcile.go` (added, +190/-0)
 ```diff
-@@ -54,7 +54,7 @@ func setupTypedAndDynamicK8sRoundTripStub(t *testing.T, rt roundTripFunc) *Serve
- 	return New(Config{DevMode: true})
- }
- 
--func TestMountedD4CatalogContainsExact14ApprovedActions(t *testing.T) {
-+func TestMountedD4CatalogContainsExactApprovedActions(t *testing.T) {
- 	s := setupMountedD4TestServer(t, Config{}, nil, nil, nil)
- 
- 	rec := doD4Request(t, s.router, http.MethodGet, "/api/resource-actions", nil, nil)
-@@ -67,20 +67,36 @@ func TestMountedD4CatalogContainsExact14ApprovedActions(t *testing.T) {
- 	}
- 
- 	wantObserve := map[pkgactions.ActionID]bool{
--		"apps/Deployment/scale":       false,
--		"apps/StatefulSet/scale":      false,
--		"argoproj.io/Rollout/scale":   false,
--		"apps/Deployment/pause":       false,
--		"apps/Deployment/resume":      false,
--		"batch/CronJob/suspend":       false,
--		"batch/CronJob/resume":        false,
--		"apps/Deployment/restart":     true,
--		"apps/StatefulSet/restart":    true,
--		"apps/DaemonSet/restart":      true,
--		"argoproj.io/Rollout/restart": false,
--		"apps/Deployment/rollback":    false,
--		"batch/CronJob/trigger":       true,
--		"core/Pod/evict":              false,
-+		"apps/Deployment/scale":                             false,
-+		"apps/StatefulSet/scale":                            false,
-+		"argoproj.io/Rollout/scale":                         false,
-+		"apps/Deployment/pause":                             false,
-+		"apps/Deployment/resume":                            false,
-+		"batch/CronJob/suspend":                             false,
-+		"batch/CronJob/resume":                              false,
-+		"apps/Deployment/restart":                           true,
-+		"apps/StatefulSet/restart":                          true,
-+		"apps/DaemonSet/restart":                            true,
-+		"argoproj.io/Rollout/restart":                       false,
-+		"apps/Deployment/rollback":                          false,
-+		"batch/CronJob/trigger":                             true,
-+		"core/Pod/evict":                                    false,
-+		"helm.toolkit.fluxcd.io/HelmRelease/resume":         false,
-+		"helm.toolkit.fluxcd.io/HelmRelease/suspend":        false,
-+		"kustomize.toolkit.fluxcd.io/Kustomization/resume":  false,
-+		"kustomize.toolkit.fluxcd.io/Kustomization/suspend": false,
-+		"notification.toolkit.fluxcd.io/Alert/resume":       false,
-+		"notification.toolkit.fluxcd.io/Alert/suspend":      false,
-+		"source.toolkit.fluxcd.io/Bucket/resume":            false,
-+		"source.toolkit.fluxcd.io/Bucket/suspend":           false,
-+		"source.toolkit.fluxcd.io/GitRepository/resume":     false,
-+		"source.toolkit.fluxcd.io/GitRepository/suspend":    false,
-+		"source.toolkit.fluxcd.io/HelmChart/resume":         false,
-+		"source.toolkit.fluxcd.io/HelmChart/suspend":        false,
-+		"source.toolkit.fluxcd.io/HelmRepository/resume":    false,
-+		"source.toolkit.fluxcd.io/HelmRepository/suspend":   false,
-+		"source.toolkit.fluxcd.io/OCIRepository/resume":     false,
-+		"source.toolkit.fluxcd.io/OCIRepository/suspend":    false,
- 	}
- 	if len(cat.Actions) != len(wantObserve) {
- 		t.Fatalf("catalog count = %d, want %d (%+v)", len(cat.Actions), len(wantObserve), cat.Actions)
-@@ -105,7 +121,7 @@ func TestMountedD4CatalogContainsExact14ApprovedActions(t *testing.T) {
- 		t.Fatalf("catalog JSON must omit removed reviewable/effectClasses fields: %s", rec.Body.String())
- 	}
- 
--	// GET /api/capabilities also advertises resourceActions:true and contractVersion:1 with the same 14 IDs.
-+	// GET /api/capabilities also advertises resourceActions:true and contractVersion:1 with the same 30 IDs.
- 	capRec := doD4Request(t, s.router, http.MethodGet, "/api/capabilities", nil, nil)
- 	if capRec.Code != http.StatusOK {
- 		t.Fatalf("GET /api/capabilities = %d: %s", capRec.Code, capRec.Body.String())
-@@ -119,7 +135,7 @@ func TestMountedD4CatalogContainsExact14ApprovedActions(t *testing.T) {
- 	if err := json.Unmarshal(capRec.Body.Bytes(), &caps); err != nil {
- 		t.Fatal(err)
- 	}
--	if !caps.Features.ResourceActions || caps.ReviewedActions == nil || caps.ReviewedActions.ContractVersion != 1 || len(caps.ReviewedActions.Actions) != 14 {
-+	if !caps.Features.ResourceActions || caps.ReviewedActions == nil || caps.ReviewedActions.ContractVersion != 1 || len(caps.ReviewedActions.Actions) != len(wantObserve) {
- 		t.Fatalf("capabilities = %+v", caps)
- 	}
- 	wantIDs := make([]pkgactions.ActionID, 0, len(wantObserve))
-```
-
-**File**: `internal/server/resource_actions_flux_test.go` (added, +808/-0)
-```diff
-@@ -0,0 +1,808 @@
-+package server
+@@ -0,0 +1,190 @@
++package resourceactions
 +
 +import (
++	"context"
++	"encoding/json"
++	"fmt"
++	"net/http"
++	"time"
++
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime/schema"
++	"k8s.io/apimachinery/pkg/types"
++
++	"github.com/skyhook-io/radar/pkg/gitops"
++	"github.com/skyhook-io/radar/pkg/k8score"
++	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
++)
++
++func init() {
++	registerEngineActions(registerFluxReconcileActions)
++}
++
++var fluxReconcileAnnotationPath = []string{"metadata", "annotations", gitops.FluxReconcileRequestedAtAnnotation}
++
++type preparedFluxReconcileState struct {
++	gvr              schema.GroupVersionResource
++	apiVersion       string
++	targetUID        string
++	priorRequestedAt string
++}
++
++func registerFluxReconcileActions(e *Engine) error {
++	for _, fk := range gitops.FluxKinds() {
++		if !gitops.SupportsFluxReconcile(fk.Kind) {
++			continue
++		}
++		def, err := buildFluxReconcileAction(e, fk)
++		if err != nil {
++			return err
++		}
++		if err := e.Register(def); err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
++func buildFluxReconcileAction(e *Engine, fk gitops.FluxKindEntry) (ActionDefinition, error) {
++	id := ActionKey{Group: fk.GVR.Group, Kind: fk.Kind, Verb: "reconcile"}.ID()
++	def, err := e.newAction(id)
++	if err != nil {
++		return ActionDefinition{}, err
++	}
++	ptr := k8score.JSONPointer(fluxReconcileAnnotationPath...)
++	def.Permissions = targetGetPatchPermissions(def.Key.Group, fk.GVR.Resource)
++	def.ValidateGuard = requireStrategyGuard(def.ID, PreconditionResourceVersion)
++	def.ResolveGVR = resolveServedGVR(def.Key.Group, def.Key.Kind, fk.GVR.Resource)
++
++	def.Prepare = func(ctx context.Context, call ActionCall, _ any) (*PreparedAction, error) {
++		gvr, apiVersion, live, uid, err := fetchDynamicTarget(ctx, def, call)
++		if err != nil {
++			return nil, err
++		}
++		targetDesc := formatTargetDesc(def.Key.Kind, call.Target.Namespace, call.Target.Name)
++		if !live.GetDeletionTimestamp().IsZero() {
++			return nil, ErrActionNotApplicable(targetDesc+" is terminating", nil)
++		}
++		if def.Key.Group == "source.toolkit.fluxcd.io" && def.Key.Kind == "HelmRepository" {
++			if err := rejectOCIHelmRepository(live, targetDesc, "reconcile requests are ignored by Flux; reconcile the consuming HelmChart or HelmRelease instead"); err != nil {
++				return nil, err
++			}
++		}
++		suspended, _, readErr := readBoolField(live.Object, "spec", "suspend")
++		if readErr != nil {
++			return nil, ErrActionNotApplicable(targetDesc+" has an unreadable /spec/suspend field", readErr)
++		}
++		if suspended {
++			return nil, ErrActionNotApplicable(targetDesc+" is suspended; resume it before requesting reconciliation", nil)
++		}
++		spec, err := readOptionalMapField(live.Object, "spec")
++		if err != nil || len(spec) == 0 {
++			return nil, ErrActionNotApplicable(targetDesc+" does not define a valid spec", err)
++		}
++		specHash, err := canonicalSHA256(spec)
++		if err != nil {
++			return nil, ErrTemporarilyUnavailable(http.StatusServiceUnavailable, "failed to hash target spec", err)
++		}
++
++		var priorRequestedAt string
++		rawAnn, found, err := unstructured.NestedFieldNoCopy(live.Object, fluxReconcileAnnotationPath...)
++		if err != nil {
++			return nil, ErrActionNotApplicable(targetDesc+" has an unreadable "+ptr+" annotation", err)
++		}
++		if found && rawAnn != nil {
++			prev, ok := rawAnn.(string)
++			if !ok {
++				return nil, ErrActionNotApplicable(targetDesc+" has an unreadable "+ptr+" annotation", fmt.Errorf("expected string, got %T", rawAnn))
++			}
++			priorRequestedAt = prev
++		}
++
++		target := pkgactions.ResolvedTarget{
++			Namespace:  call.Target.Namespace,
++			Name:       call.Target.Name,
++			UID:        uid,
++			APIVersion: apiVersion,
++		}
++		objRef := targetObjectRef(apiVersion, def.Key.Kind, call.Target.Namespace, call.Target.Name, uid)
++		digestChanges := []pkgactions.Change{{
++			Object:     objRef,
++			ChangeType: pkgactions.ChangeTypeUpdate,
++			Deltas:     []pkgactions.Delta{{Path: ptr, Before: nil, After: nil}},
++		}}
++		inputs := map[string]any{
++			"operation": "reconcile",
++			"specHash":  specHash,
++		}
++
++		return &PreparedAction{
++			Target:  target,
++			Summary: fmt.Sprintf("Request reconciliation for %s", targetDesc),
++			Changes: []pkgactions.Change{{
++				Object:     objRef,
++				ChangeType: pkgactions.ChangeTypeUpdate,
++				Deltas:     []pkgactions.Delta{{Path: ptr, Before: nil, After: "<generated-at-execute>"}},
++			}},
++			Preconditions: []Precondition{{
++				Object:          objRef,
++				Strategy:        PreconditionResourceVersion,
++				UID:             uid,
++				ResourceVersion: live.GetResourceVersion(),
++			}},
++			DigestInput:  buildDigestInput(def, target, map[string]any{}, digestChanges, inputs),
++			TargetObject: live,
++			State: preparedFluxReconcileState{
++				gvr:              gvr,
++				apiVersion:       apiVersion,
++				targetUID:        uid,
++				priorRequestedAt: priorRequested
+```
+
+**File**: `internal/resourceactions/flux_reconcile_test.go` (added, +143/-0)
+```diff
+@@ -0,0 +1,143 @@
++package resourceactions
++
++import (
++	"context"
 +	"encoding/json"
 +	"io"
 +	"net/http"
 +	"strings"
 +	"sync"
 +	"testing"
++	"time"
 +
-+	authv1 "k8s.io/api/authorization/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime/schema"
 +
-+	"github.com/skyhook-io/radar/internal/auth"
-+	"github.com/skyhook-io/radar/internal/k8s"
-+	"github.com/skyhook-io/radar/internal/resourceactions"
 +	"github.com/skyhook-io/radar/pkg/gitops"
 +	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
 +)
 +
-+func fluxTestAPIResources(versions map[string]string) []k8s.APIResource {
-+	verbs := []string{"get", "list", "watch", "patch"}
-+	out := make([]k8s.APIResource, 0, len(gitops.FluxKinds()))
-+	for _, fk := range gitops.FluxKinds() {
-+		ver := fk.GVR.Version
-+		if override, ok := versions[fk.Kind]; ok {
-+			if override == "" {
-+				continue // explicitly omit this kind from discovery
-+			}
-+			ver = override
-+		}
-+		out = append(out, k8s.APIResource{
-+			Group:      fk.GVR.Group,
-+			Version:    ver,
-+			Kind:       fk.Kind,
-+			Name:       fk.GVR.Resource,
-+			Namespaced: true,
-+			IsCRD:      true,
-+			Verbs:      verbs,
-+		})
++func TestFluxReconcileSameClockBumpAndConflictRetryDeterminism(t *testing.T) {
++	eng := DefaultEngine()
++	def, ok := eng.Lookup(pkgactions.ActionFluxKustomizationReconcile)
++	if !ok {
++		t.Fatal("missing Flux Kustomization reconcile action")
 +	}
-+	return out
-+}
 +
-+func resourceActionFluxObject(apiVersion, kind, ns, name, uid, rv string, spec map[string]any) map[string]any {
-+	if spec == nil {
-+		spec = map[string]any{}
-+	}
-+	return map[string]any{
-+		"apiVersion": apiVersion,
-+		"kind":       kind,
-+		"metadata": map[string]any{
-+			"namespace":       ns,
-+			"name":            name,
-+			"uid":             uid,
-+			"resourceVersion": rv,
-+			"generation":      int64(1),
-+		},
-+		"spec": spec,
-+	}
-+}
-+
-+func TestMountedD4FluxAll8KindsSuspendResumeAccessObserveAndFacts(t *testing.T) {
-+	objects := map[string]map[string]any{}
-+	for _, fk := range gitops.FluxKinds() {
-+		apiVersion := fk.GVR.GroupVersion().String()
-+		name := strings.ToLower(fk.Kind) + "-demo"
-+		path := "/apis/" + apiVersion + "/namespaces/flux-system/" + fk.GVR.Resource + "/" + name
-+		spec := map[string]any{}
-+		if fk.Kind == "HelmRepository" {
-+			spec["type"] = "default"
-+		}
-+		objects[path] = resourceActionFluxObject(apiVersion, fk.Kind, "flux-system", name, "uid-"+name, "10", spec)
++	const (
++		fixedNowStr = "2026-12-01T10:00:00Z"
++		bumpedStr   = "2026-12-01T10:00:00.000000001Z"
++	)
++	fixedNow, err := time.Parse(time.RFC3339Nano, fixedNowStr)
++	if err != nil {
++		t.Fatal(err)
 +	}
 +
 +	var (
-+		mu        sync.Mutex
-+		sarChecks []authv1.ResourceAttributes
++		mu          sync.Mutex
++		rv          = "10"
++		liveMarker  = "2026-12-01T09:59:00Z"
++		statusPhase = "Progressing"
++		patchBodies []string
 +	)
-+	s, calls := setupInProcessK8sStubWithResources(t, fluxTestAPIResources(nil), func(w http.ResponseWriter, r *http.Request) {
++	dynClient, _ := newRealSingleAttemptClients(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 +		mu.Lock()
 +		defer mu.Unlock()
++		if r.URL.Path != "/apis/kustomize.toolkit.fluxcd.io/v1/namespaces/flux-system/kustomizations/apps" {
++			writeJSONResponse(w, http.StatusNotFound, nil, statusBody(404, metav1.StatusReasonNotFound, "not found", nil))
++			return
++		}
++		switch r.Method {
++		case http.MethodGet:
++			writeJSONResponse(w, http.StatusOK, nil, map[string]any{
++				"apiVersion": "kustomize.toolkit.fluxcd.io/v1",
++				"kind":       "Kustomization",
++				"metadata": map[string]any{
++					"namespace":       "flux-system",
++					"name":            "apps",
++					"uid":             "uid-ks-1",
++					"resourceVersion": rv,
++					"annotations": map[string]any{
++						gitops.FluxReconcileRequestedAtAnnotation: liveMarker,
++					},
++				},
++				"spec":   map[string]any{"interval": "5m", "path": "./apps", "prune": true},
++				"status": map[string]any{"lastAttemptedRevision": statusPhase},
++			})
++		case http.MethodPatch:
++			raw, _ := io.ReadAll(r.Body)
++			patchBodies = append(patchBodies, string(raw))
++			if len(patchBodies) == 1 {
++				// Simulate a concurrent Receiver or actor stamping fixedNowStr
++				// and bumping RV, causing a guarded 409 Conflict.
++				rv = "11"
++				liveMarker = fixedNowStr
++				statusPhase = "Reconciling"
++				writeJSONResponse(w, http.StatusConflict, nil, statusBody(409, metav1.StatusReasonConflict, "object has been modified", nil))
++				return
++			}
++			var body map[string]any
++			_ = json.Unmarshal(raw, &body)
++			ann := body["metadata"].(map[string]any)["annotations"].(map[string]any)
++			writeJSONResponse(w, http.StatusOK, nil, map[string]any{
++				"apiVersion": "kustomize.toolkit.fluxcd.io/v1",
++				"kind":       "Kustomization",
++				"metadata": map[string]any{
++					"namespace":       "flux-system",
++					"name":            "apps",
++					"uid":             "uid-ks-1",
++					"resourceVersion": "12",
++					"annotations":     ann,
++				},
++				"spec": map[string]any{"interval": "5m", "path": "./apps", "prune": true},
++			})
++		default:
++			w.WriteHeader(http.StatusMethodNotAllowed)
++		}
++	}))
++
++	resolve := func(group, kind, resource string) (schema.GroupVersionResource, bool) {
++		if group == "kustomize.toolkit.fluxcd.io" && kind == "Kustomization" && resource == "kustomizations" {
++			return schema.GroupVersionResource{Group: group, Version: "v1", Resource: resource}, true
++		}
++		return schema.GroupVersionResource{}, false
++	}
++
++	call := ActionCall{
++		Client:     dynClient,
++		ResolveGVR: resolve,
++		Caller:     pkgactions.CallerIdentity{User: "alice"},
++		Now:        fixedNow,
++	}
++	prev, prevErr := eng.Preview(context.Background(), def, call, pkgactions.PreviewRequest{
++		Target: pkgactions.TargetRef{Namespace: "flux-system", Name: "apps"},
++	})
++	if prevErr != nil {
++		t.Fatalf("Preview failed: %+v", prevErr)
++	}
++	if prev.Changes[0].Deltas[0].Before != nil {
++		t.Fatalf("preview before = %v, want nil (prior marker is not a material before value)", prev.Changes[0].Deltas[0].Before)
++	}
++
++	resp, status, _, execErr := eng.Execute(context.Background(), def, call, pkgactions.ExecuteRequest{
++		Target:      pkgactions.TargetRef{Namespace: "flux-system", Name: "apps"},
++		ExecutionID: "exec-flux-retry",
++		FromPreview: &prev.FromPreview,
++	})
++	if execErr != nil || status != http.StatusOK || resp.Outcome != pkgactions.OutcomeApplied {
++		t.Fatalf("Execute = (%+v, %d, %+v), want 200 applied", resp, status, execErr)
++	}
++	if len(patchBodies) != 2 {
++		t.Fatalf("patch count = %d, want 2 (initial + single bounded 409 retry)", len(patchBodies))
++	}
++	for i, want := range []struct{ rv, ts string }{
++		{rv: "10", ts: fixedNowStr},
++		{rv: "11", ts: bumpedStr},
++	} {
++		if !strings.Contains(patchBodies[i], `"resourceVersion":"`+want.rv+`"`) ||
++			!strings.Contains(patchBodies[i], `"uid":"uid-ks-1"`) ||
++			!strings.Contains(patchBodies[i], `"`+gitops.FluxReconcileRequestedAtAnnotation+`":"`+want.ts+`"`) {
++			t.Fatalf("patc
+```
+
+**File**: `internal/resourceactions/scalar.go` (modified, +5/-3)
+```diff
+@@ -52,7 +52,9 @@ func registerScalarActions(e *Engine) error {
+ 	for _, fk := range gitops.FluxKinds() {
+ 		var check func(live *unstructured.Unstructured, targetDesc string) error
+ 		if fk.GVR.Group == "source.toolkit.fluxcd.io" && fk.Kind == "HelmRepository" {
+-			check = rejectOCIHelmRepository
++			check = func(live *unstructured.Unstructured, targetDesc string) error {
++				return rejectOCIHelmRepository(live, targetDesc, "spec.suspend is ignored by Flux")
++			}
+ 		}
+ 		for _, tc := range []struct {
+ 			verb       string
+@@ -99,7 +101,7 @@ func resolveRolloutGVR(resolver GVRResolver) (schema.GroupVersionResource, strin
+ 	return resolveServedGVR(rollouts.GVR.Group, "Rollout", rollouts.GVR.Resource)(resolver)
+ }
+ 
+-func rejectOCIHelmRepository(live *unstructured.Unstructured, targetDesc string) error {
++func rejectOCIHelmRepository(live *unstructured.Unstructured, targetDesc, effect string) error {
+ 	val, found, err := unstructured.NestedFieldNoCopy(live.Object, "spec", "type")
+ 	if err != nil {
+ 		return ErrActionNotApplicable(targetDesc+" has an unreadable /spec/type field", err)
+@@ -112,7 +114,7 @@ func rejectOCIHelmRepository(live *unstructured.Unstructured, targetDesc string)
+ 		return ErrActionNotApplicable(targetDesc+" has an unreadable /spec/type field", fmt.Errorf("expected string, got %T", val))
+ 	}
+ 	if strings.EqualFold(strings.TrimSpace(repoType), "oci") {
+-		return ErrActionNotApplicable(targetDesc+" uses spec.type=oci, where spec.suspend is ignored by Flux", nil)
++		return ErrActionNotApplicable(targetDesc+" uses spec.type=oci, where "+effect, nil)
+ 	}
+ 	return nil
+ }
+```
+
+**File**: `internal/server/resource_actions_evict_test.go` (modified, +45/-38)
+```diff
+@@ -70,44 +70,51 @@ func TestMountedD4CatalogContainsExactApprovedActions(t *testing.T) {
+ 		observe bool
+ 		scope   pkgactions.TargetScope
+ 	}{
+-		"apps/Deployment/scale":                             {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/StatefulSet/scale":                            {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"argoproj.io/Rollout/scale":                         {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"argoproj.io/Workflow/stop":                         {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/Deployment/pause":                             {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/Deployment/resume":                            {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"batch/CronJob/suspend":                             {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"batch/CronJob/resume":                              {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/Deployment/restart":                           {observe: true, scope: pkgactions.ScopeNamespaced},
+-		"apps/StatefulSet/restart":                          {observe: true, scope: pkgactions.ScopeNamespaced},
+-		"apps/DaemonSet/restart":                            {observe: true, scope: pkgactions.ScopeNamespaced},
+-		"argoproj.io/Rollout/abort":                         {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"argoproj.io/Rollout/restart":                       {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"argoproj.io/Rollout/retry":                         {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/Deployment/rollback":                          {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"batch/CronJob/trigger":                             {observe: true, scope: pkgactions.ScopeNamespaced},
+-		"core/Pod/evict":                                    {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"helm.toolkit.fluxcd.io/HelmRelease/resume":         {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"helm.toolkit.fluxcd.io/HelmRelease/suspend":        {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"kustomize.toolkit.fluxcd.io/Kustomization/resume":  {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"kustomize.toolkit.fluxcd.io/Kustomization/suspend": {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"notification.toolkit.fluxcd.io/Alert/resume":       {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"notification.toolkit.fluxcd.io/Alert/suspend":      {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/Bucket/resume":            {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/Bucket/suspend":           {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/GitRepository/resume":     {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/GitRepository/suspend":    {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/HelmChart/resume":         {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/HelmChart/suspend":        {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/HelmRepository/resume":    {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/HelmRepository/suspend":   {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/OCIRepository/resume":     {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/OCIRepository/suspend":    {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"core/Node/cordon":                                  {observe: false, scope: pkgactions.ScopeCluster},
+-		"core/Node/uncordon":                                {observe: false, scope: pkgactions.ScopeCluster},
+-		"apps/Deployment/set-images":                        {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/StatefulSet/set-images":                       {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/DaemonSet/set-images":                         {observe: false, scope: pkgactions.ScopeNamespaced},
++		"apps/Deployment/scale":                               {observe: false, scope: pkgactions.ScopeNamespaced},
++		"apps/StatefulSet/scale":                              {observe: false, scope: pkgactions.ScopeNamespaced},
++		"argoproj.io/Rollout/scale":                           {observe: false, scope: pkgactions.ScopeNamespaced},
++		"argoproj.io/Workflow/stop":                           {observe: false, scope: pkgactions.ScopeNamespaced},
++		"apps/Deployment/pause":                               {observe: false, scope: pkgactions.ScopeNamespaced},
++		"apps/Deployment/resume":                              {observe: false, scope: pkgactions.ScopeNamespaced},
++		"batch/CronJob/suspend":                              
+```
+
+**File**: `internal/server/resource_actions_flux_test.go` (modified, +557/-191)
+```diff
+@@ -4,9 +4,11 @@ import (
+ 	"encoding/json"
+ 	"io"
+ 	"net/http"
++	"net/http/httptest"
+ 	"strings"
+ 	"sync"
+ 	"testing"
++	"time"
+ 
+ 	authv1 "k8s.io/api/authorization/v1"
+ 
+@@ -17,6 +19,127 @@ import (
+ 	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
+ )
+ 
++type mountedFluxStub struct {
++	mu        sync.Mutex
++	objects   map[string]map[string]any
++	sarChecks []authv1.ResourceAttributes
++	onPatch   func(path string, patch map[string]any) (int, map[string]any)
++	server    *Server
++	calls     *[]recordedK8sCall
++}
++
++func newMountedFluxStub(t *testing.T, resources []k8s.APIResource, objects map[string]map[string]any) *mountedFluxStub {
++	t.Helper()
++	st := &mountedFluxStub{objects: objects}
++	st.server, st.calls = setupInProcessK8sStubWithResources(t, resources, func(w http.ResponseWriter, r *http.Request) {
++		st.mu.Lock()
++		defer st.mu.Unlock()
 +		if r.Method == http.MethodPost && r.URL.Path == "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews" {
 +			var review authv1.SelfSubjectAccessReview
 +			if err := json.NewDecoder(r.Body).Decode(&review); err != nil || review.Spec.ResourceAttributes == nil {
 +				w.WriteHeader(http.StatusBadRequest)
 +				return
 +			}
-+			sarChecks = append(sarChecks, *review.Spec.ResourceAttributes)
++			st.sarChecks = append(st.sarChecks, *review.Spec.ResourceAttributes)
 +			review.APIVersion = authv1.SchemeGroupVersion.String()
 +			review.Kind = "SelfSubjectAccessReview"
 +			review.Status.Allowed = true
 +			_ = json.NewEncoder(w).Encode(review)
 +			return
 +		}
-+		obj, ok := objects[r.URL.Path]
++		obj, ok := st.objects[r.URL.Path]
 +		if !ok {
 +			w.WriteHeader(http.StatusNotFound)
 +			_ = json.NewEncoder(w).Encode(map[string]any{"kind": "Status", "apiVersion": "v1", "status": "Failure", "reason": "NotFound", "code": 404})
@@ -3282,173 +3524,148 @@ integration-write inventory covers all 16 namespaced acti
 +		case http.MethodPatch:
 +			var patch map[string]any
 +			_ = json.NewDecoder(r.Body).Decode(&patch)
++			if st.onPatch != nil {
++				if status, resp := st.onPatch(r.URL.Path, patch); status != 0 {
++					w.WriteHeader(status)
++					_ = json.NewEncoder(w).Encode(resp)
++					return
++				}
++			}
++			meta := obj["metadata"].(map[string]any)
 +			if sp, ok := patch["spec"].(map[string]any); ok {
 +				spec := obj["spec"].(map[string]any)
 +				for k, v := range sp {
 +					spec[k] = v
 +				}
++				meta["generation"] = meta["generation"].(int64) + 1
 +			}
-+			meta := obj["metadata"].(map[string]any)
++			if pMeta, ok := patch["metadata"].(map[string]any); ok {
++				if pAnn, ok := pMeta["annotations"].(map[string]any); ok {
++					ann, _ := meta["annotations"].(map[string]any)
++					if ann == nil {
++						ann = map[string]any{}
++						meta["annotations"] = ann
++					}
++					for k, v := range pAnn {
++						ann[k] = v
++					}
++				}
++			}
 +			meta["resourceVersion"] = meta["resourceVersion"].(string) + "1"
-+			meta["generation"] = meta["generation"].(int64) + 1
 +			_ = json.NewEncoder(w).Encode(obj)
 +		default:
 +			w.WriteHeader(http.StatusMethodNotAllowed)
 +		}
 +	})
++	return st
++}
 +
-+	for _, fk := range gitops.FluxKinds() {
-+		name := strings.ToLower(fk.Kind) + "-demo"
-+		apiVersion := fk.GVR.GroupVersion().String()
-+		wantPatchPath := "/apis/" + apiVersion + "/namespaces/flux-system/" + fk.GVR.Resource + "/" + name
-+		basePath := "/api/resource-actions/" + fk.GVR.Group + "/" + fk.Kind
++func (st *mountedFluxStub) resetSAR() {
++	st.mu.Lock()
++	st.sarChecks = nil
++	st.mu.Unlock()
++}
 +
-+		t.Run(fk.Kind, func(t *testing.T) {
-+			representative := fk.Kind == "Kustomization"
-+			if representative {
-+				// 1. Named /access checks get + patch on served version, namespace, and exact name.
-+				mu.Lock()
-+				sarChecks = nil
-+				mu.Unlock()
-+				accRec := doD4Request(t, s.router, http.MethodPost, basePath+"/suspend/access",
-+					map[string]any{"target": map[string]string{"namespace": "flux-system", "name": name}}, nil)
-+				if accRec.Code != http.StatusOK || strings.TrimSpace(accRec.Body.String()) != `{"access":"allowed"}` {
-+					t.Fatalf("access = (%d, %s), want 200 allowed", accRec.Code, accRec.Body.String())
-+				}
-+				mu.Lock()
-+				gotChecks := append([]authv1.ResourceAttributes(nil), sarChecks...)
-+				mu.Unlock()
-+				if len(gotChecks) != 2 ||
-+					gotChecks[0].Group != fk.GVR.Group || gotChecks[0].Version != fk.GVR.Version || gotChecks[0].Resource != fk.GVR.Resource ||
-+	
++func (st *mountedFluxStub) takeSAR() []authv1.ResourceAttributes {
++	st.mu.Lock()
++	defer st.mu.Unlock()
++	return append([]authv1.ResourceAttributes(nil), st.sarChecks...)
++}
++
++func (st *mountedFluxStub) countCallsContaining(substr string) int {
++	n := 0
++	for _, c := range *st.calls {
++		if strings.Contains(c.Path, substr) {
++			n++
++		}
++	}
++	return n
++}
++
++func assertD4ErrorResponse(t *testing.T, rec *httptest.ResponseRecorder, wantStatus int, wantCode pkgactions.ErrorCode, wantRetry pkgactions.RetryPolicy, wantDispatch pkgactions.DispatchState) pkgactions.ErrorResponse {
++	t.Helper()
++	if rec.Code != wantStatus {
++		t.Fatalf("status = %d, want %d: %s", rec.Code, wantStatus, rec.Body.String())
++	}
++	e := decodeD4Error(t, rec)
++	if e.Code != wantCode || e.Retry != wantRetry || e.Dispatch != wantDispatch {
++		t.Fatalf("error = %+v, want (%s, %s, %s)", e, wantCode, wantRetry, wantDispatch)
++	}
++	return e
++}
++
++func assertFluxNamedSAR(t *testing.T, got []authv1.ResourceAttributes, fk gitops.FluxKindEntry, ns, name string) {
++	t.Helper()
++	if len(got) != 2 ||
++		got[0].Group != fk.GVR.Group || got[0].Version != fk.GVR.Version || got[0].Resource != fk.GVR.Resource ||
++		got[0].Namespace != ns || got[0].Name != name || got[0].Verb != "get" ||
++		got[1].Group != fk.GVR.Group || got[1].Version != fk.GVR.Version || got[1].Resource != fk.GVR.Resource ||
++		got[1].Namespace != ns || got[1].Name != name || got[1].Verb != "patch" {
++		t.Fatalf("unexpected SAR checks = %+v", got)
++	}
++}
++
+ func fluxTestAPIResources(versions map[string]string) []k8s.APIResource {
+ 	verbs := []string{"get", "list", "watch", "patch"}
+ 	out := make([]k8s.APIResource, 0, len(gitops.FluxKinds()))
+@@ -72,52 +195,8 @@ func TestMountedD4FluxAll8KindsSuspendResumeAccessObserveAndFacts(t *testing.T)
+ 		objects[path] = resourceActionFluxObject(apiVersion, fk.Kind, "flux-system", name, "uid-"+name, "10", spec)
+ 	}
+ 
+-	var (
+-		mu        sync.Mutex
+-		sarChecks []authv1.ResourceAttributes
+-	)
+-	s, calls := setupInProcessK8sStubW
 ```
 
-**File**: `internal/testdata/integration-write-actions.yaml` (modified, +16/-0)
+**File**: `internal/testdata/integration-write-actions.yaml` (modified, +7/-0)
 ```diff
-@@ -49,6 +49,16 @@ entries:
+@@ -50,14 +50,19 @@ entries:
        - "POST /api/flux/{kind}/{namespace}/{name}/sync-with-source"
        - "POST /api/flux/{kind}/{namespace}/{name}/suspend"
        - "POST /api/flux/{kind}/{namespace}/{name}/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/suspend"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/suspend"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/suspend"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/suspend"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/suspend"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/suspend"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/suspend"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/suspend"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/suspend"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/suspend"
        - "MCP manage_gitops tool=fluxcd action=reconcile"
-       - "MCP manage_gitops tool=fluxcd action=sync-with-source"
-       - "MCP manage_gitops tool=fluxcd action=suspend"
-@@ -64,6 +74,8 @@ entries:
+@@ -75,6 +80,7 @@ entries:
        - "POST /api/flux/{kind}/{namespace}/{name}/sync-with-source"
        - "POST /api/flux/{kind}/{namespace}/{name}/suspend"
        - "POST /api/flux/{kind}/{namespace}/{name}/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/suspend"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/suspend"
        - "MCP manage_gitops tool=fluxcd action=reconcile"
-       - "MCP manage_gitops tool=fluxcd action=sync-with-source"
-       - "MCP manage_gitops tool=fluxcd action=suspend"
-@@ -79,6 +91,8 @@ entries:
+@@ -92,6 +98,7 @@ entries:
        - "POST /api/flux/{kind}/{namespace}/{name}/sync-with-source"
        - "POST /api/flux/{kind}/{namespace}/{name}/suspend"
        - "POST /api/flux/{kind}/{namespace}/{name}/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/suspend"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/suspend"
        - "MCP manage_gitops tool=fluxcd action=reconcile"
-       - "MCP manage_gitops tool=fluxcd action=sync-with-source"
-       - "MCP manage_gitops tool=fluxcd action=suspend"
-@@ -93,6 +107,8 @@ entries:
-       - "POST /api/flux/{kind}/{namespace}/{name}/reconcile"
-       - "POST /api/flux/{kind}/{namespace}/{name}/suspend"
-       - "POST /api/flux/{kind}/{namespace}/{name}/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=notification.toolkit.fluxcd.io/Alert/resume"
-+      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=notification.toolkit.fluxcd.io/Alert/suspend"
-       - "MCP manage_gitops tool=fluxcd action=reconcile"
-       - "MCP manage_gitops tool=fluxcd action=suspend"
-       - "MCP manage_gitops tool=fluxcd action=resume"
-```
-
-**File**: `pkg/resourceactions/catalog.go` (modified, +47/-14)
-```diff
-@@ -9,25 +9,42 @@ const (
- 	FamilyDeploymentPause  Family = "deployment-pause"
- 	FamilyWorkloadRollback Family = "workload-rollback"
- 	FamilyCronJob          Family = "cronjob"
-+	FamilyFluxCD           Family = "fluxcd"
- 	FamilyPodEvict         Family = "pod-evict"
- )
- 
- // Stable v1 reviewable resource-action identifiers.
- const (
--	ActionDaemonSetRestart   ActionID = "apps/DaemonSet/restart"
--	ActionDeploymentPause    ActionID = "apps/Deployment/pause"
--	ActionDeploymentRestart  ActionID = "apps/Deployment/restart"
--	ActionDeploymentResume   ActionID = "apps/Deployment/resume"
--	ActionDeploymentRollback ActionID = "apps/Deployment/rollback"
--	ActionDeploymentScale    ActionID = "apps/Deployment/scale"
--	ActionStatefulSetRestart ActionID = "apps/StatefulSet/restart"
--	ActionStatefulSetScale   ActionID = "apps/StatefulSet/scale"
--	ActionRolloutRestart     ActionID = "argoproj.io/Rollout/restart"
--	ActionRolloutScale       ActionID = "argoproj.io/Rollout/scale"
--	ActionCronJobResume      ActionID = "batch/CronJob/resume"
--	ActionCronJobSuspend     ActionID = "batch/CronJob/suspend"
--	ActionCronJobTrigger     ActionID = "batch/CronJob/trigger"
--	ActionPodEvict           ActionID = "core/Pod/evict"
-+	ActionDaemonSetRestart          ActionID = "apps/DaemonSet/restart"
-+	ActionDeploymentPause           ActionID = "apps/Deployment/pause"
-+	ActionDeploymentRestart         ActionID = "apps/Deployment/restart"
-+	ActionDeploymentResume          ActionID = "apps/Deployment/resume"
-+	ActionDeploymentRollback        ActionID = "apps/Deployment/rollback"
-+	ActionDeploymentScale           ActionID = "apps/Deployment/scale"
-+	ActionStatefulSetRestart        ActionID = "apps/StatefulSet/restart"
-+	ActionStatefulSetScale          ActionID = "apps/StatefulSet/scale"
-+	ActionRolloutRestart            ActionID = "argoproj.io/Rollout/restart"
-+	ActionRolloutScale              ActionID = "argoproj.io/Rollout/scale"
-+	ActionCronJobResume             ActionID = "batch/CronJob/resume"
-+	ActionCronJobSuspend            ActionID = "batch/CronJob/suspend"
-+	ActionCronJobTrigger            ActionID = "batch/CronJob/trigger"
-+	ActionPodEvict                  ActionID = "core/Pod/evict"
-+	ActionFluxHelmReleaseResume     ActionID = "helm.toolkit.fluxcd.io/HelmRelease/resume"
-+	ActionFluxHelmReleaseSuspend    ActionID = "helm.toolkit.fluxcd.io/HelmRelease/suspend"
-+	ActionFluxKustomizationResume   ActionID = "kustomize.toolkit.fluxcd.io/Kustomization/resume"
-+	ActionFluxKustomizationSuspend  ActionID = "kustomize.toolkit.fluxcd.io/Kustomization/suspend"
-+	ActionFluxAlertResume           ActionID = "notification.toolkit.fluxcd.io/Alert/resume"
-+	ActionFluxAlertSuspend          ActionID = "notification.toolkit.fluxcd.io/Alert/suspend"
-+	ActionFluxBucketResume          ActionID = "source.toolkit.fluxcd.io/Bucket/resume"
-+	ActionFluxBucketSuspend         ActionID = "source.toolkit.fluxcd.io/Bucket/suspend"
-+	ActionFluxGitRepositoryResume   ActionID = "source.toolkit.fluxcd.io/GitRepository/resume"
-+	ActionFluxGitRepositorySuspend  ActionID = "source.toolkit.fluxcd.io/GitRepository/suspend"
-+	ActionFluxHelmChartResume       ActionID = "source.toolkit.fluxcd.io/HelmChart/resume"
-+	ActionFluxHelmChartSuspend      ActionID = "source.toolkit.fluxcd.io/HelmChart/suspend"
-+	ActionFluxHelmRepositoryResume  ActionID = "source.toolkit.fluxcd.io/HelmRepository/resume"
-+	ActionFluxHelmRepositorySuspend ActionID = "source.toolkit.fluxcd.io/HelmRepository/suspend"
-+	ActionFluxOCIRepositoryResume   ActionID = "source.toolkit.fluxcd.io/OCIRepository/resume"
-+	ActionFluxOCIRepositorySuspend  ActionID = "source.toolkit.fluxcd.io/OCIRepository/suspend"
- )
- 
- type parameterSchemaKind uint8
-@@ -75,6 +92,22 @@ var v1CatalogSpecs = []catalogSpec{
- 	{id: ActionCronJobSuspend, actionVersion: 1, family: FamilyCronJob, scope: ScopeNamespaced, schema: paramSchemaEmpty, observe: false},
- 	{id: ActionCronJobTrigger, actionVersion: 1, family: FamilyCronJob, scope: ScopeNamespaced, schema: paramSchemaEmpty, observe: true},
- 	{id: ActionPodEvict, actionVersion: 1, family: FamilyPodEvict, scope: ScopeNamespaced, schema: paramSchemaEmpty, observe: false},
-+	{id: ActionFluxHelmReleaseResume, actionVersion: 1, family: FamilyFluxCD, scope: ScopeNamespaced, schema: paramSchemaEmpty, observe: false},
-+	{id: ActionFluxHelmReleaseSuspend, actionVersion: 1, family: FamilyFluxCD, scope: ScopeNamespaced, schema: paramSchemaEmpty, observe: false},
-+	{id: ActionFluxKustomizationResume, actionVersion: 1, family: FamilyFluxCD, scope: ScopeNamespaced, schema: paramSchemaEmpty, observe: false},
-+	{id: ActionFluxKustomizationSuspend, actionVersion: 1, family: FamilyFluxCD, scope: ScopeNamespaced, schema: paramSchemaEmpty, observe: false},
-+	{id: ActionFluxAlertResume, actionVersion: 1, family: FamilyFluxCD, scope: ScopeNamespaced, schema: paramSchemaEmpty, observe: false},
-+	{id: ActionFluxAlertSuspend, actionVersion: 1, family: FamilyFluxCD, scope: ScopeNamespaced, schema: paramSchemaEmpty, obs
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3038** (2026-12-01): Show ReplicaSets that no Deployment or Rollout owns on the Topology page (@nadaverell)
-- **PR #3037** (2026-12-01): Document the API-unreachable banner and log streams ending with their connection (@nadaverell)
-- **PR #3036** (2026-12-01): Send the topology graph only to tabs that draw it (@nadaverell)
-- **PR #3035** (2026-12-01): End pod and workload log streams when their cluster connection closes (@nadaverell)
-- **PR #3034** (2026-12-01): Keep overflowing corridor labels off the labels that fit (@nadaverell)
-- **PR #3033** (2026-12-01): Route topology edges between groups through free lanes, with one label per shared run (@nadaverell)
+- **PR #3078** (2026-12-02): Vulnerabilities: name the risky image past the cap, and check Radar Cloud's feeds only on reads (@hisco)
+- **PR #3077** (2026-12-02): deps(npm): bump react-virtuoso to 4.18.24 and update timeline jsdom test harness (@nadaverell)
+- **PR #3076** (2026-12-02): deps(go): bump pgx/v5 to v5.13.0 and handle ErrConnClosed in outage detection (@nadaverell)
+- **PR #3074** (2026-12-02): deps: batch weekly Dependabot updates (2026-12-02) (@nadaverell)
+- **PR #3068** (2026-12-02): Vulnerabilities: one line of filters, two-line rows, colour only for what decides priority (@roylibman)
+- **PR #3067** (closed): deps(go): bump github.com/aws/aws-sdk-go-v2 from 1.48.0 to 1.48.2 (@dependabot[bot])
 
 ---
 
@@ -3468,35 +3685,40 @@ integration-write inventory covers all 16 namespaced acti
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Keep overflowing corridor labels off the labels that fit
+## X. Stop the workload Timeline tab crashing when you pick a second event
 
 **RULE**:
-When implementing operations in `packages/k8s-ui/src/components/topology/ElkRoutedEdge.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.scroll.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `383b773e`: Keep overflowing corridor labels off the labels that fit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `df8d8867`: Stop the workload Timeline tab crashing when you pick a second event. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/topology/ElkRoutedEdge.test.ts`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.scroll.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    expect(crowded[0].x).toBeCloseTo(34)
-    // The oversized label starts after the fitting one rather than reaching back over it more than it must.
-    expect(crowded[1].x).toBeCloseTo(200)
-    const wide = packLabels([{ x: 0, y: 0 }, { x: 200, y: 0 }], [60, 150])
-    expect(wide[1].x - (150 + 8) / 2).toBeGreaterThanOrEqual(wide[0].x + (60 + 8) / 2 - 0.5)
+import { act, useState } from 'react'
+function SelectionHost() {
+  const [selected, setSelected] = useState<string | null>(null)
+  return <TimelineSwimlanes events={events} grouping="flat" selectedEventId={selected} onSelectedEventChange={setSelected} />
+}
+
+  act(() => root.render(<SelectionHost />))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-    expect(crowded[0].x).toBeCloseTo(100)
+import { act } from 'react'
+  act(() => root.render(
+    <TimelineSwimlanes events={events} grouping="flat" selectedEventId={null} onSelectedEventChange={() => {}} />,
+  ))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `383b773e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `df8d8867` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

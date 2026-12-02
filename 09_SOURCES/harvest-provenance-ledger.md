@@ -15404,3 +15404,7 @@ Every entry in this ledger must capture:
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `962bbbca` | Multi-dimensional audit evidence | 2026-12-02T12:41:52.250Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4fe41338` | Multi-dimensional audit evidence | 2026-12-02T12:42:02.033Z |
 | `learn-github-apache-maka` | `https://github.com/apache/maka` | `f04a4f90` | Multi-dimensional audit evidence | 2026-12-02T12:51:37.183Z |
+| `learn-huggingface-caveman-so-caveling-2-mini` | `https://huggingface.co/caveman-so/caveling-2-mini` | `hf-caveman` | Multi-dimensional audit evidence | 2026-12-02T13:01:09.688Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `c16220c5` | Multi-dimensional audit evidence | 2026-12-02T13:01:24.060Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `b51284ea` | Multi-dimensional audit evidence | 2026-12-02T13:01:26.198Z |
+| `learn-dom-d-c2595308` | `project://hf-caveman-so-caveling-2-mini` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md` | 2026-12-02T13:01:59.300Z |

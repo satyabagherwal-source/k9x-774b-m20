@@ -22912,5 +22912,17 @@
     "downloads": 0,
     "qualityScore": 760,
     "discoveredAt": "2026-12-02T12:28:31.139Z"
+  },
+  {
+    "name": "caveman-so/caveling-2-mini",
+    "fullName": "caveman-so/caveling-2-mini",
+    "url": "https://huggingface.co/caveman-so/caveling-2-mini",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: caveman-so/caveling-2-mini (120 likes, 867 downloads)",
+    "likes": 120,
+    "downloads": 867,
+    "qualityScore": 2067,
+    "discoveredAt": "2026-12-02T12:58:54.334Z"
   }
 ]

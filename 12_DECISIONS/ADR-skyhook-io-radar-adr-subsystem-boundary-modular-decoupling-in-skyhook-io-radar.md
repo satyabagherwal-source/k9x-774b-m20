@@ -4,17 +4,17 @@
 {
   "source_repository": "skyhook-io/radar",
   "source_url": "https://github.com/skyhook-io/radar",
-  "source_version": "f7efd90e",
+  "source_version": "c16220c5",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-24T20:04:23.383Z",
+  "timestamp": "2026-12-02T13:01:24.342Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-skyhook-io-radar",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `f7efd90e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-24T20:04:23.383Z`  
+> **Provenance**: Harvested from [skyhook-io/radar](https://github.com/skyhook-io/radar) (Revision: `c16220c5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T13:01:24.342Z`  
 > **Learning ID**: `learn-github-skyhook-io-radar`
 
 
@@ -30,7 +30,7 @@ During deep inspection of skyhook-io/radar, modular boundaries, performance char
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T20:04:22.004Z  
+> **Harvest Timestamp**: 2026-12-02T13:01:22.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of skyhook-io/radar, modular boundaries, performance char
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4223 stars
+- **Stars / Engagement**: 4324 stars
 
 ---
 
@@ -1153,6 +1153,7 @@ import (
 	"crypto/rand"
 	"crypto/x509"
 	"errors"
+	"io"
 	"net"
 	"strconv"
 	"strings"
@@ -1190,6 +1191,13 @@ type ConnectionStatus struct {
 	// admission of one cluster, unique for this process and across restarts.
 	// Empty while nothing is serving. Set by the publisher; callers leave it empty.
 	ConnectionID string `json:"connectionId,omitempty"`
+
+	// APIUnreachableSince is set while the serving connection's API server has
+	// stopped answering (RFC 3339, UTC). The connection stays connected and
+	// keeps serving its last known state; the field clears when the server
+	// answers again. Absent means no signal: reachable, or an older Radar.
+	// Set by the publisher; callers leave it empty.
+	APIUnreachableSince string `json:"apiUnreachableSince,omitempty"`
 }
 
 var (
@@ -1217,18 +1225,20 @@ func servingIDLocked() string {
 	return serving.id
 }
 
-// admissionCandidate returns the installed connection, installing an empty
-// one if none exists yet. A connection admitted again after a retirement with
-// no rebuild in between is the same build, so it keeps its clients and caches
-// and only gets a new ID. Lock-free: connectionStatusMu is held, and installs
-// take clientMu.
-func admissionCandidate() *Connection {
-	for {
-		if c := installedConn.Load(); c != nil {
-			return c
-		}
-		installedConn.CompareAndSwap(nil, &Connection{})
+func retireServingLocked() io.Closer {
+	if serving == nil {
+		return nil
 	}
+	conn := serving
+	serving = nil
+	if conn.done != nil {
+		close(conn.done)
+		conn.done = nil
+	}
+	if slot := conn.integrations.Swap(nil); slot != nil {
+		return slot.set
+	}
+	return nil
 }
 
 // RetireServingConnection is the point of no return: called before any
@@ -1240,14 +1250,19 @@ func RetireServingConnection() {
 		connectionStatusMu.Unlock()
 		return
 	}
-	serving = nil
+	set := retireServingLocked()
 	status := connectionStatus
 	if status.State == StateConnected {
 		status.State = StateConnecting
 	}
 	status.ConnectionID = ""
+	status.APIUnreachableSince = ""
 	connectionStatus = status
 	connectionStatusMu.Unlock()
+	if set != nil {
+		// A panicking member must not stop the teardown that follows retirement.
+		safeReset("integrations", func() { _ = set.Close() })
+	}
 	notifyConnectionChange(status)
 }
 
@@ -1294,7 +1309,112 @@ func GetConnectionStatus() ConnectionStatus {
 	return connectionStatus
 }
 
-// SetConnectionStatus updates the connection status and notifies callbacks
+// RegisterIntegrationBuilder is called at process setup before any admission
+// can run. The builder prepares the integration set without remote probes.
+func RegisterIntegrationBuilder(build func(context.Context, *Connection) (io.Closer, func())) {
+	buildIntegrations = build
+}
+
+type AdmissionReason uint8
+
+const (
+	AdmissionStartup AdmissionReason = iota
+	AdmissionSwitch
+	AdmissionRescope
+)
+
+type AdmissionEvent struct {
+	Reason   AdmissionReason
+	Context  string
+	SwitchID string
+}
+
+var admissionEffect func(AdmissionEvent)
+
+// RegisterAdmissionEffect is called during process setup. The effect runs under
+// the operation gate, so it must not start another synchronous context operation.
+func RegisterAdmissionEffect(effect func(AdmissionEvent)) {
+	admissionEffect = effect
+}
+
+// ReplaceIntegrations publishes a prepared replacement for the serving build.
+// Settings writers hold the context operation gate. Retirement also takes
+// connectionStatusMu, since shutdown does not wait for that gate.
+func ReplaceIntegrations(conn *Connection, before, after io.Closer) bool {
+	connectionStatusMu.Lock()
+	defer connectionStatusMu.Unlock()
+	if admissionsClosed || conn == nil || serving != conn || conn.Integrations() != before {
+		return false
+	}
+	conn.integrations.Store(&integrationSlot{set: after})
+	return true
+}
+
+var buildIntegrations func(context.Context, *Connection) (io.Closer, func())
+
+// AdmitStartup uses the same gate as a settings commit. The startup build can
+// warm its caches while a user is editing offline settings.
+func AdmitStartup(operation context.Context, conn *Connection, status ConnectionStatus) bool {
+	contextOpMu.Lock()
+	defer contextOpMu.Unlock()
+	return Admit(operation, conn, status, AdmissionStartup, "")
+}
+
+// Admit publishes the exact build initialized for this operation. The caller
+// holds the context operation gate through the effect and status notification.
+// A rejected candidate is closed.
+func Admit(operation context.Context, conn *Connection, status ConnectionStatus, reason AdmissionReason, switchID string) bool {
+	return admit(operation, conn, status, reason, switchID, buildIntegrations)
+}
+
+func admit(operation context.Context, conn *Connection, status ConnectionStatus, reason AdmissionReason, switchID string, build func(context.Context, *Connection) (io.Closer, func())) bool {
+	if conn == nil || operation.Err() != nil {
+		conn.Close()
+		return false
+	}
+	var set io.Closer
+	var start func()
+	if build != nil {
+		set, start = build(operation, conn)
+	}
+
+	clientMu.RLock()
+	connectionStatusMu.Lock()
+	if admissionsClosed || serving != nil || Current() != conn || operation.Err() != nil {
+		connectionStatusMu.Unlock()
+		clientMu.RUnlock()
+		if set != nil {
+			safeReset("integrations", func() { _ = set.Close() })
+		}
+		conn.Close()
+		return false
+	}
+	conn.integrations.Store(&integrationSlot{set: set})
+	connectionAdmissions++
+	conn.id = bootNonce + "-" + strconv.FormatUint(connectionAdmissions, 10)
+	conn.done = make(chan struct{})
+	conn.apiUnreachableSince = time.Time{}
+	serving = conn
+	id, done := conn.id, conn.done
+	status, changed := updateConnectionStatusLocked(status)
+	connectionStatusMu.Unlock()
+	clientMu.RUnlock()
+	if admissionEffect != nil {
+		admissionEffect(AdmissionEvent{Reason: reason, Context: status.Context, SwitchID: switchID})
+	}
+	if changed {
+		connectionStatusChanged(status)
+	}
+	if start != nil {
+		start()
+	}
+	if settings := reachabilitySettings.Load(); settings != nil {
+		go watchReachability(conn, id, done, *settings)
+	}
+	return true
+}
+
+// SetConnectionStatus updates health and progress for the installed build.
 func SetConnectionStatus(status ConnectionStatus) {
 	SetConnectionStatusIfCurrent(context.Background(), status)
 }
@@ -1303,150 +1423,309 @@ func SetConnectionStatus(status ConnectionStatus) {
 // overwriting a status published after its operation was cancelled.
 func SetConnectionStatusIfCurrent(operation context.Context, status ConnectionStatus) bool {
 	connectionStatusMu.Lock()
-	if operation.Err() != nil {
+	if operation.Err() != nil || status.State == StateConnected && serving == nil {
 		connectionStatusMu.Unlock()
 		return false
 	}
-	status.DisconnectedAt = outageStart(connectionStatus, status, time.Now())
-	if status.State == StateConnected && serving == nil {
-		if admissionsClosed {
-			connectionStatusMu.Unlock()
-			return false
-		}
-		connectionAdmissions++
-		serving = admissionCandidate()
-		serving.id = bootNonce + "-" + strconv.FormatUint(connectionAdmissions, 10)
+	status, changed := updateConnectionStatusLocked(status)
+	connectionStatusMu.Unlock()
+	if changed {
+		connectionStatusChanged(status)
 	}
+	return true
+}
+
+func updateConnectionStatusLocked(status ConnectionStatus) (ConnectionStatus, bool) {
+	status.DisconnectedAt = outageStart(connectionStatus, status, time.Now())
 	status.ConnectionID = servingIDLocked()
+	status.APIUnreachableSince = apiUnreachableSinceLocked(status)
 	if connectionStatus == status {
-		connectionStatusMu.Unlock()
-		return true
+		return status, false
 	}
 	connectionStatus = status
 
-	// Publish-side recovery ownership: every route into an auth-shaped
-	// disconnect (bootstrap with expired credentials, failed retry, failed
-	// context switch) must leave a reconnect loop running — the browser no
-	// longer auto-retries auth failures. Owed survives later non-auth
-	// republications (a hung-plugin retry classifies "timeout") and is only
-	// settled by a successful connect or an explicit switch stop.
+	// Owed survives a failed recovery probe with a different classification.
 	switch {
 	case status.State == StateConnected || status.ErrorType == switchStoppedErrorType:
 		runtimeAuthRecoveryOwed.Store(false)
 	case status.State == StateDisconnected && isAuthClassification(status.ErrorType):
-		runtimeAuthRecoveryOwed.Store(true)
-	}
-	connectionStatusMu.Unlock()
-	if status.State == StateConnected {
-		resetInconclusiveStreak()
-	}
-	if status.State == StateDisconnected && runtimeAuthRecoveryOwed.Load() {
-		startRuntimeAuthRecovery()
-	}
+		runtimeAuthRecoveryOwed.Stor
+```
 
-	notifyConnectionChange(status)
-	return true
+### Core Architecture Module: `internal/k8s/coredns_rules.go`
+```
+package k8s
+
+import (
+	"sort"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+
+	corev1 "k8s.io/api/core/v1"
+	"k8s.io/apimachinery/pkg/labels"
+)
+
+const (
+	// MaxCoreDNSRuleExcerpts caps how many rules one response carries.
+	MaxCoreDNSRuleExcerpts = 5
+	// maxCoreDNSRuleChars caps one rule's text, in bytes.
+	maxCoreDNSRuleChars = 400
+	coreDNSCorefileKey  = "Corefile"
+)
+
+// CoreDNSRuleExcerpt is a rewrite or template rule copied from a stored CoreDNS
+// Corefile. It is text from a ConfigMap, not a statement about what CoreDNS
+// does: Radar does not know whether the rule runs or whether CoreDNS loaded
+// this version of the file.
+type CoreDNSRuleExcerpt struct {
+	Namespace string
+	Name      string
+	Key       string
+	// Line is the 1-based line of the rule's first line within the key.
+	Line int
+	Text string
+	// Truncated is set when Text was cut at the length cap or the rule's block
+	// never closed.
+	Truncated bool
 }
 
-func notifyConnectionChange(status ConnectionStatus) {
-	connectionCallbacksMu.RLock()
-	callbacks := make([]ConnectionChangeCallback, len(connectionCallbacks))
-	copy(callbacks, connectionCallbacks)
-	connectionCallbacksMu.RUnlock()
-
-	for _, cb := range callbacks {
-		cb(status)
+// CoreDNSRuleExcerpts returns the rewrite and template rules stored in
+// kube-system CoreDNS ConfigMaps, ordered by ConfigMap name and then file
+// order, capped at MaxCoreDNSRuleExcerpts. omitted is how many more exist.
+//
+// Callers show these only where DNS is already the subject (observed DNS
+// symptoms, a recent CoreDNS change) and gate them on the caller's access to
+// kube-system ConfigMaps.
+func CoreDNSRuleExcerpts(cache *ResourceCache) (excerpts []CoreDNSRuleExcerpt, omitted int) {
+	if cache == nil || cache.ConfigMaps() == nil {
+		return nil, 0
 	}
+	cms, err := cache.ConfigMaps().ConfigMaps("kube-system").List(labels.Everything())
+	if err != nil {
+		logConfigListError("ConfigMap", "kube-system", err)
+		return nil, 0
+	}
+	var coreDNS []*corev1.ConfigMap
+	for _, cm := range cms {
+		if cm != nil && strings.Contains(strings.ToLower(cm.Name), "coredns") {
+			coreDNS = append(coreDNS, cm)
+		}
+	}
+	sort.Slice(coreDNS, func(i, j int) bool { return coreDNS[i].Name < coreDNS[j].Name })
+	for _, cm := range coreDNS {
+		for _, rule := range corefileRules(cm.Data[coreDNSCorefileKey]) {
+			if len(excerpts) == MaxCoreDNSRuleExcerpts {
+				omitted++
+				continue
+			}
+			excerpts = append(excerpts, CoreDNSRuleExcerpt{
+				Namespace: cm.Namespace,
+				Name:      cm.Name,
+				Key:       coreDNSCorefileKey,
+				Line:      rule.line,
+				Text:      rule.text,
+				Truncated: rule.truncated,
+			})
+		}
+	}
+	return excerpts, omitted
 }
 
-// MarkDisconnectedIfClusterUnreachable updates the shared connection state when
-// a live Kubernetes request proves that the current cluster endpoint is gone.
-func MarkDisconnectedIfClusterUnreachable(message string) bool {
-	if isAuthClassification(ClassifyError(errors.New(message))) {
-		// Credential loss must go through the demotion pipeline — it confirms
-		// with a fresh probe, gates on endpoint reachability, and quiesces
-		// cluster-backed work. Publishing disconnected directly would skip
-		// the teardown AND disarm the pipeline (candidate intake requires
-		// StateConnected), leaving informers hammering the dead credential
-		// for the whole outage.
-		generation := Current().ClientGeneration()
-		reportRuntimeAuthFailure(generation, errors.New(message))
-		return false
-	}
-	if !isClusterUnreachableMessage(message) {
-		return false
-	}
-	var current ConnectionStatus
-	var operation context.Context
-	if !CaptureClusterReads(func() {
-		operation = OperationContext()
-		current = GetConnectionStatus()
-	}) || current.ErrorType == switchStoppedErrorType {
-		return false
-	}
-	if current.State == StateDisconnected && current.Error == message {
-		return true
-	}
-	if clusterReachableNow(2 * time.Second) {
-		return false
-	}
-
-	status := ConnectionStatus{
-		State:       StateDisconnected,
-		Context:     current.Context,
-		ClusterName: current.ClusterName,
-		Error:       message,
-		ErrorType:   ClassifyError(errors.New(message)),
-	}
-	return SetConnectionStatusIfCurrent(operation, status)
+type corefileRule struct {
+	line      int
+	text      string
+	truncated bool
 }
 
-func clusterReachableNow(timeout time.Duration) bool {
-	ctx, cancel := context.WithTimeout(context.Background(), timeout)
-	defer cancel()
-	return clusterLivenessProbe(ctx) == nil
+// corefileRules copies every rewrite and template directive that sits directly
+// inside a server block (or snippet), with its block when it has one. Blocks are
+// counted the way CoreDNS's parser counts them: every "{" token opens one and
+// every "}" token closes one. It reads structure only and never interprets a
+// rule.
+func corefileRules(corefile string) []corefileRule {
+	rawLines := strings.Split(corefile, "\n")
+	excerpt := func(first, last int) (string, bool) {
+		lines := make([]string, 0, last-first+1)
+		for _, l := range rawLines[first-1 : last] {
+			lines = append(lines, strings.TrimSpace(l))
+		}
+		text := strings.Join(lines, "\n")
+		if len(text) <= maxCoreDNSRuleChars {
+			return text, false
+		}
+		cut := maxCoreDNSRuleChars
+		for cut > 0 && !utf8.RuneStart(text[cut]) {
+			cut--
+		}
+		return text[:cut], true
+	}
+
+	var (
+		rules []corefileRule
+		depth int
+		// openLine is the first line of the rule being collected, 0 when none.
+		openLine int
+	)
+	finish := func(lastLine int, truncated bool) {
+		text, cut := excerpt(openLine, lastLine)
+		rules = append(rules, corefileRule{line: openLine, text: text, truncated: truncated || cut})
+		openLine = 0
+	}
+	tokens := corefileTokens(corefile)
+	for i := 0; i < len(tokens); i++ {
+		t := tokens[i]
+		newLine := i == 0 || tokens[i-1].endLine < t.line
+		if depth == 0 && newLine {
+			if next := corefileBraceless(tokens, i); next > i {
+				// The rest of the file is this server's directives.
+				depth, i = 1, next-1
+				continue
+			}
+		}
+		// A directive ends at the first line break outside its own block.
+		if openLine != 0 && newLine && depth == 1 {
+			finish(tokens[i-1].endLine, false)
+		}
+		// A directive starts on a new line, or straight after the brace that
+		// opened the server block.
+		atStart := newLine || (i > 0 && tokens[i-1].text == "{")
+		if openLine == 0 && atStart && depth == 1 && (t.text == "rewrite" || t.text == "template") {
+			openLine = t.line
+			continue
+		}
+		switch t.text {
+		case "{":
+			depth++
+		case "}":
+			if depth > 0 {
+				depth--
+			}
+			if openLine != 0 && depth == 0 {
+				// The server block closed on the rule's own line.
+				finish(t.endLine, false)
+			}
+		}
+	}
+	if openLine != 0 {
+		// Still inside the rule's block at the end of the file: it never closed.
+		finish(tokens[len(tokens)-1].endLine, depth > 1)
+	}
+	return rules
 }
 
-func defaultClusterLivenessProbe(ctx context.Context) error {
-	client := GetClient()
-	if client == nil {
-		return errors.New("kubernetes client is not initialized")
+// corefileBraceless handles the one form CoreDNS accepts without braces: a
+// server block may list its addresses and then its directives with no "{" at
+// all, in which case its directives run to the end of the file. Given the index
+// of a top-level line, it returns the index of that server's first directive
+// token, or from when the line opens a block the usual way or is an import.
+func corefileBraceless(tokens []corefileToken, from int) int {
+	if tokens[from].text == "import" || tokens[from].text == "}" {
+		return from
 	}
-	restClient := client.Discovery().RESTClient()
-	if restClient == nil {
-		return errors.New("kubernetes discovery client is not initialized")
+	// Addresses run to the end of their line, or on to the next while one ends
+	// with a comma.
+	i := from
+	for i < len(tokens) && tokens[i].text != "{" {
+		more := strings.HasSuffix(tokens[i].text, ",")
+		i++
+		if !more && i < len(tokens) && tokens[i-1].endLine < tokens[i].line {
+			break
+		}
 	}
-	_, err := restClient.Get().AbsPath("/version").Do(ctx).Raw()
-	return err
+	if i >= len(tokens) || tokens[i].text == "{" {
+		return from
+	}
+	return i
 }
 
-func isClusterUnreachableMessage(message string) bool {
-	lower := strings.ToLower(message)
-	if strings.Contains(lower, "kubernetes cluster unreachable") ||
-		strings.Contains(lower, "cluster unreachable") {
-		return true
-	}
-	return isHelmKubernetesOperationError(lower) && isTransportConnectivityError(lower)
+type corefileToken struct {
+	text string
+	// line is the 1-based line the token starts on; endLine is where it ends,
+	// which differs only for quoted text that spans lines.
+	line, endLine int
 }
 
-func isHelmKubernetesOperationError(lower string) bool {
-	kubernetesOperationPrefixes := []string{
-		"failed to build helm restclientgetter",
-		"failed to initialize helm action config",
-		"failed to build helm action config",
-		"failed to list helm releases",
-		"failed to get helm release",
-		"failed to get release",
-		"failed to get current release",
-		"failed to get current values",
-		"failed to get helm release history",
-		"failed to get helm release manifest",
-		"failed to get helm release values",
-		"failed to get manifest for revision",
-		"failed to get values for revision",
-		"failed to get release revision",
-		"failed to inspect release storage namespaces",
-		"failed to inspect existing r
+// corefileTokens splits a Corefile the way CoreDNS's own lexer does
+// (github.com/coredns/caddy, caddyfile/lexer.go):
+//   - whitespace separates tokens;
+//   - a double quote at the start of a token opens quoted text, which may span
+//     lines and ends the token at the closing quote; \" is a literal quote;
+//   - "#" outside quotes starts a comment. At the start of a token it runs to
+//     the end of the line; inside a token it runs to the next whitespace.
+func corefileTokens(corefile string) []corefileToken {
+	var (
+		tokens                   []corefileToken
+		val                      []rune
+		line                     = 1
+		start                    int
+		comment, quoted, escaped bool
+		started                  bool
+	)
+	emit := func() {
+		tokens = append(tokens, corefileToken{text: string(val), line: start, endLine: line})
+		val, started = val[:0], false
+	}
+	for _, ch := range corefile {
+		if quoted {
+			if !escaped {
+				if ch == '\\' {
+					escaped = true
+					continue
+				}
+				if ch == '"' {
+					quoted = false
+					emit()
+					continue
+				}
+			}
+			if escaped && ch != '"' {
+				val = append(val, '\\')
+			}
+			val = append(val, ch)
+			escaped = false
+			if ch == '\n' {
+				line++
+			}
+			continue
+		}
+		if unicode.IsSpace(ch) {
+			if ch == '\r' {
+				continue
+			}
+			if started {
+				// The lexer forgets a comment when it returns a token, so one
+				// that began inside a token ends at the next whitespace.
+				emit()
+				comment = false
+			}
+			if ch == '\n' {
+				line++
+				comment = false
+			}
+			continue
+		}
+		if ch == '#' {
+			comment = true
+		}
+		if comment {
+			continue
+		}
+		if !started {
+			started, start = true, line
+			if ch == '"' {
+				quoted = true
+				continue
+			}
+		}
+		val = append(val, ch)
+	}
+	if started {
+		emit()
+	}
+	return tokens
+}
+
 ```
 
 ### Core Architecture Module: `internal/k8s/restart_loop.go`
@@ -1938,477 +2217,292 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 
 ```
 
-### Core Architecture Module: `internal/search/score.go`
+### Core Architecture Module: `internal/resourceactions/engine.go`
 ```
-package search
+package resourceactions
 
 import (
-	"net/netip"
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net/http"
+	"slices"
 	"strings"
+	"sync"
+	"time"
 
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"k8s.io/apimachinery/pkg/runtime/schema"
+	"k8s.io/client-go/dynamic"
+	"k8s.io/client-go/kubernetes"
+
+	"github.com/skyhook-io/radar/pkg/k8score"
+	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
 	"github.com/skyhook-io/radar/pkg/resourceid"
 )
 
-// Site scoring weights. Tuned by intuition; revisit when telemetry exists.
-const (
-	scoreNameExact      = 100
-	scoreNamePrefix     = 60
-	scoreNameSubstr     = 40
-	scoreNSExact        = 30
-	scoreNSSubstr       = 20
-	scoreLabelValExact  = 25
-	scoreLabelValSubstr = 18
-	scoreAnnoSubstr     = 15
-	scoreImageSubstr    = 20
-	scoreContentExact   = 16
-	scoreContentSubstr  = 12
-	scoreKindExact      = 10
-	scoreKindSubstr     = 5
-	maxSnippetRunes     = 180
-)
+// GVRResolver resolves a Kubernetes GroupVersionResource from discovery.
+type GVRResolver func(group, kind, resource string) (schema.GroupVersionResource, bool)
 
-// candidate carries the searchable face of a K8s object: identity,
-// labels, annotations, container images. Built once per object so we
-// don't repeatedly walk K8s typed structs.
-type candidate struct {
-	Kind        string
+// Permission describes one Kubernetes RBAC requirement evaluated by /access.
+type Permission struct {
 	Group       string
-	Resource    string // lowercase plural, e.g. "networkpolicies"
-	Namespace   string
-	Name        string
-	Labels      map[string]string
-	Annotations map[string]string
-	Images      []string
-	IPs         []ipField // addresses the object holds (Pod, Service, Node)
-	Content     []ContentField
-	// report is a Trivy Operator report's findings, matched in place by
-	// scoreToken rather than copied into Content, within findings' limits.
-	report   map[string]any
-	findings *findingsScan
+	Resource    string
+	Subresource string
+	Verb        string
 }
 
-// ContentField is a searchable string extracted from object content, such as
-// ConfigMap data, workload env refs, CRD spec fields, or status messages.
-type ContentField struct {
-	Path  string
-	Value string
+// FactsCollector computes best-effort preview facts (such as autoscaler or
+// gitops) using the live UID-verified object already read by Prepare, avoiding
+// an extra cluster GET. Facts never enter the digest.
+type FactsCollector func(ctx context.Context, def ActionDefinition, target pkgactions.ResolvedTarget, targetObj any) map[string]pkgactions.Fact
+
+// ActionCall carries request-bound clients, target, caller identity, clock, and
+// optional preview fact collector into a single engine invocation.
+type ActionCall struct {
+	Client       dynamic.Interface
+	TypedClient  kubernetes.Interface
+	ResolveGVR   GVRResolver
+	Target       pkgactions.TargetRef
+	Caller       pkgactions.CallerIdentity
+	Now          time.Time
+	CollectFacts FactsCollector
+	// ExpectedUID is set during execute so Prepare can report target_replaced
+	// before applicability checks when the target was recreated.
+	ExpectedUID string
 }
 
-// match runs the parsed query against a candidate and returns the score
-// plus which sites matched. Returns (0, nil, false) when filters reject
-// the candidate or when at least one free token didn't land anywhere.
-func match(q Query, c candidate) (int, []MatchedField, []MatchSnippet, bool) {
-	// Hard filters first — cheaper to reject early.
-	if !matchesModifiers(q, c) {
-		return 0, nil, nil, false
-	}
+// PreparedAction is the output of shared Prepare, consumed by both Preview and Execute.
+type PreparedAction struct {
+	Target        pkgactions.ResolvedTarget
+	Summary       string
+	Changes       []pkgactions.Change
+	Warnings      []pkgactions.Warning
+	Detail        any
+	Preconditions []Precondition
+	DigestInput   DigestInput
+	Noop          bool
+	// TargetObject holds the live UID-verified object read by Prepare
+	// (*unstructured.Unstructured or typed runtime object like *corev1.Pod).
+	// It stays strictly internal (off the wire and outside pkg/resourceactions)
+	// so preview fact collectors can reuse it without another cluster GET.
+	TargetObject any
+	// State holds private write inputs built by Prepare and dispatched directly
+	// by Execute without re-crossing the wire.
+	State any
+}
 
-	if len(q.Tokens) == 0 {
-		// Pure-filter query: no scoring signal, but the candidate passed
-		// every filter, so return a flat score so it shows up.
-		return 1, nil, nil, true
-	}
+// ExecuteResult is returned by an action's Dispatch or Replay handler.
+// Replayed marks a matching duplicate receipt recovered during Dispatch (such
+// as AlreadyExists on CronJob trigger) so Execute omits executedAs rather than
+// attributing the current caller.
+type ExecuteResult struct {
+	Outcome  pkgactions.ExecuteOutcome
+	Effects  []pkgactions.Effect
+	Replayed bool
+}
 
-	total := 0
-	var matched []MatchedField
-	var snippets []MatchSnippet
-	for _, tok := range q.Tokens {
-		var best int
-		var site string
-		var snippet *MatchSnippet
-		var ok bool
-		if addr, isIP := q.ips[tok]; isIP {
-			best, site, snippet, ok = scoreIPToken(tok, addr, c)
-		} else {
-			best, site, snippet, ok = scoreToken(tok, c)
+// EvidenceLookup is returned by an action's read-only Replay/evidence check.
+// Matched reports verified attempt evidence; EvidenceDestroyed reports that the
+// sole evidence carrier (for example, a native restart target workload) is gone
+// or replaced with a different UID so /observe returns terminal unknown instead
+// of polling forever. Execute ignores EvidenceDestroyed and falls through to
+// Prepare so missing or replaced targets still report target_not_found or
+// target_replaced.
+type EvidenceLookup struct {
+	Result            *ExecuteResult
+	Matched           bool
+	EvidenceDestroyed bool
+}
+
+// ActionDefinition binds one D4 reviewable action by its canonical ActionID.
+// Key and Family are populated from the canonical Registry on Engine.Register.
+type ActionDefinition struct {
+	ID               ActionID
+	Key              ActionKey
+	ActionVersion    int
+	Family           Family
+	Scope            pkgactions.TargetScope
+	NeedsTypedClient bool
+	ParametersSchema func() map[string]any
+	Permissions      []Permission
+	ResolveGVR       func(resolver GVRResolver) (schema.GroupVersionResource, string, error)
+	DecodeParams     func(raw json.RawMessage) (any, error)
+	ValidateGuard    func(pre Precondition) error
+	Prepare          func(ctx context.Context, call ActionCall, params any) (*PreparedAction, error)
+	Replay           func(ctx context.Context, call ActionCall, digest string, pres []Precondition, executionID string) (EvidenceLookup, error)
+	Dispatch         func(ctx context.Context, call ActionCall, prepared *PreparedAction, digest string, pres []Precondition, executionID string) (*ExecuteResult, error)
+	useSharedCatalog bool
+}
+
+// CatalogEntry builds the static, caller-independent D4 catalog entry for d.
+func (d ActionDefinition) CatalogEntry() pkgactions.CatalogEntry {
+	if d.useSharedCatalog {
+		if entry, ok := pkgactions.LookupCatalogEntry(d.ID); ok {
+			return entry
 		}
+	}
+	schema := map[string]any{
+		"type":                 "object",
+		"properties":           map[string]any{},
+		"additionalProperties": false,
+	}
+	if d.ParametersSchema != nil {
+		schema = d.ParametersSchema()
+	}
+	return pkgactions.CatalogEntry{
+		ID:               d.ID,
+		ActionVersion:    d.ActionVersion,
+		Family:           d.Family,
+		Verb:             d.Key.Verb,
+		Scope:            d.Scope,
+		ParametersSchema: schema,
+		Observe:          d.Replay != nil,
+	}
+}
+
+// ResolveTargetGVR resolves the action's GVR and apiVersion string.
+func (d ActionDefinition) ResolveTargetGVR(resolver GVRResolver) (schema.GroupVersionResource, string, error) {
+	if d.ResolveGVR != nil {
+		return d.ResolveGVR(resolver)
+	}
+	if b, ok := resourceid.BuiltinForKind(d.Key.Kind); ok && b.Group == d.Key.Group && b.Version != "" {
+		gvr := schema.GroupVersionResource{Group: b.Group, Version: b.Version, Resource: b.Resource}
+		return gvr, gvr.GroupVersion().String(), nil
+	}
+	if resolver != nil {
+		if gvr, ok := resolver(d.Key.Group, d.Key.Kind, ""); ok && gvr.Version != "" {
+			return gvr, gvr.GroupVersion().String(), nil
+		}
+	}
+	return schema.GroupVersionResource{}, "", ErrAPIVersionUnavailable("API version for " + string(d.ID) + " is not available in this cluster")
+}
+
+// Engine executes D4 catalog, preview, execute, and observe requests over the
+// registered reviewable actions, sourcing canonical ID/Key/Family metadata from
+// Registry.
+type Engine struct {
+	registry *Registry
+	byID     map[ActionID]ActionDefinition
+}
+
+// NewEngine creates an empty D4 action engine backed by the default canonical Registry.
+func NewEngine() *Engine {
+	return &Engine{
+		registry: Default(),
+		byID:     make(map[ActionID]ActionDefinition),
+	}
+}
+
+func (e *Engine) newAction(id ActionID) (ActionDefinition, error) {
+	entry, ok := e.registry.LookupByID(id)
+	if !ok {
+		return ActionDefinition{}, fmt.Errorf("resourceactions: action %q is not registered in canonical Registry", id)
+	}
+	cat, ok := pkgactions.LookupCatalogEntry(id)
+	if !ok {
+		return ActionDefinition{}, fmt.Errorf("resourceactions: action %q is not in shared public catalog", id)
+	}
+	if entry.Family != cat.Family || entry.Key.Verb != cat.Verb {
+		return ActionDefinition{}, fmt.Errorf("resourceactions: action %q metadata drifted between Registry (%s/%s) and public catalog (%s/%s)", id, entry.Family, entry.Key.Verb, cat.Family, cat.Verb)
+	}
+	return ActionDefinition{
+		ID:               entry.ID,
+		Key:              entry.Key,
+		ActionVersion:    cat.ActionVersion,
+		Family:           entry.Family,
+		Scope:            cat.Scope,
+		useSharedCatalog: true,
+	}, nil
+}
+
+// Register adds one reviewable action definition keyed by its canonical ID in
+// the Registry, populating Key and Family from that single source of truth.
+func (e *Engine) Register(def ActionDefinition) error {
+	if def.ID == "" && def.Key.Valid() {
+		def.ID = def.Key.ID()
+	}
+	entry, ok := e.registry.LookupByID(def.ID)
+	if !ok {
+		return fmt.Errorf("resourceactions: action %q is not registered in canonical Registry", def.ID)
+	}
+	def.ID = entry.ID
+	def.Key = entry.Key
+	def.Family = entry.Family
+	if def.ActionVersion <= 0 {
+		def.ActionVersion = 1
+	}
+	if def.Scope == "" {
+		def.Scope = pkgactions.ScopeNamespaced
+	}
+	if def.useSharedCatalog {
+		cat, ok := pkgactions.LookupCatalogEntry(def.ID)
 		if !ok {
-			return 0, nil, nil, false
+			return fmt.Errorf("resourceactions: action %q is not in shared public catalog", def.ID)
 		}
-		total += best
-		matched = append(matched, MatchedField{Token: tok, Site: site, Score: best})
-		if snippet != nil {
-			snippets = append(snippets, *snippet)
+		if (def.Replay != nil) != cat.Observe {
+			return fmt.Errorf("resourceactions: action %q observe mismatch: Replay!=nil is %v, catalog Observe is %v", def.ID, def.Replay != nil, cat.Observe)
 		}
 	}
-	return total, matched, snippets, true
+	if _, dup := e.byID[def.ID]; dup {
+		return fmt.Errorf("resourceactions: duplicate engine action %q", def.ID)
+	}
+	if def.Prepare == nil || def.Dispatch == nil {
+		return fmt.Errorf("resourceactions: action %q requires Prepare and Dispatch", def.ID)
+	}
+	e.byID[def.ID] = def
+	return nil
 }
 
-// matchesModifiers reports whether a candidate passes the query's hard
-// filters (kind:, ns:, label:, image:). It reads identity only, never Content.
-func matchesModifiers(q Query, c candidate) bool {
-	if len(q.KindFilter) > 0 && !kindMatches(c.Kind, c.Group, c.Resource, q.KindFilter) {
-		return false
-	}
-	if len(q.NSFilter) > 0 && !sliceContainsFold(q.NSFilter, c.Namespace) {
-		return false
-	}
-	for _, lf := range q.LabelFilter {
-		v, ok := c.Labels[lf.Key]
-		if !ok {
-			return false
-		}
-		if lf.Value != "" && v != lf.Value {
-			return false
-		}
-	}
-	for _, img := range q.ImageFilter {
-		if !anyContainsFold(c.Images, img) {
-			return false
-		}
-	}
-	return true
+// Lookup returns the reviewable ActionDefinition for id.
+func (e *Engine) Lookup(id ActionID) (ActionDefinition, bool) {
+	def, ok := e.byID[id]
+	return def, ok
 }
 
-// scoreToken returns the highest-scoring site a single free token matches,
-// or (0, "", false) if the token doesn't land on any searchable field.
-func scoreToken(tok string, c candidate) (int, string, *MatchSnippet, bool) {
-	low := strings.ToLower(tok)
-	best := 0
-	bestSite := ""
-	var bestSnippet *MatchSnippet
-	consider := func(score int, site string) {
-		if score > best {
-			best = score
-			bestSite = site
-			bestSnippet = nil
-		}
+// ActionIDs returns sorted ActionIDs registered in this engine.
+func (e *Engine) ActionIDs() []ActionID {
+	ids := make([]ActionID, 0, len(e.byID))
+	for id := range e.byID {
+		ids = append(ids, id)
 	}
-	considerSnippet := func(score int, site string, snip MatchSnippet) {
-		if score > best {
-			best = score
-			bestSite = site
-			bestSnippet = &snip
-		}
-	}
-
-	if c.Name != "" {
-		nameLow := strings.ToLower(c.Name)
-		switch {
-		case nameLow == low:
-			consider(scoreNameExact, "name")
-		case strings.HasPrefix(nameLow, low):
-			consider(scoreNamePrefix, "name")
-		case strings.Contains(nameLow, low):
-			consider(scoreNameSubstr, "name")
-		}
-	}
-	if c.Namespace != "" {
-		nsLow := strings.ToLower(c.Namespace)
-		switch {
-		case nsLow == low:
-			consider(scoreNSExact, "namespace")
-		case strings.Contains(nsLow, low):
-			consider(scoreNSSubstr, "namespace")
-		}
-	}
-	for k, v := range c.Labels {
-		vLow := strings.ToLower(v)
-		switch {
-		case vLow == low:
-			consider(scoreLabelValExact, "label:"+k)
-		case strings.Contains(vLow, low):
-			consider(scoreLabelValSubstr, "label:"+k)
-		}
-	}
-	for k, v := range c.Annotations {
-		if strings.Contains(strings.ToLower(v), low) {
-			consider(scoreAnnoSubstr, "annotation:"+k)
-		}
-	}
-	for _, img := range c.Images {
-		if strings.Contains(strings.ToLower(img), low) {
-			consider(scoreImageSubstr, "image")
-		}
-	}
-	for _, cf := range c.Content {
-		if cf.Value == "" {
-			continue
-		}
-		vLow := strings.ToLower(cf.Value)
-		switch {
-		case vLow == low:
-			considerSnippet(scoreContentExact, "content:"+cf.Path, MatchSnippet{
-				Token:   tok,
-				Path:    cf.Path,
-				Snippet: snippetForToken(cf.Value, tok),
-			})
-		case strings.Contains(vLow, low):
-			considerSnippet(scoreContentSubstr, "content:"+cf.Path, MatchSnippet{
-				Token:   tok,
-				Path:    cf.Path,
-				Snippet: snippetForToken(cf.Value, tok),
-			})
-		}
-	}
-	if c.report != nil {
-		eachTrivyFinding(c.report, c.findings, func(f *trivyFinding) bool {
-			if score := f.match(low); score > best {
-				value := f.value()
-				considerSnippet(score, "content:"+f.path(), MatchSnippet{
-					Token:   tok,
-					Path:    f.path(),
-					Snippet: snippetForToken(value, tok),
-				})
-			}
-			return best < scoreContentExact
-		})
-	}
-	if c.Kind != "" {
-		kindLow := strings.ToLower(c.Kind)
-		switch {
-		case kindLow == low:
-			consider(scoreKindExact, "kind")
-		case strings.Contains(kindLow, low):
-			consider(scoreKindSubstr, "kind")
-		}
-	}
-
-	if best == 0 {
-		return 0, "", nil, false
-	}
-	return best, bestSite, bestSnippet, true
+	slices.Sort(ids)
+	return ids
 }
 
-// scoreIPToken matches an IP token: an address the object holds scores
-// highest, under site ip:<role>; otherwise the name, an image, a label,
-// annotation or content value must mention the address whole, so 10.0.1.2
-// never matches 10.0.1.23.
-func scoreIPToken(tok string, addr netip.Addr, c candidate) (int, string, *MatchSnippet, bool) {
-	for _, f := range c.IPs {
-		if f.Addr == addr {
-			return f.Score, "ip:" + f.Role, nil, true
-		}
+// Catalog returns the static, caller-independent D4 catalog sorted by ActionID.
+func (e *Engine) Catalog() pkgactions.CatalogResponse {
+	ids := e.ActionIDs()
+	entries := make([]pkgactions.CatalogEntry, 0, len(ids))
+	for _, id := range ids {
+		entries = append(entries, e.byID[id].CatalogEntry())
 	}
-	v6 := addr.Is6()
-	best := 0
-	bestSite := ""
-	var bestSnippet *MatchSnippet
-	consider := func(score int, site string, snip *MatchSnippet) {
-		if score > best {
-			best, bestSite, bestSnippet = score, site, snip
-		}
+	return pkgactions.CatalogResponse{
+		ContractVersion: pkgactions.ContractVersion,
+		Actions:         entries,
 	}
-	// A name spelled as the address only mentions it, below any holder.
-	if strings.EqualFold(c.Name, tok) {
-		consider(scoreLabelValExact, "name", nil)
-	}
-	for _, img := range c.Images {
-		if indexIP(img, tok, v6) >= 0 {
-			consider(scoreImageSubstr, "image", nil)
-		}
-	}
-	for k, v := range c.Labels {
-		if indexIP(v, tok, v6) >= 0 {
-			consider(scoreLabelValSubstr, "label:"+k, nil)
-		}
-	}
-	for k, v := range c.Annotations {
-		if indexIP(v, tok, v6) >= 0 {
-			consider(scoreAnnoSubstr, "annotation:"+k, nil)
-		}
-	}
-	for _, cf := range c.Content {
-		at := indexIP(cf.Value, tok, v6)
-		if at < 0 {
-			continue
-		}
-		score := scoreContentSubstr
-		if strings.EqualFold(cf.Value, tok) {
-			score = scoreContentExact
-		}
-		consider(score, "content:"+cf.Path, &MatchSnippet{Token: tok, Path: cf.Path, Snippet: snippetAt(cf.Value, at)})
-	}
-	if best == 0 {
-		return 0, "", nil, false
-	}
-	return best, bestSite, bestSnippet, true
 }
 
-func snippetForToken(value, tok string) string {
-	runes := []rune(value)
-	if len(runes) <= maxSnippetRunes {
-		return value
-	}
-	valueLow := strings.ToLower(value)
-	tokLow := strings.ToLower(tok)
-	byteIdx := strings.Index(valueLow, tokLow)
-	if byteIdx < 0 {
-		return string(runes[:maxSnippetRunes])
-	}
-	return snippetAt(value, byteIdx)
-}
-
-// snippetAt cuts a snippet of value centered on the byte offset byteIdx.
-func snippetAt(value string, byteIdx int) string {
-	runes := []rune(value)
-	if len(runes) <= maxSnippetRunes {
-		return value
-	}
-	prefixRunes := len([]rune(value[:byteIdx]))
-	half := maxSnippetRunes / 2
-	start := prefixRunes - half
-	if start < 0 {
-		start = 0
-	}
-	end := start + maxSnippetRunes
-	if end > len(runes) {
-		end = len(runes)
-		start = end - maxSnippetRunes
-		if start < 0 {
-			start = 0
-		}
-	}
-	snippet := string(runes[start:end])
-	if start > 0 {
-		snippet = "..." + snippet
-	}
-	if end < len(runes) {
-		snippet += "..."
-	}
-	return snippet
-}
-
-// kindMatches returns true if any of the kind filters refer to the candidate
-// kind. Filters are case-insensitive and accept the singular Kind ("Pod"), a
-// trailing-s plural ("pods"), the resource plural ("ingresses",
-// "networkpolicies"), or a kubectl alias of a built-in ("netpol", "pvc"). An
-// alias names the built-in only, so it doesn't match a CRD that reuses the
-// built-in's Kind in another group (kind:svc is not a Knative Service).
-func kindMatches(kind, group, resource string, filters []string) bool {
-	low := strings.ToLower(kind)
-	plural := low + "s"
-	for _, f := range filters {
-		fLow := strings.ToLower(f)
-		if fLow == low || fLow == plural || fLow == strings.TrimSuffix(low, "s") {
-			return true
-		}
-		if resource != "" && fLow == strings.ToLower(resource) {
-			return true
-		}
-		if b, ok := resourceid.BuiltinForName(fLow); ok && b.Kind == kind && b.Group == group {
-			return true
-		}
-	}
-	return false
-}
-
-func sliceContainsFold(haystack []string, needle string) bool {
-	for _, h := range haystack {
-		if strings.EqualFold(h, needle) {
-			return true
-		}
-	}
-	return false
-}
-
-func anyContainsFold(haystack []string, needle string) bool {
-	low := strings.ToLower(needle)
-	for _, h := range haystack {
-		if strings.Contains(strings.ToLower(h), low) {
-			return true
-		}
-	}
-	return false
-}
-
-```
-
-### Core Architecture Module: `internal/server/ai_engine.go`
-```
-package server
-
-import (
-	"context"
-	"log"
-
-	"github.com/skyhook-io/radar/internal/ai"
-	"github.com/skyhook-io/radar/internal/k8s"
-	prometheuspkg "github.com/skyhook-io/radar/internal/prometheus"
+var (
+	defaultEngineOnce sync.Once
+	defaultEngine     *Engine
 )
 
-// aiEngine returns the AI investigation engine, both nil while it is off.
-func (s *Server) aiEngine() (*ai.Diagnoser, *ai.RunManager) {
-	s.aiMu.RLock()
-	defer s.aiMu.RUnlock()
-	return s.aiDiagnoser, s.aiRuns
+// DefaultEngine returns the process-wide D4 engine populated with all enabled
+// reviewable actions.
+func DefaultEngine() *Engine {
+	defaultEngineOnce.Do(func() {
+		defaultEngine = NewDefaultEngine()
+	})
+	return defaultEngine
 }
 
-func (s *Server) aiRunManager() *ai.RunManager {
-	_, runs := s.aiEngine()
-	return runs
-}
-
-// aiDeploymentSupported reports whether this Radar can run local AI
-// investigations at all, whatever is installed. The engine drives the CLI
-// against this server's own investigation MCP mount with no credentials, which
-// only works when MCP is mounted and unauthenticated. Under proxy/OIDC auth
-// (team and cloud deployments) the MCP requires identity headers a local CLI
-// can't supply, and investigations are the embedding host's job (e.g. Radar
-// Hub). An operator-managed shared installation is never a user's own machine.
-func (s *Server) aiDeploymentSupported() bool {
-	return s.configManagement() != "operator" && !s.authConfig.Enabled() &&
-		s.mcpInvestigationHandler != nil && s.aiInvestigationRefs != nil
-}
-
-// refreshAIEngine brings the engine in line with the agent CLIs installed now:
-// it turns the engine on when the first one appears, and keeps a running
-// engine's backends current (Diagnoser.Refresh). Called at startup, whenever a
-// client asks which agents exist, and before a run or follow-up starts, so
-// installing, moving or removing a CLI never needs a Radar restart. Detection
-// only resolves paths; it runs nothing.
-func (s *Server) refreshAIEngine(ctx context.Context) {
-	if !s.aiDeploymentSupported() {
-		return
-	}
-	s.aiMu.Lock()
-	defer s.aiMu.Unlock()
-	defer func() { s.aiChecked = true }()
-	if s.aiDiagnoser != nil {
-		if changed := s.aiDiagnoser.Refresh(ctx); len(changed) > 0 {
-			log.Printf("[ai] agent CLIs installed, moved or removed since startup: %v (default now %q)",
-				changed, s.aiDiagnoser.DefaultAgent())
-		}
-		return
-	}
-	d, err := ai.NewDetected(ctx, s.aiInvestigationRefs)
-	if err != nil {
-		return
-	}
-	// History store opens only when the engine actually enables, so a
-	// disabled feature never creates the DB. Open failure degrades to
-	// memory-only runs (the historical behavior), never blocks startup.
-	var store ai.RunStore
-	historyBroken := false
-	if s.aiHistoryDB != "" {
-		if st, err := ai.OpenRunStore(s.aiHistoryDB); err != nil {
-			log.Printf("[ai] run history disabled: could not open %s: %v", s.aiHistoryDB, err)
-			historyBroken = true
-		} else {
-			store = st
-		}
-	}
-	runs := ai.NewRunManager(d, s.ActualAddr, s.basePath, k8s.GetContextName, store)
-	runs.MetricsAvailability = func(ctx context.Context) ai.MetricsAvailability {
-		state := prometheuspkg.Availability(ctx)
-		return ai.MetricsAvailability{
-			Connected: state.State == prometheuspkg.AvailabilityConnected,
-			Address:   state.Address,
-		}
-	}
-	if historyBroken {
-		// Persistence was requested but isn't working. The UI must say history
-		// won't survive a restart, not just a log line.
-		runs.MarkHistoryUnavailable(s.aiHistoryDB)
-	}
-	s.aiDiagnoser, s.aiRuns = d, runs
-	if s.aiChecked {
-		// The startup block reports the engine chosen at boot; this is the
-		// only record of one turned on later.
-		log.Printf("[ai] AI investigations enabled via %s (agent CLI found since startup)", d.DefaultAgent())
-	}
-}
-
+// NewDefaultEngine constructs a fresh D4 engine populated with all enabled
+// reviewabl
 ```
 
 
@@ -2417,11 +2511,11 @@ func (s *Server) refreshAIEngine(ctx context.Context) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #2784** (2026-11-27): **GitOps tree: a nested Flux HelmRelease or Kustomization reads Radar's estimate, not its own status (suspended shows Healthy)**
+  *Symptoms*: ## Describe the bug  In the GitOps tree of a Flux Kustomization, the Flux objects it applies (a child HelmRelease or Kustomization) are graded by Radar's topology instead of by their own status. A suspended child HelmRelease reads **Healthy**, and the header counts it among the healthy resources; on a real cluster we also saw one read **Unknown** while it upgraded. On its own page the same object reads Suspended.  The child is a declared node: `nodeFromTopology` gets the empty health of the Flux inventory entry and falls back to `healthFromTopology` ([builder.go#L311](https://github.com/skyhook-io/radar/blob/e02bbdaa3c06e36e13bdc02d7dc85975290f0b7c/pkg/gitops/tree/builder.go#L311)). The tree API shows it: the child's `healthSource` is `radar`, while the GitRepository and HelmRepository in the same tree read `controller`. The child's own `Ready` condition and `spec.suspend` are recorded only as data (`recordFluxReady`), never as its health.  On one cluster, 24 nested Flux nodes read this way.  ## To reproduce  1. A cluster with Flux, for example `./scripts/gitops-demo.sh up`. 2. Apply a Kustomization that applies a HelmRelease. This uses Flux's own example, pinned to a commit that works with Flux v2.4:     ```yaml    apiVersion: source.toolkit.fluxcd.io/v1    kind: GitRepository    metadata:      name: nested-example      namespace: flux-system    spec:      interval: 10m      url: https://github.com/fluxcd/flux2-kustomize-helm-example      ref:        commit: 386ef7488e05575d
+
 - **Issue #2689** (2026-11-20): **Release Desktop workflow fails due to Go toolchain version mismatch**
   *Symptoms*: ## Describe the bug  The Release Desktop GitHub Actions workflow is failing during dependency installation because the project is using Go 1.26.11 while a required dependency (`github.com/goreleaser/nfpm/v2@v2.49.0`) requires Go >= 1.27.4.  The failing job is `Release Desktop` for run `117535128137` / job `132767922940` (`https://github.com/skyhook-io/radar/actions/runs/43406103414/job/132767922940`).  ## To reproduce  1. Trigger the `Release Desktop` GitHub Actions workflow. 2. The job reaches the Go dependency installation step for `nfpm`. 3. The workflow exits with code 1 before producing the desktop artifacts.  ## Expected behavior  The Release Desktop workflow should complete successfully with the required Go toolchain version and produce the expected desktop release artifacts (`.tar.gz`, `.deb`, `.rpm`, `.AppImage`).  ## Screenshots  Not applicable.  ## Diagnostics (optional)  <details><summary>Diagnostics snapshot</summary>  <!-- Paste here -->  </details>  - Radar version: not specified - Kubernetes: not applicable to this CI release job  ## Logs  ```text go: downloading github.com/goreleaser/nfpm v1.10.3 go: downloading github.com/goreleaser/nfpm/v2 v2.49.0 go: github.com/goreleaser/nfpm/v2/cmd/nfpm@latest: github.com/goreleaser/nfpm/v2@v2.49.0 requires go >= 1.27.4 (running go 1.26.11; GOTOOLCHAIN=local) ##[error]Process completed with exit code 1. ```  ## Additional context  This appears to be a CI/toolchain mismatch rather than a code regression in the app itself.
-
-- **Issue #2687** (2026-11-15): **Release Desktop workflow fails during Apple notarization due to missing/expired agreement**
-  *Symptoms*: ## Describe the bug  The `Release Desktop` GitHub Actions workflow fails during the Apple notarization step for the macOS release artifact. The job reaches the notarization request, then exits with a 403 from Apple’s notarization service.  ## To reproduce  1. Trigger the `Release Desktop` workflow in `skyhook-io/radar` 2. Wait for the macOS build to finish packaging the app 3. Observe the workflow attempt to submit the artifact for Apple notarization 4. The job fails before finishing the release  ## Expected behavior  The release workflow should successfully submit the signed/notarized macOS artifact to Apple and complete the release process without failing.  ## Screenshots  Not applicable.  ## Diagnostics (optional)  N/A  ## Logs  ```text 2026-11-13T10:14:58.9407140Z Conducting pre-submission checks for radar-desktop_v1.20.3_darwin_universal.zip and initiating connection to the Apple notary service... 2026-11-13T10:15:00.9809290Z Error: HTTP status code: 403. A required agreement is missing or has expired. This request requires an in-effect agreement that has not been signed or has expired. Ensure your team has signed the necessary legal agreements and that they are not expired. 2026-11-13T10:15:00.9857090Z ##[error]Process completed with exit code 1. ```  ## Additional context  The workflow URL is: https://github.com/skyhook-io/radar/actions/runs/43406103414/job/131820798764  This appears to be an Apple Developer / notarization account issue rather than a code-level build f
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2438,995 +2532,1128 @@ func (s *Server) refreshAIEngine(ctx context.Context) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `55249927` (2026-11-24)
-**Commit Message**: Withhold memory reductions after unexplained recent Pod restarts (#2877)
+### Incident Patch 1: `df8d8867` (2026-12-02)
+**Commit Message**: Stop the workload Timeline tab crashing when you pick a second event (#3047)
 
-A native Prometheus scan proposed a memory reduction for a container
-whose Pod had restarted in the seven-day sizing window. Its first
-retained counter sample was already one, and Kubernetes had lost the
-previous exit reason. Across 5,767 identical raw samples, native
-Prometheus reported zero counter increase and VictoriaMetrics reported
-one. Neither store had a termination reason or timestamp for that Pod.
+## Why
 
-Fleet and detail use the live Pods already matched to their controller
-UID. A Pod created within the sizing window can establish that its
-nonzero lifetime restart count is recent. Radar withholds a memory
-reduction when this Pod's latest exit is missing or ambiguous.
-Historical activity and reason are aggregated across replicas, so they
-cannot identify that exit. When only the latest of several exits is
-known, the earlier exits remain unexplained even if workload-wide
-counters and a benign last termination were observed. A dated exit with
-an ambiguous reason can establish a recent restart in an older Pod. A
-recent ambiguous SIGKILL also withholds the cut if the container died
-before its first restart or t
+On a workload's Timeline tab, select one event in the list, then select
+another. The tab crashes with "Maximum update depth exceeded" (minified
+React error #185) and the error boundary replaces it. Any two ordinary
+rows do it, for example a Deployment's Available and Ready changes.
 
-**File**: `docs/mcp.md` (modified, +2/-0)
+`TimelineSwimlanes` kept the selection in two places: the host's
+`selectedEventId` and its own `drawer` state. Two effects copied it
+between them, one in each direction. When the host changed the selection
+from A to B, both effects ran in the same commit. The copy back still
+saw drawer A and sent A to the host, so the effects kept swapping A and
+B. The workload tab hits this because its event list changes the
+selection while the swimlane above it already has an event open. The
+main /timeline page only changes selection from inside the swimlane.
+
+Patching the two effects would mean more guards on code that is already
+hard to follow, so this removes the second copy instead.
+
+## What changes
+
+All in `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.tsx`:
+
+- When a host passes `onSelectedEventChange`, it owns the 
+
+**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.scroll.test.tsx` (modified, +7/-4)
 ```diff
-@@ -920,6 +920,8 @@ By default a scan returns only `oversized`, `under_requested` and `missing_reque
+@@ -1,5 +1,5 @@
+ // @vitest-environment jsdom
+-import { act } from 'react'
++import { act, useState } from 'react'
+ import { createRoot, type Root } from 'react-dom/client'
+ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+ import type { TimelineEvent } from '../../types'
+@@ -38,10 +38,13 @@ it('scrolls the marker of an event opened from a link into view', () => {
+   expect(scrolled[0].hasAttribute('data-selected-event')).toBe(true)
+ })
  
- `oomEvidenceAvailable` is emitted on **memory rows only**. It never gates a CPU recommendation, and a literal `false` there would read as an evidence gap. `throttleAvailable` is its CPU counterpart: on CPU rows only, and `false` means throttling was not measured — not that the container is unthrottled.
- 
-+When a recent container exit has no reliable cause, Radar withholds memory reductions for that container. Check the Pod’s current and last termination state and its events. A generic exit 137 or SIGKILL does not by itself establish an OOM. A verified OOM produces its own review reason.
-+
- ### `state: partial` always names its cause
- 
- A partial response carries a `reason`, and `guidance` names the causes that are actually present rather than listing every field that could explain one. Causes:
-```
-
-**File**: `internal/prometheus/podscope_test.go` (modified, +2/-1)
-```diff
-@@ -5,6 +5,7 @@ import (
- 	"errors"
- 	"reflect"
- 	"testing"
-+	"time"
- 
- 	appsv1 "k8s.io/api/apps/v1"
- 	batchv1 "k8s.io/api/batch/v1"
-@@ -171,7 +172,7 @@ func TestCurrentReadersExcludePreviousControllerIncarnations(t *testing.T) {
- 		pod("previous-rs", staleOwner, corev1.PodQOSGuaranteed),
- 		pod("wrong-group", wrongGroup, corev1.PodQOSGuaranteed),
- 	)
--	scan, _, _ := snapshotScanWorkloads(context.Background(), cache, map[string][]string{"Deployment": {"shop"}})
-+	scan, _, _ := snapshotScanWorkloads(context.Background(), cache, map[string][]string{"Deployment": {"shop"}}, time.Now())
- 	var currentQoS rightsizing.PodQoS
- 	currentQoS.Observe(corev1.PodQOSBurstable)
- 	if len(scan) != 1 || scan[0].workload.qos != currentQoS || !reflect.DeepEqual(scan[0].workload.currentPodOOM, map[string]bool{"current": true}) {
-```
-
-**File**: `internal/prometheus/rightsizing.go` (modified, +46/-11)
-```diff
-@@ -297,6 +297,7 @@ type rightsizingWorkload struct {
- 	podRestartEvidence    map[string]sizingPodRestarts
- 	qos                   rightsizing.PodQoS
- 	currentPodOOM         map[string]bool
-+	unexplainedPodExits   map[string]bool
- 	hpaManaged            map[string]bool
- 	hpaAvailable          bool
- 	replicas              int
-@@ -425,30 +426,64 @@ func loadRightsizingWorkload(ctx context.Context, kind, namespace, name string)
- 		return workload, nil
- 	}
- 	collectPodIdentities := cloud.IsAuthenticatedTunnelRequest(ctx)
-+	windowEnd := time.Now()
- 	for _, pod := range pods {
- 		workload.qos.Observe(pod.Status.QOSClass)
- 		workload.podNames = append(workload.podNames, pod.Name)
- 		if collectPodIdentities {
- 			workload.observeSizingPodIdentity(ctx, cache, pod)
- 		}
--		collectCurrentPodOOM(workload.currentPodOOM, pod.Status.ContainerStatuses)
--		collectCurrentPodOOM(workload.currentPodOOM, pod.Status.InitContainerStatuses)
-+		workload.observePodTerminations(pod, windowEnd)
- 	}
- 	sort.Strings(workload.podNames)
- 	return workload, nil
- }
- 
--func collectCurrentPodOOM(dst map[string]bool, statuses []corev1.ContainerStatus) {
--	for _, status := range statuses {
--		if status.State.Terminated != nil && status.State.Terminated.Reason == "OOMKilled" {
--			dst[status.Name] = true
--		}
--		if status.LastTerminationState.Terminated != nil && status.LastTerminationState.Terminated.Reason == "OOMKilled" {
--			dst[status.Name] = true
-+func (w *rightsizingWorkload) observePodTerminations(pod *corev1.Pod, windowEnd time.Time) {
-+	inWindow := func(t time.Time) bool { return !t.Before(windowEnd.Add(-rightsizingWindow)) && !t.After(windowEnd) }
-+	bornInWindow := inWindow(pod.CreationTimestamp.Time)
-+	// SIGKILL alone cannot distinguish a manual kill from an OOM.
-+	unexplained := func(exit *corev1.ContainerStateTerminated) bool {
-+		return exit == nil || exit.Reason == "" || exit.Reason == "ContainerStatusUnknown" || exit.Reason == "Unknown" || exit.ExitCode == 137 || exit.Signal == 9
-+	}
-+	recent := func(exit *corev1.ContainerStateTerminated) bool {
-+		return bornInWindow || (exit != nil && inWindow(exit.FinishedAt.Time))
-+	}
-+	for _, statuses := range [][]corev1.ContainerStatus{pod.Status.ContainerStatuses, pod.Status.InitContainerStatuses} {
-+		for _, status := range statuses {
-+			current, last := status.State.Terminated, status.LastTerminationState.Terminated
-+			if (current != nil && current.Reason == "OOMKilled") || (last != nil && last.Reason == "OOMKilled") {
-+				w.currentPodOOM[status.Name] = true
-+			}
-+			// A counter already positive at its first scrape has no visible increase.
-+			// A Pod born inside the window dates its restarts even when the scrape cannot.
-+			if pod.UID == "" {
-+				continue
-+			}
-+			// A container can die and the Pod disappear before the kubelet restarts it.
-+			currentGap := current != nil && unexplained(current) && recent(current)
-+			lastGap := (status.RestartCount > 0 || last != nil) && unexplained(last) && recent(last)
-+			earlierGap := bornInWindow && status.RestartCount > 1
-+			if !currentGap && !lastGap && !earlierGap {
-+				continue
-+			}
-+			if w.unexplainedPodExits == nil {
-+				w.unexplainedPodExits = map[string]bool{}
-+			}
-+			w.unexplainedPodExits[status.Name] = true
- 		}
- 	}
- }
- 
-+func (w rightsizingWorkload) hasOOMEvidence(container string, restartActivity float64, restartAvailable bool, termination terminationEvidence) bool {
-+	if termination.OOM {
-+		return true
-+	}
-+	// The aggregated historical reason could describe another replica or just
-+	// the last of several restarts. It cannot clear a known gap in a live Pod.
-+	return restartAvailable && !w.unexplainedPodExits[container] && (restartActivity <= 0 || termination.Any)
++function SelectionHost() {
++  const [selected, setSelected] = useState<string | null>(null)
++  return <TimelineSwimlanes events={events} grouping="flat" selectedEventId={selected} onSelectedEventChange={setSelected} />
 +}
 +
- func loadHPAManagedResources(ctx context.Context, cache *k8s.ResourceCache, kind, namespace, name string) (map[string]bool, bool) {
- 	managed := map[string]bool{}
- 	if cache.HorizontalPodAutoscalers() == nil {
-@@ -802,11 +837,11 @@ func buildRightsizingRow(container containerSpec, resourceName string, expected
- 		row.CurrentPodOOM = workload.currentPodOOM[container.name]
- 		restarts := results["restart_activity"]
- 		terminations := results["termination_history"]
--		if restarts.err == nil && terminations.err == nil {
-+		if terminations.err == nil {
- 			restartActivity, restartAvailable := restarts.values[container.name]
- 			termination := terminations.terminations[container.name]
- 			row.WindowOOMEvidence = termination.OOM
--			row.OOMEvidenceAvailable = termination.OOM || (restartAvailable && (restartActivity <= 0 || termination.Any))
-+			row.OOMEvidenceAvailable = workload.hasOOMEvidence(container.name, restartActivity, restarts.err == nil && restartAvailable, termination)
- 		}
- 	}
- 	rightsizing.SetCurrentQuantities(&row, req, lim, resourceName)
+ it('does not scroll when the user opens an event by clicking its marker', () => {
+-  act(() => root.render(
+-    <TimelineSwimlanes events={events} grouping="flat" selectedEventId={null} onSelectedEventChange={() => {}} />,
+-  ))
++  act(() => root.render(<SelectionHost />))
+   const marker = host.querySelector<HTMLButtonElement>('button[aria-label^="● Modified"]')
+   expect(marker).not.toBeNull()
+   act(() => marker!.click())
 ```
 
-**File**: `internal/prometheus/rightsizing_manager_test.go` (modified, +1/-1)
+**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.selection.test.tsx` (added, +332/-0)
 ```diff
-@@ -121,7 +121,7 @@ func TestScanSkipsDaemonSetsThatMatchNoNode(t *testing.T) {
- 	var skipped []string
- 	deadline := time.Now().Add(2 * time.Second)
- 	for time.Now().Before(deadline) {
--		workloads, _, skipped = snapshotScanWorkloads(context.Background(), cache, scopes)
-+		workloads, _, skipped = snapshotScanWorkloads(context.Background(), cache, scopes, time.Now())
- 		if len(workloads)+len(skipped) == 4 {
- 			break
- 		}
+@@ -0,0 +1,332 @@
++// @vitest-environment jsdom
++import { act, useEffect, useState } from 'react'
++import { createRoot, type Root } from 'react-dom/client'
++import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest'
++import type { TimelineEvent } from '../../types'
++import { TimelineSwimlanes, type TimeWindow } from './TimelineSwimlanes'
++import type { PinnedLaneRef } from '../../utils/resource-hierarchy'
++
++const now = Date.now()
++const events: TimelineEvent[] = ['a', 'b', 'c'].map((name, i) => ({
++  id: `ev-${name}`, timestamp: new Date(now - (i + 1) * 10 * 60_000).toISOString(), source: 'informer',
++  kind: 'Deployment', namespace: 'shop', name, eventType: 'update',
++}))
++
++let host: HTMLDivElement
++let root: Root
++let consoleError: MockInstance<typeof console.error>
++let reports: (string | null)[]
++
++// The workload Timeline tab's shape: the host owns the selection, a second
++// surface (the event list) changes it, and the compact swimlane mirrors it.
++function Host({ compact, initial = null, focusOnMount }: { compact: boolean; initial?: string | null; focusOnMount?: string }) {
++  const [selected, setSelected] = useState<string | null>(initial)
++  // Like the workload tab opening a reported event: the host's own mount effect
++  // runs after the swimlane's, so the swimlane first restores `initial`.
++  useEffect(() => { if (focusOnMount) setSelected(focusOnMount) }, [focusOnMount])
++  return (
++    <>
++      {events.map((e) => (
++        <button key={e.id} data-list-row={e.id} onClick={() => setSelected(selected === e.id ? null : e.id)} />
++      ))}
++      <output data-selected={selected ?? ''} />
++      <TimelineSwimlanes
++        events={events}
++        grouping="flat"
++        compact={compact}
++        selectedEventId={selected}
++        onSelectedEventChange={(id) => {
++          reports.push(id)
++          // Inside act() a report/restore ping-pong never trips React's update
++          // depth limit, so without this cap a regression hangs instead of failing.
++          if (reports.length > 20) throw new Error(`selection loop: ${reports.slice(-4).join(' -> ')}`)
++          setSelected(id)
++        }}
++      />
++    </>
++  )
++}
++
++const clickListRow = (id: string) => act(() => host.querySelector<HTMLButtonElement>(`[data-list-row="${id}"]`)!.click())
++const hostSelection = () => host.querySelector('output')!.getAttribute('data-selected') || null
++const highlightedMarkers = () => host.querySelectorAll('[data-selected-event]').length
++
++beforeEach(() => {
++  ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
++  reports = []
++  consoleError = vi.spyOn(console, 'error')
++  globalThis.ResizeObserver ??= class { observe() {} unobserve() {} disconnect() {} } as unknown as typeof ResizeObserver
++  Element.prototype.scrollIntoView = vi.fn()
++  host = document.createElement('div')
++  document.body.appendChild(host)
++  root = createRoot(host)
++})
++
++afterEach(() => {
++  act(() => root.unmount())
++  host.remove()
++  consoleError.mockRestore()
++})
++
++it.each([true, false])('follows each new selection from another surface without bouncing back (compact=%s)', (compact) => {
++  act(() => root.render(<Host compact={compact} />))
++
++  for (const id of ['ev-a', 'ev-b', 'ev-c', 'ev-a']) {
++    clickListRow(id)
++    expect(hostSelection()).toBe(id)
++    expect(highlightedMarkers()).toBe(1)
++  }
++  expect(reports).toEqual([])
++  expect(consoleError).not.toHaveBeenCalled()
++})
++
++it('closes when the other surface clears the selection, and reopens', () => {
++  act(() => root.render(<Host compact />))
++
++  clickListRow('ev-b')
++  clickListRow('ev-b')
++  expect(hostSelection()).toBeNull()
++  expect(highlightedMarkers()).toBe(0)
++
++  clickListRow('ev-b')
++  expect(hostSelection()).toBe('ev-b')
++  expect(highlightedMarkers()).toBe(1)
++  expect(consoleError).not.toHaveBeenCalled()
++})
++
++it('still reports a marker click and its close to the host', () => {
++  act(() => root.render(<Host compact={false} />))
++  const marker = () => host.querySelector<HTMLButtonElement>('button[aria-label^="● Modified"]')!
++
++  act(() => marker().click())
++  const opened = hostSelection()
++  expect(opened).not.toBeNull()
++  expect(reports).toEqual([opened])
++
++  act(() => marker().click())
++  expect(hostSelection()).toBeNull()
++  expect(reports).toEqual([opened, null])
++  expect(consoleError).not.toHaveBeenCalled()
++})
++
++// Events are 10, 20 and 30 minutes old; a marker's accessible name ends with its age.
++const markerFor = (id: string) => {
++  const age = `${(events.findIndex((e) => e.id === id) + 1) * 10}m ago`
++  return [...host.querySelectorAll<HTMLButtonElement>('button[aria-label^="● Modified"]')].find((b) => b.getAttribute('aria-label')!.includes(age))!
++}
++const highlightedIs = (id: string) => markerFor(id).closest('[data-selected-event]') != null || markerFor(id).hasAttribute('data-selected-event')
++
++it('follows the list back to an event it showed before a marker 
 ```
 
-**File**: `internal/prometheus/rightsizing_pod_identity_test.go` (modified, +1/-1)
+**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.test.tsx` (modified, +0/-82)
 ```diff
-@@ -132,7 +132,7 @@ func TestCurrentPodRightsizingDetailAndScanAgreeOnDaemonSetCohort(t *testing.T)
- 			t.Fatalf("standalone restricted to current UIDs: %s", q)
- 		}
- 	}
--	workloads, _, _ := snapshotScanWorkloads(sizingTunnelTestContext(ctx), k8s.GetResourceCache(), map[string][]string{"DaemonSet": {"apps"}})
-+	workloads, _, _ := snapshotScanWorkloads(sizingTunnelTestContext(ctx), k8s.GetResourceCache(), map[string][]string{"DaemonSet": {"apps"}}, time.Now())
- 	if len(workloads) != 2 {
- 		t.Fatalf("scan snapshot: %+v", workloads)
- 	}
-```
-
-**File**: `internal/prometheus/rightsizing_scan.go` (modified, +7/-8)
-```diff
-@@ -231,7 +231,7 @@ func runRightsizingScan(ctx context.Context, scope RightsizingScanScope, client
- 	effective, partiallyCached := clampScopeToCacheCoverage(cache, scope.NamespacesByKind)
- 	resp.Coverage.PartiallyCachedKinds = partiallyCached
- 	resp.Coverage.ScannedNamespacesByKind = effective
--	workloads, unavailable, skippedDaemonSets := snapshotScanWorkloads(ctx, cache, effective)
-+	workloads, unavailable, skippedDaemonSets := snapshotScanWorkloads(ctx, cache, effective, resp.ScannedAt)
- 	resp.Coverage.UnavailableKinds = unavailable
- 	resp.Coverage.DaemonSetsWithoutNodes = len(skippedDaemonSets)
- 	sort.Strings(skippedDaemonSets)
-@@ -767,11 +767,11 @@ func buildScanRow(container containerSpec, resourceName string, key scanKey, exp
- 		statistic = "Max"
- 		series = evidence.memory[key]
- 		row.CurrentPodOOM = workload.currentPodOOM[container.name]
--		if evidence.errors["restart_activity"] == nil && evidence.errors["termination_history"] == nil {
-+		if evidence.errors["termination_history"] == nil {
- 			restartActivity, restartAvailable := evidence.restarts[key]
- 			termination := evidence.terminations[key]
- 			row.WindowOOMEvidence = termination.OOM
--			row.OOMEvidenceAvailable = termination.OOM || (restartAvailable && (restartActivity <= 0 || termination.Any))
-+			row.OOMEvidenceAvailable = workload.hasOOMEvidence(container.name, restartActivity, evidence.errors["restart_activity"] == nil && restartAvailable, termination)
- 		}
- 	}
- 	rightsizing.SetCurrentQuantities(&row, request, limit, resourceName)
-@@ -976,7 +976,7 @@ func sortScanWorkloads(workloads []scanWorkload) {
+@@ -12,7 +12,6 @@ import {
+   clusterBreakdown,
+   clusterDrawerState,
+   resolveEventCluster,
+-  restoreIsPending,
+   eventSeverityRank,
+   windowInsideGap,
+   computeAutoExpandedLanes,
+@@ -712,87 +711,6 @@ describe('resolveEventCluster (restore a persisted event id to its drawer state)
+   })
+ })
  
- // snapshotScanWorkloads also returns each DaemonSet it skipped for matching no
- // node, as namespace/name.
--func snapshotScanWorkloads(ctx context.Context, cache *k8s.ResourceCache, scopes map[string][]string) ([]scanWorkload, []string, []string) {
-+func snapshotScanWorkloads(ctx context.Context, cache *k8s.ResourceCache, scopes map[string][]string, windowEnd time.Time) ([]scanWorkload, []string, []string) {
- 	workloads := map[string]*scanWorkload{}
- 	var unavailable, skippedDaemonSets []string
- 	add := func(obj metav1.Object, kind string, replicas int, podSpec *corev1.PodSpec, scaledToZero, cohortReady bool) {
-@@ -1036,7 +1036,7 @@ func snapshotScanWorkloads(ctx context.Context, cache *k8s.ResourceCache, scopes
- 	}
- 
- 	enrichScanHPA(ctx, cache, scopes, workloads)
--	enrichScanCurrentOOM(ctx, cache, scopes, workloads)
-+	enrichScanCurrentOOM(ctx, cache, scopes, workloads, windowEnd)
- 	out := make([]scanWorkload, 0, len(workloads))
- 	for _, workload := range workloads {
- 		out = append(out, *workload)
-@@ -1200,7 +1200,7 @@ func scanNeedsReplicaSets(workloads map[string]*scanWorkload) bool {
- 	return false
+-describe('restoreIsPending (URL ↔ drawer reconciliation guard)', () => {
+-  // [selectedEventId, drawerSelectedId, settledId, expectedPending, why]
+-  // dismissedId defaults to null (3-arg call) — the pre-dismissal behavior.
+-  const cases: [string | null, string | null, string | null, boolean, string][] = [
+-    [null, null, null, false, 'no id to restore'],
+-    ['X', null, null, true, 'fresh id, drawer closed, never settled — restore must win over strip'],
+-    ['X', null, 'X', false, 'already resolved/ruled-out — report is free to sync the URL'],
+-    ['X', 'X', 'X', false, 'drawer already shows it'],
+-    ['Y', 'X', null, false, 'open drawer (showing X) is authoritative even for a different id'],
+-    ['Y', null, 'X', true, 'a NEW fresh id (Y) is pending even though a prior id (X) settled'],
+-  ]
+-  it.each(cases)('selected=%s drawer=%s settled=%s → pending=%s (%s)', (sel, drawer, settled, want) => {
+-    expect(restoreIsPending(sel, drawer, settled)).toBe(want)
+-  })
+-
+-  // [selectedEventId, drawerSelectedId, settledId, dismissedId, expectedPending, why]
+-  const dismissedCases: [string | null, string | null, string | null, string | null, boolean, string][] = [
+-    ['X', null, null, 'X', false, 'user just dismissed X — the not-yet-stripped ?event=X must NOT read as a pending restore (no reopen; report free to strip)'],
+-    ['X', null, null, 'Y', true, 'a different id (Y) was dismissed — X is still a genuine pending restore'],
+-    ['X', 'X', null, 'X', false, 'open drawer already shows X (dismissed is moot while open)'],
+-    ['X', null, 'X', 'X', false, 'settled AND dismissed — still not pending'],
+-  ]
+-  it.each(dismissedCases)(
+-    'selected=%s drawer=%s settled=%s dismissed=%s → pending=%s (%s)',
+-    (sel, drawer, settled, dismissed, want) => {
+-      expect(restoreIsPending(sel, drawer, settled, dismissed)).toBe(want)
+-    },
+-  )
+-})
+-
+-// The restore effect and the report effect share ONE decision: attempt a restore
+-// (open) exactly when restoreIsPending is true; report/strip the URL exactly when
+-// it's false. The dismissed-id ref set on a user close (and cleared when the
+-// selection settles to null) is what lets a user close win over the ?event= echo
+-// without losing deep-link / history-nav restore. This models the two ref rules
+-// the component applies (set-on-close, clear-on-null) around that shared predicate.
+-describe('drawer close vs echo state machine (dismissed-id)', () => {
+-  // Faithful mirror of the component's two dismissed-id ref rules:
+-  //   - user close records the open id
+-  //   - selection settling to null clears it
+-  const onClose = (openId: string): string => openId
+-  const onSelectionSettledNull = (): string | null => null
+-
+-  it('open → close → echo(same id) stays closed across the not-yet-stripped ?event=', () => {
+-    // Drawer open on D, URL ?event=D. User closes: dismissed := D, drawer closes,
+-    // but selectedEventId is still D (the strip hasn't landed).
+-    let dismissed: string | null = onClose('D')
+-    // Restore effect must NOT reopen; report effect IS free to strip → both driven
+-    // by restoreIsPending === false.
+-    expect(restoreIsPending('D', null, null, dismissed)).toBe(false)
+-    // A live poll re-renders mid-strip with selectedEventId still echoing D — still
+-    // suppressed (the echo can't ride the poll into a reopen).
+-    expect(restoreIsPending('D', null, null, dismissed)).toBe(false)
+-    // Strip lands: selection settles to null → dismissed clears.
+-    dismissed = onSelectionSettledNull()
+-    expect(dismissed).toBeNull()
+-  })
+-
+-  it('close then genuinely re-select the SAME id → restore attempts (opens)', () => {
+-    let dismissed: string | null = onClose('D')
+-    expect(restoreIsPending('D', null, null, dismissed)).toBe(false) // close wins
+-    dismissed = onSelectionSettledNull() // strip settled → cleared
+-    // User selects D again: fresh id, drawer closed, nothing dismissed → restore.
+-    expect(restoreIsPending('D', null, null, dismissed)).toBe(true)
+-  })
+-
+-  it('back/forward to the SAME id after close → restore attempts (history is not an echo)', () => {
+-    let dismissed: string | null = onClose('D')
+-    expect(restoreIsPending('D', null, null, dismissed)).toBe(false)
+-    dismissed = onSelectionSettledNull() // the URL passed through clean, clearing dismissed
+-    // History nav re-drives ?event=D → the cleared dismissal lets it restore.
+-    expect(restoreIsPending('D', null, null, dismissed)).toBe(true)
+-  })
+-
+-  it('ruled-out-id retry (A2) is unaffected: a settled miss stays non-pending regardless of dismissal', () => {
+-    // settledId === want (ruled out) keeps it non-pending; dismissal is or
+```
+
+**File**: `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.tsx` (modified, +141/-192)
+```diff
+@@ -510,30 +510,6 @@ export function resolveEventCluster(
+   return null
  }
  
--func enrichScanCurrentOOM(ctx context.Context, cache *k8s.ResourceCache, scopes map[string][]string, workloads map[string]*scanWorkload) {
-+func enrichScanCurrentOOM(ctx context.Context, cache *k8s.ResourceCache, scopes map[string][]string, workloads map[string]*scanWorkload, windowEnd time.Time) {
- 	// A warming informer hands out a non-nil lister that answers nothing, which
- 	// would read as a cluster with no OOM-killed pods anywhere. The scan pays
- 	// this wait once rather than per workload.
-@@ -1277,8 +1277,7 @@ func enrichScanCurrentOOM(ctx context.Context, cache *k8s.ResourceCache, scopes
- 			workload.workload.observeSizingPodIdentity(ctx, cache, pod)
+-/** URL ↔ drawer reconciliation guard. A `selectedEventId` (mount deep-link OR a
+- *  post-mount back/forward nav) must win over the "sync the drawer's id back to
+- *  the URL" effect until its restore attempt settles — otherwise a transient
+- *  closed-drawer null strips the param before the (possibly still-loading) rows
+- *  can resolve it. Pending stays true only while the drawer is CLOSED and the id
+- *  hasn't been resolved-or-ruled-out yet (`settledId`); an OPEN drawer is
+- *  authoritative, so the report effect is free to sync the URL to it. A
+- *  `dismissedId` (the id the user just closed) is NOT pending: the close is
+- *  authoritative, so the report effect must be free to strip the param even
+- *  before the URL has caught up — otherwise the still-present ?event=<id> echoes
+- *  back as a fresh restore and reopens the drawer. Pure + exported for tests. */
+-export function restoreIsPending(
+-  selectedEventId: string | null,
+-  drawerSelectedId: string | null,
+-  settledId: string | null,
+-  dismissedId: string | null = null,
+-): boolean {
+-  if (selectedEventId == null) return false
+-  if (drawerSelectedId != null) return false
+-  if (selectedEventId === settledId) return false
+-  if (selectedEventId === dismissedId) return false
+-  return true
+-}
+-
+ export interface TimelineSwimlanesProps {
+   events: TimelineEvent[]
+   isLoading?: boolean
+@@ -610,14 +586,13 @@ export interface TimelineSwimlanesProps {
+   onTogglePin?: (ref: PinnedLaneRef) => void
+   // App-group name click → host navigates to the Applications page (?app=<key>).
+   onAppClick?: (appKey: string) => void
+-  // Observable drawer selection, for URL routing. When the host wires these,
+-  // every drawer open/select/close (cluster row switches included) reports the
+-  // SELECTED event id upward (close → null); and a non-null `selectedEventId` on
+-  // a closed drawer is restored once lanes are built — resolved against the
+-  // current render (same window/filters → same clustering → deterministic) via
+-  // resolveEventCluster. An id absent after data settles reports null once (the
+-  // host strips the stale param). Absent → the drawer stays fully internal and
+-  // behavior is byte-identical.
++  // Host-owned selection, for URL routing. When the host passes
++  // onSelectedEventChange it owns the selection: `selectedEventId` is what the
++  // swimlane shows (resolved against the current render via resolveEventCluster),
++  // and every open, member switch and close calls onSelectedEventChange instead of
++  // changing anything here. An id that is on no rendered row once loading has
++  // settled is reported as null (the host strips the stale param). Without the
++  // callback the selection stays internal.
+   selectedEventId?: string | null
+   onSelectedEventChange?: (id: string | null) => void
+   // True while the retained view is in LIVE mode (window latched to now, polling
+@@ -779,20 +754,28 @@ export function TimelineSwimlanes({ events, isLoading, onResourceClick, viewMode
+   const containerRef = useRef<HTMLDivElement>(null)
+   const [zoom, setZoom] = useState(1)
+   const [panOffset, setPanOffset] = useState(0)
+-  // The detail drawer. A single marker opens a one-event drawer (today's exact
+-  // panel); a cluster pill opens the SAME drawer carrying all N members so none
+-  // is unreachable. `selectedId` is the member whose detail is shown.
+-  const [drawer, setDrawer] = useState<{ events: TimelineEvent[]; selectedId: string } | null>(null)
+-  // The id the user just closed, so the restore effect doesn't reopen it from a
+-  // not-yet-stripped ?event= echo. Set on any user close (X / Escape / re-click),
+-  // cleared when the selection settles to null or a new drawer opens.
+-  const dismissedIdRef = useRef<string | null>(null)
+-  // The member currently detailed — drives the marker/pill highlight so the pill
+-  // whose cluster is open reads as selected.
+-  const selectedEvent = useMemo(
+-    () => (drawer ? drawer.events.find((e) => e.id === drawer.selectedId) ?? null : null),
+-    [drawer],
+-  )
++  // The selected event. A host that passes onSelectedEventChange owns it through
++  // selectedEventId; otherwise it lives here. Every user action goes through
++  // selectEvent and the drawer is derived from the selection, so there is one
++  // copy of it and nothing to keep in sync.
++  const hostOwnsSelection = onSelectedEventChange != null
++  const [internalSelectedId, setInternalSelectedId] = useState<string | null>(null)
++  const selectedId = hostOwnsSelection ? (selectedEventId ?? null) : internalSelectedId
++  // The id the user last picked in this swimlane. Its marker is already in view,
++  // so only a selection made elsewhere (a link, the host's list) scrolls to it.
++  const pickedHereRef = useRef<string | null>(null)
++  const selectEvent = useCallback((id: string | null) => {
++    pickedHereRef.current = id
++    if (onSelectedEventChange) onSelec
+```
+
+---
+
+### Incident Patch 2: `1a439049` (2026-12-01)
+**Commit Message**: Fix flaky TestDynamicGetRetryHitStandsDuringPromotion (#3054)
+
+TestDynamicGetRetryHitStandsDuringPromotion failed once on CI with
+`fixture already synced` and passed on rerun.
+
+**Cause.** The fixture keeps the namespace's dynamic store loading by
+holding its initial list until the test sets `allowNamespace`. It
+matched that list as `Limit == 0`, but client-go's reflector pages its
+initial list (`ResourceVersion="0"`, `Limit: 500` from the pager's
+default page size), so the list was never held. The store synced in the
+background, and the test only passed when its own `IsNamespaceSynced`
+check ran first. Under load it lost that race: either `fixture already
+synced`, or a first read that already saw the synced store (`reads=1`).
+
+**Fix.** Hold every namespaced list except Radar's access probe (`Limit:
+1`), the same condition the sibling fixtures in this file use.
+Test-only; no production change.
+
+**Testing.**
+- Before: 12 failures in 200 runs (4 parallel `GOGC=1 go test -race
+-cpu=2 -count=50` workers under 16 CPU spinners), both failure messages
+seen.
+- After: 0 in 200 under the same load; 40 shuffled `-race` runs of this
+test with its two siblings pass.
+
+**File**: `internal/mcp/resource_reads_consistency_test.go` (modified, +3/-1)
+```diff
+@@ -141,7 +141,9 @@ func TestDynamicGetRetryHitStandsDuringPromotion(t *testing.T) {
+ 			if !promote.Load() {
+ 				return true, nil, collectorRefusal(gvr.GroupResource(), "list", "")
+ 			}
+-		} else if a.(ktesting.ListActionImpl).GetListOptions().Limit == 0 && !allowNamespace.Load() {
++		} else if a.(ktesting.ListActionImpl).GetListOptions().Limit != 1 && !allowNamespace.Load() {
++			// Hold every list but Radar's access probe (Limit 1): the
++			// reflector pages its initial list with Limit 500, not 0.
+ 			return true, nil, fmt.Errorf("initial list held")
  		}
- 		workload.workload.qos.Observe(pod.Status.QOSClass)
--		collectCurrentPodOOM(workload.workload.currentPodOOM, pod.Status.ContainerStatuses)
--		collectCurrentPodOOM(workload.workload.currentPodOOM, pod.Status.InitContainerStatuses)
-+		workload.workload.observePodTerminations(pod, windowEnd)
+ 		return false, nil, nil
+```
+
+---
+
+### Incident Patch 3: `c847bbf8` (2026-12-01)
+**Commit Message**: Expose seven Flux reconcile operations as resource actions (#3043)
+
+## Summary
+
+Allow callers to preview and request reconciliation through the Resource
+Actions API for Flux GitRepository, OCIRepository, HelmRepository,
+HelmChart, Bucket, Kustomization, and HelmRelease.
+
+## Behavior
+
+- The approval binds the object and its configuration. Another
+reconciliation request alone leaves that approval valid. Execution
+writes a new `reconcile.fluxcd.io/requestedAt` annotation through the
+same writer used by existing Radar operations.
+- The receipt confirms Kubernetes stored that marker. Controller pickup
+and convergence remain separate. A suspended object prompts the caller
+to resume it. OCI-type HelmRepository objects and notification Alerts do
+not have an API reconcile operation in this slice.
+- The legacy single-object reconciliation route and existing
+`manage_gitops` MCP tool keep their current behavior.
+
+## Verification
+
+- Focused Go and contract QA through `make test-changed`.
+- Mounted tests cover named RBAC, CRD discovery, stale approvals, and
+exact marker confirmation.
+- Test EKS exercised all seven objects. The Flux source controller
+reported the stored GitRepository marker in `l
+
+**File**: `docs/resource-actions.md` (modified, +5/-3)
+```diff
+@@ -85,7 +85,8 @@ The preview digest has format `v1:sha256:<64-lowercase-hex>` over the determinis
+   - `argoproj.io/Workflow/stop`: canonical SHA-256 of the live `spec` (`specHash`), alongside the `/spec/shutdown` change delta and target UID. Excludes `status.phase`, `status.startedAt`, `metadata.generation`, `metadata.resourceVersion`, and node progress so `Pending` -> `Running` transitions and controller status churn on the same unchanged Workflow keep the approval valid.
+   - Restarts: canonical SHA-256 of the live pod template (failing closed with `422` if missing or empty), normalized `spec.replicas` (Deployment, StatefulSet, Rollout), full native `spec.strategy` or `spec.updateStrategy`, `spec.paused` (Deployment, Rollout), raw prior restart marker or cutoff (plus `alreadyCovered` for Rollouts), and for `spec.workloadRef` Rollouts the referenced workload identity/UID, raw `spec.workloadRef`, and referenced pod template hash.
+   - `argoproj.io/Rollout/abort` and `argoproj.io/Rollout/retry`: `/status/abort` before/after transition, `operation`, `metadata.generation`, `status.currentPodHash`, and `status.stableRS` (`metadata.generation` conservatively binds spec changes without duplicating `spec.replicas`, `spec.strategy`, or `spec.paused`; volatile controller status fields such as `conditions`, `phase`, `currentStepIndex`, `pauseConditions`, `observedGeneration`, replica counts, and `resourceVersion` are excluded).
+-- Excluded: `resourceVersion`, `facts`, `warnings`, display strings (`summary`, `message`), caller identity, and execute-time one-off values (generated restart timestamps, derived Job names, `executionId`).
++  - Flux `reconcile`: canonical SHA-256 of the non-empty live `spec` (failing closed with `422` if missing or empty); excludes prior `reconcile.fluxcd.io/requestedAt` annotations and status-only changes so concurrent reconcile requests (for example, from a Flux `Receiver` or another actor) do not invalidate an approved target and spec.
++- Excluded: `resourceVersion`, `facts`, `warnings`, display strings (`summary`, `message`), caller identity, and execute-time one-off values (generated restart or Flux reconcile timestamps, derived Job names, `executionId`).
+ - Normalization rules:
+   - Object keys are sorted lexicographically by UTF-8 byte order; arrays preserve element order.
+   - Exact 64-bit signed (`int64`) and unsigned (`uint64`) integers encode in base-10 without fractional or exponent parts. Whole-valued finite `float64` numbers in `[-2^53, 2^53]` (`-9007199254740992` to `9007199254740992`) also encode in base-10 without fractional or exponent parts, and `-0.0` encodes as `0`. Other finite floats (fractional numbers and whole floats outside `[-2^53, 2^53]`) use shortest round-trip Go `%g` formatting. `NaN` and `Inf` are rejected.
+@@ -94,7 +95,7 @@ The preview digest has format `v1:sha256:<64-lowercase-hex>` over the determinis
+   - Omitted booleans (`spec.paused`, `spec.suspend`, `spec.unschedulable`) normalize to `false` for intent; omitted `spec.replicas` normalizes to `1` for intent. All scalar actions (scale, Deployment pause/resume, CronJob suspend/resume, Flux suspend/resume, and Node cordon/uncordon) use fresh `metadata.uid` + `metadata.resourceVersion` merge patches.
+ - The opaque v1 digest binds the internally normalized changes and resolved inputs. A no-op preview retains its observed state in the digest, so drift in that state can still invalidate the approval.
+ - Redaction by omission: raw pod templates, secret/env values, arbitrary annotation values, and per-value hashes/lengths are omitted from public `changes`, `detail`, errors, and logs. Rollback previews surface only bounded structural sections, container image transitions, and changed annotation keys.
+-- Native restart timestamp display: on `apps/Deployment/restart`, `apps/StatefulSet/restart`, and `apps/DaemonSet/restart`, an existing `kubectl.kubernetes.io/restartedAt` annotation appears in `changes[].deltas[].before` only when it parses as a valid RFC3339 timestamp (including fractional nanoseconds). Invalid or arbitrary strings are suppressed (`before: null`) from preview output, while the raw annotation value remains bound in the canonical digest.
++- Native restart timestamp display: on `apps/Deployment/restart`, `apps/StatefulSet/restart`, and `apps/DaemonSet/restart`, an existing `kubectl.kubernetes.io/restartedAt` annotation appears in `changes[].deltas[].before` only when it parses as a valid RFC3339 timestamp (including fractional nanoseconds). Invalid or arbitrary strings are suppressed (`before: null`) from preview output, while the raw annotation value remains bound in the canonical digest. On Flux `reconcile`, `changes[].deltas[].before` is always `null` (the live prior `reconcile.fluxcd.io/requestedAt` value is read only to generate a distinct execute-time value and is neither shown in preview nor bound in the digest).
+ - Golden digest vectors and consumer wire fixtures live in `pkg/resourceaction
+```
+
+**File**: `internal/resourceactions/engine_catalog_test.go` (modified, +34/-17)
+```diff
+@@ -112,13 +112,19 @@ func TestDefaultEngineCatalogMatchesSharedFixtureAndRegistry(t *testing.T) {
  	}
  }
  
+-func TestPublicCatalogFluxSuspendResumeBidirectionalParity(t *testing.T) {
+-	// Derive the authoritative Flux suspend/resume action set from pkg/gitops's
+-	// single provider kind table via the internal provider helpers.
++func TestPublicCatalogFluxBidirectionalParity(t *testing.T) {
++	// Derive the authoritative public Flux action set from pkg/gitops's
++	// single provider kind table: suspend + resume for all kinds (16) plus
++	// reconcile for kinds where SupportsFluxReconcile is true (7) = 23.
+ 	wantFluxIDs := append(FluxActionIDs("suspend"), FluxActionIDs("resume")...)
++	for _, fk := range gitops.FluxKinds() {
++		if gitops.SupportsFluxReconcile(fk.Kind) {
++			wantFluxIDs = append(wantFluxIDs, ActionKey{Group: fk.GVR.Group, Kind: fk.Kind, Verb: "reconcile"}.ID())
++		}
++	}
+ 	slices.Sort(wantFluxIDs)
+-	if wantCount := len(gitops.FluxKinds()) * 2; len(wantFluxIDs) != wantCount || wantCount != 16 {
+-		t.Fatalf("provider Flux suspend/resume IDs = %d (want %d from %d kinds)", len(wantFluxIDs), wantCount, len(gitops.FluxKinds()))
++	if len(wantFluxIDs) != 23 {
++		t.Fatalf("provider public Flux IDs = %d (want 23)", len(wantFluxIDs))
+ 	}
+ 
+ 	// Collect every Flux entry in the dependency-light public catalog, checking
+@@ -143,37 +149,48 @@ func TestPublicCatalogFluxSuspendResumeBidirectionalParity(t *testing.T) {
+ 	}
+ 	slices.Sort(gotFluxIDs)
+ 
+-	// Exact bidirectional parity: public Flux entries == provider-derived suspend/resume IDs.
++	// Exact bidirectional parity: public Flux entries == provider-derived suspend/resume + reconcile IDs.
+ 	if !slices.Equal(gotFluxIDs, wantFluxIDs) {
+-		t.Fatalf("public Flux catalog IDs drifted from provider-derived suspend/resume IDs:\npublic:   %v\nprovider: %v", gotFluxIDs, wantFluxIDs)
++		t.Fatalf("public Flux catalog IDs drifted from provider-derived IDs:\npublic:   %v\nprovider: %v", gotFluxIDs, wantFluxIDs)
+ 	}
+ 
+-	// Internal registry Flux suspend/resume entries must match identically, while
+-	// reconcile and sync-with-source stay out of the public catalog and DefaultEngine.
++	// Internal registry Flux entries must match identically for public actions, while
++	// Alert/reconcile and sync-with-source stay out of the public catalog and DefaultEngine.
+ 	reg := Default()
+ 	eng := DefaultEngine()
+-	var regSuspendResume []ActionID
++	var regPublicFlux []ActionID
+ 	for _, id := range reg.FamilyActionIDs(FamilyFluxCD) {
+ 		entry, ok := reg.LookupByID(id)
+ 		if !ok {
+ 			t.Fatalf("missing registry entry %q", id)
+ 		}
+ 		switch entry.Key.Verb {
+ 		case "suspend", "resume":
+-			regSuspendResume = append(regSuspendResume, id)
+-		case "reconcile", "sync-with-source":
++			regPublicFlux = append(regPublicFlux, id)
++		case "reconcile":
++			if gitops.SupportsFluxReconcile(entry.Key.Kind) {
++				regPublicFlux = append(regPublicFlux, id)
++				continue
++			}
++			if _, ok := pkgactions.LookupCatalogEntry(id); ok {
++				t.Errorf("unsupported Flux reconcile action %q must not be in public catalog", id)
++			}
++			if _, ok := eng.Lookup(id); ok {
++				t.Errorf("unsupported Flux reconcile action %q must not be in DefaultEngine", id)
++			}
++		case "sync-with-source":
+ 			if _, ok := pkgactions.LookupCatalogEntry(id); ok {
+-				t.Errorf("non-suspend Flux action %q must not be in public catalog", id)
++				t.Errorf("Flux sync-with-source action %q must not be in public catalog", id)
+ 			}
+ 			if _, ok := eng.Lookup(id); ok {
+-				t.Errorf("non-suspend Flux action %q must not be in DefaultEngine", id)
++				t.Errorf("Flux sync-with-source action %q must not be in DefaultEngine", id)
+ 			}
+ 		default:
+ 			t.Errorf("unexpected Flux verb %q for %q", entry.Key.Verb, id)
+ 		}
+ 	}
+-	slices.Sort(regSuspendResume)
+-	if !slices.Equal(regSuspendResume, gotFluxIDs) {
+-		t.Fatalf("registry Flux suspend/resume IDs = %v, want %v", regSuspendResume, gotFluxIDs)
++	slices.Sort(regPublicFlux)
++	if !slices.Equal(regPublicFlux, gotFluxIDs) {
++		t.Fatalf("registry public Flux IDs = %v, want %v", regPublicFlux, gotFluxIDs)
+ 	}
+ }
 ```
 
-**File**: `internal/prometheus/rightsizing_scan_test.go` (modified, +5/-5)
+**File**: `internal/resourceactions/flux_reconcile.go` (added, +190/-0)
 ```diff
-@@ -440,7 +440,7 @@ func TestScanMarksWorkloadsWhenPodInventoryIsUnreadable(t *testing.T) {
- 	t.Run("pods readable", func(t *testing.T) {
- 		cache := scopeTestCache(t, map[string]bool{k8score.Pods: true, k8score.ReplicaSets: true}, replicaSet, oomed)
- 		workloads := newWorkloads()
--		enrichScanCurrentOOM(context.Background(), cache, scopes, workloads)
-+		enrichScanCurrentOOM(context.Background(), cache, scopes, workloads, time.Now())
- 		got := workloads[workloadIdentity("Deployment", "shop", "api")].workload
- 		if got.liveInventoryUnavailable {
- 			t.Error("pods were readable; the row must not claim the inventory was denied")
-@@ -453,7 +453,7 @@ func TestScanMarksWorkloadsWhenPodInventoryIsUnreadable(t *testing.T) {
- 	t.Run("pod lister denied", func(t *testing.T) {
- 		cache := scopeTestCache(t, map[string]bool{k8score.ReplicaSets: true}, replicaSet)
- 		workloads := newWorkloads()
--		enrichScanCurrentOOM(context.Background(), cache, scopes, workloads)
-+		enrichScanCurrentOOM(context.Background(), cache, scopes, workloads, time.Now())
- 		got := workloads[workloadIdentity("Deployment", "shop", "api")].workload
- 		if !got.liveInventoryUnavailable {
- 			t.Error("the pod lister was denied, so the empty OOM map must be reported as unanswered")
-@@ -487,7 +487,7 @@ func TestScanMarksOnlyDeploymentsWhenReplicaSetOwnershipIsUnreadable(t *testing.
- 			workload: rightsizingWorkload{currentPodOOM: map[string]bool{}},
- 		},
- 	}
--	enrichScanCurrentOOM(context.Background(), cache, map[string][]string{"Deployment": {"shop"}}, workloads)
-+	enrichScanCurrentOOM(context.Background(), cache, map[string][]string{"Deployment": {"shop"}}, workloads, time.Now())
- 
- 	if !workloads[workloadIdentity("Deployment", "shop", "api")].workload.liveInventoryUnavailable {
- 		t.Error("no ReplicaSet lister, so the Deployment never sees its pods; that has to be reported")
-@@ -528,7 +528,7 @@ func TestScanMarksWorkloadsOutsideTheInformersNamespaces(t *testing.T) {
- 			workload: rightsizingWorkload{currentPodOOM: map[string]bool{}},
- 		},
- 	}
--	enrichScanCurrentOOM(context.Background(), cache, map[string][]string{"StatefulSet": {"team-a", "team-b"}}, workloads)
-+	enrichScanCurrentOOM(context.Background(), cache, map[string][]string{"StatefulSet": {"team-a", "team-b"}}, workloads, time.Now())
- 
- 	if workloads[workloadIdentity("StatefulSet", "team-a", "watched")].workload.liveInventoryUnavailable {
- 		t.Error("team-a is watched, so its empty pod list is authoritative and must not be flagged")
-@@ -552,7 +552,7 @@ func TestScanSkipsReplicaSetWaitWithoutDeployments(t *testing.T) {
- 		t.Fatal("a DaemonSet-only scan reported that it needs ReplicaSet ownership")
- 	}
- 	start := time.Now()
--	enrichScanCurrentOOM(context.Background(), cache, map[string][]string{"DaemonSet": {"shop"}}, workloads)
-+	enrichScanCurrentOOM(context.Background(), cache, map[string][]string{"DaemonSet": {"shop"}}, workloads, time.Now())
- 	if elapsed := time.Since(start); elapsed >= warmingRetryBudget {
- 		t.Errorf("waited %v on ReplicaSets a DaemonSet-only scan never reads", elapsed)
- 	}
+@@ -0,0 +1,190 @@
++package resourceactions
++
++import (
++	"context"
++	"encoding/json"
++	"fmt"
++	"net/http"
++	"time"
++
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime/schema"
++	"k8s.io/apimachinery/pkg/types"
++
++	"github.com/skyhook-io/radar/pkg/gitops"
++	"github.com/skyhook-io/radar/pkg/k8score"
++	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
++)
++
++func init() {
++	registerEngineActions(registerFluxReconcileActions)
++}
++
++var fluxReconcileAnnotationPath = []string{"metadata", "annotations", gitops.FluxReconcileRequestedAtAnnotation}
++
++type preparedFluxReconcileState struct {
++	gvr              schema.GroupVersionResource
++	apiVersion       string
++	targetUID        string
++	priorRequestedAt string
++}
++
++func registerFluxReconcileActions(e *Engine) error {
++	for _, fk := range gitops.FluxKinds() {
++		if !gitops.SupportsFluxReconcile(fk.Kind) {
++			continue
++		}
++		def, err := buildFluxReconcileAction(e, fk)
++		if err != nil {
++			return err
++		}
++		if err := e.Register(def); err != nil {
++			return err
++		}
++	}
++	return nil
++}
++
++func buildFluxReconcileAction(e *Engine, fk gitops.FluxKindEntry) (ActionDefinition, error) {
++	id := ActionKey{Group: fk.GVR.Group, Kind: fk.Kind, Verb: "reconcile"}.ID()
++	def, err := e.newAction(id)
++	if err != nil {
++		return ActionDefinition{}, err
++	}
++	ptr := k8score.JSONPointer(fluxReconcileAnnotationPath...)
++	def.Permissions = targetGetPatchPermissions(def.Key.Group, fk.GVR.Resource)
++	def.ValidateGuard = requireStrategyGuard(def.ID, PreconditionResourceVersion)
++	def.ResolveGVR = resolveServedGVR(def.Key.Group, def.Key.Kind, fk.GVR.Resource)
++
++	def.Prepare = func(ctx context.Context, call ActionCall, _ any) (*PreparedAction, error) {
++		gvr, apiVersion, live, uid, err := fetchDynamicTarget(ctx, def, call)
++		if err != nil {
++			return nil, err
++		}
++		targetDesc := formatTargetDesc(def.Key.Kind, call.Target.Namespace, call.Target.Name)
++		if !live.GetDeletionTimestamp().IsZero() {
++			return nil, ErrActionNotApplicable(targetDesc+" is terminating", nil)
++		}
++		if def.Key.Group == "source.toolkit.fluxcd.io" && def.Key.Kind == "HelmRepository" {
++			if err := rejectOCIHelmRepository(live, targetDesc, "reconcile requests are ignored by Flux; reconcile the consuming HelmChart or HelmRelease instead"); err != nil {
++				return nil, err
++			}
++		}
++		suspended, _, readErr := readBoolField(live.Object, "spec", "suspend")
++		if readErr != nil {
++			return nil, ErrActionNotApplicable(targetDesc+" has an unreadable /spec/suspend field", readErr)
++		}
++		if suspended {
++			return nil, ErrActionNotApplicable(targetDesc+" is suspended; resume it before requesting reconciliation", nil)
++		}
++		spec, err := readOptionalMapField(live.Object, "spec")
++		if err != nil || len(spec) == 0 {
++			return nil, ErrActionNotApplicable(targetDesc+" does not define a valid spec", err)
++		}
++		specHash, err := canonicalSHA256(spec)
++		if err != nil {
++			return nil, ErrTemporarilyUnavailable(http.StatusServiceUnavailable, "failed to hash target spec", err)
++		}
++
++		var priorRequestedAt string
++		rawAnn, found, err := unstructured.NestedFieldNoCopy(live.Object, fluxReconcileAnnotationPath...)
++		if err != nil {
++			return nil, ErrActionNotApplicable(targetDesc+" has an unreadable "+ptr+" annotation", err)
++		}
++		if found && rawAnn != nil {
++			prev, ok := rawAnn.(string)
++			if !ok {
++				return nil, ErrActionNotApplicable(targetDesc+" has an unreadable "+ptr+" annotation", fmt.Errorf("expected string, got %T", rawAnn))
++			}
++			priorRequestedAt = prev
++		}
++
++		target := pkgactions.ResolvedTarget{
++			Namespace:  call.Target.Namespace,
++			Name:       call.Target.Name,
++			UID:        uid,
++			APIVersion: apiVersion,
++		}
++		objRef := targetObjectRef(apiVersion, def.Key.Kind, call.Target.Namespace, call.Target.Name, uid)
++		digestChanges := []pkgactions.Change{{
++			Object:     objRef,
++			ChangeType: pkgactions.ChangeTypeUpdate,
++			Deltas:     []pkgactions.Delta{{Path: ptr, Before: nil, After: nil}},
++		}}
++		inputs := map[string]any{
++			"operation": "reconcile",
++			"specHash":  specHash,
++		}
++
++		return &PreparedAction{
++			Target:  target,
++			Summary: fmt.Sprintf("Request reconciliation for %s", targetDesc),
++			Changes: []pkgactions.Change{{
++				Object:     objRef,
++				ChangeType: pkgactions.ChangeTypeUpdate,
++				Deltas:     []pkgactions.Delta{{Path: ptr, Before: nil, After: "<generated-at-execute>"}},
++			}},
++			Preconditions: []Precondition{{
++				Object:          objRef,
++				Strategy:        PreconditionResourceVersion,
++				UID:             uid,
++				ResourceVersion: live.GetResourceVersion(),
++			}},
++			DigestInput:  buildDigestInput(def, target, map[string]any{}, digestChanges, inputs),
++			TargetObject: live,
++			State: preparedFluxReconcileState{
++				gvr:              gvr,
++				apiVersion:       apiVersion,
++				targetUID:        uid,
++				priorRequestedAt: priorRequested
 ```
 
-**File**: `internal/prometheus/rightsizing_test.go` (modified, +139/-0)
+**File**: `internal/resourceactions/flux_reconcile_test.go` (added, +143/-0)
 ```diff
-@@ -6,11 +6,14 @@ import (
+@@ -0,0 +1,143 @@
++package resourceactions
++
++import (
++	"context"
++	"encoding/json"
++	"io"
++	"net/http"
++	"strings"
++	"sync"
++	"testing"
++	"time"
++
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/runtime/schema"
++
++	"github.com/skyhook-io/radar/pkg/gitops"
++	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
++)
++
++func TestFluxReconcileSameClockBumpAndConflictRetryDeterminism(t *testing.T) {
++	eng := DefaultEngine()
++	def, ok := eng.Lookup(pkgactions.ActionFluxKustomizationReconcile)
++	if !ok {
++		t.Fatal("missing Flux Kustomization reconcile action")
++	}
++
++	const (
++		fixedNowStr = "2026-12-01T10:00:00Z"
++		bumpedStr   = "2026-12-01T10:00:00.000000001Z"
++	)
++	fixedNow, err := time.Parse(time.RFC3339Nano, fixedNowStr)
++	if err != nil {
++		t.Fatal(err)
++	}
++
++	var (
++		mu          sync.Mutex
++		rv          = "10"
++		liveMarker  = "2026-12-01T09:59:00Z"
++		statusPhase = "Progressing"
++		patchBodies []string
++	)
++	dynClient, _ := newRealSingleAttemptClients(t, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		mu.Lock()
++		defer mu.Unlock()
++		if r.URL.Path != "/apis/kustomize.toolkit.fluxcd.io/v1/namespaces/flux-system/kustomizations/apps" {
++			writeJSONResponse(w, http.StatusNotFound, nil, statusBody(404, metav1.StatusReasonNotFound, "not found", nil))
++			return
++		}
++		switch r.Method {
++		case http.MethodGet:
++			writeJSONResponse(w, http.StatusOK, nil, map[string]any{
++				"apiVersion": "kustomize.toolkit.fluxcd.io/v1",
++				"kind":       "Kustomization",
++				"metadata": map[string]any{
++					"namespace":       "flux-system",
++					"name":            "apps",
++					"uid":             "uid-ks-1",
++					"resourceVersion": rv,
++					"annotations": map[string]any{
++						gitops.FluxReconcileRequestedAtAnnotation: liveMarker,
++					},
++				},
++				"spec":   map[string]any{"interval": "5m", "path": "./apps", "prune": true},
++				"status": map[string]any{"lastAttemptedRevision": statusPhase},
++			})
++		case http.MethodPatch:
++			raw, _ := io.ReadAll(r.Body)
++			patchBodies = append(patchBodies, string(raw))
++			if len(patchBodies) == 1 {
++				// Simulate a concurrent Receiver or actor stamping fixedNowStr
++				// and bumping RV, causing a guarded 409 Conflict.
++				rv = "11"
++				liveMarker = fixedNowStr
++				statusPhase = "Reconciling"
++				writeJSONResponse(w, http.StatusConflict, nil, statusBody(409, metav1.StatusReasonConflict, "object has been modified", nil))
++				return
++			}
++			var body map[string]any
++			_ = json.Unmarshal(raw, &body)
++			ann := body["metadata"].(map[string]any)["annotations"].(map[string]any)
++			writeJSONResponse(w, http.StatusOK, nil, map[string]any{
++				"apiVersion": "kustomize.toolkit.fluxcd.io/v1",
++				"kind":       "Kustomization",
++				"metadata": map[string]any{
++					"namespace":       "flux-system",
++					"name":            "apps",
++					"uid":             "uid-ks-1",
++					"resourceVersion": "12",
++					"annotations":     ann,
++				},
++				"spec": map[string]any{"interval": "5m", "path": "./apps", "prune": true},
++			})
++		default:
++			w.WriteHeader(http.StatusMethodNotAllowed)
++		}
++	}))
++
++	resolve := func(group, kind, resource string) (schema.GroupVersionResource, bool) {
++		if group == "kustomize.toolkit.fluxcd.io" && kind == "Kustomization" && resource == "kustomizations" {
++			return schema.GroupVersionResource{Group: group, Version: "v1", Resource: resource}, true
++		}
++		return schema.GroupVersionResource{}, false
++	}
++
++	call := ActionCall{
++		Client:     dynClient,
++		ResolveGVR: resolve,
++		Caller:     pkgactions.CallerIdentity{User: "alice"},
++		Now:        fixedNow,
++	}
++	prev, prevErr := eng.Preview(context.Background(), def, call, pkgactions.PreviewRequest{
++		Target: pkgactions.TargetRef{Namespace: "flux-system", Name: "apps"},
++	})
++	if prevErr != nil {
++		t.Fatalf("Preview failed: %+v", prevErr)
++	}
++	if prev.Changes[0].Deltas[0].Before != nil {
++		t.Fatalf("preview before = %v, want nil (prior marker is not a material before value)", prev.Changes[0].Deltas[0].Before)
++	}
++
++	resp, status, _, execErr := eng.Execute(context.Background(), def, call, pkgactions.ExecuteRequest{
++		Target:      pkgactions.TargetRef{Namespace: "flux-system", Name: "apps"},
++		ExecutionID: "exec-flux-retry",
++		FromPreview: &prev.FromPreview,
++	})
++	if execErr != nil || status != http.StatusOK || resp.Outcome != pkgactions.OutcomeApplied {
++		t.Fatalf("Execute = (%+v, %d, %+v), want 200 applied", resp, status, execErr)
++	}
++	if len(patchBodies) != 2 {
++		t.Fatalf("patch count = %d, want 2 (initial + single bounded 409 retry)", len(patchBodies))
++	}
++	for i, want := range []struct{ rv, ts string }{
++		{rv: "10", ts: fixedNowStr},
++		{rv: "11", ts: bumpedStr},
++	} {
++		if !strings.Contains(patchBodies[i], `"resourceVersion":"`+want.rv+`"`) ||
++			!strings.Contains(patchBodies[i], `"uid":"uid-ks-1"`) ||
++			!strings.Contains(patchBodies[i], `"`+gitops.FluxReconcileRequestedAtAnnotation+`":"`+want.ts+`"`) {
++			t.Fatalf("patc
+```
+
+**File**: `internal/resourceactions/scalar.go` (modified, +5/-3)
+```diff
+@@ -52,7 +52,9 @@ func registerScalarActions(e *Engine) error {
+ 	for _, fk := range gitops.FluxKinds() {
+ 		var check func(live *unstructured.Unstructured, targetDesc string) error
+ 		if fk.GVR.Group == "source.toolkit.fluxcd.io" && fk.Kind == "HelmRepository" {
+-			check = rejectOCIHelmRepository
++			check = func(live *unstructured.Unstructured, targetDesc string) error {
++				return rejectOCIHelmRepository(live, targetDesc, "spec.suspend is ignored by Flux")
++			}
+ 		}
+ 		for _, tc := range []struct {
+ 			verb       string
+@@ -99,7 +101,7 @@ func resolveRolloutGVR(resolver GVRResolver) (schema.GroupVersionResource, strin
+ 	return resolveServedGVR(rollouts.GVR.Group, "Rollout", rollouts.GVR.Resource)(resolver)
+ }
+ 
+-func rejectOCIHelmRepository(live *unstructured.Unstructured, targetDesc string) error {
++func rejectOCIHelmRepository(live *unstructured.Unstructured, targetDesc, effect string) error {
+ 	val, found, err := unstructured.NestedFieldNoCopy(live.Object, "spec", "type")
+ 	if err != nil {
+ 		return ErrActionNotApplicable(targetDesc+" has an unreadable /spec/type field", err)
+@@ -112,7 +114,7 @@ func rejectOCIHelmRepository(live *unstructured.Unstructured, targetDesc string)
+ 		return ErrActionNotApplicable(targetDesc+" has an unreadable /spec/type field", fmt.Errorf("expected string, got %T", val))
+ 	}
+ 	if strings.EqualFold(strings.TrimSpace(repoType), "oci") {
+-		return ErrActionNotApplicable(targetDesc+" uses spec.type=oci, where spec.suspend is ignored by Flux", nil)
++		return ErrActionNotApplicable(targetDesc+" uses spec.type=oci, where "+effect, nil)
+ 	}
+ 	return nil
+ }
+```
+
+**File**: `internal/server/resource_actions_evict_test.go` (modified, +45/-38)
+```diff
+@@ -70,44 +70,51 @@ func TestMountedD4CatalogContainsExactApprovedActions(t *testing.T) {
+ 		observe bool
+ 		scope   pkgactions.TargetScope
+ 	}{
+-		"apps/Deployment/scale":                             {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/StatefulSet/scale":                            {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"argoproj.io/Rollout/scale":                         {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"argoproj.io/Workflow/stop":                         {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/Deployment/pause":                             {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/Deployment/resume":                            {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"batch/CronJob/suspend":                             {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"batch/CronJob/resume":                              {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/Deployment/restart":                           {observe: true, scope: pkgactions.ScopeNamespaced},
+-		"apps/StatefulSet/restart":                          {observe: true, scope: pkgactions.ScopeNamespaced},
+-		"apps/DaemonSet/restart":                            {observe: true, scope: pkgactions.ScopeNamespaced},
+-		"argoproj.io/Rollout/abort":                         {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"argoproj.io/Rollout/restart":                       {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"argoproj.io/Rollout/retry":                         {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/Deployment/rollback":                          {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"batch/CronJob/trigger":                             {observe: true, scope: pkgactions.ScopeNamespaced},
+-		"core/Pod/evict":                                    {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"helm.toolkit.fluxcd.io/HelmRelease/resume":         {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"helm.toolkit.fluxcd.io/HelmRelease/suspend":        {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"kustomize.toolkit.fluxcd.io/Kustomization/resume":  {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"kustomize.toolkit.fluxcd.io/Kustomization/suspend": {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"notification.toolkit.fluxcd.io/Alert/resume":       {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"notification.toolkit.fluxcd.io/Alert/suspend":      {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/Bucket/resume":            {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/Bucket/suspend":           {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/GitRepository/resume":     {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/GitRepository/suspend":    {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/HelmChart/resume":         {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/HelmChart/suspend":        {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/HelmRepository/resume":    {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/HelmRepository/suspend":   {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/OCIRepository/resume":     {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"source.toolkit.fluxcd.io/OCIRepository/suspend":    {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"core/Node/cordon":                                  {observe: false, scope: pkgactions.ScopeCluster},
+-		"core/Node/uncordon":                                {observe: false, scope: pkgactions.ScopeCluster},
+-		"apps/Deployment/set-images":                        {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/StatefulSet/set-images":                       {observe: false, scope: pkgactions.ScopeNamespaced},
+-		"apps/DaemonSet/set-images":                         {observe: false, scope: pkgactions.ScopeNamespaced},
++		"apps/Deployment/scale":                               {observe: false, scope: pkgactions.ScopeNamespaced},
++		"apps/StatefulSet/scale":                              {observe: false, scope: pkgactions.ScopeNamespaced},
++		"argoproj.io/Rollout/scale":                           {observe: false, scope: pkgactions.ScopeNamespaced},
++		"argoproj.io/Workflow/stop":                           {observe: false, scope: pkgactions.ScopeNamespaced},
++		"apps/Deployment/pause":                               {observe: false, scope: pkgactions.ScopeNamespaced},
++		"apps/Deployment/resume":                              {observe: false, scope: pkgactions.ScopeNamespaced},
++		"batch/CronJob/suspend":                              
+```
+
+**File**: `internal/server/resource_actions_flux_test.go` (modified, +557/-191)
+```diff
+@@ -4,9 +4,11 @@ import (
+ 	"encoding/json"
+ 	"io"
+ 	"net/http"
++	"net/http/httptest"
  	"strings"
  	"sync"
  	"testing"
 +	"time"
  
- 	"github.com/skyhook-io/radar/pkg/prom"
- 	"github.com/skyhook-io/radar/pkg/rightsizing"
- 	corev1 "k8s.io/api/core/v1"
- 	"k8s.io/apimachinery/pkg/api/resource"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/types"
+ 	authv1 "k8s.io/api/authorization/v1"
+ 
+@@ -17,6 +19,127 @@ import (
+ 	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
  )
  
- type fakeRightsizingQuerier func(string) (*prom.QueryResult, error)
-@@ -224,6 +227,32 @@ func TestMemoryReductionRequiresVerifiedRestartHistory(t *testing.T) {
- 	}
- }
- 
-+func TestHistoricalOOMSurvivesRestartQueryFailure(t *testing.T) {
-+	const usage = 50 * 1024 * 1024
-+	const keySamples = 2016
-+	key := scanKey{namespace: "shop", kind: "Deployment", workload: "api", container: "server"}
-+	container := containerSpec{name: key.container, memReq: mustQuantity(t, "256Mi")}
-+	workload := rightsizingWorkload{hpaAvailable: true}
-+	termination := terminationEvidence{Any: true, OOM: true}
-+	err := errors.New("restart counter unavailable")
-+	detail := buildRightsizingRow(container, "memory", keySamples, OwnerCoverageKSMHistory, workload, map[string]queryOutcome{
-+		"memory_stat":         {values: map[string]float64{key.container: usage}},
-+		"memory_coverage":     {values: map[string]float64{key.container: keySamples}},
-+		"restart_activity":    {err: err},
-+		"termination_history": {terminations: map[string]terminationEvidence{key.container: termination}},
++type mountedFluxStub struct {
++	mu        sync.Mutex
++	objects   map[string]map[string]any
++	sarChecks []authv1.ResourceAttributes
++	onPatch   func(path string, patch map[string]any) (int, map[string]any)
++	server    *Server
++	calls     *[]recordedK8sCall
++}
++
++func newMountedFluxStub(t *testing.T, resources []k8s.APIResource, objects map[string]map[string]any) *mountedFluxStub {
++	t.Helper()
++	st := &mountedFluxStub{objects: objects}
++	st.server, st.calls = setupInProcessK8sStubWithResources(t, resources, func(w http.ResponseWriter, r *http.Request) {
++		st.mu.Lock()
++		defer st.mu.Unlock()
++		if r.Method == http.MethodPost && r.URL.Path == "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews" {
++			var review authv1.SelfSubjectAccessReview
++			if err := json.NewDecoder(r.Body).Decode(&review); err != nil || review.Spec.ResourceAttributes == nil {
++				w.WriteHeader(http.StatusBadRequest)
++				return
++			}
++			st.sarChecks = append(st.sarChecks, *review.Spec.ResourceAttributes)
++			review.APIVersion = authv1.SchemeGroupVersion.String()
++			review.Kind = "SelfSubjectAccessReview"
++			review.Status.Allowed = true
++			_ = json.NewEncoder(w).Encode(review)
++			return
++		}
++		obj, ok := st.objects[r.URL.Path]
++		if !ok {
++			w.WriteHeader(http.StatusNotFound)
++			_ = json.NewEncoder(w).Encode(map[string]any{"kind": "Status", "apiVersion": "v1", "status": "Failure", "reason": "NotFound", "code": 404})
++			return
++		}
++		switch r.Method {
++		case http.MethodGet:
++			_ = json.NewEncoder(w).Encode(obj)
++		case http.MethodPatch:
++			var patch map[string]any
++			_ = json.NewDecoder(r.Body).Decode(&patch)
++			if st.onPatch != nil {
++				if status, resp := st.onPatch(r.URL.Path, patch); status != 0 {
++					w.WriteHeader(status)
++					_ = json.NewEncoder(w).Encode(resp)
++					return
++				}
++			}
++			meta := obj["metadata"].(map[string]any)
++			if sp, ok := patch["spec"].(map[string]any); ok {
++				spec := obj["spec"].(map[string]any)
++				for k, v := range sp {
++					spec[k] = v
++				}
++				meta["generation"] = meta["generation"].(int64) + 1
++			}
++			if pMeta, ok := patch["metadata"].(map[string]any); ok {
++				if pAnn, ok := pMeta["annotations"].(map[string]any); ok {
++					ann, _ := meta["annotations"].(map[string]any)
++					if ann == nil {
++						ann = map[string]any{}
++						meta["annotations"] = ann
++					}
++					for k, v := range pAnn {
++						ann[k] = v
++					}
++				}
++			}
++			meta["resourceVersion"] = meta["resourceVersion"].(string) + "1"
++			_ = json.NewEncoder(w).Encode(obj)
++		default:
++			w.WriteHeader(http.StatusMethodNotAllowed)
++		}
 +	})
-+	fleet := buildScanRow(container, "memory", key, keySamples, workload, scanBatchEvidence{
-+		memory:       map[scanKey][]float64{key: repeatedValues(usage)},
-+		errors:       map[string]error{"restart_activity": err},
-+		terminations: map[scanKey]terminationEvidence{key: termination},
-+	})
-+	for _, row := range []RightsizingRow{detail, fleet} {
-+		if !row.WindowOOMEvidence || !row.OOMEvidenceAvailable || row.RecommendationReason != "oom_evidence" || row.RecommendedReq != nil {
-+			t.Errorf("lost verified OOM on partial safety history: %+v", row)
++	return st
++}
++
++func (st *mountedFluxStub) resetSAR() {
++	st.mu.Lock()
++	st.sarChecks = nil
++	st.mu.Unlock()
++}
++
++func (st *mountedFluxStub) takeSAR() []authv1.ResourceAttributes {
++	st.mu.Lock()
++	defer st.mu.Unlock()
++	return append([]authv1.ResourceAttributes(nil), st.sarChecks...)
++}
++
++func (st *mountedFluxStub) countCallsContaining(substr string) int {
++	n := 0
++	for _, c := range *st.calls {
++		if strings.Contains(c.Path, substr) {
++			n++
 +		}
 +	}
++	return n
 +}
 +
- func TestTerminationEvidenceKeepsHistoricalOOMReason(t *testing.T) {
- 	evidence := terminationEvidenceByContainer(terminationResult(map[string][]string{"server": {"Error", "OOMKilled"}}))
- 	if !evidence["server"].Any || !evidence["server"].OOM {
-@@ -505,3 +534,113 @@ func TestLostThrottleReadingClearsTheReviewReason(t *testing.T) {
- 		t.Error("without the ratio the row reads as a clean cut, which is why a failed throttle query has to reach the caller")
- 	}
- }
++func assertD4ErrorResponse(t *testing.T, rec *httptest.ResponseRecorder, wantStatus int, wantCode pkgactions.ErrorCode, wantRetry pkgactions.RetryPolicy, wantDispatch pkgactions.DispatchState) pkgactions.ErrorResponse {
++	t.Helper()
++	if rec.Code != wantStatus {
++		t.Fatalf("status = %d, want %d: %s", rec.Code, wantStatus, rec.Body.String())
++	}
++	e := decodeD4Error(t, rec)
++	if e.Code != wantCode || e.Retry != wantRetry || e.Dispatch != wantDispatch {
++		t.Fatalf("error = %+v, want (%s, %s, %s)", e, wantCode, wantRetry, wantDispatch)
++	}
++	return e
++}
 +
-+func TestRecentPodRestartWithMissingHistory(t *testing.T) {
-+	end := time.Date(2026, 11, 24, 8, 12, 30, 0, time.UTC)
-+	birth := end.Add(-6 * 24 * time.Hour)
-+	key := scanKey{namespace: "lws-system", kind: "Deployment", workload: "lws-controller-manager", container: "manager"}
-+	container := containerSpec{name: key.container, memReq: mustQuantity(t, "256Mi")}
-+	clean := &corev1.ContainerStateTerminated{Reason: "Completed", ExitCode: 0}
-+	for _, tt := range []struct {
-+		name       string
-+		created    time.Time
-+		uid        types.UID
-+		restarts   int32
-+		last       *corev1.ContainerStateTerminated
-+		ksm        terminationEvidence
-+		wantReason string
-+	}{
-+		{"first sample already one", birth, "local", 1, nil, terminationEvidence{}, ReasonOOMEvidenceUnavailable},
-+		{"old Pod count alone cannot date its restart", end.Add(-8 * 24 * time.Hour), "local", 1, nil, terminationEvidence{}, ""},
-+		{"born during the latest partial five-minute bucket", end.Add(-time.Minute), "local", 1, nil, terminationEvidence{}, ReasonOOMEvidenceUnavailable},
-+		{"unknown runtime reason", birth, "local", 1, &corev1.ContainerStateTerminated{Reason: "ContainerStatusUnknown"}, terminationEvidence{}, ReasonOOMEvidenceUnavailable},
-+		{"generic SIGKILL", birth, "local", 1, &corev1.ContainerStateTerminated{Reason: "Error", ExitCode: 137}, terminationEvidence{}, ReasonOOMEvidenceUnavailable},
-+		{"older Pod with dated ambiguous exit", end.Add(-8 * 24 * time.Hour), "local", 1, &corev1.ContainerStateTerminated{Reason: "Error", Signal: 9, FinishedAt: metav1.NewTime(end.Add(-24 * time.Hour))}, terminationEvidence{}, ReasonOOMEvidenceUnavailable},
-+		{"dated last exit survives a reset kubelet counter", end.Add(-8 * 24 * time.Hour), "local", 0, &corev1.ContainerStateTerminated{Reason: "Unknown", FinishedAt: metav1.NewTime(end.Add(-time.Hour))}, terminationEvidence{}, ReasonOOMEvidenceUnavailable},
-+		{"older Pod with a dated known final exit", end.Add(-8 * 24 * time.Hour), "local", 2, &corev1.ContainerStateTerminated{Reason: "Completed", FinishedAt: metav1.NewTime(end.Add(-24 * time.Hour))}, terminationEvidence{}, ""},
-+		{"missing birth", time.Time{}, "local", 1, nil, terminationEvidence{}, ""},
-+		{"future birth", end.Add(time.Minute), "local", 1, nil, terminationEvidence{}, ""},
-+		{"unverified Pod", birth, "", 1, nil, terminationEvidence{}, ""},
-+		{"no restart", birth, "local", 0, nil, terminationEvidence{}, ""},
-+		{"one known clean exit", birth, "local", 1, clean, terminationEvidence{}, ""},
-+		{"two exits with one known reason", birth, "local", 2, clean, term
-```
-
----
-
-### Incident Patch 2: `17b3f3b4` (2026-11-24)
-**Commit Message**: Flux: follow ArtifactGenerator → ExternalArtifact chains and show health-check expressions (#2640)
-
-## Description
-
-Follows Flux 2.7's ArtifactGenerator chain through Radar's GitOps tree
-and cluster topology, gives ArtifactGenerator and ExternalArtifact real
-drawers and columns, and lists `healthCheckExprs` in the Kustomization
-and HelmRelease drawers (#2639).
-
-### What changes
-
-**Source chain** (`pkg/gitops`, `pkg/gitops/tree`, `pkg/topology`)
-- `FluxSourceReferences` learns two hops:
-- ExternalArtifact → the ArtifactGenerator in its `spec.sourceRef` (role
-`generator`; a foreign `apiVersion` group names none).
-- ArtifactGenerator → the GitRepository / OCIRepository / Bucket /
-HelmChart / ExternalArtifact in `spec.sources` (role `source`, alias
-kept).
-- `FluxSourceRef` gains `Alias string` — additive, but exported to Radar
-Hub.
-- The tree builder replaces the single HelmChart hop with a loop over
-upstream kinds:
-- only objects already reached from the root are followed, so a release
-consuming one of a generator's 143 artifacts gets exactly one
-ExternalArtifact node;
-  - at most 8 levels (`gitops.MaxFluxSourceLevels`), with a seen-set;
-- one `prefetchObjects` call per level, and eve
-
-**File**: `README.md` (modified, +2/-2)
-```diff
-@@ -365,7 +365,7 @@ Monitor, diagnose, and manage FluxCD and ArgoCD resources in one place.
-   <br><em>GitOps fleet view — Argo + Flux applications side-by-side with sync, health, source, destination, and lifecycle state</em>
- </p>
- 
--- Fleet view + per-app detail page for **ArgoCD** (`Application`, `ApplicationSet`, `AppProject`) and **FluxCD** (`GitRepository`, `OCIRepository`, `HelmRepository`, `Bucket`, `Kustomization`, `HelmRelease`, `Alert`)
-+- Fleet view + per-app detail page for **ArgoCD** (`Application`, `ApplicationSet`, `AppProject`) and **FluxCD** (`GitRepository`, `OCIRepository`, `HelmRepository`, `Bucket`, `ExternalArtifact`, `ArtifactGenerator`, `Kustomization`, `HelmRelease`, `Alert`)
- - **Flux Operator** — a Flux card on the GitOps page (version, controllers, reconciler counts from `FluxReport`) and views for `FluxInstance`, `FluxReport`, `ResourceSet`, `ResourceSetInputProvider`
- - **Diagnosis** — field-level drift, recent events per resource, stuck-drift-loop detection, parsed operation failures, one-click remediation
- - Sync, suspend, resume, reconcile, and rollback from the UI or through MCP
-@@ -474,7 +474,7 @@ The Helm chart grants read access to common built-in Kubernetes kinds; Secrets,
- | **Autoscaling** | HorizontalPodAutoscalers, VerticalPodAutoscalers |
- | **Cluster** | Nodes, Namespaces, ServiceAccounts, Events |
- | **Other Kubernetes APIs** | CertificateSigningRequests; Workloads, PodGroups, CompositePodGroups, PodCertificateRequests, ClusterTrustBundles (only when served by the cluster) |
--| **GitOps (FluxCD)** | GitRepository, OCIRepository, HelmRepository, Kustomization, HelmRelease, Alert |
-+| **GitOps (FluxCD)** | GitRepository, OCIRepository, HelmRepository, ExternalArtifact, ArtifactGenerator, Kustomization, HelmRelease, Alert |
- | **GitOps (Flux Operator)** | FluxInstance, FluxReport, ResourceSet, ResourceSetInputProvider |
- | **GitOps (ArgoCD)** | Application, ApplicationSet, AppProject |
- | **Argo Rollouts** | Rollout |
-```
-
-**File**: `deploy/helm/radar/README.md` (modified, +1/-1)
-```diff
-@@ -741,7 +741,7 @@ retain their finite grants.
- | `externalDns` | `externaldns.k8s.io` |
- | `externalSecrets` | `external-secrets.io` |
- | `flagger` | `flagger.app` (`canaries`, `metrictemplates` only); **off by default**. Enable `rbac.crdGroups.flagger=true` for native browsing and failed-rollout Issues. |
--| `flux` | `*.toolkit.fluxcd.io` |
-+| `flux` | `*.toolkit.fluxcd.io`, `source.extensions.fluxcd.io` (ArtifactGenerator) |
- | `fluxOperator` | `fluxcd.controlplane.io` (FluxInstance, FluxReport, ResourceSet, ResourceSetInputProvider) |
- | `k3sHelm` | `helm.cattle.io` (`helmcharts`, `helmchartconfigs` only); **off by default**, because `spec.valuesContent` and `spec.set` can carry credentials. Enable `rbac.crdGroups.k3sHelm=true` on k3s/RKE2 for the HelmChart drawers and the `k3s` badge on the releases they manage. |
- | `gatewayApi` | `gateway.networking.k8s.io` |
-```
-
-**File**: `deploy/helm/radar/files/integration-read-baseline.yaml` (modified, +7/-0)
-```diff
-@@ -906,6 +906,13 @@ entries:
-     decision: grant
-     reason: "Operational configuration and status. Credentials are referenced by Secret name only (secretRef, certSecretRef, proxySecretRef); no inline credential fields in source.toolkit.fluxcd.io/v1."
-     source: "internal/k8s/dynamic_cache.go (supportedCRDFallbacks); source-controller v1.9 CRD schemas"
-+  - group: "source.extensions.fluxcd.io"
-+    resources: ["artifactgenerators"]
-+    scope: Namespaced
-+    collection: "flux"
-+    decision: grant
-+    reason: "Operational configuration and status; sources are referenced by name, no inline credentials."
-+    source: "internal/k8s/dynamic_cache.go (supportedCRDFallbacks); source-watcher v1beta1 CRD schema"
-   - group: "sources.knative.dev"
-     resources: ["apiserversources","containersources","pingsources","sinkbindings"]
-     scope: Namespaced
-```
-
-**File**: `deploy/helm/radar/templates/clusterrole.yaml` (modified, +1/-1)
-```diff
-@@ -392,7 +392,7 @@ rules:
-     verbs: ["get", "list", "watch"]
-   {{- end }}
-   {{- if .Values.rbac.crdGroups.flux }}
--  - apiGroups: ["source.toolkit.fluxcd.io", "kustomize.toolkit.fluxcd.io", "helm.toolkit.fluxcd.io", "notification.toolkit.fluxcd.io", "image.toolkit.fluxcd.io"]
-+  - apiGroups: ["source.toolkit.fluxcd.io", "source.extensions.fluxcd.io", "kustomize.toolkit.fluxcd.io", "helm.toolkit.fluxcd.io", "notification.toolkit.fluxcd.io", "image.toolkit.fluxcd.io"]
-     resources: ["*"]
-     verbs: ["get", "list", "watch"]
-   {{- end }}
-```
-
-**File**: `deploy/helm/radar/values.yaml` (modified, +1/-1)
-```diff
-@@ -208,7 +208,7 @@ rbac:
-     inferenceGateway: true  # inference.networking.k8s.io, inference.networking.x-k8s.io, llm-d.ai (Inference Gateway + llm-d routing APIs)
-     externalDns: true       # externaldns.k8s.io
-     externalSecrets: true   # external-secrets.io
--    flux: true              # *.toolkit.fluxcd.io
-+    flux: true              # *.toolkit.fluxcd.io, source.extensions.fluxcd.io
-     fluxOperator: true      # fluxcd.controlplane.io (FluxInstance, FluxReport, ResourceSet, ResourceSetInputProvider)
-     gatewayApi: true        # gateway.networking.k8s.io
-     gcpMonitoring: true     # monitoring.googleapis.com
-```
-
-**File**: `docs/gitops.md` (modified, +1/-1)
-```diff
-@@ -53,7 +53,7 @@ Graph or table sub-modes. The graph starts from the resources the controller rec
- 
- You see only the resources you can read. A readable resource under a hidden parent stays visible. Resources on another cluster, from a remote Application or a Flux object with `spec.kubeConfig`, are not expanded. When Radar can't read part of the tree, a **Limited resource view** notice says so.
- 
--For Flux, the graph also shows where the root's content comes from. Its sources sit to the left of the root, with arrows pointing into it: the GitRepository, OCIRepository, Bucket or ExternalArtifact a Kustomization reads, the Kustomizations it `dependsOn`, and for a HelmRelease the chart chain. An inline `spec.chart` release draws release ← generated HelmChart (`status.helmChart`) ← the chart's source (HelmRepository, GitRepository or Bucket), so a chart that fails to pull shows as its own red node; `spec.chartRef` draws the referenced HelmChart, OCIRepository or ExternalArtifact. Source cards show what each kind has: the URL, the fetched revision, or for a HelmChart the requested chart and version. Sources are dependencies, not managed resources: they are counted separately and listed under the **Dependency** role. A source the root also manages, like a bootstrap Kustomization's own GitRepository, stays with the managed resources.
-+For Flux, the graph also shows where the root's content comes from. Its sources sit to the left of the root, with arrows pointing into it: the GitRepository, OCIRepository, Bucket or ExternalArtifact a Kustomization reads, the Kustomizations it `dependsOn`, and for a HelmRelease the chart chain. An inline `spec.chart` release draws release ← generated HelmChart (`status.helmChart`) ← the chart's source (HelmRepository, GitRepository or Bucket), so a chart that fails to pull shows as its own red node; `spec.chartRef` draws the referenced HelmChart, OCIRepository or ExternalArtifact; an ExternalArtifact made by an ArtifactGenerator (Flux 2.7+, source-watcher) continues to that generator and its sources, labelled with their aliases. A generator fed by another generator's artifact is followed the same way. Only the artifact the root consumes is drawn, never the generator's other artifacts. The walk stops after eight upstream levels (four nested generators), and never revisits an object, so a cycle ends; when it stops with more to follow, the card where it stopped reads **chain continues…** and a notice names the object to open to follow it further. A generator paused with `source.extensions.fluxcd.io/reconcile: disabled` reads as Suspended, not failing, even though it keeps its last Ready condition. Source cards show what each kind has: the URL, the fetched revision, for a HelmChart the requested chart and version, or for an ArtifactGenerator how many ExternalArtifacts its inventory lists (not the Namespaces it manages; no count when Radar can't read an inventory). A generator that isn't Ready, and isn't paused, raises a warning, since the artifacts it generates may then be out of date. The Kustomization and HelmRelease drawers list `spec.healthCheckExprs` (HelmRelease from Flux 2.8) under **Health checks (expressions)**; Flux records no result per expression, so the Ready condition still names what failed. Sources are dependencies, not managed resources: they are counted separately and listed under the **Dependency** role. A source the root also manages, like a bootstrap Kustomization's own GitRepository, stays with the managed resources.
- 
- GitOps CRs that are themselves managed (a child Application from an app-of-apps parent, a Kustomization referenced by another Kustomization, ApplicationSet children) render with a small `Argo` or `Flux` tool badge and a `→` chevron — click to open that CR's own GitOps detail page. The child page's breadcrumb shows the lineage `GitOps / parent-ns/parent / child-ns/child`; the parent segment is clickable to navigate back.
- 
-```
-
-**File**: `docs/integrations.md` (modified, +13/-1)
-```diff
-@@ -894,7 +894,9 @@ See the main [README](../README.md#gitops) for the user-facing overview. This se
- | GitRepository | `source.toolkit.fluxcd.io/v1` | Yes | Yes | — |
- | OCIRepository | `source.toolkit.fluxcd.io/v1beta2` | Yes | Yes | — |
- | HelmRepository | `source.toolkit.fluxcd.io/v1` | Yes | Yes | — |
--| Bucket / HelmChart / ExternalArtifact | `source.toolkit.fluxcd.io` | When referenced | Generic | — |
-+| Bucket / HelmChart | `source.toolkit.fluxcd.io` | When referenced | Generic | — |
-+| ExternalArtifact | `source.toolkit.fluxcd.io/v1` | When referenced | Yes | — |
-+| ArtifactGenerator | `source.extensions.fluxcd.io/v1beta1` (source-watcher) | When referenced | Yes | — |
- | Kustomization | `kustomize.toolkit.fluxcd.io/v1` | Yes | Yes | Yes |
- | HelmRelease | `helm.toolkit.fluxcd.io/v2` | Yes | Yes | Yes |
- | Alert | `notification.toolkit.fluxcd.io/v1beta3` | — | Yes | — |
-@@ -906,6 +908,16 @@ observed Flux sources in both directions within Radar's namespace scope.
- Kustomizations use `spec.sourceRef`; HelmReleases use `spec.chart.spec.sourceRef`
- or `spec.chartRef`. Inline releases also link the generated HelmChart named by
- `status.helmChart`; an observed HelmChart links its source in its own namespace.
-+An ExternalArtifact links the ArtifactGenerator named by its `spec.sourceRef`, and a
-+generator links the GitRepository / OCIRepository / Bucket / HelmChart /
-+ExternalArtifact in its `spec.sources` (with their aliases). Its artifact count
-+reads the ExternalArtifacts in `status.inventory`, not the Namespaces
-+source-watcher 2.3 also records there, and shows `-` when Radar can't read an
-+inventory. These upstream hops follow only objects already reached
-+from a root, at most eight levels, so a release that consumes one of a
-+generator's artifacts never pulls in the generator's other artifacts. A
-+generator paused with `source.extensions.fluxcd.io/reconcile: disabled` is
-+Suspended, not failing, in every surface (tree, topology, table, drawer, Issues).
- `spec.dependsOn` links a Kustomization or HelmRelease to the objects of the same
- kind it waits for (an entry without a namespace means its own namespace).
- These are dependencies, not owners: topology draws each source upstream, with
-```
-
-**File**: `docs/ownership.md` (modified, +1/-1)
-```diff
-@@ -139,7 +139,7 @@ The families so far:
- | `GatewayBackends` | Gateway API routes → the Services their rules send traffic to, in any namespace, whether or not a ReferenceGrant permits it | `families.go` |
- | `GatewayClasses` | Gateways → the GatewayClass they name | `families.go` |
- | `CertManagerIssuers` | cert-manager Certificates, CertificateRequests, ACME Orders and Challenges → the Issuer or ClusterIssuer their `issuerRef` names (external issuers aren't followed) | `families.go` |
--| `FluxSources` | Flux Kustomizations, HelmReleases, HelmCharts → the GitRepository, OCIRepository, Bucket, ExternalArtifact, HelmRepository or HelmChart they build from, in any namespace (an inline HelmRelease also declares the HelmChart the controller recorded) | `families.go` |
-+| `FluxSources` | Flux Kustomizations, HelmReleases, HelmCharts → the GitRepository, OCIRepository, Bucket, ExternalArtifact, HelmRepository or HelmChart they build from, in any namespace (an inline HelmRelease also declares the HelmChart the controller recorded); up the artifact chain, ExternalArtifacts → the ArtifactGenerator their `spec.sourceRef` names (another producer isn't followed), and ArtifactGenerators → the GitRepository, OCIRepository, Bucket, HelmChart or ExternalArtifact their `spec.sources` list | `families.go` |
- | `NodeClasses` | Karpenter NodePools → their provider's NodeClass, or EKS Auto Mode's (`IsTarget`: each provider defines its own kind) | `families.go` |
- | `ClusterClasses` | Cluster API Clusters → the ClusterClass their topology names, in any namespace | `families.go` |
- | `KnativeEventDestinations` | Knative Triggers, event sources and Channels → where they send events (subscriber, sink, backing channel), in any namespace: core Services and any kind in a Knative group, such as JobSink | `families.go` |
-```
-
----
-
-### Incident Patch 3: `f9020ce3` (2026-11-24)
-**Commit Message**: fix(traffic): count Beyla flows between two nodes once (#2754)
-
-## Description
-
-Beyla runs one agent per node, and a flow between pods on two different
-nodes is reported by both agents. The two copies have the same labels
-except the agent's own target labels. Every L4 query summed them, so
-cross-node edges showed twice their bytes (#2753).
-
-- `beylaRateQuery` now splits the series into three disjoint selectors
-joined with `or`:
-  - series with `k8s_src_node_name`;
-  - series with only `k8s_dst_node_name`;
-  - series with neither.
-
-The first two are collapsed with `max without (instance, pod, node,
-host)` before the `sum by`, and the third is summed as before. A cluster
-that doesn't export the node labels gets exactly today's numbers. The
-node labels are what makes `max` safe: without them, two replicas on
-different nodes look like a duplicate. That is why series without them
-are not collapsed. The change applies to all three L4 queries: sent
-bytes, received bytes and unorientable flows.
-- `node` and `host` are in the list because common scrape configs add
-them per agent (the Beyla demo's own Prometheus relabels the pod's node
-to `node`). Without them, the copies stay apart.
-- When 
-
-**File**: `internal/traffic/beyla.go` (modified, +41/-1)
-```diff
-@@ -397,6 +397,9 @@ type l4LabelPresence struct {
- 	portedDsts map[dstKey]bool
- 	port       bool
- 	transport  bool
-+	// nodeLabelsMissing is set when the probe answered that no series carries
-+	// a node label, so cross-node flows cannot be collapsed and count twice.
-+	nodeLabelsMissing bool
- 	// replyLossFraction is how much of the return traffic Prometheus could not
- 	// measure, between 0 and 1. Exporting dst.port makes Beyla label each reply
- 	// with the client's port, which is new for every connection and gone again
-@@ -435,6 +438,10 @@ func (s *BeylaSource) GetFlows(ctx context.Context, opts FlowOptions) (*FlowsRes
- 		presence.replyLossFraction = s.replyLossFraction(ctx, rateWindowFor(opts.Since), scopes.l4Selector())
++func assertFluxNamedSAR(t *testing.T, got []authv1.ResourceAttributes, fk gitops.FluxKindEntry, ns, name string) {
++	t.Helper()
++	if len(got) != 2 ||
++		got[0].Group != fk.GVR.Group || got[0].Version != fk.GVR.Version || got[0].Resource != fk.GVR.Resource ||
++		got[0].Namespace != ns || got[0].Name != name || got[0].Verb != "get" ||
++		got[1].Group != fk.GVR.Group || got[1].Version != fk.GVR.Version || got[1].Resource != fk.GVR.Resource ||
++		got[1].Namespace != ns || got[1].Name != name || got[1].Verb != "patch" {
++		t.Fatalf("unexpected SAR checks = %+v", got)
++	}
++}
++
+ func fluxTestAPIResources(versions map[string]string) []k8s.APIResource {
+ 	verbs := []string{"get", "list", "watch", "patch"}
+ 	out := make([]k8s.APIResource, 0, len(gitops.FluxKinds()))
+@@ -72,52 +195,8 @@ func TestMountedD4FluxAll8KindsSuspendResumeAccessObserveAndFacts(t *testing.T)
+ 		objects[path] = resourceActionFluxObject(apiVersion, fk.Kind, "flux-system", name, "uid-"+name, "10", spec)
  	}
  
-+	if len(flows) > 0 {
-+		presence.nodeLabelsMissing = s.nodeLabelsMissing(ctx, scopes.l4Selector())
-+	}
-+
- 	response := &FlowsResponse{Source: "beyla", Timestamp: time.Now(), Flows: flows}
- 	if warning := presence.warning(len(flows)); warning != "" {
- 		response.Warning = warning
-@@ -540,6 +547,11 @@ func (p l4LabelPresence) warning(flowCount int) string {
- 					"received-byte figures would become unreliable. It is a trade rather than a fix.")
- 			}
- 		}
-+		if p.nodeLabelsMissing {
-+			parts = append(parts, fmt.Sprintf("Flows between two nodes are reported by both nodes' Beyla agents and "+
-+				"counted twice here. Add k8s.src.node.name and k8s.dst.node.name to attributes.select for %s (keep "+
-+				"the default attributes in the list) and Radar will count them once.", strings.TrimSuffix(p.metric, "_total")))
-+		}
- 	}
- 
- 	return strings.Join(parts, " ")
-@@ -854,12 +866,29 @@ const (
- 	beylaL7DetailGroupBy = `k8s_namespace_name, k8s_owner_name, k8s_pod_name, server_port`
- )
- 
-+// beylaAgentLabels are the scrape target labels that differ between two agents'
-+// copies of one flow; any other per-agent label would keep the copies apart.
-+const beylaAgentLabels = "instance, pod, node, host"
-+
- // beylaRateQuery builds `sum by (groupBy) (rate(metric{job=~...,extra}[window]))`. A
- // namespace filter has to become two OR'd selectors: PromQL cannot express
- // "src OR dst namespace matches" inside a single label selector.
-+//
-+// A flow between two nodes is reported by both nodes' agents, identical except
-+// for beylaAgentLabels. Collapsing them with max is safe only for series that
-+// carry a node label: without one, two replicas of an owner on different nodes
-+// are indistinguishable from a duplicate. So the series are split three ways,
-+// by which node labels they carry, and only the labelled sets are collapsed.
-+// The sets are disjoint and their label sets differ, so `or` keeps all three.
- func beylaRateQuery(groupBy, metric, sel, namespace, extra string, w rateWindow) string {
- 	sum := func(more string) string {
--		return fmt.Sprintf(`sum by (%s) (rate(%s{%s%s%s}[%s]))`, groupBy, metric, sel, extra, more, w.promQL)
-+		rate := func(nodes string) string {
-+			return fmt.Sprintf(`rate(%s{%s%s%s%s}[%s])`, metric, sel, extra, nodes, more, w.promQL)
-+		}
-+		return fmt.Sprintf(`sum by (%s) (max without (%s) (%s) or max without (%s) (%s) or %s)`, groupBy,
-+			beylaAgentLabels, rate(`, k8s_src_node_name!=""`),
-+			beylaAgentLabels, rate(`, k8s_src_node_name="", k8s_dst_node_name!=""`),
-+			rate(`, k8s_src_node_name="", k8s_dst_node_name=""`))
- 	}
- 	if namespace == "" {
- 		return sum("")
-@@ -960,6 +989,17 @@ func (s *BeylaSource) replyLossFraction(ctx context.Context, w rateWindow, sel s
- 	return val
- }
- 
-+// nodeLabelsMissing reports whether Prometheus answered that no flow series
-+// carries a node label on a cluster that may have more than one node: with one
-+// node no flow crosses nodes. An unknown node count keeps the warning. A failed
-+// probe reports false: it drives a warning.
-+func (s *BeylaSource) nodeLabelsMissing(ctx context.Context, sel string) bool {
-+	metric := s.flowMetricName()
-+	result, err := s.query(ctx, fmt.Sprintf(`count(%s{%s, k8s_src_node_name!=""} or %s{%s, k8s_dst_node_name!=""})`,
-+		metric, sel, metric, sel))
-+	return err == nil && result != nil && len(result.Series) == 0 && countClusterNodes(ctx, s.k8sClient) != 1
-+}
-+
- func (s *BeylaSource) queryReceivedBytes(ctx context.Context, opts FlowOptions, sel string) (map[flowKey]int64, error) {
- 	// k8s_*_owner_type belongs in the group-by even though the key ignores it.
- 	// Beyla reports a Service-routed conversation twice, once attributed to the
+-	var (
+-		mu        sync.Mutex
+-		sarChecks []authv1.ResourceAttributes
+-	)
+-	s, calls := setupInProcessK8sStubW
 ```
 
-**File**: `internal/traffic/beyla_test.go` (modified, +101/-0)
+**File**: `internal/testdata/integration-write-actions.yaml` (modified, +7/-0)
 ```diff
-@@ -749,6 +749,107 @@ func TestBeylaSource_QueryL4_NamespaceFilterIsValidPromQL(t *testing.T) {
- 	}
- }
- 
-+func TestBeylaRateQuery_CountsCrossNodeFlowsOnce(t *testing.T) {
-+	// Both nodes' agents report a cross-node flow with identical labels apart
-+	// from instance and pod. Only series carrying a node label can be collapsed:
-+	// without one, two replicas on different nodes look exactly like a duplicate.
-+	got := beylaRateQuery("a, b", "m", `job="x"`, "", `, direction="request"`, rateWindowFor(0))
-+	want := `sum by (a, b) (` +
-+		`max without (instance, pod, node, host) (rate(m{job="x", direction="request", k8s_src_node_name!=""}[5m])) or ` +
-+		`max without (instance, pod, node, host) (rate(m{job="x", direction="request", k8s_src_node_name="", k8s_dst_node_name!=""}[5m])) or ` +
-+		`rate(m{job="x", direction="request", k8s_src_node_name="", k8s_dst_node_name=""}[5m]))`
-+	assertEq(t, "query", got, want)
-+}
-+
-+func TestBeylaRateQuery_NamespaceFilterReachesEveryBranch(t *testing.T) {
-+	q := beylaRateQuery(beylaL4GroupBy, beylaFlowMetric, beylaJobSelector(), "ns1", beylaL4DirectionFilter, rateWindowFor(0))
-+	for _, label := range []string{"k8s_src_namespace", "k8s_dst_namespace"} {
-+		if n := strings.Count(q, label+`="ns1"`); n != 3 {
-+			t.Errorf("%s matcher appears %d times, want once per node branch (3): %s", label, n, q)
-+		}
-+	}
-+}
-+
-+func beylaNodeProbeFake(probe func() (*prom.QueryResult, error)) promQueryFunc {
-+	return func(_ context.Context, query string) (*prom.QueryResult, error) {
-+		if strings.Contains(query, `direction="unknown"`) {
-+			return emptyResult(), nil
-+		}
-+		if strings.HasPrefix(query, "count(") && strings.Contains(query, `k8s_src_node_name!=""`) {
-+			return probe()
-+		}
-+		if strings.Contains(query, "beyla_network_flow_bytes_total") {
-+			return promResult("vector", promSeries(map[string]string{
-+				"k8s_src_owner_name": "client", "k8s_src_namespace": "demo",
-+				"k8s_dst_owner_name": "web", "k8s_dst_namespace": "demo",
-+				"dst_port": "80", "transport": "TCP",
-+			}, 12.0)), nil
-+		}
-+		return emptyResult(), nil
-+	}
-+}
-+
-+const nodeLabelAdvice = "Flows between two nodes are reported by both nodes' Beyla agents and counted twice here."
-+
-+func TestBeylaSource_GetFlows_WarnsWhenNodeLabelsAreAbsent(t *testing.T) {
-+	src := &BeylaSource{k8sClient: fake.NewSimpleClientset()}
-+	src.queryFn = beylaNodeProbeFake(func() (*prom.QueryResult, error) { return emptyResult(), nil })
-+
-+	resp, err := src.GetFlows(context.Background(), FlowOptions{})
-+	if err != nil {
-+		t.Fatalf("unexpected error: %v", err)
-+	}
-+	for _, want := range []string{nodeLabelAdvice, "k8s.src.node.name and k8s.dst.node.name", "beyla_network_flow_bytes"} {
-+		if !strings.Contains(resp.Warning, want) {
-+			t.Errorf("warning should contain %q, got: %q", want, resp.Warning)
-+		}
-+	}
-+	assertEq(t, "warningKind", resp.WarningKind, WarningPartial)
-+}
-+
-+func TestBeylaSource_GetFlows_NoNodeLabelWarningOnOneNode(t *testing.T) {
-+	// With one node no flow crosses nodes, so nothing is counted twice.
-+	src := &BeylaSource{k8sClient: fake.NewSimpleClientset(&corev1.Node{ObjectMeta: metav1.ObjectMeta{Name: "n1"}})}
-+	src.queryFn = beylaNodeProbeFake(func() (*prom.QueryResult, error) { return emptyResult(), nil })
-+
-+	resp, err := src.GetFlows(context.Background(), FlowOptions{})
-+	if err != nil {
-+		t.Fatalf("unexpected error: %v", err)
-+	}
-+	if resp.Warning != "" {
-+		t.Errorf("expected no warning on a single-node cluster, got: %q", resp.Warning)
-+	}
-+}
-+
-+func TestBeylaSource_GetFlows_NoNodeLabelWarningWhenPresent(t *testing.T) {
-+	src := &BeylaSource{k8sClient: fake.NewSimpleClientset()}
-+	src.queryFn = beylaNodeProbeFake(func() (*prom.QueryResult, error) {
-+		return promResult("vector", promSeries(map[string]string{}, 4)), nil
-+	})
-+
-+	resp, err := src.GetFlows(context.Background(), FlowOptions{})
-+	if err != nil {
-+		t.Fatalf("unexpected error: %v", err)
-+	}
-+	if resp.Warning != "" {
-+		t.Errorf("expected no warning when node labels are exported, got: %q", resp.Warning)
-+	}
-+}
-+
-+func TestBeylaSource_GetFlows_NoNodeLabelWarningWhenProbeFails(t *testing.T) {
-+	// A warning invented from a failed query is worse than none.
-+	src := &BeylaSource{k8sClient: fake.NewSimpleClientset()}
-+	src.queryFn = beylaNodeProbeFake(func() (*prom.QueryResult, error) { return nil, fmt.Errorf("timeout") })
-+
-+	resp, err := src.GetFlows(context.Background(), FlowOptions{})
-+	if err != nil {
-+		t.Fatalf("unexpected error: %v", err)
-+	}
-+	if strings.Contains(resp.Warning, nodeLabelAdvice) {
-+		t.Errorf("a failed probe must not produce the node-label advice, got: %q", resp.Warning)
-+	}
-+}
-+
- func TestBeylaSource_QueryL7_UsesCorrectMetricAndLabels(t *testing.T) {
- 	q := beylaL7RateQuery(beylaJobSelector(), "test-ns", rateWindowFor(0))
- 	if !strings.Contains(q, "http_server_request_duration_seconds_count") {
-```
-
-**File**: `internal/traffic/hubble.go` (modified, +5/-5)
-```diff
-@@ -1309,7 +1309,7 @@ func (h *HubbleSource) connectedNodes(ctx context.Context, client observerpb.Obs
- 	defer cancel()
- 	if status, err := client.ServerStatus(statusCtx, &observerpb.ServerStatusRequest{}); err == nil {
- 		n = int(status.GetNumConnectedNodes().GetValue())
--	} else if c := h.clusterNodeCount(ctx); c > 0 {
-+	} else if c := countClusterNodes(ctx, h.k8sClient); c > 0 {
- 		n = c
- 	}
- 	if ctx.Err() != nil {
-@@ -1323,16 +1323,16 @@ func (h *HubbleSource) connectedNodes(ctx context.Context, client observerpb.Obs
- 	return n
- }
- 
--// clusterNodeCount counts the cluster's nodes from a one-item page: the API
-+// countClusterNodes counts the cluster's nodes from a one-item page: the API
- // server reports how many it left out, so this reads one node, not all. 0 when
- // it cannot tell.
--func (h *HubbleSource) clusterNodeCount(ctx context.Context) int {
--	if h.k8sClient == nil {
-+func countClusterNodes(ctx context.Context, client kubernetes.Interface) int {
-+	if client == nil {
- 		return 0
- 	}
- 	listCtx, cancel := context.WithTimeout(ctx, hubbleStatusTimeout)
- 	defer cancel()
--	nodes, err := h.k8sClient.CoreV1().Nodes().List(listCtx, metav1.ListOptions{Limit: 1})
-+	nodes, err := client.CoreV1().Nodes().List(listCtx, metav1.ListOptions{Limit: 1})
- 	if err != nil {
- 		return 0
- 	}
-```
-
-**File**: `scripts/beyla-demo.sh` (modified, +43/-2)
-```diff
-@@ -19,6 +19,8 @@
- #   attrs         Beyla config B: same, plus attributes.select adding dst.port and
- #                 transport. Watch the series count explode via ephemeral ports.
- #   no-network    Beyla config C: application only. The network flow metric disappears.
-+#   nodes         Beyla config D: config B plus k8s.src.node.name and k8s.dst.node.name,
-+#                 which let a consumer count a flow reported by two nodes' agents once.
- #   port-forward  Port-forward Prometheus to localhost:$PROM_LOCAL_PORT (foreground).
- #   help          Show this message.
- #
-@@ -29,6 +31,8 @@
- #   - curl, python3
- #
- # Set CLUSTER_NAME=foo to use a different cluster (default: radar-beyla-demo).
-+# Set BEYLA_DEMO_NODES=2 on `up` for a control plane plus a worker, with client on
-+# the control plane and web/db on the worker, so their flows cross nodes.
- #
- # NOTES, learned the hard way:
- #   - Beyla's network flow metric exports `dst_port` and `transport` ONLY when they are
-@@ -49,6 +53,7 @@
- set -euo pipefail
- 
- CLUSTER_NAME="${CLUSTER_NAME:-radar-beyla-demo}"
-+BEYLA_DEMO_NODES="${BEYLA_DEMO_NODES:-1}"
- KUBECTL_CTX="kind-${CLUSTER_NAME}"
- 
- # Versions pinned so the demo behaves consistently across runs. Bump deliberately.
-@@ -146,9 +151,10 @@ config:
- YAML
- }
- 
-+# $1: extra attributes.select entries, one YAML list line each.
- beyla_values_attrs() {
-   beyla_values_common
--  cat <<'YAML'
-+  cat <<YAML
- env:
-   OTEL_EBPF_METRICS_FEATURES: "application,network"
-   OTEL_EBPF_LOG_LEVEL: "info"
-@@ -173,6 +179,7 @@ config:
-             - dst.port
-             - transport
-             - direction
-+${1:-}
-     network:
-       enable: true
-     discovery:
-@@ -212,6 +219,10 @@ apply_beyla() {
-   case "$mode" in
-     default)    beyla_values_default    > "$values" ;;
-     attrs)      beyla_values_attrs      > "$values" ;;
-+    # Both nodes' agents report a cross-node flow; the node names are what tell
-+    # that duplicate apart from two replicas of one owner on different nodes.
-+    nodes)      beyla_values_attrs "            - k8s.src.node.name
-+            - k8s.dst.node.name" > "$values" ;;
-     no-network) beyla_values_no_network > "$values" ;;
-     *) fail "unknown Beyla mode: $mode" ;;
-   esac
-@@ -406,6 +417,22 @@ YAML
-   ok "web (2 replicas, :80 and :8080, each with a failing route), db (:6379), and two callers applied"
- }
- 
-+# client on the control plane, web and db on the worker: every client flow crosses
-+# nodes, so both agents report it.
-+pin_across_nodes() {
-+  kctl get node "${CLUSTER_NAME}-worker" >/dev/null 2>&1 ||
-+    fail "Cluster '${CLUSTER_NAME}' has no worker node. It was created without BEYLA_DEMO_NODES=2; run 'BEYLA_DEMO_NODES=2 $0 reset'."
-+  step "Pinning client to ${CLUSTER_NAME}-control-plane, web and db to ${CLUSTER_NAME}-worker"
-+  kctl -n "${DEMO_NS}" patch deploy client --type merge -p "{\"spec\":{\"template\":{\"spec\":{
-+    \"nodeSelector\":{\"kubernetes.io/hostname\":\"${CLUSTER_NAME}-control-plane\"},
-+    \"tolerations\":[{\"key\":\"node-role.kubernetes.io/control-plane\",\"operator\":\"Exists\",\"effect\":\"NoSchedule\"}]}}}}" >/dev/null
-+  for d in web db; do
-+    kctl -n "${DEMO_NS}" patch deploy "$d" --type merge -p "{\"spec\":{\"template\":{\"spec\":{
-+      \"nodeSelector\":{\"kubernetes.io/hostname\":\"${CLUSTER_NAME}-worker\"}}}}}" >/dev/null
-+  done
-+  ok "client and web/db on different nodes"
-+}
-+
- apply_prometheus() {
-   step "Deploying Prometheus in namespace '${MONITORING_NS}'"
-   # Deliberately minimal: one Deployment, pod service discovery, 2h retention. All we
-@@ -592,7 +619,12 @@ cmd_up() {
-     step "Cluster '${CLUSTER_NAME}' already exists — reusing"
-   else
-     step "Creating kind cluster '${CLUSTER_NAME}'"
--    kind create cluster --name "${CLUSTER_NAME}" --wait 90s
-+    if [ "${BEYLA_DEMO_NODES}" = "2" ]; then
-+      printf 'kind: Cluster\napiVersion: kind.x-k8s.io/v1alpha4\nnodes:\n  - role: control-plane\n  - role: worker\n' |
-+        kind create cluster --name "${CLUSTER_NAME}" --config - --wait 90s
-+    else
-+      kind create cluster --name "${CLUSTER_NAME}" --wait 90s
-+    fi
-     ok "Cluster created"
-   fi
- 
-@@ -603,6 +635,7 @@ cmd_up() {
-   fi
- 
-   apply_workloads
-+  if [ "${BEYLA_DEMO_NODES}" = "2" ]; then pin_across_nodes; fi
-   apply_prometheus
-   apply_beyla default
- 
-@@ -710,6 +743,12 @@ cmd_query() {
-   note "sum by (8 labels) (rate(beyla_network_flow_bytes_total{${JOB_SELECTOR}, direction=\"request\"}[5m]))"
-   prom_query "sum by (k8s_src_owner_name, k8s_src_namespace, k8s_src_owner_type, k8s_dst_owner_name, k8s_dst_namespace, k8s_dst_owner_type, dst_port, transport) (rate(beyla_network_flow_bytes_total{${JOB_SELECTOR}, direction=\"request\"}[5m]))" | print_series
- 
-+  step "The same edges as Radar counts them: two agents' copies of a cross-node flow collapsed"
-+  note "series with a node label: max without (instance, pod, node, host) before the sum; others summed as above"
-+  local sel="${JOB_SELECTOR}, direction=\"request\""
-+  local m="beyla_
-```
-
-**File**: `scripts/beyla-demo/README.md` (modified, +17/-3)
-```diff
-@@ -13,12 +13,15 @@ of any consumer.
- ./scripts/beyla-demo.sh query         # the exact L4 and L7 PromQL the Beyla source runs
- ./scripts/beyla-demo.sh attrs         # config B: adds dst.port and transport to attributes.select
- ./scripts/beyla-demo.sh no-network    # config C: application only, network feature off
-+./scripts/beyla-demo.sh nodes         # config D: config B plus k8s.src.node.name and k8s.dst.node.name
- ./scripts/beyla-demo.sh default       # back to config A
- ./scripts/beyla-demo.sh port-forward  # Prometheus on localhost:39090
- ./scripts/beyla-demo.sh down
- ```
- 
--`make beyla-demo` is `up`.
-+`make beyla-demo` is `up`. `BEYLA_DEMO_NODES=2 ./scripts/beyla-demo.sh up` builds a
-+control plane and a worker instead, with `client` pinned to the control plane and
-+`web`/`db` to the worker, so their flows cross nodes. Use it with config D.
- 
- ## The three configurations, and why all three matter
- 
-@@ -27,6 +30,7 @@ of any consumer.
- | **A** (`default`) | network + application | none | An operator turned network metrics on and changed nothing else. **This is the realistic default.** |
- | **B** (`attrs`) | network + application | `dst.port`, `transport`, `direction` | What a per-port traffic map actually needs. |
- | **C** (`no-network`) | application only | none | Stock Beyla. The network flow metric does not exist. |
-+| **D** (`nodes`) | network + application | B plus `k8s.src.node.name`, `k8s.dst.node.name` | What counting a cross-node flow once needs. Two-node cluster only. |
- 
- Test against A before B. A is what users will have.
- 
-@@ -96,6 +100,16 @@ no port detail but truthful byte counts, B has exact ports and a received-byte
- figure that is roughly a tenth of the truth. Anything that recommends B for the
- sake of per-port edges should say what it costs.
- 
-+**A flow between two nodes is reported by both nodes' agents.** With two nodes,
-+`client -> web` arrives as two series with identical flow labels, one per agent,
-+so a consumer summing them doubles the bytes. The copies differ only in the
-+scrape's own target labels: `instance`, plus the `node` label this Prometheus
-+adds by relabelling. Radar drops `instance`, `pod`, `node` and `host` before
-+collapsing the copies; any other per-agent target label would keep them apart and
-+the flow would still count twice. Without the node attributes (configs A-C), the copies cannot
-+be told apart from two replicas of one owner running on different nodes. The
-+Service-attributed series has no destination node and comes from one agent only.
-+
- ## Metric names
- 
- Grafana's Beyla emits `beyla_network_flow_bytes_total`; upstream OpenTelemetry
-@@ -130,8 +144,8 @@ owner-type series.
- 
- ## Limits
- 
--Single node, so node-spanning flows and two agents reporting the same
--conversation are not exercised. No SCTP or ICMP, so non-TCP/UDP transport handling
-+Single node by default, so node-spanning flows and two agents reporting the same
-+conversation are exercised only with `BEYLA_DEMO_NODES=2`. No SCTP or ICMP, so non-TCP/UDP transport handling
- is untested. Upstream OBI is not installed, and neither is Alloy, so the
- Alloy-detection path is not exercised here.
- 
+@@ -50,14 +50,19 @@ entries:
+       - "POST /api/flux/{kind}/{namespace}/{name}/sync-with-source"
+       - "POST /api/flux/{kind}/{namespace}/{name}/suspend"
+       - "POST /api/flux/{kind}/{namespace}/{name}/resume"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/Bucket/suspend"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/GitRepository/suspend"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmChart/suspend"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/HelmRepository/suspend"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=source.toolkit.fluxcd.io/OCIRepository/suspend"
+       - "MCP manage_gitops tool=fluxcd action=reconcile"
+@@ -75,6 +80,7 @@ entries:
+       - "POST /api/flux/{kind}/{namespace}/{name}/sync-with-source"
+       - "POST /api/flux/{kind}/{namespace}/{name}/suspend"
+       - "POST /api/flux/{kind}/{namespace}/{name}/resume"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=kustomize.toolkit.fluxcd.io/Kustomization/suspend"
+       - "MCP manage_gitops tool=fluxcd action=reconcile"
+@@ -92,6 +98,7 @@ entries:
+       - "POST /api/flux/{kind}/{namespace}/{name}/sync-with-source"
+       - "POST /api/flux/{kind}/{namespace}/{name}/suspend"
+       - "POST /api/flux/{kind}/{namespace}/{name}/resume"
++      - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/reconcile"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/resume"
+       - "POST /api/resource-actions/{group}/{kind}/{verb}/execute action=helm.toolkit.fluxcd.io/HelmRelease/suspend"
+       - "MCP manage_gitops tool=fluxcd action=reconcile"
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2890** (2026-11-24): Let application lists show followed apps first (@nadaverell)
-- **PR #2880** (closed): Replay rightsizing reductions against verified workload history (@nadaverell)
-- **PR #2878** (2026-11-24): Serve the Sealed Secrets controller’s public sealing certificate (@nadaverell)
-- **PR #2877** (2026-11-24): Withhold memory reductions after unexplained recent Pod restarts (@nadaverell)
-- **PR #2876** (2026-11-24): Keep rightsizing samples isolated across reused cluster names (@nadaverell)
-- **PR #2875** (2026-11-24): Keep fleet rightsizing queries within backend limits (@nadaverell)
+- **PR #3078** (2026-12-02): Vulnerabilities: name the risky image past the cap, and check Radar Cloud's feeds only on reads (@hisco)
+- **PR #3077** (2026-12-02): deps(npm): bump react-virtuoso to 4.18.24 and update timeline jsdom test harness (@nadaverell)
+- **PR #3076** (2026-12-02): deps(go): bump pgx/v5 to v5.13.0 and handle ErrConnClosed in outage detection (@nadaverell)
+- **PR #3074** (2026-12-02): deps: batch weekly Dependabot updates (2026-12-02) (@nadaverell)
+- **PR #3068** (2026-12-02): Vulnerabilities: one line of filters, two-line rows, colour only for what decides priority (@roylibman)
+- **PR #3067** (closed): deps(go): bump github.com/aws/aws-sdk-go-v2 from 1.48.0 to 1.48.2 (@dependabot[bot])
 
 ---
 
@@ -3446,32 +3673,40 @@ to `node`). Without them, the copies stay apart.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Withhold memory reductions after unexplained recent Pod restarts
+## X. Stop the workload Timeline tab crashing when you pick a second event
 
 **RULE**:
-When implementing operations in `docs/mcp.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.scroll.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `55249927`: Withhold memory reductions after unexplained recent Pod restarts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `df8d8867`: Stop the workload Timeline tab crashing when you pick a second event. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/mcp.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/k8s-ui/src/components/timeline/TimelineSwimlanes.scroll.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-When a recent container exit has no reliable cause, Radar withholds memory reductions for that container. Check the Pod’s current and last termination state and its events. A generic exit 137 or SIGKILL does not by itself establish an OOM. A verified OOM produces its own review reason.
+import { act, useState } from 'react'
+function SelectionHost() {
+  const [selected, setSelected] = useState<string | null>(null)
+  return <TimelineSwimlanes events={events} grouping="flat" selectedEventId={selected} onSelectedEventChange={setSelected} />
+}
 
+  act(() => root.render(<SelectionHost />))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import { act } from 'react'
+  act(() => root.render(
+    <TimelineSwimlanes events={events} grouping="flat" selectedEventId={null} onSelectedEventChange={() => {}} />,
+  ))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `55249927` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `df8d8867` are properly handled with clean fallback behavior.
 
 
 ## Consequences

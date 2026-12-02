@@ -4,24 +4,24 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "c51cb93c",
+  "source_version": "b51284ea",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T07:22:35.795Z",
+  "timestamp": "2026-12-02T13:01:26.481Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `c51cb93c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T07:22:35.795Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `b51284ea`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-02T13:01:26.481Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 84%
+- **Confidence Rating**: 87%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from freenet/freenet-core:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T07:22:34.192Z  
+> **Harvest Timestamp**: 2026-12-02T13:01:24.750Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1752,11 +1752,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6508** (2026-12-02): **fix(installer): verify signature and checksum before installing fdev**
-  *Symptoms*: ## Summary  Hardens `download_fdev` in the Windows setup wizard (`crates/core/src/bin/commands/setup_wizard/installer.rs`) so `fdev.exe` is verified with the same fail-closed release-signing and SHA-256 checksum pipeline used by `freenet update`.  ### Changes  - **Manifest signature and checksum verification**: Replaces the unverified Win32 `URLDownloadToFileW` download with the updater's hardened HTTP helpers (`update::download_bytes`, `update::download_optional_bytes`, `update::download_file_capped`), inheriting OS root certificate trust, HTTPS redirect restrictions, timeouts, and streaming byte caps (`update::MAX_ARCHIVE_BYTES`). - **Fail-closed authentication before download**: Fetches `SHA256SUMS.txt` and `SHA256SUMS.txt.sig` for `v{version}`, authenticates the raw manifest bytes with Ed25519 against the baked-in release public key (`update::verify_release_manifest_signature`), and resolves `fdev-x86_64-pc-windows-msvc.zip` via `update::required_checksum` before downloading the zip archive. - **Stricter manifest parsing**: Hardens `update::Checksums::parse` to strip optional UTF-8 BOMs, require 2-column lines with valid 64-character hex digests, normalize hex case and binary-mode `*filename` prefixes, and mark duplicate entries for the same filename as ambiguous so `required_checksum` fails closed. - **Safe zip extraction and atomic installation**: Verifies the downloaded zip's SHA-256 digest via `update::verify_checksum` before opening the archive, stages extraction in 
+- **Issue #6511** (2026-12-02): **perf(transport): make PeerConnection::recv idle timers event-driven**
+  *Symptoms*: ## Summary  Profiling a live desktop Freenet peer (`i7-1370P`, 24 peer connections) showed that over 30% of user-space CPU was spent in Tokio timer/clock/scheduler churn from `PeerConnection::recv()`, which woke ~21 times/sec per connection even while completely idle or QUIC-upgraded (100 ms `ack_check`, 100 ms `rate_update_check`, 1 s idle `resend`).  This PR replaces those three idle polling timers with strictly event-driven one-shot `DeadlineSleep` timers backed by `TimeSource::sleep_until_cancelable`:  - **`TimeSource::sleep_until_cancelable`** (`simulation/time.rs`, `PathClock`, `LateTime`): absolute-deadline cancelable sleep eliminating relative `deadline - now` drift and `VirtualTime` wakeup leaks on drop; `RealTime::sleep_until` uses `checked_add` with overflow fallback. - **`ack_deadline`** (`peer_connection.rs`, `received_packet_tracker.rs`): armed only while `received_tracker.has_pending_receipts()`, disarmed on flush or piggybacked outbound short messages. Dedup-window cleanup also runs on the 5 s `timeout_check` tick while idle (`checked_sub` prevents underflow on uptime < 60 s). - **`rate_update`** (`peer_connection.rs`): fires once after startup alignment (`ACK_CHECK_INTERVAL`), then arms only while deferred by the `[50 ms, 500 ms]` RTT-adaptive throttle. Idle `global_bandwidth` share changes are checked on the 5 s `timeout_check` tick and before spawning outbound streams; BBR cold-start recovery is synced when waking from an empty flight. - **`resend` & `NewFl
 
-- **Issue #6507** (2026-12-02): **test(sim): read convergence from node stores in every simulation runner**
-  *Symptoms*: ## Problem  `check_convergence_from_logs` takes each peer's last *logged* stored-state hash. A node that sends a client UPDATE logs no hash for its own write, so the sender of a run's last write is reported as diverged even when every store holds the same state (#5172). `check_convergence_from_logs_and_state` was added to fix that by reading each node's store at the end of the run. But only `run_simulation` registered node stores with `FinalStateHandle`. `run_controlled_simulation` and `run_simulation_direct` never did. In those runners the state-based check silently fell back to logged hashes, so it could never disagree with the log-only check.  This showed up when simulations run production's peer-connect config (the version-carrying connection ack, so peers connect natively). Then 9 seeds of `test_crdt_convergence` report one stale peer. Read from the stores, all 40 seeds converge. In each failing case the flagged peer had sent a client UPDATE (the run's last writer in 8 of the 9), and its store matches every other peer.  ## Approach  - Register each node's store with `FinalStateHandle` in `run_controlled_simulation` and `run_simulation_direct`, as `run_simulation` already does. - The exit poll in `run_simulation_direct` uses the store-based check too. - A registered peer with no stored copy is excluded from the comparison (its logged value may be a `StateConfirmed` summary hex, not a full-state hash). Unit test: `convergence_from_state_excludes_registered_peer_without_a_c
+- **Issue #6509** (2026-12-02): **fix(quic): bias every select on the QUIC path so a simulation seed is deterministic**
+  *Symptoms*: ## Problem  `test_same_seed_same_trace_in_one_process_past_four_minutes` runs one seed several times and requires the same event trace each time. With native connects on (the release native share plus the version ack, the configuration #6491 moves simulations toward), it diverged in about one run in eight (9 of 72 in-process comparisons), between runs in one process and between processes. That makes any seed-based conclusion from a native simulation unreliable.  Cause: an unbiased `tokio::select!` picks its first arm from tokio's runtime RNG. turmoil 0.7.2 seeds that RNG only under `--cfg tokio_unstable` (`rt.rs`: `#[cfg(tokio_unstable)] tokio_builder.rng_seed(...)`), and this crate does not set it. So when two arms of such a select are ready on the same poll, the order differs from run to run. A native connection's data goes through the QUIC inbound path, which had five unbiased selects. A task then ran one poll earlier, the GlobalRng draws moved with it, and transaction ids and Connect events differed.  How it was found: - **Per-call-site logging of every seeded GlobalRng draw.** Two good runs had identical draw sequences (235,825 draws). A bad run first differed where one draw (a QUIC connection-id draw in one case, `connection_manager.rs:3492` in another) happened one or two `deterministic_select` polls earlier. That is a task-order shift, not a different decision. - **Ruled out:**   - extra OS threads: only the main and test threads exist during a run;   - state carried 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1773,287 +1773,546 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7793a397` (2026-12-02)
-**Commit Message**: fix(installer): verify signature and checksum before installing fdev (#6508)
+### Incident Patch 1: `fc1ad62b` (2026-12-02)
+**Commit Message**: fix(quic): bias every select on the QUIC path so a simulation seed is deterministic (#6509)
 
-**File**: `crates/core/Cargo.toml` (modified, +3/-0)
+**File**: `.claude/rules/transport.md` (modified, +1/-0)
 ```diff
-@@ -309,6 +309,9 @@ tower = { version = "0.5", features = ["util"] }
- # tests. Already in the graph via hyper-rustls; ring only, since default
- # features would add aws-lc-rs.
- tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
-+# Cross-platform tests for Windows setup_wizard::installer zip extraction and
-+# signature/checksum verification (production dep stays Windows-only above).
-+zip = { workspace = true }
+@@ -532,6 +532,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § QUIC identit
+ - Setup admission: before deciding Native the acceptor admits the setup (`NativeConnectState::admit_acceptor_setup`), by joiner ADDRESS: at most `acceptor_pending_setups_max(max_connections)` addresses pending (half the native setup slots, so the node's own joiner dials keep the rest; another CONNECT to a pending address shares its entry), at most `ACCEPTOR_PENDING_SETUPS_PER_SOURCE` (4) per source (an IPv4 address or an IPv6 /64), and only with a known address. A refusal decides Udp AT ONCE (`connect_native_admission_refused`), so a joiner never waits out the native fallback because the acceptor had no room; a control pair dropped for lack of room is counted (`connect_native_admission_control_dropped`). The `SetupTicket` rides the `AcceptOutcome` into `dispatch_expect_connection_from` and drops at the acceptor's native dial deadline (`NATIVE_CONNECT_WITHIN`), NOT at the dial's answer; an accept never dispatched, or a failed dispatch, drops it. The per-source cap bounds honest crowding, not forged addresses: the node cap is what holds. The cap bounds distinct pending addresses, not decisions, and the node's own native dials as joiner take setup slots uncapped. After phase D a refusal cannot "decide UDP" and will need another answer (a Rejected).
+ - A native dial does not drop an existing connection to that peer; success binds `IdentitySource::Proven`.
+ - Determinism: `bounded_send` and the native setup selects are `biased`, NOT `deterministic_select!` (it shifts GlobalRng for later tests; `test_quic_native_connect_is_deterministic`).
++- NEVER add an unbiased `select!` on the QUIC path (`transport/quic/`, `quic.rs`, `connection_handler.rs`): an unbiased select takes its first arm from tokio's runtime RNG, which simulations do not seed, so one seed took different paths (#6509). Use `biased;` and state arm order, starvation and cancellation safety at the site. `every_quic_select_is_biased` enforces it and pins the site count per file (`EXPECTED_SELECT_SITES`; update it with a deliberate change). Same-seed traces with native connects on: `test_same_seed_same_trace_with_native_connects`.
  
- # CI-optimized benchmark suite (~5 min, deterministic)
- [[bench]]
+ Mechanism detail: docs/architecture/transport/rules-reference.md § QUIC-native setup (`quic/native/`, #5940 QUIC-native connect, A4)
+ 
 ```
 
-**File**: `crates/core/src/bin/commands/setup_wizard.rs` (modified, +4/-1)
+**File**: `.config/nextest.toml` (modified, +11/-0)
 ```diff
-@@ -8,7 +8,10 @@
+@@ -109,6 +109,17 @@ filter = "test(test_same_seed_same_trace_in_one_process_past_four_minutes)"
+ slow-timeout = { period = "300s", terminate-after = 2 }
+ retries = 0
  
- #[cfg(target_os = "windows")]
- pub mod detection;
--#[cfg(target_os = "windows")]
-+// Compile `installer` on Windows and under `cfg(test)` on every platform so
-+// the fdev signature, checksum, and zip-extraction tests execute on Linux and
-+// macOS CI as well as Windows.
-+#[cfg(any(target_os = "windows", test))]
- pub mod installer;
- // `ui` compiles on every platform — its `platform` module is the one that
- // is OS-gated (Windows uses tao/wry, non-Windows is a stub). Compiling
-```
-
-**File**: `crates/core/src/bin/commands/setup_wizard/installer.rs` (modified, +1322/-74)
-```diff
-@@ -1,16 +1,29 @@
- //! Background installation logic for the Freenet setup wizard.
- //!
- //! Runs on a background thread and reports progress via a callback.
--//! Each step is independent — failures in optional steps (like downloading
-+//! Each step is independent: failures in optional steps (like downloading
- //! fdev) don't block the installation.
- 
- use anyhow::{Context, Result};
--use std::path::Path;
-+use std::ffi::OsStr;
-+use std::io::Read as _;
-+use std::path::{Component, Path};
- 
-+#[cfg(target_os = "windows")]
- use super::detection::get_install_dir;
-+#[cfg(target_os = "windows")]
- use crate::commands::service::DASHBOARD_URL;
-+use crate::commands::update;
++# The same check with QUIC-native connects on (#6509): one 1-gateway / 9-node
++# Turmoil simulation of about 130s virtual time, run thirty times in one
++# process. Measured about 7s a run alone (about 210s in all) and 280-290s
++# with six copies running side by side, past the default 120s period.
++# retries = 0: the regression it guards made about one run in twenty diverge,
++# which a retry would turn into a pass.
++[[profile.ci.overrides]]
++filter = "test(test_same_seed_same_trace_with_native_connects)"
++slow-timeout = { period = "300s", terminate-after = 2 }
++retries = 0
 +
-+const FDEV_ASSET_NAME: &str = "fdev-x86_64-pc-windows-msvc.zip";
-+const FDEV_BINARY_NAME: &str = "fdev.exe";
-+const CHECKSUMS_MANIFEST_NAME: &str = "SHA256SUMS.txt";
-+const CHECKSUMS_SIGNATURE_NAME: &str = "SHA256SUMS.txt.sig";
-+const RELEASE_DOWNLOAD_BASE_URL: &str = "https://github.com/freenet/freenet-core/releases/download";
-+const MAX_ZIP_ENTRIES: usize = 1024;
+ # test_ping_blocked_peers is the canary for the CONNECT promotion-drop bug
+ # class (#3838, fixed in #3893). The profile-wide retries = 2 masked a ~40%
+ # per-run failure rate as ~6% effective during the flaky period, making an
+```
+
+**File**: `crates/core/src/transport/connection_handler.rs` (modified, +81/-21)
+```diff
+@@ -1173,6 +1173,9 @@ pub struct InboundConnectionHandler<S = UdpSocket, TS: TimeSource = RealTime> {
+     /// once every sender is gone.
+     native_joins:
+         Option<mpsc::Receiver<super::peer_connection::native_connection::NativePeerConnection>>,
++    /// Which channel [`super::InboundAcceptor::next_connection`] checks first:
++    /// the one that did not deliver the last connection ([`next_of_two`]).
++    native_first: bool,
+ }
  
- /// Progress updates sent from the installer thread to the UI.
-+#[cfg(target_os = "windows")]
- #[derive(Debug, Clone)]
- pub enum InstallProgress {
-     StoppingExisting,
-@@ -37,6 +50,7 @@ pub enum InstallProgress {
- /// 5. Install service (Task Scheduler)
- /// 6. Start service (launches run-wrapper + tray icon)
- /// 7. Open dashboard in browser
-+#[cfg(target_os = "windows")]
- pub fn run_install(progress: impl Fn(InstallProgress) + Send) -> Result<()> {
-     let install_dir =
-         get_install_dir().context("Could not determine install directory (%LOCALAPPDATA%)")?;
-@@ -52,7 +66,7 @@ pub fn run_install(progress: impl Fn(InstallProgress) + Send) -> Result<()> {
-     // `freenet.exe service stop`. Older installed versions implement that
-     // subcommand as a blanket `taskkill /im freenet.exe`, which also matches
-     // this GUI installer (it is likewise named `freenet.exe`) and kills it
--    // mid-install — issue #4205. Running the stop here uses this binary's
-+    // mid-install (issue #4205). Running the stop here uses this binary's
-     // command-line-targeted logic and excludes the current process, so it is
-     // unaffected by whatever version is already installed.
-     progress(InstallProgress::StoppingExisting);
-@@ -80,7 +94,7 @@ pub fn run_install(progress: impl Fn(InstallProgress) + Send) -> Result<()> {
-     // Step 4: Add to user PATH
-     progress(InstallProgress::AddingToPath);
-     if let Err(e) = add_to_user_path(&install_dir) {
--        // Non-fatal — warn but continue
-+        // Non-fatal: warn but continue
-         eprintln!("Warning: could not add to PATH: {e:#}");
+ /// Completed QUIC gateway joins waiting for the node to take them; the
+@@ -1195,33 +1198,89 @@ impl<S: Socket> super::InboundAcceptor for InboundConnectionHandler<S> {
+         // a connection is taken from a channel only by the branch that
+         // returns it.
+         Box::pin(async move {
+-            loop {
+-                let native_closed = {
+-                    let native = async {
+-                        match self.native_joins.as_mut() {
+-                            Some(native_joins) => native_joins.recv().await,
+-                            None => std::future::pending().await,
+-                        }
+-                    };
+-                    tokio::select! {
+-                        conn = self.new_connection_notifier.recv() => {
+-                            return conn.map(|conn| Box::new(conn) as Box<dyn super::PeerConnectionApi>);
+-                        }
+-                        joined = native => match joined {
+-                            Some(conn) => return Some(Box::new(conn) as Box<dyn super::PeerConnectionApi>),
+-                            None => true,
+-                        },
+-                    }
+-                };
+-                // The upgrades are gone: only the UDP listener is left.
+-                if native_closed {
+-                    self.native_joins = None;
++            match next_of_two(
++                &mut self.new_connection_notifier,
++                &mut self.native_joins,
++                &mut self.native_first,
++            )
++            .await?
++            {
++                Delivered::Udp(conn) => Some(Box::new(conn) as Box<dyn super::PeerConnectionApi>),
++                Delivered::Native(conn) => {
++                    Some(Box::new(conn) as Box<dyn super::PeerConnectionApi>)
+                 }
+             }
+         })
      }
+ }
  
-@@ -133,85 +147,270 @@ pub fn run_install(progress: impl Fn(InstallProgress) + Send) -> Result<()> {
++/// Which of [`next_of_two`]'s channels delivered.
++#[derive(Debug, PartialEq, Eq)]
++enum Delivered<U, N> {
++    Udp(U),
++    Native(N),
++}
++
++/// The next connection from the UDP listener or the native join hand-off,
++/// `None` once the UDP listener is gone. A closed `native` is set to `None`
++/// and the wait goes on with UDP alone.
++///
++/// Biased, with the preference in `native_first`: an unbiased select takes
++/// its first arm from tokio's runtime RNG, which a simulation does not seed,
++/// so one seed took different paths. The preference changes only when a
++/// connection is delivered, to the channel that did NOT deliver, so a steady
++/// stream on one channel cannot keep the other waiting, and a call dropped
++/// before it delivers (its caller's select chose another arm) changes
++/// nothing. Cancellation: both receivers are cancel-safe, and a connection is
++/// taken from a channel only by the arm that returns it.
++async fn next_of_two<U, N>(
++    udp: &mut mpsc::Receiver<U>,
++    native: &mut Option<mpsc::Receiver<N>>,
++    native_first: &mut bool,
++) -> Option<Delivered<U, N>> {
++    enum Got<U, N> {
++        Udp(Option<U>),
++        Native(Option<N>),
++    }
++    loop {
++        let got = {
++            let udp = udp.recv();
++            let native = async {
++                match native.as_mut() {
++                    Some(native) => native.recv().await,
++                    None => std::future::pending().await,
++                }
++            };
++            if *native_first {
++                tokio::select! {
++                    biased;
++                    joined = native => Got::Native(joined),
++                    conn = udp => Got::Udp(conn),
++                }
++            } else {
++                tokio::select! {
++                    biased;
++                    conn = udp => Got::Udp(conn),
++                    joined = native => Got::Native(joined),
++                }
++            }
++        };
++        match got {
++            Got::Udp(Some(conn)) => {
++                *native_first = true;
++                return Some(Delivered::Udp(conn));
++            }
++            Got::Udp(None) => return None,
++            Got::Native(Some(conn)) => {
++                *native_first = false;
++                return Some(Delivered::Native(conn));
++            }
++            // The upgrades are gone: only the UDP listener is left.
++            Got::Native(None) => *native = None,
++        }
++    }
++}
++
+ /// Requests a new outbound connection to a remote peer.
+ pub struct OutboundConnectionHandler<S = UdpSocket, TS: TimeSource = RealTime> {
+     send_queue: mpsc::Sender<(SocketAddr, ConnectionEvent<S, TS>)>,
+@@ -1536,6 +1595,7 @@ impl<S: Socket> OutboundCo
+```
+
+**File**: `crates/core/src/transport/connection_handler/tests/inbound_acceptor.rs` (modified, +131/-0)
+```diff
+@@ -20,6 +20,7 @@ async fn acceptor_yields_the_joiners_connection_and_survives_cancellation() -> a
+     let mut handler = InboundConnectionHandler {
+         new_connection_notifier: gw_inbound,
+         native_joins: None,
++        native_first: false,
+     };
+     let acceptor: &mut dyn InboundAcceptor = &mut handler;
+ 
+@@ -57,6 +58,7 @@ async fn acceptor_yields_none_once_the_transport_stops() {
+     let mut handler = InboundConnectionHandler {
+         new_connection_notifier: receiver,
+         native_joins: None,
++        native_first: false,
+     };
+     let acceptor: &mut dyn InboundAcceptor = &mut handler;
+     assert!(acceptor.next_connection().await.is_none());
+@@ -88,6 +90,7 @@ async fn acceptor_keeps_a_connection_that_arrives_while_a_dropped_call_waited()
+     let mut handler = InboundConnectionHandler {
+         new_connection_notifier: rx,
+         native_joins: None,
++        native_first: false,
+     };
+     let acceptor: &mut dyn InboundAcceptor = &mut handler;
+     let mut waiting = acceptor.next_connection();
+@@ -378,3 +381,131 @@ async fn closed_new_connection_notifier_exits_listener_cleanly() -> anyhow::Resu
+     );
      Ok(())
  }
- 
--/// Download fdev.exe from the GitHub release matching the current version.
-+/// Download and verify `fdev.exe` from the GitHub release matching the current
-+/// package version.
-+///
-+/// Fails closed if `SHA256SUMS.txt` or `SHA256SUMS.txt.sig` is missing, if the
-+/// Ed25519 manifest signature does not verify against the baked-in release key,
-+/// if `fdev-x86_64-pc-windows-msvc.zip` is absent or ambiguous in the manifest,
-+/// or if the downloaded archive's SHA-256 digest does not match.
-+#[cfg_attr(not(target_os = "windows"), allow(dead_code))]
- fn download_fdev(install_dir: &Path) -> Result<()> {
-     let version = env!("CARGO_PKG_VERSION");
--    let url = format!(
--        "https://github.com/freenet/freenet-core/releases/download/v{version}/fdev-x86_64-pc-windows-msvc.zip"
--    );
-+    let base_url = format!("{RELEASE_DOWNLOAD_BASE_URL}/v{version}");
-+    download_fdev_blocking(
-+        install_dir,
-+        &base_url,
-+        update::MAX_ARCHIVE_BYTES,
-+        update::MAX_ARCHIVE_BYTES,
-+    )
-+}
- 
--    let zip_path = install_dir.join("fdev-download.zip");
-+/// Synchronous bridge around [`download_fdev_from_base_url`] for the setup
-+/// wizard's background OS thread.
-+///
-+/// If called when a Tokio runtime is already active on the current thread,
-+/// runs the single-threaded runtime on a dedicated OS thread to avoid panicking
-+/// with nested `block_on`.
-+fn download_fdev_blocking(
-+    install_dir: &Path,
-+    base_url: &str,
-+    max_archive_bytes: u64,
-+    max_extracted_bytes: u64,
-+) -> Result<()> {
-+    let run_once = move |install_dir: &Path, base_url: &str| -> Result<()> {
-+        let rt = tokio::runtime::Builder::new_current_thread()
-+            .enable_all()
-+            .build()
-+            .context("Failed to create async runtime for fdev download")?;
-+        rt.block_on(download_fdev_from_base_url(
-+            install_dir,
-+            base_url,
-+            max_archive_bytes,
-+            max_extracted_bytes,
-+        ))
-+    };
- 
--    // Use Win32 URLDownloadToFile for zero additional dependencies
--    download_url_to_file(&url, &zip_path)?;
-+    if tokio::runtime::Handle::try_current().is_ok() {
-+        let install_dir = install_dir.to_p
-```
-
-**File**: `crates/core/src/bin/commands/update.rs` (modified, +90/-16)
-```diff
-@@ -1543,28 +1543,40 @@ struct Asset {
-     browser_download_url: String,
- }
- 
--/// SHA256 checksums parsed from SHA256SUMS.txt
--struct Checksums {
--    entries: std::collections::HashMap<String, String>,
-+/// SHA256 checksums parsed from SHA256SUMS.txt.
-+///
-+/// Accepts standard `sha256sum` lines (`<64-hex>  <filename>` or binary-mode
-+/// `<64-hex> *<filename>`), normalizes uppercase hex and an optional leading
-+/// UTF-8 BOM, ignores malformed lines, and marks duplicate entries for the
-+/// same filename as ambiguous (`None`) so `required_checksum` fails closed.
-+pub(super) struct Checksums {
-+    entries: std::collections::HashMap<String, Option<String>>,
- }
- 
- impl Checksums {
--    fn parse(content: &str) -> Self {
-+    pub(super) fn parse(content: &str) -> Self {
-         let mut entries = std::collections::HashMap::new();
-+        let content = content.strip_prefix('\u{feff}').unwrap_or(content);
-         for line in content.lines() {
--            // Format: "hash  filename" or "hash filename"
-+            // Format: "<64-hex>  <filename>" or "<64-hex> *<filename>"
-             let parts: Vec<&str> = line.split_whitespace().collect();
--            if parts.len() >= 2 {
--                let hash = parts[0].to_string();
--                let filename = parts[1].to_string();
--                entries.insert(filename, hash);
-+            if parts.len() == 2
-+                && parts[0].len() == 64
-+                && parts[0].bytes().all(|b| b.is_ascii_hexdigit())
-+            {
-+                let hash = parts[0].to_ascii_lowercase();
-+                let filename = parts[1].strip_prefix('*').unwrap_or(parts[1]).to_string();
-+                entries
-+                    .entry(filename)
-+                    .and_modify(|slot: &mut Option<String>| *slot = None)
-+                    .or_insert_with(|| Some(hash));
-             }
-         }
-         Self { entries }
-     }
- 
--    fn get(&self, filename: &str) -> Option<&str> {
--        self.entries.get(filename).map(|s| s.as_str())
-+    pub(super) fn get(&self, filename: &str) -> Option<&str> {
-+        self.entries.get(filename).and_then(|s| s.as_deref())
-     }
- }
- 
-@@ -1869,7 +1881,7 @@ fn validate_release_tag(release: &Release, requested_tag: &str) -> Result<()> {
- /// updater by streaming an unbounded body in place of a tiny manifest /
- /// signature. Exceeding the cap is treated as a (retryable) download failure,
- /// never a lockout.
--async fn download_bytes(url: &str) -> Result<Vec<u8>> {
-+pub(super) async fn download_bytes(url: &str) -> Result<Vec<u8>> {
-     download_optional_bytes(url)
-         .await?
-         .ok_or_else(|| anyhow::anyhow!("Download failed: {}", reqwest::StatusCode::NOT_FOUND))
-@@ -1880,7 +1892,7 @@ async fn download_bytes(url: &str) -> Result<Vec<u8>> {
- /// list (#5790) so a release-propagation 404 yields a transient retryable
- /// refusal from `verify_release_manifest_signature` rather than a permanent
- /// version gate.
--async fn download_optional_bytes(url: &str) -> Result<Option<Vec<u8>>> {
-+pub(super) async fn download_optional_bytes(url: &str) -> Result<Option<Vec<u8>>> {
-     download_optional_bytes_within(url, MANIFEST_DOWNLOAD_TIMEOUT).await
- }
- 
-@@ -1969,12 +1981,20 @@ tokio::task_local! {
-     static TEST_RELEASE_PUBKEY: [u8; 32];
- }
- 
-+#[cfg(test)]
-+pub(super) async fn with_test_release_pubkey<F: std::future::Future>(
-+    pubkey: [u8; 32],
-+    fut: F,
-+) -> F::Output {
-+    TEST_RELEASE_PUBKEY.scope(pubkey, fut).await
++
++/// With both channels holding connections, `next_of_two` alternates between
++/// them, starting from the preferred one: a steady stream on one channel
++/// cannot keep the other waiting.
++#[tokio::test]
++async fn next_of_two_alternates_between_two_busy_channels() {
++    let (udp_tx, mut udp) = mpsc::channel::<u32>(8);
++    let (native_tx, native_rx) = mpsc::channel::<u32>(8);
++    let mut native = Some(native_rx);
++    for i in 0..3 {
++        udp_tx.try_send(10 + i).unwrap();
++        native_tx.try_send(20 + i).unwrap();
++    }
++    let mut native_first = false;
++    let mut got = Vec::new();
++    for _ in 0..6 {
++        got.push(
++            next_of_two(&mut udp, &mut native, &mut native_first)
++                .await
++                .expect("a connection"),
++        );
++    }
++    assert_eq!(
++        got,
++        vec![
++            Delivered::Udp(10),
++            Delivered::Native(20),
++            Delivered::Udp(11),
++            Delivered::Native(21),
++            Delivered::Udp(12),
++            Delivered::Native(22),
++        ]
++    );
 +}
 +
- /// Authenticate the raw bytes of `SHA256SUMS.txt` against the baked-in
- /// [`FREENET_RELEASE_PUBKEY`], applying [`REQUIRE_RELEASE_SIGNATURE`].
- /// Thin wrapper over [`verify_manifest_signature_with`] so the policy core
- /// (pubkey + require flag injectable) is unit-testable without the real
- /// signing key and on every target OS.
--fn verify_release_manifest_signature(
-+pub(super) fn verify_release_manifest_signature(
-     manifest_bytes: &[u8],
-     signature: Option<&[u8]>,
-     quiet: bool,
-@@ -2090,7 +2110,10 @@ fn verify_manifest_signature_with(
- ///
- /// Pure (no I/O) so the fail-closed contract is unit-testable on every CI
- /// runner regardless of target OS.
--fn required_checksum<'a>(checksums: Option<&'a Checksums>, asset_name: &str) -> Result<&'a str> {
-+pub(super) fn required_checksum<'a>(
-+    checksums: Option<&'a Checksums>,
-+    asset_name: &str,
-+) -> Result<&'a str> {
-     checksums.and_then(|c| c.get(asset_name)).ok_or_else(|| {
-         anyhow::anyhow!(
-             "No SHA256 checksum available for {asset_name}; refusing to install an \
-@@ -2100,7 +2123,7 @@ fn required_checksum<'a>(checksums: Option<&'a Checksums>, asset_name: &str) ->
-     })
++/// The preference changes only when a connection is delivered: a call
++/// dropped before it delivers (its caller chose another arm) leaves it as it
++/// was, so whether the caller polled it does not move the order.
++#[tokio::test]
++async fn next_of_two_changes_preference_only_on_delivery() {
++    let (_udp_tx, mut udp) = mpsc::channel::<u32>(1);
++    let (_native_tx, native_rx) = mpsc::channel::<u32>(1);
++    let mut native = Some(native_rx);
++    let mut native_first = false;
++    {
++        let mut call = std::pin::pin!(next_of_two(&mut udp, &mut native, &mut native_first));
++        assert!(
++            futures::poll!(&mut call).is_pending(),
++            "premise: nothing yet"
++        );
++    }
++    assert!(!native_first, "a dropped call changed nothing");
++}
++
++/// A closed native channel falls through to the UDP listener: the wait goes
++/// on with UDP alone, and the handle to the gone channel is dropped.
++#[tokio::test]
++async fn next_of_two_falls_through_to_udp_when_native_closes() {
++    let (udp_tx, mut udp) = mpsc::channel::<u32>(1);
++    let (native_tx, native_rx) = mpsc::channel::<u32>(1);
++    drop(native_tx);
++    let mut native = Some(native_rx);
++    udp_tx.try_send(7).unwrap();
++    let mut native_first = true;
++    assert_eq!(
++        next_of_two(&mut udp, &mut native, &mut native_first).await,
++        Some(Delivered::Udp(7))
++    );
++    assert!(native.is_none(), "the closed channel is dropped");
++    drop(udp_tx);
++    assert_eq!(
++        next_of_two(&mut udp, &mut native, &mut native_first).await,
++        None,
++        "UDP gone ends the acceptor"
++    );
++}
++
++/// The acceptor itself: with the native hand-off closed it falls through to
++/// UDP, and yields `None` once UDP is gone too.
++#[tokio::test]
++async fn acceptor_with_a_closed_native_hand_off_falls_through_to_udp() {
++    let (sender, receiver) = mpsc::channel::<PeerConnection<MockSocket>>(1);
++    drop(sender);
++    let (native_tx, native_rx) = mpsc::channel(1);
++    drop(native_tx);
++    let mut handler = InboundConnectionHandler {
++        new_connection_notifier: receiver,
++        native_joins: Some(native_rx),
++        native_first: true,
++    };
++    let acceptor: &mut dyn InboundAcceptor = &mut handler;
++    assert!(acceptor.next_connection().await.is_none());
++    assert!(handler.native_joins.is_none());
++}
++
++/// The acceptor keeps the preference `next_of_two` sets: after it hands out a
++/// UDP connection, the handler itself prefers the native hand-off next. A
++/// handler that passed a copy of its flag would keep preferring UDP.
++#[tokio::test]
++async fn acceptor_prefers_native_after_handing_out_a_udp_connection() -> anyhow::Result<()> {
++    let channels = Arc::new(DashMap::new());
++    let (_peer_pub, mut
+```
+
+**File**: `crates/core/src/transport/connection_handler/tests/transport_handle.rs` (modified, +1/-0)
+```diff
+@@ -56,6 +56,7 @@ async fn udp_handle_shares_one_expected_ip_set_and_reports_the_listener() {
+     let inbound = InboundConnectionHandler {
+         new_connection_notifier: inbound_rx,
+         native_joins: None,
++        native_first: false,
+     };
+     let (stop_tx, stop_rx) = tokio::sync::oneshot::channel::<()>();
+     let listen_task = tokio::spawn(async move {
+```
+
+**File**: `crates/core/src/transport/quic.rs` (modified, +7/-0)
+```diff
+@@ -1594,7 +1594,14 @@ impl QuicConnection {
+                     std::future::pending::<()>().await;
+                 }
+             };
++            // Biased: an unbiased select takes its first arm from tokio's
++            // runtime RNG, which a simulation does not seed (see
++            // `every_quic_select_is_biased`). A connection already closed
++            // first: closing it again would be a no-op at best. A single turn,
++            // so nothing starves. Cancellation: `close_now` holds only watch
++            // receivers, and dropping it closes nothing.
+             tokio::select! {
++                biased;
+                 _ = watched.closed() => {}
+                 _ = close_now => {
+                     down_closer.close(QuicCloseCode::Downgrade);
+```
+
+**File**: `crates/core/src/transport/quic/path.rs` (modified, +54/-11)
+```diff
+@@ -2034,14 +2034,21 @@ impl QuicPath {
+         let wait = deadlines
+             .gap_for(true)
+             .map_or(deadlines.total, |gap| gap.min(deadlines.total));
++        // Biased: an unbiased select takes its first arm from tokio's runtime RNG, which a
++        // simulation does not seed (see `every_quic_select_is_biased`). A single turn, so nothing
++        // starves. On a tie: a lost connection is reported as such, and a chunk is taken over the
++        // timer; when the wait was the whole deadline (`wait == total`) that chunk is still dropped
++        // as `TimedOut` just below. Cancellation: nothing is held yet (no permit, no stream), and
++        // `chunks` is the caller's.
+         let first = tokio::select! {
++            biased;
++            error = connection.closed() => {
++                return BoundedSend::Failed(SendFailure::NotOpened(NotOpened::ConnectionLost(error)));
++            }
+             first = chunks.next() => first,
+             () = time.sleep_cancelable(wait) => {
+                 return BoundedSend::Failed(SendFailure::NotOpened(NotOpened::TimedOut));
+             }
+-            error = connection.closed() => {
+-                return BoundedSend::Failed(SendFailure::NotOpened(NotOpened::ConnectionLost(error)));
+-            }
+         };
+         let first = match first_chunk(first, total_len) {
+             Ok(first) => first,
+@@ -2158,11 +2165,16 @@ impl QuicPath {
+         }
+         self.stats.node.record_permit(true);
+         let connection = self.connection.inner();
++        // Biased: an unbiased select takes its first arm from tokio's runtime RNG, which a
++        // simulation does not seed (see `every_quic_select_is_biased`). A single turn, so nothing
++        // starves; on a tie the lost connection is reported rather than a permit taken for a send
++        // that cannot happen. Cancellation: a permit not yet granted is not taken.
+         let permit = tokio::select! {
++            biased;
++            error = connection.closed() => Err(error.into()),
+             permit = Arc::clone(&self.stream_slots).acquire_owned() => {
+                 permit.map_err(|_| QuicSendError::Closed)
+             }
+-            error = connection.closed() => Err(error.into()),
+         };
+         if permit.is_ok() {
+             self.stream_opens.record(len);
+@@ -2428,8 +2440,13 @@ async fn supervise_receive<T: TimeSource>(
+         &mut report,
+     ))
+     .catch_unwind();
++    // Biased: an unbiased select takes its first arm from tokio's runtime RNG, which a simulation
++    // does not seed (see `every_quic_select_is_biased`). A single turn. The watch first: when both
++    // end on the same poll, its panic is still logged, and the receive task's end is then taken
++    // by the `receive.await` in that arm, which is ready at once. Cancellation: `receive` is
++    // pinned and awaited in the watch's arm.
+     let ended = tokio::select! {
+-        ended = &mut receive => ended,
++        biased;
+         watched = watch => {
+             if watched.is_err() {
+                 // The path still works; only guard 2 is gone for it.
+@@ -2441,6 +2458,7 @@ async fn supervise_receive<T: TimeSource>(
+             }
+             receive.await
+         }
++        ended = &mut receive => ended,
+     };
+     if ended.is_err() {
+         stats.record(QuicInboundOutcome::ReceiveTaskPanicked);
+@@ -3170,18 +3188,28 @@ impl Outgoing {
+     /// at once instead of holding its uni-stream credit (and, for a blocked
+     /// write, the connection's flow-control credit).
+     async fn race<F: Future>(&mut self, fut: F) -> Result<F::Output, QuicSendError> {
++        // Biased: an unbiased select takes its first arm from tokio's runtime RNG, which a
++        // simulation does not seed (see `every_quic_select_is_biased`). The peer's stop first, as
++        // the control arm: a stopped stream is reset at once rather than after one more write. One
++        // turn per call, so the work cannot be starved by it (a stop ends the stream).
++        // Cancellation: `fut` is dropped when the stop wins, as before.
+         tokio::select! {
+-            out = fut => Ok(out),
++            biased;
+             stopped = &mut self.stopped => Err(self.stopped_early(stopped)),
++            out = fut => Ok(out),
+         }
+     }
+ 
+     async fn write_all(&mut self, buf: &[u8]) -> Result<(), QuicSendError> {
+         let Self { send, stopped, .. } = self;
+         let send = send.as_mut().ok_or(QuicSendError::Closed)?;
++        // Biased (an unbiased select takes its first arm from tokio's runtime RNG, which a
++        // simulation does not seed): the stop first, as in [`Self::race`]. Cancellation: quinn's
++        // `write_all` may have buffered part of `buf`; the stream is ended by the stop anyway.
+         let written = tokio::select! {
+-            written = send.write_all(buf) => written,
++            biased;
+             result = stopped => return Err(self.stopped_early(result)),
++            writte
+```
+
+**File**: `crates/core/src/transport/quic/path/inbound.rs` (modified, +260/-7)
+```diff
+@@ -628,30 +628,66 @@ pub(in crate::transport::quic) async fn receive<T: TimeSource>(
+     // peer's stream grant.
+     let mut refusal_close: Option<std::pin::Pin<Box<dyn std::future::Future<Output = ()> + Send>>> =
+         None;
++    let mut turns = ReceiveTurns::default();
+     loop {
+         if refusal_close.is_none() && receiver.refused_data.load(Ordering::Relaxed) {
+             refusal_close = Some(receiver.time.sleep(REFUSAL_CLOSE_DELAY));
+         }
++        // The cap that keeps the busy arms from starving send progress (see
++        // the order below): after `SENDING_TURN_AFTER` accept or reader turns
++        // in a row, send progress is checked first, once, whatever else is
++        // ready ([`take_due_send_progress`]).
++        let took = std::future::poll_fn(|cx| {
++            std::task::Poll::Ready(take_due_send_progress(
++                &mut turns,
++                sending.as_mut(),
++                cx,
++                || evaluate_send_progress(&meter, &receiver),
++                || send_progress(&meter),
++            ))
++        })
++        .await;
++        if took {
++            continue;
++        }
+         #[cfg(test)]
+         receiver
+             .readers_peak
+             .fetch_max(readers.len(), Ordering::Relaxed);
++        // Biased, in a fixed order: unbiased, tokio picks the first arm from
++        // its runtime RNG, which a simulation does not seed, so a seed did not
++        // fix the order of this path's work and runs diverged.
++        // Order, and why no arm starves (reasoned from the bounds below, not
++        // measured under load):
++        // 1. The refusal close: one-shot (it disarms itself), so it can take
++        //    at most one turn.
++        // 2. Accepting a stream: ready only while the peer has opened streams
++        //    not yet accepted, which its stream limit bounds (`MAX_UNI_STREAMS`,
++        //    64, plus whatever a limit raise grants a round trip later).
++        // 3. A reader finishing: ready at most once per accepted stream.
++        // Arms 2 and 3 refill each other: a finished reader returns stream
++        // credit, which lets the peer open another stream. Under sustained
++        // small-stream traffic they can stay ready on every turn, so they
++        // alone are not bounded; `turns` caps them (above).
++        // 4. Send progress (window evaluation): last, as the one arm whose
++        //    readiness this loop does not bound (every send re-arms it). It
++        //    runs when the arms above are pending, and at least once every
++        //    `SENDING_TURN_AFTER` busy turns through the cap.
++        // Cancellation: `accept` and `sending` are pinned outside the loop and
++        // kept across iterations, so an arm that loses a turn loses nothing;
++        // `readers` is a `FuturesUnordered` polled in place.
+         tokio::select! {
++            biased;
+             // The precondition makes this arm run only while a close is armed,
+             // and `select!` evaluates it before polling the arm, so the
+             // `expect` cannot fire.
+             () = async { refusal_close.as_mut().expect("the precondition checks it is armed").await }, if refusal_close.is_some() => {
+                 refusal_close = Some(Box::pin(std::future::pending()));
+                 receiver.close_refusing_data();
+             }
+-            () = &mut sending => {
+-                if let Some(meter) = &meter {
+-                    meter.maybe_evaluate(receiver.time.now_nanos());
+-                }
+-                sending.set(send_progress(&meter));
+-            }
+             accepted = &mut accept => match accepted {
+                 Ok(recv) => {
++                    turns.busy();
+                     let ticket = receiver.stream_limit.open();
+                     readers.push(read_one(recv, receiver.clone(), ticket));
+                     receiver.stats.node().record_streams_open(
+@@ -665,12 +701,78 @@ pub(in crate::transport::quic) async fn receive<T: TimeSource>(
+                     break;
+                 }
+             },
+-            Some(()) = readers.next(), if !readers.is_empty() => {}
++            Some(()) = readers.next(), if !readers.is_empty() => turns.busy(),
++            () = &mut sending => {
++                evaluate_send_progress(&meter, &receiver);
++                sending.set(send_progress(&meter));
++                turns.sending_ran();
++            }
+         }
+     }
+     while readers.next().await.is_some() {}
  }
  
--fn verify_checksum(file_path: &Path, expected_hash: &str) -> Result<()> {
-+pub(super) fn verify_checksum(file_path: &Path, expected_hash: &str) -> Result<()> {
-     use sha2::{Digest, Sha256};
-     use std::io::Read;
- 
-@@ -2202,6 +2225,15 @@ pub(super) async fn download_file(
-     result
- }
- 
-+/// Download a release archi
++/// Accept or reader turns in a row after which [`receive`] gives send
++/// progress a turn first. Each busy turn is one stream accepted or finished,
++/// so a window evaluation waits at most this many streams.
++const SENDING_TURN_AFTER: u32 = 32;
++
++/// Counts [`receive`]'s busy turns (an accept or a finished reader) since
++/// send progress last had a turn, so the busy arms cannot starve it.
++#[derive(Debug, Default)]
++struct ReceiveTurns {
++    busy_since_sending: u32,
++}
++
++impl ReceiveTurns {
++  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6511** (2026-12-02): perf(transport): make PeerConnection::recv idle timers event-driven (@sanity)
+- **PR #6509** (2026-12-02): fix(quic): bias every select on the QUIC path so a simulation seed is deterministic (@sanity)
 - **PR #6508** (2026-12-02): fix(installer): verify signature and checksum before installing fdev (@sanity)
 - **PR #6507** (2026-12-02): test(sim): read convergence from node stores in every simulation runner (@sanity)
 - **PR #6506** (2026-12-02): feat(telemetry): attribute operation stream bytes and retransmit bytes (#6171) (@sanity)
 - **PR #6505** (2026-12-02): chore(release): raise min-compatible-version floor to 0.2.157 (@sanity)
-- **PR #6504** (2026-12-02): fix(util): remove unsound dead CachingSystemTimeSrc (@sanity)
-- **PR #6503** (2026-12-02): fix(docker): build gateway image from verified release as non-root (@sanity)
 
 ---
 
@@ -2073,23 +2332,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. installer): verify signature and checksum before installing fdev
+## X. quic): bias every select on the QUIC path so a simulation seed is deterministic
 
 **RULE**:
-When implementing operations in `crates/core/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/transport.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7793a397`: installer): verify signature and checksum before installing fdev. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fc1ad62b`: quic): bias every select on the QUIC path so a simulation seed is deterministic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/transport.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Cross-platform tests for Windows setup_wizard::installer zip extraction and
-# signature/checksum verification (production dep stays Windows-only above).
-zip = { workspace = true }
+- NEVER add an unbiased `select!` on the QUIC path (`transport/quic/`, `quic.rs`, `connection_handler.rs`): an unbiased select takes its first arm from tokio's runtime RNG, which simulations do not seed, so one seed took different paths (#6509). Use `biased;` and state arm order, starvation and cancellation safety at the site. `every_quic_select_is_biased` enforces it and pins the site count per file (`EXPECTED_SELECT_SITES`; update it with a deliberate change). Same-seed traces with native connects on: `test_same_seed_same_trace_with_native_connects`.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2099,7 +2356,7 @@ zip = { workspace = true }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7793a397` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fc1ad62b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

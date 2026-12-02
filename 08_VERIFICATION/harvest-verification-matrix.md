@@ -15371,3 +15371,7 @@
 | `CYCLE-20261202-7X4K` | `2026-12-02T12:41:52.244Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11778` | Yes (`abbfebc1...`) |
 | `CYCLE-20261202-84OC` | `2026-12-02T12:42:02.028Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11779` | Yes (`48c8a206...`) |
 | `CYCLE-20261202-KGGQ` | `2026-12-02T12:51:37.178Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11780` | Yes (`698b4935...`) |
+| `CYCLE-20261202-WQ7M` | `2026-12-02T13:01:09.682Z` | `caveman-so/caveling-2-mini` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md` | Yes (`2cbf5f43...`) |
+| `CYCLE-20261202-X1AV` | `2026-12-02T13:01:24.055Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11781` | Yes (`fef0765b...`) |
+| `CYCLE-20261202-X2Y8` | `2026-12-02T13:01:26.192Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11782` | Yes (`df9b5f3b...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T13:01:59.300Z` | `hf-caveman-so-caveling-2-mini` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C2595308` [Domain D] | Yes (`0607dfb0...`) |

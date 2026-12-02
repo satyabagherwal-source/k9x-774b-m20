@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T12:51:47.156Z",
+  "last_updated": "2026-12-02T13:02:01.977Z",
   "directives": [
     {
       "id": "CD-001",
@@ -94361,6 +94361,48 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BEF5F1-bump-version-number.md",
       "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-XTHK",
+      "directive_title": "Stop the workload Timeline tab crashing when you pick a second event",
+      "source_repo": "skyhook-io-radar-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XTHK-stop-the-workload-timeline-tab-crashing-when-you-pick-a-second-event.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-X368",
+      "directive_title": "bias every select on the QUIC path so a simulation seed is deterministic",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "b51284ea",
+      "staged_file": "11_INBOX/candidate-directives/CD-X368-bias-every-select-on-the-quic-path-so-a-simulation-seed-is-deterministic.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-826916",
+      "directive_title": "Stop the workload Timeline tab crashing when you pick a second event",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "skyhook-io-radar",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-826916-stop-the-workload-timeline-tab-crashing-.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-XUJV",
+      "directive_title": "quic): bias every select on the QUIC path so a simulation seed is deterministic",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-XUJV-quic-bias-every-select-on-the-quic-path-so-a-simulation-seed-is-deterministic.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T12:51:47.623Z",
-  "total_verified_learnings": 9188,
+  "last_updated": "2026-12-02T13:02:02.486Z",
+  "total_verified_learnings": 9189,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29062,
+  "total_items": 29070,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "c51cb93c",
-      "content_hash": "9c811b2ad68705be22dcbae5b020b32cedadbfd9072acc7c85f71b2397bbfa76",
+      "source_version": "b51284ea",
+      "content_hash": "c89ea96652fa95fd489be008b70c27107961ff9cfd314e28302b9e692f63303d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T07:22:36.022Z"
+      "persisted_at": "2026-12-02T13:01:26.727Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "c51cb93c",
-      "content_hash": "892274dd345b9e1936900b515839d60ac76be10843c05fb452bed8d2c75f914c",
+      "source_version": "b51284ea",
+      "content_hash": "cde92e436d833cc057ad3825fc58a92a99583adaaa6e762c0fcee2662290c04b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:22:36.237Z"
+      "persisted_at": "2026-12-02T13:01:26.960Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114754,9 +114754,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "901fd9cb184ebfd4d5e318892692031a882b5b72e15389aac5043bcfd7fcf575",
+      "content_hash": "9c92d43c3113238d633659c525b42f25240016d94db03ecbed26b74f9c35c1ce",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T07:22:40.377Z"
+      "persisted_at": "2026-12-02T13:02:02.229Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114766,9 +114766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "92fbaceec1fb5d7d6179d8d0fc7a63365e64ad7c6fca638d39f1b58a4148b44e",
+      "content_hash": "bf5c0ebc30eb1e959962996d2099208e2b2c64b1b8b917a0dc60a435b575d7fc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:22:40.595Z"
+      "persisted_at": "2026-12-02T13:02:02.486Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -222156,8 +222156,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "c51cb93c",
-      "content_hash": "b0e1748139d502acb6e08f065f6b286df78f42c06869efbe760188df462cac86",
+      "source_version": "b51284ea",
+      "content_hash": "df9b5f3b6f345b93402e1761459a92e1f9d8e375e7c02b959360157b2c6dd18f",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -222460,6 +222460,11 @@
           "number": 11730,
           "title": "verify signature and checksum before installing fdev",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11782,
+          "title": "bias every select on the QUIC path so a simulation seed is deterministic",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222467,7 +222472,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T07:22:35.249Z",
+      "verified_at": "2026-12-02T13:01:25.900Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232192,8 +232197,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "e9c1ef9f",
-      "content_hash": "e6186325123331eb837ede35a80f70909f2f77c17861349933eef3b5401152a6",
+      "source_version": "c16220c5",
+      "content_hash": "fef0765b6e19b6d40289658f03bc89b01aaf082ae7aa7129781e135d7c5328f2",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -232281,6 +232286,11 @@
           "number": 11618,
           "title": "Keep overflowing corridor labels off the labels that fit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11781,
+          "title": "Stop the workload Timeline tab crashing when you pick a second event",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232288,7 +232298,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T18:11:15.327Z",
+      "verified_at": "2026-12-02T13:01:23.765Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232342,10 +232352,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "e9c1ef9f",
-      "content_hash": "6825d287bf5e781b4df4434760ed157273361a8c9ebb583ef81b7a6618b75934",
+      "source_version": "c16220c5",
+      "content_hash": "712e90130d031394880b9f6c5de62f4d6bec5cbafa2468fc4538083e001abae5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T18:11:16.341Z"
+      "persisted_at": "2026-12-02T13:01:25.062Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -232391,9 +232401,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd5f9f0a2b1f66bbb7234ac4de682ad6193f5a39b2b66e3ea791872b9fa0994d",
+      "content_hash": "718a844fd50751548fafec9ed8c7696a4e51eaa31fc9ebc13a0cf085a338ac85",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T18:11:20.633Z"
+      "persisted_at": "2026-12-02T13:02:01.348Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -317727,10 +317737,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-skyhook-io-radar-research-knowledge-intelligence-skyhook-io-radar-core-invariant.md",
       "title": "Research & Knowledge Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "e9c1ef9f",
-      "content_hash": "e5d03bd41a46ec3fc5e6f26e788453fe11df27724febdea46641ebe5205d4adf",
+      "source_version": "c16220c5",
+      "content_hash": "59af85afddf425ad1bc593a8ceedd6557b3d54ed5314982a72efd1b5600e6a42",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T18:11:16.107Z"
+      "persisted_at": "2026-12-02T13:01:24.607Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar",
@@ -317739,10 +317749,10 @@
       "relative_path": "12_DECISIONS/ADR-skyhook-io-radar-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "f7efd90e",
-      "content_hash": "b5c88ec33bec41487d3292738c9009913dc5754dea6b33f29ede7a0e6c73d6f4",
+      "source_version": "c16220c5",
+      "content_hash": "d2fb870cbc0628524a73d3eaba432a660788322bbe7df63e0913aa7c23a8e4cd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-24T20:04:23.729Z"
+      "persisted_at": "2026-12-02T13:01:24.844Z"
     },
     "candidate_directive-docs-update-user-guides-for-appports-2-3-1": {
       "item_id": "candidate_directive-docs-update-user-guides-for-appports-2-3-1",
@@ -317764,9 +317774,9 @@
       "title": "Research & Knowledge Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "53a18e676c68ef96a6aa4a58b729a1417f8c3415b2e9bb518291790f324fd663",
+      "content_hash": "7390a5e93e2ecabe3d43b4607f62853696a73e2fbb571eb923cc9434fdba5825",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T18:11:20.425Z"
+      "persisted_at": "2026-12-02T13:02:00.851Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar-learnings",
@@ -317776,9 +317786,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "35ac5403e05461a5ba4d413db9d0dcaa62b0bb19d9f449347373461721561aad",
+      "content_hash": "289dd5011ab1018050f9bc6157607f6b63da473f35a71fc2f7e8037afd494616",
       "domain_letter": "D",
-      "persisted_at": "2026-11-24T20:04:29.191Z"
+      "persisted_at": "2026-12-02T13:02:01.113Z"
     },
     "rule-9649": {
       "learning_id": "rule-9649",
@@ -401510,6 +401520,121 @@
       "content_hash": "eeddf8115334808ae49053ce89bc70f123c5cdf31ed8d4b891159a573c3a9c7d",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T12:51:44.848Z"
+    },
+    "learn-huggingface-caveman-so-caveling-2-mini": {
+      "learning_id": "learn-huggingface-caveman-so-caveling-2-mini",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "caveman-so/caveling-2-mini",
+      "repository": "caveman-so/caveling-2-mini",
+      "slug": "hf-caveman-so-caveling-2-mini",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/caveman-so/caveling-2-mini",
+      "source_version": "hf-caveman-so-caveling-2-mini",
+      "content_hash": "2cbf5f43513e26d521522d88e3138fe60baee8109ad8c76746754aa38c2272ba",
+      "dossier_path": "07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-02T13:01:09.376Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-caveman-so-caveling-2-mini-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-caveman-so-caveling-2-mini-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-caveman-so-caveling-2-mini-research-knowledge-intelligence-caveman-so-cavelin.md",
+      "title": "Research & Knowledge Intelligence: caveman-so/caveling-2-mini Core Invariants",
+      "repository": "caveman-so/caveling-2-mini",
+      "source_version": "hf-caveman-so-caveling-2-mini",
+      "content_hash": "fd75b2e0771a6208cea38dc08f27f6123fd029c34083ab8711234913f1e7a3de",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T13:01:09.956Z"
+    },
+    "rule-11781": {
+      "learning_id": "rule-11781",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11781,
+      "title": "Stop the workload Timeline tab crashing when you pick a second event",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "c16220c5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T13:01:23.765Z"
+    },
+    "candidate_directive-stop-the-workload-timeline-tab-crashing-when-you-pick-a-second-event": {
+      "item_id": "candidate_directive-stop-the-workload-timeline-tab-crashing-when-you-pick-a-second-event",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XTHK-stop-the-workload-timeline-tab-crashing-when-you-pick-a-second-event.md",
+      "title": "Stop the workload Timeline tab crashing when you pick a second event",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad6b526d6518f6568b41ccb5c9cf905ae90e996bf692363a678dfb7884b7863e",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T13:02:00.597Z"
+    },
+    "rule-11782": {
+      "learning_id": "rule-11782",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11782,
+      "title": "bias every select on the QUIC path so a simulation seed is deterministic",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "b51284ea",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T13:01:25.900Z"
+    },
+    "candidate_directive-bias-every-select-on-the-quic-path-so-a-simulation-seed-is-deterministic": {
+      "item_id": "candidate_directive-bias-every-select-on-the-quic-path-so-a-simulation-seed-is-deterministic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X368-bias-every-select-on-the-quic-path-so-a-simulation-seed-is-deterministic.md",
+      "title": "bias every select on the QUIC path so a simulation seed is deterministic",
+      "repository": "freenet/freenet-core",
+      "source_version": "b51284ea",
+      "content_hash": "4413525648fdd5927e61f51ada2e4398b54beab60033836d8e18b7ba39feafdd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T13:01:26.485Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-caveman-so-caveling-2-mini-learnings-core-inv": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-caveman-so-caveling-2-mini-learnings-core-inv",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-caveman-so-caveling-2-mini-learnings-research-knowledge-intelligence-hf-cavem.md",
+      "title": "Research & Knowledge Intelligence: hf-caveman-so-caveling-2-mini-learnings Core Invariants",
+      "repository": "hf-caveman-so-caveling-2-mini-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b7f77fb312c33613693e4b696c68c2bae33a1aa79f3dc511a1bf77b4787e3b20",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T13:01:59.716Z"
+    },
+    "candidate_directive-quic-bias-every-select-on-the-quic-path-so-a-simulation-seed-is-deterministic": {
+      "item_id": "candidate_directive-quic-bias-every-select-on-the-quic-path-so-a-simulation-seed-is-deterministic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XUJV-quic-bias-every-select-on-the-quic-path-so-a-simulation-seed-is-deterministic.md",
+      "title": "quic): bias every select on the QUIC path so a simulation seed is deterministic",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e60f1ebb995d3c7bab2c7e2d20250303ae4f85ad37c1406f9262fbbbcdddade",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T13:02:01.977Z"
     }
   },
   "ai-builder-brain": {

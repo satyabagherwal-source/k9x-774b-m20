@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T12:51:44.487Z",
+  "updated_at": "2026-12-02T13:01:59.361Z",
   "stats": {
-    "total_discovered": 12955,
-    "approved_pending_harvest": 12299,
+    "total_discovered": 12956,
+    "approved_pending_harvest": 12300,
     "harvested_count": 0,
     "rejected_count": 656,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12343,
+      "COMMUNITY_AND_EXPERT": 12344,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 175,
       "ENGINEERING_BLOGS": 7,
@@ -280448,6 +280448,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/apache-maka-learnings.md",
         "fileName": "apache-maka-learnings.md"
+      }
+    },
+    "SRC-AC6CCA52203C": {
+      "id": "SRC-AC6CCA52203C",
+      "url": "https://huggingface.co/caveman-so/caveling-2-mini",
+      "title": "https://huggingface.co/caveman-so/caveling-2-mini",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T13:01:59.361Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-caveman-so-caveling-2-mini-learnings.md",
+        "fileName": "hf-caveman-so-caveling-2-mini-learnings.md"
       }
     }
   }
