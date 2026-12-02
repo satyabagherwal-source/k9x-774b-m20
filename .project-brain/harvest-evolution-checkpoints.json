@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T11:45:50.628Z",
+  "last_updated": "2026-12-02T11:56:06.130Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T03:15:48.355Z",
@@ -733,7 +733,7 @@
       "staged_for_review": 0
     },
     "momenbasel-puremac-learnings.md": {
-      "processed_at": "2026-12-01T02:12:03.566Z",
+      "processed_at": "2026-12-02T11:56:05.468Z",
       "promoted_canonical": 1,
       "staged_for_review": 0
     },
@@ -1853,7 +1853,7 @@
       "staged_for_review": 1
     },
     "tuist-tuist-learnings.md": {
-      "processed_at": "2026-12-01T01:43:06.332Z",
+      "processed_at": "2026-12-02T11:55:31.831Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2893,7 +2893,7 @@
       "staged_for_review": 0
     },
     "hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md": {
-      "processed_at": "2026-12-01T02:02:13.629Z",
+      "processed_at": "2026-12-02T11:55:32.865Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4238,7 +4238,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6864,
-  "total_canonical_promoted": 674,
-  "total_staged_for_review": 5120
+  "total_dossiers_evaluated": 6867,
+  "total_canonical_promoted": 675,
+  "total_staged_for_review": 5121
 }

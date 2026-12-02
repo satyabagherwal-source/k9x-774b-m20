@@ -1695,8 +1695,8 @@
     "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
     "sourceVersion": "hf-deepseek-ai-deepseek-v4.1-flash-1017",
     "license": "Open-Source",
-    "contentHash": "68693fe500e4f392cb33cedf1d07d4bb68daabbbbc29a40e1a063d53ba0543b1",
-    "lastHarvestedAt": "2026-12-01T02:02:00.729Z",
+    "contentHash": "c3d7b3d76447567fed6f9de34cf6bcd20a73f9c8d4efb46185bf8ab5bb79e743",
+    "lastHarvestedAt": "2026-12-02T11:55:13.586Z",
     "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017"
   },
   "tw93-pake": {
@@ -2973,10 +2973,10 @@
     "repository": "beclab/Olares",
     "platform": "github",
     "sourceUrl": "https://github.com/beclab/Olares",
-    "sourceVersion": "139712ff",
+    "sourceVersion": "f9075b79",
     "license": "AGPL-3.0",
-    "contentHash": "6ac1bdadabbf47d0742d02ad750ecf9cf1a9683e120b4c157b4bba2251df21ba",
-    "lastHarvestedAt": "2026-12-01T17:10:48.562Z",
+    "contentHash": "7f86e4c659874914e2fac3956c27cf49149c6f627327255baed147fa3e1612c3",
+    "lastHarvestedAt": "2026-12-02T11:55:24.564Z",
     "learningId": "learn-github-beclab-olares"
   },
   "cryfs-cryfs": {
@@ -7613,10 +7613,10 @@
     "repository": "infiniflow/infinity",
     "platform": "github",
     "sourceUrl": "https://github.com/infiniflow/infinity",
-    "sourceVersion": "dc308a67",
+    "sourceVersion": "d2cd0dad",
     "license": "Apache-2.0",
-    "contentHash": "6a57b857ca8e091acb4a58d312ef0a354e83aaffc3305a152f862138e29460fc",
-    "lastHarvestedAt": "2026-12-01T15:48:11.329Z",
+    "contentHash": "c42dc7cf724559ed4d0fec222a91dcbaf5d8fe9bb80ee4b220c04ba25e5f8905",
+    "lastHarvestedAt": "2026-12-02T11:55:28.142Z",
     "learningId": "learn-github-infiniflow-infinity"
   },
   "astral-sh-ruff": {
@@ -8003,10 +8003,10 @@
     "repository": "momenbasel/PureMac",
     "platform": "github",
     "sourceUrl": "https://github.com/momenbasel/PureMac",
-    "sourceVersion": "fe585b31",
+    "sourceVersion": "faba1cdb",
     "license": "MIT",
-    "contentHash": "cbdf931615a2e4b3d6b1aae003d304004504ebbb97e3ee28cebdff9cd9bf47e7",
-    "lastHarvestedAt": "2026-12-01T02:11:17.509Z",
+    "contentHash": "5e57aee25038e211288d7fa15930d9fbf0320be9308f28db67559d1d10d1fd00",
+    "lastHarvestedAt": "2026-12-02T11:55:19.731Z",
     "learningId": "learn-github-momenbasel-puremac"
   },
   "nalexn-clean-architecture-swiftui": {
@@ -12453,10 +12453,10 @@
     "repository": "tuist/tuist",
     "platform": "github",
     "sourceUrl": "https://github.com/tuist/tuist",
-    "sourceVersion": "8411e4a1",
+    "sourceVersion": "967648c6",
     "license": "NOASSERTION",
-    "contentHash": "b5a1c132335a3b67eaed653497577957ac2f7021ec096f6e56e4436c54a98bb4",
-    "lastHarvestedAt": "2026-12-01T01:42:51.042Z",
+    "contentHash": "6770248d1e693114addef470d685fa95b141b843fc639ca4c1b0facf0bc8ebe9",
+    "lastHarvestedAt": "2026-12-02T11:55:17.174Z",
     "learningId": "learn-github-tuist-tuist"
   },
   "mixelpixx-kicad-mcp-server": {

@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-GSA3",
-    "timestamp": "2026-12-01T00:25:15.819Z",
-    "repository": "meta/folly",
-    "learningId": "learn-github-meta-folly",
-    "contentHash": "9eee8bb06da447109fb089020406f380d97d562f2a9543ed9849950540d62148",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-H080",
-    "timestamp": "2026-12-01T00:25:26.112Z",
-    "repository": "SeaQL/sea-orm",
-    "learningId": "learn-github-seaql-sea-orm",
-    "contentHash": "301014022e64ddc8f4267ba0f2c3c5d9838bde020f33b7678128b70c09873412",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-SNP8",
-    "timestamp": "2026-12-01T00:34:29.756Z",
-    "repository": "LiquidAI/LFM2.5-24B-A2B-GGUF",
-    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
-    "contentHash": "187362a7c81dab04e1ec9885114c592ee6315c894906dd1ec7491e2a33543e63",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-SP56",
-    "timestamp": "2026-12-01T00:34:31.626Z",
-    "repository": "google/tcmalloc",
-    "learningId": "learn-github-google-tcmalloc",
-    "contentHash": "c65b7700ed11502002554e8322418275d877b557eac76358e04101a7bed681e5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-SWHE",
-    "timestamp": "2026-12-01T00:34:41.138Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "b400cce3663d88c2f8c1c7b1b4e7189b129da08a033e9cc9cf0b96395b40ac24",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-5RVW",
     "timestamp": "2026-12-01T00:44:41.708Z",
     "repository": "black-forest-labs/flux-3-image-klein",
@@ -7490,6 +7415,81 @@
     "repository": "yyjeqhc/webcodex",
     "learningId": "learn-github-yyjeqhc-webcodex",
     "contentHash": "2d8b6a053920e121e2f18f7e320a2660261efc001a8f7ca3d3363051f75e166a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-JXNW",
+    "timestamp": "2026-12-02T11:55:13.580Z",
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash-1017",
+    "contentHash": "c3d7b3d76447567fed6f9de34cf6bcd20a73f9c8d4efb46185bf8ab5bb79e743",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-K0FK",
+    "timestamp": "2026-12-02T11:55:17.168Z",
+    "repository": "tuist/tuist",
+    "learningId": "learn-github-tuist-tuist",
+    "contentHash": "6770248d1e693114addef470d685fa95b141b843fc639ca4c1b0facf0bc8ebe9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-K2EL",
+    "timestamp": "2026-12-02T11:55:19.725Z",
+    "repository": "momenbasel/PureMac",
+    "learningId": "learn-github-momenbasel-puremac",
+    "contentHash": "5e57aee25038e211288d7fa15930d9fbf0320be9308f28db67559d1d10d1fd00",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-K64V",
+    "timestamp": "2026-12-02T11:55:24.559Z",
+    "repository": "beclab/Olares",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "7f86e4c659874914e2fac3956c27cf49149c6f627327255baed147fa3e1612c3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-K8W9",
+    "timestamp": "2026-12-02T11:55:28.137Z",
+    "repository": "infiniflow/infinity",
+    "learningId": "learn-github-infiniflow-infinity",
+    "contentHash": "c42dc7cf724559ed4d0fec222a91dcbaf5d8fe9bb80ee4b220c04ba25e5f8905",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

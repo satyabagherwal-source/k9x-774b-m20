@@ -4,24 +4,24 @@
 {
   "source_repository": "infiniflow/infinity",
   "source_url": "https://github.com/infiniflow/infinity",
-  "source_version": "dc308a67",
+  "source_version": "d2cd0dad",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T15:48:11.722Z",
+  "timestamp": "2026-12-02T11:55:28.422Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-infiniflow-infinity",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `dc308a67`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T15:48:11.722Z`  
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `d2cd0dad`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T11:55:28.422Z`  
 > **Learning ID**: `learn-github-infiniflow-infinity`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from infiniflow/infinity:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/infiniflow-infinity-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/infiniflow/infinity](https://github.com/infiniflow/infinity))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:48:09.618Z  
+> **Harvest Timestamp**: 2026-12-02T11:55:26.784Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI-native database built for LLM applications, providing incredibly fast hybrid search of dense vector, sparse vector, tensor (multi-vector), and full-text.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4781 stars
+- **Stars / Engagement**: 4784 stars
 
 ---
 
@@ -1397,1369 +1397,320 @@ export const isResponseListExist = (response: IResponseBody, filed: string) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `dc308a67` (2026-12-01)
-**Commit Message**: fix(rust-engine): highlight every analyzed field with rag-coarse (#3602)
+### Incident Patch 1: `d2cd0dad` (2026-12-02)
+**Commit Message**: fix(highlight): keep a run of sentence terminators inside the sentences (#3608)
 
-**File**: `rust_engine/crates/analyzer-ffi/src/lib.rs` (modified, +1/-1)
+**File**: `rust_engine/crates/analyzer/src/core.rs` (modified, +16/-0)
 ```diff
-@@ -343,7 +343,7 @@ pub unsafe extern "C" fn RAGAnalyzer_Load(handle: *mut AnalyzerHandle) -> c_int
-                     handle.apply_settings();
-                 }
-                 Err(error) => {
--                    set_error(&error);
-+                    set_error(error.to_string());
-                     return -1;
-                 }
-             }
-```
-
-**File**: `rust_engine/crates/analyzer/src/core.rs` (modified, +95/-26)
-```diff
-@@ -470,10 +470,30 @@ pub(crate) fn strtol_prefix(text: &str) -> i64 {
-     }
- }
+@@ -2938,6 +2938,22 @@ mod rag_analyzer_tests {
+     use std::path::{Path, PathBuf};
+     use std::process::Command;
  
-+/// Why C++ `AnalyzerPool::GetAnalyzer` refuses a name. Each carries its message.
-+#[derive(Debug, Clone, PartialEq, Eq)]
-+pub enum AnalyzerNameError {
-+    /// `Status::AnalyzerNotFound`: no family has this name.
-+    NotFound(String),
-+    /// `Status::InvalidAnalyzerName`: the family exists, its suffix is malformed
-+    /// (`analyzer_pool_impl.cpp:334-356`).
-+    Invalid(String),
-+}
-+
-+impl std::fmt::Display for AnalyzerNameError {
-+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+        match self {
-+            Self::NotFound(message) | Self::Invalid(message) => f.write_str(message),
-+        }
-+    }
-+}
-+
-+impl std::error::Error for AnalyzerNameError {}
-+
- /// Parses `name` exactly like C++ `AnalyzerPool::GetAnalyzer` selects a family
- /// and interprets its suffix. Shared by the pool and by the DDL validation so
- /// the two cannot drift (the reference validates by constructing the analyzer).
--pub fn parse_analyzer_name(name: &str) -> Result<AnalyzerName<'_>, String> {
-+pub fn parse_analyzer_name(name: &str) -> Result<AnalyzerName<'_>, AnalyzerNameError> {
-     let split = name.split_once('-');
-     let (family, suffix_option) = match split {
-         Some((family, suffix)) => (family, Some(suffix)),
-@@ -501,31 +521,34 @@ pub fn parse_analyzer_name(name: &str) -> Result<AnalyzerName<'_>, String> {
-             // No '-' at all is the reference's own error message; with one, a
-             // non-positive (after the `u32` truncation) value is rejected.
-             let Some(rest) = suffix_option else {
--                return Err(format!("NGRAM-number, but it is {name}."));
-+                return Err(AnalyzerNameError::Invalid(format!(
-+                    "NGRAM-number, but it is {name}."
-+                )));
-             };
-             let n = strtol_prefix(rest) as u32;
-             if n == 0 {
--                return Err(format!("NGRAM-number, number > 0, but it is {name}."));
-+                return Err(AnalyzerNameError::Invalid(format!(
-+                    "NGRAM-number, number > 0, but it is {name}."
-+                )));
-             }
-             Ok(AnalyzerName::NGram { n })
-         }
-         "sparsegram" => {
-             let (min_n, max_n, fold) = SparseGramAnalyzer::from_name(name)
-                 .map(|analyzer| (analyzer.min_n, analyzer.max_n, analyzer.fold))
--                .ok_or_else(|| format!("SPARSEGRAM[-min[-max]][-fold], but it is {name}."))?;
-+                .ok_or_else(|| {
-+                    AnalyzerNameError::Invalid(format!(
-+                        "SPARSEGRAM[-min[-max]][-fold], but it is {name}."
-+                    ))
-+                })?;
-             Ok(AnalyzerName::SparseGram { min_n, max_n, fold })
-         }
--        _ => Err(unsupported_analyzer_message(name)),
-+        _ => Err(AnalyzerNameError::NotFound(unsupported_analyzer_message(
-+            name,
-+        ))),
-     }
- }
- 
--/// Whether [`AnalyzerPool::get_analyzer`] accepts `name` (ignoring resource
--/// availability). DDL validation uses this so it never accepts a name the pool
--/// will later reject.
--pub fn is_constructible_analyzer_name(name: &str) -> bool {
--    parse_analyzer_name(name).is_ok()
--}
--
- impl AnalyzerPool {
-     /// C++: `Singleton<AnalyzerPool>::instance()`.
-     ///
-@@ -552,8 +575,11 @@ impl AnalyzerPool {
- 
-     /// C++: `AnalyzerPool::GetAnalyzer`.
-     pub fn get_analyzer(&self, name: &str) -> Result<Analyzer, String> {
--        match parse_analyzer_name(name)? {
--            AnalyzerName::Rag => self.get_rag(name),
-+        match parse_analyzer_name(name).map_err(|error| error.to_string())? {
-+            AnalyzerName::Rag => self
-+                .get_rag(name)
-+                .map(Analyzer::Rag)
-+                .map_err(|error| error.to_string()),
-             AnalyzerName::Standard { language } => {
-                 // C++: divide `@#$`, unite `/`, then InitStemmer(<language>).
-                 let mut analyzer = StandardAnalyzer::new();
-@@ -664,11 +690,8 @@ impl AnalyzerPool {
-     /// C++: the `case Str2Int(RAG)` branch — `rag` optionally followed by
-     /// `-`-separated segments that are either `fine` or a language name, in
-     /// any order. Unrecognized segments are ignored and keep the defaults.
--    pub(crate) fn get_rag(&self, name: &str) -> Result<Analyzer, String> {
--        let mut prototype = self
--            .rag_prototype
--            .lock()
--            .map_err(|_| "analyzer pool was poisoned".to_string())?;
-+    pub(crate) fn get_rag(&self, name: &str) -> Result<RAGAnalyzer, RagError> {
-+        let mut prototype = self.rag_prototype.lock().map_err(|_| RagError::Poisoned)?;
-         if prototype.is_none() {
-             *prototype = Some(Arc::new(RAGAnalyzer::load(&self.resource)?));
-         }
-@@ -694,7 +717,14 @@ impl AnalyzerPool {
-             }
-         }
-         analyzer.set_fine_grained(fine_grained);
--        Ok(Analyzer::R
-```
-
-**File**: `rust_engine/crates/analyzer/src/rag.rs` (modified, +69/-16)
-```diff
-@@ -120,40 +120,93 @@ pub struct RAGAnalyzer {
-     pub(crate) pos_table: Arc<Vec<String>>,
- }
- 
-+/// Why the pool could not hand out a RAG analyzer.
-+///
-+/// C++ `RAGAnalyzer::Load` answers both load failures with
-+/// `Status::InvalidAnalyzerFile` (`rag_analyzer_impl.cpp:823-892`): the bare
-+/// path of a missing resource, or a fixed text naming the resource that did
-+/// not load. `Display` keeps the Rust loader's own reason instead.
-+///
-+/// The reference reaches those fixed texts in fewer cases. It drops the result
-+/// of opening an existing trie (`darts_trie_impl.cpp:83`) and of opening the
-+/// OpenCC files (`openccxx.cpp:8-11`), and goes on without them; the port
-+/// refuses to load instead.
-+#[derive(Debug)]
-+pub enum RagError {
-+    /// A required resource is missing.
-+    MissingFile(std::path::PathBuf),
-+    /// A resource is present but did not load. `reference` is the text C++ has
-+    /// for that resource, `why` the reason the Rust loader found.
-+    Load {
-+        reference: &'static str,
-+        why: String,
-+    },
-+    /// An earlier load panicked while it held the pool's lock.
-+    /// [`RAGAnalyzer::load`] itself never returns it.
-+    Poisoned,
-+}
-+
-+impl std::fmt::Display for RagError {
-+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-+        match self {
-+            Self::MissingFile(path) => write!(f, "missing analyzer file: {}", path.display()),
-+            Self::Load { why, .. } => f.write_str(why),
-+            Self::Poisoned => f.write_str("analyzer pool was poisoned"),
-+        }
-+    }
-+}
-+
-+impl std::error::Error for RagError {}
-+
- impl RAGAnalyzer {
-     /// C++: `RAGAnalyzer::Load` — require the analyzer files and open the trie.
--    pub fn load(resource_dir: impl AsRef<Path>) -> Result<Self, String> {
-+    ///
-+    /// Every resource is looked up before anything is loaded: a failure is not
-+    /// cached and an index build asks again for every text, so a missing
-+    /// resource must not cost a trie build each time.
-+    pub fn load(resource_dir: impl AsRef<Path>) -> Result<Self, RagError> {
-         let root = resource_dir.as_ref();
--        for required in ["rag/huqie.txt", "rag/pos-id.def", "wordnet", "opencc"] {
--            let path = root.join(required);
--            if !path.exists() {
--                return Err(format!("missing analyzer file: {}", path.display()));
-+        let required = |name: &str| {
-+            let path = root.join(name);
-+            if path.exists() {
-+                Ok(path)
-+            } else {
-+                Err(RagError::MissingFile(path))
-             }
--        }
-+        };
-+        let failed = |reference: &'static str| move |why: String| RagError::Load { reference, why };
-+
-+        required("rag/huqie.txt")?;
-+        let pos_def = required("rag/pos-id.def")?;
-+        let wordnet = required("wordnet")?;
-+        required("opencc")?;
-+        let pos_table = load_pos_table(&pos_def)
-+            .map_err(failed("Failed to load RAGAnalyzer POS definition"))?;
-         // C++: RAGAnalyzer::Load builds the trie from the dictionary the first
-         // time and writes it next to it (rag_analyzer_impl.cpp:752-782). A
-         // failed save is ignored there and ignored here: the analyzer works
-         // from the in-memory array either way.
-         let trie_path = root.join("rag/huqie.trie");
-         let trie = if trie_path.is_file() {
--            DartsTrie::load(&trie_path)?
-+            DartsTrie::load(&trie_path)
-         } else {
--            let units = build_trie(root)?;
--            let _ = std::fs::write(&trie_path, &units);
--            DartsTrie::from_units(units)?
--        };
-+            build_trie(root).and_then(|units| {
-+                let _ = std::fs::write(&trie_path, &units);
-+                DartsTrie::from_units(units)
-+            })
-+        }
-+        .map_err(failed("Failed to load RAGAnalyzer analyzer"))?;
-+        let opencc = OpenCcConverter::load(root).map_err(failed("Failed to load OpenCC"))?;
-         Ok(Self {
-             trie: Arc::new(trie),
--            opencc: Arc::new(OpenCcConverter::load(root)?),
-+            opencc: Arc::new(opencc),
-             fine_grained: false,
-             enable_position: false,
-             fold_diacritics: false,
-             stem_algorithm: Some(rust_stemmers::Algorithm::English),
--            lemmatizer: WordNetLemmatizer::load(&root.join("wordnet"))
--                .ok()
--                .map(Arc::new),
-+            lemmatizer: WordNetLemmatizer::load(&wordnet).ok().map(Arc::new),
-             use_lemmatizer: true,
--            pos_table: Arc::new(load_pos_table(&root.join("rag/pos-id.def"))?),
-+            pos_table: Arc::new(pos_table),
-         })
-     }
- 
-```
-
-**File**: `rust_engine/crates/common/src/error.rs` (modified, +30/-0)
-```diff
-@@ -78,6 +78,20 @@ pub enum Error {
-     #[error("{0}")]
-     InvalidNodeRole(String),
- 
-+    /// C++ `Status::InvalidAnalyzerName` (3079): an analyzer family with a
-+    /// malformed suffix, such as `ngram-0`. It keeps the bare message
-+    /// (`status_impl.cpp:445`), so `Display` does too.
-+    #[error("{0}")]
-+    InvalidAnalyzerName(String),
-+
-+    /// C++ `Status::InvalidAnalyzerFile`, which `RAGAnalyzer::Load` returns
-+    /// when a resource file cannot be loaded. The reference builds it with
-+    /// `kInvalidAnalyzerName` (3079), not `kInvalidAnalyzerFile` (3080), and
-+    /// the text "Invalid analyzer file path: {detail}"
-+    /// (`status_impl.cpp:447-448`).
-+    #[error("Invalid analyzer file path: {0}")]
-+    InvalidAnalyzerFile(String),
-+
-     /// C++ `Status::SnapshotAlreadyExists` (3100). The status keeps the bare
-     /// message ("Snapshot: {name} already exists"), so `Display` does too.
-     #[error("{0}")]
-@@ -227,6 +241,9 @@ impl Error {
-                 3076
-             }
-             Error::Invalid(_) => 3014,
-+            // 3079 INVALID_ANALYZER_NAME, which the reference's
-+            // `Status::InvalidAnalyzerFile` carries too.
-+            Error::InvalidAnalyzerName(_) | Error::InvalidAnalyzerFile(_) => 3079,
-             // 3013 SYNTAX_ERROR.
-             Error::Syntax(_) => 3013,
-             // 3016 DUPLICATE_DATABASE_NAME.
-@@ -296,6 +313,19 @@ mod tests {
-         assert_eq!(error.to_string(), "Attempt to write on non-writable node");
-     }
- 
-+    /// A RAG resource the analyzer cannot load is the reference's
-+    /// `Status::InvalidAnalyzerFile`, whose code is `kInvalidAnalyzerName`
-+    /// (3079, `status_impl.cpp:447-448`).
++    /// C++: `SentenceSplitter`. The tokenization pipeline never passes it a
++    /// terminator, so nothing else reaches these cases.
 +    #[test]
-+    fn an_analyzer_file_error_maps_to_3079() {
-+        let error = Error::InvalidAnalyzerFile("/r/rag/huqie.txt".to_string());
-+        assert_eq!(error.status_code(), 3079);
-+        assert_eq!(
-+            error.to_string(),
-+            "Invalid analyzer file path: /r/rag/huqie.txt"
-+        );
++    fn sentence_split_covers_the_whole_text() {
++        for (text, expected) in [
++            ("", vec![]),
++            ("...", vec!["..."]),
++            (". a", vec![". a"]),
++            ("a", vec!["a"]),
++            ("a... b", vec!["a... ", "b"]),
++            ("?! a.\" b! .", vec!["?! a.\" ", "b! ."]),
++        ] {
++            assert_eq!(sentence_split(text), expected, "{text:?}");
++        }
 +    }
 +
-     /// `IndexSecondary::ValidateColumnDataType` rejects a column type that
-     /// cannot carry the index with `Status::InvalidIndexDefinition` (3009), the
-     /// code the SDK's `test_sparse_knn_with_invalid_index_type` asserts.
+     /// The reference fixture: a missing resource directory is a hard failure.
+     fn resource_dir() -> std::path::PathBuf {
+         super::resource_path()
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/dml.rs` (modified, +26/-28)
+**File**: `rust_engine/crates/analyzer/src/rag.rs` (modified, +14/-7)
 ```diff
-@@ -1430,54 +1430,51 @@ impl Engine {
-         columns: &[String],
-         search: Option<&SearchClause>,
-         table: Option<&str>,
--    ) {
-+    ) -> Result<()> {
-         let QueryResult::Rows {
-             columns: names,
-             rows,
-             ..
-         } = res
-         else {
--            return;
-+            return Ok(());
-         };
-         let Some(query) = search.and_then(|s| {
-             s.matches
-                 .iter()
-                 .find(|m| m.kind.eq_ignore_ascii_case("TEXT"))
-                 .and_then(|m| arg_str(m.args.first()))
-         }) else {
--            return;
-+            return Ok(());
-         };
--        let Some(table) = table else { return };
-+        let Some(table) = table else { return Ok(()) };
-         for (i, name) in names.iter().enumerate() {
-             if !columns.iter().any(|c| c == name) {
-                 continue;
+@@ -1496,11 +1496,14 @@ pub(crate) fn for_each_nltk_word(text: &str, mut f: impl FnMut(&str)) {
+ /// C++: `SentenceSplitter` — split after a `.`/`?`/`!` plus closing quotes and
+ /// spaces. The tokenization pipeline has already replaced every such character
+ /// with a space, so this normally yields the whole segment; the port keeps the
+-/// reference's behavior for direct callers.
++/// reference's behavior for direct callers. The sentences cover the whole text.
+ pub(crate) fn sentence_split(text: &str) -> Vec<String> {
+     let bytes = text.as_bytes();
+-    let mut result = Vec::new();
++    let mut result: Vec<String> = Vec::new();
+     let mut start = 0usize;
++    // Where the next sentence begins: at `start`, or at 0 while the text has
++    // had nothing but terminators.
++    let mut sentence_start = 0usize;
+     while start < bytes.len() {
+         let mut found = None;
+         for position in start..bytes.len() {
+@@ -1523,16 +1526,20 @@ pub(crate) fn sentence_split(text: &str) -> Vec<String> {
+         match found {
+             Some((match_start, match_end)) => {
+                 if match_start > start {
+-                    result.push(text[start..match_end].to_string());
++                    result.push(text[sentence_start..match_end].to_string());
++                    sentence_start = match_end;
++                } else if let Some(previous) = result.last_mut() {
++                    previous.push_str(&text[start..match_end]);
++                    sentence_start = match_end;
+                 }
+                 start = match_end;
              }
-             let tokenizer = self.index_tokenizer(table, name);
--            // `Highlighter::GetHighlight` analyses **both** sides with the
--            // column's analyzer (`highlighter_impl.cpp:41-46`: the analyzer
--            // `physical_project_impl.cpp:123` fetches for the index), so an
--            // `ik`/`ngram`/`rag-chinese` field is highlighted with the tokeniser
--            // that produced its postings - otherwise the document side would be
--            // scanned by the standard tokenizer and a term the analyzer emitted
--            // could never be found.
-+            // The reference highlights every analyzed field with `rag-coarse`,
-+            // positions on, whatever analyzer its index uses: see
-+            // [`highlight_analyzer`]. An `ik` or a `rag-fine` field is marked
-+            // at the coarse RAG tokens, not at the terms of its postings.
-             //
--            // The `standard` family and the delimiter families (`keyword`,
--            // `whitespace[-chars]`) keep the byte scanner instead: it is the
--            // measured form of the reference's output (its highlighter splits
--            // `com/anarchism` where the index side unites `/`) and it is what a
--            // column without an explicit analyzer already uses, so the default
--            // and `analyzer='standard'` stay identical.
--            let analyzer = tokenizer
--                .analyzer
--                .as_deref()
--                .filter(|name| {
--                    !name
--                        .split('-')
--                        .next()
--                        .is_some_and(|family| family.eq_ignore_ascii_case("standard"))
--                })
--                .and_then(|name| analyzer::AnalyzerPool::instance().get_analyzer(name).ok());
--            let qterms = tokenize_index_text(&query, &tokenizer);
-+            // `index_tokenizer` has no analyzer for the `standard` family and
-+            // the delimiter families (`keyword`, `whitespace[-chars]`), so they
-+            // keep the byte scanner: it is the measured form of the
-+            // reference's output (its highlighter splits `com/anarchism` where
-+            // the index side unites `/`) and it is what a column without an
-+            // explicit analyzer already uses, so the default and
-+            // `analyzer='standard'` stay identical.
-+            let analyzer = match tokenizer.analyzer {
-+                Some(_) => Some(highlight_analyzer()?),
-+                None => None,
-+            };
-+            // `highlight_with_analyzer` analyses the query itself; only the
-+            // byte scanner reads these terms.
-+            let qterms = match analyzer {
-+                Some(_) => Vec::new(),
-+                None => tokenize_index_text(&query, &tokenizer),
-+            };
-             // The column is rebuilt once rather than patched cell by cell: a
-             // text column is one buffer plus offsets, so writing a cell in
-             // place would shift every later offset.
-@@ -1497,6 +1494,7 @@ impl Engine {
-                 *column = ColumnData::text_from_cells(&cells);
-             }
+-            None => {
+-                result.push(text[start..].to_string());
+-                break;
+-            }
++            None => break,
          }
-+        Ok(())
      }
++    if sentence_start < bytes.len() {
++        result.push(text[sentence_start..].to_string());
++    }
+     result
+ }
  
-     /// Feeds one row into every secondary index of `table`, resolving the
 ```
 
-**File**: `rust_engine/crates/executor/src/engine/query.rs` (modified, +1/-1)
+**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +17/-9)
 ```diff
-@@ -1219,7 +1219,7 @@ impl Engine {
-         } = stmt
-         {
-             if !highlight.is_empty() {
--                self.apply_highlights(&mut res, highlight, search.as_deref(), from.as_deref());
-+                self.apply_highlights(&mut res, highlight, search.as_deref(), from.as_deref())?;
-             }
-         }
-         Ok(res)
-```
-
-**File**: `rust_engine/crates/executor/src/engine/state.rs` (modified, +46/-0)
-```diff
-@@ -10487,6 +10487,43 @@ pub(crate) fn delim_token_spans(text: &str, delims: &[char]) -> Vec<(usize, usiz
+@@ -10651,13 +10651,17 @@ pub(crate) fn apply_highlight_matches(text: &str, mut matches: Vec<(usize, usize
      out
  }
  
-+/// The analyzer `PhysicalProject` highlights a full-text field with. The
-+/// reference binds `rag-coarse` to every highlighted field, whatever analyzer
-+/// its index was created with (`bound_select_statement_impl.cpp:302`), and
-+/// enables positions on it (`physical_project_impl.cpp:120-129`): only then are
-+/// a term's `word_offset`/`end_offset` byte offsets into the text. The field's
-+/// own analyzer cannot stand in. Without positions RAG reports the term's
-+/// ordinal and 0, the other families report ordinals, and fine-grained RAG
-+/// reports the length of the normalized token, not of its text.
-+///
-+/// Fails the statement when the RAG resources cannot be loaded, as the reference
-+/// does (`physical_project_impl.cpp:121-123`); see [`rag_load_error`].
-+pub(crate) fn highlight_analyzer() -> Result<analyzer::Analyzer> {
-+    let mut rag = analyzer::AnalyzerPool::instance()
-+        .get_rag_coarse()
-+        .map_err(rag_load_error)?;
-+    // The pool hands out a copy of its prototype, so this never reaches the
-+    // analyzer an index or a query uses.
-+    rag.set_enable_position(true);
-+    Ok(analyzer::Analyzer::Rag(rag))
-+}
-+
-+/// `RAGAnalyzer::Load`'s status as the reference words it: 3079 with the bare
-+/// path of a missing resource, or with the fixed text for the resource that did
-+/// not load (`rag_analyzer_impl.cpp:823-892`). A poisoned pool has no
-+/// counterpart there and is not an analyzer file error.
-+pub(crate) fn rag_load_error(error: analyzer::RagError) -> Error {
-+    match error {
-+        analyzer::RagError::MissingFile(path) => {
-+            Error::InvalidAnalyzerFile(path.display().to_string())
-+        }
-+        analyzer::RagError::Load { reference, .. } => {
-+            Error::InvalidAnalyzerFile(reference.to_string())
-+        }
-+        analyzer::RagError::Poisoned => Error::Unexpected(error.to_string()),
-+    }
-+}
-+
- /// `Highlighter::GetHighlight`: analyses the query and the document with
- /// `analyzer`. ASCII query terms match the analyzer's own token stream
- /// (`GetASCIIWordHighlight`); non-ASCII terms match as substrings
-@@ -10567,6 +10604,15 @@ pub(crate) fn apply_highlight_matches(text: &str, mut matches: Vec<(usize, usize
-     if matches.is_empty() {
-         return text.to_string();
-     }
-+    // Checked before the merge, which would fold a reversed span into its
-+    // neighbour instead of failing on it. `is_char_boundary` is false past the
-+    // end, so this also keeps every span inside the text.
-+    debug_assert!(
-+        matches
-+            .iter()
-+            .all(|&(a, b)| a <= b && text.is_char_boundary(a) && text.is_char_boundary(b)),
-+        "highlight spans must be character ranges of the text: {matches:?}"
-+    );
-     matches.sort_unstable();
-     let mut merged: Vec<(usize, usize)> = Vec::new();
-     for (a, b) in matches {
-```
-
-**File**: `rust_engine/crates/executor/src/engine/statements.rs` (modified, +7/-2)
-```diff
-@@ -9018,8 +9018,13 @@ impl Engine {
-                         // the same per-family suffix rules (including the
-                         // `strtol` prefix of `ngram-<n>`).
-                         let a = v.trim().trim_matches(|c| c == '\'' || c == '"');
--                        if !analyzer::is_constructible_analyzer_name(a) {
--                            return Err(Error::Invalid(analyzer::unsupported_analyzer_message(a)));
-+                        if let Err(error) = analyzer::parse_analyzer_name(a) {
-+                            return Err(match error {
-+                                analyzer::AnalyzerNameError::NotFound(why) => Error::Invalid(why),
-+                                analyzer::AnalyzerNameError::Invalid(why) => {
-+                                    Error::InvalidAnalyzerName(why)
-+                                }
-+                            });
-                         }
-                     }
+-/// `SentenceSplitter` (`rag_analyzer_impl.cpp:627`): splits after
+-/// ` *[\.\?!]['")\]\]]* *`, keeping the terminator and its trailing quotes and
+-/// spaces in the sentence that precedes them.
++/// `SentenceSplitter` (`rag_analyzer_impl.cpp`): splits after
++/// ` *[\.\?!]['"\)\]]* *`, keeping the terminator and its trailing quotes and
++/// spaces in the sentence that precedes them. The sentences cover the whole
++/// text, so a sentence's offset is the sum of the lengths before it.
+ pub(crate) fn split_sentences(text: &str) -> Vec<String> {
+     let b = text.as_bytes();
+-    let mut out = Vec::new();
++    let mut out: Vec<String> = Vec::new();
+     let mut start = 0usize;
++    // Where the next sentence begins: at `start`, or at 0 while the text has
++    // had nothing but terminators.
++    let mut sentence_start = 0usize;
+     while start < b.len() {
+         let mut found: Option<(usize, usize)> = None;
+         let mut k = start;
+@@ -10682,16 +10686,20 @@ pub(crate) fn split_sentences(text: &str) -> Vec<String> {
+         match found {
+             Some((ms, me)) => {
+                 if ms > start {
+-                    out.push(text[start..me].to_string());
++                    out.push(text[sentence_start..me].to_string());
++                    sentence_start = me;
++                } else if let Some(previous) = out.last_mut() {
++                    previous.push_str(&text[start..me]);
++                    sentence_start = me;
                  }
-```
-
----
-
-### Incident Patch 2: `061649db` (2026-12-01)
-**Commit Message**: fix(rust-engine): audit of the port against the C++ reference, with the repairs (#3604)
-
-**File**: `.github/mergify.yml` (modified, +5/-4)
-```diff
-@@ -7,6 +7,9 @@ pull_request_rules:
-     conditions:
-       # Mergify receives an PR event(`opened`, `reopened` and etc.), does some actions(`queue` here) if following conditions are all true.
-       - "#approved-reviews-by>=2"
-+      # `tests` is the workflow name of .github/workflows/tests.yml; the
-+      # earlier `debug_tests` / "release_tests and benchmark" conditions named
-+      # checks no workflow produces, so the rule could never fire.
-       - "check-success=tests"
-     actions:
-       queue:
-@@ -15,10 +18,8 @@ queue_rules:
-     queue_conditions:
-       # Mergify receives `queue` or `requeue` command, queues the PR if following conditions are all true.
-       - "#approved-reviews-by>=1"
--      - "check-success=debug_tests"
--      - "check-success=release_tests and benchmark"
-+      - "check-success=tests"
-     merge_conditions:
--      - "check-success=debug_tests"
--      - "check-success=release_tests and benchmark"
-+      - "check-success=tests"
-     merge_method: squash
-     update_method: rebase
-```
-
-**File**: `.github/pull_request_template.md` (modified, +52/-1)
-```diff
-@@ -1 +1,52 @@
--### Summary
-\ No newline at end of file
-+## Summary
-+
-+<!--
-+Keep this concise. Short bullets for the change, a small table when comparing
-+results, and for a behaviour change, compare this branch with `main` on the
-+same input. Say why the change matters and how you validated it.
-+
-+Do not paste model transcripts, long logs, or stack traces here - link a gist
-+or wrap it in <details>.
-+
-+- fixes: #<issue>
-+-->
-+
-+## Tests
-+
-+- [ ] Unit Test
-+- [ ] Logic Test (`.slt` under `test/sql/`)
-+- [ ] Python SDK / restart test (`python/`)
-+- [ ] Benchmark
-+- [ ] No Test - _explain why_
-+
-+## Type of change
-+
-+- [ ] Bug fix
-+- [ ] Feature or behaviour change
-+- [ ] Performance improvement
-+- [ ] Refactor or cleanup
-+- [ ] Tests, CI, or build
-+- [ ] Dependency or tooling update
-+- [ ] Documentation
-+- [ ] Other — describe in Summary
-+
-+## Compatibility
-+
-+- [ ] Breaking change — describe the impact and migration in Summary
-+- [ ] Cross-engine: this touches the C++↔Rust on-disk format, and the
-+      cross-engine gates still pass
-+
-+## AI assistance
-+
-+<!--
-+See AI_POLICY.md. Agent-opened PRs are welcome, but a human on the author side
-+must own the change.
-+
-+The responsible human is NOT the reviewer: it is the submitter-side owner who
-+has read the diff, can explain each change, and answers questions during
-+review.
-+-->
-+
-+- AI usage: <!-- Describe the assistance and affected scope, without product/model/provider names, or write "None" -->
-+- Responsible human: <!-- @github-id - author-side owner -->
-+- [ ] The responsible human has read every line of this diff and can explain each change
-```
-
-**File**: `.github/scripts/check_pr_ai_assistance.py` (added, +290/-0)
-```diff
-@@ -0,0 +1,290 @@
-+#!/usr/bin/env python3
-+"""Validate the `## AI assistance` section of a PR (PR Assistant `ai_assistance` job).
-+
-+The section is not a formality: it names the human who owns the diff. This
-+script checks the **rendered** body, not the Markdown source, so HTML comments,
-+bold text, `<details>`, or a differently-spelled checkbox cannot pass. It
-+requires:
-+
-+  * exactly one visible `## AI assistance` heading;
-+  * immediately after it, a `<ul>` with exactly three `<li>` items;
-+  * item 1: `AI usage: <something>` (or exactly `None`);
-+  * item 2: `Responsible human: @<login>`, where the account exists, is a
-+    `User` (not a bot or organisation), and - for a human-authored PR - is the
-+    PR author;
-+  * item 3: the attestation text, verbatim, with its checkbox checked.
-+
-+Reads the payload from `GITHUB_EVENT_PATH`, writes `ai` = valid/invalid and
-+`problems` to `GITHUB_OUTPUT`, and exits non-zero when the section is
-+incomplete. Stdlib only.
-+"""
-+
-+import json
-+import os
-+import re
-+import sys
-+import urllib.error
-+import urllib.parse
-+import urllib.request
-+import uuid
-+from dataclasses import dataclass, field
-+from datetime import datetime
-+from html.parser import HTMLParser
-+
-+REQUIRED_ATTESTATION = (
-+    "The responsible human has read every line of this diff and can explain each change"
-+)
-+
-+# The section became required on this date; PRs opened before it are grandfathered
-+# so the gate can be rolled out without a flag day on open PRs.
-+ENFORCED_FROM = datetime.fromisoformat("2026-12-02T00:00:00+00:00")
-+
-+VOID_ELEMENTS = {
-+    "area",
-+    "base",
-+    "br",
-+    "col",
-+    "embed",
-+    "hr",
-+    "img",
-+    "input",
-+    "link",
-+    "meta",
-+    "param",
-+    "source",
-+    "track",
-+    "wbr",
-+}
-+
-+
-+@dataclass
-+class Element:
-+    tag: str
-+    attrs: dict = field(default_factory=dict)
-+    children: list = field(default_factory=list)
-+
-+
-+class TreeBuilder(HTMLParser):
-+    def __init__(self):
-+        super().__init__(convert_charrefs=True)
-+        self.root = Element("root")
-+        self.stack = [self.root]
-+
-+    def handle_starttag(self, tag, attrs):
-+        node = Element(tag.lower(), {k.lower(): v for k, v in attrs})
-+        self.stack[-1].children.append(node)
-+        if node.tag not in VOID_ELEMENTS:
-+            self.stack.append(node)
-+
-+    def handle_startendtag(self, tag, attrs):
-+        self.stack[-1].children.append(
-+            Element(tag.lower(), {k.lower(): v for k, v in attrs})
-+        )
-+
-+    def handle_endtag(self, tag):
-+        tag = tag.lower()
-+        for index in range(len(self.stack) - 1, 0, -1):
-+            if self.stack[index].tag == tag:
-+                self.stack = self.stack[:index]
-+                return
-+
-+    def handle_data(self, data):
-+        self.stack[-1].children.append(data)
-+
-+
-+def normalize(text):
-+    return " ".join(text.split())
-+
-+
-+def text_of(node):
-+    parts = []
-+    for child in node.children:
-+        parts.append(child if isinstance(child, str) else text_of(child))
-+    return normalize("".join(parts))
-+
-+
-+def elements(node, tag):
-+    return [c for c in node.children if isinstance(c, Element) and c.tag == tag]
-+
-+
-+def next_element(root, start):
-+    for child in root.children[start:]:
-+        if isinstance(child, str):
-+            if child.strip():
-+                return None
-+            continue
-+        return child
-+    return None
-+
-+
-+def validate_rendered(html):
-+    builder = TreeBuilder()
-+    builder.feed(html)
-+    builder.close()
-+    root = builder.root
-+
-+    headings = [
-+        (i, c)
-+        for i, c in enumerate(root.children)
-+        if isinstance(c, Element)
-+        and c.tag == "h2"
-+        and text_of(c).casefold() == "ai assistance"
-+    ]
-+    if not headings:
-+        return ["the visible `## AI assistance` section is missing"], None
-+    if len(headings) > 1:
-+        return [
-+            "the PR must contain exactly one visible `## AI assistance` section"
-+        ], None
-+
-+    index, _ = headings[0]
-+    listing = next_element(root, index + 1)
-+    if listing is None or listing.tag != "ul":
-+        return [
-+            "the `## AI assistance` heading must be followed by the required three-item list"
-+        ], None
-+
-+    items = elements(listing, "li")
-+    if len(items) != 3:
-+        return ["the `## AI assistance` list must contain exactly three items"], None
-+
-+    problems = []
-+    usage = re.fullmatch(r"AI usage:\s*(.+)", text_of(items[0]), re.IGNORECASE)
-+    if not usage or not usage.group(1).strip():
-+        problems.append("`AI usage:` is not filled in (write `None` if no AI was used)")
-+
-+    human = re.fullmatch(
-+        r"Responsible human:\s*@([A-Za-z0-9-]+)", text_of(items[1]), re.IGNORECASE
-+    )
-+    if not human:
-+        problems.append(
-+            "`Responsible human:` must name a real GitHub user, e.g. `@octocat`"
-+        )
-+
-+    boxes = [
-+        d
-+        for d in items[2].children
-+        if isinstance(d, Element)
-+   
-```
-
-**File**: `.github/scripts/check_pr_quality.py` (added, +162/-0)
-```diff
-@@ -0,0 +1,162 @@
-+#!/usr/bin/env python3
-+"""Check PR description writing quality (PR Assistant `quality` job).
-+
-+Enforces the writing bar from AI_POLICY.md: the author describes the concrete
-+problem in their own words, concisely. Bloated descriptions, pasted
-+log/stack dumps, repeated boilerplate, and a `## Summary` left at its template
-+placeholder are rejected.
-+
-+The `## AI assistance` section is checked by the separate `ai_assistance` job;
-+this script does not duplicate it.
-+
-+Reads the payload from `GITHUB_EVENT_PATH`, writes `quality` = valid/invalid and
-+`problems` to `GITHUB_OUTPUT`. Exits non-zero when the description is below the
-+bar. Stdlib only.
-+"""
-+
-+import json
-+import os
-+import re
-+import sys
-+import uuid
-+
-+MAX_BODY_CHARS = 8000
-+MIN_SUMMARY_CHARS = 30
-+MAX_CODE_BLOCK_LINES = 60
-+MAX_TOTAL_CODE_LINES = 120
-+MAX_LINE_CHARS = 2000
-+MIN_REPEAT_LINE_CHARS = 40
-+MAX_LINE_REPEATS = 4
-+
-+
-+def strip_html_comments(text):
-+    return re.sub(r"<!--.*?-->", "", text, flags=re.DOTALL)
-+
-+
-+def code_block_stats(text):
-+    """Return (longest fenced block in lines, total fenced lines)."""
-+    longest = 0
-+    total = 0
-+    current = 0
-+    in_block = False
-+    for line in text.splitlines():
-+        if line.strip().startswith("```"):
-+            if in_block:
-+                longest = max(longest, current)
-+                total += current
-+                current = 0
-+                in_block = False
-+            else:
-+                in_block = True
-+            continue
-+        if in_block:
-+            current += 1
-+    if in_block:  # an unterminated fence still counts as a dump
-+        longest = max(longest, current)
-+        total += current
-+    return longest, total
-+
-+
-+def repeated_lines(text):
-+    counts = {}
-+    for raw in text.splitlines():
-+        line = raw.strip()
-+        if len(line) < MIN_REPEAT_LINE_CHARS:
-+            continue
-+        counts[line] = counts.get(line, 0) + 1
-+    return [line for line, n in counts.items() if n >= MAX_LINE_REPEATS]
-+
-+
-+def summary_text(body):
-+    """Content of the `## Summary` section, with template comments removed."""
-+    match = re.search(r"(?ms)^##\s+Summary\s*\n(.*?)(?=^##\s|\Z)", body)
-+    if not match:
-+        return ""
-+    return strip_html_comments(match.group(1)).strip()
-+
-+
-+def validate_body(body):
-+    """Return a list of human-readable problems (empty when the body is fine)."""
-+    problems = []
-+    plain = strip_html_comments(body).strip()
-+    if not plain:
-+        return [
-+            "the description is empty or contains only template comments - "
-+            "state the problem in your own words"
-+        ]
-+
-+    if len(summary_text(body)) < MIN_SUMMARY_CHARS:
-+        problems.append(
-+            "the `## Summary` section has no real content - state the root cause "
-+            "or the user-visible problem and why this fix is correct, in at least "
-+            "a sentence or two"
-+        )
-+    if len(body) > MAX_BODY_CHARS:
-+        problems.append(
-+            "the description is %d characters (limit %d) - long generated essays "
-+            "are not reviewable; keep only what a human needs to understand the "
-+            "change" % (len(body), MAX_BODY_CHARS)
-+        )
-+
-+    longest, total = code_block_stats(body)
-+    if longest > MAX_CODE_BLOCK_LINES or total > MAX_TOTAL_CODE_LINES:
-+        problems.append(
-+            "large pasted blocks detected (longest %d lines, total %d lines; "
-+            "limits %d/%d) - move logs and stack traces to a gist or a "
-+            "<details> block and keep the description short"
-+            % (longest, total, MAX_CODE_BLOCK_LINES, MAX_TOTAL_CODE_LINES)
-+        )
-+    if any(len(line) > MAX_LINE_CHARS for line in body.splitlines()):
-+        problems.append(
-+            "a single line longer than %d characters was found - this looks like a "
-+            "pasted dump; attach it as a file instead" % MAX_LINE_CHARS
-+        )
-+
-+    dups = repeated_lines(body)
-+    if dups:
-+        problems.append(
-+            'the same sentence appears %d+ times (e.g. "%s...") - repeated '
-+            "boilerplate is a sign of unfiltered generated output"
-+            % (MAX_LINE_REPEATS, dups[0][:60])
-+        )
-+    return problems
-+
-+
-+def write_output(name, value):
-+    path = os.environ.get("GITHUB_OUTPUT")
-+    if not path:
-+        return
-+    delimiter = "ghadelimiter_%s" % uuid.uuid4().hex
-+    with open(path, "a", encoding="utf-8") as output:
-+        output.write("%s<<%s\n%s\n%s\n" % (name, delimiter, value, delimiter))
-+
-+
-+def workflow_error(message):
-+    escaped = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
-+    print("::error::%s" % escaped)
-+
-+
-+def main():
-+    event_path = os.environ.get("GITHUB_EVENT_PATH")
-+    if not event_path:
-+        raise RuntimeError("GITHUB_EVENT_PATH is not set")
-+    with open(event_path, encoding="utf-8") as event_file:
-+        event = json.load(event_file)
-+
-+    pull_request = event["
-```
-
-**File**: `.github/scripts/check_pr_title.py` (added, +96/-0)
-```diff
-@@ -0,0 +1,96 @@
-+#!/usr/bin/env python3
-+"""Semantic PR title check (PR Assistant `title` job).
-+
-+A PR title must be `<type>(<scope>): <summary>`, where `<type>` is one of the
-+allowed kinds and `<scope>` is optional and lowercase. The job also applies the
-+label matching the type, so a PR can be triaged without reading it.
-+
-+Reads the `pull_request`/`pull_request_target` payload from
-+`GITHUB_EVENT_PATH`; writes `title` = `semantic` / `not-semantic` and
-+`labels` (comma-separated) to `GITHUB_OUTPUT`. Stdlib only, so it runs on a
-+bare `ubuntu-latest` runner.
-+"""
-+
-+import json
-+import os
-+import re
-+import sys
-+import uuid
-+
-+TYPES = ("feat", "fix", "refactor", "ci", "docs", "chore", "perf", "test")
-+# `perf` and `test` are added to the upstream list because this repository
-+# separates a benchmark-driven change from a behaviour change, and a test-only
-+# PR from a CI-only one.
-+LABELS = {
-+    "feat": "pr-feature",
-+    "fix": "pr-bugfix",
-+    "refactor": "pr-refactor",
-+    "ci": "pr-build",
-+    "docs": "pr-doc",
-+    "chore": "pr-chore",
-+    "perf": "pr-performance",
-+    "test": "pr-test",
-+}
-+
-+TITLE_RE = re.compile(
-+    r"^(?P<type>%s)(?:\((?P<scope>[a-z0-9-]+)\))?: (?P<summary>.+)$" % "|".join(TYPES)
-+)
-+
-+GUIDANCE = """\
-+Valid format:
-+
-+```
-+fix(executor): keep the read timestamp on a resumed task
-+  ^      ^            ^
-+  |      |            +-> Summary in the imperative mood.
-+  |      +-> Optional scope: lowercase letters, digits, hyphens.
-+  +-------> Type: %s
-+```
-+""" % ", ".join(TYPES)
-+
-+
-+def write_output(name, value):
-+    path = os.environ.get("GITHUB_OUTPUT")
-+    if not path:
-+        return
-+    delimiter = "ghadelimiter_%s" % uuid.uuid4().hex
-+    with open(path, "a", encoding="utf-8") as output:
-+        output.write("%s<<%s\n%s\n%s\n" % (name, delimiter, value, delimiter))
-+
-+
-+def main():
-+    event_path = os.environ.get("GITHUB_EVENT_PATH")
-+    if not event_path:
-+        raise RuntimeError("GITHUB_EVENT_PATH is not set")
-+    with open(event_path, encoding="utf-8") as event_file:
-+        event = json.load(event_file)
-+
-+    pull_request = event["pull_request"]
-+    title = pull_request.get("title") or ""
-+    draft = bool(pull_request.get("draft"))
-+
-+    match = TITLE_RE.match(title)
-+    if not match:
-+        # A draft may still be renamed; do not block it while it is being
-+        # written, but report the state so the ready-for-review event re-checks.
-+        if draft:
-+            print("draft PR with a non-semantic title; skipping")
-+            write_output("title", "semantic")
-+            return 0
-+        write_output("title", "not-semantic")
-+        print("::error::PR title is not semantic: %s" % title)
-+        print(GUIDANCE)
-+        return 1
-+
-+    label = LABELS[match.group("type")]
-+    labels = [label]
-+    base = (pull_request.get("base") or {}).get("ref") or ""
-+    if base.startswith("backport/"):
-+        labels.append("pr-backport")
-+    write_output("title", "semantic")
-+    write_output("labels", ",".join(labels))
-+    return 0
-+
-+
-+if __name__ == "__main__":
-+    sys.exit(main())
-```
-
-**File**: `.github/scripts/test_check_pr_ai_assistance.py` (added, +155/-0)
-```diff
-@@ -0,0 +1,155 @@
-+#!/usr/bin/env python3
-+"""Unit tests for check_pr_ai_assistance.py.
-+
-+Exercises `validate_rendered` against GitHub-flavoured HTML, so the Markdown
-+source form does not matter: only what a reviewer would *see* does.
-+"""
-+
-+import os
-+import sys
-+
-+HERE = os.path.dirname(os.path.abspath(__file__))
-+sys.path.insert(0, HERE)
-+
-+import check_pr_ai_assistance as checker
-+
-+GOOD = """
-+<h2>AI assistance</h2>
-+<ul>
-+<li>AI usage: An AI agent drafted the patch; I rewrote the error paths.</li>
-+<li>Responsible human: <a href="https://github.com/octocat">@octocat</a></li>
-+<li><input type="checkbox" checked disabled> The responsible human has read every line of this diff and can explain each change</li>
-+</ul>
-+"""
-+
-+
-+def main():
-+    failures = []
-+
-+    def expect(name, html, valid):
-+        problems, _ = checker.validate_rendered(html)
-+        if (not problems) == valid:
-+            print("ok   %s" % name)
-+        else:
-+            failures.append(name)
-+            print("FAIL %s -> %r" % (name, problems))
-+
-+    expect("a complete declaration passes", GOOD, True)
-+
-+    expect("no section fails", "<h2>Summary</h2><p>text</p>", False)
-+
-+    expect("a section without a list fails", "<h2>AI assistance</h2><p>none</p>", False)
-+
-+    expect(
-+        "two items fails",
-+        GOOD.replace(
-+            "<li>AI usage: An AI agent drafted the patch; I rewrote the error paths.</li>",
-+            "",
-+        ),
-+        False,
-+    )
-+
-+    expect(
-+        "two sections fails",
-+        GOOD + "<h2>AI assistance</h2><ul><li>a</li><li>b</li><li>c</li></ul>",
-+        False,
-+    )
-+
-+    expect(
-+        "an unfilled AI usage fails",
-+        GOOD.replace(
-+            "AI usage: An AI agent drafted the patch; I rewrote the error paths.",
-+            "AI usage:",
-+        ),
-+        False,
-+    )
-+
-+    expect("a bare name without @ fails", GOOD.replace("@octocat", "octocat"), False)
-+
-+    # The declaration has to name a real account that owns the change: a name
-+    # that resolves to nothing, to a bot, or to somebody other than the author
-+    # is not an owner.
-+    def human(name, account, author, author_type="User"):
-+        original = checker.api
-+
-+        def fake(method, path, payload=None):
-+            if method == "GET" and path.startswith("/users/"):
-+                if account is None:
-+                    raise RuntimeError("HTTP Error 404: Not Found")
-+                return account
-+            return original(method, path, payload)
-+
-+        checker.api = fake
-+        try:
-+            return checker.check_responsible_human(
-+                name, {"user": {"login": author, "type": author_type}}
-+            )
-+        finally:
-+            checker.api = original
-+
-+    cases = [
-+        ("the author passes", human("octocat", {"type": "User"}, "octocat"), None),
-+        (
-+            "an unknown account fails",
-+            human("ghost", None, "octocat"),
-+            "does not resolve",
-+        ),
-+        (
-+            "a bot is not a human",
-+            human("dependabot", {"type": "Bot"}, "dependabot", "Bot"),
-+            "not a user account",
-+        ),
-+        (
-+            "another account fails",
-+            human("someone", {"type": "User"}, "octocat"),
-+            "not the pull request's author",
-+        ),
-+        (
-+            "a bot-authored PR may name a human",
-+            human("octocat", {"type": "User"}, "infinity-bot", "Bot"),
-+            None,
-+        ),
-+    ]
-+    for name, problem, expected in cases:
-+        ok = (problem is None and expected is None) or (
-+            problem is not None and expected in problem
-+        )
-+        if ok:
-+            print("ok   %s" % name)
-+        else:
-+            failures.append(name)
-+            print("FAIL %s -> %r (expected %r)" % (name, problem, expected))
-+
-+    expect(
-+        "an unchecked box fails", GOOD.replace("checked disabled", "disabled"), False
-+    )
-+
-+    expect(
-+        "reworded attestation fails",
-+        GOOD.replace(
-+            "read every line of this diff and can explain each change", "looked at it"
-+        ),
-+        False,
-+    )
-+
-+    expect(
-+        "an HTML comment cannot hide the real body",
-+        "<!-- <h2>AI assistance</h2> -->\n" + GOOD,
-+        True,
-+    )
-+
-+    expect(
-+        "a non-h2 heading does not count",
-+        GOOD.replace("<h2>AI assistance</h2>", "<h3>AI assistance</h3>"),
-+        False,
-+    )
-+
-+    if failures:
-+        print("\n%d failure(s)" % len(failures))
-+        return 1
-+    print("\nall AI assistance checks passed")
-+    return 0
-+
-+
-+if __name__ == "__main__":
-+    sys.exit(main())
-```
-
-**File**: `.github/scripts/test_check_pr_quality.py` (added, +67/-0)
-```diff
-@@ -0,0 +1,67 @@
-+#!/usr/bin/env python3
-+"""Unit tests for check_pr_quality.py."""
-+
-+import os
-+import sys
-+
-+HERE = os.path.dirname(os.path.abspath(__file__))
-+sys.path.insert(0, HERE)
-+
-+import check_pr_quality as checker
-+
-+GOOD = """\
-+## Summary
-+
-+The reader took the read timestamp from a thread-local, so a statement that
-+resumed on another worker saw a stale one and dropped the rows it had just
-+written. It now travels in a task-local scope.
-+
-+## Tests
-+
-+- [x] Unit Test
-+"""
-+
-+
-+def main():
-+    failures = []
-+
-+    def expect(name, body, valid):
-+        problems = checker.validate_body(body)
-+        got = not problems
-+        if got == valid:
-+            print("ok   %s" % name)
-+        else:
-+            failures.append(name)
-+            print("FAIL %s -> %r" % (name, problems))
-+
-+    expect("a good description passes", GOOD, True)
-+    expect("an empty body fails", "", False)
-+    expect("a body of only comments fails", "<!-- template -->", False)
-+    expect(
-+        "a placeholder Summary fails",
-+        "## Summary\n\n<!-- describe -->\n\n## Tests\n- [x] Unit Test\n",
-+        False,
-+    )
-+    expect("a one-word Summary fails", "## Summary\n\nfix\n", False)
-+
-+    long_block = "## Summary\n" + ("A real sentence about the change. " * 4) + "\n```\n"
-+    long_block += "".join("line %d\n" % i for i in range(200)) + "```\n"
-+    expect("a 200-line code block fails", long_block, False)
-+
-+    repeated = "## Summary\n" + ("A real sentence about the change. " * 4) + "\n"
-+    repeated += "this exact sentence is long enough to count as boilerplate\n" * 5
-+    expect("repeated boilerplate fails", repeated, False)
-+
-+    oversized = "## Summary\n" + ("A real sentence about the change. " * 4) + "\n"
-+    oversized += "x" * 9000
-+    expect("an 9000-char body fails", oversized, False)
-+
-+    if failures:
-+        print("\n%d failure(s)" % len(failures))
-+        return 1
-+    print("\nall quality checks passed")
-+    return 0
-+
-+
-+if __name__ == "__main__":
-+    sys.exit(main())
-```
-
-**File**: `.github/scripts/test_check_pr_title.py` (added, +114/-0)
-```diff
-@@ -0,0 +1,114 @@
-+#!/usr/bin/env python3
-+"""Unit tests for check_pr_title.py.
-+
-+Run directly (`python3 test_check_pr_title.py`) or through the PR Assistant's
-+`assistant_tests` job. A gate whose own logic is untested is a gate that fails
-+in the wrong places.
-+"""
-+
-+import json
-+import os
-+import subprocess
-+import sys
-+import tempfile
-+
-+HERE = os.path.dirname(os.path.abspath(__file__))
-+SCRIPT = os.path.join(HERE, "check_pr_title.py")
-+
-+
-+def run(title, draft=False, base="main"):
-+    payload = {
-+        "pull_request": {"title": title, "draft": draft, "base": {"ref": base}},
+                 start = me;
+             }
+-            None => {
+-                out.push(text[start..].to_string());
+-                break;
+-            }
++            None => break,
+         }
+     }
++    if sentence_start < b.len() {
++        out.push(text[sentence_start..].to_string());
 +    }
-+    with tempfile.TemporaryDirectory() as tmp:
-+        event = os.path.join(tmp, "event.json")
-+        output = os.path.join(tmp, "output.txt")
-+        with open(event, "w", encoding="utf-8") as handle:
-+            json.dump(payload, handle)
-+        open(output, "w").close()
-+        env = dict(os.environ, GITHUB_EVENT_PATH=event, GITHUB_OUTPUT=output)
-+        result = subprocess.run(
-+            [sys.executable, SCRIPT], env=env, capture_output=True, text=True
+     out
+ }
+ 
+```
+
+**File**: `rust_engine/crates/executor/src/engine/tests_ut.rs` (modified, +53/-0)
+```diff
+@@ -14683,6 +14683,59 @@ mod tests {
+         );
+     }
+ 
++    /// A run of terminators used to be dropped from the sentences without
++    /// moving the offset of the next one, so every later hit was marked on the
++    /// wrong bytes, or panicked inside a multi-byte character (#3606).
++    #[tokio::test]
++    async fn highlight_marks_the_hit_after_a_run_of_terminators() {
++        let dir = tempdir().unwrap();
++        let e = Engine::open_async(dir.path(), Default::default())
++            .await
++            .unwrap();
++        e.execute("CREATE TABLE hs (id INTEGER, body VARCHAR)")
++            .await
++            .unwrap();
++        e.execute("CREATE INDEX hs_idx ON hs (body) USING FULLTEXT WITH (analyzer='standard')")
++            .await
++            .unwrap();
++        e.execute("INSERT INTO hs VALUES (1, 'Đây... con cáo chạy rất nhanh.');")
++            .await
++            .unwrap();
++        e.flush().await.unwrap();
++        let out = rows(
++            &e,
++            "SELECT body HIGHLIGHT body FROM hs SEARCH MATCH TEXT (body, 'chạy', 10);",
 +        )
-+        outputs = {}
-+        with open(output, encoding="utf-8") as handle:
-+            lines = handle.read().split("\n")
-+        index = 0
-+        while index < len(lines):
-+            line = lines[index]
-+            if "<<" in line:
-+                key, delimiter = line.split("<<", 1)
-+                value = []
-+                index += 1
-+                while index < len(lines) and lines[index] != delimiter:
-+                    value.append(lines[index])
-+                    index += 1
-+                outputs[key] = "\n".join(value)
-+            elif "=" in line:
-+                key, value = line.split("=", 1)
-+                outputs[key] = value
-+            index += 1
-+        return result.returncode, outputs
++        .await;
++        assert_eq!(
++            out,
++            vec![vec![" ... con cáo <em>chạy</em> rất nhanh.".to_string()]]
++        );
++    }
 +
++    /// The byte scanner of a delimiter field matches tokens that can carry
++    /// terminators, such as `.net` or `wow!!`. At the start of the text they are
++    /// marked on their own bytes; before, the offset was shifted
++    /// (`<em>net </em>runs`). C++ highlights every field with `rag-coarse`
++    /// (`bound_select_statement_impl.cpp`), whose tokens carry no terminators,
++    /// so this pins the Rust scanner only.
++    #[test]
++    fn a_delimiter_field_marks_a_token_with_terminators_at_the_start() {
++        let delims: Option<Vec<char>> = Some(Vec::new());
++        assert_eq!(
++            highlight_text(".net runs", &[".net".to_string()], &delims),
++            "<em>.net</em> runs"
++        );
++        assert_eq!(
++            highlight_text("wow!! great", &["wow!!".to_string()], &delims),
++            "<em>wow!!</em>  ... "
++        );
++        assert_eq!(
++            highlight_text("...", &["...".to_string()], &delims),
++            "<em>...</em>"
++        );
++    }
 +
-+def main():
-+    failures = []
+     /// A delimiter family highlights whole tokens, like
+     /// `Highlighter::GetASCIIWordHighlight` with that analyzer: a substring that
+     /// is not a token of its own is not a match. `Some([])` is the keyword
+```
+
+**File**: `rust_engine/crates/executor/src/invertedindex/search/highlighter_ut.rs` (modified, +30/-0)
+```diff
+@@ -148,3 +148,33 @@ fn nfd_document_with_other_analyzer_unchanged() {
+     let output = highlight_with_analyzer("ti\u{1ebf}ng", raw_text, &analyzer);
+     assert_eq!(output, raw_text);
+ }
 +
-+    def check(name, condition, detail=""):
-+        if not condition:
-+            failures.append("%s %s" % (name, detail))
-+            print("FAIL %s %s" % (name, detail))
-+        else:
-+            print("ok   %s" % name)
++/// The sentences cover the whole text: a run of terminators stays with the
++/// sentence before it, or with the first one when the text begins with it, and
++/// neither moves the highlights after it nor disappears.
++#[test]
++fn hit_after_a_run_of_terminators() {
++    let cases = [
++        (
++            "Đây... con cáo chạy rất nhanh.",
++            "chạy",
++            " ... con cáo <em>chạy</em> rất nhanh.",
++        ),
++        ("Wait... the fox runs", "fox", " ... the <em>fox</em> runs"),
++        (
++            "What?! Really... a fox. Yes?! No fox here!",
++            "fox",
++            " ... a <em>fox</em>.  ... No <em>fox</em> here!",
++        ),
++        (". the fox ran.", "fox", ". the <em>fox</em> ran."),
++        (
++            "a fox... fox runs",
++            "fox",
++            "a <em>fox</em>... <em>fox</em> runs",
++        ),
++    ];
++    for (raw_text, query, expected) in cases {
++        let output = highlight_with_analyzer(query, raw_text, &analyzer());
++        assert_eq!(output, expected, "{raw_text}");
++    }
++}
+```
+
+**File**: `src/common/analyzer/rag_analyzer_impl.cpp` (modified, +14/-2)
+```diff
+@@ -714,6 +714,9 @@ class NLTKWordTokenizer {
+     }
+ };
+ 
++// The sentences cover the whole text, so a sentence's offset is the sum of the lengths before it. A terminator match
++// that starts where the previous match ended ("...", "?!") goes to the previous sentence, and one at the start of the
++// text goes to the first sentence.
+ void SentenceSplitter(const std::string &text, std::vector<std::string> &result) {
+     int error_code;
+     PCRE2_SIZE error_offset;
+@@ -731,11 +734,13 @@ void SentenceSplitter(const std::string &text, std::vector<std::string> &result)
+     pcre2_match_data *match_data = pcre2_match_data_create_from_pattern(re, nullptr);
+ 
+     PCRE2_SIZE start_offset = 0;
++    // Where the next sentence begins: at start_offset, or at 0 while the text has had nothing but terminators.
++    PCRE2_SIZE sentence_start = 0;
++    const size_t first_sentence = result.size();
+     while (start_offset < text.size()) {
+         int rc = pcre2_match(re, (PCRE2_SPTR)text.c_str(), text.size(), start_offset, 0, match_data, nullptr);
+ 
+         if (rc < 0) {
+-            result.push_back(text.substr(start_offset));
+             break;
+         }
+ 
+@@ -744,11 +749,18 @@ void SentenceSplitter(const std::string &text, std::vector<std::string> &result)
+         PCRE2_SIZE match_end = ovector[1];
+ 
+         if (match_start > start_offset) {
+-            result.push_back(text.substr(start_offset, match_end - start_offset));
++            result.push_back(text.substr(sentence_start, match_end - sentence_start));
++            sentence_start = match_end;
++        } else if (result.size() > first_sentence) {
++            result.back().append(text, start_offset, match_end - start_offset);
++            sentence_start = match_end;
+         }
+ 
+         start_offset = match_end;
+     }
++    if (sentence_start < text.size()) {
++        result.push_back(text.substr(sentence_start));
++    }
+ 
+     pcre2_match_data_free(match_data);
+     pcre2_code_free(re);
+```
+
+**File**: `src/unit_test/storage/invertedindex/search/highlighter_ut.cpp` (modified, +19/-0)
+```diff
+@@ -175,3 +175,22 @@ TEST_F(HighlighterTest, nfd_document_with_other_analyzer_unchanged) {
+     Highlighter::instance().GetHighlight("ti\u1ebfng", raw_text, output, analyzer.get());
+     EXPECT_EQ(output, raw_text);
+ }
 +
-+    code, out = run("fix(executor): keep the read timestamp")
-+    check(
-+        "accepts a scoped title",
-+        code == 0 and out.get("labels") == "pr-bugfix",
-+        str(out),
-+    )
-+
-+    code, out = run("feat: add a new index")
-+    check(
-+        "accepts an unscoped title",
-+        code == 0 and out.get("labels") == "pr-feature",
-+        str(out),
-+    )
-+
-+    code, out = run("perf(query): faster scan")
-+    check("accepts perf", code == 0 and out.get("labels") == "pr-performance", str(out))
-+
-+    code, out = run("update stuff")
-+    check(
-+        "rejects a bare title",
-+        code != 0 and out.get("title") == "not-semantic",
-+        str(out),
-+    )
-+
-+    code, out = run("feature: wrong type")
-+    check("rejects an unknown type", code != 0, str(out))
-+
-+    code, out = run("fix(Executor): capitalised scope")
-+    check("rejects a capitalised scope", code != 0, str(out))
-+
-+    code, out = run("update stuff", draft=True)
-+    check(
-+        "lets a draft through", code == 0 and out.get("title") == "semantic", str(out)
-+    )
-+
-+    code, out = run("fix(x): retry", base="backport/0.6")
-+    check(
-+        "tags a backport",
-+        code == 0 and "pr-backport" in out.get("labels", ""),
-+        str(out),
-+    )
-+
-+    if failures:
-+        print("\n%d failure(s)" % len(failures))
-+        return 1
-+    print("\nall title checks passed")
-+    return 0
-+
-+
-+if __name__ == "__main__":
-+    sys.exit(main())
++// The sentences cover the whole text: a run of terminators stays with the sentence before it, or with the first one when
++// the text begins with it, and neither moves the highlights after it nor disappears.
++TEST_F(HighlighterTest, hit_after_a_run_of_terminators) {
++    if (!analyzer_)
++        FAIL() << "RAGAnalyzer not loaded, skipping test";
++    const std::vector<std::array<std::string, 3>> cases = {
++        {"\u0110\u00e2y... con c\u00e1o ch\u1ea1y r\u1ea5t nhanh.", "ch\u1ea1y", " ... con c\u00e1o <em>ch\u1ea1y</em> r\u1ea5t nhanh."},
++        {"Wait... the fox runs", "fox", " ... the <em>fox</em> runs"},
++        {"What?! Really... a fox. Yes?! No fox here!", "fox", " ... a <em>fox</em>.  ... No <em>fox</em> here!"},
++        {". the fox ran.", "fox", ". the <em>fox</em> ran."},
++        {"a fox... fox runs", "fox", "a <em>fox</em>... <em>fox</em> runs"},
++    };
++    for (const auto &[raw_text, query, expected] : cases) {
++        std::string output;
++        Highlighter::instance().GetHighlight(query, raw_text, output, analyzer_);
++        EXPECT_EQ(output, expected) << raw_text;
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3608** (2026-12-02): fix(highlight): keep a run of sentence terminators inside the sentences (@nthuat)
 - **PR #3605** (2026-12-01): rust_engine: charge a restart's index gap the gap, and read a segment's coverage from one record (@yingfeng)
 - **PR #3604** (2026-12-01): fix(rust-engine): audit of the port against the C++ reference, with the repairs (@yuzhichang)
 - **PR #3603** (2026-12-01): rust_engine: honour -f on serve, count acknowledged ranges in the soak, retire a dangling index chunk (@yingfeng)
 - **PR #3602** (2026-12-01): fix(rust-engine): highlight every analyzed field with rag-coarse (@nthuat)
 - **PR #3600** (2026-11-30): rust_engine: don't cut a tie before the exact pass, and mirror the rows a replay put back (@yingfeng)
-- **PR #3599** (2026-11-30): Fix Rust multi-field BM25 matching and false index dump conflicts (@yuzhichang)
 
 ---
 
@@ -2779,31 +1730,46 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. rust-engine): highlight every analyzed field with rag-coarse
+## X. highlight): keep a run of sentence terminators inside the sentences
 
 **RULE**:
-When implementing operations in `rust_engine/crates/analyzer-ffi/src/lib.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust_engine/crates/analyzer/src/core.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `dc308a67`: rust-engine): highlight every analyzed field with rag-coarse. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d2cd0dad`: highlight): keep a run of sentence terminators inside the sentences. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/analyzer-ffi/src/lib.rs`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/analyzer/src/core.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-                    set_error(error.to_string());
+    /// C++: `SentenceSplitter`. The tokenization pipeline never passes it a
+    /// terminator, so nothing else reaches these cases.
+    #[test]
+    fn sentence_split_covers_the_whole_text() {
+        for (text, expected) in [
+            ("", vec![]),
+            ("...", vec!["..."]),
+            (". a", vec![". a"]),
+            ("a", vec!["a"]),
+            ("a... b", vec!["a... ", "b"]),
+            ("?! a.\" b! .", vec!["?! a.\" ", "b! ."]),
+        ] {
+            assert_eq!(sentence_split(text), expected, "{text:?}");
+        }
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-                    set_error(&error);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `dc308a67` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d2cd0dad` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

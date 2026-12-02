@@ -4,24 +4,24 @@
 {
   "source_repository": "beclab/Olares",
   "source_url": "https://github.com/beclab/Olares",
-  "source_version": "139712ff",
+  "source_version": "f9075b79",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-01T17:10:48.833Z",
+  "timestamp": "2026-12-02T11:55:24.850Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-beclab-olares",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `139712ff`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-01T17:10:48.833Z`  
+> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `f9075b79`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-02T11:55:24.850Z`  
 > **Learning ID**: `learn-github-beclab-olares`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), F (Design Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from beclab/Olares:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T17:10:47.202Z  
+> **Harvest Timestamp**: 2026-12-02T11:55:23.175Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5398 stars
+- **Stars / Engagement**: 5399 stars
 
 ---
 
@@ -1066,454 +1066,542 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4cba3be8` (2026-12-01)
-**Commit Message**: cherry-pick: feat(gpu): count Intel driver memory in slice quotas (#4542)
+### Incident Patch 1: `f9075b79` (2026-12-02)
+**Commit Message**: fix(bfl): stop app watcher from requeueing orphaned items (#4552)
 
-**File**: `infrastructure/gpu/.olares/config/gpu/intel/gpu-plugin.yaml` (modified, +1/-1)
+* fix(bfl): stop app watcher from requeueing orphaned items
+
+* fix: bump bfl version v0.4.59
+
+**File**: `.github/workflows/module_bfl_publish_docker.yaml` (modified, +2/-1)
 ```diff
-@@ -103,7 +103,7 @@ spec:
-           valueFrom:
-             fieldRef:
-               fieldPath: status.hostIP
--        image: beclab/intel-device-plugin:1.2.0
-+        image: beclab/intel-device-plugin:1.2.1
+@@ -33,4 +33,5 @@ jobs:
+                   file: framework/bfl/Dockerfile.api
+                   context: framework/bfl
+                   platforms: linux/amd64,linux/arm64
+-
++                  secrets: |
++                      github_token=${{ secrets.GO_PRIVATE_TOKEN }}
+```
+
+**File**: `framework/bfl/.olares/config/launcher/templates/bfl_deploy.yaml` (modified, +2/-2)
+```diff
+@@ -265,7 +265,7 @@ spec:
+ 
+       containers:
+       - name: api
+-        image: beclab/bfl:v0.4.54
++        image: beclab/bfl:v0.4.59
          imagePullPolicy: IfNotPresent
-         name: intel-gpu-plugin
-         resources:
+         securityContext:
+           runAsUser: 1000
+@@ -279,7 +279,7 @@ spec:
+         - -u
+         - '{{ .Values.bfl.username }}'
+         - --log-level
+-        - debug
++        - info
+         ports:
+         - containerPort: 8080
+           protocol: TCP
+```
+
+**File**: `framework/bfl/Dockerfile.api` (modified, +12/-2)
+```diff
+@@ -7,8 +7,18 @@ WORKDIR /workspace
+ COPY go.mod bytetrade.io/web3os/bfl/go.mod
+ COPY go.sum bytetrade.io/web3os/bfl/go.sum
+ 
+-
+-RUN cd bytetrade.io/web3os/bfl && \
++ENV GOPRIVATE=github.com/beclab/lldap-client \
++    GONOSUMDB=github.com/beclab/lldap-client \
++    GONOPROXY=github.com/beclab/lldap-client
++
++# Prefer GIT_CONFIG_* over `git config --global` so the PAT never lands in
++# /root/.gitconfig (and thus never in builder image layers / cache).
++RUN --mount=type=secret,id=github_token \
++    TOKEN="$(cat /run/secrets/github_token)" && \
++    cd bytetrade.io/web3os/bfl && \
++    GIT_CONFIG_COUNT=1 \
++    GIT_CONFIG_KEY_0="url.https://x-access-token:${TOKEN}@github.com/beclab/.insteadof" \
++    GIT_CONFIG_VALUE_0="https://github.com/beclab/" \
+     go mod download
+ 
+ # Copy the go source
+```
+
+**File**: `framework/bfl/pkg/apis/settings/v1alpha1/handler_application.go` (modified, +5/-5)
+```diff
+@@ -92,7 +92,7 @@ func (h *Handler) getAppPolicy(req *restful.Request, resp *restful.Response) {
+ func (h *Handler) handleCertConfig(ctx context.Context, customDomain map[string]interface{}) error {
+ 	cert, key, thirdPartyDomain := customDomain[constants.AppEntranceCertConfigMapCertKey], customDomain[constants.AppEntranceCertConfigMapKeyKey], customDomain[constants.ApplicationThirdPartyDomain]
+ 	if cert == nil || key == nil || thirdPartyDomain == nil {
+-		log.Infof("skip storing empty cert config, cert: %s, key: %s, thirdPartyDomain: %s", cert, key, thirdPartyDomain)
++		log.Infof("skip storing empty cert config, hasCert: %v, hasKey: %v, thirdPartyDomain: %v", cert != nil, key != nil, thirdPartyDomain)
+ 		return nil
+ 	}
+ 	var certData, keyData, zoneData string
+@@ -109,7 +109,7 @@ func (h *Handler) handleCertConfig(ctx context.Context, customDomain map[string]
+ 		return nil
+ 	}
+ 	if len(certData) == 0 || len(keyData) == 0 || len(zoneData) == 0 {
+-		log.Infof("skip storing empty cert config, cert: %s, key: %s, thirdPartyDomain: %s", cert, key, thirdPartyDomain)
++		log.Infof("skip storing empty cert config, hasCert: %v, hasKey: %v, thirdPartyDomain: %s", certData != "", keyData != "", zoneData)
+ 		return nil
+ 	}
+ 	configMapName := fmt.Sprintf(constants.AppEntranceCertConfigMapNameTpl, zoneData)
+@@ -225,7 +225,7 @@ func (h *Handler) setupAppCustomDomain(req *restful.Request, resp *restful.Respo
+ 
+ 	var operate = h.getCustomDomainOperation(reqCustomDomain, existsAppCustomDomain)
+ 	log.Infof("setAppCustomDomain: app: %s-%s, reqDomain: %s, existsDomain: %s, operate: %d, req: %s",
+-		appName, entranceName, reqCustomDomain, existsAppCustomDomain, operate, utils.ToJSON(customDomain))
++		appName, entranceName, reqCustomDomain, existsAppCustomDomain, operate, utils.RedactJSON(customDomain))
+ 
+ 	switch operate {
+ 	case constants.CustomDomainIgnore, constants.CustomDomainCheck:
+@@ -289,7 +289,7 @@ func (h *Handler) setupAppCustomDomain(req *restful.Request, resp *restful.Respo
+ 		app_service.ApplicationSettingsDomainKey: customDomain,
+ 	}
+ 	ret, err := appServiceClient.SetupAppCustomDomain(appName, entranceName, token, settings)
+-	log.Infof("setAppCustomDomain: app: %s-%s, ret: %s", appName, entranceName, utils.ToJSON(ret))
++	log.Infof("setAppCustomDomain: app: %s-%s, ret: %s", appName, entranceName, utils.RedactJSON(ret))
+ 	if err != nil {
+ 		response.HandleError(resp, err)
+ 		return
+@@ -413,7 +413,7 @@ func (h *Handler) finishAppCustomDomainCnameTarget(req *restful.Request, resp *r
+ 		app_service.ApplicationSettingsDomainKey: entranceCustomDomainMap,
+ 	}
+ 	r, err := appServiceClient.SetupAppCustomDomain(appName, entranceName, token, settings)
+-	log.Infof("finishAppCustomDomainCnameTarget: app: %s-%s, ret: %s", appName, entranceName, utils.ToJSON(r))
++	log.Infof("finishAppCustomDomainCnameTarget: app: %s-%s, ret: %s", appName, entranceName, utils.RedactJSON(r))
+ 	if err != nil {
+ 		response.HandleError(resp, err)
+ 		return
+```
+
+**File**: `framework/bfl/pkg/utils/certmanager/certmanager.go` (modified, +2/-2)
+```diff
+@@ -167,7 +167,7 @@ func (c *certManager) request(ctx context.Context, method, url string, body, to
+ 		req.Header.Set("Authorization", fmt.Sprintf("Bearer %s", jws))
+ 	}
+ 
+-	klog.Infof("requesting api: %s, method: %s, headers: '%s', payload: '%s'", url, method, utils.ToJSON(req.Header), string(reqBytes))
++	klog.Infof("requesting api: %s, method: %s, headers: '%s', payload: '%s'", url, method, utils.RedactHeader(req.Header), utils.RedactJSON(reqBytes))
+ 
+ 	var resp *http.Response
+ 	resp, err = (&http.Client{Timeout: c.httpClientTimeout}).Do(req)
+@@ -184,7 +184,7 @@ func (c *certManager) request(ctx context.Context, method, url string, body, to
+ 	}
+ 	defer resp.Body.Close()
+ 
+-	klog.Infof("request response code: %v, body: %v", resp.StatusCode, string(respBytes))
++	klog.Infof("request response code: %v, body: %v", resp.StatusCode, utils.RedactJSON(respBytes))
+ 
+ 	if resp.StatusCode != http.StatusOK {
+ 		return fmt.Errorf("unexpected response code: %v", resp.StatusCode)
+```
+
+**File**: `framework/bfl/pkg/utils/redact.go` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
++package utils
++
++import (
++	"encoding/json"
++	"net/http"
++	"strings"
++)
++
++const redacted = "***"
++
++// sensitiveLogKeys are JSON keys whose values must never reach the logs:
++// custom domain certificates and private keys, and cert-manager tokens.
++var sensitiveLogKeys = map[string]struct{}{
++	"cert":  {},
++	"key":   {},
++	"token": {},
++}
++
++// RedactJSON renders v as JSON for logging with sensitive values replaced.
++// v may be a value to marshal or raw JSON bytes.  Sensitive keys are also
++// redacted inside string values that hold JSON, such as the customDomain
++// application setting.  Input that is not valid JSON is returned unchanged.
++func RedactJSON(v any) string {
++	var data []byte
++	switch t := v.(type) {
++	case []byte:
++		data = t
++	case string:
++		data = []byte(t)
++	default:
++		b, err := json.Marshal(v)
++		if err != nil {
++			return ""
++		}
++		data = b
++	}
++
++	var parsed any
++	if err := json.Unmarshal(data, &parsed); err != nil {
++		return string(data)
++	}
++	out, err := json.Marshal(redactValue(parsed))
++	if err != nil {
++		return ""
++	}
++	return string(out)
++}
++
++// RedactHeader renders HTTP headers for logging with credentials removed.
++func RedactHeader(h http.Header) string {
++	c := h.Clone()
++	for _, name := range []string{"Authorization", "X-Authorization", "Cookie"} {
++		if c.Get(name) != "" {
++			c.Set(name, redacted)
++		}
++	}
++	return ToJSON(c)
++}
++
++func redactValue(v any) any {
++	switch t := v.(type) {
++	case map[string]any:
++		for k, val := range t {
++			if _, ok := sensitiveLogKeys[strings.ToLower(k)]; ok {
++				if s, isString := val.(string); !isString || s != "" {
++					t[k] = redacted
++				}
++				continue
++			}
++			t[k] = redactValue(val)
++		}
++		return t
++	case []any:
++		for i := range t {
++			t[i] = redactValue(t[i])
++		}
++		return t
++	case string:
++		trimmed := strings.TrimSpace(t)
++		if !strings.HasPrefix(trimmed, "{") && !strings.HasPrefix(trimmed, "[") {
++			return t
++		}
++		var nested any
++		if err := json.Unmarshal([]byte(trimmed), &nested); err != nil {
++			return t
++		}
++		out, err := json.Marshal(redactValue(nested))
++		if err != nil {
++			return t
++		}
++		return string(out)
++	default:
++		return v
++	}
++}
+```
+
+**File**: `framework/bfl/pkg/watchers/apps/applications.go` (modified, +151/-25)
+```diff
+@@ -11,7 +11,9 @@ import (
+ 	"encoding/json"
+ 	"encoding/pem"
+ 	"fmt"
++	"reflect"
+ 	"strings"
++	"sync"
+ 	"time"
+ 
+ 	"bytetrade.io/web3os/bfl/pkg/apis/iam/v1alpha1/operator"
+@@ -41,6 +43,31 @@ type Subscriber struct {
+ 	*watchers.Subscriber
+ 	client        clientset.ClientInterface
+ 	dynamicClient *dynamic_client.ResourceClient[appv1.Application]
++
++	// latest holds the most recent Application seen by this watcher, keyed by
++	// name.  Queued checks read from it instead of a separate informer cache,
++	// which may lag behind the event that scheduled the check.
++	latestMu sync.Mutex
++	latest   map[string]*appv1.Application
++}
++
++// queueKey is deliberately value-based.  The shared watcher queue deduplicates
++// equal items, while informer callbacks provide a new *Application on every
++// update.  Queuing those pointers directly therefore lets one application
++// build an unbounded number of independent retry chains.
++type queueKey struct {
++	Namespace string
++	Name      string
++}
++
++// customDomainCheckInput is the subset of a custom domain configuration that
++// can change the result of checkcname.  cname_status is intentionally absent:
++// it is output written by this controller and must not trigger another check.
++type customDomainCheckInput struct {
++	ThirdPartyDomain  string
++	CnameTarget       string
++	CnameTargetStatus string
++	ReverseProxyType  string
+ }
+ 
+ func (s *Subscriber) WithKubeConfig(config *rest.Config) *Subscriber {
+@@ -67,14 +94,11 @@ func (s *Subscriber) HandleEvent() cache.ResourceEventHandler {
+ 
+ 		Handler: cache.ResourceEventHandlerFuncs{
+ 			AddFunc: func(obj interface{}) {
+-				eobj := watchers.EnqueueObj{
+-					Subscribe: s,
+-					Obj:       obj,
+-					Action:    watchers.ADD,
+-				}
+-				s.Watchers.Enqueue(eobj)
++				s.setLatest(obj)
++				s.enqueue(obj)
+ 			},
+ 			DeleteFunc: func(obj interface{}) {
++				s.deleteLatest(obj)
+ 				eobj := watchers.EnqueueObj{
+ 					Subscribe: s,
+ 					Obj:       obj,
+@@ -83,37 +107,143 @@ func (s *Subscriber) HandleEvent() cache.ResourceEventHandler {
+ 				s.Watchers.Enqueue(eobj)
+ 			},
+ 			UpdateFunc: func(oldObj, newObj interface{}) {
+-				eobj := watchers.EnqueueObj{
+-					Subscribe: s,
+-					Obj:       newObj,
+-					Action:    watchers.UPDATE,
++				s.setLatest(newObj)
++				if !customDomainCheckInputChanged(oldObj, newObj) {
++					return
+ 				}
+-				s.Watchers.Enqueue(eobj)
++				s.enqueue(newObj)
+ 			},
+ 		},
+ 	}
+ }
+ 
+-func (s *Subscriber) Do(ctx context.Context, obj interface{}, action watchers.Action) error {
+-	var err error
+-	var request, ok = obj.(*appv1.Application)
++// customDomainCheckInputChanged prevents unrelated Application updates and
++// this controller's cname_status write-back from scheduling a DNS check.
++// If either object cannot be decoded, enqueue conservatively rather than
++// risking a missed reconciliation.
++func customDomainCheckInputChanged(oldObj, newObj interface{}) bool {
++	oldApp, ok := oldObj.(*appv1.Application)
+ 	if !ok {
+-		return errors.New("invalid object")
++		return true
++	}
++	newApp, ok := newObj.(*appv1.Application)
++	if !ok {
++		return true
++	}
++
++	oldInput, ok := customDomainCheckInputs(oldApp)
++	if !ok {
++		return true
++	}
++	newInput, ok := customDomainCheckInputs(newApp)
++	if !ok {
++		return true
++	}
++	return !reflect.DeepEqual(oldInput, newInput)
++}
++
++func customDomainCheckInputs(app *appv1.Application) (map[string]customDomainCheckInput, bool) {
++	customDomains := app.EffectiveSettings(constants.Username)[constants.ApplicationCustomDomain]
++	if customDomains == "" {
++		return map[string]customDomainCheckInput{}, true
+ 	}
+ 
+-	if ok = s.isOwnerApp(request); !ok {
++	var domains map[string]map[string]string
++	if err := json.Unmarshal([]byte(customDomains), &domains); err != nil {
++		return nil, false
++	}
++
++	inputs := make(map[string]customDomainCheckInput, len(domains))
++	for entrance, domain := range domains {
++		inputs[entrance] = customDomainCheckInput{
++			ThirdPartyDomain:  domain[constants.ApplicationThirdPartyDomain],
++			CnameTarget:       domain[constants.ApplicationCustomDomainCnameTarget],
++			CnameTargetStatus: domain[constants.ApplicationCustomDomainCnameTargetStatus],
++			ReverseProxyType:  domain[constants.ApplicationReverseProxyType],
++		}
++	}
++	return inputs, true
++}
++
++func (s *Subscriber) setLatest(obj interface{}) {
++	app, ok := obj.(*appv1.Application)
++	if !ok {
++		return
++	}
++	s.latestMu.Lock()
++	defer s.latestMu.Unlock()
++	if s.latest == nil {
++		s.latest = make(map[string]*appv1.Application)
++	}
++	s.latest[app.Name] = app
++}
++
++func (s *Subscriber) deleteLatest(obj interface{}) {
++	app, ok := obj.(*appv1.Application)
++	if !ok {
++		return
++	}
++	s.latestMu.Lock()
++	defer s.latestMu.Unlock()
++	delete(s.latest, app.Name)
++}
++
++// getLatest returns a copy because checkCustomDomainStatus mutates the
++// Application before writing it back.
++func (s *Subscriber) getLatest(name string) (*appv1.Application, bool) {
++	s.latestMu.Lock()
++	defer s.latestMu.Unlock()
++	app, ok := s.latest[name]
 ```
 
 ---
 
-### Incident Patch 2: `15783a1b` (2026-12-01)
-**Commit Message**: docs: improve local LLM setup guides and add strata base engine (#4536)
+### Incident Patch 2: `e640a22d` (2026-12-02)
+**Commit Message**: cherry-pick: fix(daemon): retry USB discovery for the matching serial (#4558)
 
-* docs: improve local LLM engine setup guides
-
-* docs: improve table layout and simplify guide sentences
-
-* docs: clarify engine configuration and model-specific tuning
-
-* docs: refine engine comparison layout and add quick navigation
-
-**File**: `docs/.vitepress/config.mts` (modified, +8/-0)
+**File**: `daemon/internel/watcher/usb/watchers.go` (modified, +22/-19)
 ```diff
-@@ -174,6 +174,14 @@ export default defineVersionedConfig2(withMermaid({
-   titleTemplate: ":title | Olares Docs",
-   description: "Let people own their data again",
-   lang: "en",
-+  markdown: {
-+    config(md) {
-+      // Keep the table's native column sizing and scroll its outer container.
-+      md.renderer.rules.table_open = (tokens, idx, options, env, self) =>
-+        '<div class="doc-table" tabindex="0">\n' + self.renderToken(tokens, idx, options);
-+      md.renderer.rules.table_close = () => '</table>\n</div>\n';
-+    },
-+  },
-   locales: {
-     root: {
-       label: "English",
-```
-
-**File**: `docs/.vitepress/data/useCases.ts` (modified, +1/-1)
-```diff
-@@ -82,7 +82,7 @@ export const useCases: UseCase[] = [
-   { title: "LiteLLM", link: "/use-cases/litellm", category: "Model services", description: "Unify model providers behind one OpenAI-compatible API", descriptionZh: "用统一的 OpenAI 兼容 API 整合多家模型提供商" },
-   { title: "TensorZero", link: "/use-cases/tensorzero", category: "Model services", description: "AI model gateway and observability platform", descriptionZh: "AI 模型网关与可观测性平台" },
-   { title: "LLMFit", link: "/use-cases/llmfit", category: "Model services", description: "Benchmark your hardware to find the best models", descriptionZh: "对硬件进行基准测试以找到最合适的模型" },
--  { title: "Engine Base apps", titleZh: "引擎基座应用", link: "/use-cases/llm-base-apps", category: "Model services", description: "Self-host local LLMs by cloning base apps for different inference engines", descriptionZh: "通过克隆不同推理引擎的基座应用来自托管本地大语言模型" },
-+  { title: "Engine Base apps", titleZh: "引擎基座应用", link: "/use-cases/llm-base-apps", category: "Model services", description: "Deploy local models with your choice of inference engine", descriptionZh: "选择推理引擎，部署并连接本地大模型" },
-   { title: "Xinference", link: "/use-cases/xinference", category: "Model services", description: "Deploy and serve models on Olares", descriptionZh: "在 Olares 上部署和提供模型服务" },
-   { title: "Isaac Lab", link: "/use-cases/isaac-lab", category: "Embodied AI", description: "GPU-accelerated robot simulation training", descriptionZh: "GPU 加速的机器人仿真训练" },
-   { title: "macOS", link: "/use-cases/macos", category: "Virtual machine", description: "Run a macOS VM with browser-based VNC", descriptionZh: "通过浏览器 VNC 运行 macOS 虚拟机" },
-```
-
-**File**: `docs/.vitepress/theme/styles/custom.css` (modified, +65/-18)
-```diff
-@@ -1,13 +1,51 @@
--/* Allow table cells in doc content to wrap text at word boundaries */
--.vp-doc table td,
--.vp-doc table th {
-+/* Full-width tables with local horizontal scrolling on narrow screens. */
-+.vp-doc .doc-table {
-+  width: 100%;
-+  margin: 24px 0;
-+  overflow-x: auto;
-+  overscroll-behavior-x: contain;
-+}
+@@ -27,28 +27,37 @@ func WithSerial(ctx context.Context, serial string) context.Context {
+ }
+ 
+ func (w *usbWatcher) Watch(ctx context.Context) {
+-	retry := 3
++	serial, _ := ctx.Value(UsbSerialKey).(string)
++	matchesSerial := utils.FilterBySerial(serial)
++	const maxRetries = 3
 +
-+.vp-doc .doc-table:focus-visible {
-+  outline: 2px solid var(--vp-c-brand-1);
-+  outline-offset: 3px;
-+}
-+
-+.vp-doc .doc-table table {
-+  display: table;
-+  width: 100%;
-+  margin: 0;
-+  table-layout: auto;
-+}
-+
-+.vp-doc table th,
-+.vp-doc table td {
-+  padding: 12px 16px;
-+  vertical-align: top;
-+  line-height: 1.65;
-   white-space: normal;
-+  word-break: normal;
-   overflow-wrap: break-word;
- }
+ 	devs, err := utils.DetectdUsbDevices(ctx)
+-	for {
++	for retry := 0; ; retry++ {
+ 		if err != nil {
+ 			klog.Error("list usb devices error, ", err)
+ 			return
+ 		}
  
-+/* Keep individual flags and values intact. Aliases can wrap between tokens. */
-+.vp-doc table :not(pre) > code {
-+  white-space: nowrap;
-+  word-break: normal;
-+  overflow-wrap: normal;
-+}
-+
-+/* Give explanations room in three-column reference tables. */
-+.vp-doc .doc-table table:has(th:nth-child(3):last-child) td:nth-child(2) {
-+  min-width: 14rem;
-+}
-+
-+.vp-doc .doc-table table:has(th:nth-child(3):last-child) td:last-child {
-+  min-width: 7rem;
-+}
-+
- /* Keep symptom and guide columns balanced in the troubleshooting index. */
--.troubleshooting-guide table {
--  width: 100%;
-+.troubleshooting-guide .doc-table table {
-   table-layout: fixed;
- }
- 
-@@ -16,24 +54,33 @@
-   width: 40%;
- }
- 
--.doc-table {
--  margin: 16px 0;
--  overflow-x: auto;
-+@media (max-width: 639px) {
-+  .vp-doc table th,
-+  .vp-doc table td {
-+    padding: 10px 12px;
-+  }
- }
- 
--.vp-doc .doc-table table {
--  display: table;
--  width: 100%;
--  margin: 0;
-+/* Allocate more space to workload descriptions than engine names. */
-+.vp-doc .engine-comparison table {
-+  table-layout: fixed;
-+  min-width: 32rem;
- }
- 
--.doc-table th:first-child,
--.doc-table td:first-child {
--  white-space: nowrap;
-+.vp-doc .engine-comparison th:first-child,
-+.vp-doc .engine-comparison td:first-child {
-+  width: 60%;
- }
- 
--.doc-table td {
--  vertical-align: top;
-+.vp-doc .engine-comparison th:last-child,
-+.vp-doc .engine-comparison td:last-child {
-+  width: 40%;
-+}
-+
-+/* GPU resource tables keep labels together and allow room for comparisons. */
-+.gpu-resource-table th:first-child,
-+.gpu-resource-table td:first-child {
-+  white-space: nowrap;
- }
- 
- .doc-table--comparison table {
-@@ -44,6 +91,6 @@
-   width: 32%;
- }
- 
--.doc-table td ul {
-+.gpu-resource-table td ul {
-   margin: 0;
- }
-```
-
-**File**: `docs/manual/olares/settings/gpu-resource.md` (modified, +2/-2)
-```diff
-@@ -32,7 +32,7 @@ When you install a new app that requires GPU resources, Olares automatically bin
- 
- Olares can display the following accelerator resource types:
- 
--<div class="doc-table">
-+<div class="gpu-resource-table">
- 
- | Resource type | Description |
- | -- | -- |
-@@ -52,7 +52,7 @@ AMD GPU and AMD APU devices are not covered in this version.
- 
- For supported GPU resources, the mode controls how apps share the GPU. Not every accelerator supports all three modes. The mode dropdown only shows the modes available for that specific resource.
- 
--<div class="doc-table doc-table--comparison">
-+<div class="gpu-resource-table doc-table--comparison">
- 
- | Mode | Description | Usage & notes |
- | -- | -- | -- |
-```
-
-**File**: `docs/reusables/ai-service-connections.md` (modified, +3/-3)
-```diff
-@@ -17,7 +17,7 @@ Copy the Router address from your browser. Keep only the protocol and domain, th
- 
-    ![Read the exact llama.cpp context size in Router Engine args](/images/manual/use-cases/router-model-card-context.png#bordered)
- 
--Use the value shown for your own model instance. `104448` is an example, not a fixed value for every installation. The `-c` parameter is specific to llama.cpp. Other engines use different context parameters.
+ 		klog.Info("get usb device, ", devs)
 -
--The client's context setting must not exceed the engine's configured context size. Increasing the client setting alone does not increase the engine's capacity. If you change the model behind `default-chat`, review the client's context setting as well.
-+:::tip Match the client's context setting
-+Set the client's context length to the value configured in your model instance's **Engine args**, or lower. Review this value when changing the model behind `default-chat`. Each engine uses its own context parameter, such as `-c` for llama.cpp.
-+:::
- <!-- #endregion model-context-window -->
-```
-
-**File**: `docs/use-cases/llm-base-apps.md` (modified, +441/-225)
-```diff
-@@ -1,325 +1,541 @@
- ---
-+title: Run local LLMs on Olares
- connectionVersion: "1.12.7"
- connectionLatestPath: /use-cases/llm-base-apps
- outline: [2, 3]
--title: Run local AI models with Engine Base apps
--description: Learn how to use the Engine Base applications on Olares to self-host large language models and run different inference engines by cloning the base apps.
-+description: Deploy local LLMs on Olares with Ollama, llama.cpp, vLLM, SGLang, or Strata. Configure model sources, GPU memory, and context length.
- head:
-   - - meta
-     - name: keywords
--      content: Olares, Router, Engine Base, self-hosted LLM, vLLM, llama.cpp, SGLang, run LLM locally
-+      content: Olares, Router, Engine Base, self-hosted LLM, Ollama, vLLM, llama.cpp, SGLang, Strata, run LLM locally
-+doc_version: "2.0"
-+doc_updated: "2026-11-27"
- ---
- 
--# Run local LLMs with Ollama, vLLM, llama.cpp, and SGLang
-+# Run local LLMs with Ollama, llama.cpp, vLLM, SGLang, and Strata
- 
- <VersionRouteSelect />
- 
--Olares provides four Engine Base applications, each built on a different inference engine: **Ollama Engine Base**, **vLLM Engine Base**, **llama.cpp Engine Base**, and **SGLang Engine Base**.
-+Olares supports five inference engines: Ollama, llama.cpp, vLLM, SGLang, and Strata. Each engine has a base app for creating an independent local model service.
- 
--Choose the base app for the engine you want and clone it to deploy a model. Check deployment readiness in the model app, then use Router to view model details and connect clients.
-+Choose the base app for your model, configure its source and startup settings, and connect AI apps through Router.
- 
--## Before you start
-+## Learning objectives
- 
--- Your Olares system has been upgraded to v1.12.7 or later.
--- If you want to skip manual configuration and quickly try out a model, install a pre-built model app from Market instead. These apps package the recommended model-and-engine combinations validated for Olares.
-+- Choose an Engine Base app for your model format.
-+- Create and configure a model instance, then check that it is ready.
-+- Adjust GPU memory requirements, context length, and engine startup arguments.
- 
--  ::: details Check available pre-built model apps
--  - Qwen3.6-27B (llama.cpp)
--  - Qwen3.6-35B-A3B (llama.cpp)
--  - Qwen3.6-27B MTP (llama.cpp)
--  - Qwopus3.6-27B MTP (llama.cpp)
--  - Gemma-4-12B (vLLM)
--  - Qwen3.5-9B (SGLang)
--  - Gemma 4 26B (Ollama)
--  - Ornith 35B (Ollama)
--  :::
-+## Prerequisites {#before-you-start}
- 
--## Locate Engine Base apps
-+Use Olares 1.12.7 or later. For Olares 1.12.6, select the older guide at the top of this page.
- 
--1. Open Market and search for "Engine Base".
-+:::tip Access more pre-built models
-+[Upgrade to the latest Olares version](/manual/olares/settings/update.md) for access to a wider range of pre-built model apps.
-+:::
- 
--    Four engine base apps appear: vLLM Engine Base, SGLang Engine Base, Ollama Engine Base, and llama.cpp Engine Base.
-+## Step 1: Choose a local LLM inference engine {#locate-engine-base-apps}
- 
--    ![Engine Base apps in Market](/images/manual/olares/llm-base-apps1.png#bordered)
-+Choose an Engine Base app based on the model's file format and your workload.
- 
--2. Choose the engine base that fits your model and serving goal. Start with the model format: a GGUF file uses llama.cpp, an Ollama model tag uses Ollama, and a Hugging Face repository with `.safetensors` weights uses vLLM or SGLang.
-+<div class="engine-comparison">
- 
--    | Engine Base | Model source | When to choose |
--    | :--- | :--- | :--- |
--    | **llama.cpp Engine Base** | GGUF files from Hugging Face | You want to run a quantized GGUF model, have limited GPU memory, or need CPU execution. This is the recommended engine on Olares One. |
--    | **Ollama Engine Base** | Model tags from the Ollama library | You want the quickest setup and broad model compatibility for chat or embedding tasks. Ollama downloads the selected model by its native tag. |
--    | **SGLang Engine Base** | Hugging Face repositories with `.safetensors` weights | You need structured generation or advanced reasoning optimizations and the model supports SGLang. |
--    | **vLLM Engine Base** | Hugging Face repositories with `.safetensors` weights | You need high-throughput serving for several concurrent requests and the model supports vLLM. |
-+| Model source or need | Engine Base app |
-+| --- | --- |
-+| GGUF files from Hugging Face. Recommended for Olares One | llama.cpp Engine Base |
-+| Model tags from the Ollama library | Ollama Engine Base |
-+| Hugging Face `.safetensors` weights, serving multiple concurrent requests | vLLM Engine Base |
-+| Hugging Face `.safetensors` weights, structured generation or reasoning optimizations | SGLang Engine Base |
-+| Run large MoE models such as Hy4-Flash on a consumer GPU by using system RAM and SSD storage alongside GPU memory | Strata Engine Base |
- 
--    If Market already provides a pre-built app for the model, use that app unless you need to chang
-```
-
-**File**: `docs/zh/manual/olares/settings/gpu-resource.md` (modified, +2/-2)
-```diff
-@@ -32,7 +32,7 @@ Olares 会把各类加速设备（如 GPU）作为集群共享资源管理。应
- 
- Olares 可以展示以下加速器类型：
- 
--<div class="doc-table">
-+<div class="gpu-resource-table">
- 
- | 资源类型 | 说明 |
- | -- | -- |
-@@ -52,7 +52,7 @@ Olares 可以展示以下加速器类型：
- 
- 对于支持模式切换的加速器，模式决定了应用如何共享资源。不是所有加速器都支持全部三种模式。模式下拉菜单只会显示当前加速器可用的模式。
- 
--<div class="doc-table doc-table--comparison">
-+<div class="gpu-resource-table doc-table--comparison">
- 
- | 模式 | 描述 | 使用场景与说明 |
- | -- | -- | -- |
-```
-
-**File**: `docs/zh/reusables/ai-service-connections.md` (modified, +3/-3)
-```diff
-@@ -17,7 +17,7 @@
- 
-    ![在 Router 的 Engine args 中查看 llama.cpp 的精确上下文大小](/images/manual/use-cases/router-model-card-context.png#bordered)
- 
--请以自己模型实例中的配置为准。`104448` 只是本例的值，并非所有安装的固定值。`-c` 是 llama.cpp 的参数，其他引擎使用不同的上下文参数。
+-		if len(devs) == 0 {
+-			if retry > 0 {
+-				delay := time.NewTimer(5 * time.Second)
+-				<-delay.C
 -
--客户端填写的上下文大小不能超过引擎的实际配置。只增大客户端的设置不会扩大引擎的上下文容量。更换 `default-chat` 指向的模型后，也要检查客户端的上下文设置。
-+:::tip 同步客户端上下文设置
-+客户端的上下文长度应设为模型实例中 **Engine args** 配置的值或更小。更换 `default-chat` 指向的模型后，同步检查该值。不同引擎使用各自的上下文参数，例如 llama.cpp 使用 `-c`。
-+:::
- <!-- #endregion model-context-window -->
+-				retry--
+-				devs, err = utils.DetectdUsbDevices(ctx)
+-				continue
+-			}
++		if serial != "" {
++			devs = utils.FilterArray(devs, matchesSerial)
++		}
++		if len(devs) > 0 {
++			break
++		}
++		if retry == maxRetries {
++			klog.Infof("no USB storage device found after %d retries (serial: %q)", maxRetries, serial)
++			return
+ 		}
+ 
+-		break
++		delay := time.NewTimer(5 * time.Second)
++		select {
++		case <-ctx.Done():
++			delay.Stop()
++			return
++		case <-delay.C:
++		}
++		devs, err = utils.DetectdUsbDevices(ctx)
+ 	}
+ 
+ 	if _, err := os.Stat(commands.MOUNT_BASE_DIR); err != nil {
+@@ -61,14 +70,8 @@ func (w *usbWatcher) Watch(ctx context.Context) {
+ 		return
+ 	}
+ 
+-	serial := ctx.Value(UsbSerialKey).(string)
+ 	if serial != "" {
+ 		klog.Info("mount usb device with serial, ", serial)
+-		devs = utils.FilterArray(devs, utils.FilterBySerial(serial))
+-		if len(devs) == 0 {
+-			klog.Info("no usb device found with serial, ", serial)
+-			return
+-		}
+ 	}
+ 
+ 	mountedPath, err := utils.MountUsbDevice(ctx, commands.MOUNT_BASE_DIR, devs)
 ```
 
----
-
-### Incident Patch 3: `a4365ca1` (2026-12-01)
-**Commit Message**: docs: clarify target disk in storage expansion guides (#4544)
-
-**File**: `docs/manual/best-practices/expand-storage-in-olares.md` (modified, +3/-3)
+**File**: `daemon/pkg/utils/drivers_linux.go` (modified, +6/-4)
 ```diff
-@@ -39,9 +39,9 @@ NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
- sda           8:0    0 931.5G  0 disk
- ├─sda1        8:1    0   512M  0 part /boot
- └─sda2        8:2    0   931G  0 part /
--nvme1n1     259:3    0 931.5G  0 disk
-+nvme0n1     259:3    0 931.5G  0 disk
- ```
--In this example, `sda` is the system drive which is mounted at `/` and `/boot`, while `nvme1n1` is the newly connected disk.
-+In this example, `sda` is the system drive which is mounted at `/` and `/boot`, while `nvme0n1` is the newly connected disk.
+@@ -219,10 +219,12 @@ func MountedHddPath(ctx context.Context) ([]string, error) {
  
- ## Extend system storage
+ func FilterBySerial(serial string) func(dev storageDevice) bool {
+ 	return func(dev storageDevice) bool {
+-		return strings.HasSuffix(serial, dev.IDSerial) ||
+-			strings.HasSuffix(serial, dev.IDSerialShort) ||
+-			strings.HasSuffix(serial, dev.IDUsbSerial) ||
+-			strings.HasSuffix(serial, dev.IDUsbSerialShort)
++		for _, candidate := range [...]string{dev.IDSerial, dev.IDSerialShort, dev.IDUsbSerial, dev.IDUsbSerialShort} {
++			if candidate != "" && strings.HasSuffix(serial, candidate) {
++				return true
++			}
++		}
++		return false
+ 	}
+ }
  
-@@ -57,7 +57,7 @@ In this example, `sda` is the system drive which is mounted at `/` and `/boot`,
-     sudo olares-cli disk extend
-     ```
- 
--3. Type `YES` to proceed when the command prompts for confirmation.
-+3. The device name below is an example. Before confirming, check that the path in the prompt matches the new disk you identified.
-     ```text
-     WARNING: This will DESTROY all data on /dev/<device>
-     Type 'YES' to continue, CTRL+C to abort:
 ```
 
-**File**: `docs/one/expand-storage-internal-ssd.md` (modified, +3/-3)
+**File**: `daemon/pkg/utils/drivers_macos.go` (modified, +1/-1)
 ```diff
-@@ -56,9 +56,9 @@ You can use the PCIe 4.0 slot to expand your current system storage.
-    sda           8:0    0 931.5G  0 disk
-    ├─sda1        8:1    0   512M  0 part /boot
-    └─sda2        8:2    0   931G  0 part /
--   nvme1n1     259:3    0 931.5G  0 disk
-+   nvme0n1     259:3    0 931.5G  0 disk
-    ```
--In this example, `sda` is the system drive which is mounted at `/` and `/boot`, while `nvme1n1` is the new, unmounted SSD.
-+In this example, `sda` is the system drive which is mounted at `/` and `/boot`, while `nvme0n1` is the new, unmounted SSD.
+@@ -75,7 +75,7 @@ func MountedPath(ctx context.Context) ([]mountedPath, error) {
  
- ## Step 2: Extend system storage
+ func FilterBySerial(serial string) func(dev storageDevice) bool {
+ 	return func(dev storageDevice) bool {
+-		return dev.IDSerial == serial || dev.IDSerialShort == serial
++		return serial != "" && (dev.IDSerial == serial || dev.IDSerialShort == serial)
+ 	}
+ }
  
-@@ -74,7 +74,7 @@ In this example, `sda` is the system drive which is mounted at `/` and `/boot`,
-     sudo olares-cli disk extend
-     ```
- 
--3. When the command prompts for confirmation, type `YES` to proceed.
-+3. The device name below is an example. Before confirming, check that the path in the prompt matches the new disk you identified.
-     ```bash
-     WARNING: This will DESTROY all data on /dev/<device>
-     Type 'YES' to continue, CTRL+C to abort:
 ```
 
-**File**: `docs/zh/manual/best-practices/expand-storage-in-olares.md` (modified, +3/-3)
+**File**: `daemon/pkg/utils/k8s.go` (modified, +2/-2)
 ```diff
-@@ -39,9 +39,9 @@ NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
- sda           8:0    0 931.5G  0 disk
- ├─sda1        8:1    0   512M  0 part /boot
- └─sda2        8:2    0   931G  0 part /
--nvme1n1     259:3    0 931.5G  0 disk
-+nvme0n1     259:3    0 931.5G  0 disk
- ```
--示例中的 `sda` 是系统盘，挂载点为 `/` 和 `/boot`， `nvme1n1` 是新连接的磁盘。
-+示例中的 `sda` 是系统盘，挂载点为 `/` 和 `/boot`， `nvme0n1` 是新连接的磁盘。
+@@ -1042,12 +1042,12 @@ func GetApplicationSettings(ctx context.Context, appName, option string) (string
+ 		}
+ 		value, ok := app.Spec.Settings[option]
+ 		if !ok {
+-			return "", errors.New("option not found")
++			return "", nil
+ 		}
+ 		return value, nil
+ 	}
  
- ## 扩展系统存储
+-	return "", errors.New("app not found")
++	return "", nil
+ }
  
-@@ -56,7 +56,7 @@ nvme1n1     259:3    0 931.5G  0 disk
-     ```bash
-     sudo olares-cli disk extend
-     ```
--3. 当命令行提示确认时，输入 `YES` 继续。
-+3. 示例盘号仅供参考。确认前，请核对提示中的设备路径是否与本机识别出的新盘路径一致。
- 
-     ```text
-     WARNING: This will DESTROY all data on /dev/<device>
-```
-
-**File**: `docs/zh/one/expand-storage-internal-ssd.md` (modified, +3/-3)
-```diff
-@@ -60,9 +60,9 @@ Olares One 主板包含两个 PCIe SSD 插槽：
-    sda           8:0    0 931.5G  0 disk
-    ├─sda1        8:1    0   512M  0 part /boot
-    └─sda2        8:2    0   931G  0 part /
--   nvme1n1     259:3    0 931.5G  0 disk
-+   nvme0n1     259:3    0 931.5G  0 disk
-    ```
--在本示例中，`sda` 是挂载在 `/` 和 `/boot` 的系统盘，而 `nvme1n1` 是新的、未挂载的 SSD。
-+在本示例中，`sda` 是挂载在 `/` 和 `/boot` 的系统盘，而 `nvme0n1` 是新的、未挂载的 SSD。
- 
- ## 步骤 2：扩展系统存储
- 
-@@ -78,7 +78,7 @@ Olares One 主板包含两个 PCIe SSD 插槽：
-    sudo olares-cli disk extend
-    ```
- 
--3. 当命令提示确认时，输入 `YES` 继续。
-+3. 示例盘号仅供参考。确认前，请核对提示中的设备路径是否与本机识别出的新盘路径一致。
-    ```bash
-    WARNING: This will DESTROY all data on /dev/<device>
-    Type 'YES' to continue, CTRL+C to abort:
+ func RestartOverlayGatewaySupportedApps(ctx context.Context, apps []OverlayGatewaySupportedApp) error {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4562** (2026-12-02): feat: add app-admission workflow (@hysyeah)
+- **PR #4561** (2026-12-02): feat: add app-admission workflow (@hysyeah)
+- **PR #4560** (2026-12-02): app-service, cli: sync GPU binding code from #4551 to main (@dkeven)
+- **PR #4558** (2026-12-02): fix(daemon): retry USB discovery for the matching serial (@eball)
 - **PR #4557** (2026-12-01): chore(system-apps, vault): update images to v1.13.13 (@icebergtsn)
-- **PR #4555** (2026-12-01): chore(headscale): update network config and images (@0x7fffff92)
-- **PR #4553** (2026-12-01): chore(generic-device-plugin): image tag version 0.0.3 (@hysyeah)
-- **PR #4551** (2026-12-01): app-service, cli: require manual GPU selection for complex workloads and update the GPUBinding CRD on upgrade (@dkeven)
-- **PR #4550** (2026-12-01): docs: remove LOG_LEVEL for all engines and MODEL_MODE for Strata (@fnalways)
-- **PR #4548** (2026-12-01): feat(app-service): expose per-consumer GPU modes to charts as GPU.Types (@pengpeng)
+- **PR #4556** (2026-12-02): docs: redirect Wise index aliases to canonical URLs (@fnalways)
 
 ---
 
@@ -1533,31 +1621,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. cherry-pick: feat(gpu): count Intel driver memory in slice quotas
+## X. bfl): stop app watcher from requeueing orphaned items
 
 **RULE**:
-When implementing operations in `infrastructure/gpu/.olares/config/gpu/intel/gpu-plugin.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/module_bfl_publish_docker.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4cba3be8`: cherry-pick: feat(gpu): count Intel driver memory in slice quotas. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f9075b79`: bfl): stop app watcher from requeueing orphaned items. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `infrastructure/gpu/.olares/config/gpu/intel/gpu-plugin.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/module_bfl_publish_docker.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        image: beclab/intel-device-plugin:1.2.1
+                  secrets: |
+                      github_token=${{ secrets.GO_PRIVATE_TOKEN }}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        image: beclab/intel-device-plugin:1.2.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4cba3be8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f9075b79` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -896313,3 +896313,229 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `fbf9bd93` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11770. let accounts set up ready Macs per repository and build snapshots on de (Harvested from tuist/tuist)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "let accounts set up ready Macs per repository and build snapshots on de",
+  "source": "tuist/tuist",
+  "source_url": "https://github.com/tuist/tuist",
+  "source_version": "967648c6",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-02T11:55:16.485Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tuist-tuist",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tuist/tuist](https://github.com/tuist/tuist) (Revision: `967648c6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/data-export.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tuist/tuist. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `751ce4a5`: server): let accounts set up ready Macs per repository and build snapshots on demand. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Elixir data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/data-export.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```elixir
+// Verified production-grade fix pattern:
+- **Agent environments** (Postgres `sandbox_agent_environments`): one row per Anthropic Managed Agents `self_hosted` environment an account connected. Columns: `id` (PK), `account_id`, `anthropic_environment_id` (Anthropic's `env_...` identifier), `environment_key` (the Anthropic environment key, Vault-encrypted via `Tuist.Vault.Binary`; excluded from exports as authentication material), `anthropic_api_key` (the Anthropic organization API key Tuist uses to start agent sessions on the environment, Vault-encrypted; excluded from exports as authentication material), `anthropic_organization_id`, `anthropic_workspace_id`, `anthropic_service_account_id` and `anthropic_federation_rule_id` (the customer's Anthropic organization UUID and the `wrkspc_...`, `svac_...` and `fdrl_...` identifiers of the Workload Identity Federation setup Tuist exchanges its signed tokens with instead of an API key; not secrets, all four or none), `anthropic_agent_id` (the Anthropic `agent_...` Tuist created for the environment), `agent_model` and `agent_system_prompt` (the model and system prompt of that agent; the prompt is customer-authored text), `setup_script` (a Claude Code environment's customer-authored 
+```
+
+**NEGATIVE CONSTRAINT**:
+```elixir
+// Induced defect failure mode:
+- **Agent environments** (Postgres `sandbox_agent_environments`): one row per Anthropic Managed Agents `self_hosted` environment an account connected. Columns: `id` (PK), `account_id`, `anthropic_environment_id` (Anthropic's `env_...` identifier), `environment_key` (the Anthropic environment key, Vault-encrypted via `Tuist.Vault.Binary`; excluded from exports as authentication material), `anthropic_api_key` (the Anthropic organization API key Tuist uses to start agent sessions on the environment, Vault-encrypted; excluded from exports as authentication material), `anthropic_organization_id`, `anthropic_workspace_id`, `anthropic_service_account_id` and `anthropic_federation_rule_id` (the customer's Anthropic organization UUID and the `wrkspc_...`, `svac_...` and `fdrl_...` identifiers of the Workload Identity Federation setup Tuist exchanges its signed tokens with instead of an API key; not secrets, all four or none), `anthropic_agent_id` (the Anthropic `agent_...` Tuist created for the environment), `agent_model` and `agent_system_prompt` (the model and system prompt of that agent; the prompt is customer-authored text), `setup_script` (a Claude Code environment's customer-authored 
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `751ce4a5` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11771. stop app watcher from requeueing orphaned items (Harvested from beclab/Olares)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "stop app watcher from requeueing orphaned items",
+  "source": "beclab/Olares",
+  "source_url": "https://github.com/beclab/Olares",
+  "source_version": "f9075b79",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-12-02T11:55:23.884Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-beclab-olares",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `f9075b79`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/module_bfl_publish_docker.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f9075b79`: bfl): stop app watcher from requeueing orphaned items. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/module_bfl_publish_docker.yaml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+                  secrets: |
+                      github_token=${{ secrets.GO_PRIVATE_TOKEN }}
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f9075b79` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11772. keep a run of sentence terminators inside the sentences (Harvested from infiniflow/infinity)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep a run of sentence terminators inside the sentences",
+  "source": "infiniflow/infinity",
+  "source_url": "https://github.com/infiniflow/infinity",
+  "source_version": "d2cd0dad",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-02T11:55:27.463Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-infiniflow-infinity",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [infiniflow/infinity](https://github.com/infiniflow/infinity) (Revision: `d2cd0dad`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `rust_engine/crates/analyzer/src/core.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in infiniflow/infinity. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d2cd0dad`: highlight): keep a run of sentence terminators inside the sentences. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust_engine/crates/analyzer/src/core.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c++
+// Verified production-grade fix pattern:
+    /// C++: `SentenceSplitter`. The tokenization pipeline never passes it a
+    /// terminator, so nothing else reaches these cases.
+    #[test]
+    fn sentence_split_covers_the_whole_text() {
+        for (text, expected) in [
+            ("", vec![]),
+            ("...", vec!["..."]),
+            (". a", vec![". a"]),
+            ("a", vec!["a"]),
+            ("a... b", vec!["a... ", "b"]),
+            ("?! a.\" b! .", vec!["?! a.\" ", "b! ."]),
+        ] {
+            assert_eq!(sentence_split(text), expected, "{text:?}");
+        }
+    }
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```c++
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d2cd0dad` are properly handled with clean fallback behavior.

@@ -15350,3 +15350,9 @@
 | `CYCLE-20261202-TKMK` | `2026-12-02T11:34:43.628Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11768` | Yes (`078ccda5...`) |
 | `CYCLE-20261202-7J58` | `2026-12-02T11:45:34.892Z` | `OpenMOSS-Team/MOSS-Image-SFT` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md` | Yes (`65e1edac...`) |
 | `CYCLE-20261202-7L49` | `2026-12-02T11:45:37.449Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11769` | Yes (`2d8b6a05...`) |
+| `CYCLE-20261202-JXNW` | `2026-12-02T11:55:13.580Z` | `deepseek-ai/DeepSeek-V4.1-Flash-1017` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-1017-learnings.md` | Yes (`c3d7b3d7...`) |
+| `CYCLE-20261202-K0FK` | `2026-12-02T11:55:17.168Z` | `tuist/tuist` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11770` | Yes (`6770248d...`) |
+| `CYCLE-20261202-K2EL` | `2026-12-02T11:55:19.725Z` | `momenbasel/PureMac` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/momenbasel-puremac-learnings.md` | Yes (`5e57aee2...`) |
+| `CYCLE-20261202-K64V` | `2026-12-02T11:55:24.559Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11771` | Yes (`7f86e4c6...`) |
+| `CYCLE-20261202-K8W9` | `2026-12-02T11:55:28.137Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11772` | Yes (`c42dc7cf...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T11:56:05.468Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-39E6F80B` [Domain D] | Yes (`969e898f...`) |
