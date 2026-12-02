@@ -15402,3 +15402,5 @@
 | `CYCLE-20261202-61XE` | `2026-12-02T15:28:22.850Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11800` | Yes (`77d428e6...`) |
 | `CYCLE-20261202-QUYH` | `2026-12-02T15:44:33.593Z` | `sharkdp/fd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11801` | Yes (`291144aa...`) |
 | `CYCLE-20261202-4TO8` | `2026-12-02T15:55:25.112Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11802` | Yes (`1074f37f...`) |
+| `CYCLE-20261202-H1KH` | `2026-12-02T16:04:55.217Z` | `ajeetdsouza/zoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11803` | Yes (`141b5c74...`) |
+| `CYCLE-20261202-H7EJ` | `2026-12-02T16:05:02.779Z` | `zarf-dev/zarf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11804` | Yes (`a5e51a69...`) |

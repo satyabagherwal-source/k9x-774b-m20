@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T15:55:36.917Z",
+  "last_updated": "2026-12-02T16:05:11.771Z",
   "total_verified_learnings": 9191,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29140,
+  "total_items": 29144,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c5d14d6c3dd2f95e915d4a7c3231d215b88ddc145cec499010d5a28376887aa",
+      "content_hash": "55a30ffc40e1315cb9f0bc237c50929255a8e38e0ee80068bc4df64ca5ea5f47",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T10:52:00.023Z"
+      "persisted_at": "2026-12-02T16:05:11.573Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e2f7cbf29f8118cf8fd0fc593c960cb2d5eeb4d105aed56a4edcfc248e08546",
+      "content_hash": "7284bb6d95e461a562abf22109bf4ee676c266c21ee94ce036236bdd07b70414",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T10:52:00.222Z"
+      "persisted_at": "2026-12-02T16:05:11.771Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -278284,8 +278284,8 @@
       "slug": "zarf-dev-zarf",
       "platform": "github",
       "source_url": "https://github.com/zarf-dev/zarf",
-      "source_version": "0b586928",
-      "content_hash": "5a1e06aad9a92cfcfa8a7b3b485c9ab8015a7f2ba9f6f6310e053b991a03b7b8",
+      "source_version": "c1c707c6",
+      "content_hash": "a5e51a699ecce8588d2a63c653f5b937961a917c7a90f2237c30ea93235d8f60",
       "dossier_path": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
       "promoted_rules": [
@@ -278318,6 +278318,11 @@
           "number": 11518,
           "title": "bump the actions-organization group across 1 directory with 3 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11804,
+          "title": "support pulling and pushing packages to a mtls enforced registry",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278325,7 +278330,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T05:56:29.100Z",
+      "verified_at": "2026-12-02T16:05:02.442Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -278367,10 +278372,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "repository": "zarf-dev/zarf",
-      "source_version": "0b586928",
-      "content_hash": "a4c46d42cf61b59560b0ac36fe4bf345b606cdd1b977ee9ed288b02e8982ff60",
+      "source_version": "c1c707c6",
+      "content_hash": "2a26628772aa56fced03793910855f08a412bf343dbadb1d8d1f99ea5138a483",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T05:56:29.891Z"
+      "persisted_at": "2026-12-02T16:05:03.300Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf",
@@ -278379,10 +278384,10 @@
       "relative_path": "08_VERIFICATION/zarf-dev-zarf-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf.md",
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev/zarf",
       "repository": "zarf-dev/zarf",
-      "source_version": "0b586928",
-      "content_hash": "c86c727a70f75b42a0c08913b6267de085e4c60d60d1d9edcf916feb542caa3a",
+      "source_version": "c1c707c6",
+      "content_hash": "50793b6040eb80621a0940aea9014efd6405b5af23cbf8f05fcdc34c9b16986d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:56:30.107Z"
+      "persisted_at": "2026-12-02T16:05:03.515Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -278466,9 +278471,9 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "870cb6112f39fc4159626e4995082e8bfdb1ef3a7a2d30823350be37d5bc95de",
+      "content_hash": "23ff3a8f82111fb84ee774d1879faf84ba13ee48fe48870d0b7a7ffdef5f0e8c",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T05:57:05.792Z"
+      "persisted_at": "2026-12-02T16:05:09.887Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zarf-dev-zarf-learnings",
@@ -278478,9 +278483,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zarf-dev-zarf-learnings",
       "repository": "zarf-dev-zarf-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5bddb89141f92c4c7d69c13242155701153ff2f940309b0391cc224fdf34488",
+      "content_hash": "1a6e658dfe30b1db3b87c1be9ce210c2bf59c3a7544bdb0417113fd06064c7e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:57:06.041Z"
+      "persisted_at": "2026-12-02T16:05:10.105Z"
     },
     "learn-huggingface-facebook-sam-3d-body-dinov3": {
       "learning_id": "learn-huggingface-facebook-sam-3d-body-dinov3",
@@ -298228,8 +298233,8 @@
       "slug": "ajeetdsouza-zoxide",
       "platform": "github",
       "source_url": "https://github.com/ajeetdsouza/zoxide",
-      "source_version": "65a74b3a",
-      "content_hash": "02bde1e6935fb3b50221893fc02d838b760c61767ac2c00d7ac42f62a4f5e468",
+      "source_version": "833b5354",
+      "content_hash": "141b5c74dd4bbff00fd9d113af8d645a5c342edbec5b8a9e84c9d658d605fb2b",
       "dossier_path": "07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md",
       "promoted_rules": [
@@ -298252,6 +298257,11 @@
           "number": 10708,
           "title": "skip entries that are not absolute paths",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11803,
+          "title": "build(deps): bump taiki-e/install-action from 2.88.0 to 2.90.11",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -298259,7 +298269,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T05:36:59.247Z",
+      "verified_at": "2026-12-02T16:04:54.876Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298301,10 +298311,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ajeetdsouza-zoxide-technical-construction-intelligence-ajeetdsouza-zoxide-core-i.md",
       "title": "Technical Construction Intelligence: ajeetdsouza/zoxide Core Invariants",
       "repository": "ajeetdsouza/zoxide",
-      "source_version": "65a74b3a",
-      "content_hash": "7d144b49adabf5aacf826c2f81b8e93561f3f404857870ea36aa5cf4a9376183",
+      "source_version": "833b5354",
+      "content_hash": "554151177b9f7b5f104cf9d4f2f2cc39f70a2c76c2a722957e9856ad9cdd6054",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T05:36:59.964Z"
+      "persisted_at": "2026-12-02T16:04:55.796Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ajeetdsouza-zoxide": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ajeetdsouza-zoxide",
@@ -298313,10 +298323,10 @@
       "relative_path": "08_VERIFICATION/ajeetdsouza-zoxide-verification-protocol-empirical-defect-shield-for-ajeetdsouza.md",
       "title": "Verification Protocol: Empirical Defect Shield for ajeetdsouza/zoxide",
       "repository": "ajeetdsouza/zoxide",
-      "source_version": "65a74b3a",
-      "content_hash": "11b27ff4f4ce192d7fd9b75eb3315b18f75122fc9b234ad7ca1b023f803d0224",
+      "source_version": "833b5354",
+      "content_hash": "e2f0ecbd289755ed5736aa55679e69a342b7d697529716f898a5125c07fcacd3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:37:00.173Z"
+      "persisted_at": "2026-12-02T16:04:56.041Z"
     },
     "rule-9220": {
       "learning_id": "rule-9220",
@@ -298364,9 +298374,9 @@
       "title": "Technical Construction Intelligence: ajeetdsouza-zoxide-learnings Core Invariants",
       "repository": "ajeetdsouza-zoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "22bda38bff1d451204ad1649cbd8adee2521b7cddd87a8afb3b13a2fd2f91a39",
+      "content_hash": "a0cd8b7aeefcdc5319fa1d3f995b9fa523eed5bd198231caf4be8773acf4ca3d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T05:37:10.463Z"
+      "persisted_at": "2026-12-02T16:05:07.750Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ajeetdsouza-zoxide-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ajeetdsouza-zoxide-learnings",
@@ -298376,9 +298386,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ajeetdsouza-zoxide-learnings",
       "repository": "ajeetdsouza-zoxide-learnings",
       "source_version": "HEAD",
-      "content_hash": "3602a541567b43bd25c9cc605b637f098e424653c214d21de05675c0f97a160a",
+      "content_hash": "a8f1d3fbbc762f97cdfe320f6bb6647304e86c053786a8df9b9ed10f8d612415",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:37:10.697Z"
+      "persisted_at": "2026-12-02T16:05:08.036Z"
     },
     "rule-9221": {
       "learning_id": "rule-9221",
@@ -399134,13 +399144,13 @@
       "item_id": "candidate_directive-index-stop-failing-a-file-for-records-that-name-nothing",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AM6L-index-stop-failing-a-file-for-records-that-name-nothing.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-HDSH-index-stop-failing-a-file-for-records-that-name-nothing.md",
       "title": "index): stop failing a file for records that name nothing",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "c396c2cddd5a8a1e53ac870cdfa97fa01877379892e082b46a18c26fb96f96b8",
+      "content_hash": "131f13cb43005ad168331710e4b0e390160df1a7dcb1b9849de8c2665098ea41",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T10:51:59.568Z"
+      "persisted_at": "2026-12-02T16:05:11.060Z"
     },
     "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -399150,9 +399160,9 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2bc1ea3112be5636781f3710d0ac8633f695546ea06caa71a5d39b43f5d90285",
+      "content_hash": "13a9ff908c8b5a3e1a218e3c820dc5bd4f70729aff59cf07a33c878063718598",
       "domain_letter": "I",
-      "persisted_at": "2026-12-02T10:51:59.806Z"
+      "persisted_at": "2026-12-02T16:05:11.353Z"
     },
     "rule-11712": {
       "learning_id": "rule-11712",
@@ -402652,6 +402662,58 @@
       "content_hash": "25e9317ae7da2a8b5a0b7c9e79ff54416be7bfb6db9714c1b96f01771f71a942",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T15:55:32.611Z"
+    },
+    "rule-11803": {
+      "learning_id": "rule-11803",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11803,
+      "title": "build(deps): bump taiki-e/install-action from 2.88.0 to 2.90.11",
+      "source_url": "https://github.com/ajeetdsouza/zoxide",
+      "source_version": "833b5354",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T16:04:54.876Z"
+    },
+    "candidate_directive-build-deps-bump-taiki-e-install-action-from-2-88-0-to-2-90-11": {
+      "item_id": "candidate_directive-build-deps-bump-taiki-e-install-action-from-2-88-0-to-2-90-11",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HAZA-build-deps-bump-taiki-e-install-action-from-2-88-0-to-2-90-11.md",
+      "title": "build(deps): bump taiki-e/install-action from 2.88.0 to 2.90.11",
+      "repository": "ajeetdsouza-zoxide-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e856df9abfe9573e0d3cb8450049b4c5e41cfa355263cc2259f1b8c2a7cdd195",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T16:05:07.415Z"
+    },
+    "rule-11804": {
+      "learning_id": "rule-11804",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11804,
+      "title": "support pulling and pushing packages to a mtls enforced registry",
+      "source_url": "https://github.com/zarf-dev/zarf",
+      "source_version": "c1c707c6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T16:05:02.442Z"
+    },
+    "candidate_directive-support-pulling-and-pushing-packages-to-a-mtls-enforced-registry": {
+      "item_id": "candidate_directive-support-pulling-and-pushing-packages-to-a-mtls-enforced-registry",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HCOZ-support-pulling-and-pushing-packages-to-a-mtls-enforced-registry.md",
+      "title": "support pulling and pushing packages to a mtls enforced registry",
+      "repository": "zarf-dev-zarf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6dda711bad0271731c8385a6231c6627835cfcc2de7d5669ee5c5e1b9564ce28",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T16:05:09.638Z"
     }
   },
   "ai-builder-brain": {

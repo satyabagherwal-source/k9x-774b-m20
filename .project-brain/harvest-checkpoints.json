@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T15:55:25.130Z",
+  "last_updated": "2026-12-02T16:05:02.794Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4131,14 +4131,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ajeetdsouza-zoxide",
-      "content_hash": "02bde1e6935fb3b50221893fc02d838b760c61767ac2c00d7ac42f62a4f5e468",
-      "verified_at": "2026-12-01T05:36:59.533Z",
+      "content_hash": "141b5c74dd4bbff00fd9d113af8d645a5c342edbec5b8a9e84c9d658d605fb2b",
+      "verified_at": "2026-12-02T16:04:55.233Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T05:36:59.533Z"
+      "last_updated": "2026-12-02T16:04:55.233Z"
     },
     "react-native-elements/react-native-elements": {
       "repository": "react-native-elements/react-native-elements",
@@ -6816,14 +6816,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zarf-dev-zarf",
-      "content_hash": "5a1e06aad9a92cfcfa8a7b3b485c9ab8015a7f2ba9f6f6310e053b991a03b7b8",
-      "verified_at": "2026-12-01T05:56:29.384Z",
+      "content_hash": "a5e51a699ecce8588d2a63c653f5b937961a917c7a90f2237c30ea93235d8f60",
+      "verified_at": "2026-12-02T16:05:02.793Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T05:56:29.384Z"
+      "last_updated": "2026-12-02T16:05:02.793Z"
     },
     "vlcn-io/cr-sqlite": {
       "repository": "vlcn-io/cr-sqlite",

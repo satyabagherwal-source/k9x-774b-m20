@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T15:55:36.605Z",
+  "last_updated": "2026-12-02T16:05:11.353Z",
   "total_records": 3164,
   "domains": {
     "A": {
@@ -27258,8 +27258,8 @@
       "title": "Architecture Intelligence: zarf-dev/zarf Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-architecture-intelligence-zarf-dev-zarf-core-invariants.md",
       "repository": "zarf-dev/zarf",
-      "content_hash": "a4c46d42cf61b59560b0ac36fe4bf345b606cdd1b977ee9ed288b02e8982ff60",
-      "created_at": "2026-12-01T05:56:29.891Z"
+      "content_hash": "2a26628772aa56fced03793910855f08a412bf343dbadb1d8d1f99ea5138a483",
+      "created_at": "2026-12-02T16:05:03.300Z"
     },
     "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-sfu-db-connector-x-core-invariants",
@@ -27285,8 +27285,8 @@
       "title": "Architecture Intelligence: zarf-dev-zarf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zarf-dev-zarf-learnings-architecture-intelligence-zarf-dev-zarf-learnings-core-i.md",
       "repository": "zarf-dev-zarf-learnings",
-      "content_hash": "870cb6112f39fc4159626e4995082e8bfdb1ef3a7a2d30823350be37d5bc95de",
-      "created_at": "2026-12-01T05:57:05.792Z"
+      "content_hash": "23ff3a8f82111fb84ee774d1879faf84ba13ee48fe48870d0b7a7ffdef5f0e8c",
+      "created_at": "2026-12-02T16:05:09.887Z"
     },
     "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-facebook-sam-3d-body-dinov3-core-invariants",
@@ -32287,8 +32287,8 @@
       "title": "Technical Construction Intelligence: ajeetdsouza/zoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ajeetdsouza-zoxide-technical-construction-intelligence-ajeetdsouza-zoxide-core-i.md",
       "repository": "ajeetdsouza/zoxide",
-      "content_hash": "7d144b49adabf5aacf826c2f81b8e93561f3f404857870ea36aa5cf4a9376183",
-      "created_at": "2026-12-01T05:36:59.964Z"
+      "content_hash": "554151177b9f7b5f104cf9d4f2f2cc39f70a2c76c2a722957e9856ad9cdd6054",
+      "created_at": "2026-12-02T16:04:55.796Z"
     },
     "domain_intelligence-technical-construction-intelligence-ajeetdsouza-zoxide-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ajeetdsouza-zoxide-learnings-core-invariants",
@@ -32296,8 +32296,8 @@
       "title": "Technical Construction Intelligence: ajeetdsouza-zoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ajeetdsouza-zoxide-learnings-technical-construction-intelligence-ajeetdsouza-zox.md",
       "repository": "ajeetdsouza-zoxide-learnings",
-      "content_hash": "22bda38bff1d451204ad1649cbd8adee2521b7cddd87a8afb3b13a2fd2f91a39",
-      "created_at": "2026-12-01T05:37:10.463Z"
+      "content_hash": "a0cd8b7aeefcdc5319fa1d3f995b9fa523eed5bd198231caf4be8773acf4ca3d",
+      "created_at": "2026-12-02T16:05:07.750Z"
     },
     "DOM-H-50457654": {
       "record_id": "DOM-H-50457654",
@@ -53953,8 +53953,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "2bc1ea3112be5636781f3710d0ac8633f695546ea06caa71a5d39b43f5d90285",
-      "created_at": "2026-12-02T10:51:59.806Z"
+      "content_hash": "13a9ff908c8b5a3e1a218e3c820dc5bd4f70729aff59cf07a33c878063718598",
+      "created_at": "2026-12-02T16:05:11.353Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-HXPZ",
-    "timestamp": "2026-12-01T03:14:07.223Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "87e20d2d2f5edff7fa98821718d4bf94bdfe29d0e9ee5b42b3a2010f02afe2ea",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-TSF5",
-    "timestamp": "2026-12-01T03:23:20.225Z",
-    "repository": "okteto/okteto",
-    "learningId": "learn-github-okteto-okteto",
-    "contentHash": "2a213be51a12dc06dcd1e72499b5467a1b11628c01f54dbe3ce53a40a35c8363",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-J4N5",
     "timestamp": "2026-12-01T03:43:02.465Z",
     "repository": "PeerDB-io/peerdb",
@@ -7490,6 +7460,36 @@
     "repository": "codewhale-hq/Codewhale",
     "learningId": "learn-github-codewhale-hq-codewhale",
     "contentHash": "1074f37f36f9e7d85251ee3063c65f9b8c60b21364f61575843d31c00957cc59",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-H1KH",
+    "timestamp": "2026-12-02T16:04:55.217Z",
+    "repository": "ajeetdsouza/zoxide",
+    "learningId": "learn-github-ajeetdsouza-zoxide",
+    "contentHash": "141b5c74dd4bbff00fd9d113af8d645a5c342edbec5b8a9e84c9d658d605fb2b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-H7EJ",
+    "timestamp": "2026-12-02T16:05:02.779Z",
+    "repository": "zarf-dev/zarf",
+    "learningId": "learn-github-zarf-dev-zarf",
+    "contentHash": "a5e51a699ecce8588d2a63c653f5b937961a917c7a90f2237c30ea93235d8f60",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

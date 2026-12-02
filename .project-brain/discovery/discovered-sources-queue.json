@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T15:44:38.537Z",
+  "updated_at": "2026-12-02T16:05:09.252Z",
   "stats": {
-    "total_discovered": 13038,
-    "approved_pending_harvest": 12380,
+    "total_discovered": 13041,
+    "approved_pending_harvest": 12383,
     "harvested_count": 0,
     "rejected_count": 658,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12422,
+      "COMMUNITY_AND_EXPERT": 12425,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 176,
       "ENGINEERING_BLOGS": 7,
@@ -282260,6 +282260,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-fd-learnings.md",
         "fileName": "sharkdp-fd-learnings.md"
+      }
+    },
+    "SRC-8324233A3567": {
+      "id": "SRC-8324233A3567",
+      "url": "https://github.com/taiki-e/install-action/compare/v2.88.0...v2.90.11",
+      "title": "https://github.com/taiki-e/install-action/compare/v2.88.0...v2.90.11",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T16:05:06.883Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md",
+        "fileName": "ajeetdsouza-zoxide-learnings.md"
+      }
+    },
+    "SRC-898B6A8D45B7": {
+      "id": "SRC-898B6A8D45B7",
+      "url": "https://rekor.sigstore.dev/",
+      "title": "https://rekor.sigstore.dev/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T16:05:09.157Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-C355BFE81DD4": {
+      "id": "SRC-C355BFE81DD4",
+      "url": "https://timestamp.sigstore.dev/api/v1/timestamp",
+      "title": "https://timestamp.sigstore.dev/api/v1/timestamp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T16:05:09.252Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
+        "fileName": "zarf-dev-zarf-learnings.md"
       }
     }
   }

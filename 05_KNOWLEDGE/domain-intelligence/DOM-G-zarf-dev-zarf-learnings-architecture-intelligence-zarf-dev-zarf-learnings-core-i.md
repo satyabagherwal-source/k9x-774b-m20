@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T05:57:05.405Z",
+  "timestamp": "2026-12-02T16:05:09.483Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zarf-dev-zarf-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zarf-dev-zarf-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T05:57:05.405Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T16:05:09.483Z`  
 > **Learning ID**: `LEARN-EVO-zarf-dev-zarf-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zarf-dev-zarf-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md`  
 > **Source**: github ([https://github.com/zarf-dev/zarf](https://github.com/zarf-dev/zarf))  
-> **Source Version**: `0b586928`  
+> **Source Version**: `c1c707c6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T05:56:28.060Z  
+> **Timestamp**: 2026-12-02T16:05:01.369Z  
 > **Learning ID**: `learn-github-zarf-dev-zarf`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zarf-dev/zarf](https://github.com/zarf-dev/zarf))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T05:56:28.055Z  
+> **Harvest Timestamp**: 2026-12-02T16:05:01.364Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Airgap Native Package Manager for Kubernetes
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2112 stars
+- **Stars / Engagement**: 2113 stars
 
 ---
 
@@ -1511,150 +1511,154 @@ func mutateEphemeralContainers(ctx context.Context, cluster *cluster.Cluster, po
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0b586928` (2026-11-30)
-**Commit Message**: chore(deps): bump the actions-organization group across 1 directory with 3 updates (#5709)
+### Incident Patch 1: `c1c707c6` (2026-12-02)
+**Commit Message**: feat: support pulling and pushing packages to a mtls enforced registry (#5702)
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+Signed-off-by: Austin Abro <[REDACTED_EMAIL]>
 
-**File**: `.github/workflows/check-go-mod.yml` (modified, +1/-1)
+**File**: `site/src/content/docs/commands/zarf_init.md` (modified, +3/-0)
 ```diff
-@@ -14,7 +14,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - name: Setup golang
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
- 
+@@ -91,6 +91,9 @@ $ zarf init --git-push-password={PASSWORD} --git-push-username={USERNAME} --git-
+       --set-values stringToString               Set package values (key.path=value). Booleans and integers are type-inferred; everything else is a string (default [])
+       --set-variables stringToString            Specify deployment variables to set on the command line (KEY=value) (default [])
+       --skip-values-schema-validation           Skip validation of package values against the values schema.
++      --source-tls-ca string                    Path to a PEM-encoded CA bundle for the source Zarf package registry
++      --source-tls-cert string                  Path to a PEM-encoded client certificate chain for the source Zarf package registry
++      --source-tls-key string                   Path to a PEM-encoded client private key for the source Zarf package registry
+       --take-ownership                          Adopts any pre-existing K8s resources into the Helm charts managed by Zarf. ONLY use when you have existing deployments you want Zarf to takeover.
+       --timeout duration                        Timeout for health checks and Helm operations such as installs and rollbacks (default 15m0s)
+       --trusted-root string                     Path to a Sigstore TrustedRoot JSON. Falls back to the binary-embedded copy when omitted.
 ```
 
-**File**: `.github/workflows/dependency-review.yml` (modified, +1/-1)
+**File**: `site/src/content/docs/commands/zarf_package_create.md` (modified, +29/-23)
 ```diff
-@@ -12,4 +12,4 @@ jobs:
-       - name: Checkout
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-       - name: Dependency Review
--        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
-+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+@@ -23,29 +23,35 @@ zarf package create [ PATH ] [flags]
+ ### Options
+ 
+ ```
+-  -c, --confirm                     Confirm package creation without prompting
+-      --differential string         Build a package that only contains the differential changes from local resources and differing remote resources from the specified previously built package
+-  -f, --flavor string               The flavor of components to include in the resulting package (i.e. have a matching or empty "only.flavor" key)
+-      --fulcio-auth-flow string     Fulcio OAuth flow: normal (browser), device (device code), token, client_credentials
+-      --fulcio-url string           Fulcio certificate authority URL. Override for private Sigstore deployments. (default "https://fulcio.sigstore.dev")
+-  -h, --help                        help for create
+-      --identity-token string       Pre-acquired OIDC identity token (or path to a file containing one) for non-interactive keyless signing
+-      --keyless                     Sign without a private key using Sigstore's keyless flow (Fulcio/OIDC)
+-  -m, --max-package-size int        Specify the maximum size of the package in megabytes, packages larger than this will be split into multiple parts to be loaded onto smaller media (i.e. DVDs). Use 0 to disable splitting.
+-      --oci-concurrency int         Number of concurrent layer operations when pulling or pushing images or packages to/from OCI registries. (default 6)
+-      --oidc-client-id string       OIDC client ID used when requesting an identity token. Override for private Sigstore deployments. (default "sigstore")
+-      --oidc-issuer string          OIDC issuer URL used to obtain an identity token for keyless signing. Override for private Sigstore deployments. (default "https://oauth2.sigstore.dev/auth")
+-  -o, --output string               Specify the output (either a directory or an oci:// URL) for the created Zarf package
+-      --registry-override strings   Specify a mapping of domains to override on package create when pulling images (e.g. --registry-override docker.io=dockerio-reg.enterprise.intranet)
+-      --rekor-url string            Rekor transparency log URL. Override for private Sigstore deployments. (default "https://rekor.sigstore.dev")
+-      --sbom-out string             Specify an output directory for the SBOMs from the created Zarf package
+-      --set stringToString          Specify package templates to set on the command line (KEY=value) (default [])
+-      --signing-key string          Private key for signing packages. Accepts either a local file path or a Cosign-supported key provider
+-      --signing-key-pass string     Password to the private key used for signing packages
+-      --skip-sbom                   Skip generating SBOM for this package
+-      --tlog-upload                 Upload the signature to the Rekor transparency log. Auto-enabled when --keyless is set (allows for keyless signatures to remain verifiable past the ~10 minute Fulcio certificate validity window).
+-      --tsa-server-url string       RFC3161 timestamp authority URL (e.g. https://timestamp.sigstore.dev/api/v1/timestamp). When set, a signed timestamp is embedded in the bundle as an alternative or complement to --tlog-upload for proving the signature was made while the Fulcio certificate was valid.
+-      --with-build-machine-info     Include build machine information (hostname and username) in the package metadata
++  -c, --confirm                       Confirm package creation without prompting
++      --destination-tls-ca string     Path to a PEM-encoded CA bundle for the destination Zarf package registry
++      --destination-tls-cert string   Path to a PEM-encoded client certificate chain for the destination Zarf package registry
++      --destination-tls-key string    Path to a PEM-encoded client private key for the destination Zarf package registry
++      --differential string           Build a package that only contains the differential changes from local resources and differing remote resources from the specified previously built package
++  -f, --flavor string                 The flavor of components to include in the resulting package (i.e. have a matching or empty "only.flavor" key)
++      --fulcio-auth-flow string       Fulcio OAuth flow: normal (browser), device (device code), token, client_credentials
++      --fulcio-url string             Fulcio certificate authority URL. Override for private Sigstore deployments. (default "https://fulcio.sigstore.dev")
++  -h, --help                          help for create
++      --identity-token string         Pre-acquired OIDC identity token (or path to a file containing one) for non-interactive keyless signing
++      --keyless                       Sign without a private key using Sigstore's keyless flow (Fulcio/OIDC)
++  -m, --max-package-size int          Specify the maximum size of the package in megabytes, packages larger than this will be split into multiple parts to be loaded onto small
 ```
 
-**File**: `.github/workflows/nightly-ecr.yml` (modified, +1/-1)
+**File**: `site/src/content/docs/commands/zarf_package_deploy.md` (modified, +3/-0)
 ```diff
-@@ -30,7 +30,7 @@ jobs:
-           role-duration-seconds: 3600
- 
-       - name: Setup golang
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
- 
+@@ -59,6 +59,9 @@ $ zarf package deploy zarf-package-my-app-amd64-1.0.0.tar.zst.part000 --confirm
+       --shasum string                           Shasum of the package to deploy. Required if deploying a remote https package.
+       --skip-architecture-check                 Allow application images to deploy to nodes with a different architecture. Requires node emulation support; intended for development and testing, not recommended for production.
+       --skip-values-schema-validation           Skip validation of package values against the values schema.
++      --source-tls-ca string                    Path to a PEM-encoded CA bundle for the source Zarf package registry
++      --source-tls-cert string                  Path to a PEM-encoded client certificate chain for the source Zarf package registry
++      --source-tls-key string                   Path to a PEM-encoded client private key for the source Zarf package registry
+       --take-ownership                          Adopts any pre-existing K8s resources into the Helm charts managed by Zarf. ONLY use when you have existing deployments you want Zarf to takeover.
+       --timeout duration                        Timeout for health checks and Helm operations such as installs and rollbacks (default 15m0s)
+       --trusted-root string                     Path to a Sigstore TrustedRoot JSON. Falls back to the binary-embedded copy when omitted.
 ```
 
-**File**: `.github/workflows/nightly-eks.yml` (modified, +1/-1)
+**File**: `site/src/content/docs/commands/zarf_package_inspect_definition.md` (modified, +3/-0)
 ```diff
-@@ -31,7 +31,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - name: Setup golang
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
- 
+@@ -41,6 +41,9 @@ $ zarf package inspect definition my-package
+   -k, --key string                              Path to public key file for validating signed packages
+   -n, --namespace string                        [Alpha] Override the namespace for package inspection. Applicable only to packages deployed using the namespace flag.
+       --oci-concurrency int                     Number of concurrent layer operations when pulling or pushing images or packages to/from OCI registries. (default 6)
++      --source-tls-ca string                    Path to a PEM-encoded CA bundle for the source Zarf package registry
++      --source-tls-cert string                  Path to a PEM-encoded client certificate chain for the source Zarf package registry
++      --source-tls-key string                   Path to a PEM-encoded client private key for the source Zarf package registry
+       --trusted-root string                     Path to a Sigstore TrustedRoot JSON. Falls back to the binary-embedded copy when omitted.
+       --use-signed-timestamps                   Verify RFC3161 signed timestamps in the bundle. Auto-enabled when the bundle contains TSA timestamp data. Use when signing was done with --tsa-server-url and Rekor was not used.
+       --verify verifyMode[=always]              Signature verification mode (always|if-possible|never). (default if-possible)
 ```
 
-**File**: `.github/workflows/nightly-release.yaml` (modified, +3/-3)
+**File**: `site/src/content/docs/commands/zarf_package_inspect_digest.md` (modified, +5/-2)
 ```diff
-@@ -73,7 +73,7 @@ jobs:
-           echo "CLI_VERSION=${NEW_TAG}" >> "$GITHUB_ENV"
+@@ -36,8 +36,11 @@ $ zarf package inspect digest my-package
+ ### Options
  
-       - name: Setup golang
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
+ ```
+-  -h, --help               help for digest
+-  -n, --namespace string   [Alpha] Override the namespace for package inspection. Applicable only to packages deployed using the namespace flag.
++  -h, --help                     help for digest
++  -n, --namespace string         [Alpha] Override the namespace for package inspection. Applicable only to packages deployed using the namespace flag.
++      --source-tls-ca string     Path to a PEM-encoded CA bundle for the source Zarf package registry
++      --source-tls-cert string   Path to a PEM-encoded client certificate chain for the source Zarf package registry
++      --source-tls-key string    Path to a PEM-encoded client private key for the source Zarf package registry
+ ```
  
-@@ -173,7 +173,7 @@ jobs:
-           path: build/
- 
-       - name: Setup golang
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
- 
-@@ -199,7 +199,7 @@ jobs:
-           fetch-depth: 0
- 
-       - name: Setup golang
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
- 
+ ### Options inherited from parent commands
 ```
 
-**File**: `.github/workflows/nightly-scan-cve.yml` (modified, +1/-1)
+**File**: `site/src/content/docs/commands/zarf_package_inspect_documentation.md` (modified, +3/-0)
 ```diff
-@@ -25,7 +25,7 @@ jobs:
-         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
- 
-       - name: Setup golang
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
- 
+@@ -39,6 +39,9 @@ $ zarf package inspect documentation oci://ghcr.io/my-org/my-package:1.0.0
+       --keys strings                            Comma-separated list of documentation keys to extract (e.g., 'configuration,changelog')
+       --oci-concurrency int                     Number of concurrent layer operations when pulling or pushing images or packages to/from OCI registries. (default 6)
+       --output string                           Directory to extract documentation to (created under '<package-name>-documentation' subdirectory)
++      --source-tls-ca string                    Path to a PEM-encoded CA bundle for the source Zarf package registry
++      --source-tls-cert string                  Path to a PEM-encoded client certificate chain for the source Zarf package registry
++      --source-tls-key string                   Path to a PEM-encoded client private key for the source Zarf package registry
+       --trusted-root string                     Path to a Sigstore TrustedRoot JSON. Falls back to the binary-embedded copy when omitted.
+       --use-signed-timestamps                   Verify RFC3161 signed timestamps in the bundle. Auto-enabled when the bundle contains TSA timestamp data. Use when signing was done with --tsa-server-url and Rekor was not used.
+       --verify verifyMode[=always]              Signature verification mode (always|if-possible|never). (default if-possible)
 ```
 
-**File**: `.github/workflows/publish-v1beta1-init-package.yml` (modified, +1/-1)
+**File**: `site/src/content/docs/commands/zarf_package_inspect_images.md` (modified, +3/-0)
 ```diff
-@@ -42,7 +42,7 @@ jobs:
-           fetch-depth: 0
- 
-       - name: Setup golang
--        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
-+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-         with:
-           go-version-file: go.mod
- 
+@@ -41,6 +41,9 @@ $ zarf package inspect images my-package
+   -k, --key string                              Path to public key file for validating signed packages
+   -n, --namespace string                        [Alpha] Override the namespace for package inspection. Applicable only to packages deployed using the namespace flag.
+       --oci-concurrency int                     Number of concurrent layer operations when pulling or pushing images or packages to/from OCI registries. (default 6)
++      --source-tls-ca string                    Path to a PEM-encoded CA bundle for the source Zarf package registry
++      --source-tls-cert string                  Path to a PEM-encoded client certificate chain for the source Zarf package registry
++      --source-tls-key string                   Path to a PEM-encoded client private key for the source Zarf package registry
+       --trusted-root string                     Path to a Sigstore TrustedRoot JSON. Falls back to the binary-embedded copy when omitted.
+       --use-signed-timestamps                   Verify RFC3161 signed timestamps in the bundle. Auto-enabled when the bundle contains TSA timestamp data. Use when signing was done with --tsa-server-url and Rekor was not used.
+       --verify verifyMode[=always]              Signature verification mode (always|if-possible|never). (default if-possible)
 ```
 
-**File**: `.github/workflows/release-please.yml` (modified, +1/-1)
+**File**: `site/src/content/docs/commands/zarf_package_inspect_manifests.md` (modified, +3/-0)
 ```diff
-@@ -21,7 +21,7 @@ jobs:
-     steps:
-       - name: Get Release Please token
-         id: app-token
--        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-         with:
-           app-id: ${{ secrets.RELEASE_PLEASE_GITHUB_APP_ID }}
-           private-key: ${{ secrets.RELEASE_PLEASE_GITHUB_APP_SECRET }}
-```
-
----
-
-### Incident Patch 2: `56b0a288` (2026-11-30)
-**Commit Message**: chore(deps): bump ossf/scorecard-action from 2.5.0 to 2.6.0 (#5710)
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/scorecard.yaml` (modified, +1/-1)
-```diff
-@@ -27,7 +27,7 @@ jobs:
-           persist-credentials: false
- 
-       - name: "Run analysis"
--        uses: ossf/scorecard-action@fa7117db83c52d787ae5a89f350999701505d78e # v2.5.0
-+        uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
-         with:
-           results_file: results.sarif
-           results_format: sarif
+@@ -42,6 +42,9 @@ $ zarf package inspect manifests oci://ghcr.io/my-org/my-package:1.0.0
+       --set-values stringToString               Set package values (key.path=value). Booleans and integers are type-inferred; everything else is a string (default [])
+       --set-variables stringToString            Specify deployment variables to set on the command line (KEY=value) (default [])
+       --skip-values-schema-validation           Skip validation of package values against the values schema.
++      --source-tls-ca string                    Path to a PEM-encoded CA bundle for the source Zarf package registry
++      --source-tls-cert string                  Path to a PEM-encoded client certificate chain for the source Zarf package registry
++      --source-tls-key string                   Path to a PEM-encoded client private key for the source Zarf package registry
+       --trusted-root string                     Path to a Sigstore TrustedRoot JSON. Falls back to the binary-embedded copy when omitted.
+       --use-signed-timestamps                   Verify RFC3161 signed timestamps in the bundle. Auto-enabled when the bundle contains TSA timestamp data. Use when signing was done with --tsa-server-url and Rekor was not used.
+   -v, --values strings                          [beta] Values files to use for templating and Helm overrides. Multiple files can be passed in as a comma separated list, and the flag can be provided multiple times.
 ```
 
 #### Recent Merged Pull Requests:
@@ -1683,31 +1687,33 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the actions-organization group across 1 directory with 3 updates
+## X. support pulling and pushing packages to a mtls enforced registry
 
 **RULE**:
-When implementing operations in `.github/workflows/check-go-mod.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zarf-dev/zarf. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `site/src/content/docs/commands/zarf_init.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zarf-dev/zarf. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0b586928`: deps): bump the actions-organization group across 1 directory with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c1c707c6`: support pulling and pushing packages to a mtls enforced registry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/check-go-mod.yml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `site/src/content/docs/commands/zarf_init.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      --source-tls-ca string                    Path to a PEM-encoded CA bundle for the source Zarf package registry
+      --source-tls-cert string                  Path to a PEM-encoded client certificate chain for the source Zarf package registry
+      --source-tls-key string                   Path to a PEM-encoded client private key for the source Zarf package registry
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0b586928` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c1c707c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -2663,10 +2663,10 @@
     "repository": "ajeetdsouza/zoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/ajeetdsouza/zoxide",
-    "sourceVersion": "65a74b3a",
+    "sourceVersion": "833b5354",
     "license": "MIT",
-    "contentHash": "02bde1e6935fb3b50221893fc02d838b760c61767ac2c00d7ac42f62a4f5e468",
-    "lastHarvestedAt": "2026-12-01T05:36:59.485Z",
+    "contentHash": "141b5c74dd4bbff00fd9d113af8d645a5c342edbec5b8a9e84c9d658d605fb2b",
+    "lastHarvestedAt": "2026-12-02T16:04:55.223Z",
     "learningId": "learn-github-ajeetdsouza-zoxide"
   },
   "react-native-elements-react-native-elements": {
@@ -4463,10 +4463,10 @@
     "repository": "zarf-dev/zarf",
     "platform": "github",
     "sourceUrl": "https://github.com/zarf-dev/zarf",
-    "sourceVersion": "0b586928",
+    "sourceVersion": "c1c707c6",
     "license": "Apache-2.0",
-    "contentHash": "5a1e06aad9a92cfcfa8a7b3b485c9ab8015a7f2ba9f6f6310e053b991a03b7b8",
-    "lastHarvestedAt": "2026-12-01T05:56:29.375Z",
+    "contentHash": "a5e51a699ecce8588d2a63c653f5b937961a917c7a90f2237c30ea93235d8f60",
+    "lastHarvestedAt": "2026-12-02T16:05:02.785Z",
     "learningId": "learn-github-zarf-dev-zarf"
   },
   "vlcn-io-cr-sqlite": {

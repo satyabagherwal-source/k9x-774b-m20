@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T15:55:31.819Z",
-    "lastVerified": "2026-12-02T15:55:31.819Z",
+    "lastChecked": "2026-12-02T16:05:06.244Z",
+    "lastVerified": "2026-12-02T16:05:06.244Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -191,9 +191,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T15:18:28.783Z",
+    "lastChecked": "2026-12-02T16:05:02.924Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T15:18:28.783Z"
+    "lastVerified": "2026-12-02T16:05:02.924Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -347,9 +347,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-02T11:01:26.723Z",
+    "lastChecked": "2026-12-02T16:04:58.112Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-02T11:01:26.723Z"
+    "lastVerified": "2026-12-02T16:04:58.112Z"
   },
   "run-llama-llama_index": {
     "name": "run-llama/llama_index",
@@ -1321,11 +1321,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "ajeetdsouza-zoxide": {
-    "name": "zoxide",
+    "name": "ajeetdsouza/zoxide",
     "officialUrl": "https://github.com/ajeetdsouza/zoxide",
-    "lastChecked": "2026-12-01T13:35:34.514Z",
-    "revisionIdentifier": "65a74b3a",
-    "lastVerified": "2026-12-01T13:35:34.514Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T16:04:53.573Z",
+    "lastVerified": "2026-12-02T16:04:53.573Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-ajeetdsouza-zoxide",
+    "contentHash": "141b5c74dd4bbff00fd9d113af8d645a5c342edbec5b8a9e84c9d658d605fb2b",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-lightricks-ltx-2.5": {
     "name": "Lightricks/LTX-2.5",
@@ -3593,9 +3603,9 @@
   "dingodb-dingo": {
     "name": "dingo",
     "officialUrl": "https://github.com/dingodb/dingo",
-    "lastChecked": "2026-12-01T19:39:50.071Z",
+    "lastChecked": "2026-12-02T16:05:00.459Z",
     "revisionIdentifier": "bb96a741",
-    "lastVerified": "2026-12-01T19:39:50.071Z"
+    "lastVerified": "2026-12-02T16:05:00.459Z"
   },
   "fujiapple852-trippy": {
     "name": "trippy",
@@ -4025,11 +4035,21 @@
     "lastVerified": "2026-12-01T21:05:28.604Z"
   },
   "zarf-dev-zarf": {
-    "name": "zarf",
+    "name": "zarf-dev/zarf",
     "officialUrl": "https://github.com/zarf-dev/zarf",
-    "lastChecked": "2026-12-01T21:05:30.976Z",
-    "revisionIdentifier": "0b586928",
-    "lastVerified": "2026-12-01T21:05:30.976Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-02T16:05:01.364Z",
+    "lastVerified": "2026-12-02T16:05:01.364Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zarf-dev-zarf",
+    "contentHash": "a5e51a699ecce8588d2a63c653f5b937961a917c7a90f2237c30ea93235d8f60",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "trailbaseio-trailbase": {
     "name": "trailbase",
@@ -8847,5 +8867,19 @@
     "lastChecked": "2026-12-02T15:55:21.708Z",
     "revisionIdentifier": "d8192c12",
     "lastVerified": "2026-12-02T15:55:21.708Z"
+  },
+  "iaincollins-structured-data-testing-tool": {
+    "name": "structured-data-testing-tool",
+    "officialUrl": "https://github.com/iaincollins/structured-data-testing-tool",
+    "lastChecked": "2026-12-02T16:04:50.377Z",
+    "revisionIdentifier": "8300079044",
+    "lastVerified": "2026-12-02T16:04:50.377Z"
+  },
+  "maziyarpanahi-openmed": {
+    "name": "openmed",
+    "officialUrl": "https://github.com/maziyarpanahi/openmed",
+    "lastChecked": "2026-12-02T16:04:52.980Z",
+    "revisionIdentifier": "337ae15b",
+    "lastVerified": "2026-12-02T16:04:52.980Z"
   }
 }

@@ -15435,3 +15435,5 @@ Every entry in this ledger must capture:
 | `learn-github-sharkdp-bat` | `https://github.com/sharkdp/bat` | `c22f6855` | Multi-dimensional audit evidence | 2026-12-02T15:28:22.855Z |
 | `learn-github-sharkdp-fd` | `https://github.com/sharkdp/fd` | `c7b1b2ea` | Multi-dimensional audit evidence | 2026-12-02T15:44:33.599Z |
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `f1d67379` | Multi-dimensional audit evidence | 2026-12-02T15:55:25.117Z |
+| `learn-github-ajeetdsouza-zoxide` | `https://github.com/ajeetdsouza/zoxide` | `833b5354` | Multi-dimensional audit evidence | 2026-12-02T16:04:55.223Z |
+| `learn-github-zarf-dev-zarf` | `https://github.com/zarf-dev/zarf` | `c1c707c6` | Multi-dimensional audit evidence | 2026-12-02T16:05:02.785Z |

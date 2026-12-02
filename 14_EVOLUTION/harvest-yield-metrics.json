@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T15:55:25.125Z",
-  "total_cycles_completed": 14598,
-  "total_learnings_persisted": 14598,
-  "total_rules_promoted": 12786,
+  "last_updated": "2026-12-02T16:05:02.790Z",
+  "total_cycles_completed": 14600,
+  "total_learnings_persisted": 14600,
+  "total_rules_promoted": 12788,
   "history": [
-    {
-      "timestamp": "2026-12-02T02:09:23.726Z",
-      "repository": "Dicklesworthstone/destructive_command_guard",
-      "learningId": "learn-github-dicklesworthstone-destructive_command_guard",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T02:18:53.557Z",
-      "repository": "intfloat/multilingual-e5-small",
-      "learningId": "learn-huggingface-intfloat-multilingual-e5-small",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T02:19:13.772Z",
       "repository": "ytsaurus/ytsaurus",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T15:55:25.125Z",
       "repository": "codewhale-hq/Codewhale",
       "learningId": "learn-github-codewhale-hq-codewhale",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T16:04:55.229Z",
+      "repository": "ajeetdsouza/zoxide",
+      "learningId": "learn-github-ajeetdsouza-zoxide",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T16:05:02.790Z",
+      "repository": "zarf-dev/zarf",
+      "learningId": "learn-github-zarf-dev-zarf",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
