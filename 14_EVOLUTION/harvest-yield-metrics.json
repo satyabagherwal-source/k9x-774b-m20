@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T21:40:22.724Z",
-  "total_cycles_completed": 14653,
-  "total_learnings_persisted": 14653,
-  "total_rules_promoted": 12835,
+  "last_updated": "2026-12-02T21:50:11.040Z",
+  "total_cycles_completed": 14655,
+  "total_learnings_persisted": 14655,
+  "total_rules_promoted": 12837,
   "history": [
-    {
-      "timestamp": "2026-12-02T05:11:03.952Z",
-      "repository": "crate-ci/typos",
-      "learningId": "learn-github-crate-ci-typos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T05:11:16.662Z",
-      "repository": "apache/pinot",
-      "learningId": "learn-github-apache-pinot",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T05:24:16.737Z",
       "repository": "LiquidAI/d1-3B",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T21:40:22.724Z",
       "repository": "argoproj/argo-workflows",
       "learningId": "learn-github-argoproj-argo-workflows",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T21:50:04.229Z",
+      "repository": "juicedata/juicefs",
+      "learningId": "learn-github-juicedata-juicefs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T21:50:11.040Z",
+      "repository": "yugabyte/yugabyte-db",
+      "learningId": "learn-github-yugabyte-yugabyte-db",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -15462,3 +15462,5 @@
 | `CYCLE-20261202-3RXC` | `2026-12-02T21:30:31.584Z` | `yshrsmz/BuildKonfig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8350` | Yes (`e7313456...`) |
 | `CYCLE-20261202-3ZNG` | `2026-12-02T21:30:41.596Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md` | Yes (`fcebc869...`) |
 | `CYCLE-20261202-GG1L` | `2026-12-02T21:40:22.713Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11840` | Yes (`7186be2a...`) |
+| `CYCLE-20261202-SWQH` | `2026-12-02T21:50:04.217Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11841` | Yes (`eb4b4e0a...`) |
+| `CYCLE-20261202-T1ZO` | `2026-12-02T21:50:11.028Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11842` | Yes (`6b0382d6...`) |

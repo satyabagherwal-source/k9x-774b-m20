@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-EWL7",
-    "timestamp": "2026-12-01T09:43:40.411Z",
-    "repository": "sfu-db/connector-x",
-    "learningId": "learn-github-sfu-db-connector-x",
-    "contentHash": "efefd3468f1b5e4fea2a7dc80f812ff669965e62d50f919a37fb7f6ce2c45822",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-BCMU",
-    "timestamp": "2026-12-01T10:08:54.198Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "16d8b7af84dd6973da713727fb8dfeaf3df2f97496080d5e2b0b9482ccfae082",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-BLUT",
     "timestamp": "2026-12-01T10:09:06.149Z",
     "repository": "etcd-io/etcd",
@@ -7490,6 +7460,36 @@
     "repository": "argoproj/argo-workflows",
     "learningId": "learn-github-argoproj-argo-workflows",
     "contentHash": "7186be2a9b616040f12c7430ce08cfce9be49f765010cb81d6f87eb2f00ad7d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-SWQH",
+    "timestamp": "2026-12-02T21:50:04.217Z",
+    "repository": "juicedata/juicefs",
+    "learningId": "learn-github-juicedata-juicefs",
+    "contentHash": "eb4b4e0a30d1a6a01d9ac77c072b2bf24bb45a10e9dc2a6203a78a3ff997491c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-T1ZO",
+    "timestamp": "2026-12-02T21:50:11.028Z",
+    "repository": "yugabyte/yugabyte-db",
+    "learningId": "learn-github-yugabyte-yugabyte-db",
+    "contentHash": "6b0382d69b96620fc5fe2a82c3af0aae01674c633212ff392eb26a4568c8d1f4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

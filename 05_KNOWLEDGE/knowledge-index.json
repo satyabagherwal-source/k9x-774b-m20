@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T21:40:29.980Z",
+  "last_updated": "2026-12-02T21:50:19.384Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29259,
+  "total_items": 29264,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212877,8 +212877,8 @@
       "slug": "juicedata-juicefs",
       "platform": "github",
       "source_url": "https://github.com/juicedata/juicefs",
-      "source_version": "97492594",
-      "content_hash": "da2643b99805cfb7da5c4d64f13be9f05a3f8f9ed52e5e58c71b1c76a56835db",
+      "source_version": "7ef08070",
+      "content_hash": "eb4b4e0a30d1a6a01d9ac77c072b2bf24bb45a10e9dc2a6203a78a3ff997491c",
       "dossier_path": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "promoted_rules": [
@@ -212951,6 +212951,11 @@
           "number": 11677,
           "title": "fix multipart upload and parts listing bounds",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11841,
+          "title": "enforce owner check on chmod with POSIX ACL",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212958,7 +212963,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T02:38:16.694Z",
+      "verified_at": "2026-12-02T21:50:03.915Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212986,10 +212991,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "repository": "juicedata/juicefs",
-      "source_version": "97492594",
-      "content_hash": "3409aa20d06c4bf7ef6ba7ff3185bf46e9ff141de77e996ddf0e40c4eecf3fca",
+      "source_version": "7ef08070",
+      "content_hash": "08759a8e6c15cc39eacf55561569fe72b6441704343039f717b5659a3d85115d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T02:38:17.534Z"
+      "persisted_at": "2026-12-02T21:50:04.759Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs",
@@ -213010,10 +213015,10 @@
       "relative_path": "08_VERIFICATION/juicedata-juicefs-verification-protocol-empirical-defect-shield-for-juicedata-ju.md",
       "title": "Verification Protocol: Empirical Defect Shield for juicedata/juicefs",
       "repository": "juicedata/juicefs",
-      "source_version": "97492594",
-      "content_hash": "63e67688dbfd27169b8533918cbe0ef4c705c03f5a865a919a9b17dec13d03bf",
+      "source_version": "7ef08070",
+      "content_hash": "497494b2fd9cbb9458dff132d166a68fe80a8dc33f3d26386d39aa6e1896f1ce",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:38:17.761Z"
+      "persisted_at": "2026-12-02T21:50:05.013Z"
     },
     "learn-github-clockworklabs-spacetimedb": {
       "learning_id": "learn-github-clockworklabs-spacetimedb",
@@ -220382,9 +220387,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "6e3b7a37ccc8afe627383e1194378827a438d81da07643cc58c405b8b2cc237b",
+      "content_hash": "9443a13e6f8c027df9a86db5f43a8fd3c4d07097b651fa761e3445eb12094186",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T21:08:40.300Z"
+      "persisted_at": "2026-12-02T21:50:19.151Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220394,9 +220399,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b1917515b7477762f594881ca811bc607f852b504e8a8dd2a80bc6ce8f6cd2d8",
+      "content_hash": "5bf48b995823bc517c209099a072c7f4b94c8b4b560daff8e2ea851bf41f3a95",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T21:08:40.604Z"
+      "persisted_at": "2026-12-02T21:50:19.384Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -239355,8 +239360,8 @@
       "slug": "yugabyte-yugabyte-db",
       "platform": "github",
       "source_url": "https://github.com/yugabyte/yugabyte-db",
-      "source_version": "0d493382",
-      "content_hash": "200aa6a0f378b790383288f78d91a4cf11d8dcbb3803afd56bb6c70081ccf84d",
+      "source_version": "ce602dd7",
+      "content_hash": "6b0382d69b96620fc5fe2a82c3af0aae01674c633212ff392eb26a4568c8d1f4",
       "dossier_path": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md",
       "promoted_rules": [
@@ -239444,6 +239449,11 @@
           "number": 11669,
           "title": "[PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task reference",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11842,
+          "title": "[#33726] DocDB: Write pipelining: release in-memory row locks at early apply",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -239451,7 +239461,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T01:16:22.032Z",
+      "verified_at": "2026-12-02T21:50:10.739Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239493,10 +239503,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-yugabyte-yugabyte-db-content-information-intelligence-yugabyte-yugabyte-db-core-.md",
       "title": "Content & Information Intelligence: yugabyte/yugabyte-db Core Invariants",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "a951c290",
-      "content_hash": "dd275403707cc27fba0431f5194fe4777a419ced5d1e5e2bc1106fe7d5a6d305",
+      "source_version": "ce602dd7",
+      "content_hash": "9be04c54e1029994549c4352a2d48f4a3336dbba4e02060eed24660ef004df7c",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T23:48:10.360Z"
+      "persisted_at": "2026-12-02T21:50:11.584Z"
     },
     "agent_contract-agent-contract-yugabyte-yugabyte-db-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-yugabyte-yugabyte-db-autonomous-specialist-persona",
@@ -239517,10 +239527,10 @@
       "relative_path": "08_VERIFICATION/yugabyte-yugabyte-db-verification-protocol-empirical-defect-shield-for-yugabyte-.md",
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte/yugabyte-db",
       "repository": "yugabyte/yugabyte-db",
-      "source_version": "0d493382",
-      "content_hash": "f736e568b162adb6c8310aa0129114b653fcc51a94b9016bdf0f32d4ed5114ca",
+      "source_version": "ce602dd7",
+      "content_hash": "a05163fdae166cddb4ef456ef840122b2ab92099865fe5c5b34cda5c05bafd07",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T01:16:23.028Z"
+      "persisted_at": "2026-12-02T21:50:11.816Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -239566,9 +239576,9 @@
       "title": "Content & Information Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "0e45b1dc071ede5cddfe9cac7b607508c30aeea323f99df627f83f2b9ab97cc1",
+      "content_hash": "afcd31d575a7019b027a21b13ffcb6b3ff6c0e79d6adc2ba804a2e942e550e8c",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T23:48:17.206Z"
+      "persisted_at": "2026-12-02T21:50:18.042Z"
     },
     "agent_contract-agent-contract-yugabyte-yugabyte-db-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-yugabyte-yugabyte-db-learnings-autonomous-specialist-persona",
@@ -239590,9 +239600,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for yugabyte-yugabyte-db-learnings",
       "repository": "yugabyte-yugabyte-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "b082ac7c2126d5a737d62491ea52ce9bc1f56d5a68e9438ce36be91af0c16a4a",
+      "content_hash": "817b79a08bb407e07a170dcff8aa4374e6d257df4cad0c492a881c86bd3a066a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T01:16:27.878Z"
+      "persisted_at": "2026-12-02T21:50:18.271Z"
     },
     "learn-huggingface-unsloth-embeddinggemma-2-gguf": {
       "learning_id": "learn-huggingface-unsloth-embeddinggemma-2-gguf",
@@ -264750,9 +264760,9 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "169fd7af2d0c1f161418fed9e50dc64a5b15fcc4545735e8fac35156ef923309",
+      "content_hash": "0743d13bb3ed01ed73763e407fbc9468e01e56bf2867418e601eaefb9503fd37",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T02:38:27.087Z"
+      "persisted_at": "2026-12-02T21:50:15.405Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings",
@@ -264774,9 +264784,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for juicedata-juicefs-learnings",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4bdb4f39807dc8b7696e0ba8711951725eebf3ebd3ddcf5c6d926ba0aa60680",
+      "content_hash": "497beae1c46f4bc77a6e4263647c0be3a1afd0873763bed9cd3c9d193da8eb8b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:38:27.324Z"
+      "persisted_at": "2026-12-02T21:50:15.669Z"
     },
     "learn-huggingface-pika-labs-pika-h3-flex": {
       "learning_id": "learn-huggingface-pika-labs-pika-h3-flex",
@@ -354825,13 +354835,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-GLB8-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T82Z-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "eff0ead4fbfa9d3d42a57208430bfccce4952740e308e6fe0e6cd56cdb41ae3c",
+      "content_hash": "f1d3d8abf26f428e575516c4ce3db502142c61afd115a9a079cf03c615b50072",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T21:40:29.540Z"
+      "persisted_at": "2026-12-02T21:50:18.923Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -404399,6 +404409,70 @@
       "content_hash": "4ea48970f08890aa7bd0c650afa316ee2697f72fe84d296640ee601a6bb7dd8e",
       "domain_letter": "A",
       "persisted_at": "2026-12-02T21:40:26.906Z"
+    },
+    "rule-11841": {
+      "learning_id": "rule-11841",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11841,
+      "title": "enforce owner check on chmod with POSIX ACL",
+      "source_url": "https://github.com/juicedata/juicefs",
+      "source_version": "7ef08070",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T21:50:03.915Z"
+    },
+    "candidate_directive-enforce-owner-check-on-chmod-with-posix-acl": {
+      "item_id": "candidate_directive-enforce-owner-check-on-chmod-with-posix-acl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SWYI-enforce-owner-check-on-chmod-with-posix-acl.md",
+      "title": "enforce owner check on chmod with POSIX ACL",
+      "repository": "juicedata/juicefs",
+      "source_version": "7ef08070",
+      "content_hash": "2d55b1001a292249144e753090b2325c5d6b4ef73cf88026e2ed4e12ed66582a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T21:50:04.507Z"
+    },
+    "rule-11842": {
+      "learning_id": "rule-11842",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11842,
+      "title": "[#33726] DocDB: Write pipelining: release in-memory row locks at early apply",
+      "source_url": "https://github.com/yugabyte/yugabyte-db",
+      "source_version": "ce602dd7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T21:50:10.739Z"
+    },
+    "candidate_directive-33726-docdb-write-pipelining-release-in-memory-row-locks-at-early-apply": {
+      "item_id": "candidate_directive-33726-docdb-write-pipelining-release-in-memory-row-locks-at-early-apply",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T77G-33726-docdb-write-pipelining-release-in-memory-row-locks-at-early-apply.md",
+      "title": "[#33726] DocDB: Write pipelining: release in-memory row locks at early apply",
+      "repository": "yugabyte-yugabyte-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "72211c5a7abfc5e7f2595331375a20d53116dac9ba9636e6dc2f87990dc9d042",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T21:50:17.791Z"
+    },
+    "candidate_directive-meta-enforce-owner-check-on-chmod-with-posix-acl": {
+      "item_id": "candidate_directive-meta-enforce-owner-check-on-chmod-with-posix-acl",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T56C-meta-enforce-owner-check-on-chmod-with-posix-acl.md",
+      "title": "meta: enforce owner check on chmod with POSIX ACL",
+      "repository": "juicedata-juicefs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "375419cf718d4b0a09713c9acbdce05936eb8e22cd5ad0baffe9faccbb47d777",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-02T21:50:15.157Z"
     }
   },
   "ai-builder-brain": {

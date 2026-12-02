@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T01:16:27.277Z",
+  "timestamp": "2026-12-02T21:50:17.634Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yugabyte-yugabyte-db-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yugabyte-yugabyte-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T01:16:27.277Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T21:50:17.634Z`  
 > **Learning ID**: `LEARN-EVO-yugabyte-yugabyte-db-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `0d493382`  
+> **Source Version**: `ce602dd7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T01:16:20.969Z  
+> **Timestamp**: 2026-12-02T21:50:09.620Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T01:16:20.963Z  
+> **Harvest Timestamp**: 2026-12-02T21:50:09.614Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10681 stars
+- **Stars / Engagement**: 10682 stars
 
 ---
 
@@ -2268,11 +2268,13 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #39940** (2026-12-02): **[#38807] lint: run lint script tests in pr-lint**
-  *Symptoms*: ## Summary  #38598 (commit 3eaf4ee99f36c81e017f985e1b149b64dbb23d3b) added the first tests of the lint scripts, src/lint/tests/test_upstream_file.py, but nothing runs them.  Jenkins does not collect them, since pytest python/ in run_python_tests covers only python/, and it should not: Jenkins runs those tests before it compiles anything, so a failing test of the lint scripts would stop the whole build.  In the pr-lint job, after lint.py, run python3 -m pytest on src/lint/tests.  The tests run in the same docker run as lint, so they get the tools that lint uses, and the image has had pytest since yugabyte/build-infra#80 (commit yugabyte/build-infra@2a22ac3a7c2dd8ab2621d6ab35cb7453fa918d8b).  They run even when lint.py fails so that one run reports both, and the step fails if either does.  The tests run on every PR that pr-lint checks, not only on PRs that change the lint scripts, because their result can also change without such a change: build-infra republishes the pr-lint image on every merge, and tests can depend on files outside src/lint.  That stays cheap only while the tests are fast and do not use the network.  If they take more than about 15 seconds in total, or a test needs the network, run the slow or networked ones only when the lint scripts change.  ## Test plan  - Look at the pr-lint check on this PR and see it run the 27 tests in   src/lint/tests and pass. - Run the step's script with lint.py and pytest stubbed to pass or fail,   and see pytest run after a lint f
+- **Issue #40036** (2026-12-02): **[BACKPORT 2025.2][PLAT-24053] YBA: Install node_exporter 1.13.1-fips, built with Go 1.27.4 (#39964)**
+  *Symptoms*: ## Summary  The node_exporter 1.12.1-fips binary that YBA installs on DB nodes and the YBA host was built with Go 1.26.8. govulncheck finds nine Go standard-library CVEs linked into it: CVE-2026-78663 (critical), CVE-2026-56866, CVE-2026-78659, CVE-2026-78660, CVE-2026-78669, CVE-2026-94439, CVE-2026-94440, CVE-2026-97031 and CVE-2026-97032.  This PR moves to [v1.13.1-fips](https://github.com/yugabyte/node_exporter/releases/tag/v1.13.1-fips). It is upstream node_exporter v1.13.1, built by the fork's FIPS release workflow with Go 1.27.4 and `GOFIPS140=v1.0.0`. The pin changes in the third-party dependency list, the YNP node_exporter module and, on 2025.2 only, the legacy Ansible `swamper` role.  Upstream 1.13 changes `node_cpu_frequency_hertz` back to its pre-1.12 behaviour and moves netstat parsing to procfs. YBA uses neither the cpufreq metrics nor any netstat series other than `node_netstat_Tcp_RetransSegs`, which upstream's e2e fixture still emits unchanged.  Original commit: 05a0be02eac0e4b0b8fcf6a3ff3d4eb6172048a2 / #39964  ## Merge conflicts  - `managed/support/thirdparty-dependencies.txt:1`: kept 2025.2's azcopy line above the new node_exporter URLs. - `managed/yba-installer/Makefile:45`: kept 2025.2's version; its yba-installer doesn't bundle node_exporter, so there's no `NODE_EXPORTER_VERSION` to bump. - `managed/devops/roles/swamper/meta/main.yml:20`: not in the original commit, since master no longer has this role's pin. Bumped it too.  ## Test plan  - [x] The FIPS
 
-- **Issue #39891** (2026-12-01): **[PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task references a deleted source universe**
-  *Symptoms*: ## Summary  When the source universe of a db-scoped DR config is destroyed (for example, a destroy whose first attempt fails and is then rerun), the xCluster config is left in `DeletedUniverse` with a null source universe. From that state:  - `DELETE dr_configs/{dr}` failed, with or without `isForceDelete`: `DeleteReplicationOnSource`   looked up the source universe unconditionally and hit an NPE on the null UUID. - `GET /customers/{c}/tasks_list` then returned 500 for the whole customer. Building the list   runs the xCluster retryability check for each failed xCluster task, which looked up the same   null UUID. The exception is not handled per task, so one such task failed the entire list.   The paged list and the single-task status go through the same check.  Both NPEs come from `Universe.maybeGet(null)`, where Ebean throws on a null id.  Changes:  - `Universe.maybeGet` returns `Optional.empty()` for a null UUID. A null reference means the   universe no longer exists, which is what callers of `maybeGet` already handle. This fixes the   task list endpoints, and a failed xCluster task is evaluated for retryability against the   universe that still exists. - `DeleteReplicationOnSource` skips when the source universe is destroyed, since the outbound   replication group went with it. This matches `DeleteReplication` and `DeleteBootstrapIds`,   which already skip when their universe is gone. - `DeleteReplicationOnSource` no longer requires the target unive
+- **Issue #40032** (2026-12-02): **[BACKPORT 2025.2][PLAT-24156] YBA: Node-agent auth token (JWT) is passed as a command (#39772)**
+  *Symptoms*: Summary:  The node agent JWT was passed to ybops as --node_agent_auth_token, so any local user on the YBA host could read it in the process command line. YBA now sets YB_NODE_AGENT_AUTH_TOKEN in the ybops process environment, and ybops reads it there.  With yb.log.logEnvVars on, env var values whose names look sensitive (TOKEN, SECRET, PASSWORD, CREDENTIAL, PRIVATE, _KEY) are now logged as REDACTED. This covers the new token and the cloud provider credentials that were already passed as env vars.  Original commit: 0a00b7a / #39772  Test Plan: - Added ShellProcessHandlerTest#testRedactEnvVars. - Ran ShellProcessHandlerTest, NodeManagerTest and NodeUniverseManagerTest. - Created an onprem universe with node agent. While ybops was running, checked that ps shows no token on the command line, and that the RPC calls to node agent succeeded. - Turned on yb.log.logEnvVars and checked that application.log shows YB_NODE_AGENT_AUTH_TOKEN=REDACTED.   Subscribers: yugaware  ---------  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com> 
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40032) <!-- Reviewable:end --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2289,744 +2291,180 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bfb2241c` (2026-12-01)
-**Commit Message**: [PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task references a deleted source universe (#39891)
+### Incident Patch 1: `6eccbf89` (2026-12-02)
+**Commit Message**: [#33726] DocDB: Write pipelining: release in-memory row locks at early apply (#39182)
 
 ## Summary
 
-When the source universe of a db-scoped DR config is destroyed (for
-example, a destroy whose
-first attempt fails and is then rerun), the xCluster config is left in
-`DeletedUniverse` with a
-null source universe. From that state:
+With write pipelining, a write or row lock is acked once the leader has
+applied its intents (`WriteOperation::SubmittedToLeaderQueue`), but the
+tablet's in-memory locks (`WriteQuery::docdb_locks_`) stayed held until
+`WriteQuery::Complete`, after the quorum commit. `SharedLockManager` is
+not transaction-aware, so:
 
-- `DELETE dr_configs/{dr}` failed, with or without `isForceDelete`:
-`DeleteReplicationOnSource`
-looked up the source universe unconditionally and hit an NPE on the null
-UUID.
-- `GET /customers/{c}/tasks_list` then returned 500 for the whole
-customer. Building the list
-runs the xCluster retryability check for each failed xCluster task,
-which looked up the same
-null UUID. The exception is not handled per task, so one such task
-failed the entire list.
-  The paged list and the single-task status go through the same check.
+- a later statement of the same transaction on the same row (`SELECT ...
+FOR UPDATE` then `UPDATE`, or two `UPDATE`s of a row) waited for the
+earlier op to replicate, which loses the pipelining gain on those
+statements;
+- other transactions waited on the in-memory lock, outside the wait
+queue, deadlock detection and `NOWAIT`, instead of reaching conflict
+resolution.
 
-Both NPEs come from `Universe.maybeGet(null)`, where Ebean throws on a
-null id.
+The in-memory locks only have to cover the window from conflict
+resolution until the intents are written. The async-write callback now
+releases them once the early apply succeeds, before acking the client.
+This covers both pipelined writes and the internal lock write of
+row-lock and SERIALIZABLE reads. If the early apply fails, the locks are
+kept and released in `Complete` as before. The callback runs under the
 
-Changes:
 
-- `Universe.maybeGet` returns `Optional.empty()` for a null UUID. A null
-reference means the
-universe no longer exists, which is what callers of `maybeGet` already
-handle. This fixes the
-task list endpoints, and a failed xClu
-
-**File**: `managed/node-agent/ynp/module/provision/mountephemeraldrives/module_test.go` (modified, +5/-2)
+**File**: `src/yb/integration-tests/async_writes-test.cc` (modified, +36/-0)
 ```diff
-@@ -927,8 +927,11 @@ func TestResolveOCIDrivesRefusesRequestedDisk(t *testing.T) {
- 		wantError string
- 	}{
- 		{
--			name:      "lsblk fails on the requested disk",
--			disks:     []ociDisk{ociBootDisk("sda"), {name: "sdb", tree: "sdb \n", lsblkFails: true}},
-+			name: "lsblk fails on the requested disk",
-+			disks: []ociDisk{
-+				ociBootDisk("sda"),
-+				{name: "sdb", tree: "sdb \n", lsblkFails: true},
-+			},
- 			requested: "sdb",
- 			wantError: "Cannot tell whether requested disk sdb is the boot volume",
- 		},
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/commissioner/tasks/subtasks/xcluster/DeleteReplicationOnSource.java` (modified, +46/-24)
-```diff
-@@ -58,8 +58,16 @@ public void run() {
-     long startTime = System.nanoTime();
- 
-     XClusterConfig xClusterConfig = getXClusterConfigFromTaskParams();
-+    if (xClusterConfig.getSourceUniverseUUID() == null) {
-+      // The outbound replication group was destroyed along with the source universe.
-+      log.info("Skipped {}: the source universe is destroyed", getName());
-+      return;
-+    }
-     Universe sourceUniverse = Universe.getOrBadRequest(xClusterConfig.getSourceUniverseUUID());
--    Universe targetUniverse = Universe.getOrBadRequest(xClusterConfig.getTargetUniverseUUID());
-+    // The target universe might be destroyed; the outbound replication group on the source
-+    // universe must still be deleted in that case.
-+    Optional<Universe> targetUniverseOptional =
-+        Universe.maybeGet(xClusterConfig.getTargetUniverseUUID());
-     String sourceUniverseMasterAddresses = sourceUniverse.getMasterAddresses();
-     String sourceUniverseCertificate = sourceUniverse.getCertificateNodetoNode();
-     YbClientConfig clientConfig;
-@@ -100,32 +108,46 @@ public void run() {
-     }
-     try (YBClientApi client =
-         ybService.getClientWithConfig(clientConfig.withClientCertOf(sourceUniverse))) {
--      Set<CommonNet.HostPortPB> targetMasterAddresses =
--          new HashSet<>(
--              NetUtil.parseStringsAsPB(
--                  targetUniverse.getMasterAddresses(
--                      false /* mastersQueryable */, true /* getSecondary */)));
-       try {
-         XClusterDeleteOutboundReplicationGroupResponse response;
--        try {
--          response =
--              client.xClusterDeleteOutboundReplicationGroup(
--                  xClusterConfig.getReplicationGroupName(), targetMasterAddresses);
--          if (response.hasError()) {
--            throw new RuntimeException(response.errorMessage());
--          }
--        } catch (Exception e) {
--          // During automatic DDL mode switchover, the DeleteOutboundReplicationGroup RPC must
--          // succeed with the target master addresses so the OID on the new primary universe is
--          // bumped. Older DB versions used by non-automatic mode do not support this argument.
--          if (isParentTaskSwitchover && xClusterConfig.isAutomaticDdlMode()) {
--            throw new RuntimeException(e);
-+        if (targetUniverseOptional.isPresent()) {
-+          // Compute the addresses outside the fallback below so that only a failure of the RPC
-+          // itself is retried without the target master addresses.
-+          Set<CommonNet.HostPortPB> targetMasterAddresses =
-+              new HashSet<>(
-+                  NetUtil.parseStringsAsPB(
-+                      targetUniverseOptional
-+                          .get()
-+                          .getMasterAddresses(
-+                              false /* mastersQueryable */, true /* getSecondary */)));
-+          try {
-+            response =
-+                client.xClusterDeleteOutboundReplicationGroup(
-+                    xClusterConfig.getReplicationGroupName(), targetMasterAddresses);
-+            if (response.hasError()) {
-+              throw new RuntimeException(response.errorMessage());
-+            }
-+          } catch (Exception e) {
-+            // During automatic DDL mode switchover, the DeleteOutboundReplicationGroup RPC must
-+            // succeed with the target master addresses so the OID on the new primary universe is
-+            // bumped. Older DB versions used by non-automatic mode do not support this argument.
-+            if (isParentTaskSwitchover && xClusterConfig.isAutomaticDdlMode()) {
-+              throw new RuntimeException(e);
-+            }
-+            log.warn(
-+                "Failed to delete outbound replication group {} with target master addresses."
-+                    + " Error: {}. Retrying without target master addresses",
-+                xClusterConfig.getReplicationGroupName(),
-+                e.getMessage());
-+            response =
-+                client.xClusterDeleteOutboundReplicationGroup(
-+                    xClusterConfig.getReplicationGroupName());
-           }
--          log.warn(
--              "Failed to delete outbound replication group {} with target master addresses. Error:"
--                  + " {}. Retrying without target master addresses",
--              xClusterConfig.getReplicationGroupName(),
--              e.getMessage());
-+        } else {
-+          log.info(
-+              "The target universe is destroyed; deleting outbound replication group {} without"
-+                  + " target master addresses",
-+              xClusterConfig.getReplicationGroupName());
-           response =
-               client.xClusterDeleteOutboundReplicationGroup(
-                   xClusterConfig.getReplicationGroupName());
-```
-
-**File**: `managed/src/main/java/com/yugabyte/yw/models/Universe.java` (modified, +6/-1)
-```diff
-@@ -495,7 +495,12 @@ public static Universe getOrNotFound(UUID universeUUID) {
-     return getOrHttpError(universeUUID, NOT_FOUND);
-   }
- 
--  public static Optional<Universe> maybeGet(UUID universeUUID) {
-+  public static Optional<Universe> maybeGet(@Nullable UUID universeUUID) {
-+    // A null UUID is a reference to a universe that no longer exists, e.g., the source or target
-+    // of an xCluster config whose universe is destroyed. Ebean throws NPE on a null id.
-+    if (universeUUID == null) {
-+      return Optional.empty();
-+    }
-     // Find the universe.
-     Universe universe = find.byId(universeUUID);
-     if (universe == null) {
-```
-
-**File**: `managed/src/test/java/com/yugabyte/yw/commissioner/tasks/DeleteXClusterConfigTest.java` (modified, +74/-0)
-```diff
-@@ -20,6 +20,8 @@
- import static org.mockito.ArgumentMatchers.anyString;
- import static org.mockito.Mockito.lenient;
- import static org.mockito.Mockito.mock;
-+import static org.mockito.Mockito.never;
-+import static org.mockito.Mockito.verify;
- import static org.mockito.Mockito.when;
- 
- import com.google.common.collect.ImmutableList;
-@@ -38,6 +40,7 @@
- import com.yugabyte.yw.models.Universe;
- import com.yugabyte.yw.models.Users;
- import com.yugabyte.yw.models.XClusterConfig;
-+import com.yugabyte.yw.models.XClusterConfig.ConfigType;
- import com.yugabyte.yw.models.XClusterConfig.XClusterConfigStatusType;
- import com.yugabyte.yw.models.helpers.TaskType;
- import java.util.ArrayList;
-@@ -48,6 +51,7 @@
- import java.util.List;
- import java.util.Set;
- import java.util.UUID;
-+import java.util.stream.Collectors;
- import org.apache.commons.lang3.tuple.ImmutablePair;
- import org.junit.Before;
- import org.junit.Test;
-@@ -59,6 +63,7 @@
- import org.yb.client.DeleteUniverseReplicationResponse;
- import org.yb.client.GetMasterClusterConfigResponse;
- import org.yb.client.PromoteAutoFlagsResponse;
-+import org.yb.client.XClusterDeleteOutboundReplicationGroupResponse;
- import org.yb.client.YBClientApi;
- import org.yb.master.CatalogEntityInfo;
- import org.yb.master.MasterClusterOuterClass;
-@@ -393,4 +398,73 @@ public void testDeleteXClusterFailure() {
- 
-     xClusterConfig.delete();
-   }
-+
-+  @Test
-+  public void testDeleteDbScopedWithDestroyedSourceUniverse() throws Exception {
-+    // Destroying the source universe leaves the config in DeletedUniverse with a null source.
-+    XClusterConfig xClusterConfig =
-+        XClusterConfig.create(configName, sourceUniverseUUID, targetUniverseUUID, ConfigType.Db);
-+    // The create method does not set the Db type.
-+    xClusterConfig.setType(ConfigType.Db);
-+    xClusterConfig.setStatus(XClusterConfigStatusType.DeletedUniverse);
-+    xClusterConfig.setSourceUniverseUUID(null);
-+    xClusterConfig.update();
-+
-+    when(mockClient.deleteUniverseReplication(
-+            xClusterConfig.getReplicationGroupName(), true /* ignoreErrors */))
-+        .thenReturn(new DeleteUniverseReplicationResponse(0, "", null, null));
-+
-+    TaskInfo taskInfo = submitTask(xClusterConfig);
-+    assertNotNull(taskInfo);
-+    assertEquals(getTaskErrors(taskInfo), Success, taskInfo.getTaskState());
-+    assertTrue(
-+        taskInfo.getSubTasks().stream()
-+            .anyMatch(subtask -> subtask.getTaskType() == TaskType.DeleteReplicationOnSource));
-+
-+    // There is no source universe to delete the outbound replication group from.
-+    verify(mockYBClient, never()).getClientWithConfig(any());
-+    assertFalse(XClusterConfig.maybeGet(xClusterConfig.getUuid()).isPresent());
-+
-+    targetUniverse = Universe.getOrBadRequest(targetUniverseUUID);
-+    assertFalse("universe unlocked", targetUniverse.universeIsLocked());
-+    assertTrue("update successful", targetUniverse.getUniverseDetails().updateSucceeded);
-+  }
-+
-+  @Test
-+  public void testDeleteDbScopedWithDestroyedTargetUniverse() throws Exception {
-+    XClusterConfig xClusterConfig =
-+        XClusterConfig.create(configName, sourceUniverseUUID, targetUniverseUUID, ConfigType.Db);
-+    // The create method does not set the Db type.
-+    xClusterConfig.setType(ConfigType.Db);
-+    xClusterConfig.setStatus(XClusterConfigStatusType.DeletedUniverse);
-+    xClusterConfig.setTargetUniverseUUID(null);
-+    xClusterConfig.update();
-+
-+    when(mockYBClient.getClientWithConfig(any())).thenReturn(mockClient);
-+    when(mockClient.xClusterDeleteOutboundReplicationGroup(
-+            xClusterConfig.getReplicationGroupName()))
-+        .thenReturn(new XClusterDeleteOutboundReplicationGroupResponse(0, "", null));
-+
-+    TaskInfo taskInfo = submitTask(xClusterConfig);
-+    assertNotNull(taskInfo);
-+    assertEquals(getTaskErrors(taskInfo), Success, taskInfo.getTaskState());
-+
-+    // The outbound replication group is still deleted on the source universe, without the
-+    // master addresses of the destroyed target universe.
-+    verify(mockClient)
-+        .xClusterDeleteOutboundReplicationGroup(xClusterConfig.getReplicationGroupName());
-+    verify(mockClient, never()).xClusterDeleteOutboundReplicationGroup(anyString(), any());
-+    assertFalse(XClusterConfig.maybeGet(xClusterConfig.getUuid()).isPresent());
-+
-+    sourceUniverse = Universe.getOrBadRequest(sourceUniverseUUID);
-+    assertFalse("universe unlocked", sourceUniverse.universeIsLocked());
-+    assertTrue("update successful", sourceUniverse.getUniverseDetails().updateSucceeded);
-+  }
-+
-+  private static String getTaskErrors(TaskInfo taskInfo) {
-+    return taskInfo.getSubTasks().stream()
-+        .filter(subtask -> subtask.getTaskState() != Success)
-+        .map(subtask -> subtask.getTaskType() + ": " + subtask.getErrorMessage())
-+        .collect(Collectors.joining("; "));
-+  }
+@@ -957,6 +957,42 @@ TEST_F(YSqlAsyncWriteTest, SelectForUpdateAsyncWrite) {
+   ASSERT_EQ(rows, "1, a; 2, x; 3, c");
  }
+ 
++// A pipelined write's row locks are released once the leader applies its intents, so the same
++// transaction can keep writing those rows without waiting for quorum commit.
++TEST_F(YSqlAsyncWriteTest, RowLocksReleasedBeforeQuorumCommit) {
++  ASSERT_OK(conn_->ExecuteFormat(
++      "CREATE TABLE $0 (key INT PRIMARY KEY, value TEXT) SPLIT INTO 1 TABLETS", kTableName));
++  ASSERT_OK(conn_->ExecuteFormat("INSERT INTO $0 VALUES (1, 'a'), (2, 'b'), (3, 'c')", kTableName));
++  auto other_conn = ASSERT_RESULT(Connect());
++
++  // Nothing replicates while the followers are delayed, so a statement that waits for an earlier
++  // statement's locks to be released at quorum commit hits the statement timeout.
++  const auto follower_delay = MonoDelta(30s);
++  const auto statement_timeout = MonoDelta(5s);
++  for (auto* conn : {conn_.get(), &other_conn}) {
++    ASSERT_OK(conn->ExecuteFormat(
++        "SET statement_timeout = $0", statement_timeout.ToMilliseconds()));
++  }
++  auto follower_peers = ASSERT_RESULT(DelayFollowers(kTableName, follower_delay));
++
++  ASSERT_OK(conn_->Execute("BEGIN"));
++  ASSERT_OK(conn_->FetchFormat("SELECT * FROM $0 WHERE key = 2 FOR UPDATE", kTableName));
++  ASSERT_OK(conn_->ExecuteFormat("UPDATE $0 SET value = 'x' WHERE key = 2", kTableName));
++  ASSERT_OK(conn_->ExecuteFormat("UPDATE $0 SET value = 'y' WHERE key = 2", kTableName));
++
++  // Another transaction still conflicts with the row, through the intents.
++  auto status = ResultToStatus(
++      other_conn.FetchFormat("SELECT * FROM $0 WHERE key = 2 FOR UPDATE NOWAIT", kTableName));
++  ASSERT_NOK(status);
++  ASSERT_STR_CONTAINS(status.ToString(), "could not obtain lock");
++
++  ResumeFollowersAndWait(follower_peers, follower_delay);
++  ASSERT_OK(conn_->CommitTransaction());
++  ASSERT_EQ(
++      ASSERT_RESULT(conn_->FetchAllAsString(Format("SELECT * FROM $0 ORDER BY key", kTableName))),
++      "1, a; 2, y; 3, c");
++}
++
+ // The ack (async_write_op_id) of the read path's internal lock write (SELECT ... FOR UPDATE,
+ // FK checks, serializable reads) must reach the client, which gates COMMIT on the lock write's
+ // quorum fate.
 ```
 
-**File**: `managed/src/test/java/com/yugabyte/yw/common/CustomerTaskManagerTest.java` (modified, +30/-0)
+**File**: `src/yb/tablet/write_query.cc` (modified, +2/-0)
 ```diff
-@@ -1135,6 +1135,36 @@ public void testRollbackAddNodeSubmitsRollbackAddNodeWhenEnabled() {
-     assertEquals(rollbackTaskUUID, rollbackTask.getTaskUUID());
-   }
+@@ -349,6 +349,8 @@ void WriteQuery::DoStartSynchronization(const Status& status) {
  
-+  @Test
-+  public void testIsXClusterTaskRetryableWithDestroyedUniverse() {
-+    // A destroyed universe leaves a null source/target reference on the xCluster config. The
-+    // retryability check runs for every failed xCluster task in the task list, so it must not
-+    // throw for such a config.
-+    UUID taskUuid = UUID.randomUUID();
-+    universe =
-+        Universe.saveDetails(
-+            ModelFactory.createUniverse(customer.getId()).getUniverseUUID(),
-+            u -> {
-+              UniverseDefinitionTaskParams details = u.getUniverseDetails();
-+              details.updatingTaskUUID = taskUuid;
-+              u.setUniverseDetails(details);
-+            });
-+
-+    XClusterConfig sourceDestroyed = new XClusterConfig();
-+    sourceDestroyed.setSourceUniverseUUID(null);
-+    sourceDestroyed.setTargetUniverseUUID(universe.getUniverseUUID());
-+    assertTrue(CustomerTaskManager.isXClusterTaskRetryable(taskUuid, sourceDestroyed));
-+    assertFalse(CustomerTaskManager.isXClusterTaskRetryable(UUID.randomUUID(), sourceDestroyed));
-+
-+    XClusterConfig targetDestroyed = new XClusterConfig();
-+    targetDestroyed.setSourceUniverseUUID(universe.getUniverseUUID());
-+    targetDestroyed.setTargetUniverseUUID(null);
-+    assertTrue(CustomerTaskManager.isXClusterTaskRetryable(taskUuid, targetDestroyed));
-+
-+    XClusterConfig bothDestroyed = new XClusterConfig();
-+    assertFalse(CustomerTaskManager.isXClusterTaskRetryable(taskUuid, bothDestroyed));
-+  }
-+
-   @Test
-   public void testRollbackAddNodeCarriesRootOriginalTaskUUID() {
-     mutableConfigFactory.globalRuntimeConf().setValue("yb.task.allow_add_node_rollback", "true");
+         Status status;
+         if (opid.ok()) {
++          // Intents are applied, so we can release these locks now.
++          query->Release();
+           query->context_->RegisterAsyncWrite(*opid);
+           opid->ToPB(query->response_->mutable_async_write_op_id());
+         } else {
 ```
 
 ---
 
-### Incident Patch 2: `1172b9a2` (2026-12-01)
-**Commit Message**: [#39462] DocDB: Fix flaky LoadBalancerTierMigrationTest.SentReplicaWaitsForItsReport (#39463)
+### Incident Patch 2: `03639ab6` (2026-12-02)
+**Commit Message**: [#35912] DocDB: Wait for leader change in ObjectLockTest.AcquireAndReleaseDDLLockAcrossMasterFailover (#36417)
 
 ## Summary
 
-`LoadBalancerTierMigrationTest.SentReplicaWaitsForItsReport`, added by
-25ca1a7fb5e/#36849, fails most runs on every Linux build type on master:
-its last step sends 0 `AlterTabletTier` where 11 are expected.
+The test failed for two reasons that together turned a rejected release into a 60 s timeout.
 
-`TEST_ExpireTierMigrationsAwaitingReport` aged the awaiting-report
-entries by setting `sent_at` to `MonoTime::kMin`. That is one tick after
-the steady clock's epoch, which on Linux is boot, so `now - sent_at` is
-the host's uptime. On a host up for less than
-`unresponsive_ts_rpc_timeout_ms` (15 minutes) the entries did not
-expire.
+- `StepDownMasterLeader()` requests a graceful step-down, and Raft can delay it ("Delay step down ... graceful: 1"). So the call returns before leadership has moved. The following `GetLeaderMiniMaster()` call could then return the old leader. `leader_master2` was then the same master as `leader_master1`, and that master soon gave up leadership. The likely trigger is 7e5c3c4f60 ([#34778] request the first YSQL lease immediately). Since that change, the test body starts while startup sys catalog writes are still in flight, so the step-down is delayed more often.
+- The old leader rejected the DDL lock release in the response body ("Master is not the leader"). `ReleaseLockGloballyAt` returned only the RPC status and dropped `resp.error()`. The test therefore went on to wait 60 s for the lock to clear instead of failing right away.
 
-The helper now moves `sent_at` back by the deadline plus a second.
-Test-only: the balancer itself only compares against real send times.
+Fixes:
+- After the step-down, the test calls `WaitFor` (up to `kTimeout`) until `GetLeaderMiniMaster()` returns a master other than `leader_ma
+
+**File**: `src/yb/integration-tests/object_lock-test.cc` (modified, +10/-2)
+```diff
+@@ -523,7 +523,8 @@ Status ReleaseLockGloballyAt(
+   controller.set_timeout(rpc_timeout);
+   auto req = ReleaseRequestFor<master::ReleaseObjectLocksGlobalRequestPB>(
+       session_host_uuid, owner, lease_epoch, clock, apply_after);
+-  return proxy->ReleaseObjectLocksGlobal(req, &resp, &controller);
++  RETURN_NOT_OK(proxy->ReleaseObjectLocksGlobal(req, &resp, &controller));
++  return ResponseStatus(resp);
+ }
+ 
+ Status ReleaseLockGlobally(
+@@ -2283,8 +2284,15 @@ TEST_F_EX(ObjectLockTest, AcquireAndReleaseDDLLockAcrossMasterFailover, MultiMas
+   DumpMasterAndTServerLocks(cluster_.get(), "Before step down");
+   LOG(INFO) << "Stepping down from " << leader_master1->ToString();
+   ASSERT_OK(cluster_->StepDownMasterLeader());
++  // Graceful step down may be delayed, so the old leader can still report itself as leader.
++  master::MiniMaster* leader_master2 = nullptr;
++  ASSERT_OK(WaitFor(
++      [&]() -> Result<bool> {
++        leader_master2 = VERIFY_RESULT(cluster_->GetLeaderMiniMaster());
++        return leader_master2 != leader_master1;
++      },
++      kTimeout, "Wait for master leader change"));
+   ASSERT_OK(cluster_->WaitForTabletServerCount(num_ts));
+-  auto* leader_master2 = ASSERT_RESULT(cluster_->GetLeaderMiniMaster());
+   auto master_local_lock_manager2 = leader_master2->master()
+                                         ->catalog_manager_impl()
+                                         ->object_lock_info_manager()
+```
+
+---
+
+### Incident Patch 3: `e89d5430` (2026-12-02)
+**Commit Message**: [#39662] YSQL: Fix PgObjectLocksTestGlobalLocksRollingRestart.FastPathWriteDeadlockIsDetected detection delay (#39663)
+
+## Summary
+
+After the test restarts a tserver, leader elections and load-balancer leader moves shift status tablet leaders, and the new leader starts without the deadlock detector's in-memory wait-for edges. In the local repro the writer's status tablet leader moved 30ms after the writer began waiting. The edges were re-sent only at the next full report (`send_wait_for_report_interval_ms`, 60s by default), so the deadlock was found exactly 30s in, after the ALTER had already hit its 30s statement timeout at the line 2196 assertion. The `PgObjectLocksTestGlobalLocksRollingRestart` fixture now starts tservers with `--send_wait_for_report_interval_ms=1000`, so lost edges are re-reported within about 1s; a regression in fast-path lock-owner tagging would still make the ALTER time out.
+
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
 
 ## Test plan
 
-- [x] `./yb_build.sh fastdebug --cxx-test load_balancer_mocked-test
---gtest_filter
-LoadBalancerTierMigrationTest.SentReplicaWaitsForItsReport` (macOS
-arm64). This host has been up for weeks, so the run does not reproduce
-the failure; it only shows the test still passes.
-- [x] Jenkins: the test passes on the Linux build types.
+./yb_build.sh release --clang21 --cxx-test pg_object_locks-test --gtest-filter PgObjectLocksTestGlobalLocksRollingRestart.FastPathWrit
 
-**File**: `src/yb/master/cluster_balance.cc` (modified, +5/-1)
+**File**: `src/yb/yql/pgwrapper/pg_object_locks-test.cc` (modified, +7/-0)
 ```diff
-@@ -2206,8 +2206,12 @@ Status ClusterLoadBalancer::SendAlterTabletTier(
- }
- 
- void ClusterLoadBalancer::TEST_ExpireTierMigrationsAwaitingReport() {
-+  // Not MonoTime::kMin: that is the steady clock's epoch, which on Linux is boot, so on a host up
-+  // for less than the deadline it is not old enough.
-+  const auto past_deadline =
-+      MonoDelta::FromMilliseconds(FLAGS_unresponsive_ts_rpc_timeout_ms) + MonoDelta::FromSeconds(1);
-   for (auto& [_, awaiting] : tier_migrations_awaiting_report_) {
--    awaiting.sent_at = MonoTime::kMin;
-+    awaiting.sent_at -= past_deadline;
-   }
- }
- 
-```
-
----
-
-### Incident Patch 3: `5ee75ed1` (2026-11-30)
-**Commit Message**: [#35171] DocDB: Fix Cross split key search with truncated lower bounds and multi-level SST indexes
-
-Summary:
-Problem:
-`AdminCliTest.TestSplitTabletMultiWay` times out because the `Cross()` split key search cannot find split keys in some SSTs. This is the result of 2 bugs:
-1. The lower bound `FindTargetKey()` starts searching from is not a real key with the same `Cross()` result as the first real key above it. `FindTargetKey()` checks if the `Cross()` values are the same to see if progress has been made and may treat that as no search progress causing early termination.
-2. If the upper and lower bounds point to the same index entry, the search skipped that entry so `GetMiddleKeyWithinBounds()` returned a key near the lower bound instead of a middle key.
-
-`use_cross_split_key_detection_algorithm` defaults to true. When the search stops early, an N-way split fails with `Incomplete` and a 2-way split silently falls back to `GetEncodedMiddleSplitKey()`.
-
-Affected branches: master, 2026.2 and 2.31.0.7521, which have the `Cross()` split key search ([#32470](https://github.com/yugabyte/yugabyte-db/issues/32470)). Older branches don’t have it.
-
-Fix:
-- `FindTargetKey()` no longer rejects a c
-
-**File**: `src/yb/rocksdb/db/version_set.cc` (modified, +19/-8)
-```diff
-@@ -2414,10 +2414,21 @@ Result<std::string> Version::FindTargetKey(
-                         << " cross: " << candidate_cross << " window: [" << low_cross << ", "
-                         << high_cross << "] target: " << target_size;
- 
--      // Only a Cross strictly inside the window subdivides it. Anything else means this file is
--      // spent: the window would not move, so the next call returns the same key. Breaking here
--      // carries termination for the inner loop, not just accuracy -- keep it in any refactor.
--      if (candidate_cross <= low_cross || candidate_cross >= high_cross) {
-+      // Ends the inner loop: every pass below moves low_buf up or high_buf down, strictly. A
-+      // candidate at or below low_buf breaks that contract; stop asking this file rather than fail
-+      // the split, keeping the bounds found so far (neither has been touched by this candidate).
-+      if (icmp.Compare(*candidate, low_buf) <= 0) {
-+        LOG_WITH_FUNC(DFATAL)
-+            << "GetMiddleKeyWithinBounds must return a key above its lower bound, candidate: "
-+            << Slice(*candidate).ToDebugHexString() << " cross: " << candidate_cross
-+            << " low: " << Slice(low_buf).ToDebugHexString() << " cross: " << low_cross
-+            << " high: " << Slice(high_buf).ToDebugHexString() << " cross: " << high_cross;
-+        break;
-+      }
-+
-+      // No low-side check: low_buf may be a truncated key that shares low_cross with real keys
-+      // above it. Only high_buf itself measures high_cross, and moving onto it changes nothing.
-+      if (candidate_cross >= high_cross) {
-         break;
-       }
- 
-@@ -2439,10 +2450,10 @@ Result<std::string> Version::FindTargetKey(
-   const uint64_t chosen_dist = prefer_low ? low_dist : high_dist;
- 
-   // Refuse a cut too far off target to be worth making. This is also what rules out the bounds the
--  // search never improved on: an unmoved high_buf is the scan-derived maximum key, an unmoved
--  // low_buf is the caller's own lower bound, and both sit a whole child's share or more from the
--  // target -- so a ratio below 1.0 rejects them on arithmetic alone, with no need to track where
--  // either bound came from.
-+  // search never improved on: an unmoved high_buf is the scan-derived maximum key, a low_buf that
-+  // never changed its Cross is the caller's own lower bound or the first key above it, and both
-+  // sit a whole child's share or more from the target -- so a ratio below 1.0 rejects them on
-+  // arithmetic alone, with no need to track where either bound came from.
-   if (chosen_dist > max_deviation) {
-     return STATUS_FORMAT(
-         Incomplete,
-```
-
-**File**: `src/yb/rocksdb/table/block_based_table_reader.cc` (modified, +27/-18)
-```diff
-@@ -1580,7 +1580,12 @@ yb::Result<BlockBasedTable::CachableEntry<Block>> BlockBasedTable::RetrieveBlock
-   RETURN_NOT_OK(GetBlockRetrievalInfo(index_value, block_type, &block_info));
-   auto block_res = GetBlockFromCache(ro, block_info);
-   if (block_res.ok() && !block_res->value) {
--    return ReadBlockFromFileAndMaybePutToCache(ro, block_info);
-+    block_res = ReadBlockFromFileAndMaybePutToCache(ro, block_info);
-+  }
-+  // A block that did not end up in the cache belongs to the caller, so Release() must free it.
-+  // NewBlockIterator() frees such a block by its missing cache handle and never reads owns.
-+  if (block_res.ok() && !block_res->cache_handle) {
-+    block_res->owns = true;
-   }
-   return block_res;
- }
-@@ -2394,11 +2399,7 @@ yb::Result<std::string> BlockBasedTable::GetFirstDataBlockMiddleKey(
-       MiddlePointPolicy::kMiddleHigh);
-   // TODO: consider porting https://github.com/facebook/rocksdb/pull/5252 and then
-   // https://github.com/facebook/rocksdb/pull/12694
--  if (data_block.cache_handle) {
--    data_block.Release(rep_->table_options.block_cache.get());
--  } else {
--    delete data_block.value;
--  }
-+  data_block.Release(rep_->table_options.block_cache.get());
-   return middle_key_res;
- }
- 
-@@ -2452,9 +2453,24 @@ yb::Result<std::string> BlockBasedTable::GetMiddleKeyWithinBounds(
-     return STATUS(Incomplete, "No data key above the lower bound");
-   }
- 
-+  // index_middle_key (used as seek_target), an index separator, is at or above every key in its
-+  // block, so the seek can land in the next block, at or above upper_bound_key.
-+  // The key before it is then the last key of index_middle_key's block, and we consider it instead
-+  // of the seek result.
-+  // A key equal to upper_bound_key would also be in bounds, but would give FindTargetKey no
-+  // progress.
-+  if (index_middle_key.ok() && icmp.Compare(iter->key(), upper_bound_key) >= 0) {
-+    iter->Prev();
-+    if (VERIFY_RESULT(iter->CheckedValid()) && icmp.Compare(iter->key(), lower_bound_key) > 0 &&
-+        icmp.Compare(iter->key(), upper_bound_key) <= 0) {
-+      return iter->key().ToBuffer();
-+    }
-+    return STATUS(Incomplete, "No data key within the bounds");
+@@ -2681,6 +2681,13 @@ TEST_F(PgObjectLocksTestConcurrentDdlDisabled, DdlInOtherDatabaseDoesNotWait) {
+ // A DDL on any node must not miss a write from a transaction on another.
+ class PgObjectLocksTestGlobalLocksRollingRestart : public PgObjectLocksTestMixModeDuringPromotion {
+  protected:
++  void UpdateMiniClusterOptions(ExternalMiniClusterOptions* opts) override {
++    PgObjectLocksTestMixModeDuringPromotion::UpdateMiniClusterOptions(opts);
++    // After a restart, elections and leader rebalancing move status tablet leaders, which drops the
++    // deadlock detector's wait-for edges until the next full report (60s by default).
++    opts->extra_tserver_flags.emplace_back("--send_wait_for_report_interval_ms=1000");
 +  }
 +
-   // Nothing can pull a key back under the upper bound, so decline rather than return one outside
-   // the range this promised to search.
--  if (!upper_bound_key.empty() && icmp.Compare(iter->key(), upper_bound_key) > 0) {
-+  if (icmp.Compare(iter->key(), upper_bound_key) > 0) {
-     return STATUS(Incomplete, "No data key within the bounds");
-   }
-   return iter->key().ToBuffer();
-@@ -2465,12 +2481,9 @@ yb::Result<IndexReaderCleanablePtr> BlockBasedTable::TEST_GetIndexReader() {
-   auto cache = rep_->table_options.block_cache;
-   IndexReaderCleanablePtr index_reader_ptr(index_reader.value, [=](IndexReader* value) mutable {
-     CHECK_EQ(index_reader.value, value);
--    if (index_reader.cache_handle) {
--      index_reader.Release(cache.get());
--    } else {
--      delete index_reader.value;
--      index_reader.value = nullptr;
--    }
-+    // Release frees only what this call took: a cache handle, or a reader made just for it. A
-+    // reader kept in rep_ belongs to the table, which frees it.
-+    index_reader.Release(cache.get());
-   });
-   return index_reader_ptr;
- }
-@@ -2479,11 +2492,7 @@ yb::Result<uint32_t> BlockBasedTable::TEST_GetBlockNumRestarts(
-     const ReadOptions& ro, const Slice index_value, BlockType block_type) {
-   auto data_block = VERIFY_RESULT(RetrieveBlock(ro, index_value, block_type));
-   auto num_restarts = data_block.value->NumRestarts();
--  if (data_block.cache_handle) {
--    data_block.Release(rep_->table_options.block_cache.get());
--  } else {
--    delete data_block.value;
--  }
-+  data_block.Release(rep_->table_options.block_cache.get());
-   return num_restarts;
- }
- 
-```
-
-**File**: `src/yb/rocksdb/table/index_reader.cc` (modified, +21/-15)
-```diff
-@@ -20,6 +20,7 @@
- #include "yb/util/flags.h"
- #include "yb/util/slice.h"
- #include "yb/util/status_format.h"
-+#include "yb/util/strongly_typed_bool.h"
- 
- DEFINE_RUNTIME_bool(rocksdb_multi_level_index_range_cache_enabled, true,
-     "Enable per-iterator caching of the bottom-level (leaf) index block's internal key range. "
-@@ -229,14 +230,12 @@ namespace {
- 
- using BlockIteratorWrapper = IteratorWrapperBase<BlockIter, /* kSkipLastEntry = */ false>;
- using BlockBoundaryRestarts = std::pair<uint32_t, uint32_t>;
-+YB_STRONGLY_TYPED_BOOL(IsIndexBlock);
- 
--// Get the bounding restarts of an index or data block, restricted to the inclusive bounds
--// [lower_bound_key, upper_bound_key]. Bounds are resolved at restart granularity: the
--// returned restarts are the ones holding the boundary entries, so with a restart interval greater
--// than 1 the first restart can start below lower_bound_key. Empty range (no key >= lower_bound_key,
--// or no key <= upper_bound_key) is signaled by second < first.
-+// Get the bounding restarts of an index or data block.
- Result<BlockBoundaryRestarts> GetBlockBoundaryRestarts(
--    BlockIter* block_iter, Slice lower_bound_key, Slice upper_bound_key = Slice{}) {
-+    BlockIter* block_iter, IsIndexBlock is_index_block, Slice lower_bound_key,
-+    Slice upper_bound_key = Slice{}) {
-   if (DCHECK_NOTNULL(block_iter)->GetNumRestarts() == 0) {
-     // Not possible to have less than 1 restart at all, refer to the BlockBuilder's constructor.
-     return STATUS(Corruption, "Restarts number cannot be zero, this might be a data corruption!");
-@@ -274,13 +273,14 @@ Result<BlockBoundaryRestarts> GetBlockBoundaryRestarts(
-     return restarts;
-   }
- 
--  // Seek lands on the first entry >= upper_bound_key under the block's comparator, so the only
--  // question left is whether it *is* the bound -- and comparator-equality is byte-equality for
--  // internal keys, hence compare() != 0 rather than an icmp call. Past the end of the block, the
--  // whole block qualifies.
-+  // Seek lands on the first entry >= upper_bound_key under the block's comparator. In an index
-+  // block that entry qualifies (see above). In a data block the only question left is whether it
-+  // *is* the bound -- and comparator-equality is byte-equality for internal keys, hence compare()
-+  // != 0 rather than an icmp call. Past the end of the block, the whole block qualifies.
-   block_iter->Seek(upper_bound_key);
-   RETURN_NOT_OK_PREPEND(block_iter->status(), "Failed to seek to upper bound entry");
--  if (block_iter->Valid() && block_iter->key().compare(upper_bound_key) != 0) {
-+  if (!is_index_block && block_iter->Valid() &&
-+      block_iter->key().compare(upper_bound_key) != 0) {
-     block_iter->Prev();
-     RETURN_NOT_OK_PREPEND(block_iter->status(), "Failed to step back from upper bound entry");
-     if (!block_iter->Valid()) {
-@@ -466,11 +466,14 @@ class MultiLevelIterator final : public DataBlockAwareIndexInternalIteratorBase
-       //   2. The middle key is obtained from a data block, where the default interval is 16
-       // We should add checks for the index block restart interval and handle data blocks better.
- 
-+      // Levels 0 to num_levels_ - 1 hold index blocks; level num_levels_ holds the data block.
-+      const auto is_index_block = IsIndexBlock(cur_level < num_levels_);
-+
-       // Find the bounding restarts for the main block. The main block should contain the lower
-       // bound (the index routed us here); if it does not qualify under the upper bound either
-       // (second < first), there is no midpoint in this range.
--      const auto main_bounds = VERIFY_RESULT(
--          GetBlockBoundaryRestarts(main_block_iter, lower_bound_key, upper_bound_key));
-+      const auto main_bounds = VERIFY_RESULT(GetBlockBoundaryRestarts(
-+          main_block_iter, is_index_block, lower_bound_key, upper_bound_key));
-       if (main_bounds.second < main_bounds.first) {
-         return STATUS(Incomplete, "No qualifying entries in range for middle key");
-       }
-@@ -483,9 +486,12 @@ class MultiLevelIterator final : public DataBlockAwareIndexInternalIteratorBase
-       if (aux_block_iter) {
-         // The aux block sits entirely above the main block, so the lower bound is satisfied by
-         // construction but the upper bound is not -- counting the whole block would inflate
--        // num_total_entries and let the midpoint land above upper_bound_key.
-+        // num_total_entries and let the midpoint land above upper_bound_key. The descent below
-+        // takes the aux block from the last qualifying entry of the level above, so it never lies
-+        // wholly above upper_bound_key; only a data block can come up empty.
-         aux_bounds =
--            VERIFY_RESULT(GetBlockBoundaryRestarts(aux_block_iter, Slice{}, upper_bound_key));
-+            VERIFY_RESULT(GetBlockBoundaryRestarts(
-+                aux_block_iter, is_index_block, Slice{}, upper_bound_key));
-         if (aux_bounds.second < aux_bounds.first)
-```
-
-**File**: `src/yb/rocksdb/table/index_reader.h` (modified, +4/-0)
-```diff
-@@ -254,6 +254,10 @@ class MultiLevelIndexReader : public IndexReader {
-     return top_level_index_block_->NumRestarts();
-   }
- 
-+  const Block& TEST_GetTopLevelBlock() const {
-+    return *top_level_index_block_;
-+  }
-+
-  private:
-   size_t size() const override { return top_level_index_block_->size(); }
- 
-```
-
-**File**: `src/yb/rocksdb/table/table_test.cc` (modified, +236/-39)
-```diff
-@@ -81,6 +81,7 @@ using namespace std::literals;
- 
- DECLARE_double(cache_single_touch_ratio);
- DECLARE_bool(rocksdb_multi_level_index_range_cache_enabled);
-+DECLARE_double(find_target_key_max_deviation_ratio);
- 
- namespace rocksdb {
- 
-@@ -3475,17 +3476,26 @@ void GenerateSSTFile(rocksdb::DB* db, int start_index, int num_records) {
-   ASSERT_OK(db->Flush(FlushOptions()));
- }
- 
--} // namespace
--
--TEST_F(TableTest, MiddleOfMiddleKey) {
-+// No compactions, so each flush stays its own SST at the single level Cross() supports.
-+rocksdb::Options SingleLevelDbOptions() {
-   rocksdb::Options options;
-   options.compaction_style = rocksdb::kCompactionStyleNone;
-   options.num_levels = 1;
-   options.create_if_missing = true;
--  const std::string kDBPath = test::TmpDir() + "/mid_key";
--  ASSERT_OK(DestroyDB(kDBPath, options));
--  rocksdb::DB* db;
--  ASSERT_OK(rocksdb::DB::Open(options, kDBPath, &db));
-+  return options;
-+}
-+
-+void OpenFreshDb(const rocksdb::Options& options, const std::string& name, rocksdb::DB** db) {
-+  const std::string path = test::TmpDir() + "/" + name;
-+  ASSERT_OK(DestroyDB(path, options));
-+  ASSERT_OK(rocksdb::DB::Open(options, path, db));
-+}
-+
-+} // namespace
-+
-+TEST_F(TableTest, MiddleOfMiddleKey) {
-+  rocksdb::DB* db = nullptr;
-+  ASSERT_NO_FATALS(OpenFreshDb(SingleLevelDbOptions(), "mid_key", &db));
- 
-   // Create two files with 200 and 300 records.
-   GenerateSSTFile(db, 0, 200);
-@@ -3509,15 +3519,10 @@ TEST_F(TableTest, MiddleOfMiddleKey) {
- }
- 
- TEST_F(TableTest, Cross) {
--  rocksdb::Options options;
--  options.compaction_style = rocksdb::kCompactionStyleNone;
--  options.num_levels = 1;
--  options.create_if_missing = true;
-+  auto options = SingleLevelDbOptions();
-   options.compression = kNoCompression;
--  const std::string kDBPath = test::TmpDir() + "/cross";
--  ASSERT_OK(DestroyDB(kDBPath, options));
--  rocksdb::DB* db;
--  ASSERT_OK(rocksdb::DB::Open(options, kDBPath, &db));
-+  rocksdb::DB* db = nullptr;
-+  ASSERT_NO_FATALS(OpenFreshDb(options, "cross", &db));
- 
-   const int kNumKeys = 500;
-   const int kMidpointKey = kNumKeys / 2;
-@@ -3592,20 +3597,15 @@ yb::Result<std::vector<std::string>> GetSplitKeysCrossForTest(
- //   SST_3 size 500  keys: a..z with ~31-unit spacing; n sits at ~250 (half of SST_3)
- // 2-way GetSplitKeysCross cut settles on user key "n".
- TEST_F(TableTest, GetSplitKeysCrossHalfOfUnevenSsts) {
--  rocksdb::Options options;
--  options.compaction_style = rocksdb::kCompactionStyleNone;
--  options.num_levels = 1;
--  options.create_if_missing = true;
-+  auto options = SingleLevelDbOptions();
-   options.compression = kNoCompression;
-   // One key per block so index midpoints land on real keys (letters).
-   BlockBasedTableOptions table_options;
-   table_options.block_size = 64;
-   options.table_factory.reset(NewBlockBasedTableFactory(table_options));
- 
--  const std::string kDBPath = test::TmpDir() + "/find_target_uneven_ssts";
--  ASSERT_OK(DestroyDB(kDBPath, options));
--  rocksdb::DB* db;
--  ASSERT_OK(rocksdb::DB::Open(options, kDBPath, &db));
-+  rocksdb::DB* db = nullptr;
-+  ASSERT_NO_FATALS(OpenFreshDb(options, "find_target_uneven_ssts", &db));
- 
-   // Scale unit so on-disk Cross offsets track the scenario's 50/60/31 spacing.
-   constexpr size_t kScale = 256;
-@@ -3652,19 +3652,14 @@ TEST_F(TableTest, GetSplitKeysCrossHalfOfUnevenSsts) {
- // occupies its own data block, so no block has a middle record and the only candidates the search
- // can see are the single-record fallbacks (see BlockBasedTable::GetFirstDataBlockMiddleKey).
- TEST_F(TableTest, GetSplitKeysCrossHalfOfDisjointUnevenSsts) {
--  rocksdb::Options options;
--  options.compaction_style = rocksdb::kCompactionStyleNone;
--  options.num_levels = 1;
--  options.create_if_missing = true;
-+  auto options = SingleLevelDbOptions();
-   options.compression = kNoCompression;
-   BlockBasedTableOptions table_options;
-   table_options.block_size = 64;
-   options.table_factory.reset(NewBlockBasedTableFactory(table_options));
- 
--  const std::string kDBPath = test::TmpDir() + "/find_target_disjoint_uneven_ssts";
--  ASSERT_OK(DestroyDB(kDBPath, options));
--  rocksdb::DB* db;
--  ASSERT_OK(rocksdb::DB::Open(options, kDBPath, &db));
-+  rocksdb::DB* db = nullptr;
-+  ASSERT_NO_FATALS(OpenFreshDb(options, "find_target_disjoint_uneven_ssts", &db));
- 
-   constexpr size_t kScale = 256;
-   auto put_keys = [&](std::initializer_list<char> keys, size_t chunk) {
-@@ -3708,19 +3703,14 @@ TEST_F(TableTest, GetSplitKeysCrossHalfOfDisjointUnevenSsts) {
- // 3-way cuts at total/3 and 2*total/3. Max key "z" has Cross ~= total, so the 2/3 cut
- // must be a strictly smaller key - catches end-biased regressions.
- TEST_F(TableTest, GetSplitKeysCrossThreeWayUnevenSsts) {
--  rocksdb::Options options;
--  options.compaction_style = rocksdb::kCompactionStyleNone;
--  options.num_levels = 1;
--  options.create_if_missing = true;
-+  auto options = SingleLevelDbOptions();
-   options.compression = kNoCompression;
-   BlockBasedTableOptions table_options;
-   table_op
+   void PromoteAll() {
+     for (size_t i = 0; i < cluster_->num_tablet_servers(); ++i) {
+       ASSERT_OK(cluster_->SetFlag(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #39940** (2026-12-02): [#38807] lint: run lint script tests in pr-lint (@jasonyb)
-- **PR #39891** (2026-12-01): [PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task references a deleted source universe (@shahrooz1997)
-- **PR #39885** (2026-12-01): [BACKPORT 2026.1][#39188] YSQL: fix merge scan sorting on an INCLUDE column (#39345) (@jasonyb)
-- **PR #39883** (2026-12-01): [BACKPORT 2026.2][#39188] YSQL: fix merge scan sorting on an INCLUDE column (#39345) (@jasonyb)
-- **PR #39876** (closed): [#34996] DocDB: Fix AdminCliTest.TestSplitTabletMultiWay stalled split key search in bounded GetMiddleKey (@csi-fix)
-- **PR #39858** (2026-12-01): [BACKPORT 2026.2][PLAT-23208] YBA: Support "sigkill only" mode for earlyoom in YBA (@yorq)
+- **PR #40036** (2026-12-02): [BACKPORT 2025.2][PLAT-24053] YBA: Install node_exporter 1.13.1-fips, built with Go 1.27.4 (#39964) (@anmalysh-yb)
+- **PR #40032** (2026-12-02): [BACKPORT 2025.2][PLAT-24156] YBA: Node-agent auth token (JWT) is passed as a command (#39772) (@nkhogen)
+- **PR #40031** (closed): [BACKPORT 2025.2][PLAT-24156] YBA: Node-agent auth token (JWT) is passed as a command (#39772) (@nkhogen)
+- **PR #40026** (2026-12-02): [BACKPORT 2026.2][PLAT-24156] YBA: Node-agent auth token (JWT) is passed as a command (#39772) (@nkhogen)
+- **PR #40024** (closed): [BACKPORT 2026.2.0][PLAT-24053] YBA: Install node_exporter 1.13.1-fips, built with Go 1.27.4 (#39964) (@proff4eg)
+- **PR #40023** (closed): [BACKPORT 2025.2][PLAT-24053] YBA: Install node_exporter 1.13.1-fips, built with Go 1.27.4 (#39964) (@proff4eg)
 
 ---
 
@@ -3046,36 +2484,51 @@ Fix:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task reference
+## X. [#33726] DocDB: Write pipelining: release in-memory row locks at early apply
 
 **RULE**:
-When implementing operations in `managed/node-agent/ynp/module/provision/mountephemeraldrives/module_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/yb/integration-tests/async_writes-test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bfb2241c`: [PLAT-23497] xCluster: Fix tasks_list returning 500 when a failed task references a deleted source universe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6eccbf89`: [#33726] DocDB: Write pipelining: release in-memory row locks at early apply. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `managed/node-agent/ynp/module/provision/mountephemeraldrives/module_test.go`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/integration-tests/async_writes-test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-			name: "lsblk fails on the requested disk",
-			disks: []ociDisk{
-				ociBootDisk("sda"),
-				{name: "sdb", tree: "sdb \n", lsblkFails: true},
-			},
+// A pipelined write's row locks are released once the leader applies its intents, so the same
+// transaction can keep writing those rows without waiting for quorum commit.
+TEST_F(YSqlAsyncWriteTest, RowLocksReleasedBeforeQuorumCommit) {
+  ASSERT_OK(conn_->ExecuteFormat(
+      "CREATE TABLE $0 (key INT PRIMARY KEY, value TEXT) SPLIT INTO 1 TABLETS", kTableName));
+  ASSERT_OK(conn_->ExecuteFormat("INSERT INTO $0 VALUES (1, 'a'), (2, 'b'), (3, 'c')", kTableName));
+  auto other_conn = ASSERT_RESULT(Connect());
+
+  // Nothing replicates while the followers are delayed, so a statement that waits for an earlier
+  // statement's locks to be released at quorum commit hits the statement timeout.
+  const auto follower_delay = MonoDelta(30s);
+  const auto statement_timeout = MonoDelta(5s);
+  for (auto* conn : {conn_.get(), &other_conn}) {
+    ASSERT_OK(conn->ExecuteFormat(
+        "SET statement_timeout = $0", statement_timeout.ToMilliseconds()));
+  }
+  auto follower_peers = ASSERT_RESULT(DelayFollowers(kTableName, follower_delay));
+
+  ASSERT_OK(conn_->Execute("BEGIN"));
+  ASSERT_OK(conn_->FetchFormat("SELECT * FROM $0 WHERE key = 2 FOR UPDATE", kTableName));
+  ASSERT_OK(conn_->ExecuteFormat("
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-			name:      "lsblk fails on the requested disk",
-			disks:     []ociDisk{ociBootDisk("sda"), {name: "sdb", tree: "sdb \n", lsblkFails: true}},
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bfb2241c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6eccbf89` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

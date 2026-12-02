@@ -15495,3 +15495,5 @@ Every entry in this ledger must capture:
 | `learn-github-yshrsmz-buildkonfig` | `https://github.com/yshrsmz/BuildKonfig` | `19f325e8` | Multi-dimensional audit evidence | 2026-12-02T21:30:31.589Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `075c97de` | Multi-dimensional audit evidence | 2026-12-02T21:30:41.602Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `50aa01c7` | Multi-dimensional audit evidence | 2026-12-02T21:40:22.718Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `7ef08070` | Multi-dimensional audit evidence | 2026-12-02T21:50:04.223Z |
+| `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `ce602dd7` | Multi-dimensional audit evidence | 2026-12-02T21:50:11.034Z |

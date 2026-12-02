@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T21:40:29.775Z",
+  "last_updated": "2026-12-02T21:50:19.151Z",
   "total_records": 3181,
   "domains": {
     "A": {
@@ -10949,8 +10949,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "3409aa20d06c4bf7ef6ba7ff3185bf46e9ff141de77e996ddf0e40c4eecf3fca",
-      "created_at": "2026-12-02T02:38:17.534Z"
+      "content_hash": "08759a8e6c15cc39eacf55561569fe72b6441704343039f717b5659a3d85115d",
+      "created_at": "2026-12-02T21:50:04.759Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -12572,8 +12572,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "6e3b7a37ccc8afe627383e1194378827a438d81da07643cc58c405b8b2cc237b",
-      "created_at": "2026-12-02T21:08:40.300Z"
+      "content_hash": "9443a13e6f8c027df9a86db5f43a8fd3c4d07097b651fa761e3445eb12094186",
+      "created_at": "2026-12-02T21:50:19.151Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -18072,8 +18072,8 @@
       "title": "Content & Information Intelligence: yugabyte/yugabyte-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-yugabyte-yugabyte-db-content-information-intelligence-yugabyte-yugabyte-db-core-.md",
       "repository": "yugabyte/yugabyte-db",
-      "content_hash": "dd275403707cc27fba0431f5194fe4777a419ced5d1e5e2bc1106fe7d5a6d305",
-      "created_at": "2026-11-28T23:48:10.360Z"
+      "content_hash": "9be04c54e1029994549c4352a2d48f4a3336dbba4e02060eed24660ef004df7c",
+      "created_at": "2026-12-02T21:50:11.584Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-learnings-core-invariants",
@@ -18141,8 +18141,8 @@
       "title": "Content & Information Intelligence: yugabyte-yugabyte-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-yugabyte-yugabyte-db-learnings-content-information-intelligence-yugabyte-yugabyt.md",
       "repository": "yugabyte-yugabyte-db-learnings",
-      "content_hash": "0e45b1dc071ede5cddfe9cac7b607508c30aeea323f99df627f83f2b9ab97cc1",
-      "created_at": "2026-11-28T23:48:17.206Z"
+      "content_hash": "afcd31d575a7019b027a21b13ffcb6b3ff6c0e79d6adc2ba804a2e942e550e8c",
+      "created_at": "2026-12-02T21:50:18.042Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-embeddinggemma-2-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-embeddinggemma-2-gguf-core-invariants",
@@ -24916,8 +24916,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "169fd7af2d0c1f161418fed9e50dc64a5b15fcc4545735e8fac35156ef923309",
-      "created_at": "2026-12-02T02:38:27.087Z"
+      "content_hash": "0743d13bb3ed01ed73763e407fbc9468e01e56bf2867418e601eaefb9503fd37",
+      "created_at": "2026-12-02T21:50:15.405Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",

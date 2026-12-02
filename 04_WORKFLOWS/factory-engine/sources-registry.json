@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T21:40:26.131Z",
-    "lastVerified": "2026-12-02T21:40:26.131Z",
+    "lastChecked": "2026-12-02T21:50:14.550Z",
+    "lastVerified": "2026-12-02T21:50:14.550Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -279,12 +279,12 @@
     "lastVerified": "2026-12-02T06:24:41.137Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T21:08:30.162Z",
-    "lastVerified": "2026-12-02T21:08:30.162Z",
+    "lastChecked": "2026-12-02T21:50:06.227Z",
+    "lastVerified": "2026-12-02T21:50:06.227Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -293,7 +293,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "2187cd4b"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -823,9 +824,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-02T17:04:34.492Z",
+    "lastChecked": "2026-12-02T21:50:01.064Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-02T17:04:34.492Z"
+    "lastVerified": "2026-12-02T21:50:01.064Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -3549,9 +3550,9 @@
   "vi-websocat": {
     "name": "websocat",
     "officialUrl": "https://github.com/vi/websocat",
-    "lastChecked": "2026-12-01T19:29:39.661Z",
+    "lastChecked": "2026-12-02T21:49:51.071Z",
     "revisionIdentifier": "c8d91850",
-    "lastVerified": "2026-12-01T19:29:39.661Z"
+    "lastVerified": "2026-12-02T21:49:51.071Z"
   },
   "hf-google-t5-t5-small": {
     "name": "google-t5/t5-small",
@@ -5573,14 +5574,14 @@
     "officialUrl": "https://github.com/yugabyte/yugabyte-db",
     "sourceType": "github",
     "technology": "C",
-    "lastChecked": "2026-12-02T01:16:20.963Z",
-    "lastVerified": "2026-12-02T01:16:20.963Z",
+    "lastChecked": "2026-12-02T21:50:09.614Z",
+    "lastVerified": "2026-12-02T21:50:09.614Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-yugabyte-yugabyte-db",
-    "contentHash": "200aa6a0f378b790383288f78d91a4cf11d8dcbb3803afd56bb6c70081ccf84d",
+    "contentHash": "6b0382d69b96620fc5fe2a82c3af0aae01674c633212ff392eb26a4568c8d1f4",
     "promotedRulesCount": 1,
-    "recentFixesCount": 8,
+    "recentFixesCount": 12,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -6016,14 +6017,14 @@
     "officialUrl": "https://github.com/juicedata/juicefs",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T02:38:15.575Z",
-    "lastVerified": "2026-12-02T02:38:15.575Z",
+    "lastChecked": "2026-12-02T21:50:02.675Z",
+    "lastVerified": "2026-12-02T21:50:02.675Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-juicedata-juicefs",
-    "contentHash": "da2643b99805cfb7da5c4d64f13be9f05a3f8f9ed52e5e58c71b1c76a56835db",
+    "contentHash": "eb4b4e0a30d1a6a01d9ac77c072b2bf24bb45a10e9dc2a6203a78a3ff997491c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9508,5 +9509,19 @@
     "lastChecked": "2026-12-02T21:40:14.180Z",
     "revisionIdentifier": "9d6cb630",
     "lastVerified": "2026-12-02T21:40:14.180Z"
+  },
+  "4mmar1mtiaz-seo-tools-by-ammar-imtiaz": {
+    "name": "SEO-tools-by-Ammar-Imtiaz",
+    "officialUrl": "https://github.com/4mmar1mtiaz/SEO-tools-by-Ammar-Imtiaz",
+    "lastChecked": "2026-12-02T21:49:53.584Z",
+    "revisionIdentifier": "7ba4d0e7",
+    "lastVerified": "2026-12-02T21:49:53.584Z"
+  },
+  "seabdulbasit-musicapp-kmp": {
+    "name": "MusicApp-KMP",
+    "officialUrl": "https://github.com/SEAbdulbasit/MusicApp-KMP",
+    "lastChecked": "2026-12-02T21:49:56.110Z",
+    "revisionIdentifier": "3048f024",
+    "lastVerified": "2026-12-02T21:49:56.110Z"
   }
 }

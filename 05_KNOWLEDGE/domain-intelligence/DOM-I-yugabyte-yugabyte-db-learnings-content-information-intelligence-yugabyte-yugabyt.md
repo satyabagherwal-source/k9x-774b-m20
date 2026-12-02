@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T23:48:16.767Z",
+  "timestamp": "2026-12-02T21:50:17.634Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-yugabyte-yugabyte-db-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [yugabyte-yugabyte-db-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T23:48:16.767Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T21:50:17.634Z`  
 > **Learning ID**: `LEARN-EVO-yugabyte-yugabyte-db-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yugabyte-yugabyte-db-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source**: github ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
-> **Source Version**: `a951c290`  
+> **Source Version**: `ce602dd7`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T23:48:08.224Z  
+> **Timestamp**: 2026-12-02T21:50:09.620Z  
 > **Learning ID**: `learn-github-yugabyte-yugabyte-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yugabyte-yugabyte-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yugabyte/yugabyte-db](https://github.com/yugabyte/yugabyte-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T23:48:08.216Z  
+> **Harvest Timestamp**: 2026-12-02T21:50:09.614Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: YugabyteDB - the cloud native distributed SQL database for mission-critical applications.
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10680 stars
+- **Stars / Engagement**: 10682 stars
 
 ---
 
@@ -2006,7 +2006,7 @@ import time
 
 from ybops.common.exceptions import YBOpsRecoverableError, YBOpsRuntimeError
 from ybops.utils.ssh import SSHClient
-from ybops.node_agent.rpc import RpcClient
+from ybops.node_agent.rpc import RpcClient, NODE_AGENT_AUTH_TOKEN_ENV
 
 CONNECTION_ATTEMPTS = 5
 CONNECTION_ATTEMPT_DELAY_SEC = 3
@@ -2139,7 +2139,7 @@ class RemoteShell(object):
       node_agent_ip - Node agent IP.
       node_agent_port - Node agent port.
       node_agent_cert_path - Path to node agent cert.
-      node_agent_auth_token - JWT to authenticate the client.
+      The JWT to authenticate the client is read from the node_agent_auth_token env var.
 
     """
 
@@ -2262,9 +2262,7 @@ class _SshRemoteShell(object):
         return stdout
 
     def put_file(self, local_path, remote_path, **kwargs):
-        self.ssh_conn.upload_file_to_remote_server(local_path, remote_path, **kwargs)
-
-    # Checks if the file exists on the re
+        self.ssh_conn.upload_file_to_remote_server(local_path, remote_path
 ```
 
 
@@ -2273,11 +2271,13 @@ class _SshRemoteShell(object):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #39593** (2026-11-28): **[BACKPORT 2025.2][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1**
-  *Symptoms*: ## Summary  Right after `RestartCluster()`, `WaitAllReplicasAppliedLeaderCommitted` read the tablet leaders only once, so it failed with `Illegal state: No leader for tablet` when a system tablet such as `sequences_data` was still electing its leader. A short leaderless period after a restart is normal Raft behavior, so the product is not at fault. The helper now re-reads leaders in a `Wait` loop, within its existing deadline, until every tablet has one, and only then checks that every replica has applied its leader's committed index.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  Original commit: 4d807bc2d191eac5d546dd773422049d27f4b18c / #37573  ## Test plan  ./yb_build.sh release --clang19 --cxx-test pg_vector_index_bootstrap-test --gtest-filter PgVectorIndexBootstrapTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 -n 100 --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - clang21-release: 4/54 iterations failed locally; CSI 5/23 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
+- **Issue #40036** (2026-12-02): **[BACKPORT 2025.2][PLAT-24053] YBA: Install node_exporter 1.13.1-fips, built with Go 1.27.4 (#39964)**
+  *Symptoms*: ## Summary  The node_exporter 1.12.1-fips binary that YBA installs on DB nodes and the YBA host was built with Go 1.26.8. govulncheck finds nine Go standard-library CVEs linked into it: CVE-2026-78663 (critical), CVE-2026-56866, CVE-2026-78659, CVE-2026-78660, CVE-2026-78669, CVE-2026-94439, CVE-2026-94440, CVE-2026-97031 and CVE-2026-97032.  This PR moves to [v1.13.1-fips](https://github.com/yugabyte/node_exporter/releases/tag/v1.13.1-fips). It is upstream node_exporter v1.13.1, built by the fork's FIPS release workflow with Go 1.27.4 and `GOFIPS140=v1.0.0`. The pin changes in the third-party dependency list, the YNP node_exporter module and, on 2025.2 only, the legacy Ansible `swamper` role.  Upstream 1.13 changes `node_cpu_frequency_hertz` back to its pre-1.12 behaviour and moves netstat parsing to procfs. YBA uses neither the cpufreq metrics nor any netstat series other than `node_netstat_Tcp_RetransSegs`, which upstream's e2e fixture still emits unchanged.  Original commit: 05a0be02eac0e4b0b8fcf6a3ff3d4eb6172048a2 / #39964  ## Merge conflicts  - `managed/support/thirdparty-dependencies.txt:1`: kept 2025.2's azcopy line above the new node_exporter URLs. - `managed/yba-installer/Makefile:45`: kept 2025.2's version; its yba-installer doesn't bundle node_exporter, so there's no `NODE_EXPORTER_VERSION` to bump. - `managed/devops/roles/swamper/meta/main.yml:20`: not in the original commit, since master no longer has this role's pin. Bumped it too.  ## Test plan  - [x] The FIPS
 
-- **Issue #39589** (2026-11-28): **[BACKPORT 2026.1][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1**
-  *Symptoms*: ## Summary  Right after `RestartCluster()`, `WaitAllReplicasAppliedLeaderCommitted` read the tablet leaders only once, so it failed with `Illegal state: No leader for tablet` when a system tablet such as `sequences_data` was still electing its leader. A short leaderless period after a restart is normal Raft behavior, so the product is not at fault. The helper now re-reads leaders in a `Wait` loop, within its existing deadline, until every tablet has one, and only then checks that every replica has applied its leader's committed index.  --- _Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._  Original commit: 4d807bc2d191eac5d546dd773422049d27f4b18c / #37573  ## Test plan  ./yb_build.sh release --clang21 --cxx-test pg_vector_index_bootstrap-test --gtest-filter PgVectorIndexBootstrapTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 -n 100 --stop-at-failure -- -p 6 Ran the above locally with no failures. Before the fix, this test reproduced locally (same test command and -p / env as above, without --stop-at-failure) -- with the CSI dashboard rate for reference: - clang21-release: 4/54 iterations failed locally; CSI 5/23 Machine: GCP n2-standard-16, AlmaLinux 8.10 (Cerulean Leopard) x86_64, 16 vCPU, 63 GiB RAM, Intel(R) Xeon(R) CPU @ 2.80GHz 
+- **Issue #40032** (2026-12-02): **[BACKPORT 2025.2][PLAT-24156] YBA: Node-agent auth token (JWT) is passed as a command (#39772)**
+  *Symptoms*: Summary:  The node agent JWT was passed to ybops as --node_agent_auth_token, so any local user on the YBA host could read it in the process command line. YBA now sets YB_NODE_AGENT_AUTH_TOKEN in the ybops process environment, and ybops reads it there.  With yb.log.logEnvVars on, env var values whose names look sensitive (TOKEN, SECRET, PASSWORD, CREDENTIAL, PRIVATE, _KEY) are now logged as REDACTED. This covers the new token and the cloud provider credentials that were already passed as env vars.  Original commit: 0a00b7a / #39772  Test Plan: - Added ShellProcessHandlerTest#testRedactEnvVars. - Ran ShellProcessHandlerTest, NodeManagerTest and NodeUniverseManagerTest. - Created an onprem universe with node agent. While ybops was running, checked that ps shows no token on the command line, and that the RPC calls to node agent succeeded. - Turned on yb.log.logEnvVars and checked that application.log shows YB_NODE_AGENT_AUTH_TOKEN=REDACTED.   Subscribers: yugaware  ---------  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com> 
+  **Post-Mortem & Fix Analysis**:
+  >   <!-- Reviewable:start --> This change is [<img src="https://reviewable.io/review_button.svg" height="34" align="absmiddle" alt="Reviewable"/>](https://reviewable.io/reviews/yugabyte/yugabyte-db/40032) <!-- Reviewable:end --> 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2294,274 +2294,180 @@ class _SshRemoteShell(object):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ac3a442` (2026-11-28)
-**Commit Message**: [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a rename or SET SCHEMA (#39568)
+### Incident Patch 1: `6eccbf89` (2026-12-02)
+**Commit Message**: [#33726] DocDB: Write pipelining: release in-memory row locks at early apply (#39182)
 
 ## Summary
 
-Rolling back a DDL to a savepoint can bump the DocDB schema version of
-the tables it altered. YBCRollbackToSubTransaction then invalidates the
-table cache entry of each table recorded with YbTrackAlteredTableId, so
-the next write loads the new version. Four paths alter the DocDB table
-without recording it:
+With write pipelining, a write or row lock is acked once the leader has
+applied its intents (`WriteOperation::SubmittedToLeaderQueue`), but the
+tablet's in-memory locks (`WriteQuery::docdb_locks_`) stayed held until
+`WriteQuery::Complete`, after the quorum commit. `SharedLockManager` is
+not transaction-aware, so:
 
-- YBCRename (rename of a table, index or column)
-- YBCAlterTableNamespace (ALTER TABLE ... SET SCHEMA)
-- YBCDropColumn (a column dropped along with its type, e.g. DROP TYPE
-  ... CASCADE)
-- the schema version bump of the default partition when a new
-  partition is created
+- a later statement of the same transaction on the same row (`SELECT ...
+FOR UPDATE` then `UPDATE`, or two `UPDATE`s of a row) waited for the
+earlier op to replicate, which loses the pipelining gain on those
+statements;
+- other transactions waited on the in-memory lock, outside the wait
+queue, deadlock detection and `NOWAIT`, instead of reaching conflict
+resolution.
 
-A write after the rollback then used the cached schema version and
-failed with "schema version mismatch for table ...: expected 2, got 1",
-aborting the transaction. Record the table on each of these paths.
+The in-memory locks only have to cover the window from conflict
+resolution until the intents are written. The async-write callback now
+releases them once the early apply succeeds, before acking the client.
+This covers both pipelined writes and the internal lock write of
+row-lock and SERIALIZABLE reads. If the early apply fails, the locks are
+kept and released in `Complete` as before. The callback runs under the
 
-The failure was usually hidden: a backend also drops a table's cache
-entry when it processes that table's relcache invalidation, which the
-rollback generates. That stops after the backend processes a
-relcache-wide invalidation itself (for example from CREATE PUBLICATION
-... FOR ALL TABLES
 
-**File**: `src/postgres/src/backend/commands/tablecmds.c` (modified, +1/-0)
+**File**: `src/yb/integration-tests/async_writes-test.cc` (modified, +36/-0)
 ```diff
-@@ -1406,6 +1406,7 @@ DefineRelation(CreateStmt *stmt, char relkind, Oid ownerId,
- 												  YbGetRelfileNodeId(defaultRel),
- 												  &alter_cmd_handle));
- 				HandleYBStatus(YBCPgAlterTableIncrementSchemaVersion(alter_cmd_handle));
-+				YbTrackAlteredTableId(defaultPartOid);
- 				YBCExecAlterTable(alter_cmd_handle, defaultPartOid);
- 			}
- 
-```
-
-**File**: `src/postgres/src/backend/commands/yb_cmds.c` (modified, +3/-0)
-```diff
-@@ -2031,6 +2031,7 @@ YBCRename(Oid relationId, ObjectType renameType, const char *relname,
- 
- 	}
- 
-+	YbTrackAlteredTableId(relationId);
- 	YBCExecAlterTable(handle, relationId);
+@@ -957,6 +957,42 @@ TEST_F(YSqlAsyncWriteTest, SelectForUpdateAsyncWrite) {
+   ASSERT_EQ(rows, "1, a; 2, x; 3, c");
  }
  
-@@ -2060,6 +2061,7 @@ YBCAlterTableNamespace(Form_pg_class classForm, Oid relationId)
- 					 errmsg("schema altering for this object is not yet supported")));
- 	}
- 
-+	YbTrackAlteredTableId(relationId);
- 	YBCExecAlterTable(handle, relationId);
- }
- 
-@@ -2637,6 +2639,7 @@ YBCDropColumn(Relation rel, AttrNumber attnum)
- 										  YbGetRelfileNodeId(rel),
- 										  &handle));
- 		HandleYBStatus(YBCPgAlterTableDropColumn(handle, attr->attname.data));
-+		YbTrackAlteredTableId(RelationGetRelid(rel));
- 		HandleYBStatus(YBCPgExecAlterTable(handle));
- 	}
- }
++// A pipelined write's row locks are released once the leader applies its intents, so the same
++// transaction can keep writing those rows without waiting for quorum commit.
++TEST_F(YSqlAsyncWriteTest, RowLocksReleasedBeforeQuorumCommit) {
++  ASSERT_OK(conn_->ExecuteFormat(
++      "CREATE TABLE $0 (key INT PRIMARY KEY, value TEXT) SPLIT INTO 1 TABLETS", kTableName));
++  ASSERT_OK(conn_->ExecuteFormat("INSERT INTO $0 VALUES (1, 'a'), (2, 'b'), (3, 'c')", kTableName));
++  auto other_conn = ASSERT_RESULT(Connect());
++
++  // Nothing replicates while the followers are delayed, so a statement that waits for an earlier
++  // statement's locks to be released at quorum commit hits the statement timeout.
++  const auto follower_delay = MonoDelta(30s);
++  const auto statement_timeout = MonoDelta(5s);
++  for (auto* conn : {conn_.get(), &other_conn}) {
++    ASSERT_OK(conn->ExecuteFormat(
++        "SET statement_timeout = $0", statement_timeout.ToMilliseconds()));
++  }
++  auto follower_peers = ASSERT_RESULT(DelayFollowers(kTableName, follower_delay));
++
++  ASSERT_OK(conn_->Execute("BEGIN"));
++  ASSERT_OK(conn_->FetchFormat("SELECT * FROM $0 WHERE key = 2 FOR UPDATE", kTableName));
++  ASSERT_OK(conn_->ExecuteFormat("UPDATE $0 SET value = 'x' WHERE key = 2", kTableName));
++  ASSERT_OK(conn_->ExecuteFormat("UPDATE $0 SET value = 'y' WHERE key = 2", kTableName));
++
++  // Another transaction still conflicts with the row, through the intents.
++  auto status = ResultToStatus(
++      other_conn.FetchFormat("SELECT * FROM $0 WHERE key = 2 FOR UPDATE NOWAIT", kTableName));
++  ASSERT_NOK(status);
++  ASSERT_STR_CONTAINS(status.ToString(), "could not obtain lock");
++
++  ResumeFollowersAndWait(follower_peers, follower_delay);
++  ASSERT_OK(conn_->CommitTransaction());
++  ASSERT_EQ(
++      ASSERT_RESULT(conn_->FetchAllAsString(Format("SELECT * FROM $0 ORDER BY key", kTableName))),
++      "1, a; 2, y; 3, c");
++}
++
+ // The ack (async_write_op_id) of the read path's internal lock write (SELECT ... FOR UPDATE,
+ // FK checks, serializable reads) must reach the client, which gates COMMIT on the lock write's
+ // quorum fate.
 ```
 
-**File**: `src/postgres/src/test/regress/expected/yb.orig.ddl_savepoint.out` (modified, +70/-0)
+**File**: `src/yb/tablet/write_query.cc` (modified, +2/-0)
 ```diff
-@@ -672,3 +672,73 @@ SELECT f_34485_b();
-        401
- (1 row)
+@@ -349,6 +349,8 @@ void WriteQuery::DoStartSynchronization(const Status& status) {
  
-+-- #39406: ROLLBACK TO SAVEPOINT over a DDL that alters the DocDB table outside
-+-- ALTER TABLE's own path (a rename, SET SCHEMA, creating a partition next to
-+-- a default partition, or a column dropped with its type) must invalidate the
-+-- table cache entry. The FOR ALL TABLES publication, created in this session,
-+-- makes it process a relcache-wide invalidation, after which it no longer
-+-- drops a table cache entry when it processes that table's relcache
-+-- invalidation.
-+CREATE TABLE t_39406 (k int PRIMARY KEY, a int);
-+CREATE SCHEMA s_39406;
-+CREATE TYPE ty_39406 AS (x int);
-+CREATE TABLE td_39406 (k int PRIMARY KEY, c ty_39406, v int);
-+CREATE TABLE tp_39406 (k int, v int) PARTITION BY RANGE (k);
-+CREATE TABLE tp_39406_def PARTITION OF tp_39406 DEFAULT;
-+CREATE PUBLICATION pub_39406 FOR ALL TABLES;
-+BEGIN;
-+SAVEPOINT s1;
-+ALTER TABLE t_39406 RENAME COLUMN a TO a2;
-+INSERT INTO t_39406 VALUES (1, 1);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO t_39406 VALUES (2, 2);
-+COMMIT;
-+BEGIN;
-+SAVEPOINT s1;
-+ALTER TABLE t_39406 RENAME TO t2_39406;
-+INSERT INTO t2_39406 VALUES (3, 3);
-+ROLLBACK TO SAVEPOINT s1;
-+UPDATE t_39406 SET a = 20 WHERE k = 2;
-+COMMIT;
-+BEGIN;
-+SAVEPOINT s1;
-+ALTER TABLE t_39406 SET SCHEMA s_39406;
-+INSERT INTO s_39406.t_39406 VALUES (4, 4);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO t_39406 VALUES (5, 5);
-+COMMIT;
-+SELECT * FROM t_39406 ORDER BY k;
-+ k | a  
-+---+----
-+ 2 | 20
-+ 5 |  5
-+(2 rows)
-+
-+BEGIN;
-+SAVEPOINT s1;
-+CREATE TABLE tp_39406_1 PARTITION OF tp_39406 FOR VALUES FROM (0) TO (10);
-+INSERT INTO tp_39406 VALUES (100, 1);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO tp_39406 VALUES (5, 1);
-+COMMIT;
-+SELECT tableoid::regclass, * FROM tp_39406 ORDER BY k;
-+   tableoid   | k | v 
-+--------------+---+---
-+ tp_39406_def | 5 | 1
-+(1 row)
-+
-+BEGIN;
-+SAVEPOINT s1;
-+DROP TYPE ty_39406 CASCADE;
-+NOTICE:  drop cascades to column c of table td_39406
-+INSERT INTO td_39406 VALUES (1, 1);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO td_39406 VALUES (2, ROW(2), 2);
-+COMMIT;
-+SELECT * FROM td_39406 ORDER BY k;
-+ k |  c  | v 
-+---+-----+---
-+ 2 | (2) | 2
-+(1 row)
-+
-+DROP PUBLICATION pub_39406;
-```
-
-**File**: `src/postgres/src/test/regress/sql/yb.orig.ddl_savepoint.sql` (modified, +54/-0)
-```diff
-@@ -407,3 +407,57 @@ CREATE OR REPLACE FUNCTION f_34485_b() RETURNS int LANGUAGE plpgsql AS $$ BEGIN
- SELECT f_34485_b();
- ROLLBACK;
- SELECT f_34485_b();
-+
-+-- #39406: ROLLBACK TO SAVEPOINT over a DDL that alters the DocDB table outside
-+-- ALTER TABLE's own path (a rename, SET SCHEMA, creating a partition next to
-+-- a default partition, or a column dropped with its type) must invalidate the
-+-- table cache entry. The FOR ALL TABLES publication, created in this session,
-+-- makes it process a relcache-wide invalidation, after which it no longer
-+-- drops a table cache entry when it processes that table's relcache
-+-- invalidation.
-+CREATE TABLE t_39406 (k int PRIMARY KEY, a int);
-+CREATE SCHEMA s_39406;
-+CREATE TYPE ty_39406 AS (x int);
-+CREATE TABLE td_39406 (k int PRIMARY KEY, c ty_39406, v int);
-+CREATE TABLE tp_39406 (k int, v int) PARTITION BY RANGE (k);
-+CREATE TABLE tp_39406_def PARTITION OF tp_39406 DEFAULT;
-+CREATE PUBLICATION pub_39406 FOR ALL TABLES;
-+BEGIN;
-+SAVEPOINT s1;
-+ALTER TABLE t_39406 RENAME COLUMN a TO a2;
-+INSERT INTO t_39406 VALUES (1, 1);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO t_39406 VALUES (2, 2);
-+COMMIT;
-+BEGIN;
-+SAVEPOINT s1;
-+ALTER TABLE t_39406 RENAME TO t2_39406;
-+INSERT INTO t2_39406 VALUES (3, 3);
-+ROLLBACK TO SAVEPOINT s1;
-+UPDATE t_39406 SET a = 20 WHERE k = 2;
-+COMMIT;
-+BEGIN;
-+SAVEPOINT s1;
-+ALTER TABLE t_39406 SET SCHEMA s_39406;
-+INSERT INTO s_39406.t_39406 VALUES (4, 4);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO t_39406 VALUES (5, 5);
-+COMMIT;
-+SELECT * FROM t_39406 ORDER BY k;
-+BEGIN;
-+SAVEPOINT s1;
-+CREATE TABLE tp_39406_1 PARTITION OF tp_39406 FOR VALUES FROM (0) TO (10);
-+INSERT INTO tp_39406 VALUES (100, 1);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO tp_39406 VALUES (5, 1);
-+COMMIT;
-+SELECT tableoid::regclass, * FROM tp_39406 ORDER BY k;
-+BEGIN;
-+SAVEPOINT s1;
-+DROP TYPE ty_39406 CASCADE;
-+INSERT INTO td_39406 VALUES (1, 1);
-+ROLLBACK TO SAVEPOINT s1;
-+INSERT INTO td_39406 VALUES (2, ROW(2), 2);
-+COMMIT;
-+SELECT * FROM td_39406 ORDER BY k;
-+DROP PUBLICATION pub_39406;
+         Status status;
+         if (opid.ok()) {
++          // Intents are applied, so we can release these locks now.
++          query->Release();
+           query->context_->RegisterAsyncWrite(*opid);
+           opid->ToPB(query->response_->mutable_async_write_op_id());
+         } else {
 ```
 
 ---
 
-### Incident Patch 2: `cfad6711` (2026-11-28)
-**Commit Message**: [doc] Mark session sequence mode rollback limitation fixed (#38086)
+### Incident Patch 2: `03639ab6` (2026-12-02)
+**Commit Message**: [#35912] DocDB: Wait for leader change in ObjectLockTest.AcquireAndReleaseDDLLockAcrossMasterFailover (#36417)
 
-The Connection Manager limitation for #36295 is fixed. In `session`
-sequence mode, a `nextval` that was rolled back, or one served from a
-range cached for an earlier session, didn't make the connection sticky.
+## Summary
 
-The fix came from D59478 / e80bc65 (#33914), which doesn't mention
-#36295. It moved the stickiness sources that a rollback doesn't undo,
-`nextval` in `session` mode among them, onto a session-level latch that
-is never cleared. A rolled-back `nextval` now keeps the connection
-sticky. A cached range is always fetched first by a session whose
-`nextval` set the latch, so its backend is closed when that session ends
-and no later client is served from the range. The fix was backported to
-2026.1 (#37437, first in v2026.1.4.0) and 2025.2 (#37438, first in
-v2025.2.9.0).
+The test failed for two reasons that together turned a rejected release into a 60 s timeout.
 
-This PR limits the Limitations bullet to releases before the fix in
-`stable` and `v2025.2`. `v2025.1` and `v2024.2` don't have the fix, so
-their bullet is unchanged.
+- `StepDownMasterLeader()` requests a graceful step-down, and Raft can delay it ("Delay step down ... graceful: 1"). So the call returns before leadership has moved. The following `GetLeaderMiniMaster()` call could then return the old leader. `leader_master2` was then the same master as `leader_master1`, and that master soon gave up leadership. The likely trigger is 7e5c3c4f60 ([#34778] request the first YSQL lease immediately). Since that change, the test body starts while startup sys catalog writes are still in flight, so the step-down is delayed more often.
+- The old leader rejected the DDL lock release in the response body ("Master is not the leader"). `ReleaseLockGloballyAt` returned only the RPC status and dropped `resp.error()`. The test therefore went on to wait 60 s for the lock to clear instead of failing right away.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+Fixes:
+- After the step-down, the test calls `WaitFor` (up to `kTimeout`) until `GetLeaderMiniMaster()` returns a master other than `leader_ma
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/content/stable/additional-features/connection-manager-ysql/ycm-setup.md` (modified, +1/-1)
+**File**: `src/yb/integration-tests/object_lock-test.cc` (modified, +10/-2)
 ```diff
-@@ -304,7 +304,7 @@ Independent of the adoption strategy, the `ysql_conn_mgr_alter_guc_stale_backend
- - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_with_curval_lastval`, after your queries move to a different backend, `currval` and `lastval` fail with a "not yet defined in this session" error, even if you called `nextval` earlier in the session. {{<issue 36294>}}
- - If `ysql_conn_mgr_sequence_support_mode` is set to `pooled_with_currval_lastval` (the spelling used in some release notes), YSQL Connection Manager behaves as with `pooled_with_curval_lastval`, except that on a backend that hasn't called `nextval`, `currval` returns the sequence's start value and `lastval` returns 0 instead of failing. {{<issue 36297>}}
- - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_without_curval_lastval` or `pooled_with_curval_lastval` and `ysql_sequence_cache_method` set to `connection`, `nextval` can return values from a range that a backend cached before the sequence was reset by `setval`, ALTER SEQUENCE ... RESTART, or TRUNCATE ... RESTART IDENTITY, even in the session that made the change. {{<issue 36296>}}
--- With `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
-+- Before v2026.1.4.0, with `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
- - YSQL Connection Manager does not yet support IPv6 connections. {{<issue 24765>}}
- - Currently, [auth-method](../../../secure/authentication/host-based-authentication/#auth-method) `cert` is not supported for host-based authentication. {{<issue 20658>}}
- - For clients connected through YSQL Connection Manager, `pg_stat_ssl` shows `ssl` as `false` and `version`, `cipher`, `bits`, `client_dn`, `client_serial`, and `issuer_dn` as `NULL`, even when the client connects using TLS. {{<issue 32704>}}
+@@ -523,7 +523,8 @@ Status ReleaseLockGloballyAt(
+   controller.set_timeout(rpc_timeout);
+   auto req = ReleaseRequestFor<master::ReleaseObjectLocksGlobalRequestPB>(
+       session_host_uuid, owner, lease_epoch, clock, apply_after);
+-  return proxy->ReleaseObjectLocksGlobal(req, &resp, &controller);
++  RETURN_NOT_OK(proxy->ReleaseObjectLocksGlobal(req, &resp, &controller));
++  return ResponseStatus(resp);
+ }
+ 
+ Status ReleaseLockGlobally(
+@@ -2283,8 +2284,15 @@ TEST_F_EX(ObjectLockTest, AcquireAndReleaseDDLLockAcrossMasterFailover, MultiMas
+   DumpMasterAndTServerLocks(cluster_.get(), "Before step down");
+   LOG(INFO) << "Stepping down from " << leader_master1->ToString();
+   ASSERT_OK(cluster_->StepDownMasterLeader());
++  // Graceful step down may be delayed, so the old leader can still report itself as leader.
++  master::MiniMaster* leader_master2 = nullptr;
++  ASSERT_OK(WaitFor(
++      [&]() -> Result<bool> {
++        leader_master2 = VERIFY_RESULT(cluster_->GetLeaderMiniMaster());
++        return leader_master2 != leader_master1;
++      },
++      kTimeout, "Wait for master leader change"));
+   ASSERT_OK(cluster_->WaitForTabletServerCount(num_ts));
+-  auto* leader_master2 = ASSERT_RESULT(cluster_->GetLeaderMiniMaster());
+   auto master_local_lock_manager2 = leader_master2->master()
+                                         ->catalog_manager_impl()
+                                         ->object_lock_info_manager()
 ```
 
-**File**: `docs/content/v2025.2/additional-features/connection-manager-ysql/ycm-setup.md` (modified, +1/-1)
+---
+
+### Incident Patch 3: `e89d5430` (2026-12-02)
+**Commit Message**: [#39662] YSQL: Fix PgObjectLocksTestGlobalLocksRollingRestart.FastPathWriteDeadlockIsDetected detection delay (#39663)
+
+## Summary
+
+After the test restarts a tserver, leader elections and load-balancer leader moves shift status tablet leaders, and the new leader starts without the deadlock detector's in-memory wait-for edges. In the local repro the writer's status tablet leader moved 30ms after the writer began waiting. The edges were re-sent only at the next full report (`send_wait_for_report_interval_ms`, 60s by default), so the deadlock was found exactly 30s in, after the ALTER had already hit its 30s statement timeout at the line 2196 assertion. The `PgObjectLocksTestGlobalLocksRollingRestart` fixture now starts tservers with `--send_wait_for_report_interval_ms=1000`, so lost edges are re-reported within about 1s; a regression in fast-path lock-owner tagging would still make the ALTER time out.
+
+---
+_Produced fully automatically by csi-fix.py: Claude Opus (5.5) analyzed the failure logs, wrote the change, and verified it locally._
+
+## Test plan
+
+./yb_build.sh release --clang21 --cxx-test pg_object_locks-test --gtest-filter PgObjectLocksTestGlobalLocksRollingRestart.FastPathWrit
+
+**File**: `src/yb/yql/pgwrapper/pg_object_locks-test.cc` (modified, +7/-0)
 ```diff
-@@ -306,7 +306,7 @@ Independent of the adoption strategy, the `ysql_conn_mgr_alter_guc_stale_backend
- - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_with_curval_lastval`, after your queries move to a different backend, `currval` and `lastval` fail with a "not yet defined in this session" error, even if you called `nextval` earlier in the session. {{<issue 36294>}}
- - If `ysql_conn_mgr_sequence_support_mode` is set to `pooled_with_currval_lastval` (the spelling used in some release notes), YSQL Connection Manager behaves as with `pooled_with_curval_lastval`, except that on a backend that hasn't called `nextval`, `currval` returns the sequence's start value and `lastval` returns 0 instead of failing. {{<issue 36297>}}
- - With `ysql_conn_mgr_sequence_support_mode` set to `pooled_without_curval_lastval` or `pooled_with_curval_lastval` and `ysql_sequence_cache_method` set to `connection`, `nextval` can return values from a range that a backend cached before the sequence was reset by `setval`, ALTER SEQUENCE ... RESTART, or TRUNCATE ... RESTART IDENTITY, even in the session that made the change. {{<issue 36296>}}
--- With `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
-+- Before v2025.2.9.0, with `ysql_conn_mgr_sequence_support_mode` set to `session`, the connection doesn't become sticky when `nextval` is called in a transaction that rolls back, or, with `ysql_sequence_cache_method` set to `connection`, when `nextval` returns a value from a range that the backend cached for an earlier session. A later `currval` or `lastval` in the same session can then run on a different backend and fail with a "not yet defined in this session" error, and the session's `nextval` values can go backwards. {{<issue 36295>}}
- - YSQL Connection Manager does not yet support IPv6 connections. {{<issue 24765>}}
- - Currently, [auth-method](../../../secure/authentication/host-based-authentication/#auth-method) `cert` is not supported for host-based authentication. {{<issue 20658>}}
- - For clients connected through YSQL Connection Manager, `pg_stat_ssl` shows `ssl` as `false` and `version`, `cipher`, `bits`, `client_dn`, `client_serial`, and `issuer_dn` as `NULL`, even when the client connects using TLS. {{<issue 32704>}}
+@@ -2681,6 +2681,13 @@ TEST_F(PgObjectLocksTestConcurrentDdlDisabled, DdlInOtherDatabaseDoesNotWait) {
+ // A DDL on any node must not miss a write from a transaction on another.
+ class PgObjectLocksTestGlobalLocksRollingRestart : public PgObjectLocksTestMixModeDuringPromotion {
+  protected:
++  void UpdateMiniClusterOptions(ExternalMiniClusterOptions* opts) override {
++    PgObjectLocksTestMixModeDuringPromotion::UpdateMiniClusterOptions(opts);
++    // After a restart, elections and leader rebalancing move status tablet leaders, which drops the
++    // deadlock detector's wait-for edges until the next full report (60s by default).
++    opts->extra_tserver_flags.emplace_back("--send_wait_for_report_interval_ms=1000");
++  }
++
+   void PromoteAll() {
+     for (size_t i = 0; i < cluster_->num_tablet_servers(); ++i) {
+       ASSERT_OK(cluster_->SetFlag(
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #39593** (2026-11-28): [BACKPORT 2025.2][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 (@csi-fix)
-- **PR #39589** (2026-11-28): [BACKPORT 2026.1][#37572] DocDB: Fix PgVectorIndexTest.BootstrapLaggingVectorIndexAfterSchemaChange/DistributedYbHnswHnswlibPackingV1 (@csi-fix)
-- **PR #39568** (2026-11-28): [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a rename or SET SCHEMA (@dr0pdb)
-- **PR #39557** (2026-11-27): [BACKPORT 2025.2][#39267] DocDB: Give each pg_vector_index test binary its own fixtures (@spolitov)
-- **PR #39553** (2026-11-28): [2025.2][PLAT-24158] YBA: Remove python-ldap from the devops pex (@proff4eg)
-- **PR #39552** (2026-11-28): [2024.2][PLAT-24158] YBA: Remove python-ldap from the devops pex (@proff4eg)
+- **PR #40036** (2026-12-02): [BACKPORT 2025.2][PLAT-24053] YBA: Install node_exporter 1.13.1-fips, built with Go 1.27.4 (#39964) (@anmalysh-yb)
+- **PR #40032** (2026-12-02): [BACKPORT 2025.2][PLAT-24156] YBA: Node-agent auth token (JWT) is passed as a command (#39772) (@nkhogen)
+- **PR #40031** (closed): [BACKPORT 2025.2][PLAT-24156] YBA: Node-agent auth token (JWT) is passed as a command (#39772) (@nkhogen)
+- **PR #40026** (2026-12-02): [BACKPORT 2026.2][PLAT-24156] YBA: Node-agent auth token (JWT) is passed as a command (#39772) (@nkhogen)
+- **PR #40024** (closed): [BACKPORT 2026.2.0][PLAT-24053] YBA: Install node_exporter 1.13.1-fips, built with Go 1.27.4 (#39964) (@proff4eg)
+- **PR #40023** (closed): [BACKPORT 2025.2][PLAT-24053] YBA: Install node_exporter 1.13.1-fips, built with Go 1.27.4 (#39964) (@proff4eg)
 
 ---
 
@@ -2581,21 +2487,41 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a re
+## X. [#33726] DocDB: Write pipelining: release in-memory row locks at early apply
 
 **RULE**:
-When implementing operations in `src/postgres/src/backend/commands/tablecmds.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/yb/integration-tests/async_writes-test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yugabyte/yugabyte-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ac3a442`: [#39406] YSQL: Fix schema version mismatch after ROLLBACK TO SAVEPOINT over a rename or SET SCHEMA. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6eccbf89`: [#33726] DocDB: Write pipelining: release in-memory row locks at early apply. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/postgres/src/backend/commands/tablecmds.c`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/yb/integration-tests/async_writes-test.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-				YbTrackAlteredTableId(defaultPartOid);
+// A pipelined write's row locks are released once the leader applies its intents, so the same
+// transaction can keep writing those rows without waiting for quorum commit.
+TEST_F(YSqlAsyncWriteTest, RowLocksReleasedBeforeQuorumCommit) {
+  ASSERT_OK(conn_->ExecuteFormat(
+      "CREATE TABLE $0 (key INT PRIMARY KEY, value TEXT) SPLIT INTO 1 TABLETS", kTableName));
+  ASSERT_OK(conn_->ExecuteFormat("INSERT INTO $0 VALUES (1, 'a'), (2, 'b'), (3, 'c')", kTableName));
+  auto other_conn = ASSERT_RESULT(Connect());
+
+  // Nothing replicates while the followers are delayed, so a statement that waits for an earlier
+  // statement's locks to be released at quorum commit hits the statement timeout.
+  const auto follower_delay = MonoDelta(30s);
+  const auto statement_timeout = MonoDelta(5s);
+  for (auto* conn : {conn_.get(), &other_conn}) {
+    ASSERT_OK(conn->ExecuteFormat(
+        "SET statement_timeout = $0", statement_timeout.ToMilliseconds()));
+  }
+  auto follower_peers = ASSERT_RESULT(DelayFollowers(kTableName, follower_delay));
+
+  ASSERT_OK(conn_->Execute("BEGIN"));
+  ASSERT_OK(conn_->FetchFormat("SELECT * FROM $0 WHERE key = 2 FOR UPDATE", kTableName));
+  ASSERT_OK(conn_->ExecuteFormat("
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2605,7 +2531,7 @@ Subsystems managing C data structures, boundary deserialization, API parsing, or
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ac3a442` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6eccbf89` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T21:40:22.727Z",
+  "last_updated": "2026-12-02T21:50:11.043Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8106,14 +8106,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yugabyte-yugabyte-db",
-      "content_hash": "200aa6a0f378b790383288f78d91a4cf11d8dcbb3803afd56bb6c70081ccf84d",
-      "verified_at": "2026-12-02T01:16:22.322Z",
+      "content_hash": "6b0382d69b96620fc5fe2a82c3af0aae01674c633212ff392eb26a4568c8d1f4",
+      "verified_at": "2026-12-02T21:50:11.042Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T01:16:22.322Z"
+      "last_updated": "2026-12-02T21:50:11.042Z"
     },
     "React95/React95": {
       "repository": "React95/React95",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "da2643b99805cfb7da5c4d64f13be9f05a3f8f9ed52e5e58c71b1c76a56835db",
-      "verified_at": "2026-12-02T02:38:16.992Z",
+      "content_hash": "eb4b4e0a30d1a6a01d9ac77c072b2bf24bb45a10e9dc2a6203a78a3ff997491c",
+      "verified_at": "2026-12-02T21:50:04.232Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T02:38:16.992Z"
+      "last_updated": "2026-12-02T21:50:04.232Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T02:38:26.703Z",
+  "timestamp": "2026-12-02T21:50:14.999Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-juicedata-juicefs-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [juicedata-juicefs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T02:38:26.703Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T21:50:14.999Z`  
 > **Learning ID**: `LEARN-EVO-juicedata-juicefs-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from juicedata-juicefs-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source**: github ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
-> **Source Version**: `97492594`  
+> **Source Version**: `7ef08070`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T02:38:15.581Z  
+> **Timestamp**: 2026-12-02T21:50:02.781Z  
 > **Learning ID**: `learn-github-juicedata-juicefs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T02:38:15.575Z  
+> **Harvest Timestamp**: 2026-12-02T21:50:02.675Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1187,13 +1187,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7956** (2026-12-01): **fuse: prototype opt-in ID-mapped mounts**
-  *Symptoms*: ## Problem  Kubernetes Pods that use a user namespace require their volumes to support ID-mapped mounts. JuiceFS currently fails the kernel's ID-map mount request. See #7701.  ## Change  This draft pins the JuiceFS go-fuse commit from juicedata/go-fuse#60 and wires its opt-in negotiation to `-o idmapped`. It keeps the option off by default and rejects it with userspace permission checking or UID squash options. It also preserves the mount option in the settings used to decide whether to reuse the existing FUSE session.  ## Validation  Built a Linux amd64 client and tested it in QEMU using Linux 6.18.60 with SQLite metadata and local file storage. The test cloned the mount with `open_tree(2)`, applied `MOUNT_ATTR_IDMAP` for a test user namespace with `mount_setattr(2)`, and attached the result with `move_mount(2)`.  - The regular JuiceFS mount passed owner chmod and sticky-directory rename and rejected the ID-map operation. An ID-mapped tmpfs control accepted owner chmod and sticky-directory rename under the same UID/GID mapping and denied both operations to a different user. - With the opt-in flag, applying the ID map succeeded. A file created from the mapped view had the expected UID and GID from the ordinary view, and a different mapped user was denied access. - The mapped owner could rename a file in a regular directory, but got `EPERM` from chmod and `EACCES` while renaming their own file in a sticky directory. Both operations remained denied to a different mapped user. T
-  **Post-Mortem & Fix Analysis**:
-  > [![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/juicedata/juicefs?pullRequest=7956) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/juicedata/juicefs?pullRequest=7956) before we can accept your contribution.<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/juicedata/juicefs?pullRequest=7956) it.</sub>
+- **Issue #7965** (2026-12-02): **fuse: do not include host supplementary GIDs for squashed users**
+  *Symptoms*: ## Problem  When `--root-squash` or `--all-squash` is enabled on Linux, `newContext` rewrites the caller's UID and primary GID to the configured anonymous account (e.g., `65534:65534`) and sets `ctx.checkPermission = true`. However, `fuseContext.Gids()` calls `gidcache.get(c.Pid(), c.Gid())` whenever `c.checkPermission` is true. Because `c.Gid()` is now non-zero, `gidcache` reads `/proc/<pid>/status` (`Groups:`) of the original client process and merges its host supplementary GIDs (such as `0` for `root` sessions, or any local user's supplementary groups under `--all-squash`) into the permission context.  As a result, a squashed `root` process (or squashed local user under `--all-squash`) retains group permissions for `gid=0` (and other host supplementary groups) on the volume, allowing it to read and modify `0660`/`0770` `root:root` files and directories that a real `nobody` user cannot access.  ## Change  - Track whether a `fuseContext` was squashed (`squashed bool`, reset on `contextPool` reuse in `newContext`). - Only consult `gidcache` in `fuseContext.Gids()` when `c.checkPermission && !c.squashed`; squashed contexts return `[]uint32{c.header.Gid}` only.  ## Validation  - Added `TestSquashContextGids` in `pkg/fuse/context_test.go` covering `--root-squash`, `--all-squash`, `contextPool` reuse with `--non-default-permission`, and `meta.Open`/`Lookup`/`Mknod` permission checks against `0660`/`0770` `root:root` entries. Verified these checks failed before the fix and pass af
 
-- **Issue #7954** (2026-12-01): **cmd: hide meta password in pprof cmdline**
-  *Symptoms*: ## Problem  After `juicefs mount redis://:pass@host:6379/1 /jfs -d`, `ps` shows `****`, but any local user can still get the plaintext password via `curl http://127.0.0.1:6060/debug/pprof/cmdline`. `removePassword` only rewrites the process title, while `net/http/pprof` serves `cmdline` from `os.Args`. The leaked cmdline also ends up in `juicefs debug` archives.  ## Change  - `removePassword` records each original URI -> masked URI mapping. - The debug agent uses its own `ServeMux`: `/debug/pprof/cmdline` is served by a handler that masks those URIs in `os.Args`; everything else falls through to `http.DefaultServeMux`. - Masking is applied per request rather than snapshotting args, since `os.Args` is still modified after masking (`fixCacheDirs`, `makeDaemon`). `os.Args` itself is kept intact because daemon restart re-execs with it.  ## Validation  - New `TestCmdlineHandlerRemovePassword`; `go test ./cmd/ -run 'TestCmdlineHandlerRemovePassword|TestArgsOrder'` passes. - Manual: ran `juicefs status 'redis://:secret@10.255.255.1:6379/1'`; `/debug/pprof/cmdline` returns `redis://:****@...`, and `/debug/pprof/`, `goroutine?debug=1`, `delta_heap` still return 200. - Full `make test.cmd` not run locally.  ## Risks and open questions  - There is still a short window between debug agent startup and `removePassword` where cmdline is unmasked (same as the existing `ps` behavior). - Only URIs passed to `removePassword` are masked; other secrets on the command line (e.g. `--secret-key`) ar
+- **Issue #7964** (2026-12-02): **meta: enforce owner check on chmod with POSIX ACL**
+  *Symptoms*: ## Problem  In `baseMeta.mergeAttr`, `SetAttrMode` places the non-owner `EPERM` check inside the `else if attr.Mode != cur.Mode` branch, making it mutually exclusive with `if rule != nil`.  When a file or directory has an access ACL (set via `setfacl` or inherited from a parent `DefaultACL`): - Under `--root-squash` or `--all-squash` mounts, or via SDK `File.Chmod` (where client-side kernel `setattr_prepare` does not reject the call), a non-owner can run `chmod` (including `0777` or `04777`) and overwrite both the ACL mask/owner/other permissions and the inode mode bits. - Even without an ACL, stripping SGID before the owner check allows a non-owner `chmod` on a SGID file or directory to clear `02000`.  ## Change  Follow Linux `setattr_prepare` + `posix_acl_chmod` ordering in `baseMeta.mergeAttr`: - Perform the non-owner `EPERM` check at the start of `SetAttrMode` before stripping SGID or updating `rule` / `dirtyAttr.Mode`. - Keep the FUSE `file_remove_privs` allowance only for regular files (`cur.Typ == TypeFile`) without altering `01777` or adding `04000`/`02000` bits, keeping repeated clears idempotent across clients with stale cached SUID/SGID attributes. - Restrict non-group SGID stripping (`02000`) to owner `chmod` (`ctx.Uid() == cur.Uid`), while preserving the existing `rule != nil` update path (`changed = true`) so owner/root same-mode `chmod` continues to update `ctime`. - Update the `fsMachine.chmod` model in `pkg/meta/random_test.go` to match.  ## Validation  - Ver
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1210,356 +1208,452 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `97492594` (2026-12-02)
-**Commit Message**: gateway: fix multipart upload and parts listing bounds (#7953)
+### Incident Patch 1: `7ef08070` (2026-12-02)
+**Commit Message**: meta: enforce owner check on chmod with POSIX ACL (#7964)
 
-Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
-
-**File**: `integration/s3gateway_test.sh` (modified, +2/-2)
+**File**: `pkg/fs/fs_test.go` (modified, +8/-0)
 ```diff
-@@ -763,7 +763,7 @@ function test_multipart_upload() {
-       out=$($function)
-       rv=$?
-       keys=$(echo "$out" | jq -r '.Uploads | map(.Key) | join(",")')
--      if [ $keys != "bfile,bfile,documents/report1.pdf,documents/report2.pdf,ebook,photos/2021/a2.png,photos/2021/a3.png,photos/2022/a4.png" ]; then
-+      if [ $keys != "documents/report1.pdf,documents/report2.pdf,ebook,photos/2021/a2.png,photos/2021/a3.png,photos/2022/a4.png" ]; then
-        rv=1
-        out="list-multipart-upload failed"
-       fi
-@@ -775,7 +775,7 @@ function test_multipart_upload() {
-       out=$($function)
-       rv=$?
-       keys=$(echo "$out" | jq -r '.Uploads | map(.Key) | join(",")')
--      if [ $keys != "bfile,bfile,ebook" ]; then
-+      if [ $keys != "ebook" ]; then
-        rv=1
-        out="list-multipart-uploads failed"
-       fi
+@@ -1021,6 +1021,14 @@ func TestLastComponent(t *testing.T) {
+ 	if err := fs.Mkdir(other, "/nox/new", 0777, 0); err != 0 {
+ 		t.Fatalf("mkdir after granting ACL: %s", err)
+ 	}
++	noxDir, err := fs.Open(other, "/nox", 0)
++	if err != 0 {
++		t.Fatalf("open /nox after granting ACL: %s", err)
++	}
++	defer noxDir.Close(other)
++	if err := noxDir.Chmod(other, 0777); err != syscall.EPERM {
++		t.Fatalf("non-owner chmod on ACL dir: got %s, want %s", err, syscall.EPERM)
++	}
+ }
+ 
+ // The source of Clone is looked up as an existing object, and the destination
 ```
 
-**File**: `pkg/gateway/gateway.go` (modified, +61/-30)
+**File**: `pkg/meta/base.go` (modified, +6/-5)
 ```diff
-@@ -1210,6 +1210,17 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
- 	if err = n.checkBucket(ctx, bucket); err != nil {
- 		return
- 	}
-+	if maxUploads < 0 {
-+		maxUploads = 0
-+	}
-+	lmi.Prefix = prefix
-+	lmi.KeyMarker = keyMarker
-+	lmi.UploadIDMarker = uploadIDMarker
-+	lmi.MaxUploads = maxUploads
-+	lmi.Delimiter = delimiter
-+	if maxUploads == 0 {
-+		return lmi, nil
-+	}
- 	f, eno := n.fs.Open(mctx, n.tpath(bucket, "uploads"), 0)
- 	if eno != 0 {
- 		return // no found
-@@ -1220,11 +1231,6 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
- 		err = jfsToObjectErr(ctx, eno, bucket)
- 		return
- 	}
--	lmi.Prefix = prefix
--	lmi.KeyMarker = keyMarker
--	lmi.UploadIDMarker = uploadIDMarker
--	lmi.MaxUploads = maxUploads
--	lmi.Delimiter = delimiter
- 	commPrefixSet := make(map[string]struct{})
- 	for _, p := range parents {
- 		f, eno := n.fs.Open(mctx, n.tpath(bucket, "uploads", string(p.Name)), 0)
-@@ -1250,15 +1256,17 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
- 				continue
- 			}
- 			object := string(object_)
--			if strings.HasPrefix(object, prefix) {
--				if keyMarker != "" && object+uploadID > keyMarker+uploadIDMarker || keyMarker == "" {
--					lmi.Uploads = append(lmi.Uploads, minio.MultipartInfo{
--						Object:    object,
--						UploadID:  uploadID,
--						Initiated: time.Unix(e.Attr.Atime, int64(e.Attr.Atimensec)),
--					})
--				}
-+			if !strings.HasPrefix(object, prefix) {
-+				continue
- 			}
-+			if keyMarker != "" && (object < keyMarker || (object == keyMarker && (uploadIDMarker == "" || uploadID <= uploadIDMarker))) {
-+				continue
-+			}
-+			lmi.Uploads = append(lmi.Uploads, minio.MultipartInfo{
-+				Object:    object,
-+				UploadID:  uploadID,
-+				Initiated: time.Unix(e.Attr.Atime, int64(e.Attr.Atimensec)),
-+			})
+@@ -3748,7 +3748,12 @@ func (m *baseMeta) mergeAttr(ctx Context, inode Ino, set uint16, cur, attr *Attr
  		}
  	}
- 
-@@ -1270,23 +1278,34 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
- 		}
- 	})
- 
-+	var lastKey, lastUploadID string
- 	if delimiter != "" {
- 		var tmp []minio.MultipartInfo
- 		for _, info := range lmi.Uploads {
--			if maxUploads == 0 {
--				lmi.IsTruncated = true
--				break
+ 	if set&SetAttrMode != 0 {
+-		if m.checkPermission(ctx) && ctx.Uid() != 0 && (attr.Mode&02000) != 0 {
++		// Allow non-owner only when kernel write clears SUID/SGID on a regular file (including idempotent retries).
++		if ctx.Uid() != 0 && ctx.Uid() != cur.Uid &&
++			(cur.Typ != TypeFile || cur.Mode&01777 != attr.Mode&01777 || attr.Mode&^cur.Mode != 0) {
++			return nil, syscall.EPERM
++		}
++		if m.checkPermission(ctx) && ctx.Uid() == cur.Uid && ctx.Uid() != 0 && (attr.Mode&02000) != 0 {
+ 			if !containsGid(ctx, cur.Gid) {
+ 				attr.Mode &= 05777
+ 			}
+@@ -3759,10 +3764,6 @@ func (m *baseMeta) mergeAttr(ctx Context, inode Ino, set uint16, cur, attr *Attr
+ 			dirtyAttr.Mode = attr.Mode&07000 | rule.GetMode()
+ 			changed = true
+ 		} else if attr.Mode != cur.Mode {
+-			if ctx.Uid() != 0 && ctx.Uid() != cur.Uid &&
+-				(cur.Mode&01777 != attr.Mode&01777 || attr.Mode&02000 > cur.Mode&02000 || attr.Mode&04000 > cur.Mode&04000) {
+-				return nil, syscall.EPERM
 -			}
--			index := strings.Index(strings.TrimPrefix(info.Object, prefix), delimiter)
-+			suffix := strings.TrimPrefix(info.Object, prefix)
-+			index := strings.Index(suffix, delimiter)
- 			if index == -1 {
-+				if maxUploads == 0 {
-+					lmi.IsTruncated = true
-+					break
-+				}
- 				tmp = append(tmp, info)
-+				lastKey, lastUploadID = info.Object, info.UploadID
- 				maxUploads--
- 			} else {
--				commPrefix := info.Object[:index+1]
-+				commPrefix := prefix + suffix[:index+len(delimiter)]
-+				if keyMarker != "" && commPrefix <= keyMarker {
-+					continue
-+				}
- 				if _, ok := commPrefixSet[commPrefix]; ok {
- 					continue
- 				}
-+				if maxUploads == 0 {
-+					lmi.IsTruncated = true
-+					break
-+				}
- 				commPrefixSet[commPrefix] = struct{}{}
-+				lastKey, lastUploadID = info.Object, ""
- 				maxUploads--
- 			}
+ 			dirtyAttr.Mode = attr.Mode
+ 			changed = true
  		}
-@@ -1295,14 +1314,20 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
- 			lmi.CommonPrefixes = append(lmi.CommonPrefixes, prefix)
- 		}
- 		sort.Strings(lmi.CommonPrefixes)
--	} else if len(lmi.Uploads) > maxUploads {
--		lmi.IsTruncated = true
--		lmi.Uploads = lmi.Uploads[:maxUploads]
-+	} else {
-+		if len(lmi.Uploads) > maxUploads {
-+			lmi.IsTruncated = true
-+			lmi.Uploads = lmi.Uploads[:maxUploads]
-+		}
-+		if len(lmi.Uploads) != 0 {
-+			last := lmi.Uploads[len(lmi.Uploads)-1]
-+			lastKey, lastUploadID = last.Object, last.UploadID
-+		}
- 	}
- 
--	if len(lmi.Uploads) != 0 {
--		lmi.NextKeyMarker = lmi.Uploads[len(lmi.Uploads)-1].Object
--		lmi.NextUploadIDMarker = lmi.Uploads[len(lmi.Uploads)-1].UploadID
-+	if lmi.IsTruncated {
-+		lmi.NextKeyMarker = lastKey
-+		lmi.NextUploadIDMarker = lastUploadID
- 	}
- 	return lmi, jfsToObjectErr(ctx, err, bucket)
- }
-@@ -1322,6 +1347,17 @@ func (n *jfsObjects) ListObjectParts(ctx context.Context, bucket, object, upload
- 	if err = n.checkUploadIDExists(ctx, bucket, object, uploadID); err != nil {
- 		return result, err
- 	}
-+	if maxParts < 0 {
-+		maxParts = 0
-+	}
-+	result.Bucket = bucket
-+	result.Object = object
-+	result.UploadID = uploadID
-+	result.PartNumberMarker = partNumberMarker
-+	result.MaxParts = maxParts
-+	if maxParts == 0 {
-+		return result, nil
-+	}
- 	f, e := n.fs.Open(mctx, n.upath(bucket, uploadID), 0)
- 	if e != 0 {
- 		err = jfsToObjectErr(ctx, e, bucket, object, uploadID)
-@@ -1333,11 +1369,6 @@ func (n *jfsObjects) ListObjectParts(ctx context.Context, bucket, object, upload
- 		err = jfsToObjectErr(ctx, e, bucket, object, uploadID)
- 		return
- 	}
--	result.Bucket = bucket
--	result.Object = object
--	result.UploadID = uploadID
--	result.PartNumberMarker = partNumberMarker
--	result.MaxParts = maxParts
- 	for _, entry := range entries {
- 		num, er := strconv.Atoi(string(entry.Name))
- 		if er == nil && num > partNumberMarker {
 ```
 
-**File**: `pkg/gateway/gateway_test.go` (modified, +110/-0)
+**File**: `pkg/meta/base_test.go` (modified, +132/-0)
 ```diff
-@@ -26,6 +26,7 @@ import (
- 	"os"
- 	"path"
- 	"path/filepath"
-+	"reflect"
- 	"runtime"
- 	"sync"
- 	"syscall"
-@@ -1245,3 +1246,112 @@ func TestDeleteObjects(t *testing.T) {
+@@ -766,6 +766,138 @@ func testACL(t *testing.T, m Meta) {
  		}
  	})
- }
+ 
++	t.Run("chmod", func(t *testing.T) {
++		squashed := NewContext(0, 65534, []uint32{65534})
++		grantee := NewContext(0, 1001, []uint32{1001})
 +
-+func TestMultipartListing(t *testing.T) {
-+	jfsObj, _, bucket := newTestGateway(t, Config{})
-+	ctx := context.Background()
++		var dir, aclFile, plainFile, inheritFile, suidFile Ino
++		require.Zero(t, m.Mkdir(ctx, RootInode, "acl_chmod", 02755, 0, 0, &dir, &Attr{}))
++		defer m.Rmdir(ctx, RootInode, "acl_chmod")
++		defRule := &aclAPI.Rule{
++			Owner:      7,
++			Group:      5,
++			Mask:       7,
++			Other:      0,
++			NamedUsers: aclAPI.Entries{{Id: 1001, Perm: 7}},
++		}
++		require.Zero(t, m.SetFacl(ctx, dir, aclAPI.TypeDefault, defRule))
++		require.Zero(t, m.SetFacl(ctx, dir, aclAPI.TypeAccess, defRule.Dup()))
++		require.Zero(t, m.SetAttr(ctx, dir, SetAttrMode, 0, &Attr{Mode: 02770}))
 +
-+	var uploadID string
-+	for _, key := range []string{"a/b/c", "a/b/d", "a/c/e", "a/direct", "a/direct", "p/sub::1", "p/sub::2", "other/x", ". photos", ". videos"} {
-+		id, err := jfsObj.NewMultipartUpload(ctx, bucket, key, minio.ObjectOptions{})
-+		if err != nil {
-+			t.Fatalf("NewMultipartUpload %s: %s", key, err)
-+		}
-+		if key == "a/direct" {
-+			uploadID = id
-+		}
-+	}
++		require.Zero(t, m.Mknod(ctx, RootInode, "acl_chmod_plain", TypeFile, 0600, 0, 0, "", &plainFile, &Attr{}))
++		defer m.Unlink(ctx, RootInode, "acl_chmod_plain")
 +
-+	uploadCases := []struct {
-+		prefix, delim string
-+		maxUploads    int
-+		wantUploads   int
-+		wantPrefixes  []string
-+		wantTruncated bool
-+	}{
-+		{"a/", "/", 100, 2, []string{"a/b/", "a/c/"}, false},
-+		{"p/", "::", 1, 0, []string{"p/sub::"}, false},
-+		{"a/", "", 0, 0, nil, false},
-+		{"a/", "", -1, 0, nil, false},
-+	}
-+	for _, tc := range uploadCases {
-+		res, err := jfsObj.ListMultipartUploads(ctx, bucket, tc.prefix, "", "", tc.delim, tc.maxUploads)
-+		if err != nil {
-+			t.Fatalf("ListMultipartUploads(%q, %q, %d): %s", tc.prefix, tc.delim, tc.maxUploads, err)
-+		}
-+		if len(res.Uploads) != tc.wantUploads || !reflect.DeepEqual(res.CommonPrefixes, tc.wantPrefixes) || res.IsTruncated != tc.wantTruncated {
-+			t.Fatalf("ListMultipartUploads(%q, %q, %d) = (uploads=%d, prefixes=%v, truncated=%v), want (%d, %v, %v)",
-+				tc.prefix, tc.delim, tc.maxUploads, len(res.Uploads), res.CommonPrefixes, res.IsTruncated, tc.wantUploads, tc.wantPrefixes, tc.wantTruncated)
-+		}
-+	}
++		var sgidFile Ino
++		require.Zero(t, m.Mknod(ctx, RootInode, "acl_chmod_sgid", TypeFile, 02600, 0, 0, "", &sgidFile, &Attr{}))
++		defer m.Unlink(ctx, RootInode, "acl_chmod_sgid")
 +
-+	var gotPrefixes, gotUploads []string
-+	for keyMarker, idMarker, page := "", "", 0; ; page++ {
-+		if page > 10 {
-+			t.Fatalf("pagination did not terminate: prefixes=%v uploads=%v", gotPrefixes, gotUploads)
++		require.Zero(t, m.Mknod(ctx, RootInode, "acl_chmod_file", TypeFile, 0600, 0, 0, "", &aclFile, &Attr{}))
++		defer m.Unlink(ctx, RootInode, "acl_chmod_file")
++		fileRule := &aclAPI.Rule{
++			Owner:      6,
++			Group:      0,
++			Mask:       7,
++			Other:      0,
++			NamedUsers: aclAPI.Entries{{Id: 1001, Perm: 7}},
 +		}
-+		res, err := jfsObj.ListMultipartUploads(ctx, bucket, "a/", keyMarker, idMarker, "/", 1)
-+		if err != nil {
-+			t.Fatalf("ListMultipartUploads page %d: %s", page, err)
-+		}
-+		gotPrefixes = append(gotPrefixes, res.CommonPrefixes...)
-+		for _, u := range res.Uploads {
-+			gotUploads = append(gotUploads, u.Object)
-+		}
-+		if !res.IsTruncated {
-+			break
-+		}
-+		keyMarker, idMarker = res.NextKeyMarker, res.NextUploadIDMarker
-+	}
-+	if !reflect.DeepEqual(gotPrefixes, []string{"a/b/", "a/c/"}) || !reflect.DeepEqual(gotUploads, []string{"a/direct", "a/direct"}) {
-+		t.Fatalf("paginated listing got prefixes=%v uploads=%v", gotPrefixes, gotUploads)
-+	}
++		require.Zero(t, m.SetFacl(ctx, aclFile, aclAPI.TypeAccess, fileRule))
 +
-+	t.Run("SpaceDelimiterPagination", func(t *testing.T) {
-+		page, err := jfsObj.ListMultipartUploads(ctx, bucket, "", "", "", " ", 1)
-+		if err != nil {
-+			t.Fatal(err)
-+		}
-+		if !page.IsTruncated || page.NextKeyMarker != ". photos" || page.NextUploadIDMarker != "" || !reflect.DeepEqual(page.CommonPrefixes, []string{". "}) {
-+			t.Fatalf("first page got prefixes=%q, truncated=%v, next key=%q, next upload ID=%q",
-+				page.CommonPrefixes, page.IsTruncated, page.NextKeyMarker, page.NextUploadIDMarker)
++		require.Zero(t, m.Mknod(ctx, dir, "inherit", TypeFile, 0640, 0, 0, "", &inheritFile, &Attr{}))
++		defer m.Unlink(ctx, dir, "inherit")
++
++		// Non-owners (including squashed root and ACL rwx grantees) cannot alter permissions on ACL or plain nodes.
++		for _, ino := range []Ino{aclFile, inheritFile, plainFile} {
++			var before Attr
++			require.Zero(t, m.GetAttr(ctx, ino, &before))
++			for _, caller := range []Context{squashed, grantee} {
++				for _, targetMode := range []uint16{0777, 04777, before.Mode ^ 0007, before.Mode | 04000, before.Mode | 02000} {
++					assert.Equal(t, syscall.EPERM, m.CheckSetAttr(caller, ino, SetAttrMode, Attr{Mode: targetMode}))
++					assert.Equal(t, syscall.EPERM, m.SetAttr(caller, ino, SetAttrMode, 0, &Attr{Mode: targetMode}))
++				}
++			}
++			var after Attr
++			require.Zero(t, m.GetAttr(ctx, ino, &after))
++			assert.Equal(t, before.Mode, after.Mode)
++			assert.Equal(t, before.AccessACL, after.AccessACL)
 +		}
 +
-+		page, err = jfsObj.ListMultipartUploads(ctx, bucket, "", page.NextKeyMarker, page.NextUploadIDMarker, " ", 1)
-+		if err != nil {
-+			t.Fatal(err)
++		// Directories reject all non-owner SetAttrMode calls, including same-mode and SGID clearing.
++		var dirBefore Attr
++		require.Zero(t, m.GetAttr(ctx, dir, &dirBefore))
++		for _, caller := range []Context{squashed, grantee} {
++			for _, targetMode := range []uint16{0777, 04777, dirBefore.Mode, dirBefore.Mode & 01777} {
++				assert.Equal(t, syscall.EPERM, m.CheckSetAttr(caller, dir, SetAttrMode, Attr{Mode: targetMode}))
++				assert.Equal(t, syscall.EPERM, m.SetAttr(caller, dir, SetAttrMode, 0, &Attr{Mode: targetMode}))
++			}
 +		}
-+		if len(page.CommonPrefixes) != 0 || len(page.Uploads) != 1 || page.Uploads[0].Object != "a/b/c" {
-+			t.Fatalf("second page got prefixes=%q, uploads=%v, want upload a/b/c", page.CommonPrefixes, page.Uploads)
-+		}
-+	})
++		var dirAfter Attr
++		require.Zero(t, m.GetAttr(ctx, dir, &dirAfter))
++		assert.Equal(t, dirBefore.Mode, dirAfter.Mode)
 +
-+	data := []byte("part")
-+	for _, num := range []int{1, 2} {
-+		if _, err := jfsObj.PutObjectPart(ctx, bucket, "a/direct", uploadID, num, newTestPutObjReader(t, bytes.NewReader(data), data), minio.ObjectOptions{}); err != nil {
-+			t.Fatalf("PutObjectPart %d: %s", num, err)
-+		}
-+	}
++		// Idempotent same-mode request on an SGID regular file does not strip SGID.
++		require.Zero(t, m.SetAttr(squashed, sgidFile, SetAttrMode, 0, &Attr{Mode: 02600}))
++		var sgidFileAttr Attr
++		require.Zero(t, m.GetAttr(ctx, sgidFile, &sgidFileAttr))
++		assert.Equal(t, uint16(02600), sgidFileAttr.Mode)
 +
-+	partCases := []struct {
-+		marker, maxParts int
-+		wantParts        int
-+		wantTruncated    bool
-+		wantNextMarker   int
-+	}{
-+		{0, 0, 0, false, 0},
-+		{0, -1, 0, false, 0},
-+		{0, 1, 1, true, 1},
-+		{1, 1, 1, false, 0},
-+	}
-+	for _, tc := range partCases {
-+		res, err := jfsObj.ListObjectParts(ctx, bucket, "a/direct", uploadID, tc.marker, tc.maxParts, minio.ObjectOptions{})
-+		if err != nil {
-+			t.Fatalf("ListObjectParts(marker=%d, max=%d): %s", tc.marker, tc.maxParts, err)
++		// Kernel write path clearing SUID/SGID on a regular file (with or without ACL) succeeds,
++		// preserves ACL entries, and remains idempotent across repeated clears from multiple clients.
++		require.Zero(t, m.Mknod(ctx, RootInode, "acl_chmod_suid", TypeFile, 0755, 0, 0, "", &suidFile, &Attr{}))
++		defer m.Unlink(ctx, RootInode, "acl_chmod_suid")
++		suidRule := &aclAPI.Rule{
++			Owner:      7,
++			Group:      5,
++			Mask:       7,
++			Other:      5,
++			NamedUsers: aclAPI.Entries{{Id: 1001, Perm: 7}},
 +		}
-+		if len(res.Parts) != tc.wantParts || res.IsTruncated != tc.wantTruncated || res.NextPartNumberMarker != tc.wantNextMarker {
-+			t.Fatalf("ListObjectParts(marker=%d, max=%d) = (parts=%d, truncated=%v, next=%d), want (%d, %v, %d)",
-+				tc.marker, tc.maxParts, len(res.Parts), res.IsTruncated, res.NextPartNumberMarker, tc.wantParts, tc.wantTruncated, tc.wantNextMarker)
++		require.Zero(t, m.SetFacl(ctx, suidFile, aclAPI.TypeAccess, suidRule))
++		require.Zero(t, m.SetAttr(ctx, suidFile, SetAttrMode, 0, &Attr{Mode: 06775}))
++		require.Zero(t, m.SetAttr(grantee, suidFile, SetAttrMode, 0, &Attr{Mode: 0775}))
++		var suidAttr Attr
++		require.Zero(t, m.GetAttr(ctx, suidFile, &suidAttr))
++		assert.Equal(t, uint16(0775), suidAttr.Mode)
++		var gotRule aclAPI.Rule
++		require.Zero(t, m.GetFacl(ctx, suidFile, aclAPI.TypeAccess, &gotRule))
++		assert.True(t, suidRule.IsEqual(&gotRule))
++
++		// Second client with stale cached 06775 sends another clear to 0775: must succeed.
++		require.Zero(t, m.CheckSetAttr(squashed, suidFile, SetAttrMode, Attr{Mode: 0775}))
++		require.Zero(t, m.SetAttr(squashed, suidFile, SetAttrMode, 0, &Attr{Mode: 0775}))
++		var suidAttr2 Attr
++		require.Zero(t, m.GetAttr(ctx, suidFile, &suidAttr2))
++		assert.Equal(t, uint16(0775), suidAttr2.Mode)
++		require.Zero(t, m.GetFacl(ctx, suidFile, aclAPI.TypeAccess, &gotRule))
++		assert.True(t, suidRule.IsEqual(&gotRule))
++
++		// Plain r
+```
+
+**File**: `pkg/meta/random_test.go` (modified, +9/-4)
+```diff
+@@ -1893,14 +1893,19 @@ func (m *fsMachine) chmod(inode Ino, mode uint16) syscall.Errno {
+ 	if n == nil {
+ 		return syscall.ENOENT
+ 	}
++	if m.ctx.Uid() != 0 && m.ctx.Uid() != n.uid &&
++		(n._type != TypeFile || n.mode&01777 != mode&01777 || mode&^n.mode != 0) {
++		return syscall.EPERM
++	}
++	if m.ctx.CheckPermission() && m.ctx.Uid() == n.uid && m.ctx.Uid() != 0 && (mode&02000) != 0 {
++		if !containsGid(m.ctx, n.gid) {
++			mode &= 05777
 +		}
 +	}
-+}
+ 	if n.accACL != nil {
+ 		n.accACL.SetMode(mode)
+ 		n.mode = mode&07000 | n.accACL.GetMode()
+ 	} else {
+-		if m.ctx.Uid() != 0 && m.ctx.Uid() != n.uid &&
+-			(n.mode&01777 != mode&01777 || mode&02000 > n.mode&02000 || mode&04000 > n.mode&04000) {
+-			return syscall.EPERM
+-		}
+ 		n.mode = mode
+ 	}
+ 	// n.ctime = m.ctx.ts
 ```
 
 ---
 
-### Incident Patch 2: `34159eb7` (2026-12-02)
-**Commit Message**: docs: fix the dead Cache links in the READMEs (#7873)
+### Incident Patch 2: `7983c3fd` (2026-12-02)
+**Commit Message**: fuse: do not include host supplementary GIDs for squashed users (#7965)
 
-Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +1/-1)
+**File**: `.github/scripts/command/mount.sh` (modified, +38/-2)
 ```diff
-@@ -83,7 +83,7 @@ If you wanna use JuiceFS in Hadoop, check [Hadoop Java SDK](https://juicefs.com/
+@@ -160,8 +160,18 @@ test_capabilities()
+ test_all_squash()
+ {
+     prepare_test
+-   ./juicefs format $META_URL myjfs
+-   ./juicefs mount -d $META_URL /jfs --all-squash 1101:1101
++    ./juicefs format $META_URL myjfs
++    mkdir -p /jfs2
++    ./juicefs mount -d $META_URL /jfs2
++    echo "secret" > /jfs2/root_file
++    chown 0:0 /jfs2/root_file
++    chmod 0660 /jfs2/root_file
++    mkdir -p /jfs2/root_dir
++    chown 0:0 /jfs2/root_dir
++    chmod 0770 /jfs2/root_dir
++    umount_jfs /jfs2 "$META_URL"
++
++    ./juicefs mount -d $META_URL /jfs --all-squash 1101:1101
+     mkdir -p /jfs/test_dir
+     touch /jfs/test_dir/test_file
+     uid1=$(stat -c %u /jfs/test_dir)
+@@ -172,6 +182,32 @@ test_all_squash()
+         echo >&2 "<FATAL>: uid/gid does not same as squash: uid1: $uid1, uid2: $uid2, gid1: $gid1, gid2: $gid2"
+         exit 1
+     fi
++
++    check_squash_group_isolation() {
++        python3 -c '
++import errno, os
++
++os.setgroups([0])
++for fn in (
++    lambda: open("/jfs/root_file", "r"),
++    lambda: open("/jfs/root_file", "w"),
++    lambda: os.listdir("/jfs/root_dir"),
++    lambda: open("/jfs/root_dir/evil", "w"),
++):
++    try:
++        fn()
++    except PermissionError as e:
++        assert e.errno == errno.EACCES, e
++    else:
++        raise AssertionError("expected PermissionError for squashed root with supplementary gid 0")
++'
++    }
++
++    check_squash_group_isolation
++
++    umount_jfs /jfs "$META_URL"
++    ./juicefs mount -d $META_URL /jfs --root-squash 65534:65534
++    check_squash_group_isolation
+ }
  
- - [Redis Best Practices](https://juicefs.com/docs/community/redis_best_practices)
- - [How to Setup Object Storage](https://juicefs.com/docs/community/how_to_setup_object_storage)
--- [Cache](https://juicefs.com/docs/community/cache)
-+- [Cache](https://juicefs.com/docs/community/guide/cache)
- - [Fault Diagnosis and Analysis](https://juicefs.com/docs/community/fault_diagnosis_and_analysis)
- - [FUSE Mount Options](https://juicefs.com/docs/community/fuse_mount_options)
- - [Using JuiceFS on Windows](https://juicefs.com/docs/community/installation#windows)
+ test_umask()
 ```
 
-**File**: `README_CN.md` (modified, +1/-1)
+**File**: `pkg/fuse/context.go` (modified, +5/-1)
 ```diff
-@@ -84,7 +84,7 @@ JuiceFS 使用 [Hadoop Java SDK](https://juicefs.com/docs/zh/community/hadoop_ja
+@@ -45,6 +45,7 @@ type fuseContext struct {
+ 	cancel   <-chan struct{}
  
- - [Redis 最佳实践](https://juicefs.com/docs/zh/community/redis_best_practices)
- - [如何设置对象存储](https://juicefs.com/docs/zh/community/how_to_setup_object_storage)
--- [缓存](https://juicefs.com/docs/zh/community/cache)
-+- [缓存](https://juicefs.com/docs/zh/community/guide/cache)
- - [故障诊断和分析](https://juicefs.com/docs/zh/community/fault_diagnosis_and_analysis)
- - [FUSE 挂载选项](https://juicefs.com/docs/zh/community/fuse_mount_options)
- - [在 Windows 中使用 JuiceFS](https://juicefs.com/docs/zh/community/installation#windows-系统)
+ 	checkPermission bool
++	squashed        bool
+ }
+ 
+ var gidcache = newGidCache(time.Minute * 5)
+@@ -63,13 +64,16 @@ func (fs *fileSystem) newContext(cancel <-chan struct{}, header *fuse.InHeader)
+ 	ctx.cancel = cancel
+ 	ctx.header = header
+ 	ctx.checkPermission = fs.conf.NonDefaultPermission && header.Uid != 0
++	ctx.squashed = false
+ 	if header.Uid == 0 && fs.conf.RootSquash != nil {
+ 		ctx.checkPermission = true
++		ctx.squashed = true
+ 		ctx.header.Uid = fs.conf.RootSquash.Uid
+ 		ctx.header.Gid = fs.conf.RootSquash.Gid
+ 	}
+ 	if fs.conf.AllSquash != nil {
+ 		ctx.checkPermission = true
++		ctx.squashed = true
+ 		ctx.header.Uid = fs.conf.AllSquash.Uid
+ 		ctx.header.Gid = fs.conf.AllSquash.Gid
+ 	}
+@@ -89,7 +93,7 @@ func (c *fuseContext) Gid() uint32 {
+ }
+ 
+ func (c *fuseContext) Gids() []uint32 {
+-	if c.checkPermission {
++	if c.checkPermission && !c.squashed {
+ 		return gidcache.get(c.Pid(), c.Gid())
+ 	}
+ 	return []uint32{c.header.Gid}
+```
+
+**File**: `pkg/fuse/context_test.go` (added, +173/-0)
+```diff
+@@ -0,0 +1,173 @@
++/*
++ * JuiceFS, Copyright 2026 Juicedata, Inc.
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++package fuse
++
++import (
++	"reflect"
++	"syscall"
++	"testing"
++	"time"
++
++	"github.com/google/uuid"
++	"github.com/hanwen/go-fuse/v2/fuse"
++	"github.com/juicedata/juicefs/pkg/meta"
++	"github.com/juicedata/juicefs/pkg/vfs"
++)
++
++func testInHeader(pid, uid, gid uint32) *fuse.InHeader {
++	return &fuse.InHeader{
++		Caller: fuse.Caller{
++			Owner: fuse.Owner{Uid: uid, Gid: gid},
++			Pid:   pid,
++		},
++	}
++}
++
++func TestSquashContextGids(t *testing.T) {
++	const (
++		rootPid      uint32 = 999991
++		userPid      uint32 = 999992
++		nonSquashPid uint32 = 999993
++	)
++	expire := time.Now().Add(time.Minute)
++	gidcache.Lock()
++	gidcache.groups[rootPid] = &cItem{gids: []uint32{65534, 0, 10}, expire: expire}
++	gidcache.groups[userPid] = &cItem{gids: []uint32{65534, 1000, 20}, expire: expire}
++	gidcache.groups[nonSquashPid] = &cItem{gids: []uint32{1000, 10, 20}, expire: expire}
++	gidcache.Unlock()
++	t.Cleanup(func() {
++		gidcache.Lock()
++		delete(gidcache.groups, rootPid)
++		delete(gidcache.groups, userPid)
++		delete(gidcache.groups, nonSquashPid)
++		gidcache.Unlock()
++	})
++
++	t.Run("root-squash", func(t *testing.T) {
++		fs := newFileSystem(&vfs.Config{
++			RootSquash: &vfs.AnonymousAccount{Uid: 65534, Gid: 65534},
++		}, nil)
++
++		ctx := fs.newContext(nil, testInHeader(rootPid, 0, 0))
++		if ctx.Uid() != 65534 || ctx.Gid() != 65534 || !ctx.CheckPermission() {
++			t.Fatalf("unexpected squashed root context: uid=%d gid=%d checkPerm=%v", ctx.Uid(), ctx.Gid(), ctx.CheckPermission())
++		}
++		if got := ctx.Gids(); !reflect.DeepEqual(got, []uint32{65534}) {
++			t.Fatalf("squashed root Gids() = %v, want [65534]", got)
++		}
++		if got := ctx.WithValue("k", "v").Gids(); !reflect.DeepEqual(got, []uint32{65534}) {
++			t.Fatalf("WithValue Gids() = %v, want [65534]", got)
++		}
++		releaseContext(ctx)
++
++		// Verify non-root user is unaffected in default permission mode.
++		userCtx := fs.newContext(nil, testInHeader(nonSquashPid, 1000, 1000))
++		if userCtx.Uid() != 1000 || userCtx.Gid() != 1000 || userCtx.CheckPermission() {
++			t.Fatalf("unexpected non-root context: uid=%d gid=%d checkPerm=%v", userCtx.Uid(), userCtx.Gid(), userCtx.CheckPermission())
++		}
++		if got := userCtx.Gids(); !reflect.DeepEqual(got, []uint32{1000}) {
++			t.Fatalf("non-root default Gids() = %v, want [1000]", got)
++		}
++		releaseContext(userCtx)
++
++		// Verify contextPool reuse resets squashed flag when NonDefaultPermission is enabled.
++		fsNonDefault := newFileSystem(&vfs.Config{
++			NonDefaultPermission: true,
++			RootSquash:           &vfs.AnonymousAccount{Uid: 65534, Gid: 65534},
++		}, nil)
++		sqCtx := fsNonDefault.newContext(nil, testInHeader(rootPid, 0, 0))
++		releaseContext(sqCtx)
++
++		reusedCtx := fsNonDefault.newContext(nil, testInHeader(nonSquashPid, 1000, 1000))
++		defer releaseContext(reusedCtx)
++		if !reusedCtx.CheckPermission() {
++			t.Fatalf("expected CheckPermission() = true for non-default-permission")
++		}
++		if got := reusedCtx.Gids(); !reflect.DeepEqual(got, []uint32{1000, 10, 20}) {
++			t.Fatalf("reused non-squashed Gids() = %v, want [1000 10 20]", got)
++		}
++	})
++
++	t.Run("all-squash", func(t *testing.T) {
++		fs := newFileSystem(&vfs.Config{
++			NonDefaultPermission: true,
++			AllSquash:            &vfs.AnonymousAccount{Uid: 65534, Gid: 65534},
++		}, nil)
++
++		for _, h := range []*fuse.InHeader{
++			testInHeader(rootPid, 0, 0),
++			testInHeader(userPid, 1000, 1000),
++		} {
++			ctx := fs.newContext(nil, h)
++			if ctx.Uid() != 65534 || ctx.Gid() != 65534 || !ctx.CheckPermission() {
++				t.Fatalf("unexpected all-squash context: uid=%d gid=%d checkPerm=%v", ctx.Uid(), ctx.Gid(), ctx.CheckPermission())
++			}
++			if got := ctx.Gids(); !reflect.DeepEqual(got, []uint32{65534}) {
++				t.Fatalf("all-squash Gids() for pid %d = %v, want [65534]", h.Pid, got)
++			}
++			releaseContext(ctx)
++		}
++	})
++
++	t.Run("meta-permission", func(t *testing.T) {
++		m := meta.NewClient("memkv://", nil)
++		defer func() { _ = m.Shutdown() }()
++		if err := m.Init(&meta.Format{
++			Name:      "squash-test",
++			UUID:      uuid.New().String(),
++			Storage:   "mem",
++			BlockSize: 4096,
++		}, true); err != nil {
++			t.Fatalf("init meta: %v", err)
++		}
++
++		rootCtx := meta.Background()
++		var fileIno, dirIno, childIno meta.Ino
++		if st := m.Mknod(rootCtx, meta.RootInode, "secret", meta.TypeFile, 0660, 0, 0, "", &fileIno, &meta.Attr{}); st != 0 {
++			t.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #7965** (2026-12-02): fuse: do not include host supplementary GIDs for squashed users (@jiefenghuang)
+- **PR #7964** (2026-12-02): meta: enforce owner check on chmod with POSIX ACL (@jiefenghuang)
+- **PR #7962** (2026-12-02): CI: remove SDK mutation testing workflow (@tangyoupeng)
+- **PR #7961** (2026-12-02): hadoop: prevent data loss in concat (@tangyoupeng)
+- **PR #7957** (2026-12-02): meta/redis: check ACLs in fast resolve (@jiefenghuang)
 - **PR #7956** (closed): fuse: prototype opt-in ID-mapped mounts (@hdeplaen)
-- **PR #7954** (2026-12-01): cmd: hide meta password in pprof cmdline (@jiefenghuang)
-- **PR #7953** (2026-12-02): gateway: fix multipart upload and parts listing bounds (@zxh326)
-- **PR #7952** (2026-12-01): fs: list unreadable files in WebDAV PROPFIND (@jiefenghuang)
-- **PR #7951** (2026-12-01): meta: decode a slice without a heap copy (@g4lb)
-- **PR #7950** (2026-12-01): meta/sql: retry transactions when the database connection cannot be established (@peterochek)
 
 ---
 
@@ -1579,33 +1673,38 @@ Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gateway: fix multipart upload and parts listing bounds
+## X. meta: enforce owner check on chmod with POSIX ACL
 
 **RULE**:
-When implementing operations in `integration/s3gateway_test.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/fs/fs_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `97492594`: gateway: fix multipart upload and parts listing bounds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7ef08070`: meta: enforce owner check on chmod with POSIX ACL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `integration/s3gateway_test.sh`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/fs/fs_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      if [ $keys != "documents/report1.pdf,documents/report2.pdf,ebook,photos/2021/a2.png,photos/2021/a3.png,photos/2022/a4.png" ]; then
-      if [ $keys != "ebook" ]; then
+	noxDir, err := fs.Open(other, "/nox", 0)
+	if err != 0 {
+		t.Fatalf("open /nox after granting ACL: %s", err)
+	}
+	defer noxDir.Close(other)
+	if err := noxDir.Chmod(other, 0777); err != syscall.EPERM {
+		t.Fatalf("non-owner chmod on ACL dir: got %s, want %s", err, syscall.EPERM)
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      if [ $keys != "bfile,bfile,documents/report1.pdf,documents/report2.pdf,ebook,photos/2021/a2.png,photos/2021/a3.png,photos/2022/a4.png" ]; then
-      if [ $keys != "bfile,bfile,ebook" ]; then
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `97492594` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7ef08070` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
