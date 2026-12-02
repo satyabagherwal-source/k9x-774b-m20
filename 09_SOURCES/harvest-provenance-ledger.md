@@ -15422,3 +15422,6 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `6a6e0645` | Multi-dimensional audit evidence | 2026-12-02T14:23:57.819Z |
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `a0ffe6ef` | Multi-dimensional audit evidence | 2026-12-02T14:35:02.389Z |
 | `learn-github-librechat-ai-librechat` | `https://github.com/LibreChat-AI/LibreChat` | `bb99552a` | Multi-dimensional audit evidence | 2026-12-02T14:38:46.669Z |
+| `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `c3706549` | Multi-dimensional audit evidence | 2026-12-02T14:47:37.709Z |
+| `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `4fbdcc42` | Multi-dimensional audit evidence | 2026-12-02T14:47:43.242Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `6302cd4e` | Multi-dimensional audit evidence | 2026-12-02T14:47:46.915Z |

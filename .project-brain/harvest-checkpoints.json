@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T14:38:46.681Z",
+  "last_updated": "2026-12-02T14:47:46.923Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3516,14 +3516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-automattic-harper",
-      "content_hash": "04245ba1be4eb948e5de11fdb2882b2704bfa91725f8ff72f55efa8da33138f9",
-      "verified_at": "2026-12-01T12:14:12.027Z",
+      "content_hash": "ef4fb8edb50dcc8be0acdf1fe715c4c3a5166f90f2fb62ca87d3a17c3381cecd",
+      "verified_at": "2026-12-02T14:47:37.716Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T12:14:12.027Z"
+      "last_updated": "2026-12-02T14:47:37.716Z"
     },
     "sudheerj/reactjs-interview-questions": {
       "repository": "sudheerj/reactjs-interview-questions",
@@ -4881,14 +4881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-matrixorigin-matrixone",
-      "content_hash": "39499da7016538195a23a6d79caa99135a29872fdec77f5dc4d2ec8870cb5dfc",
-      "verified_at": "2026-12-01T18:32:45.992Z",
+      "content_hash": "77fb5e270029296bee29d035735080ae46b4507745e7809c04ee43d14d8b89ff",
+      "verified_at": "2026-12-02T14:47:46.922Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T18:32:45.992Z"
+      "last_updated": "2026-12-02T14:47:46.922Z"
     },
     "fallow-rs/fallow": {
       "repository": "fallow-rs/fallow",
@@ -6066,14 +6066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-events",
-      "content_hash": "4827ced41ffb8e2cb05c8fae60c00976e639988e4e10d094f84ce20676bd4b26",
-      "verified_at": "2026-12-01T19:51:37.388Z",
+      "content_hash": "138107e71d0b7f8b42ea78bc0cbc2a40e030378febc44ccf3ab390d060f65e98",
+      "verified_at": "2026-12-02T14:47:43.297Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T19:51:37.388Z"
+      "last_updated": "2026-12-02T14:47:43.297Z"
     },
     "HelixDB/helix-db": {
       "repository": "HelixDB/helix-db",

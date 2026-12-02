@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T14:38:54.598Z",
+  "last_updated": "2026-12-02T14:47:55.528Z",
   "directives": [
     {
       "id": "CD-001",
@@ -94779,6 +94779,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-494A3A-bump-version-number.md",
       "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-PXN3",
+      "directive_title": "LaTeX diagnostics halt after unmatched inline math ($) inside a macro",
+      "source_repo": "automattic-harper-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-PXN3-latex-diagnostics-halt-after-unmatched-inline-math-inside-a-macro.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-PRRA",
+      "directive_title": "updated CHANGELOG.md",
+      "source_repo": "argoproj/argo-events",
+      "source_commit": "4fbdcc42",
+      "staged_file": "11_INBOX/candidate-directives/CD-PRRA-updated-changelog-md.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-PUJG",
+      "directive_title": "enforce aggregate TN-memory headroom at admission",
+      "source_repo": "matrixorigin/matrixone",
+      "source_commit": "6302cd4e",
+      "staged_file": "11_INBOX/candidate-directives/CD-PUJG-enforce-aggregate-tn-memory-headroom-at-admission.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-68CC2A",
+      "directive_title": "LaTeX diagnostics halt after unmatched inline math ($) inside a macro",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "automattic-harper",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-68CC2A-latex-diagnostics-halt-after-unmatched-i.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-Q05N",
+      "directive_title": "docs: updated CHANGELOG.md",
+      "source_repo": "argoproj-argo-events-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q05N-docs-updated-changelog-md.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-Q0ZM",
+      "directive_title": "merge): enforce aggregate TN-memory headroom at admission",
+      "source_repo": "matrixorigin-matrixone-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-Q0ZM-merge-enforce-aggregate-tn-memory-headroom-at-admission.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
     }
   ]
 }

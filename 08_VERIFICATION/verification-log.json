@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-M4ZF",
-    "timestamp": "2026-12-01T02:21:24.027Z",
-    "repository": "apache/maka",
-    "learningId": "learn-github-apache-maka",
-    "contentHash": "24a5c434cc1febd6cd66d4b62facb1a34ea7ceefcc38680b81f9dd851c8766d8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-Y1W9",
-    "timestamp": "2026-12-01T02:30:39.897Z",
-    "repository": "EL4CTEO/fast-anything",
-    "learningId": "learn-github-el4cteo-fast-anything",
-    "contentHash": "9b4aec30605c2e03cdb7f1d9d9bb4eb96bce204f19730414f55ddea9a30e15c2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-YAKQ",
-    "timestamp": "2026-12-01T02:30:51.146Z",
-    "repository": "crate/crate",
-    "learningId": "learn-github-crate-crate",
-    "contentHash": "76c4879661845c7cf7054f04ac55da7533284882c43ee974daaa61c9ec2e26b4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-A9WE",
     "timestamp": "2026-12-01T02:40:10.142Z",
     "repository": "indexable-inc/blaze",
@@ -7490,6 +7445,51 @@
     "repository": "LibreChat-AI/LibreChat",
     "learningId": "learn-github-librechat-ai-librechat",
     "contentHash": "77bf64505cb8c4aef89a3bcfbbe4aeda67f7bbdb4cc290321e6ace7cf6881042",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-PN8Q",
+    "timestamp": "2026-12-02T14:47:37.706Z",
+    "repository": "Automattic/harper",
+    "learningId": "learn-github-automattic-harper",
+    "contentHash": "ef4fb8edb50dcc8be0acdf1fe715c4c3a5166f90f2fb62ca87d3a17c3381cecd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-PRIE",
+    "timestamp": "2026-12-02T14:47:43.238Z",
+    "repository": "argoproj/argo-events",
+    "learningId": "learn-github-argoproj-argo-events",
+    "contentHash": "138107e71d0b7f8b42ea78bc0cbc2a40e030378febc44ccf3ab390d060f65e98",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-PUCG",
+    "timestamp": "2026-12-02T14:47:46.912Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "77fb5e270029296bee29d035735080ae46b4507745e7809c04ee43d14d8b89ff",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

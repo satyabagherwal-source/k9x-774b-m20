@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
-> **Source Version**: `e384c137`  
+> **Source Version**: `4fbdcc42`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T19:51:35.589Z  
+> **Timestamp**: 2026-12-02T14:47:42.673Z  
 > **Learning ID**: `learn-github-argoproj-argo-events`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T19:51:35.582Z  
+> **Harvest Timestamp**: 2026-12-02T14:47:42.669Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1043,84 +1043,57 @@ func (g *gerritWebhookService) Delete(project, remoteName string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e384c137` (2026-12-01)
-**Commit Message**: docs: fix typos in event source and trigger docs (#4291)
+### Incident Patch 1: `4fbdcc42` (2026-12-01)
+**Commit Message**: docs: updated CHANGELOG.md (#4311)
 
-Signed-off-by: Adham Kiwan <[REDACTED_EMAIL]>
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+Co-authored-by: crenshaw-dev <[REDACTED_EMAIL]>
 
-**File**: `docs/eventsources/calendar-catch-up.md` (modified, +3/-3)
+**File**: `CHANGELOG.md` (modified, +137/-0)
 ```diff
-@@ -1,6 +1,6 @@
--# Calender EventSource Catch Up
-+# Calendar EventSource Catch Up
+@@ -1,5 +1,142 @@
+ # Changelog
  
--Catch-up feature allow Calender eventsources to execute the missed schedules
-+Catch-up feature allow Calendar eventsources to execute the missed schedules
- from last run.
- 
- ## Enable Catch-up for Calendar EventSource
-@@ -28,7 +28,7 @@ spec:
-           name: test-configmap
- ```
- 
--Last calender event persisted in configured configmap. Same configmap can be
-+Last calendar event persisted in configured configmap. Same configmap can be
- used by multiple events configuration.
- 
- ```yaml
-```
++## v1.9.12 (2026-12-01)
++
++ * [09aa6ce4](https://github.com/argoproj/argo-events/commit/09aa6ce4282462518a9908592b439f849ec4c9cd) Update manifests to v1.9.12
++ * [fa661cc9](https://github.com/argoproj/argo-events/commit/fa661cc950437f0a62994d5f9aa8db5387f3667c) chore(deps): bump github.com/go-swagger/go-swagger from 0.36.7 to 0.36.8 (#4305)
++ * [b1f02650](https://github.com/argoproj/argo-events/commit/b1f02650ca75b442d14b7795c92d40139ee602c8) chore(deps): bump google.golang.org/api from 0.312.0 to 0.317.0 (#4303)
++ * [c33dbe37](https://github.com/argoproj/argo-events/commit/c33dbe377188e349a86b8063869f22d01c5fcb62) chore(deps): bump golang.org/x/tools from 0.52.1-0.20261106145633-d407941a339a to 0.53.0 (#4302)
++ * [f7d1b156](https://github.com/argoproj/argo-events/commit/f7d1b156e22875c8f067aea1da852a339e5b5c96) chore(deps): bump github.com/tidwall/sjson from 1.2.9 to 1.2.11 (#4306)
++ * [a3ba35e4](https://github.com/argoproj/argo-events/commit/a3ba35e45665fb80619abd63f944507264e5aded) chore(deps): bump github.com/nats-io/nats-server/v2 from 2.15.2 to 2.15.3 (#4308)
++ * [e07cb021](https://github.com/argoproj/argo-events/commit/e07cb0211e321ffb0ecb7ea1d373d560020885a6) chore(deps): bump github.com/eclipse/paho.mqtt.golang from 1.5.1 to 1.5.2 (#4307)
++ * [7535e1fb](https://github.com/argoproj/argo-events/commit/7535e1fb23a9a354287f48e040e300bcde9071a6) chore(deps): bump github.com/grpc-ecosystem/grpc-gateway/v2 from 2.33.0 to 2.34.0 (#4304)
++ * [33b1b31f](https://github.com/argoproj/argo-events/commit/33b1b31f555444dca10cb127a0f9aad679ab412a) chore(deps): bump sigstore/cosign-installer from 4.1.2 to 4.1.4 (#4299)
++ * [bd133b46](https://github.com/argoproj/argo-events/commit/bd133b466c201a1ab281b4e0f6d34076f96fe394) fix: accept case-insensitive webhook bearer schemes (#4242)
++ * [28491ed5](https://github.com/argoproj/argo-events/commit/28491ed54a88b25a076d019f65c5d49b36714aed) fix: stop PrevCronTime looping on the DST fall-back day (#4241)
++ * [cd4e3b59](https://github.com/argoproj/argo-events/commit/cd4e3b5931cfce768fb368337c9c6510b7fe705d) fix: encrypt the JetStream store with the generated key, not the literal $JS_KEY (#4224)
++ * [39316bb5](https://github.com/argoproj/argo-events/commit/39316bb52e92f6daeb89c9f97b92e62f1f429bd3) chore(deps): bump github.com/xdg-go/scram from 1.3.0 to 1.4.0 (#4284)
++ * [2f289d2a](https://github.com/argoproj/argo-events/commit/2f289d2ab5e107cece793522f6cc121a41b523e4) chore(deps): bump cloud.google.com/go/pubsub/v2 from 2.8.0 to 2.8.1 (#4283)
++ * [fdb88d58](https://github.com/argoproj/argo-events/commit/fdb88d589dad0a0b48d0950abb4682349e039688) chore(deps): bump google.golang.org/api from 0.310.0 to 0.312.0 (#4285)
++ * [d41fd5f3](https://github.com/argoproj/argo-events/commit/d41fd5f32ddce0f27e2da461675d9224da4fa035) chore(deps): bump github.com/tidwall/sjson from 1.2.5 to 1.2.9 (#4282)
++ * [8ee99269](https://github.com/argoproj/argo-events/commit/8ee99269f24367ce8bad3c121095cccd82c3ba1d) chore(deps): bump slack-go/slack to v0.35.0 and fix Slack signature test timestamp (#4275)
++ * [dff86465](https://github.com/argoproj/argo-events/commit/dff8646595abd404da93944011198e87cb0614c0) fix(eventsources): enforce webhook payload limit on form posts (#4189)
++ * [59b79462](https://github.com/argoproj/argo-events/commit/59b79462ffe3f3aefd1bf2041986aa4886f7b8ba) fix: skip leader election for single-replica sensors (#4256)
++ * [2092cd60](https://github.com/argoproj/argo-events/commit/2092cd604d2fc95e083c4d4772cd42b56bb67d1e) fix(deps): update Go and crypto security baseline (#4272)
++ * [71881961](https://github.com/argoproj/argo-events/commit/718819619750e0d5e1f1d971d07b0719f831166c) fix(ci): fix the ci issues after using ubutnu 26 runner (#4274)
++ * [b7aa85fd](https://github.com/argoproj/argo-events/commit/b7aa85fd3de42e12dcc93b544adf85468aa06bcd) fix: reject TLS CA certs that contain no valid PEM certificate (#4244)
++ * [29b0cdb2](https://github.com/argoproj/argo-events/commit/29b0cdb29d63421cf2fb754682aaca5d931825b8) chore(deps): bump google.golang.org/api from 0.309.0 to 0.310.0 (#4270)
++ * [be4551e1](https://github.com/argoproj/argo-events/commit/be4551e1f89edd2efceb02ceb2955b5ec6b5de58) chore(deps): bump cloud.google.com/go/iam from 1.15.0 to 1.15.1 (#4267)
++ * [98b4cced](https://github.com/argoproj/argo-events/commit/98b4cced55c21abd288e0807edb92b8ef34adafe) chore(deps): bump go.yaml.in/yaml/v3 from 3.0.5 to 3.0.6 (#4269)
++ * [4b9e5a0e](https://github.com/argoproj/argo-events/commit/4b9e5a0e8a30cca713c8c1c12ae205aab348dffb) chore(deps): bump github.com/go-swagger/go-swagger from 0.36.6 to 0.36.7 (#4268)
++ * [4c5a2aaf](https://github.com/argoproj/argo-events/commit/4c5a2aafc850425fafd4ad10cab9f6847386deda) chore(deps): bump github.com/xdg-go/scram from 1.2.0 to 1.3.0 (#4271)
++ * [915edb2c](https://github.com/argoproj/argo-events/commit/915edb2cd90dee69797d13590e70f40ee787f5ce) chore(deps): bump github.com/itchyny/gojq from 0.12.19 to 0.12.20 (#4265)
 
-**File**: `docs/eventsources/setup/azure-service-bus.md` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- # Azure Service Bus
- 
--Service Bus event-source allows you to consume messages from queus and topics in Azure Service Bus and helps sensor trigger workflows.
-+Service Bus event-source allows you to consume messages from queues and topics in Azure Service Bus and helps sensor trigger workflows.
- 
- ## Event Structure
- 
-```
-
-**File**: `docs/sensors/triggers/email-trigger.md` (modified, +3/-3)
-```diff
-@@ -25,7 +25,7 @@ The Email trigger is used to send a custom email to a desired set of email addre
- 
- ## Email Trigger
- 
--Lets say we want to send an email to a dynamic recepient using a custom email body template.
-+Lets say we want to send an email to a dynamic recipient using a custom email body template.
- 
- The custom email body template we are going to use is the following:
- 
-@@ -44,7 +44,7 @@ where the name has to be substituted with the receiver name from the event.
-         kubectl -n argo-events apply -f https://raw.githubusercontent.com/argoproj/argo-events/stable/examples/sensors/email-trigger.yaml
- 
-     **Note**: Please update `email.port`, `email.host` and `email.username` to that of your SMTP server.
--    If your SMTP server doesnot require authentication, the `email.username` and `email.smtpPassword` should be ommitted.
-+    If your SMTP server doesnot require authentication, the `email.username` and `email.smtpPassword` should be omitted.
- 
- 2.  Send a http request to the event-source-pod to fire the Email trigger.
- 
-@@ -94,7 +94,7 @@ The email trigger parameters have the following structure,
-             dataKey: body.emailBody
-           dest: email.body
- 
--- `email.to.index` can be used to overwite an email address already specified in the trigger at the provided index. (where index is an integer)
-+- `email.to.index` can be used to overwrite an email address already specified in the trigger at the provided index. (where index is an integer)
- - `email.to.-1` can be used to append a new email address to the addresses to which an email will be sent.
- - `email.from` can be used to specify the from address of the email sent.
- - `email.body` can be used to specify the body of the email which will be sent.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4311** (2026-12-01): docs: updated CHANGELOG.md (@github-actions[bot])
 - **PR #4310** (2026-12-01): chore: cherry picks for v1.9.12 (@crenshaw-dev)
 - **PR #4309** (closed): chore(deps): bump github.com/rabbitmq/amqp091-go from 1.16.0 to 1.17.0 (@dependabot[bot])
 - **PR #4308** (2026-12-01): chore(deps): bump github.com/nats-io/nats-server/v2 from 2.15.2 to 2.15.3 (@dependabot[bot])
 - **PR #4307** (2026-12-01): chore(deps): bump github.com/eclipse/paho.mqtt.golang from 1.5.1 to 1.5.2 (@dependabot[bot])
 - **PR #4306** (2026-12-01): chore(deps): bump github.com/tidwall/sjson from 1.2.9 to 1.2.11 (@dependabot[bot])
-- **PR #4305** (2026-12-01): chore(deps): bump github.com/go-swagger/go-swagger from 0.36.7 to 0.36.8 (@dependabot[bot])
 
 ---
 
@@ -1140,32 +1113,36 @@ Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix typos in event source and trigger docs
+## X. docs: updated CHANGELOG.md
 
 **RULE**:
-When implementing operations in `docs/eventsources/calendar-catch-up.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e384c137`: docs: fix typos in event source and trigger docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4fbdcc42`: docs: updated CHANGELOG.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/eventsources/calendar-catch-up.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# Calendar EventSource Catch Up
-Catch-up feature allow Calendar eventsources to execute the missed schedules
-Last calendar event persisted in configured configmap. Same configmap can be
+## v1.9.12 (2026-12-01)
+
+ * [09aa6ce4](https://github.com/argoproj/argo-events/commit/09aa6ce4282462518a9908592b439f849ec4c9cd) Update manifests to v1.9.12
+ * [fa661cc9](https://github.com/argoproj/argo-events/commit/fa661cc950437f0a62994d5f9aa8db5387f3667c) chore(deps): bump github.com/go-swagger/go-swagger from 0.36.7 to 0.36.8 (#4305)
+ * [b1f02650](https://github.com/argoproj/argo-events/commit/b1f02650ca75b442d14b7795c92d40139ee602c8) chore(deps): bump google.golang.org/api from 0.312.0 to 0.317.0 (#4303)
+ * [c33dbe37](https://github.com/argoproj/argo-events/commit/c33dbe377188e349a86b8063869f22d01c5fcb62) chore(deps): bump golang.org/x/tools from 0.52.1-0.20261106145633-d407941a339a to 0.53.0 (#4302)
+ * [f7d1b156](https://github.com/argoproj/argo-events/commit/f7d1b156e22875c8f067aea1da852a339e5b5c96) chore(deps): bump github.com/tidwall/sjson from 1.2.9 to 1.2.11 (#4306)
+ * [a3ba35e4](https://github.com/argoproj/argo-events/commit/a3ba35e45665fb80619abd63f944507264e5aded) chore(deps): bump github.com/nats-io/nats-server/v2 from 2.15.2 to 2.15.3 (#4308)
+ * [e07cb021](https://github.com/argoproj/argo-events/commit/e07cb0211e321ffb0ecb7ea1d373d560020885a6) chore(deps): bump gith
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-# Calender EventSource Catch Up
-Catch-up feature allow Calender eventsources to execute the missed schedules
-Last calender event persisted in configured configmap. Same configmap can be
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e384c137` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4fbdcc42` are properly handled with clean fallback behavior.

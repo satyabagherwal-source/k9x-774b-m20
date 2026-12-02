@@ -2253,10 +2253,10 @@
     "repository": "Automattic/harper",
     "platform": "github",
     "sourceUrl": "https://github.com/Automattic/harper",
-    "sourceVersion": "d556d714",
+    "sourceVersion": "c3706549",
     "license": "Apache-2.0",
-    "contentHash": "04245ba1be4eb948e5de11fdb2882b2704bfa91725f8ff72f55efa8da33138f9",
-    "lastHarvestedAt": "2026-12-01T12:14:12.019Z",
+    "contentHash": "ef4fb8edb50dcc8be0acdf1fe715c4c3a5166f90f2fb62ca87d3a17c3381cecd",
+    "lastHarvestedAt": "2026-12-02T14:47:37.709Z",
     "learningId": "learn-github-automattic-harper"
   },
   "sudheerj-reactjs-interview-questions": {
@@ -3173,10 +3173,10 @@
     "repository": "matrixorigin/matrixone",
     "platform": "github",
     "sourceUrl": "https://github.com/matrixorigin/matrixone",
-    "sourceVersion": "914470d7",
+    "sourceVersion": "6302cd4e",
     "license": "Apache-2.0",
-    "contentHash": "39499da7016538195a23a6d79caa99135a29872fdec77f5dc4d2ec8870cb5dfc",
-    "lastHarvestedAt": "2026-12-01T18:32:45.984Z",
+    "contentHash": "77fb5e270029296bee29d035735080ae46b4507745e7809c04ee43d14d8b89ff",
+    "lastHarvestedAt": "2026-12-02T14:47:46.915Z",
     "learningId": "learn-github-matrixorigin-matrixone"
   },
   "fallow-rs-fallow": {
@@ -3963,10 +3963,10 @@
     "repository": "argoproj/argo-events",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-events",
-    "sourceVersion": "e384c137",
+    "sourceVersion": "4fbdcc42",
     "license": "Apache-2.0",
-    "contentHash": "4827ced41ffb8e2cb05c8fae60c00976e639988e4e10d094f84ce20676bd4b26",
-    "lastHarvestedAt": "2026-12-01T19:51:37.377Z",
+    "contentHash": "138107e71d0b7f8b42ea78bc0cbc2a40e030378febc44ccf3ab390d060f65e98",
+    "lastHarvestedAt": "2026-12-02T14:47:43.242Z",
     "learningId": "learn-github-argoproj-argo-events"
   },
   "helixdb-helix-db": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T14:38:54.934Z",
+  "last_updated": "2026-12-02T14:47:55.750Z",
   "total_records": 3160,
   "domains": {
     "A": {
@@ -13883,8 +13883,8 @@
       "title": "Technical Construction Intelligence: matrixorigin/matrixone Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-matrixorigin-matrixone-technical-construction-intelligence-matrixorigin-matrixon.md",
       "repository": "matrixorigin/matrixone",
-      "content_hash": "4270ec0d6837f0f1102375095aad4a5e900efa043f19824b97bc696ca2a2e7d7",
-      "created_at": "2026-11-30T08:26:53.389Z"
+      "content_hash": "2473c409984315eb684f886111685fe8721678c7ba661af438db9cb400db88c8",
+      "created_at": "2026-12-02T14:47:47.369Z"
     },
     "domain_intelligence-technical-construction-intelligence-openai-gpt-oss-20b-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openai-gpt-oss-20b-core-invariants",
@@ -17028,8 +17028,8 @@
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "repository": "argoproj/argo-events",
-      "content_hash": "18e5918d4e73a206e337fe088a988b99b6fae8ef2a857884d1112fdc636857ae",
-      "created_at": "2026-12-01T19:51:38.095Z"
+      "content_hash": "8809d0299373f529dccf30295bf8a915cff6fcef97acb0d78ae4030f5d7049ab",
+      "created_at": "2026-12-02T14:47:43.836Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants",
@@ -17157,8 +17157,8 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-learnings-architecture-intelligence-argoproj-argo-events-le.md",
       "repository": "argoproj-argo-events-learnings",
-      "content_hash": "f11a60a5ce87cf2737870fc40705ff5d15397924834af543a2379b7c1e261419",
-      "created_at": "2026-12-01T19:51:47.040Z"
+      "content_hash": "ad9c063c54a865b813bd752898277284beadc636f7c735de3e2c984cd59ef943",
+      "created_at": "2026-12-02T14:47:54.638Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants",
@@ -32025,8 +32025,8 @@
       "title": "Research & Knowledge Intelligence: Automattic/harper Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-research-knowledge-intelligence-automattic-harper-core-invaria.md",
       "repository": "Automattic/harper",
-      "content_hash": "3a92f50ce98e504c215409659ab9de36890e2b1756bbc938bd80fdd422c0543f",
-      "created_at": "2026-12-01T12:14:12.522Z"
+      "content_hash": "a4ad4439ba92292a3c0dc110283d6a8523550edceea4835ae427ec18fce971b3",
+      "created_at": "2026-12-02T14:47:38.171Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -32043,8 +32043,8 @@
       "title": "Research & Knowledge Intelligence: automattic-harper-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-learnings-research-knowledge-intelligence-automattic-harper-le.md",
       "repository": "automattic-harper-learnings",
-      "content_hash": "5a3848e6751ea834b7d815850ea5102b4cdabba2de0afc147248dc583b64d05d",
-      "created_at": "2026-12-01T12:14:24.137Z"
+      "content_hash": "cd0fb28d9df0ab9f5660d006d58945c11b21e08292bd0e8a96d1f6461a032072",
+      "created_at": "2026-12-02T14:47:51.395Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in",
@@ -41095,8 +41095,8 @@
       "title": "Technical Construction Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-matrixorigin-matrixone-learnings-technical-construction-intelligence-matrixorigi.md",
       "repository": "matrixorigin-matrixone-learnings",
-      "content_hash": "caa053fd1e9d3090d7a16404689eedf19b2362611a33045ee1290e4db817fe60",
-      "created_at": "2026-11-30T08:27:41.098Z"
+      "content_hash": "78f0ad6ac0fbbd7389aa0296434013fae348121de2729aa6f7617a6fcb46e35b",
+      "created_at": "2026-12-02T14:47:55.750Z"
     },
     "domain_intelligence-architecture-intelligence-prof18-feed-flow-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-prof18-feed-flow-core-invariants",

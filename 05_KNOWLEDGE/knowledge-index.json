@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T14:38:55.236Z",
+  "last_updated": "2026-12-02T14:47:55.948Z",
   "total_verified_learnings": 9190,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29103,
+  "total_items": 29110,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -225174,8 +225174,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "914470d7",
-      "content_hash": "39499da7016538195a23a6d79caa99135a29872fdec77f5dc4d2ec8870cb5dfc",
+      "source_version": "6302cd4e",
+      "content_hash": "77fb5e270029296bee29d035735080ae46b4507745e7809c04ee43d14d8b89ff",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -225253,6 +225253,11 @@
           "number": 11621,
           "title": "cut repeated work in slow race UT cases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11793,
+          "title": "enforce aggregate TN-memory headroom at admission",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225260,7 +225265,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T18:32:45.697Z",
+      "verified_at": "2026-12-02T14:47:46.631Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225302,10 +225307,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-matrixorigin-matrixone-technical-construction-intelligence-matrixorigin-matrixon.md",
       "title": "Technical Construction Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "98b20975",
-      "content_hash": "4270ec0d6837f0f1102375095aad4a5e900efa043f19824b97bc696ca2a2e7d7",
+      "source_version": "6302cd4e",
+      "content_hash": "2473c409984315eb684f886111685fe8721678c7ba661af438db9cb400db88c8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T08:26:53.389Z"
+      "persisted_at": "2026-12-02T14:47:47.369Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-matrixorigin-matrixone",
@@ -225314,10 +225319,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "914470d7",
-      "content_hash": "54f8605f7d89abceb3c678cf781dd3fa44fd56da4036441827a863d1778c48e4",
+      "source_version": "6302cd4e",
+      "content_hash": "b66ea4be3e38cd54f4e79736b55b59f4dd03e0a0f54f879397f42de675d5d277",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T18:32:46.729Z"
+      "persisted_at": "2026-12-02T14:47:47.575Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -235633,8 +235638,8 @@
       "slug": "argoproj-argo-events",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-events",
-      "source_version": "e384c137",
-      "content_hash": "4827ced41ffb8e2cb05c8fae60c00976e639988e4e10d094f84ce20676bd4b26",
+      "source_version": "4fbdcc42",
+      "content_hash": "138107e71d0b7f8b42ea78bc0cbc2a40e030378febc44ccf3ab390d060f65e98",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
       "promoted_rules": [
@@ -235669,7 +235674,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T19:51:37.012Z",
+      "verified_at": "2026-12-02T14:47:43.006Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235711,10 +235716,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "repository": "argoproj/argo-events",
-      "source_version": "e384c137",
-      "content_hash": "18e5918d4e73a206e337fe088a988b99b6fae8ef2a857884d1112fdc636857ae",
+      "source_version": "4fbdcc42",
+      "content_hash": "8809d0299373f529dccf30295bf8a915cff6fcef97acb0d78ae4030f5d7049ab",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T19:51:38.095Z"
+      "persisted_at": "2026-12-02T14:47:43.836Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events",
@@ -235723,10 +235728,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-events-verification-protocol-empirical-defect-shield-for-argoproj-.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-events",
       "repository": "argoproj/argo-events",
-      "source_version": "e384c137",
-      "content_hash": "b0b88615b2bb28bd08845372d44f0b3725f13bfc9691cef2fcc0d79a0957c20c",
+      "source_version": "4fbdcc42",
+      "content_hash": "708d8cbcf2e0e7745d82110d795e33e8ab62b3cac4ebdd8499af1218495339c0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T19:51:38.392Z"
+      "persisted_at": "2026-12-02T14:47:44.092Z"
     },
     "learn-github-rqlite-rqlite": {
       "learning_id": "learn-github-rqlite-rqlite",
@@ -235975,9 +235980,9 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "f11a60a5ce87cf2737870fc40705ff5d15397924834af543a2379b7c1e261419",
+      "content_hash": "ad9c063c54a865b813bd752898277284beadc636f7c735de3e2c984cd59ef943",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T19:51:47.040Z"
+      "persisted_at": "2026-12-02T14:47:54.638Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-events-learnings",
@@ -235987,9 +235992,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-events-learnings",
       "repository": "argoproj-argo-events-learnings",
       "source_version": "HEAD",
-      "content_hash": "2aca3791d3ab6ec2c61221e59e6262d5bc238ee417ff4a0387a8c8f198ca5c33",
+      "content_hash": "8460c1c335e9eb2d37095ed7c0f9d9ed70ec02147c8ca605c467eb707b7a1eab",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T19:51:47.325Z"
+      "persisted_at": "2026-12-02T14:47:54.841Z"
     },
     "learn-huggingface-lilylilith-qi_2-1_anyangle": {
       "learning_id": "learn-huggingface-lilylilith-qi_2-1_anyangle",
@@ -243139,8 +243144,8 @@
       "slug": "automattic-harper",
       "platform": "github",
       "source_url": "https://github.com/Automattic/harper",
-      "source_version": "d556d714",
-      "content_hash": "04245ba1be4eb948e5de11fdb2882b2704bfa91725f8ff72f55efa8da33138f9",
+      "source_version": "c3706549",
+      "content_hash": "ef4fb8edb50dcc8be0acdf1fe715c4c3a5166f90f2fb62ca87d3a17c3381cecd",
       "dossier_path": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/automattic-harper-learnings.md",
       "promoted_rules": [
@@ -243208,6 +243213,11 @@
           "number": 11565,
           "title": "add \"basketful\"",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11792,
+          "title": "LaTeX diagnostics halt after unmatched inline math ($) inside a macro",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243215,7 +243225,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T12:14:11.747Z",
+      "verified_at": "2026-12-02T14:47:37.459Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243269,10 +243279,10 @@
       "relative_path": "08_VERIFICATION/automattic-harper-verification-protocol-empirical-defect-shield-for-automattic-h.md",
       "title": "Verification Protocol: Empirical Defect Shield for Automattic/harper",
       "repository": "Automattic/harper",
-      "source_version": "d556d714",
-      "content_hash": "1a4da2031c241cced87b70f9bd21d35755fef72d55ca279ac4f8528a29188c76",
+      "source_version": "c3706549",
+      "content_hash": "a17ea02d2cf5ddf455df6bfe37188ec915fd9f7c66b43014f749d8f0c775085f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T12:14:12.730Z"
+      "persisted_at": "2026-12-02T14:47:38.424Z"
     },
     "learn-github-kotest-kotest": {
       "learning_id": "learn-github-kotest-kotest",
@@ -243573,9 +243583,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for automattic-harper-learnings",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3a5bc8509526ed5d6fcaf8870e0f2a8dcb4dad76a582a6cf19d72ed1c9031aa",
+      "content_hash": "f8be348f954a67006d983ecbbbe555d09a420a01db95a57e7bdc15a1a5b59443",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T12:14:24.354Z"
+      "persisted_at": "2026-12-02T14:47:51.580Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-phocinae-phocinae-largha-150m-v1-learnings-co",
@@ -255751,9 +255761,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce3afe1b453f7f62bd556add196ce0643fe2c07afe8b6dbae8cce7ef13adcf3c",
+      "content_hash": "568d795e0d5fbf4781087745578fc3fb8a423054c71e49efd1b3a05628bef393",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T18:32:52.257Z"
+      "persisted_at": "2026-12-02T14:47:55.948Z"
     },
     "learn-huggingface-mistralai-mistral-large-4-1t-a52b": {
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
@@ -297229,10 +297239,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-automattic-harper-research-knowledge-intelligence-automattic-harper-core-invaria.md",
       "title": "Research & Knowledge Intelligence: Automattic/harper Core Invariants",
       "repository": "Automattic/harper",
-      "source_version": "d556d714",
-      "content_hash": "3a92f50ce98e504c215409659ab9de36890e2b1756bbc938bd80fdd422c0543f",
+      "source_version": "c3706549",
+      "content_hash": "a4ad4439ba92292a3c0dc110283d6a8523550edceea4835ae427ec18fce971b3",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T12:14:12.522Z"
+      "persisted_at": "2026-12-02T14:47:38.171Z"
     },
     "rule-9203": {
       "learning_id": "rule-9203",
@@ -297292,9 +297302,9 @@
       "title": "Research & Knowledge Intelligence: automattic-harper-learnings Core Invariants",
       "repository": "automattic-harper-learnings",
       "source_version": "HEAD",
-      "content_hash": "5a3848e6751ea834b7d815850ea5102b4cdabba2de0afc147248dc583b64d05d",
+      "content_hash": "cd0fb28d9df0ab9f5660d006d58945c11b21e08292bd0e8a96d1f6461a032072",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T12:14:24.137Z"
+      "persisted_at": "2026-12-02T14:47:51.395Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-dkhamsing-open-source-ios-apps-learnings-core-in",
@@ -334175,9 +334185,9 @@
       "title": "Technical Construction Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "caa053fd1e9d3090d7a16404689eedf19b2362611a33045ee1290e4db817fe60",
+      "content_hash": "78f0ad6ac0fbbd7389aa0296434013fae348121de2729aa6f7617a6fcb46e35b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T08:27:41.098Z"
+      "persisted_at": "2026-12-02T14:47:55.750Z"
     },
     "rule-10037": {
       "learning_id": "rule-10037",
@@ -402115,6 +402125,94 @@
       "content_hash": "473569e70aa12db402185d61dd7655be5f86d968d32a882a7aacdaeb9ed99c35",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T14:38:53.049Z"
+    },
+    "rule-11792": {
+      "learning_id": "rule-11792",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11792,
+      "title": "LaTeX diagnostics halt after unmatched inline math ($) inside a macro",
+      "source_url": "https://github.com/Automattic/harper",
+      "source_version": "c3706549",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T14:47:37.459Z"
+    },
+    "candidate_directive-latex-diagnostics-halt-after-unmatched-inline-math-inside-a-macro": {
+      "item_id": "candidate_directive-latex-diagnostics-halt-after-unmatched-inline-math-inside-a-macro",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PXN3-latex-diagnostics-halt-after-unmatched-inline-math-inside-a-macro.md",
+      "title": "LaTeX diagnostics halt after unmatched inline math ($) inside a macro",
+      "repository": "automattic-harper-learnings",
+      "source_version": "HEAD",
+      "content_hash": "550416e7aba06ee71b3da66df91cc9be4aae0f95cb9fc27e15e5ca65a9f13e3b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T14:47:51.189Z"
+    },
+    "candidate_directive-updated-changelog-md": {
+      "item_id": "candidate_directive-updated-changelog-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PRRA-updated-changelog-md.md",
+      "title": "updated CHANGELOG.md",
+      "repository": "argoproj/argo-events",
+      "source_version": "4fbdcc42",
+      "content_hash": "787fdabe5016d3bc5f9804b450c65d050b262c47bfc9e20db2b66c76bf861ecd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T14:47:43.559Z"
+    },
+    "rule-11793": {
+      "learning_id": "rule-11793",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11793,
+      "title": "enforce aggregate TN-memory headroom at admission",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "6302cd4e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T14:47:46.631Z"
+    },
+    "candidate_directive-enforce-aggregate-tn-memory-headroom-at-admission": {
+      "item_id": "candidate_directive-enforce-aggregate-tn-memory-headroom-at-admission",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PUJG-enforce-aggregate-tn-memory-headroom-at-admission.md",
+      "title": "enforce aggregate TN-memory headroom at admission",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "6302cd4e",
+      "content_hash": "cb66553c62f8cbdbd3f8d9a616aea436adf5fd9c970442d519910826d2905828",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T14:47:47.171Z"
+    },
+    "candidate_directive-docs-updated-changelog-md": {
+      "item_id": "candidate_directive-docs-updated-changelog-md",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q05N-docs-updated-changelog-md.md",
+      "title": "docs: updated CHANGELOG.md",
+      "repository": "argoproj-argo-events-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4f8b2435c2004d2267b0f68c91c76b4e129066b0b81f2aa1638a7beca7103f7b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T14:47:54.444Z"
+    },
+    "candidate_directive-merge-enforce-aggregate-tn-memory-headroom-at-admission": {
+      "item_id": "candidate_directive-merge-enforce-aggregate-tn-memory-headroom-at-admission",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q0ZM-merge-enforce-aggregate-tn-memory-headroom-at-admission.md",
+      "title": "merge): enforce aggregate TN-memory headroom at admission",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4540ca03fb410ef00903d3504df8a73240115fd8feb8f15cfd844851f5544905",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T14:47:55.528Z"
     }
   },
   "ai-builder-brain": {

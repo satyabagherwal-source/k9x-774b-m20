@@ -15389,3 +15389,6 @@
 | `CYCLE-20261202-V7NA` | `2026-12-02T14:23:57.814Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`21eca445...`) |
 | `CYCLE-20261202-9GFJ` | `2026-12-02T14:35:02.383Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11790` | Yes (`8416d302...`) |
 | `CYCLE-20261202-E9HJ` | `2026-12-02T14:38:46.663Z` | `LibreChat-AI/LibreChat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11791` | Yes (`77bf6450...`) |
+| `CYCLE-20261202-PN8Q` | `2026-12-02T14:47:37.706Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11792` | Yes (`ef4fb8ed...`) |
+| `CYCLE-20261202-PRIE` | `2026-12-02T14:47:43.238Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md` | Yes (`138107e7...`) |
+| `CYCLE-20261202-PUCG` | `2026-12-02T14:47:46.912Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11793` | Yes (`77fb5e27...`) |

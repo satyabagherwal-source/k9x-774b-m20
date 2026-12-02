@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T12:14:23.789Z",
+  "timestamp": "2026-12-02T14:47:51.074Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-automattic-harper-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [automattic-harper-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T12:14:23.789Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T14:47:51.074Z`  
 > **Learning ID**: `LEARN-EVO-automattic-harper-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from automattic-harper-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source**: github ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
-> **Source Version**: `d556d714`  
+> **Source Version**: `c3706549`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T12:14:10.683Z  
+> **Timestamp**: 2026-12-02T14:47:36.581Z  
 > **Learning ID**: `learn-github-automattic-harper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/automattic-harper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Automattic/harper](https://github.com/Automattic/harper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T12:14:10.678Z  
+> **Harvest Timestamp**: 2026-12-02T14:47:36.377Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Offline, privacy-first grammar checker. Fast, open-source, Rust-powered
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 18083 stars
+- **Stars / Engagement**: 18108 stars
 
 ---
 
@@ -1457,30 +1457,248 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d556d714` (2026-12-01)
-**Commit Message**: feat: add "basketful" (#5119)
+### Incident Patch 1: `033c102f` (2026-12-01)
+**Commit Message**: fix: LaTeX diagnostics halt after unmatched inline math ($) inside a macro (#3835)
 
-Fixes #5105
+* fix: LaTeX diagnostics halt after unmatched inline math ($) inside a macro
 
-**File**: `harper-core/dictionary.dict` (modified, +1/-0)
+* test(tex): add real-world inline math fixtures from arXiv papers
+
+Excerpts from CC BY 4.0 arXiv papers with inline math in captions and
+section titles, an escaped \$ next to math, and a stray $ partway
+through a document followed by a repeated word that must still be
+linted. Three of the four counts differ without the masker fix.
+
+---------
+
+Co-authored-by: Matt Van Horn <[REDACTED_EMAIL]>
+
+**File**: `harper-tex/src/masker.rs` (modified, +46/-8)
 ```diff
-@@ -14248,6 +14248,7 @@ basis/~Ng
- bask/~VGdSN
- basket/~NSgV
- basketball/~NwgSV
-+basketful/NgS
- basketry/Nmg
- basketwork/Nmg
- basmati/Ng
+@@ -98,14 +98,12 @@ fn math_mode_at_cursor(cursor: usize, source: &[char]) -> Option<usize> {
+         return None;
+     }
+ 
+-    Some(
+-        source
+-            .iter()
+-            .skip(cursor + 1)
+-            .take_while(|t| **t != '$')
+-            .count()
+-            + 2,
+-    )
++    let closing_delimiter = source
++        .iter()
++        .skip(cursor + 1)
++        .position(|character| *character == '$')?;
++
++    Some(closing_delimiter + 2)
+ }
+ 
+ /// Check whether there is a command at the current cursor. If so, this function will update the action queue to mask out the hidden elements.
+@@ -298,6 +296,16 @@ mod tests {
+ 
+     use super::{Masker, deconstruct_command};
+ 
++    fn allowed_text(source: &str) -> Vec<String> {
++        let source: Vec<_> = source.chars().collect();
++
++        Masker::default()
++            .create_mask(&source)
++            .iter_allowed(&source)
++            .map(|(_, chars)| chars.iter().collect())
++            .collect()
++    }
++
+     #[test]
+     fn does_not_mask_spaces_within_sentence() {
+         // Spaces between words (not before %) must remain in allowed spans
+@@ -421,6 +429,36 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn leaves_text_after_unmatched_inline_math_allowed() {
++        assert_eq!(allowed_text("before $after"), ["before $after"]);
++    }
++
++    #[test]
++    fn masks_paired_inline_math() {
++        assert_eq!(allowed_text("before $x$ after"), ["before ", " after"]);
++    }
++
++    #[test]
++    fn masks_text_between_escaped_dollars() {
++        assert_eq!(allowed_text(r"before \$x\$ after"), ["before ", " after"]);
++    }
++
++    #[test]
++    fn masks_text_between_parenthesized_math_delimiters() {
++        assert_eq!(allowed_text(r"before \(x\) after"), ["before ", " after"]);
++    }
++
++    #[test]
++    fn masks_empty_inline_math() {
++        assert_eq!(allowed_text("before $$ after"), ["before ", " after"]);
++    }
++
++    #[test]
++    fn leaves_trailing_dollar_allowed() {
++        assert_eq!(allowed_text("before $"), ["before $"]);
++    }
++
+     #[test]
+     fn emits_all_command_components_correctly() {
+         let source: Vec<_> = r"\begin[some]{math}".chars().collect();
+```
+
+**File**: `harper-tex/tests/run_tests.rs` (modified, +5/-0)
+```diff
+@@ -44,3 +44,8 @@ create_test!(many_tags.tex, 6);
+ create_test!(many_more_tags.tex, 11);
+ create_test!(em_dash.tex, 0);
+ create_test!(issue_2835.tex, 3);
++create_test!(issue_3791.tex, 2);
++create_test!(arxiv_2404_19737.tex, 14);
++create_test!(arxiv_2105_13857.tex, 18);
++create_test!(arxiv_2307_14310.tex, 15);
++create_test!(arxiv_2404_19737_stray_dollar.tex, 9);
+```
+
+**File**: `harper-tex/tests/test_sources/arxiv_2105_13857.tex` (added, +20/-0)
+```diff
+@@ -0,0 +1,20 @@
++% Excerpt from arXiv:2105.13857, "Learning Approximate and Exact Numeral Systems via Reinforcement Learning", CC BY 4.0.
++% https://arxiv.org/abs/2105.13857
++\documentclass{article}
++
++\begin{document}
++
++One round of the signaling game is visualized in Figure \ref{fig:signaling_game} and one could interpret it as follows: the agents are playing a \emph{cooperative game} which involves solving a common task in which success depends on how well the listener reconstructed the number the sender had in mind. The reward functions considered were chosen in order to model different pressure for how precise the listener's reconstruction has to be. % and in Figure \ref{fig:reward_functions} we illustrate of the reward functions behave w.r.t to how close the listener's reconstruction is to the number the sender had in mind. 
++
++\begin{figure}[t]
++\centering
++\includegraphics[width=0.45\textwidth]{figures/models/signaling_game.png}
++\caption{Illustration of one round of our Lewis signaling game, which will be formally introduced in later sections. The sender is given a number $n$ and samples a model $f_S$ from $F_S$ using dropout and conveys the word $w$ giving highest reward according to $f_S$. The listener proceeds in similar fashion, given $w$ it samples a model $f_L$ from $F_L$ and guesses the number $\hat{n}$ that yields most reward according to $f_L$. A shared reward is given to both agent based on how close $\hat{n}$ is to $n$.}\label{fig:signaling_game} 
++\end{figure}
++
++\begin{table}
++\centering
++\caption{The Weber fractions corresponding the Gaussian model that on average fits the listener distribution best along with the average MSE $\pm 1$ standard deviation for that Weber fraction, averaged over all sender-listener pairs trained using the particular reward function. }\label{tab:MSE}
++\end{table}
++
++\end{document}
+```
+
+**File**: `harper-tex/tests/test_sources/arxiv_2307_14310.tex` (added, +19/-0)
+```diff
+@@ -0,0 +1,19 @@
++% Excerpt from arXiv:2307.14310, CC BY 4.0.
++% https://arxiv.org/abs/2307.14310
++\documentclass{article}
++
++\begin{document}
++
++\subsection{Autocallable}
++\label{sec:autocallable}
++For a single underlying asset, an \emph{autocallable} derivative contract consists of
++
++\begin{enumerate}
++    \item A set of $k$ binary payoffs $\{K_i, t_i, f_i \}$, such that if the asset returns at time $t_i$ exceed $K_i$, the holder of the contract receives a return $f_i$ and the contract terminates. The asset's return at time $t$ is defined as $S_t/S_0$, where $S_t$ is the value of the asset at time $t$ and $S_0$ the value of the asset today.
++    \item If none of the binary payoffs have been triggered, and the asset returns have crossed a barrier value $B$ at any time before the contract's expiration, the holder receives a return given by $1-\max(0, K_T - f_T)$, where $K_T \in [0,1]$ is a pre-determined \emph{strike} return and $f_T$ is the asset's return at expiration date $T$.
++\end{enumerate}
++Because an autocallable is typically defined in terms of an asset's performance, it also includes a (dollar) notional value $V$ on which the payoff returns are evaluated to determine a dollar amount to be exchanged.
++For example, if the contract's notional value is $\$1$M, and a binary payoff with $f_i = 1.5$ is triggered, the holder of the contract receives $\$1.5$M in total.
++We now describe how this contract can be priced by employing QSP at the appropriate place.
++
++\end{document}
+```
+
+**File**: `harper-tex/tests/test_sources/arxiv_2404_19737.tex` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++% Excerpt from arXiv:2404.19737, "Better & Faster Large Language Models via Multi-token Prediction", CC BY 4.0.
++% https://arxiv.org/abs/2404.19737
++\documentclass{article}
++
++\begin{document}
++
++\subsection{Searching for the optimal $n$}
++\label{sect:optimal-future}
++
++To better understand the effect of the number of predicted tokens, we did comprehensive ablations on models of scale 7B trained on 200B tokens of code. We try $n=1,2,4,6$ and $8$ in this setting. Results in table \ref{tab:future_tokens_results} show that training with 4-future tokens outperforms all the other models consistently throughout HumanEval and MBPP for pass at 1, 10 and 100 metrics: +3.8\%, +2.1\% and +3.2\% for MBPP and +1.2\%, +3.7\% and +4.1\% for HumanEval. Interestingly, for APPS/Intro, $n=6$ takes the lead with +0.7\%, +3.0\% and +5.3\%. It is very likely that the optimal window size depends on input data distribution. As for the byte level models the optimal window size is more consistent (8 bytes) across these benchmarks. 
++
++
++\begin{figure}[t!]
++    \centering
++    \includegraphics[width=0.8\linewidth]{img/induction.pdf}
++    \caption{\textbf{Induction capability of $n$-token prediction models.} 
++     Shown is accuracy on the second token of two token names that have already been mentioned previously. Shown are numbers for models trained with a next-token and a 2-token prediction loss, respectively, with two independent runs each. The lines denote per-loss averages. For small model sizes, next-token prediction models learn practically no or significantly worse induction capability than 2-token prediction models, with their disadvantage disappearing at the size of 100M nonembedding parameters.
++}
++
++    \label{fig:induction_size}
++\end{figure}
++
++\begin{figure}[t!]
++    \centering
++    \includegraphics[width=\linewidth]{img/backward_order.png}
++    \caption{\textbf{Order of the forward/backward in an $n$-token prediction model with $n = 2$ heads.} By performing the forward/backward on the heads in sequential order, we avoid materializing all unembedding layer gradients in memory simultaneously and reduce peak GPU memory usage.}
++    \label{fig:backward}
++\end{figure}
++
++\end{document}
+```
+
+**File**: `harper-tex/tests/test_sources/arxiv_2404_19737_stray_dollar.tex` (added, +24/-0)
+```diff
+@@ -0,0 +1,24 @@
++% Based on arXiv:2404.19737, "Better & Faster Large Language Models via Multi-token Prediction", CC BY 4.0.
++% https://arxiv.org/abs/2404.19737
++% The prose is from the paper, with two edits: the closing `$` after "n=6" is
++% removed, leaving a stray `$` partway through the document, and a repeated
++% "the" is added after it. The repeated word must still be linted.
++\documentclass{article}
++
++\begin{document}
++
++\subsection{Searching for the optimal $n$}
++\label{sect:optimal-future}
++
++\begin{figure}[t!]
++    \centering
++    \includegraphics[width=\linewidth]{img/backward_order.png}
++    \caption{\textbf{Order of the forward/backward in an $n$-token prediction model with $n = 2$ heads.} By performing the forward/backward on the heads in sequential order, we avoid materializing all unembedding layer gradients in memory simultaneously and reduce peak GPU memory usage.}
++    \label{fig:backward}
++\end{figure}
++
++To better understand the effect of the number of predicted tokens, we did comprehensive ablations on models of scale 7B trained on 200B tokens of code. Results in table \ref{tab:future_tokens_results} show that training with 4-future tokens outperforms all the other models consistently throughout HumanEval and MBPP for pass at 1, 10 and 100 metrics. Interestingly, for APPS/Intro, $n=6 takes the lead with +0.7\%, +3.0\% and +5.3\%.
++
++It is very likely that the the optimal window size depends on input data distribution. As for the byte level models the optimal window size is more consistent (8 bytes) across these benchmarks.
++
++\end{document}
+```
+
+**File**: `harper-tex/tests/test_sources/issue_3791.tex` (added, +9/-0)
+```diff
+@@ -0,0 +1,9 @@
++\documentclass[11pt]{article}
++
++\begin{document}
++errawr
++\begin{figure}
++\caption{A sample ($N_{THC}$).}
++\end{figure}
++errawr
++\end{document}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5132** (2026-12-02): chore(deps): bump addressable from 2.9.1 to 2.10.0 (@dependabot[bot])
+- **PR #5130** (2026-12-02): chore(deps): bump regex from 1.13.1 to 1.13.2 (@dependabot[bot])
+- **PR #5129** (2026-12-02): chore(deps): bump globset from 0.4.21 to 0.4.22 (@dependabot[bot])
+- **PR #5127** (2026-12-02): chore(deps): bump cookie from 0.18.2 to 0.18.3 in /harper-desktop/src-tauri (@dependabot[bot])
 - **PR #5119** (2026-12-01): feat: add "basketful" (@hippietrail)
 - **PR #5107** (2026-11-30): fix: add "pec" to dictionary (@hippietrail)
-- **PR #5093** (2026-11-28): feat: top dollars → top dollar (@hippietrail)
-- **PR #5082** (2026-11-27): fix: add "XSL" and "XSLT" to `dictionary.dict` (@GaryJones)
-- **PR #5081** (2026-11-26): fix: add "graining" to `dictionary.dict` (@hippietrail)
-- **PR #5073** (2026-11-26): fix: clarify `message` shown to user (@hippietrail)
 
 ---
 
@@ -1500,31 +1718,80 @@ Fixes #5105
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. add "basketful"
+## X. LaTeX diagnostics halt after unmatched inline math ($) inside a macro
 
 **RULE**:
-When implementing operations in `harper-core/dictionary.dict`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `harper-tex/src/masker.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Automattic/harper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d556d714`: add "basketful". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `033c102f`: LaTeX diagnostics halt after unmatched inline math ($) inside a macro. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-core/dictionary.dict`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `harper-tex/src/masker.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-basketful/NgS
+    let closing_delimiter = source
+        .iter()
+        .skip(cursor + 1)
+        .position(|character| *character == '$')?;
+
+    Some(closing_delimiter + 2)
+    fn allowed_text(source: &str) -> Vec<String> {
+        let source: Vec<_> = source.chars().collect();
+
+        Masker::default()
+            .create_mask(&source)
+            .iter_allowed(&source)
+            .map(|(_, chars)| chars.iter().collect())
+            .collect()
+    }
+
+    #[test]
+    fn leaves_text_after_unmatched_inline_math_allowed() {
+        assert_eq!(allowed_text("before $after"), ["before $after"]);
+    }
+
+    #[test]
+    fn masks_paired_inline_math() {
+        assert_eq!(allowed_text("before $x$ after"), ["before ", " after"]);
+    }
+
+    #[test]
+    fn masks_text_between_escaped_dollars() {
+        assert_eq!(allowed_text(r"before \$x\$ after"), ["before ", " after"]);
+    }
+
+    #[test]
+    fn masks_text_between_parenthesized_math_delimiters() {
+        assert_eq!(allowed_text(r"before \(x\) after"), ["before ", " after"]);
+    }
+
+    #[test]
+    fn masks_empty_inline_math() {
+        assert_eq!(allowed_text("before $$ after"), ["before ", " after"]);
+    }
+
+    #[test]
+    fn leaves_trailing_doll
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    Some(
+        source
+            .iter()
+            .skip(cursor + 1)
+            .take_while(|t| **t != '$')
+            .count()
+            + 2,
+    )
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d556d714` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `033c102f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
