@@ -15219,3 +15219,6 @@
 | `CYCLE-20261202-BNG0` | `2026-12-02T03:24:54.000Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`a54d1de2...`) |
 | `CYCLE-20261202-BUWV` | `2026-12-02T03:25:03.679Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11685` | Yes (`a8bdc99a...`) |
 | `CYCLE-20261202-BZFX` | `2026-12-02T03:25:09.549Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11686` | Yes (`a2fba9eb...`) |
+| `CYCLE-20261202-O7WX` | `2026-12-02T03:34:40.401Z` | `lilylilith/QI_2.1_AnyAngle` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md` | Yes (`20972440...`) |
+| `CYCLE-20261202-OG84` | `2026-12-02T03:34:51.172Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11687` | Yes (`30130321...`) |
+| `CYCLE-20261202-OKSY` | `2026-12-02T03:34:57.106Z` | `RediSearch/RediSearch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11688` | Yes (`c00d10f1...`) |

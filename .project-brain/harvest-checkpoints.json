@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T03:25:09.563Z",
+  "last_updated": "2026-12-02T03:34:57.122Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1700,14 +1700,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-lilylilith-qi_2-1_anyangle",
-      "content_hash": "a86f571e0a9d323de11294902164587bc0b2c1d5c09004813a29c5174775e022",
-      "verified_at": "2026-11-30T18:37:11.735Z",
+      "content_hash": "209724406660cd8d000cebaaf5c58d5207776f3ed2e1604906e587e35103e016",
+      "verified_at": "2026-12-02T03:34:40.416Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T18:37:11.735Z"
+      "last_updated": "2026-12-02T03:34:40.416Z"
     },
     "BAAI/bge-large-en-v1.5": {
       "repository": "BAAI/bge-large-en-v1.5",
@@ -9156,14 +9156,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-redisearch-redisearch",
-      "content_hash": "a5c168c539c1289c0325afb0f8a8f1f19875f5156205ee5bd3b0e15e1fa0cfb9",
-      "verified_at": "2026-11-30T18:55:50.506Z",
+      "content_hash": "c00d10f1cf3d03f95fc2c8539e13683e0fa0e850d8aefc7ebfad4189aa0b967f",
+      "verified_at": "2026-12-02T03:34:57.122Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T18:55:50.506Z"
+      "last_updated": "2026-12-02T03:34:57.122Z"
     },
     "taiga-family/taiga-ui": {
       "repository": "taiga-family/taiga-ui",
@@ -9636,14 +9636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-opentofu-opentofu",
-      "content_hash": "695a118938e4e78511cca49a82dc5ae06124d017deba3f0964a1751b58fa812d",
-      "verified_at": "2026-11-30T18:47:03.579Z",
+      "content_hash": "30130321be3b07eaf0af320e8018dfc75a0b0e8c1ef882326fd67d80f646361d",
+      "verified_at": "2026-12-02T03:34:51.186Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T18:47:03.579Z"
+      "last_updated": "2026-12-02T03:34:51.186Z"
     },
     "surrealdb/surrealdb": {
       "repository": "surrealdb/surrealdb",

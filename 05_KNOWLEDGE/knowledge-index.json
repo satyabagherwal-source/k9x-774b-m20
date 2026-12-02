@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T03:25:16.105Z",
+  "last_updated": "2026-12-02T03:35:04.339Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28810,
+  "total_items": 28814,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215786,8 +215786,8 @@
       "slug": "opentofu-opentofu",
       "platform": "github",
       "source_url": "https://github.com/opentofu/opentofu",
-      "source_version": "9d6c8d0c",
-      "content_hash": "695a118938e4e78511cca49a82dc5ae06124d017deba3f0964a1751b58fa812d",
+      "source_version": "408fcf8c",
+      "content_hash": "30130321be3b07eaf0af320e8018dfc75a0b0e8c1ef882326fd67d80f646361d",
       "dossier_path": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "promoted_rules": [
@@ -215835,6 +215835,11 @@
           "number": 11412,
           "title": "test(symlib): fix testCompile argument count in functions_test.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11687,
+          "title": "Implement undocumented quirk about checks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215842,7 +215847,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T18:47:03.337Z",
+      "verified_at": "2026-12-02T03:34:50.821Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215884,10 +215889,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "repository": "opentofu/opentofu",
-      "source_version": "9d6c8d0c",
-      "content_hash": "8721451e20cb50c197e3d58bbe9a6a318e4bbdd8573fb74d84414df3d66e62d6",
+      "source_version": "408fcf8c",
+      "content_hash": "d159eed5914255ee5a7f836e7aa51e7f7abe2257bfd4ded009da8d025242aa57",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T18:47:04.047Z"
+      "persisted_at": "2026-12-02T03:34:51.794Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu",
@@ -215896,10 +215901,10 @@
       "relative_path": "08_VERIFICATION/opentofu-opentofu-verification-protocol-empirical-defect-shield-for-opentofu-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for opentofu/opentofu",
       "repository": "opentofu/opentofu",
-      "source_version": "9d6c8d0c",
-      "content_hash": "7a8d27863f4f81efd780aad5d76629757b48ce8cf7848d8631118ca1a6af827c",
+      "source_version": "408fcf8c",
+      "content_hash": "55cd5039be152b3d4bea9087f3a73357cbe9c476f410c2b75c775e9afdc89a83",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:47:04.304Z"
+      "persisted_at": "2026-12-02T03:34:52.047Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -235775,7 +235780,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
       "source_version": "hf-lilylilith-qi_2.1_anyangle",
-      "content_hash": "a86f571e0a9d323de11294902164587bc0b2c1d5c09004813a29c5174775e022",
+      "content_hash": "209724406660cd8d000cebaaf5c58d5207776f3ed2e1604906e587e35103e016",
       "dossier_path": "07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-lilylilith-qi_2.1_anyangle-learnings.md",
       "promoted_rules": [],
@@ -235784,7 +235789,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T18:37:11.366Z",
+      "verified_at": "2026-12-02T03:34:40.068Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235801,9 +235806,9 @@
       "title": "Research & Knowledge Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
       "repository": "lilylilith/QI_2.1_AnyAngle",
       "source_version": "hf-lilylilith-qi_2.1_anyangle",
-      "content_hash": "c7eb47cd97e1db0e63265e3ef7dd6c5b421acca453d308b904d1689a946482ac",
+      "content_hash": "3f0ec5e32dd6e0c6b60cb432ac873412a4edcf0e8a64f704cc2170fd1de5d2f4",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T18:37:12.029Z"
+      "persisted_at": "2026-12-02T03:34:40.721Z"
     },
     "learn-github-biomejs-biome": {
       "learning_id": "learn-github-biomejs-biome",
@@ -263165,8 +263170,8 @@
       "slug": "redisearch-redisearch",
       "platform": "github",
       "source_url": "https://github.com/RediSearch/RediSearch",
-      "source_version": "06e4a719",
-      "content_hash": "a5c168c539c1289c0325afb0f8a8f1f19875f5156205ee5bd3b0e15e1fa0cfb9",
+      "source_version": "8d8cdafb",
+      "content_hash": "c00d10f1cf3d03f95fc2c8539e13683e0fa0e850d8aefc7ebfad4189aa0b967f",
       "dossier_path": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
       "promoted_rules": [
@@ -263219,6 +263224,11 @@
           "number": 11416,
           "title": "[MOD-20696] Stop result buffering, reply loops and FT.HYBRID on memory pressure",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11688,
+          "title": "[MOD-21772] Cover positive overflow in numeric FILTER bounds",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263226,7 +263236,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T18:55:50.213Z",
+      "verified_at": "2026-12-02T03:34:56.744Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -282681,10 +282691,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "repository": "RediSearch/RediSearch",
-      "source_version": "06e4a719",
-      "content_hash": "97bc7c1b0f321965ddb79ff88cd63fc90e9f09e0cba1ba8964655d7440af8fcb",
+      "source_version": "8d8cdafb",
+      "content_hash": "4f72363d092b1002fb4686270bf469cebbb902937af0fcb08a2c091d28081904",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T18:55:51.000Z"
+      "persisted_at": "2026-12-02T03:34:57.731Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch",
@@ -282693,10 +282703,10 @@
       "relative_path": "08_VERIFICATION/redisearch-redisearch-verification-protocol-empirical-defect-shield-for-redisear.md",
       "title": "Verification Protocol: Empirical Defect Shield for RediSearch/RediSearch",
       "repository": "RediSearch/RediSearch",
-      "source_version": "06e4a719",
-      "content_hash": "576fb6553247cf85403c0b841d08a886bf1dd2244154ea1e02c8efe4407cf9c2",
+      "source_version": "8d8cdafb",
+      "content_hash": "3f7b0dd2d56bb3383776117a8c3836f0201ff1ca71321dd9fc2be78b6f7b6c23",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:55:51.259Z"
+      "persisted_at": "2026-12-02T03:34:57.981Z"
     },
     "learn-huggingface-autogluon-chronos-2": {
       "learning_id": "learn-huggingface-autogluon-chronos-2",
@@ -284294,9 +284304,9 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "554a0c501e75e93e91df5d22b0415358d8670dc07ca82691141d673c08ddf7e9",
+      "content_hash": "35c4c190943517475b44a404e81a347fb0256ae2d882e54d15ae40d6444d59aa",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T18:47:16.654Z"
+      "persisted_at": "2026-12-02T03:35:02.135Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings",
@@ -284306,9 +284316,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for opentofu-opentofu-learnings",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "3e9555792dbeff5f1fe08daa54b2b8cce8a592de8a93156b33dadbf7f7080263",
+      "content_hash": "d59b67574fc798a2ed8ac4a823f94747b149901a4c10305ea881b3b2afe99ad8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:47:16.847Z"
+      "persisted_at": "2026-12-02T03:35:02.459Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
@@ -302988,9 +302998,9 @@
       "title": "Research & Knowledge Intelligence: hf-lilylilith-qi_2.1_anyangle-learnings Core Invariants",
       "repository": "hf-lilylilith-qi_2.1_anyangle-learnings",
       "source_version": "HEAD",
-      "content_hash": "9767136000b021253606cd6421962a4c8ef281c7f493c97ce3542ea338ba8f30",
+      "content_hash": "c8736a80d0836b20f69994893a17d33308a52c8e7bb7807b0d6ef537f35e8661",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T18:37:25.851Z"
+      "persisted_at": "2026-12-02T03:35:04.339Z"
     },
     "rule-9332": {
       "learning_id": "rule-9332",
@@ -313316,9 +313326,9 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "95c52b919fa1a661da43a074ee792194f077e443ee7a8e4e0de4f575d802287a",
+      "content_hash": "7dd985991a489ad09ffe3e6ced07d60d03d92d3226a128b50b5c8c54b6556932",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T02:50:20.696Z"
+      "persisted_at": "2026-12-02T03:35:03.432Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-redisearch-redisearch-learning",
@@ -313328,9 +313338,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for redisearch-redisearch-learnings",
       "repository": "redisearch-redisearch-learnings",
       "source_version": "HEAD",
-      "content_hash": "55b4564b09e562f5a9b388d81ef9643c232bbd6a386489f4add784e7d4f2fe82",
+      "content_hash": "5378440bd2769b5a2b5f736b94001163bca85fccd40bf8ea89b33643ca60157c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T02:50:20.889Z"
+      "persisted_at": "2026-12-02T03:35:03.680Z"
     },
     "rule-9566": {
       "learning_id": "rule-9566",
@@ -397775,6 +397785,58 @@
       "content_hash": "2d5d51f86fc174436ecb5c6b90966a6d33959b7cf9cf5e56286d6c10dee069c9",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T03:25:15.670Z"
+    },
+    "rule-11687": {
+      "learning_id": "rule-11687",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11687,
+      "title": "Implement undocumented quirk about checks",
+      "source_url": "https://github.com/opentofu/opentofu",
+      "source_version": "408fcf8c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T03:34:50.821Z"
+    },
+    "candidate_directive-implement-undocumented-quirk-about-checks": {
+      "item_id": "candidate_directive-implement-undocumented-quirk-about-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OOF5-implement-undocumented-quirk-about-checks.md",
+      "title": "Implement undocumented quirk about checks",
+      "repository": "opentofu-opentofu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "defc7299e2e247754e9071d59e2774c71ddfaf78be6fdcd152b1ad097507a64d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T03:35:01.794Z"
+    },
+    "rule-11688": {
+      "learning_id": "rule-11688",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11688,
+      "title": "[MOD-21772] Cover positive overflow in numeric FILTER bounds",
+      "source_url": "https://github.com/RediSearch/RediSearch",
+      "source_version": "8d8cdafb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T03:34:56.744Z"
+    },
+    "candidate_directive-mod-21772-cover-positive-overflow-in-numeric-filter-bounds": {
+      "item_id": "candidate_directive-mod-21772-cover-positive-overflow-in-numeric-filter-bounds",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OPH4-mod-21772-cover-positive-overflow-in-numeric-filter-bounds.md",
+      "title": "[MOD-21772] Cover positive overflow in numeric FILTER bounds",
+      "repository": "redisearch-redisearch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "554587fc8d8aedab1fd837452ff1f6f8a089ebb5d7e3d4fd5c4741e076f3ed34",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T03:35:03.165Z"
     }
   },
   "ai-builder-brain": {

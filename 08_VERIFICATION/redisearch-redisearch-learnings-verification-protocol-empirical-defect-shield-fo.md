@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T02:50:20.380Z",
+  "timestamp": "2026-12-02T03:35:03.018Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-redisearch-redisearch-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [redisearch-redisearch-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T02:50:20.380Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T03:35:03.018Z`  
 > **Learning ID**: `LEARN-EVO-redisearch-redisearch-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `14a608df`  
+> **Source Version**: `8d8cdafb`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T02:50:15.515Z  
+> **Timestamp**: 2026-12-02T03:34:55.630Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T02:50:15.400Z  
+> **Harvest Timestamp**: 2026-12-02T03:34:55.625Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -101,6 +101,11 @@ export interface CheckResult extends Check {
   problem?: string;
   /** Markdown saved with the candidate's evidence and included in its PR. */
   report?: string;
+  /**
+   * The statistic a benchmark judge gates on, per benchmark, lower meaning faster; what a
+   * performance claim is measured by.
+   */
+  measurements?: Record<string, number>;
 }
 
 /** Where checks and trials run: the checkout, a directory for their logs, and the claim's signal and environment. */
@@ -125,6 +130,7 @@ export const readLog = async (path: string) =>
  */
 export async function runChecks(run: CheckEnv, checks: Check[]): Promise<CheckResult[]> {
   const results: CheckResult[] = [];
+  const { root, plan } = run;
   for (const [index, check] of checks.entries()) {
     const log = join(run.dir, `check-${index}-${check.kind}.log`);
     const started = Date.now();
@@ -135,12 +141,7 @@ export async function runChecks(run: CheckEnv, checks: Check[]): Promise<CheckRe
         ? { problem: 'timed out' }
         : exitCode !== 0
           ? { problem: `exited ${exitCode}` }
-          : await run.judges[check.kind]?.({
-              check: result,
-              log: await readLog(log),
-              root: run.root,
-              plan: run.plan,
-            });
+          : await run.judges[check.kind]?.({ check: result, log: await readLog(log), root, plan });
     Object.assign(result, verdict);
     run.debug(`check \`${check.command}\` ${result.problem ?? 'passed'} in ${result.ms}ms: ${log}`);
     results.push(result);
@@ -231,6 +232,7 @@ export function toFinding(
     verdict: string;
     proof?: string;
     repro?: Repro;
+    deletion?: string;
     link?: string;
   },
 ): NewFinding {
@@ -246,6 +248,8 @@ export function toFinding(
       .filter(Boolean)
       .join('\n'),
     repro: o.repro,
+    deletion: o.deletion,
+    reviewer: { label: r.label, thread: r.thread },
     links: o.link ? [o.link] : [],
   };
 }
@@ -256,9 +260,10 @@ interface Trial {
   outcome: string;
   proof?: string;
 }
+const no = (outcome: string): Trial => ({ confirmed: false, outcome });
 
 /** Applies a patch, runs `checks` with it, and takes it out again; a string if it does not apply. */
-async function withPatch(
+export async function withPatch(
   run: CheckEnv,
   patch: string,
   checks: Check[],
@@ -298,24 +303,17 @@ async function confirmReproduction(
 ): Promise<Trial> {
   const files = parseDiff(repro.patch).map((f) => f.path);
   if (!files.includes(repro.path) || files.some((f) => rules.classify(f) !== 'test'))
-    return {
-      confirmed: false,
-      outcome: `its patch must add ${repro.path} and touch only test sources`,
-    };
+    return no(`its patch must add ${repro.path} and touch only test sources`);
   if (!rules.isTestCommand(repro.command))
-    return { confirmed: false, outcome: `its command must be one of ${runnerList(rules)}` };
+    return no(`its command must be one of ${runnerList(rules)}`);
   const [before] = await runChecks(run, [{ kind: `repro-${n}-before`, command: repro.command }]);
-  if (before.exitCode !== 0)
-    return { confirmed: false, outcome: `its command fails without the test (${before.log})` };
+  if (before.exitCode !== 0) return no(`its command fails without the test (${before.log})`);
   const after = await runReproduction(run, repro, `repro-${n}`);
-  if (typeof after === 'string') return { confirmed: false, outcome: after };
-  if (after.exitCode === null) return { confirmed: false, outcome: 'its command timed out' };
-  if (after.exitCode === 0) return { confirmed: false, outcome: 'its test passes' };
+  if (typeof after === 'string') return no(after);
+  if (after.exitCode === null) return no('its command timed out');
+  if (after.exitCode === 0) return no('its test passes');
   if (!(await readLog(after.log)).includes(repro.test))
-    return {
-      confirmed: false,
-      outcome: `its command fails, but its log never names ${repro.test}`,
-    };
+    return no(`its command fails, but its log never names ${repro.test}`);
   return {
     confirmed: true,
     outcome: `reproduced: \`${repro.command}\` exits ${after.exitCode} (${after.log})`,
@@ -334,14 +332,10 @@ export async function deletesTests(
   read: (path: string) => Promise<string>,
 ) {
   for (const f of parseDiff(patch)) {
-    if (
-      rules.classify(f.path) === 'test' ||
-      f.added.some((line) => rules.disabledTestPattern.test(line))
-    )
+    if (rules.classify(f.path) === 'test' || f.added.some((l) => rules.disabledTestPattern.test(l)))
       return true;
     const text = await read(f.path).catch(() => '');
-    const production = rules.stripTests?.(f.path, text);
-    if (production === undefined) continue;
+    const production = rules.stripTests?.(f.path, text) ?? text;
     if (f.removed.some((line) => line.trim() && text.includes(line) && !production.includes(line)))
       return true;
   }
@@ -359,20 +353,40 @@ async function confirmDeletion(
   const net = parseDiff(patch).reduce((sum, f) => sum + f.removed.length - f.added.length, 0);
   const read = (path: string) => readFile(join(run.root, path), 'utf8');
   if (net <= 0 || (await deletesTests(rules, patch, read)))
-    return { confirmed: false, outcome: 'its patch must remove more than it adds, outside tests' };
-  const results = await withPatch(
-    run,
-    patch,
-    tests.map((c) => ({ ...c, kind: `${c.kind}-deletion-${n}` })),
-  );
-  if (typeof results === 'string') return { confirmed: false, outcome: results };
+    return no('its patch must remove more than it adds, outside tests');
+  const checks = tests.map((c) => ({ ...c, kind: `${c.kind}-deletion-${n}` }));
+  const results = await withPatch(run, patch, checks);
+  if (typeof results === 'string') return no(results);
   const failed = results.find((r) => r.problem);
-  if (failed) return { confirmed: false, outcome: `\`${failed.command}\` fails without it` };
+  if (failed) return no(`\`${failed.command}\` fails without it`);
   return {
     confirmed: true,
     outcome: `every test check passes without it (−${net} lines)`,
     proof: `Deletion:\n${patch}`,
   };
+}
+
+/**
+ * The proposals of `r` with a location and a scenario whose references hold, and that cite
+ * something unless they may be `uncited`; the rest are dropped.
+ */
+async function heldProposals(
+  root: string,
+  r: Review,
+  debug: (message: string) => void,
+  refs: 'cited' | 'uncited',
+): Promise<Proposal[]> {
+  const held = [];
+  for (const p of r.proposals) {
+    const problems = !(typeof p.location === 'string' && p.location && p.scenario)
+      ? ['it has no location or scenario']
+      : refs === 'cited' && !p.refs.length
+        ? ['it cites nothing']
+        : await checkRefs(root, p.refs);
+    if (problems.length) debug(`${r.label}: dropped ${p.location}: ${problems.join('; ')}`);
+    else held.push(p);
+  }
+  return held;
 }
 
 /**
@@ -391,16 +405,7 @@ export async function confirmProposals(
   let n = 0;
   let deletions = 0;
   for (const r of reviews)
-    for (const p of r.proposals) {
-      const problems = !(typeof p.location === 'string' && p.location && p.scenario)
-        ? ['it has no location or scenario']
-        : p.refs.length
-          ? await checkRefs(run.root, p.refs)
-          : ['it cites nothing'];
-      if (problems.length) {
-        run.debug(`${r.label}: dropped ${p.location}: ${problems.join('; ')}`);
-        continue;
-      }
+    for (const p of await heldProposals(run.root, r, run.debug, 'cited')) {
       const id = await resolveLocation(run.root, p.location);
       const earlier = kept.get(id);
       if (earlier !== undefined && findings[earlier].blocking) continue;
@@ -419,6 +424,7 @@ export async function confirmProposals(
         ...{ stage: o.stage, candidate: o.candidate, blocking, verdict },
         proof: result?.confirmed ? result.proof : undefined,
         repro: result?.confirmed ? p.repro : undefined,
+        deletion: result?.confirmed && !p.repro ? p.deletion?.patch : undefined,
         link: r.thread && o.link(r.thread),
       });
       if (earlier === undefined) kept.set(id, findings.push(finding) - 1);
@@ -427,6 +433,16 @@ export async function confirmProposals(
   return findings;
 }
 
+/**
+ * Whether keeping code is faster than deleting it: every measurement with it below every one
+ * without, or the reverse. Overlapping measurements are inconclusive, however their means fall.
+ */
+export function performanceVerdict(
+  kept: number[],
+  removed: number[],
+): 'faster' | 'slower' | 'inconclusive' {
+  if (Math.max(...kept) < Math.min(...removed)) return 'faster';
+  i
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/diff.ts`
@@ -448,6 +464,11 @@ import { hash } from './job.ts';
 import type { Profile } from './ports.ts';
 
 const GIT_FILE = 'diff --git ';
+const SIZE_NOTES = {
+  M: 'Every line costs a reviewer attention; before claiming again, delete what the port does not need.',
+  L: 'Reviewers will push back on a stage this big. Stop adding: cut first, and question every file the stage touches.',
+  XL: 'Too large to review: the stage cannot be admitted until it adds at most 1000 lines.',
+};
 
 export interface FileChange {
   path: string;
@@ -469,27 +490,21 @@ export function parseDiff(diff: string): FileChange[] {
   const lines = diff.split('\n');
   const fromGit = lines.some((line) => line.startsWith(GIT_FILE));
   const clean = (path: string) => path.replace(/^[ab]\//, '');
-  let file: FileChange | undefined;
+  const start = (path: string) => files.push({ path: clean(path), added: [], removed: [] });
   let inHeader = false;
-  const start = (path: string) => {
-    file = { path: clean(path), added: [], removed: [] };
-    files.push(file);
-  };
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    const file = files.at(-1);
+    const mayBeHeader = !fromGit || inHeader;
     if (fromGit && line.startsWith(GIT_FILE)) {
       // Both sides name the same path, `a/<path> b/<path>`, unless the file was renamed, when a
       // `rename to` or `+++` line below names it.
       const sides = line.slice(GIT_FILE.length);
       start(sides.slice(0, (sides.length - 1) / 2));
       inHeader = true;
-    } else if (fromGit && inHeader && line.startsWith('rename to ')) {
+    } else if (inHeader && line.startsWith('rename to ')) {
       file!.path = line.slice('rename to '.length);
-    } else if (
-      (!fromGit || inHeader) &&
-      line.startsWith('--- ') &&
-      lines[i + 1]?.startsWith('+++ ')
-    ) {
+    } else if (mayBeHeader && line.startsWith('--- ') && lines[i + 1]?.startsWith('+++ ')) {
       const [from, to] = [line, lines[++i]].map((l) => l.slice(4).split('\t')[0].trim());
       const path = to === '/dev/null' ? from : to;
       if (fromGit) file!.path = clean(path);
@@ -531,11 +546,10 @@ export function measureSize(
     if (path.endsWith('.md') || path.endsWith('.gitignore')) continue;
     size.lines += added.length;
     size.files++;
-    const kind = profile.classify(path);
-    if (kind === 'test' || kind === 'generated') continue;
+    if (['test', 'generated'].includes(profile.classify(path))) continue;
     const [before, after] = (texts ?? []).map((t) => profile.stripTests?.(path, t ?? ''));
     size.code +=
-      texts && before !== undefined && after !== undefined
+      before !== undefined && after !== undefined
         ? lines(after) - lines(before)
         : added.length - removed.length;
   }
@@ -548,30 +562,14 @@ export function measureSize(
  */
 export function sizeClass(lines: number): { label: string; note: string } | undefined {
   if (lines <= 250) return;
-  if (lines <= 500)
-    return {
-      label: 'M',
-      note: 'Every line costs a reviewer attention; before claiming again, delete what the port does not need.',
-    };
-  if (lines <= 1000)
-    return {
-      label: 'L',
-      note: 'Reviewers will push back on a stage this big. Stop adding: cut first, and question every file the stage touches.',
-    };
-  return {
-    label: 'XL',
-    note: 'Too large to review: the stage cannot be admitted until it adds at most 1000 lines.',
-  };
+  const label = lines <= 500 ? 'M' : lines <= 1000 ? 'L' : 'XL';
+  return { label, note: SIZE_NOTES[label] };
 }
 
 /** Files changed only in blank lines; other whitespace may matter, in a string or in Python. */
 export function blankOnlyFiles(files: FileChange[]): string[] {
-  return files
-    .filter((f) => {
-      const lines = [...f.added, ...f.removed];
-      return lines.length && lines.every((line) => !line.trim());
-    })
-    .map((f) => f.path);
+  const blank = (lines: string[]) => lines.length && lines.every((line) => !line.trim());
+  return files.filter((f) => blank([...f.added, ...f.removed])).map((f) => f.path);
 }
 
 /** The files that lie outside every one of `paths`, each a file or a directory. */
@@ -599,38 +597,50 @@ export function filesOutside(files: string[], paths: string[]): string[] {
  * The worker drives it through the operations: it records a plan, then claims each stage with a
  * committed revision. A claim passes the gates, which cost nothing, then pays for an assessment
  * (checks, then reviewers) unless passing evidence for the same revision exists. A stage nothing
- * holds back is admitted: its PR is published, and the worker that started on it hands the job to
- * a fresh worker for the next stage. Everything left to do is a finding; forge feedback becomes
- * findings at the start of every turn. After each turn the engine decides whether the worker
- * continues on its own. Once every stage is admitted and nothing is outstanding, a retrospective
- * finishes the job.
+ * holds back is admitted and its PR published. One worker thread owns the job from the plan to the
+ * retrospective, so what it learned in one stage stays with it in the next. Everything left to do
+ * is a finding; forge feedback becomes findings at the start of every turn. After each turn the
+ * engine decides whether the worker continues on its own. Once every stage is admitted and nothing
+ * is outstanding, a retrospective finishes the job.
  *
- * The sections below follow that story: operations, turns, claiming, publishing and handing on,
- * feedback, and the messages the worker reads.
+ * The sections below follow that story: operations, turns, claiming, publishing, feedback, and the
+ * messages the worker reads.
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { readLog, runChecks, testRan, type CheckEnv, type CheckResult } from './checks.ts';
-import { confirmProposals, runReproduction } from './confirm.ts';
+import {
+  confirmProposals,
+  performanceVerdict,
+  planFindings,
+  runReproduction,
+  withPatch,
+} from './confirm.ts';
 import { diffStat, parseDiff, patchId, sizeClass, type Size } from './diff.ts';
 import { checkClaim } from './gates.ts';
 import {
   addFindings,
+  awaitsRuling,
   blocksAdmission,
   budget,
   closeFinding,
   done,
+  evidenceKey,
   formatFindings,
   hash,
   isAdmitted,
+  needsApproval,
   newState,
   outstanding,
   passed,
   previousStage,
+  proposeDismissal,
+  settleDispute,
   unchanged,
   progressMark,
   replaceFindings,
   repliesDue,
+  repliesOwed,
   RETRO,
   reviewedEvidence,
   runReport,
@@ -639,18 +649,28 @@ import {
   TARGETS,
   validateRetro,
   type Evidence,
+  type FileRef,
+  type Finding,
+  type Measurement,
   type NewFinding,
   type Retro,
   type State,
 } from './job.ts';
-import { citedTests, describePlan, pullRequest, validatePlan, type Plan } from './plan.ts';
+import { citedTests, pullRequest, validatePlan, type Plan } from './plan.ts';
 import type { Forge, Host, Profile, Stage, Vcs } from './ports.ts';
 import { checkRefs } from './refs.ts';
-import { reviewStage, type Review } from './review.ts';
+import { disputeBrief, parseVerdict, reviewPlan, reviewStage, type Review } from './review.ts';
 import { stateFile } from './state-file.ts';
 
 /** How long one assessment's checks and reviewers may take. */
 const ASSESSMENT_MINUTES = 90;
+/** How long a reviewer may take to decide a disputed finding. */
+const DISPUTE_MINUTES = 20;
+/** Runs of a disputed benchmark with the code, and as many with its deletion. */
+const MEASUREMENT_ROUNDS = 3;
+/** A no-change reason that rests on speed, which then needs a measurement. */
+const PERFORMANCE_CLAIM =
+  /\b(perf(ormance)?|fast(er)?|speed(s|up)?|slow(er|down)?|vectori[sz]\w*|simd|hot ?path|benchmark\w*|latency|throughput|cache)\b/i;
 
 const REF_SCHEMA = {
   type: 'object',
@@ -669,10 +689,7 @@ const RETRO_SCHEMA = Object.fromEntries(
         type: 'object',
         properties: {
           ...Object.fromEntries(
-            fields.map((f) => [
-              f,
-              f === 'target' ? { type: 'string', enum: TARGETS } : { type: 'string' },
-            ]),
+            fields.map((f) => [f, { type: 'string', ...(f === 'target' && { enum: TARGETS }) }]),
           ),
           evidence: EVIDENCE_SCHEMA,
         },
@@ -735,35 +752,39 @@ export function engine<X extends object>(o: EngineOptions<X>) {
   const operations: Operation[] = [
     {
       name: 'plan',
-      description: `Record or amend the plan ${policy} describe. Amending invalidates every admission and keeps the budget.`,
+      description: `Record or amend the plan ${policy} describe. Blocks while reviewers challenge its design, whose findings it returns. Amending invalidates every admission and keeps the budget.`,
       schema: { type: 'object', properties: { plan: { type: 'object' } }, required: ['plan'] },
-      run: (input, thread) =>
+      run: (input, thread, signal) =>
         enqueue(tool('plan'), async () => {
           const plan = input.plan as Plan<X>;
+          const recorded = await load();
+          if (recorded && recorded.job.owner !== thread)
+            throw new Error('Another thread owns the job');
           const errors = validatePlan(plan, profile);
+          let base = '';
           if (!errors.length) {
             inStageOrder(plan);
             const branches = stages.map((s) => `${plan.branchPrefix}-${s}`);
-            const forge = o.forge(plan.repository);
-            errors.push(...(await forge.checkRemote({ remote: plan.remote, branches })));
-            const base = await vcs.fetchBranch(plan.remote, plan.baseBranch);
+            const remote = { remote: plan.remote, branches, fresh: !recorded };
+            errors.push(...(await o.forge(plan.repository).checkRemote(remote)));
+            base = await vcs.fetchBranch(plan.remote, plan.baseBranch);
             errors.push(...((await profile.checkPlan?.(plan, { root, vcs, base })) ?? []));
           }
           if (errors.length) throw new Error(errors.join('\n'));
-          const state = (await load()) ?? newState(thread, plan);
-          if (state.job.owner !== thread) throw new Error('Another thread owns the job');
+          const state = recorded ?? newState(thread, plan);
           const where = (p: Plan) => [p.repository, p.remote, p.baseBranch, p.branchPrefix];
-          if (
-            Object.keys(state.job.prs).length &&
-            hash(where(state.job.plan)) !== hash(where(plan))
-          )
+          const moved = hash(where(state.job.plan)) !== hash(where(plan));
+          if (Object.keys(state.job.prs).length && moved)
             throw new Error(
               'The stage PRs are open: repository, remote, baseBranch and branchPrefix are fixed',
             );
           state.job.plan = plan;
           state.job.planHash = hash(plan);
+          // Recording the same plan again only reviews it if it never was, as for an older job.
+          if (state.job.planReviewed !== state.job.planHash)
+            await reviewDesign(state, base, signal);
           await save(state);
-          return `${follow}. ${summary(state)}`;
+          return newFindingsMessage(state, `${follow}. ${summary(state)}`);
         }),
     },
     {
@@ -799,7 +820,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
     {
       name: 'close',
       description:
-        'Close a reviewer finding or review comment: fixed, or no-change with the reason it does not apply, citing the files, lines or tests that show it. Failed checks and CI close themselves.',
+        "Close a reviewer finding or review comment: fixed, or no-change with the reason it does not apply, citing the files, lines or tests that show it. A no-change of a confirmed reviewer finding blocks while its reviewer decides; if the reviewer rejects it, the finding waits for a human's ruling. Failed checks and CI close themselves.",
       schema: {
         type: 'object',
         properties: {
@@ -808,29 +829,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
           reason: {
             type: 'string',
             description:
-              'Required for no-change and review threads, where it is the reply: one plain line of at most 280 characters.',
-          },
-          evidence: { type: 'array', items: { ...REF_SCHEMA, required: ['path'] } },
-        },
-        required: ['id', 'resolution', 'evidence'],
-      },
-      run: (input, thread) =>
-        withOwnedJob(`${tool('close')} ${input.id} ${input.resolution}`, thread, async (state) => {
-          const { id, resolution, reason, evidence } = input as any;
-          const problems = await checkRefs(root, evidence);
-          if (problems.length)
-            throw new Error(`The evidence does not hold:\n- ${problems.join('\n- ')}`);
-          const finding = closeFinding(state, id, resolution, reason, evidence);
-          // The admitted candidate does not contain the fix, so the stage must be claimed again.
-          if (resolution === 'fixed') delete state.job.admitted[finding.stage];
-          // A no-change answer goes out now; a fix is answered when it is published.
-          if (resolution === 'no-change') await postReplies(state);
-          return `Closed ${id}. ${outstanding(state).length} outstanding.`;
-        }),
-    },
-    {
-      name: 'retro',
-      description: `Once every stage is admitted, nothing is outstanding and CI is green, record the postmort
+              'Required for no-change and review threads, where it is the reply: one plain line of at most 
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/gates.ts`
@@ -896,12 +895,12 @@ export async function checkClaim<X extends object>(o: {
 }): Promise<{ problems: string[]; size: Size }> {
   const { root, vcs, profile, state, stage, base, candidate } = o;
   const { plan } = state.job;
-  const generated = (path: string) => profile.classify(path) === 'generated';
   const files = parseDiff(await vcs.diff(base, candidate));
+  const own = files.filter((f) => profile.classify(f.path) !== 'generated');
   const { paths } = plan.stages[stage];
   // Without rename detection a moved file names both its paths, so neither escapes the scope.
   const stray = filesOutside(
-    files.map((f) => f.path).filter((f) => !generated(f)),
+    own.map((f) => f.path),
     paths,
   );
   if (stray.length)
@@ -912,9 +911,7 @@ export async function checkClaim<X extends object>(o: {
   for (const f of files)
     f.texts = [await vcs.readFileAt(base, f.path), await vcs.readFileAt(candidate, f.path)];
   const size = measureSize(files, profile);
-  const problems = blankOnlyFiles(files.filter((f) => !generated(f.path))).map(
-    (path) => `${path} changes only blank lines; restore it`,
-  );
+  const problems = blankOnlyFiles(own).map((p) => `${p} changes only blank lines; restore it`);
   const tooBig = sizeClass(size.lines);
   if (tooBig?.label === 'XL') problems.push(`it adds ${size.lines} lines: ${tooBig.note}`);
   // Once reviewed, a stage's code may not grow: a fix pays for itself in deleted code.
@@ -932,8 +929,6 @@ export async function checkClaim<X extends object>(o: {
   problems.push(
     ...(await checkRefs(root, tests)),
     ...(await missingFixes(vcs, state, stage, candidate)),
-  );
-  problems.push(
     ...((await profile.checkClaim?.({ root, vcs, plan, stage, base, candidate, files })) ?? []),
   );
   return { problems, size };
@@ -1003,10 +998,8 @@ export function gitVcs(root: string): Vcs {
       return sh(['rev-parse', 'HEAD']);
     },
     resolveRevision: (revision) => sh(['rev-parse', '--verify', `${revision}^{commit}`]),
-    async fetchBranch(remote, branch) {
-      await sh(['fetch', remote, branch]);
-      return sh(['rev-parse', 'FETCH_HEAD']);
-    },
+    fetchBranch: (remote, branch) =>
+      sh(['fetch', remote, branch]).then(() => sh(['rev-parse', 'FETCH_HEAD'])),
     mergeBase: (a, b) => sh(['merge-base', a, b]),
     diff: (from, to, o) =>
       sh([
@@ -1052,15 +1045,7 @@ import type { Forge, Stage } from './ports.ts';
 import { git, trackInJj } from './git.ts';
 
 // STALE is a check GitHub gave up on: it never passed.
-const FAILED = [
-  'FAILURE',
-  'ERROR',
-  'TIMED_OUT',
-  'CANCELLED',
-  'ACTION_REQUIRED',
-  'STARTUP_FAILURE',
-  'STALE',
-];
+const FAILED = 'FAILURE ERROR TIMED_OUT CANCELLED ACTION_REQUIRED STARTUP_FAILURE STALE'.split(' ');
 
 /** The start of a GitHub remote URL, before the repository: HTTPS, SSH or scp-style. */
 const REMOTE =
@@ -1104,22 +1089,24 @@ function trimComment(body: string, max = 1500): string {
 
 /** Selects credentials with repository access before any write can be attempted. */
 async function githubClient(cwd: string, owner: string, repo: string): Promise<Octokit> {
+  const verified = async (auth: string) => {
+    const client = new Octokit({ auth });
+    await client.rest.repos.get({ owner, repo });
+    return client;
+  };
   const env = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN;
   const fill = env
     ? ''
     : await git(cwd, ['credential', 'fill'], 'protocol=https\nhost=github.com\n\n').catch(() => '');
   const token = env || fill.match(/^password=(.*)$/m)?.[1];
   let denied: unknown;
-  if (token) {
-    const client = new Octokit({ auth: token });
+  if (token)
     try {
-      await client.rest.repos.get({ owner, repo });
-      return client;
+      return await verified(token);
     } catch (error) {
       if (![401, 403, 404].includes((error as { status?: number }).status ?? 0)) throw error;
       denied = error;
     }
-  }
   const auth = await execa('gh', ['auth', 'token', '--hostname', 'github.com'], {
     cwd,
     // Environment tokens override gh's stored login, which may have broader repository access.
@@ -1132,9 +1119,7 @@ async function githubClient(cwd: string, owner: string, repo: string): Promise<O
       denied ??
       new Error('No GitHub credentials available; run gh auth login or connect the GitHub App.')
     );
-  const client = new Octokit({ auth });
-  await client.rest.repos.get({ owner, repo });
-  return client;
+  return verified(auth);
 }
 
 /**
@@ -1158,20 +1143,22 @@ export function readFeedback(
     title: string,
     body: string,
     url: string,
-  ): NewFinding => ({
-    ...{ source, key, title, body, stage, revision: pr.headRefOid },
-    ...{ blocking: true, links: [url] },
-  });
+  ) => ({ source, key, title, body, stage, revision: pr.headRefOid, blocking: true, links: [url] });
   // A PR closed unmerged, or one whose head moved past what the job published, no longer carries
-  // the assessed candidate, so its CI says nothing about it. Its comments are still heard.
-  const failed = (title: string, body: string) => finding('ci', `ci:${stage}`, title, body, pr.url);
+  // the assessed candidate, so its CI says nothing about it. Its comments are still heard. The
+  // finding is raised against the published head: it is about that head, not an older one whose
+  // CI a newer publication has yet to replace.
+  const failed = (title: string, body: string, url = pr.url): NewFinding => ({
+    ...finding('ci', `ci:${stage}`, title, body, url),
+    revision: head ?? pr.headRefOid,
+  });
   const stale =
     pr.state === 'CLOSED'
       ? failed(`PR #${number} was closed without merging`, 'Reopen it or publish the stage again.')
       : head && pr.headRefOid !== head
         ? failed(
             `PR #${number} head is ${pr.headRefOid.slice(0, 10)}, not the published ${head.slice(0, 10)}`,
-            'Something else pushed to its branch; claim the stage again.',
+            `Something else pushed ${pr.headRefOid.slice(0, 10)} to its branch; claim the stage again.`,
           )
         : undefined;
 
@@ -1184,67 +1171,46 @@ export function readFeedback(
     const body = thread.map((c: any) => `${c.author?.login}: ${trimComment(c.body)}`).join('\n');
     // Keyed by content, not ID: a stacked PR repeats its ancestors' comments, on other lines. Two
     // threads on one PR with the same text are still two.
-    let key = `comment:${hash(
-      t.path,
-      thread.filter((c: any) => !ours(c)).map((c: any) => c.body),
-    )}`;
+    const theirs = thread.filter((c: any) => !ours(c)).map((c: any) => c.body);
+    let key = `comment:${hash(t.path, theirs)}`;
     if (keys.has(key)) key = `${key}:${t.id}`;
     keys.add(key);
-    findings.push({
-      ...finding(
-        'comment',
-        key,
-        `review comment on PR #${number} · ${t.path}:${t.line}`,
-        body,
-        last.url,
-      ),
-      // GitHub takes replies only to a thread's first comment.
-      replies: [{ pr: number, comment: t.root.nodes[0].databaseId, thread: t.id }],
-    });
+    const title = `review comment on PR #${number} · ${t.path}:${t.line}`;
+    // GitHub takes replies only to a thread's first comment.
+    const replies = [{ pr: number, comment: t.root.nodes[0].databaseId, thread: t.id }];
+    findings.push({ ...finding('comment', key, title, body, last.url), replies });
   }
   // People are always heard. Bots are heard in review threads only: their review bodies summarize
   // those threads, and their conversation comments are reports CI already covers. The body is part
   // of the key, so an edited comment is a new finding.
   const human = (c: any) => c.body.trim() && !ours(c) && c.author?.__typename !== 'Bot';
-  for (const [kind, nodes] of [
-    ['review', pr.reviews.nodes],
-    ['comment', pr.comments.nodes],
-  ] as const)
-    for (const c of nodes.filter(human))
-      findings.push(
-        finding(
-          'comment',
-          `${kind}:${c.databaseId}:${hash(c.body)}`,
-          `${kind} by ${c.author?.login} on PR #${number}`,
-          trimComment(c.body),
-          c.url,
-        ),
-      );
+  for (const kind of ['review', 'comment'])
+    for (const c of pr[`${kind}s`].nodes.filter(human)) {
+      const key = `${kind}:${c.databaseId}:${hash(c.body)}`;
+      const title = `${kind} by ${c.author?.login} on PR #${number}`;
+      findings.push(finding('comment', key, title, trimComment(c.body), c.url));
+    }
 
   if (stale) return { findings: [...findings, stale], pending: false };
 
   // The gate reports after the slowest check, so until then a failed check is reported at once
   // under the gate; once it reports, only an explicit success passes.
-  const runs = (pr.commits.nodes[0]?.commit.statusCheckRollup?.contexts.nodes ?? []).map(
-    (c: any) => ({
-      name: c.name ?? c.context,
-      result: c.conclusion ?? c.state,
-      url: c.detailsUrl ?? c.targetUrl,
-    }),
-  );
+  const contexts = pr.commits.nodes[0]?.commit.statusCheckRollup?.contexts.nodes ?? [];
+  const runs = contexts.map((c: any) => ({
+    name: c.name ?? c.context,
+    result: c.conclusion ?? c.state,
+    url: c.detailsUrl ?? c.targetUrl,
+  }));
   const gate = runs.find((r: any) => r.name === ci.gate);
   const pending = !gate || gate.result == null || ['PENDING', 'EXPECTED'].includes(gate.result);
   const failures = runs.filter(
     (r: any) => r !== gate && FAILED.includes(r.result) && !ci.advisory.test(r.name),
   );
-  const failing = pending ? failures.length > 0 : gate.result !== 'SUCCESS';
   const list =
     failures.map((r: any) => `- ${r.name}: ${r.url}`).join('\n') || 'No failed check is listed.';
-  if (failing)
+  if (pending ? failures.length > 0 : gate.result !== 'SUCCESS')
     findings.push(
-      finding(
-        'ci',
-        `ci:${stage}`,
+      failed(
         `CI ${ci.gate} failed on PR #${number}`,
         `${list}\nRead the run log to find which stage the fix belongs in.`,
         gate?.url ?? failures[0]?.url ?? pr.url,
@@ -1263,7 +1229,7 @@ export function github(o: { root: string; repository: string; ci: CI }): Forge {
   const sh = (args: string[]) => git(root, args);
 
   return {
-    async checkRemote({ remote, branches }) {
+    async checkRemote({ remote, branches, fresh }) {
       const problems: string[] = [];
       const url = await sh(['remote', 'get-url', remote]).catch(() => '');
       const path = url.replace(REMOTE, '');
@@ -1276,17 +1242,13 @@ export function github(o: { root: string; repository: string; ci: CI }): Forge {
         await sh(['check-ref-format', '--branch', branch]).catch(() =>
           problems.push(`${branch} is not a valid branch name`),
         );
-      return problems;
-    },
-
-    async fetchFeedback({ stage, number, posted, head }) {
-      const octokit = await api();
-      const query = (after?: string) =>
-        octokit.graphql<any>(FEEDBACK, { owner, name: repo, number, after });
-      const data = await query();
-      // Only review threads are paged in full: they are where unresolved feedback lives.
-      const threads = data.repository.pullRequest.reviewThreads;
-      f
+      if (!fresh || problems.length) return problems;
+      const listed = await sh(['ls-remote', remote, ...branches.map((b) => `refs/heads/${b}`)]);
+      for (const ref of listed.split('\n').filter(Boolean))
+        problems.push(
+          `${ref.split('\t')[1].slice('refs/heads/'.length)} already exists on ${remote}: choose another branchPrefix or delete it`,
+        );
+      return problem
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/job.ts`
@@ -1328,9 +1290,8 @@ export interface State<X = {}> {
 }
 
 export interface Job<X = {}> {
+  /** The worker thread, which drives the job from its plan to its retrospective. */
   owner: string;
-  /** Worker threads that owned the job before {@link Job.owner}: one per stage handed on. */
-  former?: string[];
   plan: Plan<X>;
   /** Evidence and admissions hold only under the plan they were gathered under. */
   planHash: string;
@@ -1347,6 +1308,10 @@ export interface Job<X = {}> {
   posted: number[];
   /** A blocker the worker reported; its next claim clears it. */
   blocked?: string;
+  /** The {@link Job.planHash} the reviewers last reviewed; no stage is claimed before it is current. */
+  planReviewed?: string;
+  /** The threads that reviewed the plan, asked again about each amendment. */
+  planReviewers?: { reviewer: string; thread?: string }[];
   /** {@link progressMark} at the last automatic continuation. */
   continued?: string;
   retro?: Retro;
@@ -1383,10 +1348,11 @@ export interface Repro {
 }
 
 /**
- * Who closes a finding: the worker closes reviewer findings and review comments; failed checks and
- * CI close themselves once they pass.
+ * Who closes a finding: the worker closes reviewer findings, plan review findings and review
+ * comments; failed checks and CI close themselves once they pass. A plan finding also closes once
+ * the plan is amended and its reviewer no longer raises it.
  */
-export type FindingSource = 'review' | 'comment' | 'check' | 'ci';
+export type FindingSource = 'review' | 'plan' | 'comment' | 'check' | 'ci';
 
 export interface Finding {
   readonly id: string;
@@ -1401,6 +1367,12 @@ export interface Finding {
   readonly body: string;
   /** The failing test that reproduced it, which every later claim re-runs. */
   readonly repro?: Repro;
+  /** The deletion patch that confirmed it: every test check passed without the code. */
+  readonly deletion?: string;
+  /** The reviewer that raised it, whose thread decides a no-change of a confirmed finding. */
+  readonly reviewer?: { label: string; thread?: string };
+  /** The worker's no-change for a confirmed reviewer finding, until it is closed. */
+  dispute?: Dispute;
   links: string[];
   /** The forge comments to answer and threads to resolve; each is dropped once done. */
   replies?: { pr: number; comment?: number; thread?: string }[];
@@ -1411,9 +1383,48 @@ export interface Finding {
     resolution: 'fixed' | 'no-change' | 'passed' | 'superseded';
     reason?: string;
     evidence?: FileRef[];
+    /** Who accepted the no-change of a confirmed reviewer finding: its reviewer or a human. */
+    approvedBy?: string;
   };
 }
 export type NewFinding = Omit<Finding, 'id'>;
+
+/**
+ * A no-change the worker proposed for a confirmed reviewer finding. Its reviewer gets one
+ * exchange; when it rejects or cannot answer, a human rules, and the finding blocks until then.
+ */
+export interface Dispute {
+  reason: string;
+  evidence: FileRef[];
+  /** The plugin's measurement, when the reason is performance. */
+  performance?: Measurement;
+  /** Why a human must rule: the reviewer's rejection, or why it could not be asked. */
+  escalated?: string;
+  /** The human who ruled that the finding stands, so it must be fixed. */
+  upheld?: string;
+}
+
+/**
+ * A benchmark run alternately with the disputed code and with its confirmed deletion applied,
+ * each value the statistic the benchmark gate judges, lower meaning faster.
+ */
+export interface Measurement {
+  benchmark: string;
+  /** Where the benchmark's input is, which the author says reaches the disputed code. */
+  input: FileRef;
+  kept: number[];
+  removed: number[];
+  verdict: 'faster' | 'slower' | 'inconclusive';
+  logs: string[];
+}
+
+/** Whether a no-change needs its reviewer's or a human's approval: a confirmed reviewer finding. */
+export const needsApproval = (f: Finding) =>
+  (f.source === 'review' || f.source === 'plan') && f.blocking;
+
+/** Whether a finding waits for a human to rule on its dispute. */
+export const awaitsRuling = (f: Finding) =>
+  !f.closed && !!f.dispute?.escalated && !f.dispute.upheld;
 
 /** A postmortem about the next iteration: what went wrong, what to cut, what to change. */
 export interface Retro {
@@ -1466,10 +1477,8 @@ export const previousStage = (job: Job, stage: Stage): Stage | undefined =>
   stageOrder(job)[stageOrder(job).indexOf(stage) - 1];
 
 /** Whether the stage was admitted with nothing to change, as its base. */
-export function unchanged(job: Job, stage: Stage): boolean {
-  const admission = job.admitted[stage];
-  return !!admission && admission.candidate === admission.base;
-}
+export const unchanged = (job: Job, stage: Stage): boolean =>
+  !!job.admitted[stage] && job.admitted[stage].candidate === job.admitted[stage].base;
 
 /** A stage stays admitted while the plan and the admitted stage it was built on are unchanged. */
 export function isAdmitted(job: Job, stage: Stage): boolean {
@@ -1478,6 +1487,10 @@ export function isAdmitted(job: Job, stage: Stage): boolean {
   if (admission?.plan !== job.planHash) return false;
   return !prev || (isAdmitted(job, prev) && admission.base === job.admitted[prev]!.candidate);
 }
+
+/** The key of an assessment's evidence in {@link State.evidence}. */
+export const evidenceKey = (stage: Stage, o: { candidate: string; base: string; plan: string }) =>
+  `${stage}:${o.candidate}:${o.base}:${o.plan}`;
 
 export const passed = (evidence: Evidence) => evidence.checks.every((c) => !c.problem);
 
@@ -1488,66 +1501,7 @@ export const reviewedEvidence = (state: State, stage: Stage) =>
   );
 
 /**
- * The replies due on review threads: a no-change answer at once, a fix once its stage's PR moved
- * past the revision the finding was raised on, quoting the head that carries it.
- */
-export function repliesDue(state: State): { finding: Finding; reply: string }[] {
-  return Object.values(state.findings).flatMap((finding) => {
-    const { closed, replies, stage, revision } = finding;
-    if (!closed || !replies?.length) return [];
-    if (closed.resolution !== 'fixed') return [{ finding, reply: closed.reason! }];
-    const head = state.job.prs[stage]?.head;
-    return head && head !== revision
-      ? [{ finding, reply: `Fixed in ${head.slice(0, 10)}: ${closed.reason}` }]
-      : [];
-  });
-}
-
-export function outstanding(state: State): Finding[] {
-  const stages = stageOrder(state.job);
-  return Object.values(state.findings)
-    .filter((f) => !f.closed)
-    .sort((a, b) => stages.indexOf(a.stage) - stages.indexOf(b.stage) || seq(a) - seq(b));
-}
-
-/** CI runs only after publication, so its findings cannot hold back the admission that publishes. */
-export const blocksAdmission = (f: Finding, stage: Stage) =>
-  f.stage === stage && f.blocking && f.source !== 'ci';
-
-/** Every stage admitted, nothing outstanding and every reply posted: the retrospective is next. */
-export function done(state: State): boolean {
-  return (
-    stageOrder(state.job).every((s) => isAdmitted(state.job, s)) &&
-    !outstanding(state).length &&
-    !Object.values(state.findings).some((f) => f.closed && f.replies?.length)
-  );
-}
-
-const seq = (f: Finding) => Number(f.id.slice(1));
-
-function insert(state: State, finding: NewFinding) {
-  const id = `F${++state.job.created}`;
-  state.findings[id] = { id, ...finding };
-}
-
-/**
- * Adds findings whose key is new. A duplicate merges into the existing finding: an open one gains
- * its links, and either gains its replies, so a comment on two stacked PRs is answered on both.
- */
-export function addFindings(state: State, findings: NewFinding[]): void {
-  for (const finding of findings) {
-    const existing = Object.values(state.findings).find((f) => f.key === finding.key);
-    if (!existing) {
-      insert(state, finding);
-      continue;
-    }
-    // The same comment again on a PR it was answered on is new feedback, such as a regression.
-    const again = finding.replies?.find(
-      (r) => existing.closed && existing.answered?.includes(r.pr),
-    );
-    if (again) {
-      const key = `${finding.key}:${again.thread ?? again.comment}`;
-      if (!Object.values(state.findings).some((f) => f.key ==
+ * The replies due on review threads: a no-change answer at once, a fix once its stage
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/plan.ts`
@@ -1614,11 +1568,10 @@ export function citedTests(plan: Plan, stage: Stage): Test[] {
   );
 }
 
-function testErrors(t: Test | undefined, what: string, stages: readonly Stage[]): string[] {
-  return blank(t?.path) || blank(t?.name) || !stages.includes(t?.stage ?? '')
+const testErrors = (t: Test | undefined, what: string, stages: readonly Stage[]): string[] =>
+  blank(t?.path) || blank(t?.name) || !stages.includes(t?.stage ?? '')
     ? [`${what} needs a test: { path, name, stage }, stage one of ${stages.join(', ')}`]
     : [];
-}
 
 /** What is malformed in the parts of a plan every project has. */
 export function validatePlan(plan: Plan, profile: Pick<Profile, 'stages' | 'languages'>): string[] {
@@ -1667,12 +1620,9 @@ export function describeDivergences(plan: Plan, languages: Languages): string {
   const { from, to } = languages;
   if (!plan.divergences.length) return `None: the ${to} behaves like the ${from} everywhere.`;
   const [f, t] = sides(languages);
-  return plan.divergences
-    .map(
-      (d) =>
-        `- **${d.behavior}.** ${from}: ${d[f]} ${to}: ${d[t]} Why: ${d.why} Test: ${testName(d.test)}`,
-    )
-    .join('\n');
+  const item = (d: Divergence) =>
+    `- **${d.behavior}.** ${from}: ${d[f]} ${to}: ${d[t]} Why: ${d.why} Test: ${testName(d.test)}`;
+  return plan.divergences.map(item).join('\n');
 }
 
 /**
@@ -1765,10 +1715,13 @@ export interface Host {
   threadUrl(thread: string): string;
   /** The name the worker calls an operation by. */
   toolName(operation: string): string;
-  /** A thread under `parent`: a read-only reviewer when given `role`, a worker otherwise. */
-  startThread(o: { parent: string; labels: string[]; role?: string }): Promise<string>;
+  /** A read-only reviewer thread under the worker `parent`, told it is `role`. */
+  startReviewer(o: { parent: string; labels: string[]; role: string }): Promise<string>;
   sendMessage(thread: string, message: string): Promise<void>;
-  /** Sends `message` and waits for the reply; aborting `signal` cancels the thread's turn. */
+  /**
+   * Sends `message` and waits for the reply. When it fails, times out or `signal` aborts, the
+   * thread's turn is cancelled, so a retry never runs beside it.
+   */
   ask(
     thread: string,
     message: string,
@@ -1784,8 +1737,11 @@ export interface PR {
 
 /** Where the stage PRs open, for one repository. */
 export interface Forge {
-  /** What keeps the stage PRs from opening from `remote` on `branches`. */
-  checkRemote(o: { remote: string; branches: string[] }): Promise<string[]>;
+  /**
+   * What keeps the stage PRs from opening from `remote` on `branches`. For a `fresh` job that is
+   * also a branch that exists already, since publication never overwrites what it did not push.
+   */
+  checkRemote(o: { remote: string; branches: string[]; fresh: boolean }): Promise<string[]>;
   /** Pushes `candidate` to `branch` and opens the PR from it into `base`, or updates `existing`. */
   publish(o: {
     remote: string;
@@ -1842,7 +1798,9 @@ export type Judge<X = {}> = (o: {
   log: string;
   root: string;
   plan: Plan<X>;
-}) => Promise<Pick<CheckResult, 'problem' | 'report'>> | Pick<CheckResult, 'problem' | 'report'>;
+}) =>
+  | Promise<Pick<CheckResult, 'problem' | 'report' | 'measurements'>>
+  | Pick<CheckResult, 'problem' | 'report' | 'measurements'>;
 
 /** What a project brings: its stages, layout, rules, runners, judges, reviewers and hooks. */
 export interface Profile<X = {}> {
@@ -1878,6 +1836,8 @@ export interface Profile<X = {}> {
     candidate: string;
     files: FileChange[];
   }): Promise<string[]>;
+  /** What reviewers of a stage must look at in its diff that the core does not know. */
+  describeChange?(files: FileChange[]): string | undefined;
   /** Sections of the plan the core does not know, as reviewers and PRs read them. */
   describePlan?(plan: Plan<X>): string;
 }
@@ -1890,11 +1850,11 @@ export interface Profile<X = {}> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #12458** (2026-11-29): **[BUG] Flex TAG INDEXEMPTY GC can add empty-valued documents to a nonempty TAG result**
+  *Symptoms*: **Describe the bug**  On Redis Software Flex with Search on Flash, a TAG field declared with `INDEXEMPTY` returned an empty-valued HASH for a nonempty TAG query after native index GC. Before GC the query returned only the correct nonempty document; the HASH values did not change.  This was reproduced on Software/Flex only, not Redis Community. Please route to the appropriate Software/Flex component if the fix belongs outside this repository.  **Captured reproduction sequence**  These names are sanitized; no backend connection details or credentials are included.  1. On a dedicated empty Flex database with Search on Flash, create an `ON HASH` index for a unique prefix, schema `f TAG SEPARATOR <U+001F> CASESENSITIVE INDEXEMPTY`. 2. Write HASHes in this order: `empty` with `f=""`, `redis` with `f="redis"`, then `deleted` with `f="search"`. 3. Delete `deleted`. Before GC: `*` returns `empty, redis`; `@f:{redis}` returns only `redis`; `@f:{search}` returns no documents; `@f:{""}` returns only `empty`. 4. Run a native index GC cycle in the isolated test fixture. The captured GC invocation completed successfully. 5. After GC, `@f:{redis}` returns both `empty` and `redis`. `HGET empty f` still returns the empty string. The all-document query still returns the same two surviving HASHes; the deleted `search` value still has no match.  We have not established how frequently an ordinary workload reaches this state or reproduced it on a newer supported Software build.  **Expected behavior
+
 - **Issue #12186** (2026-11-04): **[BUG] FLOAT32 COSINE search returns distance -1 for an identical nonzero subnormal vector**
   *Symptoms*: **Describe the bug**  A `FLOAT32` vector index using the `COSINE` distance metric returns a distance of `-1` when an identical, finite, nonzero subnormal vector is used as both the stored vector and the query vector.  For an identical nonzero vector, the cosine similarity should be `1` and the cosine distance should be `0`. Instead, the returned distance is `-1`, which is outside the expected cosine-distance range and can affect ranking and threshold filtering.  The input value is the smallest positive nonzero IEEE-754 float32 value:  ```text t = 1.401298464324817e-45 vector = [t, t] ```  The result was reproduced consistently.  **To Reproduce**  1. Start Redis Stack:  ```bash docker run --rm --name redis-cosine-repro -p 6379:6379 redis/redis-stack-server:latest ```  2. Install the Python client:  ```bash python -m pip install redis ```  3. Save and run the following script:  ```python import struct import uuid  import redis   client = redis.Redis(host="127.0.0.1", port=6379)  suffix = uuid.uuid4().hex[:8] index_name = f"idx_cosine_subnormal_{suffix}" key_prefix = f"cosine_subnormal_{suffix}:" point_key = f"{key_prefix}0"  # IEEE-754 binary32 bit pattern 0x00000001: # the smallest positive, nonzero float32 value. tiny = struct.unpack("<f", struct.pack("<I", 1))[0]  # The stored vector and query vector are identical. vector_blob = struct.pack("<ff", tiny, tiny)  try:     client.execute_command(         "FT.CREATE",         index_name,         "ON", "HASH",         "PREFIX", "1
-
-- **Issue #11970** (2026-10-26): **[BUG] Duplicate FT.AGGREGATE cursor rows after deletes while index backfill is active**
-  *Symptoms*: ## Describe the bug  A raw redis-py diagnostic observed duplicate physical row IDs across FT.AGGREGATE / FT.CURSOR READ pages immediately after bulk deletes while FT.INFO still reported indexing=1. This reproducer does not use Go, ADBC or Arrow. Please investigate whether this is a defect or an expected limitation during initial backfill, and document a supported readiness/mitigation contract.  ## Environment  - Redis OSS 8.6.2; Search module version 80600 (8.6.0), local Docker standalone. - Client: macOS 26.7.1 arm64, redis-py; diagnostic runs RESP2 and RESP3 separately. - search-max-aggregate-results: 2147483648. - Observations were captured on October 21, 2026. This report uses preserved evidence; it is not a new reproduction against latest master. CPU model was not recorded.  ## To reproduce  1. On a disposable Redis with Search, create a HASH index with sortable NUMERIC __rowid, adv and width fields. 2. Insert row IDs 1..100000, then delete every ID not divisible by 10. No further application writes are made during reads. 3. Query `@__rowid:[1 100000]` with `LOAD 4 @__key @__rowid @width @adv`, `TIMEOUT 0`, `WITHCURSOR COUNT 10000`, `DIALECT 2`. Finish every cursor with `FT.CURSOR READ ... COUNT 10000`. 4. Compare the complete row multiset with IDs 10,20,...,100000. Repeat, and compare with a separate run that first waits for num_docs=10000 and indexing=0.  Preserved executable reproducer (creates/drops only a generated test prefix/index): https://github.com/alberttwong/
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1911,455 +1871,376 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b9566c47` (2026-11-27)
-**Commit Message**: [MOD-21503] Fix a crash at shutdown with disk indexes when a worker still holds a dropped index (#12501)
+### Incident Patch 1: `1ca5104e` (2026-12-01)
+**Commit Message**: [MOD-21772] Cover positive overflow in numeric FILTER bounds (#12686)
 
-* [MOD-21503] Don't close a disk index after the disk context was closed at shutdown
+The full standalone suite covered every numeric filter line but did not exercise rejection of positive overflow. Pin that an overflowing upper endpoint is rejected while +inf remains valid.
 
-A worker can hold the last reference of an index that was already dropped (for
-example by FLUSHALL) when shutdown closes the disk context. Releasing it then
-closed the index against a freed context.
+Amp-Thread-ID: https://ampcode.com/threads/T-01a23124-12bc-7560-827d-4244587fcd0f
 
-SearchDisk_CloseIndex now takes a shared lifetime lock and skips the close, leaking
-the handle, when the context is already closed; SearchDisk_Close takes it
-exclusively (bounded wait, then leaves the context open). IndexSpec_FreeUnlinkedData
-leaks the spec as well in that case, except in assert builds. Shutdown no longer
-waits for workers; the files left behind are reclaimed by the storage startup
-cleanup.
+Co-authored-by: Amp <[REDACTED_EMAIL]>
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* [MOD-21503] Unit test the disk index close against the disk context close
-
-Covers closing an index while the context is open, skipping the close (and leaking
-the handle) once the context is closed, and the context close waiting for an index
-that is mid-close.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* [MOD-21503] Extract the
-
-**File**: `src/aggregate/aggregate_exec.c` (modified, +6/-0)
+**File**: `tests/pytests/test.py` (modified, +9/-0)
 ```diff
-@@ -1415,6 +1415,12 @@ void AREQ_Execute_Callback(blockedClientReqCtx *BCRctx) {
+@@ -5067,6 +5067,15 @@ def expected_error(res:Query, err='Unknown Field'):
+     expected_error(env.expect('FT.SEARCH', 'idx', '*', 'GEOFILTER', 'g', geo_pivot, 0, 5, 'km', 'FILTER', 'not_in_schema', '10', '20', 'NOCONTENT'))
+     expected_error(env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'not_in_schema', '10', '20', 'GEOFILTER', 'g', geo_pivot, 0, 5, 'km', 'NOCONTENT'))
  
- cleanup:
-   RedisModule_FreeThreadSafeContext(outctx);
-+#ifdef ENABLE_ASSERT
-+  // Sync point (debug): the worker is done with the query and about to release its reference to
-+  // the spec, which is the last one if the index was dropped meanwhile. Worker-only: the request
-+  // itself is freed on other threads too.
-+  SyncPoint_Wait(SYNC_POINT_BEFORE_AREQ_SPEC_RELEASE);
-+#endif
-   IndexSpecRef_Release(execution_ref);
-   blockedClientReqCtx_destroy(BCRctx);
- }
-```
-
-**File**: `src/debug_commands.h` (modified, +8/-0)
-```diff
-@@ -171,6 +171,14 @@ void StoreResultsDebugCtx_SetPause(bool pause);
- // SYNC_POINT_GC_BEFORE_DELETED_IDS_REMOVE deterministically wakes into the freed DB
- // (use-after-free) when the disk-GC/teardown handshake was missing.
- #define SYNC_POINT_AFTER_DISK_INDEX_CLOSE               "AfterDiskIndexClose"
-+// A query worker about to release its reference to the spec at the end of its job. Lets a test
-+// make the last reference of a dropped index be released after shutdown closed the disk context,
-+// which is when a worker that was still finishing a request does it.
-+#define SYNC_POINT_BEFORE_AREQ_SPEC_RELEASE             "BeforeAreqSpecRelease"
-+// Disk shutdown: parked right after the disk context is closed, after releasing a worker parked
-+// at SYNC_POINT_BEFORE_AREQ_SPEC_RELEASE. Keeps the process alive so that worker finishes its
-+// release; arm it with an auto-release timeout, since the main thread cannot process a SIGNAL.
-+#define SYNC_POINT_AFTER_DISK_CONTEXT_CLOSE             "AfterDiskContextClose"
- // Disk async loader: parked right after a swap-prefetch is issued for a non-resident key and
- // before the worker waits for the completion (RSE redisearch_disk). Lets a test mutate or delete
- // the key inside the async swap window so the callback hits the docid-mismatch / expired-doc path,
-```
-
-**File**: `src/notifications.c` (modified, +9/-0)
-```diff
-@@ -746,6 +746,9 @@ static void DeleteDiskIndexesOnShutdown(RedisModuleCtx *ctx) {
- #endif
- }
- 
-+// Workers are not waited for: one that still holds a dropped index (for example after FLUSHALL)
-+// finds the disk context closed when it releases it, and SearchDisk_CloseIndex then leaks the
-+// index instead of closing it. Its files are reclaimed by the startup cleanup of the storage.
- void ShutdownDiskClose(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t subevent, void *data) {
-   SlotCleanup_StopDiskJobs();
-   RedisModule_Log(ctx, "notice", "%s", "Begin releasing RediSearch DiskAPI resources on shutdown");
-@@ -763,6 +766,12 @@ void ShutdownDiskClose(RedisModuleCtx *ctx, RedisModuleEvent eid, uint64_t subev
-     DiskGC_UnlockRuns();
-   }
-   SearchDisk_Close(ctx);
-+#ifdef ENABLE_ASSERT
-+  // Lets a worker that holds a dropped index release it now that the context is closed, and keeps
-+  // the process alive long enough for it to do so.
-+  SyncPoint_Signal(SYNC_POINT_BEFORE_AREQ_SPEC_RELEASE);
-+  SyncPoint_Wait(SYNC_POINT_AFTER_DISK_CONTEXT_CLOSE);
-+#endif
-   RedisModule_Log(ctx, "notice", "%s", "End releasing RediSearch DiskAPI resources");
- }
- 
-```
-
-**File**: `src/search_disk.c` (modified, +49/-8)
-```diff
-@@ -10,6 +10,7 @@
- #include "search_disk.h"
- #include "slot_cleanup.h"
- 
-+#include <pthread.h>
- #include <stdatomic.h>
- #include <stdint.h>
- #include <stdlib.h>
-@@ -35,6 +36,31 @@ RedisSearchDisk *disk_db = NULL;
- 
- static size_t diskMemoryLimitBytes = 0;
- 
-+// Orders SearchDisk_CloseIndex against SearchDisk_Close. A close that can run on any thread (the
-+// last reference of a dropped index may be released by a worker) takes it shared, so closes stay
-+// parallel; closing the shared context takes it exclusive, so no index is mid-close when the
-+// context goes away and none starts after.
-+static pthread_rwlock_t diskLifetimeLock_g = PTHREAD_RWLOCK_INITIALIZER;
++@skip(cluster=True)
++def testLegacyNumericFilterRejectsPositiveOverflow(env):
++    """An overflowing numeric upper bound is not an explicit unbounded endpoint."""
++    env.expect('FT.CREATE', 'idx', 'SCHEMA', 'n', 'NUMERIC').ok()
++    getConnectionByEnv(env).execute_command('HSET', 'doc', 'n', 3)
 +
-+// Index handles that SearchDisk_CloseIndex could not close because the disk context was already
-+// closed. Kept in a global only so that they stay reachable and leak checkers (LeakSanitizer,
-+// valgrind) do not report an intentional leak at exit.
-+static pthread_mutex_t leakedDiskIndexesLock_g = PTHREAD_MUTEX_INITIALIZER;
-+static RedisSearchDiskIndexSpec **leakedDiskIndexes_g = NULL;
-+static size_t leakedDiskIndexesLen_g = 0;
++    env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'n', '0', '+inf', 'NOCONTENT').equal([1, 'doc'])
++    env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'n', '0', '1e999', 'NOCONTENT').error().contains('Bad upper range: 1e999')
 +
-+static void SearchDisk_KeepLeakedIndexReachable(RedisSearchDiskIndexSpec *index) {
-+  pthread_mutex_lock(&leakedDiskIndexesLock_g);
-+  RedisSearchDiskIndexSpec **grown =
-+      rm_realloc(leakedDiskIndexes_g, (leakedDiskIndexesLen_g + 1) * sizeof(*grown));
-+  leakedDiskIndexes_g = grown;
-+  leakedDiskIndexes_g[leakedDiskIndexesLen_g++] = index;
-+  pthread_mutex_unlock(&leakedDiskIndexesLock_g);
+ def _test_MOD9174(env):
+     """Tests MOD-9174 - in which we crashed/raised an error since the shard
+     pipeline was sending an empty result to the coordinator, i.e., a result
+```
+
+---
+
+### Incident Patch 2: `c872e7f3` (2026-12-01)
+**Commit Message**: [MOD-21519] Fix crash when index prefixes start with every possible byte (#12706)
+
+[MOD-21519] Fix trie node overflow when a node gets a child for every byte value
+
+A trie node keeps its child count in a u8, but children are told apart by
+the first byte of their label, so a node can have 256 of them. Adding the
+256th overflowed the count. Debug builds panic. Release builds wrap the
+count to 0, size the node's new buffer for no children, and then copy all
+256 children into it: a heap buffer overflow.
+
+Any client can reach it: FT.CREATE with one single-byte prefix per byte
+value fills the root of the global prefixes trie. The stopwords property
+test also hit it on random input.
+
+Widen the count to u16. The header was already padded to 4 bytes, so
+nodes take no more memory.
+
+**File**: `src/redisearch_rs/trie_rs/src/trie_map/node/accessors.rs` (modified, +1/-1)
+```diff
+@@ -34,7 +34,7 @@ impl<Data> Node<Data> {
+ 
+     /// Returns the number of children for this node.
+     #[inline]
+-    pub const fn n_children(&self) -> u8 {
++    pub const fn n_children(&self) -> u16 {
+         self.header().n_children
+     }
+ 
+```
+
+**File**: `src/redisearch_rs/trie_rs/src/trie_map/node/metadata.rs` (modified, +12/-12)
+```diff
+@@ -25,7 +25,7 @@ pub(super) struct NodeHeader {
+     /// It can be 0, for the root node.
+     pub label_len: u16,
+     /// The number of children of this node.
+-    pub n_children: u8,
++    pub n_children: u16,
+ }
+ 
+ impl NodeHeader {
+@@ -68,7 +68,7 @@ impl NodeHeader {
+ /// #[repr(C)]
+ /// struct Node<Data> {
+ ///     label_len: u16,
+-///     n_children: u8,
++///     n_children: u16,
+ ///     label: [u8; self.label_len],
+ ///     children_first_bytes: [u8; self.n_children],
+ ///     children: [NonNull<std::ffi::c_void>; self.n_children],
+@@ -83,7 +83,7 @@ impl NodeHeader {
+ /// #[repr(C)]
+ /// struct Node<Data> {
+ ///     label_len: u16,
+-///     n_children: u8,
++///     n_children: u16,
+ ///     label: [u8],
+ ///     children_first_bytes: [u8],
+ ///     children: [NonNull<std::ffi::c_void>],
+@@ -106,7 +106,7 @@ impl NodeHeader {
+ /// to align our type.
+ ///
+ /// We have optimized, in particular, for `Data=NonNull<*mut c_void>`, the scenario we have in
+-/// the FFI layer. In that case, padding is minimal: `(2 + 1 + label_len + n_children) % 8`,
++/// the FFI layer. In that case, padding is minimal: `(2 + 2 + label_len + n_children) % 8`,
+ /// located between the end of the array of children first bytes and the start of the
+ /// array of children pointers.
+ ///
+@@ -165,7 +165,7 @@ impl<Data> PtrMetadata<Data> {
+             unreachable!()
+         };
+         let Ok((_, offset)) = layout.extend(label) else {
+-            // `2 (header) + 1 (label)` is guaranteed to be less than `isize::MAX`.
++            // `4 (header) + 1 (label)` is guaranteed to be less than `isize::MAX`.
+             unreachable!()
+         };
+         offset
+@@ -182,29 +182,29 @@ impl<Data> PtrMetadata<Data> {
+             unreachable!()
+         };
+         let Ok((layout, _)) = layout.extend(label) else {
+-            // `2 + u16::MAX` is guaranteed to be less than `isize::MAX`.
++            // `4 + u16::MAX` is guaranteed to be less than `isize::MAX`.
+             unreachable!()
+         };
+ 
+         // Children first-bytes
+         let Ok(first_bytes) = Layout::array::<u8>(header.n_children as usize) else {
+-            // The number of children is a `u8`, so we will never overflow `isize::MAX` here
+-            // since `u8::MAX` is less than `isize::MAX`.
++            // The number of children is a `u16`, so we will never overflow `isize::MAX` here
++            // since `u16::MAX` is less than `isize::MAX`.
+             unreachable!()
+         };
+         let Ok((layout, children_first_bytes_offset)) = layout.extend(first_bytes) else {
+-            // `2 + u16::MAX + u8::MAX` is guaranteed to be less than `isize::MAX`.
++            // `4 + u16::MAX + u16::MAX` is guaranteed to be less than `isize::MAX`.
+             unreachable!()
+         };
+ 
+         // Children pointers
+         let Ok(children_pointers) = Layout::array::<Node<Data>>(header.n_children as usize) else {
+-            // The number of children is a `u8`, so we will never overflow `isize::MAX` here
+-            // since `u8::MAX * size_of::<usize>` is less than `isize::MAX`.
++            // The number of children is a `u16`, so we will never overflow `isize::MAX` here
++            // since `u16::MAX * size_of::<usize>` is less than `isize::MAX`.
+             unreachable!()
+         };
+         let Ok((layout, children_offset)) = layout.extend(children_pointers) else {
+-            // `2 + u16::MAX + u8::MAX + u8::MAX * size_of::<usize>` is guaranteed to be less
++            // `4 + u16::MAX + u16::MAX + u16::MAX * size_of::<usize>` is guaranteed to be less
+             // than `isize::MAX`.
+             unreachable!()
+         };
+```
+
+**File**: `src/redisearch_rs/trie_rs/src/trie_map/node/mod.rs` (modified, +13/-7)
+```diff
+@@ -21,6 +21,10 @@ mod metadata;
+ mod trait_impls;
+ mod trie_ops;
+ 
++/// The most children a [`Node`] can have: children are told apart by the first
++/// byte of their label, so there is at most one per [`u8`] value.
++const MAX_CHILDREN: usize = 1 << u8::BITS;
++
+ /// A node in a [`TrieMap`](crate::TrieMap).
+ ///
+ /// Each node stores:
+@@ -85,7 +89,7 @@ impl<Data> Node<Data> {
+     /// # Panics
+     ///
+     /// Panics if the label length exceeds [`u16::MAX`].
+-    /// Panics if the number of children exceeds [`u8::MAX`].
++    /// Panics if there are more children than [`MAX_CHILDREN`].
+     ///
+     /// # Safety
+     ///
+@@ -96,11 +100,10 @@ impl<Data> Node<Data> {
+         value: Option<Data>,
+     ) -> Self {
+         // This has no runtime overhead, since the number of children is known at compile time.
+-        if N > u8::MAX as usize {
++        if N > MAX_CHILDREN {
+             panic!(
+                 "There are {} children, which exceeds the maximum allowed number, {}",
+-                N,
+-                u8::MAX
++                N, MAX_CHILDREN
+             );
+         }
+         let Ok(label_len) = label.len().try_into() else {
+@@ -134,9 +137,8 @@ impl<Data> Node<Data> {
+         let header = NodeHeader {
+             // We don't support labels longer than u16::MAX.
+             label_len,
+-            // A node can have at most 255 children, since that's
+-            // the number of unique `u8` values.
+-            n_children: N as u8,
++            // Checked against `MAX_CHILDREN` above.
++            n_children: N as u16,
+         };
+         let mut new_ptr = header.metadata().allocate();
+         // Initialize the allocated buffer with valid values.
+@@ -653,6 +655,10 @@ impl<Data> Node<Data> {
+             i,
+             self.n_children()
+         );
++        debug_assert!(
++            (self.n_children() as usize) < MAX_CHILDREN,
++            "A node can't have more than {MAX_CHILDREN} children"
++        );
+         let old_root_size = self.mem_usage();
+         let new_root_size: usize;
+ 
+```
+
+**File**: `src/redisearch_rs/trie_rs/tests/integration/trie_map/mod.rs` (modified, +63/-0)
+```diff
+@@ -529,3 +529,66 @@ proptest::proptest! {
+         assert_eq!(triemap.n_unique_keys(), trie_entries.len());
+     }
+ }
++
++/// Every byte value, as the label of a single-byte key.
++fn every_byte() -> impl DoubleEndedIterator<Item = u8> {
++    u8::MIN..=u8::MAX
 +}
 +
-+// Whether the backend supports async I/O, copied from the backend by SearchDisk_CacheAsyncIOSupport.
-+static _Atomic bool asyncIOSupported_g = false;
-+
- static bool SearchDisk_ApplyResourceState(size_t registeredIndexCount) {
-   RS_ASSERT(disk && disk_db && disk->basic.updateMemoryLimit);
-   return disk->basic.updateMemoryLimit(disk_db, diskMemoryLimitBytes, registeredIndexCount);
-@@ -210,6 +236,7 @@ bool SearchDisk_Initialize(RedisModuleCtx *ctx) {
-     RedisModule_Log(ctx, "warning", "Search Disk is enabled but could not be initialized");
-     return false;
-   }
-+  SearchDisk_CacheAsyncIOSupport();
- 
-   // Register BigModule callbacks for disk usage reporting
-   if (!SearchDisk_RegisterBigModuleCallbacks(ctx)) {
-@@ -246,9 +273,12 @@ void SearchDisk_Close(RedisModuleCtx *ctx) {
-       SlotCleanup_StopDiskJobs();
-     }
-     SearchDisk_StopMetrics();
-+    pthread_rwlock_wrlock(&diskLifetimeLock_g);
-     disk->basic.close(ctx, disk_db);
-     disk_db = NULL;
-+    atomic_store(&asyncIOSupported_g, false);
-     diskMemoryLimitBytes = 0;
-+    pthread_rwlock_unlock(&diskLifetimeLock_g);
-   }
- }
- 
-@@ -417,9 +447,19 @@ void SearchDisk_CloseIndexOnMainThread(RedisModuleCtx *ctx, IndexSpec *spec) {
-   }
- }
- 
--void SearchDisk_CloseIndex(RedisSearchDiskIndexSpec *index) {
--    RS_ASSERT(disk_db && index);
--    disk->basic.closeIndexSpec(disk_db, index);
-+bool SearchDisk_CloseIndex(RedisSearchDiskIndexSpec *index) {
-+  RS_ASSERT(index);
-+  pthread_rwlock_rdlock(&diskLifetimeLock_g);
-+  if (!disk_db) {
-+    pthread_rwlock_unlock(&diskLifetimeLock_g);
-+    SearchDisk_KeepLeakedIndexReachable(index);
-+    RedisModule_Log(RSDummyContext, "notice",
-+                    "Skipped closing a disk index released after the disk context was closed");
-+    return false;
-+  }
-+  disk->basic.closeIndexSpec(disk_db, index);
-+  pthread_rwlock_unlock(&diskLifetimeLock_g);
-+  return true;
- }
- 
- void SearchDisk_IndexSpecRdbSave(RedisModuleIO *rdb, RedisSearchDiskIndexSpec *index) {
-@@ -656,12 +696,13 @@ void SearchDisk_FreeAsyncReadPool(RedisSearchDiskAsyncReadPool pool) {
-     }
- }
- 
-+void SearchDisk_CacheAsyncIOSupport() {
-+    atomic_store(&asyncIOSupported_g, disk && disk_db && disk->basic.isAsyncIOSupported(disk_db));
-+}
-+
- bool SearchDisk_IsAsyncIOSupported() {
--    if (!disk || !disk_db) {
--        return false;
--    }
--    // Check if the underlying disk backend supports async I/O
--    return disk->basic.isAsyncIOSupported(disk_db);
-+    // Workers call this while shutdown may close the disk context, so it must not touch disk_db.
-+    return atomic_load(&asyncIOSupported_g);
- }
- 
- void SearchDisk_SetAsyncIOEnabled(bool enabled) {
-```
-
-**File**: `src/search_disk.h` (modified, +20/-1)
-```diff
-@@ -138,9 +138,18 @@ void SearchDisk_CloseIndexOnMainThread(RedisModuleCtx *ctx, IndexSpec *spec);
- /**
-  * @brief Close an index, **Important** must be called once and only once for every index
-  *
-+ * Safe to call from any thread, including after the disk context was closed at shutdown: the last
-+ * reference of a dropped index can be released by a worker that outlives it. In that case the index
-+ * is not closed and, if it was marked for deletion, its files are not destroyed. The leftover is
-+ * reclaimed by the startup cleanup of the storage (or, after a hot restart, as an unclaimed
-+ * database), not by this call.
-+ *
-  * @param index Pointer to the index to close
-+ * @return true if the index was closed; false if the disk context was already closed, in which
-+ *         case the index handle is leaked and everything it may reference, such as the owning
-+ *         IndexSpec, must stay allocated
-  */
--void SearchDisk_CloseIndex(RedisSearchDiskIndexSpec *index);
-+bool SearchDisk_CloseIndex(RedisSearchDiskIndexSpec *index);
- 
- /**
-  * @brief Save the disk-related data of the index to the rdb file
-@@ -637,6 +646,16 @@ void SearchDisk_FreeAsyncReadPool(RedisSearchDiskAsyncReadPool pool);
-  */
- bool SearchDisk_IsAsyncIOSupported();
- 
-+/**
-+ * @brief Reads the backend's async I/O support into the copy SearchDisk_IsAsyncIOSupported returns.
-+ *
-+ * Done once when the disk context opens (SearchDisk_Initialize), since the backend fixes the
-+ * answer then, and workers must not pass the context to the backend while shutdown may free it.
-+ * Tests that install their own context and backend call it after doing so, and again after
-+ * removing them.
-+ */
-+void SearchDisk_CacheAsyncIOSupport();
-+
- /**
-  * @brief Enable or disable async I/O globally
-  *
-```
-
-**File**: `src/spec.c` (modified, +10/-1)
-```diff
-@@ -2261,8 +2261,17 @@ static void IndexSpec_FreeUnlinkedData(IndexSpec *spec) {
-   //  Closing here — before any of the trie/dict/lock
-   // teardown below — keeps every field those callbacks might touch valid.
-   if (spec->diskSpec) {
--    SearchDisk_CloseIndex(spec->diskSpec);
-+    const bool closed = SearchDisk_CloseIndex(spec->diskSpec);
-     spec->diskSpec = NULL;
-+    if (!closed) {
-+      // The disk context is gone (shutdown), so the index was leaked instead of closed and its
-+      // background jobs may still call back into this spec. Leak the spec too; the process is
-+      // exiting. Assert builds free it anyway so that leak checkers (valgrind, ASan) stay quiet;
-+      // compactions of a dropped index were already disabled when it was marked for deletion.
-+#ifndef ENABLE_ASSERT
-+      return;
-+#endif
++#[test]
++fn a_node_can_have_a_child_for_every_byte_value() {
++    let mut trie = TrieMap::new();
++    for byte in every_byte() {
++        trie.insert(&[byte], byte);
 +    }
-   }
-   if (spec->pendingDiskRdbState) {
-     SearchDisk_FreeRdbState(spec->pendingDiskRdbState);
++
++    assert_eq!(trie.n_unique_keys(), 256);
++    for byte in every_byte() {
++        assert_eq!(trie.find(&[byte]), Some(&byte));
++    }
++}
++
++#[test]
++fn a_full_node_supports_inserting_in_the_middle_descending_and_removing() {
++    let mut trie = TrieMap::new();
++    // Descending order puts every new child at the front, so each insertion
++    // shifts all the existing children, the last one going from 255 to 256.
++    for byte in every_byte().rev() {
++        trie.insert(&[byte], byte);
++    }
++    // A key below one child of the full root, past its first byte.
++    trie.insert(b"\x80x", 0);
++
++    let mut expected: Vec<(Vec<u8>, u8)> = every_byte().map(|b| (vec![b], b)).collect();
++    expected.insert(0x81, (b"\x80x".to_vec(), 0));
++    assert_eq!(
++        trie.iter().map(|(k, v)| (k, *v)).collect::<Vec<_>>(),
++        expected,
++        "iteration must visit every child of the full root in byte order",
++    );
++
++    assert_eq!(trie.remove(b"\x80x"), Some(0));
++    for byte in every_byte() {
++        assert_eq!(trie.remove(&[byte]), Some(byte));
++    }
++    assert_eq!(trie.n_unique_keys(), 0);
++    assert_eq!(trie.n_nodes(), 0);
++}
++
++#[test]
++fn a_full_node_survives_its_label_being_split() {
++    let mut trie = TrieMap::new();
++    // A node labelled "ax" with a child for every byte value.
++    for byte in every_byte() {
++        trie.insert(&[b'a', b'x', byte], byte);
++    }
++    // Splitting "ax" into "a" -> "x" moves the full set of children into the
++    // new "x" node.
++    trie.insert(b"a", 0);
++
++    assert_eq!(trie.n_unique_keys(), 257);
++    assert_eq!(trie.find(b"a"), Some(&0));
++    for byte in every_byte() {
++        assert_eq!(trie.find(&[b'a', b'x', byte]), Some(&byte));
++    }
++}
 ```
 
-**File**: `tests/cpptests/test_cpp_disk_close_lifetime.cpp` (added, +154/-0)
+**File**: `tests/pytests/test_followhashes.py` (modified, +24/-0)
 ```diff
-@@ -0,0 +1,154 @@
-+/*
-+ * Copyright (c) 2006-Present, Redis Ltd.
-+ * All rights reserved.
-+ *
-+ * Licensed under your choice of the Redis Source Available License 2.0
-+ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
-+ * GNU Affero General Public License v3 (AGPLv3).
-+ */
-+
-+#include "gtest/gtest.h"
-+#include "common.h"
-+#include "module.h"
-+
-+#include <atomic>
-+#include <chrono>
-+#include <future>
-+#include <thread>
-+
-+extern "C" {
-+#include "search_disk.h"
-+extern RedisSearchDiskAPI *disk;
-+extern RedisSearchDisk *disk_db;
-+extern bool isFlex;
-+}
-+
-+namespace {
-+
-+// Closing an index must be ordered against closing the shared disk context, because the last
-+// reference of a dropped index can be released by a worker while shutdown closes the context.
-+class DiskCloseLifetimeTest : public ::testing::Test {
-+ protected:
-+  RedisSearchDiskAPI savedApi{};
-+  RedisSearchDiskAPI *savedDisk = nullptr;
-+  RedisSearchDisk *savedDiskDb = nullptr;
-+  bool savedIsFlex = false;
-+  RedisSearchDiskAPI api{};
-+  // Stands in for an index handle; the mock never dereferences it.
-+  int index = 0;
-+
-+  static inline std::atomic<int> closeIndexCalls{0};
-+  static inline std::atomic<int> closeContextCalls{0};
-+  static inline std::atomic<bool> indexClosedBeforeContext{false};
-+  static inline std::atomic<int> asyncIOQueries{0};
-+  static inline std::promise<void> insideClose;
-+  static inline std::shared_future<void> releaseClose;
-+
-+  void SetUp() override {
-+    savedDisk = disk;
-+    savedDiskDb = disk_db;
-+    savedIsFlex = isFlex;
-+    closeIndexCalls = 0;
-+    closeContextCalls = 0;
-+    indexClosedBeforeContext = false;
-+    asyncIOQueries = 0;
-+
-+    api.basic.isAsyncIOSupported = [](RedisSearchDisk *) {
-+      ++asyncIOQueries;
-+      return true;
-+    };
-+    api.basic.closeIndexSpec = [](RedisSearchDisk *, RedisSearchDiskIndexSpec *) {
-+      ++closeIndexCalls;
-+    };
-+    api.basic.close = [](RedisModuleCtx *, RedisSearchDisk *) {
-+      indexClosedBeforeContext = closeIndexCalls > 0;
-+      ++closeContextCalls;
-+    };
-+    api.metrics.stopMetrics = [](RedisSearchDisk *) {};
-+    disk = &api;
-+    disk_db = reinterpret_cast<RedisSearchDisk *>(&api);
-+    // Keeps SearchDisk_Close away from the slot-cleanup jobs, which are not started here.
-+    isFlex = false;
-+  }
-+
-+  void TearDown() override {
-+    disk = savedDisk;
-+    disk_db = savedDiskDb;
-+    isFlex = savedIsFlex;
-+    SearchDisk_CacheAsyncIOSupport();
-+  }
-+
-+  RedisSearchDiskIndexSpec *handle() {
-+    return reinterpret_cast<RedisSearchDiskIndexSpec *>(&index);
-+  }
-+};
-+
-+TEST_F(DiskCloseLifetimeTest, ClosesTheIndexWhileTheContextIsOpen) {
-+  EXPECT_TRUE(SearchDisk_CloseIndex(handle()));
-+  EXPECT_EQ(closeIndexCalls, 1);
-+}
-+
-+TEST_F(DiskCloseLifetimeTest, SkipsTheIndexCloseOnceTheContextIsClosed) {
-+  SearchDisk_Close(nullptr);
-+  EXPECT_EQ(closeContextCalls, 1);
-+  EXPECT_EQ(disk_db, nullptr);
-+
-+  EXPECT_FALSE(SearchDisk_CloseIndex(handle()));
-+  EXPECT_EQ(closeIndexCalls, 0);
-+}
-+
-+// Workers building a query pipeline ask this while shutdown may be freeing the context, so the
-+// backend is asked once, when the context opens, and never through disk_db after that.
-+TEST_F(DiskCloseLifetimeTest, AsyncIOSupportIsReadFromTheBackendOnlyWhenCached) {
-+  EXPECT_FALSE(SearchDisk_IsAsyncIOSupported());
-+  EXPECT_EQ(asyncIOQueries, 0);
-+
-+  SearchDisk_CacheAsyncIOSupport();
-+  EXPECT_EQ(asyncIOQueries, 1);
-+  EXPECT_TRUE(SearchDisk_IsAsyncIOSupported());
-+  EXPECT_TRUE(SearchDisk_IsAsyncIOSupported());
-+  EXPECT_EQ(asyncIOQueries, 1);
-+}
-+
-+TEST_F(DiskCloseLifetimeTest, AsyncIOSupportIsClearedWhenTheContextIsClosed) {
-+  SearchDisk_CacheAsyncIOSupport();
-+  ASSERT_TRUE(SearchDisk_IsAsyncIOSupported());
-+
-+  SearchDisk_Close(nullptr);
-+  EXPECT_FALSE(SearchDisk_IsAsyncIOSupported());
-+  EXPECT_EQ(asyncIOQueries, 1);
-+}
-+
-+TEST_F(DiskCloseLifetimeTest, ClosingTheContextWaitsForAnIndexThatIsMidClose) {
-+  insideClose = std::promise<void>();
-+  std::promise<void> release;
-+  releaseClose = release.get_future().share();
-+  api.basic.closeIndexSpec = [](RedisSearchDisk *, RedisSearchDiskIndexSpec *) {
-+    ++closeIndexCalls;
-+    insideClose.set_value();
-+    releaseClose.wait();
-+  };
-+
-+  auto closeIndex = std::async(std::launch::async, [&] { return SearchDisk_CloseIndex(handle()); });
-+  insideClose.get_future().wait();
-+
-+  std::atomic<bool> contextClosed{false};
-+  std::thread closeContext([&] {
-+    SearchDisk_Close(nullptr);
-+    contextClosed = true;
-+  });
-+
-+  // The context must stay open for as long as the index close is running.
-+  std::this_thread::sleep_for(std::chrono::milliseconds(100));
-+  EXPECT_FALSE(contextClosed);
-+  EXPECT_EQ(closeContextCalls, 0);
-+
-+  release.set_value();
-+  EXPECT_TRUE(closeIndex.get());
-+  closeContext.join();
-+  EXPECT_TRUE(contextClosed);
-+  EXPECT_EQ(closeContextCalls, 1);
-+  EXPECT_TRUE(indexClosedBeforeContext);
-+}
-+
-+}  // namespace
-```
-
-**File**: `tests/cpptests/test_cpp_slot_cleanup.cpp` (modified, +3/-0)
-```diff
-@@ -591,6 +591,7 @@ class DiskSlotAsyncVisibilityTest : public DiskSlotVisibilityTest {
-     RSGlobalConfig.diskAsyncReadPoolSize = 8;
-     RSGlobalConfig.diskAsyncReadQueueFactor = 1;
-     api.basic.isAsyncIOSupported = [](RedisSearchDisk *) { return true; };
-+    SearchDisk_CacheAsyncIOSupport();
-     api.docTable.isDocIdDeleted = [](RedisSearchDiskIndexSpec *, t_docId id) {
-       for (const auto deleted : bufferedAsyncPool->deletedIds) {
-         if (deleted == id) return true;
-@@ -666,6 +667,8 @@ class DiskSlotAsyncVisibilityTest : public DiskSlotVisibilityTest {
-     RSGlobalConfig.diskAsyncReadQueueFactor = savedQueueFactor;
-     bufferedAsyncPool = nullptr;
-     DiskSlotVisibilityTest::TearDown();
-+    // The fixture's backend is gone, so the cached answer must not outlive it.
-+    SearchDisk_CacheAsyncIOSupport();
-   }
+@@ -93,6 +93,30 @@ def testFlushallManyPrefixes(env):
+     env.assertEqual(dump_trie['prefixes_count'], 0)
+     env.assertEqual(dump_trie['prefixes_trie_nodes'], 0)
  
-   RedisSearchDiskQueryView *view() {
++@skip(cluster=True)
++def testPrefixesStartingWithEveryByteValue(env):
++    """One single-byte prefix per byte value gives the root of the global
++    prefixes trie a child for each of the 256 possible first bytes. That
++    used to overflow the trie node's child count and crash the server."""
++    conn = getConnectionByEnv(env)
++    prefixes = [bytes([b]) for b in range(256)]
++    env.expect('FT.CREATE', 'idx', 'ON', 'HASH',
++               'PREFIX', len(prefixes), *prefixes,
++               'SCHEMA', 'name', 'text').ok()
++
++    dump_trie = to_dict(env.cmd(debug_cmd(), 'DUMP_PREFIX_TRIE'))
++    env.assertEqual(dump_trie['prefixes_count'], 256)
++
++    # The last child is the one whose insertion overflowed the count.
++    conn.execute_command('HSET', b'\xffdoc', 'name', 'foo')
++    env.expect('FT.SEARCH', 'idx', 'foo', 'LIMIT', 0, 0).equal([1])
++
++    # Dropping the index removes every child of the full root again.
++    env.expect('FT.DROPINDEX', 'idx').ok()
++    dump_trie = to_dict(env.cmd(debug_cmd(), 'DUMP_PREFIX_TRIE'))
++    env.assertEqual(dump_trie['prefixes_count'], 0)
++    env.assertEqual(dump_trie['prefixes_trie_nodes'], 0)
++
+ def testPrefix3(env):
+     conn = getConnectionByEnv(env)
+     env.cmd('ft.create', 'stuff',
+```
+
+---
+
+### Incident Patch 3: `18ecf978` (2026-12-01)
+**Commit Message**: build: rebuild the shared Rust library when another build directory configured it (#12701)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/redisearch_rs/CMakeLists.txt` (modified, +9/-1)
+```diff
+@@ -78,6 +78,7 @@ set(RUST_BUILD_CONFIG_CONTENT
+   "TOOLCHAIN_MODIFIER=${TOOLCHAIN_MODIFIER}\n"
+ )
+ set(RUST_BUILD_STAMP "${RUST_TARGET_DIR}/${RUST_ARTIFACT_DIR}/.redisearch_rs_cmake_build")
++set(RUST_BUILT_CONFIG "${RUST_TARGET_DIR}/${RUST_ARTIFACT_DIR}/.redisearch_rs_build_config")
+ 
+ file(WRITE "${RUST_BUILD_CONFIG_TMP}" "${RUST_BUILD_CONFIG_CONTENT}")
+ configure_file("${RUST_BUILD_CONFIG_TMP}" "${RUST_BUILD_CONFIG}" COPYONLY)
+@@ -175,13 +176,19 @@ set(RUST_FFI_INPUTS ${RUST_FFI_FILTERED_INPUTS})
+ list(REMOVE_DUPLICATES RUST_FFI_INPUTS)
+ 
+ set(RUST_BUILD_DEPENDS
+-  "${RUST_BUILD_CONFIG}"
++  "${RUST_BUILT_CONFIG}"
+   ${RUST_BUILD_INPUTS}
+   ${RUST_FFI_INPUTS}
+ )
+ 
+ # Check if we're being used as a subdirectory to avoid target conflicts
+ if(NOT TARGET redisearch_rs_build)
++  add_custom_target(redisearch_rs_build_config
++    COMMAND ${CMAKE_COMMAND} -E make_directory "${RUST_TARGET_DIR}/${RUST_ARTIFACT_DIR}"
++    COMMAND ${CMAKE_COMMAND} -E copy_if_different "${RUST_BUILD_CONFIG}" "${RUST_BUILT_CONFIG}"
++    BYPRODUCTS "${RUST_BUILT_CONFIG}"
++    VERBATIM
++  )
+   add_custom_command(
+     OUTPUT "${RUST_LIB_PATH}" "${RUST_BUILD_STAMP}"
+     COMMAND ${CMAKE_COMMAND} -E make_directory "${RUST_TARGET_DIR}/${RUST_ARTIFACT_DIR}"
+@@ -202,6 +209,7 @@ if(NOT TARGET redisearch_rs_build)
+   add_custom_target(redisearch_rs_build
+     DEPENDS "${RUST_LIB_PATH}" "${RUST_BUILD_STAMP}"
+   )
++  add_dependencies(redisearch_rs_build redisearch_rs_build_config)
+ endif()
+ 
+ # Generate C headers from Rust FFI crates using cheadergen.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12609** (2026-11-26): [MOD-19636] Remove the unreachable FT.ADD PARTIAL fast path (@eyalrund)
-- **PR #12606** (2026-11-27): [MOD-19852] Count a repeated TAG value once per document in disk index counts (@JoanFM)
-- **PR #12605** (2026-11-26): rust-port: let port plans retire header functions and list the C tests the swap replaces (@gdesmott)
-- **PR #12601** (2026-11-26): [MOD-19622] Reject vector indexes with an unknown SVS compression on load (@eyalrund)
-- **PR #12599** (2026-11-26): [8.8-rse] Fix nightly yield and HNSW checkpoint tests (@redisearch-backport-pull-request[bot])
-- **PR #12598** (2026-11-26): [MOD-21189] Find the heap union's score-skipping pivot without rescanning its children (@JoanFM)
+- **PR #12706** (2026-12-01): [MOD-21519] Fix crash when index prefixes start with every possible byte (@gdesmott)
+- **PR #12704** (closed): [DO NOT MERGE] Test the amp-only CI path (@gdesmott)
+- **PR #12703** (2026-12-01): CI: run only the Amp plugin tests for changes confined to .amp/ (@gdesmott)
+- **PR #12701** (2026-12-01): build: rebuild the shared Rust library when another build directory configured it (@JonasKruckenberg)
+- **PR #12700** (2026-12-01): build: compile coverage builds with GCC on Linux, as CI does (@JonasKruckenberg)
+- **PR #12699** (2026-12-01): rust-port: keep one worker thread per job, fail fast on drift, stale branches and misplanned checks (@JonasKruckenberg)
 
 ---
 
@@ -2379,26 +2260,29 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-21503] Fix a crash at shutdown with disk indexes when a worker still holds 
+## X. [MOD-21772] Cover positive overflow in numeric FILTER bounds
 
 **RULE**:
-When implementing operations in `src/aggregate/aggregate_exec.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/pytests/test.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b9566c47`: [MOD-21503] Fix a crash at shutdown with disk indexes when a worker still holds a dropped index. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ca5104e`: [MOD-21772] Cover positive overflow in numeric FILTER bounds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/aggregate/aggregate_exec.c`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/pytests/test.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#ifdef ENABLE_ASSERT
-  // Sync point (debug): the worker is done with the query and about to release its reference to
-  // the spec, which is the last one if the index was dropped meanwhile. Worker-only: the request
-  // itself is freed on other threads too.
-  SyncPoint_Wait(SYNC_POINT_BEFORE_AREQ_SPEC_RELEASE);
-#endif
+@skip(cluster=True)
+def testLegacyNumericFilterRejectsPositiveOverflow(env):
+    """An overflowing numeric upper bound is not an explicit unbounded endpoint."""
+    env.expect('FT.CREATE', 'idx', 'SCHEMA', 'n', 'NUMERIC').ok()
+    getConnectionByEnv(env).execute_command('HSET', 'doc', 'n', 3)
+
+    env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'n', '0', '+inf', 'NOCONTENT').equal([1, 'doc'])
+    env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'n', '0', '1e999', 'NOCONTENT').error().contains('Bad upper range: 1e999')
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2408,7 +2292,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b9566c47` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ca5104e` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

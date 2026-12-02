@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T03:06:17.902Z",
+  "updated_at": "2026-12-02T03:35:02.816Z",
   "stats": {
-    "total_discovered": 12654,
-    "approved_pending_harvest": 12015,
+    "total_discovered": 12655,
+    "approved_pending_harvest": 12016,
     "harvested_count": 0,
     "rejected_count": 639,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12047,
+      "COMMUNITY_AND_EXPERT": 12048,
       "OFFICIAL_DOCUMENTATION": 342,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -273945,6 +273945,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md",
         "fileName": "open-policy-agent-opa-learnings.md"
+      }
+    },
+    "SRC-BD575F48EF0E": {
+      "id": "SRC-BD575F48EF0E",
+      "url": "https://ampcode.com/threads/T-01a23124-12bc-7560-827d-4244587fcd0f",
+      "title": "https://ampcode.com/threads/T-01a23124-12bc-7560-827d-4244587fcd0f",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T03:35:02.816Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/redisearch-redisearch-learnings.md",
+        "fileName": "redisearch-redisearch-learnings.md"
       }
     }
   }

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source**: github ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
-> **Source Version**: `06e4a719`  
+> **Source Version**: `8d8cdafb`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T18:55:49.292Z  
+> **Timestamp**: 2026-12-02T03:34:55.630Z  
 > **Learning ID**: `learn-github-redisearch-redisearch`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/redisearch-redisearch-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RediSearch/RediSearch](https://github.com/RediSearch/RediSearch))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T18:55:49.287Z  
+> **Harvest Timestamp**: 2026-12-02T03:34:55.625Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -105,6 +105,7 @@ export const readLog = async (path: string) =>
  */
 export async function runChecks(run: CheckEnv, checks: Check[]): Promise<CheckResult[]> {
   const results: CheckResult[] = [];
+  const { root, plan } = run;
   for (const [index, check] of checks.entries()) {
     const log = join(run.dir, `check-${index}-${check.kind}.log`);
     const started = Date.now();
@@ -115,12 +116,7 @@ export async function runChecks(run: CheckEnv, checks: Check[]): Promise<CheckRe
         ? { problem: 'timed out' }
         : exitCode !== 0
           ? { problem: `exited ${exitCode}` }
-          : await run.judges[check.kind]?.({
-              check: result,
-              log: await readLog(log),
-              root: run.root,
-              plan: run.plan,
-            });
+          : await run.judges[check.kind]?.({ check: result, log: await readLog(log), root, plan });
     Object.assign(result, verdict);
     run.debug(`check \`${check.command}\` ${result.problem ?? 'passed'} in ${result.ms}ms: ${log}`);
     results.push(result);
@@ -190,7 +186,7 @@ import { parseDiff } from './diff.ts';
 import { hash, type NewFinding, type Repro } from './job.ts';
 import type { Profile, Stage } from './ports.ts';
 import { resolveLocation, checkRefs } from './refs.ts';
-import { runnerList, type Proposal, type Review, type Reviewer } from './review.ts';
+import { runnerList, type Proposal, type Review } from './review.ts';
 
 /** Deletions tried per assessment; each runs the stage's test checks. */
 const MAX_DELETIONS = 3;
@@ -239,6 +235,7 @@ interface Trial {
   outcome: string;
   proof?: string;
 }
+const no = (outcome: string): Trial => ({ confirmed: false, outcome });
 
 /** Applies a patch, runs `checks` with it, and takes it out again; a string if it does not apply. */
 export async function withPatch(
@@ -281,24 +278,17 @@ async function confirmReproduction(
 ): Promise<Trial> {
   const files = parseDiff(repro.patch).map((f) => f.path);
   if (!files.includes(repro.path) || files.some((f) => rules.classify(f) !== 'test'))
-    return {
-      confirmed: false,
-      outcome: `its patch must add ${repro.path} and touch only test sources`,
-    };
+    return no(`its patch must add ${repro.path} and touch only test sources`);
   if (!rules.isTestCommand(repro.command))
-    return { confirmed: false, outcome: `its command must be one of ${runnerList(rules)}` };
+    return no(`its command must be one of ${runnerList(rules)}`);
   const [before] = await runChecks(run, [{ kind: `repro-${n}-before`, command: repro.command }]);
-  if (before.exitCode !== 0)
-    return { confirmed: false, outcome: `its command fails without the test (${before.log})` };
+  if (before.exitCode !== 0) return no(`its command fails without the test (${before.log})`);
   const after = await runReproduction(run, repro, `repro-${n}`);
-  if (typeof after === 'string') return { confirmed: false, outcome: after };
-  if (after.exitCode === null) return { confirmed: false, outcome: 'its command timed out' };
-  if (after.exitCode === 0) return { confirmed: false, outcome: 'its test passes' };
+  if (typeof after === 'string') return no(after);
+  if (after.exitCode === null) return no('its command timed out');
+  if (after.exitCode === 0) return no('its test passes');
   if (!(await readLog(after.log)).includes(repro.test))
-    return {
-      confirmed: false,
-      outcome: `its command fails, but its log never names ${repro.test}`,
-    };
+    return no(`its command fails, but its log never names ${repro.test}`);
   return {
     confirmed: true,
     outcome: `reproduced: \`${repro.command}\` exits ${after.exitCode} (${after.log})`,
@@ -317,14 +307,10 @@ export async function deletesTests(
   read: (path: string) => Promise<string>,
 ) {
   for (const f of parseDiff(patch)) {
-    if (
-      rules.classify(f.path) === 'test' ||
-      f.added.some((line) => rules.disabledTestPattern.test(line))
-    )
+    if (rules.classify(f.path) === 'test' || f.added.some((l) => rules.disabledTestPattern.test(l)))
       return true;
     const text = await read(f.path).catch(() => '');
-    const production = rules.stripTests?.(f.path, text);
-    if (production === undefined) continue;
+    const production = rules.stripTests?.(f.path, text) ?? text;
     if (f.removed.some((line) => line.trim() && text.includes(line) && !production.includes(line)))
       return true;
   }
@@ -342,20 +328,40 @@ async function confirmDeletion(
   const net = parseDiff(patch).reduce((sum, f) => sum + f.removed.length - f.added.length, 0);
   const read = (path: string) => readFile(join(run.root, path), 'utf8');
   if (net <= 0 || (await deletesTests(rules, patch, read)))
-    return { confirmed: false, outcome: 'its patch must remove more than it adds, outside tests' };
-  const results = await withPatch(
-    run,
-    patch,
-    tests.map((c) => ({ ...c, kind: `${c.kind}-deletion-${n}` })),
-  );
-  if (typeof results === 'string') return { confirmed: false, outcome: results };
+    return no('its patch must remove more than it adds, outside tests');
+  const checks = tests.map((c) => ({ ...c, kind: `${c.kind}-deletion-${n}` }));
+  const results = await withPatch(run, patch, checks);
+  if (typeof results === 'string') return no(results);
   const failed = results.find((r) => r.problem);
-  if (failed) return { confirmed: false, outcome: `\`${failed.command}\` fails without it` };
+  if (failed) return no(`\`${failed.command}\` fails without it`);
   return {
     confirmed: true,
     outcome: `every test check passes without it (−${net} lines)`,
     proof: `Deletion:\n${patch}`,
   };
+}
+
+/**
+ * The proposals of `r` with a location and a scenario whose references hold, and that cite
+ * something unless they may be `uncited`; the rest are dropped.
+ */
+async function heldProposals(
+  root: string,
+  r: Review,
+  debug: (message: string) => void,
+  refs: 'cited' | 'uncited',
+): Promise<Proposal[]> {
+  const held = [];
+  for (const p of r.proposals) {
+    const problems = !(typeof p.location === 'string' && p.location && p.scenario)
+      ? ['it has no location or scenario']
+      : refs === 'cited' && !p.refs.length
+        ? ['it cites nothing']
+        : await checkRefs(root, p.refs);
+    if (problems.length) debug(`${r.label}: dropped ${p.location}: ${problems.join('; ')}`);
+    else held.push(p);
+  }
+  return held;
 }
 
 /**
@@ -374,16 +380,7 @@ export async function confirmProposals(
   let n = 0;
   let deletions = 0;
   for (const r of reviews)
-    for (const p of r.proposals) {
-      const problems = !(typeof p.location === 'string' && p.location && p.scenario)
-        ? ['it has no location or scenario']
-        : p.refs.length
-          ? await checkRefs(run.root, p.refs)
-          : ['it cites nothing'];
-      if (problems.length) {
-        run.debug(`${r.label}: dropped ${p.location}: ${problems.join('; ')}`);
-        continue;
-      }
+    for (const p of await heldProposals(run.root, r, run.debug, 'cited')) {
       const id = await resolveLocation(run.root, p.location);
       const earlier = kept.get(id);
       if (earlier !== undefined && findings[earlier].blocking) continue;
@@ -420,12 +417,7 @@ export function performanceVerdict(
   removed: number[],
 ): 'faster' | 'slower' | 'inconclusive' {
   if (Math.max(...kept) < Math.min(...removed)) return 'faster';
-  if (Math.min(...kept) > Math.max(...removed)) return 'slower';
-  return 'inconclusive';
-}
-
-/**
- * Turns plan review
+  i
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/diff.ts`
@@ -447,6 +439,11 @@ import { hash } from './job.ts';
 import type { Profile } from './ports.ts';
 
 const GIT_FILE = 'diff --git ';
+const SIZE_NOTES = {
+  M: 'Every line costs a reviewer attention; before claiming again, delete what the port does not need.',
+  L: 'Reviewers will push back on a stage this big. Stop adding: cut first, and question every file the stage touches.',
+  XL: 'Too large to review: the stage cannot be admitted until it adds at most 1000 lines.',
+};
 
 export interface FileChange {
   path: string;
@@ -468,27 +465,21 @@ export function parseDiff(diff: string): FileChange[] {
   const lines = diff.split('\n');
   const fromGit = lines.some((line) => line.startsWith(GIT_FILE));
   const clean = (path: string) => path.replace(/^[ab]\//, '');
-  let file: FileChange | undefined;
+  const start = (path: string) => files.push({ path: clean(path), added: [], removed: [] });
   let inHeader = false;
-  const start = (path: string) => {
-    file = { path: clean(path), added: [], removed: [] };
-    files.push(file);
-  };
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
+    const file = files.at(-1);
+    const mayBeHeader = !fromGit || inHeader;
     if (fromGit && line.startsWith(GIT_FILE)) {
       // Both sides name the same path, `a/<path> b/<path>`, unless the file was renamed, when a
       // `rename to` or `+++` line below names it.
       const sides = line.slice(GIT_FILE.length);
       start(sides.slice(0, (sides.length - 1) / 2));
       inHeader = true;
-    } else if (fromGit && inHeader && line.startsWith('rename to ')) {
+    } else if (inHeader && line.startsWith('rename to ')) {
       file!.path = line.slice('rename to '.length);
-    } else if (
-      (!fromGit || inHeader) &&
-      line.startsWith('--- ') &&
-      lines[i + 1]?.startsWith('+++ ')
-    ) {
+    } else if (mayBeHeader && line.startsWith('--- ') && lines[i + 1]?.startsWith('+++ ')) {
       const [from, to] = [line, lines[++i]].map((l) => l.slice(4).split('\t')[0].trim());
       const path = to === '/dev/null' ? from : to;
       if (fromGit) file!.path = clean(path);
@@ -530,11 +521,10 @@ export function measureSize(
     if (path.endsWith('.md') || path.endsWith('.gitignore')) continue;
     size.lines += added.length;
     size.files++;
-    const kind = profile.classify(path);
-    if (kind === 'test' || kind === 'generated') continue;
+    if (['test', 'generated'].includes(profile.classify(path))) continue;
     const [before, after] = (texts ?? []).map((t) => profile.stripTests?.(path, t ?? ''));
     size.code +=
-      texts && before !== undefined && after !== undefined
+      before !== undefined && after !== undefined
         ? lines(after) - lines(before)
         : added.length - removed.length;
   }
@@ -547,30 +537,14 @@ export function measureSize(
  */
 export function sizeClass(lines: number): { label: string; note: string } | undefined {
   if (lines <= 250) return;
-  if (lines <= 500)
-    return {
-      label: 'M',
-      note: 'Every line costs a reviewer attention; before claiming again, delete what the port does not need.',
-    };
-  if (lines <= 1000)
-    return {
-      label: 'L',
-      note: 'Reviewers will push back on a stage this big. Stop adding: cut first, and question every file the stage touches.',
-    };
-  return {
-    label: 'XL',
-    note: 'Too large to review: the stage cannot be admitted until it adds at most 1000 lines.',
-  };
+  const label = lines <= 500 ? 'M' : lines <= 1000 ? 'L' : 'XL';
+  return { label, note: SIZE_NOTES[label] };
 }
 
 /** Files changed only in blank lines; other whitespace may matter, in a string or in Python. */
 export function blankOnlyFiles(files: FileChange[]): string[] {
-  return files
-    .filter((f) => {
-      const lines = [...f.added, ...f.removed];
-      return lines.length && lines.every((line) => !line.trim());
-    })
-    .map((f) => f.path);
+  const blank = (lines: string[]) => lines.length && lines.every((line) => !line.trim());
+  return files.filter((f) => blank([...f.added, ...f.removed])).map((f) => f.path);
 }
 
 /** The files that lie outside every one of `paths`, each a file or a directory. */
@@ -598,14 +572,14 @@ export function filesOutside(files: string[], paths: string[]): string[] {
  * The worker drives it through the operations: it records a plan, then claims each stage with a
  * committed revision. A claim passes the gates, which cost nothing, then pays for an assessment
  * (checks, then reviewers) unless passing evidence for the same revision exists. A stage nothing
- * holds back is admitted: its PR is published, and the worker that started on it hands the job to
- * a fresh worker for the next stage. Everything left to do is a finding; forge feedback becomes
- * findings at the start of every turn. After each turn the engine decides whether the worker
- * continues on its own. Once every stage is admitted and nothing is outstanding, a retrospective
- * finishes the job.
+ * holds back is admitted and its PR published. One worker thread owns the job from the plan to the
+ * retrospective, so what it learned in one stage stays with it in the next. Everything left to do
+ * is a finding; forge feedback becomes findings at the start of every turn. After each turn the
+ * engine decides whether the worker continues on its own. Once every stage is admitted and nothing
+ * is outstanding, a retrospective finishes the job.
  *
- * The sections below follow that story: operations, turns, claiming, publishing and handing on,
- * feedback, and the messages the worker reads.
+ * The sections below follow that story: operations, turns, claiming, publishing, feedback, and the
+ * messages the worker reads.
  */
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -626,6 +600,7 @@ import {
   budget,
   closeFinding,
   done,
+  evidenceKey,
   formatFindings,
   hash,
   isAdmitted,
@@ -656,7 +631,7 @@ import {
   type Retro,
   type State,
 } from './job.ts';
-import { citedTests, describePlan, pullRequest, validatePlan, type Plan } from './plan.ts';
+import { citedTests, pullRequest, validatePlan, type Plan } from './plan.ts';
 import type { Forge, Host, Profile, Stage, Vcs } from './ports.ts';
 import { checkRefs } from './refs.ts';
 import { disputeBrief, parseVerdict, reviewPlan, reviewStage, type Review } from './review.ts';
@@ -689,10 +664,7 @@ const RETRO_SCHEMA = Object.fromEntries(
         type: 'object',
         properties: {
           ...Object.fromEntries(
-            fields.map((f) => [
-              f,
-              f === 'target' ? { type: 'string', enum: TARGETS } : { type: 'string' },
-            ]),
+            fields.map((f) => [f, { type: 'string', ...(f === 'target' && { enum: TARGETS }) }]),
           ),
           evidence: EVIDENCE_SCHEMA,
         },
@@ -760,24 +732,24 @@ export function engine<X extends object>(o: EngineOptions<X>) {
       run: (input, thread, signal) =>
         enqueue(tool('plan'), async () => {
           const plan = input.plan as Plan<X>;
+          const recorded = await load();
+          if (recorded && recorded.job.owner !== thread)
+            throw new Error('Another thread owns the job');
           const errors = validatePlan(plan, profile);
           let base = '';
           if (!errors.length) {
             inStageOrder(plan);
             const branches = stages.map((s) => `${plan.branchPrefix}-${s}`);
-            const forge = o.forge(plan.repository);
-            errors.push(...(await forge.checkRemote({ remote: plan.remote, branches })));
+            const remote = { remote: plan.remote, branches, fresh: !recorded };
+            errors.push(...(await o.forge(plan.repository).checkRemote(remote)));
             base = await vcs.fetchBranch(plan.remote, plan.baseBranch);
             errors.push(...((await profile.checkPlan?.(plan, { root, vcs, base })) ?? []));
           }
           if (errors.length) throw new Error(errors.join('\n'));
-          const state = (await load()) ?? newState(thread, plan);
-          if (state.job.owner !== thread) throw new Error('Another thread owns the job');
+          const state = recorded ?? newState(thread, plan);
           const where = (p: Plan) => [p.repository, p.remote, p.baseBranch, p.branchPrefix];
-          if (
-            Object.keys(state.job.prs).length &&
-            hash(where(state.job.plan)) !== hash(where(plan))
-          )
+          const moved = hash(where(state.job.plan)) !== hash(where(plan));
+          if (Object.keys(state.job.prs).length && moved)
             throw new Error(
               'The stage PRs are open: repository, remote, baseBranch and branchPrefix are fixed',
             );
@@ -832,9 +804,7 @@ export function engine<X extends object>(o: EngineOptions<X>) {
           reason: {
             type: 'string',
             description:
-              'Required for no-change and review threads, where it is the reply: one plain line of at most 280 characters.',
-          },
-          evidence
+              'Required for no-change and review threads, where it is the reply: one plain line of at most 
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/gates.ts`
@@ -900,12 +870,12 @@ export async function checkClaim<X extends object>(o: {
 }): Promise<{ problems: string[]; size: Size }> {
   const { root, vcs, profile, state, stage, base, candidate } = o;
   const { plan } = state.job;
-  const generated = (path: string) => profile.classify(path) === 'generated';
   const files = parseDiff(await vcs.diff(base, candidate));
+  const own = files.filter((f) => profile.classify(f.path) !== 'generated');
   const { paths } = plan.stages[stage];
   // Without rename detection a moved file names both its paths, so neither escapes the scope.
   const stray = filesOutside(
-    files.map((f) => f.path).filter((f) => !generated(f)),
+    own.map((f) => f.path),
     paths,
   );
   if (stray.length)
@@ -916,9 +886,7 @@ export async function checkClaim<X extends object>(o: {
   for (const f of files)
     f.texts = [await vcs.readFileAt(base, f.path), await vcs.readFileAt(candidate, f.path)];
   const size = measureSize(files, profile);
-  const problems = blankOnlyFiles(files.filter((f) => !generated(f.path))).map(
-    (path) => `${path} changes only blank lines; restore it`,
-  );
+  const problems = blankOnlyFiles(own).map((p) => `${p} changes only blank lines; restore it`);
   const tooBig = sizeClass(size.lines);
   if (tooBig?.label === 'XL') problems.push(`it adds ${size.lines} lines: ${tooBig.note}`);
   // Once reviewed, a stage's code may not grow: a fix pays for itself in deleted code.
@@ -936,8 +904,6 @@ export async function checkClaim<X extends object>(o: {
   problems.push(
     ...(await checkRefs(root, tests)),
     ...(await missingFixes(vcs, state, stage, candidate)),
-  );
-  problems.push(
     ...((await profile.checkClaim?.({ root, vcs, plan, stage, base, candidate, files })) ?? []),
   );
   return { problems, size };
@@ -1007,10 +973,8 @@ export function gitVcs(root: string): Vcs {
       return sh(['rev-parse', 'HEAD']);
     },
     resolveRevision: (revision) => sh(['rev-parse', '--verify', `${revision}^{commit}`]),
-    async fetchBranch(remote, branch) {
-      await sh(['fetch', remote, branch]);
-      return sh(['rev-parse', 'FETCH_HEAD']);
-    },
+    fetchBranch: (remote, branch) =>
+      sh(['fetch', remote, branch]).then(() => sh(['rev-parse', 'FETCH_HEAD'])),
     mergeBase: (a, b) => sh(['merge-base', a, b]),
     diff: (from, to, o) =>
       sh([
@@ -1056,15 +1020,7 @@ import type { Forge, Stage } from './ports.ts';
 import { git, trackInJj } from './git.ts';
 
 // STALE is a check GitHub gave up on: it never passed.
-const FAILED = [
-  'FAILURE',
-  'ERROR',
-  'TIMED_OUT',
-  'CANCELLED',
-  'ACTION_REQUIRED',
-  'STARTUP_FAILURE',
-  'STALE',
-];
+const FAILED = 'FAILURE ERROR TIMED_OUT CANCELLED ACTION_REQUIRED STARTUP_FAILURE STALE'.split(' ');
 
 /** The start of a GitHub remote URL, before the repository: HTTPS, SSH or scp-style. */
 const REMOTE =
@@ -1108,22 +1064,24 @@ function trimComment(body: string, max = 1500): string {
 
 /** Selects credentials with repository access before any write can be attempted. */
 async function githubClient(cwd: string, owner: string, repo: string): Promise<Octokit> {
+  const verified = async (auth: string) => {
+    const client = new Octokit({ auth });
+    await client.rest.repos.get({ owner, repo });
+    return client;
+  };
   const env = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN;
   const fill = env
     ? ''
     : await git(cwd, ['credential', 'fill'], 'protocol=https\nhost=github.com\n\n').catch(() => '');
   const token = env || fill.match(/^password=(.*)$/m)?.[1];
   let denied: unknown;
-  if (token) {
-    const client = new Octokit({ auth: token });
+  if (token)
     try {
-      await client.rest.repos.get({ owner, repo });
-      return client;
+      return await verified(token);
     } catch (error) {
       if (![401, 403, 404].includes((error as { status?: number }).status ?? 0)) throw error;
       denied = error;
     }
-  }
   const auth = await execa('gh', ['auth', 'token', '--hostname', 'github.com'], {
     cwd,
     // Environment tokens override gh's stored login, which may have broader repository access.
@@ -1136,9 +1094,7 @@ async function githubClient(cwd: string, owner: string, repo: string): Promise<O
       denied ??
       new Error('No GitHub credentials available; run gh auth login or connect the GitHub App.')
     );
-  const client = new Octokit({ auth });
-  await client.rest.repos.get({ owner, repo });
-  return client;
+  return verified(auth);
 }
 
 /**
@@ -1162,16 +1118,13 @@ export function readFeedback(
     title: string,
     body: string,
     url: string,
-  ): NewFinding => ({
-    ...{ source, key, title, body, stage, revision: pr.headRefOid },
-    ...{ blocking: true, links: [url] },
-  });
+  ) => ({ source, key, title, body, stage, revision: pr.headRefOid, blocking: true, links: [url] });
   // A PR closed unmerged, or one whose head moved past what the job published, no longer carries
   // the assessed candidate, so its CI says nothing about it. Its comments are still heard. The
   // finding is raised against the published head: it is about that head, not an older one whose
   // CI a newer publication has yet to replace.
-  const failed = (title: string, body: string): NewFinding => ({
-    ...finding('ci', `ci:${stage}`, title, body, pr.url),
+  const failed = (title: string, body: string, url = pr.url): NewFinding => ({
+    ...finding('ci', `ci:${stage}`, title, body, url),
     revision: head ?? pr.headRefOid,
   });
   const stale =
@@ -1193,67 +1146,46 @@ export function readFeedback(
     const body = thread.map((c: any) => `${c.author?.login}: ${trimComment(c.body)}`).join('\n');
     // Keyed by content, not ID: a stacked PR repeats its ancestors' comments, on other lines. Two
     // threads on one PR with the same text are still two.
-    let key = `comment:${hash(
-      t.path,
-      thread.filter((c: any) => !ours(c)).map((c: any) => c.body),
-    )}`;
+    const theirs = thread.filter((c: any) => !ours(c)).map((c: any) => c.body);
+    let key = `comment:${hash(t.path, theirs)}`;
     if (keys.has(key)) key = `${key}:${t.id}`;
     keys.add(key);
-    findings.push({
-      ...finding(
-        'comment',
-        key,
-        `review comment on PR #${number} · ${t.path}:${t.line}`,
-        body,
-        last.url,
-      ),
-      // GitHub takes replies only to a thread's first comment.
-      replies: [{ pr: number, comment: t.root.nodes[0].databaseId, thread: t.id }],
-    });
+    const title = `review comment on PR #${number} · ${t.path}:${t.line}`;
+    // GitHub takes replies only to a thread's first comment.
+    const replies = [{ pr: number, comment: t.root.nodes[0].databaseId, thread: t.id }];
+    findings.push({ ...finding('comment', key, title, body, last.url), replies });
   }
   // People are always heard. Bots are heard in review threads only: their review bodies summarize
   // those threads, and their conversation comments are reports CI already covers. The body is part
   // of the key, so an edited comment is a new finding.
   const human = (c: any) => c.body.trim() && !ours(c) && c.author?.__typename !== 'Bot';
-  for (const [kind, nodes] of [
-    ['review', pr.reviews.nodes],
-    ['comment', pr.comments.nodes],
-  ] as const)
-    for (const c of nodes.filter(human))
-      findings.push(
-        finding(
-          'comment',
-          `${kind}:${c.databaseId}:${hash(c.body)}`,
-          `${kind} by ${c.author?.login} on PR #${number}`,
-          trimComment(c.body),
-          c.url,
-        ),
-      );
+  for (const kind of ['review', 'comment'])
+    for (const c of pr[`${kind}s`].nodes.filter(human)) {
+      const key = `${kind}:${c.databaseId}:${hash(c.body)}`;
+      const title = `${kind} by ${c.author?.login} on PR #${number}`;
+      findings.push(finding('comment', key, title, trimComment(c.body), c.url));
+    }
 
   if (stale) return { findings: [...findings, stale], pending: false };
 
   // The gate reports after the slowest check, so until then a failed check is reported at once
   // under the gate; once it reports, only an explicit success passes.
-  const runs = (pr.commits.nodes[0]?.commit.statusCheckRollup?.contexts.nodes ?? []).map(
-    (c: any) => ({
-      name: c.name ?? c.context,
-      result: c.conclusion ?? c.state,
-      url: c.detailsUrl ?? c.targetUrl,
-    }),
-  );
+  const contexts = pr.commits.nodes[0]?.commit.statusCheckRollup?.contexts.nodes ?? [];
+  const runs = contexts.map((c: any) => ({
+    name: c.name ?? c.context,
+    result: c.conclusion ?? c.state,
+    url: c.detailsUrl ?? c.targetUrl,
+  }));
   const gate = runs.find((r: any) => r.name === ci.gate);
   const pending = !gate || gate.result == null || ['PENDING', 'EXPECTED'].includes(gate.result);
   const failures = runs.filter(
     (r: any) => r !== gate && FAILED.includes(r.result) && !ci.advisory.test(r.name),
   );
-  const failing = pending ? failures.length > 0 : gate.result !== 'SUCCESS';
   const list =
     failures.map((r: any) => `- ${r.name}: ${r.url}`).join('\n') || 'No failed check is listed.';
-  if (failing)
+  if (pending ? failures.length > 0 : gate.result !== 'SUCCESS')
     findings.push(
-      finding(
-        'ci',
-        `ci:${stage}`,
+      failed(
         `CI ${ci.gate} failed on PR #${number}`,
         `${list}\nRead the run log to find which stage the fix belongs in.`,
         gate?.url ?? failures[0]?.url ?? pr.url,
@@ -1272,7 +1204,7 @@ export function github(o: { root: string; repository: string; ci: CI }): Forge {
   const sh = (args: string[]) => git(root, args);
 
   return {
-    async checkRemote({ remote, branches }) {
+    async checkRemote({ remote, branches, fresh }) {
       const problems: string[] = [];
       const url = await sh(['remote', 'get-url', remote]).catch(() => '');
       const path = url.replace(REMOTE, '');
@@ -1285,13 +1217,13 @@ export function github(o: { root: string; repository: string; ci: CI }): Forge {
         await sh(['check-ref-format', '--branch', branch]).catch(() =>
           problems.push(`${branch} is not a valid branch name`),
         );
-      return problems;
-    },
-
-    async fetchFeedback({ stage, number, posted, head }) {
-      const octokit = await api();
-      const query = (after?: string) =>
-        octokit.graphql<any>(F
+      if (!fresh || problems.length) return problems;
+      const listed = await sh(['ls-remote', remote, ...branches.map((b) => `refs/heads/${b}`)]);
+      for (const ref of listed.split('\n').filter(Boolean))
+        problems.push(
+          `${ref.split('\t')[1].slice('refs/heads/'.length)} already exists on ${remote}: choose another branchPrefix or delete it`,
+        );
+      return problem
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/job.ts`
@@ -1333,9 +1265,8 @@ export interface State<X = {}> {
 }
 
 export interface Job<X = {}> {
+  /** The worker thread, which drives the job from its plan to its retrospective. */
   owner: string;
-  /** Worker threads that owned the job before {@link Job.owner}: one per stage handed on. */
-  former?: string[];
   plan: Plan<X>;
   /** Evidence and admissions hold only under the plan they were gathered under. */
   planHash: string;
@@ -1521,10 +1452,8 @@ export const previousStage = (job: Job, stage: Stage): Stage | undefined =>
   stageOrder(job)[stageOrder(job).indexOf(stage) - 1];
 
 /** Whether the stage was admitted with nothing to change, as its base. */
-export function unchanged(job: Job, stage: Stage): boolean {
-  const admission = job.admitted[stage];
-  return !!admission && admission.candidate === admission.base;
-}
+export const unchanged = (job: Job, stage: Stage): boolean =>
+  !!job.admitted[stage] && job.admitted[stage].candidate === job.admitted[stage].base;
 
 /** A stage stays admitted while the plan and the admitted stage it was built on are unchanged. */
 export function isAdmitted(job: Job, stage: Stage): boolean {
@@ -1533,6 +1462,10 @@ export function isAdmitted(job: Job, stage: Stage): boolean {
   if (admission?.plan !== job.planHash) return false;
   return !prev || (isAdmitted(job, prev) && admission.base === job.admitted[prev]!.candidate);
 }
+
+/** The key of an assessment's evidence in {@link State.evidence}. */
+export const evidenceKey = (stage: Stage, o: { candidate: string; base: string; plan: string }) =>
+  `${stage}:${o.candidate}:${o.base}:${o.plan}`;
 
 export const passed = (evidence: Evidence) => evidence.checks.every((c) => !c.problem);
 
@@ -1543,10 +1476,7 @@ export const reviewedEvidence = (state: State, stage: Stage) =>
   );
 
 /**
- * The replies due on review threads: a no-change answer at once, a fix once its stage's PR moved
- * past the revision the finding was raised on, quoting the head that carries it.
- */
-export function repliesDue(state: State): { finding: Finding; reply: str
+ * The replies due on review threads: a no-change answer at once, a fix once its stage
 ```
 
 ### Core Architecture Module: `.amp/plugins/rust-port/core/plan.ts`
@@ -1613,11 +1543,10 @@ export function citedTests(plan: Plan, stage: Stage): Test[] {
   );
 }
 
-function testErrors(t: Test | undefined, what: string, stages: readonly Stage[]): string[] {
-  return blank(t?.path) || blank(t?.name) || !stages.includes(t?.stage ?? '')
+const testErrors = (t: Test | undefined, what: string, stages: readonly Stage[]): string[] =>
+  blank(t?.path) || blank(t?.name) || !stages.includes(t?.stage ?? '')
     ? [`${what} needs a test: { path, name, stage }, stage one of ${stages.join(', ')}`]
     : [];
-}
 
 /** What is malformed in the parts of a plan every project has. */
 export function validatePlan(plan: Plan, profile: Pick<Profile, 'stages' | 'languages'>): string[] {
@@ -1666,12 +1595,9 @@ export function describeDivergences(plan: Plan, languages: Languages): string {
   const { from, to } = languages;
   if (!plan.divergences.length) return `None: the ${to} behaves like the ${from} everywhere.`;
   const [f, t] = sides(languages);
-  return plan.divergences
-    .map(
-      (d) =>
-        `- **${d.behavior}.** ${from}: ${d[f]} ${to}: ${d[t]} Why: ${d.why} Test: ${testName(d.test)}`,
-    )
-    .join('\n');
+  const item = (d: Divergence) =>
+    `- **${d.behavior}.** ${from}: ${d[f]} ${to}: ${d[t]} Why: ${d.why} Test: ${testName(d.test)}`;
+  return plan.divergences.map(item).join('\n');
 }
 
 /**
@@ -1764,10 +1690,13 @@ export interface Host {
   threadUrl(thread: string): string;
   /** The name the worker calls an operation by. */
   toolName(operation: string): string;
-  /** A thread under `parent`: a read-only reviewer when given `role`, a worker otherwise. */
-  startThread(o: { parent: string; labels: string[]; role?: string }): Promise<string>;
+  /** A read-only reviewer thread under the worker `parent`, told it is `role`. */
+  startReviewer(o: { parent: string; labels: string[]; role: string }): Promise<string>;
   sendMessage(thread: string, message: string): Promise<void>;
-  /** Sends `message` and waits for the reply; aborting `signal` cancels the thread's turn. */
+  /**
+   * Sends `message` and waits for the reply. When it fails, times out or `signal` aborts, the
+   * thread's turn is cancelled, so a retry never runs beside it.
+   */
   ask(
     thread: string,
     message: string,
@@ -1783,8 +1712,11 @@ export interface PR {
 
 /** Where the stage PRs open, for one repository. */
 export interface Forge {
-  /** What keeps the stage PRs from opening from `remote` on `branches`. */
-  checkRemote(o: { remote: string; branches: string[] }): Promise<string[]>;
+  /**
+   * What keeps the stage PRs from opening from `remote` on `branches`. For a `fresh` job that is
+   * also a branch that exists already, since publication never overwrites what it did not push.
+   */
+  checkRemote(o: { remote: string; branches: string[]; fresh: boolean }): Promise<string[]>;
   /** Pushes `candidate` to `branch` and opens the PR from it into `base`, or updates `existing`. */
   publish(o: {
     remote: string;
@@ -1914,1255 +1846,376 @@ export interface Profile<X = {}> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ad490d9c` (2026-11-29)
-**Commit Message**: [MOD-20696] Stop result buffering, reply loops and FT.HYBRID on memory pressure (#12383)
+### Incident Patch 1: `1ca5104e` (2026-12-01)
+**Commit Message**: [MOD-21772] Cover positive overflow in numeric FILTER bounds (#12686)
 
-* Check query memory at build, before execution
+The full standalone suite covered every numeric filter line but did not exercise rejection of positive overflow. Pin that an overflowing upper endpoint is rejected while +inf remains valid.
 
-Carried from https://github.com/RediSearch/RediSearch/pull/12122
+Amp-Thread-ID: https://ampcode.com/threads/T-01a23124-12bc-7560-827d-4244587fcd0f
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Amp <[REDACTED_EMAIL]>
 
-* Stop the sorter and score normalizer on memory pressure
-
-Carried from https://github.com/RediSearch/RediSearch/pull/12123
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* Stop the grouper on memory pressure
-
-Carried from https://github.com/RediSearch/RediSearch/pull/12124
-
-Conflicts with master resolved: master rewrote the GROUPBY key expansion
-(extractGroups recursion became invokeGroupReducers with a combination
-loop), so the per-row expansion checkpoint moved into that loop. A test
-addition conflicted with a neighbouring master test; both are kept.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* Stop the safe loader on memory pressure
-
-Carried from https://github.com/RediSearch/RediSearch/pull/12125
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-* Stop the WITHCOUNT depleter and APPLY/FILTER on memory pressure
-
-Carried from https://github.com/RediSearch/RediSearch/pull/12126
-
-Co-Authored-By: Claude
-
-**File**: `src/aggregate/aggregate_exec.c` (modified, +40/-14)
+**File**: `tests/pytests/test.py` (modified, +9/-0)
 ```diff
-@@ -523,17 +523,24 @@ static void AREQ_StoreResults(AREQ *req, SearchResult **results, int rc, cachedV
-   req->base.reply.hasStoredResults = true;
- }
+@@ -5067,6 +5067,15 @@ def expected_error(res:Query, err='Unknown Field'):
+     expected_error(env.expect('FT.SEARCH', 'idx', '*', 'GEOFILTER', 'g', geo_pivot, 0, 5, 'km', 'FILTER', 'not_in_schema', '10', '20', 'NOCONTENT'))
+     expected_error(env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'not_in_schema', '10', '20', 'GEOFILTER', 'g', geo_pivot, 0, 5, 'km', 'NOCONTENT'))
  
--static int populateReplyWithResults(RedisModule_Reply *reply,
--  SearchResult **results, AREQ *req, cachedVars *cv, RespSchema *schema) {
--    // populate the reply with an array containing the serialized results
--    int len = array_len(results);
--    array_foreach(results, res, {
-+/**
-+ * Serializes and frees the buffered `results`. Returns true when memory pressure cut the replay
-+ * short; the caller must then end a cursor, which would otherwise resume past the rows left out.
-+ */
-+static bool populateReplyWithResults(RedisModule_Reply *reply, SearchResult **results, AREQ *req,
-+                                     cachedVars *cv, RespSchema *schema) {
-+  bool stopped = false;
-+  array_foreach(results, res, {
-+    stopped = stopped || StoredResults_ShouldStop(&req->base.limits, req->base.reqConfig.oomPolicy,
-+                                                  AREQ_QueryProcessingCtx(req)->err);
-+    if (!stopped) {
-       serializeResult(req, reply, res, cv, schema);
--      SearchResult_Destroy(res);
--      rm_free(res);
--    });
--    array_free(results);
--    return len;
-+    }
-+    SearchResult_Destroy(res);
-+    rm_free(res);
-+  });
-+  array_free(results);
-+  return stopped;
- }
- 
- static void finishSendChunk(AREQ *req, SearchResult **results, SearchResult *r, bool cursor_done) {
-@@ -745,13 +752,28 @@ static bool shouldSetCursorDone(AREQ *req, int rc) {
-   return true;
- }
- 
-+/**
-+ * Under ON_OOM FAIL a memory stop before replaying buffered rows is the reply's error, so it is
-+ * checked before the header. A timeout that stopped the pipeline or fired a blocked-client
-+ * callback owns the reply, so it is not second-guessed here.
-+ */
-+static void stopBeforeReply(AREQ *req, QueryProcessingCtx *qctx, const ChunkSerializeState *state,
-+                            int rc) {
-+  if (state->results != NULL && !(AREQ_RequestFlags(req) & QEXEC_F_NOROWS) &&
-+      (rc == RS_RESULT_OK || rc == RS_RESULT_EOF) && !QueryError_HasError(qctx->err)) {
-+    StoredResults_StopBeforeReply(&req->base.limits, req->base.reqConfig.oomPolicy, qctx->err);
-+  }
-+}
++@skip(cluster=True)
++def testLegacyNumericFilterRejectsPositiveOverflow(env):
++    """An overflowing numeric upper bound is not an explicit unbounded endpoint."""
++    env.expect('FT.CREATE', 'idx', 'SCHEMA', 'n', 'NUMERIC').ok()
++    getConnectionByEnv(env).execute_command('HSET', 'doc', 'n', 3)
 +
- /**
-  * Serializes results and handles the main reply logic for RESP2.
-  * Returns the final rc value and updates state accordingly.
-  */
- static int serializeAndReplyResults_Resp2(AREQ *req, RedisModule_Reply *reply, ResultProcessor *rp,
-   QueryProcessingCtx *qctx, int rc, size_t limit, cachedVars *cv, ChunkSerializeState *state) {
- 
-+    stopBeforeReply(req, qctx, state, rc);
++    env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'n', '0', '+inf', 'NOCONTENT').equal([1, 'doc'])
++    env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'n', '0', '1e999', 'NOCONTENT').error().contains('Bad upper range: 1e999')
 +
-     // If an error occurred, or a timeout in strict mode - return a simple error
-     if (handleSendChunkError(req, reply, qctx, rc)) {
-       state->cursor_done = true;
-@@ -775,7 +797,7 @@ static int serializeAndReplyResults_Resp2(AREQ *req, RedisModule_Reply *reply, R
- 
-     // Results buffered by startPipelineCommon
-     if (state->results != NULL) {
--      populateReplyWithResults(reply, state->results, req, cv, &schema);
-+      state->cursor_done |= populateReplyWithResults(reply, state->results, req, cv, &schema);
-       state->results = NULL;
-       goto done_2;
-     }
-@@ -787,7 +809,8 @@ static int serializeAndReplyResults_Resp2(AREQ *req, RedisModule_Reply *reply, R
-       goto done_2;
-     }
- 
--    while (--rp->parent->resultLimit && (rc = rp->Next(rp, state->r)) == RS_RESULT_OK) {
-+    while (--rp->parent->resultLimit && !PipelineRead_ShouldStop(rp->parent, &rc) &&
-+           (rc = rp->Next(rp, state->r)) == RS_RESULT_OK) {
-       serializeResult(req, reply, state->r, cv, &schema);
-       SearchResult_Clear(state->r);
-     }
-@@ -990,6 +1013,8 @@ static void finishSendChunkReply_Resp3(AREQ *req, RedisModule_Reply *reply,
- static int serializeAndReplyResults_Resp3(AREQ *req, RedisModule_Reply *reply, ResultProcessor *rp,
-   QueryProcessingCtx *qctx, int rc, cachedVars *cv, ChunkSerializeState *state) {
- 
-+    stopBeforeReply(req, qctx, state, rc);
-+
-     // If an error occurred, or a timeout in strict mode - return a simple error
-     if (handleSendChunkError(req, reply, qctx, rc)) {
-       state->cursor_done = true;
-@@ -1011,7 +1036,7 @@ static int serializeAndReplyResults_Resp3(AREQ *req, RedisModule_Reply *reply, R
-     }
- 
-     if (state->results != NULL) {
--      populateReplyWithResults(reply, state->results, req, cv, &schema);
-+      state->cursor_done |= populateReplyWithResults(reply, state->results, req, cv, &schema);
-       state->results = NULL;
-     } else {
-       if (rp->parent->resultLimit && rc == RS_RESULT_OK) {
-@@ -1023,7 +1048,8 @@ static int serializeAndReplyResults_Resp3(AREQ *req, RedisModule_Reply *reply, R
-         goto done_3;
-       }
- 
--      while (--rp->parent->resultLimit && (rc = rp->Next(rp, state->r)) == RS_RESULT_OK) {
-+      while (--rp->parent->resultLimit && !PipelineRead_ShouldStop(rp->parent, &rc) &&
-+             (rc = rp->Next(rp, state->r)) == RS_RESULT_OK) {
-         serializeResult(req
-```
-
-**File**: `src/aggregate/aggregate_exec_common.c` (modified, +53/-23)
-```diff
-@@ -17,6 +17,7 @@
-  #include "util/timeout.h"
-  #include "rmalloc.h"
- #include "query_error_ffi.h"
-+#include "query_memory.h"
- #include "reply.h"
- #include "rmutil/rm_assert.h"
- #include "util/arr/arr.h"
-@@ -69,6 +70,49 @@ int ApplyOomStop(const QueryRequestLimits *limits, RSOomPolicy oomPolicy, QueryE
-   return RS_RESULT_EOF;
- }
- 
-+bool StoredResults_ShouldStop(QueryRequestLimits *limits, RSOomPolicy oomPolicy, QueryError *err) {
-+  // Under FAIL StoredResults_StopBeforeReply decided and the replay completes. A stop already
-+  // applied while buffering made the held rows the reply, so only a new one cuts.
-+  if (oomPolicy == OomPolicy_Fail || QueryRequestLimits_IsBlockedClientTimedOut(limits) ||
-+      QueryRequestLimits_IsMemoryStopped(limits) || !QueryMemory_Checkpoint(limits)) {
-+    return false;
-+  }
-+  QueryError_SetQueryOOMWarning(err);
-+  return true;
-+}
-+
-+bool StoredResults_StopBeforeReply(QueryRequestLimits *limits, RSOomPolicy oomPolicy,
-+                                   QueryError *err) {
-+  // A blocked-client timeout's callback owns the reply, as in ApplyOomStop. A stop requested
-+  // while buffering was already applied, so only a new one counts here.
-+  if (oomPolicy != OomPolicy_Fail || QueryRequestLimits_IsBlockedClientTimedOut(limits) ||
-+      QueryRequestLimits_IsMemoryStopped(limits) || !QueryMemory_CheckpointExact(limits)) {
-+    return false;
-+  }
-+  QueryError_SetCode(err, QUERY_ERROR_CODE_OUT_OF_MEMORY);
-+  return true;
-+}
-+
-+static bool oomStopKeepsBufferedRows(const QueryRequestLimits *limits, RSOomPolicy oomPolicy) {
-+  return QueryRequestLimits_IsMemoryStopped(limits) && oomPolicy != OomPolicy_Fail &&
-+         !QueryRequestLimits_IsBlockedClientTimedOut(limits);
-+}
-+
-+bool PipelineRead_ShouldStop(QueryProcessingCtx *qctx, int *rc) {
-+  QueryRequestLimits *limits = qctx->limits;
-+  if (!QueryMemory_Checkpoint(limits)) {
-+    return false;
-+  }
-+  // Held rows read nothing upstream, so no per-row check there sees a clock deadline: this one
-+  // ends the drain on it.
-+  if (oomStopKeepsBufferedRows(limits, qctx->oomPolicy) && !QueryRequestLimits_IsTimedOut(limits)) {
-+    RP_EndRowSourceOnStop(qctx);
-+    return false;
-+  }
-+  *rc = RS_RESULT_STOPPED;
-+  return true;
-+}
-+
-  void destroyResults(SearchResult **results) {
-    if (results) {
-      for (size_t i = 0; i < array_len(results); i++) {
-@@ -110,14 +154,7 @@ static inline void debugCheckAndPauseAfterAggregateResult(AREQ *areq) {
- static inline void debugCheckAndPauseAfterAggregateResult(AREQ *areq) {}
- #endif
- 
--static bool oomStopKeepsBufferedRows(const AREQ *areq) {
--  const QueryRequestLimits *timeout = &areq->base.limits;
--  return QueryRequestLimits_IsMemoryStopped(timeout) &&
--         areq->base.reqConfig.oomPolicy != OomPolicy_Fail &&
--         !QueryRequestLimits_IsBlockedClientTimedOut(timeout);
--}
--
-- SearchResult **AggregateResults(ResultProcessor *rp, AREQ *areq, int *rc) {
-+ SearchResult **AggregateResults(ResultProcessor *rp, struct AREQ *areq, int *rc) {
-    SearchResult **results = array_new(SearchResult *, 8);
-    SearchResult r = SearchResult_New();
-    while (rp->parent->resultLimit && (*rc = rp->Next(rp, &r)) == RS_RESULT_OK) {
-@@ -131,23 +168,16 @@ static bool oomStopKeepsBufferedRows(const AREQ *areq) {
-      // clean the search result
-      r = SearchResult_New();
- 
--     // Honour a memory stop or a main-thread timeout flag at the row
--     // boundary: buffering stages (safe loader, sorter yield) can keep emitting
--     // from internal buffers without re-touching upstream's per-row timeout check.
--     // An OOM stop under ON_OOM RETURN is the exception: those stages then hand
--     // over the rows they already hold (see RP_StopPolicy), and read nothing new.
--     if (areq &&
--         (QueryRequestLimits_IsMemoryStopped(&areq->base.limits) ||
--          QueryRequestLimits_IsBlockedClientTimedOut(&areq->base.limits)) &&
--         !oomStopKeepsBufferedRows(areq)) {
-+     // Honour a main-thread timeout flag at the row boundary: buffering
-+     // stages (safe loader, sorter yield) can keep emitting from internal
-+     // buffers without re-touching upstream's per-row timeout check.
-+     if (QueryRequestLimits_IsBlockedClientTimedOut(rp->parent->limits)) {
-        *rc = RS_RESULT_STOPPED;
-        break;
-      }
--     // Rows handed over after an OOM stop read nothing upstream, so no per-row check there sees
--     // a clock deadline: this one ends the drain on it.
--     if (areq && oomStopKeepsBufferedRows(areq) &&
--         QueryRequestLimits_IsTimedOut(&areq->base.limits)) {
--       *rc = RS_RESULT_STOPPED;
-+     // These rows are what fills memory. Not on the row that fills the limit, which would end a
-+     // full cursor chunk: startPipelineCommon checks the stop after.
-+     if (rp->parent->resultLimit && PipelineRead_ShouldStop(rp->parent, rc)) {
-        break;
-      }
-    }
-@@ -167,7 +197,7 @@ static bool oomStopKeepsBufferedRows(const AREQ *areq) {
-      // same way, except under ON_
-```
-
-**File**: `src/aggregate/aggregate_exec_common.h` (modified, +35/-7)
-```diff
-@@ -42,21 +42,49 @@ void ReplyWithTimeoutError(RedisModule_Reply *reply);
- int ApplyOomStop(const struct QueryRequestLimits *limits, RSOomPolicy oomPolicy,
-                  QueryError *err, int rc);
- 
-+/**
-+ * Per-row memory checkpoint for replaying the rows a finished pipeline buffered. On true the
-+ * caller stops replaying; the query OOM warning is then set in `err`. Never an error: the reply
-+ * has started. A no-op under ON_OOM FAIL (StoredResults_StopBeforeReply decided), after a
-+ * blocked-client timeout, and once the request was memory-stopped while buffering.
-+ */
-+bool StoredResults_ShouldStop(struct QueryRequestLimits *limits, RSOomPolicy oomPolicy,
-+                              QueryError *err);
-+
-+/**
-+ * Exact memory check under ON_OOM FAIL right before the header of a reply that replays buffered
-+ * rows: a reply that has started cannot become an error. On a stop `err` gets the OOM error and the
-+ * replay must not start. Checks nothing under RETURN (StoredResults_ShouldStop cuts per row), nor
-+ * after a blocked-client timeout, whose callback owns the reply.
-+ */
-+bool StoredResults_StopBeforeReply(struct QueryRequestLimits *limits, RSOomPolicy oomPolicy,
-+                                   QueryError *err);
-+
-+/**
-+ * Per-row memory stop check of the loops that read a pipeline's rows (the inline reply loops and
-+ * AggregateResults), on `qctx`'s limits. The reply grows the client output buffer, which only the
-+ * memory ratio sees, so this is a reply loop's only memory check. On true `rc` is
-+ * RS_RESULT_STOPPED, mapped by the caller (ApplyOomStop). An OOM stop under ON_OOM RETURN does not
-+ * end the loop: the rows the stages already hold still come, `qctx`'s row source is ended
-+ * (RP_EndRowSourceOnStop), and the clock deadline is read here since those rows read nothing
-+ * upstream.
-+ */
-+bool PipelineRead_ShouldStop(struct QueryProcessingCtx *qctx, int *rc);
-+
- void destroyResults(SearchResult **results);
- 
--// TODO: replace `areq` with the borrowed atomic timed-out flag once it lives
--// on QueryProcessingCtx; the AREQ back-pointer is a temporary plumbing
--// shortcut for the main-thread RETURN-STRICT abort signal.
-+/**
-+ * Buffers the pipeline's rows until EOF, an error, the result limit or a stop. A stop returns the
-+ * rows buffered so far with RS_RESULT_STOPPED in `rc`. `areq` is only for the debug pause.
-+ */
- SearchResult **AggregateResults(ResultProcessor *rp, struct AREQ *areq, int *rc);
- 
- typedef struct CommonPipelineCtx {
-   const struct QueryRequestLimits *limits;
-   RSOomPolicy oomPolicy;
- 
--  // AREQ for the request being executed; consulted by AggregateResults (and
--  // its debug pause loop) to observe the request timeout. NULL on paths without
--  // a single owning AREQ (e.g. hybrid).
--  // TODO: migrate to a borrowed atomic flag on QueryProcessingCtx.
-+  // AREQ for the request being executed; its debug pause loop releases itself
-+  // on the request timeout. A subquery AREQ on hybrid.
-   struct AREQ *areq;
- } CommonPipelineCtx;
- 
-```
-
-**File**: `src/aggregate/aggregate_request.c` (modified, +0/-5)
-```diff
-@@ -1946,11 +1946,6 @@ int AREQ_BuildPipelineWithAggregationParams(AREQ *req,
-   // Build errors go to the caller's `status`; the running pipeline reports into the request's own
-   // error slot, which the reply phase reads whenever (and on whichever thread) it runs.
-   Pipeline_Initialize(&req->pipeline, &req->base);
--  if (IsHybrid(req)) {
--    // The hybrid reply does not map an OOM stop yet, so hybrid pipelines run without memory
--    // checkpoints: a stop there would reply as a timeout.
--    req->pipeline.qctx.limits = NULL;
--  }
-   if (!IsCoordinator(req)) {
-     QueryPipelineParams params = {
-       .common = {
-```
-
-**File**: `src/geometry/rtree.cpp` (modified, +7/-0)
-```diff
-@@ -10,6 +10,7 @@
- #include "search_ctx.h"
- #include "iterators_ffi.h"  // NewGeometryQueryIterator
- #include "rmalloc.h"        // rm_malloc
-+#include "query_memory.h"   // QueryMemory_CheckpointExact
- 
- #include <string>     // std::string, std::char_traits
- #include <sstream>    // std::stringstream
-@@ -401,8 +402,14 @@ auto RTree<cs>::query(const RedisSearchCtx *sctx, const FieldFilterContext* filt
-     std::size_t cap = 0;
-     const auto rm_deleter = [](t_docId* p) noexcept { rm_free(p); };
-     std::unique_ptr<t_docId[], decltype(rm_deleter)> ids{nullptr, rm_deleter};
-+    QueryRequestLimits* const limits = sctx ? sctx->limits : nullptr;
-     for (const t_docId id : results) {
-       if (num == cap) {
-+        // The doubling is the largest allocation here. The request carries the stop, which the
-+        // build checkpoint replies.
-+        if (limits && QueryMemory_CheckpointExact(limits)) {
-+          return NewGeometryQueryIterator(sctx, filterCtx, nullptr, 0, &allocated_);
-+        }
-         cap = cap ? cap * 2 : 16;
-         // rm_realloc frees the old block, so release it from the guard first and
-         // re-seat the guard on the new block before any further work can throw.
-```
-
-**File**: `src/hybrid/hybrid_exec.c` (modified, +138/-9)
-```diff
-@@ -255,9 +255,8 @@ static void startPipelineHybrid(HybridRequest *hreq, ResultProcessor *rp, Search
-   CommonPipelineCtx ctx = {
-     .limits = &hreq->base.limits,
-     .oomPolicy = hreq->base.reqConfig.oomPolicy,
--    // Borrow a subquery AREQ as the tail's row-boundary timeout-flag proxy:
--    // HybridRequest_PropagateTimeoutToSubqueries marks every subquery AREQ, so
--    // AggregateResults can bail between rows while draining buffered tail rows.
-+    // Only for AggregateResults' debug pause, which a subquery timeout releases:
-+    // HybridRequest_PropagateTimeoutToSubqueries marks every subquery AREQ.
-     .areq = hreq->requests[SEARCH_INDEX],
-   };
- 
-@@ -307,19 +306,123 @@ static void finishSendChunk_HREQ(HybridRequest *hreq, SearchResult **results, Se
-   qctx->skippedResults = 0;
- }
- 
-+// A subquery checkpoint stopped the request for memory (its own limits carry the stop).
-+static bool HybridRequest_HasMemoryStoppedSubquery(HybridRequest *hreq) {
-+  for (size_t i = 0; i < hreq->nrequests; ++i) {
-+    if (QueryRequestLimits_IsMemoryStopped(&hreq->requests[i]->base.limits)) {
-+      return true;
-+    }
-+  }
-+  return false;
-+}
-+
-+// Under FAIL a soft tail error is not selected as fatal, so it must not mask the OOM failure.
-+// The tail slot outranks the subquery slots when the fatal error is selected, so an OOM installed
-+// on it would hide a sibling subquery's fatal error: returns false then, leaving the slot alone.
-+static bool clearSoftTailErrorForOom(HybridRequest *hreq, QueryError *err) {
-+  for (size_t i = 0; i < hreq->nrequests; ++i) {
-+    if (QueryError_HasError(&hreq->requests[i]->base.reply.err)) {
-+      return false;
-+    }
-+  }
-+  if (!HybridRequest_GetFatalError(hreq)) {
-+    QueryError_ClearError(err);
-+  }
-+  return true;
-+}
-+
-+// Maps each stopped subquery's code through ApplyOomStop with that subquery's own limits, which
-+// carry its stop and its deadline, so the merger's codes, the cursor reply and the inline reply
-+// agree. Returns RS_RESULT_ERROR on an OOM error (set in `err`), RS_RESULT_STOPPED when a subquery
-+// still ends on a timeout, and RS_RESULT_EOF otherwise.
-+static int HybridRequest_ApplySubqueryOomStops(HybridRequest *hreq, QueryError *err) {
-+  int outcome = RS_RESULT_EOF;
-+  for (size_t i = 0; i < hreq->nrequests; ++i) {
-+    if (hreq->subqueriesReturnCodes[i] != RS_RESULT_STOPPED) {
-+      continue;
-+    }
-+    hreq->subqueriesReturnCodes[i] = ApplyOomStop(
-+        &hreq->requests[i]->base.limits, hreq->base.reqConfig.oomPolicy, err, RS_RESULT_STOPPED);
-+    if (hreq->subqueriesReturnCodes[i] == RS_RESULT_ERROR) {
-+      return RS_RESULT_ERROR;
-+    }
-+    if (hreq->subqueriesReturnCodes[i] == RS_RESULT_STOPPED) {
-+      outcome = RS_RESULT_STOPPED;
-+    }
-+  }
-+  return outcome;
-+}
-+
-+int HybridRequest_ApplyOomStop(HybridRequest *hreq, int rc) {
-+  // The timeout callback owns the reply of a blocked-client timeout: no OOM stop, of a subquery or
-+  // of the tail, relabels it.
-+  if (QueryRequestLimits_IsBlockedClientTimedOut(&hreq->base.limits)) {
-+    return rc;
-+  }
-+  const RSOomPolicy oomPolicy = hreq->base.reqConfig.oomPolicy;
-+  QueryError *err = hreq->tailPipeline->qctx.err;
-+  const bool tailStopped =
-+      rc == RS_RESULT_STOPPED && QueryRequestLimits_IsMemoryStopped(&hreq->base.limits);
-+  if (oomPolicy == OomPolicy_Fail &&
-+      (tailStopped || HybridRequest_HasMemoryStoppedSubquery(hreq)) &&
-+      !clearSoftTailErrorForOom(hreq, err)) {
-+    // A subquery's fatal error is the reply's error; the OOM must not take the tail slot over it.
-+    return RS_RESULT_ERROR;
-+  }
-+  if (HybridRequest_ApplySubqueryOomStops(hreq, err) == RS_RESULT_ERROR) {
-+    return RS_RESULT_ERROR;
-+  }
-+  for (size_t i = 0; i < hreq->nrequests; ++i) {
-+    // A subquery stage that kept its rows past the stop may hold no more than the merger's
-+    // WINDOW takes, so the merger never reads the subquery's stop.
-+    // A tail stop before the merger runs does not wait for the depleter threads that write it.
-+    if (RS_AtomicBoolLoadRelaxed(&AREQ_QueryProcessingCtx(hreq->requests[i])->oomCut)) {
-+      QueryError_SetQueryOOMWarning(err);
-+    }
-+  }
-+  // A tail stage that kept its rows past an OOM stop may fill the pager's LIMIT, so the reply ends
-+  // before the stop is read; when no later cursor read reports it, the reply is cut.
-+  const bool lastReply =
-+      rc == RS_RESULT_EOF || (rc == RS_RESULT_OK && !(hreq->reqflags & QEXEC_F_IS_CURSOR));
-+  if (lastReply && oomPolicy != OomPolicy_Fail && hreq->tailPipeline->qctx.oomCut) {
-+    QueryError_SetQueryOOMWarning(err);
-+  }
-+  return ApplyOomStop(&hreq->base.limits, oomPolicy, err, rc);
-+}
-+
- static int HREQ_populateReplyWithResults(RedisModule_Reply *reply,
-   SearchResult **results, HybridRequest *hreq, cachedVars *cv) {
-     // populate the reply with an array containing the serialized results
-     int len = array_len(results);
-+    bool stopped = false;
-     array_foreach(results, res, {
--      serializeResult_h
-```
-
-**File**: `src/hybrid/hybrid_exec.h` (modified, +8/-0)
-```diff
-@@ -60,6 +60,14 @@ void sendChunk_ReplyOnly_HybridEmptyResults(RedisModule_Reply *reply, QueryError
-  */
- void HREQ_StoreResults(HybridRequest *hreq, SearchResult **results, int rc, cachedVars cv);
- 
-+/**
-+ * ApplyOomStop for FT.HYBRID: each stopped subquery (its code in subqueriesReturnCodes) goes
-+ * through ApplyOomStop with its own limits, then the tail's `rc` with the request's, with the
-+ * error or warning on the tail. Does nothing after a blocked-client timeout, whose reply is the
-+ * timeout's. Idempotent.
-+ */
-+int HybridRequest_ApplyOomStop(HybridRequest *hreq, int rc);
-+
- /**
-  * Helper for error handling in coordinator HREQ execution.
-  * For FAIL policy (deferred reply): stores error for reply_callback to handle.
-```
-
-**File**: `src/hybrid/hybrid_request.c` (modified, +6/-5)
-```diff
-@@ -128,15 +128,18 @@ int HybridRequest_BuildDepletionPipeline(HybridRequest *req, bool depleteInBackg
-         if (isProfile) {
-           areq->profileClocks.profilePipelineBuildTime = rs_wall_clock_elapsed_ns(&parseClock);
-         }
--        // Only FAIL is decided here: the hybrid reply does not map an OOM stop yet, so under
--        // RETURN a stop requested now would reply as a timeout.
--        if (rc == REDISMODULE_OK && areq->base.reqConfig.oomPolicy == OomPolicy_Fail) {
-+        if (rc == REDISMODULE_OK) {
-           rc = QueryMemory_CheckBeforeExecution(&areq->base.limits, areq->base.reqConfig.oomPolicy,
-                                                 &areq->base.reply.err);
-         }
-         if (rc != REDISMODULE_OK) {
-             break;
-         }
-+        // A subquery stopped at build under ON_OOM RETURN reads no row: its depleter, which may
-+        // run on another thread, starts only after this.
-+        if (QueryRequestLimits_IsMemoryStopped(&areq->base.limits)) {
-+          RP_EndRowSourceOnStop(AREQ_QueryProcessingCtx(areq));
-+        }
- 
-         // Obtain the query processing context for the current AREQ
-         QueryProcessingCtx *qctx = AREQ_QueryProcessingCtx(areq);
-@@ -359,8 +362,6 @@ void HybridRequest_Init(HybridRequest *hybridReq, RedisSearchCtx *sctx, AREQ **r
-     hybridReq->tailPipeline = rm_calloc(1, sizeof(Pipeline));
-     AGPLN_Init(&hybridReq->tailPipeline->ap);
-     Pipeline_Initialize(hybridReq->tailPipeline, &hybridReq->base);
--    // No memory checkpoints in hybrid pipelines (see AREQ_BuildPipelineWithAggregationParams).
--    hybridReq->tailPipeline->qctx.limits = NULL;
-     QueryRequest_SetEndProcRef(&hybridReq->base, &hybridReq->tailPipeline->qctx.endProc);
-     // Capture the background-scan-OOM warning flag while the spec is guaranteed
-     // alive (main-thread command handling). The reply path reads only this
+ def _test_MOD9174(env):
+     """Tests MOD-9174 - in which we crashed/raised an error since the shard
+     pipeline was sending an empty result to the coordinator, i.e., a result
 ```
 
 ---
 
-### Incident Patch 2: `c5d6b8dc` (2026-11-30)
-**Commit Message**: [MOD-21416] Store short decimal values exactly in the numeric index to cut its memory (#12441)
+### Incident Patch 2: `c872e7f3` (2026-12-01)
+**Commit Message**: [MOD-21519] Fix crash when index prefixes start with every possible byte (#12706)
 
-* inverted_index_bencher: benchmark whole blocks of realistic numeric values
+[MOD-21519] Fix trie node overflow when a node gets a child for every byte value
 
-The per-representation numeric benchmarks group inputs by encoded size, so
-an input moves between groups when the codec changes how it represents it.
-Fixed blocks of money amounts, coordinates, f32-exact values, full-precision
-doubles and timestamps keep the inputs identical across revisions.
+A trie node keeps its child count in a u8, but children are told apart by
+the first byte of their label, so a node can have 256 of them. Adding the
+256th overflowed the count. Debug builds panic. Release builds wrap the
+count to 0, size the node's new buffer for no children, and then copy all
+256 children into it: a heap buffer overflow.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Any client can reach it: FT.CREATE with one single-byte prefix per byte
+value fills the root of the global prefixes trie. The stopwords property
+test also hit it on random input.
 
-* inverted_index: store short decimal floats exactly as scaled integers
+Widen the count to u16. The header was already padded to 4 bytes, so
+nodes take no more memory.
 
-Most float values in numeric fields are short decimals (prices, rates,
-coordinates), and almost none of them is exact in an f32, so each costs 8
-bytes. Use the two unused FLOAT header codes for a decimal representation:
-an info byte holding the scale (1-7) and mantissa length, then the trimmed
-mantissa. The encoder picks it only when mantissa / 10^scale reproduces the
-f64 bit for bit and it is shorter than the float it replaces, so stored
-values and query results do not change.
-
-With _NUMERIC_COMPRESS on, an exact decimal also wins over the lossy f32
-when it is shorter, so short decimals now keep th
-
-**File**: `docs/design/sparse_vector_search.md` (modified, +1/-1)
+**File**: `src/redisearch_rs/trie_rs/src/trie_map/node/accessors.rs` (modified, +1/-1)
 ```diff
-@@ -66,7 +66,7 @@ Sparse vector search is commonly implemented with an **inverted index**: each no
- - **Dimension space**: the field declares its dimensionality `DIM` at creation, as dense vector fields do. Valid dimension IDs are `0 … DIM−1`, stored as `u32`, so `DIM` is at most 2³². For learned models `DIM` is the model's vocabulary size (e.g., 30522 for BERT-based SPLADE); for hashed vocabularies it is the hash space.
- - **Hashmap over trie**: dimension IDs are integers, not strings. No prefix matching is needed, so O(1) hashmap lookup is preferred to O(k) trie traversal.
- - **Hashmap over an array of size `DIM`**: memory grows with the dimensions that actually occur, not with `DIM`. That keeps a large hash space (e.g., 2³²) cheap, and costs little for small vocabularies.
--- **Numeric encoder reuse**: the existing `Numeric` encoder (`src/redisearch_rs/inverted_index/src/codec/numeric.rs`) stores `(doc_id, float)` pairs with delta-encoded doc IDs. Weights are converted to `f32` before encoding, so the float-compressing variant stores each one losslessly in 4 bytes.
-+- **Numeric encoder reuse**: the existing `Numeric` encoder (`src/redisearch_rs/inverted_index/src/codec/numeric.rs`) stores `(doc_id, float)` pairs with delta-encoded doc IDs. Weights are converted to `f32` before encoding, so the float-compressing variant stores each one losslessly, in at most 4 bytes.
+@@ -34,7 +34,7 @@ impl<Data> Node<Data> {
  
- ```
- ┌──────────────────────────────────────────────────────────────────────────┐
-```
-
-**File**: `src/redisearch_rs/inverted_index/src/codec/numeric.rs` (modified, +380/-273)
-```diff
-@@ -19,13 +19,13 @@
- //! ```text
- //! ┌─────────────┬─────────────┬─────────────┐
- //! │ Header      │ Delta       │ Value       │
--//! │ (1 byte)    │ (0-7 bytes) │ (0-8 bytes) │
-+//! │ (1 byte)    │ (0-7 bytes) │ (0-9 bytes) │
- //! └─────────────┴─────────────┴─────────────┘
- //! ```
- //!
- //! 1. **Header byte** (1 byte) - always present, encodes type information and metadata
- //! 2. **Delta bytes** (0-7 bytes) - document ID delta from previous record, may be empty
--//! 3. **Value bytes** (0-8 bytes) - the numeric value if not encoded in header, may be empty
-+//! 3. **Value bytes** (0-9 bytes) - the numeric value if not encoded in header, may be empty
- //!
- //! ## Header Byte Layout {#header-layout}
- //! The header, which is the first section, always takes up one byte and is laid out as follows:
-@@ -70,27 +70,44 @@
- //!      ┌───┬───┬───┐
- //!      │ F │ N │ I │
- //!      └───┴───┴───┘
--//!        │   │   └─── Infinite flag
-+//!        │   │   └─── Infinite flag (decimal when F64 is set too)
- //!        │   └─────── Negative flag
- //!        └─────────── F64 flag (0=f32, 1=f64)
- //! ```
- //!
--//! These flags allows for the following combinations:
-+//! These flags allow for the following combinations:
- //!
--//! | F64 | Neg | Inf | Value Bytes | Description  |
--//! |-----|-----|-----|-------------|--------------|
--//! | 0   | 0   | 0   | 4           | Positive f32 |
--//! | 0   | 1   | 0   | 4           | Negative f32 |
--//! | 1   | 0   | 0   | 8           | Positive f64 |
--//! | 1   | 1   | 0   | 8           | Negative f64 |
--//! | 0   | 0   | 1   | 0           | +∞           |
--//! | 0   | 1   | 1   | 0           | -∞           |
--//! | 1   | 0   | 1   | 0           | *Unused*     |
--//! | 1   | 1   | 1   | 0           | *Unused*     |
-+//! | F64 | Neg | Inf | Value Bytes | Description      |
-+//! |-----|-----|-----|-------------|------------------|
-+//! | 0   | 0   | 0   | 4           | Positive f32     |
-+//! | 0   | 1   | 0   | 4           | Negative f32     |
-+//! | 1   | 0   | 0   | 8           | Positive f64     |
-+//! | 1   | 1   | 0   | 8           | Negative f64     |
-+//! | 0   | 0   | 1   | 0           | +∞               |
-+//! | 0   | 1   | 1   | 0           | -∞               |
-+//! | 1   | 0   | 1   | 2-9         | Positive decimal |
-+//! | 1   | 1   | 1   | 2-9         | Negative decimal |
- //!
--//! Here value bytes indicate how many bytes follow the delta to represent the value.
--//! This means for f32 values, 4 bytes will follow the delta, and for f64 values, 8 bytes will
--//! follow. While the infinite flag indicates no value will follow the delta.
-+//! Here value bytes is how many bytes follow the delta to represent the value. An f32 or f64
-+//! writes its IEEE 754 bytes, an infinity writes none, and a decimal writes an info byte
-+//! followed by its mantissa, laid out [below](#decimal-value).
-+//!
-+//! #### Decimal value bytes {#decimal-value}
-+//!
-+//! A decimal stores the magnitude as an integer mantissa and a power-of-ten scale, so that
-+//! `magnitude = mantissa / 10^scale` reproduces the original `f64` bit for bit. The value
-+//! section starts with one info byte, followed by the mantissa in little-endian order with
-+//! trailing zero bytes trimmed:
-+//!
-+//! ```text
-+//! Bit:   7   6   5   4   3   2   1   0
-+//!      ┌───┬───┐ ┌───┬───┬───┐ ┌───┬───┬───┐
-+//!      │ 0 │ 0 │ │   Scale   │ │ Length - 1│
-+//!      └───┴───┘ └───┴───┴───┘ └───┴───┴───┘
-+//! ```
-+//!
-+//! The scale is at most [`Decimal::MAX_SCALE`]. An encoder only picks this representation
-+//! when it is exact and shorter than the float it would otherwise write.
- //!
- //! #### INT_POS Type (10) - Bits 5-7 {#pos-int-type}
- //!
-@@ -139,6 +156,7 @@
- //!      │  │   └─ Delta bytes: 1                  (256 = 0x0100)
- //!      │  └─ Type: INT_POS (10)
- //!      └─ Value bytes: 1 (001) (ie 2 bytes are used for the value)
-+//! ```
- 
- use std::io::{Cursor, IoSlice, Read, Write};
- 
-@@ -168,6 +186,8 @@ impl Numeric {
- /// Like the base [`Numeric`] encoder, but attempts to compress float values to f32 when possible.
- /// This is done by checking if the float value can be represented as f32 without loss of precision,
- /// or if the difference between the f64 and f32 representation is below a certain threshold.
-+/// An exact [decimal](self#decimal-value) still wins when it is shorter than that f32, so
-+/// short decimals keep their exact value with compression on.
- #[derive(Debug)]
- pub struct NumericFloatCompression;
- 
-@@ -369,155 +389,80 @@ fn encode_value<W: Write + std::io::Seek>(
-     // Trim trailing zeros from delta so that we store as little as possible
-     let end = delta.iter().rposition(|&b| b != 0).map_or(0, |pos| pos + 1);
-     let delta = &delta[..end];
--    let delta_bytes = delta.len() as _;
--
--    let bytes_written = match value {
--        Value::TinyInteger(i) => {
--            let header = Header {
--                delta_bytes,
--                typ: HeaderType::Tiny(i),
--            };
--
--            write_all_
-```
-
-**File**: `src/redisearch_rs/inverted_index/tests/integration/codec/numeric.rs` (modified, +425/-66)
-```diff
-@@ -388,25 +388,31 @@ fn numeric_neg_int() {
+     /// Returns the number of children for this node.
+     #[inline]
+-    pub const fn n_children(&self) -> u8 {
++    pub const fn n_children(&self) -> u16 {
+         self.header().n_children
      }
+ 
+```
+
+**File**: `src/redisearch_rs/trie_rs/src/trie_map/node/metadata.rs` (modified, +12/-12)
+```diff
+@@ -25,7 +25,7 @@ pub(super) struct NodeHeader {
+     /// It can be 0, for the root node.
+     pub label_len: u16,
+     /// The number of children of this node.
+-    pub n_children: u8,
++    pub n_children: u16,
  }
  
--/// Tests for float values which should use the [FLOAT header](super#float-type) format.:w
-+/// Exact in an `f32`, but needs more decimal places than a decimal can hold.
-+const F32_EXACT: f64 = 0.0009765625;
-+
-+/// Has no short decimal form, so only an `f64` holds it.
-+const F64_ONLY: f64 = 0.1 + 0.2;
-+
-+/// Tests for float values which should use the [FLOAT header](super#float-type) format.
- #[test]
- fn numeric_float() {
-     let inputs = [
-         (
-             0,
--            3.125,
-+            F32_EXACT,
-             5,
-             vec![
-                 0b000_01_000, // FLOAT type, !f64, !negative, !infinite, delta_bytes: 0
--                0,            // Value: 3.125 in IEEE 754 format
-+                0,            // Value: 2^-10 in IEEE 754 format
-                 0,
--                72,
--                64,
-+                128,
-+                58,
-             ],
-         ),
-         (
-             72_057_594_037_927_935,
--            3.125,
-+            F32_EXACT,
-             12,
-             vec![
-                 0b000_01_111, // FLOAT type, !f64, !negative, !infinite, delta_bytes: 7
-@@ -417,27 +423,27 @@ fn numeric_float() {
-                 255,
-                 255,
-                 255,
--                0, // Value: 3.125 in IEEE 754 format
-+                0, // Value: 2^-10 in IEEE 754 format
-                 0,
--                72,
--                64,
-+                128,
-+                58,
-             ],
-         ),
-         (
-             0,
--            -3.125,
-+            -F32_EXACT,
-             5,
-             vec![
-                 0b010_01_000, // FLOAT type, !f64, negative, !infinite, delta_bytes: 0
--                0,            // Value: 3.125 in IEEE 754 format
-+                0,            // Value: 2^-10 in IEEE 754 format
-                 0,
--                72,
--                64,
-+                128,
-+                58,
-             ],
-         ),
-         (
-             72_057_594_037_927_935,
--            -3.125,
-+            -F32_EXACT,
-             12,
-             vec![
-                 0b010_01_111, // FLOAT type, !f64, negative, !infinite, delta_bytes: 7
-@@ -448,10 +454,10 @@ fn numeric_float() {
-                 255,
-                 255,
-                 255,
--                0, // Value: 3.125 in IEEE 754 format
-+                0, // Value: 2^-10 in IEEE 754 format
-                 0,
--                72,
--                64,
-+                128,
-+                58,
-             ],
-         ),
-         (
-@@ -502,23 +508,23 @@ fn numeric_float() {
-         ),
-         (
-             0,
--            3.124,
-+            F64_ONLY,
-             9,
-             vec![
-                 0b100_01_000, // FLOAT type, f64, !negative, !infinite, delta_bytes: 0
--                203,          // Value: 3.124 in IEEE 754 format
--                161,
--                69,
--                182,
--                243,
--                253,
--                8,
--                64,
-+                52,           // Value: 0.1 + 0.2 in IEEE 754 format
-+                51,
-+                51,
-+                51,
-+                51,
-+                51,
-+                211,
-+                63,
-             ],
-         ),
-         (
-             72_057_594_037_927_935,
--            3.124,
-+            F64_ONLY,
-             16,
-             vec![
-                 0b100_01_111, // FLOAT type, f64, !negative, !infinite, delta_bytes: 7
-@@ -529,35 +535,35 @@ fn numeric_float() {
-                 255,
-                 255,
-                 255,
--                203, // Value: 3.124 in IEEE 754 format
--                161,
--                69,
--                182,
--                243,
--                253,
--                8,
--                64,
-+                52, // Value: 0.1 + 0.2 in IEEE 754 format
-+                51,
-+                51,
-+                51,
-+                51,
-+                51,
-+                211,
-+                63,
-             ],
-         ),
-         (
-             0,
--            -3.124,
-+            -F64_ONLY,
-             9,
-             vec![
-                 0b110_01_000, // FLOAT type, f64, negative, !infinite, delta_bytes: 0
--                203,          // Value: -3.124 in IEEE 754 format
--                161,
--                69,
--                182,
--                243,
--                253,
--                8,
--                64,
-+                52,           // Value: 0.1 + 0.2 in IEEE 754 format
-+                51,
-+                51,
-+                51,
-+                51,
-+                51,
-+                211,
-+                63,
-             ],
-         ),
-         (
-             72_057_594_037_927_935,
--            -3.124,
-+            -F64_ONLY,
-             16,
-             vec![
-                 0b110_01_111, // FLOAT type, f64, negative, !infinite, delta_bytes: 7
-@@ -568,14 +574,78 @@ fn numeric_float() {
-                 255,
-          
-```
-
-**File**: `src/redisearch_rs/inverted_index_bencher/Cargo.toml` (modified, +4/-0)
-```diff
-@@ -24,6 +24,10 @@ harness = false
- name = "add_record"
- harness = false
+ impl NodeHeader {
+@@ -68,7 +68,7 @@ impl NodeHeader {
+ /// #[repr(C)]
+ /// struct Node<Data> {
+ ///     label_len: u16,
+-///     n_children: u8,
++///     n_children: u16,
+ ///     label: [u8; self.label_len],
+ ///     children_first_bytes: [u8; self.n_children],
+ ///     children: [NonNull<std::ffi::c_void>; self.n_children],
+@@ -83,7 +83,7 @@ impl NodeHeader {
+ /// #[repr(C)]
+ /// struct Node<Data> {
+ ///     label_len: u16,
+-///     n_children: u8,
++///     n_children: u16,
+ ///     label: [u8],
+ ///     children_first_bytes: [u8],
+ ///     children: [NonNull<std::ffi::c_void>],
+@@ -106,7 +106,7 @@ impl NodeHeader {
+ /// to align our type.
+ ///
+ /// We have optimized, in particular, for `Data=NonNull<*mut c_void>`, the scenario we have in
+-/// the FFI layer. In that case, padding is minimal: `(2 + 1 + label_len + n_children) % 8`,
++/// the FFI layer. In that case, padding is minimal: `(2 + 2 + label_len + n_children) % 8`,
+ /// located between the end of the array of children first bytes and the start of the
+ /// array of children pointers.
+ ///
+@@ -165,7 +165,7 @@ impl<Data> PtrMetadata<Data> {
+             unreachable!()
+         };
+         let Ok((_, offset)) = layout.extend(label) else {
+-            // `2 (header) + 1 (label)` is guaranteed to be less than `isize::MAX`.
++            // `4 (header) + 1 (label)` is guaranteed to be less than `isize::MAX`.
+             unreachable!()
+         };
+         offset
+@@ -182,29 +182,29 @@ impl<Data> PtrMetadata<Data> {
+             unreachable!()
+         };
+         let Ok((layout, _)) = layout.extend(label) else {
+-            // `2 + u16::MAX` is guaranteed to be less than `isize::MAX`.
++            // `4 + u16::MAX` is guaranteed to be less than `isize::MAX`.
+             unreachable!()
+         };
  
-+[[bench]]
-+name = "numeric_blocks"
-+harness = false
-+
- [dependencies]
- criterion.workspace = true
- ffi.workspace = true
+         // Children first-bytes
+         let Ok(first_bytes) = Layout::array::<u8>(header.n_children as usize) else {
+-            // The number of children is a `u8`, so we will never overflow `isize::MAX` here
+-            // since `u8::MAX` is less than `isize::MAX`.
++            // The number of children is a `u16`, so we will never overflow `isize::MAX` here
++            // since `u16::MAX` is less than `isize::MAX`.
+             unreachable!()
+         };
+         let Ok((layout, children_first_bytes_offset)) = layout.extend(first_bytes) else {
+-            // `2 + u16::MAX + u8::MAX` is guaranteed to be less than `isize::MAX`.
++            // `4 + u16::MAX + u16::MAX` is guaranteed to be less than `isize::MAX`.
+             unreachable!()
+         };
+ 
+         // Children pointers
+         let Ok(children_pointers) = Layout::array::<Node<Data>>(header.n_children as usize) else {
+-            // The number of children is a `u8`, so we will never overflow `isize::MAX` here
+-            // since `u8::MAX * size_of::<usize>` is less than `isize::MAX`.
++            // The number of children is a `u16`, so we will never overflow `isize::MAX` here
++            // since `u16::MAX * size_of::<usize>` is less than `isize::MAX`.
+             unreachable!()
+         };
+         let Ok((layout, children_offset)) = layout.extend(children_pointers) else {
+-            // `2 + u16::MAX + u8::MAX + u8::MAX * size_of::<usize>` is guaranteed to be less
++            // `4 + u16::MAX + u16::MAX + u16::MAX * size_of::<usize>` is guaranteed to be less
+             // than `isize::MAX`.
+             unreachable!()
+         };
 ```
 
-**File**: `src/redisearch_rs/inverted_index_bencher/benches/numeric_blocks.rs` (added, +136/-0)
+**File**: `src/redisearch_rs/trie_rs/src/trie_map/node/mod.rs` (modified, +13/-7)
 ```diff
-@@ -0,0 +1,136 @@
-+/*
-+ * Copyright (c) 2006-Present, Redis Ltd.
-+ * All rights reserved.
-+ *
-+ * Licensed under your choice of the Redis Source Available License 2.0
-+ * (RSALv2); or (b) the Server Side Public License v1 (SSPLv1); or (c) the
-+ * GNU Affero General Public License v3 (AGPLv3).
-+*/
+@@ -21,6 +21,10 @@ mod metadata;
+ mod trait_impls;
+ mod trie_ops;
+ 
++/// The most children a [`Node`] can have: children are told apart by the first
++/// byte of their label, so there is at most one per [`u8`] value.
++const MAX_CHILDREN: usize = 1 << u8::BITS;
 +
-+//! Encodes and decodes whole blocks of realistic numeric values.
-+//!
-+//! The per-representation benchmarks in `encoding_decoding` group values by their
-+//! encoded size, so the same input lands in different groups whenever the codec picks a
-+//! different representation for it. These blocks keep the inputs fixed, so a run on one
-+//! revision is directly comparable with a run on another.
-+
-+use std::{hint::black_box, io::Cursor, time::Duration};
-+
-+use criterion::{BatchSize, Criterion, Throughput, criterion_group, criterion_main};
-+use index_result::RSIndexResult;
-+use inverted_index::{
-+    Decoder, Encoder, IdDelta,
-+    numeric::{Numeric, NumericDelta},
-+};
-+
-+const BLOCK_ENTRIES: usize = Numeric::RECOMMENDED_BLOCK_ENTRIES as usize;
-+
-+/// A plain linear congruential generator, hand-rolled rather than taken from `rand` so every
-+/// revision benchmarks identical inputs.
-+struct Lcg(u64);
-+
-+impl Lcg {
-+    const fn next(&mut self) -> u64 {
-+        self.0 = self
-+            .0
-+            .wrapping_mul(6_364_136_223_846_793_005)
-+            .wrapping_add(1_442_695_040_888_963_407);
-+        self.0 >> 11
-+    }
-+}
-+
-+fn datasets() -> Vec<(&'static str, Vec<f64>)> {
-+    let mut rng = Lcg(42);
-+    let mut block = |f: &mut dyn FnMut(u64) -> f64| -> Vec<f64> {
-+        (0..BLOCK_ENTRIES).map(|_| f(rng.next())).collect()
-+    };
-+
-+    vec![
-+        // Prices in cents, some of them whole amounts.
-+        ("money", block(&mut |r| (r % 10_000) as f64 / 100.0)),
-+        // Six-decimal longitudes around New York.
-+        (
-+            "coordinates",
-+            block(&mut |r| (-74_000_000 + (r % 300_000) as i64) as f64 / 1e6),
-+        ),
-+        // Values exactly representable in an f32.
-+        ("eighths", block(&mut |r| (r % 800) as f64 / 8.0)),
-+        // Full-precision doubles with no short decimal form.
-+        (
-+            "random_doubles",
-+            block(&mut |r| r as f64 / (1u64 << 53) as f64 * 100.0),
-+        ),
-+        // Epoch-second timestamps.
-+        (
-+            "timestamps",
-+            block(&mut |r| (1_420_070_400 + r % 30_000_000) as f64),
-+        ),
-+    ]
-+}
-+
-+fn encode_block(values: &[f64]) -> Vec<u8> {
-+    let mut buffer = Cursor::new(Vec::with_capacity(values.len() * 10));
-+    for &value in values {
-+        let record = RSIndexResult::build_numeric(value).build();
-+        Numeric::encode(&mut buffer, NumericDelta::from_u64(1).unwrap(), &record).unwrap();
-+    }
-+    buffer.into_inner()
-+}
-+
-+fn benchmark_blocks(c: &mut Criterion) {
-+    for (name, values) in datasets() {
-+        let encoded = encode_block(&values);
-+        println!(
-+            "numeric block {name}: {} bytes for {} entries",
-+            encoded.len(),
-+            values.len()
+ /// A node in a [`TrieMap`](crate::TrieMap).
+ ///
+ /// Each node stores:
+@@ -85,7 +89,7 @@ impl<Data> Node<Data> {
+     /// # Panics
+     ///
+     /// Panics if the label length exceeds [`u16::MAX`].
+-    /// Panics if the number of children exceeds [`u8::MAX`].
++    /// Panics if there are more children than [`MAX_CHILDREN`].
+     ///
+     /// # Safety
+     ///
+@@ -96,11 +100,10 @@ impl<Data> Node<Data> {
+         value: Option<Data>,
+     ) -> Self {
+         // This has no runtime overhead, since the number of children is known at compile time.
+-        if N > u8::MAX as usize {
++        if N > MAX_CHILDREN {
+             panic!(
+                 "There are {} children, which exceeds the maximum allowed number, {}",
+-                N,
+-                u8::MAX
++                N, MAX_CHILDREN
+             );
+         }
+         let Ok(label_len) = label.len().try_into() else {
+@@ -134,9 +137,8 @@ impl<Data> Node<Data> {
+         let header = NodeHeader {
+             // We don't support labels longer than u16::MAX.
+             label_len,
+-            // A node can have at most 255 children, since that's
+-            // the number of unique `u8` values.
+-            n_children: N as u8,
++            // Checked against `MAX_CHILDREN` above.
++            n_children: N as u16,
+         };
+         let mut new_ptr = header.metadata().allocate();
+         // Initialize the allocated buffer with valid values.
+@@ -653,6 +655,10 @@ impl<Data> Node<Data> {
+             i,
+             self.n_children()
+         );
++        debug_assert!(
++            (self.n_children() as usize) < MAX_CHILDREN,
++            "A node can't have more than {MAX_CHILDREN} children"
 +        );
+         let old_root_size = self.mem_usage();
+         let new_root_size: usize;
+ 
+```
+
+**File**: `src/redisearch_rs/trie_rs/tests/integration/trie_map/mod.rs` (modified, +63/-0)
+```diff
+@@ -529,3 +529,66 @@ proptest::proptest! {
+         assert_eq!(triemap.n_unique_keys(), trie_entries.len());
+     }
+ }
 +
-+        let mut group = c.benchmark_group(format!("Numeric Block/{name}"));
-+        group.throughput(Throughput::Elements(values.len() as u64));
++/// Every byte value, as the label of a single-byte key.
++fn every_byte() -> impl DoubleEndedIterator<Item = u8> {
++    u8::MIN..=u8::MAX
++}
 +
-+        group.bench_function("encode", |b| {
-+            b.iter_batched_ref(
-+                || Cursor::new(Vec::with_capacity(values.len() * 10)),
-+                |buffer| {
-+                    for &value in &values {
-+                        let record = RSIndexResult::build_numeric(value).build();
-+                        let written = Numeric::encode(
-+                            &mut *buffer,
-+                            NumericDelta::from_u64(1).unwrap(),
-+                            &record,
-+                        )
-+                        .unwrap();
-+                        black_box(written);
-+                    }
-+                },
-+                BatchSize::SmallInput,
-+            );
-+        });
++#[test]
++fn a_node_can_have_a_child_for_every_byte_value() {
++    let mut trie = TrieMap::new();
++    for byte in every_byte() {
++        trie.insert(&[byte], byte);
++    }
 +
-+        group.bench_function("decode", |b| {
-+            b.iter(|| {
-+                let mut cursor = Cursor::new(encoded.as_slice());
-+                let mut result = RSIndexResult::build_numeric(0.0).build();
-+                let mut base = 0;
-+                let mut sum = 0.0;
-+                for _ in 0..values.len() {
-+                    Numeric::decode(&mut cursor, base, &mut result).unwrap();
-+                    base = result.doc_id;
-+                    sum += result.as_numeric().unwrap();
-+                }
-+                black_box(sum)
-+            });
-+        });
-+
-+        group.finish();
++    assert_eq!(trie.n_unique_keys(), 256);
++    for byte in every_byte() {
++        assert_eq!(trie.find(&[byte]), Some(&byte));
 +    }
 +}
 +
-+criterion_group!(
-+    name = benches;
-+    config = Criterion::default().measurement_time(Duration::from_secs(3)).warm_up_time(Duration::from_secs(1));
-+    targets = benchmark_blocks,
-+);
++#[test]
++fn a_full_node_supports_inserting_in_the_middle_descending_and_removing() {
++    let mut trie = TrieMap::new();
++    // Descending order puts every new child at the front, so each insertion
++    // shifts all the existing children, the last one going from 255 to 256.
++    for byte in every_byte().rev() {
++        trie.insert(&[byte], byte);
++    }
++    // A key below one child of the full root, past its first byte.
++    trie.insert(b"\x80x", 0);
 +
-+criterion_main!(benches);
-```
-
-**File**: `src/redisearch_rs/inverted_index_bencher/src/benchers/numeric.rs` (modified, +44/-4)
-```diff
-@@ -69,6 +69,9 @@ struct BenchGroup {
-     value_size: usize,
- }
- 
-+/// Zero bytes after each encoded record, more than any decoder reads ahead.
-+const PADDING: usize = 16;
++    let mut expected: Vec<(Vec<u8>, u8)> = every_byte().map(|b| (vec![b], b)).collect();
++    expected.insert(0x81, (b"\x80x".to_vec(), 0));
++    assert_eq!(
++        trie.iter().map(|(k, v)| (k, *v)).collect::<Vec<_>>(),
++        expected,
++        "iteration must visit every child of the full root in byte order",
++    );
 +
- fn generate_test_values() -> Vec<BenchGroup> {
-     let encoding_values = vec![
-         BenchEncodingInputs {
-@@ -126,24 +129,56 @@ fn generate_test_values() -> Vec<BenchGroup> {
-         },
-         BenchEncodingInputs {
-             name: "Float | Small Positive",
--            values: vec![7.125, 15.75, 42.5],
-+            // Exact in an f32 but with no short decimal form.
-+            values: vec![0.0009765625, (1.0f32 / 3.0) as f64, 0.1f32 as f64],
-             value_size_fn: |_| 4,
-         },
-         BenchEncodingInputs {
-             name: "Float | Small Negative",
--            values: vec![-7.125, -15.75, -42.5],
-+            values: vec![-0.0009765625, -(1.0f32 / 3.0) as f64, -(0.1f32 as f64)],
-             value_size_fn: |_| 4,
-         },
-         BenchEncodingInputs {
-             name: "Float | Big Positive",
--            values: vec![1.1, 0.3, 12.999999999999998],
-+            values: vec![0.1 + 0.2, std::f64::consts::PI, 12.999999999999998],
-             value_size_fn: |_| 8,
-         },
-         BenchEncodingInputs {
-             name: "Float | Big Negative",
--            values: vec![-1.1, -0.3, -12.999999999999998],
-+            values: vec![-(0.1 + 0.2), -std::f64::consts::PI, -12.999999999999998],
-             value_size_fn: |_| 8,
-         },
-+        // A decimal writes an info byte and its trimmed mantissa.
-+        BenchEncodingInputs {
-+            name: "Float | Decimal Positive",
-+            values: vec![0.3, 1.7, 2.5],
-+            value_size_fn: |_| 2,
-+        },
-+        BenchEncodingInputs {
-+            name: "Float | Decimal Positive",
-+            values: vec![17.05, 99.99, 12.34],
-+            value_size_fn: |_| 3,
-+        },
-+        BenchEncodingInputs {
-+            name: "Float | Decimal Positive",
-+            values: vec![40.750111, 73.993896, 99.999999],
-+            value_size_fn: |_| 5,
-+        },
-+        BenchEncodingInputs {
-+            name: "Float | Decimal Negative",
-+            values: vec![-0.3, -1.7, -2.5],
-+            value_size_fn: |_| 2,
-+        },
-+        BenchEncodingInputs {
-+            name: "Float | Decimal Negative",
-+            values: vec![-17.05, -99.99, -12.34],
-+            value_size_fn: |_| 3,
-+        },
-+        BenchEncodingInputs {
-+            name: "Float | Decimal Negative",
-+            values: vec![-40.750111, -73.993896, -99.999999],
-+            value_size_fn: |_| 5,
-+        },
-     ];
- 
-     let deltas = vec![
-@@ -193,6 +228,11 @@ fn generate_test_values() -> Vec<BenchGroup> {
-                             1 + delta_size + value_size,
-                             "the wrong size calculation is used for group: {name}"
-                         );
-+                        // Inside a block most records have bytes after them, which decoders
-+                        // may read ahead into; a lone record would time only the path for
-+                        // the end of a block.
-+                        let mut buffer = buffer;
-+                        buffer.resize(buffer.len() + PADDING, 0);
-                         (value, delta, buffer, value_size, delta_size)
-                     })
-                     .fold(
++    assert_eq!(trie.remove(b"\x80x"), Some(0));
++    for byte in every_byte() {
++        assert_eq!(trie.remove(&[byte]), Some(byte));
++    }
++    assert_eq!(trie.n_unique_keys(), 0);
++    assert_eq!(trie.n_nodes(), 0);
++}
++
++#[test]
++fn a_full_node_survives_its_label_being_split() {
++    let mut trie = TrieMap::new();
++    // A node labelled "ax" with a child for every byte value.
++    for byte in every_byte() {
++        trie.insert(&[b'a', b'x', byte], byte);
++    }
++    // Splitting "ax" into "a" -> "x" moves the full set of children into the
++    // new "x" node.
++    trie.insert(b"a", 0);
++
++    assert_eq!(trie.n_unique_keys(), 257);
++    assert_eq!(trie.find(b"a"), Some(&0));
++    for byte in every_byte() {
++        assert_eq!(trie.find(&[b'a', b'x', byte]), Some(&byte));
++    }
++}
 ```
 
-**File**: `src/redisearch_rs/numeric_range_tree/src/index.rs` (modified, +2/-2)
+**File**: `tests/pytests/test_followhashes.py` (modified, +24/-0)
 ```diff
-@@ -28,9 +28,9 @@ use rqe_core::DocId;
- #[cheadergen::config(rename = "InvertedIndexNumeric")]
- #[derive(Debug)]
- pub enum NumericIndex {
--    /// Uncompressed: stores f64 values at full precision (8 bytes).
-+    /// Uncompressed: stores every value exactly.
-     Uncompressed(EntriesTrackingIndex<Numeric>),
--    /// Compressed: attempts to compress f64 → f32 (4 bytes) when precision loss is deemed acceptable.
-+    /// Compressed: may store a value as the nearest f32 when the precision loss is acceptable.
-     Compressed(EntriesTrackingIndex<NumericFloatCompression>),
- }
+@@ -93,6 +93,30 @@ def testFlushallManyPrefixes(env):
+     env.assertEqual(dump_trie['prefixes_count'], 0)
+     env.assertEqual(dump_trie['prefixes_trie_nodes'], 0)
  
-```
-
-**File**: `src/redisearch_rs/sparse_vector_index/src/lib.rs` (modified, +2/-2)
-```diff
-@@ -24,8 +24,8 @@
- //! - Dimension IDs are integers with no prefix queries, so a hashmap replaces
- //!   the trie text terms use, and memory grows with the dimensions in use, not
- //!   with the field's [`dim`](SparseVectorIndex::dim).
--//! - Weights are `f32`. [`NumericFloatCompression`] stores a value that fits an
--//!   `f32` exactly in 4 bytes, so they round-trip losslessly.
-+//! - Weights are `f32`. [`NumericFloatCompression`] stores any value that fits an
-+//!   `f32` exactly, in at most 4 bytes, so they round-trip losslessly.
- //! - The [`SparseMetric`] is fixed when the field is created. Under
- //!   [`SparseMetric::Cosine`] every vector is L2-normalized before it is
- //!   written, so scoring is always a plain dot product.
++@skip(cluster=True)
++def testPrefixesStartingWithEveryByteValue(env):
++    """One single-byte prefix per byte value gives the root of the global
++    prefixes trie a child for each of the 256 possible first bytes. That
++    used to overflow the trie node's child count and crash the server."""
++    conn = getConnectionByEnv(env)
++    prefixes = [bytes([b]) for b in range(256)]
++    env.expect('FT.CREATE', 'idx', 'ON', 'HASH',
++               'PREFIX', len(prefixes), *prefixes,
++               'SCHEMA', 'name', 'text').ok()
++
++    dump_trie = to_dict(env.cmd(debug_cmd(), 'DUMP_PREFIX_TRIE'))
++    env.assertEqual(dump_trie['prefixes_count'], 256)
++
++    # The last child is the one whose insertion overflowed the count.
++    conn.execute_command('HSET', b'\xffdoc', 'name', 'foo')
++    env.expect('FT.SEARCH', 'idx', 'foo', 'LIMIT', 0, 0).equal([1])
++
++    # Dropping the index removes every child of the full root again.
++    env.expect('FT.DROPINDEX', 'idx').ok()
++    dump_trie = to_dict(env.cmd(debug_cmd(), 'DUMP_PREFIX_TRIE'))
++    env.assertEqual(dump_trie['prefixes_count'], 0)
++    env.assertEqual(dump_trie['prefixes_trie_nodes'], 0)
++
+ def testPrefix3(env):
+     conn = getConnectionByEnv(env)
+     env.cmd('ft.create', 'stuff',
 ```
 
 ---
 
-### Incident Patch 3: `cfc81c75` (2026-11-30)
-**Commit Message**: [MOD-20992] Report Flex TAG dictionary memory in FT.INFO (#12656)
+### Incident Patch 3: `18ecf978` (2026-12-01)
+**Commit Message**: build: rebuild the shared Rust library when another build directory configured it (#12701)
 
-* [MOD-20992] Report Flex TAG dictionary memory in FT.INFO
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* [MOD-20992] Cover Flex TAG memory in FT.INFO
-
-**File**: `src/info/info_command.c` (modified, +1/-1)
+**File**: `src/redisearch_rs/CMakeLists.txt` (modified, +9/-1)
 ```diff
-@@ -319,7 +319,7 @@ void fillReplyWithIndexInfo(RedisSearchCtx* sctx, RedisModule_Reply *reply, bool
-   size_t total_ii_blocks = IndexSpec_TotalBlockCount(sp);
-   size_t offset_vecs_size = isDisk ? 0 : sp->stats.offsetVecsSize;
-   size_t sortables_size = isDisk ? 0 : sp->docs.sortablesSize;
--  size_t tags_overhead = isDisk ? 0 : IndexSpec_collect_tags_overhead(sp);
-+  size_t tags_overhead = IndexSpec_collect_tags_overhead(sp);
-   size_t text_overhead = IndexSpec_collect_text_overhead(sp);
-   size_t total_memory = IndexSpec_TotalMemUsage(specForOpeningIndexes, tags_overhead, text_overhead,
-                                                 vector_indexes_size);
-```
-
-**File**: `tests/cpptests/test_cpp_disk_open_fields.cpp` (modified, +56/-0)
-```diff
-@@ -14,6 +14,7 @@
- #include "query_eval_ffi.h"
+@@ -78,6 +78,7 @@ set(RUST_BUILD_CONFIG_CONTENT
+   "TOOLCHAIN_MODIFIER=${TOOLCHAIN_MODIFIER}\n"
+ )
+ set(RUST_BUILD_STAMP "${RUST_TARGET_DIR}/${RUST_ARTIFACT_DIR}/.redisearch_rs_cmake_build")
++set(RUST_BUILT_CONFIG "${RUST_TARGET_DIR}/${RUST_ARTIFACT_DIR}/.redisearch_rs_build_config")
  
- extern "C" {
-+#include "info/info_command.h"
- #include "rules.h"
- #include "search_disk.h"
- #include "tag_index.h"
-@@ -24,6 +25,7 @@ extern RedisSearchDiskAPI *disk;
- extern bool isFlex;
- }
+ file(WRITE "${RUST_BUILD_CONFIG_TMP}" "${RUST_BUILD_CONFIG_CONTENT}")
+ configure_file("${RUST_BUILD_CONFIG_TMP}" "${RUST_BUILD_CONFIG}" COPYONLY)
+@@ -175,13 +176,19 @@ set(RUST_FFI_INPUTS ${RUST_FFI_FILTERED_INPUTS})
+ list(REMOVE_DUPLICATES RUST_FFI_INPUTS)
  
-+#include <optional>
- #include <string>
- #include <tuple>
- #include <vector>
-@@ -759,6 +761,60 @@ TEST_F(DiskSchemaOpenTest, TagValsEnumeratesDiskDictionary) {
-   reply.clear();
- }
+ set(RUST_BUILD_DEPENDS
+-  "${RUST_BUILD_CONFIG}"
++  "${RUST_BUILT_CONFIG}"
+   ${RUST_BUILD_INPUTS}
+   ${RUST_FFI_INPUTS}
+ )
  
-+TEST_F(DiskSchemaOpenTest, IndexInfoReportsTagDictionaryMemory) {
-+  api.docTable.getMaxDocId = [](RedisSearchDiskIndexSpec *) -> t_docId { return 0; };
-+  api.metrics.getNumRecords = [](RedisSearchDiskIndexSpec *) -> uint64_t { return 0; };
-+  api.metrics.getInvertedIndexTotalBlocks = [](RedisSearchDiskIndexSpec *) -> uint64_t { return 0; };
-+  api.metrics.getInvertedIndexTotalMemory =
-+      [](RedisSearchDisk *, RedisSearchDiskIndexSpec *) -> uint64_t { return 0; };
-+  api.metrics.collectIndexMetrics =
-+      [](RedisSearchDisk *, RedisSearchDiskIndexSpec *) -> uint64_t { return 0; };
-+  api.metrics.collectInfoIndexMetrics = [](RedisSearchDisk *, RedisSearchDiskIndexSpec *) {
-+    return CachedIndexMetrics{};
-+  };
-+  api.metrics.getCfFieldMetrics = [](const RedisSearchDiskIndexSpec *, t_fieldIndex) {
-+    return PerFieldCfDiskMetrics{};
-+  };
-+
-+  QueryError err = QueryError_Default();
-+  IndexSpec *withTags = create("info_with_tags", {"tag", "TAG"}, &err);
-+  ASSERT_NE(withTags, nullptr) << QueryError_GetUserError(&err);
-+  ASSERT_NE(withTags->diskSpec, nullptr);
-+  IndexSpec *withoutTags = create("info_without_tags", {"price", "NUMERIC"}, &err);
-+  ASSERT_NE(withoutTags, nullptr) << QueryError_GetUserError(&err);
-+  ASSERT_NE(withoutTags->diskSpec, nullptr);
-+
-+  const char *values[] = {"blue", "green"};
-+  TagIndex *tag = TagIndex_Open(&withTags->fields[0]);
-+  ASSERT_NE(tag, nullptr);
-+  TagIndex_Commit(tag, values, std::size(values), &withTags->stats);
-+
-+  Restore stringHook{RedisModule_ReplyWithSimpleString};
-+  Restore doubleHook{RedisModule_ReplyWithDouble};
-+  static bool isTagOverheadKey;
-+  static std::optional<double> tagOverhead;
-+  RedisModule_ReplyWithSimpleString = [](RedisModuleCtx *, const char *value) {
-+    isTagOverheadKey = strcmp(value, "tag_overhead_sz_mb") == 0;
-+    return REDISMODULE_OK;
-+  };
-+  RedisModule_ReplyWithDouble = [](RedisModuleCtx *, double value) {
-+    if (isTagOverheadKey) {
-+      tagOverhead = value;
-+    }
-+    return REDISMODULE_OK;
-+  };
-+
-+  const auto readTagOverhead = [](const char *index) {
-+    isTagOverheadKey = false;
-+    tagOverhead.reset();
-+    RMCK::ArgvList args(RSDummyContext, "FT.INFO", index);
-+    EXPECT_EQ(IndexInfoCommand(RSDummyContext, args.data(), args.size()), REDISMODULE_OK);
-+    return tagOverhead;
-+  };
-+  EXPECT_GT(readTagOverhead("info_with_tags").value_or(-1.0), 0.0);
-+  EXPECT_EQ(readTagOverhead("info_without_tags"), 0.0);
-+}
-+
- class DiskTagPersistenceTest : public DiskSchemaOpenTest {
-  protected:
-   RedisModuleIO *io = nullptr;
+ # Check if we're being used as a subdirectory to avoid target conflicts
+ if(NOT TARGET redisearch_rs_build)
++  add_custom_target(redisearch_rs_build_config
++    COMMAND ${CMAKE_COMMAND} -E make_directory "${RUST_TARGET_DIR}/${RUST_ARTIFACT_DIR}"
++    COMMAND ${CMAKE_COMMAND} -E copy_if_different "${RUST_BUILD_CONFIG}" "${RUST_BUILT_CONFIG}"
++    BYPRODUCTS "${RUST_BUILT_CONFIG}"
++    VERBATIM
++  )
+   add_custom_command(
+     OUTPUT "${RUST_LIB_PATH}" "${RUST_BUILD_STAMP}"
+     COMMAND ${CMAKE_COMMAND} -E make_directory "${RUST_TARGET_DIR}/${RUST_ARTIFACT_DIR}"
+@@ -202,6 +209,7 @@ if(NOT TARGET redisearch_rs_build)
+   add_custom_target(redisearch_rs_build
+     DEPENDS "${RUST_LIB_PATH}" "${RUST_BUILD_STAMP}"
+   )
++  add_dependencies(redisearch_rs_build redisearch_rs_build_config)
+ endif()
+ 
+ # Generate C headers from Rust FFI crates using cheadergen.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12675** (closed): Restore PAT-backed Git authentication on orb activation (@JonasKruckenberg)
-- **PR #12673** (2026-11-30): rust-port: tighten review of finding dismissals, plans and Miri exclusions (@gdesmott)
-- **PR #12672** (2026-11-30): Share mean installation across VecSim quantizers (@dor-forer)
-- **PR #12670** (closed): [MOD-20175] Port APPLY math functions to Rust (@nonirosenfeldredis)
-- **PR #12660** (2026-11-30): rust-port: avoid false no-progress stops while replacement CI runs (@gdesmott)
-- **PR #12659** (2026-11-30): [MOD-19593] Admit FLOAT64 disk HNSW and add BruteForce stored-vector restore (@alexd-redis)
+- **PR #12706** (2026-12-01): [MOD-21519] Fix crash when index prefixes start with every possible byte (@gdesmott)
+- **PR #12704** (closed): [DO NOT MERGE] Test the amp-only CI path (@gdesmott)
+- **PR #12703** (2026-12-01): CI: run only the Amp plugin tests for changes confined to .amp/ (@gdesmott)
+- **PR #12701** (2026-12-01): build: rebuild the shared Rust library when another build directory configured it (@JonasKruckenberg)
+- **PR #12700** (2026-12-01): build: compile coverage builds with GCC on Linux, as CI does (@JonasKruckenberg)
+- **PR #12699** (2026-12-01): rust-port: keep one worker thread per job, fail fast on drift, stale branches and misplanned checks (@JonasKruckenberg)
 
 ---
 
@@ -3182,65 +2235,36 @@ when it is shorter, so short decimals now keep th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [MOD-20696] Stop result buffering, reply loops and FT.HYBRID on memory pressure
+## X. [MOD-21772] Cover positive overflow in numeric FILTER bounds
 
 **RULE**:
-When implementing operations in `src/aggregate/aggregate_exec.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/pytests/test.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RediSearch/RediSearch. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ad490d9c`: [MOD-20696] Stop result buffering, reply loops and FT.HYBRID on memory pressure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1ca5104e`: [MOD-21772] Cover positive overflow in numeric FILTER bounds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/aggregate/aggregate_exec.c`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/pytests/test.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/**
- * Serializes and frees the buffered `results`. Returns true when memory pressure cut the replay
- * short; the caller must then end a cursor, which would otherwise resume past the rows left out.
- */
-static bool populateReplyWithResults(RedisModule_Reply *reply, SearchResult **results, AREQ *req,
-                                     cachedVars *cv, RespSchema *schema) {
-  bool stopped = false;
-  array_foreach(results, res, {
-    stopped = stopped || StoredResults_ShouldStop(&req->base.limits, req->base.reqConfig.oomPolicy,
-                                                  AREQ_QueryProcessingCtx(req)->err);
-    if (!stopped) {
-    }
-    SearchResult_Destroy(res);
-    rm_free(res);
-  });
-  array_free(results);
-  return stopped;
-/**
- * Under ON_OOM FAIL a memory stop before replaying buffered rows is the reply's error, so it is
- * checked before the header. A timeout that stopped the pipeline or fired a blocked-client
- * callback owns the reply, so it is not second-guessed here.
- */
-static void stopBeforeReply(AREQ *req, QueryProcessingCtx *qctx, const ChunkSerializeState *state,
-                            int rc) {
-  if (state->results != NULL && !(AREQ_RequestFlags(req) & QEXEC
+@skip(cluster=True)
+def testLegacyNumericFilterRejectsPositiveOverflow(env):
+    """An overflowing numeric upper bound is not an explicit unbounded endpoint."""
+    env.expect('FT.CREATE', 'idx', 'SCHEMA', 'n', 'NUMERIC').ok()
+    getConnectionByEnv(env).execute_command('HSET', 'doc', 'n', 3)
+
+    env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'n', '0', '+inf', 'NOCONTENT').equal([1, 'doc'])
+    env.expect('FT.SEARCH', 'idx', '*', 'FILTER', 'n', '0', '1e999', 'NOCONTENT').error().contains('Bad upper range: 1e999')
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-static int populateReplyWithResults(RedisModule_Reply *reply,
-  SearchResult **results, AREQ *req, cachedVars *cv, RespSchema *schema) {
-    // populate the reply with an array containing the serialized results
-    int len = array_len(results);
-    array_foreach(results, res, {
-      SearchResult_Destroy(res);
-      rm_free(res);
-    });
-    array_free(results);
-    return len;
-      populateReplyWithResults(reply, state->results, req, cv, &schema);
-    while (--rp->parent->resultLimit && (rc = rp->Next(rp, state->r)) == RS_RESULT_OK) {
-      populateReplyWithResults(reply, state->results, req, cv, &schema);
-      while (--rp->parent->resultLimit && (rc = rp->Next(rp, state->r)) == RS_RESULT_OK) {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ad490d9c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1ca5104e` are properly handled with clean fallback behavior.

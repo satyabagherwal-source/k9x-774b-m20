@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T03:25:15.896Z",
+  "last_updated": "2026-12-02T03:35:04.339Z",
   "total_records": 3127,
   "domains": {
     "A": {
@@ -11438,8 +11438,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "8721451e20cb50c197e3d58bbe9a6a318e4bbdd8573fb74d84414df3d66e62d6",
-      "created_at": "2026-11-30T18:47:04.047Z"
+      "content_hash": "d159eed5914255ee5a7f836e7aa51e7f7abe2257bfd4ded009da8d025242aa57",
+      "created_at": "2026-12-02T03:34:51.794Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -17133,8 +17133,8 @@
       "title": "Research & Knowledge Intelligence: lilylilith/QI_2.1_AnyAngle Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lilylilith-qi_2-1_anyangle-research-knowledge-intelligence-lilylilith-qi_2-1_.md",
       "repository": "lilylilith/QI_2.1_AnyAngle",
-      "content_hash": "c7eb47cd97e1db0e63265e3ef7dd6c5b421acca453d308b904d1689a946482ac",
-      "created_at": "2026-11-30T18:37:12.029Z"
+      "content_hash": "3f0ec5e32dd6e0c6b60cb432ac873412a4edcf0e8a64f704cc2170fd1de5d2f4",
+      "created_at": "2026-12-02T03:34:40.721Z"
     },
     "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-biomejs-biome-core-invariants",
@@ -28678,8 +28678,8 @@
       "title": "Architecture Intelligence: RediSearch/RediSearch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-architecture-intelligence-redisearch-redisearch-core-invar.md",
       "repository": "RediSearch/RediSearch",
-      "content_hash": "97bc7c1b0f321965ddb79ff88cd63fc90e9f09e0cba1ba8964655d7440af8fcb",
-      "created_at": "2026-11-30T18:55:51.000Z"
+      "content_hash": "4f72363d092b1002fb4686270bf469cebbb902937af0fcb08a2c091d28081904",
+      "created_at": "2026-12-02T03:34:57.731Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autogluon-chronos-2-core-invariants",
@@ -29044,8 +29044,8 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-learnings-architecture-intelligence-opentofu-opentofu-learning.md",
       "repository": "opentofu-opentofu-learnings",
-      "content_hash": "554a0c501e75e93e91df5d22b0415358d8670dc07ca82691141d673c08ddf7e9",
-      "created_at": "2026-11-30T18:47:16.654Z"
+      "content_hash": "35c4c190943517475b44a404e81a347fb0256ae2d882e54d15ae40d6444d59aa",
+      "created_at": "2026-12-02T03:35:02.135Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core",
@@ -33798,8 +33798,8 @@
       "title": "Research & Knowledge Intelligence: hf-lilylilith-qi_2.1_anyangle-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-lilylilith-qi_2-1_anyangle-learnings-research-knowledge-intelligence-hf-lilyl.md",
       "repository": "hf-lilylilith-qi_2.1_anyangle-learnings",
-      "content_hash": "9767136000b021253606cd6421962a4c8ef281c7f493c97ce3542ea338ba8f30",
-      "created_at": "2026-11-30T18:37:25.851Z"
+      "content_hash": "c8736a80d0836b20f69994893a17d33308a52c8e7bb7807b0d6ef537f35e8661",
+      "created_at": "2026-12-02T03:35:04.339Z"
     },
     "domain_intelligence-technical-construction-intelligence-genkit-ai-genkit-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-genkit-ai-genkit-learnings-core-invariants",
@@ -36803,8 +36803,8 @@
       "title": "Architecture Intelligence: redisearch-redisearch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-redisearch-redisearch-learnings-architecture-intelligence-redisearch-redisearch-.md",
       "repository": "redisearch-redisearch-learnings",
-      "content_hash": "95c52b919fa1a661da43a074ee792194f077e443ee7a8e4e0de4f575d802287a",
-      "created_at": "2026-11-28T02:50:20.696Z"
+      "content_hash": "7dd985991a489ad09ffe3e6ced07d60d03d92d3226a128b50b5c8c54b6556932",
+      "created_at": "2026-12-02T03:35:03.432Z"
     },
     "DOM-J-FBEC7580": {
       "record_id": "DOM-J-FBEC7580",

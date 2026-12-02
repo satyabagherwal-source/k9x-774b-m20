@@ -45,8 +45,8 @@
     "sourceUrl": "https://huggingface.co/lilylilith/QI_2.1_AnyAngle",
     "sourceVersion": "hf-lilylilith-qi_2.1_anyangle",
     "license": "Open-Source",
-    "contentHash": "a86f571e0a9d323de11294902164587bc0b2c1d5c09004813a29c5174775e022",
-    "lastHarvestedAt": "2026-11-30T18:37:11.726Z",
+    "contentHash": "209724406660cd8d000cebaaf5c58d5207776f3ed2e1604906e587e35103e016",
+    "lastHarvestedAt": "2026-12-02T03:34:40.406Z",
     "learningId": "learn-huggingface-lilylilith-qi_2-1_anyangle"
   },
   "hf-baai-bge-large-en-v1.5": {
@@ -6023,10 +6023,10 @@
     "repository": "RediSearch/RediSearch",
     "platform": "github",
     "sourceUrl": "https://github.com/RediSearch/RediSearch",
-    "sourceVersion": "06e4a719",
+    "sourceVersion": "8d8cdafb",
     "license": "NOASSERTION",
-    "contentHash": "a5c168c539c1289c0325afb0f8a8f1f19875f5156205ee5bd3b0e15e1fa0cfb9",
-    "lastHarvestedAt": "2026-11-30T18:55:50.499Z",
+    "contentHash": "c00d10f1cf3d03f95fc2c8539e13683e0fa0e850d8aefc7ebfad4189aa0b967f",
+    "lastHarvestedAt": "2026-12-02T03:34:57.111Z",
     "learningId": "learn-github-redisearch-redisearch"
   },
   "taiga-family-taiga-ui": {
@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "9d6c8d0c",
+    "sourceVersion": "408fcf8c",
     "license": "MPL-2.0",
-    "contentHash": "695a118938e4e78511cca49a82dc5ae06124d017deba3f0964a1751b58fa812d",
-    "lastHarvestedAt": "2026-11-30T18:47:03.572Z",
+    "contentHash": "30130321be3b07eaf0af320e8018dfc75a0b0e8c1ef882326fd67d80f646361d",
+    "lastHarvestedAt": "2026-12-02T03:34:51.177Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
