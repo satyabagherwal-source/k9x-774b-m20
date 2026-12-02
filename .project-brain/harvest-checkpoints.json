@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T02:28:43.672Z",
+  "last_updated": "2026-12-02T02:38:20.412Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1610,14 +1610,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
-      "content_hash": "7566d8763b395815ec98800aa4ea8936e1ecd5a8fc486758f799cb6df230ee35",
-      "verified_at": "2026-11-30T17:36:27.555Z",
+      "content_hash": "6f2b7dc6976b3e16145247abecd228100738f62392c9f9f59368ec2963f412d9",
+      "verified_at": "2026-12-02T02:38:06.922Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T17:36:27.555Z"
+      "last_updated": "2026-12-02T02:38:06.922Z"
     },
     "google/vit-base-patch16-224": {
       "repository": "google/vit-base-patch16-224",
@@ -8631,14 +8631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-startrail-org-leann",
-      "content_hash": "8caab0b6e0af9af9e5a427135c51628eb44581c31847de315382255d9216fdae",
-      "verified_at": "2026-11-29T01:15:41.433Z",
+      "content_hash": "6cdd97ef9c160ae811024337473752d485d93a07f2baf8a8169b139dabeee419",
+      "verified_at": "2026-12-02T02:38:20.411Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T01:15:41.433Z"
+      "last_updated": "2026-12-02T02:38:20.411Z"
     },
     "adonisjs/core": {
       "repository": "adonisjs/core",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "7bfc20b3e71f7f3ad143c0a8f427b9535bec895dccfc1b35b65f678e891e2f9a",
-      "verified_at": "2026-11-30T17:46:04.057Z",
+      "content_hash": "da2643b99805cfb7da5c4d64f13be9f05a3f8f9ed52e5e58c71b1c76a56835db",
+      "verified_at": "2026-12-02T02:38:16.992Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T17:46:04.057Z"
+      "last_updated": "2026-12-02T02:38:16.992Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source**: github ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
-> **Source Version**: `be838fce`  
+> **Source Version**: `97492594`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T17:46:02.593Z  
+> **Timestamp**: 2026-12-02T02:38:15.581Z  
 > **Learning ID**: `learn-github-juicedata-juicefs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T17:46:02.588Z  
+> **Harvest Timestamp**: 2026-12-02T02:38:15.575Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14798 stars
+- **Stars / Engagement**: 14802 stars
 
 ---
 
@@ -1159,11 +1159,13 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7943** (2026-11-30): **meta: skip disabled user/group quota checks**
-  *Symptoms*: ## Problem  `juicefs quota check` scans the volume for user and group usage even when those quotas are disabled. The quota loader skips user and group records in that state, so a volume with files reports missing quotas and fails the check. The Go SDK reports the failure as `EINVAL`.  ## Change  Check `UserGroupQuota` before scanning usage. When it is disabled, the check succeeds with an empty result. The same early return skips repair and avoids writing quota records.  ## Validation  - Before the fix, `CheckQuota("")` on a SQLite volume containing a file returned `EINVAL`. After the fix it succeeds with an empty map. With quotas enabled, missing usage records still cause the check to fail. - `TestRedisClient`, `TestSQLiteClient`, and `TestBadgerClient` passed with local regression cases supplied through a Go test overlay. The cases cover both check and repair, including verification that repair writes no quota records while the feature is disabled. - The Go SDK suite passed with `-race`, and `TestHandleQuota` passed in `pkg/fs`. The broader metadata backend matrix requires additional services and was not run locally. 
+- **Issue #7956** (2026-12-01): **fuse: prototype opt-in ID-mapped mounts**
+  *Symptoms*: ## Problem  Kubernetes Pods that use a user namespace require their volumes to support ID-mapped mounts. JuiceFS currently fails the kernel's ID-map mount request. See #7701.  ## Change  This draft pins the JuiceFS go-fuse commit from juicedata/go-fuse#60 and wires its opt-in negotiation to `-o idmapped`. It keeps the option off by default and rejects it with userspace permission checking or UID squash options. It also preserves the mount option in the settings used to decide whether to reuse the existing FUSE session.  ## Validation  Built a Linux amd64 client and tested it in QEMU using Linux 6.18.60 with SQLite metadata and local file storage. The test cloned the mount with `open_tree(2)`, applied `MOUNT_ATTR_IDMAP` for a test user namespace with `mount_setattr(2)`, and attached the result with `move_mount(2)`.  - The regular JuiceFS mount passed owner chmod and sticky-directory rename and rejected the ID-map operation. An ID-mapped tmpfs control accepted owner chmod and sticky-directory rename under the same UID/GID mapping and denied both operations to a different user. - With the opt-in flag, applying the ID map succeeded. A file created from the mapped view had the expected UID and GID from the ordinary view, and a different mapped user was denied access. - The mapped owner could rename a file in a regular directory, but got `EPERM` from chmod and `EACCES` while renaming their own file in a sticky directory. Both operations remained denied to a different mapped user. T
+  **Post-Mortem & Fix Analysis**:
+  > [![CLA assistant check](https://cla-assistant.io/pull/badge/not_signed)](https://cla-assistant.io/juicedata/juicefs?pullRequest=7956) <br/>Thank you for your submission! We really appreciate it. Like many open source projects, we ask that you sign our [Contributor License Agreement](https://cla-assistant.io/juicedata/juicefs?pullRequest=7956) before we can accept your contribution.<br/><sub>You have signed the CLA already but the status is still pending? Let us [recheck](https://cla-assistant.io/check/juicedata/juicefs?pullRequest=7956) it.</sub>
 
-- **Issue #7942** (2026-11-30): **utils: validate uint32 bounds when parsing UID/GID**
-  *Symptoms*: Parse UID/GID strings with `strconv.ParseUint(..., 10, 32)` and check against `math.MaxInt` in `utils.LookupUser` and `utils.LookupGroup`, instead of unchecked `strconv.Atoi`. Also check `uid < 0 || gid < 0` before converting to `uint32` in `juiceFS.Chown`.  This prevents out-of-range or negative numeric owner/group strings (e.g. from HDFS during `juicefs sync --perms`) from silently truncating or wrapping to wrong IDs (such as `0` / `root`), avoids silently returning `0` on parse failures in the `user.Lookup`/`user.LookupGroup` branch
+- **Issue #7954** (2026-12-01): **cmd: hide meta password in pprof cmdline**
+  *Symptoms*: ## Problem  After `juicefs mount redis://:pass@host:6379/1 /jfs -d`, `ps` shows `****`, but any local user can still get the plaintext password via `curl http://127.0.0.1:6060/debug/pprof/cmdline`. `removePassword` only rewrites the process title, while `net/http/pprof` serves `cmdline` from `os.Args`. The leaked cmdline also ends up in `juicefs debug` archives.  ## Change  - `removePassword` records each original URI -> masked URI mapping. - The debug agent uses its own `ServeMux`: `/debug/pprof/cmdline` is served by a handler that masks those URIs in `os.Args`; everything else falls through to `http.DefaultServeMux`. - Masking is applied per request rather than snapshotting args, since `os.Args` is still modified after masking (`fixCacheDirs`, `makeDaemon`). `os.Args` itself is kept intact because daemon restart re-execs with it.  ## Validation  - New `TestCmdlineHandlerRemovePassword`; `go test ./cmd/ -run 'TestCmdlineHandlerRemovePassword|TestArgsOrder'` passes. - Manual: ran `juicefs status 'redis://:secret@10.255.255.1:6379/1'`; `/debug/pprof/cmdline` returns `redis://:****@...`, and `/debug/pprof/`, `goroutine?debug=1`, `delta_heap` still return 200. - Full `make test.cmd` not run locally.  ## Risks and open questions  - There is still a short window between debug agent startup and `removePassword` where cmdline is unmasked (same as the existing `ps` behavior). - Only URIs passed to `removePassword` are masked; other secrets on the command line (e.g. `--secret-key`) ar
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1180,455 +1182,356 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `53afe9a6` (2026-11-30)
-**Commit Message**: meta: enforce file size bounds and avoid overflow in Truncate and Fallocate (#7941)
+### Incident Patch 1: `97492594` (2026-12-02)
+**Commit Message**: gateway: fix multipart upload and parts listing bounds (#7953)
 
-**File**: `pkg/meta/base.go` (modified, +7/-0)
+Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
+
+**File**: `integration/s3gateway_test.sh` (modified, +2/-2)
 ```diff
-@@ -53,6 +53,7 @@ const (
- 	nlocks         = 1024
- 	maxSymCacheNum = int32(10000)
- 	unknownUsage   = -1
-+	maxFileSize    = ChunkSize << 31
- )
+@@ -763,7 +763,7 @@ function test_multipart_upload() {
+       out=$($function)
+       rv=$?
+       keys=$(echo "$out" | jq -r '.Uploads | map(.Key) | join(",")')
+-      if [ $keys != "bfile,bfile,documents/report1.pdf,documents/report2.pdf,ebook,photos/2021/a2.png,photos/2021/a3.png,photos/2022/a4.png" ]; then
++      if [ $keys != "documents/report1.pdf,documents/report2.pdf,ebook,photos/2021/a2.png,photos/2021/a3.png,photos/2022/a4.png" ]; then
+        rv=1
+        out="list-multipart-upload failed"
+       fi
+@@ -775,7 +775,7 @@ function test_multipart_upload() {
+       out=$($function)
+       rv=$?
+       keys=$(echo "$out" | jq -r '.Uploads | map(.Key) | join(",")')
+-      if [ $keys != "bfile,bfile,ebook" ]; then
++      if [ $keys != "ebook" ]; then
+        rv=1
+        out="list-multipart-uploads failed"
+       fi
+```
+
+**File**: `pkg/gateway/gateway.go` (modified, +61/-30)
+```diff
+@@ -1210,6 +1210,17 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
+ 	if err = n.checkBucket(ctx, bucket); err != nil {
+ 		return
+ 	}
++	if maxUploads < 0 {
++		maxUploads = 0
++	}
++	lmi.Prefix = prefix
++	lmi.KeyMarker = keyMarker
++	lmi.UploadIDMarker = uploadIDMarker
++	lmi.MaxUploads = maxUploads
++	lmi.Delimiter = delimiter
++	if maxUploads == 0 {
++		return lmi, nil
++	}
+ 	f, eno := n.fs.Open(mctx, n.tpath(bucket, "uploads"), 0)
+ 	if eno != 0 {
+ 		return // no found
+@@ -1220,11 +1231,6 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
+ 		err = jfsToObjectErr(ctx, eno, bucket)
+ 		return
+ 	}
+-	lmi.Prefix = prefix
+-	lmi.KeyMarker = keyMarker
+-	lmi.UploadIDMarker = uploadIDMarker
+-	lmi.MaxUploads = maxUploads
+-	lmi.Delimiter = delimiter
+ 	commPrefixSet := make(map[string]struct{})
+ 	for _, p := range parents {
+ 		f, eno := n.fs.Open(mctx, n.tpath(bucket, "uploads", string(p.Name)), 0)
+@@ -1250,15 +1256,17 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
+ 				continue
+ 			}
+ 			object := string(object_)
+-			if strings.HasPrefix(object, prefix) {
+-				if keyMarker != "" && object+uploadID > keyMarker+uploadIDMarker || keyMarker == "" {
+-					lmi.Uploads = append(lmi.Uploads, minio.MultipartInfo{
+-						Object:    object,
+-						UploadID:  uploadID,
+-						Initiated: time.Unix(e.Attr.Atime, int64(e.Attr.Atimensec)),
+-					})
+-				}
++			if !strings.HasPrefix(object, prefix) {
++				continue
+ 			}
++			if keyMarker != "" && (object < keyMarker || (object == keyMarker && (uploadIDMarker == "" || uploadID <= uploadIDMarker))) {
++				continue
++			}
++			lmi.Uploads = append(lmi.Uploads, minio.MultipartInfo{
++				Object:    object,
++				UploadID:  uploadID,
++				Initiated: time.Unix(e.Attr.Atime, int64(e.Attr.Atimensec)),
++			})
+ 		}
+ 	}
  
- var (
-@@ -2287,6 +2288,9 @@ func (m *baseMeta) Write(ctx Context, inode Ino, indx uint32, off uint32, slice
+@@ -1270,23 +1278,34 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
+ 		}
+ 	})
+ 
++	var lastKey, lastUploadID string
+ 	if delimiter != "" {
+ 		var tmp []minio.MultipartInfo
+ 		for _, info := range lmi.Uploads {
+-			if maxUploads == 0 {
+-				lmi.IsTruncated = true
+-				break
+-			}
+-			index := strings.Index(strings.TrimPrefix(info.Object, prefix), delimiter)
++			suffix := strings.TrimPrefix(info.Object, prefix)
++			index := strings.Index(suffix, delimiter)
+ 			if index == -1 {
++				if maxUploads == 0 {
++					lmi.IsTruncated = true
++					break
++				}
+ 				tmp = append(tmp, info)
++				lastKey, lastUploadID = info.Object, info.UploadID
+ 				maxUploads--
+ 			} else {
+-				commPrefix := info.Object[:index+1]
++				commPrefix := prefix + suffix[:index+len(delimiter)]
++				if keyMarker != "" && commPrefix <= keyMarker {
++					continue
++				}
+ 				if _, ok := commPrefixSet[commPrefix]; ok {
+ 					continue
+ 				}
++				if maxUploads == 0 {
++					lmi.IsTruncated = true
++					break
++				}
+ 				commPrefixSet[commPrefix] = struct{}{}
++				lastKey, lastUploadID = info.Object, ""
+ 				maxUploads--
+ 			}
+ 		}
+@@ -1295,14 +1314,20 @@ func (n *jfsObjects) ListMultipartUploads(ctx context.Context, bucket string, pr
+ 			lmi.CommonPrefixes = append(lmi.CommonPrefixes, prefix)
+ 		}
+ 		sort.Strings(lmi.CommonPrefixes)
+-	} else if len(lmi.Uploads) > maxUploads {
+-		lmi.IsTruncated = true
+-		lmi.Uploads = lmi.Uploads[:maxUploads]
++	} else {
++		if len(lmi.Uploads) > maxUploads {
++			lmi.IsTruncated = true
++			lmi.Uploads = lmi.Uploads[:maxUploads]
++		}
++		if len(lmi.Uploads) != 0 {
++			last := lmi.Uploads[len(lmi.Uploads)-1]
++			lastKey, lastUploadID = last.Object, last.UploadID
++		}
+ 	}
+ 
+-	if len(lmi.Uploads) != 0 {
+-		lmi.NextKeyMarker = lmi.Uploads[len(lmi.Uploads)-1].Object
+-		lmi.NextUploadIDMarker = lmi.Uploads[len(lmi.Uploads)-1].UploadID
++	if lmi.IsTruncated {
++		lmi.NextKeyMarker = lastKey
++		lmi.NextUploadIDMarker = lastUploadID
+ 	}
+ 	return lmi, jfsToObjectErr(ctx, err, bucket)
  }
- 
- func (m *baseMeta) Truncate(ctx Context, inode Ino, flags uint8, length uint64, attr *Attr, skipPermCheck bool) syscall.Errno {
-+	if length >= maxFileSize {
-+		return syscall.EFBIG
-+	}
- 	defer m.timeit("Truncate", time.Now())
- 	f := m.of.find(inode)
- 	if f != nil {
-@@ -2322,6 +2326,9 @@ func (m *baseMeta) Fallocate(ctx Context, inode Ino, mode uint8, off uint64, siz
- 	if size == 0 {
- 		return syscall.EINVAL
+@@ -1322,6 +1347,17 @@ func (n *jfsObjects) ListObjectParts(ctx context.Context, bucket, object, upload
+ 	if err = n.checkUploadIDExists(ctx, bucket, object, uploadID); err != nil {
+ 		return result, err
  	}
-+	if off >= maxFileSize || size >= maxFileSize-off {
-+		return syscall.EFBIG
++	if maxParts < 0 {
++		maxParts = 0
 +	}
- 	defer m.timeit("Fallocate", time.Now())
- 	f := m.of.find(inode)
- 	if f != nil {
++	result.Bucket = bucket
++	result.Object = object
++	result.UploadID = uploadID
++	result.PartNumberMarker = partNumberMarker
++	result.MaxParts = maxParts
++	if maxParts == 0 {
++		return result, nil
++	}
+ 	f, e := n.fs.Open(mctx, n.upath(bucket, uploadID), 0)
+ 	if e != 0 {
+ 		err = jfsToObjectErr(ctx, e, bucket, object, uploadID)
+@@ -1333,11 +1369,6 @@ func (n *jfsObjects) ListObjectParts(ctx context.Context, bucket, object, upload
+ 		err = jfsToObjectErr(ctx, e, bucket, object, uploadID)
+ 		return
+ 	}
+-	result.Bucket = bucket
+-	result.Object = object
+-	result.UploadID = uploadID
+-	result.PartNumberMarker = partNumberMarker
+-	result.MaxParts = maxParts
+ 	for _, entry := range entries {
+ 		num, er := strconv.Atoi(string(entry.Name))
+ 		if er == nil && num > partNumberMarker {
 ```
 
-**File**: `pkg/meta/base_test.go` (modified, +16/-0)
+**File**: `pkg/gateway/gateway_test.go` (modified, +110/-0)
 ```diff
-@@ -25,6 +25,7 @@ import (
- 	"encoding/json"
- 	"errors"
- 	"fmt"
-+	"math"
- 	"math/rand"
+@@ -26,6 +26,7 @@ import (
  	"os"
- 	"reflect"
-@@ -1178,6 +1179,15 @@ func testMetaClient(t *testing.T, m Meta) {
- 	if st := m.Fallocate(ctx, inode, fallocPunchHole|fallocKeepSize, 0, 0, nil); st != syscall.EINVAL {
- 		t.Fatalf("fallocate: %s", st)
- 	}
-+	if st := m.Fallocate(ctx, inode, fallocPunchHole|fallocKeepSize, maxFileSize, 1, nil); st != syscall.EFBIG {
-+		t.Fatalf("fallocate off >= maxFileSize: %s", st)
-+	}
-+	if st := m.Fallocate(ctx, inode, 0, maxFileSize-10, 10, nil); st != syscall.EFBIG {
-+		t.Fatalf("fallocate off+size >= maxFileSize: %s", st)
-+	}
-+	if st := m.Fallocate(ctx, inode, fallocPunchHole|fallocKeepSize, 100, math.MaxUint64-50, nil); st != syscall.EFBIG {
-+		t.Fatalf("fallocate off+size overflow: %s", st)
-+	}
- 	if st := m.Fallocate(ctx, parent, fallocPunchHole|fallocKeepSize, 100, 50, nil); st != syscall.EPERM {
- 		t.Fatalf("fallocate dir: %s", st)
- 	}
-@@ -2717,6 +2727,12 @@ func testTruncateAndDelete(t *testing.T, m Meta) {
- 	if st := m.Truncate(ctx, inode, 0, (300<<20)+10, attr, false); st != 0 {
- 		t.Fatalf("truncate file %s", st)
- 	}
-+	if st := m.Truncate(ctx, inode, 0, maxFileSize, attr, false); st != syscall.EFBIG {
-+		t.Fatalf("truncate file >= maxFileSize: %s", st)
-+	}
-+	if st := m.Truncate(ctx, inode, 0, math.MaxUint64, attr, false); st != syscall.EFBIG {
-+		t.Fatalf("truncate file overflow: %s", st)
-+	}
- 	var total int64
- 	slices := make(map[Ino][]Slice)
- 	m.ScanSlices(ctx, &ScanSlicesOption{Progress: func() { total++ }}, func(ino Ino, s Slice) error {
-```
-
-**File**: `pkg/meta/changelog_replay_test.go` (modified, +41/-0)
-```diff
-@@ -18,9 +18,12 @@ package meta
- 
- import (
- 	"fmt"
-+	"math"
- 	"os"
+ 	"path"
  	"path/filepath"
-+	"strings"
++	"reflect"
+ 	"runtime"
  	"sync"
-+	"syscall"
- 	"testing"
- 	"time"
- )
-@@ -147,3 +150,41 @@ func TestReplayMoveDuringDirStatFlush(t *testing.T) {
- 		t.Fatalf("quota usage of q: %+v", got)
- 	}
+ 	"syscall"
+@@ -1245,3 +1246,112 @@ func TestDeleteObjects(t *testing.T) {
+ 		}
+ 	})
  }
 +
-+func TestReplayTruncateAndFallocateBounds(t *testing.T) {
-+	r, dst := newTestReplayer(t)
-+	ctx := Background()
-+	replayEntry(t, r, "CREATE(1,f,0,0,1,420,18,,Keep,true,0,420):5000")
-+	replayEntry(t, r, "WRITE(5000,0,0,1,4096,1716440753,0):1")
++func TestMultipartListing(t *testing.T) {
++	jfsObj, _, bucket := newTestGateway(t, Config{})
++	ctx := context.Background()
 +
-+	entries := []string{
-+		fmt.Sprintf("TRUNCATE(5000,4096,%d,0)", uint64(maxFileSize)),
-+		fmt.Sprintf("TRUNCATE(5000,4096,%d,0)", uint64(math.MaxUint64)),
-+		fmt.Sprintf("FALLOCATE(5000,%d,1,%d)", uint64(maxFileSize), fallocKeepSize),
-+		fmt.Sprintf("FALLOCATE(5000,100,%d,%d)", uint64(math.MaxUint64-50), fallocPunchHole|fallocKeepSize),
-+	}
-+	for _, entry := range entries {
-+		e, err := ParseChangeEntry(1, "1.0|"+entry+"|(3,1)")
++	var uploadID string
++	for _, key := range []string{"a/b/c", "a/b/d", "a/c/e", "a/direct", "a/direct", "p/sub::1", "p/sub::2", "other/x", ". photos", ". videos"} {
++		id, err := jfsObj.NewMultipartUpload(ctx, bucket, key, minio.ObjectOptions{})
 +		if err != nil {
-+			t.Fatalf("parse %s: %s", entry, err)
++			t.Fatalf("NewMultipartUpload %s: %s", key, err)
 +		}
-+		err = r.Replay(ctx, e)
-+		if err == nil || !strings.Contains(err.Error(), syscall.EFBIG.Error()) {
-+			t.Fatalf("replay %s: got %v, want %v", entry, err, syscall.EFBIG)
++		if key == "a/direct" {
++			uploadID = id
 +		}
 +	}
 +
-+	// Guard against uint64 addition overflow even if doFallocate is called directly.
-+	var delta dirStat
-+	var attr Attr
-+	if st := dst.en.doFallocate(ctx, 5000, fallocPunchHole|fallocKeepSize, 100, math.MaxUint64-50, &delta, &attr); st != 0 {
-+		t.Fatalf("doFallocate: %s", st)
++	uploadCases := []struct {
++		prefix, delim string
++		maxUploads    int
++		wantUploads   int
++		wantPrefixes  []string
++		wantTruncated bool
++	}{
++		{"a/", "/", 100, 2, []string{"a/b/", "a/c/"}, false},
++		{"p/", "::", 1, 0, []string{"p/sub::"}, false},
++		{"a/", "", 0, 0, nil, false},
++		{"a/", "", -1, 0, nil, false},
 +	}
-+	var slices []Slice
-+	if st := dst.Read(ctx, 5000, 0, &slices); st != 0 {
-+		t.Fatalf("read chunk: %s", st)
++	for _, tc := range uploadCases {
++		res, err := jfsObj.ListMultipartUploads(ctx, bucket, tc.prefix, "", "", tc.delim, tc.maxUploads)
++		if err != nil {
++			t.Fatalf("ListMultipartUploads(%q, %q, %d): %s", tc.prefix, tc.delim, tc.maxUploads, err)
++		}
++		if len(res.Uploads) != tc.wantUploads || !reflect.DeepEqual(res.CommonPrefixes, tc.wantPrefixes) || res.IsTruncated != tc.wantTruncated {
++			t.Fatalf("ListMultipartUploads(%q, %q, %d) = (uploads=%d, prefixes=%v, truncated=%v), want (%d, %v, %v)",
++				tc.prefix, tc.delim, tc.maxUploads, len(res.Uploads), res.CommonPrefixes, res.IsTruncated, tc.wantUploads, tc.wantPrefixes, tc.wantTruncated)
++		}
 +	}
-+	if len(slices) != 2 || slices[0].Len != 100 || slices[1].Id != 0 || slices[1].Len != 3996 {
-+		t.Fatalf("unexpected slices after doFallocate clamp: %+v", slices)
++
++	var gotPrefixes, gotUploads []string
++	for keyMarker, idMarker, page := "", "", 0; ; page++ {
++		if page > 10 {
++			t.Fatalf("pagination did not terminate: prefixes=%v uploads=%v", gotPrefixes, gotUploads)
++		}
++		res, err := jfsObj.ListMultipartUploads(ctx, bucket, "a/", keyMarker, idMarker, "/", 1)
++		if err != nil {
++			t.Fatalf("ListMultipartUploads page %d: %s", page, err)
++		}
++		gotPrefixes = append(gotPrefixes, res.CommonPrefixes...)
++		for _, u := range res.Uploads {
++			gotUploads = append(gotUploads, u.Object)
++		}
++		if !res.IsTruncated {
++			break
++		}
++		keyMarker, idMarker = res.NextKeyMarker, res.NextUploadIDMarker
++	}
++	if !reflect.DeepEqual(gotPrefixes, []string{"a/b/", "a/c/"}) || !reflect.DeepEqual(gotUploads, []string{"a/direct", "a/direct"}) {
++		t.Fatalf("paginated listing got prefixes=%v uploads=%v", gotPrefixes, gotUploads)
++	}
++
++	t.Run("SpaceDelimiterPagination", func(t *testing.T) {
++		page, err := jfsObj.ListMultipartUploads(ctx, bucket, "", "", "", " ", 1)
++		if err != nil {
++			t.Fatal(err)
++		}
++		if !page.IsTruncated || page.NextKeyMarker != ". photos" || page.NextUploadIDMarker != "" || !reflect.DeepEqual(page.CommonPrefixes, []string{". "}) {
++			t.Fatalf("first page got prefixes=%q, truncated=%v, next key=%q, next upload ID=%q",
++				page.CommonPrefixes, page.IsTruncated, page.NextKeyMarker, page.NextUploadIDMarker)
++		}
++
++		page, err = jfsObj.ListMultipartUploads(ctx, bucket, "", page.NextKeyMarker, page.NextUploadIDMarker, " ", 1)
++		if err != nil {
++			t.Fatal(err)
++		}
++		if len(page.CommonPrefixes) != 0 || len(page.Uploads) != 1 || page.Uploads[0].Object != "a/b/c" {
++			t.Fatalf("second page got prefixes=%q, uploads=%v, want upload a/b/c", page.CommonPrefixes, page.Uploads)
++		}
++	})
++
++	data := []byte("part")
++	for _, num := range []int{1, 2} {
++		if _, err := jfsObj.PutObjectPart(ctx, bucket, "a/direct", uploadID, num, newTestPutObjReader(t, bytes.NewReader(data), data), minio.ObjectOptions{}); err != nil {
++			t.Fatalf("PutObjectPart %d: %s", num, err)
++		}
++	}
++
++	partCases := []struct {
++		marker, maxParts int
++		wantParts        int
++		wantTruncated    bool
++		wantNextMarker   int
++	}{
++		{0, 0, 0, false, 0},
++		{0, -1, 0, false, 0},
++		{0, 1, 1, true, 1},
++		{1, 1, 1, false, 0},
++	}
++	for _, tc := range partCases {
++		res, err := jfsObj.ListObjectParts(ctx, bucket, "a/direct", uploadID, tc.marker, tc.maxParts, minio.ObjectOptions{})
++		if err != nil {
++			t.Fatalf("ListObjectParts(marker=%d, max=%d): %s", tc.marker, tc.maxParts, err)
++		}
++		if len(res.Parts) != tc.wantParts || res.IsTruncated != tc.wantTruncated || res.NextPartNumberMarker != tc.wantNextMarker {
++			t.Fatalf("ListObjectParts(marker=%d, max=%d) = (parts=%d, truncated=%v, next=%d), want (%d, %v, %d)",
++				tc.marker, tc.maxParts, len(res.Parts), res.IsTruncated, res.NextPartNumberMarker, tc.wantParts, tc.wantTruncated, tc.wantNextMarker)
++		}
 +	}
 +}
-```
-
-**File**: `pkg/meta/redis.go` (modified, +10/-7)
-```diff
-@@ -1372,19 +1372,22 @@ func (m *redisMeta) doFallocate(ctx Context, inode Ino, mode uint8, off uint64,
- 			pipe.Set(ctx, m.inodeKey(inode), m.marshal(&t), 0)
- 			if mode&(fallocZeroRange|fallocPunchHole) != 0 && off < old {
- 				off, size := off, size
--				if off+size > old {
-+				if size > old-off {
- 					size = old - off
- 				}
- 				for size > 0 {
- 					indx := uint32(off / ChunkSize)
--					coff := off % ChunkSize
--					l := size
--					if coff+size > ChunkSize {
-+					coff := uint32(off % ChunkSize)
-+					l := uint32(ChunkSize)
-+					if size < ChunkSize {
-+						l = uint32(size)
-+					}
-+					if l > ChunkSize-coff {
- 						l = ChunkSize - coff
- 					}
--					pipe.RPush(ctx, m.chunkKey(inode, indx), marshalSlice(uint32(coff), 0, 0, 0, uint32(l)))
--					off += l
--					size -= l
-+					pipe.RPush(ctx, m.chunkKey(inode, indx), marshalSlice(coff, 0, 0, 0, l))
-+					off += uint64(l)
-+					size -= uint64(l)
- 				}
- 			}
- 			pipe.IncrBy(ctx, m.usedSpaceKey(), align4K(length)-align4K(old))
-```
-
-**File**: `pkg/meta/sql.go` (modified, +10/-7)
-```diff
-@@ -1823,22 +1823,25 @@ func (m *dbMeta) doFallocate(ctx Context, inode Ino, mode uint8, off uint64, siz
- 		}
- 		if mode&(fallocZeroRange|fallocPunchHole) != 0 && off < old {
- 			off, size := off, size
--			if off+size > old {
-+			if size > old-off {
- 				size = old - off
- 			}
- 			for size > 0 {
- 				indx := uint32(off / ChunkSize)
--				coff := off % ChunkSize
--				l := size
--				if coff+size > ChunkSize {
-+				coff := uint32(off % ChunkSize)
-+				l := uint32(ChunkSize)
-+				if size < ChunkSize {
-+					l = uint32(size)
-+				}
-+				if l > ChunkSize-coff {
- 					l = ChunkSize - coff
- 				}
--				err = m.appendSlice(s, inode, indx, marshalSlice(uint32(coff), 0, 0, 0, uint32(l)))
-+				err = m.appendSlice(s, inode, indx, marshalSlice(coff, 0, 0, 0, l))
- 				if err != nil {
- 					return err
- 				}
--				off += l
--				size -= l
-+				off += uint64(l)
-+				size -= uint64(l)
- 			}
- 		}
- 		m.parseAttr(&nodeAttr, attr)
-```
-
-**File**: `pkg/meta/tkv.go` (modified, +10/-7)
-```diff
-@@ -1434,19 +1434,22 @@ func (m *kvMeta) doFallocate(ctx Context, inode Ino, mode uint8, off uint64, siz
- 		tx.set(m.inodeKey(inode), m.marshal(&t))
- 		if mode&(fallocZeroRange|fallocPunchHole) != 0 && off < old {
- 			off, size := off, size
--			if off+size > old {
-+			if size > old-off {
- 				size = old - off
- 			}
- 			for size > 0 {
- 				indx := uint32(off / ChunkSize)
--				coff := off % ChunkSize
--				l := size
--				if coff+size > ChunkSize {
-+				coff := uint32(off % ChunkSize)
-+				l := uint32(ChunkSize)
-+				if size < ChunkSize {
-+					l = uint32(size)
-+				}
-+				if l > ChunkSize-coff {
- 					l = ChunkSize - coff
- 				}
--				tx.append(m.chunkKey(inode, indx), marshalSlice(uint32(coff), 0, 0, 0, uint32(l)))
--				off += l
--				size -= l
-+				tx.append(m.chunkKey(inode, indx), marshalSlice(coff, 0, 0, 0, l))
-+				off += uint64(l)
-+				size -= uint64(l)
- 			}
- 		}
- 		*attr = t
 ```
 
 ---
 
-### Incident Patch 2: `db40042f` (2026-11-30)
-**Commit Message**: utils: validate uint32 bounds when parsing UID/GID (#7942)
+### Incident Patch 2: `34159eb7` (2026-12-02)
+**Commit Message**: docs: fix the dead Cache links in the READMEs (#7873)
 
 Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
 
-**File**: `pkg/fs/jfs.go` (modified, +1/-1)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -400,7 +400,7 @@ func (j *juiceFS) Chown(key string, owner, group string) error {
- 	}
- 	uid := utils.LookupUser(owner)
- 	gid := utils.LookupGroup(group)
--	if uid == -1 || gid == -1 {
-+	if uid < 0 || gid < 0 {
- 		return fmt.Errorf("user(%s):group(%s) not found", owner, group)
- 	}
- 	f, err := j.jfs.Lopen(ctx, j.path(key), 0)
-```
-
-**File**: `pkg/fs/jfs_test.go` (modified, +15/-0)
-```diff
-@@ -318,4 +318,19 @@ func TestJFS(t *testing.T) {
- 	if data, err := io.ReadAll(r); err != nil || string(data) != "hello" {
- 		t.Fatalf("read %q: %v", data, err)
- 	}
-+
-+	jfsFS := vol.(object.FileSystem)
-+	for _, tc := range []struct {
-+		owner string
-+		group string
-+	}{
-+		{"4294967296", "0"},
-+		{"0", "4294967296"},
-+		{"-2", "0"},
-+		{"0", "-4294967296"},
-+	} {
-+		if err := jfsFS.Chown("d/f", tc.owner, tc.group); err == nil || !strings.Contains(err.Error(), "not found") {
-+			t.Fatalf("Chown(%q, %q) = %v, want not found error", tc.owner, tc.group, err)
-+		}
-+	}
- }
-```
-
-**File**: `pkg/utils/utils.go` (modified, +26/-10)
-```diff
-@@ -20,6 +20,7 @@ import (
- 	"context"
- 	"crypto/rand"
- 	"fmt"
-+	"math"
- 	"mime"
- 	"net"
- 	"os"
-@@ -222,6 +223,17 @@ func GroupName(gid int) string {
- 	return name
- }
+@@ -83,7 +83,7 @@ If you wanna use JuiceFS in Hadoop, check [Hadoop Java SDK](https://juicefs.com/
  
-+func parseID(s string) (int, bool) {
-+	id, err := strconv.ParseUint(s, 10, 32)
-+	if err != nil {
-+		return -1, false
-+	}
-+	if id > math.MaxInt {
-+		return -1, false
-+	}
-+	return int(id), true
-+}
-+
- func LookupUser(name string) int {
- 	mutex.Lock()
- 	defer mutex.Unlock()
-@@ -230,13 +242,15 @@ func LookupUser(name string) int {
- 	}
- 	var uid = -1
- 	if u, err := user.Lookup(name); err == nil {
--		uid, _ = strconv.Atoi(u.Uid)
--	} else {
--		if g, e := strconv.Atoi(name); e == nil {
--			uid = g
-+		if id, ok := parseID(u.Uid); ok {
-+			uid = id
- 		} else {
--			logger.Warnf("lookup user %s: %s", name, err)
-+			logger.Warnf("invalid uid %s for user %s", u.Uid, name)
- 		}
-+	} else if id, ok := parseID(name); ok {
-+		uid = id
-+	} else {
-+		logger.Warnf("lookup user %s: %s", name, err)
- 	}
- 	users[name] = uid
- 	return uid
-@@ -250,13 +264,15 @@ func LookupGroup(name string) int {
- 	}
- 	var gid = -1
- 	if u, err := user.LookupGroup(name); err == nil {
--		gid, _ = strconv.Atoi(u.Gid)
--	} else {
--		if g, e := strconv.Atoi(name); e == nil {
--			gid = g
-+		if id, ok := parseID(u.Gid); ok {
-+			gid = id
- 		} else {
--			logger.Warnf("lookup group %s: %s", name, err)
-+			logger.Warnf("invalid gid %s for group %s", u.Gid, name)
- 		}
-+	} else if id, ok := parseID(name); ok {
-+		gid = id
-+	} else {
-+		logger.Warnf("lookup group %s: %s", name, err)
- 	}
- 	groups[name] = gid
- 	return gid
+ - [Redis Best Practices](https://juicefs.com/docs/community/redis_best_practices)
+ - [How to Setup Object Storage](https://juicefs.com/docs/community/how_to_setup_object_storage)
+-- [Cache](https://juicefs.com/docs/community/cache)
++- [Cache](https://juicefs.com/docs/community/guide/cache)
+ - [Fault Diagnosis and Analysis](https://juicefs.com/docs/community/fault_diagnosis_and_analysis)
+ - [FUSE Mount Options](https://juicefs.com/docs/community/fuse_mount_options)
+ - [Using JuiceFS on Windows](https://juicefs.com/docs/community/installation#windows)
 ```
 
-**File**: `pkg/utils/utils_test.go` (modified, +71/-0)
+**File**: `README_CN.md` (modified, +1/-1)
 ```diff
-@@ -18,6 +18,7 @@ package utils
+@@ -84,7 +84,7 @@ JuiceFS 使用 [Hadoop Java SDK](https://juicefs.com/docs/zh/community/hadoop_ja
  
- import (
- 	"context"
-+	"math"
- 	"strings"
- 	"testing"
- 	"time"
-@@ -178,3 +179,73 @@ func TestRemovePassword(t *testing.T) {
- 		assertEqual(t, RemovePassword(tc.uri), tc.expected)
- 	}
- }
-+
-+func TestLookupUserGroupBounds(t *testing.T) {
-+	maxValid := uint64(math.MaxUint32)
-+	wantHighOK := maxValid <= math.MaxInt
-+
-+	parseCases := []struct {
-+		input  string
-+		wantID int
-+		wantOK bool
-+	}{
-+		{"0", 0, true},
-+		{"1000", 1000, true},
-+		{"2147483647", math.MaxInt32, true},
-+		{"4294967294", func() int {
-+			if wantHighOK {
-+				return int(maxValid - 1)
-+			}
-+			return -1
-+		}(), wantHighOK},
-+		{"4294967295", func() int {
-+			if wantHighOK {
-+				return int(maxValid)
-+			}
-+			return -1
-+		}(), wantHighOK},
-+		{"4294967296", -1, false},
-+		{"99999999999999999999", -1, false},
-+		{"-1", -1, false},
-+		{"-2", -1, false},
-+		{"-4294967296", -1, false},
-+		{"", -1, false},
-+		{"S-1-5-21-1234", -1, false},
-+		{"notanumber", -1, false},
-+	}
-+	for _, tc := range parseCases {
-+		gotID, gotOK := parseID(tc.input)
-+		if gotID != tc.wantID || gotOK != tc.wantOK {
-+			t.Fatalf("parseID(%q) = (%d, %v), want (%d, %v)", tc.input, gotID, gotOK, tc.wantID, tc.wantOK)
-+		}
-+	}
-+
-+	keys := []string{"123456", "4294967296", "-2", "-4294967296", "nonexistent_jfs_test_id"}
-+	t.Cleanup(func() {
-+		mutex.Lock()
-+		defer mutex.Unlock()
-+		for _, k := range keys {
-+			delete(users, k)
-+			delete(groups, k)
-+		}
-+	})
-+
-+	lookupCases := []struct {
-+		name string
-+		want int
-+	}{
-+		{"123456", 123456},
-+		{"4294967296", -1},
-+		{"-2", -1},
-+		{"-4294967296", -1},
-+		{"nonexistent_jfs_test_id", -1},
-+	}
-+	for _, tc := range lookupCases {
-+		if got := LookupUser(tc.name); got != tc.want {
-+			t.Fatalf("LookupUser(%q) = %d, want %d", tc.name, got, tc.want)
-+		}
-+		if got := LookupGroup(tc.name); got != tc.want {
-+			t.Fatalf("LookupGroup(%q) = %d, want %d", tc.name, got, tc.want)
-+		}
-+	}
-+}
+ - [Redis 最佳实践](https://juicefs.com/docs/zh/community/redis_best_practices)
+ - [如何设置对象存储](https://juicefs.com/docs/zh/community/how_to_setup_object_storage)
+-- [缓存](https://juicefs.com/docs/zh/community/cache)
++- [缓存](https://juicefs.com/docs/zh/community/guide/cache)
+ - [故障诊断和分析](https://juicefs.com/docs/zh/community/fault_diagnosis_and_analysis)
+ - [FUSE 挂载选项](https://juicefs.com/docs/zh/community/fuse_mount_options)
+ - [在 Windows 中使用 JuiceFS](https://juicefs.com/docs/zh/community/installation#windows-系统)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7943** (2026-11-30): meta: skip disabled user/group quota checks (@myangitzh)
-- **PR #7942** (2026-11-30): utils: validate uint32 bounds when parsing UID/GID (@zxh326)
-- **PR #7941** (2026-11-30): meta: enforce file size bounds and avoid overflow in Truncate and Fallocate (@zxh326)
-- **PR #7940** (2026-11-30): meta: validate COMPACTCHUNK slice count bounds in changelog replay (@zxh326)
-- **PR #7939** (2026-11-30): CI: wait for cache mounts to exit (@myangitzh)
-- **PR #7938** (2026-11-30): grafanna: show mount points in the uptime panel (@nivekithan)
+- **PR #7956** (closed): fuse: prototype opt-in ID-mapped mounts (@hdeplaen)
+- **PR #7954** (2026-12-01): cmd: hide meta password in pprof cmdline (@jiefenghuang)
+- **PR #7953** (2026-12-02): gateway: fix multipart upload and parts listing bounds (@zxh326)
+- **PR #7952** (2026-12-01): fs: list unreadable files in WebDAV PROPFIND (@jiefenghuang)
+- **PR #7951** (2026-12-01): meta: decode a slice without a heap copy (@g4lb)
+- **PR #7950** (2026-12-01): meta/sql: retry transactions when the database connection cannot be established (@peterochek)
 
 ---
 
@@ -1648,34 +1551,30 @@ Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. meta: enforce file size bounds and avoid overflow in Truncate and Fallocate
+## X. gateway: fix multipart upload and parts listing bounds
 
 **RULE**:
-When implementing operations in `pkg/meta/base.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `integration/s3gateway_test.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `53afe9a6`: meta: enforce file size bounds and avoid overflow in Truncate and Fallocate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `97492594`: gateway: fix multipart upload and parts listing bounds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/meta/base.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `integration/s3gateway_test.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	maxFileSize    = ChunkSize << 31
-	if length >= maxFileSize {
-		return syscall.EFBIG
-	}
-	if off >= maxFileSize || size >= maxFileSize-off {
-		return syscall.EFBIG
-	}
+      if [ $keys != "documents/report1.pdf,documents/report2.pdf,ebook,photos/2021/a2.png,photos/2021/a3.png,photos/2022/a4.png" ]; then
+      if [ $keys != "ebook" ]; then
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+      if [ $keys != "bfile,bfile,documents/report1.pdf,documents/report2.pdf,ebook,photos/2021/a2.png,photos/2021/a3.png,photos/2022/a4.png" ]; then
+      if [ $keys != "bfile,bfile,ebook" ]; then
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `53afe9a6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `97492594` are properly handled with clean fallback behavior.

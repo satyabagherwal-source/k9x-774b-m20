@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T02:28:50.490Z",
+  "last_updated": "2026-12-02T02:38:28.227Z",
   "total_records": 3127,
   "domains": {
     "A": {
@@ -10895,8 +10895,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "30d7e2c0ed80f5847c26e183a68eaa0e09fd9a1c19913f0c9e664fcc8b412829",
-      "created_at": "2026-11-30T17:46:04.651Z"
+      "content_hash": "3409aa20d06c4bf7ef6ba7ff3185bf46e9ff141de77e996ddf0e40c4eecf3fca",
+      "created_at": "2026-12-02T02:38:17.534Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -16665,8 +16665,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8b-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants.md",
       "repository": "Qwen/Qwen3-8B",
-      "content_hash": "54415cd70e1101f5082b5d0eae5270832a4be83fcb1da0e869bfe4330bb61574",
-      "created_at": "2026-11-30T17:36:27.836Z"
+      "content_hash": "1ad711d6f3394a3b5872eea5f1db4641a095b769e1ae6c353c14cffeed93bc4d",
+      "created_at": "2026-12-02T02:38:07.175Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-core-invariants",
@@ -16725,8 +16725,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8b-lear.md",
       "repository": "hf-qwen-qwen3-8b-learnings",
-      "content_hash": "9526db27974ecea3f9151ded502156d3e6abbd9c56775b83c7d300f95b082182",
-      "created_at": "2026-11-30T17:36:47.970Z"
+      "content_hash": "99ae2335682de528c8217860224b3a617f2695ac7dad56973e62f33a7a8c6140",
+      "created_at": "2026-12-02T02:38:24.360Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-graphjin-learnings-core-invariants",
@@ -24862,8 +24862,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "1bd4dd5cd517b296e1e5dd970d3e4b0463773344c719ccabd1a7b03c745694c4",
-      "created_at": "2026-11-30T17:46:09.311Z"
+      "content_hash": "169fd7af2d0c1f161418fed9e50dc64a5b15fcc4545735e8fac35156ef923309",
+      "created_at": "2026-12-02T02:38:27.087Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",
@@ -28546,8 +28546,8 @@
       "title": "Technical Construction Intelligence: StarTrail-org/LEANN Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-technical-construction-intelligence-startrail-org-leann-core.md",
       "repository": "StarTrail-org/LEANN",
-      "content_hash": "bf417cbf4b33310d5c0c33d9e077e91c8b6a1bac47162838096aa73b78b71460",
-      "created_at": "2026-11-29T01:15:41.867Z"
+      "content_hash": "143a7bb4750b6d7bdc93cedb5ba747c73373fdddb62f18f2ca8b2dfd302fe74e",
+      "created_at": "2026-12-02T02:38:20.925Z"
     },
     "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-startrail-org-leann-learnings-core-invariant",
@@ -28555,8 +28555,8 @@
       "title": "Technical Construction Intelligence: startrail-org-leann-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-startrail-org-leann-learnings-technical-construction-intelligence-startrail-org-.md",
       "repository": "startrail-org-leann-learnings",
-      "content_hash": "da6bd2ae2901b0f6cc54ba56c6a86933d4d9b60740df74d5ae1741ea7af2725c",
-      "created_at": "2026-11-29T01:15:46.549Z"
+      "content_hash": "ef210b8b79567116179409057d89d3f0c9af5d67b8343c7e93f20f9a50817612",
+      "created_at": "2026-12-02T02:38:28.227Z"
     },
     "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nitrojs-nitro-core-invariants",

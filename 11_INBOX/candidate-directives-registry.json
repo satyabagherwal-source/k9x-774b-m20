@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T02:28:50.255Z",
+  "last_updated": "2026-12-02T02:38:27.980Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92059,6 +92059,50 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
       "domain_letter": "A"
+    },
+    {
+      "id": "CD-NPGR",
+      "directive_title": "fix multipart upload and parts listing bounds",
+      "source_repo": "juicedata/juicefs",
+      "source_commit": "97492594",
+      "staged_file": "11_INBOX/candidate-directives/CD-NPGR-fix-multipart-upload-and-parts-listing-bounds.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NS3Z",
+      "directive_title": "build indexes from fewer chunks than the default 100 lists",
+      "source_repo": "StarTrail-org/LEANN",
+      "source_commit": "fa0babbb",
+      "staged_file": "11_INBOX/candidate-directives/CD-NS3Z-build-indexes-from-fewer-chunks-than-the-default-100-lists.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NWV9",
+      "directive_title": "gateway: fix multipart upload and parts listing bounds",
+      "source_repo": "juicedata-juicefs-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NWV9-gateway-fix-multipart-upload-and-parts-listing-bounds.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-NXQG",
+      "directive_title": "ivf): build indexes from fewer chunks than the default 100 lists",
+      "source_repo": "startrail-org-leann-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-NXQG-ivf-build-indexes-from-fewer-chunks-than-the-default-100-lists.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
     }
   ]
 }

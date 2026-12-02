@@ -15202,3 +15202,6 @@
 | `CYCLE-20261202-B7IR` | `2026-12-02T02:28:34.131Z` | `argmaxinc/whisperkit-coreml` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-argmaxinc-whisperkit-coreml-learnings.md` | Yes (`ee2e326c...`) |
 | `CYCLE-20261202-B94Q` | `2026-12-02T02:28:36.218Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11675` | Yes (`a8b65d72...`) |
 | `CYCLE-20261202-BEVD` | `2026-12-02T02:28:43.657Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11676` | Yes (`7e2e0e39...`) |
+| `CYCLE-20261202-NHH8` | `2026-12-02T02:38:06.908Z` | `Qwen/Qwen3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md` | Yes (`6f2b7dc6...`) |
+| `CYCLE-20261202-NP8Y` | `2026-12-02T02:38:16.978Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11677` | Yes (`da2643b9...`) |
+| `CYCLE-20261202-NRUH` | `2026-12-02T02:38:20.345Z` | `StarTrail-org/LEANN` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/startrail-org-leann-learnings.md` | Yes (`6cdd97ef...`) |

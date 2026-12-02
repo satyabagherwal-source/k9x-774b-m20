@@ -1225,8 +1225,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3-8B",
     "sourceVersion": "hf-qwen-qwen3-8b",
     "license": "Open-Source",
-    "contentHash": "7566d8763b395815ec98800aa4ea8936e1ecd5a8fc486758f799cb6df230ee35",
-    "lastHarvestedAt": "2026-11-30T17:36:27.547Z",
+    "contentHash": "6f2b7dc6976b3e16145247abecd228100738f62392c9f9f59368ec2963f412d9",
+    "lastHarvestedAt": "2026-12-02T02:38:06.914Z",
     "learningId": "learn-huggingface-qwen-qwen3-8b"
   },
   "hf-google-vit-base-patch16-224": {
@@ -5673,10 +5673,10 @@
     "repository": "StarTrail-org/LEANN",
     "platform": "github",
     "sourceUrl": "https://github.com/StarTrail-org/LEANN",
-    "sourceVersion": "494ef3c4",
+    "sourceVersion": "fa0babbb",
     "license": "MIT",
-    "contentHash": "8caab0b6e0af9af9e5a427135c51628eb44581c31847de315382255d9216fdae",
-    "lastHarvestedAt": "2026-11-29T01:15:41.425Z",
+    "contentHash": "6cdd97ef9c160ae811024337473752d485d93a07f2baf8a8169b139dabeee419",
+    "lastHarvestedAt": "2026-12-02T02:38:20.350Z",
     "learningId": "learn-github-startrail-org-leann"
   },
   "adonisjs-core": {
@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "be838fce",
+    "sourceVersion": "97492594",
     "license": "Apache-2.0",
-    "contentHash": "7bfc20b3e71f7f3ad143c0a8f427b9535bec895dccfc1b35b65f678e891e2f9a",
-    "lastHarvestedAt": "2026-11-30T17:46:04.048Z",
+    "contentHash": "da2643b99805cfb7da5c4d64f13be9f05a3f8f9ed52e5e58c71b1c76a56835db",
+    "lastHarvestedAt": "2026-12-02T02:38:16.983Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {

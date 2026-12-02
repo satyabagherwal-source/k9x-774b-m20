@@ -15235,3 +15235,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-argmaxinc-whisperkit-coreml` | `https://huggingface.co/argmaxinc/whisperkit-coreml` | `hf-argmaxi` | Multi-dimensional audit evidence | 2026-12-02T02:28:34.138Z |
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `6bc61600` | Multi-dimensional audit evidence | 2026-12-02T02:28:36.224Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `c6e97077` | Multi-dimensional audit evidence | 2026-12-02T02:28:43.662Z |
+| `learn-huggingface-qwen-qwen3-8b` | `https://huggingface.co/Qwen/Qwen3-8B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-02T02:38:06.914Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `97492594` | Multi-dimensional audit evidence | 2026-12-02T02:38:16.983Z |
+| `learn-github-startrail-org-leann` | `https://github.com/StarTrail-org/LEANN` | `fa0babbb` | Multi-dimensional audit evidence | 2026-12-02T02:38:20.350Z |

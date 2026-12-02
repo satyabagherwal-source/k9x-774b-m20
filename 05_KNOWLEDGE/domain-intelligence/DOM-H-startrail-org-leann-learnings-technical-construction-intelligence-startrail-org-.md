@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T01:15:46.208Z",
+  "timestamp": "2026-12-02T02:38:27.825Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-startrail-org-leann-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [startrail-org-leann-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T01:15:46.208Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T02:38:27.825Z`  
 > **Learning ID**: `LEARN-EVO-startrail-org-leann-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), F (Design Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
+- **Secondary Corroborating Domains**: F (Design Intelligence), J (Search & Distribution Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), C (Market & Business Intelligence)
 - **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source**: github ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
-> **Source Version**: `494ef3c4`  
+> **Source Version**: `fa0babbb`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T01:15:40.221Z  
+> **Timestamp**: 2026-12-02T02:38:19.664Z  
 > **Learning ID**: `learn-github-startrail-org-leann`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/startrail-org-leann-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarTrail-org/LEANN](https://github.com/StarTrail-org/LEANN))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T01:15:40.215Z  
+> **Harvest Timestamp**: 2026-12-02T02:38:19.658Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: [MLsys2026 Best Paper]: https://arxiv.org/abs/2506.08276. RAG on Everything with LEANN. Enjoy 97% storage savings while running a fast, accurate, and 100% private RAG application on your personal device.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 13844 stars
+- **Stars / Engagement**: 13849 stars
 
 ---
 
@@ -2259,344 +2259,166 @@ class EmbeddingServerManager:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f48741fc` (2026-11-28)
-**Commit Message**: fix(core): keep the embeddings of a --no-recompute index on append (#493)
+### Incident Patch 1: `fa0babbb` (2026-11-30)
+**Commit Message**: fix(ivf): build indexes from fewer chunks than the default 100 lists (#487)
 
-An HNSW index built with --no-recompute keeps its embeddings in
-documents.index and records is_pruned: false. A later `leann build`
-without the flag adds new files through a builder with is_recompute
-True, the CLI default, and update_index() ORed that builder flag into
-its decision to recompute. The append then started an embedding server,
-and afterwards pruned the embeddings from documents.index while the
-metadata still said they were there. HNSWSearcher opens the file by
-that record, so every search crashed with a segmentation fault, with
-or without --recompute, until the index was rebuilt.
+* fix(ivf): build indexes from fewer chunks than the default 100 lists
 
-Take the decision from the index's metadata only, the record that
-HNSWSearcher reads. Indexes built with recompute are updated as before.
+FAISS refuses to train IndexIVFFlat on fewer vectors than nlist, and nlist
+defaults to 100, so a folder that chunked into fewer than 100 passages
+failed to build. The MCP leann_build tool defaults to IVF, so it failed on
+any small folder. Cap nlist at the number of vectors.
 
-Co-authored-by: Xiaoyuan Wang <[REDACTED_EMAIL]>
+* fix(ivf): refuse to build from zero vectors
 
-**File**: `packages/leann-core/src/leann/api.py` (modified, +5/-3)
-```diff
-@@ -992,10 +992,12 @@ def update_index(self, index_path: str, remove_passage_ids: Optional[list[str]]
-         distance_metric = meta_backend_kwargs.get(
-             "distance_metric", self.backend_kwargs.get("distance_metric", "mips")
-         ).lower()
-+        # The metadata records whether the index file keeps its embeddings, and HNSWSearcher
-+        # opens the file by that record. This builder's is_recompute (``leann build`` passes
-+        # --recompute, on by default) must not decide it: pruning an index recorded as unpruned
-+        # leaves a file that every search crashes on.
-         needs_recompute = bool(
--            meta.get("is_pruned")
--            or meta_backend_kwargs.get("is_recompute")
--            or self.backend_kwargs.get("is_recompute")
-+            meta.get("is_pruned", meta_backend_kwargs.get("is_recompute", False))
-         )
- 
-         valid_chunks: list[dict[str, Any]] = []
-```
+Capping nlist at the number of vectors turned a zero-vector build into an index with no lists, which saves but fails on the first search. Raise a ValueError instead.
 
-**File**: `tests/test_hnsw_update_keeps_stored_embeddings.py` (added, +88/-0)
-```diff
-@@ -0,0 +1,88 @@
-+"""Appending to an HNSW index must keep the storage mode its metadata records.
-+
-+``leann build --no-recompute`` writes an index that keeps its embeddings and records
-+``is_pruned: false``. A later ``leann build`` without the flag appends new files through a
-+builder whose ``is_recompute`` is the CLI default, True. ``update_index()`` let that builder
-+flag switch the append to recompute mode: it started an embedding server, and after the append
-+it pruned the embeddings from ``documents.index`` while the metadata still said they were
-+there. Every search then crashed with a segmentation fault, with or without ``--recompute``.
-+"""
-+
-+import json
-+import sys
-+
-+import leann.api as api
-+import leann.embedding_compute as embedding_compute
-+import numpy as np
-+import pytest
-+from leann.api import LeannBuilder, LeannSearcher
-+
-+VECTORS = {
-+    text: np.random.default_rng(ord(text)).standard_normal(8).astype(np.float32) for text in "abcd"
-+}
-+
-+
-+def _embed(texts, *args, **kwargs):
-+    return np.stack([VECTORS[text] for text in texts])
-+
-+
-+def _builder(is_recompute: bool) -> LeannBuilder:
-+    return LeannBuilder(
-+        backend_name="hnsw",
-+        dimensions=8,
-+        distance_metric="cosine",
-+        is_compact=False,
-+        is_recompute=is_recompute,
-+    )
-+
-+
-+class _UnavailableEmbeddingServer:
-+    """An index that keeps its embeddings never needs the recompute server; this one
-+    cannot start, so the test needs no embedding model."""
-+
-+    def __init__(self, *args, **kwargs):
-+        pass
-+
-+    def start_server(self, port, *args, **kwargs):
-+        return False, port
-+
-+    def stop_server(self):
-+        pass
-+
-+
-+@pytest.mark.skipif(
-+    sys.platform == "darwin",
-+    reason="On macOS runners the native ``index.add()`` call that ``update_index()`` makes "
-+    "aborts inside the FAISS bindings, taking the whole pytest session with it.",
-+)
-+def test_append_with_default_builder_keeps_a_no_recompute_index_searchable(tmp_path, monkeypatch):
-+    index = tmp_path / "docs.leann"
-+    monkeypatch.setattr(api, "compute_embeddings", _embed)
-+    monkeypatch.setattr(embedding_compute, "compute_embeddings", _embed)
-+    monkeypatch.setattr(api, "EmbeddingServerManager", _UnavailableEmbeddingServer)
-+
-+    builder = _builder(is_recompute=False)
-+    for text in "abc":
-+        builder.add_text(text)
-+    builder.build_index(str(index))
-+
-+    # What `leann build` hands update_index() when --no-recompute is not repeated.
-+    updater = _builder(is_recompute=True)
-+    updater.add_text("d")
-+    updater.update_index(str(index))
-+
-+    meta = json.loads((tmp_path / "docs.leann.meta.json").read_text(encoding="utf-8"))
-+    assert meta["is_pruned"] is False
-+
-+    from leann_backend_hnsw import faiss
-+
-+    stored = faiss.read_index(str(tmp_path / "docs.index"))
-+    assert stored.ntotal == 4
-+    assert stored.storage is not None and stored.storage.ntotal == 4
-+
-+    searcher = LeannSearcher(str(index), recompute_embeddings=False, enable_warmup=False)
-+    try:
-+        hits = searcher.search("d", top_k=1)
-+    finally:
-+        searcher.cleanup()
-+    assert [hit.text for hit in hits] == ["d"]
-```
+* test(ivf): check the built index instead of searching it
 
----
+IVF search loses FAISS's NumPy wrapper once an HNSW wheel's bindings are loaded in the same process, which a single pytest session in CI does. Read the saved index back instead. tests/test_update_index_auto_passage_ids.py stubs IVF's add and remove because of the same clash.
 
-### Incident Patch 2: `80b867b1` (2026-11-28)
-**Commit Message**: fix: accept host:port form of OLLAMA_HOST (#475)
+* test(ivf): build and search the small index in a fresh interpreter
 
-Ollama's own OLLAMA_HOST is usually a bare host:port. resolve_ollama_host
-returned it unchanged, so f"{host}/api/version" and the chat URLs had no
-scheme and requests raised InvalidSchema. Prepend http:// when no scheme is
-present.
-
-**File**: `packages/leann-core/src/leann/settings.py` (modified, +7/-1)
-```diff
-@@ -24,6 +24,12 @@ def _clean_url(value: str) -> str:
-     return value.rstrip("/") if value else value
- 
- 
-+def _ensure_scheme(value: str) -> str:
-+    """Prepend http:// when a host has no scheme (Ollama's OLLAMA_HOST is often host:port)."""
-+
-+    return value if "://" in value else f"http://{value}"
-+
-+
- def resolve_ollama_host(explicit: str | None = None) -> str:
-     """Resolve the Ollama-compatible endpoint to use."""
- 
-@@ -37,7 +43,7 @@ def resolve_ollama_host(explicit: str | None = None) -> str:
- 
-     for candidate in candidates:
-         if candidate:
--            return _clean_url(candidate)
-+            return _clean_url(_ensure_scheme(candidate))
- 
-     return _clean_url(_DEFAULT_OLLAMA_HOST)
- 
-```
-
-**File**: `tests/test_ollama_host_resolution.py` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+"""Tests for resolve_ollama_host handling of Ollama's host:port OLLAMA_HOST form."""
-+
-+import os
-+import sys
-+import types
-+
-+import pytest
-+
-+# Import leann.settings without triggering leann.__init__ (needs C++ backends).
-+_LEANN_SRC = os.path.join(os.path.dirname(__file__), "..", "packages", "leann-core", "src")
-+if "leann" not in sys.modules:
-+    _LEANN_SRC = os.path.abspath(_LEANN_SRC)
-+    _stub = types.ModuleType("leann")
-+    _stub.__path__ = [os.path.join(_LEANN_SRC, "leann")]
-+    sys.modules["leann"] = _stub
-+
-+from leann.settings import resolve_ollama_host  # noqa: E402
-+
-+_ENV_VARS = ("LEANN_LOCAL_LLM_HOST", "LEANN_OLLAMA_HOST", "OLLAMA_HOST", "LOCAL_LLM_ENDPOINT")
-+
-+
-+@pytest.fixture(autouse=True)
-+def _clean_env(monkeypatch):
-+    for name in _ENV_VARS:
-+        monkeypatch.delenv(name, raising=False)
-+
-+
-+def test_default_is_unchanged():
-+    assert resolve_ollama_host() == "http://localhost:11434"
-+
-+
-+@pytest.mark.parametrize(
-+    ("value", "expected"),
-+    [
-+        ("127.0.0.1:11434", "http://127.0.0.1:11434"),
-+        ("0.0.0.0:11434", "http://0.0.0.0:11434"),
-+        ("localhost:11434/", "http://localhost:11434"),
-+        ("myhost", "http://myhost"),
-+        ("http://h:1/", "http://h:1"),
-+        ("https://ollama.example.com", "https://ollama.example.com"),
-+    ],
-+)
-+def test_ollama_host_env_gets_a_scheme(monkeypatch, value, expected):
-+    monkeypatch.setenv("OLLAMA_HOST", value)
-+    assert resolve_ollama_host() == expected
-+
-+
-+def test_explicit_host_without_scheme_gets_a_scheme():
-+    assert resolve_ollama_host("10.0.0.5:11434") == "http://10.0.0.5:11434"
-```
-
----
-
-### Incident Patch 3: `0889bfdf` (2026-11-28)
-**Commit Message**: fix(cli): write UTF-8 when output is piped, so the MCP tools work on Windows (#486)
-
-* fix(cli): write UTF-8 when output is piped, so the MCP tools work on Windows
-
-Before Python 3.15, Windows encodes piped stdout with the ANSI code page
-(cp1252 on English systems). The CLI prints emoji and passage text, so
-`leann build` and `leann list` raised UnicodeEncodeError at their first
-emoji, and `leann search` did the same on text outside the code page.
-The MCP server runs the CLI through a pipe, so leann_build and leann_list
-failed on every call there. #391 fixed the decoding side only.
-
-* docs: say exactly which output failed, and that accented text came back garbled
-
-Only build and list failed on every call; search failed on text outside the code page and garbled accented text inside it, because the MCP server decodes UTF-8 with replacement.
+Reading the index back in the pytest process failed on macOS CI with (ntotal, nlist) == (17, 0): once another test has loaded the HNSW wheel's FAISS bindi
 
 **File**: `docs/CHANGELOG.md` (modified, +13/-0)
 ```diff
-@@ -288,3 +288,16 @@ dropped and the wheel floor moved with it.
-   hardcoded file, so multi-shard indexes no longer drop matches.
- - Nothing that worked before stops working: an index named `documents` resolves the same
-   file as before, and a genuinely missing passages file still raises the same error.
+@@ -301,3 +301,16 @@ dropped and the wheel floor moved with it.
+   "cr�me br�l�e" without an error.
+ - `leann.cli.main` now writes stdout and stderr as UTF-8 on every platform, including when
+   `PYTHONIOENCODING` names another codec. Output to a console is unchanged.
 +
-+## 2026-11-25: The CLI writes UTF-8, so the MCP tools work on Windows
++## 2026-11-25: IVF indexes build from folders with fewer than 100 chunks
 +
-+- Before Python 3.15, Windows encodes piped or redirected output with the ANSI code page
-+  (cp1252 on English systems). When the CLI's output was captured, `leann build` and
-+  `leann list` raised `UnicodeEncodeError` at their first emoji, and `leann search` did
-+  the same on passage text outside the code page. The MCP server runs the CLI through a
-+  pipe, so `leann_build` and `leann_list` failed on every call there.
-+- Text inside the code page was written in it, and the MCP server decodes the output as
-+  UTF-8 (#391) with replacement, so `leann_search` returned "crème brûlée" as
-+  "cr�me br�l�e" without an error.
-+- `leann.cli.main` now writes stdout and stderr as UTF-8 on every platform, including when
-+  `PYTHONIOENCODING` names another codec. Output to a console is unchanged.
++- IVF clusters vectors into `nlist` lists with k-means, and FAISS refuses to train on
++  fewer vectors than lists. With the default `nlist=100`, builds of 1 to 99 vectors failed
++  with "Number of training points (2) should be at least as large as number of clusters
++  (100)". The MCP `leann_build` tool defaults to IVF, so it failed on any folder that
++  chunked into fewer than 100 passages.
++- The IVF builder now uses at most one list per vector. Builds with at least `nlist`
++  vectors are unchanged. Building from zero vectors still fails, now with a `ValueError`
++  that says so.
++- Incremental adds keep the list count an index was built with, so a capped build logs a
++  warning to rebuild with `leann build --force` once the index has at least `nlist` chunks.
 ```
 
-**File**: `packages/leann-core/src/leann/cli.py` (modified, +7/-0)
+**File**: `packages/leann-backend-ivf/leann_backend_ivf/ivf_backend.py` (modified, +18/-1)
 ```diff
-@@ -4066,6 +4066,13 @@ def main():
- 
-     import dotenv
- 
-+    # Before Python 3.15, Windows encodes piped or redirected output with the ANSI
-+    # code page (cp1252, GBK, ...), which can't hold the emoji the CLI prints or
-+    # arbitrary passage text. The MCP server captures this output and reads it as UTF-8.
-+    for stream in (sys.stdout, sys.stderr):
-+        if isinstance(stream, io.TextIOWrapper):
-+            stream.reconfigure(encoding="utf-8", errors=stream.errors)
-+
-     dotenv.load_dotenv()
- 
-     # Set clean logging for CLI usage
+@@ -113,6 +113,8 @@ def build(self, data: np.ndarray, ids: list[str], index_path: str, **kwargs) ->
+         data = np.ascontiguousarray(data)
+         dim = self.dimensions or data.shape[1]
+         n = data.shape[0]
++        if n == 0:
++            raise ValueError("Cannot build an IVF index from zero vectors.")
+         metric_enum = _get_metric_map().get(self.distance_metric.lower())
+         if metric_enum is None:
+             raise ValueError(f"Unsupported distance_metric '{self.distance_metric}'.")
+@@ -123,7 +125,22 @@ def build(self, data: np.ndarray, ids: list[str], index_path: str, **kwargs) ->
+         quantizer = (
+             faiss.IndexFlatL2(dim) if metric_enum == faiss.METRIC_L2 else faiss.IndexFlatIP(dim)
+         )
+-        ivf = faiss.IndexIVFFlat(quantizer, dim, self.nlist, metric_enum)
++        # k-means needs at least one vector per list, and a small folder can chunk into
++        # fewer passages than the default 100 lists.
++        nlist = min(self.nlist, n)
++        if nlist < self.nlist:
++            # Incremental adds keep this list count, so an index that grows from here
++            # searches more of itself per query until it is rebuilt.
++            logger.warning(
++                "IVF: building %d lists instead of %d because there are only %d vectors. "
++                "Once the index has at least %d chunks, rebuild it with "
++                "`leann build --force` to get the full list count.",
++                nlist,
++                self.nlist,
++                n,
++                self.nlist,
++            )
++        ivf = faiss.IndexIVFFlat(quantizer, dim, nlist, metric_enum)
+         ivf.train(data)
+         ivf.set_direct_map_type(faiss.DirectMap.Hashtable)
+         faiss_ids = np.arange(n, dtype=np.int64)
 ```
 
-**File**: `tests/test_cli_output_encoding.py` (added, +48/-0)
+**File**: `tests/test_ivf_small_corpus.py` (added, +68/-0)
 ```diff
-@@ -0,0 +1,48 @@
-+"""The CLI must write UTF-8 when its output is piped, whatever the locale.
+@@ -0,0 +1,68 @@
++"""An IVF index must build from fewer chunks than its number of lists.
 +
-+Before Python 3.15, Windows encodes piped stdout with the ANSI code page (cp1252 on
-+English systems). When their output was captured, which is how the MCP server runs
-+them, ``leann build`` and ``leann list`` raised UnicodeEncodeError at their first emoji,
-+and ``leann search`` did the same on passage text outside the code page.
-+PYTHONIOENCODING=cp1252 reproduces that code page on any platform.
++IVF clusters the vectors into ``nlist`` lists (100 by default) with k-means, and FAISS
++refuses to train when there are fewer vectors than lists. The MCP ``leann_build`` tool
++defaults to IVF, so with the default ``nlist`` any folder that chunked into 1 to 99
++passages failed with
++"Number of training points (2) should be at least as large as number of clusters (100)".
 +"""
 +
-+import json
-+import os
 +import subprocess
 +import sys
++import textwrap
 +
-+from leann import mcp
++import numpy as np
++import pytest
++from leann.api import LeannBuilder
++
++# Runs in a fresh interpreter. Once an HNSW wheel's FAISS bindings are loaded, which other
++# tests in the same pytest process do, FAISS objects that IVF reads back come through those
++# bindings and are unreliable, so this process must load only the IVF backend's FAISS.
++BUILD_AND_SEARCH = textwrap.dedent(
++    """
++    import sys
++    from unittest.mock import patch
++
++    import leann.api as api
++    import numpy as np
++    from leann.api import LeannBuilder
++    from leann_backend_ivf.ivf_backend import IVFSearcher
++
++    vectors = {
++        t: np.random.default_rng(ord(t)).standard_normal(8).astype(np.float32) for t in "abc"
++    }
++    embed = lambda texts, *args, **kwargs: np.stack([vectors[t] for t in texts])
++    with patch.object(api, "compute_embeddings", side_effect=embed):
++        builder = LeannBuilder(backend_name="ivf", dimensions=8)
++        for text in "abc":
++            builder.add_text(text, metadata={"id": text})
++        builder.build_index(sys.argv[1])
++
++    result = IVFSearcher(sys.argv[1]).search(vectors["b"][None, :], top_k=3)
++    print("LABELS=" + ",".join(result["labels"][0]))
++    """
++)
 +
 +
-+def _legacy_code_page_env(home):
-+    env = {**os.environ, "PYTHONIOENCODING": "cp1252", "HOME": str(home), "USERPROFILE": str(home)}
-+    env.pop("PYTHONUTF8", None)
-+    return env
-+
-+
-+def test_piped_cli_output_survives_a_legacy_code_page(tmp_path):
++def test_ivf_builds_and_searches_fewer_chunks_than_the_default_nlist(tmp_path):
 +    result = subprocess.run(
-+        [sys.executable, "-m", "leann", "list"],
++        [sys.executable, "-c", BUILD_AND_SEARCH, str(tmp_path / "small.leann")],
 +        capture_output=True,
-+        encoding="utf-8",
-+        timeout=120,
-+        cwd=tmp_path,
-+        env=_legacy_code_page_env(tmp_path),
++        text=True,
++        timeout=300,
 +    )
 +
 +    assert result.returncode == 0, result.stderr
-+    assert "📚 LEANN Indexes" in result.stdout
++    labels = result.stdout.split("LABELS=")[-1].split()[0].split(",")
++    assert labels[0] == "b"
++    assert sorted(labels) == ["a", "b", "c"]
++    assert "building 3 lists instead of 100" in result.stderr
 +
 +
-+def test_mcp_list_works_under_a_legacy_code_page(tmp_path, monkeypatch):
-+    for key, value in _legacy_code_page_env(tmp_path).items():
-+        monkeypatch.setenv(key, value)
-+    monkeypatch.delenv("PYTHONUTF8", raising=False)
-+    monkeypatch.chdir(tmp_path)
++def test_ivf_refuses_to_build_from_zero_vectors(tmp_path):
++    # With the list count capped at the number of vectors, zero vectors would give an
++    # index with no lists, which saves but can never be searched.
++    builder = LeannBuilder(backend_name="ivf", dimensions=2)
 +
-+    response = mcp.handle_list(1)
-+
-+    text = json.dumps(response, ensure_ascii=False)
-+    assert "UnicodeEncodeError" not in text
-+    assert "📚 LEANN Indexes" in response["result"]["content"][0]["text"]
++    with pytest.raises(ValueError, match="zero vectors"):
++        builder.build_index_from_arrays(str(tmp_path / "empty.leann"), [], np.zeros((0, 2)))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #499** (2026-11-28): fix(chat): send the Ollama thinking budget as the top-level think field (@pcbeingused333)
+- **PR #499** (2026-11-28): fix(chat): send the Ollama thinking budget as the top-level think field (@pcbeingused33)
 - **PR #494** (2026-11-28): fix(core): keep the BM25 index in step with update_index() (@XiaoyuanWang111)
 - **PR #493** (2026-11-28): fix(core): keep the embeddings of a --no-recompute index on append (@XiaoyuanWang111)
-- **PR #492** (2026-11-28): fix(search): match literal queries in passage text (@pcbeingused333)
-- **PR #489** (2026-11-28): fix(cli): pass --api-key and --api-base to Novita in ask and react (@pcbeingused333)
-- **PR #486** (2026-11-28): fix(cli): write UTF-8 when output is piped, so the MCP tools work on Windows (@burntcookiedough)
+- **PR #492** (2026-11-28): fix(search): match literal queries in passage text (@pcbeingused33)
+- **PR #489** (2026-11-28): fix(cli): pass --api-key and --api-base to Novita in ask and react (@pcbeingused33)
+- **PR #487** (2026-11-30): fix(ivf): build indexes from fewer chunks than the default 100 lists (@burntcookiedough)
 
 ---
 
@@ -2616,37 +2438,43 @@ Only build and list failed on every call; search failed on text outside the code
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. core): keep the embeddings of a --no-recompute index on append
+## X. ivf): build indexes from fewer chunks than the default 100 lists
 
 **RULE**:
-When implementing operations in `packages/leann-core/src/leann/api.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarTrail-org/LEANN. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f48741fc`: core): keep the embeddings of a --no-recompute index on append. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fa0babbb`: ivf): build indexes from fewer chunks than the default 100 lists. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/leann-core/src/leann/api.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-        # The metadata records whether the index file keeps its embeddings, and HNSWSearcher
-        # opens the file by that record. This builder's is_recompute (``leann build`` passes
-        # --recompute, on by default) must not decide it: pruning an index recorded as unpruned
-        # leaves a file that every search crashes on.
-            meta.get("is_pruned", meta_backend_kwargs.get("is_recompute", False))
+
+## 2026-11-25: IVF indexes build from folders with fewer than 100 chunks
+
+- IVF clusters vectors into `nlist` lists with k-means, and FAISS refuses to train on
+  fewer vectors than lists. With the default `nlist=100`, builds of 1 to 99 vectors failed
+  with "Number of training points (2) should be at least as large as number of clusters
+  (100)". The MCP `leann_build` tool defaults to IVF, so it failed on any folder that
+  chunked into fewer than 100 passages.
+- The IVF builder now uses at most one list per vector. Builds with at least `nlist`
+  vectors are unchanged. Building from zero vectors still fails, now with a `ValueError`
+  that says so.
+- Incremental adds keep the list count an index was built with, so a capped build logs a
+  warning to rebuild with `leann build --force` once the index has at least `nlist` chunks.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-            meta.get("is_pruned")
-            or meta_backend_kwargs.get("is_recompute")
-            or self.backend_kwargs.get("is_recompute")
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f48741fc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fa0babbb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
