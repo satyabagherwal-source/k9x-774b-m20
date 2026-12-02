@@ -15398,3 +15398,4 @@
 | `CYCLE-20261202-GCEO` | `2026-12-02T15:08:23.376Z` | `vinceglb/FileKit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11797` | Yes (`98a2fd3f...`) |
 | `CYCLE-20261202-GICO` | `2026-12-02T15:08:31.080Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11798` | Yes (`a314b3ef...`) |
 | `CYCLE-20261202-GJWY` | `2026-12-02T15:08:33.106Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11799` | Yes (`1465e15e...`) |
+| `CYCLE-20261202-TB56` | `2026-12-02T15:18:28.266Z` | `Agent-Field/agentfield` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/agent-field-agentfield-learnings.md` | Yes (`910dfbfe...`) |

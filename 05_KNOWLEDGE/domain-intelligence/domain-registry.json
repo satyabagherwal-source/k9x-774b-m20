@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T15:08:41.482Z",
+  "last_updated": "2026-12-02T15:18:37.954Z",
   "total_records": 3164,
   "domains": {
     "A": {
@@ -9897,8 +9897,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "80a2259f3e81de29413dc22ea0a7f89777a14fe58be6181a98f8a88493a7a7eb",
-      "created_at": "2026-12-02T14:14:14.446Z"
+      "content_hash": "36e8142b84513a30c30eeb213b97fcb9d8a1b858a045d43d51edd1292aa459c0",
+      "created_at": "2026-12-02T15:18:37.954Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12555,8 +12555,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "ff672b4daad3006b150379b452f7faef76ecf5c7a2b44b7c0e22125a9ef67394",
-      "created_at": "2026-12-02T14:38:54.934Z"
+      "content_hash": "1614e42e6c9dad39c1f1a4e4861af0e958ca10cab1a32f4d07dd1f13e31d6c4b",
+      "created_at": "2026-12-02T15:18:36.698Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -17413,8 +17413,8 @@
       "title": "Technical Construction Intelligence: Agent-Field/agentfield Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-field-agentfield-technical-construction-intelligence-agent-field-agentfiel.md",
       "repository": "Agent-Field/agentfield",
-      "content_hash": "83b2d49a20b35216b481f42c588030c9898b2fa6ab5b2e4351433dd67d36c9cb",
-      "created_at": "2026-11-24T03:14:23.241Z"
+      "content_hash": "ab2c09f500c7f98a2c98e6cb40441ddfff163a10c845f7905ed4fa9df3b55160",
+      "created_at": "2026-12-02T15:18:28.969Z"
     },
     "domain_intelligence-architecture-intelligence-trinodb-trino-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trinodb-trino-core-invariants",
@@ -17491,8 +17491,8 @@
       "title": "Technical Construction Intelligence: agent-field-agentfield-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-agent-field-agentfield-learnings-technical-construction-intelligence-agent-field.md",
       "repository": "agent-field-agentfield-learnings",
-      "content_hash": "e0cb78ec70178fc98977d65a3c9b0b239da3f2edc2c2d8032d52ba12cee0bc45",
-      "created_at": "2026-11-24T03:14:32.208Z"
+      "content_hash": "83257ecc8222a796def04eda6f2d87fd69c29668f5f8fe503d142415fa5463e7",
+      "created_at": "2026-12-02T15:18:35.104Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mudler-locate-anything-cpp-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mudler-locate-anything-cpp-gguf-core-invariants",

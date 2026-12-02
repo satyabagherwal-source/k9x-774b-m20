@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T15:08:33.117Z",
-  "total_cycles_completed": 14594,
-  "total_learnings_persisted": 14594,
+  "last_updated": "2026-12-02T15:18:28.331Z",
+  "total_cycles_completed": 14595,
+  "total_learnings_persisted": 14595,
   "total_rules_promoted": 12783,
   "history": [
-    {
-      "timestamp": "2026-12-02T01:50:35.646Z",
-      "repository": "Qwen/Qwen3-VL-8B-Instruct",
-      "learningId": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T01:50:37.649Z",
       "repository": "u-root/u-root",
@@ -1403,6 +1396,13 @@
       "repository": "dathere/qsv",
       "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T15:18:28.331Z",
+      "repository": "Agent-Field/agentfield",
+      "learningId": "learn-github-agent-field-agentfield",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

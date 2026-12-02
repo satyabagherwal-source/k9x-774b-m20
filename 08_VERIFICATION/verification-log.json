@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-3SL1",
-    "timestamp": "2026-12-01T03:03:07.381Z",
-    "repository": "aleo-labs-protocol/snarkOS",
-    "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "94cb3abad217242c4476524996bfa2b77ca91546b05786316f2ef519ee7e90ef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-HP93",
     "timestamp": "2026-12-01T03:13:56.247Z",
     "repository": "sxyazi/yazi",
@@ -7492,6 +7477,21 @@
     "contentHash": "1465e15e57f0c33deebd8a2bcafd206157876f8b95799ac701746c94e69d7eb5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-TB56",
+    "timestamp": "2026-12-02T15:18:28.266Z",
+    "repository": "Agent-Field/agentfield",
+    "learningId": "learn-github-agent-field-agentfield",
+    "contentHash": "910dfbfeaafaff3956984850dcb1008425593bf65236a895153f0742b75eb2b5",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

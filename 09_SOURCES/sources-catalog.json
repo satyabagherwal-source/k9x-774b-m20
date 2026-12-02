@@ -4313,10 +4313,10 @@
     "repository": "Agent-Field/agentfield",
     "platform": "github",
     "sourceUrl": "https://github.com/Agent-Field/agentfield",
-    "sourceVersion": "1d83dbb9",
+    "sourceVersion": "c4918f1b",
     "license": "Apache-2.0",
-    "contentHash": "12eaf9584748499cc12cacbe9f021e0b60a668401d9d0634b3e0a67c0474b7d3",
-    "lastHarvestedAt": "2026-11-28T03:26:33.095Z",
+    "contentHash": "910dfbfeaafaff3956984850dcb1008425593bf65236a895153f0742b75eb2b5",
+    "lastHarvestedAt": "2026-12-02T15:18:28.271Z",
     "learningId": "learn-github-agent-field-agentfield"
   },
   "typedb-typedb": {
