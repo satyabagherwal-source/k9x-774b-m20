@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T16:05:06.244Z",
-    "lastVerified": "2026-12-02T16:05:06.244Z",
+    "lastChecked": "2026-12-02T16:14:44.558Z",
+    "lastVerified": "2026-12-02T16:14:44.558Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -283,8 +283,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T15:28:29.418Z",
-    "lastVerified": "2026-12-02T15:28:29.418Z",
+    "lastChecked": "2026-12-02T16:14:44.550Z",
+    "lastVerified": "2026-12-02T16:14:44.550Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -430,9 +430,9 @@
   "smallstep-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/smallstep/cli",
-    "lastChecked": "2026-12-02T11:19:09.888Z",
+    "lastChecked": "2026-12-02T16:14:39.564Z",
     "revisionIdentifier": "84b44730",
-    "lastVerified": "2026-12-02T11:19:09.888Z"
+    "lastVerified": "2026-12-02T16:14:39.564Z"
   },
   "milvus-io-milvus": {
     "name": "milvus-io/milvus",
@@ -1385,9 +1385,9 @@
   "googleworkspace-cli": {
     "name": "cli",
     "officialUrl": "https://github.com/googleworkspace/cli",
-    "lastChecked": "2026-12-01T13:41:59.684Z",
+    "lastChecked": "2026-12-02T16:14:29.550Z",
     "revisionIdentifier": "8e945eed",
-    "lastVerified": "2026-12-01T13:41:59.684Z"
+    "lastVerified": "2026-12-02T16:14:29.550Z"
   },
   "hf-prism-ml-ternary-bonsai-2-27b-gguf": {
     "name": "prism-ml/Ternary-Bonsai-2-27B-gguf",
@@ -3668,9 +3668,9 @@
   "neural-maze-ava-whatsapp-agent-course": {
     "name": "ava-whatsapp-agent-course",
     "officialUrl": "https://github.com/neural-maze/ava-whatsapp-agent-course",
-    "lastChecked": "2026-12-01T19:51:35.153Z",
+    "lastChecked": "2026-12-02T16:14:42.045Z",
     "revisionIdentifier": "338fd687",
-    "lastVerified": "2026-12-01T19:51:35.153Z"
+    "lastVerified": "2026-12-02T16:14:42.045Z"
   },
   "svenstaro-miniserve": {
     "name": "miniserve",
@@ -4092,9 +4092,9 @@
   "gocrane-crane": {
     "name": "crane",
     "officialUrl": "https://github.com/gocrane/crane",
-    "lastChecked": "2026-12-01T21:14:55.999Z",
+    "lastChecked": "2026-12-02T16:14:37.075Z",
     "revisionIdentifier": "2b0ddae8",
-    "lastVerified": "2026-12-01T21:14:55.999Z"
+    "lastVerified": "2026-12-02T16:14:37.075Z"
   },
   "malisper-pgrust": {
     "name": "pgrust",
@@ -8881,5 +8881,19 @@
     "lastChecked": "2026-12-02T16:04:52.980Z",
     "revisionIdentifier": "337ae15b",
     "lastVerified": "2026-12-02T16:04:52.980Z"
+  },
+  "magnetoid-seo-crawler": {
+    "name": "SEO-Crawler",
+    "officialUrl": "https://github.com/magnetoid/SEO-Crawler",
+    "lastChecked": "2026-12-02T16:14:32.042Z",
+    "revisionIdentifier": "ebce8aa942",
+    "lastVerified": "2026-12-02T16:14:32.042Z"
+  },
+  "bernaferrari-figmatocode": {
+    "name": "FigmaToCode",
+    "officialUrl": "https://github.com/bernaferrari/FigmaToCode",
+    "lastChecked": "2026-12-02T16:14:34.515Z",
+    "revisionIdentifier": "f5c4831d",
+    "lastVerified": "2026-12-02T16:14:34.515Z"
   }
 }
