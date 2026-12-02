@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T11:34:54.311Z",
+  "last_updated": "2026-12-02T11:45:50.012Z",
   "total_records": 3146,
   "domains": {
     "A": {
@@ -9879,8 +9879,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "b1c3cfa0e81eb4893423d60718722402c53d7de4a40c747b6937875ded8a8865",
-      "created_at": "2026-12-02T10:39:54.254Z"
+      "content_hash": "a705b4f5ffffcdb2b93096ee64ed3f129e1bed27d22883ff448406a2164b0328",
+      "created_at": "2026-12-02T11:45:50.012Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -20897,8 +20897,8 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-SFT Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-research-knowledge-intelligence-openmoss-team-mo.md",
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-      "content_hash": "375a2c8032280f3a4d349b15cf07a66c8f917f2bc9a3184dc7a3adf6f9f4bd32",
-      "created_at": "2026-12-01T01:52:41.241Z"
+      "content_hash": "0ea3e09c2b62d2b7083486f517af7f68d20ee54020f62b6062134d6c9ae128c2",
+      "created_at": "2026-12-02T11:45:35.272Z"
     },
     "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -20957,8 +20957,8 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-sft-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-learnings-research-knowledge-intelligence-hf-ope.md",
       "repository": "hf-openmoss-team-moss-image-sft-learnings",
-      "content_hash": "f695d3601acd6e25134c8ab0006f6039434390299b779e68c7d90bf86fd31e9b",
-      "created_at": "2026-12-01T01:53:01.451Z"
+      "content_hash": "0071f7957258c68d78b68aae20d68f29da2cc9196ad1bb4221a5f0ff779f274f",
+      "created_at": "2026-12-02T11:45:48.816Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari",
@@ -24800,8 +24800,8 @@
       "title": "Technical Construction Intelligence: yyjeqhc/webcodex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yyjeqhc-webcodex-technical-construction-intelligence-yyjeqhc-webcodex-core-invar.md",
       "repository": "yyjeqhc/webcodex",
-      "content_hash": "72e2dc1fe6e45be03a39dbb83460ecd7a0f89f42c580c98301cee017ef530e1b",
-      "created_at": "2026-11-28T15:05:58.663Z"
+      "content_hash": "76d2efbe0f0669d1563d4c4b46d8e8592895e97f4c836f3c17af69a9b1934d0b",
+      "created_at": "2026-12-02T11:45:38.173Z"
     },
     "domain_intelligence-technical-construction-intelligence-yyjeqhc-webcodex-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-yyjeqhc-webcodex-learnings-core-invariants",
@@ -24809,8 +24809,8 @@
       "title": "Technical Construction Intelligence: yyjeqhc-webcodex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-yyjeqhc-webcodex-learnings-technical-construction-intelligence-yyjeqhc-webcodex-.md",
       "repository": "yyjeqhc-webcodex-learnings",
-      "content_hash": "a931b31c05404578292858c8f99f7163d9e1eb4e04791befea9fd4d67cd65ef4",
-      "created_at": "2026-11-28T15:06:07.615Z"
+      "content_hash": "f36d544b992919302c5781a49e8796364036a1958750e62cd77993ace1638b23",
+      "created_at": "2026-12-02T11:45:47.814Z"
     },
     "domain_intelligence-technical-construction-intelligence-tursodatabase-limbo-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-limbo-learnings-core-invariant",

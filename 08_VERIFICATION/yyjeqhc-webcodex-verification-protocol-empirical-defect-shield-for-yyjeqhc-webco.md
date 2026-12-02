@@ -4,22 +4,22 @@
 {
   "source_repository": "yyjeqhc/webcodex",
   "source_url": "https://github.com/yyjeqhc/webcodex",
-  "source_version": "5fe966e3",
+  "source_version": "fbf9bd93",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T01:32:25.239Z",
+  "timestamp": "2026-12-02T11:45:37.849Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yyjeqhc-webcodex",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex) (Revision: `5fe966e3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T01:32:25.239Z`  
+> **Provenance**: Harvested from [yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex) (Revision: `fbf9bd93`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T11:45:37.849Z`  
 > **Learning ID**: `learn-github-yyjeqhc-webcodex`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `yyjeqhc/webcodex` (Commit: `5fe966e3`)
+- **Target Repository**: `yyjeqhc/webcodex` (Commit: `fbf9bd93`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T01:32:23.627Z  
+> **Harvest Timestamp**: 2026-12-02T11:45:35.738Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Give cloud AI agents a real development environment on your own machines.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2543 stars
+- **Stars / Engagement**: 2550 stars
 
 ---
 
@@ -748,9 +748,13 @@ mod reconfiguration_tests;
 mod runner_capability_grant;
 mod runtime_shell;
 #[cfg(test)]
+mod runtime_status_tests;
+#[cfg(test)]
 mod shutdown_tests;
 mod ssh_resources;
 pub(crate) mod updates;
+#[cfg(windows)]
+pub(crate) mod windows_user_task;
 mod workspace;
 mod workspace_settings;
 use crate::activity::{ActivityEventKind, ActivityLevel, ActivityLog};
@@ -800,6 +804,7 @@ const READINESS_CLEANUP_SLACK: Duration = Duration::from_secs(2);
 const SHUTDOWN_OPERATION_WAIT: Duration = Duration::from_secs(5);
 #[cfg(windows)]
 pub(crate) const SESSION_SHUTDOWN_BUDGET: Duration = Duration::from_secs(4);
+const DESKTOP_STATE_FILE: &str = "desktop-state.json";
 const DESKTOP_STATE_MAX_BYTES: u64 = 256 * 1024;
 const DESKTOP_SERVER_ENV_MAX_BYTES: u64 = 256 * 1024;
 const DESKTOP_MCP_HOST_PROFILE: &str = "host_code_mode";
@@ -2205,823 +2210,828 @@ impl DesktopCore {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5fe966e3` (2026-11-30)
-**Commit Message**: Fix trusted Skill execution beyond preview pagination limits (#1463)
+### Incident Patch 1: `fbf9bd93` (2026-12-02)
+**Commit Message**: fix(browser): confirm owned Chromium target closure before success (#1479)
 
-**File**: `crates/webcodex-core/src/runner_protocol.rs` (modified, +7/-0)
+**File**: `crates/webcodex-browser/src/bridge/tests.rs` (modified, +5/-10)
 ```diff
-@@ -901,6 +901,12 @@ runner_capabilities! {
-         #[serde(default, skip_serializing_if = "is_false")]
-         pub skill_runtime: bool = false;
-     }
-+    /// Source-pinned digest and byte size of a complete executable Skill resource.
-+    SkillResourceMetadata => RUNNER_CAPABILITY_SKILL_RESOURCE_METADATA("skill_resource_metadata"),
-+    v2_baseline = false {
-+        #[serde(default, skip_serializing_if = "is_false")]
-+        pub skill_resource_metadata: bool = false;
-+    }
-     /// Runner-owned package-context execution for trusted Skill resources.
-     /// Missing on older Runners is false; never infer it from generic process support.
-     SkillResourceExecution => RUNNER_CAPABILITY_SKILL_RESOURCE_EXECUTION("skill_resource_execution"),
-@@ -3056,6 +3062,7 @@ mod envelope_tests {
-                 project_path_registration: false,
-                 managed_worktree: false,
-                 skill_runtime: false,
-+                skill_resource_metadata: false,
-                 skill_resource_execution: false,
-                 skill_management: false,
-                 browser_observe: false,
+@@ -249,16 +249,11 @@ fn bridge_loss_invalidates_old_attachment_and_does_not_replay_a_sent_effect() {
+     let lease = server
+         .attach(&id, Instant::now() + Duration::from_secs(2))
+         .unwrap();
+-    let result = lease.browser_call(
+-        "Target.closeTarget",
+-        json!({"targetId":"tab_123"}),
+-        true,
+-        Instant::now() + Duration::from_secs(2),
+-    );
+-    assert_eq!(
+-        result.unwrap_err().execution_state,
+-        crate::ExecutionState::OutcomeUnknown
+-    );
++    // Exercise the same backend close path as Supervisor, not just the lease.
++    let mut backend = crate::cdp::attach_external(lease.clone());
++    let error = backend.close_page("tab_123").unwrap_err();
++    assert_eq!(error.execution_state, crate::ExecutionState::OutcomeUnknown);
++    assert_eq!(error.recovery_action, Some("browsers"));
+     worker.join().unwrap();
+     assert!(lease.live_process_id().is_err());
+     assert!(server
 ```
 
-**File**: `crates/webcodex-core/src/runner_skill.rs` (modified, +163/-35)
+**File**: `crates/webcodex-browser/src/cdp.rs` (modified, +103/-11)
 ```diff
-@@ -5,7 +5,7 @@
- //! family, source identity, and bounded read/list/resolve responses.
+@@ -1775,18 +1775,60 @@ impl BrowserBackend for CdpBackend {
  
- use crate::runner_protocol::{
--    PROCESS_ARGV_MAX_BYTES, PROCESS_ARG_MAX_BYTES, PROCESS_ARG_MAX_COUNT,
-+    RunnerCapabilityId, PROCESS_ARGV_MAX_BYTES, PROCESS_ARG_MAX_BYTES, PROCESS_ARG_MAX_COUNT,
- };
- use crate::runtime_contract::{MAX_SKILL_READ_LINES, MAX_SKILL_RESOURCE_PATH_CHARS};
- use crate::skill_metadata::{MAX_SKILL_DESCRIPTION_CHARS, MAX_SKILL_NAME_CHARS};
-@@ -23,6 +23,7 @@ pub const RUNNER_SKILL_EXECUTION_REQUEST_KIND: &str = "skill_resource_execution"
- pub const RUNNER_SKILL_EXECUTION_REQUEST_MAX_BYTES: usize = 128 * 1024;
- pub const MAX_RUNNER_SKILLS: usize = 512;
- pub const MAX_RUNNER_SKILL_DIAGNOSTICS: usize = 8;
-+pub const MAX_RUNNER_SKILL_RESOURCE_BYTES: usize = 512 * 1024;
- pub const MAX_RUNNER_SKILL_READ_TEXT_BYTES: usize = 48 * 1024;
- 
- #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
-@@ -145,35 +146,16 @@ pub struct RunnerSkillExecutionRequest {
- 
- impl RunnerSkillExecutionRequest {
-     pub fn validate(&self) -> Result<(), &'static str> {
--        if !valid_runner_skill_id(&self.skill_id)
--            || !valid_lower_sha256(&self.expected_definition_revision)
--            || !valid_lower_sha256(&self.expected_resource_sha256)
--        {
-+        validate_execution_target(
-+            &self.skill_id,
-+            self.expected_source,
-+            &self.path,
-+            &self.expected_definition_revision,
-+            self.expected_package_revision.as_deref(),
-+        )?;
-+        if !valid_lower_sha256(&self.expected_resource_sha256) {
-             return Err("invalid Runner Skill execution request");
+     fn close_page(&mut self, target_id: &str) -> BrowserResult<()> {
+         let deadline = Instant::now() + REQUEST_TIMEOUT;
+-        let result = self
+-            .browser_call_until(
+-                "Target.closeTarget",
+-                json!({ "targetId": target_id }),
+-                true,
+-                deadline,
+-            )
+-            .map(|_| ());
+-        if result.is_ok() {
+-            self.collectors.remove(target_id);
++        self.browser_call_until(
++            "Target.closeTarget",
++            json!({ "targetId": target_id }),
++            true,
++            deadline,
++        )
++        .map_err(|mut error| {
++            // External leases can become stale after dispatch; retain their
++            // bridge-specific recovery instead of observing a revoked lease.
++            if matches!(&self.owner, CdpOwner::Owned { .. })
++                && error.execution_state == crate::types::ExecutionState::OutcomeUnknown
++            {
++                error.recovery_action = Some("pages");
++            }
++            error
++        })?;
++
++        // Chromium can acknowledge Target.closeTarget before the exact target
++        // disappears from /json/list. Returning success early lets Supervisor
++        // discard the page identity and then mint a new one for the same tab.
++        // The external bridge already awaits chrome.tabs.remove; preserve that path.
++        if let CdpOwner::Owned {
++            child, endpoint, ..
++        } = &mut self.owner
++        {
++            let port = endpoint.port().unwrap_or_default();
++            confirm_closed_target(deadline, |deadline| {
++                let exited = |child: &mut ManagedChild| {
++                    child
++                        .try_wait()
++                        .map(|status| status.is_some())
++                        .map_err(|error| {
++                            BrowserError::observed(
++                                "cdp_process_check_failed",
++                                format!(
++                                    "Could not verify the exact owned Browser process: {error}"
++                                ),
++                                None,
++                            )
++                        })
++                };
++                // Closing the last tab can end the exact owned process.
++                if exited(child)? {
++                    return Ok(true);
++                }
++                let observed = fetch_page_descriptors(port, deadline);
++                if exited(child)? {
++                    return Ok(true);
++                }
++                target_absent(&observed?, target_id)
++            })?;
          }
--        let path = normalize_runner_skill_resource_path(&self.path)?;
--        let extension = Path::new(&path)
--            .extension()
--            .and_then(|value| value.to_str())
--            .unwrap_or_default()
--            .to_ascii_lowercase();
--        if !path.starts_with("scripts/") || !matches!(extension.as_str(), "py" | "sh") {
--            return Err("invalid Runner Skill executable resource");
--        }
--        match self.expected_source {
--            RunnerSkillSource::Configured if self.expected_package_revision.is_some() => {
--                return Err("configured Runner Skill cannot pin package revision");
--            }
--            RunnerSkillSource::Managed => {
--                let Some(revision) = self.expected_package_revision.as_deref() else {
--                    return Err("managed Runner Skill execution requires package revision");
--                };
--                if !valid_package_revision(revision) {
--                    return Err("invalid Runner Skill package revision");
--                }
--            }
--            RunnerSkillSource::Configured => {}
--        }
-         if self.args.len() > PROCESS_ARG_MAX_COUNT {
-             return Err("too many Runner Skill execution arguments");
-         }
-@@ -191,6 +173,42 @@ impl RunnerSkillExecutionRequest {
+-        result
++        self.collectors.remove(target_id);
++        Ok(())
+     }
+ 
+     fn shutdown(&mut self, timeout: Duration) -> BrowserResult<()> {
+@@ -1821,6 +1863,56 @@ impl BrowserBackend for CdpBackend {
      }
  }
  
-+fn validate_execution_target(
-+    skill_id: &str,
-+    expected_source: RunnerSkillSource,
-+    path: &str,
-+    expected_definition_revision: &str,
-+    expected_package_revision: Option<&str>,
-+) -> Result<(), &'static str> {
-+    if !valid_runner_skill_id(skill_id) || !valid_lower_sha256(expected_definition_revision) {
-+        return Err("invalid Runner Skill execution request");
++// Use the full bounded descriptor list, not the truncated page projection:
++// only an exact, valid target inventory can prove a target is absent.
++fn target_absent(descriptors: &[Value], target_id: &str) -> BrowserResult<bool> {
++    let mut present = false;
++    for descriptor in descriptors {
++        let id = descriptor
++            .get("id")
++            .and_then(Value::as_str)
++            .filter(|id| !id.is_empty())
++            .ok_or_else(|| {
++                BrowserError::observed(
++                    "cdp_list_invalid",
++                    "CDP target inventory contained an invalid target identity",
++                    None,
++                )
++            })?;
++        present |= id == target_id;
 +    }
-+    let path = normalize_runner_skill_resource_path(path)?;
-+    let extension = Path::new(&path)
-+        .extension()
-+        .and_then(|value| value.to_str())
-+        .unwrap_or_default()
-+        .to_ascii_lowercase();
-+    if !path.starts_with("scripts/") || !matches!(extension.as_str(), "py" | "sh") {
-+        return Err("invalid Runner Skill executable resource");
-+    }
-+    match expected_source {
-+        RunnerSkillSource::Configured if expected_package_revision.is_some() => {
-+            return Err("configured Runner Skill cannot pin package revision");
-+        }
-+        RunnerSkillSource::Managed => {
-+            let Some(revision) = expected_package_revision else {
-+                return Err("managed Runner Skill execution requires package revision");
-+            };
-+            if !valid_package_revision(revision) {
-+                return Err("invalid Runner Skill package revision");
-+            }
-+        }
-+        RunnerSkillSource::Configured => {}
-+    }
-+    Ok(())
++    Ok(!present)
 +}
 +
- #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
- #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
- pub enum RunnerSkillRequest {
-@@ -209,6 +227,14 @@ pub enum RunnerSkillRequest {
-         #[serde(default, skip_serializing_if = "Option::is_none")]
-         expected_definition_revision: Option<String>,
-     },
-+    ResourceMetadata {
-+        skill_id: String,
-+        expected_source: RunnerSkillSource,
-+        path: String,
-+        #[serde(default, skip_serializing_if = "Option::is_none")]
-+        expected_package_revision: Option<String>,
++fn confirm_closed_target(
++    deadline: Instant,
++    mut observe_absence: impl FnMut(Instant) -> BrowserResult<bool>,
++) -> BrowserResult<()> {
++    while Instant::now() < deadline {
++        let absent = observe_absence(deadline).map_err(|error| {
++            BrowserError::uncertain(
++                "page_close_unconfirmed",
++                format!(
++                    "Close was dispatched but target absence could not be confirmed: {}",
++                    error.message
++                ),
++                "pages",
++            )
++        })?;
++        if absent && Instant::now() < deadline {
++            return Ok(());
++        }
++        std::thread::sleep(
++            Duration::from_millis(10).min(deadline.saturating_duration_since(Instant::now())),
++        );
++    }
++    Err(BrowserError::uncertain(
++        "page_close_unconfirmed",
++        "Close was dispatched but target absence was not confirmed within the shared CDP deadline",
++        "pages",
++    ))
++}
++
+ fn pre_dispatch_error(mut error: BrowserError) -> BrowserError {
+     error.execution_state = crate::types::ExecutionState::NotStarted;
+     error.recovery_action = None;
 ```
 
-**File**: `crates/webcodex-core/src/skill_store.rs` (modified, +0/-2)
+**File**: `crates/webcodex-browser/src/cdp/tests/launch.rs` (modified, +58/-0)
 ```diff
-@@ -28,8 +28,6 @@ pub const MAX_SKILL_STORE_FILE_BYTES: usize = 8 * 1024 * 1024;
- pub const MAX_SKILL_STORE_FILE_COUNT: usize = 512;
- pub const MAX_SKILL_STORE_PATH_CHARS: usize = 512;
- pub const MAX_SKILL_STORE_PATH_DEPTH: usize = 16;
--pub const MAX_SKILL_STORE_READ_LINES: usize = 400;
--pub const MAX_SKILL_STORE_READ_TEXT_BYTES: usize = 48 * 1024;
- pub const MAX_SKILL_STORE_VERSIONS_LIMIT: usize = 64;
+@@ -25,3 +25,61 @@ fn windows_owned_chromium_launch_reaches_real_cdp() {
+     assert!(!managed.pages().unwrap().is_empty());
+     drop(managed);
+ }
++
++#[test]
++#[ignore = "requires explicit WEBCODEX_BROWSER_EXECUTABLE for real Windows CDP"]
++fn windows_owned_chromium_close_target_observation_stress_live() {
++    use std::collections::BTreeSet;
++    let executable = PathBuf::from(
++        std::env::var_os("WEBCODEX_BROWSER_EXECUTABLE")
++            .expect("set WEBCODEX_BROWSER_EXECUTABLE to an absolute Chromium executable"),
++    );
++    assert!(executable.is_absolute() && executable.is_file());
++    let mut backend = CdpBackend::launch(&executable).unwrap();
++    let ids = |backend: &CdpBackend, deadline| -> BTreeSet<String> {
++        backend
++            .page_list_until(deadline)
++            .unwrap()
++            .into_iter()
++            .map(|page| page.target_id)
++            .collect()
++    };
++    let initial_deadline = Instant::now() + REQUEST_TIMEOUT;
++    let baseline = loop {
++        let observed = ids(&backend, initial_deadline);
++        if !observed.is_empty() {
++            break observed;
++        }
++        assert!(
++            Instant::now() < initial_deadline,
++            "initial page was not observed"
++        );
++        std::thread::sleep(Duration::from_millis(10));
++    };
++    let mut max_close_ms = 0;
++    for round in 1..=100 {
++        let target = backend.new_page().unwrap();
++        let mut expected = baseline.clone();
++        assert!(expected.insert(target.clone()));
++        let deadline = Instant::now() + Duration::from_secs(2);
++        loop {
++            let observed = ids(&backend, deadline);
++            assert!(observed.is_subset(&expected), "unexpected page on create");
++            if observed == expected {
++                break;
++            }
++            assert!(Instant::now() < deadline, "create target not observed");
++            std::thread::sleep(Duration::from_millis(5));
++        }
++        let started = Instant::now();
++        backend.close_page(&target).unwrap();
++        max_close_ms = max_close_ms.max(started.elapsed().as_millis());
++        assert_eq!(
++            ids(&backend, Instant::now() + REQUEST_TIMEOUT),
++            baseline,
++            "successful close exposed an obsolete target in round {round}"
++        );
++    }
++    eprintln!("CLOSE_STRESS rounds=100 verified=100 max_close_ms={max_close_ms}");
++    drop(backend);
++}
+```
+
+**File**: `crates/webcodex-browser/src/cdp/tests/transport.rs` (modified, +57/-0)
+```diff
+@@ -8,6 +8,63 @@ use std::sync::{
+ };
+ use std::thread;
  
- #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
++#[test]
++fn close_confirmation_uses_exact_complete_target_inventory() {
++    assert!(!target_absent(
++        &[json!({"id":"exact-target"}), json!({"id":"other"})],
++        "exact-target"
++    )
++    .unwrap());
++    assert!(target_absent(&[json!({"id":"exact-target-other"})], "exact-target").unwrap());
++    assert!(target_absent(&[], "exact-target").unwrap());
++    for malformed in [json!({}), json!({"id":null}), json!({"id":""})] {
++        assert!(target_absent(&[malformed], "exact-target").is_err());
++    }
++}
++
++#[test]
++fn close_confirmation_observes_until_exact_target_disappears() {
++    let deadline = Instant::now() + Duration::from_secs(1);
++    let mut observations = 0;
++    confirm_closed_target(deadline, |same_deadline| {
++        assert_eq!(same_deadline, deadline);
++        observations += 1;
++        Ok(observations == 3)
++    })
++    .unwrap();
++    assert_eq!(observations, 3);
++}
++
++#[test]
++fn close_confirmation_never_reports_success_on_failed_or_expired_observation() {
++    let mut observations = 0;
++    let error = confirm_closed_target(Instant::now() + Duration::from_secs(1), |_| {
++        observations += 1;
++        Err(BrowserError::not_started(
++            "fixture_observation_failed",
++            "fixture read failed",
++        ))
++    })
++    .unwrap_err();
++    assert_eq!(observations, 1);
++    assert_eq!(error.execution_state, ExecutionState::OutcomeUnknown);
++    assert_eq!(error.kind, "page_close_unconfirmed");
++    assert_eq!(error.recovery_action, Some("pages"));
++
++    let error = confirm_closed_target(Instant::now(), |_| {
++        panic!("expired deadline dispatched a read")
++    })
++    .unwrap_err();
++    assert_eq!(error.execution_state, ExecutionState::OutcomeUnknown);
++    assert_eq!(error.recovery_action, Some("pages"));
++
++    let error = confirm_closed_target(Instant::now() + Duration::from_millis(25), |_| Ok(false))
++        .unwrap_err();
++    assert_eq!(error.kind, "page_close_unconfirmed");
++    assert_eq!(error.execution_state, ExecutionState::OutcomeUnknown);
++    assert_eq!(error.recovery_action, Some("pages"));
++}
++
+ fn accept_until(listener: &TcpListener, deadline: Instant) -> TcpStream {
+     listener.set_nonblocking(true).unwrap();
+     loop {
+```
+
+**File**: `crates/webcodex-runner/src/webcodex_runner/browser/tests/user_handoff.rs` (modified, +11/-2)
+```diff
+@@ -209,11 +209,20 @@ fn managed_browser_minimized_surface_round_trip_live() {
+     }
+ 
+     // CDP remains independent of the native visibility state.
+-    let count = supervisor.pages(&owned.id, 32).unwrap().len();
++    let baseline = supervisor.pages(&owned.id, 32).unwrap();
++    let count = baseline.len();
+     let added = supervisor.new_page(&owned.id).unwrap();
+     assert_eq!(supervisor.pages(&owned.id, 32).unwrap().len(), count + 1);
+     supervisor.close_page(&owned.id, &added.page_id).unwrap();
+-    assert_eq!(supervisor.pages(&owned.id, 32).unwrap().len(), count);
++    let baseline_ids: std::collections::BTreeSet<_> =
++        baseline.iter().map(|page| page.page_id.clone()).collect();
++    let current_ids: std::collections::BTreeSet<_> = supervisor
++        .pages(&owned.id, 32)
++        .unwrap()
++        .into_iter()
++        .map(|page| page.page_id)
++        .collect();
++    assert_eq!(current_ids, baseline_ids);
+ 
+     // Chromium may raise its native window while creating a foreground tab.
+     // Test recovery from a genuinely minimized state independently of CDP.
+```
+
+---
+
+### Incident Patch 2: `3e89e4bb` (2026-12-02)
+**Commit Message**: fix(desktop): clarify Gemini custom app availability (#1476)
+
+**File**: `apps/desktop/src/i18n/connections-tools.ts` (modified, +1/-1)
+```diff
+@@ -45,7 +45,7 @@ export const CONNECTIONS_TOOLS_MESSAGES = {
+   openGemini: ["Open Gemini", "打开 Gemini", "Gemini öffnen", "Ouvrir Gemini", "Gemini を開く", "Gemini 열기", "開啟 Gemini"],
+   geminiSteps: ["Connection steps", "查看连接步骤", "Verbindungsschritte", "Étapes de connexion", "接続手順", "연결 단계", "查看連線步驟"],
+   geminiInstructions: ["In Gemini settings, open Connected Apps → Custom apps, paste the MCP address and continue. Sign in on the WebCodex page and approve access. To retry a canceled sign-in, open the app in Gemini again.", "在 Gemini 设置中打开 Connected Apps → Custom apps，粘贴 MCP 地址并继续。在 WebCodex 页面登录并授权。若取消了登录，可在 Gemini 中重新打开该应用。", "Öffne in Gemini unter Einstellungen „Connected Apps → Custom apps“, füge die MCP-Adresse ein und fahre fort. Melde dich bei WebCodex an und erlaube den Zugriff. Öffne die App nach einem Abbruch erneut.", "Dans les paramètres Gemini, ouvrez Connected Apps → Custom apps, collez l’adresse MCP et continuez. Connectez-vous sur WebCodex et autorisez l’accès. Après une annulation, rouvrez l’appli dans Gemini.", "Gemini の設定で Connected Apps → Custom apps を開き、MCP アドレスを貼り付けて続行します。WebCodex でログインして許可してください。キャンセルした場合は Gemini でアプリを開き直します。", "Gemini 설정의 Connected Apps → Custom apps에서 MCP 주소를 붙여넣고 계속하세요. WebCodex에서 로그인하고 접근을 승인하세요. 취소했다면 Gemini에서 앱을 다시 여세요.", "在 Gemini 設定中開啟 Connected Apps → Custom apps，貼上 MCP 位址後繼續。在 WebCodex 頁面登入並授權。若取消登入，可在 Gemini 中重新開啟該應用程式。"],
+-  geminiEligibility: ["Google currently requires a US personal account, age 18 or older, English and Gemini History on.", "Google 目前要求使用美国地区的个人账号，年满 18 岁，使用英语并开启 Gemini 历史记录。", "Google verlangt derzeit ein privates Konto in den USA, ein Mindestalter von 18 Jahren, Englisch und aktivierten Gemini-Verlauf.", "Google exige actuellement un compte personnel aux États-Unis, 18 ans minimum, l’anglais et l’historique Gemini activé.", "現在 Google は、米国内の 18 歳以上の個人アカウント、英語、Gemini の履歴の有効化を必要としています。", "현재 Google은 미국 내 만 18세 이상 개인 계정, 영어 사용 및 Gemini 기록 활성화를 요구합니다.", "Google 目前要求使用美國地區的個人帳戶，年滿 18 歲，使用英語並開啟 Gemini 歷史記錄。"],
++  geminiEligibility: ["Google lists region and language restrictions, but availability can vary. If you see Custom apps in Gemini, try connecting WebCodex.", "Google 官方文档列出了地区和语言限制，但实际可用情况可能有所不同。如果你在 Gemini 中看到 Custom apps，可以尝试连接 WebCodex。", "Google nennt Einschränkungen für Region und Sprache. Die Verfügbarkeit kann variieren. Wenn du in Gemini „Custom apps“ siehst, kannst du versuchen, WebCodex zu verbinden.", "Google indique des restrictions de région et de langue, mais la disponibilité peut varier. Si « Custom apps » apparaît dans Gemini, vous pouvez essayer de connecter WebCodex.", "Google の公式ヘルプには地域と言語の制限が記載されていますが、実際の提供状況は異なる場合があります。Gemini に「Custom apps」が表示されている場合は、WebCodex への接続をお試しください。", "Google 공식 문서에는 지역 및 언어 제한이 명시되어 있지만 실제 이용 가능 여부는 다를 수 있습니다. Gemini에 Custom apps가 표시되면 WebCodex 연결을 시도해 보세요.", "Google 官方文件列出地區和語言限制，但實際開放情況可能有所不同。如果你在 Gemini 中看到 Custom apps，可以嘗試連接 WebCodex。"],
+   profileOptions: ["Other Cloudflare connections", "其他 Cloudflare 连接", "Weitere Cloudflare-Verbindungen", "Autres connexions Cloudflare", "他の Cloudflare 接続", "다른 Cloudflare 연결", "其他 Cloudflare 連線"],
+   profileDetails: ["Advanced connection settings", "高级连接设置", "Erweiterte Verbindungseinstellungen", "Paramètres de connexion avancés", "接続の詳細設定", "고급 연결 설정", "進階連線設定"],
+   discoveryRetry: ["Gemini’s sign-in information is temporarily unavailable. WebCodex will check again automatically.", "暂时无法读取 Gemini 登录所需的信息，WebCodex 会自动重试。", "Die Anmeldeinformationen für Gemini sind vorübergehend nicht abrufbar. WebCodex prüft automatisch erneut.", "Les informations de connexion à Gemini sont temporairement indisponibles. WebCodex réessaiera automatiquement.", "Gemini のログイン情報を一時的に取得できません。WebCodex が自動的に再確認します。", "Gemini 로그인 정보를 일시적으로 확인할 수 없습니다. WebCodex가 자동으로 다시 확인합니다.", "暫時無法讀取 Gemini 登入所需的資訊，WebCodex 會自動重試。"],
+```
+
+**File**: `docs/desktop-guide.md` (modified, +1/-1)
+```diff
+@@ -131,7 +131,7 @@ For a **long-term connection**, open **Other Cloudflare connections → Use a fi
+ | Owner or Runner unavailable | Open Runtime settings and check the local Server and its owner’s Runner. If `cloudflared` is missing, click **Connect Gemini** to download a verified binary automatically, or install version 2025.4.0 or later manually and start the connection again. |
+ | Sign-in information temporarily unavailable | Leave the connection running. WebCodex automatically checks the public sign-in metadata again. |
+ | Address pending or fixed address unreachable | Wait for startup and public verification. For Named, check the Cloudflare hostname route against the displayed local forwarding target, then reconnect. If copying fails, select and copy the address shown. |
+-| Custom apps missing | Google currently requires a personal account, age 18 or older in the US, English and Gemini History enabled. Work and school accounts are currently ineligible for this entry point. Check the current Google help and the options available to your account. |
++| Custom apps missing | [Google’s guide](https://support.google.com/gemini/answer/17209137) says you must be in the US, be at least 18, use a personal Google Account, and have Gemini History enabled. It lists English as the supported language. Users have reported that custom apps also work in other regions and with non-English interfaces. Check whether Custom apps appears in your Gemini account. |
+ | Sign-in canceled or authorization pending | Reopen the app in Gemini, finish authorization and request Runtime status. For debugging, inspect the Event Log in Developer Mode. [Google’s debugging guide](https://developers.google.com/connected-apps/mcp/dev-mode/usage) |
+ | Window closed or tunnel restarted | Persistent services run independently. Reopening Desktop reads the current status. After stopping and rebuilding Quick, copy the new address, add it in Gemini and authorize again. Named retains valid grants for the same configuration, owner and fixed origin. |
+ 
+```
+
+**File**: `docs/desktop-guide.zh-CN.md` (modified, +1/-1)
+```diff
+@@ -99,7 +99,7 @@ ChatGPT 在不同工作目录之间切换时，不需要先停止 Runtime 或 Op
+ | 所有者或 Runner 不可用 | 打开 Runtime 设置，检查本机 Server 和同一用户的 Runner。若提示缺少 `cloudflared`，点击**连接 Gemini**可自动下载校验版本，离线环境也可手动安装 2025.4.0 或更高版本后再启动连接。 |
+ | 暂时无法读取 Gemini 登录所需的信息 | 保持连接运行，WebCodex 会自动重新检查公网登录元数据。 |
+ | 地址尚未出现或固定地址无法连接 | 等待启动及公网验证完成。Named 请核对 Cloudflare 主机名路由和本机转发目标，修正后重新连接。复制失败时，可手动选中卡片中的地址复制。 |
+-| 看不到 Custom apps | Google 目前要求用户位于美国、年满 18 岁、使用个人账号、选择英语并开启 Gemini 历史记录。工作或学校账号暂不支持此入口。可用性以当前账号和 Google 帮助为准。 |
++| 看不到 Custom apps | 根据 [Google 官方文档](https://support.google.com/gemini/answer/17209137)，Gemini 自定义应用目前要求用户位于美国、年满 18 岁、使用个人 Google 账号及英语，并开启 Gemini 历史记录。有用户反馈，在其他地区、使用非英语界面也能使用此功能。实际可用性请以当前账号显示的功能为准。 |
+ | 首次登录被取消，或尚未观察到授权 | 在 Gemini 重新打开应用完成授权，再查询一次 Runtime 状态。调试时可使用 Developer Mode 的 Event Log。[Google 调试指南](https://developers.google.com/connected-apps/mcp/dev-mode/usage) |
+ | 关闭窗口或重新启动 | 持久化服务独立运行。重新打开 Desktop 会读取当前连接状态。Quick 停止重建后请复制新地址，在 Gemini 重新添加并授权。Named 保持同一配置、所有者及固定地址时会保留有效授权。 |
+ 
+```
+
+---
+
+### Incident Patch 3: `d04b5f04` (2026-12-01)
+**Commit Message**: fix(computer): map and restore minimized Windows surfaces (#1474)
+
+**File**: `crates/webcodex-computer/src/browser_handoff_tests.rs` (modified, +12/-0)
+```diff
+@@ -12,6 +12,7 @@ fn window(pid: u32, native_id: u32, title: &str) -> PlatformWindow {
+         height: 600,
+         focused: Some(false),
+         active: Some(false),
++        minimized: false,
+     }
+ }
+ #[test]
+@@ -56,6 +57,17 @@ fn multiple_windows_and_truncated_inventory_are_not_guessed() {
+     assert!(exact_process_window(vec![window(0, 1, "tab")], 0).is_err());
+ }
+ 
++#[test]
++fn minimized_windows_are_resolved_by_exact_process_without_guessing() {
++    let mut minimized = window(22, 2, "minimized");
++    minimized.minimized = true;
++    let found =
++        exact_process_window(vec![window(11, 1, "minimized"), minimized.clone()], 22).unwrap();
++    assert!(found.minimized);
++    assert_eq!(found.native_id, 2);
++    assert!(exact_process_window(vec![window(22, 3, "visible"), minimized], 22).is_err());
++}
++
+ fn runtime() -> ComputerRuntime {
+     let runtime = ComputerRuntime::new(ComputerConfig {
+         max_encoded_image_bytes: 1024,
+```
+
+**File**: `crates/webcodex-computer/src/lib.rs` (modified, +42/-2)
+```diff
+@@ -687,6 +687,8 @@ struct SurfaceOutput<'a> {
+     height: u32,
+     focused: Option<bool>,
+     active: Option<bool>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    minimized: Option<bool>,
+ }
+ 
+ #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+@@ -1096,7 +1098,21 @@ impl ComputerRuntime {
+         pid: u32,
+         bounds: Option<(i32, i32, u32, u32)>,
+     ) -> Result<Value, String> {
+-        let candidates = platform::list_windows(MAX_WINDOWS + 1)?;
++        self.surface_for_process_window_with_minimized(pid, bounds, false)
++    }
++
++    pub fn surface_for_process_window_with_minimized(
++        &self,
++        pid: u32,
++        bounds: Option<(i32, i32, u32, u32)>,
++        include_minimized: bool,
++    ) -> Result<Value, String> {
++        let include_minimized = include_minimized && cfg!(windows);
++        let candidates = if include_minimized {
++            platform::list_windows_with_minimized(MAX_WINDOWS + 1, true)?
++        } else {
++            platform::list_windows(MAX_WINDOWS + 1)?
++        };
+         let candidate = exact_process_window_with_bounds(candidates, pid, bounds)?;
+         let mut surfaces = self
+             .surfaces
+@@ -1137,14 +1153,28 @@ impl ComputerRuntime {
+             height: record.height,
+             focused: candidate.focused,
+             active: candidate.active,
++            minimized: include_minimized.then_some(candidate.minimized),
+         }))
+     }
+ 
+     pub fn list_windows(&self, limit: usize) -> Result<Value, String> {
++        self.list_windows_with_minimized(limit, false)
++    }
++
++    pub fn list_windows_with_minimized(
++        &self,
++        limit: usize,
++        include_minimized: bool,
++    ) -> Result<Value, String> {
++        let include_minimized = include_minimized && cfg!(windows);
+         if !(1..=MAX_WINDOWS).contains(&limit) {
+             return Err("invalid_request: window discovery limit is invalid".to_string());
+         }
+-        let candidates = platform::list_windows(MAX_WINDOWS + 1)?;
++        let candidates = if include_minimized {
++            platform::list_windows_with_minimized(MAX_WINDOWS + 1, true)?
++        } else {
++            platform::list_windows(MAX_WINDOWS + 1)?
++        };
+         let truncated = candidates.len() > limit;
+         let mut surface_registry = self
+             .surfaces
+@@ -1173,6 +1203,7 @@ impl ComputerRuntime {
+                 height: record.height,
+                 focused: candidate.focused,
+                 active: candidate.active,
++                minimized: include_minimized.then_some(candidate.minimized),
+             }));
+             surfaces.insert(surface_id, record);
+         }
+@@ -1855,6 +1886,7 @@ impl ComputerRuntime {
+                 height: record.height,
+                 focused: None,
+                 active: None,
++                minimized: None,
+             },
+             "source_width": record.width,
+             "source_height": record.height,
+@@ -3420,6 +3452,7 @@ struct PlatformWindow {
+     height: u32,
+     focused: Option<bool>,
+     active: Option<bool>,
++    minimized: bool,
+ }
+ 
+ #[cfg(not(any(target_os = "macos", windows)))]
+@@ -3491,6 +3524,13 @@ mod platform {
+         )
+     }
+ 
++    pub(super) fn list_windows_with_minimized(
++        limit: usize,
++        _include_minimized: bool,
++    ) -> Result<Vec<PlatformWindow>, String> {
++        list_windows(limit)
++    }
++
+     pub(super) fn list_windows(_limit: usize) -> Result<Vec<PlatformWindow>, String> {
+         Err(
+             "unsupported_platform: computer observation is unavailable on this platform"
+```
+
+**File**: `crates/webcodex-computer/src/platform/mod.rs` (modified, +39/-18)
+```diff
+@@ -23,23 +23,38 @@ fn map_error(error: impl std::fmt::Display) -> String {
+ 
+ #[cfg(any(target_os = "macos", windows))]
+ fn resolve_surface_window(surface: &SurfaceRecord) -> Result<Window, String> {
++    resolve_surface_window_with_minimized(surface, false)
++}
++
++// Only explicit Windows activation may resolve an observed minimized surface.
++#[cfg(any(target_os = "macos", windows))]
++fn resolve_surface_window_with_minimized(
++    surface: &SurfaceRecord,
++    allow_minimized: bool,
++) -> Result<Window, String> {
+     let window = Window::all()
+         .map_err(map_error)?
+         .into_iter()
+         .find(|window| window.id().ok() == Some(surface.native_id))
+         .ok_or_else(|| "stale_surface: window no longer exists".to_string())?;
++    let minimized = window.is_minimized().map_err(map_error)?;
+     let width = window.width().map_err(map_error)?;
+     let height = window.height().map_err(map_error)?;
+     let application = window.app_name().map_err(map_error)?;
+     let title = window.title().map_err(map_error)?;
+     let pid = window.pid().map_err(map_error)?;
+-    let current_identity = identity_hash(&window, &application, &title, width, height)?;
++    let current_identity = identity_hash(&window, &application, &title, width, height, minimized)?;
+     if pid != surface.pid || current_identity != surface.identity_hash {
+-        return Err("stale_surface: window identity changed since enumeration".to_string());
++        return Err(
++            "stale_surface: window identity or visibility changed since enumeration".to_string(),
++        );
+     }
+     if bounded_text(&application) != surface.application || bounded_text(&title) != surface.title {
+         return Err("stale_surface: window metadata changed since enumeration".to_string());
+     }
++    if minimized && !allow_minimized {
++        return Err("control_failed: window is minimized; explicitly activate it and observe a fresh surface before screenshot or UIA input".to_string());
++    }
+     Ok(window)
+ }
+ 
+@@ -49,6 +64,7 @@ fn identity_hash(
+     title: &str,
+     width: u32,
+     height: u32,
++    minimized: bool,
+ ) -> Result<[u8; 32], String> {
+     let pid = window.pid().map_err(map_error)?;
+     let mut hash = Sha256::new();
+@@ -59,17 +75,27 @@ fn identity_hash(
+     hash.update(title.as_bytes());
+     hash.update(width.to_le_bytes());
+     hash.update(height.to_le_bytes());
++    hash.update([u8::from(minimized)]);
+     Ok(hash.finalize().into())
+ }
+ 
+ pub(super) fn list_windows(limit: usize) -> Result<Vec<PlatformWindow>, String> {
++    list_windows_with_minimized(limit, false)
++}
++
++pub(super) fn list_windows_with_minimized(
++    limit: usize,
++    include_minimized: bool,
++) -> Result<Vec<PlatformWindow>, String> {
+     ensure_capture_permission()?;
+     let mut output = Vec::new();
+     for window in Window::all().map_err(map_error)? {
+         if output.len() >= limit {
+             break;
+         }
+-        if window.is_minimized().unwrap_or(false) {
++        let minimized = window.is_minimized().map_err(map_error)?;
++        // macOS retains its existing visible-window-only contract.
++        if minimized && !(cfg!(windows) && include_minimized) {
+             continue;
+         }
+         let width = window.width().map_err(map_error)?;
+@@ -81,8 +107,12 @@ pub(super) fn list_windows(limit: usize) -> Result<Vec<PlatformWindow>, String>
+         }
+         let application = window.app_name().map_err(map_error)?;
+         let title = window.title().map_err(map_error)?;
+-        let identity_hash = identity_hash(&window, &application, &title, width, height)?;
+-        let (focused, active) = focus_state(&window);
++        let identity_hash = identity_hash(&window, &application, &title, width, height, minimized)?;
++        let (focused, active) = if minimized {
++            (Some(false), Some(false))
++        } else {
++            focus_state(&window)
++        };
+         output.push(PlatformWindow {
+             native_id: window.id().map_err(map_error)?,
+             pid: window.pid().map_err(map_error)?,
+@@ -95,28 +125,19 @@ pub(super) fn list_windows(limit: usize) -> Result<Vec<PlatformWindow>, String>
+             height,
+             focused,
+             active,
++            minimized,
+         });
+     }
+     Ok(output)
+ }
+ 
+ pub(super) fn capture_window(surface: &SurfaceRecord) -> Result<image::RgbaImage, String> {
+     ensure_capture_permission()?;
+-    let window = Window::all()
+-        .map_err(map_error)?
+-        .into_iter()
+-        .find(|window| window.id().ok() == Some(surface.native_id))
+-        .ok_or_else(|| "stale_surface: window no longer exists".to_string())?;
++    let window = resolve_surface_window(surface)?;
+     let width = window.width().map_err(map_error)?;
+     let height = window.height().map_err(map_error)?;
+-    let application = window.app_name().map_err(map_error)?;
+-    let title = window.title().map_err(map_error)?;
+-    let current_identity = identity_hash(&window, &application, &title, wi
+```
+
+**File**: `crates/webcodex-computer/src/platform/windows/accessibility.rs` (modified, +25/-3)
+```diff
+@@ -582,7 +582,20 @@ pub(super) fn exact_uia_window(
+     context: &UiaContext,
+     surface: &SurfaceRecord,
+ ) -> Result<IUIAutomationElement, String> {
+-    let _window = resolve_surface_window(surface)?;
++    exact_uia_window_with_minimized(context, surface, false)
++}
++
++#[cfg(windows)]
++fn exact_uia_window_with_minimized(
++    context: &UiaContext,
++    surface: &SurfaceRecord,
++    allow_minimized: bool,
++) -> Result<IUIAutomationElement, String> {
++    let _window = if allow_minimized {
++        resolve_surface_window_with_minimized(surface, true)?
++    } else {
++        resolve_surface_window(surface)?
++    };
+     let hwnd = win_hwnd(surface.native_id)?;
+     context.deadline.ensure_remaining()?;
+     let root = unsafe { context.automation.ElementFromHandle(hwnd) }
+@@ -1019,7 +1032,7 @@ pub(crate) fn activate_window(
+ ) -> Result<Value, String> {
+     // Resolve the exact xcap identity immediately before the first native
+     // effect. This never falls back to an application name, PID, or title.
+-    let _window = resolve_surface_window(surface)?;
++    let _window = resolve_surface_window_with_minimized(surface, true)?;
+     let hwnd = win_hwnd(surface.native_id)?;
+     let already_foreground = unsafe { GetForegroundWindow() == hwnd };
+     let minimized = unsafe { IsIconic(hwnd).as_bool() };
+@@ -1034,7 +1047,7 @@ pub(crate) fn activate_window(
+     // Obtain the exact UIA root before the first effect. This revalidates
+     // the same HWND/PID lineage used by read-only Windows observation.
+     let context = UiaContext::new()?;
+-    let root = exact_uia_window(&context, surface)?;
++    let root = exact_uia_window_with_minimized(&context, surface, true)?;
+     context.deadline.ensure_remaining()?;
+     let control_type = unsafe { root.CurrentControlType() }
+         .map_err(|error| uia_error("IUIAutomationElement::CurrentControlType", &error))?;
+@@ -1076,6 +1089,15 @@ pub(crate) fn activate_window(
+         return Err(error);
+     }
+     let focus_result = if prior_effect {
++        // Restore may change the native geometry. Check the exact HWND/PID
++        // again before focusing the already resolved UIA root.
++        let mut pid = 0;
++        unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid)) };
++        if pid != surface.pid || unsafe { IsIconic(hwnd).as_bool() } {
++            return Err(windows_window_activation_attempt_error(
++                "window identity or visibility changed during restore",
++            ));
++        }
+         unsafe { root.SetFocus() }
+     } else {
+         control.commit(|| unsafe { root.SetFocus() })?
+```
+
+**File**: `crates/webcodex-computer/src/platform/windows/mod.rs` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-use super::{map_error, resolve_surface_window};
++use super::{map_error, resolve_surface_window, resolve_surface_window_with_minimized};
+ use crate::{
+     bounded_text, ensure_raw_capture_bound, prepare_clipboard_write_text, validate_input_text,
+     AccessibilityTreeResult, ApplicationRecord, ClipboardWriteEffectState, ComputerAction,
+```
+
+**File**: `crates/webcodex-computer/src/windows_uia_tests.rs` (modified, +71/-0)
+```diff
+@@ -984,6 +984,77 @@ fn computer_windows_window_activation_live_smoke() {
+     panic!("no alternate exact UIA-backed Windows surface was available; failures={failures:?}");
+ }
+ 
++#[test]
++#[ignore = "requires an interactive Windows desktop; minimizes and restores only an owned fixture"]
++fn computer_windows_minimized_surface_restore_fixture_live() {
++    use windows::Win32::UI::WindowsAndMessaging::{IsIconic, ShowWindowAsync, SW_MINIMIZE};
++
++    let mut fixture = WindowsControlFixture::start();
++    let candidate =
++        fixture.wait_for_window(WINDOWS_CONTROL_FIXTURE_TITLE, "minimized surface fixture");
++    assert_eq!(candidate.pid, fixture.child.id());
++    let hwnd = platform::win_hwnd(candidate.native_id).unwrap();
++    let runtime = ComputerRuntime::new(ComputerConfig {
++        max_encoded_image_bytes: 4 * 1024 * 1024,
++    });
++    let legacy = runtime
++        .surface_for_process(candidate.pid)
++        .expect("legacy visible fixture");
++    assert!(legacy.get("minimized").is_none());
++    let visible = runtime
++        .surface_for_process_window_with_minimized(candidate.pid, None, true)
++        .expect("map visible fixture");
++    assert_eq!(visible["minimized"], false);
++    let visible_id = visible["surface_id"].as_str().unwrap();
++
++    assert!(unsafe { ShowWindowAsync(hwnd, SW_MINIMIZE).as_bool() });
++    let deadline = Instant::now() + Duration::from_secs(3);
++    while !unsafe { IsIconic(hwnd).as_bool() } {
++        assert!(Instant::now() < deadline, "fixture did not minimize");
++        thread::sleep(Duration::from_millis(20));
++    }
++
++    assert!(runtime.surface_for_process(candidate.pid).is_err());
++    let legacy_list = runtime.list_windows(MAX_WINDOWS).unwrap();
++    assert!(legacy_list["windows"]
++        .as_array()
++        .unwrap()
++        .iter()
++        .all(|window| window.get("minimized").is_none()));
++    let minimized = runtime
++        .surface_for_process_window_with_minimized(candidate.pid, None, true)
++        .expect("map minimized fixture");
++    assert_eq!(minimized["minimized"], true);
++    assert_eq!(minimized["focused"], false);
++    assert_eq!(minimized["active"], false);
++    let minimized_id = minimized["surface_id"].as_str().unwrap();
++    assert_ne!(visible_id, minimized_id);
++    assert!(runtime.snapshot(visible_id, None, None, None).is_err());
++    assert!(runtime.snapshot(minimized_id, None, None, None).is_err());
++
++    let result = runtime
++        .activate_window(minimized_id)
++        .expect("restore exact minimized fixture");
++    assert_eq!(result["success"], true);
++    assert!(!unsafe { IsIconic(hwnd).as_bool() });
++    assert_eq!(unsafe { GetForegroundWindow() }, hwnd);
++    let restored = runtime
++        .surface_for_process_window_with_minimized(candidate.pid, None, true)
++        .expect("map restored fixture");
++    assert_eq!(restored["minimized"], false);
++    assert_eq!(restored["focused"], true);
++    assert_ne!(restored["surface_id"], minimized_id);
++    assert!(runtime.snapshot(minimized_id, None, None, None).is_err());
++    assert!(runtime
++        .snapshot(
++            restored["surface_id"].as_str().unwrap(),
++            None,
++            Some(640),
++            Some(480)
++        )
++        .is_ok());
++}
++
+ #[test]
+ #[ignore = "interactive Windows desktop; owned WinForms fixture verifies the final native pause boundary"]
+ fn computer_windows_paused_preflight_fixture_live_smoke() {
+```
+
+**File**: `crates/webcodex-core/src/runner_protocol.rs` (modified, +7/-0)
+```diff
+@@ -1160,6 +1160,12 @@ runner_capabilities! {
+         #[serde(default, skip_serializing_if = "is_false")]
+         pub computer_window_activate: bool = false;
+     }
++    /// Opt-in Windows minimized-window inventory and surface metadata.
++    ComputerMinimizedWindows => RUNNER_CAPABILITY_COMPUTER_MINIMIZED_WINDOWS("computer_minimized_windows"),
++    v2_baseline = false {
++        #[serde(default, skip_serializing_if = "is_false")]
++        pub computer_minimized_windows: bool = false;
++    }
+     /// Native bounded Accessibility text input. Missing on older Runners is false
+     /// and is never inferred from accessibility observation or computer control.
+     ComputerTextInput => RUNNER_CAPABILITY_COMPUTER_TEXT_INPUT("computer_text_input"),
+@@ -3095,6 +3101,7 @@ mod envelope_tests {
+                 computer_letter_shortcuts: false,
+                 computer_key_chords: false,
+                 computer_window_activate: false,
++                computer_minimized_windows: false,
+                 computer_text_input: false,
+                 job_state_reconciliation: false,
+                 coding_agent_runs: false,
 ```
 
 **File**: `crates/webcodex-runner-config/src/lib.rs` (modified, +1/-0)
 ```diff
-@@ -348,6 +348,7 @@ pub fn generated_runner_config_toml(opts: &RunnerInitOptions) -> Result<String,
-             skill_runtime: false,
-             // Trusted Skill resource execution is implemented by the running binary
-             // and must not be inferred from static generated config.
-+            skill_resource_metadata: false,
-             skill_resource_execution: false,
-             skill_management: false,
-             // Browser availability is a process-local executable/runtime fact.
-```
-
-**File**: `crates/webcodex-runner-registry/src/dispatch_fence.rs` (modified, +1/-5)
-```diff
-@@ -345,11 +345,7 @@ impl PendingDispatchFence {
-                     );
-                 }
-                 let required = match operation {
--                    RunnerOperation::Skill(operation)
--                        if operation.requires_management_capability() =>
--                    {
--                        RunnerFeature::SkillManagement
--                    }
-+                    RunnerOperation::Skill(operation) => operation.required_capability(),
-                     _ => RunnerFeature::SkillRuntime,
-                 };
-                 (!runner.runner_features.supports(required)).then(|| format!(
-```
-
-**File**: `crates/webcodex-runner-registry/src/requests.rs` (modified, +1/-6)
-```diff
-@@ -1915,7 +1915,7 @@ impl RunnerRegistry {
-             .map_err(|_| EnqueueRunnerSkillError::InvalidRequest {
-                 message: "invalid Runner Skill request".to_string(),
-             })?;
--        let management = operation.requires_management_capability();
-+        let required = operation.required_capability();
-         let request_id = next_request_id();
-         let (tx, rx) = oneshot::channel();
-         let request = encode_runner_operation(
-@@ -1943,11 +1943,6 @@ impl RunnerRegistry {
-                 client_id: client_id.to_string(),
-             });
-         }
--        let required = if management {
--            RunnerFeature::SkillManagement
--        } else {
--            RunnerFeature::SkillRuntime
--        };
-         if !runner.runner_features.supports(required) {
-             return Err(EnqueueRunnerSkillError::UnsupportedCapability {
-                 client_id: client_id.to_string(),
-```
-
-**File**: `crates/webcodex-runner-registry/src/tests/skills.rs` (modified, +24/-0)
-```diff
-@@ -70,6 +70,30 @@ async fn skill_enqueue_requires_exact_instance_and_independent_runtime_managemen
-         EnqueueRunnerSkillError::RunnerChanged { .. }
-     ));
- 
-+    let metadata_error = registry
-+        .enqueue_runner_skill_typed(
-+            "skill-runner",
-+            "instance-a",
-+            RunnerSkillRequest::ResourceMetadata {
-+                skill_id: "wc_skill_qqqqqqqqqqqqqqqqqqqqqg".to_string(),
-+                expected_source: webcodex_core::runner_skill::RunnerSkillSource::Configured,
-+                path: "scripts/check.py".to_string(),
-+                expected_package_revision: None,
-+                expected_definition_revision: "a".repeat(64),
-+            },
-+            Some(&auth),
-+            "test".to_string(),
-+        )
-+        .await
-+        .unwrap_err();
-+    assert!(matches!(
-+        metadata_error,
-+        EnqueueRunnerSkillError::UnsupportedCapability {
-+            capability: "skill_resource_metadata",
-+            ..
-+        }
-+    ));
-+
-     let management_error = registry
-         .enqueue_runner_skill_typed(
-             "skill-runner",
-```
-
-**File**: `crates/webcodex-runner/src/webcodex_runner/configured_skills.rs` (modified, +23/-93)
-```diff
-@@ -1,4 +1,5 @@
- use super::config::{configured_skill_root_identity, SkillsConfig};
-+use super::runner_skills::{executable_resource_text, SkillResource};
- use sha2::{Digest, Sha256};
- use std::collections::BTreeSet;
- use std::fs::{self, File};
-@@ -7,17 +8,14 @@ use std::path::{Path, PathBuf};
- use std::time::Instant;
- use webcodex_core::runner_skill::{
-     normalize_runner_skill_resource_path, RunnerSkillDescriptor, RunnerSkillExecutionRequest,
--    RunnerSkillReadResponse, RunnerSkillSource, MAX_RUNNER_SKILL_READ_TEXT_BYTES,
--    RUNNER_SKILL_RESPONSE_FORMAT,
-+    RunnerSkillSource, MAX_RUNNER_SKILL_RESOURCE_BYTES,
- };
- use webcodex_core::skill_metadata::{parse_skill_metadata, MAX_SKILL_DEFINITION_BYTES};
--use webcodex_workspace::file_read_range;
- 
- const SKILL_DEFINITION_FILE: &str = "SKILL.md";
- const MAX_SKILL_PACKAGE_NAME_BYTES: usize = 160;
- const MAX_CONFIGURED_SKILL_DIAGNOSTICS: usize = 8;
- const MAX_CONFIGURED_SKILL_PACKAGES: usize = 256;
--const MAX_CONFIGURED_SKILL_RESOURCE_FILE_BYTES: usize = 512 * 1024;
- const MAX_CONFIGURED_SKILL_ROOT_SCAN_ENTRIES: usize = 1024;
- 
- #[derive(Debug)]
-@@ -392,69 +390,28 @@ pub(super) fn prepare_execution_target(
-     if request.expected_source != RunnerSkillSource::Configured {
-         return Err("skill_source_changed".to_string());
-     }
--    let path = normalize_runner_skill_resource_path(&request.path)
--        .map_err(|_| "skill_resource_path_invalid".to_string())?;
--    if webcodex_core::sensitive_paths::is_secret_path(&path) {
--        return Err("skill_sensitive_path".to_string());
--    }
--    let (skill, _scan_stats) = resolve_live_skill_by_id(config, &request.skill_id)?;
--    let skill = skill.ok_or_else(|| "skill_not_found".to_string())?;
--    if skill.descriptor.definition_revision() != request.expected_definition_revision {
--        return Err("skill_definition_changed".to_string());
--    }
--    let canonical_root = skill
--        .package_root
--        .parent()
--        .ok_or_else(|| "skill_resource_path_invalid".to_string())?;
--    let target = resolve_regular_package_file(
--        &skill.package_root,
--        canonical_root,
--        &path,
--        "skill_resource_not_found",
--        "skill_resource_path_invalid",
--    )
--    .map_err(str::to_string)?;
--    let bytes =
--        read_bounded(&target, MAX_RUNNER_SKILL_READ_TEXT_BYTES).map_err(|code| match code {
--            "too_large" => "skill_resource_too_large".to_string(),
--            "invalid_utf8" => "skill_resource_unsupported_encoding".to_string(),
--            _ => "skill_resource_unavailable".to_string(),
--        })?;
--    if sha256_hex(&bytes) != request.expected_resource_sha256 {
-+    let (target, resource) = load_resource(
-+        config,
-+        &request.skill_id,
-+        &request.path,
-+        Some(&request.expected_definition_revision),
-+    )?;
-+    if sha256_hex(&resource.bytes) != request.expected_resource_sha256 {
-         return Err("skill_resource_changed".to_string());
-     }
--    let script =
--        String::from_utf8(bytes).map_err(|_| "skill_resource_unsupported_encoding".to_string())?;
--    if script.contains('\0') {
--        return Err("skill_resource_unsupported_encoding".to_string());
--    }
--    let definition_after = resolve_regular_package_file(
--        &skill.package_root,
--        canonical_root,
--        SKILL_DEFINITION_FILE,
--        "skill_definition_changed",
--        "skill_definition_changed",
--    )
--    .map_err(str::to_string)?;
--    let definition_after = read_bounded(&definition_after, MAX_SKILL_DEFINITION_BYTES)
--        .map_err(|_| "skill_definition_changed".to_string())?;
--    if sha256_hex(&definition_after) != request.expected_definition_revision {
--        return Err("skill_definition_changed".to_string());
--    }
-+    let script = executable_resource_text(&resource.bytes)?.to_string();
-     Ok(PreparedConfiguredSkillExecution {
-         target_path: target,
-         script,
-     })
- }
- 
--pub(super) fn read_resource(
-+pub(super) fn load_resource(
-     config: &SkillsConfig,
-     skill_id: &str,
-     requested_path: &str,
--    start_line: usize,
--    limit: usize,
-     expected_definition_revision: Option<&str>,
--) -> Result<RunnerSkillReadResponse, String> {
-+) -> Result<(PathBuf, SkillResource), String> {
-     let path = normalize_runner_skill_resource_path(requested_path)
-         .map_err(|_| "skill_resource_path_invalid".to_string())?;
-     if webcodex_core::sensitive_paths::is_secret_path(&path) {
-@@ -489,7 +446,7 @@ pub(super) fn read_resource(
-     let max_file_bytes = if path == SKILL_DEFINITION_FILE {
-         MAX_SKILL_DEFINITION_BYTES
-     } else {
--        MAX_CONFIGURED_SKILL_RESOURCE_FILE_BYTES
-+        MAX_RUNNER_SKILL_RESOURCE_BYTES
-     };
-     // Enforce the file bound on the bytes actually read, not a metadata
-     // snapshot: configured resources can grow or be replaced between reads.
-@@ -498,20 +455,6 @@ pub(super) fn read_resource(
-         "invalid_utf8" => "skill_resource_unsupported_encoding".to_string(
-```
-
----
-
-### Incident Patch 2: `2c5529a5` (2026-11-30)
-**Commit Message**: fix(desktop): skip setup probes in native tray observation (#1461)
-
-**File**: `apps/desktop/src-tauri/src/state/app_state.rs` (modified, +8/-2)
-```diff
-@@ -44,6 +44,14 @@ impl AppState {
-     }
- 
-     pub fn get_state(&self) -> DesktopStateSnapshot {
-+        let mut snapshot = self.runtime_state();
-+        snapshot.environment_setup = environment_invitation::setup_snapshot(&snapshot);
-+        snapshot.powershell_runtime = crate::platform::powershell_runtime_snapshot();
-+        snapshot
-+    }
-+
-+    /// Runtime state for native observers. The full UI refreshes setup and shell details.
-+    pub(crate) fn runtime_state(&self) -> DesktopStateSnapshot {
-         let mut snapshot = self
-             .published
-             .read()
-@@ -89,7 +97,6 @@ impl AppState {
-                 snapshot.runtime_error = Some(error);
-             }
-         }
--        snapshot.environment_setup = environment_invitation::setup_snapshot(&snapshot);
-         snapshot.activity_sequence = self.activity.latest_sequence();
-         if snapshot.persistent_environment.is_none()
-             && snapshot.openai_tunnel_config.source
-@@ -99,7 +106,6 @@ impl AppState {
-             snapshot.openai_tunnel_configured = snapshot.openai_tunnel_config.is_configured();
-         }
-         snapshot.regular_tunnel_available = true;
--        snapshot.powershell_runtime = crate::platform::powershell_runtime_snapshot();
-         snapshot
-     }
- 
-```
-
-**File**: `apps/desktop/src-tauri/src/state/tests.rs` (modified, +60/-0)
-```diff
-@@ -1632,6 +1632,66 @@ WEBCODEX_WINDOWS
-         );
-     }
- 
-+    #[tokio::test]
-+    async fn native_runtime_view_tracks_live_changes_without_refreshing_ui_only_fields() {
-+        let data_dir = tempfile::tempdir().unwrap();
-+        let state = AppState::new(
-+            data_dir.path().to_path_buf(),
-+            data_dir.path().join("test-resources"),
-+        )
-+        .unwrap();
-+        let live_shell = crate::platform::powershell_runtime_snapshot();
-+        let previous_shell = live_shell
-+            .is_none()
-+            .then_some(crate::models::PowerShellRuntimeSnapshot {
-+                pwsh_available: true,
-+                windows_powershell_available: false,
-+            });
-+        let previous_setup = crate::models::EnvironmentSetupSnapshot {
-+            environment_id: "previous-fixture".into(),
-+            mode: "create".into(),
-+            server_url: "http://127.0.0.1:18880".into(),
-+            runner: true,
-+            runner_display_name: None,
-+            project_path: None,
-+            service_scope: webcodex_environment::service::ServiceScope::User,
-+            configured: true,
-+        };
-+        {
-+            let mut published = state.published.write().unwrap();
-+            published.persistent_environment = Some("first-tray-fixture".into());
-+            published.environment_setup = Some(previous_setup.clone());
-+            published.powershell_runtime = previous_shell.clone();
-+        }
-+        let before = state.runtime_state();
-+        assert_eq!(
-+            before.persistent_environment.as_deref(),
-+            Some("first-tray-fixture")
-+        );
-+        assert_eq!(before.environment_setup, Some(previous_setup));
-+        assert_eq!(before.powershell_runtime, previous_shell);
-+        assert!(before.current_operation.is_none());
-+
-+        let operation = state
-+            .operations
-+            .admit(DesktopOperationKind::RuntimeResume, true)
-+            .unwrap();
-+        state.published.write().unwrap().persistent_environment =
-+            Some("changed-tray-fixture".into());
-+        let after = state.runtime_state();
-+        assert_eq!(
-+            after.persistent_environment.as_deref(),
-+            Some("changed-tray-fixture")
-+        );
-+        assert_eq!(after.current_operation.unwrap().id, operation.id);
-+        operation.finish(&Ok::<_, DesktopError>(()));
-+        assert!(state.runtime_state().current_operation.is_none());
-+
-+        let full = state.get_state();
-+        assert!(full.environment_setup.is_none());
-+        assert_eq!(full.powershell_runtime, live_shell);
-+    }
-+
-     #[tokio::test]
-     async fn readonly_refresh_does_not_claim_exclusive_operation_slot_or_block_diagnostics() {
-         let data_dir = tempfile::tempdir().unwrap();
-```
-
-**File**: `apps/desktop/src-tauri/src/tray.rs` (modified, +3/-3)
-```diff
-@@ -252,7 +252,7 @@ pub fn start_background_observer(app: &AppHandle) {
-                 continue;
-             }
-             let state = app.state::<AppState>();
--            let mut snapshot = state.get_state();
-+            let mut snapshot = state.runtime_state();
-             if should_refresh_persistent_status(&snapshot) {
-                 if let Ok(fresh) = state.refresh_runtime_status().await {
-                     snapshot = fresh;
-@@ -278,15 +278,15 @@ pub fn start_computer_observer(app: &AppHandle) {
-             {
-                 break;
-             }
--            let snapshot = app.state::<AppState>().get_state();
-+            let snapshot = app.state::<AppState>().runtime_state();
-             let cache = app.state::<TrayPresentationCache>();
-             let _io = cache.computer_io.lock().await;
-             let observed =
-                 tokio::task::spawn_blocking(move || crate::computer_control::observe(&snapshot))
-                     .await
-                     .ok()
-                     .flatten();
--            let snapshot = app.state::<AppState>().get_state();
-+            let snapshot = app.state::<AppState>().runtime_state();
-             let observed = observed.filter(|observation| observation.matches(&snapshot));
-             let edge_activity = observed.as_ref().is_some_and(|observation| {
-                 observation.state.controlling
-```
-
----
-
-### Incident Patch 3: `0e5969e5` (2026-11-30)
-**Commit Message**: fix(windows): keep one browser native-host parent handle (#1450)
-
-**File**: `crates/webcodex-browser/src/bridge/native.rs` (modified, +99/-5)
-```diff
-@@ -1,5 +1,7 @@
- //! Native Messaging host. Authentication stays in this process, never in the
- //! extension, stdout diagnostics, browser pages or model-visible output.
-+#[cfg(all(test, windows))]
-+mod tests;
- use super::{profiles, protocol, Hello, Rendezvous};
- use protocol::{EXTENSION_ID, MAX_COMMAND, MAX_RESPONSE, VERSION};
- use serde_json::json;
-@@ -53,6 +55,100 @@ fn parent_pid() -> io::Result<u32> {
-     }
- }
- 
-+struct ParentProcess {
-+    pid: u32,
-+    #[cfg(windows)]
-+    process: std::os::windows::io::OwnedHandle,
-+}
-+
-+impl ParentProcess {
-+    fn capture() -> io::Result<Self> {
-+        let pid = parent_pid()?;
-+        let parent = Self {
-+            pid,
-+            #[cfg(windows)]
-+            process: open_parent_process(pid)?,
-+        };
-+        parent.ensure_alive()?;
-+        Ok(parent)
-+    }
-+
-+    fn ensure_alive(&self) -> io::Result<()> {
-+        #[cfg(windows)]
-+        {
-+            use std::os::windows::io::AsRawHandle;
-+            use windows_sys::Win32::{
-+                Foundation::{WAIT_FAILED, WAIT_OBJECT_0, WAIT_TIMEOUT},
-+                System::Threading::WaitForSingleObject,
-+            };
-+            // The handle keeps the original process identity even after exit.
-+            // A repeated Toolhelp snapshot is expensive and only returns the
-+            // immutable creation-time parent PID; it cannot detect parent exit.
-+            match unsafe { WaitForSingleObject(self.process.as_raw_handle(), 0) } {
-+                WAIT_TIMEOUT => Ok(()),
-+                WAIT_OBJECT_0 => Err(protocol::invalid()),
-+                WAIT_FAILED => Err(io::Error::last_os_error()),
-+                _ => Err(protocol::invalid()),
-+            }
-+        }
-+        #[cfg(not(windows))]
-+        {
-+            if parent_pid()? == self.pid {
-+                Ok(())
-+            } else {
-+                Err(protocol::invalid())
-+            }
-+        }
-+    }
-+}
-+
-+#[cfg(windows)]
-+fn open_parent_process(pid: u32) -> io::Result<std::os::windows::io::OwnedHandle> {
-+    use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle, RawHandle};
-+    use windows_sys::Win32::{
-+        Foundation::{FILETIME, HANDLE},
-+        System::Threading::{
-+            GetCurrentProcess, GetProcessTimes, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION,
-+            PROCESS_SYNCHRONIZE,
-+        },
-+    };
-+
-+    fn created_at(process: HANDLE) -> io::Result<u64> {
-+        let mut created = FILETIME {
-+            dwLowDateTime: 0,
-+            dwHighDateTime: 0,
-+        };
-+        let mut exited = created;
-+        let mut kernel = created;
-+        let mut user = created;
-+        if unsafe { GetProcessTimes(process, &mut created, &mut exited, &mut kernel, &mut user) }
-+            == 0
-+        {
-+            return Err(io::Error::last_os_error());
-+        }
-+        Ok((u64::from(created.dwHighDateTime) << 32) | u64::from(created.dwLowDateTime))
-+    }
-+
-+    let handle = unsafe {
-+        OpenProcess(
-+            PROCESS_SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION,
-+            0,
-+            pid,
-+        )
-+    };
-+    if handle.is_null() {
-+        return Err(io::Error::last_os_error());
-+    }
-+    // Own immediately so errors during identity validation also close it.
-+    let handle = unsafe { OwnedHandle::from_raw_handle(handle as RawHandle) };
-+    // If the original parent exited before OpenProcess, its PID may now name a
-+    // later process. That object cannot be our parent; fail closed.
-+    if created_at(handle.as_raw_handle())? > created_at(unsafe { GetCurrentProcess() })? {
-+        return Err(protocol::invalid());
-+    }
-+    Ok(handle)
-+}
-+
- /// Called only by the dedicated Native Messaging binary, not by a tool gateway.
- /// The manifest supplies the allowed caller origin; no endpoint/token argument is
- /// accepted. Stdio framing and caller identity are validated before connecting.
-@@ -86,7 +182,7 @@ fn run_inner() -> io::Result<()> {
-     {
-         return Err(protocol::invalid());
-     }
--    let parent = parent_pid()?;
-+    let parent = ParentProcess::capture()?;
-     let mut socket = TcpStream::connect_timeout(&config.address, Duration::from_secs(2))?;
-     socket.set_read_timeout(Some(Duration::from_millis(100)))?;
-     socket.set_write_timeout(Some(Duration::from_secs(1)))?;
-@@ -96,7 +192,7 @@ fn run_inner() -> io::Result<()> {
-         instance: config.instance,
-         token: config.token,
-         extension_id: EXTENSION_ID.into(),
--        parent_pid: parent,
-+        parent_pid: parent.pid,
-     };
-     protocol::write_frame(
-         &mut socket,
-@@ -141,9 +237,7 @@ fn run_inner() -> io::Result<()> {
-     )?;
-     loop {
-         // Exact parent lifetime, not an untrusted PID reported by JavaScript.
--        if parent_pid()? != parent {
--            return Err(protocol::invalid());
--        }
-+        parent.ensure_alive()?;
-         if let Some(value) = frames.poll(&mut socket)? {
-             protocol::write_frame(&mut stdout, &value, MAX_
-```
-
-**File**: `crates/webcodex-browser/src/bridge/native/tests.rs` (added, +271/-0)
-```diff
-@@ -0,0 +1,271 @@
-+//! Real Windows host lifecycle regression. Only fixture processes are terminated.
-+use super::{open_parent_process, profiles, protocol, run, ParentProcess, Rendezvous};
-+use std::{
-+    io::{BufRead, BufReader, Write},
-+    net::{TcpListener, TcpStream},
-+    os::windows::io::{AsHandle, AsRawHandle, FromRawHandle, OwnedHandle, RawHandle},
-+    process::{Child, Command, Stdio},
-+    sync::mpsc,
-+    thread,
-+    time::{Duration, Instant},
-+};
-+use windows_sys::Win32::{
-+    Foundation::{WAIT_OBJECT_0, WAIT_TIMEOUT},
-+    System::Threading::{
-+        OpenProcess, TerminateProcess, WaitForSingleObject, PROCESS_QUERY_LIMITED_INFORMATION,
-+        PROCESS_SYNCHRONIZE, PROCESS_TERMINATE,
-+    },
-+};
-+
-+const CASE: &str =
-+    "bridge::native::tests::native_host_exits_when_parent_exits_with_input_still_open";
-+const ROLE: &str = "WEBCODEX_NATIVE_HOST_LIFETIME_FIXTURE";
-+
-+struct ChildCleanup(Child);
-+impl ChildCleanup {
-+    fn stop(&mut self) -> std::io::Result<()> {
-+        if self.0.try_wait()?.is_some() {
-+            return Ok(());
-+        }
-+        let _ = self.0.kill();
-+        let state = unsafe { WaitForSingleObject(self.0.as_raw_handle(), 5_000) };
-+        if state != WAIT_OBJECT_0 {
-+            return Err(std::io::Error::new(
-+                std::io::ErrorKind::TimedOut,
-+                format!("fixture cleanup did not complete: wait result {state}"),
-+            ));
-+        }
-+        self.0.try_wait()?;
-+        Ok(())
-+    }
-+}
-+impl Drop for ChildCleanup {
-+    fn drop(&mut self) {
-+        if let Err(error) = self.stop() {
-+            cleanup_failure(&error.to_string());
-+        }
-+    }
-+}
-+
-+fn cleanup_failure(message: &str) {
-+    if thread::panicking() {
-+        eprintln!("fixture cleanup failed during unwinding: {message}");
-+    } else {
-+        panic!("fixture cleanup failed: {message}");
-+    }
-+}
-+
-+// This handle is opened for a PID reported by our still-live fixture parent,
-+// before that parent exits. Cleanup never looks up a PID again.
-+struct HostCleanup(OwnedHandle);
-+impl Drop for HostCleanup {
-+    fn drop(&mut self) {
-+        let handle = self.0.as_raw_handle();
-+        unsafe {
-+            if WaitForSingleObject(handle, 0) != WAIT_OBJECT_0 {
-+                TerminateProcess(handle, 99);
-+                let state = WaitForSingleObject(handle, 5_000);
-+                if state != WAIT_OBJECT_0 {
-+                    cleanup_failure(&format!("native host wait result {state}"));
-+                }
-+            }
-+        }
-+    }
-+}
-+
-+fn fixture_command(role: &str) -> Command {
-+    let mut command = Command::new(std::env::current_exe().unwrap());
-+    command
-+        .args(["--exact", CASE, "--ignored", "--nocapture"])
-+        .env(ROLE, role)
-+        .stdout(Stdio::null())
-+        .stderr(Stdio::null());
-+    command
-+}
-+
-+fn accept(listener: &TcpListener) -> TcpStream {
-+    listener.set_nonblocking(true).unwrap();
-+    let deadline = Instant::now() + Duration::from_secs(10);
-+    loop {
-+        match listener.accept() {
-+            Ok((stream, _)) => {
-+                // Windows accepted sockets inherit the listener's mode.
-+                stream.set_nonblocking(false).unwrap();
-+                stream
-+                    .set_read_timeout(Some(Duration::from_secs(5)))
-+                    .unwrap();
-+                stream
-+                    .set_write_timeout(Some(Duration::from_secs(5)))
-+                    .unwrap();
-+                return stream;
-+            }
-+            Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
-+                assert!(Instant::now() < deadline, "fixture host did not connect");
-+                thread::sleep(Duration::from_millis(10));
-+            }
-+            Err(error) => panic!("fixture accept failed: {error}"),
-+        }
-+    }
-+}
-+
-+#[test]
-+fn invalid_parent_process_fails_closed() {
-+    assert!(open_parent_process(0).is_err());
-+}
-+
-+#[test]
-+#[ignore = "spawns an owned Windows process; run explicitly"]
-+fn fixed_parent_handle_detects_exit() {
-+    let mut child = ChildCleanup(
-+        fixture_command("holder")
-+            .stdin(Stdio::null())
-+            .spawn()
-+            .unwrap(),
-+    );
-+    let parent = ParentProcess {
-+        pid: child.0.id(),
-+        process: child.0.as_handle().try_clone_to_owned().unwrap(),
-+    };
-+    assert!(parent.ensure_alive().is_ok());
-+    child.stop().unwrap();
-+    assert!(
-+        parent.ensure_alive().is_err(),
-+        "an exited parent's retained handle must not authorize more work"
-+    );
-+}
-+
-+#[test]
-+#[ignore = "spawns an owned Windows process; run explicitly"]
-+fn newer_process_cannot_substitute_for_parent() {
-+    let child = ChildCleanup(
-+        fixture_command("holder")
-+            .stdin(Stdio::null())
-+            .spawn()
-+            .unwrap(),
-+    );
-+    assert!(
-+        open_parent_process(child.0.id()).is_err(),
-+        "a process created after this host cannot be its original parent"
-+    )
+@@ -403,6 +403,7 @@ pub fn generated_runner_config_toml(opts: &RunnerInitOptions) -> Result<String,
+             // Exact window activation is independently advertised only by the
+             // running binary after the native handler is installed.
+             computer_window_activate: false,
++            computer_minimized_windows: false,
+             // Text input is another runtime/platform capability and must never
+             // be inferred from computer_control in generated static config.
+             computer_text_input: false,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1463** (2026-11-30): Fix trusted Skill execution beyond preview pagination limits (@yyjeqhc)
-- **PR #1462** (2026-11-30): perf(console): skip session history in local fleet observations (@lucha0404)
-- **PR #1461** (2026-11-30): fix(desktop): skip setup probes in native tray observation (@lucha0404)
-- **PR #1455** (2026-11-28): fix(desktop): 修复设置误报操作占用并显示实际运行的操作 (@yyjeqhc)
-- **PR #1453** (2026-11-28): fix(windows): avoid idle WSL wakeups and preserve project identity (@yyjeqhc)
-- **PR #1452** (2026-11-28): fix(session): reserve the WAL writer before reading revisions (@yyjeqhc)
+- **PR #1479** (2026-12-02): fix(browser): confirm owned Chromium target closure before success (@mo-lin-yuan)
+- **PR #1476** (2026-12-02): fix(desktop): clarify Gemini custom app availability (@Corden404)
+- **PR #1474** (2026-12-01): fix(computer): map and restore minimized Windows surfaces (@mo-lin-yuan)
+- **PR #1473** (2026-12-01): fix(windows): 隔离服务控制并保留已完成的原生观察结果 (@yyjeqhc)
+- **PR #1471** (2026-12-01): Verify ChatGPT Runner checks on the default local Tunnel and account connections (@yyjeqhc)
+- **PR #1470** (2026-12-01): Inject saved MCP provider values into Windows Runner user tasks (@yyjeqhc)
 
 ---
 
@@ -3041,37 +3051,44 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. trusted Skill execution beyond preview pagination limits
+## X. browser): confirm owned Chromium target closure before success
 
 **RULE**:
-When implementing operations in `crates/webcodex-core/src/runner_protocol.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/webcodex-browser/src/bridge/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5fe966e3`: trusted Skill execution beyond preview pagination limits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fbf9bd93`: browser): confirm owned Chromium target closure before success. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/webcodex-core/src/runner_protocol.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/webcodex-browser/src/bridge/tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// Source-pinned digest and byte size of a complete executable Skill resource.
-    SkillResourceMetadata => RUNNER_CAPABILITY_SKILL_RESOURCE_METADATA("skill_resource_metadata"),
-    v2_baseline = false {
-        #[serde(default, skip_serializing_if = "is_false")]
-        pub skill_resource_metadata: bool = false;
-    }
-                skill_resource_metadata: false,
+    // Exercise the same backend close path as Supervisor, not just the lease.
+    let mut backend = crate::cdp::attach_external(lease.clone());
+    let error = backend.close_page("tab_123").unwrap_err();
+    assert_eq!(error.execution_state, crate::ExecutionState::OutcomeUnknown);
+    assert_eq!(error.recovery_action, Some("browsers"));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    let result = lease.browser_call(
+        "Target.closeTarget",
+        json!({"targetId":"tab_123"}),
+        true,
+        Instant::now() + Duration::from_secs(2),
+    );
+    assert_eq!(
+        result.unwrap_err().execution_state,
+        crate::ExecutionState::OutcomeUnknown
+    );
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5fe966e3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fbf9bd93` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

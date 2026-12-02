@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T11:34:53.572Z",
+  "updated_at": "2026-12-02T11:45:47.030Z",
   "stats": {
-    "total_discovered": 12910,
-    "approved_pending_harvest": 12254,
+    "total_discovered": 12912,
+    "approved_pending_harvest": 12256,
     "harvested_count": 0,
     "rejected_count": 656,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12298,
+      "COMMUNITY_AND_EXPERT": 12300,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 175,
       "ENGINEERING_BLOGS": 7,
@@ -279458,6 +279458,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
         "fileName": "paradedb-paradedb-learnings.md"
+      }
+    },
+    "SRC-B332B8565A73": {
+      "id": "SRC-B332B8565A73",
+      "url": "https://support.google.com/gemini/answer/17209137",
+      "title": "https://support.google.com/gemini/answer/17209137",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T11:45:46.893Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
+        "fileName": "yyjeqhc-webcodex-learnings.md"
+      }
+    },
+    "SRC-4F0C49C886BA": {
+      "id": "SRC-4F0C49C886BA",
+      "url": "https://developers.google.com/connected-apps/mcp/dev-mode/usage",
+      "title": "https://developers.google.com/connected-apps/mcp/dev-mode/usage",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T11:45:47.030Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md",
+        "fileName": "yyjeqhc-webcodex-learnings.md"
       }
     }
   }

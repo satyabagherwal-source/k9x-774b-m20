@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T11:34:43.640Z",
-  "total_cycles_completed": 14548,
-  "total_learnings_persisted": 14548,
-  "total_rules_promoted": 12748,
+  "last_updated": "2026-12-02T11:45:37.461Z",
+  "total_cycles_completed": 14550,
+  "total_learnings_persisted": 14550,
+  "total_rules_promoted": 12749,
   "history": [
-    {
-      "timestamp": "2026-12-01T23:03:09.108Z",
-      "repository": "meta-llama/Llama-2-7b",
-      "learningId": "learn-huggingface-meta-llama-llama-2-7b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T23:12:51.382Z",
-      "repository": "deepseek-ai/DeepSeek-V3",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T23:12:59.586Z",
       "repository": "lingodotdev/lingo.dev",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T11:34:43.640Z",
       "repository": "paradedb/paradedb",
       "learningId": "learn-github-paradedb-paradedb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T11:45:34.906Z",
+      "repository": "OpenMOSS-Team/MOSS-Image-SFT",
+      "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T11:45:37.461Z",
+      "repository": "yyjeqhc/webcodex",
+      "learningId": "learn-github-yyjeqhc-webcodex",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

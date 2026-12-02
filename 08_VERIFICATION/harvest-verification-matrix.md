@@ -15348,3 +15348,5 @@
 | `CYCLE-20261202-T91K` | `2026-12-02T11:34:28.616Z` | `OpenMOSS-Team/MOSS-Image-Base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-base-learnings.md` | Yes (`aa1a97d9...`) |
 | `CYCLE-20261202-THI2` | `2026-12-02T11:34:39.578Z` | `litmuschaos/litmus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11767` | Yes (`d7eb8e2f...`) |
 | `CYCLE-20261202-TKMK` | `2026-12-02T11:34:43.628Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11768` | Yes (`078ccda5...`) |
+| `CYCLE-20261202-7J58` | `2026-12-02T11:45:34.892Z` | `OpenMOSS-Team/MOSS-Image-SFT` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md` | Yes (`65e1edac...`) |
+| `CYCLE-20261202-7L49` | `2026-12-02T11:45:37.449Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11769` | Yes (`2d8b6a05...`) |

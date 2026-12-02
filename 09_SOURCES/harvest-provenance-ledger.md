@@ -15381,3 +15381,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openmoss-team-moss-image-base` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-Base` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-02T11:34:28.622Z |
 | `learn-github-litmuschaos-litmus` | `https://github.com/litmuschaos/litmus` | `7a7a4ebb` | Multi-dimensional audit evidence | 2026-12-02T11:34:39.583Z |
 | `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `0043e8e9` | Multi-dimensional audit evidence | 2026-12-02T11:34:43.633Z |
+| `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-02T11:45:34.898Z |
+| `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `fbf9bd93` | Multi-dimensional audit evidence | 2026-12-02T11:45:37.455Z |

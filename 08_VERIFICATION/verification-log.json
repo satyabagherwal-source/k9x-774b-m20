@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-3QZ3",
-    "timestamp": "2026-12-01T00:15:07.599Z",
-    "repository": "apache/arrow",
-    "learningId": "learn-github-apache-arrow",
-    "contentHash": "6c88a2929519ce4c9161fface1904c01ab52277295c843d493ec44d5ad12a539",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-GPLJ",
-    "timestamp": "2026-12-01T00:25:12.343Z",
-    "repository": "vllm-sr/d3",
-    "learningId": "learn-huggingface-vllm-sr-d3",
-    "contentHash": "7b6a87910b742c2ebe96d111fd797fc366e833ba783ad278048a43eff6306196",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-GSA3",
     "timestamp": "2026-12-01T00:25:15.819Z",
     "repository": "meta/folly",
@@ -7490,6 +7460,36 @@
     "repository": "paradedb/paradedb",
     "learningId": "learn-github-paradedb-paradedb",
     "contentHash": "078ccda5bd8948df62a2895acda2ce332b5a9c936c5e83ccce0b0f0c95aabe51",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-7J58",
+    "timestamp": "2026-12-02T11:45:34.892Z",
+    "repository": "OpenMOSS-Team/MOSS-Image-SFT",
+    "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
+    "contentHash": "65e1edac2078c51371db3e9fdaa61f508373af23885d73759b07957d88864265",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-7L49",
+    "timestamp": "2026-12-02T11:45:37.449Z",
+    "repository": "yyjeqhc/webcodex",
+    "learningId": "learn-github-yyjeqhc-webcodex",
+    "contentHash": "2d8b6a053920e121e2f18f7e320a2660261efc001a8f7ca3d3363051f75e166a",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

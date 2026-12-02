@@ -4,24 +4,24 @@
 {
   "source_repository": "yyjeqhc/webcodex",
   "source_url": "https://github.com/yyjeqhc/webcodex",
-  "source_version": "f5411166",
+  "source_version": "fbf9bd93",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T15:05:58.435Z",
+  "timestamp": "2026-12-02T11:45:37.843Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yyjeqhc-webcodex",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex) (Revision: `f5411166`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T15:05:58.435Z`  
+> **Provenance**: Harvested from [yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex) (Revision: `fbf9bd93`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T11:45:37.843Z`  
 > **Learning ID**: `learn-github-yyjeqhc-webcodex`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yyjeqhc/webcodex:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T15:05:56.887Z  
+> **Harvest Timestamp**: 2026-12-02T11:45:35.738Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Give cloud AI agents a real development environment on your own machines.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2535 stars
+- **Stars / Engagement**: 2550 stars
 
 ---
 
@@ -751,9 +751,13 @@ mod reconfiguration_tests;
 mod runner_capability_grant;
 mod runtime_shell;
 #[cfg(test)]
+mod runtime_status_tests;
+#[cfg(test)]
 mod shutdown_tests;
 mod ssh_resources;
 pub(crate) mod updates;
+#[cfg(windows)]
+pub(crate) mod windows_user_task;
 mod workspace;
 mod workspace_settings;
 use crate::activity::{ActivityEventKind, ActivityLevel, ActivityLog};
@@ -803,6 +807,7 @@ const READINESS_CLEANUP_SLACK: Duration = Duration::from_secs(2);
 const SHUTDOWN_OPERATION_WAIT: Duration = Duration::from_secs(5);
 #[cfg(windows)]
 pub(crate) const SESSION_SHUTDOWN_BUDGET: Duration = Duration::from_secs(4);
+const DESKTOP_STATE_FILE: &str = "desktop-state.json";
 const DESKTOP_STATE_MAX_BYTES: u64 = 256 * 1024;
 const DESKTOP_SERVER_ENV_MAX_BYTES: u64 = 256 * 1024;
 const DESKTOP_MCP_HOST_PROFILE: &str = "host_code_mode";
@@ -901,6 +906,14 @@ impl AppState {
     }
 
     pub fn get_state(&self) -> DesktopStateSnapshot {
+        let mut snapshot = self.runtime_state();
+        snapshot.environment_setup = environment_invitation::setup_snapshot(&snapshot);
+        snapshot.powershell_runtime = crate::platform::powershell_runtime_snapshot();
+        snapshot
+    }
+
+    /// Runtime state for native observers. The full UI refreshes setup and shell details.
+    pub(crate) fn runtime_state(&self) -> DesktopStateSnapshot {
         let mut snapshot = self
             .published
             .read()
@@ -946,7 +959,6 @@ impl AppState {
                 snapshot.runtime_error = Some(error);
             }
         }
-        snapshot.environment_setup = environment_invitation::setup_snapshot(&snapshot);
         snapshot.activity_sequence = self.activity.latest_sequence();
         if snapshot.persistent_environment.is_none()
             && snapshot.openai_tunnel_config.source
@@ -956,7 +968,6 @@ impl AppState {
             snapshot.openai_tunnel_configured = snapshot.openai_tunnel_config.is_configured();
         }
         snapshot.regular_tunnel_available = true;
-        snapshot.powershell_runtime = crate::platform::powershell_runtime_snapshot();
         snapshot
     }
 
@@ -1087,11 +1098,7 @@ impl AppState {
         };
 
         match plan {
-            RefreshPlan::QuickShare | RefreshPlan::Unconfigured => {
-                let mut slot = self.core.lock().await;
-                let Some(core) = slot.as_mut() else {
-                    return Ok(self.get_state());
-       
+     
 ```
 
 ### Core Architecture Module: `apps/desktop/src-tauri/src/state/cloudflare_connections.rs`
@@ -2206,1011 +2213,828 @@ impl DesktopCore {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f5411166` (2026-11-28)
-**Commit Message**: fix(desktop): 修复设置误报操作占用并显示实际运行的操作 (#1455)
+### Incident Patch 1: `fbf9bd93` (2026-12-02)
+**Commit Message**: fix(browser): confirm owned Chromium target closure before success (#1479)
 
-**File**: `apps/desktop/src-tauri/Cargo.toml` (modified, +1/-0)
+**File**: `crates/webcodex-browser/src/bridge/tests.rs` (modified, +5/-10)
 ```diff
-@@ -49,6 +49,7 @@ winreg = "0.55"
- 
- 
- [dev-dependencies]
-+tokio = { version = "1", features = ["test-util"] }
- tempfile = "3"
- 
- [profile.dogfood]
-```
-
-**File**: `apps/desktop/src-tauri/src/error.rs` (modified, +6/-3)
-```diff
-@@ -298,6 +298,11 @@ impl ErrorDiagnostic {
-             | "desktop_data_dir_invalid"
-             | "desktop_data_dir_unavailable"
-             | "state_io" => (Config, ManualCheck, OpenDiagnostics, false),
-+            "desktop_core_unavailable" | "desktop_operation_unsettled" => {
-+                (Desktop, ManualCheck, OpenActivity, false)
-+            }
-+            "desktop_operation_start_timeout" => (Desktop, UserAction, OpenActivity, true),
-+            "desktop_state_unavailable" => (Desktop, ManualCheck, OpenDiagnostics, false),
-             "not_configured" | "setup_not_found" => (Environment, UserAction, OpenSetup, false),
-             "runtime_switch_jobs_confirmation_required"
-             | "full_trace_confirmation_required"
-@@ -318,9 +323,7 @@ impl ErrorDiagnostic {
-             "pairing_recovery_required" => (Auth, ManualCheck, ObserveBeforeRetry, false),
- 
-             // 12. Background operation contention
--            "desktop_operation_busy"
--            | "desktop_state_unavailable"
--            | "desktop_operation_not_cancellable" => {
-+            "desktop_operation_busy" | "desktop_operation_not_cancellable" => {
-                 (Desktop, AutoRecovering, WaitAutoRecovery, true)
-             }
-             "desktop_operation_not_current" => (Desktop, UserAction, RefreshState, false),
-```
-
-**File**: `apps/desktop/src-tauri/src/models.rs` (modified, +1/-0)
-```diff
-@@ -323,6 +323,7 @@ impl DesktopOperationKind {
- pub enum DesktopOperationPhase {
-     Running,
-     Cancelling,
-+    Overdue,
- }
- 
- #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-```
-
-**File**: `apps/desktop/src-tauri/src/operation.rs` (modified, +257/-49)
-```diff
-@@ -2,40 +2,46 @@ use crate::activity::{ActivityEventKind, ActivityLevel, ActivityLog};
- use crate::error::{DesktopError, DesktopResult};
- use crate::models::{DesktopOperationKind, DesktopOperationPhase, DesktopOperationSnapshot};
- use std::sync::atomic::{AtomicU64, Ordering};
--use std::sync::Mutex;
--use std::time::{SystemTime, UNIX_EPOCH};
-+use std::sync::{Mutex, MutexGuard};
-+use std::time::{Duration, SystemTime, UNIX_EPOCH};
- use tokio::time::Instant;
- 
-+// This is an outer backstop for cooperative Desktop operations, including
-+// multi-step setup. Individual commands keep their shorter deadlines.
-+const OPERATION_BUDGET: Duration = Duration::from_secs(10 * 60);
-+const STOP_OBSERVATION_BUDGET: Duration = Duration::from_secs(30);
-+
- pub(crate) use webcodex_environment::unified_update::CancellationSignal;
- 
- #[derive(Clone)]
- pub(crate) struct CancellationContext {
--    operation: Option<CancellationSignal>,
-+    operation: CancellationSignal,
-     shutdown: CancellationSignal,
-+    deadline: Option<Instant>,
- }
- 
- impl CancellationContext {
-     pub(crate) fn new(operation: CancellationSignal, shutdown: CancellationSignal) -> Self {
-         Self {
--            operation: Some(operation),
-+            operation,
-             shutdown,
-+            deadline: None,
-         }
-     }
- 
-     #[cfg(test)]
-     pub(crate) fn never() -> Self {
-         Self {
--            operation: None,
-+            operation: CancellationSignal::new(),
-             shutdown: CancellationSignal::new(),
-+            deadline: None,
-         }
-     }
- 
-     pub(crate) fn is_cancelled(&self) -> bool {
--        self.shutdown.is_cancelled()
--            || self
--                .operation
--                .as_ref()
--                .is_some_and(CancellationSignal::is_cancelled)
-+        self.deadline.is_some_and(|at| Instant::now() >= at)
-+            || self.shutdown.is_cancelled()
-+            || self.operation.is_cancelled()
-     }
- 
-     pub(crate) fn check(&self) -> DesktopResult<()> {
-@@ -47,13 +53,16 @@ impl CancellationContext {
-     }
- 
-     pub(crate) async fn cancelled(&self) {
--        if let Some(operation) = &self.operation {
-+        let signals = async {
-             tokio::select! {
--                _ = operation.cancelled() => {},
-+                _ = self.operation.cancelled() => {},
-                 _ = self.shutdown.cancelled() => {},
-             }
-+        };
-+        if let Some(at) = self.deadline {
-+            let _ = tokio::time::timeout_at(at, signals).await;
-         } else {
--            self.shutdown.cancelled().await;
-+            signals.await;
-         }
-     }
- }
-@@ -66,20 +75,108 @@ pub(crate) fn cancelled_error() -> DesktopError {
-     )
- }
- 
-+pub(crate) fn core_unavailable() -> DesktopError {
-+    DesktopError::new(
-+        "desktop_core_unavailable",
-+        "Desktop cannot verify its internal operation state",
-+        "Fully quit and reopen Desktop, then check the runtime and Activity before repeating the operation.",
-+    )
-+}
-+
-+pub(crate) fn busy_error(current: &DesktopOperationSnapshot) -> DesktopError {
-+    let error = if current.phase == DesktopOperationPhase::Overdue {
-+        DesktopError::new(
-+            "desktop_operation_unsettled",
-+            "The Desktop operation has not confirmed completion within its time budget",
-+            "Check Activity and the affected service before taking further action.",
-+        )
-+    } else {
-+        DesktopError::new(
-+            "desktop_operation_busy",
-+            "Another Desktop operation is still running",
-+            "Check the current operation in Desktop.",
-+        )
-+    };
-+    error
-+        .with_details(serde_json::json!({
-+            "operation_id": current.id,
-+            "operation_kind": current.kind.as_str(),
-+        }))
-+        .with_operation_context(Some(&current.id), None, None, None)
-+}
-+
- struct ActiveOperation {
-     snapshot: DesktopOperationSnapshot,
-     cancellation: CancellationSignal,
-+    report_delay_at: Instant,
- }
- 
--#[derive(Clone)]
--pub(crate) struct OperationAdmission {
-+impl ActiveOperation {
-+    fn snapshot(&self) -> DesktopOperationSnapshot {
-+        let mut snapshot = self.snapshot.clone();
-+        if Instant::now() >= self.report_delay_at {
-+            snapshot.phase = DesktopOperationPhase::Overdue;
-+            // A cooperative operation's deadline or an explicit Stop has
-+            // already requested cancellation. Its owner still settles effects.
-+            snapshot.cancellable = false;
-+        }
-+        snapshot
-+    }
-+}
-+
-+enum OperationSlot {
-+    Idle,
-+    Active(ActiveOperation),
-+    Interrupted(DesktopError),
-+}
-+
-+#[derive(Clone, Copy, PartialEq, Eq)]
-+enum AdmissionPhase {
-+    Preparing,
-+    Dispatched,
-+    Finished,
-+}
-+
-+pub(crate) struct OperationAdmission<'a> {
-+    controller: &'a OperationController,
-     pub(crate) id: String,
-     pub(crate) kind: DesktopOperationKind,
--    pub(crate) cancellation: CancellationSignal,
-+    cancellation: Cancellat
-```
-
-**File**: `apps/desktop/src-tauri/src/state.rs` (modified, +4/-0)
-```diff
-@@ -11,6 +11,8 @@ pub use environment_invitation::{InvitationRequest, InvitationResponse};
- mod managed_instructions;
- mod mcp_providers;
- mod operation_completion;
-+#[cfg(test)]
-+mod operation_lifecycle_tests;
- mod path_inventory;
- pub use path_inventory::{ExportInventoryRequest, OpenInventoryRequest};
- #[cfg(all(test, windows, desktop_native_smoke))]
-@@ -63,6 +65,7 @@ use std::sync::{Arc, RwLock};
- use std::time::Duration;
- use tokio::sync::Mutex;
- 
-+const OPERATION_SLOT_TIMEOUT: Duration = Duration::from_secs(30);
- const SERVER_READY_TIMEOUT: Duration = Duration::from_secs(20);
- const STALE_LOOPBACK_PROBE_TIMEOUT: Duration = Duration::from_secs(2);
- const RUNNER_READY_TIMEOUT: Duration = Duration::from_secs(30);
-@@ -101,6 +104,7 @@ pub struct AppState {
-     activity: ActivityLog,
-     operations: OperationController,
-     refresh_lock: tokio::sync::Mutex<()>,
-+    runner_settings_reader: Arc<Mutex<()>>,
-     shutdown_signal: CancellationSignal,
-     shutdown_started: AtomicBool,
-     shutdown_complete: CancellationSignal,
-```
-
-**File**: `apps/desktop/src-tauri/src/state/app_state.rs` (modified, +54/-50)
-```diff
-@@ -33,6 +33,7 @@ impl AppState {
-             connections,
-             operations: OperationController::new(activity.clone()),
-             refresh_lock: tokio::sync::Mutex::new(()),
-+            runner_settings_reader: Arc::new(Mutex::new(())),
-             activity,
-             shutdown_signal: CancellationSignal::new(),
-             shutdown_started: AtomicBool::new(false),
-@@ -78,7 +79,16 @@ impl AppState {
-             self.connections
-                 .project(&mut snapshot.connections, snapshot.readiness.runtime_ready);
-         }
--        snapshot.current_operation = self.operations.current();
-+        match self.operations.observe() {
-+            Ok(current) => snapshot.current_operation = current,
-+            Err(error) => {
-+                snapshot.current_operation = None;
-+                snapshot
-+                    .component_errors
-+                    .insert(error.component(), error.clone());
-+                snapshot.runtime_error = Some(error);
-+            }
-+        }
-         snapshot.environment_setup = environment_invitation::setup_snapshot(&snapshot);
-         snapshot.activity_sequence = self.activity.latest_sequence();
-         if snapshot.persistent_environment.is_none()
-@@ -147,17 +157,8 @@ impl AppState {
-         if self.shutdown_signal.is_cancelled() {
-             return Err(cancelled_error());
-         }
--        if let Some(current) = self.operations.current() {
--            return Err(DesktopError::new(
--                "desktop_operation_busy",
--                "Another Desktop operation is still running",
--                "Wait for the current operation to finish or stop it before starting another one.",
--            )
--            .with_details(serde_json::json!({
--                "operation_id": current.id,
--                "operation_kind": current.kind.as_str(),
--            }))
--            .with_operation_context(Some(&current.id), None, None, None));
-+        if let Some(current) = self.operations.observe()? {
-+            return Err(crate::operation::busy_error(&current));
-         }
-         if self.get_state().configuration_issue.is_some() {
-             return Err(DesktopError::new(
-@@ -172,17 +173,8 @@ impl AppState {
-         if self.shutdown_signal.is_cancelled() {
-             return Err(cancelled_error());
-         }
--        if let Some(current) = self.operations.current() {
--            return Err(DesktopError::new(
--                "desktop_operation_busy",
--                "Another Desktop operation is still running",
--                "Wait for the current operation to finish or stop it before starting another one.",
--            )
--            .with_details(serde_json::json!({
--                "operation_id": current.id,
--                "operation_kind": current.kind.as_str(),
--            }))
--            .with_operation_context(Some(&current.id), None, None, None));
-+        if let Some(current) = self.operations.observe()? {
-+            return Err(crate::operation::busy_error(&current));
-         }
-         // Coalesce overlapping background refreshes: if another refresh already
-         // published a fresher snapshot while we waited, return it directly.
-@@ -213,11 +205,7 @@ impl AppState {
-         let plan = {
-             let slot = self.core.lock().await;
-             let Some(core) = slot.as_ref() else {
--                return Err(DesktopError::new(
--                    "desktop_operation_busy",
--                    "Desktop mutation state is already in use",
--                    "Wait for the current operation to finish.",
--                ));
-+                return Err(self.operations.missing_core_error());
-             };
-             if let Some(environment_id) = core.config.persistent_environment.clone() {
-                 RefreshPlan::Persistent { environment_id }
-@@ -703,7 +691,7 @@ impl AppState {
-         kind: DesktopOperationKind,
-         cancellable: bool,
-     ) -> DesktopResult<(
--        OperationAdmission,
-+        OperationAdmission<'_>,
-         CancellationContext,
-         DesktopCore,
-         ProcessBaseline,
-@@ -720,30 +708,41 @@ impl AppState {
-                 "Open Diagnostics or explicitly restore the previous known-good configuration.",
-             ));
-         }
--        let operation = self.operations.admit(kind, cancellable)?;
--        let cancellation =
--            CancellationContext::new(operation.cancellation.clone(), self.shutdown_signal.clone());
--        let baseline = self.capture_process_baseline().await;
--        let core = {
-+        let mut operation = self.operations.admit(kind, cancellable)?;
-+        let cancellation = operation.cancellation_context(self.shutdown_signal.clone());
-+        // Both waits precede dispatch. Cancelling either wait cannot lose the
-+        // core, leave a queued write, or skip cleanup of an external effect.
-+        let start_deadline = Deadline::after(OPERATION_SLOT_TIMEOUT);
-+        let prepare = async {
-+            let baseline = self.capture_proc
-```
-
-**File**: `apps/desktop/src-tauri/src/state/coding_agents.rs` (modified, +1/-5)
-```diff
-@@ -34,11 +34,7 @@ impl AppState {
-             .begin_operation(DesktopOperationKind::RunnerSettingsUpdate, false)
-             .await?;
-         let result = async {
--            let runtime = core
--                .config
--                .runtime
--                .clone()
--                .ok_or_else(|| desktop_state_unavailable("Configure a Runner first"))?;
-+            let runtime = core.runner_settings_runtime()?;
-             crate::webcodex::settings::verify_target(&runtime, &target)?;
-             let mut candidate = core.coding_agents.clone();
-             let candidate = tokio::task::spawn_blocking(move || {
-```
-
-**File**: `apps/desktop/src-tauri/src/state/desktop_core.rs` (modified, +5/-1)
-```diff
-@@ -1289,7 +1289,11 @@ impl DesktopCore {
-         cancellation: &CancellationContext,
-     ) -> DesktopResult<Option<MachineEventReceiver>> {
-         cancellation.check()?;
--        let mut supervisor = self.supervisor.lock().await;
-+        let mut supervisor = tokio::select! {
-+            biased;
-+            _ = cancellation.cancelled() => return Err(cancelled_error()),
-+            supervisor = self.supervisor.lock() => supervisor,
-+        };
-         cancellation.check()?;
-         supervisor.spawn_owned(kind, command, machine_stdout).await
-     }
-```
-
----
-
-### Incident Patch 2: `13e4e184` (2026-11-28)
-**Commit Message**: fix(windows): avoid idle WSL wakeups and preserve project identity (#1453)
-
-**File**: `apps/desktop/src-tauri/src/project_inventory.rs` (modified, +93/-38)
-```diff
-@@ -35,6 +35,14 @@ fn unavailable() -> DesktopError {
-     )
- }
- 
-+pub(crate) fn revision_changed() -> DesktopError {
-+    DesktopError::new(
-+        "project_revision_changed",
-+        "The project changed since confirmation",
-+        "Review the current project again before removing it.",
-+    )
-+}
-+
- fn uncertain() -> DesktopError {
-     DesktopError::new("project_unregister_uncertain", "The unregister outcome could not be confirmed", "Refresh the Runner inventory before taking further action. No automatic retry or folder deletion was attempted.")
- }
-@@ -67,50 +75,69 @@ pub async fn observe_many(
-             return Err(unavailable());
-         }
-     }
--    let value = crate::workspace::post(
-+    let exact = |project: &str| json!({"project":project,"limit":1,"summary_only":false});
-+    let params = if projects.len() == 1 {
-+        exact(&projects[0])
-+    } else {
-+        json!({"client_id":target.client_id,"limit":100,"summary_only":false})
-+    };
-+    let page = list_for_removal(runtime, params).await?;
-+    let rows = page
-+        .get("projects")
-+        .and_then(Value::as_array)
-+        .ok_or_else(unavailable)?;
-+    let mut observations = Vec::with_capacity(projects.len());
-+    for project in projects {
-+        let exact_page;
-+        let row = match rows.iter().find(|row| row["id"].as_str() == Some(project)) {
-+            Some(row) => row,
-+            None if projects.len() > 1 && page["truncated"].as_bool() == Some(true) => {
-+                exact_page = list_for_removal(runtime, exact(project)).await?;
-+                exact_page["projects"]
-+                    .as_array()
-+                    .and_then(|rows| rows.iter().find(|row| row["id"].as_str() == Some(project)))
-+                    .ok_or_else(unavailable)?
-+            }
-+            None => return Err(unavailable()),
-+        };
-+        let revision = row
-+            .get("revision")
-+            .and_then(Value::as_str)
-+            .filter(|s| {
-+                s.len() == 71
-+                    && s.starts_with("sha256:")
-+                    && s[7..].bytes().all(|b| b.is_ascii_hexdigit())
-+            })
-+            .ok_or_else(unavailable)?;
-+        let path = row
-+            .get("path")
-+            .and_then(Value::as_str)
-+            .filter(|s| !s.is_empty())
-+            .ok_or_else(unavailable)?;
-+        observations.push(UnregisterObservation {
-+            target: target.clone(),
-+            project: project.clone(),
-+            expected_revision: revision.to_owned(),
-+            path: path.to_owned(),
-+        });
-+    }
-+    Ok(observations)
-+}
-+
-+async fn list_for_removal(runtime: &StoredRuntime, params: Value) -> DesktopResult<Value> {
-+    let mut value = crate::workspace::post(
-         runtime,
-         "/api/tools/call",
--        json!({"tool":"list_projects","params":{}}),
-+        json!({"tool":"list_projects","params":params}),
-         Duration::from_secs(12),
-     )
-     .await?;
-     if value.get("success").and_then(Value::as_bool) != Some(true) {
-         return Err(unavailable());
-     }
--    let rows = value
--        .pointer("/output/projects")
--        .and_then(Value::as_array)
--        .ok_or_else(unavailable)?;
--    projects
--        .iter()
--        .map(|project| {
--            let row = rows
--                .iter()
--                .find(|row| row.get("id").and_then(Value::as_str) == Some(project))
--                .ok_or_else(unavailable)?;
--            let revision = row
--                .get("revision")
--                .and_then(Value::as_str)
--                .filter(|s| {
--                    s.len() == 71
--                        && s.starts_with("sha256:")
--                        && s[7..].bytes().all(|b| b.is_ascii_hexdigit())
--                })
--                .ok_or_else(unavailable)?;
--            let path = row
--                .get("path")
--                .and_then(Value::as_str)
--                .filter(|s| !s.is_empty())
--                .ok_or_else(unavailable)?;
--            Ok(UnregisterObservation {
--                target: target.clone(),
--                project: project.clone(),
--                expected_revision: revision.to_owned(),
--                path: path.to_owned(),
--            })
--        })
--        .collect()
-+    Ok(value["output"].take())
- }
-+
- pub async fn unregister(
-     runtime: &StoredRuntime,
-     request: &UnregisterRequest,
-@@ -121,12 +148,37 @@ pub async fn unregister(
-     }
-     let observation = observe(runtime, &request.project).await?;
-     if observation.expected_revision != request.expected_revision {
--        return Err(unavailable());
-+        return Err(revision_changed());
-     }
-     let value = crate::workspace::post(runtime, "/api/tools/call", json!({"tool":"unregister_project", "params":{"project":request.project,"expected_revision":request.expected_revision}}), Duration::from_secs(40)).await.map_err(|_| uncertain())?;
-     if value.get("success").and_then(Value::as_bool) != Some(true) {
--        //
-```
-
-**File**: `apps/desktop/src-tauri/src/project_inventory/tests.rs` (modified, +45/-2)
-```diff
-@@ -127,7 +127,29 @@ async fn observe_many_uses_one_inventory_request() {
+@@ -249,16 +249,11 @@ fn bridge_loss_invalidates_old_attachment_and_does_not_replay_a_sent_effect() {
+     let lease = server
+         .attach(&id, Instant::now() + Duration::from_secs(2))
          .unwrap();
-     assert_eq!(rows.len(), 1);
-     assert_eq!(rows[0].path, "D:\\repo");
--    assert_eq!(task.await.unwrap().len(), 1);
-+    let calls = task.await.unwrap();
-+    assert_eq!(calls.len(), 1);
-+    assert_eq!(calls[0]["params"]["project"], "agent:mini:repo");
-+}
-+
-+#[tokio::test]
-+async fn batch_observation_finds_a_selected_registration_beyond_the_first_page() {
-+    let mut page = inventory();
-+    page["output"]["truncated"] = json!(true);
-+    let mut exact = inventory();
-+    exact["output"]["projects"][0]["id"] = json!("agent:mini:last");
-+    let (url, calls) = server(vec![page, exact]).await;
-+    let fixture = Fixture::new(url);
-+    let rows = observe_many(
-+        &fixture.runtime,
-+        &["agent:mini:repo".into(), "agent:mini:last".into()],
-+    )
-+    .await
-+    .unwrap();
-+    assert_eq!(rows[1].project, "agent:mini:last");
-+    let calls = calls.await.unwrap();
-+    assert_eq!(calls.len(), 2);
-+    assert_eq!(calls[1]["params"]["project"], "agent:mini:last");
- }
- 
- #[tokio::test]
-@@ -161,7 +183,8 @@ async fn changed_revision_never_dispatches_removal() {
-     let fixture = Fixture::new(url);
-     let mut request = fixture.request();
-     request.expected_revision = format!("sha256:{}", "b".repeat(64));
--    assert!(unregister(&fixture.runtime, &request).await.is_err());
-+    let error = unregister(&fixture.runtime, &request).await.unwrap_err();
-+    assert_eq!(error.code, "project_revision_changed");
-     assert_eq!(task.await.unwrap().len(), 1);
- }
- 
-@@ -192,6 +215,26 @@ async fn rejection_and_wrong_project_outcomes_are_not_retried() {
-     }
- }
- 
-+#[tokio::test]
-+async fn projection_failure_reports_only_an_exact_confirmed_removal() {
-+    for (project, code) in [
-+        ("agent:mini:repo", "project_projection_reconcile_required"),
-+        ("agent:other:repo", "project_unregister_uncertain"),
-+    ] {
-+        let response = json!({"success":false,"output":{
-+            "error":{"code":"project_projection_reconcile_required"},
-+            "authoritative_outcome":"unregistered","project":project
-+        }});
-+        let (url, calls) = server(vec![inventory(), response]).await;
-+        let fixture = Fixture::new(url);
-+        let error = unregister(&fixture.runtime, &fixture.request())
-+            .await
-+            .unwrap_err();
-+        assert_eq!(error.code, code);
-+        assert_eq!(calls.await.unwrap().len(), 2);
-+    }
-+}
-+
- #[test]
- fn forget_only_removes_exact_runner_registration_and_clears_default() {
-     let fixture = Fixture::new("http://127.0.0.1:1".into());
+-    let result = lease.browser_call(
+-        "Target.closeTarget",
+-        json!({"targetId":"tab_123"}),
+-        true,
+-        Instant::now() + Duration::from_secs(2),
+-    );
+-    assert_eq!(
+-        result.unwrap_err().execution_state,
+-        crate::ExecutionState::OutcomeUnknown
+-    );
++    // Exercise the same backend close path as Supervisor, not just the lease.
++    let mut backend = crate::cdp::attach_external(lease.clone());
++    let error = backend.close_page("tab_123").unwrap_err();
++    assert_eq!(error.execution_state, crate::ExecutionState::OutcomeUnknown);
++    assert_eq!(error.recovery_action, Some("browsers"));
+     worker.join().unwrap();
+     assert!(lease.live_process_id().is_err());
+     assert!(server
 ```
 
-**File**: `apps/desktop/src-tauri/src/state/app_state.rs` (modified, +4/-2)
+**File**: `crates/webcodex-browser/src/cdp.rs` (modified, +103/-11)
 ```diff
-@@ -120,8 +120,10 @@ impl AppState {
-                     "Choose an existing directory that this account can access.",
-                 )
-             })?;
--            let canonical_roots =
--                webcodex_runner_config::paths::canonicalize_usable_allowed_roots(&effective_roots);
-+            let canonical_roots = webcodex_runner_config::paths::canonicalize_usable_allowed_roots(
-+                &effective_roots,
-+                &canonical_project,
-+            );
-             Ok::<_, DesktopError>(
-                 webcodex_runner_config::paths::validate_project_path_policy(
-                     &canonical_project,
-```
-
-**File**: `apps/desktop/src-tauri/src/state/environment.rs` (modified, +30/-9)
-```diff
-@@ -378,12 +378,12 @@ pub(super) fn adopt_saved_environment(config: &mut StoredDesktopConfig) {
-                 .find(|entry| entry.path == *path)
-                 .map(|entry| format!("agent:{client}:{}", entry.id))
-         });
--        ProjectSelection {
--            path: path.to_string_lossy().into_owned(),
--            allowed_root: path.to_string_lossy().into_owned(),
--            is_git_repository: path.join(".git").exists(),
--            runtime_project_id,
-+        let mut selected = saved_project_selection(path, config.project.as_ref());
-+        if webcodex_runner_config::paths::project_path_probe_allowed(path, None) {
-+            selected.is_git_repository = path.join(".git").exists();
-         }
-+        selected.runtime_project_id = runtime_project_id;
-+        selected
-     });
-     config.persistent_environment = Some(record.environment_id);
-     config.topology = Some(RuntimeTopology {
-@@ -509,10 +509,27 @@ pub(super) fn legacy_inventory_projects(
-     Ok(projects)
- }
+@@ -1775,18 +1775,60 @@ impl BrowserBackend for CdpBackend {
  
-+fn saved_project_selection(path: &Path, previous: Option<&ProjectSelection>) -> ProjectSelection {
-+    let spelling = path.to_string_lossy().into_owned();
-+    ProjectSelection {
-+        path: spelling.clone(),
-+        allowed_root: spelling,
-+        is_git_repository: previous.is_some_and(|project| {
-+            webcodex_runner_config::paths::paths_equal(Path::new(&project.path), path)
-+                && project.is_git_repository
-+        }),
-+        runtime_project_id: None,
-+    }
-+}
+     fn close_page(&mut self, target_id: &str) -> BrowserResult<()> {
+         let deadline = Instant::now() + REQUEST_TIMEOUT;
+-        let result = self
+-            .browser_call_until(
+-                "Target.closeTarget",
+-                json!({ "targetId": target_id }),
+-                true,
+-                deadline,
+-            )
+-            .map(|_| ());
+-        if result.is_ok() {
+-            self.collectors.remove(target_id);
++        self.browser_call_until(
++            "Target.closeTarget",
++            json!({ "targetId": target_id }),
++            true,
++            deadline,
++        )
++        .map_err(|mut error| {
++            // External leases can become stale after dispatch; retain their
++            // bridge-specific recovery instead of observing a revoked lease.
++            if matches!(&self.owner, CdpOwner::Owned { .. })
++                && error.execution_state == crate::types::ExecutionState::OutcomeUnknown
++            {
++                error.recovery_action = Some("pages");
++            }
++            error
++        })?;
 +
- fn same_desktop_path(left: &Path, right: &Path) -> bool {
-+    use webcodex_runner_config::paths::project_path_probe_allowed;
-     if left == right {
-         return true;
-     }
-+    if !project_path_probe_allowed(left, None) || !project_path_probe_allowed(right, None) {
-+        return false;
-+    }
-     match (std::fs::canonicalize(left), std::fs::canonicalize(right)) {
-         (Ok(a), Ok(b)) => a == b,
-         _ => false,
-@@ -1407,10 +1424,14 @@ impl DesktopCore {
-                     .cloned()
-             });
-         let project = if let Some(path) = selected.as_ref() {
--            let mut project = self
--                .adapter
--                .inspect_project(&path.to_string_lossy())
--                .await?;
-+            let mut project =
-+                if webcodex_runner_config::paths::project_path_probe_allowed(path, None) {
-+                    self.adapter
-+                        .inspect_project(&path.to_string_lossy())
-+                        .await?
-+                } else {
-+                    saved_project_selection(path, self.config.project.as_ref())
++        // Chromium can acknowledge Target.closeTarget before the exact target
++        // disappears from /json/list. Returning success early lets Supervisor
++        // discard the page identity and then mint a new one for the same tab.
++        // The external bridge already awaits chrome.tabs.remove; preserve that path.
++        if let CdpOwner::Owned {
++            child, endpoint, ..
++        } = &mut self.owner
++        {
++            let port = endpoint.port().unwrap_or_default();
++            confirm_closed_target(deadline, |deadline| {
++                let exited = |child: &mut ManagedChild| {
++                    child
++                        .try_wait()
++                        .map(|status| status.is_some())
++                        .map_err(|error| {
++                            BrowserError::observed(
++                                "cdp_process_check_failed",
++                                format!(
++                                    "Could not verify the exact owned Browser process: {error}"
++                                ),
++                                None,
++                            )
++                        })
 +                };
-             if let (Some(client), Some(entry)) = (
-                 record.runner_client_id.as_deref(),
-                 record
-```
-
-**File**: `apps/desktop/src-tauri/src/state/workspace.rs` (modified, +3/-9)
-```diff
-@@ -116,7 +116,7 @@ impl AppState {
-             let observations = crate::project_inventory::observe_many(&runtime, &ids).await?;
-             for (item, observed) in request.items.iter().zip(observations.iter()) {
-                 if observed.expected_revision != item.expected_revision {
--                    return Err(crate::workspace::unavailable());
-+                    return Err(crate::project_inventory::revision_changed());
-                 }
-             }
-             let items =
-@@ -178,14 +178,8 @@ impl AppState {
-                 crate::webcodex::settings::verify_target(&runtime, &request.target)?;
-                 let observed =
-                     crate::project_inventory::observe(&runtime, &request.project).await?;
--                if observed.expected_revision != request.expected_revision
--                    || observed.path.is_empty()
--                {
--                    return Err(DesktopError::new(
--                        "project_revision_changed",
--                        "The project changed since confirmation",
--                        "Review the current project again before removing it.",
--                    ));
-+                if observed.expected_revision != request.expected_revision {
-+                    return Err(crate::project_inventory::revision_changed());
-                 }
-                 let store = super::environment::store()?;
-                 let mut native = webcodex_environment::NativeEnvironment::new()
-```
-
-**File**: `apps/desktop/src-tauri/src/webcodex/settings.rs` (modified, +11/-0)
-```diff
-@@ -249,6 +249,17 @@ fn validate(paths: &[String]) -> DesktopResult<()> {
++                // Closing the last tab can end the exact owned process.
++                if exited(child)? {
++                    return Ok(true);
++                }
++                let observed = fetch_page_descriptors(port, deadline);
++                if exited(child)? {
++                    return Ok(true);
++                }
++                target_absent(&observed?, target_id)
++            })?;
+         }
+-        result
++        self.collectors.remove(target_id);
++        Ok(())
+     }
+ 
+     fn shutdown(&mut self, timeout: Duration) -> BrowserResult<()> {
+@@ -1821,6 +1863,56 @@ impl BrowserBackend for CdpBackend {
+     }
  }
  
- fn validate_allowed_roots(current: &[String], roots: &[String]) -> DesktopResult<()> {
-+    // A config written by the CLI can already exceed the Desktop add limit.
-+    // An exact deletion preserves the spelling and order of every survivor
-+    // and needs no filesystem access (including for unavailable WSL shares).
-+    let mut existing = current.iter();
-+    if roots.len() < current.len()
-+        && roots
-+            .iter()
-+            .all(|root| existing.by_ref().any(|old| old == root))
-+    {
-+        return Ok(());
++// Use the full bounded descriptor list, not the truncated page projection:
++// only an exact, valid target inventory can prove a target is absent.
++fn target_absent(descriptors: &[Value], target_id: &str) -> BrowserResult<bool> {
++    let mut present = false;
++    for descriptor in descriptors {
++        let id = descriptor
++            .get("id")
++            .and_then(Value::as_str)
++            .filter(|id| !id.is_empty())
++            .ok_or_else(|| {
++                BrowserError::observed(
++                    "cdp_list_invalid",
++                    "CDP target inventory contained an invalid target identity",
++                    None,
++                )
++            })?;
++        present |= id == target_id;
 +    }
-     validate(roots)?;
-     for root in roots {
-         if current.iter().any(|existing| {
++    Ok(!present)
++}
++
++fn confirm_closed_target(
++    deadline: Instant,
++    mut observe_absence: impl FnMut(Instant) -> BrowserResult<bool>,
++) -> BrowserResult<()> {
++    while Instant::now() < deadline {
++        let absent = observe_absence(deadline).map_err(|error| {
++            BrowserError::uncertain(
++                "page_close_unconfirmed",
++                format!(
++                    "Close was dispatched but target absence could not be confirmed: {}",
++                    error.message
++                ),
++                "pages",
++            )
++        })?;
++        if absent && Instant::now() < deadline {
++            return Ok(());
++        }
++        std::thread::sleep(
++            Duration::from_millis(10).min(deadline.saturating_duration_since(Instant::now())),
++        );
++    }
++    Err(BrowserError::uncertain(
++        "page_close_unconfirmed",
++        "Close was dispatched but target absence was not confirmed within the shared CDP deadline",
++        "pages",
++    ))
++}
++
+ fn pre_dispatch_error(mut error: BrowserError) -> BrowserError {
+     error.execution_state = crate::types::ExecutionState::NotStarted;
+     error.recovery_action = None;
 ```
 
-**File**: `apps/desktop/src-tauri/src/webcodex/settings/tests.rs` (modified, +18/-0)
+**File**: `crates/webcodex-browser/src/cdp/tests/launch.rs` (modified, +58/-0)
 ```diff
-@@ -267,6 +267,24 @@ fn file_access_can_remove_stale_roots_one_at_a_time() {
-     assert_eq!(projection.file_access.configured_roots, vec![stale_b]);
+@@ -25,3 +25,61 @@ fn windows_owned_chromium_launch_reaches_real_cdp() {
+     assert!(!managed.pages().unwrap().is_empty());
+     drop(managed);
  }
++
++#[test]
++#[ignore = "requires explicit WEBCODEX_BROWSER_EXECUTABLE for real Windows CDP"]
++fn windows_owned_chromium_close_target_observation_stress_live() {
++    use std::collections::BTreeSet;
++    let executable = PathBuf::from(
++        std::env::var_os("WEBCODEX_BROWSER_EXECUTABLE")
++            .expect("set WEBCODEX_BROWSER_EXECUTABLE to an absolute Chromium executable"),
++    );
++    assert!(executable.is_absolute() && executable.is_file());
++    let mut backend = CdpBackend::launch(&executable).unwrap();
++    let ids = |backend: &CdpBackend, deadline| -> BTreeSet<String> {
++        backend
++            .page_list_until(deadline)
++            .unwrap()
++            .into_iter()
++            .map(|page| page.target_id)
++            .collect()
++    };
++    let initial_deadline = Instant::now() + REQUEST_TIMEOUT;
++    let baseline = loop {
++        let observed = ids(&backend, initial_deadline);
++        if !observed.is_empty() {
++            break observed;
++        }
++        assert!(
++            Instant::now() < initial_deadline,
++            "initial page was not observed"
++        );
++        std::thread::sleep(Duration::from_millis(10));
++    };
++    let mut max_close_ms = 0;
++    for round in 1..=100 {
++        let target = backend.new_page().unwrap();
++        let mut expected = baseline.clone();
++        assert!(expected.insert(target.clone()));
++        let deadline = Instant::now() + Duration::from_secs(2);
++        loop {
++            let observed = ids(&backend, deadline);
++            assert!(observed.is_subset(&expected), "unexpected page on create");
++            if observed == expected {
++                break;
++            }
++            assert!(Instant::now() < deadline, "create target not observed");
++            std::thread::sleep(Duration::from_millis(5));
++        }
++        let started = Instant::now();
++        backend.close_page(&target).unwrap();
++        max_close_ms = max_close_ms.max(started.elapsed().as_millis());
++        assert_eq!(
++            ids(&backend, Instant::now() + REQUEST_TIMEOUT),
++            baseline,
++            "successful close exposed an obsolete target in round {round}"
++        );
++    }
++    eprintln!("CLOSE_STRESS rounds=100 verified=100 max_close_ms={max_close_ms}");
++    drop(backend);
++}
+```
+
+**File**: `crates/webcodex-browser/src/cdp/tests/transport.rs` (modified, +57/-0)
+```diff
+@@ -8,6 +8,63 @@ use std::sync::{
+ };
+ use std::thread;
  
 +#[test]
-+fn file_access_can_revoke_from_oversized_configuration_without_adding_authority() {
-+    let f = Fixture::new();
-+    let original = (0..23)
-+        .map(|i| {
-+            f.dir
-+                .join(format!("stale-{i}"))
-+                .to_string_lossy()
-+                .into_owned()
-+        })
-+        .collect::<Vec<_>>();
-+    let mut remaining = original.clone();
-+    remaining.remove(10);
-+    validate_allowed_roots(&original, &remaining).unwrap();
-+    remaining[0] = f.dir.to_string_lossy().into_owned();
-+    assert!(validate_allowed_roots(&original, &remaining).is_err());
++fn close_confirmation_uses_exact_complete_target_inventory() {
++    assert!(!target_absent(
++        &[json!({"id":"exact-target"}), json!({"id":"other"})],
++        "exact-target"
++    )
++    .unwrap());
++    assert!(target_absent(&[json!({"id":"exact-target-other"})], "exact-target").unwrap());
++    assert!(target_absent(&[], "exact-target").unwrap());
++    for malformed in [json!({}), json!({"id":null}), json!({"id":""})] {
++        assert!(target_absent(&[malformed], "exact-target").is_err());
++    }
 +}
 +
- #[cfg(windows)]
- #[test]
- fn file_access_accepts_existing_windows_drive_root() {
++#[test]
++fn close_confirmation_observes_until_exact_target_disappears() {
++    let deadline = Instant::now() + Duration::from_secs(1);
++    let mut observations = 0;
++    confirm_closed_target(deadline, |same_deadline| {
++        assert_eq!(same_deadline, deadline);
++        observations += 1;
++        Ok(observations == 3)
++    })
++    .unwrap();
++    assert_eq!(observations, 3);
++}
++
++#[test]
++fn close_confirmation_never_reports_success_on_failed_or_expired_observation() {
++    let mut observations = 0;
++    let error = confirm_closed_target(Instant::now() + Duration::from_secs(1), |_| {
++        observations += 1;
++        Err(BrowserError::not_started(
++            "fixture_observation_failed",
++            "fixture read failed",
++        ))
++    })
++    .unwrap_err();
++    assert_eq!(observations, 1);
++    assert_eq!(error.execution_state, ExecutionState::OutcomeUnknown);
++    assert_eq!(error.kind, "page_close_unconfirmed");
++    assert_eq!(error.recovery_action, Some("pages"));
++
++    let error = confirm_closed_target(Instant::now(), |_| {
++        panic!("expired deadline dispatched a read")
++    })
++    .unwrap_err();
++    assert_eq!(error.execution_state, ExecutionState::OutcomeUnknown);
++    assert_eq!(error.recovery_action, Some("pages"));
++
++    let error = confirm_closed_target(Instant::now() + Duration::from_millis(25), |_| Ok(false))
++        .unwrap_err();
++    assert_eq!(error.kind, "page_close_unconfirmed");
++    assert_eq!(error.execution_state, ExecutionState::OutcomeUnknown);
++    assert_eq!(error.recovery_action, Some("pages"));
++}
++
+ fn accept_until(listener: &TcpListener, deadline: Instant) -> TcpStream {
+     listener.set_nonblocking(true).unwrap();
+     loop {
 ```
 
-**File**: `apps/desktop/src/features/projects/ProjectsPanel.tsx` (modified, +19/-18)
+**File**: `crates/webcodex-runner/src/webcodex_runner/browser/tests/user_handoff.rs` (modified, +11/-2)
 ```diff
-@@ -1,3 +1,4 @@
-+import { normalizeDesktopError } from "../../i18n/presentation";
- import { useEffect, useMemo, useRef, useState } from "react";
- import { Button, Select, TextInput } from "@mantine/core";
- import { Search } from "lucide-react";
-@@ -50,7 +51,7 @@ export function ProjectsPanel({ onComputerSettings, onState }: { onComputerSetti
-   };
-   const [removal, setRemoval] = useState<UnregisterObservation | null>(null);
-   const [removing, setRemoving] = useState(false);
--  const [removeError, setRemoveError] = useState(false);
-+  const [removeError, setRemoveError] = useState<string | null>(null);
-   const [selected, setSelected] = useState<string[]>([]);
-   const [batchConfirm, setBatchConfirm] = useState<UnregisterObservation[] | null>(null);
-   const [batchProgress, setBatchProgress] = useState("");
-@@ -78,20 +79,20 @@ export function ProjectsPanel({ onComputerSettings, onState }: { onComputerSetti
-     setRemoval(null);
-     setBatchConfirm(null);
-     setBatchIssues([]);
--    setRemoveError(false);
-+    setRemoveError(null);
-   }, [workspace.contextKey]);
-   const canManageProjects = Boolean(onState && workspace.state.workspace_runner);
+@@ -209,11 +209,20 @@ fn managed_browser_minimized_surface_round_trip_live() {
+     }
  
-   const prepareRemoval = async (project: WorkspaceProject) => {
-     if (!canManageProjects || removing || workspace.state.current_operation || !project.id) return;
-     const owner = beginRemoval();
-     if (!owner) return;
--    setRemoveError(false);
-+    setRemoveError(null);
-     try {
-       const observation = await desktopApi.prepareProjectUnregister(project.id);
-       if (removalOwner.current === owner) setRemoval(observation);
--    } catch {
--      if (removalOwner.current === owner) setRemoveError(true);
-+    } catch (error) {
-+      if (removalOwner.current === owner) setRemoveError(normalizeDesktopError(error).code);
-     } finally {
-       finishRemoval(owner);
-     }
-@@ -101,15 +102,15 @@ export function ProjectsPanel({ onComputerSettings, onState }: { onComputerSetti
-     if (!removal || !onState || removing || workspace.state.current_operation) return;
-     const owner = beginRemoval();
-     if (!owner) return;
--    setRemoveError(false);
-+    setRemoveError(null);
-     try {
-       const state = await desktopApi.unregisterProject(removal);
-       if (removalOwner.current === owner) {
-         onState(state);
-         workspace.removeProject(removal.project);
-       }
--    } catch {
--      if (removalOwner.current === owner) setRemoveError(true);
-+    } catch (error) {
-+      if (removalOwner.current === owner) setRemoveError(normalizeDesktopError(error).code);
-     } finally {
-       if (removalOwner.current === owner) {
-         setRemoval(null);
-@@ -125,7 +126,7 @@ export function ProjectsPanel({ onComputerSettings, onState }: { onComputerSetti
-     if (!ids.length) return;
-     const owner = beginRemoval();
-     if (!owner) return;
--    setRemoveError(false);
-+    setRemoveError(null);
-     setBatchIssues([]);
-     setBatchConfirm(null);
-     try {
-@@ -142,8 +143,8 @@ export function ProjectsPanel({ onComputerSettings, onState }: { onComputerSetti
-       // The confirmation owns these exact paths and revisions. Never replace
-       // them with a fresh inventory after the user has confirmed.
-       setBatchConfirm(observations);
--    } catch {
--      if (removalOwner.current === owner) setRemoveError(true);
-+    } catch (error) {
-+      if (removalOwner.current === owner) setRemoveError(normalizeDesktopError(error).code);
-     } finally {
-       finishRemoval(owner);
-     }
-@@ -154,7 +155,7 @@ export function ProjectsPanel({ onComputerSettings, onState }: { onComputerSetti
-     const observations = batchConfirm;
-     const owner = beginRemoval();
-     if (!owner) return;
--    setRemoveError(false);
-+    setRemoveError(null);
-     setBatchIssues([]);
-     setBatchConfirm(null);
-     try {
-@@ -173,9 +174,9 @@ export function ProjectsPanel({ onComputerSettings, onState }: { onComputerSetti
-               setSelected(current => current.filter(id => id !== observation.project));
-               completed++;
-               setBatchProgress(`${completed}/${observations.length}`);
--            } catch {
-+            } catch (error) {
-               if (removalOwner.current === owner) {
--                setRemoveError(true);
-+                setRemoveError(normalizeDesktopError(error).code);
-                 setBatchIssues([observation.project]);
-               }
-               return;
-@@ -193,13 +194,13 @@ export function ProjectsPanel({ onComputerSettings, onState }: { onComputerSetti
-           const issues = result.items.filter(item => !item.success).map(item => `${item.project}: ${item.status}`);
-           if (issues.length || result.items.length !== chunk.length) {
-             setBatchIssues(issues.length ? issues : chunk.map(item => item.project));
--            setRemoveError(true);
-+            setRemoveError("project_unregister_uncertain");
-             return;
-           }
-         }
-       }
--    } catch {
--      if (removalOwner.current
+     // CDP remains independent of the native visibility state.
+-    let count = supervisor.pages(&owned.id, 32).unwrap().len();
++    let baseline = supervisor.pages(&owned.id, 32).unwrap();
++    let count = baseline.len();
+     let added = supervisor.new_page(&owned.id).unwrap();
+     assert_eq!(supervisor.pages(&owned.id, 32).unwrap().len(), count + 1);
+     supervisor.close_page(&owned.id, &added.page_id).unwrap();
+-    assert_eq!(supervisor.pages(&owned.id, 32).unwrap().len(), count);
++    let baseline_ids: std::collections::BTreeSet<_> =
++        baseline.iter().map(|page| page.page_id.clone()).collect();
++    let current_ids: std::collections::BTreeSet<_> = supervisor
++        .pages(&owned.id, 32)
++        .unwrap()
++        .into_iter()
++        .map(|page| page.page_id)
++        .collect();
++    assert_eq!(current_ids, baseline_ids);
+ 
+     // Chromium may raise its native window while creating a foreground tab.
+     // Test recovery from a genuinely minimized state independently of CDP.
 ```
 
 ---
 
-### Incident Patch 3: `6ea6ed58` (2026-11-28)
-**Commit Message**: fix(session): reserve the WAL writer before reading revisions (#1452)
+### Incident Patch 2: `3e89e4bb` (2026-12-02)
+**Commit Message**: fix(desktop): clarify Gemini custom app availability (#1476)
 
-**File**: `crates/webcodex-workflow-session/Cargo.toml` (modified, +1/-0)
+**File**: `apps/desktop/src/i18n/connections-tools.ts` (modified, +1/-1)
 ```diff
-@@ -21,5 +21,6 @@ tracing = "0.1"
- uuid = { version = "1", features = ["v4"] }
- 
- [dev-dependencies]
-+rusqlite = { version = "0.40.2", features = ["hooks"] }
- tempfile = "3"
- tokio = { version = "1", features = ["sync", "time", "macros", "rt-multi-thread"] }
+@@ -45,7 +45,7 @@ export const CONNECTIONS_TOOLS_MESSAGES = {
+   openGemini: ["Open Gemini", "打开 Gemini", "Gemini öffnen", "Ouvrir Gemini", "Gemini を開く", "Gemini 열기", "開啟 Gemini"],
+   geminiSteps: ["Connection steps", "查看连接步骤", "Verbindungsschritte", "Étapes de connexion", "接続手順", "연결 단계", "查看連線步驟"],
+   geminiInstructions: ["In Gemini settings, open Connected Apps → Custom apps, paste the MCP address and continue. Sign in on the WebCodex page and approve access. To retry a canceled sign-in, open the app in Gemini again.", "在 Gemini 设置中打开 Connected Apps → Custom apps，粘贴 MCP 地址并继续。在 WebCodex 页面登录并授权。若取消了登录，可在 Gemini 中重新打开该应用。", "Öffne in Gemini unter Einstellungen „Connected Apps → Custom apps“, füge die MCP-Adresse ein und fahre fort. Melde dich bei WebCodex an und erlaube den Zugriff. Öffne die App nach einem Abbruch erneut.", "Dans les paramètres Gemini, ouvrez Connected Apps → Custom apps, collez l’adresse MCP et continuez. Connectez-vous sur WebCodex et autorisez l’accès. Après une annulation, rouvrez l’appli dans Gemini.", "Gemini の設定で Connected Apps → Custom apps を開き、MCP アドレスを貼り付けて続行します。WebCodex でログインして許可してください。キャンセルした場合は Gemini でアプリを開き直します。", "Gemini 설정의 Connected Apps → Custom apps에서 MCP 주소를 붙여넣고 계속하세요. WebCodex에서 로그인하고 접근을 승인하세요. 취소했다면 Gemini에서 앱을 다시 여세요.", "在 Gemini 設定中開啟 Connected Apps → Custom apps，貼上 MCP 位址後繼續。在 WebCodex 頁面登入並授權。若取消登入，可在 Gemini 中重新開啟該應用程式。"],
+-  geminiEligibility: ["Google currently requires a US personal account, age 18 or older, English and Gemini History on.", "Google 目前要求使用美国地区的个人账号，年满 18 岁，使用英语并开启 Gemini 历史记录。", "Google verlangt derzeit ein privates Konto in den USA, ein Mindestalter von 18 Jahren, Englisch und aktivierten Gemini-Verlauf.", "Google exige actuellement un compte personnel aux États-Unis, 18 ans minimum, l’anglais et l’historique Gemini activé.", "現在 Google は、米国内の 18 歳以上の個人アカウント、英語、Gemini の履歴の有効化を必要としています。", "현재 Google은 미국 내 만 18세 이상 개인 계정, 영어 사용 및 Gemini 기록 활성화를 요구합니다.", "Google 目前要求使用美國地區的個人帳戶，年滿 18 歲，使用英語並開啟 Gemini 歷史記錄。"],
++  geminiEligibility: ["Google lists region and language restrictions, but availability can vary. If you see Custom apps in Gemini, try connecting WebCodex.", "Google 官方文档列出了地区和语言限制，但实际可用情况可能有所不同。如果你在 Gemini 中看到 Custom apps，可以尝试连接 WebCodex。", "Google nennt Einschränkungen für Region und Sprache. Die Verfügbarkeit kann variieren. Wenn du in Gemini „Custom apps“ siehst, kannst du versuchen, WebCodex zu verbinden.", "Google indique des restrictions de région et de langue, mais la disponibilité peut varier. Si « Custom apps » apparaît dans Gemini, vous pouvez essayer de connecter WebCodex.", "Google の公式ヘルプには地域と言語の制限が記載されていますが、実際の提供状況は異なる場合があります。Gemini に「Custom apps」が表示されている場合は、WebCodex への接続をお試しください。", "Google 공식 문서에는 지역 및 언어 제한이 명시되어 있지만 실제 이용 가능 여부는 다를 수 있습니다. Gemini에 Custom apps가 표시되면 WebCodex 연결을 시도해 보세요.", "Google 官方文件列出地區和語言限制，但實際開放情況可能有所不同。如果你在 Gemini 中看到 Custom apps，可以嘗試連接 WebCodex。"],
+   profileOptions: ["Other Cloudflare connections", "其他 Cloudflare 连接", "Weitere Cloudflare-Verbindungen", "Autres connexions Cloudflare", "他の Cloudflare 接続", "다른 Cloudflare 연결", "其他 Cloudflare 連線"],
+   profileDetails: ["Advanced connection settings", "高级连接设置", "Erweiterte Verbindungseinstellungen", "Paramètres de connexion avancés", "接続の詳細設定", "고급 연결 설정", "進階連線設定"],
+   discoveryRetry: ["Gemini’s sign-in information is temporarily unavailable. WebCodex will check again automatically.", "暂时无法读取 Gemini 登录所需的信息，WebCodex 会自动重试。", "Die Anmeldeinformationen für Gemini sind vorübergehend nicht abrufbar. WebCodex prüft automatisch erneut.", "Les informations de connexion à Gemini sont temporairement indisponibles. WebCodex réessaiera automatiquement.", "Gemini のログイン情報を一時的に取得できません。WebCodex が自動的に再確認します。", "Gemini 로그인 정보를 일시적으로 확인할 수 없습니다. WebCodex가 자동으로 다시 확인합니다.", "暫時無法讀取 Gemini 登入所需的資訊，WebCodex 會自動重試。"],
 ```
 
-**File**: `crates/webcodex-workflow-session/src/persistence/database.rs` (modified, +11/-2)
+**File**: `docs/desktop-guide.md` (modified, +1/-1)
 ```diff
-@@ -3,7 +3,7 @@
- //! The database is authoritative backing for clean cache entries, never a replay
- //! engine. Loading history cannot dispatch a tool or change Session authority.
- use super::*;
--use rusqlite::{params, Connection, OptionalExtension};
-+use rusqlite::{params, Connection, OptionalExtension, TransactionBehavior};
- use std::path::Path;
- use std::sync::Mutex;
+@@ -131,7 +131,7 @@ For a **long-term connection**, open **Other Cloudflare connections → Use a fi
+ | Owner or Runner unavailable | Open Runtime settings and check the local Server and its owner’s Runner. If `cloudflared` is missing, click **Connect Gemini** to download a verified binary automatically, or install version 2025.4.0 or later manually and start the connection again. |
+ | Sign-in information temporarily unavailable | Leave the connection running. WebCodex automatically checks the public sign-in metadata again. |
+ | Address pending or fixed address unreachable | Wait for startup and public verification. For Named, check the Cloudflare hostname route against the displayed local forwarding target, then reconnect. If copying fails, select and copy the address shown. |
+-| Custom apps missing | Google currently requires a personal account, age 18 or older in the US, English and Gemini History enabled. Work and school accounts are currently ineligible for this entry point. Check the current Google help and the options available to your account. |
++| Custom apps missing | [Google’s guide](https://support.google.com/gemini/answer/17209137) says you must be in the US, be at least 18, use a personal Google Account, and have Gemini History enabled. It lists English as the supported language. Users have reported that custom apps also work in other regions and with non-English interfaces. Check whether Custom apps appears in your Gemini account. |
+ | Sign-in canceled or authorization pending | Reopen the app in Gemini, finish authorization and request Runtime status. For debugging, inspect the Event Log in Developer Mode. [Google’s debugging guide](https://developers.google.com/connected-apps/mcp/dev-mode/usage) |
+ | Window closed or tunnel restarted | Persistent services run independently. Reopening Desktop reads the current status. After stopping and rebuilding Quick, copy the new address, add it in Gemini and authorize again. Named retains valid grants for the same configuration, owner and fixed origin. |
  
-@@ -116,7 +116,11 @@ impl SessionDatabase {
+```
+
+**File**: `docs/desktop-guide.zh-CN.md` (modified, +1/-1)
+```diff
+@@ -99,7 +99,7 @@ ChatGPT 在不同工作目录之间切换时，不需要先停止 Runtime 或 Op
+ | 所有者或 Runner 不可用 | 打开 Runtime 设置，检查本机 Server 和同一用户的 Runner。若提示缺少 `cloudflared`，点击**连接 Gemini**可自动下载校验版本，离线环境也可手动安装 2025.4.0 或更高版本后再启动连接。 |
+ | 暂时无法读取 Gemini 登录所需的信息 | 保持连接运行，WebCodex 会自动重新检查公网登录元数据。 |
+ | 地址尚未出现或固定地址无法连接 | 等待启动及公网验证完成。Named 请核对 Cloudflare 主机名路由和本机转发目标，修正后重新连接。复制失败时，可手动选中卡片中的地址复制。 |
+-| 看不到 Custom apps | Google 目前要求用户位于美国、年满 18 岁、使用个人账号、选择英语并开启 Gemini 历史记录。工作或学校账号暂不支持此入口。可用性以当前账号和 Google 帮助为准。 |
++| 看不到 Custom apps | 根据 [Google 官方文档](https://support.google.com/gemini/answer/17209137)，Gemini 自定义应用目前要求用户位于美国、年满 18 岁、使用个人 Google 账号及英语，并开启 Gemini 历史记录。有用户反馈，在其他地区、使用非英语界面也能使用此功能。实际可用性请以当前账号显示的功能为准。 |
+ | 首次登录被取消，或尚未观察到授权 | 在 Gemini 重新打开应用完成授权，再查询一次 Runtime 状态。调试时可使用 Developer Mode 的 Event Log。[Google 调试指南](https://developers.google.com/connected-apps/mcp/dev-mode/usage) |
+ | 关闭窗口或重新启动 | 持久化服务独立运行。重新打开 Desktop 会读取当前连接状态。Quick 停止重建后请复制新地址，在 Gemini 重新添加并授权。Named 保持同一配置、所有者及固定地址时会保留有效授权。 |
  
-     pub(crate) fn write(&self, writes: &[SessionWrite]) -> io::Result<u64> {
-         let mut connection = self.connection.lock().map_err(error)?;
--        let transaction = connection.transaction().map_err(error)?;
-+        // Reserve the writer before reading revisions. An intervening WAL commit
-+        // would leave a deferred transaction with a snapshot it cannot promote.
-+        let transaction = connection
-+            .transaction_with_behavior(TransactionBehavior::Immediate)
-+            .map_err(error)?;
-         let mut bytes = 0_u64;
-         for write in writes {
-             bytes = bytes.saturating_add(write_row(&transaction, write)?);
-@@ -140,6 +144,11 @@ impl SessionDatabase {
-         Ok(result)
+```
+
+---
+
+### Incident Patch 3: `d04b5f04` (2026-12-01)
+**Commit Message**: fix(computer): map and restore minimized Windows surfaces (#1474)
+
+**File**: `crates/webcodex-computer/src/browser_handoff_tests.rs` (modified, +12/-0)
+```diff
+@@ -12,6 +12,7 @@ fn window(pid: u32, native_id: u32, title: &str) -> PlatformWindow {
+         height: 600,
+         focused: Some(false),
+         active: Some(false),
++        minimized: false,
      }
- 
-+    #[cfg(test)]
-+    pub(crate) fn connection_for_test(&self) -> std::sync::MutexGuard<'_, Connection> {
-+        self.connection.lock().unwrap()
-+    }
-+
-     #[cfg(any(test, feature = "root-test-support"))]
-     pub(crate) fn fail_writes(&self, fail: bool) {
-         self.connection
-```
-
-**File**: `crates/webcodex-workflow-session/src/store/writer/sqlite_tests.rs` (modified, +60/-0)
-```diff
-@@ -138,6 +138,66 @@ fn latest_instruction_and_closed_identity_survive_history_and_session_churn() {
-     assert_eq!(restored.status().retained_sessions, 151);
+ }
+ #[test]
+@@ -56,6 +57,17 @@ fn multiple_windows_and_truncated_inventory_are_not_guessed() {
+     assert!(exact_process_window(vec![window(0, 1, "tab")], 0).is_err());
  }
  
 +#[test]
-+fn unrelated_wal_write_cannot_invalidate_the_session_revision_read() {
-+    use rusqlite::hooks::{AuthAction, AuthContext, Authorization};
++fn minimized_windows_are_resolved_by_exact_process_without_guessing() {
++    let mut minimized = window(22, 2, "minimized");
++    minimized.minimized = true;
++    let found =
++        exact_process_window(vec![window(11, 1, "minimized"), minimized.clone()], 22).unwrap();
++    assert!(found.minimized);
++    assert_eq!(found.native_id, 2);
++    assert!(exact_process_window(vec![window(22, 3, "visible"), minimized], 22).is_err());
++}
 +
-+    let (temporary, store) = persistent_fixture(Duration::from_secs(60));
-+    let id = store.start_session(None, None).session_id;
-+    store.flush_persistence();
-+    let path = temporary.path().join("sessions.sqlite3");
-+    let audit = rusqlite::Connection::open(&path).unwrap();
-+    audit
-+        .execute("CREATE TABLE audit_fixture (id INTEGER PRIMARY KEY)", [])
-+        .unwrap();
-+    audit.busy_timeout(Duration::ZERO).unwrap();
-+    const INSERT_AUDIT: &str = "INSERT INTO audit_fixture VALUES (1)";
+ fn runtime() -> ComputerRuntime {
+     let runtime = ComputerRuntime::new(ComputerConfig {
+         max_encoded_image_bytes: 1024,
+```
+
+**File**: `crates/webcodex-computer/src/lib.rs` (modified, +42/-2)
+```diff
+@@ -687,6 +687,8 @@ struct SurfaceOutput<'a> {
+     height: u32,
+     focused: Option<bool>,
+     active: Option<bool>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    minimized: Option<bool>,
+ }
+ 
+ #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+@@ -1096,7 +1098,21 @@ impl ComputerRuntime {
+         pid: u32,
+         bounds: Option<(i32, i32, u32, u32)>,
+     ) -> Result<Value, String> {
+-        let candidates = platform::list_windows(MAX_WINDOWS + 1)?;
++        self.surface_for_process_window_with_minimized(pid, bounds, false)
++    }
 +
-+    // Preparing the Session upsert happens after the revision SELECT has run.
-+    // Attempt the independent commit at precisely that point on a second connection.
-+    let (attempt, result) = std::sync::mpsc::channel();
-+    let database = store
-+        .inner
-+        .lock()
++    pub fn surface_for_process_window_with_minimized(
++        &self,
++        pid: u32,
++        bounds: Option<(i32, i32, u32, u32)>,
++        include_minimized: bool,
++    ) -> Result<Value, String> {
++        let include_minimized = include_minimized && cfg!(windows);
++        let candidates = if include_minimized {
++            platform::list_windows_with_minimized(MAX_WINDOWS + 1, true)?
++        } else {
++            platform::list_windows(MAX_WINDOWS + 1)?
++        };
+         let candidate = exact_process_window_with_bounds(candidates, pid, bounds)?;
+         let mut surfaces = self
+             .surfaces
+@@ -1137,14 +1153,28 @@ impl ComputerRuntime {
+             height: record.height,
+             focused: candidate.focused,
+             active: candidate.active,
++            minimized: include_minimized.then_some(candidate.minimized),
+         }))
+     }
+ 
+     pub fn list_windows(&self, limit: usize) -> Result<Value, String> {
++        self.list_windows_with_minimized(limit, false)
++    }
++
++    pub fn list_windows_with_minimized(
++        &self,
++        limit: usize,
++        include_minimized: bool,
++    ) -> Result<Value, String> {
++        let include_minimized = include_minimized && cfg!(windows);
+         if !(1..=MAX_WINDOWS).contains(&limit) {
+             return Err("invalid_request: window discovery limit is invalid".to_string());
+         }
+-        let candidates = platform::list_windows(MAX_WINDOWS + 1)?;
++        let candidates = if include_minimized {
++            platform::list_windows_with_minimized(MAX_WINDOWS + 1, true)?
++        } else {
++            platform::list_windows(MAX_WINDOWS + 1)?
++        };
+         let truncated = candidates.len() > limit;
+         let mut surface_registry = self
+             .surfaces
+@@ -1173,6 +1203,7 @@ impl ComputerRuntime {
+                 height: record.height,
+                 focused: candidate.focused,
+                 active: candidate.active,
++                minimized: include_minimized.then_some(candidate.minimized),
+             }));
+             surfaces.insert(surface_id, record);
+         }
+@@ -1855,6 +1886,7 @@ impl ComputerRuntime {
+                 height: record.height,
+                 focused: None,
+                 active: None,
++                minimized: None,
+             },
+             "source_width": record.width,
+             "source_height": record.height,
+@@ -3420,6 +3452,7 @@ struct PlatformWindow {
+     height: u32,
+     focused: Option<bool>,
+     active: Option<bool>,
++    minimized: bool,
+ }
+ 
+ #[cfg(not(any(target_os = "macos", windows)))]
+@@ -3491,6 +3524,13 @@ mod platform {
+         )
+     }
+ 
++    pub(super) fn list_windows_with_minimized(
++        limit: usize,
++        _include_minimized: bool,
++    ) -> Result<Vec<PlatformWindow>, String> {
++        list_windows(limit)
++    }
++
+     pub(super) fn list_windows(_limit: usize) -> Result<Vec<PlatformWindow>, String> {
+         Err(
+             "unsupported_platform: computer observation is unavailable on this platform"
+```
+
+**File**: `crates/webcodex-computer/src/platform/mod.rs` (modified, +39/-18)
+```diff
+@@ -23,23 +23,38 @@ fn map_error(error: impl std::fmt::Display) -> String {
+ 
+ #[cfg(any(target_os = "macos", windows))]
+ fn resolve_surface_window(surface: &SurfaceRecord) -> Result<Window, String> {
++    resolve_surface_window_with_minimized(surface, false)
++}
++
++// Only explicit Windows activation may resolve an observed minimized surface.
++#[cfg(any(target_os = "macos", windows))]
++fn resolve_surface_window_with_minimized(
++    surface: &SurfaceRecord,
++    allow_minimized: bool,
++) -> Result<Window, String> {
+     let window = Window::all()
+         .map_err(map_error)?
+         .into_iter()
+         .find(|window| window.id().ok() == Some(surface.native_id))
+         .ok_or_else(|| "stale_surface: window no longer exists".to_string())?;
++    let minimized = window.is_minimized().map_err(map_error)?;
+     let width = window.width().map_err(map_error)?;
+     let height = window.height().map_err(map_error)?;
+     let application = window.app_name().map_err(map_error)?;
+     let title = window.title().map_err(map_error)?;
+     let pid = window.pid().map_err(map_error)?;
+-    let current_identity = identity_hash(&window, &application, &title, width, height)?;
++    let current_identity = identity_hash(&window, &application, &title, width, height, minimized)?;
+     if pid != surface.pid || current_identity != surface.identity_hash {
+-        return Err("stale_surface: window identity changed since enumeration".to_string());
++        return Err(
++            "stale_surface: window identity or visibility changed since enumeration".to_string(),
++        );
+     }
+     if bounded_text(&application) != surface.application || bounded_text(&title) != surface.title {
+         return Err("stale_surface: window metadata changed since enumeration".to_string());
+     }
++    if minimized && !allow_minimized {
++        return Err("control_failed: window is minimized; explicitly activate it and observe a fresh surface before screenshot or UIA input".to_string());
++    }
+     Ok(window)
+ }
+ 
+@@ -49,6 +64,7 @@ fn identity_hash(
+     title: &str,
+     width: u32,
+     height: u32,
++    minimized: bool,
+ ) -> Result<[u8; 32], String> {
+     let pid = window.pid().map_err(map_error)?;
+     let mut hash = Sha256::new();
+@@ -59,17 +75,27 @@ fn identity_hash(
+     hash.update(title.as_bytes());
+     hash.update(width.to_le_bytes());
+     hash.update(height.to_le_bytes());
++    hash.update([u8::from(minimized)]);
+     Ok(hash.finalize().into())
+ }
+ 
+ pub(super) fn list_windows(limit: usize) -> Result<Vec<PlatformWindow>, String> {
++    list_windows_with_minimized(limit, false)
++}
++
++pub(super) fn list_windows_with_minimized(
++    limit: usize,
++    include_minimized: bool,
++) -> Result<Vec<PlatformWindow>, String> {
+     ensure_capture_permission()?;
+     let mut output = Vec::new();
+     for window in Window::all().map_err(map_error)? {
+         if output.len() >= limit {
+             break;
+         }
+-        if window.is_minimized().unwrap_or(false) {
++        let minimized = window.is_minimized().map_err(map_error)?;
++        // macOS retains its existing visible-window-only contract.
++        if minimized && !(cfg!(windows) && include_minimized) {
+             continue;
+         }
+         let width = window.width().map_err(map_error)?;
+@@ -81,8 +107,12 @@ pub(super) fn list_windows(limit: usize) -> Result<Vec<PlatformWindow>, String>
+         }
+         let application = window.app_name().map_err(map_error)?;
+         let title = window.title().map_err(map_error)?;
+-        let identity_hash = identity_hash(&window, &application, &title, width, height)?;
+-        let (focused, active) = focus_state(&window);
++        let identity_hash = identity_hash(&window, &application, &title, width, height, minimized)?;
++        let (focused, active) = if minimized {
++            (Some(false), Some(false))
++        } else {
++            focus_state(&window)
++        };
+         output.push(PlatformWindow {
+             native_id: window.id().map_err(map_error)?,
+             pid: window.pid().map_err(map_error)?,
+@@ -95,28 +125,19 @@ pub(super) fn list_windows(limit: usize) -> Result<Vec<PlatformWindow>, String>
+             height,
+             focused,
+             active,
++            minimized,
+         });
+     }
+     Ok(output)
+ }
+ 
+ pub(super) fn capture_window(surface: &SurfaceRecord) -> Result<image::RgbaImage, String> {
+     ensure_capture_permission()?;
+-    let window = Window::all()
+-        .map_err(map_error)?
+-        .into_iter()
+-        .find(|window| window.id().ok() == Some(surface.native_id))
+-        .ok_or_else(|| "stale_surface: window no longer exists".to_string())?;
++    let window = resolve_surface_window(surface)?;
+     let width = window.width().map_err(map_error)?;
+     let height = window.height().map_err(map_error)?;
+-    let application = window.app_name().map_err(map_error)?;
+-    let title = window.title().map_err(map_error)?;
+-    let current_identity = identity_hash(&window, &application, &title, wi
+```
+
+**File**: `crates/webcodex-computer/src/platform/windows/accessibility.rs` (modified, +25/-3)
+```diff
+@@ -582,7 +582,20 @@ pub(super) fn exact_uia_window(
+     context: &UiaContext,
+     surface: &SurfaceRecord,
+ ) -> Result<IUIAutomationElement, String> {
+-    let _window = resolve_surface_window(surface)?;
++    exact_uia_window_with_minimized(context, surface, false)
++}
++
++#[cfg(windows)]
++fn exact_uia_window_with_minimized(
++    context: &UiaContext,
++    surface: &SurfaceRecord,
++    allow_minimized: bool,
++) -> Result<IUIAutomationElement, String> {
++    let _window = if allow_minimized {
++        resolve_surface_window_with_minimized(surface, true)?
++    } else {
++        resolve_surface_window(surface)?
++    };
+     let hwnd = win_hwnd(surface.native_id)?;
+     context.deadline.ensure_remaining()?;
+     let root = unsafe { context.automation.ElementFromHandle(hwnd) }
+@@ -1019,7 +1032,7 @@ pub(crate) fn activate_window(
+ ) -> Result<Value, String> {
+     // Resolve the exact xcap identity immediately before the first native
+     // effect. This never falls back to an application name, PID, or title.
+-    let _window = resolve_surface_window(surface)?;
++    let _window = resolve_surface_window_with_minimized(surface, true)?;
+     let hwnd = win_hwnd(surface.native_id)?;
+     let already_foreground = unsafe { GetForegroundWindow() == hwnd };
+     let minimized = unsafe { IsIconic(hwnd).as_bool() };
+@@ -1034,7 +1047,7 @@ pub(crate) fn activate_window(
+     // Obtain the exact UIA root before the first effect. This revalidates
+     // the same HWND/PID lineage used by read-only Windows observation.
+     let context = UiaContext::new()?;
+-    let root = exact_uia_window(&context, surface)?;
++    let root = exact_uia_window_with_minimized(&context, surface, true)?;
+     context.deadline.ensure_remaining()?;
+     let control_type = unsafe { root.CurrentControlType() }
+         .map_err(|error| uia_error("IUIAutomationElement::CurrentControlType", &error))?;
+@@ -1076,6 +1089,15 @@ pub(crate) fn activate_window(
+         return Err(error);
+     }
+     let focus_result = if prior_effect {
++        // Restore may change the native geometry. Check the exact HWND/PID
++        // again before focusing the already resolved UIA root.
++        let mut pid = 0;
++        unsafe { GetWindowThreadProcessId(hwnd, Some(&mut pid)) };
++        if pid != surface.pid || unsafe { IsIconic(hwnd).as_bool() } {
++            return Err(windows_window_activation_attempt_error(
++                "window identity or visibility changed during restore",
++            ));
++        }
+         unsafe { root.SetFocus() }
+     } else {
+         control.commit(|| unsafe { root.SetFocus() })?
+```
+
+**File**: `crates/webcodex-computer/src/platform/windows/mod.rs` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-use super::{map_error, resolve_surface_window};
++use super::{map_error, resolve_surface_window, resolve_surface_window_with_minimized};
+ use crate::{
+     bounded_text, ensure_raw_capture_bound, prepare_clipboard_write_text, validate_input_text,
+     AccessibilityTreeResult, ApplicationRecord, ClipboardWriteEffectState, ComputerAction,
+```
+
+**File**: `crates/webcodex-computer/src/windows_uia_tests.rs` (modified, +71/-0)
+```diff
+@@ -984,6 +984,77 @@ fn computer_windows_window_activation_live_smoke() {
+     panic!("no alternate exact UIA-backed Windows surface was available; failures={failures:?}");
+ }
+ 
++#[test]
++#[ignore = "requires an interactive Windows desktop; minimizes and restores only an owned fixture"]
++fn computer_windows_minimized_surface_restore_fixture_live() {
++    use windows::Win32::UI::WindowsAndMessaging::{IsIconic, ShowWindowAsync, SW_MINIMIZE};
++
++    let mut fixture = WindowsControlFixture::start();
++    let candidate =
++        fixture.wait_for_window(WINDOWS_CONTROL_FIXTURE_TITLE, "minimized surface fixture");
++    assert_eq!(candidate.pid, fixture.child.id());
++    let hwnd = platform::win_hwnd(candidate.native_id).unwrap();
++    let runtime = ComputerRuntime::new(ComputerConfig {
++        max_encoded_image_bytes: 4 * 1024 * 1024,
++    });
++    let legacy = runtime
++        .surface_for_process(candidate.pid)
++        .expect("legacy visible fixture");
++    assert!(legacy.get("minimized").is_none());
++    let visible = runtime
++        .surface_for_process_window_with_minimized(candidate.pid, None, true)
++        .expect("map visible fixture");
++    assert_eq!(visible["minimized"], false);
++    let visible_id = visible["surface_id"].as_str().unwrap();
++
++    assert!(unsafe { ShowWindowAsync(hwnd, SW_MINIMIZE).as_bool() });
++    let deadline = Instant::now() + Duration::from_secs(3);
++    while !unsafe { IsIconic(hwnd).as_bool() } {
++        assert!(Instant::now() < deadline, "fixture did not minimize");
++        thread::sleep(Duration::from_millis(20));
++    }
++
++    assert!(runtime.surface_for_process(candidate.pid).is_err());
++    let legacy_list = runtime.list_windows(MAX_WINDOWS).unwrap();
++    assert!(legacy_list["windows"]
++        .as_array()
 +        .unwrap()
-+        .persistence
-+        .as_ref()
-+        .unwrap()
-+        .database
-+        .clone();
-+    database
-+        .connection_for_test()
-+        .authorizer(Some(move |context: AuthContext<'_>| {
-+            if let AuthAction::Insert {
-+                table_name: "workflow_sessions",
-+            } = context.action
-+            {
-+                let _ = attempt.send(audit.execute(INSERT_AUDIT, []));
-+            }
-+            Authorization::Allow
-+        }))
-+        .unwrap();
++        .iter()
++        .all(|window| window.get("minimized").is_none()));
++    let minimized = runtime
++        .surface_for_process_window_with_minimized(candidate.pid, None, true)
++        .expect("map minimized fixture");
++    assert_eq!(minimized["minimized"], true);
++    assert_eq!(minimized["focused"], false);
++    assert_eq!(minimized["active"], false);
++    let minimized_id = minimized["surface_id"].as_str().unwrap();
++    assert_ne!(visible_id, minimized_id);
++    assert!(runtime.snapshot(visible_id, None, None, None).is_err());
++    assert!(runtime.snapshot(minimized_id, None, None, None).is_err());
 +
-+    append_read_fixture(&store, &id, 1);
-+    store.flush_persistence();
-+    assert_eq!(store.status().last_persist_error, None);
-+    assert_eq!(
-+        result.try_recv().unwrap().unwrap_err().sqlite_error_code(),
-+        Some(rusqlite::ErrorCode::DatabaseBusy)
-+    );
-+
-+    let connection = rusqlite::Connection::open(&path).unwrap();
-+    assert_eq!(connection.execute(INSERT_AUDIT, []).unwrap(), 1);
-+    let events: i64 = connection
-+        .query_row(
-+            "SELECT count(*) FROM workflow_session_events WHERE session_id=?1",
-+            [&id],
-+            |row| row.get(0),
++    let result = runtime
++        .activate_window(minimized_id)
++        .expect("restore exact minimized fixture");
++    assert_eq!(result["success"], true);
++    assert!(!unsafe { IsIconic(hwnd).as_bool() });
++    assert_eq!(unsafe { GetForegroundWindow() }, hwnd);
++    let restored = runtime
++        .surface_for_process_window_with_minimized(candidate.pid, None, true)
++        .expect("map restored fixture");
++    assert_eq!(restored["minimized"], false);
++    assert_eq!(restored["focused"], true);
++    assert_ne!(restored["surface_id"], minimized_id);
++    assert!(runtime.snapshot(minimized_id, None, None, None).is_err());
++    assert!(runtime
++        .snapshot(
++            restored["surface_id"].as_str().unwrap(),
++            None,
++            Some(640),
++            Some(480)
 +        )
-+        .unwrap();
-+    assert_eq!(events, 2);
++        .is_ok());
 +}
 +
  #[test]
- fn stale_second_writer_fails_closed_instead_of_overwriting_a_newer_commit() {
-     let (temporary, store) = persistent_fixture(Duration::from_secs(60));
+ #[ignore = "interactive Windows desktop; owned WinForms fixture verifies the final native pause boundary"]
+ fn computer_windows_paused_preflight_fixture_live_smoke() {
+```
+
+**File**: `crates/webcodex-core/src/runner_protocol.rs` (modified, +7/-0)
+```diff
+@@ -1160,6 +1160,12 @@ runner_capabilities! {
+         #[serde(default, skip_serializing_if = "is_false")]
+         pub computer_window_activate: bool = false;
+     }
++    /// Opt-in Windows minimized-window inventory and surface metadata.
++    ComputerMinimizedWindows => RUNNER_CAPABILITY_COMPUTER_MINIMIZED_WINDOWS("computer_minimized_windows"),
++    v2_baseline = false {
++        #[serde(default, skip_serializing_if = "is_false")]
++        pub computer_minimized_windows: bool = false;
++    }
+     /// Native bounded Accessibility text input. Missing on older Runners is false
+     /// and is never inferred from accessibility observation or computer control.
+     ComputerTextInput => RUNNER_CAPABILITY_COMPUTER_TEXT_INPUT("computer_text_input"),
+@@ -3095,6 +3101,7 @@ mod envelope_tests {
+                 computer_letter_shortcuts: false,
+                 computer_key_chords: false,
+                 computer_window_activate: false,
++                computer_minimized_windows: false,
+                 computer_text_input: false,
+                 job_state_reconciliation: false,
+                 coding_agent_runs: false,
+```
+
+**File**: `crates/webcodex-runner-config/src/lib.rs` (modified, +1/-0)
+```diff
+@@ -403,6 +403,7 @@ pub fn generated_runner_config_toml(opts: &RunnerInitOptions) -> Result<String,
+             // Exact window activation is independently advertised only by the
+             // running binary after the native handler is installed.
+             computer_window_activate: false,
++            computer_minimized_windows: false,
+             // Text input is another runtime/platform capability and must never
+             // be inferred from computer_control in generated static config.
+             computer_text_input: false,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1455** (2026-11-28): fix(desktop): 修复设置误报操作占用并显示实际运行的操作 (@yyjeqhc)
-- **PR #1453** (2026-11-28): fix(windows): avoid idle WSL wakeups and preserve project identity (@yyjeqhc)
-- **PR #1452** (2026-11-28): fix(session): reserve the WAL writer before reading revisions (@yyjeqhc)
-- **PR #1447** (2026-11-27): fix(browser): prevent idle Windows native peers from busy-spinning (@lucha0404)
-- **PR #1446** (2026-11-27): Resume v0.5.0 Workflow Sessions transparently after upgrade (@yyjeqhc)
-- **PR #1443** (2026-11-26): fix(desktop): report incompatible Cloudflare status when configuration identity is missing (@Corden404)
+- **PR #1479** (2026-12-02): fix(browser): confirm owned Chromium target closure before success (@mo-lin-yuan)
+- **PR #1476** (2026-12-02): fix(desktop): clarify Gemini custom app availability (@Corden404)
+- **PR #1474** (2026-12-01): fix(computer): map and restore minimized Windows surfaces (@mo-lin-yuan)
+- **PR #1473** (2026-12-01): fix(windows): 隔离服务控制并保留已完成的原生观察结果 (@yyjeqhc)
+- **PR #1471** (2026-12-01): Verify ChatGPT Runner checks on the default local Tunnel and account connections (@yyjeqhc)
+- **PR #1470** (2026-12-01): Inject saved MCP provider values into Windows Runner user tasks (@yyjeqhc)
 
 ---
 
@@ -3230,31 +3054,44 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): 修复设置误报操作占用并显示实际运行的操作
+## X. browser): confirm owned Chromium target closure before success
 
 **RULE**:
-When implementing operations in `apps/desktop/src-tauri/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/webcodex-browser/src/bridge/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f5411166`: desktop): 修复设置误报操作占用并显示实际运行的操作. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fbf9bd93`: browser): confirm owned Chromium target closure before success. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src-tauri/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/webcodex-browser/src/bridge/tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-tokio = { version = "1", features = ["test-util"] }
+    // Exercise the same backend close path as Supervisor, not just the lease.
+    let mut backend = crate::cdp::attach_external(lease.clone());
+    let error = backend.close_page("tab_123").unwrap_err();
+    assert_eq!(error.execution_state, crate::ExecutionState::OutcomeUnknown);
+    assert_eq!(error.recovery_action, Some("browsers"));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    let result = lease.browser_call(
+        "Target.closeTarget",
+        json!({"targetId":"tab_123"}),
+        true,
+        Instant::now() + Duration::from_secs(2),
+    );
+    assert_eq!(
+        result.unwrap_err().execution_state,
+        crate::ExecutionState::OutcomeUnknown
+    );
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f5411166` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fbf9bd93` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1685,8 +1685,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
     "sourceVersion": "hf-openmoss-team-moss-image-sft",
     "license": "Open-Source",
-    "contentHash": "b0adc65770e98761520f69c5b5c4fdc05eb6c637f6a07089eb2d74571cdf4cc6",
-    "lastHarvestedAt": "2026-12-01T01:52:40.966Z",
+    "contentHash": "65e1edac2078c51371db3e9fdaa61f508373af23885d73759b07957d88864265",
+    "lastHarvestedAt": "2026-12-02T11:45:34.898Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-sft"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash-1017": {
@@ -12303,10 +12303,10 @@
     "repository": "yyjeqhc/webcodex",
     "platform": "github",
     "sourceUrl": "https://github.com/yyjeqhc/webcodex",
-    "sourceVersion": "5fe966e3",
+    "sourceVersion": "fbf9bd93",
     "license": "Apache-2.0",
-    "contentHash": "c589e84a6e1eefb35ad3154502ae681419b614651bf44477299552d11743efde",
-    "lastHarvestedAt": "2026-12-01T01:32:24.968Z",
+    "contentHash": "2d8b6a053920e121e2f18f7e320a2660261efc001a8f7ca3d3363051f75e166a",
+    "lastHarvestedAt": "2026-12-02T11:45:37.455Z",
     "learningId": "learn-github-yyjeqhc-webcodex"
   },
   "hf-minimaxai-minimax-h3-image": {
