@@ -1455,8 +1455,8 @@
     "sourceUrl": "https://huggingface.co/fishaudio/drama-3",
     "sourceVersion": "hf-fishaudio-drama-3",
     "license": "Open-Source",
-    "contentHash": "484e565f448de8061e7e854a94f7a16f9676edc1cee34a71100c53a89e4f155a",
-    "lastHarvestedAt": "2026-12-01T00:05:40.244Z",
+    "contentHash": "f53969c990f3068239106a93b62311cfaeb08d77cdab79a98f76705e76da326a",
+    "lastHarvestedAt": "2026-12-02T09:28:28.101Z",
     "learningId": "learn-huggingface-fishaudio-drama-3"
   },
   "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "d2ec3789",
+    "sourceVersion": "f69d5cd6",
     "license": "Apache-2.0",
-    "contentHash": "6ee66cadbb4ab3a9b0adc9faca81d61f64d3b538da53f344dcf8a9d3d2815ac3",
-    "lastHarvestedAt": "2026-12-02T07:32:16.589Z",
+    "contentHash": "77198c6c033aebb0d39b659e444c76ce94c5a123712031747f751e4c10ae658f",
+    "lastHarvestedAt": "2026-12-02T09:28:44.970Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "21317318",
+    "sourceVersion": "e121fe24",
     "license": "MIT",
-    "contentHash": "d1b46c85738fb8914734b40a941ed5f1b904a4c255cc6f976351c3eb433fc071",
-    "lastHarvestedAt": "2026-12-02T04:24:09.729Z",
+    "contentHash": "d5d7355b5df20050dcecf017e76ff7ca55cdd72f146177eca68046817812090d",
+    "lastHarvestedAt": "2026-12-02T09:28:40.857Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -7703,10 +7703,10 @@
     "repository": "oven-sh/bun",
     "platform": "github",
     "sourceUrl": "https://github.com/oven-sh/bun",
-    "sourceVersion": "33da2f33",
+    "sourceVersion": "4fef7d96",
     "license": "NOASSERTION",
-    "contentHash": "0fd7602d42e1bd2f872262848fdd02ecaba100f2036c0656f4451873fe597855",
-    "lastHarvestedAt": "2026-11-30T23:44:43.152Z",
+    "contentHash": "145172dbed705edd07c49bced5d8a37f367144943826c9913f56eeb2e728a2ce",
+    "lastHarvestedAt": "2026-12-02T09:28:31.952Z",
     "learningId": "learn-github-oven-sh-bun"
   },
   "codeeditapp-codeedit": {

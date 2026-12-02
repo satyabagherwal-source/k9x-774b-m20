@@ -4,22 +4,22 @@
 {
   "source_repository": "projectdiscovery/nuclei",
   "source_url": "https://github.com/projectdiscovery/nuclei",
-  "source_version": "21317318",
+  "source_version": "e121fe24",
   "license": "MIT",
-  "timestamp": "2026-12-02T04:24:10.011Z",
+  "timestamp": "2026-12-02T09:28:41.127Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-projectdiscovery-nuclei",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `21317318`).  
-> **License**: MIT | **Timestamp**: `2026-12-02T04:24:10.011Z`  
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `e121fe24`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T09:28:41.127Z`  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `projectdiscovery/nuclei` (Commit: `21317318`)
+- **Target Repository**: `projectdiscovery/nuclei` (Commit: `e121fe24`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T04:24:08.512Z  
+> **Harvest Timestamp**: 2026-12-02T09:28:39.546Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33492 stars
+- **Stars / Engagement**: 33501 stars
 
 ---
 
@@ -1669,826 +1669,325 @@ type ipOptions struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a4701629` (2026-12-02)
-**Commit Message**: fix(http): key redirect dial errors to the failed redirect host
+### Incident Patch 1: `e121fe24` (2026-12-02)
+**Commit Message**: fix(splunk): send events with Content-Length and escape the query values
 
-**File**: `pkg/protocols/common/hosterrorscache/hosterrorscache.go` (modified, +109/-1)
+**File**: `pkg/reporting/exporters/splunk/request_test.go` (added, +50/-0)
 ```diff
-@@ -324,18 +324,126 @@ func (c *Cache) GetKeyFromContext(ctx *contextargs.Context, err error) string {
- 		if v := errkit.GetAttrValue(err, "address"); v.Any() != nil {
- 			address = v.String()
- 		}
-+		if address == "" {
-+			if _, host, port, ok := parseURLErrorTarget(err); ok {
-+				address = net.JoinHostPort(host, port)
-+			}
-+		}
- 	}
- 
- 	if address == "" {
- 		address = ctx.MetaInput.Address()
--	} else if ctx.MetaInput.CustomIP != "" {
-+	} else if ctx != nil && ctx.MetaInput != nil && ctx.MetaInput.CustomIP != "" {
- 		address = pinnedAddress(ctx.MetaInput, address)
- 	}
- 
- 	finalValue := c.NormalizeCacheValue(address)
- 	return finalValue
- }
- 
-+// TargetContextForError returns a context whose target matches the endpoint
-+// carried by err (the "address" attribute if set, otherwise a wrapped
-+// *url.Error) when it points to a different address than ctx. This keeps
-+// custom CacheInterface implementations that read ctx.MetaInput.Address()
-+// directly from attributing redirect dial failures to the original target.
-+func TargetContextForError(ctx *contextargs.Context, err error) *contextargs.Context {
-+	if err == nil || ctx == nil || ctx.MetaInput == nil {
-+		return ctx
-+	}
-+
-+	scheme, host, port, ok := resolveErrorTarget(err)
-+	if !ok {
-+		return ctx
-+	}
-+
-+	return targetContextForEndpoint(ctx, scheme, host, port)
-+}
-+
-+// TargetContextForURL returns a context whose target matches rawURL when it
-+// points to a different HTTP/HTTPS endpoint than ctx.
-+func TargetContextForURL(ctx *contextargs.Context, rawURL string) *contextargs.Context {
-+	if ctx == nil || ctx.MetaInput == nil || rawURL == "" {
-+		return ctx
-+	}
-+
-+	scheme, host, port, ok := parseHTTPURLTarget(rawURL)
-+	if !ok {
-+		return ctx
-+	}
-+
-+	return targetContextForEndpoint(ctx, scheme, host, port)
-+}
-+
-+func targetContextForEndpoint(ctx *contextargs.Context, scheme, host, port string) *contextargs.Context {
-+	addr := net.JoinHostPort(host, port)
-+	sameHost := strings.EqualFold(asciiHost(host), asciiHost(ctx.MetaInput.Hostname()))
-+	if ctx.MetaInput.CustomIP != "" && sameHost {
-+		addr = net.JoinHostPort(ctx.MetaInput.CustomIP, port)
-+	}
-+	if addr == ctx.MetaInput.Address() {
-+		return ctx
-+	}
-+
-+	meta := contextargs.NewMetaInput()
-+	meta.Input = scheme + "://" + net.JoinHostPort(host, port)
-+	if sameHost {
-+		meta.CustomIP = ctx.MetaInput.CustomIP
-+	}
-+	return contextargs.NewWithMetaInput(ctx.Context(), meta)
-+}
-+
-+// resolveErrorTarget extracts the authoritative endpoint from err, giving the
-+// transport's "address" attribute precedence over any wrapped *url.Error.
-+func resolveErrorTarget(err error) (scheme, host, port string, ok bool) {
-+	if v := errkit.GetAttrValue(err, "address"); v.Any() != nil {
-+		if addr := v.String(); addr != "" {
-+			if h, p, splitErr := net.SplitHostPort(addr); splitErr == nil && h != "" && p != "" {
-+				s := "http"
-+				if p == "443" {
-+					s = "https"
-+				}
-+				return s, h, p, true
-+			}
-+		}
-+	}
-+
-+	return parseURLErrorTarget(err)
-+}
-+
-+// parseURLErrorTarget extracts scheme, hostname, and port from a wrapped
-+// *url.Error when it identifies an HTTP/HTTPS endpoint.
-+func parseURLErrorTarget(err error) (scheme, host, port string, ok bool) {
-+	var urlErr *url.Error
-+	if !errors.As(err, &urlErr) || urlErr.URL == "" {
-+		return "", "", "", false
-+	}
-+
-+	return parseHTTPURLTarget(urlErr.URL)
-+}
-+
-+func parseHTTPURLTarget(rawURL string) (scheme, host, port string, ok bool) {
-+	parsed, parseErr := url.Parse(rawURL)
-+	if parseErr != nil || (parsed.Scheme != "http" && parsed.Scheme != "https") {
-+		return "", "", "", false
-+	}
-+
-+	host = parsed.Hostname()
-+	if host == "" {
-+		return "", "", "", false
-+	}
-+
-+	port = parsed.Port()
-+	if port == "" {
-+		if parsed.Scheme == "https" {
-+			port = "443"
-+		} else {
-+			port = "80"
-+		}
-+	}
-+
-+	return parsed.Scheme, host, port, true
-+}
-+
- // pinnedAddress maps the address of a failed dial to a pinned target, which
- // fastdialer reports with the hostname in ASCII form, to the pinned ip that
- // Check keys the target by. Addresses of other hosts are returned as is.
-```
-
-**File**: `pkg/protocols/common/hosterrorscache/hosterrorscache_test.go` (modified, +182/-0)
-```diff
-@@ -3,7 +3,9 @@ package hosterrorscache
- import (
- 	"context"
- 	"errors"
-+	"fmt"
- 	"log/slog"
-+	"net/url"
- 	"sync"
- 	"sync/atomic"
- 	"testing"
-@@ -384,3 +386,183 @@ func TestSchemelessTargetIsKeyedByRequestPort(t *testing.T) {
- 		require.False(t, cache.Check(protoType, newCtxArgs("https://127.0.0.1")))
- 	})
- }
-+
-+func TestGetKeyFromContextURLError(t *testing.T) {
-+	t.Parallel()
-+
-+	cache := New(30, DefaultMaxHostsCount, nil)
-+	target := newCtxArgs("http://127.0.0.1:18422")
-+	noAddrErr := errkit.New("no address found for host").SetKind(errkit.ErrKindNetworkPermanent)
-+
-+	tests := []struct {
-+		name string
-+		ctx  *contextargs.Context
-+		err  error
-+		want string
-+	}{
-+		{
-+			name: "redirect url.Error without address attr keys by redirect host",
-+			ctx:  target,
-+			err:  &url.Error{Op: "Get", URL: "http://nx-repro.invalid/login", Err: noAddrErr},
-+			want: "nx-repro.invalid:80",
-+		},
-+		{
-+			name: "wrapped retryablehttp url.Error keys by redirect host",
-+			ctx:  target,
-+			err:  fmt.Errorf("GET http://127.0.0.1:18422/admin giving up after 1 attempts: %w", &url.Error{Op: "Get", URL: "https://nx-repro.invalid/login", Err: noAddrErr}),
-+			want: "nx-repro.invalid:443",
-+		},
-+		{
-+			name: "explicit port in redirect url.Error",
-+			ctx:  target,
-+			err:  &url.Error{Op: "Get", URL: "http://nx-repro.invalid:8080/login", Err: noAddrErr},
-+			want: "nx-repro.invalid:8080",
-+		},
-+		{
-+			name: "ipv6 redirect url.Error without port",
-+			ctx:  target,
-+			err:  &url.Error{Op: "Get", URL: "http://[::1]/login", Err: noAddrErr},
-+			want: "[::1]:80",
-+		},
-+		{
-+			name: "ipv6 redirect url.Error with port",
-+			ctx:  target,
-+			err:  &url.Error{Op: "Get", URL: "https://[::1]:8443/login", Err: noAddrErr},
-+			want: "[::1]:8443",
-+		},
-+		{
-+			name: "address attr takes precedence over url.Error",
-+			ctx:  target,
-+			err: &url.Error{
-+				Op:  "Get",
-+				URL: "http://nx-repro.invalid/login",
-+				Err: errkit.WithAttr(errkit.New("connection refused"), slog.String("address", "127.0.0.1:8888")),
-+			},
-+			want: "127.0.0.1:8888",
-+		},
-+		{
-+			name: "relative url.Error falls back to target",
-+			ctx:  target,
-+			err:  &url.Error{Op: "Get", URL: "/relative", Err: noAddrErr},
-+			want: "127.0.0.1:18422",
-+		},
-+		{
-+			name: "non-http url.Error falls back to target",
-+			ctx:  target,
-+			err:  &url.Error{Op: "Get", URL: "ftp://other.invalid/file", Err: noAddrErr},
-+			want: "127.0.0.1:18422",
-+		},
-+		{
-+			name: "pinned target error maps to CustomIP",
-+			ctx: contextargs.NewWithMetaInput(context.Background(), &contextargs.MetaInput{
-+				Input:    "https://a.example",
-+				CustomIP: "192.0.2.10",
-+			}),
-+			err:  &url.Error{Op: "Get", URL: "https://a.example/admin", Err: noAddrErr},
-+			want: "192.0.2.10:443",
-+		},
-+		{
-+			name: "pinned target redirect keeps redirect host",
-+			ctx: contextargs.NewWithMetaInput(context.Background(), &contextargs.MetaInput{
-+				Input:    "https://a.example",
-+				CustomIP: "192.0.2.10",
-+			}),
-+			err:  &url.Error{Op: "Get", URL: "http://nx-repro.invalid/login", Err: noAddrErr},
-+			want: "nx-repro.invalid:80",
-+		},
-+	}
-+
-+	for _, test := range tests {
-+		t.Run(test.name, func(t *testing.T) {
-+			t.Parallel()
-+			require.Equal(t, test.want, cache.GetKeyFromContext(test.ctx, test.err))
-+		})
-+	}
-+}
-+
-+func TestTargetContextForError(t *testing.T) {
-+	t.Parallel()
-+
-+	target := newCtxArgs("http://127.0.0.1:18422")
-+	noAddrErr := errkit.New("no address found for host").SetKind(errkit.ErrKindNetworkPermanent)
-+
-+	require.Same(t, target, TargetContextForError(target, nil))
-+	require.Same(t, target, TargetContextForError(target, noAddrErr))
-+	require.Same(t, target, TargetContextForError(target, &url.Error{Op: "Get", URL: "http://127.0.0.1:18422/ok", Err: noAddrErr}))
-+
-+	redirectCtx := TargetContextForError(target, &url.Error{Op: "Get", URL: "http://nx-repro.invalid/login", Err: noAddrErr})
-+	require.NotSame(t, target, redirectCtx)
-+	require.Equal(t, "nx-repro.invalid:80", redirectCtx.MetaInput.Address())
-+
-+	pinned := contextargs.NewWithMetaInput(context.Background(), &contextargs.MetaInput{
-+		Input:    "https://a.example",
-+		CustomIP: "192.0.2.10",
-+	})
-+	require.Same(t, pinned, TargetContextForError(pinned, &url.Error{Op: "Get", URL: "https://a.example/ok", Err: noAddrErr}))
-+
-+	pinnedRedirect := TargetContextForError(pinned, &url.Error{Op: "Get", URL: "http://nx-repro.invalid/login", Err: noAddrErr})
-+	require.Empty(t, pinnedRedirect.MetaInput.CustomIP)
-+	require.Equal(t, "nx-repro.invalid:80", pinnedRedirect.MetaInput.Address())
-+
-+	pinnedOtherPort := TargetContextForError(pinned, &url.Error{Op: "Get", URL: "http://a.example:8080/login", Err: noAddrErr})
-+	require.Equal(t, "192.0.2.10", pinnedOtherPort.MetaInput.CustomIP)
-+	require.Equal(t, "192.0.2.10:8080", pinnedOtherPort.MetaInput.Address())
-+
-+	// An explicit address attribute takes precedence over url.Error.URL.
-+	pinnedAddrErr := &url.Error{
-+		Op:  "Get",
-+		URL: "http://b.example/login",
-+		Err: errkit.WithAttr(
-```
-
-**File**: `pkg/protocols/http/request.go` (modified, +36/-1)
-```diff
-@@ -1716,6 +1716,10 @@ func (request *Request) executeRequest(input *contextargs.Context, generatedRequ
- 		return err
- 	}
- 
-+	if request.options.HostErrorsCache != nil && sent {
-+		request.resetRedirectHostResults(contextargs.GetCopyIfAddressOutdated(input, generatedRequest.URL()), resp)
-+	}
-+
- 	var curlCommand string
- 	if !request.Unsafe && resp != nil && generatedRequest.request != nil && resp.Request != nil && !request.Race {
- 		body := generatedRequest.body()
-@@ -2243,7 +2247,38 @@ func (request *Request) pruneSignatureInternalValues(maps ...map[string]interfac
- // with no success in between can mark a host unresponsive.
- func (request *Request) recordHostResult(input *contextargs.Context, err error) {
- 	if request.options.HostErrorsCache != nil {
--		request.options.HostErrorsCache.MarkFailedOrRemove(request.options.ProtocolType.String(), input, err)
-+		target := hosterrorscache.TargetContextForError(input, err)
-+		request.options.HostErrorsCache.MarkFailedOrRemove(request.options.ProtocolType.String(), target, err)
-+	}
-+}
-+
-+// resetRedirectHostResults clears host-error cache entries for any redirect
-+// destinations in resp's chain that answered from the network, keeping failure
-+// tracking consecutive for live redirect targets without clearing entries when
-+// a hop was served from the HTTP cache.
-+func (request *Request) resetRedirectHostResults(originInput *contextargs.Context, resp *http.Response) {
-+	if request.options.HostErrorsCache == nil || resp == nil {
-+		return
-+	}
-+	var seen map[string]struct{}
-+	for cur := resp; cur != nil; {
-+		if !httpcache.ServedFromCache(cur) && cur.Request != nil && cur.Request.URL != nil {
-+			target := hosterrorscache.TargetContextForURL(originInput, cur.Request.URL.String())
-+			if target != originInput {
-+				addr := target.MetaInput.Address()
-+				if _, ok := seen[addr]; !ok {
-+					if seen == nil {
-+						seen = make(map[string]struct{}, 2)
-+					}
-+					seen[addr] = struct{}{}
-+					request.options.HostErrorsCache.MarkFailedOrRemove(request.options.ProtocolType.String(), target, nil)
-+				}
-+			}
-+		}
-+		if cur.Request == nil {
-+			break
-+		}
-+		cur = cur.Request.Response
- 	}
- }
- 
-```
-
-**File**: `pkg/protocols/http/request_fuzz.go` (modified, +1/-3)
-```diff
-@@ -254,9 +254,7 @@ func (request *Request) executeGeneratedFuzzingRequest(gr fuzz.GeneratedRequest,
- 	if requestErr != nil {
- 		gologger.Verbose().Msgf("[%s] Error occurred in request: %s\n", request.options.TemplateID, requestErr)
- 	}
--	if request.options.HostErrorsCache != nil {
--		request.options.HostErrorsCache.MarkFailedOrRemove(request.options.ProtocolType.String(), input, requestErr)
--	}
-+	request.recordHostResult(input, requestErr)
- 	// Requests() cannot count fuzzing requests up front since they depend on the
- 	// input's parameters, so the total grows with each request actually sent.
- 	request.options.Progress.AddToTotal(1)
-```
-
-**File**: `pkg/protocols/http/request_unresponsive_test.go` (modified, +315/-0)
-```diff
-@@ -20,12 +20,16 @@ import (
- 	"github.com/projectdiscovery/nuclei/v3/pkg/fuzz"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/model"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/model/types/severity"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators"
-+	"github.com/projectdiscovery/nuclei/v3/pkg/operators/matchers"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/output"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/contextargs"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/hosterrorscache"
- 	httpprotocol "github.com/projectdiscovery/nuclei/v3/pkg/protocols/http"
-+	templateTypes "github.com/projectdiscovery/nuclei/v3/pkg/templates/types"
- 	"github.com/projectdiscovery/nuclei/v3/pkg/utils/httpbody"
- 	"github.com/projectdiscovery/ratelimit"
-+	"github.com/projectdiscovery/utils/errkit"
- )
- 
- const (
-@@ -570,3 +574,314 @@ func TestRequestErrorWinsOverSkip(t *testing.T) {
- 		require.Contains(t, err.Error(), closed)
- 	})
- }
-+
-+// A redirect to a denied or unresolvable host fails fastdialer without an
-+// address attribute on the error, yet must be keyed to the redirect host so
-+// the original live target is not dropped as permanently unresponsive (#8190).
-+//
-+//nolint:exhaustruct,exhaustruct_v5,paralleltest // fixtures keep zero-value defaults; testutils.Init state is shared
-+func TestRedirectFailureDoesNotDropOriginalTarget(t *testing.T) {
-+	const deniedRedirectHost = "denied-redirect.invalid"
-+
-+	redirectServer := func(t *testing.T, location string) *httptest.Server {
-+		t.Helper()
-+
-+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+			if r.URL.Path == "/admin" {
-+				http.Redirect(w, r, location, http.StatusFound)
-+				return
-+			}
-+			_, _ = fmt.Fprint(w, skipOK)
-+		}))
-+		t.Cleanup(server.Close)
-+
-+		return server
-+	}
-+
-+	status200 := operators.Operators{
-+		Matchers: []*matchers.Matcher{{
-+			Type:   matchers.MatcherTypeHolder{MatcherType: matchers.StatusMatcher},
-+			Status: []int{http.StatusOK},
-+		}},
-+	}
-+
-+	compileWithRealCache := func(t *testing.T, request *httpprotocol.Request, cache hosterrorscache.CacheInterface) {
-+		t.Helper()
-+
-+		options := testutils.DefaultOptions.Copy()
-+		options.SetExecutionID(t.Name())
-+		options.ExcludeTargets = []string{deniedRedirectHost}
-+		testutils.Init(options)
-+		t.Cleanup(func() { testutils.Cleanup(options) })
-+
-+		executerOpts := testutils.NewMockExecuterOptions(options, &testutils.TemplateInfo{
-+			ID:   request.ID,
-+			Info: model.Info{SeverityHolder: severity.Holder{Severity: severity.Low}, Name: skipTestName},
-+		})
-+		t.Cleanup(executerOpts.RateLimiter.Stop)
-+		executerOpts.ProtocolType = templateTypes.HTTPProtocol
-+		executerOpts.HostErrorsCache = cache
-+
-+		require.NoError(t, request.Compile(executerOpts))
-+	}
-+
-+	t.Run("sequential same block", func(t *testing.T) {
-+		server := redirectServer(t, "http://"+deniedRedirectHost+"/login")
-+		cache := hosterrorscache.New(30, hosterrorscache.DefaultMaxHostsCount, nil)
-+		request := &httpprotocol.Request{
-+			ID:           "redirect-seq",
-+			Method:       methodGet(),
-+			Path:         []string{"{{BaseURL}}/admin", "{{BaseURL}}/ok", "{{BaseURL}}/also-ok"},
-+			Redirects:    true,
-+			MaxRedirects: 2,
-+			Operators:    status200,
-+		}
-+		compileWithRealCache(t, request, cache)
-+
-+		events, err := executeSkippable(request, server.URL)
-+
-+		require.Error(t, err)
-+		require.NotErrorIs(t, err, hosterrorscache.ErrUnresponsiveHost)
-+		require.Equal(t, 2, events, "requests after the failed redirect must still execute and match")
-+		require.False(t, cache.Check("http", contextargs.NewWithInput(t.Context(), server.URL)))
-+		require.True(t, cache.Check("http", contextargs.NewWithInput(t.Context(), "http://"+deniedRedirectHost)))
-+	})
-+
-+	t.Run("separate template after redirect failure", func(t *testing.T) {
-+		server := redirectServer(t, "http://"+deniedRedirectHost+"/login")
-+		cache := hosterrorscache.New(30, hosterrorscache.DefaultMaxHostsCount, nil)
-+
-+		req1 := &httpprotocol.Request{
-+			ID:           "redirect-tpl-1",
-+			Method:       methodGet(),
-+			Path:         []string{"{{BaseURL}}/admin"},
-+			Redirects:    true,
-+			MaxRedirects: 2,
-+		}
-+		compileWithRealCache(t, req1, cache)
-+		_, err := executeSkippable(req1, server.URL)
-+		require.Error(t, err)
-+
-+		req2 := &httpprotocol.Request{
-+			ID:        "redirect-tpl-2",
-+			Method:    methodGet(),
-+			Path:      []string{"{{BaseURL}}/ok"},
-+			Operators: status200,
-+		}
-+		compileWithRealCache(t, req2, cache)
-+		events, err := executeSkippable(req2, server.URL)
-+
-+		require.NoError(t, err)
-+		require.Equal(t, 1, events, "later templates against the live target must not be skipped")
-+	})
-+
-+	t.Run("parallel same block", func(t *testing.T) {
-+		server := redirectServer(t, "http://"+deniedRedirectHost+"/login")
-+		cache := hosterrorscache.New(30, hosterrorscache.DefaultMaxHostsCount, nil)
-+		request := &httpprotocol.Request{
-+			ID:           "redirect-parallel",
-+			Method:       methodG
-```
-
----
-
-### Incident Patch 2: `21317318` (2026-12-02)
-**Commit Message**: fix(har): rebuild the request body from postData params
-
-**File**: `pkg/input/formats/har/har.go` (modified, +121/-3)
-```diff
-@@ -3,7 +3,9 @@ package har
- import (
- 	"encoding/base64"
- 	"io"
-+	"mime"
- 	"net/http"
-+	"net/url"
- 	"strconv"
- 	"strings"
- 
-@@ -39,7 +41,9 @@ type entry struct {
- 		URL      string   `json:"url"`
- 		Headers  []header `json:"headers"`
- 		PostData *struct {
--			Text string `json:"text"`
-+			MimeType string      `json:"mimeType"`
-+			Text     *string     `json:"text"`
-+			Params   []postParam `json:"params"`
- 		} `json:"postData"`
- 	} `json:"request"`
- 	Response struct {
-@@ -53,6 +57,15 @@ type entry struct {
- 	} `json:"response"`
- }
- 
-+// postParam is a form field. HAR keeps fields either as text or as params.
-+type postParam struct {
-+	Name  string `json:"name"`
-+	Value string `json:"value"`
-+	// FileName is a pointer so an empty filename (an unselected file input) is kept
-+	FileName    *string `json:"fileName"`
-+	ContentType string  `json:"contentType"`
-+}
-+
- type header struct {
- 	Name  string `json:"name"`
- 	Value string `json:"value"`
-@@ -100,13 +113,118 @@ func (h *HARFormat) Parse(input io.Reader, resultsCb formats.ParseReqRespCallbac
- func rawRequestOf(e entry) string {
- 	var b strings.Builder
- 	b.WriteString(e.Request.Method + " " + e.Request.URL + " HTTP/1.1\r\n")
--	writeHeaders(&b, e.Request.Headers)
-+	headers := e.Request.Headers
-+	var body string
- 	if e.Request.PostData != nil {
--		b.WriteString(e.Request.PostData.Text)
-+		var contentType string
-+		body, contentType = postBody(e)
-+		headers = withContentType(headers, contentType)
- 	}
-+	writeHeaders(&b, headers)
-+	b.WriteString(body)
- 	return b.String()
- }
- 
-+// defaultBoundary is used when a multipart capture names no boundary anywhere.
-+const defaultBoundary = "----NucleiHARBoundary"
-+
-+// postBody returns the request body. A capture that stores the form as params
-+// instead of text has no text, so the body is rebuilt from the params. The
-+// second result is a Content-Type the outgoing request has to carry so that it
-+// matches the rebuilt body, or "" when the captured headers already do.
-+func postBody(e entry) (string, string) {
-+	pd := e.Request.PostData
-+	if pd.Text != nil {
-+		return *pd.Text, ""
-+	}
-+	if len(pd.Params) == 0 {
-+		return "", ""
-+	}
-+	// The outgoing Content-Type header decides the format; postData.mimeType
-+	// only fills in when the header is missing.
-+	headerType := headerValue(e.Request.Headers, "Content-Type")
-+	contentType := headerType
-+	if contentType == "" {
-+		contentType = pd.MimeType
-+	}
-+	mediaType, mediaParams, _ := mime.ParseMediaType(contentType)
-+	if strings.EqualFold(mediaType, "multipart/form-data") {
-+		boundary := mediaParams["boundary"]
-+		override := ""
-+		if boundary == "" {
-+			_, metaParams, _ := mime.ParseMediaType(pd.MimeType)
-+			boundary = metaParams["boundary"]
-+			if boundary == "" {
-+				boundary = defaultBoundary
-+			}
-+			override = mime.FormatMediaType("multipart/form-data", map[string]string{"boundary": boundary})
-+		} else if headerType == "" {
-+			override = contentType
-+		}
-+		return multipartBody(pd.Params, boundary), override
-+	}
-+	values := make([]string, 0, len(pd.Params))
-+	for _, p := range pd.Params {
-+		values = append(values, url.QueryEscape(p.Name)+"="+url.QueryEscape(p.Value))
-+	}
-+	override := ""
-+	if headerType == "" {
-+		override = "application/x-www-form-urlencoded"
-+	}
-+	return strings.Join(values, "&"), override
-+}
-+
-+// withContentType returns headers with Content-Type set to contentType, adding
-+// it when missing. An empty contentType leaves the headers as they are.
-+func withContentType(headers []header, contentType string) []header {
-+	if contentType == "" {
-+		return headers
-+	}
-+	out := make([]header, 0, len(headers)+1)
-+	replaced := false
-+	for _, h := range headers {
-+		if !replaced && strings.EqualFold(h.Name, "Content-Type") {
-+			h.Value = contentType
-+			replaced = true
-+		}
-+		out = append(out, h)
-+	}
-+	if !replaced {
-+		out = append(out, header{Name: "Content-Type", Value: contentType})
-+	}
-+	return out
-+}
-+
-+func multipartBody(params []postParam, boundary string) string {
-+	var b strings.Builder
-+	for _, p := range params {
-+		b.WriteString("--" + boundary + "\r\n")
-+		disposition := `form-data; name="` + quoteEscaper.Replace(p.Name) + `"`
-+		if p.FileName != nil {
-+			disposition += `; filename="` + quoteEscaper.Replace(*p.FileName) + `"`
-+		}
-+		b.WriteString("Content-Disposition: " + disposition + "\r\n")
-+		if p.ContentType != "" {
-+			b.WriteString("Content-Type: " + p.ContentType + "\r\n")
-+		}
-+		b.WriteString("\r\n" + p.Value + "\r\n")
-+	}
-+	b.WriteString("--" + boundary + "--\r\n")
-+	return b.String()
-+}
-+
-+// quoteEscaper keeps a name or filename on one header line, the way browsers do
-+var quoteEscaper = strings.NewReplacer(`\`, `\\`, `"`, `\"`, "\r", "%0D", "\n", "%0A")
-+
-+func headerValue(headers []header, name string) string {
-+	for _, h := range headers {
-+		if strings.EqualFold(h.Name, name) {
-+			return h.Value
-+		}
-+	}
-+	return ""
-+}
-+
- func rawResponseOf(e entry) string {
- 	statusText := e.Response.StatusText
- 	if statusText == "" 
-```
-
-**File**: `pkg/input/formats/har/har_test.go` (modified, +8/-0)
-```diff
-@@ -68,4 +68,12 @@ func TestHARParseBodyAndResponse(t *testing.T) {
- 	require.Contains(t, got[0].Response.Raw, "<h1>Juice</h1>", "base64 content is decoded")
- 
- 	require.Nil(t, got[2].Response, "a request that never got an answer has no response")
-+
-+	t.Run("multipart uses the boundary of the outgoing Content-Type header", func(t *testing.T) {
-+		body := bodyOf(t, `{"log":{"entries":[{"request":{"method":"POST","url":"https://a.test/up",
-+			"headers":[{"name":"Content-Type","value":"multipart/form-data; boundary=HEADER"}],
-+			"postData":{"mimeType":"multipart/form-data; boundary=META","params":[{"name":"a","value":"1"}]}},
-+			"response":{"status":200}}]}}`)
-+		require.Equal(t, "--HEADER\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\n1\r\n--HEADER--", body)
-+	})
- }
-```
-
-**File**: `pkg/input/formats/har/postdata_test.go` (added, +113/-0)
-```diff
-@@ -0,0 +1,113 @@
-+package har
+@@ -0,0 +1,50 @@
++package splunk
 +
 +import (
-+	"encoding/json"
 +	"io"
-+	"strings"
++	"net"
++	"net/http"
++	"net/http/httptest"
++	"strconv"
 +	"testing"
 +
-+	"github.com/projectdiscovery/nuclei/v3/pkg/input/types"
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
 +	"github.com/stretchr/testify/require"
 +)
 +
-+func bodyOf(t *testing.T, harJSON string) string {
-+	t.Helper()
-+	body, _ := bodyAndTypeOf(t, harJSON)
-+	return body
++func TestExportSendsContentLengthAndEscapedQuery(t *testing.T) {
++	var contentLength int64
++	var chunked bool
++	var body []byte
++	var query map[string][]string
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		contentLength = r.ContentLength
++		chunked = len(r.TransferEncoding) > 0
++		body, _ = io.ReadAll(r.Body)
++		query = r.URL.Query()
++		w.WriteHeader(http.StatusOK)
++	}))
++	defer srv.Close()
++	host, port, err := net.SplitHostPort(srv.Listener.Addr().String())
++	require.NoError(t, err)
++	p, err := strconv.Atoi(port)
++	require.NoError(t, err)
++
++	opts := types.DefaultOptions()
++	opts.SetExecutionID("splunk-request")
++	require.NoError(t, protocolstate.Init(opts))
++	defer protocolstate.Close(opts.ExecutionId)
++
++	e, err := New(&Options{Host: host, Port: p, Token: "tok", IndexName: "main&sourcetype=evil index", ExecutionId: opts.ExecutionId})
++	require.NoError(t, err)
++	require.NoError(t, e.Export(&output.ResultEvent{TemplateID: "t"}))
++
++	require.False(t, chunked, "the event was sent with chunked transfer encoding")
++	require.Equal(t, int64(len(body)), contentLength)
++	require.Positive(t, contentLength)
++
++	require.Equal(t, []string{"main&sourcetype=evil index"}, query["index"], "the index name must stay one query value")
++	require.Equal(t, []string{"nuclei:splunk-hec:exporter:json"}, query["sourcetype"])
 +}
+```
+
+**File**: `pkg/reporting/exporters/splunk/splunkhec.go` (modified, +15/-10)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"io"
+ 	"net"
+ 	"net/http"
++	"net/url"
+ 	"time"
+ 
+ 	"github.com/pkg/errors"
+@@ -87,10 +88,14 @@ func New(option *Options) (*Exporter, error) {
+ 	}
+ 	base_url := fmt.Sprintf("%s%s", scheme, addr)
+ 	sourcetype := "nuclei:splunk-hec:exporter:json"
+-	url := fmt.Sprintf("%s/services/collector/event?index=%s&sourcetype=%s&source=%s", base_url, option.IndexName, sourcetype, base_url)
++	query := url.Values{}
++	query.Set("index", option.IndexName)
++	query.Set("sourcetype", sourcetype)
++	query.Set("source", base_url)
++	eventURL := fmt.Sprintf("%s/services/collector/event?%s", base_url, query.Encode())
+ 
+ 	ei = &Exporter{
+-		url:            url,
++		url:            eventURL,
+ 		authentication: authentication,
+ 		splunk:         client,
+ 	}
+@@ -100,7 +105,14 @@ func New(option *Options) (*Exporter, error) {
+ // Export exports a passed result event to Splunk
+ func (exporter *Exporter) Export(event *output.ResultEvent) error {
+ 	// creating a request
+-	req, err := http.NewRequest(http.MethodPost, exporter.url, nil)
++	d := data{Event: event}
++	b, err := json.Marshal(&d)
++	if err != nil {
++		return err
++	}
 +
-+func bodyAndTypeOf(t *testing.T, harJSON string) (string, string) {
-+	t.Helper()
-+	var body, contentType string
-+	require.NoError(t, New().Parse(strings.NewReader(harJSON), func(rr *types.RequestResponse) bool {
-+		req, err := rr.BuildRequest()
-+		require.NoError(t, err)
-+		require.NotNil(t, req.Body, "the request lost its body")
-+		data, err := io.ReadAll(req.Body)
-+		require.NoError(t, err)
-+		body = string(data)
-+		contentType = req.Header.Get("Content-Type")
-+		return false
-+	}, "test.har"))
-+	return body, contentType
-+}
-+
-+func TestHARPostDataParamsBuildTheBody(t *testing.T) {
-+	t.Run("urlencoded", func(t *testing.T) {
-+		body := bodyOf(t, `{"log":{"entries":[{"request":{"method":"POST","url":"https://a.test/login",
-+			"headers":[{"name":"Content-Type","value":"application/x-www-form-urlencoded"}],
-+			"postData":{"mimeType":"application/x-www-form-urlencoded","params":[{"name":"user","value":"a b"},{"name":"pw","value":"x&y"}]}},
-+			"response":{"status":200}}]}}`)
-+		require.Equal(t, "user=a+b&pw=x%26y", body)
-+	})
-+
-+	t.Run("multipart", func(t *testing.T) {
-+		body := bodyOf(t, `{"log":{"entries":[{"request":{"method":"POST","url":"https://a.test/up",
-+			"headers":[{"name":"Content-Type","value":"multipart/form-data; boundary=XYZ"}],
-+			"postData":{"mimeType":"multipart/form-data; boundary=XYZ","params":[{"name":"title","value":"hi"},{"name":"f","value":"data","fileName":"a.txt","contentType":"text/plain"}]}},
-+			"response":{"status":200}}]}}`)
-+		require.Equal(t, "--XYZ\r\nContent-Disposition: form-data; name=\"title\"\r\n\r\nhi\r\n"+
-+			"--XYZ\r\nContent-Disposition: form-data; name=\"f\"; filename=\"a.txt\"\r\nContent-Type: text/plain\r\n\r\ndata\r\n"+
-+			"--XYZ--", body)
-+	})
-+
-+	t.Run("text wins over params", func(t *testing.T) {
-+		body := bodyOf(t, `{"log":{"entries":[{"request":{"method":"POST","url":"https://a.test/x",
-+			"postData":{"mimeType":"application/json","text":"{\"a\":1}","params":[{"name":"ignored","value":"1"}]}},
-+			"response":{"status":200}}]}}`)
-+		require.Equal(t, `{"a":1}`, body)
-+	})
-+
-+	t.Run("multipart keeps an empty filename and escapes line breaks", func(t *testing.T) {
-+		body := bodyOf(t, `{"log":{"entries":[{"request":{"method":"POST","url":"https://a.test/up",
-+			"headers":[{"name":"Content-Type","value":"multipart/form-data; boundary=XYZ"}],
-+			"postData":{"mimeType":"multipart/form-data; boundary=XYZ","params":[{"name":"upload","fileName":"","value":""},{"name":"a\r\nb","value":"v","fileName":"x\ny.txt"},{"name":"plain","value":"1"}]}},
-+			"response":{"status":200}}]}}`)
-+		require.Equal(t, "--XYZ\r\nContent-Disposition: form-data; name=\"upload\"; filename=\"\"\r\n\r\n\r\n"+
-+			"--XYZ\r\nContent-Disposition: form-data; name=\"a%0D%0Ab\"; filename=\"x%0Ay.txt\"\r\n\r\nv\r\n"+
-+			"--XYZ\r\nContent-Disposition: form-data; name=\"plain\"\r\n\r\n1\r\n"+
-+			"--XYZ--", body)
-+	})
-+
-+	t.Run("an explicitly empty text is kept even with params", func(t *testing.T) {
-+		var a archive
-+		require.NoError(t, json.Unmarshal([]byte(`{"log":{"entries":[{"request":{"method":"POST","url":"https://a.test/x",
-+			"postData":{"mimeType":"application/json","text":"","params":[{"name":"a","value":"1"}]}}}]}}`), &a))
-+		body, _ := postBody(a.Log.Entries[0])
-+		require.Equal(t, "", body)
-+	})
-+
-+	t.Run("the Content-Type header wins over postData mimeType", func(t *testing.T) {
-+		body, contentType := bodyAndTypeOf(t, `{"log":{"entries":[{"request":{"method":"POST","url":"https://a.test/x",
-+			"headers":[{"name":"Content-Type","value":"application/x-www-form-urlencoded"}],
-+			"postData":{"mimeType":"multipart/form-data; boundary=META","params":[{"name":"a","value":"1"}]}},
-+			"response":{"status":200}}]}}`)
-+		require.Equal(t, "a=1", body)
-+		require.Equal(t, "application/x-www-form-urlencoded", contentType)
-+	})
-+
-+	t.Run("a boundary only in postData mimeType is added to the outgoing header", func(t *testing.T) {
-+		body, contentType := bodyAndTypeOf(t, `{"log":{"entries":[{"request":{"method":"POST","url":"https://a.test/up",
-+			"headers":[{"name":"Content-Type","value":"multipart/form-data"}],
-+			"postData":{"mimeType":"multipart/form-data; boundary=META","params":[{"name":"a","value":"1"}]}},
-+			"response":{"status":200}}]}}`)
-+		require.Equal(t, "--META\r\nContent-Disposition: form-data; name=\"a\"\r\n\r\n1\r\n--META--", body)
-+		require.Equal(t, "multipart/form-data; boundary=META", contentType)
-+	})
-+
-+	t.Run("a multipart capture with no boundary anywhere gets one in body and header", func(t *testing.T) {
-+		body, contentType := bodyAndTypeOf(t, `{"log":{"entries":[{"request":{"method":"POST","url":"https://a.test/up",
-+			"postData":{"mimeType":"m
++	// a bytes reader sets Content-Length and GetBody, so the event is not sent chunked
++	req, err := http.NewRequest(http.MethodPost, exporter.url, bytes.NewReader(b))
+ 	if err != nil {
+ 		return errors.Wrap(err, "could not make request")
+ 	}
+@@ -111,13 +123,6 @@ func (exporter *Exporter) Export(event *output.ResultEvent) error {
+ 	req.Header.Set("User-Agent", userAgent.Raw)
+ 	req.Header.Add("Content-Type", "application/json")
+ 
+-	d := data{Event: event}
+-	b, err := json.Marshal(&d)
+-	if err != nil {
+-		return err
+-	}
+-	req.Body = io.NopCloser(bytes.NewReader(b))
+-
+ 	res, err := exporter.splunk.Do(req)
+ 	if err != nil {
+ 		return err
 ```
 
 ---
 
-### Incident Patch 3: `cf1dece5` (2026-12-02)
-**Commit Message**: fix(fuzz): validate batteringram rule against effective attack type
+### Incident Patch 2: `0e5b7520` (2026-12-02)
+**Commit Message**: fix(fuzz): keep analyzer cookie payloads byte-for-byte when merging live cookies
 
-**File**: `pkg/protocols/common/generators/generators.go` (modified, +7/-3)
+**File**: `pkg/fuzz/analyzers/analyzers.go` (modified, +26/-19)
 ```diff
-@@ -60,9 +60,13 @@ func New(payloads map[string]interface{}, attackType AttackType, templatePath st
+@@ -110,7 +110,7 @@ func SetValueAndRebuild(gr fuzz.GeneratedRequest, value string) (*retryablehttp.
+ 			// Done outside the header loop because the live request may no
+ 			// longer carry a Cookie header at all, and the rebuilt request must
+ 			// not resurrect the cookies it had at parse time.
+-			mergeRequestCookies(rebuilt, gr.Request, gr.Key)
++			mergeRequestCookies(rebuilt, gr.Request, gr.Key, value)
+ 		} else if !fuzzingCookieHeader(gr) {
+ 			// Same absence problem for query/path/body/header probes: Rebuild
+ 			// clones the parse-time request, so a Cookie header dropped after
+@@ -155,43 +155,50 @@ func syncLiveCookieHeader(rebuilt, current *retryablehttp.Request) {
+ }
+ 
+ // mergeRequestCookies rebuilds the probe's Cookie header from the live request,
+-// substituting the fuzzed value for the cookie under test. The live request is
++// substituting the fuzzed pair for the cookie under test. The live request is
+ // authoritative for every other cookie, including its order and any duplicate
+ // names (Go allows repeated cookie names in a request), so cookies added after
+ // the component was parsed survive and cookies removed since then are not
+-// resurrected.
+-func mergeRequestCookies(rebuilt, current *retryablehttp.Request, fuzzedKey string) {
+-	var fuzzed *http.Cookie
+-	for _, cookie := range rebuilt.Cookies() {
+-		if cookie.Name == fuzzedKey {
+-			fuzzed = cookie
+-			break
+-		}
+-	}
++// resurrected. Pairs are kept as raw name=value strings: serializing through
++// http.Cookie would sanitize quote, semicolon, space and comma bytes that can
++// be deliberate fuzzing payloads.
++func mergeRequestCookies(rebuilt, current *retryablehttp.Request, fuzzedKey, fuzzedValue string) {
++	fuzzed := fuzzedKey + "=" + fuzzedValue
+ 
+-	currentCookies := current.Cookies()
+-	merged := make([]*http.Cookie, 0, len(currentCookies)+1)
++	var merged []string
+ 	var injected bool
+-	for _, cookie := range currentCookies {
+-		if fuzzed != nil && cookie.Name == fuzzedKey {
++	for _, pair := range rawCookiePairs(current.Header.Values("Cookie")) {
++		if name, _, _ := strings.Cut(pair, "="); strings.TrimSpace(name) == fuzzedKey {
+ 			// servers disagree on which duplicate wins, so every occurrence of
+ 			// the fuzzed name carries the payload to keep the probe meaningful
+ 			merged = append(merged, fuzzed)
+ 			injected = true
+ 			continue
  		}
- 		generator.Type = attackTypeNew
+-		merged = append(merged, cookie)
++		merged = append(merged, pair)
  	}
--	// Validate the batteringram payload set
--	if attackType == BatteringRamAttack {
--		if len(payloads) != 1 {
-+	// Validate the batteringram payload set against the effective attack
-+	// type: the CLI -attack-type override above replaces the template's
-+	// own type, so a check against the parameter would let an override to
-+	// batteringram slip through with multiple payload sets and silently
-+	// emit requests with unfilled payload positions.
-+	if generator.Type == BatteringRamAttack {
-+		if len(payloadsFinal) != 1 {
- 			return nil, errors.New("batteringram must have single payload set")
- 		}
+-	if fuzzed != nil && !injected {
++	if !injected {
+ 		// the live request dropped the fuzzed cookie; send the payload anyway,
+ 		// otherwise the probe would be indistinguishable from the baseline
+ 		merged = append(merged, fuzzed)
  	}
+ 
+ 	rebuilt.Header.Del("Cookie")
+-	for _, cookie := range merged {
+-		rebuilt.AddCookie(cookie)
++	if len(merged) > 0 {
++		rebuilt.Header.Set("Cookie", strings.Join(merged, "; "))
++	}
++}
++
++func rawCookiePairs(headers []string) []string {
++	var pairs []string
++	for _, header := range headers {
++		for _, pair := range strings.Split(header, ";") {
++			if pair = strings.TrimSpace(pair); pair != "" {
++				pairs = append(pairs, pair)
++			}
++		}
+ 	}
++	return pairs
+ }
+ 
+ // MaxResponseBodyBytes bounds how much of a response body an analyzer reads so a
 ```
 
-**File**: `pkg/protocols/common/generators/generators_test.go` (modified, +18/-0)
+**File**: `pkg/fuzz/analyzers/analyzers_test.go` (modified, +40/-0)
 ```diff
-@@ -326,3 +326,21 @@ func TestParsePayloadsWithAggression(t *testing.T) {
- 		}
- 	}
+@@ -223,3 +223,43 @@ func cookieValue(t *testing.T, req *retryablehttp.Request, name string) string {
+ 	require.NoError(t, err)
+ 	return cookie.Value
  }
 +
-+func TestBatteringRamOverrideRequiresSinglePayloadSet(t *testing.T) {
-+	usernames := []string{"admin", "root"}
-+	passwords := []string{"password1", "password2"}
++// TestSetValueAndRebuildKeepsFuzzedCookiePayloadRaw pins that analyzer probes
++// carry the payload byte-for-byte: http.Cookie serialization sanitizes quote,
++// semicolon, space and comma bytes that can be deliberate fuzzing payloads, so
++// the merged Cookie header must be built from the raw key=value pair.
++func TestSetValueAndRebuildKeepsFuzzedCookiePayloadRaw(t *testing.T) {
++	for _, payload := range []string{`1' OR '1'='1`, `a"b`, `a;b`, `a b`, `a,b`} {
++		t.Run(payload, func(t *testing.T) {
++			raw, err := retryablehttp.NewRequest(http.MethodGet, "http://example.com/", nil)
++			require.NoError(t, err)
++			raw.Header.Set("Cookie", "session=abc123; theme=light")
 +
-+	catalogInstance := disk.NewCatalog("")
-+	// The CLI -attack-type override replaces the template's attack type, so
-+	// the batteringram single-payload-set rule must be checked against the
-+	// effective (overridden) type, not the template's own type.
-+	_, err := New(map[string]interface{}{"username": usernames, "password": passwords}, PitchForkAttack, "", catalogInstance, "batteringram", getOptions(false))
-+	require.Error(t, err, "batteringram override with multiple payload sets must be rejected")
-+	require.Contains(t, err.Error(), "batteringram must have single payload set")
++			cloned := parsedCookieComponent(t, raw)
 +
-+	// The single-set override stays valid.
-+	generator, err := New(map[string]interface{}{"username": usernames}, PitchForkAttack, "", catalogInstance, "batteringram", getOptions(false))
-+	require.Nil(t, err, "single payload set with batteringram override must be accepted")
-+	require.Equal(t, BatteringRamAttack, generator.Type, "override must set the effective attack type")
++			rebuilt, err := SetValueAndRebuild(fuzz.GeneratedRequest{
++				Request:   raw,
++				Component: cloned,
++				Key:       "session",
++			}, payload)
++			require.NoError(t, err)
++			require.Equal(t, "session="+payload+"; theme=light", rebuilt.Header.Get("Cookie"))
++		})
++	}
++}
++
++func TestSetValueAndRebuildReplacesPaddedCookieName(t *testing.T) {
++	raw, err := retryablehttp.NewRequest(http.MethodGet, "http://example.com/", nil)
++	require.NoError(t, err)
++	raw.Header.Set("Cookie", "session =old; theme=light")
++
++	cloned := parsedCookieComponent(t, raw)
++
++	rebuilt, err := SetValueAndRebuild(fuzz.GeneratedRequest{
++		Request:   raw,
++		Component: cloned,
++		Key:       "session",
++	}, "new")
++	require.NoError(t, err)
++	require.Equal(t, "session=new; theme=light", rebuilt.Header.Get("Cookie"))
++}
+```
+
+---
+
+### Incident Patch 3: `afdabc13` (2026-12-02)
+**Commit Message**: fix(dns): key the hashed client pool by the resolvers in use
+
+**File**: `pkg/protocols/dns/dnsclientpool/clientpool.go` (modified, +7/-5)
+```diff
+@@ -96,17 +96,19 @@ func Get(options *types.Options, configuration *Configuration) (*Client, error)
+ 	if len(options.InternalResolversList) == 0 && hasPolicyResolver(configuration.Resolvers) {
+ 		return getPolicyClient(options, configuration)
+ 	}
+-	hash := configuration.Hash()
+-	if client, ok := clientPool.Get(hash); ok {
+-		return client, nil
+-	}
+-
+ 	resolvers := defaultResolvers
+ 	if len(options.InternalResolversList) > 0 {
+ 		resolvers = options.InternalResolversList
+ 	} else if len(configuration.Resolvers) > 0 {
+ 		resolvers = configuration.Resolvers
+ 	}
++	// The resolvers that apply also depend on the scan's -r list, so they
++	// are part of the key: scans with different lists must not share a client.
++	hash := configuration.Hash() + "|" + strings.Join(resolvers, ",")
++	if client, ok := clientPool.Get(hash); ok {
++		return client, nil
++	}
++
+ 	dnsClient, err := retryabledns.NewWithOptions(retryabledns.Options{
+ 		BaseResolvers: resolvers,
+ 		MaxRetries:    configuration.Retries,
+```
+
+**File**: `pkg/protocols/dns/dnsclientpool/clientpool_test.go` (modified, +28/-0)
+```diff
+@@ -33,3 +33,31 @@ func TestClientsFollowResolverList(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.Same(t, first, again)
+ }
++
++// A template that sets retries above 1 (the default is 3) takes the hashed
++// pool path. That client must follow the scan's -r resolver list as well.
++func TestHashedClientsFollowResolverList(t *testing.T) {
++	previousClient := normalClient
++	previousPool := clientPool
++	t.Cleanup(func() {
++		normalClient = previousClient
++		clientPool = previousPool
++	})
++	normalClient = nil
++	clientPool = nil
++
++	firstOptions := &types.Options{InternalResolversList: []string{"192.0.2.1:53"}}
++	secondOptions := &types.Options{InternalResolversList: []string{"192.0.2.2:53"}}
++	require.NoError(t, Init(firstOptions))
++
++	configuration := &Configuration{Retries: 3}
++	first, err := Get(firstOptions, configuration)
++	require.NoError(t, err)
++	second, err := Get(secondOptions, configuration)
++	require.NoError(t, err)
++	require.NotSame(t, first, second)
++
++	again, err := Get(firstOptions, configuration)
++	require.NoError(t, err)
++	require.Same(t, first, again)
 +}
 ```
 
@@ -2496,9 +1995,9 @@ Observed empirical fixes and code patches:
 - **PR #8400** (2026-12-02): fix(har): rebuild the request body from postData params (@hakarrr)
 - **PR #8398** (2026-12-02): fix(fuzz): validate batteringram rule against effective attack type (@hakarrr)
 - **PR #8397** (2026-12-02): fix(output): keep request and response on the event with -omit-raw (@hakarrr)
+- **PR #8396** (2026-12-02): fix(splunk): send events with Content-Length and escape the query values (@hakarrr)
 - **PR #8395** (2026-12-02): fix(es): bracket IPv6 hosts and send events with Content-Length (@hakarrr)
 - **PR #8394** (closed): fix(ldap): return an empty string from DecodeSID for short or truncated input (@hakarrr)
-- **PR #8389** (2026-12-02): fix(extractors): do not report empty regex matches as extractions (@hakarrr)
 
 ---
 
@@ -2518,62 +2017,71 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. http): key redirect dial errors to the failed redirect host
+## X. splunk): send events with Content-Length and escape the query values
 
 **RULE**:
-When implementing operations in `pkg/protocols/common/hosterrorscache/hosterrorscache.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/reporting/exporters/splunk/request_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a4701629`: http): key redirect dial errors to the failed redirect host. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e121fe24`: splunk): send events with Content-Length and escape the query values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/common/hosterrorscache/hosterrorscache.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/reporting/exporters/splunk/request_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		if address == "" {
-			if _, host, port, ok := parseURLErrorTarget(err); ok {
-				address = net.JoinHostPort(host, port)
-			}
-		}
-	} else if ctx != nil && ctx.MetaInput != nil && ctx.MetaInput.CustomIP != "" {
-// TargetContextForError returns a context whose target matches the endpoint
-// carried by err (the "address" attribute if set, otherwise a wrapped
-// *url.Error) when it points to a different address than ctx. This keeps
-// custom CacheInterface implementations that read ctx.MetaInput.Address()
-// directly from attributing redirect dial failures to the original target.
-func TargetContextForError(ctx *contextargs.Context, err error) *contextargs.Context {
-	if err == nil || ctx == nil || ctx.MetaInput == nil {
-		return ctx
-	}
+package splunk
 
-	scheme, host, port, ok := resolveErrorTarget(err)
-	if !ok {
-		return ctx
-	}
+import (
+	"io"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"strconv"
+	"testing"
 
-	return targetContextForEndpoint(ctx, scheme, host, port)
-}
+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
+	"github.com/stretchr/testify/require"
+)
 
-// TargetContextForURL returns a context whose target matches rawURL when it
-// points to a different HTTP/HTTPS endpoint than ctx.
-func TargetContextForURL(ctx *contextargs.Context, rawURL string) *contextargs.Context {
-	if ctx == nil || ctx.MetaInput == nil || rawURL == "" {
-		return ctx
-	}
+func TestExportSendsContentLengthAndEscapedQuery(t *testing.T) {
+	var contentLength int64
+	var chunked bool
+	var body []byte
+	var query map[string][]string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		contentLength = r.ContentLength
+		chunked = len(r.TransferEncoding) > 0
+		body, _ = io.ReadAll(r.Body)
+		query = r.URL.Query()
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer srv.Close()
+	host, port, err := net.SplitHostPort(srv.Listener.Addr().String())
+	require.NoError(t, err)
+	p, err := strconv.Atoi(port)
+	require.NoError(t, err)
 
-	scheme, host, port, ok
+	opts := types.DefaultOptions()
+	opts.SetExecutionID("splunk-request")
+	require.NoError(t, protocolstate.Init(opts))
+	defer protocolstate.Close(opts.ExecutionId)
+
+	e, err := New(&Options{Host: host, Port: p, Token: "tok", IndexName: "main&sourcetype=evil index", ExecutionId: opts.ExecutionId})
+	require.N
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	} else if ctx.MetaInput.CustomIP != "" {
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a4701629` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e121fe24` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

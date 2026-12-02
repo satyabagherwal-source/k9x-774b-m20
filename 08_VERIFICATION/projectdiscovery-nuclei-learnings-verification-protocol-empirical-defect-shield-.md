@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T23:55:30.487Z",
+  "timestamp": "2026-12-02T09:28:50.709Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T23:55:30.487Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T09:28:50.709Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `69ff1b78`  
+> **Source Version**: `e121fe24`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T23:55:19.585Z  
+> **Timestamp**: 2026-12-02T09:28:39.552Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T23:55:19.575Z  
+> **Harvest Timestamp**: 2026-12-02T09:28:39.546Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33491 stars
+- **Stars / Engagement**: 33501 stars
 
 ---
 
@@ -1683,82 +1683,335 @@ type ipOptions struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `69ff1b78` (2026-12-01)
-**Commit Message**: fix(expressions): check all inputs in variadic variable validators
+### Incident Patch 1: `e121fe24` (2026-12-02)
+**Commit Message**: fix(splunk): send events with Content-Length and escape the query values
 
-**File**: `pkg/protocols/common/expressions/variables.go` (modified, +3/-3)
+**File**: `pkg/reporting/exporters/splunk/request_test.go` (added, +50/-0)
 ```diff
-@@ -29,7 +29,7 @@ func ContainsUnresolvedVariables(items ...string) error {
- 	for _, data := range items {
- 		matches := findVariableMatches(data)
- 		if len(matches) == 0 {
--			return nil
-+			continue
- 		}
- 		var unresolvedVariables []string
- 		for _, match := range matches {
-@@ -60,7 +60,7 @@ func ContainsVariablesWithNames(names map[string]interface{}, items ...string) e
- 	for _, data := range items {
- 		matches := findVariableMatches(data)
- 		if len(matches) == 0 {
--			return nil
-+			continue
- 		}
- 		var unresolvedVariables []string
- 		for _, match := range matches {
-@@ -95,7 +95,7 @@ func ContainsVariablesWithIgnoreList(skipNames map[string]interface{}, items ...
- 	for _, data := range items {
- 		matches := findVariableMatches(data)
- 		if len(matches) == 0 {
--			return nil
-+			continue
- 		}
- 		for _, match := range matches {
- 			if len(match) < 2 {
+@@ -0,0 +1,50 @@
++package splunk
++
++import (
++	"io"
++	"net"
++	"net/http"
++	"net/http/httptest"
++	"strconv"
++	"testing"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
++	"github.com/projectdiscovery/nuclei/v3/pkg/types"
++	"github.com/stretchr/testify/require"
++)
++
++func TestExportSendsContentLengthAndEscapedQuery(t *testing.T) {
++	var contentLength int64
++	var chunked bool
++	var body []byte
++	var query map[string][]string
++	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		contentLength = r.ContentLength
++		chunked = len(r.TransferEncoding) > 0
++		body, _ = io.ReadAll(r.Body)
++		query = r.URL.Query()
++		w.WriteHeader(http.StatusOK)
++	}))
++	defer srv.Close()
++	host, port, err := net.SplitHostPort(srv.Listener.Addr().String())
++	require.NoError(t, err)
++	p, err := strconv.Atoi(port)
++	require.NoError(t, err)
++
++	opts := types.DefaultOptions()
++	opts.SetExecutionID("splunk-request")
++	require.NoError(t, protocolstate.Init(opts))
++	defer protocolstate.Close(opts.ExecutionId)
++
++	e, err := New(&Options{Host: host, Port: p, Token: "tok", IndexName: "main&sourcetype=evil index", ExecutionId: opts.ExecutionId})
++	require.NoError(t, err)
++	require.NoError(t, e.Export(&output.ResultEvent{TemplateID: "t"}))
++
++	require.False(t, chunked, "the event was sent with chunked transfer encoding")
++	require.Equal(t, int64(len(body)), contentLength)
++	require.Positive(t, contentLength)
++
++	require.Equal(t, []string{"main&sourcetype=evil index"}, query["index"], "the index name must stay one query value")
++	require.Equal(t, []string{"nuclei:splunk-hec:exporter:json"}, query["sourcetype"])
++}
 ```
 
-**File**: `pkg/protocols/common/expressions/variables_test.go` (modified, +27/-0)
+**File**: `pkg/reporting/exporters/splunk/splunkhec.go` (modified, +15/-10)
 ```diff
-@@ -78,3 +78,30 @@ func TestUnresolvedVariablesCheckDoesNotExecuteHelpers(t *testing.T) {
+@@ -7,6 +7,7 @@ import (
+ 	"io"
+ 	"net"
+ 	"net/http"
++	"net/url"
+ 	"time"
+ 
+ 	"github.com/pkg/errors"
+@@ -87,10 +88,14 @@ func New(option *Options) (*Exporter, error) {
+ 	}
+ 	base_url := fmt.Sprintf("%s%s", scheme, addr)
+ 	sourcetype := "nuclei:splunk-hec:exporter:json"
+-	url := fmt.Sprintf("%s/services/collector/event?index=%s&sourcetype=%s&source=%s", base_url, option.IndexName, sourcetype, base_url)
++	query := url.Values{}
++	query.Set("index", option.IndexName)
++	query.Set("sourcetype", sourcetype)
++	query.Set("source", base_url)
++	eventURL := fmt.Sprintf("%s/services/collector/event?%s", base_url, query.Encode())
+ 
+ 	ei = &Exporter{
+-		url:            url,
++		url:            eventURL,
+ 		authentication: authentication,
+ 		splunk:         client,
+ 	}
+@@ -100,7 +105,14 @@ func New(option *Options) (*Exporter, error) {
+ // Export exports a passed result event to Splunk
+ func (exporter *Exporter) Export(event *output.ResultEvent) error {
+ 	// creating a request
+-	req, err := http.NewRequest(http.MethodPost, exporter.url, nil)
++	d := data{Event: event}
++	b, err := json.Marshal(&d)
++	if err != nil {
++		return err
++	}
++
++	// a bytes reader sets Content-Length and GetBody, so the event is not sent chunked
++	req, err := http.NewRequest(http.MethodPost, exporter.url, bytes.NewReader(b))
+ 	if err != nil {
+ 		return errors.Wrap(err, "could not make request")
+ 	}
+@@ -111,13 +123,6 @@ func (exporter *Exporter) Export(event *output.ResultEvent) error {
+ 	req.Header.Set("User-Agent", userAgent.Raw)
+ 	req.Header.Add("Content-Type", "application/json")
+ 
+-	d := data{Event: event}
+-	b, err := json.Marshal(&d)
+-	if err != nil {
+-		return err
+-	}
+-	req.Body = io.NopCloser(bytes.NewReader(b))
+-
+ 	res, err := exporter.splunk.Do(req)
+ 	if err != nil {
+ 		return err
+```
+
+---
+
+### Incident Patch 2: `0e5b7520` (2026-12-02)
+**Commit Message**: fix(fuzz): keep analyzer cookie payloads byte-for-byte when merging live cookies
+
+**File**: `pkg/fuzz/analyzers/analyzers.go` (modified, +26/-19)
+```diff
+@@ -110,7 +110,7 @@ func SetValueAndRebuild(gr fuzz.GeneratedRequest, value string) (*retryablehttp.
+ 			// Done outside the header loop because the live request may no
+ 			// longer carry a Cookie header at all, and the rebuilt request must
+ 			// not resurrect the cookies it had at parse time.
+-			mergeRequestCookies(rebuilt, gr.Request, gr.Key)
++			mergeRequestCookies(rebuilt, gr.Request, gr.Key, value)
+ 		} else if !fuzzingCookieHeader(gr) {
+ 			// Same absence problem for query/path/body/header probes: Rebuild
+ 			// clones the parse-time request, so a Cookie header dropped after
+@@ -155,43 +155,50 @@ func syncLiveCookieHeader(rebuilt, current *retryablehttp.Request) {
+ }
+ 
+ // mergeRequestCookies rebuilds the probe's Cookie header from the live request,
+-// substituting the fuzzed value for the cookie under test. The live request is
++// substituting the fuzzed pair for the cookie under test. The live request is
+ // authoritative for every other cookie, including its order and any duplicate
+ // names (Go allows repeated cookie names in a request), so cookies added after
+ // the component was parsed survive and cookies removed since then are not
+-// resurrected.
+-func mergeRequestCookies(rebuilt, current *retryablehttp.Request, fuzzedKey string) {
+-	var fuzzed *http.Cookie
+-	for _, cookie := range rebuilt.Cookies() {
+-		if cookie.Name == fuzzedKey {
+-			fuzzed = cookie
+-			break
+-		}
+-	}
++// resurrected. Pairs are kept as raw name=value strings: serializing through
++// http.Cookie would sanitize quote, semicolon, space and comma bytes that can
++// be deliberate fuzzing payloads.
++func mergeRequestCookies(rebuilt, current *retryablehttp.Request, fuzzedKey, fuzzedValue string) {
++	fuzzed := fuzzedKey + "=" + fuzzedValue
+ 
+-	currentCookies := current.Cookies()
+-	merged := make([]*http.Cookie, 0, len(currentCookies)+1)
++	var merged []string
+ 	var injected bool
+-	for _, cookie := range currentCookies {
+-		if fuzzed != nil && cookie.Name == fuzzedKey {
++	for _, pair := range rawCookiePairs(current.Header.Values("Cookie")) {
++		if name, _, _ := strings.Cut(pair, "="); strings.TrimSpace(name) == fuzzedKey {
+ 			// servers disagree on which duplicate wins, so every occurrence of
+ 			// the fuzzed name carries the payload to keep the probe meaningful
+ 			merged = append(merged, fuzzed)
+ 			injected = true
+ 			continue
+ 		}
+-		merged = append(merged, cookie)
++		merged = append(merged, pair)
+ 	}
+-	if fuzzed != nil && !injected {
++	if !injected {
+ 		// the live request dropped the fuzzed cookie; send the payload anyway,
+ 		// otherwise the probe would be indistinguishable from the baseline
+ 		merged = append(merged, fuzzed)
+ 	}
+ 
+ 	rebuilt.Header.Del("Cookie")
+-	for _, cookie := range merged {
+-		rebuilt.AddCookie(cookie)
++	if len(merged) > 0 {
++		rebuilt.Header.Set("Cookie", strings.Join(merged, "; "))
++	}
++}
++
++func rawCookiePairs(headers []string) []string {
++	var pairs []string
++	for _, header := range headers {
++		for _, pair := range strings.Split(header, ";") {
++			if pair = strings.TrimSpace(pair); pair != "" {
++				pairs = append(pairs, pair)
++			}
++		}
+ 	}
++	return pairs
+ }
+ 
+ // MaxResponseBodyBytes bounds how much of a response body an analyzer reads so a
+```
+
+**File**: `pkg/fuzz/analyzers/analyzers_test.go` (modified, +40/-0)
+```diff
+@@ -223,3 +223,43 @@ func cookieValue(t *testing.T, req *retryablehttp.Request, name string) string {
  	require.NoError(t, err)
- 	require.Zero(t, calls)
+ 	return cookie.Value
  }
 +
-+func TestVariableChecksInspectAllInputs(t *testing.T) {
-+	checks := map[string]func(...string) error{
-+		"unresolved": ContainsUnresolvedVariables,
-+		"names": func(items ...string) error {
-+			return ContainsVariablesWithNames(map[string]interface{}{"known": "value"}, items...)
-+		},
-+		"ignore list": func(items ...string) error {
-+			return ContainsVariablesWithIgnoreList(map[string]interface{}{"known": "value"}, items...)
-+		},
-+	}
-+	for name, check := range checks {
-+		t.Run(name, func(t *testing.T) {
-+			for _, items := range [][]string{
-+				{"literal", "{{missing}}"},
-+				{"", "literal", "{{missing}}"},
-+				{"{{missing}}", "literal"},
-+				{"literal", "{{missing}}", "literal"},
-+			} {
-+				err := check(items...)
-+				require.ErrorContains(t, err, "missing", "%v", items)
-+			}
-+			require.NoError(t, check("literal", "{{7*7}}", "other"))
-+			require.NoError(t, check())
++// TestSetValueAndRebuildKeepsFuzzedCookiePayloadRaw pins that analyzer probes
++// carry the payload byte-for-byte: http.Cookie serialization sanitizes quote,
++// semicolon, space and comma bytes that can be deliberate fuzzing payloads, so
++// the merged Cookie header must be built from the raw key=value pair.
++func TestSetValueAndRebuildKeepsFuzzedCookiePayloadRaw(t *testing.T) {
++	for _, payload := range []string{`1' OR '1'='1`, `a"b`, `a;b`, `a b`, `a,b`} {
++		t.Run(payload, func(t *testing.T) {
++			raw, err := retryablehttp.NewRequest(http.MethodGet, "http://example.com/", nil)
++			require.NoError(t, err)
++			raw.Header.Set("Cookie", "session=abc123; theme=light")
++
++			cloned := parsedCookieComponent(t, raw)
++
++			rebuilt, err := SetValueAndRebuild(fuzz.GeneratedRequest{
++				Request:   raw,
++				Component: cloned,
++				Key:       "session",
++			}, payload)
++			require.NoError(t, err)
++			require.Equal(t, "session="+payload+"; theme=light", rebuilt.Header.Get("Cookie"))
 +		})
 +	}
++}
++
++func TestSetValueAndRebuildReplacesPaddedCookieName(t *testing.T) {
++	raw, err := retryablehttp.NewRequest(http.MethodGet, "http://example.com/", nil)
++	require.NoError(t, err)
++	raw.Header.Set("Cookie", "session =old; theme=light")
++
++	cloned := parsedCookieComponent(t, raw)
++
++	rebuilt, err := SetValueAndRebuild(fuzz.GeneratedRequest{
++		Request:   raw,
++		Component: cloned,
++		Key:       "session",
++	}, "new")
++	require.NoError(t, err)
++	require.Equal(t, "session=new; theme=light", rebuilt.Header.Get("Cookie"))
++}
+```
+
+---
+
+### Incident Patch 3: `afdabc13` (2026-12-02)
+**Commit Message**: fix(dns): key the hashed client pool by the resolvers in use
+
+**File**: `pkg/protocols/dns/dnsclientpool/clientpool.go` (modified, +7/-5)
+```diff
+@@ -96,17 +96,19 @@ func Get(options *types.Options, configuration *Configuration) (*Client, error)
+ 	if len(options.InternalResolversList) == 0 && hasPolicyResolver(configuration.Resolvers) {
+ 		return getPolicyClient(options, configuration)
+ 	}
+-	hash := configuration.Hash()
+-	if client, ok := clientPool.Get(hash); ok {
+-		return client, nil
+-	}
+-
+ 	resolvers := defaultResolvers
+ 	if len(options.InternalResolversList) > 0 {
+ 		resolvers = options.InternalResolversList
+ 	} else if len(configuration.Resolvers) > 0 {
+ 		resolvers = configuration.Resolvers
+ 	}
++	// The resolvers that apply also depend on the scan's -r list, so they
++	// are part of the key: scans with different lists must not share a client.
++	hash := configuration.Hash() + "|" + strings.Join(resolvers, ",")
++	if client, ok := clientPool.Get(hash); ok {
++		return client, nil
++	}
++
+ 	dnsClient, err := retryabledns.NewWithOptions(retryabledns.Options{
+ 		BaseResolvers: resolvers,
+ 		MaxRetries:    configuration.Retries,
+```
+
+**File**: `pkg/protocols/dns/dnsclientpool/clientpool_test.go` (modified, +28/-0)
+```diff
+@@ -33,3 +33,31 @@ func TestClientsFollowResolverList(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.Same(t, first, again)
+ }
++
++// A template that sets retries above 1 (the default is 3) takes the hashed
++// pool path. That client must follow the scan's -r resolver list as well.
++func TestHashedClientsFollowResolverList(t *testing.T) {
++	previousClient := normalClient
++	previousPool := clientPool
++	t.Cleanup(func() {
++		normalClient = previousClient
++		clientPool = previousPool
++	})
++	normalClient = nil
++	clientPool = nil
++
++	firstOptions := &types.Options{InternalResolversList: []string{"192.0.2.1:53"}}
++	secondOptions := &types.Options{InternalResolversList: []string{"192.0.2.2:53"}}
++	require.NoError(t, Init(firstOptions))
++
++	configuration := &Configuration{Retries: 3}
++	first, err := Get(firstOptions, configuration)
++	require.NoError(t, err)
++	second, err := Get(secondOptions, configuration)
++	require.NoError(t, err)
++	require.NotSame(t, first, second)
++
++	again, err := Get(firstOptions, configuration)
++	require.NoError(t, err)
++	require.Same(t, first, again)
 +}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8400** (2026-12-02): fix(har): rebuild the request body from postData params (@hakarrr)
+- **PR #8398** (2026-12-02): fix(fuzz): validate batteringram rule against effective attack type (@hakarrr)
+- **PR #8397** (2026-12-02): fix(output): keep request and response on the event with -omit-raw (@hakarrr)
+- **PR #8396** (2026-12-02): fix(splunk): send events with Content-Length and escape the query values (@hakarrr)
+- **PR #8395** (2026-12-02): fix(es): bracket IPv6 hosts and send events with Content-Length (@hakarrr)
 - **PR #8394** (closed): fix(ldap): return an empty string from DecodeSID for short or truncated input (@hakarrr)
-- **PR #8364** (closed): fix(dns): separate answer, ns and extra records in DSL maps (@CJstate)
-- **PR #8363** (2026-12-01): fix(expressions): check all inputs in variadic variable validators (@hakarrr)
-- **PR #8361** (2026-12-01): fix(reporting): return mongo insert errors instead of exiting the process (@hakarrr)
-- **PR #8354** (2026-11-30): chore(deps): bump projectdiscovery/actions/goreleaser from 1.29.5 to 1.30.0 (@dependabot[bot])
-- **PR #8352** (2026-11-30): chore(deps): bump the modules group with 14 updates (@dependabot[bot])
 
 ---
 
@@ -1778,35 +2031,71 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. expressions): check all inputs in variadic variable validators
+## X. splunk): send events with Content-Length and escape the query values
 
 **RULE**:
-When implementing operations in `pkg/protocols/common/expressions/variables.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/reporting/exporters/splunk/request_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `69ff1b78`: expressions): check all inputs in variadic variable validators. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e121fe24`: splunk): send events with Content-Length and escape the query values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/common/expressions/variables.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/reporting/exporters/splunk/request_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			continue
-			continue
-			continue
+package splunk
+
+import (
+	"io"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"strconv"
+	"testing"
+
+	"github.com/projectdiscovery/nuclei/v3/pkg/output"
+	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/protocolstate"
+	"github.com/projectdiscovery/nuclei/v3/pkg/types"
+	"github.com/stretchr/testify/require"
+)
+
+func TestExportSendsContentLengthAndEscapedQuery(t *testing.T) {
+	var contentLength int64
+	var chunked bool
+	var body []byte
+	var query map[string][]string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		contentLength = r.ContentLength
+		chunked = len(r.TransferEncoding) > 0
+		body, _ = io.ReadAll(r.Body)
+		query = r.URL.Query()
+		w.WriteHeader(http.StatusOK)
+	}))
+	defer srv.Close()
+	host, port, err := net.SplitHostPort(srv.Listener.Addr().String())
+	require.NoError(t, err)
+	p, err := strconv.Atoi(port)
+	require.NoError(t, err)
+
+	opts := types.DefaultOptions()
+	opts.SetExecutionID("splunk-request")
+	require.NoError(t, protocolstate.Init(opts))
+	defer protocolstate.Close(opts.ExecutionId)
+
+	e, err := New(&Options{Host: host, Port: p, Token: "tok", IndexName: "main&sourcetype=evil index", ExecutionId: opts.ExecutionId})
+	require.N
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			return nil
-			return nil
-			return nil
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `69ff1b78` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e121fe24` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -4,22 +4,22 @@
 {
   "source_repository": "oven-sh/bun",
   "source_url": "https://github.com/oven-sh/bun",
-  "source_version": "33da2f33",
+  "source_version": "4fef7d96",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T23:44:43.433Z",
+  "timestamp": "2026-12-02T09:28:32.240Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oven-sh-bun",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `33da2f33`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T23:44:43.433Z`  
+> **Provenance**: Harvested from [oven-sh/bun](https://github.com/oven-sh/bun) (Revision: `4fef7d96`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-02T09:28:32.240Z`  
 > **Learning ID**: `learn-github-oven-sh-bun`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `oven-sh/bun` (Commit: `33da2f33`)
+- **Target Repository**: `oven-sh/bun` (Commit: `4fef7d96`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oven-sh-bun-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oven-sh/bun](https://github.com/oven-sh/bun))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T23:44:41.843Z  
+> **Harvest Timestamp**: 2026-12-02T09:28:30.579Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Incredibly fast JavaScript runtime, bundler, test runner, and package manager – all in one
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 97109 stars
+- **Stars / Engagement**: 97163 stars
 
 ---
 
@@ -624,10 +624,7 @@ void Bun__internal_dispatch_ready_poll(void* loop, void* poll);
 #include <stdint.h>
 #include <errno.h>
 #include <string.h> // memset
-#include <mimalloc.h>
 #endif
-
-void us_loop_run_bun_tick(struct us_loop_t *loop, const struct timespec* timeout, uint64_t now_ns);
 
 /* Pointer tags are used to indicate a Bun pointer versus a uSockets pointer */
 #define UNSET_BITS_49_UNTIL_64 0x0000FFFFFFFFFFFF
@@ -709,8 +706,8 @@ static int has_epoll_pwait2 = -1;
 extern ssize_t sys_epoll_pwait2(int epfd, struct epoll_event* events, int maxevents,
                               const struct timespec* timeout, const sigset_t* sigmask);
 
-
-static int bun_epoll_pwait2(int epfd, struct epoll_event *events, int maxevents, const struct timespec *timeout) {
+/* Not static: ThinLTO would add a suffix to the name once us_internal_loop_wait is inlined into loop.c. */
+int bun_epoll_pwait2(int epfd, struct epoll_event *events, int maxevents, const struct timespec *timeout) {
     int ret;
     sigset_t mask;
     sigemptyset(&mask);
@@ -809,7 +806,7 @@ static int bun_kevent64_wait(int kqfd, struct kevent64_s *eventlist, int nevents
 #endif
 
 /* Loop */
-struct us_loop_t *us_create_loop(void *hint, void (*wakeup_cb)(struct us_loop_t *loop), void (*pre_cb)(struct us_loop_t *loop), void (*post_cb)(struct us_loop_t *loop), unsigned int ext_size) {
+struct us_loop_t *us_create_loop(void (*wakeup_cb)(struct us_loop_t *loop), void (*pre_cb)(struct us_loop_t *loop), void (*post_cb)(struct us_loop_t *loop), unsigned int ext_size) {
     struct us_loop_t *loop = (struct us_loop_t *) us_xcalloc(1, sizeof(struct us_loop_t) + ext_size);
     loop->num_polls = 0;
     /* These could be accessed if we close a poll before starting the loop */
@@ -844,7 +841,6 @@ struct us_loop_t *us_create_loop(void *hint, void (*wakeup_cb)(struct us_loop_t 
     return loop;
 }
 
-/* Shared dispatch loop for both us_loop_run and us_loop_run_bun_tick */
 static void us_internal_dispatch_ready_polls(struct us_loop_t *loop) {
 #ifdef LIBUS_USE_EPOLL
     for (loop->current_ready_poll = 0; loop->current_ready_poll < loop->num_ready_polls; loop->current_ready_poll++) {
@@ -859,7 +855,8 @@ static void us_internal_dispatch_ready_polls(struct us_loop_t *loop) {
              * forwarded as a libus close code, and a raw EPOLLERR (8) would
              * read as errno 8 (ENOEXEC) in the JS error path. */
             const int error = !!(events & EPOLLERR);
-            /* A read
+            /* A read-side FIN is EPOLLIN + recv()==0; EPOLLHUP means both directions
+             * are down and is level-trigge
 ```
 
 ### Core Architecture Module: `packages/bun-usockets/src/internal/eventing/epoll_kqueue.h`
@@ -885,6 +882,9 @@ static void us_internal_dispatch_ready_polls(struct us_loop_t *loop) {
 #define EPOLL_KQUEUE_H
 
 #include "internal/loop_data.h"
+
+#define LIBUS_SOCKET_READ_TO_END 0
+#define LIBUS_MAX_REPEAT_RECV_COUNT 10
 
 #ifdef LIBUS_USE_EPOLL
 #include <sys/epoll.h>
@@ -989,11 +989,11 @@ struct us_poll_t {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #49808** (2026-12-01): **bun:test: `expect().rejects` / `.resolves` inside a MessagePort `onmessage` continuation permanently stalls the port**
+  *Symptoms*: ### What version of Bun is running?  1.4.4+38afee6c8 (also reproduces on 1.4.5)  ### What platform is your computer?  Darwin 27.2.0 arm64  ### What steps can reproduce the bug?  A `MessageChannel` used as a "next task" scheduler (the pattern `@agentclientprotocol/sdk` >= 2.9.0 uses to dispatch every inbound message). From code running in the port's `onmessage` continuation, `await expect(p).rejects` on a promise that needs the port to deliver one more message:  ```ts // nested.test.ts import { expect, test } from "bun:test";  const { port1: receiver, port2: sender } = new MessageChannel(); const waiting: (() => void)[] = []; receiver.onmessage = () => {   waiting.shift()?.(); }; const nextTask = () =>   new Promise<void>((resolve) => {     waiting.push(resolve);     sender.postMessage(undefined);   });  test("expect().rejects inside a MessagePort-dispatched continuation", async () => {   await nextTask(); // the rest of this test now runs in the port's drain   const failing = (async () => {     await nextTask(); // needs the port to deliver one more message     throw new Error("boom");   })();   await expect(failing).rejects.toThrow("boom"); }, 2000);  test("the port still delivers afterwards", async () => {   await nextTask(); }, 2000); ```  `bun test ./nested.test.ts`   ### What is the expected behavior?  Both tests pass, as they do when the matcher is replaced by a plain await:  ```ts expect(await failing.then(() => null, (e: Error) => e.message)).toBe("boom"); ```  ### Wh
+
 - **Issue #49710** (2026-11-28): **Bun.build: a build queued behind another reuses its directory listings and cannot resolve a file created in between**
   *Symptoms*: ### What version of Bun is running?  1.4.4+38afee6c8  ### What platform is your computer?  Linux 6.17.0 x86_64  ### What steps can reproduce the bug?  Save as `repro.ts` and run `bun repro.ts`:  ```ts // Two Bun.build calls queued together. The first lists dir/ and, while it runs, creates dir/created.js. // The second imports dir/created.js and fails with "Could not resolve". import { existsSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs' import { tmpdir } from 'node:os' import { join } from 'node:path'  const base = mkdtempSync(join(tmpdir(), 'bun-stale-listing-')) const dir = join(base, 'dir') mkdirSync(dir) const listed = join(dir, 'listed.js') const created = join(dir, 'created.js') writeFileSync(listed, 'export default "listed"') const entry = (name: string, target: string) => { 	const path = join(base, name) 	writeFileSync(path, `export { default } from ${JSON.stringify(target)}`) 	return path } const createOnLoad: Bun.BunPlugin = { 	name: 'create-on-load', 	setup(build) { 		build.onLoad({ filter: /listed\.js$/ }, () => { 			if (!existsSync(created)) writeFileSync(created, 'export default "created"') 			return undefined 		}) 	}, }  const first = Bun.build({ entrypoints: [entry('first.js', listed)], plugins: [createOnLoad], throw: false }) const second = Bun.build({ entrypoints: [entry('second.js', created)], throw: false }) console.log('first:', (await first).success) const result = await second console.log('second:', result.success, result.logs.map(String).
-
-- **Issue #49704** (2026-11-28): **bun test --parallel: async child never delivers stdout/exit under CPU load (macOS)**
-  *Symptoms*: ### What version of Bun is running?  1.4.4 (5d9cc0f4f)  ### What platform is your computer?  macOS 26.7.3 arm64 (12 cores)  ### What steps can reproduce the bug?  Async child processes sometimes never deliver stdout, `exit` or `close` when tests run under `bun test --parallel` (which implies `--isolate`) on a busy machine. The child is spawned (it has a pid and `spawn` fires), but the worker never sees anything else from it, so `child_process.execFile` never calls back and the test hits its timeout.  Repro: 60 identical test files, plus CPU load.  ```ts // fNN.test.ts (60 copies) import { test, expect } from "bun:test"; import { execFile } from "node:child_process"; const run = (cmd: string, args: string[]) =>   new Promise<string>((resolve, reject) => {     execFile(cmd, args, { timeout: 30_000 }, (e, out) => (e ? reject(e) : resolve(out.trim())));   }); test("printf", async () => {   expect(await run("printf", ["abc"])).toBe("abc"); }, 5000); test("false", async () => {   await expect(run("false", [])).rejects.toBeDefined(); }, 5000); ```  ```sh for i in $(seq 1 12); do yes > /dev/null & done for k in $(seq 1 30); do bun test --parallel=6 --only-failures --coverage; done pkill -x yes ```  ### What is the expected behavior?  Every test passes in a few ms.  ### What do you see instead?  `(fail) printf [5000.00ms] ^ this test timed out after 5000ms.` In the hung case, listeners on the ChildProcess show `pid` set and `spawn` fired, and nothing else: no `stdout` data or `end`, n
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1010,1353 +1010,768 @@ struct us_poll_t {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e192713c` (2026-11-30)
-**Commit Message**: aot: fix builds that never end or overflow the stack while built-ins are resolved (#49698)
+### Incident Patch 1: `eb0ed8ad` (2026-12-01)
+**Commit Message**: AOT and bun check: fix module loading, test runs and errors that depend on threads (#49574)
 
-### What does this PR do?
+Fixes programs compiled with `--aot` and test runs under `bun test
+--aot`, and makes the type checker give the same errors on any number of
+threads in more programs. Without `--aot`, a race in `fs.watchFile()`
+and failing `node:net` socket writes are fixed, and `bun check` changes.
+Pins the preview build of oven-sh/WebKit#1095.
 
-Fixes problems in how the ahead-of-time compiler finds out which
-built-ins a file uses, one commit each, and one wrong declaration.
+**Without `--aot`**
 
-Builds and test runs that did not end, or overflowed the stack:
+- `fs.watchFile()`: a watcher that is started while a pass of the stat
+watcher is under way is watched.
+- A socket write whose rest cannot be kept in memory is an error instead
+of a crash; a TLS write fails as a plain one does.
 
-- A test file in which two constants are made of one another's methods
-(`const a = b.m(), b = a.m()`) and that spies on a built-in: the build
-never ended.
-- A long chain of constants that hold one prototype, a long row of `&&`
-in front of a store into a built-in (test runs), and a key that is
-handed from function to function many times: the stack overflowed.
+**Executables**
 
-Time that grew with the square or the cube of the source:
+- `BUN_INSPECT` is ignored unless the executable was built with
+`--compile-inspector`. It was an error at startup. `--inspect` in
+`BUN_OPTIONS` still is.
+- A copy of a file under a query keeps its query where a parser refuses
+the file under a type.
+- `require.resolve()` finds the names that the build followed.
+`Module._resolveFilename()` gives the build path.
+- A spread of an iterator without `next` says that `undefined` is not a
+function.
+- A `require()` that is made of the own file, or taken off `impor
 
-- keys that are constants which hold one another
-- `Object.defineProperty(module, "exports", ..)`, repeated
-- `this` in a long row of operators
-- built-ins in a long row of `||`, `??` and `&&`
-- keys that callers pass, and objects that spread one another (same
-commit as the stack overflow above)
-
-And `Subprocess.stdin` / `Subprocess.writable` are declared to answer
-with a `ReadableStream` too, which is what `Bun.spawn` stores there when
-it reads the child's 
-
-**File**: `src/aot/builtins/resolve/mention_use.rs` (modified, +40/-1)
+**File**: `docs/compiler/compatibility.mdx` (modified, +18/-10)
 ```diff
-@@ -1,5 +1,5 @@
- use super::SourceDialect;
--use super::mentions::mentioned_id;
-+use super::mentions::{STEPS_CLIMBED_WITHOUT_NOTES, mentioned_id};
- use super::resolver::{
-     ExprState, HolderKind, HooksOfInstanceof, ResolvedValue, Resolver, is_of_loader,
- };
-@@ -113,10 +113,44 @@ impl Resolver<'_, '_> {
-         value.is_some_and(|value| value.path.id == BuiltinId::ModuleObjectExports)
-     }
+@@ -62,8 +62,8 @@ These throw a `TypeError`:
+ - Replacing, redefining or deleting a member that exists: `Array.prototype.push = f`, `Object.defineProperty(Array.prototype, "push", d)`, `delete Array.prototype.push`. The same goes for `Promise`, `Date`, `RegExp`, `Map`, `Set`, `Buffer`, the typed arrays, `Request`, `Response`, `Headers` and `URL`, for `createRequire` of `node:module`, and for what `process` inherits, as in `Object.getPrototypeOf(process).on = f`.
+ - Changing what one of these inherits from: `Object.setPrototypeOf(Array.prototype, null)`.
+ - Anything added to `Object.prototype`: `Object.prototype.extra = 1`.
+-- Replacing a global that the language itself uses: `globalThis.Array = List`, `globalThis.Map = Other`.
+-- What the language looks up by itself, added to a prototype that doesn't have it: `Array.prototype[Symbol.toPrimitive]`, `Array.prototype.then`, `Array.prototype.toJSON`, `RegExp.prototype.toJSON`, `Array.prototype[0]`.
++- Replacing, redefining or deleting one of these globals: `Object`, `Array`, `String`, `Number`, `Boolean`, `BigInt`, `Symbol`, `RegExp`, `Map`, `Set`, `WeakSet`, `Math`, `JSON`, `Reflect`, `Proxy`, `Atomics`, `ArrayBuffer`, the typed arrays, `globalThis` and `process`. So `Array = List`, `globalThis.Array = List`, `Object.defineProperty(globalThis, "Math", d)` and `delete globalThis.JSON` throw.
++- What the language looks up by itself, added to a prototype that doesn't have it: `Array.prototype[Symbol.toPrimitive]`, `Array.prototype.then`, `Array.prototype.toJSON`, `RegExp.prototype.toJSON`, `Array.prototype[0]`, `Function.prototype.prototype`.
+ - `process.versions`, `process.release` and `process.isBun`, which tell a program what runtime it's on.
  
-+    /// The outermost operator of a row of `||`, `??` and `&&` that may answer with what `operand` answers.
-+    pub(super) fn find_end_of_row(&self, operand: ExprId) -> ExprId {
-+        let (hir, bound) = (self.input.hir, self.input.bound);
-+        let mut node = operand;
-+        let mut climbed = Vec::new();
-+        while let Parent::Expr(parent) = bound.parent_of_expr(node)
-+            && match hir[parent].kind {
-+                ExprKind::Binary { op, right, .. } => match op {
-+                    BinOp::Or | BinOp::Nullish => true,
-+                    BinOp::And => node == right,
-+                    _ => false,
-+                },
-+                _ => false,
-+            }
-+        {
-+            node = parent;
-+            if let Some(&end) = self.ends_of_rows.borrow().get(&node) {
-+                node = end;
-+                break;
-+            }
-+            climbed.push(node);
-+        }
-+        if !climbed.is_empty() {
-+            let mut ends = self.ends_of_rows.borrow_mut();
-+            ends.extend(climbed.into_iter().map(|expr| (expr, node)));
-+        }
-+        node
-+    }
-+
-     pub(super) fn classify_use(&self, e: ExprId) -> MentionUse {
-         let input = self.input;
-         let mut node = e;
-+        let mut steps = 0;
-         loop {
-+            steps += 1;
-+            if steps % STEPS_CLIMBED_WITHOUT_NOTES == 0 {
-+                node = self.find_end_of_row(node);
-+            }
-             let flow = match input.bound.parent_of_expr(node) {
-                 Parent::Expr(parent) => self.classify_expr_parent(e, node, parent),
-                 Parent::Stmt(stmt) => {
-@@ -417,7 +451,12 @@ impl Resolver<'_, '_> {
-             return false;
-         }
-         let mut node = e;
-+        let mut steps = 0;
-         loop {
-+            steps += 1;
-+            if steps % STEPS_CLIMBED_WITHOUT_NOTES == 0 {
-+                node = self.find_end_of_row(node);
-+            }
-             let parent = match bound.parent_of_expr(node) {
-                 Parent::Expr(parent) => parent,
-                 Parent::PropKey(_)
+ `Reflect.set()`, `Reflect.defineProperty()`, `Reflect.deleteProperty()` and `Reflect.setPrototypeOf()` return `false` for these, as they do for any read-only property.
+@@ -95,7 +95,7 @@ bun compile ./strings.ts && ./strings
+ There's one exception. Some libraries make many similar functions from a template, as in `eval(template.replace("NAME", "add"))` or `new Function("a", "b", "return a " + operator + " b")`. Where the build can work out such strings from the constants of the file, and those that it imports from other files, it compiles the function. For `eval` the string has to be one function in parentheses. The executable uses the function where the strings turn out to be the same.
+ 
+ - Where the build can't tell that a call evaluates code, the call throws an `EvalError`. `fn[name](code)` does if `"constructor"` isn't written anywhere in your code.
+-- Code from a string can `import()` your entry points. Any other file may throw `Cannot load`. Pass the module to that code instead. From a JSON file in the executable it gets the `default` export. A named one throws a `ReferenceError` when it's read, unless an `import` of yours names it. `new Function("path", "return import(path)")` and `eval("import('./a.js')")`, with strings that are written out like that, are compiled as that `import()`. If your program has replaced `eval` or `Function` when such a call runs, the replacement is called where the build can see that you replace it (`globalThis.eval = f`, `Object.assign(globalThis, { eval: f })`, `Object.defineProperty(globalThis, "eval", { value: f })`). Otherwise the call throws an `EvalError`.
++- Code from a string can `import()` your entry points. Any other file may throw `Cannot load`, and a `require()` written in such code may throw `MODULE_NOT_FOUND`. Pass the module to that code instead. From a JSON file in the executable it gets the `default` export. A named one throws a `ReferenceError` when it's read, unless an `import` of yours names it. `new Function("path", "return import(path)")` and `eval("import('./a.js')")`, with strings that are written out like that, are compiled as that `import()`. If your program has replaced `eval` or `Function` when such a call runs, the replacement is called where the build can see that you replace it (`globalThis.eval = f`, `Object.assign(globalThis, { eval: f })`, `Object.defineProperty(globalThis, "eval", { value: f })`). Otherwise the call throws an `EvalError`.
+ - Code from a string finds the `module` of a file only if your own code uses one. If it doesn't, `process.mainModule` may be `undefined`, and what `process.mainModule.children` holds throws `Cannot access the module object`. Write `void module.children;` in one of your files.
+ - A script from a string can't declare a built-in global at its top level. `vm.runInThisContext("let Array = 5")` throws a `SyntaxError`, and `function Array() {}` a `TypeError`. It works in a block, in a function or in a `node:vm` context of its own.
+ 
+@@ -201,6 +201,8 @@ Where the build can't tell which file a Worker starts from, it also compiles the
+ 
+ Code that's loaded from disk is interpreted. It can use globals, built-in modules, files and packages on disk, and what your program passes to it. It can't import the files that were compiled
 ```
 
-**File**: `src/aot/builtins/resolve/mentions.rs` (modified, +64/-33)
+**File**: `docs/compiler/debugging.mdx` (modified, +3/-2)
 ```diff
-@@ -25,12 +25,16 @@ use bun_sema::hir::{
- use bun_sema::import_sites::ImportSiteKind;
- use smallvec::{SmallVec, smallvec};
+@@ -189,10 +189,11 @@ A test of how your code copes with one of these has to run under `bun test`.
  
--enum WhoseThis {
-+#[derive(Copy, Clone)]
-+pub(super) enum WhoseThis {
-     OfFunction(FnId),
-     OfFileOrMember,
-     Unknown,
+ ### Module mocks
+ 
+-`mock.module()`, `vi.mock()`, `jest.mock()` and `spyOn()` on a module's exports work as in [`bun test`](/test/mocks), with two differences.
++`mock.module()`, `vi.mock()`, `jest.mock()` and `spyOn()` on a module's exports work as in [`bun test`](/test/mocks), with three differences.
+ 
+-- A file's top-level code runs once. When a mock ends, `bun test` runs the files that imported the mocked module again at their next import. With `--aot` their imports follow the change, but `export const reading = "read " + level` keeps what it computed from the mock, in the next test file too. Read the import inside a function, or run with `--isolate`. The run ends with a list of these files.
++- When a mock ends, `bun test` runs the files that imported the mocked module again at their next import. With `--aot` a file that can't run again keeps what its top-level code computed. The run ends with a list of the ones it knows of, each with the test file that was running.
+ - The original of a mocked module runs from source, not compiled. That goes for `importOriginal()`, `vi.importActual()`, `jest.requireActual()` and a mock that has no factory. The tests still work, but that code isn't what your executable runs.
++- If a preload has loaded a CommonJS file with `require()` alone, and a test file mocks it and then imports it, `bun test` can keep the mock for the test files after it, until the modules are reset. With `--aot` the mock ends with its test file.
+ 
+ ## Run under the compiler's rules
+ 
+```
+
+**File**: `docs/compiler/types.mdx` (modified, +1/-1)
+```diff
+@@ -102,6 +102,6 @@ class Cursor {
  }
+ ```
  
-+/// A climb from an expression that is longer than this notes where it came.
-+pub(super) const STEPS_CLIMBED_WITHOUT_NOTES: u32 = 32;
-+
- pub(super) fn expose_in(called: &mut Vec<BuiltinId>, exposed: &mut Vec<BuiltinId>, id: BuiltinId) {
-     called.push(id);
-     if makes_require(id) {
-@@ -236,11 +240,30 @@ impl Resolver<'_, '_> {
-     }
+-The build has to prove that every value you store in an `int32` is a whole number in range. Where it can't, it stops (`TS100031`), and the error says what to write. That's usually `| 0`.
++The build has to prove that every value you store in an `int32` is a whole number in range. Where it can't, it stops (`TS100031`), and the error says what to write. That's usually `| 0`. Like TypeScript, it takes an assertion such as `value as 1 | 2` or `value!` at its word, and a test that a later call undoes. Where that word doesn't hold, the value is what it is under `bun run`.
  
-     fn find_whose_this(&self, this: ExprId) -> WhoseThis {
-+        let mut climbed = Vec::new();
-+        let found = self.climb_to_whose_this(this, &mut climbed);
-+        if !climbed.is_empty() {
-+            let mut answers = self.whose_this_is_below.borrow_mut();
-+            answers.extend(climbed.into_iter().map(|expr| (expr, found)));
-+        }
-+        found
-+    }
-+
-+    /// Adds to `climbed` what a later climb need not climb again.
-+    fn climb_to_whose_this(&self, this: ExprId, climbed: &mut Vec<ExprId>) -> WhoseThis {
-         let (hir, bound) = (self.input.hir, self.input.bound);
-         let mut parent = bound.parent_of_expr(this);
-+        let mut steps = 0;
-         loop {
-             let function = match parent {
-                 Parent::Expr(user) => {
-+                    steps += 1;
-+                    if steps > STEPS_CLIMBED_WITHOUT_NOTES {
-+                        if let Some(&found) = self.whose_this_is_below.borrow().get(&user) {
-+                            return found;
-+                        }
-+                        climbed.push(user);
-+                    }
-                     parent = bound.parent_of_expr(user);
-                     continue;
-                 }
-@@ -798,42 +821,50 @@ impl Resolver<'_, '_> {
-     fn count_steps_up_where_only_looked_at(&self, value: ExprId) -> Option<u32> {
-         let (hir, bound) = (self.input.hir, self.input.bound);
-         let is_of_bun = self.input.dialect == SourceDialect::Runtime;
--        match self.classify_use(value) {
--            MentionUse::Inspected => Some(0),
--            MentionUse::Aliased => {
--                let Parent::VarInit(declaration) =
--                    bound.parent_of_expr(self.outermost_assertion_of(value))
--                else {
--                    return None;
--                };
--                let Binding::Symbol(holder) = bound.initialized_binding(hir[declaration].pat)
--                else {
--                    return None;
--                };
--                let reads = self.names_of(holder);
--                let mut steps = reads.map(|read| self.count_steps_up_where_only_looked_at(read));
--                steps.try_fold(0, |most, steps| Some(most.max(steps?)))
--            }
--            MentionUse::Exposed => {
--                let operand = self.outermost_assertion_of(value);
--                match self.find_call_taking_first(operand)? {
--                    (
--                        answer,
--                        _,
--                        BuiltinId::ObjectGetPrototypeOf | BuiltinId::ReflectGetPrototypeOf,
--                    ) => Some(self.count_steps_up_where_only_looked_at(answer)? + 1),
--                    (_, _, BuiltinId::ReflectSetPrototypeOf) => is_of_bun.then_some(0),
--                    (answer, _, BuiltinId::ObjectSetPrototypeOf) => {
--                        (is_of_bun && self.is_answer_dropped(answer)).then_some(0)
-+        let mut most = 0;
-+        let mut pending: SmallVec<[(ExprId, u32); 4]> = smallvec![(value, 0)];
-+        while let Some((value, steps)) = pending.pop() {
-+            match self.classify_use(value) {
-+                MentionUse::Inspected => most = most.max(steps),
-+                MentionUse::Aliased => {
-+                    let Parent::VarInit(declaration) =
-+                        bound.parent_of_expr(self.outermost_assertion_of(value))
-+                    else {
-+                        return None;
-+                    };
-+                    let Binding::Symbol(holder) = bound.initialized_binding(hir[declaration].pat)
-+                    else {
-+                        return None;
-+                    };
-+                    most = most.max(steps);
-+                    pending.extend(self.names_of(holder).map(|read| (read, steps)));
-+                }
-+                MentionUse::Exposed => {
-+                    let operand = self.outermost_assertion_of(value);
-+                    match self.find_call_taking_first(operand)? {
-+                        (
-+                            answer,
-+                            _,
-+                            BuiltinId::ObjectGetPrototypeOf | BuiltinId::ReflectGetPrototypeOf,
-+                        ) => pending.push((answer, steps + 1)),
-+                        (_, _, BuiltinId::ReflectSetPrototypeOf) if is_of_bun => {
-+                            most = most.max(steps);
-+                        }
-+ 
+ `int32` only counts as the whole type of a variable, field, parameter or return value. Inside `int32[]` or `Map<string, int32>` it's a `number`.
 ```
 
-**File**: `src/aot/builtins/resolve/module_objects.rs` (modified, +25/-7)
+**File**: `misctools/cold-jsc-start.cpp` (modified, +9/-7)
 ```diff
-@@ -1,5 +1,5 @@
- use super::mention_use::MentionUse;
--use super::mentions::{keeps_what_is_laid_over_it, mentioned_id};
-+use super::mentions::{STEPS_CLIMBED_WITHOUT_NOTES, keeps_what_is_laid_over_it, mentioned_id};
- use super::module_cache::{is_module_cache, name_of_module_cache};
- use super::resolver::{ExprState, ResolvedValue, Resolver};
- use super::{
-@@ -15,6 +15,7 @@ use bun_sema::hir::{
-     StmtKind, UnOp,
- };
- use bun_sema::import_sites::{OwnRequire, answers_with_require, find_own_require, is_made_require};
-+use core::ops::Range;
- use smallvec::{SmallVec, smallvec};
+@@ -54,7 +54,7 @@ JSC_DEFINE_HOST_FUNCTION(jsFunctionWrite, (JSC::JSGlobalObject * globalObject,
  
- const HOLDER_ESCAPED: (ModuleObjectOwner, ModuleObjectUse) = (
-@@ -133,7 +134,12 @@ impl Resolver<'_, '_> {
-     pub(super) fn is_only_tested(&self, e: ExprId) -> bool {
-         let (hir, bound) = (self.input.hir, self.input.bound);
-         let mut node = e;
-+        let mut steps = 0;
-         loop {
-+            steps += 1;
-+            if steps % STEPS_CLIMBED_WITHOUT_NOTES == 0 {
-+                node = self.find_end_of_row(node);
-+            }
-             let parent = match bound.parent_of_expr(node) {
-                 Parent::Expr(parent) => parent,
-                 Parent::Stmt(statement) => return is_test_or_dropped(hir, node, statement),
-@@ -269,6 +275,23 @@ impl Resolver<'_, '_> {
-         }
-     }
+   auto string = toWriteArg.toWTFString(globalObject);
+   RETURN_IF_EXCEPTION(scope, {});
+-  auto utf8 = string.utf8();
++  auto utf8 = makeUTF8CString(string);
+   auto length = utf8.length();
+   auto written = write(fd, utf8.data(), length);
+   return JSValue::encode(jsNumber(written));
+@@ -150,9 +150,10 @@ int main(int argc, char **argv) {
+ #endif
  
-+    fn names_this_within(&self, range: &Range<u32>) -> bool {
-+        let hir = self.input.hir;
-+        let places = self.places_of_this.get_or_init(|| {
-+            let names_this = |it: &&hir::Expr| matches!(it.kind, ExprKind::This | ExprKind::Super);
-+            let mut places: Vec<u32> = hir
-+                .exprs
-+                .iter()
-+                .filter(names_this)
-+                .map(|it| it.pos)
-+                .collect();
-+            places.sort_unstable();
-+            places
-+        });
-+        let first = places.partition_point(|&place| place < range.start);
-+        places.get(first).is_some_and(|&place| place < range.end)
-+    }
-+
-     fn is_given_exports_by_descriptor(&self, e: ExprId) -> bool {
-         let (hir, bound) = (self.input.hir, self.input.bound);
-         let operand = self.outermost_assertion_of(e);
-@@ -319,12 +342,7 @@ impl Resolver<'_, '_> {
-             }
-         });
-         let written_at = hir[user].pos..hir[user].end;
--        names_exports
--            && is_written_out
--            && !(0..hir.exprs.len() as u32).map(ExprId).any(|it| {
--                matches!(hir[it].kind, ExprKind::This | ExprKind::Super)
--                    && written_at.contains(&hir[it].pos)
--            })
-+        names_exports && is_written_out && !self.names_this_within(&written_at)
-     }
+     if (evaluationException) {
+-      fprintf(
+-          stderr, "Exception: %s\n",
+-          evaluationException->value().toWTFString(globalObject).utf8().data());
++      fprintf(stderr, "Exception: %s\n",
++              makeUTF8CString(
++                  evaluationException->value().toWTFString(globalObject))
++                  .data());
+       return 1;
+     } else {
+       return 0;
+@@ -179,9 +180,10 @@ int main(int argc, char **argv) {
+ #endif
  
-     fn find_use_of_object(&self, e: ExprId, owner: ModuleObjectOwner) -> Option<ModuleObjectUse> {
+     if (evaluationException) {
+-      fprintf(
+-          stderr, "Exception: %s\n",
+-          evaluationException->value().toWTFString(globalObject).utf8().data());
++      fprintf(stderr, "Exception: %s\n",
++              makeUTF8CString(
++                  evaluationException->value().toWTFString(globalObject))
++                  .data());
+       return 1;
+     } else {
+       return 0;
 ```
 
-**File**: `src/aot/builtins/resolve/resolver.rs` (modified, +79/-11)
+**File**: `packages/bun-inspector-protocol/src/protocol/jsc/protocol.json` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,5 @@
- use super::aliases::declared_names;
--use super::mentions::expose_in;
-+use super::mentions::{WhoseThis, expose_in};
- use super::unnamed_uses::SyntaxOutsideExpressions;
- use super::written_members::find_what_opens_where_handed_on;
- use super::{
-@@ -21,7 +21,7 @@ use bun_sema::bind::{
-     Binding, BindingInitializer, CommonJsVariable, Decl, InitialState, Parent, SymbolId,
- };
- use bun_sema::fold::{Constant, Decision, KnownSets};
--use bun_sema::hir::{BinOp, Chain, ExprId, ExprKind, Flags, FnId, MemberKey, UnOp};
-+use bun_sema::hir::{self, BinOp, Chain, ExprId, ExprKind, Flags, FnId, MemberKey, UnOp};
- use bun_sema::import_sites::find_module_printed_as_require;
- use bun_sema::util::{FxHashMap, FxHashSet, SharedSort};
- use core::cell::{Cell, OnceCell, RefCell};
-@@ -181,6 +181,7 @@ pub struct FileFacts {
-     symbols_exported_by_name: FxHashSet<SymbolId>,
-     symbols_exported_where_declared: FxHashSet<SymbolId>,
-     syntax_outside_expressions: OnceLock<SyntaxOutsideExpressions>,
-+    names_by_text: OnceLock<Vec<(u32, u32)>>,
- }
- 
- /// Each place of the file that names a variable, as (the variable, the expression), in ascending order.
-@@ -198,6 +199,19 @@ fn list_names_by_variable(input: &ResolveInput<'_, '_>) -> Vec<(u32, u32)> {
-     names_by_variable
- }
- 
-+/// Each expression of the file that is a name, as (the name, the expression), in ascending order.
-+fn list_names_by_text(hir: &hir::File<'_>) -> Vec<(u32, u32)> {
-+    let exprs = (0u32..).zip(hir.exprs.iter());
-+    let mut names: Vec<(u32, u32)> = exprs
-+        .filter_map(|(expr, written)| match written.kind {
-+            ExprKind::Ident(name) => Some((name.0, expr)),
-+            _ => None,
-+        })
-+        .collect();
-+    names.sort_unstable();
-+    names
-+}
-+
- fn entries_within(entries: &[(u32, u32)], keys: Range<u32>) -> &[(u32, u32)] {
-     let start = entries.partition_point(|entry| entry.0 < keys.start);
-     let end = entries.partition_point(|entry| entry.0 < keys.end);
-@@ -219,6 +233,7 @@ impl FileFacts {
-             symbols_exported_by_name: core::mem::take(&mut resolver.exported_symbols),
-             symbols_exported_where_declared: FxHashSet::default(),
-             syntax_outside_expressions: OnceLock::new(),
-+            names_by_text: OnceLock::new(),
-         };
-         for (name, symbol) in declared_names(input) {
-             let flags = input.bound.modifier_flags(hir, Decl::Var(name));
-@@ -346,15 +361,21 @@ pub(super) struct Resolver<'a, 's> {
-     pub(super) may_hold_made_require: bool,
-     pub(super) hooks_of_instanceof_supposed: Cell<HooksOfInstanceof>,
-     pub(super) functions_reading_this: OnceCell<FunctionsReadingThis>,
-+    pub(super) places_of_this: OnceCell<Vec<u32>>,
-+    pub(super) ends_of_rows: RefCell<FxHashMap<ExprId, ExprId>>,
-+    pub(super) whose_this_is_below: RefCell<FxHashMap<ExprId, WhoseThis>>,
-     pub(super) exposes_spy_receivers: OnceCell<bool>,
-     pub(super) imported_spy_implementations: OnceCell<Vec<ExprId>>,
-     pub(super) output: ResolverOutput,
-     within: Option<&'a [Range<u32>]>,
-     named_outside: OnceCell<FxHashSet<SymbolId>>,
-     names_by_variable: OnceCell<Vec<(u32, u32)>>,
-+    names_by_text: OnceCell<Vec<(u32, u32)>>,
-     pub(super) kept_variables: RefCell<FxHashMap<(SymbolId, BuiltinId), bool>>,
-     pub(super) variables_asked_for_numbers: RefCell<FxHashMap<(SymbolId, u32), bool>>,
-     pub(super) variables_that_may_be_undefined: RefCell<FxHashMap<SymbolId, bool>>,
-+    /// By variable, and by whether the key is the variable itself: what `symbol_that_key_is` found behind it.
-+    variables_followed_to_symbols: RefCell<FxHashMap<(SymbolId, bool), bool>>,
-     pub(super) variables_let_out_of_sight: OnceCell<FxHashSet<SymbolId>>,
-     known_sets: RefCell<KnownSets<'a, 's>>,
-     evaluated: Range<u32>,
-@@ -494,9 +515,11 @@ impl<'a, 's> Resolver<'a, 's> {
-             has_seen_declarations: false,
-             named_outside: OnceCell::new(),
-             names_by_variable: OnceCell::new(),
-+            names_by_text: OnceCell::new(),
-             kept_variables: RefCell::default(),
-             variables_asked_for_numbers: RefCell::default(),
-             variables_that_may_be_undefined: RefCell::default(),
-+            variables_followed_to_symbols: RefCell::default(),
-             variables_let_out_of_sight: OnceCell::new(),
-             known_sets: RefCell::new(KnownSets::new(
-                 input.hir,
-@@ -519,6 +542,9 @@ impl<'a, 's> Resolver<'a, 's> {
-                     .any(|it| it.1 == RuntimeModule::NodeModule),
-             hooks_of_instanceof_supposed: Cell::new(HooksOfInstanceof::OnWhatIsNoBuiltin),
-             functions_reading_this: OnceCell::new(),
-+            places_of_this: OnceCell::new(),
-+            ends_of_rows: RefCell::default(),
-+            whose_this_is_below: RefCell::default(),
-             exposes_spy_receivers: OnceCell::new(),
-             imported_spy_implementations: OnceCell::new(),
-             output: ResolverOutput::default
-```
-
-**File**: `src/aot/builtins/resolve/stores_behind_tests.rs` (modified, +51/-30)
-```diff
-@@ -5,6 +5,7 @@ use bun_sema::atom::{Atom, known};
- use bun_sema::bind::{Binding, Parent, SymbolId};
- use bun_sema::fold::{Constant, FoldedValue};
- use bun_sema::hir::{BinOp, ExprId, ExprKind, MemberKey, NodeData, StmtId, StmtKind, UnOp};
-+use smallvec::SmallVec;
- 
- #[derive(Copy, Clone)]
- enum Node {
-@@ -92,7 +93,18 @@ impl Resolver<'_, '_> {
-     fn leaves_variable_filled(&self, test: ExprId, member: BuiltinId, variable: SymbolId) -> bool {
-         let hir = self.input.hir;
-         let leaves = |part: ExprId| self.leaves_variable_filled(part, member, variable);
--        let test = hir.skip_type_assertions(test);
-+        let mut test = hir.skip_type_assertions(test);
-+        while let ExprKind::Binary {
-+            op: BinOp::And | BinOp::Or | BinOp::Nullish | BinOp::EqEqEq | BinOp::NotEqEq,
-+            left,
-+            right,
-+        } = hir[test].kind
-+        {
-+            if !leaves(right) {
-+                return false;
-+            }
-+            test = hir.skip_type_assertions(left);
-+        }
-         match hir[test].kind {
-             ExprKind::Ident(_) => self.find_variable_named(test).is_some(),
-             ExprKind::This
-@@ -106,11 +118,6 @@ impl Resolver<'_, '_> {
-                 op: UnOp::Not | UnOp::Typeof | UnOp::Void,
-                 operand,
-             } => leaves(operand),
--            ExprKind::Binary {
--                op: BinOp::And | BinOp::Or | BinOp::Nullish | BinOp::EqEqEq | BinOp::NotEqEq,
--                left,
--                right,
--            } => leaves(left) && leaves(right),
-             ExprKind::Assign {
-                 op: None,
-                 target,
-@@ -155,42 +162,56 @@ impl Resolver<'_, '_> {
-         member: BuiltinId,
-         filled: Option<SymbolId>,
-     ) -> Option<bool> {
--        let (hir, decisions) = (self.input.hir, self.input.decisions);
--        let test = hir.skip_type_assertions(test);
--        if self.reads_member(test, member, filled) {
--            return Some(true);
-+        let hir = self.input.hir;
-+        // A row of tests nests to the left, as deep as it is long.
-+        let mut row: SmallVec<[(BinOp, ExprId, ExprId); 8]> = SmallVec::new();
-+        let mut first = hir.skip_type_assertions(test);
-+        while let ExprKind::Binary {
-+            op: op @ (BinOp::And | BinOp::Or),
-+            left,
-+            right,
-+        } = hir[first].kind
-+        {
-+            row.push((op, left, right));
-+            first = hir.skip_type_assertions(left);
-         }
--        let answer = |test: ExprId| self.find_answer_where_member_is_there(test, member, filled);
-         let answer_behind = |left: ExprId, right: ExprId| {
-             let filled = self
-                 .find_variable_filled_with_member(left, member)
-                 .or(filled)
-                 .filter(|&variable| self.leaves_variable_filled(left, member, variable));
-             self.find_answer_where_member_is_there(right, member, filled)
-         };
-+        let mut answer = self.find_answer_of_single_test(first, member, filled);
-+        while let Some((op, left, right)) = row.pop() {
-+            let behind = answer_behind(left, right);
-+            let settles = op == BinOp::Or;
-+            answer = match (answer, behind) {
-+                (Some(it), _) | (_, Some(it)) if it == settles => Some(settles),
-+                (Some(_), Some(_)) => Some(!settles),
-+                _ => None,
-+            };
-+        }
-+        answer
-+    }
-+
-+    fn find_answer_of_single_test(
-+        &self,
-+        test: ExprId,
-+        member: BuiltinId,
-+        filled: Option<SymbolId>,
-+    ) -> Option<bool> {
-+        let (hir, decisions) = (self.input.hir, self.input.decisions);
-+        if self.reads_member(test, member, filled) {
-+            return Some(true);
-+        }
-         match hir[test].kind {
-             ExprKind::Unary {
-                 op: UnOp::Not,
-                 operand,
--            } => answer(operand).map(|it| !it),
--            ExprKind::Binary {
--                op: BinOp::And,
--                left,
--                right,
--            } => match (answer(left), answer_behind(left, right)) {
--                (Some(false), _) | (_, Some(false)) => Some(false),
--                (Some(true), Some(true)) => Some(true),
--                _ => None,
--            },
--            ExprKind::Binary {
--                op: BinOp::Or,
--                left,
--                right,
--            } => match (answer(left), answer_behind(left, right)) {
--                (Some(true), _) | (_, Some(true)) => Some(true),
--                (Some(false), Some(false)) => Some(false),
--                _ => None,
--            },
-+            } => self
-+                .find_answer_where_member_is_there(operand, member, filled)
-+                .map(|it| !it),
-             ExprKind::Binary {
-                 op: op @ (BinOp::EqEq | BinOp::EqEqEq | BinOp::NotEq | BinOp::NotEqEq),
-                 left,
-```
-
-**File**: `src/aot/builtins/resolve/tests.rs` (modified, +1/-0)
-```diff
-@@ -36,6 +36,7 @@ mod evaluated_text;
- mod exposure;
- mod folding;
- mod imports;
-+mod long_sources;
- mod module_cache;
- mod module_objects;
- mod module_values;
-```
-
-**File**: `src/aot/builtins/resolve/tests/long_sources.rs` (added, +349/-0)
-```diff
-@@ -0,0 +1,349 @@
-+use super::*;
-+use crate::builtins::resolve::ModuleObjectUse;
-+
-+fn with_long<R>(setup: Setup, source: &str, then: impl FnOnce(&Case<'_, '_>) -> R) -> R {
-+    with_parts(setup, source, Some(&[source]), then)
-+}
-+
-+fn row(operand: &str, operator: &str, count: usize) -> String {
-+    vec![operand; count].join(operator)
-+}
-+
-+fn adds(case: &Case<'_, '_>, holder: BuiltinId, name: &str) -> bool {
-+    let name = case.atoms.intern(name.as_bytes());
-+    case.resolved.names_added().contains(&(holder, name))
-+}
-+
-+#[test]
-+fn mocks_that_are_made_of_one_another() {
-+    let source = "import { spyOn } from 'bun:test'; function f() { const a = b.clone(), b = a.clone(); a.mockReturnThis(); } spyOn(console, 'log');";
-+    with_long(TEST_RUN, source, |case| {
-+        assert!(case.resolved.exposed().contains(&BuiltinId::Console));
-+    });
-+}
-+
-+#[test]
-+fn mock_that_is_handed_on_through_many_constants() {
-+    let mut source =
-+        String::from("import { jest, spyOn } from 'bun:test'; const m0 = jest.fn();\n");
-+    for index in 1..40 {
-+        source += &format!("const m{index} = m{}.mockName('a');\n", index - 1);
-+    }
-+    source += "m39.mockReturnThis(); spyOn(console, 'log');";
-+    with_long(TEST_RUN, &source, |case| {
-+        assert!(!case.resolved.exposed().contains(&BuiltinId::Console));
-+    });
-+}
-+
-+#[test]
-+fn constants_that_hold_one_symbol_as_keys() {
-+    let count = 4_000;
-+    let mut source = String::from("const s0 = Symbol.iterator, list = [];\n");
-+    for index in 1..count {
-+        source += &format!("const s{index} = s{};\nlist[s{index}];\n", index - 1);
-+    }
-+    with_long(PROGRAM, &source, |case| {
-+        assert!(!case.resolved.uses().lets_in_what_nobody_names);
-+    });
-+}
-+
-+#[test]
-+fn exports_that_are_given_by_descriptors() {
-+    let source = "Object.defineProperty(module, 'exports', { value: 1, configurable: true });\n";
-+    let count = 10_000;
-+    with_long(SCRIPT, &source.repeat(count), |case| {
-+        let mentions = case.resolved.module_object_mentions();
-+        assert_eq!(mentions.len(), count);
-+        assert!(
-+            mentions
-+                .iter()
-+                .all(|it| it.object_use == ModuleObjectUse::Object)
-+        );
-+    });
-+    let reads_this = "Object.defineProperty(module, 'exports', { get() { return this; } });";
-+    with_long(SCRIPT, reads_this, |case| {
-+        let mentions = case.resolved.module_object_mentions();
-+        assert_eq!(mentions[0].object_use, ModuleObjectUse::Escaped);
-+    });
-+}
-+
-+#[test]
-+fn this_in_a_long_row_of_operators() {
-+    let sloppy = format!("function f() {{ return {}; }}", row("this.a", "+", 30_000));
-+    with_long(SCRIPT, &sloppy, |_| {});
-+    for (head, is_global) in [("", true), ("'use strict';", false)] {
-+        let source = format!(
-+            "{head} function f() {{ return {} + g(this); }}",
-+            row("this.a", "+", 100)
-+        );
-+        with_long(SCRIPT, &source, |case| {
-+            assert_eq!(case.resolved.exposes_global_object(), is_global, "{head}");
-+        });
-+    }
-+}
-+
-+#[test]
-+fn built_ins_in_a_long_row_of_operators() {
-+    let source = format!("var found = {};", row("module.parent", "||", 20_000));
-+    with_long(SCRIPT, &source, |_| {});
-+    for count in [1, 40, 80] {
-+        let source = format!("f({});", row("process", "||", count));
-+        with_long(PROGRAM, &source, |case| {
-+            assert!(
-+                case.resolved.exposed().contains(&BuiltinId::Process),
-+                "{count}"
-+            );
-+        });
-+        let source = format!("({}) === null;", row("process", "||", count));
-+        with_long(PROGRAM, &source, |case| {
-+            assert!(
-+                !case.resolved.exposed().contains(&BuiltinId::Process),
-+                "{count}"
-+            );
-+        });
-+    }
-+}
-+
-+#[test]
-+fn constants_that_hold_one_prototype() {
-+    for count in [10, 40_000] {
-+        let mut source = String::from("const p0 = Object.getPrototypeOf(process);\n");
-+        for index in 1..count {
-+            source += &format!("const p{index} = p{};\n", index - 1);
-+        }
-+        with_long(PROGRAM, &source, |case| {
-+            assert!(
-+                !case.resolved.exposed().contains(&BuiltinId::Process),
-+                "{count}"
-+            );
-+        });
-+    }
-+}
-+
-+#[test]
-+fn stores_behind_long_rows_of_tests() {
-+    for (operator, test, is_replaced) in [
-+        ("&&", "!Array.prototype.at", false),
-+        ("&&", "Array.prototype.at", true),
-+        ("||", "!Array.prototype.at", true),
-+    ] {
-+        let operands = row("globalThis.a", operator, 15_000);
-+        let source = format!("if ({test} {operator} {operands}) Array.prototype.at = f;");
-+        with_long(TEST_RUN, &source, |case| {
-+            let replaced = case.resolved.replaced_members();
-+            let is_listed = replaced.contains(&BuiltinId::ArrayPrototypeAt);
-+            assert_eq!(is_listed, is_replaced, "{operator} {test}");
-+       
-```
-
-**File**: `src/aot/builtins/resolve/written_members.rs` (modified, +130/-99)
-```diff
-@@ -19,7 +19,7 @@ use bun_sema::hir::{
-     BinOp, CallId, ClassId, ExprId, ExprKind, Flags, FnBody, FnId, MemberKey, MemberKind, NodeData,
-     PatId, PatKind, PropKey, PropKind, StmtKind,
- };
--use bun_sema::import_sites::{ImportSiteKind, find_values_of_parameter};
-+use bun_sema::import_sites::{ImportSiteKind, find_values_passed_for};
- use bun_sema::util::{FxHashSet, SharedSort};
- use smallvec::{SmallVec, smallvec};
- use std::sync::OnceLock;
-@@ -54,6 +54,21 @@ enum WrittenKey {
- 
- type WrittenKeys = SmallVec<[WrittenKey; 2]>;
- 
-+#[derive(Copy, Clone)]
-+enum PlaceOfKeys {
-+    Key(ExprId),
-+    /// An object that is written out, whose own keys are asked for.
-+    Object(ExprId),
-+}
-+
-+#[derive(Default)]
-+struct WalkOverKeys {
-+    pending: SmallVec<[PlaceOfKeys; 4]>,
-+    asked: FxHashSet<ExprId>,
-+    objects_seen: FxHashSet<ExprId>,
-+    keys: WrittenKeys,
-+}
-+
- struct NamesOfWriters {
-     spy_on: BuiltinName,
-     extend: Option<BuiltinName>,
-@@ -637,6 +652,8 @@ impl Resolver<'_, '_> {
-     fn is_mock_of_another_object(&self, mock: ExprId) -> bool {
-         let (hir, bound) = (self.input.hir, self.input.bound);
-         let mut mock = hir.skip_type_assertions(mock);
-+        // Twice as far each time, the variable at which the walk looks whether it came back.
-+        let (mut marked, mut followed, mut next_mark) = (None, 0, 8);
-         loop {
-             match hir[mock].kind {
-                 ExprKind::Call(call) => {
-@@ -671,9 +688,16 @@ impl Resolver<'_, '_> {
-                                 && bound.binding_stability(name) == BindingStability::Stable =>
-                         {
-                             let initializer = hir.skip_type_assertions(hir[declaration].init);
--                            if matches!(hir[initializer].kind, ExprKind::Ident(_)) {
-+                            if marked == Some(name)
-+                                || matches!(hir[initializer].kind, ExprKind::Ident(_))
-+                            {
-                                 return false;
-                             }
-+                            followed += 1;
-+                            if followed == next_mark {
-+                                marked = Some(name);
-+                                next_mark *= 2;
-+                            }
-                             mock = initializer;
-                         }
-                         _ => return false,
-@@ -821,7 +845,14 @@ impl Resolver<'_, '_> {
-     }
- 
-     fn find_written_keys(&self, key: ExprId) -> Option<WrittenKeys> {
--        self.find_written_keys_once(key, &mut SmallVec::new())
-+        let mut walk = WalkOverKeys::default();
-+        walk.pending.push(PlaceOfKeys::Key(key));
-+        while let Some(place) = walk.pending.pop() {
-+            if !self.step_to_keys(place, &mut walk) {
-+                return None;
-+            }
-+        }
-+        Some(walk.keys)
-     }
- 
-     /// The names that an operand of a call spells, where every value that it may have is written in the program.
-@@ -834,14 +865,20 @@ impl Resolver<'_, '_> {
-         names.collect()
-     }
- 
--    fn find_written_keys_once(
--        &self,
--        key: ExprId,
--        asked: &mut SmallVec<[ExprId; 4]>,
--    ) -> Option<WrittenKeys> {
-+    /// Returns whether `place` is known to write no other keys than it adds, with what it leaves to walk over.
-+    fn step_to_keys(&self, place: PlaceOfKeys, walk: &mut WalkOverKeys) -> bool {
-+        match place {
-+            PlaceOfKeys::Key(key) => self.step_to_key(key, walk),
-+            PlaceOfKeys::Object(object) => self.step_to_keys_of_object(object, walk),
-+        }
-+    }
-+
-+    fn step_to_key(&self, key: ExprId, walk: &mut WalkOverKeys) -> bool {
-         let input = self.input;
-         if let Some((_, symbol)) = self.symbol_that_key_is(key) {
--            return Some(smallvec![WrittenKey::Symbol(table::name_of_symbol(symbol))]);
-+            walk.keys
-+                .push(WrittenKey::Symbol(table::name_of_symbol(symbol)));
-+            return true;
-         }
-         let written = key;
-         let key = input.hir.skip_type_assertions(key);
-@@ -861,36 +898,40 @@ impl Resolver<'_, '_> {
-         if !passes_every_assertion(input.hir, written, None)
-             || !passing.all(|value| passes_every_assertion(input.hir, written, value))
+@@ -3514,7 +3514,7 @@
+       "domain": "ScriptProfiler",
+       "description": "Profiler domain exposes JavaScript evaluation timing and profiling.",
+       "debuggableTypes": ["itml", "javascript", "web-page", "wasm-debugger"],
+-      "targetTypes": ["itml", "javascript", "page", "worker", "wasm-debugger"],
++      "targetTypes": ["frame", "itml", "javascript", "page", "worker", "wasm-debugger"],
+       "types": [
          {
--            return None;
-+            return false;
-         }
-         if values.is_empty() {
--            let mut keys = WrittenKeys::new();
--            if asked.contains(&key) {
--                return Some(keys);
-+            if !walk.asked.insert(key) {
-+                return true;
-             }
--            asked.push(key);
--            let passed = find_values_of_parameter(input.hir, input.bound, input.decisions, key);
-+            let passed =
-+                find_values_passed_for(input.hir, input.bound, input.decisions, key, &|name| {
-+                    self.places_that_write(name)
-+                });
-             if let Some(passed) = passed {
--           
+           "id": "EventType",
+```
+
+**File**: `scripts/build/deps/webkit.sha256` (modified, +80/-80)
+```diff
+@@ -1,80 +1,80 @@
+-74039104ab3164b77adca08043d67b376b4c370eec80d734cee8490a6860ee7e  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-aot-sources.tar.gz
+-9846295108c656668bd27a5b0b571a787159e1e3b44555249c9c84ced22a9f44  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-amd64-aot.tar.gz
+-d286dfde402039327f2017003df31baf874f3afa44014209db1037d5fddbdd8d  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-amd64-debug-aot.tar.gz
+-504fd1d373faa8790ee9ba380654e2f9419b86209a2cce4447e57b65cb06b8a0  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-amd64-lto-aot.tar.gz
+-a38415bc7890940f9e27534168118a198053ddd9a2891963304ef59e696dd70e  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-amd64-lto.tar.gz
+-1ea8e0f33ddb2493fffdd0b5cd1b8adf23420b965b232fd01113d94b1bc123de  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-amd64.tar.gz
+-b5737611d4499248520a51bfa0a4fffc00c9b16a3232ec57c6c708cdb4fe55e0  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-arm64-aot.tar.gz
+-56533a574a67dc0b0bd24d0d6ad11576a35bf4dcc1f4767c3b6f62ecb42ff192  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-arm64-debug-aot.tar.gz
+-ee2ebd9e7c192a822f7a4f5151b444eab9135c5e3904ae5469ba10b4e9b5a853  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-arm64-lto-aot.tar.gz
+-d16de5250e11d509d1b3275d9458100dec98c9dbdf97b737f2e0a159cff1f04b  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-arm64-lto.tar.gz
+-de8134fbe120b503f8c0877ca1830a5b109a63dbfc74509857abf96c096bbbc4  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-freebsd-arm64.tar.gz
+-acd300d0e4245e4e29bb6b4fb11b417538cd6ffb3b77394d9e8187641697de17  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-android-aot.tar.gz
+-abe01299e86b96b4b43212f8d9e13c1657de2b4cb47bf8e75eec651c10308a1c  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-android-debug-aot.tar.gz
+-4b90fe493e0a4b374a42119e486a977c6f10ce8c89ea772d844d8f57cf98d221  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-android-lto-aot.tar.gz
+-46643d39c6b9665bcad6044c0aaaebc5cade7b748f2e192aa4ef4d613c0b2a28  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-android-lto.tar.gz
+-eec2cffee5c8d7dffa907761f2cf18fd879a84a7fc226c1f8ff2df5448ee0d32  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-android.tar.gz
+-2de70650dd4a38779d8d3a97525d2a579f133a6f239ddba561bc455fc8c87f12  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-aot.tar.gz
+-c77786554b26f4eea3b030c2fca8b8dd4ffc19b2371cbea2e0f85da8fd18aae2  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-asan-aot.tar.gz
+-4010ece3baa67205620c516e92cb65c1bb1e5773bfc75c3b3deec73bf8135e96  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-assertions-aot.tar.gz
+-b4bd6ee1ccbab66b38f764c09a574090b7727009f4817ebb305e7e09d763d268  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-assertions-coverage-aot.tar.gz
+-52c4622a8b6c9f90a3c5dbf4e7541a502fe7f35c67adaad33e598faaf61aa593  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-coverage-aot.tar.gz
+-ca5676fc83d6d1e528848fc2ea69ea9eda33129300d0e079df6f56f6c695e725  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-debug-aot.tar.gz
+-dfa2a80f161cfa2028e4ce0170218f406717c2aa444fb121768180cc803fc34e  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-debug-asan-aot.tar.gz
+-89ee9e46356657288ea4c10bd38a012053f81c20fa6746aa3cdbacea4f5d216b  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-hardened-aot.tar.gz
+-6d2d03a444be5371b9bd2b0821eeaf299bb8eedd59f4dce7e77d7ff9a6641c00  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-lto-aot.tar.gz
+-f56857f805f0dfdc679172ff8234a5f5d1173f8447d6a772c7e6bf4a03702a53  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-lto-hardened-aot-no-webassembly.tar.gz
+-629e8afd3b7e2d9b2e6b76591728043289074baf2166d3d1786f5d64931e1a61  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-lto-hardened-aot.tar.gz
+-5f3dc18acbd078b25c8ea774787f149bb510c24df195109b89e9f0b946b681c2  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-lto-hardened.tar.gz
+-901efd83f2394a24bde0e456f020cf904f4126f0a93c683e49df241815b1aeb9  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-lto.tar.gz
+-0c733d35b46ecc00589bf6a47a28798962b6e3fa1bdf0246a69e379a8cb8a6e2  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-musl-aot.tar.gz
+-d10287a3a959488f3960ca1eda88265435f31aecf468428375ed6cdbf0c94512  autobuild-32300d4d274b67f5cd3b3f109da0f0589aff742f/bun-webkit-linux-amd64-musl-debug-aot.tar.gz
+-03de8cf2e096e70570f5844fb2cdbb548e02774a00d9db7a3ebd80
+```
+
+**File**: `scripts/build/deps/webkit.ts` (modified, +3/-1)
+```diff
+@@ -6,7 +6,7 @@
+  * After changing it, run `bun run pin-webkit`: webkit.sha256 pins the sha256
+  * of this version's tarballs, and a build refuses one that is not in there.
+  */
+-export const WEBKIT_VERSION = "32300d4d274b67f5cd3b3f109da0f0589aff742f";
++export const WEBKIT_VERSION = "838ebf9cbed30429fb668166905650b001d34a45";
+ 
+ /**
+  * WebKit (JavaScriptCore) — the JS engine, with WTF and bmalloc.
+@@ -466,6 +466,7 @@ const rows: Row[] = [
+   ["ENABLE_WEBKIT_OVERFLOW_SCROLLING_CSS_PROPERTY", 0],
+   ["ENABLE_WEBKIT_TOUCH_CALLOUT_CSS_PROPERTY", 0],
+   ["ENABLE_WEBXR", 0],
++  ["ENABLE_WEBXR_ANCHORS", 0],
+   ["ENABLE_WEBXR_HIT_TEST", 0],
+   ["ENABLE_WEBXR_LAYERS", 0],
+   ["ENABLE_WEBXR_PLANE_DETECTION", 0],
+@@ -487,6 +488,7 @@ const rows: Row[] = [
+   ["HAVE_LOCALTIME_R", probe(1)],
+   ["HAVE_MALLOC_TRIM", probe(c => on(c.linux && c.abi === "gnu"))],
+   ["HAVE_MAP_ALIGNED", probe(c => on(c.freebsd))],
++  ["HAVE_MKOSTEMPS", probe(1)],
+   ["HAVE_MMAP", probe(1)],
+   ["HAVE_PTHREAD_MAIN_NP", probe(c => on(c.freebsd))],
+   ["HAVE_PTHREAD_NP_H", probe(c => on(c.freebsd))],
+```
+
+**File**: `scripts/verify-baseline-static/allowlist-x64-windows.txt` (modified, +35/-22)
+```diff
+@@ -7,8 +7,10 @@
+ 
+ # ----------------------------------------------------------------------------
+ # simdutf. MSVC-mangled names.
+-# (172 symbols)
++# (191 symbols)
+ # ----------------------------------------------------------------------------
++simdutf::haswell::`anonymous namespace'::avx2_convert_utf16_to_utf8_with_errors<0>       [AVX, AVX2]
++simdutf::haswell::`anonymous namespace'::avx2_convert_utf16_to_utf8_with_errors<1>       [AVX, AVX2]
+ simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<0,0,0,char16_t>  [AVX, AVX2, BMI1]
+ simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<0,0,0,char>      [AVX, AVX2, BMI1]
+ simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<0,0,1,char16_t>  [AVX, AVX2, BMI1]
+@@ -21,6 +23,9 @@ simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<1,0,0,ch
+ simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<1,0,0,char>      [AVX, AVX2, BMI1]
+ simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<1,1,0,char16_t>  [AVX, AVX2, BMI1]
+ simdutf::haswell::`anonymous namespace'::base64::compress_decode_base64<1,1,0,char>      [AVX, AVX2, BMI1]
++simdutf::haswell::`anonymous namespace'::encode_base64_12<0>                             [AVX, AVX2]
++simdutf::haswell::`anonymous namespace'::encode_base64_12<1>                             [AVX, AVX2]
++simdutf::haswell::`anonymous namespace'::utf8_validation::generic_validate_utf8          [AVX, AVX2]
+ simdutf::haswell::implementation::binary_to_base64                                       [AVX, AVX2]
+ simdutf::haswell::implementation::binary_to_base64_with_lines                            [AVX, AVX2]
+ simdutf::haswell::implementation::change_endianness_utf16                                [AVX, AVX2]
+@@ -34,12 +39,14 @@ simdutf::haswell::implementation::convert_utf16be_to_utf32
+ simdutf::haswell::implementation::convert_utf16be_to_utf32_with_errors                   [AVX, AVX2]
+ simdutf::haswell::implementation::convert_utf16be_to_utf8                                [AVX, AVX2]
+ simdutf::haswell::implementation::convert_utf16be_to_utf8_with_errors                    [AVX, AVX2]
++simdutf::haswell::implementation::convert_utf16be_to_utf8_with_replacement               [AVX, AVX2]
+ simdutf::haswell::implementation::convert_utf16le_to_latin1                              [AVX, AVX2]
+ simdutf::haswell::implementation::convert_utf16le_to_latin1_with_errors                  [AVX, AVX2]
+ simdutf::haswell::implementation::convert_utf16le_to_utf32                               [AVX, AVX2]
+ simdutf::haswell::implementation::convert_utf16le_to_utf32_with_errors                   [AVX, AVX2]
+ simdutf::haswell::implementation::convert_utf16le_to_utf8                                [AVX, AVX2]
+ simdutf::haswell::implementation::convert_utf16le_to_utf8_with_errors                    [AVX, AVX2]
++simdutf::haswell::implementation::convert_utf16le_to_utf8_with_replacement               [AVX, AVX2]
+ simdutf::haswell::implementation::convert_utf32_to_latin1                                [AVX, AVX2]
+ simdutf::haswell::implementation::convert_utf32_to_latin1_with_errors                    [AVX, AVX2]
+ simdutf::haswell::implementation::convert_utf32_to_utf16be                               [AVX, AVX2]
+@@ -78,7 +85,7 @@ simdutf::haswell::implementation::utf16_length_from_utf8
+ simdutf::haswell::implementation::utf32_length_from_utf16be                              [AVX, AVX2]
+ simdutf::haswell::implementation::utf32_length_from_utf16le                              [AVX, AVX2]
+ simdutf::haswell::implementation::utf32_length_from_utf8                                 [AVX, AVX2]
+-simdutf::haswell::implementation::binary_length_from_base64                              [AVX, AVX2]
++simdutf::haswell::implementation::binary_length_from_base64                              [AVX, AVX2, BMI1]
+ simdutf::haswell::implementation::utf8_length_from_latin1                                [AVX, AVX2]
+ simdutf::haswell::implementation::utf8_length_from_utf16be                               [AVX, AVX2]
+ simdutf::haswell::implementation::utf8_length_from_utf16be_with_replacement              [AVX, AVX2]
+@@ -96,21 +103,24 @@ simdutf::haswell::implementation::validate_utf16le_with_errors
+ simdutf::haswell::implementation::validate_utf32                                         [AVX, AVX2]
+ simdutf::haswell::implementation::validate_utf32_with_errors                             [AVX, AVX2]
+ simdutf::haswell::implementation::validate_utf8                                          [AVX, AVX2]
++simdutf::haswell::implementation::validate_utf8_with_counts                              [AVX, AVX2]
+ simdutf::haswell::implementation::validate_utf8_with_errors                              [AVX, AVX2]
+ simdutf::icelake::`anonymous namespace'::compress_decode_base64<0,0,0,char16_t>          [AVX, AVX512BW, AVX512F, AVX512_VBMI, AVX512_VBMI2, BMI1, BMI2]
+ simdutf::icelake::`anonymous namespace'
 ```
 
 ---
 
-### Incident Patch 2: `f713c234` (2026-11-30)
-**Commit Message**: install: fix a panic on a $name override in a migration (#49588)
+### Incident Patch 2: `3e556662` (2026-12-02)
+**Commit Message**: test: fix races in fifteen test files (#49859)
 
 ### What does this PR do?
 
-`bun install`, next to a `package-lock.json` that is older than these
-two entries for `react`:
+Fixes races in fifteen test files, about 300 flaky results since
+November 20. No runtime change.
 
-```jsonc
-// package.json
-{ "workspaces": ["a"], "devDependencies": { "react": "18.2.0" }, "overrides": { "react": "$react" } }
-// a/package.json
-{ "peerDependencies": { "react": "^17.0.0 || ^18.0.0" } }
-```
+- `init`: every test installed from npm. Those about what `bun init`
+writes use a local registry. The four that typecheck and build still
+install for real.
+- `node-net` partial writev: the server drained as fast as the client
+wrote. They take turns through files.
+- `node-http` reset fixture: macOS can drop a reset behind data. A
+keepalive probe brings another.
+- `abort-signal-leak`: 1000 resets on one HTTP/2 connection trip the
+server's limit. 750 for each server, and other errors surface.
+- `fetch.stream`: the C server printed its port before `listen`.
+- `tty`: another thread closed a descriptor after the last open.
+- `vm`, `vi-utils`, `server-timeouts`: short limits ran out before the
+code under test began.
+- `fs`, `node-http-with-ws`: assumed an order of two independent events.
+- `stripANSI`, `structured-clone-fastpath`, `postgres-listen-notify`:
+measured GC noise. The first two retain their results, so a copy shows.
+The third allows 12 MiB under ASAN, and a leak is 24.
+- `gc-controller-cadence`: 15 s include
 
-```
-panic: range end index 107 out of range for slice of length 89
-```
-
-`bun add react` next to a `yarn.lock` of Yarn 2+ does the same.
-
-The strings of the lockfile are counted, then appended. The count took
-the range of the root. The append took the longer range of the member,
-as the migrated root has no row for `react` yet.
-
-`StringBuilder::append` now grows the buffer if the count was too low.
-How `$name` resolves does not change: the install puts the range of the
-root in place of the member's, as it does today for a short range.
-
-The first commit took the range of the root during the migration. The
-second takes that back: the rule then counted as applied, so an alias, a
-folder or a tarball was never installed. Three of the tests pin that.
-
-Not fixed here: in this state `bun pm migrate` sa
-
-**File**: `src/install/lockfile.rs` (modified, +6/-5)
+**File**: `test/cli/init/init.test.ts` (modified, +47/-24)
 ```diff
-@@ -3114,14 +3114,13 @@ impl<'a> StringBuilder<'a> {
-         Ok(())
-     }
+@@ -1,32 +1,49 @@
+-import { beforeAll, describe, expect, test } from "bun:test";
++import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+ import fs, { readdirSync } from "fs";
+-import { bunEnv, bunExe, isWindows, tempDir, tempDirWithFiles } from "harness";
++import { bunEnv, bunExe, isWindows, tempDir } from "harness";
+ import path from "path";
++import { TestRegistry } from "registry";
  
--    /// Keys the pool by the hash of `slice`, as `count` does, so it never writes uncounted bytes.
-+    /// Grows the buffer if `count` was too low.
-     pub(crate) fn append<T: StringBuilderType>(&mut self, slice: &[u8]) -> T {
-         let hash = SemverStringBuilder::string_hash(slice);
-         if SemverString::can_inline(slice) {
-             return T::from_init(self.string_bytes.as_slice(), slice, hash);
-         }
+ // Whether `bun init` emits CLAUDE.md depends on a `claude` binary being on
+ // PATH, which varies by CI machine — disable the detection so the directory
+ // snapshots are stable everywhere.
+-const initEnv = { ...bunEnv, BUN_AGENT_RULE_DISABLED: "1" };
++const realInstallEnv = { ...bunEnv, BUN_AGENT_RULE_DISABLED: "1" };
++
++// Every `bun init` runs `bun install`, and goes on if that fails. For the tests of what `bun init` itself writes, the
++// registry has empty packages for the blank template and nothing for the others.
++const storage = tempDir("bun-init-registry", {});
++const registry = new TestRegistry({ storage: String(storage) }).start();
++const initEnv = { ...realInstallEnv, BUN_CONFIG_REGISTRY: registry.url };
++
++beforeAll(async () => {
++  for (const [name, version] of [
++    ["typescript", "7.0.0"],
++    ["@types/bun", "1.0.0"],
++  ]) {
++    const manifest = { name, version };
++    const tarball = `${path.posix.basename(name)}-${version}.tgz`;
++    await Bun.write(
++      path.join(String(storage), name, "package.json"),
++      JSON.stringify({
++        name,
++        "dist-tags": { latest: version },
++        "versions": { [version]: { ...manifest, dist: { tarball: `${registry.url}${name}/-/${tarball}` } } },
++      }),
++    );
++    await Bun.Archive.write(
++      path.join(String(storage), name, tarball),
++      { "package/package.json": JSON.stringify(manifest) },
++      { compress: "gzip" },
++    );
++  }
++});
  
--        debug_assert!(self.len <= self.cap); // didn't count everything
-         debug_assert!(self.allocated); // must call allocate first
+-(isWindows ? describe : describe.concurrent)("bun init", () => {
+-  // Every test's `bun init` runs a real `bun install`. bun dedupes downloads
+-  // within a process but not across them, so on a cold CI cache the concurrent
+-  // inits each re-fetch the same tarballs. Prime the shared install cache once,
+-  // serially: `--react=shadcn`'s lockfile is a superset of the other react
+-  // templates', and `-y` covers the blank template (typescript + @types/bun).
+-  beforeAll(async () => {
+-    for (const flag of ["-y", "--react=shadcn"]) {
+-      const temp = tempDirWithFiles("bun-init-cache-prime", {});
+-      await using proc = Bun.spawn({
+-        cmd: [bunExe(), "init", flag],
+-        cwd: temp,
+-        stdio: ["ignore", "ignore", "ignore"],
+-        env: initEnv,
+-      });
+-      await proc.exited;
+-    }
+-  }, 240_000);
++afterAll(() => {
++  registry.stop();
++  storage[Symbol.dispose]();
++});
  
-         let string_entry = self.string_pool.get_or_put(hash).expect("unreachable");
-@@ -3134,13 +3133,15 @@ impl<'a> StringBuilder<'a> {
-             return T::from_pooled(*string_entry.value_ptr, hash);
-         }
++(isWindows ? describe : describe.concurrent)("bun init", () => {
+   test("bun init works", async () => {
+     await using temp = tempDir("bun-init-works", {});
  
--        // Safe indexing into the region `allocate()` already resized.
-         let start = self.off + self.len;
-         let end = start + slice.len();
-+        self.len += slice.len();
-+        if self.len > self.cap {
-+            self.cap = self.len;
-+            self.string_bytes.resize(end, 0);
-+        }
-         self.string_bytes[start..end].copy_from_slice(slice);
-         let final_slice = &self.string_bytes[start..end];
--        self.len += slice.len();
--        debug_assert!(self.len <= self.cap);
- 
-         let appended = SemverString::init(self.string_bytes.as_slice(), final_slice);
-         // Equal hashes don't mean equal strings, so the second string isn't added to the pool.
-```
-
-**File**: `test/cli/install/migration/migrate.test.ts` (modified, +47/-0)
-```diff
-@@ -2296,6 +2296,53 @@ describe("package-lock.json migration fixes", () => {
-     await frozen(dir);
-   });
- 
-+  test.concurrent.each([
-+    ["2.0.0", "no-deps@2.0.0"],
-+    ["npm:a-dep@1.0.1", "a-dep@1.0.1"],
-+    ["file:./fork", "no-deps@file:fork"],
-+  ])(
-+    "a $ref override of a dependency that is newer than the lockfile, and longer in a member: %s",
-+    async (spec, id) => {
-+      using registry = localRegistry();
-+      const locked = (name: string) => ({
-+        version: "1.0.0",
-+        resolved: registry.tarball(name, "1.0.0"),
-+        integrity: registry.integrity(name, "1.0.0"),
-+      });
-+      const root = { name: "root", workspaces: ["a"], dependencies: { "one-fixed-dep": "1.0.0" } };
-+      const a = { name: "a", version: "1.0.0" };
-+      using dir = synthetic(
-+        "npm-migrate-ref-without-row",
-+        {
-+          "package.json": JSON.stringify({
-+            ...root,
-+            devDependencies: { "no-deps": spec },
-+            overrides: { "no-deps": "$no-deps" },
-+          }),
-+          "a/package.json": JSON.stringify({ ...a, dependencies: { "no-deps": ">=1.0.0 <2.0.0 || >=3.0.0" } }),
-+          "fork/package.json": JSON.stringify({ name: "no-deps", version: "9.0.0" }),
-+          "package-lock.json": npmLock("root", {
-+            "": root,
-+            a,
-+            "node_modules/a": { resolved: "a", link: true },
-+            "node_modules/no-deps": locked("no-deps"),
-+            "node_modules/one-fixed-dep": { ...locked("one-fixed-dep"), dependencies: { "no-deps": "1.0.0" } },
-+          }),
+@@ -456,7 +473,7 @@ const initEnv = { ...bunEnv, BUN_AGENT_RULE_DISABLED: "1" };
+         cmd: [bunExe(), "init", flag],
+         cwd: temp,
+         stdio: ["ignore", "pipe", "pipe"],
+-        env: initEnv,
++        env: realInstallEnv,
+       });
+       const [initStdout, initStderr, initExited] = await Promise.all([
+         init.stdout.text(),
+@@ -555,7 +572,12 @@ const initEnv = { ...bunEnv, BUN_AGENT_RULE_DISABLED: "1" };
+         cmd: [bunExe(), "init", "-y", "app"],
+         cwd: temp,
+         stdio: ["ignore", "ignore", "inherit"],
+-        env: { ...bunEnv, PATH: `${path.join(temp, "bin")}:${bunEnv.PATH}`, CURSOR_AGENT_RULE_DISABLED: "1" },
++        env: {
++          ...initEnv,
++          BUN_AGENT_RULE_DISABLED: undefined,
++          PATH: `${path.join(temp, "bin")}:${bunEnv.PATH}`,
++          CURSOR_AGENT_RULE_DISABLED: "1",
 +        },
-+        registry.url,
-+      );
-+
-+      const { stderr, exitCode } = await run(dir, "install", "--lockfile-only");
-+      expect(stderr).toContain("migrated lockfile from package-lock.json");
-+      const { lock } = await readLock(dir);
-+      expect(lock.overrides).toStrictEqual({ "no-deps": spec });
-+      const copies = Object.keys(lock.packages).filter(key => key.endsWith("no-deps"));
-+      expect([...new Set(copies.map(key => lock.packages[key][0]))]).toStrictEqual([id]);
-+      expect(exitCode).toBe(0);
-+      await frozen(dir);
-+    },
-+  );
-+
-   test.concurrent("nested and version-scoped overrides migrate into a lockfileVersion 3 bun.lock", async () => {
-     using dir = overridesFixture({ overrides: { "arg@4": "4.1.3", ws: { arg: "4.1.3" } } });
-     const { text, lock } = await migrate(dir);
+       });
+       expect(await init.exited).toBe(0);
+       expect(fs.readFileSync(path.join(temp, "app/CLAUDE.md"), "utf8")).toStartWith("Default to using Bun");
+@@ -608,7 +630,8 @@ const initEnv = { ...bunEnv, BUN_AGENT_RULE_DISABLED: "1" };
+       cwd: temp,
+       stdio: ["ignore", "inherit", "inherit"],
+       env: {
+-        ...bunEnv,
++        ...initEnv,
++        BUN_AGENT_RULE_DISABLED: undefined,
+         // Simulate Cursor being installed via CURSOR_TRACE_ID env var
+         CURSOR_TRACE_ID: "test-trace-id",
+       },
 ```
 
-**File**: `test/cli/install/migration/yarn-berry.test.ts` (modified, +31/-0)
+**File**: `test/flaky-tests.txt` (modified, +0/-3)
 ```diff
-@@ -2061,6 +2061,37 @@ catalogs:
-     expect(url.exitCode).toBe(0);
+@@ -65,7 +65,6 @@ test/js/bun/test/parallel/test-docker-build-distroless.ts  # 2 of 80 builds; deb
+ test/js/bun/test/parallel/test-http-client-should-be-able-to-send-array-of-[key-value]-as-headers.ts  # 1 of 80 builds; mac; timeout
+ test/js/bun/test/parallel/test-integration-rspack.ts  # 1 of 80 builds; ubuntu, debian; timeout
+ test/js/bun/util/filesink.test.ts  # 1 of 80 builds; highWaterMark -> "(rope) abcdefghijklmnopqrstuvwxyz😋 Get Emoji: All Emojis to ✂️ C...
+-test/js/bun/util/stripANSI.test.ts  # 3 of 80 builds; parallel batch; returns same string object when no ANSI sequences present: expect(received).toBe(expec...
+ test/js/bun/websocket/websocket-server.test.ts  # returns 0 when the topic has no subscribers: Expected 101 status code (1 build, darwin 14 x64); server.publish() batched reports dropped / backpressure (1 build, darwin 14 aarch64)
+ test/js/bun/webview/webview-chrome.test.ts  # 1 of 80 builds; alpine
+ test/js/bun/webview/webview.test.ts  # 1 of 80 builds; parallel batch; survives more than 64 lifetime create/navigate/close cycles: test timed out (in the pa...
+@@ -85,7 +84,6 @@ test/js/node/test/parallel/test-watch-mode-kill-signal-default.mjs  # 4 of 80 bu
+ test/js/node/test/parallel/test-watch-mode-kill-signal-override.mjs  # 2 of 80 builds; timeout
+ test/js/node/tls/node-tls-server.test.ts  # 2 of 80 builds; mac
+ test/js/node/tls/renegotiation.test.ts  # 1 of 80 builds; pauseOnConnect acts on the first handshake only, not on a renegotiation: expect(receiv...
+-test/js/node/vm/vm.test.ts  # 6 of 80 builds; microtasks left on an afterEvaluate context by a timed-out script stay bounded: expect...
+ test/js/node/watch/fs.watch.rewrite.test.ts  # 7 of 80 builds; parallel batch; recursive watch reports new path after subdirectory rename: expect(received).toBe(expe...
+ test/js/node/worker_threads/worker_threads.test.ts  # terminate(): nothing of the worker's runs after the request: Received [12, 0] (build 109446, debian 13 x64-asan)
+ test/js/sql/postgres-listen-notify.test.ts  # 1 of 80 builds; windows
+@@ -98,7 +96,6 @@ test/js/third_party/express/res.redirect.test.ts  # 1 of 80 builds; parallel bat
+ test/js/third_party/express/res.send.test.ts  # 3 of 80 builds; mac; error: expected "ETag" header field
+ test/js/third_party/express/res.sendFile.test.ts  # 1 of 80 builds; parallel batch; should error for non-absolute path: expected body '<!DOCTYPE html>\n' + (in the ...
+ test/js/third_party/socket.io/socket.io-connection-state-recovery.test.ts  # 1 of 80 builds; should not run middlewares upon recovery by default: JSON Parse error: Unable to parse...
+-test/js/web/fetch/abort-signal-leak.test.ts  # 4 of 80 builds; parallel batch; 'abort' event on req.signal should not cause AbortSignal to never be GCed: test timed ...
+ test/js/web/fetch/body.test.ts  # 10 of 80 builds; rejects a fetch textStream() when the connection drops after an empty decode: expect(r...
+ test/js/web/fetch/fetch-backpressure.test.ts  # stalled no consumer drains the full body: test timed out (16 builds). The stall gate needs 512 KiB of socket buffers; #41014 lowers it to the client high-water mark
+ test/js/web/fetch/fetch-gzip.test.ts  # 2 of 80 builds; parallel batch; BUN_FEATURE_FLAG_NO_LIBDEFLATE=0: expect(received).toEqual(expected) (in the parallel ...
+```
+
+**File**: `test/js/bun/gc/gc-controller-cadence.test.ts` (modified, +7/-3)
+```diff
+@@ -1,6 +1,6 @@
+ import { afterAll, describe, expect, test } from "bun:test";
+ import { readFileSync } from "fs";
+-import { bunEnv, bunExe, isASAN, isDebug, isLinux, isWindows, tempDir } from "harness";
++import { bunEnv, bunExe, isASAN, isCI, isDebug, isLinux, isWindows, tempDir } from "harness";
+ import { join } from "path";
+ 
+ // Bun's GarbageCollectionController used to sample `blockBytesAllocated +
+@@ -435,6 +435,10 @@ describe.skipIf(isDebug || isASAN)("the last idle collection drops code that can
+     return { ...observed(), same, log, exitCode };
+   }
+ 
++  // The child gives up after 12 s. In front of that are the build, and on macOS the system's check of a new executable,
++  // which waits for those of all other tests. CI has its own time for each test.
++  const timeout = isCI ? undefined : 30_000;
++
+   test.concurrent(
+     "the second of two drops it, and it comes back",
+     async () => {
+@@ -445,7 +449,7 @@ describe.skipIf(isDebug || isASAN)("the last idle collection drops code that can
+       expect(same, log).toBe(true);
+       expect(exitCode).toBe(0);
+     },
+-    15_000, // It may be the one that writes the executable, of 100 MB and more.
++    timeout,
+   );
+ 
+   // The first of two is a collection like any other: it has run, and the code is still there.
+@@ -457,7 +461,7 @@ describe.skipIf(isDebug || isASAN)("the last idle collection drops code that can
+       expect(idleCollections, log).toBe(1);
+       expect(after, log).toBeGreaterThan(before - 40);
+     },
+-    15_000,
++    timeout,
+   );
+ });
+ 
+```
+
+**File**: `test/js/bun/test/vi-utils.test.ts` (modified, +1/-1)
+```diff
+@@ -1733,7 +1733,7 @@ describe.concurrent("a wait that is still pending", () => {
+         const before = globalThis.calls;
+         console.log("b");
+         let polls = 0;
+-        await vi.waitFor(() => expect(++polls).toBe(40), { interval: 1 });
++        await vi.waitFor(() => expect(++polls).toBe(40), { interval: 1, timeout: 1_000_000 });
+         expect(globalThis.calls).toBe(before);
+         Bun.gc(true);
+         expect(heapStats().objectTypeCounts.ViWait).toBeLessThan(10);
+```
+
+**File**: `test/js/bun/util/stripANSI.test.ts` (modified, +6/-5)
+```diff
+@@ -8,12 +8,13 @@ describe("Bun.stripANSI", () => {
+   test("returns same string object when no ANSI sequences present", () => {
+     var input = "hello world";
+     const stripANSI = Bun.stripANSI;
+-    const numStrings = heapStats().objectTypeCounts.string;
+-    const result = stripANSI(input);
+-    // Make sure the string wasn't modified
+-    expect(result).toBe(input);
++    const liveStrings = () => (Bun.gc(true), heapStats().objectTypeCounts.string);
++    const before = liveStrings();
++    const results = Array.from({ length: 20_000 }, () => stripANSI(input));
+     // Verify it's the same object, not a copy
+-    expect(heapStats().objectTypeCounts.string).toBe(numStrings);
++    expect(liveStrings() - before).toBeLessThan(results.length / 2);
++    // Make sure the string wasn't modified
++    expect(new Set(results)).toEqual(new Set([input]));
    });
  
-+  test.concurrent("bun add as the first command, of a name that an override refers to", async () => {
-+    const range = "^1.0.0 || ^2.0.0 || ^3.0.0";
-+    const { packageDir: dir } = await testRegistry.createTestDir({
-+      bunfigOpts: { linker: "hoisted" },
-+      files: {
-+        "package.json": JSON.stringify({
-+          name: "root",
-+          workspaces: ["a"],
-+          dependencies: { "one-fixed-dep": "1.0.0" },
-+          overrides: { "no-deps": "$no-deps" },
-+        }),
-+        "a/package.json": JSON.stringify({ name: "a", peerDependencies: { "no-deps": range } }),
-+        "yarn.lock": yarnLock({
-+          "root@workspace:.": [`resolution: "root@workspace:."`, `dependencies:`, `  one-fixed-dep: "npm:1.0.0"`],
-+          "a@workspace:a": [`resolution: "a@workspace:a"`, `peerDependencies:`, `  no-deps: "${range}"`],
-+          "one-fixed-dep@npm:1.0.0": [
-+            `resolution: "one-fixed-dep@npm:1.0.0"`,
-+            `dependencies:`,
-+            `  no-deps: "npm:1.0.0"`,
-+          ],
-+          "no-deps@npm:1.0.0": [`resolution: "no-deps@npm:1.0.0"`],
-+        }),
-+      },
-+    });
-+
-+    const { stderr, exitCode } = await run(dir, "add", "no-deps@npm:a-dep@1.0.1");
-+    expect(stderr).toContain("migrated lockfile from yarn.lock");
-+    expect(lockedVersions(await bunLockOf(dir))).toEqual(["a-dep@1.0.1", "a@workspace:a", "one-fixed-dep@1.0.0"]);
-+    expect(exitCode).toBe(0);
-+  });
-+
-   test.concurrent("bun update <name> as the first command updates that package only", async () => {
-     const dir = await fixture("basic");
+   test("returns new string when ANSI sequences are removed", () => {
+```
+
+**File**: `test/js/node/fs/fs.test.ts` (modified, +5/-2)
+```diff
+@@ -8057,12 +8057,15 @@ describe("a throw from a node-style callback is an uncaughtException", () => {
+       const log = [];
+       fs.stat(${file}, (err, st) => {
+         log.push("fs-cb:" + (err === null) + ":" + st.isFile());
++        setTimeout(() => log.push("setTimeout"), 1);
++        setImmediate(() => log.push("setImmediate"));
+         process.nextTick(() => log.push("tick-from-fs-cb"));
++        // The timer is due now, so it would come first if this callback ran among the immediates.
++        Bun.sleepSync(5);
+       });
+-      setImmediate(() => log.push("setImmediate"));
+       process.on("exit", () => console.log(log.join(",")));
+     `);
+-    expect(stdout).toBe("fs-cb:true:true,tick-from-fs-cb,setImmediate");
++    expect(stdout).toBe("fs-cb:true:true,tick-from-fs-cb,setImmediate,setTimeout");
+     expect(exitCode).toBe(0);
+   });
  
+```
+
+**File**: `test/js/node/http/node-http-server-timeouts.test.ts` (modified, +2/-0)
+```diff
+@@ -252,6 +252,8 @@ describe("node:http server timeout enforcement", () => {
+   test("server.setTimeout callback does not fire after the socket is destroyed (#39681)", async () => {
+     const { promise: done, resolve: onDone } = Promise.withResolvers<void>();
+     const server = http.createServer((req, res) => {
++      // The request can take more than 5ms to arrive. Its arrival starts the timer again.
++      timeoutCalls.length = 0;
+       res.end();
+       // Hold the event loop until the socket's 5ms inactivity timer is overdue,
+       // so the destroy below races a 'timeout' that is already due.
+```
+
+**File**: `test/js/node/http/node-http-throw-behind-raw-write-fixture.js` (modified, +2/-0)
+```diff
+@@ -129,6 +129,8 @@ async function scenario(mode) {
+     if (until !== "close" && response.endsWith(until)) finished.resolve();
+   });
+   await once(client, isTLS ? "secureConnect" : "connect");
++  // macOS can drop a reset that arrives behind data. The probe of an idle connection brings another one.
++  if (resets) client.setKeepAlive(true, 1000);
+   client.write(written);
+   await thrown.promise;
+   await turn();
 ```
 
 ---
 
-### Incident Patch 3: `84bca406` (2026-11-30)
-**Commit Message**: install: write the strings of the lockfile in one pass, and fix the id of a prerelease download (#49779)
+### Incident Patch 3: `d862e142` (2026-12-02)
+**Commit Message**: test: fix the Ctrl-Z race of no-orphans, and leave no process behind (#49873)
 
-**File**: `src/install/PackageManager.rs` (modified, +0/-1)
+### What does this PR do?
+
+Tests only.
+
+- **`no-orphans`, Ctrl-Z** (60 flaky results since November 20). `bun
+run` hands the terminal to the script after the spawn, and the test sent
+`^Z` as soon as the script had started, so it could reach `bun run`. The
+script now says that it is ready once it is in the foreground. The
+stand-in for the shell no longer takes the terminal back by a late
+`tcsetpgrp`.
+- **Processes left behind.** `does-not-hang.js` left a `sleep 999999`
+and `spawn_waiter_thread-fixture.js` a Bun that sleeps for days, on each
+run. Both children now end with the test.
+- **Follow-ups from the reviews of #49857 and #49859.** The S3 leak test
+sets the `S3_*` names, which win over `AWS_*`, and uses
+`withoutAsanQuarantine`. `s3.test.ts` restores
+`NODE_TLS_REJECT_UNAUTHORIZED` and accepts a region from the
+environment. `init.test.ts` has an install cache of its own.
+
+### How did you verify your code works?
+
+- `no-orphans` on two cores: 2 of 600 fail before, 0 of 1500 after.
+- No process is left after the spawn tests.
+- The files pass on Linux debug or release, but for the four real
+installs of `in
+
+**File**: `test/cli/init/init.test.ts` (modified, +2/-2)
 ```diff
-@@ -1974,7 +1974,6 @@ fn find_workspace_root_above<'a>(
-                 names,
-                 &json_source,
-                 prop.loc,
--                None,
-                 Package::WorkspaceMap::MissingWorkspace::Skip,
-             );
-             drop(log);
+@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+ import fs, { readdirSync } from "fs";
+ import { bunEnv, bunExe, isWindows, tempDir } from "harness";
+ import path from "path";
+-import { TestRegistry } from "registry";
++import { installEnv, TestRegistry } from "registry";
+ 
+ // Whether `bun init` emits CLAUDE.md depends on a `claude` binary being on
+ // PATH, which varies by CI machine — disable the detection so the directory
+@@ -13,7 +13,7 @@ const realInstallEnv = { ...bunEnv, BUN_AGENT_RULE_DISABLED: "1" };
+ // registry has empty packages for the blank template and nothing for the others.
+ const storage = tempDir("bun-init-registry", {});
+ const registry = new TestRegistry({ storage: String(storage) }).start();
+-const initEnv = { ...realInstallEnv, BUN_CONFIG_REGISTRY: registry.url };
++const initEnv = { ...installEnv(String(storage), realInstallEnv), BUN_CONFIG_REGISTRY: registry.url };
+ 
+ beforeAll(async () => {
+   for (const [name, version] of [
 ```
 
-**File**: `src/install/PackageManager/PackageManagerEnqueue.rs` (modified, +3/-16)
+**File**: `test/cli/run/no-orphans.test.ts` (modified, +5/-5)
 ```diff
-@@ -593,11 +593,6 @@ pub fn enqueue_dependency_to_root(
-             version: version.clone(),
-             behavior,
-         };
--        dummy.count_with_different_buffers(name, version_buf, &mut builder);
--
--        if let Err(err) = builder.allocate() {
--            return DependencyToEnqueue::Failure(err.into());
--        }
+@@ -804,25 +804,25 @@ test.concurrent.skipIf(!isPosix || !hasPerl)(
+       `perl -MPOSIX -e '` +
+       `$|=1; ` +
+       `$SIG{CONT}=sub{ print "RESUMED\\n" }; ` +
++      // `give()` runs behind the spawn, and until then ^Z goes to `bun run`.
++      `select(undef, undef, undef, 0.001) until tcgetpgrp(0) == getpgrp(); ` +
+       `printf "READY %d\\n", getpgrp(); ` +
+       `sleep 1 while 1'`;
  
-         // The importing file can belong to any package, so no `npm:` alias is registered for this
-         // import. The project's own aliases were registered when its package.json was parsed.
-@@ -609,7 +604,6 @@ pub fn enqueue_dependency_to_root(
-                 &mut builder,
-             )
-             .expect("unreachable");
--        builder.clamp();
-         let index = lf.dependencies.len();
-         lf.dependencies.push(dep);
-         lf.resolutions.push(invalid_package_id);
-@@ -2872,7 +2866,7 @@ fn enqueue_local_tarball(
-     // callback runs on a ThreadPool worker and must not read
-     // `lockfile.packages` / `lockfile.buffers.string_bytes`: those buffers
-     // can be reallocated concurrently by the main thread while processing
--    // other dependencies (e.g. `appendPackage` / `StringBuilder.allocate`
-+    // other dependencies (e.g. `appendPackage` / `StringBuilder.append`
-     // in `Package.fromNPM`).
-     let (tarball_path, normalize) =
-         match local_tarball_base_dir(&this.lockfile, subject.dependency(), path) {
-@@ -3277,7 +3271,7 @@ fn get_or_put_resolved_package_with_find_result(
-         find_result.version,
-         find_result.package,
-         Features::NPM,
--    )?;
-+    );
-     // appendPackage sets the PackageID on the package
-     let package = this.lockfile.append_package(&package)?;
- 
-@@ -3764,15 +3758,10 @@ fn get_or_put_resolved_package(
-                 let mut package = Package::default();
- 
-                 {
--                    // Copied out of `string_bytes`, which `StringBuilder::allocate` may grow.
-+                    // Copied out of `string_bytes`, which `append` may grow.
-                     let name_slice: Vec<u8> = this.lockfile.str(&name).to_vec();
-                     let mut builder = this.lockfile.string_builder();
- 
--                    builder.count(&name_slice);
--                    builder.count(&folder_path);
--
--                    builder.allocate().unwrap_or_oom();
--
-                     package.name = builder.append::<SemverString>(&name_slice);
-                     package.name_hash = name_hash;
- 
-@@ -3782,8 +3771,6 @@ fn get_or_put_resolved_package(
- 
-                     package.scripts.filled = true;
-                     package.meta.set_has_install_script(false);
--
--                    builder.clamp();
-                 }
- 
-                 package = this.lockfile.append_package(&package).unwrap_or_oom();
+     // Minimal interactive-shell stand-in. SIGTTOU ignored so `tcsetpgrp` from
+     // the background succeeds instead of EIO (session-leader pgroup is
+-    // orphaned). BUN_PGID is printed *before* handing off the foreground so
+-    // ordering vs. READY is deterministic. `${^CHILD_ERROR_NATIVE}` — not
++    // orphaned). `${^CHILD_ERROR_NATIVE}` — not
+     // `$?` — carries the raw WIFSTOPPED bits on a WUNTRACED return.
+     const shellSim =
+       `use POSIX qw(:sys_wait_h setpgid tcsetpgrp WIFSTOPPED);` +
+       `$|=1; $SIG{TTOU}="IGNORE"; ` +
+       `my $bun = fork(); ` +
+       // Child sets its own pgroup AND makes itself foreground *before* exec
+-      // so `JobControl.give()`'s `tcgetpgrp(0)==getpgrp()` gate is satisfied
+-      // regardless of whether the parent's tcsetpgrp won the fork race.
++      // so `JobControl.give()`'s `tcgetpgrp(0)==getpgrp()` gate is satisfied. A
++      // tcsetpgrp in the parent could come late and take it from the script.
+       `if ($bun == 0) { setpgid(0,0); tcsetpgrp(0,$$); ` +
+       `  exec($ENV{BUN_EXE}, "run", "--no-orphans", "--silent", "dev") or die $!; } ` +
+       `setpgid($bun, $bun); ` +
+-      `tcsetpgrp(0, $bun); ` +
+       `print "BUN_PGID $bun\\n"; ` +
+       `while (1) { ` +
+       `  my $w = waitpid($bun, WUNTRACED); last if $w <= 0; ` +
 ```
 
-**File**: `src/install/PackageManager/install_with_manager.rs` (modified, +0/-32)
+**File**: `test/js/bun/s3/s3.leak.test.ts` (modified, +10/-8)
 ```diff
-@@ -284,14 +284,9 @@ pub fn install_with_manager(
+@@ -1,5 +1,5 @@
+ import { afterAll, expect, it } from "bun:test";
+-import { bunEnv, bunExe } from "harness";
++import { bunEnv, bunExe, isCI, withoutAsanQuarantine } from "harness";
+ import path from "path";
+ import { spawnServer } from "s3-server";
  
-                 if !had_any_diffs {
-                     // always grab latest scripts for root package
--                    maybe_root
--                        .scripts
--                        .count(&lockfile.buffers.string_bytes, builder);
--                    builder.allocate()?;
-                     lf.packages.items_scripts_mut()[0] = maybe_root
-                         .scripts
-                         .clone_into(&lockfile.buffers.string_bytes, builder);
--                    builder.clamp();
-                     if bare_update {
-                         transitive = TransitiveUpdate::plan(manager, &direct_deps_before)?;
-                         transitive.enqueue(manager)?;
-@@ -322,38 +317,13 @@ pub fn install_with_manager(
-                             .collect()
-                     };
- 
--                    for new_dep in new_dependencies {
--                        new_dep.count(&lockfile.buffers.string_bytes, builder);
--                    }
--
--                    for path in lockfile.workspace_paths.values() {
--                        builder.count(path.slice(&lockfile.buffers.string_bytes));
--                    }
--                    for version in lockfile.workspace_versions.values() {
--                        version.count(&lockfile.buffers.string_bytes, builder);
--                    }
--                    for patch_dep in lockfile.patched_dependencies.values() {
--                        builder.count(patch_dep.path.slice(&lockfile.buffers.string_bytes));
--                    }
--
--                    lockfile
--                        .overrides
--                        .count(&lockfile.buffers.string_bytes, builder);
--                    lockfile
--                        .catalogs
--                        .count(&lockfile.buffers.string_bytes, builder);
--                    maybe_root
--                        .scripts
--                        .count(&lockfile.buffers.string_bytes, builder);
--
-                     let off = lf.dependencies.len() as u32;
-                     let len = (new_dependencies.len() + kept_pruned.len()) as u32;
-                     let old_resolutions_list = lf.packages.items_resolutions()[0];
-                     lf.packages.items_dependencies_mut()[0] =
-                         lockfile::DependencySlice::new(off, len);
-                     lf.packages.items_resolutions_mut()[0] =
-                         lockfile::PackageIDSlice::new(off, len);
--                    builder.allocate()?;
- 
-                     let all_name_hashes: Vec<PackageNameHash> = if !summary.overrides_changed {
-                         Vec::new()
-@@ -487,8 +457,6 @@ pub fn install_with_manager(
-                         }
-                     }
- 
--                    builder.clamp();
--
-                     manager
-                         .summary
-                         .overridden_names
+@@ -15,14 +15,16 @@ it.each(["s3().stream()", "s3().text()", "s3().writer().write()", "s3().write()"
+     await using proc = Bun.spawn({
+       cmd: [bunExe(), "--smol", path.join(import.meta.dir, "s3-leak-fixture.js"), transfer],
+       env: {
+-        ...bunEnv,
+-        ASAN_OPTIONS: [bunEnv.ASAN_OPTIONS, "quarantine_size_mb=4"].filter(Boolean).join(":"),
++        ...withoutAsanQuarantine(bunEnv),
+         BUN_JSC_gcMaxHeapSize: "503316",
+         NODE_EXTRA_CA_CERTS: cert,
+-        AWS_ACCESS_KEY_ID: s3Options.accessKeyId,
+-        AWS_SECRET_ACCESS_KEY: s3Options.secretAccessKey,
+-        AWS_ENDPOINT: s3Options.endpoint,
+-        AWS_BUCKET: s3Options.bucket,
++        S3_ACCESS_KEY_ID: s3Options.accessKeyId,
++        S3_SECRET_ACCESS_KEY: s3Options.secretAccessKey,
++        S3_ENDPOINT: s3Options.endpoint,
++        S3_BUCKET: s3Options.bucket,
++        S3_REGION: s3Options.region,
++        S3_SESSION_TOKEN: undefined,
++        AWS_SESSION_TOKEN: undefined,
+       },
+       stderr: "pipe",
+       stdout: "pipe",
+@@ -34,5 +36,5 @@ it.each(["s3().stream()", "s3().text()", "s3().writer().write()", "s3().write()"
+     expect(parseInt(stdout)).toBeLessThan(50);
+     expect(exitCode).toBe(0);
+   },
+-  30 * 1000,
++  isCI ? undefined : 30_000,
+ );
 ```
 
-**File**: `src/install/PackageManager/package_json_write_back.rs` (modified, +0/-15)
+**File**: `test/js/bun/s3/s3.test.ts` (modified, +5/-2)
 ```diff
-@@ -542,14 +542,6 @@ fn sync_lockfile(
- 
-         let known = &mut manager.known_npm_aliases;
-         let (mut builder, lf) = manager.lockfile.string_builder_split();
--        for &(_, si) in &changed {
--            scratch_deps[si].count(sbuf, &mut builder);
--        }
--        if sync_maps {
--            scratch.overrides.count(sbuf, &mut builder);
--            scratch.catalogs.count(sbuf, &mut builder);
--        }
--        builder.allocate()?;
-         let rows = row.mut_(lf.dependencies.as_mut_slice());
-         for &(ti, si) in &changed {
-             rows[ti] = scratch_deps[si].clone_in(known, sbuf, &mut builder)?;
-@@ -558,7 +550,6 @@ fn sync_lockfile(
-             *lf.overrides = scratch.overrides.clone(known, sbuf, &mut builder)?;
-             *lf.catalogs = scratch.catalogs.clone(known, sbuf, &mut builder)?;
-         }
--        builder.clamp();
-         rewritten.extend(changed.iter().map(|&(ti, _)| row.off + ti as DependencyID));
-     }
-     // `steer_used_catalogs_to_latest` ran, also when the root is not edited.
-@@ -568,19 +559,13 @@ fn sync_lockfile(
-     {
-         let known = &mut manager.known_npm_aliases;
-         let (mut builder, lf) = manager.lockfile.string_builder_split();
--        scratch.catalogs.count(sbuf, &mut builder);
--        builder.allocate()?;
-         *lf.catalogs = scratch.catalogs.clone(known, sbuf, &mut builder)?;
--        builder.clamp();
-     }
-     // A `$name` of the root can name a literal that only a member declares.
-     if overrides_changed && edited.iter().all(|e| e.target.name_hash.is_some()) {
-         let known = &mut manager.known_npm_aliases;
-         let (mut builder, lf) = manager.lockfile.string_builder_split();
--        scratch.overrides.count(sbuf, &mut builder);
--        builder.allocate()?;
-         *lf.overrides = scratch.overrides.clone(known, sbuf, &mut builder)?;
--        builder.clamp();
-     }
-     // An override can decide a rewritten row, so the rows are bound once the overrides are synced.
-     let link_workspace_packages = manager.options.link_workspace_packages;
+@@ -24,16 +24,19 @@ const [localServer, tlsServer] = await Promise.all([
+   spawnServer({ ...serverOptions, region: "us-east-1" }),
+   spawnServer({
+     ...serverOptions,
+-    region: "auto",
++    // What a client that is told no region signs for.
++    region: process.env.S3_REGION || process.env.AWS_REGION || "auto",
+     tls: {
+       cert: path.join(import.meta.dir, "../http/fixtures/cert.pem"),
+       key: path.join(import.meta.dir, "../http/fixtures/cert.key"),
+     },
+   }),
+ ]);
++const { NODE_TLS_REJECT_UNAUTHORIZED } = process.env;
+ process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
+ afterAll(async () => {
+-  delete process.env.NODE_TLS_REJECT_UNAUTHORIZED;
++  if (NODE_TLS_REJECT_UNAUTHORIZED === undefined) delete process.env.NODE_TLS_REJECT_UNAUTHORIZED;
++  else process.env.NODE_TLS_REJECT_UNAUTHORIZED = NODE_TLS_REJECT_UNAUTHORIZED;
+   await Promise.all([localServer.stop(), tlsServer.stop()]);
+ });
+ const localCredentials: S3Credentials = {
 ```
 
-**File**: `src/install/PackageManager/processDependencyList.rs` (modified, +0/-14)
+**File**: `test/js/bun/spawn/does-not-hang.js` (modified, +3/-3)
 ```diff
-@@ -66,11 +66,6 @@ impl<'a> ResolverContext for GitResolver<'a> {
-         true
-     }
+@@ -1,7 +1,7 @@
+-import { shellExe } from "harness";
+-
+ const s = Bun.spawn({
+-  cmd: [shellExe(), "-c", "sleep 999999"],
++  // It ends when the test closes the pipe.
++  cmd: [process.execPath, "-e", "await Bun.stdin.text()"],
++  stdin: "inherit",
+ });
  
--    fn count(&mut self, builder: &mut StringBuilder<'_>, _json: &Expr) {
--        builder.count(self.resolved);
--        builder.count(self.locked_repo.as_deref().unwrap_or_default());
--    }
--
-     fn resolve(
-         &mut self,
-         builder: &mut StringBuilder<'_>,
-@@ -113,10 +108,6 @@ impl<'a> ResolverContext for TarballResolver<'a> {
-         true
-     }
- 
--    fn count(&mut self, builder: &mut StringBuilder<'_>, _json: &Expr) {
--        builder.count(self.url);
--    }
--
-     fn resolve(
-         &mut self,
-         builder: &mut StringBuilder<'_>,
-@@ -439,11 +430,6 @@ impl PackageManager {
-                     {
-                         let mut builder = self.lockfile.string_builder();
- 
--                        builder.count(&fallback_name);
--                        resolver.count(&mut builder, &Expr::default());
--
--                        bun_core::handle_oom(builder.allocate());
--
-                         let name = builder.append::<ExternalString>(&fallback_name);
-                         pkg.name = name.value;
-                         pkg.name_hash = name.hash;
+ s.unref();
 ```
 
-**File**: `src/install/PackageManager/workspace_manifests.rs` (modified, +0/-5)
+**File**: `test/js/bun/spawn/spawn.test.ts` (modified, +5/-2)
 ```diff
-@@ -69,10 +69,6 @@ impl ScratchManifests {
-         let installed = &manager.lockfile;
-         let buf = installed.buffers.string_bytes.as_slice();
-         let (mut builder, scratch) = self.lockfile.string_builder_split();
--        for path in installed.workspace_paths.values() {
--            builder.count(path.slice(buf));
--        }
--        builder.allocate()?;
-         for (name_hash, path) in installed
-             .workspace_paths
-             .keys()
-@@ -82,7 +78,6 @@ impl ScratchManifests {
-             let path = builder.append::<Semver::String>(path.slice(buf));
-             scratch.workspace_paths.put(*name_hash, path)?;
-         }
--        builder.clamp();
+@@ -713,10 +713,13 @@ describe("spawn unref and kill should not hang", () => {
+   it("should not hang after unref", async () => {
+     const proc = spawn({
+       cmd: [bunExe(), path.join(import.meta.dir, "does-not-hang.js")],
++      env: bunEnv,
++      stdin: "pipe",
+     });
  
-         self.parse_root(
-             manager,
-```
-
-**File**: `src/install/PackageManagerTask.rs` (modified, +9/-2)
-```diff
-@@ -55,12 +55,19 @@ impl Id {
-         self.0
-     }
- 
--    pub(crate) fn for_npm_package(package_name: &[u8], package_version: semver::Version) -> Id {
-+    pub(crate) fn for_npm_package(package_name: &[u8], version: semver::Version) -> Id {
-         let mut hasher = Wyhash11::init(0);
-         hasher.update(b"npm-package:");
-         hasher.update(package_name);
-         hasher.update(b"@");
--        hasher.update(bun_core::bytes_of(&package_version));
-+        // Not the bytes of `version`: the offset of a long tag moves when the lockfile is cleaned.
-+        hasher.update(bun_core::bytes_of(&[
-+            version.major,
-+            version.minor,
-+            version.patch,
-+            version.tag.pre.hash,
-+            version.tag.build.hash,
-+        ]));
-         Id(hasher.final_())
-     }
+-    await proc.exited;
+-    expect().pass();
++    const exitCode = await proc.exited;
++    await proc.stdin.end();
++    expect(exitCode).toBe(0);
+   });
+ });
  
 ```
 
-**File**: `src/install/bin.rs` (modified, +8/-42)
+**File**: `test/js/bun/spawn/spawn_waiter_thread-fixture.js` (modified, +2/-1)
 ```diff
-@@ -51,32 +51,6 @@ impl Default for Bin {
+@@ -6,4 +6,5 @@ if (!process.env.WITHOUT_WAITER_THREAD) {
+   }
  }
  
- impl Bin {
--    pub(crate) fn count<B: StringBuilder>(
--        &self,
--        buf: &[u8],
--        extern_strings: &[ExternalString],
--        builder: &mut B,
--    ) -> u32 {
--        match self.tag {
--            Tag::File => builder.count(self.file().slice(buf)),
--            Tag::NamedFile => {
--                builder.count(self.named_file()[0].slice(buf));
--                builder.count(self.named_file()[1].slice(buf));
--            }
--            Tag::Dir => builder.count(self.dir().slice(buf)),
--            Tag::Map => {
--                let list = self.map().get(extern_strings);
--                for extern_string in list {
--                    builder.count(extern_string.slice(buf));
--                }
--                return list.len() as u32; // @truncate
--            }
--            _ => {}
--        }
--
--        0
--    }
--
-     pub(crate) fn eql(
-         l: &Bin,
-         r: &Bin,
-@@ -129,17 +103,12 @@ impl Bin {
-         }
-     }
- 
--    /// Callers pass the precomputed offset of the writable tail within
--    /// `all_extern_strings` (a full-buffer view would alias the writable
--    /// tail, which is UB under Stacked Borrows) and we build the
--    /// `ExternalStringList` directly. Named `clone_with_buffers` to avoid
--    /// shadowing `Clone::clone`.
-+    /// Named `clone_with_buffers` to avoid shadowing `Clone::clone`.
-     pub(crate) fn clone_with_buffers<B: StringBuilder>(
-         &self,
-         buf: &[u8],
-         prev_external_strings: &[ExternalString],
--        extern_strings_slice_off: u32,
--        extern_strings_slice: &mut [ExternalString],
-+        extern_strings: &mut Vec<ExternalString>,
-         builder: &mut B,
-     ) -> Bin {
-         match self.tag {
-@@ -160,17 +129,14 @@ impl Bin {
-                 Value::init_dir(builder.append_string(self.dir().slice(buf))),
-             ),
-             Tag::Map => {
--                for (i, extern_string) in self.map().get(prev_external_strings).iter().enumerate() {
--                    extern_strings_slice[i] =
--                        builder.append_external_string(extern_string.slice(buf));
--                }
-+                let list = self.map().get(prev_external_strings);
-+                let off = extern_strings.len() as u32;
-+                extern_strings
-+                    .extend((list.iter()).map(|s| builder.append_external_string(s.slice(buf))));
- 
-                 Bin::new(
-                     Tag::Map,
--                    Value::init_map(ExternalStringList::new(
--                        extern_strings_slice_off,
--                        extern_strings_slice.len() as u32,
--                    )),
-+                    Value::init_map(ExternalStringList::new(off, list.len() as u32)),
-                 )
-             }
-         }
-@@ -419,7 +385,7 @@ pub enum ToJsonStyle {
- }
- 
- // The canonical
--// `bun_semver::StringBuilder` trait (count + append<T> + provided
-+// `bun_semver::StringBuilder` trait (append<T> + provided
- // append_string/append_external_string wrappers). Re-exported so
- // `bin_real::StringBuilder` paths still resolve.
- pub use bun_semver::StringBuilder;
+-spawn(process.argv0, ["-e", "Bun.sleepSync(999999999)"]);
++// It ends with this process, which has the other end of its stdin.
++spawn(process.argv0, ["-e", "await Bun.stdin.text()"]);
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #49786** (2026-11-30): install: a fetch says what it is for (@alii)
-- **PR #49781** (2026-11-30): install: do not spin while a script waits for a free slot (@alii)
-- **PR #49779** (2026-11-30): install: write the strings of the lockfile in one pass, and fix the id of a prerelease download (@alii)
-- **PR #49778** (2026-11-30): ipc: keep an ack that is read before the write is reported (Windows) (@alii)
-- **PR #49747** (closed): nowebkit (@aphrody-dev)
-- **PR #49742** (2026-11-30): ci: bake qemu-user into the Linux images for verify-baseline (@dylan-conway)
+- **PR #49878** (2026-12-02): windows: convert Bun.file() paths like node:fs does (@dylan-conway)
+- **PR #49876** (2026-12-02): windows: check what unlink and rmdir opened before deleting it (@dylan-conway)
+- **PR #49873** (2026-12-02): test: fix the Ctrl-Z race of no-orphans, and leave no process behind (@dylan-conway)
+- **PR #49867** (2026-12-02): Bun.write: send small writes to s3:// paths straight to S3 (@dylan-conway)
+- **PR #49866** (closed): install: fix EBUSY on Windows when installs share a cold cache (@dylan-conway)
+- **PR #49860** (2026-12-02): windows: fix spawning packaged apps by their full path (@dylan-conway)
 
 ---
 
@@ -2376,62 +1791,35 @@ Not fixed here: in this state `bun pm migrate` sa
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. aot: fix builds that never end or overflow the stack while built-ins are resolve
+## X. AOT and bun check: fix module loading, test runs and errors that depend on threa
 
 **RULE**:
-When implementing operations in `src/aot/builtins/resolve/mention_use.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/compiler/compatibility.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oven-sh/bun. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e192713c`: aot: fix builds that never end or overflow the stack while built-ins are resolved. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `eb0ed8ad`: AOT and bun check: fix module loading, test runs and errors that depend on threads. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/aot/builtins/resolve/mention_use.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/compiler/compatibility.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use super::mentions::{STEPS_CLIMBED_WITHOUT_NOTES, mentioned_id};
-    /// The outermost operator of a row of `||`, `??` and `&&` that may answer with what `operand` answers.
-    pub(super) fn find_end_of_row(&self, operand: ExprId) -> ExprId {
-        let (hir, bound) = (self.input.hir, self.input.bound);
-        let mut node = operand;
-        let mut climbed = Vec::new();
-        while let Parent::Expr(parent) = bound.parent_of_expr(node)
-            && match hir[parent].kind {
-                ExprKind::Binary { op, right, .. } => match op {
-                    BinOp::Or | BinOp::Nullish => true,
-                    BinOp::And => node == right,
-                    _ => false,
-                },
-                _ => false,
-            }
-        {
-            node = parent;
-            if let Some(&end) = self.ends_of_rows.borrow().get(&node) {
-                node = end;
-                break;
-            }
-            climbed.push(node);
-        }
-        if !climbed.is_empty() {
-            let mut ends = self.ends_of_rows.borrow_mut();
-            ends.extend(climbed.into_iter().map(|expr| (expr, node)));
-        }
-        node
-    }
-
-        let mut steps = 0;
-            step
+- Replacing, redefining or deleting one of these globals: `Object`, `Array`, `String`, `Number`, `Boolean`, `BigInt`, `Symbol`, `RegExp`, `Map`, `Set`, `WeakSet`, `Math`, `JSON`, `Reflect`, `Proxy`, `Atomics`, `ArrayBuffer`, the typed arrays, `globalThis` and `process`. So `Array = List`, `globalThis.Array = List`, `Object.defineProperty(globalThis, "Math", d)` and `delete globalThis.JSON` throw.
+- What the language looks up by itself, added to a prototype that doesn't have it: `Array.prototype[Symbol.toPrimitive]`, `Array.prototype.then`, `Array.prototype.toJSON`, `RegExp.prototype.toJSON`, `Array.prototype[0]`, `Function.prototype.prototype`.
+- Code from a string can `import()` your entry points. Any other file may throw `Cannot load`, and a `require()` written in such code may throw `MODULE_NOT_FOUND`. Pass the module to that code instead. From a JSON file in the executable it gets the `default` export. A named one throws a `ReferenceError` when it's read, unless an `import` of yours names it. `new Function("path", "return import(path)")` and `eval("import('./a.js')")`, with strings that are written out like that, are compiled as that `import()`. If your program has replaced `ev
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use super::mentions::mentioned_id;
+- Replacing a global that the language itself uses: `globalThis.Array = List`, `globalThis.Map = Other`.
+- What the language looks up by itself, added to a prototype that doesn't have it: `Array.prototype[Symbol.toPrimitive]`, `Array.prototype.then`, `Array.prototype.toJSON`, `RegExp.prototype.toJSON`, `Array.prototype[0]`.
+- Code from a string can `import()` your entry points. Any other file may throw `Cannot load`. Pass the module to that code instead. From a JSON file in the executable it gets the `default` export. A named one throws a `ReferenceError` when it's read, unless an `import` of yours names it. `new Function("path", "return import(path)")` and `eval("import('./a.js')")`, with strings that are written out like that, are compiled as that `import()`. If your program has replaced `eval` or `Function` when such a call runs, the replacement is called where the build can see that you replace it (`globalThis.eval = f`, `Object.assign(globalThis, { eval: f })`, `Object.defineProperty(globalThis, "eval", { value: f })`). Otherwise the call throws an `EvalError`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e192713c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `eb0ed8ad` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

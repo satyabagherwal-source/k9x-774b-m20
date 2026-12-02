@@ -15348,3 +15348,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-liquidai-lfm2-5-24b-a2b` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-02T09:16:22.607Z |
 | `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `f141c169` | Multi-dimensional audit evidence | 2026-12-02T09:16:29.811Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `bd4ee21c` | Multi-dimensional audit evidence | 2026-12-02T09:16:37.720Z |
+| `learn-huggingface-fishaudio-drama-3` | `https://huggingface.co/fishaudio/drama-3` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-02T09:28:28.101Z |
+| `learn-github-oven-sh-bun` | `https://github.com/oven-sh/bun` | `4fef7d96` | Multi-dimensional audit evidence | 2026-12-02T09:28:31.952Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `e121fe24` | Multi-dimensional audit evidence | 2026-12-02T09:28:40.857Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `f69d5cd6` | Multi-dimensional audit evidence | 2026-12-02T09:28:44.970Z |

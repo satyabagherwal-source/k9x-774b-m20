@@ -15315,3 +15315,7 @@
 | `CYCLE-20261202-VNII` | `2026-12-02T09:16:22.602Z` | `LiquidAI/LFM2.5-24B-A2B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-learnings.md` | Yes (`3621afcb...`) |
 | `CYCLE-20261202-VT2L` | `2026-12-02T09:16:29.805Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11744` | Yes (`9aa796cc...`) |
 | `CYCLE-20261202-VZ6C` | `2026-12-02T09:16:37.716Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11745` | Yes (`7d1dd489...`) |
+| `CYCLE-20261202-B7B4` | `2026-12-02T09:28:28.096Z` | `fishaudio/drama-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md` | Yes (`f53969c9...`) |
+| `CYCLE-20261202-BAA2` | `2026-12-02T09:28:31.946Z` | `oven-sh/bun` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11746` | Yes (`145172db...`) |
+| `CYCLE-20261202-BH5G` | `2026-12-02T09:28:40.852Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11747` | Yes (`d5d7355b...`) |
+| `CYCLE-20261202-BKBP` | `2026-12-02T09:28:44.965Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`77198c6c...`) |

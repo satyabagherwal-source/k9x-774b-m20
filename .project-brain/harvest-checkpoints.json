@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T09:16:37.729Z",
+  "last_updated": "2026-12-02T09:28:45.022Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2257,14 +2257,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fishaudio-drama-3",
-      "content_hash": "484e565f448de8061e7e854a94f7a16f9676edc1cee34a71100c53a89e4f155a",
-      "verified_at": "2026-12-01T00:05:40.255Z",
+      "content_hash": "f53969c990f3068239106a93b62311cfaeb08d77cdab79a98f76705e76da326a",
+      "verified_at": "2026-12-02T09:28:28.109Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T00:05:40.255Z"
+      "last_updated": "2026-12-02T09:28:28.109Z"
     },
     "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8": {
       "repository": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "6ee66cadbb4ab3a9b0adc9faca81d61f64d3b538da53f344dcf8a9d3d2815ac3",
-      "verified_at": "2026-12-02T07:32:16.598Z",
+      "content_hash": "77198c6c033aebb0d39b659e444c76ce94c5a123712031747f751e4c10ae658f",
+      "verified_at": "2026-12-02T09:28:45.021Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T07:32:16.598Z"
+      "last_updated": "2026-12-02T09:28:45.021Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "d1b46c85738fb8914734b40a941ed5f1b904a4c255cc6f976351c3eb433fc071",
-      "verified_at": "2026-12-02T04:24:09.739Z",
+      "content_hash": "d5d7355b5df20050dcecf017e76ff7ca55cdd72f146177eca68046817812090d",
+      "verified_at": "2026-12-02T09:28:40.865Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T04:24:09.739Z"
+      "last_updated": "2026-12-02T09:28:40.865Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -11601,14 +11601,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oven-sh-bun",
-      "content_hash": "0fd7602d42e1bd2f872262848fdd02ecaba100f2036c0656f4451873fe597855",
-      "verified_at": "2026-11-30T23:44:43.161Z",
+      "content_hash": "145172dbed705edd07c49bced5d8a37f367144943826c9913f56eeb2e728a2ce",
+      "verified_at": "2026-12-02T09:28:31.960Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:44:43.161Z"
+      "last_updated": "2026-12-02T09:28:31.960Z"
     },
     "CodeEditApp/CodeEdit": {
       "repository": "CodeEditApp/CodeEdit",

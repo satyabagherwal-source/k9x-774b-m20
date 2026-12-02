@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T09:16:43.931Z",
+  "last_updated": "2026-12-02T09:28:51.074Z",
   "total_records": 3144,
   "domains": {
     "A": {
@@ -16223,8 +16223,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "792cd7fcd034d61ae7184df4e476eac7e56c377b4d987fa18058f071919d87a4",
-      "created_at": "2026-12-02T07:32:17.081Z"
+      "content_hash": "1a494010d18ee9dc3577c07e0f320bae0b24d26ffa8a9a3360e36430ef77c870",
+      "created_at": "2026-12-02T09:28:45.507Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16493,8 +16493,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "cc5c8f0d3847b5e21a07cacf50796f8927920a4329d1d62fcf13108807b9b4e7",
-      "created_at": "2026-12-02T04:24:10.214Z"
+      "content_hash": "3ae29c532c71dec3c82aed2793b4c2221397b087d62db0a0f034505faab1d9f3",
+      "created_at": "2026-12-02T09:28:41.343Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -20055,8 +20055,8 @@
       "title": "Research & Knowledge Intelligence: fishaudio/drama-3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-research-knowledge-intelligence-fishaudio-drama-3-core-inva.md",
       "repository": "fishaudio/drama-3",
-      "content_hash": "d93177162c506e091ce1de3596721d5332fdd983a6f93bef86040188710671d2",
-      "created_at": "2026-12-01T00:05:40.582Z"
+      "content_hash": "3f903c7637583b4484aa0bdef4dea8d99ebf811fc15bc9551beee54749d5d035",
+      "created_at": "2026-12-02T09:28:28.374Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants",
@@ -20115,8 +20115,8 @@
       "title": "Research & Knowledge Intelligence: hf-fishaudio-drama-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-learnings-research-knowledge-intelligence-hf-fishaudio-dram.md",
       "repository": "hf-fishaudio-drama-3-learnings",
-      "content_hash": "ff90e3eb703348d82f2c3d63b30b2643eb5c1d6d20fe7524eeed7b5a7213b011",
-      "created_at": "2026-12-01T00:06:03.254Z"
+      "content_hash": "73c68ff8fd64961d6c9f861c614ed05f6f667fcf1f2631a1d433017311d10f10",
+      "created_at": "2026-12-02T09:28:50.251Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants",
@@ -21042,8 +21042,8 @@
       "title": "Architecture Intelligence: projectdiscovery-nuclei-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-learnings-architecture-intelligence-projectdiscovery-nuc.md",
       "repository": "projectdiscovery-nuclei-learnings",
-      "content_hash": "7fed60f33adee959d4af9b6f27d086d334d8db110ef810db1eca4a294996375b",
-      "created_at": "2026-12-01T23:55:30.959Z"
+      "content_hash": "dadafcc553ef362a065f5c902aad796783ddb1ecc90cc379779616a17b89e218",
+      "created_at": "2026-12-02T09:28:51.074Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm3-omni-2b-core-invariants",
@@ -46518,8 +46518,8 @@
       "title": "Quality & Verification Intelligence: oven-sh/bun Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oven-sh-bun-quality-verification-intelligence-oven-sh-bun-core-invariants.md",
       "repository": "oven-sh/bun",
-      "content_hash": "74d355550d521dd87c249ce274f0ebf198133bddaa4eac87b9d0902596f59697",
-      "created_at": "2026-11-30T23:44:43.659Z"
+      "content_hash": "f1b2c5d35ae186866ab2b370a301e7000af0ee3c1487a56aa4c7787300fe32a6",
+      "created_at": "2026-12-02T09:28:32.463Z"
     },
     "domain_intelligence-quality-verification-intelligence-oven-sh-bun-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-oven-sh-bun-learnings-core-invariants",
@@ -46527,8 +46527,8 @@
       "title": "Quality & Verification Intelligence: oven-sh-bun-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-oven-sh-bun-learnings-quality-verification-intelligence-oven-sh-bun-learnings-co.md",
       "repository": "oven-sh-bun-learnings",
-      "content_hash": "9f99fc66de397aa61d59eb5f9bd99990875f4093928f395acb377f64b9363998",
-      "created_at": "2026-11-30T23:44:58.304Z"
+      "content_hash": "e7cc7f83b3cf9d8f41788f8660e15407cbd90616e2b365d045d36b074c2eea37",
+      "created_at": "2026-12-02T09:28:49.362Z"
     },
     "DOM-D-439581EA": {
       "record_id": "DOM-D-439581EA",
