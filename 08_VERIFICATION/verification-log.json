@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-EQYT",
-    "timestamp": "2026-12-01T09:43:33.125Z",
-    "repository": "CrawlCove/hreflang-checker",
-    "learningId": "learn-github-crawlcove-hreflang-checker",
-    "contentHash": "ec6f8fc2cd5e2fc0b275ba30e9bd8885ee585029f2899c97e22ec282b954adb9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-EWL7",
     "timestamp": "2026-12-01T09:43:40.411Z",
     "repository": "sfu-db/connector-x",
@@ -7492,6 +7477,21 @@
     "contentHash": "fcebc869858fd6b03074742a5a5febb42bd8340520db68d195b074a835afa9f6",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-GG1L",
+    "timestamp": "2026-12-02T21:40:22.713Z",
+    "repository": "argoproj/argo-workflows",
+    "learningId": "learn-github-argoproj-argo-workflows",
+    "contentHash": "7186be2a9b616040f12c7430ce08cfce9be49f765010cb81d6f87eb2f00ad7d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

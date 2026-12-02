@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T21:30:49.977Z",
+  "last_updated": "2026-12-02T21:40:29.540Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54518,11 +54518,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-4649",
+      "id": "CD-GLB8",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-4649-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-GLB8-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -96446,6 +96446,46 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-115EEF-bump-version-number.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-GG8U",
+      "directive_title": "record lastScheduledTime when the workflow already exists. Fixes #14719",
+      "source_repo": "argoproj/argo-workflows",
+      "source_commit": "50aa01c7",
+      "staged_file": "11_INBOX/candidate-directives/CD-GG8U-record-lastscheduledtime-when-the-workflow-already-exists-fixes-14719.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-GJA1",
+      "directive_title": "cron): record lastScheduledTime when the workflow already exists. Fixes #14719",
+      "source_repo": "argoproj-argo-workflows-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GJA1-cron-record-lastscheduledtime-when-the-workflow-already-exists-fixes-14719.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "A"
+    },
+    {
+      "id": "CD-REV-611616",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-611616-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-CF0BBE",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-CF0BBE-bump-version-number.md",
       "staged_date": "2026-12-02"
     }
   ]

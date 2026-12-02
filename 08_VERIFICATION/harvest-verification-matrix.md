@@ -15461,3 +15461,4 @@
 | `CYCLE-20261202-Q0EX` | `2026-12-02T21:19:49.401Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11839` | Yes (`841074c7...`) |
 | `CYCLE-20261202-3RXC` | `2026-12-02T21:30:31.584Z` | `yshrsmz/BuildKonfig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8350` | Yes (`e7313456...`) |
 | `CYCLE-20261202-3ZNG` | `2026-12-02T21:30:41.596Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md` | Yes (`fcebc869...`) |
+| `CYCLE-20261202-GG1L` | `2026-12-02T21:40:22.713Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11840` | Yes (`7186be2a...`) |

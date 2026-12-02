@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T21:30:50.288Z",
+  "last_updated": "2026-12-02T21:40:29.775Z",
   "total_records": 3181,
   "domains": {
     "A": {
@@ -10853,8 +10853,8 @@
       "title": "Human & Need Intelligence: argoproj/argo-workflows Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-argoproj-argo-workflows-human-need-intelligence-argoproj-argo-workflows-core-inv.md",
       "repository": "argoproj/argo-workflows",
-      "content_hash": "c0b538c7c018611e071ef951af6b4c88b0dc5823218ecc25f3a041402a6a6582",
-      "created_at": "2026-12-02T02:28:44.174Z"
+      "content_hash": "8125ddf7aa75956855b7a80cc56f500039d3cac34e878f75c51566f90b9c0ac5",
+      "created_at": "2026-12-02T21:40:23.196Z"
     },
     "DOM-D-3A0F1688": {
       "record_id": "DOM-D-3A0F1688",
@@ -10913,8 +10913,8 @@
       "title": "Human & Need Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-argoproj-argo-workflows-learnings-human-need-intelligence-argoproj-argo-workflow.md",
       "repository": "argoproj-argo-workflows-learnings",
-      "content_hash": "c5079b2de03b5e5c6d5cce33fb004752a18afee2a6eb09bda93513acb88b8771",
-      "created_at": "2026-12-02T02:28:50.490Z"
+      "content_hash": "d2d09259055768ab60aae4f21802093e6049d525840dbab8edf3ede8a05e4124",
+      "created_at": "2026-12-02T21:40:27.125Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-ggu",
@@ -15972,8 +15972,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "e30a55589957453100ff89387ce6ec0057b14349dac4fc72c0dd2f0ad9550498",
-      "created_at": "2026-12-02T21:30:50.288Z"
+      "content_hash": "8009021c27674cae2f51bf0b79661083ed4b57edf6e1dc28706c5de3b537bdcb",
+      "created_at": "2026-12-02T21:40:29.775Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -18831,8 +18831,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "427aeabf4242688c6ea164729c79440a76af1705a234db082135a70875f61493",
-      "created_at": "2026-12-02T20:17:22.954Z"
+      "content_hash": "3fd03c11d2ad64739d5095fe431b12abbed650c3c2e7b546e5f8d289f6b27186",
+      "created_at": "2026-12-02T21:40:28.820Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",

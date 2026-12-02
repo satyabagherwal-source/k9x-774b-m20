@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T21:30:50.607Z",
+  "last_updated": "2026-12-02T21:40:29.980Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29256,
+  "total_items": 29259,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212389,8 +212389,8 @@
       "slug": "argoproj-argo-workflows",
       "platform": "github",
       "source_url": "https://github.com/argoproj/argo-workflows",
-      "source_version": "c6e97077",
-      "content_hash": "7e2e0e394a637e390543e658261aadb9261e63ae0e88f413e28b11d484237447",
+      "source_version": "50aa01c7",
+      "content_hash": "7186be2a9b616040f12c7430ce08cfce9be49f765010cb81d6f87eb2f00ad7d0",
       "dossier_path": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/argoproj-argo-workflows-learnings.md",
       "promoted_rules": [
@@ -212463,6 +212463,11 @@
           "number": 11676,
           "title": "keep in-use session open across reconnect",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11840,
+          "title": "record lastScheduledTime when the workflow already exists. Fixes #14719",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212470,7 +212475,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T02:28:43.357Z",
+      "verified_at": "2026-12-02T21:40:22.436Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212512,10 +212517,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-argoproj-argo-workflows-human-need-intelligence-argoproj-argo-workflows-core-inv.md",
       "title": "Human & Need Intelligence: argoproj/argo-workflows Core Invariants",
       "repository": "argoproj/argo-workflows",
-      "source_version": "c6e97077",
-      "content_hash": "c0b538c7c018611e071ef951af6b4c88b0dc5823218ecc25f3a041402a6a6582",
+      "source_version": "50aa01c7",
+      "content_hash": "8125ddf7aa75956855b7a80cc56f500039d3cac34e878f75c51566f90b9c0ac5",
       "domain_letter": "A",
-      "persisted_at": "2026-12-02T02:28:44.174Z"
+      "persisted_at": "2026-12-02T21:40:23.196Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-workflows": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-workflows",
@@ -212524,10 +212529,10 @@
       "relative_path": "08_VERIFICATION/argoproj-argo-workflows-verification-protocol-empirical-defect-shield-for-argopr.md",
       "title": "Verification Protocol: Empirical Defect Shield for argoproj/argo-workflows",
       "repository": "argoproj/argo-workflows",
-      "source_version": "c6e97077",
-      "content_hash": "d5c197fd357c341de4d4e43c2a96c38050eba1d02f609ce7782223f2b9d62009",
+      "source_version": "50aa01c7",
+      "content_hash": "0bf2cd5c44fce21bbe3a0eb0de4d79ab1d9fa00eed86dcb7b89e553873aaed83",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:28:44.413Z"
+      "persisted_at": "2026-12-02T21:40:23.408Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-psrben-visionhope-learnings-core-invariants",
@@ -212561,9 +212566,9 @@
       "title": "Human & Need Intelligence: argoproj-argo-workflows-learnings Core Invariants",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5079b2de03b5e5c6d5cce33fb004752a18afee2a6eb09bda93513acb88b8771",
+      "content_hash": "d2d09259055768ab60aae4f21802093e6049d525840dbab8edf3ede8a05e4124",
       "domain_letter": "A",
-      "persisted_at": "2026-12-02T02:28:50.490Z"
+      "persisted_at": "2026-12-02T21:40:27.125Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-workflows-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-argoproj-argo-workflows-learni",
@@ -212573,9 +212578,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for argoproj-argo-workflows-learnings",
       "repository": "argoproj-argo-workflows-learnings",
       "source_version": "HEAD",
-      "content_hash": "47d487869adce3b1f1afcc3f768d9d995d25a6397b9447755954ef5dc9495f42",
+      "content_hash": "423f908d81902100de369b5c21c40c538592d63064ea75c36f113e3bea110f93",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:28:50.733Z"
+      "persisted_at": "2026-12-02T21:40:27.337Z"
     },
     "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf": {
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf",
@@ -231821,9 +231826,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e30a55589957453100ff89387ce6ec0057b14349dac4fc72c0dd2f0ad9550498",
+      "content_hash": "8009021c27674cae2f51bf0b79661083ed4b57edf6e1dc28706c5de3b537bdcb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T21:30:50.288Z"
+      "persisted_at": "2026-12-02T21:40:29.775Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231833,9 +231838,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ef6ee841722e1da4f4fd206e53f1f725360f4909c384869c2a3045f74283a91",
+      "content_hash": "346517729c30040a0acad7cd13b80477a6431c738af885e5486ef7d5067003a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T21:30:50.607Z"
+      "persisted_at": "2026-12-02T21:40:29.980Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -242231,9 +242236,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "427aeabf4242688c6ea164729c79440a76af1705a234db082135a70875f61493",
+      "content_hash": "3fd03c11d2ad64739d5095fe431b12abbed650c3c2e7b546e5f8d289f6b27186",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T20:17:22.954Z"
+      "persisted_at": "2026-12-02T21:40:28.820Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -354820,13 +354825,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-4649-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-GLB8-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "653531156d6b5054717162e94b2f879613d50f0a2dfa32fafb263f84e6bd346f",
+      "content_hash": "eff0ead4fbfa9d3d42a57208430bfccce4952740e308e6fe0e6cd56cdb41ae3c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T21:30:49.977Z"
+      "persisted_at": "2026-12-02T21:40:29.540Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -404356,6 +404361,44 @@
       "content_hash": "6731514fc0fd7483e0e53d89921e83d72c1d6b5a25088977921aab655e1e48ab",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T21:30:46.629Z"
+    },
+    "rule-11840": {
+      "learning_id": "rule-11840",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11840,
+      "title": "record lastScheduledTime when the workflow already exists. Fixes #14719",
+      "source_url": "https://github.com/argoproj/argo-workflows",
+      "source_version": "50aa01c7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T21:40:22.436Z"
+    },
+    "candidate_directive-record-lastscheduledtime-when-the-workflow-already-exists-fixes-14719": {
+      "item_id": "candidate_directive-record-lastscheduledtime-when-the-workflow-already-exists-fixes-14719",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GG8U-record-lastscheduledtime-when-the-workflow-already-exists-fixes-14719.md",
+      "title": "record lastScheduledTime when the workflow already exists. Fixes #14719",
+      "repository": "argoproj/argo-workflows",
+      "source_version": "50aa01c7",
+      "content_hash": "71d1e37148f1331e7a828fdaf7c87c209754ff4d14bebcff63e49a007562d95e",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-02T21:40:22.975Z"
+    },
+    "candidate_directive-cron-record-lastscheduledtime-when-the-workflow-already-exists-fixes-14719": {
+      "item_id": "candidate_directive-cron-record-lastscheduledtime-when-the-workflow-already-exists-fixes-14719",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GJA1-cron-record-lastscheduledtime-when-the-workflow-already-exists-fixes-14719.md",
+      "title": "cron): record lastScheduledTime when the workflow already exists. Fixes #14719",
+      "repository": "argoproj-argo-workflows-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4ea48970f08890aa7bd0c650afa316ee2697f72fe84d296640ee601a6bb7dd8e",
+      "domain_letter": "A",
+      "persisted_at": "2026-12-02T21:40:26.906Z"
     }
   },
   "ai-builder-brain": {

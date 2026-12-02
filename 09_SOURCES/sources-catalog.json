@@ -5913,10 +5913,10 @@
     "repository": "argoproj/argo-workflows",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-workflows",
-    "sourceVersion": "c6e97077",
+    "sourceVersion": "50aa01c7",
     "license": "Apache-2.0",
-    "contentHash": "7e2e0e394a637e390543e658261aadb9261e63ae0e88f413e28b11d484237447",
-    "lastHarvestedAt": "2026-12-02T02:28:43.662Z",
+    "contentHash": "7186be2a9b616040f12c7430ce08cfce9be49f765010cb81d6f87eb2f00ad7d0",
+    "lastHarvestedAt": "2026-12-02T21:40:22.718Z",
     "learningId": "learn-github-argoproj-argo-workflows"
   },
   "postgresml-postgresml": {
