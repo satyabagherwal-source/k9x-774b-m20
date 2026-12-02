@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T08:17:07.104Z",
+  "last_updated": "2026-12-02T08:35:43.767Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2126,14 +2126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
-      "content_hash": "f3952ec1aa3f4e7b7998e5080cb900d1316b5c835be9013921efb8d72e9d890d",
-      "verified_at": "2026-11-30T23:25:09.409Z",
+      "content_hash": "3e3266c17e8921299599f4ab279b08ddcd2ccbb1a0e48c7f420f067eb0950a36",
+      "verified_at": "2026-12-02T08:33:45.658Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:25:09.409Z"
+      "last_updated": "2026-12-02T08:33:45.658Z"
     },
     "openbmb/MiniCPM-V-4.7-1B": {
       "repository": "openbmb/MiniCPM-V-4.7-1B",
@@ -10626,14 +10626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clockworklabs-spacetimedb",
-      "content_hash": "66988d5edb2ed94debc97577b4cdb5f31a7522f282719858de8bdd81ee853651",
-      "verified_at": "2026-12-01T12:53:35.138Z",
+      "content_hash": "a7bd90702063db146fd35fc29ed09d28dcacd42323270241374b50dfe3187334",
+      "verified_at": "2026-12-02T08:33:45.221Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T12:53:35.138Z"
+      "last_updated": "2026-12-02T08:33:45.221Z"
     },
     "apollographql/apollo-kotlin": {
       "repository": "apollographql/apollo-kotlin",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "89c359a508bc9d2dbeb7563c6d996f79e940cedf474e284ef939ff9f8901cb52",
-      "verified_at": "2026-12-01T14:14:22.171Z",
+      "content_hash": "073daaaf1ad8eb8a960d233f54010aadd592c0cc80488eb4278bfcc9a03db23a",
+      "verified_at": "2026-12-02T08:35:43.767Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T14:14:22.171Z"
+      "last_updated": "2026-12-02T08:35:43.767Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -11631,14 +11631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-oxc-project-oxc",
-      "content_hash": "2ee2b8917713c26087a9044fd043a8e3d5aa0b71596d7e8820c32cb89da96d5d",
-      "verified_at": "2026-11-30T22:44:33.275Z",
+      "content_hash": "7f6bda84bf3840bb6831a721a06a4ca9efebb3355ca67a23ed88eeca9d6f6b52",
+      "verified_at": "2026-12-02T08:33:34.482Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T22:44:33.275Z"
+      "last_updated": "2026-12-02T08:33:34.482Z"
     },
     "pointfreeco/swift-composable-architecture": {
       "repository": "pointfreeco/swift-composable-architecture",

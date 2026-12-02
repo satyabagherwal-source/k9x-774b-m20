@@ -15301,3 +15301,7 @@
 | `CYCLE-20261202-L0NX` | `2026-12-02T08:12:07.197Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11734` | Yes (`35514714...`) |
 | `CYCLE-20261202-RG28` | `2026-12-02T08:17:07.088Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11735` | Yes (`95ed7a13...`) |
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T08:17:45.231Z` | `biomejs-biome` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-1C890DC6` [Domain F] | Yes (`70f618c9...`) |
+| `CYCLE-20261202-CLXG` | `2026-12-02T08:33:34.468Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11736` | Yes (`7f6bda84...`) |
+| `CYCLE-20261202-CU7Q` | `2026-12-02T08:33:45.206Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11737` | Yes (`a7bd9070...`) |
+| `CYCLE-20261202-CUJW` | `2026-12-02T08:33:45.644Z` | `openbmb/MiniCPM-V-4.7-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md` | Yes (`3e3266c1...`) |
+| `CYCLE-20261202-FDOP` | `2026-12-02T08:35:43.753Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11738` | Yes (`073daaaf...`) |

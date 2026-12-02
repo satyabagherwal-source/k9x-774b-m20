@@ -1365,8 +1365,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b",
     "license": "Open-Source",
-    "contentHash": "f3952ec1aa3f4e7b7998e5080cb900d1316b5c835be9013921efb8d72e9d890d",
-    "lastHarvestedAt": "2026-11-30T23:25:09.399Z",
+    "contentHash": "3e3266c17e8921299599f4ab279b08ddcd2ccbb1a0e48c7f420f067eb0950a36",
+    "lastHarvestedAt": "2026-12-02T08:33:45.650Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b"
   },
   "hf-openbmb-minicpm-v-4.7-1b": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "6f92a362",
+    "sourceVersion": "68321132",
     "license": "NOASSERTION",
-    "contentHash": "66988d5edb2ed94debc97577b4cdb5f31a7522f282719858de8bdd81ee853651",
-    "lastHarvestedAt": "2026-12-01T12:53:35.130Z",
+    "contentHash": "a7bd90702063db146fd35fc29ed09d28dcacd42323270241374b50dfe3187334",
+    "lastHarvestedAt": "2026-12-02T08:33:45.211Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "4732870d",
+    "sourceVersion": "c9a10def",
     "license": "MPL-2.0",
-    "contentHash": "89c359a508bc9d2dbeb7563c6d996f79e940cedf474e284ef939ff9f8901cb52",
-    "lastHarvestedAt": "2026-12-01T14:14:22.162Z",
+    "contentHash": "073daaaf1ad8eb8a960d233f54010aadd592c0cc80488eb4278bfcc9a03db23a",
+    "lastHarvestedAt": "2026-12-02T08:35:43.758Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -7723,10 +7723,10 @@
     "repository": "oxc-project/oxc",
     "platform": "github",
     "sourceUrl": "https://github.com/oxc-project/oxc",
-    "sourceVersion": "3ee7b52a",
+    "sourceVersion": "d966992a",
     "license": "MIT",
-    "contentHash": "2ee2b8917713c26087a9044fd043a8e3d5aa0b71596d7e8820c32cb89da96d5d",
-    "lastHarvestedAt": "2026-11-30T22:44:33.267Z",
+    "contentHash": "7f6bda84bf3840bb6831a721a06a4ca9efebb3355ca67a23ed88eeca9d6f6b52",
+    "lastHarvestedAt": "2026-12-02T08:33:34.474Z",
     "learningId": "learn-github-oxc-project-oxc"
   },
   "pointfreeco-swift-composable-architecture": {

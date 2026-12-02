@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T08:17:49.596Z",
+  "updated_at": "2026-12-02T08:35:49.309Z",
   "stats": {
-    "total_discovered": 12845,
-    "approved_pending_harvest": 12193,
+    "total_discovered": 12848,
+    "approved_pending_harvest": 12196,
     "harvested_count": 0,
     "rejected_count": 652,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12235,
+      "COMMUNITY_AND_EXPERT": 12237,
       "OFFICIAL_DOCUMENTATION": 344,
-      "STANDARDS_AND_SPECIFICATIONS": 174,
+      "STANDARDS_AND_SPECIFICATIONS": 175,
       "ENGINEERING_BLOGS": 7,
       "SECURITY_ADVISORIES": 74,
       "LEGAL_AND_REGULATORY": 2,
@@ -278056,6 +278056,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
         "fileName": "loft-sh-vcluster-learnings.md"
+      }
+    },
+    "SRC-578DBD71926A": {
+      "id": "SRC-578DBD71926A",
+      "url": "https://playground.oxc.rs/?t=codegen&options=%7B%22run%22%3A%7B%22compress%22%3Atrue%2C%22mangle%22%3Atrue%7D%2C%22compress%22%3A%7B%22keepNames%22%3Atrue%7D%2C%22mangle%22%3A%7B%22topLevel%22%3Afalse%2C%22keepNames%22%3Atrue%7D%7D&code=function+make%28%29+%7B%0A++let+handler%3B%0A++return+%28handler+%3D+%28%29+%3D%3E+%7B%7D%29%3B%0A%7D%0Aconsole.log%28make%28%29.name%29%3B%0A",
+      "title": "https://playground.oxc.rs/?t=codegen&options=%7B%22run%22%3A%7B%22compress%22%3Atrue%2C%22mangle%22%3Atrue%7D%2C%22compress%22%3A%7B%22keepNames%22%3Atrue%7D%2C%22mangle%22%3A%7B%22topLevel%22%3Afalse%2C%22keepNames%22%3Atrue%7D%7D&code=function+make%28%29+%7B%0A++let+handler%3B%0A++return+%28handler+%3D+%28%29+%3D%3E+%7B%7D%29%3B%0A%7D%0Aconsole.log%28make%28%29.name%29%3B%0A",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T08:35:47.592Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/oxc-project-oxc-learnings.md",
+        "fileName": "oxc-project-oxc-learnings.md"
+      }
+    },
+    "SRC-EEBF29CBA48D": {
+      "id": "SRC-EEBF29CBA48D",
+      "url": "https://github.com/siderolabs/talos/pull/15162",
+      "title": "https://github.com/siderolabs/talos/pull/15162",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T08:35:49.221Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
+        "fileName": "siderolabs-talos-learnings.md"
+      }
+    },
+    "SRC-5B06A4B52EE9": {
+      "id": "SRC-5B06A4B52EE9",
+      "url": "https://www.rfc-editor.org/rfc/rfc6724",
+      "title": "IETF RFC 6724",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "STANDARDS_AND_SPECIFICATIONS",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.98,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T08:35:49.309Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
+        "fileName": "siderolabs-talos-learnings.md"
       }
     }
   }

@@ -4,24 +4,24 @@
 {
   "source_repository": "siderolabs/talos",
   "source_url": "https://github.com/siderolabs/talos",
-  "source_version": "4732870d",
+  "source_version": "c9a10def",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-01T14:14:22.475Z",
+  "timestamp": "2026-12-02T08:35:44.022Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-siderolabs-talos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `4732870d`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-01T14:14:22.475Z`  
+> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `c9a10def`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-02T08:35:44.022Z`  
 > **Learning ID**: `learn-github-siderolabs-talos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from siderolabs/talos:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T14:14:21.432Z  
+> **Harvest Timestamp**: 2026-12-02T08:33:38.644Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11618 stars
+- **Stars / Engagement**: 11621 stars
 
 ---
 
@@ -2151,13 +2151,11 @@ func a
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15161** (2026-12-01): **feat: update to runc 1.6.0**
-  *Symptoms*: See https://github.com/siderolabs/pkgs/pull/1775 
+- **Issue #15165** (2026-12-01): **fix: exclude virtual IPs from etcd listen addresses**
+  *Symptoms*: VIPs were only excluded from the etcd advertised addresses, but listen subnets default to the advertised subnets, so the node holding the VIP also listened on it. Since #14943 etcd is restarted when its arguments change, so every VIP move restarted etcd, which released the VIP again, and the control plane nodes kept restarting etcd in a loop until quorum was lost.  VIPs are now excluded from the listen subnets as well. Without explicitly configured listen subnets etcd still listens on the wildcard address, as before.  #15163 doesn't cover this: the deprecated VIP is still part of the routed node addresses, and IPv4 VIPs aren't marked as deprecated at all.  Fixes #15121 
 
-- **Issue #15160** (2026-12-01): **feat: add state_since to VirtualMachineStatusSpec**
-  *Symptoms*: Add a `state_since` field to `VirtualMachineStatusSpec` which tracks how long it's been since the `power_state` or `stage` has changed for that VM.  Related: - https://github.com/siderolabs/omni/issues/3673
-  **Post-Mortem & Fix Analysis**:
-  > Approach sounds good, but we need test coverage validating that the field updates as we expect on `powerState`/`stage` changes. Preferably both via unit tests, and updated existing power API integration tests.
+- **Issue #15163** (2026-12-01): **fix: assign IPv6 VIP as deprecated**
+  *Symptoms*: Assign the IPv6 VIP with zero preferred lifetime (and infinite valid lifetime), so that the kernel marks it as deprecated, and never selects it as the source address for the outgoing connections (RFC 6724, rule 3), e.g. when kube-proxy masquerades the traffic. As the VIP might move to another node at any moment, using it as the source address breaks the connections and the routing of the replies.  The deprecated VIP still accepts incoming connections.  AddressDeprecated flag is now managed by Talos: the address spec controller translates it into the address lifetimes.  Fixes #14945 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2174,40 +2172,552 @@ func a
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e4ef07fa` (2026-12-01)
-**Commit Message**: fix: drop conflict markers from release.toml
+### Incident Patch 1: `c216cc98` (2026-12-01)
+**Commit Message**: fix: unblock the screenshot capture if scaling panics
 
-Drop conflict markers that were erroneously left behind in the release.toml notes.
+Addresses https://github.com/siderolabs/talos/pull/15162#discussion_r4755595363
 
-Signed-off-by: Edward Sammut Alessi <[REDACTED_EMAIL]>
+Signed-off-by: Maja Bojarska <[REDACTED_EMAIL]>
 
-**File**: `hack/release.toml` (modified, +0/-2)
+**File**: `internal/app/hypervisord/screenshot.go` (modified, +2/-0)
 ```diff
-@@ -1319,7 +1319,6 @@ Config files are now stored on a dedicated 1 MiB tmpfs, which limits the total s
- Addresses in link configuration documents (`LinkConfig`, `DummyLinkConfig`, `VLANConfig`, etc.) support an optional `scope` field: `global` (default), `link` or `host`.
- The kernel doesn't use `link` or `host` scope addresses as a source address for traffic leaving the host, which is useful for helper addresses used only for local communication.
- Non-global scope is supported only for IPv4 addresses.
--||||||| parent of c42e95573 (feat: add link selector to EthernetConfig)
- """
+@@ -71,6 +71,8 @@ func (s *Service) scaledScreenshot(
+ 	ctx context.Context, identity domain.Domain, maxWidth, maxHeight int, srv grpc.ServerStreamingServer[common.Data],
+ ) error {
+ 	r, w := io.Pipe()
++	defer r.Close() //nolint:errcheck // Unblocks the capture if scaling panics; a no-op after CloseWithError.
++
+ 	captured := make(chan struct{})
  
-     [notes.ethernet_config_selector]
-@@ -1341,7 +1340,6 @@ features:
+ 	var writerErr error
+```
+
+**File**: `internal/app/hypervisord/screenshot_test.go` (modified, +43/-0)
+```diff
+@@ -12,8 +12,10 @@ import (
+ 	"image"
+ 	"image/png"
+ 	"io"
++	"math/rand/v2"
+ 	"sync/atomic"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/cosi-project/runtime/pkg/state"
+ 	libvirt "github.com/digitalocean/go-libvirt"
+@@ -336,6 +338,47 @@ func (s failingStream) Context() context.Context { return s.ctx }
+ 
+ func (failingStream) Send(*common.Data) error { return errors.New("broken stream") }
+ 
++// panickingStream is a Screenshot stream whose every Send panics.
++type panickingStream struct {
++	failingStream
++}
++
++func (panickingStream) Send(*common.Data) error { panic("send panicked") }
++
++// TestScreenshotScaledPanic checks that a panic while scaling ends the capture, rather than leaving it blocked.
++func TestScreenshotScaledPanic(t *testing.T) {
++	st := setup(t)
++	createScreenshotVM(t, st)
++
++	// Noise does not compress, so the scaled image fills a chunk, and is sent, while the capture is still writing.
++	img := image.NewGray(image.Rect(0, 0, 1024, 1024))
++	for i := range img.Pix {
++		img.Pix[i] = uint8(rand.Uint32())
++	}
++
++	data := encodePNG(t, img)
++	captureErr := make(chan error, 1)
++
++	service := hypervisord.NewService(st, zap.NewNop(), nil, hypervisord.WithScreenshotConnector(func(_ context.Context, _ domain.Domain, w io.Writer) error {
++		_, err := w.Write(data)
++		captureErr <- err
++
++		return err
++	}))
++
++	require.Panics(t, func() {
++		service.Screenshot(&machine.VirtualMachineScreenshotRequest{Name: "vm1", MaxWidth: 1000}, //nolint:errcheck
++			panickingStream{failingStream{ctx: t.Context()}})
++	})
++
++	select {
++	case err := <-captureErr:
++		require.ErrorIs(t, err, io.ErrClosedPipe)
++	case <-time.After(10 * time.Second):
++		t.Fatal("the capture is still blocked")
++	}
++}
++
+ // A failed send maps to the same status whether or not the screenshot is scaled.
+ func TestScreenshotSendError(t *testing.T) {
+ 	st := setup(t)
+```
+
+---
+
+### Incident Patch 2: `1cc3cec1` (2026-12-01)
+**Commit Message**: fix: bound the height of screenshots for scaling
+
+Limit height of input screenshots (from VM) to 16384 (same as current
+max width).
+
+Addresses https://github.com/siderolabs/talos/pull/15162#discussion_r4755595353
+
+Signed-off-by: Maja Bojarska <[REDACTED_EMAIL]>
+
+**File**: `internal/app/hypervisord/screenshot.go` (modified, +1/-1)
+```diff
+@@ -124,7 +124,7 @@ func screenshotError(err error) error {
+ 		return nil
+ 	case errors.Is(err, pngscale.ErrUnsupported):
+ 		return status.Errorf(codes.FailedPrecondition, "scale virtual machine screenshot: %v", err)
+-	case errors.Is(err, pngscale.ErrTooWide):
++	case errors.Is(err, pngscale.ErrTooLarge):
+ 		return status.Errorf(codes.ResourceExhausted, "scale virtual machine screenshot: %v", err)
+ 	case errors.Is(err, pngscale.ErrMalformed):
+ 		return status.Errorf(codes.Internal, "scale virtual machine screenshot: %v", err)
+```
+
+**File**: `internal/app/hypervisord/screenshot_test.go` (modified, +9/-0)
+```diff
+@@ -28,6 +28,8 @@ import (
+ 	"github.com/siderolabs/talos/internal/pkg/graphics/png/pngscale"
+ 	"github.com/siderolabs/talos/internal/pkg/graphics/png/pngstream"
+ 	"github.com/siderolabs/talos/internal/pkg/libvirt/domain"
++	"github.com/siderolabs/talos/internal/pkg/pngscale"
++	"github.com/siderolabs/talos/internal/pkg/pngscale/pngstream"
+ 	"github.com/siderolabs/talos/pkg/machinery/api/common"
+ 	"github.com/siderolabs/talos/pkg/machinery/api/machine"
+ 	talosclient "github.com/siderolabs/talos/pkg/machinery/client"
+@@ -115,6 +117,11 @@ func encodePNG(t *testing.T, img image.Image) []byte {
+ 	return buf.Bytes()
+ }
+ 
++// tooLargePNG is the header of an RGB image too large to scale: Shrink rejects it before reading further.
++func tooLargePNG(width, height int) []byte {
++	return pngstream.AppendHeader(nil, pngstream.Header{Width: width, Height: height, BitDepth: 8, ColorType: pngstream.ColorRGB})
++}
++
+ const nativeWidth, nativeHeight = 1280, 720
+ 
+ // nativePNG is a grayscale screenshot at the native size the tests capture.
+@@ -184,6 +191,8 @@ func TestScreenshotScaledErrors(t *testing.T) {
+ 		{"malformed", []byte("\x89PNG\r\n\x1a\nmalformed"), nil, codes.Internal, true},
+ 		{"truncated", native[:len(native)/2], nil, codes.Internal, false},
+ 		{"unsupported", encodePNG(t, image.NewGray16(image.Rect(0, 0, nativeWidth, nativeHeight))), nil, codes.FailedPrecondition, true},
++		{"too wide", tooLargePNG(pngscale.MaxWidth+1, 100), nil, codes.ResourceExhausted, true},
++		{"too tall", tooLargePNG(200, pngscale.MaxHeight+1), nil, codes.ResourceExhausted, true},
+ 	} {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			st := setup(t)
+```
+
+**File**: `internal/integration/hypervisor/virtual_machine_screenshot.go` (modified, +1/-0)
+```diff
+@@ -108,6 +108,7 @@ func (suite *ScreenshotSuite) TestScreenshotVideoEnabled() {
+ 	suite.Require().NoError(err)
+ 	suite.Require().NoError(header.Check(), "QEMU's screenshot PNG layout is no longer supported by scaling: %+v", header)
+ 	suite.Require().LessOrEqual(header.Width, pngscale.MaxWidth, "screenshot must not be too wide to scale")
++	suite.Require().LessOrEqual(header.Height, pngscale.MaxHeight, "screenshot must not be too tall to scale")
+ 
+ 	suite.assertScreenshotScaled(nodeCtx, name)
+ }
+```
+
+**File**: `internal/pkg/graphics/png/internal/pngtest/pngtest.go` (modified, +6/-1)
+```diff
+@@ -67,8 +67,13 @@ func Encode(t testing.TB, img image.Image, level png.CompressionLevel) []byte {
+ 
+ // Header is a PNG 100 pixels high holding only a signature and an IHDR chunk, which may be invalid.
+ func Header(width uint32, depth, colorType, interlace byte) []byte {
++	return HeaderSized(width, 100, depth, colorType, interlace)
++}
++
++// HeaderSized is a PNG holding only a signature and an IHDR chunk, which may be invalid.
++func HeaderSized(width, height uint32, depth, colorType, interlace byte) []byte {
+ 	return pngstream.AppendHeader(nil, pngstream.Header{
+-		Width: int(width), Height: 100, BitDepth: depth, ColorType: colorType, Interlace: interlace,
++		Width: int(width), Height: int(height), BitDepth: depth, ColorType: colorType, Interlace: interlace,
+ 	})
+ }
+ 
+```
+
+**File**: `internal/pkg/graphics/png/pngscale/pngscale.go` (modified, +21/-9)
+```diff
+@@ -24,12 +24,15 @@ var (
+ 	// ErrUnsupported reports a PNG layout which Shrink does not decode, see pngstream.
+ 	ErrUnsupported = pngstream.ErrUnsupported
+ 
+-	// ErrTooWide reports an image wider than MaxWidth.
+-	ErrTooWide = errors.New("PNG image is too wide to scale")
++	// ErrTooLarge reports an image wider than MaxWidth or taller than MaxHeight.
++	ErrTooLarge = errors.New("PNG image is too large to scale")
+ )
+ 
+-// MaxWidth bounds the width of an image which is decoded to be scaled, as its rows are held in memory.
+-const MaxWidth = 16384
++// Bounds of an image which is decoded to be scaled: its rows are held in memory, and the work grows with its area.
++const (
++	MaxWidth  = 16384
++	MaxHeight = 16384
++)
+ 
+ // Shrink copies the PNG image read from r to w, scaled down to fit within maxWidth × maxHeight as
+ // scale.Fit does. An image which already fits is copied unchanged, without being decoded.
+@@ -50,14 +53,10 @@ func Shrink(r io.Reader, w io.Writer, maxWidth, maxHeight int) error {
+ 	}
+ 
+ 	// Decode checks the header too, but only after NewEncoder has written to w.
+-	if err = h.Check(); err != nil {
++	if err = checkScalable(h); err != nil {
+ 		return err
+ 	}
+ 
+-	if h.Width > MaxWidth {
+-		return fmt.Errorf("%w: %d pixels", ErrTooWide, h.Width)
+-	}
+-
+ 	enc, err := pngstream.NewEncoder(w, pngstream.Header{Width: width, Height: height, BitDepth: 8, ColorType: h.ColorType})
+ 	if err != nil {
+ 		return err
+@@ -81,3 +80,16 @@ func Shrink(r io.Reader, w io.Writer, maxWidth, maxHeight int) error {
+ 
+ 	return err
+ }
++
++// checkScalable returns an error if an image with header h is not decoded, or too large to scale.
++func checkScalable(h pngstream.Header) error {
++	if err := h.Check(); err != nil {
++		return err
++	}
++
++	if h.Width > MaxWidth || h.Height > MaxHeight {
++		return fmt.Errorf("%w: %d×%d pixels", ErrTooLarge, h.Width, h.Height)
++	}
++
++	return nil
++}
+```
+
+**File**: `internal/pkg/graphics/png/pngscale/pngscale_test.go` (modified, +2/-1)
+```diff
+@@ -129,7 +129,8 @@ func TestShrinkUnsupported(t *testing.T) {
+ 		{"RGBA", pngtest.Header(100, 8, 6, 0), pngscale.ErrUnsupported},
+ 		{"palette", pngtest.Header(100, 8, 3, 0), pngscale.ErrUnsupported},
+ 		{"interlaced", pngtest.Header(100, 8, 2, 1), pngscale.ErrUnsupported},
+-		{"too wide", pngtest.Header(pngscale.MaxWidth+1, 8, 2, 0), pngscale.ErrTooWide},
++		{"too wide", pngtest.Header(pngscale.MaxWidth+1, 8, 2, 0), pngscale.ErrTooLarge},
++		{"too tall", pngtest.HeaderSized(100, pngscale.MaxHeight+1, 8, 2, 0), pngscale.ErrTooLarge},
+ 	} {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			var out bytes.Buffer
+```
+
+---
+
+### Incident Patch 3: `41162141` (2026-12-01)
+**Commit Message**: fix: assign IPv6 VIP as deprecated
+
+Assign the IPv6 VIP with zero preferred lifetime (and infinite valid
+lifetime), so that the kernel marks it as deprecated, and never selects
+it as the source address for the outgoing connections (RFC 6724,
+rule 3), e.g. when kube-proxy masquerades the traffic. As the VIP might
+move to another node at any moment, using it as the source address
+breaks the connections and the routing of the replies.
+
+The deprecated VIP still accepts incoming connections.
+
+AddressDeprecated flag is now managed by Talos: the address spec
+controller translates it into the address lifetimes.
+
+Fixes #14945
+
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -89,7 +89,7 @@ require (
+ 	github.com/hashicorp/go-multierror v1.1.1
+ 	github.com/insomniacslk/dhcp v0.0.0-20261014062924-c6bb46ad3f3a
+ 	github.com/jeromer/syslogparser v1.1.0
+-	github.com/jsimonetti/rtnetlink/v2 v2.3.0
++	github.com/jsimonetti/rtnetlink/v2 v2.3.1-0.20261201114230-2a87fb8014a4
+ 	github.com/jxskiss/base62 v1.1.0
+ 	github.com/klauspost/compress v1.20.5
+ 	github.com/klauspost/cpuid/v2 v2.4.2
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -1113,8 +1113,8 @@ github.com/jsimonetti/rtnetlink v0.0.0-20210525051524-4cc836578190/go.mod h1:NmK
+ github.com/jsimonetti/rtnetlink v0.0.0-20211022192332-93da33804786/go.mod h1:v4hqbTdfQngbVSZJVWUhGE/lbTFf9jb+ygmNUDQMuOs=
+ github.com/jsimonetti/rtnetlink v1.3.5 h1:hVlNQNRlLDGZz31gBPicsG7Q53rnlsz1l1Ix/9XlpVA=
+ github.com/jsimonetti/rtnetlink v1.3.5/go.mod h1:0LFedyiTkebnd43tE4YAkWGIq9jQphow4CcwxaT2Y00=
+-github.com/jsimonetti/rtnetlink/v2 v2.3.0 h1:RcO6g+rsiPuHB5oGXi4V1Gnq1FW3wY/OeJFxq/mDoEA=
+-github.com/jsimonetti/rtnetlink/v2 v2.3.0/go.mod h1:vhjO1m9rZR3EhuoaiTJy+pTfcFn2911lLXs2++/syos=
++github.com/jsimonetti/rtnetlink/v2 v2.3.1-0.20261201114230-2a87fb8014a4 h1:bOElLQ/XjZGP+By6yJO+q3nDIku/u4bQ3VA4jaD2LoA=
++github.com/jsimonetti/rtnetlink/v2 v2.3.1-0.20261201114230-2a87fb8014a4/go.mod h1:3aqLpPnePE99AHTbvqKUaoxBIhs2M6ZXm2etzuGO5d4=
+ github.com/json-iterator/go v1.1.12 h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnrnM=
+ github.com/json-iterator/go v1.1.12/go.mod h1:e30LSqwooZae/UwlEbR2852Gd8hjQvJoHmT4TnhNGBo=
+ github.com/jstemmer/go-junit-report v0.0.0-20190106144839-af01ea7f8024/go.mod h1:6v2b51hI/fHJwM22ozAgKL4VKDeJcHhJFhtBdhmNjmU=
+```
+
+**File**: `hack/release.toml` (modified, +11/-0)
+```diff
+@@ -1340,6 +1340,17 @@ features:
  When several configs match the same link, their settings are merged.
  They are merged in this order, later ones overriding earlier ones: configs matching by a selector, then by link alias, then by exact link name.
  Avoid selectors that set the same setting of a link to different values.
-->>>>>>> c42e95573 (feat: add link selector to EthernetConfig)
++"""
++
++    [notes.ipv6_vip]
++        title = "IPv6 Virtual IP"
++        description = """\
++Talos now announces an IPv6 Layer 2 virtual IP with an unsolicited Neighbor Advertisement when the VIP moves to another node,
++the same way gratuitous ARP is sent for an IPv4 VIP, so the neighbors no longer keep sending the traffic to the previous VIP owner.
++
++The IPv6 VIP is now assigned without duplicate address detection (`nodad`), as the uniqueness is guaranteed by the election,
++and as deprecated (preferred lifetime 0), so that it is never picked as the source address for outgoing connections
++(e.g. when `kube-proxy` masquerades the traffic), while it still accepts incoming connections.
  """
  
  [make_deps]
 ```
 
+**File**: `internal/app/machined/pkg/controllers/network/address_spec.go` (modified, +15/-0)
+```diff
+@@ -30,6 +30,9 @@ import (
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/network"
+ )
+ 
++// infiniteLifetime is the address lifetime value meaning 'forever' (INFINITY_LIFE_TIME).
++const infiniteLifetime = 0xffffffff
++
+ // AddressSpecController applies network.AddressSpec to the actual interfaces.
+ type AddressSpecController struct{}
+ 
+@@ -244,6 +247,17 @@ func (ctrl *AddressSpecController) syncAddress(ctx context.Context, r controller
+ 			logger.Info("removed address", zap.Stringer("address", address.TypedSpec().Address), zap.String("link", address.TypedSpec().LinkName))
+ 		}
+ 
++		// the kernel derives the permanent and deprecated flags from the address lifetimes:
++		// the address is permanent with the infinite valid lifetime, and it is deprecated with the zero preferred lifetime
++		var cacheInfo rtnetlink.CacheInfo
++
++		if expectedFlags&nethelpers.AddressFlags(nethelpers.AddressDeprecated) != 0 {
++			cacheInfo = rtnetlink.CacheInfo{
++				Preferred: 0,
++				Valid:     infiniteLifetime,
++			}
++		}
++
+ 		// add address
+ 		if err := conn.Address.New(&rtnetlink.AddressMessage{
+ 			Family:       uint8(address.TypedSpec().Family),
+@@ -255,6 +269,7 @@ func (ctrl *AddressSpecController) syncAddress(ctx context.Context, r controller
+ 				Address:   address.TypedSpec().Address.Addr().AsSlice(),
+ 				Local:     address.TypedSpec().Address.Addr().AsSlice(),
+ 				Broadcast: addressutil.BroadcastAddr(address.TypedSpec().Address),
++				CacheInfo: cacheInfo,
+ 				Flags:     uint32(expectedFlags),
+ 				Priority:  address.TypedSpec().Priority,
+ 			},
+```
+
+**File**: `internal/app/machined/pkg/controllers/network/address_spec_test.go` (modified, +134/-1)
+```diff
+@@ -412,7 +412,7 @@ func (suite *AddressSpecSuite) TestAnnounceIPv6() {
+ 		Family:          nethelpers.FamilyInet6,
+ 		Scope:           nethelpers.ScopeGlobal,
+ 		ConfigLayer:     network.ConfigOperator,
+-		Flags:           nethelpers.AddressFlags(nethelpers.AddressPermanent | nethelpers.AddressNoDAD),
++		Flags:           nethelpers.AddressFlags(nethelpers.AddressPermanent | nethelpers.AddressNoDAD | nethelpers.AddressDeprecated),
+ 		AnnounceWithARP: true,
+ 	}
+ 
+@@ -448,6 +448,7 @@ func (suite *AddressSpecSuite) TestAnnounceIPv6() {
+ 		existing := findLinkAddress(asrt, vethName, netip.PrefixFrom(vip, vip.BitLen()).String())
+ 		if asrt.NotNil(existing) {
+ 			asrt.NotZero(existing.Attributes.Flags&unix.IFA_F_NODAD, "expected nodad flag")
++			asrt.NotZero(existing.Attributes.Flags&unix.IFA_F_DEPRECATED, "expected deprecated flag")
+ 		}
+ 	}, 3*time.Second, 10*time.Millisecond)
+ 
+@@ -460,6 +461,138 @@ func (suite *AddressSpecSuite) TestAnnounceIPv6() {
+ 	suite.Destroy(address)
+ }
+ 
++// TestDeprecated verifies that the deprecated address is not picked as the source address for the outgoing connections.
++func (suite *AddressSpecSuite) TestDeprecated() {
++	dummyInterface := uniqueDummyInterface()
++
++	conn, err := rtnetlink.Dial(nil)
++	suite.Require().NoError(err)
++
++	defer conn.Close() //nolint:errcheck
++
++	suite.Require().NoError(
++		conn.Link.New(
++			&rtnetlink.LinkMessage{
++				Type: unix.ARPHRD_ETHER,
++				Attributes: &rtnetlink.LinkAttributes{
++					Name: dummyInterface,
++					MTU:  1400,
++					Info: &rtnetlink.LinkInfo{
++						Kind: "dummy",
++					},
++				},
++			},
++		),
++	)
++
++	iface, err := net.InterfaceByName(dummyInterface)
++	suite.Require().NoError(err)
++
++	defer conn.Link.Delete(uint32(iface.Index)) //nolint:errcheck
++
++	suite.Require().NoError(conn.Link.Set(&rtnetlink.LinkMessage{
++		Index:  uint32(iface.Index),
++		Flags:  unix.IFF_UP,
++		Change: unix.IFF_UP,
++	}))
++
++	// unit tests from concurrent CI jobs might share the network namespace, so use a unique prefix
++	prefix := fmt.Sprintf("fd00:%x:%x::", rand.Uint32N(0x10000), rand.Uint32N(0x10000))
++
++	primary := netip.MustParsePrefix(prefix + "1/64")
++	vip := netip.MustParsePrefix(prefix + "98/128")
++
++	// the VIP shares a longer prefix with the destination, so it wins the source address selection (RFC 6724, rule 8),
++	// unless it is deprecated (rule 3)
++	destination := netip.MustParseAddr(prefix + "99")
++
++	primarySpec := network.NewAddressSpec(network.NamespaceName, network.AddressID(dummyInterface, primary))
++	*primarySpec.TypedSpec() = network.AddressSpecSpec{
++		Address:     primary,
++		LinkName:    dummyInterface,
++		Family:      nethelpers.FamilyInet6,
++		Scope:       nethelpers.ScopeGlobal,
++		ConfigLayer: network.ConfigDefault,
++		Flags:       nethelpers.AddressFlags(nethelpers.AddressPermanent | nethelpers.AddressNoDAD),
++	}
++
++	vipSpec := network.NewAddressSpec(network.NamespaceName, network.AddressID(dummyInterface, vip))
++	*vipSpec.TypedSpec() = network.AddressSpecSpec{
++		Address:     vip,
++		LinkName:    dummyInterface,
++		Family:      nethelpers.FamilyInet6,
++		Scope:       nethelpers.ScopeGlobal,
++		ConfigLayer: network.ConfigOperator,
++		Flags:       nethelpers.AddressFlags(nethelpers.AddressPermanent | nethelpers.AddressNoDAD),
++	}
++
++	suite.Create(primarySpec)
++	suite.Create(vipSpec)
++
++	sourceAddress := func(asrt *assert.Assertions) netip.Addr {
++		// connecting UDP socket doesn't send anything, but it picks the source address
++		udpConn, err := net.DialUDP("udp6", nil, net.UDPAddrFromAddrPort(netip.AddrPortFrom(destination, 9)))
++		if !asrt.NoError(err) {
++			return netip.Addr{}
++		}
++
++		defer udpConn.Close() //nolint:errcheck
++
++		return udpConn.LocalAddr().(*net.UDPAddr).AddrPort().Addr() //nolint:forcetypeassert
++	}
++
++	suite.Assert().EventuallyWithT(func(collect *assert.CollectT) {
++		asrt := assert.New(collect)
++
++		assertLinkAddress(asrt, dummyInterface, primary.String())
++		assertLinkAddress(asrt, dummyInterface, vip.String())
++
++		asrt.Equal(vip.Addr(), sourceAddress(asrt))
++	}, 3*time.Second, 10*time.Millisecond)
++
++	// mark the VIP as deprecated
++	ctest.UpdateWithConflicts(suite, vipSpec, func(r *network.AddressSpec) error {
++		r.TypedSpec().Flags |= nethelpers.AddressFlags(nethelpers.AddressDeprecated)
++
++		return nil
++	})
++
++	suite.Assert().EventuallyWithT(func(collect *assert.CollectT) {
++		asrt := assert.New(collect)
++
++		existing := findLinkAddress(asrt, dummyInterface, vip.String())
++		if !asrt.NotNil(existing) {
++			return
++		}
++
++		asrt.NotZero(existing.Attributes.Flags&unix.IFA_F_DEPRECATED, "expected deprecated flag")
++		asrt.NotZero(existing.Attributes.Flags&unix.IFA_F_PERMANENT, "expected permanent flag")
++		asrt.Zero(existing.Attributes.CacheInfo.Preferred)
++		asrt.EqualValues(uint32(0xffffffff), existing.Attributes.CacheInfo.Valid)
++
++		asrt.Equal(primary.Addr(), sourceAddress(asrt))
++	}, 3*time.Second, 10*time.Millisecond)
++
++	// the deprecated address should not be re-created on reconcile
++	existing :=
+```
+
+**File**: `internal/app/machined/pkg/controllers/network/operator/vip.go` (modified, +6/-0)
+```diff
+@@ -112,6 +112,12 @@ func (vip *VIP) AddressSpecs() []network.AddressSpecSpec {
+ 		// * if the previous leader still holds the address for a moment, DAD would fail, and the address
+ 		//   would stay in the 'dadfailed' state on the new leader
+ 		flags |= nethelpers.AddressFlags(nethelpers.AddressNoDAD)
++
++		// mark the VIP as deprecated (preferred lifetime 0), so that the kernel never picks it as the source address
++		// for the outgoing connections (RFC 6724, rule 3), e.g. when masquerading the traffic: the VIP might move
++		// to another node at any moment, breaking the connections and the routing of the replies;
++		// the VIP still accepts the incoming connections
++		flags |= nethelpers.AddressFlags(nethelpers.AddressDeprecated)
+ 	}
+ 
+ 	return []network.AddressSpecSpec{
+```
+
+**File**: `pkg/machinery/config/schemas/config.schema.json` (modified, +1/-1)
+```diff
+@@ -7336,7 +7336,7 @@
+         "kind",
+         "name"
+       ],
+-      "description": "Layer2VIPConfig is a config document to configure virtual IP using Layer 2 (Ethernet) advertisement.\\nVirtual IP configuration should be used only on controlplane nodes to provide virtual IP for Kubernetes API server.\\nAny other use cases are not supported and may lead to unexpected behavior.\\nVirtual IP will be announced from only one node at a time using gratuitous ARP announcements for IPv4.\\n"
++      "description": "Layer2VIPConfig is a config document to configure virtual IP using Layer 2 (Ethernet) advertisement.\\nVirtual IP configuration should be used only on controlplane nodes to provide virtual IP for Kubernetes API server.\\nAny other use cases are not supported and may lead to unexpected behavior.\\nVirtual IP will be announced from only one node at a time using gratuitous ARP announcements for IPv4,\\nand unsolicited Neighbor Advertisements for IPv6.\\nIPv6 virtual IP is assigned as deprecated (preferred lifetime 0), so it is never used as the source address for the outgoing connections.\\n"
+     },
+     "network.LinkAliasConfigV1Alpha1": {
+       "properties": {
+```
+
+**File**: `pkg/machinery/config/types/network/layer2_vip.go` (modified, +3/-1)
+```diff
+@@ -44,7 +44,9 @@ var (
+ //	description: |
+ //	 Virtual IP configuration should be used only on controlplane nodes to provide virtual IP for Kubernetes API server.
+ //	 Any other use cases are not supported and may lead to unexpected behavior.
+-//	 Virtual IP will be announced from only one node at a time using gratuitous ARP announcements for IPv4.
++//	 Virtual IP will be announced from only one node at a time using gratuitous ARP announcements for IPv4,
++//	 and unsolicited Neighbor Advertisements for IPv6.
++//	 IPv6 virtual IP is assigned as deprecated (preferred lifetime 0), so it is never used as the source address for the outgoing connections.
+ //	examples:
+ //	  - value: exampleLayer2VIPConfigV1Alpha1()
+ //	alias: Layer2VIPConfig
+```
+
 #### Recent Merged Pull Requests:
+- **PR #15165** (closed): fix: exclude virtual IPs from etcd listen addresses (@oscrx)
+- **PR #15163** (2026-12-01): fix: assign IPv6 VIP as deprecated (@smira)
+- **PR #15162** (2026-12-01): feat: server-side VM screenshot scaling (@majabojarska)
 - **PR #15161** (2026-12-01): feat: update to runc 1.6.0 (@smira)
 - **PR #15160** (2026-12-01): feat: add state_since to VirtualMachineStatusSpec (@Slessi)
 - **PR #15158** (2026-12-01): feat: remove unused device-mapper devices on machined exit (@smira)
-- **PR #15131** (2026-11-30): chore: sync pkgs (@smira)
-- **PR #15130** (2026-11-30): feat: add help popup to talosctl dashboard (@majabojarska)
-- **PR #15129** (2026-11-30): fix: redact registry TLS client key and kubelet cred provider files (@smira)
 
 ---
 
@@ -2221,6 +2731,38 @@ Signed-off-by: Edward Sammut Alessi <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. unblock the screenshot capture if scaling panics
+
+**RULE**:
+When implementing operations in `internal/app/hypervisord/screenshot.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c216cc98`: unblock the screenshot capture if scaling panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/hypervisord/screenshot.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+	defer r.Close() //nolint:errcheck // Unblocks the capture if scaling panics; a no-op after CloseWithError.
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c216cc98` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

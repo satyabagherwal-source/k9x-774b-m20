@@ -15334,3 +15334,7 @@ Every entry in this ledger must capture:
 | `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `5deff76b` | Multi-dimensional audit evidence | 2026-12-02T08:12:07.202Z |
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `79007955` | Multi-dimensional audit evidence | 2026-12-02T08:17:07.093Z |
 | `learn-dom-f-1c890dc6` | `project://biomejs-biome` | `5deff76b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/biomejs-biome-learnings.md` | 2026-12-02T08:17:45.231Z |
+| `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `d966992a` | Multi-dimensional audit evidence | 2026-12-02T08:33:34.474Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `68321132` | Multi-dimensional audit evidence | 2026-12-02T08:33:45.211Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-02T08:33:45.650Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `c9a10def` | Multi-dimensional audit evidence | 2026-12-02T08:35:43.758Z |

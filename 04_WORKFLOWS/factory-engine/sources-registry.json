@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T08:17:11.101Z",
-    "lastVerified": "2026-12-02T08:17:11.101Z",
+    "lastChecked": "2026-12-02T08:35:47.201Z",
+    "lastVerified": "2026-12-02T08:35:47.201Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -268,12 +268,12 @@
     "lastVerified": "2026-12-02T06:24:41.137Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T07:32:15.214Z",
-    "lastVerified": "2026-12-02T07:32:15.214Z",
+    "lastChecked": "2026-12-02T08:33:41.769Z",
+    "lastVerified": "2026-12-02T08:33:41.769Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -282,7 +282,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "d2ec3789"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1017,14 +1018,14 @@
     "officialUrl": "https://github.com/clockworklabs/SpacetimeDB",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T12:53:33.846Z",
-    "lastVerified": "2026-12-01T12:53:33.846Z",
+    "lastChecked": "2026-12-02T08:33:42.847Z",
+    "lastVerified": "2026-12-02T08:33:42.847Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-clockworklabs-spacetimedb",
-    "contentHash": "66988d5edb2ed94debc97577b4cdb5f31a7522f282719858de8bdd81ee853651",
+    "contentHash": "a7bd90702063db146fd35fc29ed09d28dcacd42323270241374b50dfe3187334",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1453,9 +1454,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-02T03:43:28.072Z",
+    "lastChecked": "2026-12-02T08:33:36.916Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-02T03:43:28.072Z"
+    "lastVerified": "2026-12-02T08:33:36.916Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -1593,14 +1594,14 @@
     "officialUrl": "https://github.com/siderolabs/talos",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T14:14:21.432Z",
-    "lastVerified": "2026-12-01T14:14:21.432Z",
+    "lastChecked": "2026-12-02T08:33:38.644Z",
+    "lastVerified": "2026-12-02T08:33:38.644Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-siderolabs-talos",
-    "contentHash": "89c359a508bc9d2dbeb7563c6d996f79e940cedf474e284ef939ff9f8901cb52",
-    "promotedRulesCount": 0,
-    "recentFixesCount": 1,
+    "contentHash": "073daaaf1ad8eb8a960d233f54010aadd592c0cc80488eb4278bfcc9a03db23a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -7511,5 +7512,46 @@
     "lastChecked": "2026-12-02T08:10:25.716Z",
     "revisionIdentifier": "5d72ca42",
     "lastVerified": "2026-12-02T08:10:25.716Z"
+  },
+  "oxc-project-oxc": {
+    "name": "oxc-project/oxc",
+    "officialUrl": "https://github.com/oxc-project/oxc",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T08:33:31.443Z",
+    "lastVerified": "2026-12-02T08:33:31.443Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-oxc-project-oxc",
+    "contentHash": "7f6bda84bf3840bb6831a721a06a4ca9efebb3355ca67a23ed88eeca9d6f6b52",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 13,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openbmb-minicpm-v-4.7-35b-a3b": {
+    "name": "openbmb/MiniCPM-V-4.7-35B-A3B",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T08:33:29.293Z",
+    "lastVerified": "2026-12-02T08:33:29.293Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b",
+    "contentHash": "3e3266c17e8921299599f4ab279b08ddcd2ccbb1a0e48c7f420f067eb0950a36",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "simonschubert-linuxcommandlibrary": {
+    "name": "LinuxCommandLibrary",
+    "officialUrl": "https://github.com/SimonSchubert/LinuxCommandLibrary",
+    "lastChecked": "2026-12-02T08:33:31.761Z",
+    "revisionIdentifier": "53f8709f",
+    "lastVerified": "2026-12-02T08:33:31.761Z"
   }
 }

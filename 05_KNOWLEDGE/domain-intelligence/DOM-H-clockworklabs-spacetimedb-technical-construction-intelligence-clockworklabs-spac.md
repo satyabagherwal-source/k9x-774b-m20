@@ -4,23 +4,23 @@
 {
   "source_repository": "clockworklabs/SpacetimeDB",
   "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-  "source_version": "9a0c0f02",
+  "source_version": "68321132",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T23:34:50.978Z",
+  "timestamp": "2026-12-02T08:33:45.494Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clockworklabs-spacetimedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `9a0c0f02`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T23:34:50.978Z`  
+> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `68321132`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-02T08:33:45.494Z`  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
 - **Confidence Rating**: 52%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T23:34:49.302Z  
+> **Harvest Timestamp**: 2026-12-02T08:33:42.847Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25576 stars
+- **Stars / Engagement**: 25577 stars
 
 ---
 
@@ -844,497 +844,89 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9a0c0f02` (2026-11-30)
-**Commit Message**: Local tier pinning (#6582)
-
-Propagates TableCachePolicy::RequiredOnDisk by counting pin
-contributions on the backing ownership object introduced in #6581.
-
-# API and ABI breaking changes
-
-N/A
-
-# Rollback safety impact
-
-N/A
-
-# Expected complexity level and risk
-
-2
-
-# Testing
-
-Yes
-
----------
-
-Co-authored-by: joshua-spacetime <[REDACTED_EMAIL]>
-
-**File**: `crates/bench/benches/special.rs` (modified, +1/-1)
-```diff
-@@ -142,7 +142,7 @@ fn serialize_benchmarks<
-         Arc::new(table_schema),
-         spacetimedb_table::indexes::SquashedOffset::COMMITTED_STATE,
-         PageManager::new_for_test().into(),
--        EvictionPolicy::NeverEvict,
-+        EvictionPolicy::Never,
-     );
-     let blob_store = spacetimedb_table::tiered::BlobSet::new_for_test();
- 
-```
-
-**File**: `crates/datastore/src/db_metrics/mod.rs` (modified, +11/-0)
-```diff
-@@ -357,6 +357,17 @@ Each HTTP request performed by a database will be counted either here, in `space
-         #[labels(database_identity: Identity, replica_id: u64, outcome: str)]
-         #[buckets(0.00001, 0.0001, 0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 30.0)]
-         pub page_cache_reclamation_time: HistogramVec,
-+
-+        #[name = spacetime_page_cache_ensure_local_duration_seconds]
-+        #[help = "Time spent promoting objects from remote to local storage."]
-+        #[labels(database_identity: Identity, replica_id: u64, object_type: str, outcome: str)]
-+        #[buckets(0.00001, 0.0001, 0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 30.0)]
-+        pub page_cache_ensure_local_time: HistogramVec,
-+
-+        #[name = spacetime_page_cache_ensure_local_promoted_bytes_total]
-+        #[help = "Total number of bytes installed to disk from remote storage."]
-+        #[labels(database_identity: Identity, replica_id: u64, object_type: str)]
-+        pub page_cache_ensure_local_bytes: IntCounterVec,
-     }
- );
- 
-```
-
-**File**: `crates/datastore/src/db_metrics/page_cache.rs` (modified, +50/-1)
-```diff
-@@ -3,7 +3,8 @@ use prometheus::{Histogram, IntCounter, IntGauge};
- use spacetimedb_lib::Identity;
- use spacetimedb_table::tiered::{
-     metrics::{
--        CacheTier, DiskOperation, EvictionDirection, FaultSource, Metrics, ObjectType, OperationMetrics, StorageMetrics,
-+        CacheTier, DiskOperation, EnsureLocalOutcome, EvictionDirection, FaultSource, Metrics, ObjectType,
-+        OperationMetrics, StorageMetrics,
-     },
-     TieredDatabaseStorage,
- };
-@@ -27,6 +28,7 @@ struct ObjectCacheMetrics {
-     memory_to_disk: EvictionCounters,
-     disk_to_remote: EvictionCounters,
-     reclaimed: OnceLock<ReclaimedCounters>,
-+    ensure_local: EnsureLocalMetrics,
- }
- 
- #[derive(Debug, Default)]
-@@ -96,6 +98,49 @@ struct EvictionCounters {
-     bytes: OnceLock<IntCounter>,
- }
- 
-+#[derive(Debug, Default)]
-+struct EnsureLocalMetrics {
-+    local_hit: OnceLock<Histogram>,
-+    concurrent_hit: OnceLock<Histogram>,
-+    promoted: OnceLock<Histogram>,
-+    failed: OnceLock<Histogram>,
-+    promoted_bytes: OnceLock<IntCounter>,
-+}
-+
-+impl EnsureLocalMetrics {
-+    fn record(&self, metrics: &StorageMetrics, object: ObjectType, outcome: EnsureLocalOutcome, nanos: u64) {
-+        let duration = match &outcome {
-+            EnsureLocalOutcome::LocalHit => &self.local_hit,
-+            EnsureLocalOutcome::ConcurrentHit => &self.concurrent_hit,
-+            EnsureLocalOutcome::Promoted { .. } => &self.promoted,
-+            EnsureLocalOutcome::Failed => &self.failed,
-+        };
-+
-+        duration
-+            .get_or_init(|| {
-+                DB_METRICS.page_cache_ensure_local_time.with_label_values(
-+                    &metrics.database,
-+                    &metrics.replica,
-+                    object.as_str(),
-+                    outcome.as_str(),
-+                )
-+            })
-+            .observe(nanos as f64 / 1e9);
-+
-+        if let EnsureLocalOutcome::Promoted { bytes } = outcome {
-+            self.promoted_bytes
-+                .get_or_init(|| {
-+                    DB_METRICS.page_cache_ensure_local_bytes.with_label_values(
-+                        &metrics.database,
-+                        &metrics.replica,
-+                        object.as_str(),
-+                    )
-+                })
-+                .inc_by(bytes);
-+        }
-+    }
-+}
-+
- impl PageCacheMetrics {
-     fn object_metrics(&self, object: ObjectType) -> &ObjectCacheMetrics {
-         match object {
-@@ -177,6 +222,10 @@ impl PageCacheMetrics {
-             OperationMetrics::Reclamation { nanos, success } => {
-                 self.reclamation.record(stats, nanos, success);
-             }
-+            OperationMetrics::EnsureLocal { object, outcome, nanos } => self
-+                .object_metrics(object)
-+                .ensure_local
-+                .record(stats, object, outcome, nanos),
-         }
-     }
- }
-```
-
-**File**: `crates/datastore/src/error.rs` (modified, +1/-0)
-```diff
-@@ -74,6 +74,7 @@ impl DatastoreError {
-                         BlobError::MemoryLimitExceeded(error) => Some(error.as_ref()),
-                         _ => None,
-                     },
-+                    table::TableError::Storage(_) => None,
-                 }
-             }
-             _ => None,
-```
-
-**File**: `crates/datastore/src/locking_tx_datastore/committed_state.rs` (modified, +73/-11)
-```diff
-@@ -55,6 +55,7 @@ use spacetimedb_schema::{
-     table_name::TableName,
- };
- use spacetimedb_table::{
-+    blob_store::BlobHash,
-     indexes::{RowPointer, SquashedOffset},
-     table::{self, PreparedBlobRelease, PreparedEvictionPolicy, ReadEviction, RowRef, Table, TableAndIndex},
-     tiered::{BlobHandle, BlobSet, EvictionPolicy, PreparedCommit, TieredDatabaseStorage},
-@@ -641,6 +642,18 @@ impl CommittedState {
-             }
-         }
- 
-+        // Collect tables for which the cache policy is about to be changed.
-+        // For those, we'll need to collect blob references.
-+        let policy_tables: IntSet<TableId> = tx_state
-+            .pending_schema_changes
-+            .iter()
-+            .filter_map(|change| match change {
-+                PendingSchemaChange::TableAlterCachePolicy(id, _) => Some(*id),
-+                _ => None,
-+            })
-+            .collect();
-+        let mut blob_ref_changes = BTreeMap::new();
-+
-         // Prepare per-table deletions and insertions.
-         for TxTable {
-             id: table_id,
-@@ -663,20 +676,47 @@ impl CommittedState {
-                 Some(tx_delete_table) => Either::Left(tx_delete_table.iter()),
-                 None => Either::Right(iter::empty()),
-             };
-+            let should_collect_blob_refs = policy_tables.contains(&table_id)
-+                // Interestingly, we allow cache policy changes on event tables,
-+                // even though they have no effect because we only emit the
-+                // changes. We don't need to collect blob refs, though.
-+                && !commit_table.get_schema().is_event;
-+            let mut inserted_refs = Vec::new();
-             let inserts = match maybe_inserts {
--                Some(tx_insert_table) => Either::Left(
--                    tx_insert_table
--                        .scan_rows(&tx_state.blob_store)
--                        .map(|row| row.map(|row| commit_table.prepare_insert(row))),
--                ),
-+                Some(tx_insert_table) => Either::Left(tx_insert_table.scan_rows(&tx_state.blob_store).map(|row| {
-+                    row.map(|row| {
-+                        if should_collect_blob_refs {
-+                            row.for_each_blob_ref(|hash| inserted_refs.push(hash));
-+                        }
-+                        commit_table.prepare_insert(row)
-+                    })
-+                })),
-                 None => Either::Right(iter::empty()),
-             };
- 
--            let commit = commit_table.prepare_commit(self.storage.blobs(), deletes, inserts)?;
-+            let commit = if should_collect_blob_refs {
-+                let mut deleted_refs = Vec::new();
-+                let commit = commit_table.prepare_commit_with_blob_refs(
-+                    self.storage.blobs(),
-+                    deletes,
-+                    inserts,
-+                    Some(&mut deleted_refs),
-+                )?;
-+                blob_ref_changes.insert(
-+                    table_id,
-+                    BlobRefChanges {
-+                        deleted: deleted_refs,
-+                        inserted: inserted_refs,
-+                    },
-+                );
-+                commit
-+            } else {
-+                commit_table.prepare_commit(self.storage.blobs(), deletes, inserts)?
-+            };
-             prepared.insert(table_id, commit);
-         }
- 
--        prepared.policy_changes = self.prepare_cache_policy_changes(tx_state)?;
-+        prepared.policy_changes = self.prepare_cache_policy_changes(tx_state, &blob_ref_changes)?;
- 
-         Ok(prepared)
-     }
-@@ -686,7 +726,11 @@ impl CommittedState {
-     /// rows have changed. Preparation leaves page ownership and blob pin counts
-     /// unchanged, so failure needs no reverse conversion: dropping the plans
-     /// releases their temporary pins, and rollback restores the policy metadata.
--    fn prepare_cache_policy_changes(&self, tx_state: &TxState) -> Result<BTreeMap<TableId, PreparedEvictionPolicy>> {
-+    fn prepare_cache_policy_changes(
-+        &self,
-+        tx_state: &TxState,
-+        blob_ref_changes: &BTreeMap<TableId, BlobRefChanges>,
-+    ) -> Result<BTreeMap<TableId, PreparedEvictionPolicy>> {
-         let mut changes = BTreeMap::new();
-         for change in &tx_state.pending_schema_changes {
-             let PendingSchemaChange::TableAlterCachePolicy(table_id, _) = change else {
-@@ -702,7 +746,15 @@ impl CommittedState {
-                 continue;
-             };
-             let policy = self.page_eviction_policy(table.get_schema());
--            entry.insert(table.prepare_eviction_policy(self.storage.blobs(), policy)?);
-+            let delta = blob_ref_changes.get(table_id);
-+            let deleted = delta.map(|delta| delta.deleted.as_slice()).unwrap_or_default();
-+            let inserted = delta.map(|delta| delta.inserted.as_slice()).unwrap_or_default();
-+            entry.insert(table.prepare_eviction_policy_with_blob_refs(
-+                self.storage.blobs(),
-+
-```
-
-**File**: `crates/datastore/src/locking_tx_datastore/datastore.rs` (modified, +159/-2)
-```diff
-@@ -3737,8 +3737,16 @@ pub(crate) mod tests {
- 
-     #[test]
-     fn dropped_tables_release_repeated_blob_references_with_their_own_policy() -> ResultTest<()> {
--        for dropped_policy in [TableCachePolicy::RequiredInMemory, TableCachePolicy::NoRequirement] {
--            for retained_policy in [TableCachePolicy::RequiredInMemory, TableCachePolicy::NoRequirement] {
-+        for dropped_policy in [
-+            TableCachePolicy::RequiredInMemory,
-+            TableCachePolicy::RequiredOnDisk,
-+            TableCachePolicy::NoRequirement,
-+        ] {
-+            for retained_policy in [
-+                TableCachePolicy::RequiredInMemory,
-+                TableCachePolicy::RequiredOnDisk,
-+                TableCachePolicy::NoRequirement,
-+            ] {
-                 let datastore = get_datastore()?;
-                 let mut tx = begin_mut_tx(&datastore);
-                 let baseline_bytes = tx.committed_state_write_lock.storage.resident_bytes_used_by_blobs();
-@@ -5299,6 +5307,155 @@ pub(crate) mod tests {
- 
-         Ok(())
-     }
-+
-+    proptest::proptest! {
-+        #![proptest_config(proptest::test_runner::Config::with_cases(32))]
-+
-+        #[test]
-+        fn policy_blob_refs_follow_commit_row_changes(
-+            old in 0usize..3,
-+            step in 1usize..3,
-+            removed in proptest::collection::vec(proptest::prelude::any::<bool>(), 1..6),
-+            inserted_count in 0u64..6,
-+            revert_policy in proptest::prelude::any::<bool>(),
-+        ) {
-+            let policies = [
-+                TableCachePolicy::RequiredInMemory,
-+                TableCachePolicy::RequiredOnDisk,
-+                TableCachePolicy::NoRequirement,
-+            ];
-+            let config = TieredStorageConfig::new_for_test();
-+            let local_budget = config.local_store.budget.clone();
-+            let datastore = Locking::bootstrap(Identity::ZERO, config).unwrap();
-+            let mut tx = begin_mut_tx(&datastore);
-+            let mut schema = TableSchema::from_product_type([
-+                AlgebraicType::U64, AlgebraicType::String, AlgebraicType::String,
-+            ].into());
-+            schema.cache_policy = policies[old];
-+            let id = datastore.create_table_mut_tx(&mut tx, schema).unwrap();
-+            let value = "shared".repeat(512);
-+            let hash = BlobHash::hash_from_bytes(value.as_bytes());
-+            let inserted_value = "inserted".repeat(512);
-+            let inserted_hash = BlobHash::hash_from_bytes(inserted_value.as_bytes());
-+            let rows: Vec<_> = removed.iter().enumerate()
-+                .map(|(n, _)| product![n as u64, value.clone(), value.clone()]).collect();
-+            for row in &rows {
-+                insert(&datastore, &mut tx, id, row).unwrap();
-+            }
-+            commit(&datastore, tx).unwrap();
-+
-+            // Policy and row changes share one transaction; source hashes are already stored.
-+            let mut tx = begin_mut_tx(&datastore);
-+            tx.alter_table_cache_policy(id, policies[(old + step) % policies.len()]).unwrap();
-+            if revert_policy {
-+                tx.alter_table_cache_policy(id, policies[old]).unwrap();
-+            }
-+            let mut expected: Vec<_> = rows.iter().zip(&removed)
-+                .filter_map(|(row, remove)| (!remove).then_some(row.clone())).collect();
-+            for (row, remove) in rows.iter().zip(&removed) {
-+                if *remove {
-+                    assert!(tx.delete_by_row_value(id, row).unwrap());
-+                }
-+            }
-+            for n in 0..inserted_count {
-+                let row = product![n + removed.len() as u64, inserted_value.clone(), value.clone()];
-+                insert(&datastore, &mut tx, id, &row).unwrap();
-+                expected.push(row);
-+            }
-+            commit(&datastore, tx).unwrap();
-+
-+            // Every surviving field contributes a reference, even when content is shared.
-+            let mut tx = begin_mut_tx(&datastore);
-+            let mut actual = all_rows(&datastore, &tx, id);
-+            actual.sort();
-+            expected.sort();
-+            proptest::prop_assert_eq!(&actual, &expected);
-+            let blobs = tx.committed_state_write_lock.storage.blobs();
-+            let surviving_refs = removed.iter().filter(|remove| !**remove).count() * 2;
-+            proptest::prop_assert_eq!(blobs.uses(hash.into()).unwrap_or_default(), surviving_refs + inserted_count as usize);
-+            proptest::prop_assert_eq!(blobs.uses(inserted_hash.into()).unwrap_or_default(), inserted_count as usize);
-+
-+            // Dropping the last table must release every permanent pin and backing owner.
-+            tx.drop_table(id).unwrap();
-+            commit(&datastore, tx).unwrap();
-+            proptest::prop_assert_eq!(local_budget.usage().accounted_bytes, 0);
-+        }
-+    }
-+
-+    #[test]
-+    fn policy_blob_refs_exclude_event_inserts() -> ResultTest<()> {
-+        let datastore = get_datastor
-```
-
-**File**: `crates/datastore/src/locking_tx_datastore/replay.rs` (modified, +10/-2)
-```diff
-@@ -1532,8 +1532,16 @@ mod tests {
-             Ok(())
-         }
- 
--        for dropped_policy in [TableCachePolicy::RequiredInMemory, TableCachePolicy::NoRequirement] {
--            for retained_policy in [TableCachePolicy::RequiredInMemory, TableCachePolicy::NoRequirement] {
-+        for dropped_policy in [
-+            TableCachePolicy::RequiredInMemory,
-+            TableCachePolicy::RequiredOnDisk,
-+            TableCachePolicy::NoRequirement,
-+        ] {
-+            for retained_policy in [
-+                TableCachePolicy::RequiredInMemory,
-+                TableCachePolicy::RequiredOnDisk,
-+                TableCachePolicy::NoRequirement,
-+            ] {
-                 go(dropped_policy, retained_policy)?;
-             }
-         }
-```
-
-**File**: `crates/snapshot/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -1712,7 +1712,7 @@ mod tests {
-                 schema.into(),
-                 SquashedOffset::COMMITTED_STATE,
-                 storage.pages().clone(),
--                EvictionPolicy::Evictable,
-+                EvictionPolicy::Memory,
-             )
-         });
-         tables[0].insert(storage.blobs(), &product![11_u64])?;
-```
-
----
-
-### Incident Patch 2: `d3a205e0` (2026-11-30)
-**Commit Message**: Block the eMudhra roots only in the dev shell's CA bundle, so that `nix develop` uses the binary cache again (#6726)
-
-# Disclaimer: AI Usage
-
-- Code changes are generated by AI.
-- I reviewed all changes.
-- The commit and its message are generated by AI.
-- Pull request description is written mostly by AI, but I rewrote and
-shortened some stuff.
+### Incident Patch 1: `68321132` (2026-12-01)
+**Commit Message**: fix(primitives): report ColList heap usage in bytes (#6638)
 
 # Description of Changes
 
-The repo's flake blocks two root CAs through an overlay of nixpkgs'
-`cacert` since #6366. Through that the store path of every package that
-depends on `cacert` is changed. Therefore cache.nixos.org holds none of
-them, and `nix develop` builds 211 derivations from source, which takes
-hours.
+`MemoryUsage::heap_usage` reports heap memory in bytes, but the
+`ColList` implementation returned the element capacity of its backing
+`ColListVec`. Heap-backed lists were accounted at roughly a quarter of
+their real footprint and the two-slot length/capacity header was not
+counted at all. `ColList` is used as a hash key for index column sets,
+so the wrong figure feeds memory accounting for those structures.
 
-This PR blocks the two roots in a `cacert` of the dev shell's own, which
-`SSL_CERT_FILE` and `NIX_SSL_CERT_FILE` name, as before, and leaves
-nixpkgs' `cacert` as it is. `nix develop` then builds 34 derivations and
-fetches the rest from the binary cache.
+The implementation now returns the full allocation size, `(capacity + 2)
+* size_of::<u16>()`, matching the `[u16; capacity + 2]` layout in
+`ColListVec::layout`. Inline lists still report zero.
 
-What the narrowing keeps and what it gives up:
+No issue is linked. The defect was found by reading
+`crates/primitives/src/col_list.rs`.
 
-- The dev shell's tools, and Nix's downloads within the dev shell, use
-the filtered bundle, as before.
+# API and ABI breaking changes
 
-- None of the 120 store paths that the dev shell fetches references
-nixpkgs' unfiltered `cacert`, so no tool in the dev shell ha
+None. `heap_usage` keeps its signature and now measures bytes as its
+trait contract requires. No public API, on-disk format, or wire format
+changes.
 
-**File**: `flake.nix` (modified, +11/-9)
+# Rollback safety impact
+
+n/a. The change only corrects an observability metric. It introduces no
+new writes to ControlDB tables, reducers, or persistent formats.
+
+# Expected complexity level and risk
+
+1. One trait implementation and o
+
+**File**: `crates/primitives/src/col_list.rs` (modified, +23/-1)
 ```diff
-@@ -22,18 +22,20 @@
-           inherit system;
-           overlays = [
-             (import rust-overlay)
--            (final: prev: {
--              cacert = prev.cacert.override {
--                # Block both roots because the compromised eMudhra intermediate CAs
--                # can chain to either emSign's root or Comodo's AAA root.
--                blacklist = [ "emSign ECC Root CA - G3" "Comodo AAA Services root" ];
--              };
--            })
-           ];
-         };
+@@ -283,7 +283,11 @@ impl spacetimedb_memory_usage::MemoryUsage for ColList {
+     fn heap_usage(&self) -> usize {
+         match self.as_inline() {
+             Ok(_) => 0,
+-            Err(heap) => heap.capacity() as usize,
++            Err(heap) => {
++                // `ColListVec` allocates a u16 length, a u16 capacity and `capacity` elements.
++                // `MemoryUsage` measures bytes, so count allocation slots rather than elements.
++                (usize::from(heap.capacity()) + 2) * size_of::<u16>()
++            }
+         }
+     }
+ }
+@@ -742,6 +746,24 @@ mod tests {
+         list.iter().any(|y| y == *x)
+     }
  
-         inherit (pkgs) lib;
- 
-+        # Block both roots because the compromised eMudhra intermediate CAs
-+        # can chain to either emSign's root or Comodo's AAA root.
-+        # Only the dev shell's CA bundle blocks them: an overlay of nixpkgs' `cacert` would change
-+        # the store path of every package that depends on it, which the binary cache then lacks,
-+        # so that Nix would build them all from source.
-+        filteredCacert = pkgs.cacert.override {
-+          blacklist = [ "emSign ECC Root CA - G3" "Comodo AAA Services root" ];
-+        };
++    #[test]
++    #[cfg(feature = "memory-usage")]
++    fn heap_usage_counts_allocation_bytes() {
++        use spacetimedb_memory_usage::MemoryUsage;
 +
-         # Inject git commit in an env var around the build so that we can embed it in the binary
-         # without calling into `git` during our build.
-         # Note that `self.rev` is not set for builds with a dirty worktree, in which case we instead use `self.dirtyRev`.
-@@ -193,8 +195,8 @@
-             #                   from src/pac.c:1:
-             CFLAGS = "-O";
-             # Make development tools and Nix downloads use the filtered CA bundle.
--            SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
--            NIX_SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
-+            SSL_CERT_FILE = "${filteredCacert}/etc/ssl/certs/ca-bundle.crt";
-+            NIX_SSL_CERT_FILE = "${filteredCacert}/etc/ssl/certs/ca-bundle.crt";
++        let mut list = ColList::new(ColId(0));
++        assert!(list.is_inline());
++        assert_eq!(list.heap_usage(), 0);
++
++        // A column at the inline cutoff forces a heap allocation with capacity 2 * (1 + 1).
++        list.push(ColId(ColList::FIRST_HEAP_COL_U16));
++        assert!(!list.is_inline());
++        assert_eq!(list.len(), 2);
++
++        // The allocation is `[u16; capacity + 2]`: a length, a capacity and 4 element slots.
++        assert_eq!(list.heap_usage(), 12);
++    }
++
+     proptest! {
+         #![proptest_config(ProptestConfig::with_cases(if cfg!(miri) { 8 } else { 2048 }))]
  
-             packages = [
-               rustStable
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6741** (closed): [DO NOT MERGE] Test staging runners (Linux vm48 / Windows vm38) (@bfops)
 - **PR #6726** (2026-11-30): Block the eMudhra roots only in the dev shell's CA bundle, so that `nix develop` uses the binary cache again (@tamaro-skaljic)
 - **PR #6714** (2026-11-30): Bump versions to 2.17.0 (@rekhoff)
 - **PR #6710** (closed): Let pnpm run the bun package's install script in the bun-ts template (@krisajenkins)
+- **PR #6709** (2026-12-01): Stop 'spacetime init' copying a broken generate script into TypeScript projects (@krisajenkins)
 - **PR #6707** (closed): Block the eMudhra roots only in the dev shell's CA bundle, so that `nix develop` uses the binary cache again (@tamaro-skaljic)
-- **PR #6693** (2026-11-26): Upgrade Wasmtime from 39 to 48.0.7 (@cloutiertyler)
-- **PR #6690** (2026-11-25): Update dependencies to clear Dependabot alerts and make pnpm the only package manager (@cloutiertyler)
 
 ---
 
@@ -1354,31 +946,53 @@ nixpkgs' unfiltered `cacert`, so no tool in the dev shell ha
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Local tier pinning
+## X. primitives): report ColList heap usage in bytes
 
 **RULE**:
-When implementing operations in `crates/bench/benches/special.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/primitives/src/col_list.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9a0c0f02`: Local tier pinning. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `68321132`: primitives): report ColList heap usage in bytes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/bench/benches/special.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/primitives/src/col_list.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        EvictionPolicy::Never,
+            Err(heap) => {
+                // `ColListVec` allocates a u16 length, a u16 capacity and `capacity` elements.
+                // `MemoryUsage` measures bytes, so count allocation slots rather than elements.
+                (usize::from(heap.capacity()) + 2) * size_of::<u16>()
+            }
+    #[test]
+    #[cfg(feature = "memory-usage")]
+    fn heap_usage_counts_allocation_bytes() {
+        use spacetimedb_memory_usage::MemoryUsage;
+
+        let mut list = ColList::new(ColId(0));
+        assert!(list.is_inline());
+        assert_eq!(list.heap_usage(), 0);
+
+        // A column at the inline cutoff forces a heap allocation with capacity 2 * (1 + 1).
+        list.push(ColId(ColList::FIRST_HEAP_COL_U16));
+        assert!(!list.is_inline());
+        assert_eq!(list.len(), 2);
+
+        // The allocation is `[u16; capacity + 2]`: a length, a capacity and 4 element slots.
+        assert_eq!(list.heap_usage(), 12);
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        EvictionPolicy::NeverEvict,
+            Err(heap) => heap.capacity() as usize,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9a0c0f02` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `68321132` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

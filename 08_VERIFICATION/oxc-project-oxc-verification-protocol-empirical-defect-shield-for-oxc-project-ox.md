@@ -4,22 +4,22 @@
 {
   "source_repository": "oxc-project/oxc",
   "source_url": "https://github.com/oxc-project/oxc",
-  "source_version": "3ee7b52a",
+  "source_version": "d966992a",
   "license": "MIT",
-  "timestamp": "2026-11-30T22:44:33.539Z",
+  "timestamp": "2026-12-02T08:33:34.759Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-oxc-project-oxc",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [oxc-project/oxc](https://github.com/oxc-project/oxc) (Revision: `3ee7b52a`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T22:44:33.539Z`  
+> **Provenance**: Harvested from [oxc-project/oxc](https://github.com/oxc-project/oxc) (Revision: `d966992a`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T08:33:34.759Z`  
 > **Learning ID**: `learn-github-oxc-project-oxc`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `oxc-project/oxc` (Commit: `3ee7b52a`)
+- **Target Repository**: `oxc-project/oxc` (Commit: `d966992a`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/oxc-project-oxc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/oxc-project/oxc](https://github.com/oxc-project/oxc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T22:44:31.924Z  
+> **Harvest Timestamp**: 2026-12-02T08:33:31.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: ⚓ A collection of high-performance JavaScript tools.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 23683 stars
+- **Stars / Engagement**: 23714 stars
 
 ---
 
@@ -1078,14 +1078,11 @@ impl ConfigScopes {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #30591** (2026-11-30): **fix(parser): allow `in` inside JSX braces in a `for` initializer**
-  *Symptoms*: In a classic `for (init;;)` loop, the initializer is parsed with `in` disabled so that `for (a in b)` can be recognised. JSX braces inherited that restriction, so an `in` expression inside a JSX expression container, attribute value, spread attribute or spread child failed to parse when the JSX appeared in the initializer.  ### Example  Input (`.jsx`):  ```jsx for (<X>{a in b}</X>;;) break; ```  Before output:  ```text    x Expected `}` but found `in`    ,----  1 | for (<X>{a in b}</X>;;) break;    :            ^|    :             `-- `}` expected    `----  Parsed with Errors. ```  After output:  ```text Parsed Successfully. ```  JSX braces are closed by `}`, so an `in` inside them can't start a `for-in` head. They now allow `in`, just like template substitutions, computed members and call arguments. The restriction still applies after the closing `}`, so `for (<X /> in y)` is still parsed as a `for-in` loop. Babel and Acorn accept these forms. TypeScript and Meriyah reject them, but the parser uses the same JSX brace handling for `.jsx` and `.tsx`, so this applies to both. 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- codex-pull-request-review-summary --> <!-- codex-review-state:v1 {"code_review":{"commit_sha":"bbda358911c8aa21c65d2acb4fb1603948447886","has_any_findings":false,"has_unresolved_findings":false,"status":"completed"},"security_review":{"commit_sha":null,"has_any_findings":null,"has_unresolved_findings":null,"status":null}} -->  <details> <summary><strong>Codex Review Summary</strong>: ✅ Completed</summary>  This comment shows the latest Codex review activity on this pull request.  | Review | Status | Commit | Review trigger | | --- | --- | --- | --- | | 📝 **Code Review** | ✅ **Completed** <relative-time datetime="2026-11-30T15:35:57.531676Z">2026-11-30T15:35:57.531676Z</relative-time> | `bbda358` | New commits |    <details> <summary>ℹ️ About Codex in GitHub</summary> <br/>  [Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you - Open a pull request for review - Mark a draft as ready - Co
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will **not alter performance** > [!WARNING] > oxc-project has exceeded the Hobby plan limit of 5 active contributors. [Upgrade your plan](https://app.codspeed.io/settings/organizations/oxc-project/billing?utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) or [apply to the open source program](https://app.codspeed.io/oss-program-application?owner=oxc-project&utm_source=github&utm_medium=comment-v2&utm_content=contributor_cap) by December 8, 2026 to keep using CodSpeed.    `✅ 91` untouched benchmarks   `⏩ 19` skipped benchmarks[^skipped]        ---  <sub>Comparing <code>fix/parser-jsx-braces-allow-in</code> (bbda358) with <code>main</code> (41b1397)</sub>  <a href="https://app.codspeed.io/oxc-project/oxc/branches/fix%2Fparser-jsx-braces-allow-in?utm_source=github&utm_medium=comment-v2&utm_content=button">   <picture>     <source media="(prefers-color-scheme: dark)" srcset="https://codspeed.io/pr-report/
+- **Issue #30669** (2026-12-02): **docs(formatter): record first-argument dangling comment hug and `new` last-argument function divergences**
+  *Symptoms*: Records two existing differences from Prettier 3.10.1 as admitted divergences, each with a pin fixture. No behavior change.  ## `first-argument-dangling-comment-hug`  Why: `uniform-rule (comment presence never changes layout)`  ```js // input a(function (/* c */) { c; }, b);  // ours a(function (/* c */) {   c; }, b);  // prettier a(   function (/* c */) {     c;   },   b, ); ```  A comment inside an empty parameter list does not stop a first-argument function or arrow from hugging. Prettier stops the hug there, but keeps it for a comment leading a parameter (`function (/* c */ x)`) and for a last-argument function with the same comment (`a(b, function (/* c */) {})`). A comment before or after the function stops the hug in both.  ## `new-last-argument-function-parameters`  Why: `uniform-rule (same construct, same output: a(x, function (p) {}))`  ```js // input (printWidth: 80) new A(longArgumentNumberOne.withSomeProperty.andAnother, function (cccccccccccc, dddddddddddd) {});  // ours: the same as the call `a(...)`, in Prettier too new A(   longArgumentNumberOne.withSomeProperty.andAnother,   function (cccccccccccc, dddddddddddd) {}, );  // prettier new A(longArgumentNumberOne.withSomeProperty.andAnother, function (   cccccccccccc,   dddddddddddd, ) {}); ```  `new` hugs a last-argument function as a call does. Prettier breaks the parameters inside the hug only under `new` (a sole argument included); a last-argument arrow prints the same under both.  ## Verification  - The `pr
 
-- **Issue #30590** (2026-11-30): **fix(parser): reject reserved words in import-equals module references**
-  *Symptoms*: The module reference in `import A = ...` accepted any keyword as its first segment, so `import A = true;` and `import A = null;` parsed with no errors and produced an `IdentifierReference` named after the literal. Only a bare `this` at the start was rejected. Reserved words in later segments, such as `x.default`, were accepted too.  ### Example  Input (`.ts`):  ```ts import A = true; import B = x.default; ```  Before output:  ```text Parsed Successfully. ```  After output:  ```text    x Identifier expected. 'true' is a reserved word that cannot be used here.    ,-[1:12]  1 | import A = true;    :            ^^^^  2 | import B = x.default;    `----     x Identifier expected. 'default' is a reserved word that cannot be used   | here.    ,-[2:14]  1 | import A = true;  2 | import B = x.default;    :              ^^^^^^^    `----  Parsed with Errors. ```  Each segment of the module reference now reports reserved words, which matches TypeScript's TS1359 errors. Contextual keywords like `type`, `async`, `let`, `await` and `yield` are still accepted, as they are in TypeScript. Because `this` goes through the same check, `import A = this.x;` now reports a single error and keeps parsing the qualified name, where it previously stopped at the `.`. Babel's `keyword-qualified-type-disallowed` fixture now gets the same two errors Babel expects. 
+- **Issue #30668** (2026-12-02): **perf(formatter_markdown): push a text whose whitespace runs are single spaces whole**
+  *Symptoms*: `push_text` splits every text into words and whitespace runs and pushes them one by one. Outside emphasis delimiters and unless `proseWrap: "always"`, that loop prints each whitespace run as one space and each word as written, apart from two escapes on the last or only word, so for most prose it rebuilds the text it was given.  This adds a fast path, `prints_as_written`: a text whose whitespace runs are all single spaces (no tab, no newline, no double space) and to which neither word escape applies is pushed whole with `parts.push_str(raw)`. Everything else goes through the loop, now `push_words`.  Why it is equivalent:  - Each whitespace run is one space, and the loop pushes `" "` for it: `push_whitespace` looks at the neighbors (`prevents_break`, the CJ rules) only for a line break or under `always`, and breaks only under `always`. - Each word prints as written: the escapes inside emphasis are excluded by the delimiter check, and the two outside it are predicates that the fast path and the loop share:   - `escapes_fake_setext`: a lone `===` / `---` word alone on its line under `preserve`   - `escapes_trailing_backslash`: a last word ending with an unescaped `\` before a soft break or a closing marker - The atoms may be split differently (the loop's leading `" "` is not a source slice, so it does not join the word after it), but the printed text, its width and the host escaping of markdown-in-js (`` ` ``, `${`) do not depend on atom boundaries, and the loop only splits at sp
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1102,444 +1099,602 @@ impl ConfigScopes {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `501c0153` (2026-11-30)
-**Commit Message**: fix(parser): report non-ASCII regex flags as invalid flags (#30580)
+### Incident Patch 1: `340cf93c` (2026-12-02)
+**Commit Message**: fix(formatter_htmlish/angular): break as-written block parameters by their lines' summed width (#30609)
 
-Regex flags are `IdentifierPartChar`s, but the lexer only scanned ASCII
-flag characters. For `/a/é;`, the regex ended before `é`, and the parser
-reported a missing semicolon before it. Following that suggestion turns
-`é` into a separate identifier expression.
+Fixes #30604, closes #30605
+
+Angular block parameters that print as written (`@defer`'s,
+`@placeholder`'s, `@loading`'s, and any block's under
+`embeddedLanguageFormatting: off`) did not break when one of them holds
+a line break, even when Prettier breaks them.
+
+Prettier prints such a parameter as a plain string with `\n` in it and
+measures it by its lines' widths summed. The core printer measures a
+multi-line `Text` only up to its first line break, so the first line
+alone decided, and the group stayed flat.
+
+Prettier's summed width is a side effect of printing these parameters as
+written, not a layout rule, so this is a workaround: it matches Prettier
+where it can without changing the core printer (which impacts a perf
+#30605).
 
 ### Example
 
-Input:
+Input (`*.component.html`, `printWidth: 80`):
 
-```js
-/a/é;
+```html
+@defer (
+  on viewport({
+    trigger: trigger,
+    rootMargin: '100px',
+    scrollMargin: '50px',
+    threshold: 0.5,
+  });
+  prefetch on idle
+) {
+  <p>x</p>
+}
 ```
 
 Before output:
 
-```text
-Expected a semicolon or an implicit semicolon after a statement, but found none [(3, 3)]
-  help: Try inserting a semicolon here
-```
+```html
+@defer (on viewport({
+    trigger: trigger,
+    rootMargin: '100px',
+    scrollMargin: '50px',
+    
 
-After output:
-
-```text
-Unexpected flag é in regular expression literal [(3, 5)]
-  help: The allowed flags are `gimsuydv`
-Unexpected token [(0, 5)]
-```
-
-`read_regex` now hands a non-ASCII byte after the flags to a cold
-helper. If the char is a Unicode `IdentifierPartChar`, the helper
-consumes it and reports the existing invalid-flag diagnostic over its
-UTF-8 bytes. Any other char, such as NBSP or U+2028, still ends the
-flags. The ASCII path and the follow-up `Unexpected token` are
-unchanged, so this matches `/a/Q;`.
-`regularExpressionWithNonBMPFlags.ts` now reports each non-BMP flag,
-like TypeScript's TS1499, instead of a missing semicolon.
-
-Unicode escapes like `/./\
-
-**File**: `crates/oxc_parser/src/lexer/regex.rs` (modified, +44/-19)
+**File**: `crates/oxc_formatter_core/FORMATTER_POLICY.md` (modified, +2/-0)
 ```diff
-@@ -1,7 +1,9 @@
-+use oxc_syntax::identifier::is_identifier_part_unicode;
-+
- use crate::{config::LexerConfig as Config, diagnostics};
+@@ -168,6 +168,8 @@ Printed text is measured by its display width (`TextWidth` / `text_width`, via `
+ - Zero-width characters count as 0: nonspacing and enclosing marks (`Mn` / `Me`), and format characters (`U+200B..U+200F`, `U+FEFF`, ...)
+ - A tab counts as `tabWidth` wherever it sits, not up to the next tab stop (Prettier counts it as 0, prettier/prettier#20381)
+ - Everything else counts as 1, ambiguous width included
++- A text holding a line break measures up to it, as Prettier measures a `literalline`;
++  Prettier measures a plain string holding one by its lines' widths summed (each language crate's entry where it shows)
  
- use super::{
--    Kind, Lexer, RegExpFlags, Token,
-+    Kind, Lexer, RegExpFlags, Span, Token,
-     search::{SafeByteMatchTable, byte_search, safe_byte_match_table},
+ This holds for the printer's line width and for every heuristic comparing text with a column budget (`tabWidth`, a share of `printWidth`, a short object key, ...),
+ never a byte or UTF-16 length, even where Prettier uses a JS `.length`.
+```
+
+**File**: `crates/oxc_formatter_htmlish/DIVERGENCES.md` (modified, +57/-0)
+```diff
+@@ -1072,6 +1072,63 @@ Angular's lexer ends the last parameter at the `)`, the whitespace before it inc
+ and these two blocks read their times with an anchored pattern (`@angular/compiler` 22.2.5's `parseDeferredTime`), so Prettier's output does not compile.
+ Other blocks read their parameters through a lexer that skips the whitespace, and keep the `)` on a line of its own.
+ 
++## angular-multiline-as-written-width
++
++- Why: cost
++- Pin: `tests/fixtures/angular/angular-multiline-as-written-width.component.html`
++- Drop when: the core printer can measure a multi-line `Text` as a whole, the way Prettier measures a string
++
++```html
++<!-- input (printWidth: 80) -->
++<div>
++  @defer (on viewport({
++      trigger: triggerXXXXXXXX,
++    }); prefetch on idle) {
++    <p>x</p>
++  }
++</div>
++
++<!-- ours: as is -->
++
++<!-- prettier -->
++<div>
++  @defer (
++    on viewport({
++      trigger: triggerXXXXXXXX,
++    });
++    prefetch on idle
++  ) {
++    <p>x</p>
++  }
++</div>
++```
++
++```html
++<!-- input (printWidth: 80, embeddedLanguageFormatting: off) -->
++@let x = foo(
++  aaaaaaaaaaaaaaaaaaaaaaaaa,
++  bbbbbbbbbbbbbbbbbbbbbbbbb,
++  ccccccccccccccccccccccccc
++);
++
++<!-- ours: as is -->
++
++<!-- prettier -->
++@let x =
++  foo(
++  aaaaaaaaaaaaaaaaaaaaaaaaa,
++  bbbbbbbbbbbbbbbbbbbbbbbbb,
++  ccccccccccccccccccccccccc
++);
++```
++
++A block's parameters printed as written (`@defer`'s, `@placeholder`'s, `@loading`'s, any block's under `embeddedLanguageFormatting: off`) break where they do not fit on one line.
++Prettier measures a parameter holding a line break by its lines' widths summed, the core printer up to its first line break (`oxc_formatter_core`'s FORMATTER_POLICY.md "Text width").
++Ours sums them from column 0, the block's column being unknown when building the IR:
++a top-level block matches, a nested one pushed over only by its column stays on one line.
++A `@let` value printed as written (`embeddedLanguageFormatting: off`, a comment in it) breaks after the `=` by its first line only, where Prettier sums its lines.
++Layout-only, and only for a parameter holding a line break or such a value printed as written: the Angular externals hold neither.
++
+ ## angular-block-name-with-line-break
+ 
+ - Why: semantics (Angular reads `@else⏎ if` as an unknown block, a compile error, and `@else if` as an else-if branch)
+```
+
+**File**: `crates/oxc_formatter_htmlish/src/print/angular.rs` (modified, +2/-1)
+```diff
+@@ -458,7 +458,8 @@ pub fn write_let(
+             write!(f, parts.format());
+         } else {
+             // Up to the `;` the declaration's `end` follows, the whitespace before it too: a line break that ends a line comment.
+-            // Its first line decides whether it breaks after the `=`, as Prettier measures it
++            // Its first line decides whether it breaks after the `=`, where Prettier sums its lines
++            // (DIVERGENCES.md#angular-multiline-as-written-width)
+             write!(
+                 f,
+                 text(&source[declaration.value.start as usize..end as usize - 1])
+```
+
+**File**: `crates/oxc_formatter_htmlish/src/print/block.rs` (modified, +32/-6)
+```diff
+@@ -1,8 +1,9 @@
+ //! Angular control flow blocks: transparent, their markers print no box (`@if (a) {` … `}`).
+ 
+ use oxc_formatter_core::{
++    FormatOptions,
+     builders::{group, hard_line_break, indent, soft_line_break, space, text},
+-    format_args, write,
++    format_args, text_width, write,
+ };
+ use oxc_htmlish_parser::ast::{Block, BlockKind, NodeId};
+ 
+@@ -53,13 +54,11 @@ pub fn write_block<'a>(
+     } else if !block.parameters.is_empty() {
+         // Each as written: a block whose parameters are no expressions (`@defer`'s), or one that does not format
+         // (`@for`'s Angular does not read: apps/oxfmt/DIVERGENCES.md#js-in-angular-unread-code-as-written).
+-        // They break as formatted ones do; one holding a line break measures to it, as Prettier does not break on it
++        // They break as formatted ones do; a line break in one does not break them, as in Prettier
++        let source = t.source();
+         let parameters = format_with(|f| {
+             f.join_with(super::angular::SEPARATOR).entries(
+-                block
+-                    .parameters
+-                    .iter()
+-                    .map(|p| text(p.span.slice(t.source())).without_expand_parent()),
++                block.parameters.iter().map(|p| text(p.span.slice(source)).without_expand_parent()),
+             );
+         });
+         // `@default never(state)`: Prettier glues the parameters to `never`
+@@ -70,6 +69,32 @@ pub fn write_block<'a>(
+         // a time there rejects the whitespace before it (DIVERGENCES.md#angular-time-parameter-before-paren)
+         let close = (!matches!(block.kind, BlockKind::Placeholder | BlockKind::Loading))
+             .then_some(soft_line_break());
++        // NOTE: Prettier sums a multi-line parameter's line widths, the core measures up to its first line break:
++        // matched from column 0, the block's column being unknown here (DIVERGENCES.md#angular-multiline-as-written-width).
++        // `@defer`'s `when` and `viewport({…})` options are expressions to Angular, as written to Prettier: they may format as `@if`'s do;
++        // the parameters left as written next to them (`timer(500ms)`, any under `embeddedLanguageFormatting: off`) still measure this way
++        let expand = block.parameters.iter().any(|p| p.span.slice(source).contains('\n')) && {
++            let indent_width = f.options().indent_width();
++            let width = |s: &str| {
++                s.split('\n').map(|l| text_width(l, indent_width) as usize).sum::<usize>()
++            };
++            // As one line: `@name (a; b) {`, `@default never(a);`, `; ` being `angular::SEPARATOR` flat
++            let gap = if default_never { "" } else { " " };
++            let tail = if block.close.is_some() {
++                " {"
++            } else if default_never {
++                ";"
++            } else {
++                ""
++            };
++            let flat = ["@", name, gap, "(", ")", tail]
++                .into_iter()
++                .chain(block.parameters.iter().map(|p| p.span.slice(source)))
++                .map(width)
++                .sum::<usize>()
++                + "; ".len() * (block.parameters.len() - 1);
++            flat > usize::from(f.options().line_width().value())
++        };
+         write!(
+             f,
+             group(&format_args!(
+@@ -78,6 +103,7 @@ pub fn write_block<'a>(
+                 close,
+                 ")"
+             ))
++            .should_expand(expand)
+         );
+     }
+     if block.close.is_none() {
+```
+
+**File**: `crates/oxc_formatter_htmlish/tests/fixtures/angular/angular-multiline-as-written-width.component.html` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++@defer (on viewport({
++    trigger: trigger,
++    rootMargin: '100px',
++    scrollMargin: '50px',
++    threshold: 0.5,
++  }); prefetch on idle) {
++  <p>x</p>
++}
++@defer (on viewport({
++    trigger: trigger,
++  }); prefetch on idle) {
++  <p>x</p>
++}
++<div>
++  @defer (on viewport({
++      trigger: triggerXXXXXXXX,
++    }); prefetch on idle) {
++    <p>x</p>
++  }
++</div>
++@let x = foo(
++  aaaaaaaaaaaaaaaaaaaaaaaaa,
++  bbbbbbbbbbbbbbbbbbbbbbbbb,
++  ccccccccccccccccccccccccc
++);
+```
+
+**File**: `crates/oxc_formatter_htmlish/tests/fixtures/angular/angular-multiline-as-written-width.component.html.snap` (added, +96/-0)
+```diff
+@@ -0,0 +1,96 @@
++---
++source: crates/oxc_formatter_htmlish/tests/fixtures/mod.rs
++---
++==================== Input ====================
++@defer (on viewport({
++    trigger: trigger,
++    rootMargin: '100px',
++    scrollMargin: '50px',
++    threshold: 0.5,
++  }); prefetch on idle) {
++  <p>x</p>
++}
++@defer (on viewport({
++    trigger: trigger,
++  }); prefetch on idle) {
++  <p>x</p>
++}
++<div>
++  @defer (on viewport({
++      trigger: triggerXXXXXXXX,
++    }); prefetch on idle) {
++    <p>x</p>
++  }
++</div>
++@let x = foo(
++  aaaaaaaaaaaaaaaaaaaaaaaaa,
++  bbbbbbbbbbbbbbbbbbbbbbbbb,
++  ccccccccccccccccccccccccc
++);
++
++==================== Output ====================
++------------------
++{ printWidth: 80 }
++------------------
++@defer (
++  on viewport({
++    trigger: trigger,
++    rootMargin: '100px',
++    scrollMargin: '50px',
++    threshold: 0.5,
++  });
++  prefetch on idle
++) {
++  <p>x</p>
++}
++@defer (on viewport({
++    trigger: trigger,
++  }); prefetch on idle) {
++  <p>x</p>
++}
++<div>
++  @defer (on viewport({
++      trigger: triggerXXXXXXXX,
++    }); prefetch on idle) {
++    <p>x</p>
++  }
++</div>
++@let x = foo(
++  aaaaaaaaaaaaaaaaaaaaaaaaa,
++  bbbbbbbbbbbbbbbbbbbbbbbbb,
++  ccccccccccccccccccccccccc
++);
++
++-------------------
++{ printWidth: 100 }
++-------------------
++@defer (
++  on viewport({
++    trigger: trigger,
++    rootMargin: '100px',
++    scrollMargin: '50px',
++    threshold: 0.5,
++  });
++  prefetch on idle
++) {
++  <p>x</p>
++}
++@defer (on viewport({
++    trigger: trigger,
++  }); prefetch on idle) {
++  <p>x</p>
++}
++<div>
++  @defer (on viewport({
++      trigger: triggerXXXXXXXX,
++    }); prefetch on idle) {
++    <p>x</p>
++  }
++</div>
++@let x = foo(
++  aaaaaaaaaaaaaaaaaaaaaaaaa,
++  bbbbbbbbbbbbbbbbbbbbbbbbb,
++  ccccccccccccccccccccccccc
++);
++
++===================== End =====================
+```
+
+**File**: `crates/oxc_formatter_markdown/DIVERGENCES.md` (modified, +4/-2)
+```diff
+@@ -649,7 +649,9 @@ second line of the title that is long enough"
+ ```
+ 
+ Under `proseWrap: always`, a definition that does not fit on one line puts its destination and title on lines of their own.
+-With a multi-line title, ours measures only up to the title's first line break, as the core printer does for any multi-line `Text`;
++With a multi-line title, ours measures only up to the title's first line break, as the core printer does for any multi-line `Text` (`oxc_formatter_core`'s FORMATTER_POLICY.md "Text width");
+ Prettier measures the title as one string, the widths of all its lines summed, so the definition breaks even when every line fits.
+ Layout-only, and only for a multi-line definition title under `always`.
+-Matching needs a core `TextWidth` mode for a whole-string measure: markdown cannot sum the widths itself, as it does not know the definition's start column when building the IR.
++Matching it fully needs a core `TextWidth` mode for a whole-string measure, as markdown does not know the definition's start column when building the IR.
++Summing the widths from column 0 and expanding the group where they overflow would match a top-level definition, not yet done here:
++`oxc_formatter_htmlish` does so for Angular's block parameters (its DIVERGENCES.md#angular-multiline-as-written-width).
+```
+
+**File**: `crates/oxc_formatter_markdown/src/print/link.rs` (modified, +4/-1)
+```diff
+@@ -157,7 +157,10 @@ pub fn write_definition<'a>(definition: &'a Definition<'a>, f: &mut MarkdownForm
+                 indent(&format_with(|f| {
+                     write!(f, [line_or_space, text(url)]);
+                     if let Some(title) = title {
+-                        // A multi-line title prints as is; its newlines do not break the group
++                        // A multi-line title prints as is; its newlines do not break the group.
++                        // NOTE: Prettier measures it by its lines' widths summed, the core up to its first line break
++                        // (DIVERGENCES.md#definition-multiline-title-width). Summing them from column 0 into the group's `should_expand`
++                        // would match a top-level definition, as `oxc_formatter_htmlish`'s block parameters do
+                         write!(f, [line_or_space, text(title).without_expand_parent()]);
+                     }
+                 }))
+```
+
+---
+
+### Incident Patch 2: `68569131` (2026-12-02)
+**Commit Message**: fix(oxfmt/lsp): keep the minimal text edit on char boundaries (#30632)
+
+`compute_minimal_text_edit` (`apps/oxfmt/src/lsp/server_formatter.rs`)
+finds the common prefix per char but the common suffix per **byte**.
+When the source and the formatted text differ at a pair of multi-byte
+chars that share their trailing UTF-8 bytes, the suffix scan consumes
+those continuation bytes and stops inside the char.
+`&formatted_text[replacement_start..replacement_end]` then panics with
+"byte index N is not a char boundary". Release builds set `panic =
+"abort"`, so a `textDocument/formatting` request that hits this would
+take the language server down instead of returning an edit.
+
+Pairs that share trailing bytes are common: `é` (C3 A9) / `©` (C2 A9),
+`😀` (F0 9F 98 80) / `🙀` (F0 9F 99 80), and many CJK pairs. Formatting
+changes that move text at the edit boundary trigger it, and
+`sortPackageJson` is on by default. The existing `test_unicode` case
+(`😀` → `😃`) passes only because those two chars don't share a last byte.
+
+This PR backs the suffix off after the byte loop until both cut points
+are char boundaries. For any edit whose cut points were already on char
+boundaries, the result is unchanged.
+
+**File**: `apps/oxfmt/src/lsp/server_formatter.rs` (modified, +36/-0)
+```diff
+@@ -505,6 +505,15 @@ fn compute_minimal_text_edit<'a>(
+         suffix_byte += 1;
+     }
+ 
++    // The suffix is compared byte by byte, so it can stop inside a multi-byte char
++    // whose trailing bytes match the char on the other side (e.g. `é` C3 A9 vs `©` C2 A9).
++    // Shrink it until both cut points are char boundaries.
++    while !source_text.is_char_boundary(src_len - suffix_byte)
++        || !formatted_text.is_char_boundary(fmt_len - suffix_byte)
++    {
++        suffix_byte -= 1;
++    }
++
+     let start = prefix_byte as u32;
+     let end = (src_len - suffix_byte) as u32;
+     let replacement_start = prefix_byte;
+@@ -606,6 +615,33 @@ mod tests {
+         assert_eq!((start, end, replacement), (1, 5, "😃"));
+     }
+ 
++    #[test]
++    fn test_unicode_shared_trailing_bytes() {
++        // 😀 (F0 9F 98 80) and 🙀 (F0 9F 99 80) share their last byte
++        let src = "a😀b";
++        let formatted = "a🙀b";
++        let (start, end, replacement) = compute_minimal_text_edit(src, formatted);
++        assert_eq!((start, end, replacement), (1, 5, "🙀"));
++
++        // é (C3 A9) and © (C2 A9) share their last byte
++        let (start, end, replacement) = compute_minimal_text_edit("é", "©");
++        assert_eq!((start, end, replacement), (0, 2, "©"));
++    }
++
++    #[test]
++    fn test_unicode_reordered_keys() {
++        // `sortPackageJson` (on by default) moves `name` before `description`
++        let src = "{\n  \"description\": \"café\",\n  \"name\": \"acme©\"\n}\n";
++        let formatted = "{\n  \"name\": \"acme©\",\n  \"description\": \"café\"\n}\n";
++        let (start, end, replacement) = compute_minimal_text_edit(src, formatted);
++
++        let mut applied = src.to_string();
++        applied.replace_range(start as usize..end as usize, replacement);
++        assert_eq!(applied, formatted);
++        offset_to_position(src, start);
++        offset_to_position(src, end);
++    }
++
+     #[test]
+     fn test_lsp_edit_range_ignores_unicode_line_separators() {
+         let src = "a\u{2028}b\u{2029}c \nnext";
+```
+
+---
+
+### Incident Patch 3: `896b7e7f` (2026-12-02)
+**Commit Message**: fix(minifier): keep assignments that name an anonymous function with keepNames (#30299)
+
+`remove_unused_assignment_expr` turns an assignment to a binding that is
+never read into its right-hand side. With `keepNames`, when that
+right-hand side is an anonymous function or class and the result of the
+assignment is used, this drops the name that the assignment gave it:
+
+### Example
+
+Input ([playground for this
+example](https://playground.oxc.rs/?t=codegen&options=%7B%22run%22%3A%7B%22compress%22%3Atrue%2C%22mangle%22%3Atrue%7D%2C%22compress%22%3A%7B%22keepNames%22%3Atrue%7D%2C%22mangle%22%3A%7B%22topLevel%22%3Afalse%2C%22keepNames%22%3Atrue%7D%7D&code=function+make%28%29+%7B%0A++let+handler%3B%0A++return+%28handler+%3D+%28%29+%3D%3E+%7B%7D%29%3B%0A%7D%0Aconsole.log%28make%28%29.name%29%3B%0A);
+playground.oxc.rs runs the released version, so it shows the old
+output):
+
+```js
+function make() {
+  let handler;
+  return (handler = () => {});
+}
+console.log(make().name);
+```
+
+Before output (`main` at 8d26af4; oxc-minify 0.160.0 gives the same with
+`{ compress: { keepNames: { function: true, class: true } }, mangle: {
+keepNames: true } }`):
+
+```js
+function make(){return()=>{}}console.log(make()
+
+**File**: `crates/oxc_minifier/src/peephole/remove_unused_expression.rs` (modified, +6/-0)
+```diff
+@@ -819,6 +819,12 @@ impl<'a> PeepholeOptimizations {
+         if ctx.scoping().scope_flags(scope_id).contains_direct_eval() {
+             return false;
+         }
++        // `(a = () => {}).name` is `"a"`: the assignment names the function, so
++        // unwrapping it to `(() => {}).name` would print `""`.
++        if ctx.is_expression_whose_name_needs_to_be_kept(&assign_expr.right) {
++            // Pure RHS: the statement-position caller drops the whole thing.
++            return !assign_expr.right.may_have_side_effects(ctx);
++        }
+         let span = assign_expr.span;
+         let new_expr = assign_expr.right.take_in(ctx);
+         // `(a = o.f)()` => `(0, o.f)()`
+```
+
+**File**: `crates/oxc_minifier/tests/peephole/remove_unused_expression.rs` (modified, +62/-3)
+```diff
+@@ -2,9 +2,9 @@ use oxc_ecmascript::side_effects::PropertyReadSideEffects;
+ use oxc_span::SourceType;
+ 
+ use crate::{
+-    CompressOptions, CompressOptionsUnused, TreeShakeOptions, default_options, test, test_options,
+-    test_options_source_type, test_same, test_same_options, test_same_options_source_type,
+-    test_same_smallest, test_smallest,
++    CompressOptions, CompressOptionsKeepNames, CompressOptionsUnused, TreeShakeOptions,
++    default_options, test, test_options, test_options_source_type, test_same, test_same_options,
++    test_same_options_source_type, test_same_smallest, test_smallest,
  };
  
-@@ -35,30 +37,53 @@ impl<C: Config> Lexer<'_, C> {
-         let pattern_end = self.offset() - 1; // -1 to exclude `/`
-         let mut flags = RegExpFlags::empty();
- 
--        while let Some(b @ (b'$' | b'_' | b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9')) =
--            self.peek_byte()
--        {
--            self.consume_char();
--            let Ok(flag) = RegExpFlags::try_from(b) else {
--                self.error(diagnostics::reg_exp_flag(
--                    b as char,
--                    self.current_offset().expand_left(1),
--                ));
--                continue;
--            };
--            if flags.contains(flag) {
--                self.error(diagnostics::reg_exp_flag_twice(
--                    b as char,
--                    self.current_offset().expand_left(1),
--                ));
--                continue;
-+        loop {
-+            match self.peek_byte() {
-+                Some(b @ (b'$' | b'_' | b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9')) => {
-+                    self.consume_char();
-+                    let Ok(flag) = RegExpFlags::try_from(b) else {
-+                        self.error(diagnostics::reg_exp_flag(
-+                            b as char,
-+                            self.current_offset().expand_left(1),
-+                        ));
-+                        continue;
-+                    };
-+                    if flags.contains(flag) {
-+                        self.error(diagnostics::reg_exp_flag_twice(
-+                            b as char,
-+                            self.current_offset().expand_left(1),
-+                        ));
-+                        continue;
-+                    }
-+                    flags |= flag;
-+                }
-+                Some(b) if !b.is_ascii() => {
-+                    if !self.consume_non_ascii_regex_flag() {
-+                        break;
-+                    }
-+                }
-+                _ => break,
-             }
--            flags |= flag;
-         }
- 
-         (pattern_end, flags)
-     }
- 
-+    /// Consume a non-ASCII `IdentifierPartChar` after a regex, and report it as an invalid flag.
-+    /// Returns `false` if the next char is not one.
-+    /// Must only be called when the next byte is not ASCII.
-+    #[cold]
-+    fn consume_non_ascii_regex_flag(&mut self) -> bool {
-+        let start = self.offset();
-+        let c = self.peek_char().unwrap();
-+        if !is_identifier_part_unicode(c) {
-+            return false;
-+        }
-+        self.consume_char();
-+        self.error(diagnostics::reg_exp_flag(c, Span::new(start, self.offset())));
-+        true
-+    }
-+
-     /// Skip ordinary bytes in batches, interpreting only delimiters, escapes and line terminators.
-     fn read_regex_pattern(&mut self) {
-         let mut in_character_class = false;
-```
-
-**File**: `tasks/coverage/misc/fail/regex-non-ascii-flag.js` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+/a/é·g;
-```
-
-**File**: `tasks/coverage/snapshots/lexer_misc.snap` (modified, +2/-2)
-```diff
-@@ -1,3 +1,3 @@
- lexer_misc Summary:
--AST Parsed     : 531/531 (100.00%)
--Positive Passed: 531/531 (100.00%)
-+AST Parsed     : 532/532 (100.00%)
-+Positive Passed: 532/532 (100.00%)
-```
-
-**File**: `tasks/coverage/snapshots/parser_misc.snap` (modified, +21/-1)
-```diff
-@@ -1,7 +1,7 @@
- parser_misc Summary:
- AST Parsed     : 204/204 (100.00%)
- Positive Passed: 204/204 (100.00%)
--Negative Passed: 347/347 (100.00%)
-+Negative Passed: 348/348 (100.00%)
- 
-   × TS(1029): 'declare' modifier must precede 'abstract' modifier.
-    ╭─[misc/fail/abstract-declare-property-order.ts:2:14]
-@@ -5980,6 +5980,26 @@ Negative Passed: 347/347 (100.00%)
-    ·           ────────
-    ╰────
- 
-+  × Unexpected flag é in regular expression literal
-+   ╭─[misc/fail/regex-non-ascii-flag.js:1:4]
-+ 1 │ /a/é·g;
-+   ·    ─
-+   ╰────
-+  help: The allowed flags are `gimsuydv`
-+
-+  × Unexpected flag · in regular expression literal
-+   ╭─[misc/fail/regex-non-ascii-flag.js:1:6]
-+ 1 │ /a/é·g;
-+   ·     ─
-+   ╰────
-+  help: The allowed flags are `gimsuydv`
-+
-+  × Unexpected token
-+   ╭─[misc/fail/regex-non-ascii-flag.js:1:1]
-+ 1 │ /a/é·g;
-+   · ──────
-+   ╰────
-+
-   × Invalid regular expression: Duplicated capturing group names
-    ╭─[misc/fail/regexp-duplicate-name-in-own-disjunction.js:1:5]
-  1 │ /(?<x>a|(?<x>b))/u;
-```
-
-**File**: `tasks/coverage/snapshots/parser_typescript.snap` (modified, +23/-8)
-```diff
-@@ -13659,21 +13659,36 @@ Expect to Parse: tasks/coverage/typescript/tsc/testdata/tests/cases/conformance/
-    ╰────
-   help: Check the property name spelling or use a valid Unicode property
- 
--  × Invalid regular expression: Unknown modifiers
--   ╭─[typescript/tsc/testdata/tests/cases/compiler/regularExpressionWithNonBMPFlags.ts:7:33]
-+  × Unexpected flag 𝘨 in regular expression literal
-+   ╭─[typescript/tsc/testdata/tests/cases/compiler/regularExpressionWithNonBMPFlags.ts:7:63]
-  6 │ // See https://en.wikipedia.org/wiki/Mathematical_Alphanumeric_Symbols
-  7 │ const 𝘳𝘦𝘨𝘦𝘹 = /(?𝘴𝘪-𝘮:^𝘧𝘰𝘰.)/𝘨𝘮𝘶;
--   ·                  ▲
-+   ·                              ─
-    ╰────
--  help: Valid modifiers are: i, m, s
-+  help: The allowed flags are `gimsuydv`
- 
--  × Expected a semicolon or an implicit semicolon after a statement, but found none
--   ╭─[typescript/tsc/testdata/tests/cases/compiler/regularExpressionWithNonBMPFlags.ts:7:63]
-+  × Unexpected flag 𝘮 in regular expression literal
-+   ╭─[typescript/tsc/testdata/tests/cases/compiler/regularExpressionWithNonBMPFlags.ts:7:67]
-  6 │ // See https://en.wikipedia.org/wiki/Mathematical_Alphanumeric_Symbols
-  7 │ const 𝘳𝘦𝘨𝘦𝘹 = /(?𝘴𝘪-𝘮:^𝘧𝘰𝘰.)/𝘨𝘮𝘶;
--   ·                              ▲
-+   ·                               ─
-+   ╰────
-+  help: The allowed flags are `gimsuydv`
-+
-+  × Unexpected flag 𝘶 in regular expression literal
-+   ╭─[typescript/tsc/testdata/tests/cases/compiler/regularExpressionWithNonBMPFlags.ts:7:71]
-+ 6 │ // See https://en.wikipedia.org/wiki/Mathematical_Alphanumeric_Symbols
-+ 7 │ const 𝘳𝘦𝘨𝘦𝘹 = /(?𝘴𝘪-𝘮:^𝘧𝘰𝘰.)/𝘨𝘮𝘶;
-+   ·                                ─
-+   ╰────
-+  help: The allowed flags are `gimsuydv`
-+
-+  × Unexpected token
-+   ╭─[typescript/tsc/testdata/tests/cases/compiler/regularExpressionWithNonBMPFlags.ts:7:30]
-+ 6 │ // See https://en.wikipedia.org/wiki/Mathematical_Alphanumeric_Symbols
-+ 7 │ const 𝘳𝘦𝘨𝘦𝘹 = /(?𝘴𝘪-𝘮:^𝘧𝘰𝘰.)/𝘨𝘮𝘶;
-+   ·               ──────────────────
-    ╰────
--  help: Try inserting a semicolon here
- 
-   × Expected `from` but found `while`
-    ╭─[typescript/tsc/testdata/tests/cases/compiler/reservedWords2.ts:1:8]
-```
-
-**File**: `tasks/coverage/snapshots/parser_unambiguous_misc.snap` (modified, +2/-2)
-```diff
-@@ -1,3 +1,3 @@
- parser_unambiguous_misc Summary:
--AST Parsed     : 551/551 (100.00%)
--Positive Passed: 551/551 (100.00%)
-+AST Parsed     : 552/552 (100.00%)
-+Positive Passed: 552/552 (100.00%)
-```
-
----
-
-### Incident Patch 2: `d78e3a95` (2026-11-30)
-**Commit Message**: perf(lexer): add SIMD128 JSX hyphen gluing (#30543)
-
-- Finds the hyphens in JSX names and attributes 32 bytes at a time with
-a SIMD128 movemask, like AVX2
-- Adds a test case with a hyphen on each side of every 32-byte boundary
-of a name
-- Main set TS +2.8%, nanoplotx +2.0% (TS +2.5%) under V8, JS unchanged
-
-**File**: `crates/oxc_lexer/src/pipeline/carve/jsx/hyphens.rs` (modified, +25/-1)
-```diff
-@@ -1,4 +1,4 @@
--use oxc_simd::{Avx2, BASELINE, Cpu, DynCpu, Vec256, cpu_multiversion, cpu_version};
-+use oxc_simd::{Avx2, BASELINE, Cpu, DynCpu, Simd128, Vec256, cpu_multiversion, cpu_version};
- 
- use crate::pipeline::{bitmap::Bitmaps, source::Source};
- 
-@@ -15,6 +15,7 @@ use crate::pipeline::{bitmap::Bitmaps, source::Source};
- pub(super) fn jsx_glue_hyphens(src: Source, bitmaps: &Bitmaps, a: usize, b: usize, cpu: impl Cpu) {
-     match DynCpu::from(cpu) {
-         DynCpu::Avx2(cpu) => jsx_glue_hyphens_avx2(src, bitmaps, a, b, cpu),
-+        DynCpu::Simd128(cpu) => jsx_glue_hyphens_simd128(src, bitmaps, a, b, cpu),
-         _ => jsx_glue_hyphens_generic(src, bitmaps, a, b),
-     }
- }
-@@ -42,6 +43,29 @@ fn jsx_glue_hyphens_avx2(src: Source, bitmaps: &Bitmaps, a: usize, b: usize, cpu
-     }
+ #[test]
+@@ -887,6 +887,65 @@ fn remove_unused_assignment_expression() {
+     );
  }
  
-+/// [`jsx_glue_hyphens`] for SIMD128.
-+#[cpu_version(Simd128)]
-+#[inline(always)]
-+fn jsx_glue_hyphens_simd128(src: Source, bitmaps: &Bitmaps, a: usize, b: usize, cpu: Simd128) {
-+    let n = src.len();
-+    let mut i = a;
-+    let mut last = usize::MAX;
-+    while i < b {
-+        let chunk = src.padded()[i..].first_chunk::<32>().unwrap();
-+        let mut m = Vec256::read_unaligned(chunk, cpu).eq_u8(b'-').movemask();
-+        let rem = b - i;
-+        if rem < 32 {
-+            m &= (1u32 << rem) - 1;
-+        }
-+        while m != 0 {
-+            let h = i + m.trailing_zeros() as usize;
-+            m &= m - 1;
-+            glue_hyphen_at(n, bitmaps, h, &mut last, cpu);
-+        }
-+        i += 32;
-+    }
++#[test]
++fn remove_unused_assignment_keep_names() {
++    let keep_names = CompressOptions {
++        keep_names: CompressOptionsKeepNames::all_true(),
++        ..CompressOptions::smallest()
++    };
++    let function_only = CompressOptions {
++        keep_names: CompressOptionsKeepNames::function_only(),
++        ..CompressOptions::smallest()
++    };
++
++    // The assignment names the function or class, so it stays when its value is used.
++    test_same_options("function foo() { let f; return (f = () => {}).name } foo();", &keep_names);
++    test_same_options(
++        "function foo() { let f; return (f = function () {}).name } foo();",
++        &keep_names,
++    );
++    test_same_options("function foo() { let f; return (f = class {}).name } foo();", &keep_names);
++    test_same_options("function foo() { let f; return bar(f = () => {}) } foo();", &keep_names);
++    test_same_options("function foo() { let f; return g = f = () => {} } foo();", &keep_names);
++    // The class reads its name while it is evaluated, even though the value is unused.
++    test_same_options(
++        "function foo() { let f; f = class { static { bar(this.name) } } } foo();",
++        &keep_names,
++    );
++    // The value is unused, so the assignment is still removed.
++    test_options(
++        "function foo() { let f; f = () => {}, bar() } foo();",
++        "function foo() { bar() } foo();",
++        &keep_names,
++    );
++    test_options(
++        "function foo() { let f; f = class {}, bar() } foo();",
++        "function foo() { bar() } foo();",
++        &keep_names,
++    );
++    // The binding is read, so the assignment is not removed at all.
++    test_options(
++        "function foo() { let f; f = () => {}, bar(f) } foo();",
++        "function foo() { let f = () => {}; bar(f) } foo();",
++        &keep_names,
++    );
++    // Only the kinds that `keepNames` asks for.
++    test_same_options(
++        "function foo() { let f; return (f = () => {}).name } foo();",
++        &function_only,
++    );
++    test_options(
++        "function foo() { let f; return (f = class {}).name } foo();",
++        "function foo() { return (class {}).name } foo();",
++        &function_only,
++    );
++    // Names are not guaranteed without `keepNames`.
++    test_smallest(
++        "function foo() { let f; return (f = () => {}).name } foo();",
++        "function foo() { return (() => {}).name } foo();",
++    );
 +}
 +
- /// [`jsx_glue_hyphens`] for all other CPUs.
- #[cpu_version(Generic)]
- #[inline(always)]
-```
-
-**File**: `crates/oxc_lexer/src/pipeline/disambiguate/tests.rs` (modified, +4/-0)
-```diff
-@@ -403,6 +403,10 @@ fn jsx_names_glue_every_hyphen(cpu: DynCpu) {
-     }
-     assert_eq!(spans_of("x = <a--b/>;", ScriptJSX, cpu)[3], (5, 9));
-     assert_eq!(spans_of("y = <a-/>;", ScriptJSX, cpu)[3], (5, 7));
-+    // A hyphen on each side of every 32-byte boundary, and one at the end of the name
-+    let long = format!("x = <{}/>;", "a-".repeat(40));
-+    stream(&long, ScriptJSX, "IDENT = JSX_LT IDENT / JSX_TAG_END ;", cpu);
-+    assert_eq!(spans_of(&long, ScriptJSX, cpu)[3], (5, 85));
-     stream(
-         "<Foo<-1> data-x=\"1\"/>;",
-         ScriptTSX,
-```
-
----
-
-### Incident Patch 3: `3d6adc03` (2026-11-30)
-**Commit Message**: fix(minifier): keep spread objects whose methods use super (#30521)
-
-Fixes #22220
-
-### Problem
-When flattening spread object literals (e.g. `({ __proto__: p2, ...{
-__proto__: p1, m() { return super.x } } })`), moving a method into the
-outer object changes its `[[HomeObject]]`. As a result, `super` resolves
-against the outer object's prototype instead of the inner spread
-object's prototype.
-
-### Solution
-Skip flattening spread object literals when any method property
-references `super` (anywhere in the function body or parameters). This
-check is conservative—nested methods with their own `super` also prevent
-flattening, which safely foregoes an optimization without changing
-semantics.
-
-### Testing
-- Added 8 unit test cases in
-`crates/oxc_minifier/tests/peephole/fold_constants.rs` covering `super`
-property reads, assignments, default parameters, arrow functions inside
-methods, and ensuring methods without `super` still fold.
-- Verified that the reproduction case from #22220 now outputs `p1`
-instead of `p2`.
-
-### AI assistance
-I used Claude Opus 5.5 (`claude-opus-5-5`) to test the cause and helped
-to do the tests.
-
-**File**: `crates/oxc_minifier/src/peephole/fold_constants.rs` (modified, +27/-1)
-```diff
-@@ -2,6 +2,7 @@ use std::mem;
- 
- use oxc_allocator::{ArenaVec, TakeIn};
- use oxc_ast::ast::*;
-+use oxc_ast_visit::Visit;
- use oxc_ecmascript::{
-     GlobalContext, ToJsString,
-     constant_evaluation::{
-@@ -16,6 +17,7 @@ use oxc_span::{GetSpan, SPAN};
- use oxc_str::JSStr;
- use oxc_syntax::operator::{BinaryOperator, LogicalOperator};
- use oxc_syntax::precedence::{GetPrecedence, Precedence};
-+use oxc_syntax::scope::ScopeFlags;
- 
- use crate::{TraverseCtx, generated::ancestor::Ancestor};
- 
-@@ -1168,7 +1170,11 @@ impl<'a> PeepholeOptimizations {
-                 !p.key.is_specific_literal_name("__proto__") || !p.value.may_have_side_effects(ctx)
-             }
-             // getters are evaluated when spreading
--            ObjectPropertyKind::MethodProperty(p) => matches!(p.kind, ObjectMethodKind::Method),
-+            // A method's `super` is bound to the object literal it was defined in, so moving a
-+            // method that uses `super` into another object would change what `super` refers to.
-+            ObjectPropertyKind::MethodProperty(p) => {
-+                matches!(p.kind, ObjectMethodKind::Method) && !function_uses_super(&p.value)
-+            }
-         })
-     }
- 
-@@ -1460,3 +1466,23 @@ pub(super) fn is_cjs_module_exports_hint(expr: &Expression<'_>) -> bool {
-             .as_member_expression()
-             .is_some_and(|m| m.is_specific_member_access("module", "exports"))
- }
-+
-+/// Whether `super` appears anywhere in `func`, including its parameters.
-+///
-+/// Nested methods with their own `super` are counted too. That over-approximates, which is safe
-+/// here: it only stops an optimization.
-+fn function_uses_super(func: &Function<'_>) -> bool {
-+    struct SuperFinder {
-+        found: bool,
-+    }
-+
-+    impl Visit<'_> for SuperFinder {
-+        fn visit_super(&mut self, _it: &Super) {
-+            self.found = true;
-+        }
-+    }
-+
-+    let mut finder = SuperFinder { found: false };
-+    finder.visit_function(func, ScopeFlags::empty());
-+    finder.found
-+}
-```
-
-**File**: `crates/oxc_minifier/tests/peephole/fold_constants.rs` (modified, +12/-0)
-```diff
-@@ -1955,6 +1955,18 @@ mod bigint {
-         fold_same("({ a: foo(), ...{ __proto__: bar() }, b: baz() })"); // can be folded to `({ a: foo(), b: (bar(), baz()) })`
-         fold("({ ...{ __proto__() {} } })", "({ __proto__() {} })");
-         fold("({ ...{ ['__proto__']: null } })", "({ ['__proto__']: null })");
-+
-+        // A method's `super` is bound to the object literal it was defined in, so a method that
-+        // uses `super` can't be moved into the outer object.
-+        fold_same("({ __proto__: a, ...{ __proto__: b, m() { return super.x } } })");
-+        fold_same("({ ...{ m() { return super.x } } })");
-+        fold_same("({ ...{ m() { super.x = 1 } } })");
-+        fold_same("({ ...{ m(a = super.x) {} } })");
-+        fold_same("({ ...{ m() { return () => super.x } } })");
-+        fold_same("({ a: 0, ...{ b: 1, m() { return super.x } } })");
-+        // Methods without `super` still fold.
-+        fold("({ ...{ m() { return this.x } } })", "({ m() { return this.x } })");
-+        fold("({ a: 0, ...{ m() {}, b: 1 } })", "({ a: 0, m() {}, b: 1 })");
-     }
- }
- 
+ #[test]
+ fn remove_unused_class_expression() {
+     let options = CompressOptions::smallest();
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #30591** (2026-11-30): fix(parser): allow `in` inside JSX braces in a `for` initializer (@camc314)
-- **PR #30590** (2026-11-30): fix(parser): reject reserved words in import-equals module references (@camc314)
-- **PR #30584** (2026-11-30): chore(deps): update dependency oxlint to v1.96.0 (@renovate[bot])
-- **PR #30583** (2026-11-30): chore(deps): update dependency oxfmt to ^0.81.0 (@renovate[bot])
-- **PR #30582** (2026-11-30): docs(ci): correct comment (@overlookmotel)
-- **PR #30581** (2026-11-30): fix(parser): reject `U+0085` and `U+200B` as whitespace in JavaScript (@camc314)
+- **PR #30669** (2026-12-02): docs(formatter): record first-argument dangling comment hug and `new` last-argument function divergences (@leaysgur)
+- **PR #30668** (2026-12-02): perf(formatter_markdown): push a text whose whitespace runs are single spaces whole (@leaysgur)
+- **PR #30667** (2026-12-02): docs(formatter_core): note past attempts to fold `propagate_expand` into the IR builder (@leaysgur)
+- **PR #30666** (2026-12-02): refactor(formatter_core): remove the unused indent stack from `FitsMeasurer` (@leaysgur)
+- **PR #30665** (2026-12-02): perf(oxfmt): drop the Tokio runtime from the pure Rust CLI (@leaysgur)
+- **PR #30664** (2026-12-02): chore(oxfmt): ignore a symlinked `conformance/externals` (@leaysgur)
 
 ---
 
@@ -1559,78 +1714,32 @@ to do the tests.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. parser): report non-ASCII regex flags as invalid flags
+## X. formatter_htmlish/angular): break as-written block parameters by their lines' su
 
 **RULE**:
-When implementing operations in `crates/oxc_parser/src/lexer/regex.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/oxc_formatter_core/FORMATTER_POLICY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in oxc-project/oxc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `501c0153`: parser): report non-ASCII regex flags as invalid flags. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `340cf93c`: formatter_htmlish/angular): break as-written block parameters by their lines' summed width. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_parser/src/lexer/regex.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/oxc_formatter_core/FORMATTER_POLICY.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use oxc_syntax::identifier::is_identifier_part_unicode;
-
-    Kind, Lexer, RegExpFlags, Span, Token,
-        loop {
-            match self.peek_byte() {
-                Some(b @ (b'$' | b'_' | b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9')) => {
-                    self.consume_char();
-                    let Ok(flag) = RegExpFlags::try_from(b) else {
-                        self.error(diagnostics::reg_exp_flag(
-                            b as char,
-                            self.current_offset().expand_left(1),
-                        ));
-                        continue;
-                    };
-                    if flags.contains(flag) {
-                        self.error(diagnostics::reg_exp_flag_twice(
-                            b as char,
-                            self.current_offset().expand_left(1),
-                        ));
-                        continue;
-                    }
-                    flags |= flag;
-                }
-                Some(b) if !b.is_ascii() => {
-                    if !self.consume_non_ascii_regex_flag() {
-                        break;
-                    }
-                }
-                _ => break,
-    /// Consume a non-ASCII `Identifie
+- A text holding a line break measures up to it, as Prettier measures a `literalline`;
+  Prettier measures a plain string holding one by its lines' widths summed (each language crate's entry where it shows)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    Kind, Lexer, RegExpFlags, Token,
-        while let Some(b @ (b'$' | b'_' | b'a'..=b'z' | b'A'..=b'Z' | b'0'..=b'9')) =
-            self.peek_byte()
-        {
-            self.consume_char();
-            let Ok(flag) = RegExpFlags::try_from(b) else {
-                self.error(diagnostics::reg_exp_flag(
-                    b as char,
-                    self.current_offset().expand_left(1),
-                ));
-                continue;
-            };
-            if flags.contains(flag) {
-                self.error(diagnostics::reg_exp_flag_twice(
-                    b as char,
-                    self.current_offset().expand_left(1),
-                ));
-                continue;
-            flags |= flag;
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `501c0153` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `340cf93c` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T23:35:30.151Z",
+  "timestamp": "2026-12-02T08:35:49.461Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-siderolabs-talos-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [siderolabs-talos-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T23:35:30.151Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T08:35:49.461Z`  
 > **Learning ID**: `LEARN-EVO-siderolabs-talos-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source**: github ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
-> **Source Version**: `07fbc3e1`  
+> **Source Version**: `c9a10def`  
 > **License**: MPL-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T23:34:44.907Z  
+> **Timestamp**: 2026-12-02T08:35:42.380Z  
 > **Learning ID**: `learn-github-siderolabs-talos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T23:34:44.902Z  
+> **Harvest Timestamp**: 2026-12-02T08:33:38.644Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11617 stars
+- **Stars / Engagement**: 11621 stars
 
 ---
 
@@ -2162,13 +2162,11 @@ func a
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15131** (2026-11-30): **chore: sync pkgs**
-  *Symptoms*: Goal: test erofs extension. 
+- **Issue #15165** (2026-12-01): **fix: exclude virtual IPs from etcd listen addresses**
+  *Symptoms*: VIPs were only excluded from the etcd advertised addresses, but listen subnets default to the advertised subnets, so the node holding the VIP also listened on it. Since #14943 etcd is restarted when its arguments change, so every VIP move restarted etcd, which released the VIP again, and the control plane nodes kept restarting etcd in a loop until quorum was lost.  VIPs are now excluded from the listen subnets as well. Without explicitly configured listen subnets etcd still listens on the wildcard address, as before.  #15163 doesn't cover this: the deprecated VIP is still part of the routed node addresses, and IPv4 VIPs aren't marked as deprecated at all.  Fixes #15121 
 
-- **Issue #15130** (2026-11-30): **feat: add help popup to talosctl dashboard**
-  *Symptoms*: This idea was originally discussed in https://github.com/siderolabs/talos/pull/14371#discussion_r4103978126  Pressing `?` now opens a popup listing the keyboard shortcuts associated to the currently open view. Clears out shortcut description for the views (moved to help popup).  <img width="3384" height="2144" alt="image" src="https://github.com/user-attachments/assets/68993780-6db2-4350-81b7-99c4139aa074" /> <img width="3384" height="2144" alt="image" src="https://github.com/user-attachments/assets/73fc63fe-ed7d-4c3f-a21f-617f2221af18" /> <img width="3384" height="2144" alt="image" src="https://github.com/user-attachments/assets/47c4ef23-7d49-4d8f-adee-a9a9f2241262" /> <img width="3384" height="2144" alt="image" src="https://github.com/user-attachments/assets/d67a5bf9-ee68-4a06-b9bb-dc7e5f36bd62" />   `PAUSED` status is now placed in the header, top right corner: <img width="885" height="420" alt="image" src="https://github.com/user-attachments/assets/4917a650-b822-4661-8af6-3d1938c9a602" /> 
-  **Post-Mortem & Fix Analysis**:
-  > `integration/talosctl` passed on [`44f6c72` (this PR)](https://github.com/siderolabs/talos/pull/15130/changes/44f6c72c73736b07f2bfab96413c9f088b5e6184)
+- **Issue #15163** (2026-12-01): **fix: assign IPv6 VIP as deprecated**
+  *Symptoms*: Assign the IPv6 VIP with zero preferred lifetime (and infinite valid lifetime), so that the kernel marks it as deprecated, and never selects it as the source address for the outgoing connections (RFC 6724, rule 3), e.g. when kube-proxy masquerades the traffic. As the VIP might move to another node at any moment, using it as the source address breaks the connections and the routing of the replies.  The deprecated VIP still accepts incoming connections.  AddressDeprecated flag is now managed by Talos: the address spec controller translates it into the address lifetimes.  Fixes #14945 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2185,1179 +2183,552 @@ func a
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `07fbc3e1` (2026-11-30)
-**Commit Message**: fix: only wait for TPM-encrypted volumes before locking the PCR
+### Incident Patch 1: `c216cc98` (2026-12-01)
+**Commit Message**: fix: unblock the screenshot capture if scaling panics
 
-The PCR 11 'start-the-world' extension was waiting for every disk or
-partition volume to become ready, so any unrelated volume which never
-became ready (e.g. a failed unencrypted user volume, or a volume with
-a KMS key and the KMS being unreachable) kept the TPM unlocked for the
-whole uptime of the node.
+Addresses https://github.com/siderolabs/talos/pull/15162#discussion_r4755595363
 
-Only wait for STATE, EPHEMERAL and volumes which have a TPM-sealed key,
-and log a warning every 5 minutes while the PCR is not locked, listing
-the volumes it is waiting for.
+Signed-off-by: Maja Bojarska <[REDACTED_EMAIL]>
 
-Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
-
-**File**: `internal/app/machined/pkg/controllers/hardware/pcr_status.go` (modified, +167/-79)
+**File**: `internal/app/hypervisord/screenshot.go` (modified, +2/-0)
 ```diff
-@@ -7,11 +7,13 @@ package hardware
- import (
- 	"context"
- 	"fmt"
--	"maps"
- 	"slices"
-+	"strconv"
-+	"time"
- 
- 	"github.com/cosi-project/runtime/pkg/controller"
- 	"github.com/cosi-project/runtime/pkg/safe"
-+	"github.com/cosi-project/runtime/pkg/state"
- 	"go.uber.org/zap"
- 
- 	runtimetalos "github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
-@@ -22,12 +24,21 @@ import (
- 	"github.com/siderolabs/talos/pkg/machinery/resources/hardware"
- )
- 
-+// DefaultPCRLockWarningInterval is the default interval between warnings about the PCR not being locked yet.
-+const DefaultPCRLockWarningInterval = 5 * time.Minute
+@@ -71,6 +71,8 @@ func (s *Service) scaledScreenshot(
+ 	ctx context.Context, identity domain.Domain, maxWidth, maxHeight int, srv grpc.ServerStreamingServer[common.Data],
+ ) error {
+ 	r, w := io.Pipe()
++	defer r.Close() //nolint:errcheck // Unblocks the capture if scaling panics; a no-op after CloseWithError.
 +
- // PCRStatusController manages TPM PCR extension.
- type PCRStatusController struct {
- 	V1Alpha1Mode runtimetalos.Mode
- 	TPMExtender  func(pcr int, data []byte) error
+ 	captured := make(chan struct{})
  
-+	// LockWarningInterval is the interval between warnings logged while the PCR is not locked yet.
-+	//
-+	// If not set, DefaultPCRLockWarningInterval is used.
-+	LockWarningInterval time.Duration
-+
- 	numberOfExtensions int
-+	unlockedSince      time.Time
- }
- 
- // Name implements controller.Controller interface.
-@@ -79,17 +90,35 @@ func (ctrl *PCRStatusController) Run(ctx context.Context, r controller.Runtime,
- 		ctrl.TPMExtender = tpm2.PCRExtend
- 	}
- 
-+	if ctrl.LockWarningInterval == 0 {
-+		ctrl.LockWarningInterval = DefaultPCRLockWarningInterval
-+	}
-+
-+	// warn periodically while the PCR is not locked yet, as the TPM-sealed keys can be unsealed until then
-+	var warnCh <-chan time.Time
-+
-+	if ctrl.numberOfExtensions < 2 {
-+		warnTicker := time.NewTicker(ctrl.LockWarningInterval)
-+		defer warnTicker.Stop()
-+
-+		warnCh = warnTicker.C
-+	}
-+
- 	for {
-+		warn := false
-+
- 		select {
- 		case <-ctx.Done():
- 			return nil
- 		case <-r.EventCh():
-+		case <-warnCh:
-+			warn = true
- 		}
- 
- 		switch ctrl.numberOfExtensions {
- 		case 0:
- 			// extend the PCR for the first time
--			// this unlock initial PCR extension
-+			// this unlocks initial PCR extension
- 			if err := ctrl.TPMExtender(constants.UKIPCR, []byte(secureboot.EnterMachined)); err != nil {
- 				return fmt.Errorf("error performing initial PCR extension: %w", err)
- 			}
-@@ -101,109 +130,168 @@ func (ctrl *PCRStatusController) Run(ctx context.Context, r controller.Runtime,
- 			logger.Info("TPM is ready for disk encryption operations (if available)")
- 
- 			ctrl.numberOfExtensions++
-+			ctrl.unlockedSince = time.Now()
- 		case 1:
- 			// as long as Volumes were provisioned, we extend the PCR once again locking further access to the TPM
--			volumeStatuses, err := safe.ReaderListAll[*block.VolumeStatus](ctx, r)
-+			waitingFor, err := ctrl.lockPCR(ctx, r)
- 			if err != nil {
--				return fmt.Errorf("error listing volume statuses: %w", err)
-+				return err
- 			}
- 
--			volumesReady := map[string]struct{}{}
--			volumesPending := map[string]struct{}{}
--			volumeStatusObserved := map[string]struct{}{}
--
--			for volumeStatus := range volumeStatuses.All() {
--				switch volumeStatus.TypedSpec().Type {
--				case block.VolumeTypeDisk, block.VolumeTypePartition:
--					// can be encrypted
--				case block.VolumeTypeDirectory, block.VolumeTypeOverlay, block.VolumeTypeSymlink, block.VolumeTypeTmpfs, block.VolumeTypeExternal:
--					// skip it, not encryptable
--					continue
-+			if len(waitingFor) > 0 {
-+				if warn {
-+					logger.Warn("TPM is not locked yet, privileged processes can unseal TPM-sealed disk encryption keys",
-+						zap.Duration("unlocked_for", time.Since(ctrl.unlockedSince).Round(time.Second)),
-+						zap.Strings("waiting_for", waitingFor),
-+					)
-+				} else {
-+					logger.Debug("skipping PCR extension", zap.Strings("waiting_for", waitingFor))
- 				}
- 
--				volumeStatusObserved[volumeStatus.Metadata().ID()] = struct{}{}
--
--				switch volumeStatus.TypedSpec().Phase {
--				case block.VolumePhaseMissing:
--					// skip it, missing
--				case block.VolumePhaseReady:
--					volumesReady[volumeStatus.Metadata().ID()] = struct{}{}
--				case block.VolumePhaseClosed:
--					// skip it, closed
--				case block.VolumePhaseLocated, block.VolumePhaseWaiting, block.VolumePhaseFailed,
--					block.VolumePhaseProvisioned, block.VolumePhasePrepared:
--					volumesPending[volumeStatus.Metadata().ID()] = struct{}{}
--				}
-+				continue
- 			}
- 
--			volumeConfigs, err := safe.ReaderListAll[*block.VolumeConfig](ctx, r)
--			if err != nil {
--				return fmt.Errorf("error listing volume statuses: %w", err)
--			}
-+			logger.Info("TPM is locked to block any disk encryption operation (if available)")
- 
--			for volumeConfig := range volumeConfigs.All() {
--				switch volumeConfig.TypedSpec().Type {
--				case block.VolumeTypeDisk, block.VolumeTypePartition:
--					// can be encrypted
--				case block.VolumeTypeDirectory, block.VolumeTypeOverlay, block.VolumeTypeSymlink, block.VolumeTypeTmpfs, block.VolumeTypeExternal:
--					// skip it, not encryptable
--					continue
--				}
-+			ctrl.numberOfExtensions++
-+			warnCh = nil
-+		case 2: // nothing to do, we are done
-+		}
- 
--				// if we have a volume config, but no status, it means the volume is 
+ 	var writerErr error
 ```
 
-**File**: `internal/app/machined/pkg/controllers/hardware/pcr_status_test.go` (modified, +125/-15)
+**File**: `internal/app/hypervisord/screenshot_test.go` (modified, +43/-0)
 ```diff
-@@ -14,6 +14,10 @@ import (
- 	"github.com/cosi-project/runtime/pkg/resource"
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/suite"
-+	"go.uber.org/zap"
-+	"go.uber.org/zap/zapcore"
-+	"go.uber.org/zap/zaptest"
-+	"go.uber.org/zap/zaptest/observer"
+@@ -12,8 +12,10 @@ import (
+ 	"image"
+ 	"image/png"
+ 	"io"
++	"math/rand/v2"
+ 	"sync/atomic"
+ 	"testing"
++	"time"
  
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/ctest"
- 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/hardware"
-@@ -61,6 +65,7 @@ type PCRStatusSuite struct {
- 	ctest.DefaultSuite
+ 	"github.com/cosi-project/runtime/pkg/state"
+ 	libvirt "github.com/digitalocean/go-libvirt"
+@@ -336,6 +338,47 @@ func (s failingStream) Context() context.Context { return s.ctx }
  
- 	extender *mockPCRExtender
-+	warnings *observer.ObservedLogs
+ func (failingStream) Send(*common.Data) error { return errors.New("broken stream") }
+ 
++// panickingStream is a Screenshot stream whose every Send panics.
++type panickingStream struct {
++	failingStream
++}
++
++func (panickingStream) Send(*common.Data) error { panic("send panicked") }
++
++// TestScreenshotScaledPanic checks that a panic while scaling ends the capture, rather than leaving it blocked.
++func TestScreenshotScaledPanic(t *testing.T) {
++	st := setup(t)
++	createScreenshotVM(t, st)
++
++	// Noise does not compress, so the scaled image fills a chunk, and is sent, while the capture is still writing.
++	img := image.NewGray(image.Rect(0, 0, 1024, 1024))
++	for i := range img.Pix {
++		img.Pix[i] = uint8(rand.Uint32())
++	}
++
++	data := encodePNG(t, img)
++	captureErr := make(chan error, 1)
++
++	service := hypervisord.NewService(st, zap.NewNop(), nil, hypervisord.WithScreenshotConnector(func(_ context.Context, _ domain.Domain, w io.Writer) error {
++		_, err := w.Write(data)
++		captureErr <- err
++
++		return err
++	}))
++
++	require.Panics(t, func() {
++		service.Screenshot(&machine.VirtualMachineScreenshotRequest{Name: "vm1", MaxWidth: 1000}, //nolint:errcheck
++			panickingStream{failingStream{ctx: t.Context()}})
++	})
++
++	select {
++	case err := <-captureErr:
++		require.ErrorIs(t, err, io.ErrClosedPipe)
++	case <-time.After(10 * time.Second):
++		t.Fatal("the capture is still blocked")
++	}
++}
++
+ // A failed send maps to the same status whether or not the screenshot is scaled.
+ func TestScreenshotSendError(t *testing.T) {
+ 	st := setup(t)
+```
+
+---
+
+### Incident Patch 2: `1cc3cec1` (2026-12-01)
+**Commit Message**: fix: bound the height of screenshots for scaling
+
+Limit height of input screenshots (from VM) to 16384 (same as current
+max width).
+
+Addresses https://github.com/siderolabs/talos/pull/15162#discussion_r4755595353
+
+Signed-off-by: Maja Bojarska <[REDACTED_EMAIL]>
+
+**File**: `internal/app/hypervisord/screenshot.go` (modified, +1/-1)
+```diff
+@@ -124,7 +124,7 @@ func screenshotError(err error) error {
+ 		return nil
+ 	case errors.Is(err, pngscale.ErrUnsupported):
+ 		return status.Errorf(codes.FailedPrecondition, "scale virtual machine screenshot: %v", err)
+-	case errors.Is(err, pngscale.ErrTooWide):
++	case errors.Is(err, pngscale.ErrTooLarge):
+ 		return status.Errorf(codes.ResourceExhausted, "scale virtual machine screenshot: %v", err)
+ 	case errors.Is(err, pngscale.ErrMalformed):
+ 		return status.Errorf(codes.Internal, "scale virtual machine screenshot: %v", err)
+```
+
+**File**: `internal/app/hypervisord/screenshot_test.go` (modified, +9/-0)
+```diff
+@@ -28,6 +28,8 @@ import (
+ 	"github.com/siderolabs/talos/internal/pkg/graphics/png/pngscale"
+ 	"github.com/siderolabs/talos/internal/pkg/graphics/png/pngstream"
+ 	"github.com/siderolabs/talos/internal/pkg/libvirt/domain"
++	"github.com/siderolabs/talos/internal/pkg/pngscale"
++	"github.com/siderolabs/talos/internal/pkg/pngscale/pngstream"
+ 	"github.com/siderolabs/talos/pkg/machinery/api/common"
+ 	"github.com/siderolabs/talos/pkg/machinery/api/machine"
+ 	talosclient "github.com/siderolabs/talos/pkg/machinery/client"
+@@ -115,6 +117,11 @@ func encodePNG(t *testing.T, img image.Image) []byte {
+ 	return buf.Bytes()
  }
  
- func TestPCRStatusSuite(t *testing.T) {
-@@ -69,13 +74,28 @@ func TestPCRStatusSuite(t *testing.T) {
++// tooLargePNG is the header of an RGB image too large to scale: Shrink rejects it before reading further.
++func tooLargePNG(width, height int) []byte {
++	return pngstream.AppendHeader(nil, pngstream.Header{Width: width, Height: height, BitDepth: 8, ColorType: pngstream.ColorRGB})
++}
++
+ const nativeWidth, nativeHeight = 1280, 720
+ 
+ // nativePNG is a grayscale screenshot at the native size the tests capture.
+@@ -184,6 +191,8 @@ func TestScreenshotScaledErrors(t *testing.T) {
+ 		{"malformed", []byte("\x89PNG\r\n\x1a\nmalformed"), nil, codes.Internal, true},
+ 		{"truncated", native[:len(native)/2], nil, codes.Internal, false},
+ 		{"unsupported", encodePNG(t, image.NewGray16(image.Rect(0, 0, nativeWidth, nativeHeight))), nil, codes.FailedPrecondition, true},
++		{"too wide", tooLargePNG(pngscale.MaxWidth+1, 100), nil, codes.ResourceExhausted, true},
++		{"too tall", tooLargePNG(200, pngscale.MaxHeight+1), nil, codes.ResourceExhausted, true},
+ 	} {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			st := setup(t)
+```
+
+**File**: `internal/integration/hypervisor/virtual_machine_screenshot.go` (modified, +1/-0)
+```diff
+@@ -108,6 +108,7 @@ func (suite *ScreenshotSuite) TestScreenshotVideoEnabled() {
+ 	suite.Require().NoError(err)
+ 	suite.Require().NoError(header.Check(), "QEMU's screenshot PNG layout is no longer supported by scaling: %+v", header)
+ 	suite.Require().LessOrEqual(header.Width, pngscale.MaxWidth, "screenshot must not be too wide to scale")
++	suite.Require().LessOrEqual(header.Height, pngscale.MaxHeight, "screenshot must not be too tall to scale")
+ 
+ 	suite.assertScreenshotScaled(nodeCtx, name)
+ }
+```
+
+**File**: `internal/pkg/graphics/png/internal/pngtest/pngtest.go` (modified, +6/-1)
+```diff
+@@ -67,8 +67,13 @@ func Encode(t testing.TB, img image.Image, level png.CompressionLevel) []byte {
+ 
+ // Header is a PNG 100 pixels high holding only a signature and an IHDR chunk, which may be invalid.
+ func Header(width uint32, depth, colorType, interlace byte) []byte {
++	return HeaderSized(width, 100, depth, colorType, interlace)
++}
++
++// HeaderSized is a PNG holding only a signature and an IHDR chunk, which may be invalid.
++func HeaderSized(width, height uint32, depth, colorType, interlace byte) []byte {
+ 	return pngstream.AppendHeader(nil, pngstream.Header{
+-		Width: int(width), Height: 100, BitDepth: depth, ColorType: colorType, Interlace: interlace,
++		Width: int(width), Height: int(height), BitDepth: depth, ColorType: colorType, Interlace: interlace,
  	})
  }
  
-+// SetupTest captures warnings logged by the controller.
-+func (suite *PCRStatusSuite) SetupTest() {
-+	core, warnings := observer.New(zapcore.WarnLevel)
-+
-+	suite.warnings = warnings
-+	suite.Logger = zap.New(zapcore.NewTee(zaptest.NewLogger(suite.T()).Core(), core))
-+
-+	suite.DefaultSuite.SetupTest()
-+}
-+
- // startController registers the controller with a fresh mock extender.
- func (suite *PCRStatusSuite) startController(mode runtimetalos.Mode) {
-+	suite.startControllerWithWarningInterval(mode, 0)
-+}
-+
-+func (suite *PCRStatusSuite) startControllerWithWarningInterval(mode runtimetalos.Mode, warningInterval time.Duration) {
- 	suite.extender = &mockPCRExtender{}
- 
- 	suite.Require().NoError(suite.Runtime().RegisterController(&hardware.PCRStatusController{
--		V1Alpha1Mode: mode,
--		TPMExtender:  suite.extender.Extend,
-+		V1Alpha1Mode:        mode,
-+		TPMExtender:         suite.extender.Extend,
-+		LockWarningInterval: warningInterval,
- 	}))
- }
- 
-@@ -87,22 +107,39 @@ func (suite *PCRStatusSuite) createVolumeStatus(id string, volumeType block.Volu
- 	suite.Create(volumeStatus)
- }
- 
--func (suite *PCRStatusSuite) updateVolumeStatusPhase(id string, phase block.VolumePhase) {
-+func (suite *PCRStatusSuite) markVolumeReady(id string) {
-+	suite.updateVolumeStatus(id, block.VolumePhaseReady, "")
-+}
-+
-+func (suite *PCRStatusSuite) updateVolumeStatus(id string, phase block.VolumePhase, errorMessage string) {
- 	volumeStatus, err := ctest.Get[*block.VolumeStatus](
- 		suite,
- 		block.NewVolumeStatus(block.NamespaceName, id).Metadata(),
- 	)
- 	suite.Require().NoError(err)
- 
- 	volumeStatus.TypedSpec().Phase = phase
-+	volumeStatus.TypedSpec().ErrorMessage = errorMessage
- 
- 	suite.Update(volumeStatus)
- }
- 
--func (suite *PCRStatusSuite) createVolumeConfig(id string, volumeType block.VolumeType) {
-+// createVolumeConfig creates a volume config, encrypted with the keys of the given types (if any).
-+func (suite *PCRStatusSuite) createVolumeConfig(id string, volumeType block.VolumeType, keyTypes ...block.EncryptionKeyType) {
- 	volumeConfig := block.NewVolumeConfig(block.NamespaceName, id)
- 	volumeConfig.TypedSpec().Type = volumeType
- 
-+	if len(keyTypes) > 0 {
-+		volumeConfig.TypedSpec().Encryption.Provider = block.EncryptionProviderLUKS2
-+
-+		for slot, keyType := range keyTypes {
-+			volumeConfig.TypedSpec().Encryption.Keys = append(volumeConfig.TypedSpec().Encryption.Keys, block.EncryptionKey{
-+				Slot: slot,
-+				Type: keyType,
-+			})
-+		}
-+	}
-+
- 	suite.Create(volumeConfig)
- }
- 
-@@ -187,38 +224,41 @@ func (suite *PCRStatusSuite) TestWaitForRequiredVolumes() {
- 	suite.assertNotExtended(enterMachined)
- 	suite.assertPCRStatusExists()
- 
--	suite.updateVolumeStatusPhase(constants.EphemeralPartitionLabel, block.VolumePhaseReady)
-+	suite.markVolumeReady(constants.EphemeralPartitionLabel)
- 
- 	suite.assertExtended(enterMachined, startTheWorld)
- 	suite.assertPCRStatusDestroyed()
- }
- 
--// TestWaitForPendingVolumeStatus verifies that any pending encryptable volume blocks the PCR extension.
-+// TestWaitForPendingVolumeStatus verifies that any pending TPM-encrypted volume blocks the PCR extension.
- func (suite *PCRStatusSuite) TestWaitForPendingVolumeStatus() {
- 	suite.startController(runtimetalos.ModeMetal)
- 
- 	suite.assertExtended(enterMachined)
- 
--	suite.bringUpRequiredVolumes()
-+	// create the pending volume first, so that the PCR doesn't get locked before it shows up
-+	suite.createVolumeConfig("USERDATA", block.VolumeTypePartition, block.EncryptionKeyStatic, block.EncryptionKeyTPM)
- 	suite.createVolumeStatus("USERDATA", block.VolumeTypePartition, block.VolumePhaseWaiting)
-+	suite.bringUpRequiredVolumes()
- 
- 	suite.assertNotExtended(enterMachined)
- 	suite.assertPCRStatusExists()
- 
--	suite.updateVolumeStatusPhase("USERDATA", block.VolumePhaseReady)
-+	suite.markVolumeReady("USERDATA")
- 
- 	suite.assertExtended(enterMachined, startTheWorld)
- 	suite.assertPCRStatusDestroyed()
- }
- 
--// TestWaitForPendingVolumeConfig verifies that a volume config without a matching status blocks the PCR extension.
-+// TestWaitForPendingVolumeConfig verifies that a TPM-encrypted volume config without a matching status blocks the PCR extension.
- func (suite *PCRStatusSuite) TestWaitForPendingVolumeConfig() {
- 	suite.startController(runtimetalos.ModeMetal)
- 
- 	suite.assertExtended(enterMachined)
- 
-+	// create th
 ```
 
-**File**: `internal/integration/api/hardware.go` (modified, +10/-4)
+**File**: `internal/pkg/graphics/png/pngscale/pngscale.go` (modified, +21/-9)
 ```diff
-@@ -89,12 +89,18 @@ func (suite *HardwareSuite) TestHardwareInfo() {
- 	}
- }
+@@ -24,12 +24,15 @@ var (
+ 	// ErrUnsupported reports a PNG layout which Shrink does not decode, see pngstream.
+ 	ErrUnsupported = pngstream.ErrUnsupported
  
--// TestPCRStatus tests that the PCR was correctly extended.
-+// TestPCRStatus tests that the PCR was correctly extended on every node.
-+//
-+// The PCRStatus resource is destroyed right before the PCR is locked, so it should be gone on a booted node,
-+// both when the TPM is not available, and when the TPM was locked.
- func (suite *HardwareSuite) TestPCRStatus() {
--	node := suite.RandomDiscoveredNodeInternalIP()
--	ctx := client.WithNode(suite.ctx, node)
-+	for _, node := range suite.DiscoverNodeInternalIPs(suite.ctx) {
-+		suite.Run(node, func() {
-+			ctx := client.WithNode(suite.ctx, node)
+-	// ErrTooWide reports an image wider than MaxWidth.
+-	ErrTooWide = errors.New("PNG image is too wide to scale")
++	// ErrTooLarge reports an image wider than MaxWidth or taller than MaxHeight.
++	ErrTooLarge = errors.New("PNG image is too large to scale")
+ )
  
--	rtestutils.AssertNoResource[*hardware.PCRStatus](ctx, suite.T(), suite.Client.State(), hardware.NewPCCRStatus(constants.UKIPCR).Metadata().ID())
-+			rtestutils.AssertNoResource[*hardware.PCRStatus](ctx, suite.T(), suite.Client.State(), hardware.NewPCCRStatus(constants.UKIPCR).Metadata().ID())
-+		})
-+	}
- }
- 
- // TestBIOSVersion tests that SystemInformation.BIOSVersion is populated.
-```
-
-**File**: `pkg/machinery/resources/block/volume_config.go` (modified, +7/-0)
-```diff
-@@ -70,6 +70,13 @@ type VolumeConfigSpec struct {
- 	ScrubInterval time.Duration `yaml:"scrubInterval,omitempty" protobuf:"11"`
- }
- 
-+// UsesTPMKey returns true if the volume is encrypted with at least one TPM-sealed key.
-+func (s *VolumeConfigSpec) UsesTPMKey() bool {
-+	return slices.ContainsFunc(s.Encryption.Keys, func(key EncryptionKey) bool {
-+		return key.Type == EncryptionKeyTPM
-+	})
-+}
-+
- // Wave constants.
- const (
- 	WaveSystemDisk      = -1
-```
-
-**File**: `pkg/machinery/resources/block/volume_config_test.go` (modified, +40/-0)
-```diff
-@@ -476,3 +476,43 @@ func TestValidateTmpfsParameters(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestVolumeConfigSpecUsesTPMKey(t *testing.T) {
-+	t.Parallel()
-+
-+	for _, test := range []struct {
-+		name string
-+		keys []block.EncryptionKeyType
-+		want bool
-+	}{
-+		{
-+			name: "not encrypted",
-+		},
-+		{
-+			name: "static and KMS keys",
-+			keys: []block.EncryptionKeyType{block.EncryptionKeyStatic, block.EncryptionKeyKMS, block.EncryptionKeyNodeID},
-+		},
-+		{
-+			name: "TPM key only",
-+			keys: []block.EncryptionKeyType{block.EncryptionKeyTPM},
-+			want: true,
-+		},
-+		{
-+			name: "TPM key with a fallback",
-+			keys: []block.EncryptionKeyType{block.EncryptionKeyStatic, block.EncryptionKeyTPM},
-+			want: true,
-+		},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			var spec block.VolumeConfigSpec
-+
-+			for slot, keyType := range test.keys {
-+				spec.Encryption.Keys = append(spec.Encryption.Keys, block.EncryptionKey{Slot: slot, Type: keyType})
-+			}
-+
-+			assert.Equal(t, test.want, spec.UsesTPMKey())
-+		})
-+	}
-+}
-```
-
-**File**: `pkg/machinery/resources/block/volume_status.go` (modified, +20/-0)
-```diff
-@@ -104,6 +104,26 @@ func (s *VolumeStatusSpec) SetSize(size uint64) {
- 	s.PrettySize = humanize.Bytes(size)
- }
- 
-+// IsReady returns true if the volume is ready.
-+func (s *VolumeStatusSpec) IsReady() bool {
-+	return s.Phase == VolumePhaseReady
-+}
-+
-+// IsPending returns true if the volume is still going to be provisioned.
-+//
-+// Volumes which are ready, missing or closed are not pending.
-+func (s *VolumeStatusSpec) IsPending() bool {
-+	switch s.Phase {
-+	case VolumePhaseReady, VolumePhaseMissing, VolumePhaseClosed:
-+		return false
-+	case VolumePhaseWaiting, VolumePhaseFailed, VolumePhaseLocated, VolumePhaseProvisioned, VolumePhasePrepared:
-+		return true
-+	}
-+
-+	// unknown phase, so stay on the safe side
-+	return true
-+}
-+
- // NewVolumeStatus initializes a BlockVolumeStatus resource.
- func NewVolumeStatus(namespace resource.Namespace, id resource.ID) *VolumeStatus {
- 	return typed.NewResource[VolumeStatusSpec, VolumeStatusExtension](
-```
-
-**File**: `pkg/machinery/resources/block/volume_status_test.go` (added, +42/-0)
-```diff
-@@ -0,0 +1,42 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+package block_test
-+
-+import (
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+
-+	"github.com/siderolabs/talos/pkg/machinery/resources/block"
+-// MaxWidth bounds the width of an image which is decoded to be scaled, as its rows are held in memory.
+-const MaxWidth = 16384
++// Bounds of an image which is decoded to be scaled: its rows are held in memory, and the work grows with its area.
++const (
++	MaxWidth  = 16384
++	MaxHeight = 16384
 +)
-+
-+func TestVolumeStatusSpecPhase(t *testing.T) {
-+	t.Parallel()
-+
-+	for _, test := range []struct {
-+		phase       block.VolumePhase
-+		wantReady   bool
-+		wantPending bool
-+	}{
-+		{phase: block.VolumePhaseWaiting, wantPending: true},
-+		{phase: block.VolumePhaseFailed, wantPending: true},
-+		{phase: block.VolumePhaseMissing},
-+		{phase: block.VolumePhaseLocated, wantPending: true},
-+		{phase: block.VolumePhaseProvisioned, wantPending: true},
-+		{phase: block.VolumePhasePrepared, wantPending: true},
-+		{phase: block.VolumePhaseReady, wantReady: true},
-+		{phase: block.VolumePhaseClosed},
-+		{phase: block.VolumePhase(255), wantPending: true},
-+	} {
-+		t.Run(test.phase.String(), func(t *testing.T) {
-+			t.Parallel()
-+
-+			spec := block.VolumeStatusSpec{Phase: test.phase}
-+
-+			assert.Equal(t, test.wantReady, spec.IsReady())
-+			assert.Equal(t, test.wantPending, spec.IsPending())
-+		})
-+	}
-+}
-```
-
----
-
-### Incident Patch 2: `c7176cda` (2026-11-27)
-**Commit Message**: fix: don't skip PCR extension on transient TPM errors
-
-go-tpm opens the TPM device in non-blocking mode, so the kernel runs
-the first command asynchronously and go-tpm waits for the response
-with poll(2), which fails with EINTR when the Go runtime sends a
-preemption signal. PCRExtend treated any error from its TPM 2.0 check
-as "not a TPM 2.0" and skipped the extension, leaving PCR 11 out of
-sync with the signed policy, so STATE could not be unsealed.
-
-Open the TPM device in blocking mode and hide the os.File from go-tpm,
-so it doesn't poll. Decide whether a TPM 2.0 is present by the
-existence of /dev/tpmrm0, and return any TPM error from PCRExtend.
-
-Fixes #15039
-
-Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
-
-**File**: `internal/pkg/rng/tpm.go` (modified, +4/-9)
-```diff
-@@ -20,11 +20,11 @@ import (
- //
- //nolint:gocyclo
- func TPMSeed() error {
--	t, err := tpm.Open()
-+	t, err := tpm.OpenTPM2()
- 	if err != nil {
--		// if the TPM is not available we can skip seeding random pool
-+		// if the TPM 2.0 is not available we can skip seeding random pool
- 		if errors.Is(err, fs.ErrNotExist) {
--			log.Printf("TPM device is not available")
-+			log.Printf("TPM 2.0 device is not available")
  
- 			return nil
- 		}
-@@ -34,18 +34,13 @@ func TPMSeed() error {
- 
- 	defer t.Close() //nolint:errcheck
- 
--	// now we need to check if the TPM is a 2.0 device
--	// we can do this by checking the manufacturer,
--	// if it fails, we can skip trying to seed the pool
- 	caps, err := tpm2.GetCapability{
- 		Capability:    tpm2.TPMCapTPMProperties,
- 		Property:      uint32(tpm2.TPMPTManufacturer),
- 		PropertyCount: 1,
- 	}.Execute(t)
- 	if err != nil {
--		log.Printf("TPM device is not a TPM 2.0, skipping seeding entropy pool from TPM")
--
--		return nil
-+		return fmt.Errorf("error getting TPM manufacturer: %w", err)
+ // Shrink copies the PNG image read from r to w, scaled down to fit within maxWidth × maxHeight as
+ // scale.Fit does. An image which already fits is copied unchanged, without being decoded.
+@@ -50,14 +53,10 @@ func Shrink(r io.Reader, w io.Writer, maxWidth, maxHeight int) error {
  	}
  
- 	props, err := caps.CapabilityData.Data.TPMProperties()
-```
-
-**File**: `internal/pkg/secureboot/tpm2/pcr.go` (modified, +9/-19)
-```diff
-@@ -68,35 +68,25 @@ func ReadPCR(t transport.TPM, pcr int) ([]byte, error) {
- }
- 
- // PCRExtend hashes the input and extends the PCR with the hash.
-+//
-+// If there is no TPM 2.0 device, the extension is skipped.
-+// Any failure of a TPM 2.0 device is returned: skipping the extension
-+// would leave the PCR in a state which doesn't match the signed PCR policy.
- func PCRExtend(pcr int, data []byte) error {
--	t, err := tpm.Open()
-+	t, err := tpm.OpenTPM2()
- 	if err != nil {
--		// if the TPM is not available we can skip the PCR extension
-+		// if the TPM 2.0 is not available we can skip the PCR extension
- 		if errors.Is(err, fs.ErrNotExist) {
--			log.Printf("TPM device is not available, skipping PCR extension")
-+			log.Printf("TPM 2.0 device is not available, skipping PCR extension")
- 
- 			return nil
- 		}
- 
--		return err
-+		return fmt.Errorf("error opening TPM device: %w", err)
+ 	// Decode checks the header too, but only after NewEncoder has written to w.
+-	if err = h.Check(); err != nil {
++	if err = checkScalable(h); err != nil {
+ 		return err
  	}
  
- 	defer t.Close() //nolint:errcheck
- 
--	// now we need to check if the TPM is a 2.0 device
--	// we can do this by checking the manufacturer,
--	// if it fails, we can skip the PCR extension
--	_, err = tpm2.GetCapability{
--		Capability:    tpm2.TPMCapTPMProperties,
--		Property:      uint32(tpm2.TPMPTManufacturer),
--		PropertyCount: 1,
--	}.Execute(t)
--	if err != nil {
--		log.Printf("TPM device is not a TPM 2.0, skipping PCR extension")
--
--		return nil
+-	if h.Width > MaxWidth {
+-		return fmt.Errorf("%w: %d pixels", ErrTooWide, h.Width)
 -	}
 -
- 	// since we are using SHA256, we can assume that the PCR bank is SHA256
- 	digest := sha256.Sum256(data)
+ 	enc, err := pngstream.NewEncoder(w, pngstream.Header{Width: width, Height: height, BitDepth: 8, ColorType: h.ColorType})
+ 	if err != nil {
+ 		return err
+@@ -81,3 +80,16 @@ func Shrink(r io.Reader, w io.Writer, maxWidth, maxHeight int) error {
  
-@@ -116,7 +106,7 @@ func PCRExtend(pcr int, data []byte) error {
- 	}
- 
- 	if _, err = pcrHandle.Execute(t); err != nil {
--		return err
-+		return fmt.Errorf("error extending PCR %d: %w", pcr, err)
- 	}
- 
- 	return nil
-```
-
-**File**: `internal/pkg/tpm/tpm_linux.go` (modified, +71/-3)
-```diff
-@@ -9,20 +9,88 @@ package tpm
- 
- import (
- 	"errors"
-+	"fmt"
-+	"io"
- 	"os"
- 
- 	"github.com/google/go-tpm/tpm2/transport"
--	"github.com/google/go-tpm/tpm2/transport/linuxtpm"
-+	"golang.org/x/sys/unix"
- )
- 
-+// Device paths of the TPM.
-+const (
-+	// RMDevicePath is the TPM 2.0 device behind the kernel resource manager.
-+	//
-+	// The kernel creates it only for TPM 2.0 chips.
-+	RMDevicePath = "/dev/tpmrm0"
-+	// DevicePath is the raw TPM device, it exists both for TPM 1.2 and TPM 2.0 chips.
-+	DevicePath = "/dev/tpm0"
-+)
-+
-+// ErrNotDevice is returned when the TPM path is not a character device.
-+var ErrNotDevice = errors.New("TPM path is not a device")
-+
- // Open a TPM device.
- //
- // Tries first /dev/tpmrm0 and then /dev/tpm0.
- func Open() (transport.TPMCloser, error) {
--	tpm, err := linuxtpm.Open("/dev/tpmrm0")
-+	tpm, err := OpenDevice(RMDevicePath)
- 	if errors.Is(err, os.ErrNotExist) {
--		tpm, err = linuxtpm.Open("/dev/tpm0")
-+		tpm, err = OpenDevice(DevicePath)
- 	}
- 
- 	return tpm, err
+ 	return err
  }
 +
-+// OpenTPM2 opens the TPM 2.0 device.
-+//
-+// The kernel creates /dev/tpmrm0 only for TPM 2.0 chips, so an error which wraps
-+// [os.ErrNotExist] means there is no TPM 2.0 available: either no TPM at all, or a TPM 1.2.
-+// Any other error, and any error from the commands sent afterwards, is a real failure of a TPM 2.0 device.
-+func OpenTPM2() (transport.TPMCloser, error) {
-+	return OpenDevice(RMDevicePath)
-+}
-+
-+// OpenDevice opens the TPM character device at path.
-+//
-+// The device is opened in blocking mode, so that each command is executed by the kernel
-+// synchronously in write(2), and the response is available to read(2) immediately.
-+//
-+// The go-tpm linuxtpm transport opens the device with os.OpenFile, which puts it into
-+// non-blocking mode, so that the first command is executed asynchronously by the kernel,
-+// and go-tpm waits for the response with poll(2). poll(2) is never restarted after a signal,
-+// and the Go runtime sends signals (SIGURG) to preempt goroutines, so the command
-+// fails randomly with EINTR. Go retries EINTR for read(2) and write(2) on the blocking
-+// [os.File], and go-tpm skips the poll(2) as the transport is not an [os.File].
-+func OpenDevice(path string) (transport.TPMCloser, error) {
-+	fi, err := os.Stat(path)
-+	if err != nil {
-+		return nil, err
++// checkScalable returns an error if an image with header h is not decoded, or too large to scale.
++func checkScalable(h pngstream.Header) error {
++	if err := h.Check(); err != nil {
++		return err
 +	}
 +
-+	if fi.Mode()&os.ModeDevice == 0 {
-+		return nil, fmt.Errorf("%w: %s (%s)", ErrNotDevice, fi.Mode(), path)
++	if h.Width > MaxWidth || h.Height > MaxHeight {
++		return fmt.Errorf("%w: %d×%d pixels", ErrTooLarge, h.Width, h.Height)
 +	}
 +
-+	var fd int
-+
-+	for {
-+		fd, err = unix.Open(path, unix.O_RDWR|unix.O_CLOEXEC, 0)
-+		if !errors.Is(err, unix.EINTR) {
-+			break
-+		}
-+	}
-+
-+	if err != nil {
-+		return nil, &os.PathError{Op: "open", Path: path, Err: err}
-+	}
-+
-+	// os.NewFile keeps the blocking mode of the descriptor,
-+	// and doesn't register it with the Go runtime poller.
-+	return transport.FromReadWriteCloser(device{os.NewFile(uintptr(fd), path)}), nil
-+}
-+
-+// device hides the [os.File] from go-tpm, so that it doesn't poll(2) before reading the response.
-+type device struct {
-+	io.ReadWriteCloser
++	return nil
 +}
 ```
 
-**File**: `internal/pkg/tpm/tpm_linux_test.go` (added, +120/-0)
+**File**: `internal/pkg/graphics/png/pngscale/pngscale_test.go` (modified, +2/-1)
 ```diff
-@@ -0,0 +1,120 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
-+
-+//go:build linux
-+
-+package tpm_test
-+
-+import (
-+	"os"
-+	"path/filepath"
-+	"strconv"
-+	"testing"
-+
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"golang.org/x/sys/unix"
-+
-+	"github.com/siderolabs/talos/internal/pkg/tpm"
-+)
-+
-+func TestOpenDeviceMissing(t *testing.T) {
-+	t.Parallel()
-+
-+	_, err := tpm.OpenDevice(filepath.Join(t.TempDir(), "tpmrm0"))
-+	require.ErrorIs(t, err, os.ErrNotExist)
-+}
-+
-+func TestOpenDeviceNotDevice(t *testing.T) {
-+	t.Parallel()
-+
-+	path := filepath.Join(t.TempDir(), "tpmrm0")
-+
-+	require.NoError(t, os.WriteFile(path, nil, 0o600))
-+
-+	_, err := tpm.OpenDevice(path)
-+	require.ErrorIs(t, err, tpm.ErrNotDevice)
-+	assert.NotErrorIs(t, err, os.ErrNotExist)
-+}
-+
-+func TestOpenDeviceBlocking(t *testing.T) {
-+	t.Parallel()
-+
-+	// like the TPM, the pty master supports poll(2), so os.OpenFile would put it into non-blocking mode
-+	const path = "/dev/ptmx"
-+
-+	before := openFDs(t, path)
-+
-+	dev, err := tpm.OpenDevice(path)
-+	require.NoError(t, err)
-+
-+	t.Cleanup(func() { require.NoError(t, dev.Close()) })
-+
-+	var opened []int
-+
-+	for fd := range openFDs(t, path) {
-+		if _, ok := before[fd]; !ok {
-+			opened = append(opened, fd)
-+		}
-+	}
-+
-+	require.Len(t, opened, 1)
-+
-+	// the kernel executes TPM commands asynchronously for non-blocking descriptors,
-+	// which requires waiting for the response with poll(2), which fails with EINTR
-+	flags, err := unix.FcntlInt(uintptr(opened[0]), unix.F_GETFL, 0)
-+	require.NoError(t, err)
-+
-+	assert.Zero(t, flags&unix.O_NONBLOCK, "TPM device should be opened in blocking mode")
-+}
-+
-+func TestOpenDeviceSend(t *testing.T) {
-+	t.Parallel()
-+
-+	dev, err := tpm.OpenDevice("/dev/zero")
-+	require.NoError(t, err)
-+
-+	t.Cleanup(func() { require.NoError(t, dev.Close()) })
-+
-+	// the response is all zeroes, but the command goes through the transport
-+	resp, err := dev.Send([]byte{0x80, 0x01, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x01, 0x7b})
-+	require.NoError(t, err)
-+	assert.NotEmpty(t, resp)
-+}
-+
-+// openFDs returns the open descriptors of the character device at path.
-+//
-+// The descriptors are matched by the device number, as the path in /proc/self/fd
-+// might differ from the path opened (e.g. /dev/ptmx is a symlink to /dev/pts/ptmx in containers).
-+func openFDs(t *testing.T, path string) map[int]struct{} {
-+	t.Helper()
-+
-+	var st unix.Stat_t
-+
-+	require.NoError(t, unix.Stat(path, &st))
-+	require.Equal(t, uint32(unix.S_IFCHR), st.Mode&unix.S_IFMT)
-+
-+	entries, err := os.ReadDir("/proc/self/fd")
-+	require.NoError(t, err)
-+
-+	fds := map[int]struct{}{}
-+
-+	for _, entry := range entries {
-+		fd, err := strconv.Atoi(entry.Name())
-+		require.NoError(t, err)
-+
-+		var fdSt unix.Stat_t
-+
-+		// the descriptor of the directory listing is already closed
-+		if unix.Fstat(fd, &fdSt) != nil {
-+			continue
-+		}
-+
-+		if fdSt.Mode&unix.S_IFMT == unix.S_IFCHR && fdSt.Rdev == st.Rdev {
-+			fds[fd] = struct{}{}
-+		}
-+	}
-+
-+	return fds
-+}
-```
-
-**File**: `internal/pkg/tpm/tpm_other.go` (modified, +9/-0)
-```diff
-@@ -9,11 +9,20 @@ package tpm
- 
- import (
- 	"errors"
-+	"fmt"
-+	"os"
- 
- 	"github.com/google/go-tpm/tpm2/transport"
- )
- 
-+var errNotAvailable = fmt.Errorf("TPM device is not available: %w", os.ErrNotExist)
-+
- // Open a TPM device.
- func Open() (transport.TPMCloser, error) {
- 	return nil, errors.New("TPM device is not available")
- }
-+
-+// OpenTPM2 opens the TPM 2.0 device.
-+func OpenTPM2() (transport.TPMCloser, error) {
-+	return nil, errNotAvailable
-+}
+@@ -129,7 +129,8 @@ func TestShrinkUnsupported(t *testing.T) {
+ 		{"RGBA", pngtest.Header(100, 8, 6, 0), pngscale.ErrUnsupported},
+ 		{"palette", pngtest.Header(100, 8, 3, 0), pngscale.ErrUnsupported},
+ 		{"interlaced", pngtest.Header(100, 8, 2, 1), pngscale.ErrUnsupported},
+-		{"too wide", pngtest.Header(pngscale.MaxWidth+1, 8, 2, 0), pngscale.ErrTooWide},
++		{"too wide", pngtest.Header(pngscale.MaxWidth+1, 8, 2, 0), pngscale.ErrTooLarge},
++		{"too tall", pngtest.HeaderSized(100, pngscale.MaxHeight+1, 8, 2, 0), pngscale.ErrTooLarge},
+ 	} {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			var out bytes.Buffer
 ```
 
 ---
 
-### Incident Patch 3: `8f8a1934` (2026-11-30)
-**Commit Message**: fix: prevent panics in the Talos ServiceAccount controller
+### Incident Patch 3: `41162141` (2026-12-01)
+**Commit Message**: fix: assign IPv6 VIP as deprecated
 
-Treat broken Secrets as outdated and regenerate them, and recover panics
-both per work item and in the goroutine running the controller, so a
-bug triggered by user input can't crash the node.
+Assign the IPv6 VIP with zero preferred lifetime (and infinite valid
+lifetime), so that the kernel marks it as deprecated, and never selects
+it as the source address for the outgoing connections (RFC 6724,
+rule 3), e.g. when kube-proxy masquerades the traffic. As the VIP might
+move to another node at any moment, using it as the source address
+breaks the connections and the routing of the replies.
+
+The deprecated VIP still accepts incoming connections.
+
+AddressDeprecated flag is now managed by Talos: the address spec
+controller translates it into the address lifetimes.
+
+Fixes #14945
 
 Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `internal/app/machined/pkg/controllers/kubeaccess/serviceaccount.go` (modified, +10/-7)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -15,6 +15,7 @@ import (
- 	"github.com/cosi-project/runtime/pkg/state"
- 	"github.com/siderolabs/crypto/x509"
- 	"github.com/siderolabs/gen/optional"
-+	"github.com/siderolabs/gen/panicsafe"
- 	"go.uber.org/zap"
- 	"k8s.io/client-go/rest"
- 	"k8s.io/client-go/tools/clientcmd"
-@@ -169,13 +170,15 @@ func (ctrl *CRDController) Run(ctx context.Context, r controller.Runtime, logger
- 		crdControllerCtx, crdControllerCtxCancel = context.WithCancel(ctx) //nolint:govet
- 
- 		go func() {
--			crdControllerErrCh <- ctrl.runCRDController(
--				crdControllerCtx,
--				osSecretsSpec.IssuingCA,
--				kubeconfig,
--				kubeaccessConfigSpec,
--				logger,
--			)
-+			crdControllerErrCh <- panicsafe.RunErr(func() error {
-+				return ctrl.runCRDController(
-+					crdControllerCtx,
-+					osSecretsSpec.IssuingCA,
-+					kubeconfig,
-+					kubeaccessConfigSpec,
-+					logger,
-+				)
-+			})
- 		}()
- 
- 		r.ResetRestartBackoff()
+@@ -89,7 +89,7 @@ require (
+ 	github.com/hashicorp/go-multierror v1.1.1
+ 	github.com/insomniacslk/dhcp v0.0.0-20261014062924-c6bb46ad3f3a
+ 	github.com/jeromer/syslogparser v1.1.0
+-	github.com/jsimonetti/rtnetlink/v2 v2.3.0
++	github.com/jsimonetti/rtnetlink/v2 v2.3.1-0.20261201114230-2a87fb8014a4
+ 	github.com/jxskiss/base62 v1.1.0
+ 	github.com/klauspost/compress v1.20.5
+ 	github.com/klauspost/cpuid/v2 v2.4.2
 ```
 
-**File**: `internal/app/machined/pkg/controllers/kubeaccess/serviceaccount/crd_controller.go` (modified, +36/-5)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -18,6 +18,7 @@ import (
- 	"time"
- 
- 	"github.com/siderolabs/crypto/x509"
-+	"github.com/siderolabs/gen/panicsafe"
- 	"github.com/siderolabs/gen/xslices"
- 	"go.uber.org/zap"
- 	corev1 "k8s.io/api/core/v1"
-@@ -132,6 +133,25 @@ func NewCRDController(
- 		return nil, err
- 	}
- 
-+	controller, err := NewCRDControllerWithClients(talosCA, kubeCli, dynCli, allowedNamespaces, allowedRoles, logger)
-+	if err != nil {
-+		return nil, err
-+	}
+@@ -1113,8 +1113,8 @@ github.com/jsimonetti/rtnetlink v0.0.0-20210525051524-4cc836578190/go.mod h1:NmK
+ github.com/jsimonetti/rtnetlink v0.0.0-20211022192332-93da33804786/go.mod h1:v4hqbTdfQngbVSZJVWUhGE/lbTFf9jb+ygmNUDQMuOs=
+ github.com/jsimonetti/rtnetlink v1.3.5 h1:hVlNQNRlLDGZz31gBPicsG7Q53rnlsz1l1Ix/9XlpVA=
+ github.com/jsimonetti/rtnetlink v1.3.5/go.mod h1:0LFedyiTkebnd43tE4YAkWGIq9jQphow4CcwxaT2Y00=
+-github.com/jsimonetti/rtnetlink/v2 v2.3.0 h1:RcO6g+rsiPuHB5oGXi4V1Gnq1FW3wY/OeJFxq/mDoEA=
+-github.com/jsimonetti/rtnetlink/v2 v2.3.0/go.mod h1:vhjO1m9rZR3EhuoaiTJy+pTfcFn2911lLXs2++/syos=
++github.com/jsimonetti/rtnetlink/v2 v2.3.1-0.20261201114230-2a87fb8014a4 h1:bOElLQ/XjZGP+By6yJO+q3nDIku/u4bQ3VA4jaD2LoA=
++github.com/jsimonetti/rtnetlink/v2 v2.3.1-0.20261201114230-2a87fb8014a4/go.mod h1:3aqLpPnePE99AHTbvqKUaoxBIhs2M6ZXm2etzuGO5d4=
+ github.com/json-iterator/go v1.1.12 h1:PV8peI4a0ysnczrg+LtxykD8LfKY9ML6u2jnxaEnrnM=
+ github.com/json-iterator/go v1.1.12/go.mod h1:e30LSqwooZae/UwlEbR2852Gd8hjQvJoHmT4TnhNGBo=
+ github.com/jstemmer/go-junit-report v0.0.0-20190106144839-af01ea7f8024/go.mod h1:6v2b51hI/fHJwM22ozAgKL4VKDeJcHhJFhtBdhmNjmU=
+```
+
+**File**: `hack/release.toml` (modified, +11/-0)
+```diff
+@@ -1340,6 +1340,17 @@ features:
+ When several configs match the same link, their settings are merged.
+ They are merged in this order, later ones overriding earlier ones: configs matching by a selector, then by link alias, then by exact link name.
+ Avoid selectors that set the same setting of a link to different values.
++"""
 +
-+	controller.httpClient = httpClient
++    [notes.ipv6_vip]
++        title = "IPv6 Virtual IP"
++        description = """\
++Talos now announces an IPv6 Layer 2 virtual IP with an unsolicited Neighbor Advertisement when the VIP moves to another node,
++the same way gratuitous ARP is sent for an IPv4 VIP, so the neighbors no longer keep sending the traffic to the previous VIP owner.
 +
-+	return controller, nil
-+}
++The IPv6 VIP is now assigned without duplicate address detection (`nodad`), as the uniqueness is guaranteed by the election,
++and as deprecated (preferred lifetime 0), so that it is never picked as the source address for outgoing connections
++(e.g. when `kube-proxy` masquerades the traffic), while it still accepts incoming connections.
+ """
+ 
+ [make_deps]
+```
+
+**File**: `internal/app/machined/pkg/controllers/network/address_spec.go` (modified, +15/-0)
+```diff
+@@ -30,6 +30,9 @@ import (
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/network"
+ )
+ 
++// infiniteLifetime is the address lifetime value meaning 'forever' (INFINITY_LIFE_TIME).
++const infiniteLifetime = 0xffffffff
 +
-+// NewCRDControllerWithClients creates a new CRD controller which uses the provided Kubernetes clients.
-+func NewCRDControllerWithClients(
-+	talosCA *x509.PEMEncodedCertificateAndKey,
-+	kubeCli kubernetes.Interface,
-+	dynCli dynamic.Interface,
-+	allowedNamespaces []string,
-+	allowedRoles []string,
-+	logger *zap.Logger,
-+) (*CRDController, error) {
- 	dynamicInformerFactory := dynamicinformer.NewDynamicSharedInformerFactory(dynCli, informerResyncPeriod)
- 	resourceInformer := dynamicInformerFactory.ForResource(talosSAGVR)
- 	informer := resourceInformer.Informer()
-@@ -158,7 +178,6 @@ func NewCRDController(
- 		kubeInformerFactory:    kubeInformerFactory,
- 		kubeClient:             kubeCli,
- 		dynamicClient:          dynCli,
--		httpClient:             httpClient,
- 		dynamicLister:          lister,
- 		queue: workqueue.NewTypedRateLimitingQueue(
- 			workqueue.DefaultTypedControllerRateLimiter[string](),
-@@ -169,7 +188,7 @@ func NewCRDController(
- 		eventRecorder:  recorder,
- 	}
+ // AddressSpecController applies network.AddressSpec to the actual interfaces.
+ type AddressSpecController struct{}
  
--	if _, err = informer.AddEventHandler(cache.ResourceEventHandlerFuncs{
-+	if _, err := informer.AddEventHandler(cache.ResourceEventHandlerFuncs{
- 		AddFunc: controller.enqueueTalosSA,
- 		UpdateFunc: func(oldTalosSA, newTalosSA any) {
- 			controller.enqueueTalosSA(newTalosSA)
-@@ -178,7 +197,7 @@ func NewCRDController(
- 		return nil, err
- 	}
- 
--	if _, err = secrets.Informer().AddEventHandler(cache.ResourceEventHandlerFuncs{
-+	if _, err := secrets.Informer().AddEventHandler(cache.ResourceEventHandlerFuncs{
- 		AddFunc: controller.handleSecret,
- 		UpdateFunc: func(oldSec, newSec any) {
- 			newSecret := newSec.(*corev1.Secret)
-@@ -204,7 +223,10 @@ func (t *CRDController) Run(ctx context.Context, workers int) error {
- 
- 	defer func() {
- 		t.queue.ShutDown()
--		t.httpClient.CloseIdleConnections()
-+
-+		if t.httpClient != nil {
-+			t.httpClient.CloseIdleConnections()
-+		}
- 
- 		wg.Wait()
- 		t.logger.Debug("all workers have shut down")
-@@ -258,7 +280,7 @@ func (t *CRDController) processNextWorkItem(ctx context.Context) bool {
- 	err := func(obj string) error {
- 		defer t.queue.Done(obj)
- 
--		if err := t.syncHandler(ctx, obj); err != nil {
-+		if err := panicsafe.RunErr(func() error { return t.syncHandler(ctx, obj) }); err != nil {
- 			t.queue.AddRateLimited(obj)
- 
- 			return fmt.Errorf("error syncing '%s': %s, requeuing", obj, err.Error())
-@@ -405,6 +427,10 @@ func (t *CRDController) syncHandler(ctx context.Context, key string) error {
- 			return err
+@@ -244,6 +247,17 @@ func (ctrl *AddressSpecController) syncAddress(ctx context.Context, r controller
+ 			logger.Info("removed address", zap.Stringer("address", address.TypedSpec().Address), zap.String("link", address.TypedSpec().LinkName))
  		}
  
-+		if secret.Data == nil {
-+			secret.Data = map[string][]byte{}
++		// the kernel derives the permanent and deprecated flags from the address lifetimes:
++		// the address is permanent with the infinite valid lifetime, and it is deprecated with the zero preferred lifetime
++		var cacheInfo rtnetlink.CacheInfo
++
++		if expectedFlags&nethelpers.AddressFlags(nethelpers.AddressDeprecated) != 0 {
++			cacheInfo = rtnetlink.CacheInfo{
++				Preferred: 0,
++				Valid:     infiniteLifetime,
++			}
 +		}
 +
- 		secret.Data[constants.TalosconfigFilename] = newTalosconfigBytes
- 
- 		_, err = t.kubeClient.CoreV1().Secrets(namespace).Update(ctx, secret, metav1.UpdateOptions{})
-@@ -520,6 +546,11 @@ func (t *CRDController) needsUpdate(secret *corev1.Secret, desiredRoles []string
- 	}
- 
- 	talosconfigCtx := parsedTalosconfigInSecret.Contexts[parsedTalosconfigInSecret.Context]
-+	if talosconfigCtx == nil {
-+		t.logger.Debug("talosconfig context not found in secret", zap.String("context", parsedTalosconfigInSecret.Context))
-+
-+		return true
-+	}
- 
- 	talosconfigCA, err := base64.StdEncoding.DecodeString(talosconfigCtx.CA)
- 	if err != nil {
+ 		// add address
+ 		if err := conn.Address.New(&rtnetlink.AddressMessage{
+ 			Family:       uint8(address.TypedSpec().Family),
+@@ -255,6 +269,7 @@ func (ctrl *AddressSpecController) syncAddress(ctx context.Context, r controller
+ 				Address:   address.TypedSpec().Address.Addr().AsSlice(),
+ 				Local:     address.TypedSpec().Address.Addr().AsSlice(),
+ 				Broadcast: addressutil.BroadcastAddr(address.TypedSpec().Address),
++				CacheInfo: cacheInfo,
+ 				Flags:     uint32(expectedFlags),
+ 				Priority:  address.TypedSpec().Priority,
+ 			},
 ```
 
-**File**: `internal/app/machined/pkg/controllers/kubeaccess/serviceaccount/crd_controller_test.go` (added, +194/-0)
+**File**: `internal/app/machined/pkg/controllers/network/address_spec_test.go` (modified, +134/-1)
 ```diff
-@@ -0,0 +1,194 @@
-+// This Source Code Form is subject to the terms of the Mozilla Public
-+// License, v. 2.0. If a copy of the MPL was not distributed with this
-+// file, You can obtain one at http://mozilla.org/MPL/2.0/.
+@@ -412,7 +412,7 @@ func (suite *AddressSpecSuite) TestAnnounceIPv6() {
+ 		Family:          nethelpers.FamilyInet6,
+ 		Scope:           nethelpers.ScopeGlobal,
+ 		ConfigLayer:     network.ConfigOperator,
+-		Flags:           nethelpers.AddressFlags(nethelpers.AddressPermanent | nethelpers.AddressNoDAD),
++		Flags:           nethelpers.AddressFlags(nethelpers.AddressPermanent | nethelpers.AddressNoDAD | nethelpers.AddressDeprecated),
+ 		AnnounceWithARP: true,
+ 	}
+ 
+@@ -448,6 +448,7 @@ func (suite *AddressSpecSuite) TestAnnounceIPv6() {
+ 		existing := findLinkAddress(asrt, vethName, netip.PrefixFrom(vip, vip.BitLen()).String())
+ 		if asrt.NotNil(existing) {
+ 			asrt.NotZero(existing.Attributes.Flags&unix.IFA_F_NODAD, "expected nodad flag")
++			asrt.NotZero(existing.Attributes.Flags&unix.IFA_F_DEPRECATED, "expected deprecated flag")
+ 		}
+ 	}, 3*time.Second, 10*time.Millisecond)
+ 
+@@ -460,6 +461,138 @@ func (suite *AddressSpecSuite) TestAnnounceIPv6() {
+ 	suite.Destroy(address)
+ }
+ 
++// TestDeprecated verifies that the deprecated address is not picked as the source address for the outgoing connections.
++func (suite *AddressSpecSuite) TestDeprecated() {
++	dummyInterface := uniqueDummyInterface()
 +
-+package serviceaccount_test
++	conn, err := rtnetlink.Dial(nil)
++	suite.Require().NoError(err)
 +
-+import (
-+	"bytes"
-+	"context"
-+	"sync/atomic"
-+	"testing"
-+	"time"
++	defer conn.Close() //nolint:errcheck
 +
-+	"github.com/siderolabs/crypto/x509"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"go.uber.org/zap/zaptest"
-+	corev1 "k8s.io/api/core/v1"
-+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/apimachinery/pkg/runtime"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	"k8s.io/apimachinery/pkg/types"
-+	dynamicfake "k8s.io/client-go/dynamic/fake"
-+	kubefake "k8s.io/client-go/kubernetes/fake"
-+	k8stesting "k8s.io/client-go/testing"
-+
-+	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/kubeaccess/serviceaccount"
-+	clientconfig "github.com/siderolabs/talos/pkg/machinery/client/config"
-+	"github.com/siderolabs/talos/pkg/machinery/constants"
-+)
-+
-+const (
-+	testNamespace = "tenant"
-+	testName      = "tenant-talos"
-+)
-+
-+var talosSAGVR = schema.GroupVersionResource{
-+	Group:    constants.ServiceAccountResourceGroup,
-+	Version:  constants.ServiceAccountResourceVersion,
-+	Resource: constants.ServiceAccountResourcePlural,
-+}
-+
-+type testEnv struct {
-+	kubeClient *kubefake.Clientset
-+}
-+
-+func setup(t *testing.T, kubeReactors ...k8stesting.ReactionFunc) *testEnv {
-+	t.Helper()
-+
-+	ca, err := x509.NewSelfSignedCertificateAuthority(x509.ECDSA(true), x509.NotAfter(time.Now().Add(time.Hour*24)))
-+	require.NoError(t, err)
-+
-+	talosCA := x509.NewCertificateAndKeyFromCertificateAuthority(ca)
-+
-+	talosSA := &unstructured.Unstructured{}
-+	talosSA.SetAPIVersion(talosSAGVR.GroupVersion().String())
-+	talosSA.SetKind(constants.ServiceAccountResourceKind)
-+	talosSA.SetNamespace(testNamespace)
-+	talosSA.SetName(testName)
-+	talosSA.SetUID(types.UID("4e5b6c1a-1d0e-4d3c-9b8a-2f6e7d8c9b0a"))
-+	require.NoError(t, unstructured.SetNestedStringSlice(talosSA.Object, []string{"os:reader"}, "spec", "roles"))
-+
-+	dynClient := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(
-+		runtime.NewScheme(),
-+		map[schema.GroupVersionResource]string{talosSAGVR: constants.ServiceAccountResourceKind + "List"},
-+		talosSA,
++	suite.Require().NoError(
++		conn.Link.New(
++			&rtnetlink.LinkMessage{
++				Type: unix.ARPHRD_ETHER,
++				Attributes: &rtnetlink.LinkAttributes{
++					Name: dummyInterface,
++					MTU:  1400,
++					Info: &rtnetlink.LinkInfo{
++						Kind: "dummy",
++					},
++				},
++			},
++		),
 +	)
 +
-+	kubeClient := kubefake.NewClientset()
++	iface, err := net.InterfaceByName(dummyInterface)
++	suite.Require().NoError(err)
 +
-+	for _, reactor := range kubeReactors {
-+		kubeClient.PrependReactor("*", "*", reactor)
++	defer conn.Link.Delete(uint32(iface.Index)) //nolint:errcheck
++
++	suite.Require().NoError(conn.Link.Set(&rtnetlink.LinkMessage{
++		Index:  uint32(iface.Index),
++		Flags:  unix.IFF_UP,
++		Change: unix.IFF_UP,
++	}))
++
++	// unit tests from concurrent CI jobs might share the network namespace, so use a unique prefix
++	prefix := fmt.Sprintf("fd00:%x:%x::", rand.Uint32N(0x10000), rand.Uint32N(0x10000))
++
++	primary := netip.MustParsePrefix(prefix + "1/64")
++	vip := netip.MustParsePrefix(prefix + "98/128")
++
++	// the VIP shares a longer prefix with the destination, so it wins the source address selection (RFC 6724, rule 8),
++	// unless it is deprecated (rule 3)
++	destination := netip.MustParseAddr(prefix + "99")
++
++	primarySpec := network.NewAddressSpec(network.NamespaceName, network.AddressID(dummyInterface, primary))
++	*primarySpec.TypedSpec() = network.AddressSpecSpec{
++		Address:     primary,
++		LinkName:    dummyInterface,
++		Family:      nethelpers.FamilyInet6,
++		Scope:       nethelpers.ScopeGlobal,
++		ConfigLayer: network.ConfigDefault,
++		Flags:       nethelpers.AddressFlags(nethelpers.AddressPermanent | nethelpers.AddressNoDAD),
 +	}
 +
-+	ctrl, err := serviceaccount.NewCRDControllerWithClients(
-+		talosCA,
-+		kubeClient,
-+		dynClient,
-+		[]string{testNamespace},
-+		[]string{"os:reader"},
-+		zaptest.NewLogger(t),
-+	)
-+	require.NoError(t, err)
++	vipSpec := network.NewAddressSpec(network.NamespaceName, network.AddressID(dummyInterface, vip))
++	*vipSpec.TypedSpec() = network.AddressSpecSpec{
++		Address:     vip,
++		LinkName:    dummyInterface,
++		Family:      nethelpers.FamilyInet6,
++		Scope:       nethelpers.ScopeGlobal,
++		ConfigLayer: network.ConfigOperator,
++		Flags:       nethelpers.AddressFlags(nethelpers.AddressPermanent | nethelpers.AddressNoDAD),
++	}
 +
-+	ctx, cancel := context.WithCancel(t.Context())
-+	errCh := make(chan error, 1)
++	suite.Create(primarySpec)
++	suite.Create(vipSpec)
 +
-+	go func() {
-+		errCh <- ctrl.Run(ctx, 1)
-+	}()
++	sourceAddress := func(asrt *assert.Assertions) netip.Addr {
++		// connecting UDP socket doesn't send anything, but it picks the source address
++		udpConn, err := net.DialUDP("udp6", nil, net.UDPAddrFromAddrPort(netip.AddrPortFrom(destination, 9)))
++		if !asrt.NoError(err) {
++			return netip.Addr{}
++		}
 +
-+	t.Cleanup(func() {
-+		cancel()
++		defer udpConn.Close() //nolint:errcheck
 +
-+		require.NoError(t, <-errCh)
++		return udpConn.LocalAddr().(*net.UDPAddr).AddrPort().Addr() //nolint:forcetypeassert
++	}
++
++	suite.Assert().EventuallyWithT(func(collect *assert.CollectT) {
++		asrt := assert.New(collect)
++
++		assertLinkAddress(asrt, dummyInterface, primary.String())
++		assertLinkAddress(asrt, dummyInterface, vip.String())
++
++		asrt.Equal(vip.Addr(), sourceAddress(asrt))
++	}, 3*time.Second, 10*time.Millisecond)
++
++	// mark the VIP as deprecated
++	ctest.UpdateWithConflicts(suite, vipSpec, func(r *network.AddressSpec) error {
++		r.TypedSpec().Flags |= nethelpers.AddressFlags(nethelpers.AddressDeprecated)
++
++		return nil
 +	})
 +
-+	return &testEnv{
-+		kubeClient: kubeClient,
-+	}
-+}
++	suite.Assert().EventuallyWithT(func(collect *assert.CollectT) {
++		asrt := assert.New(collect)
 +
-+// assertValidSecret waits for the controller to (re)generate the secret with a valid talosconfig.
-+func (env *testEnv) assertValidSecret(t *testing.T) {
-+	t.Helper()
-+
-+	assert.EventuallyWithT(t, func(collect *assert.CollectT) {
-+		secret, err := env.kubeClient.CoreV1().Secrets(testNamespace).Get(t.Context(), testName, metav1.GetOptions{})
-+		if !assert.NoError(collect, err) {
++		existing := findLinkAddress(asrt, dummyInterface, vip.String())
++		if !asrt.NotNil(existing) {
 +			return
 +		}
 +
-+		cfg, err := clientconfig.ReadFrom(bytes.NewReader(secret.Data[constants.TalosconfigFilename]))
-+		if !assert.NoError(collect, err) {
-+			return
-+		}
++		asrt.NotZero(existing.Attributes.Flags&unix.IFA_F_DEPRECATED, "expected deprecated flag")
++		asrt.NotZero(existing.Attributes.Flags&unix.IFA_F_PERMANENT, "expected permanent flag")
++		asrt.Zero(existing.Attributes.CacheInfo.Preferred)
++		asrt.EqualValues(uint32(0xffffffff), existing.Attributes.CacheInfo.Valid)
 +
-+		talosconfigCtx := cfg.Contexts[cfg.Context]
-+		if !assert.NotNil(collect, talosconfigCtx) {
-+			return
-+		}
++		asrt.Equal(primary.Addr(), sourceAddress(asrt))
++	}, 3*time.Second, 10*time.Millisecond)
 +
-+		assert.NotEmpty(collect, talosconfigCtx.Crt)
-+		assert.NotEmpty(collect, talosconfigCtx.Key)
-+	}, 10*time.Second, 10*time.Millisecond)
-+}
++	// the deprecated address should not be re-created on reconcile
++	existing :=
+```
+
+**File**: `internal/app/machined/pkg/controllers/network/operator/vip.go` (modified, +6/-0)
+```diff
+@@ -112,6 +112,12 @@ func (vip *VIP) AddressSpecs() []network.AddressSpecSpec {
+ 		// * if the previous leader still holds the address for a moment, DAD would fail, and the address
+ 		//   would stay in the 'dadfailed' state on the new leader
+ 		flags |= nethelpers.AddressFlags(nethelpers.AddressNoDAD)
 +
-+// TestTamperedSecret verifies that the controller regenerates a secret tampered with by a Kubernetes user (and doesn't panic).
-+func TestTamperedSecret(t *testing.T) {
-+	t.Parallel()
-+
-+	for _, test := range []struct {
-+		name   string
-+		tamper func(*corev1.Secret)
-+	}{
-+		{
-+			name: "missing context",
-+			tamper: func(secret *corev1.Secret) {
-+				secret.Data = map[string][]byte{constants.TalosconfigFilename: []byte("context: x\n")}
-+			},
-+		},
-+		{
-+			name: "invalid talosconfig",
-+			tamper: func(secret *corev1.Secret) {
-+				secret.Data = map[string][]byte{constants.TalosconfigFilename: []byte("{")}
-+			},
-+		},
-+		{
-+			name: "no data",
-+			tamper: func(secret *corev1.Secret) {
-+				secret.Data = nil
-+			},
-+		},
-+	} {
-+		t.Run(test.name, func(t *testing.T) {
-+			t.Parallel()
-+
-+			env := setup(t)
-+
-+			env.assertValidSecret(t)
-+
-+			secret, err := env.kubeClient.CoreV1().Secrets(testNamespace).Get(t.Context(), testName, metav1.GetOptions{})
-+			require.NoError(t, err)
-+
-+			test.tamper(secret)
-+			secret.ResourceVersion = "tampered"
-+
-+			_, err = env.kubeClient.CoreV1().Secrets(testNamespace).Update(t.Context(), secret, metav1.UpdateOptions{})
-+			require.NoError(t, err)
-+
-+			env.assertValidSecret(t)
++		// mark the VIP as deprecated (preferred lifetime 0), so that the kernel never picks it as the source address
++		// for the outgoing connections (RFC 6724, rule 3), e.g. when masquerading the traffic: the VIP might move
++		// to another node at any moment, breaking the connections and the routing of the replies;
++		// the VIP still accepts the incoming connections
++		flags |= nethelpers.AddressFlags(nethelpers.AddressDeprecated)
+ 	}
+ 
+ 	return []network.AddressSpecSpec{
+```
+
+**File**: `pkg/machinery/config/schemas/config.schema.json` (modified, +1/-1)
+```diff
+@@ -7336,7 +7336,7 @@
+         "kind",
+         "name"
+       ],
+-      "description": "Layer2VIPConfig is a config document to configure virtual IP using Layer 2 (Ethernet) advertisement.\\nVirtual IP configuration should be used only on controlplane nodes to provide virtual IP for Kubernetes API server.\\nAny other use cases are not supported and may lead to unexpected behavior.\\nVirtual IP will be announced from only one node at a time using gratuitous ARP announcements for IPv4.\\n"
++      "description": "Layer2VIPConfig is a config document to configure virtual IP using Layer 2 (Ethernet) advertisement.\\nVirtual IP configuration should be used only on controlplane nodes to provide virtual IP for Kubernetes API server.\\nAny other use cases are not supported and may lead to unexpected behavior.\\nVirtual IP will be announced from only one node at a time using gratuitous ARP announcements for IPv4,\\nand unsolicited Neighbor Advertisements for IPv6.\\nIPv6 virtual IP is assigned as deprecated (preferred lifetime 0), so it is never used as the source address for the outgoing connections.\\n"
+     },
+     "network.LinkAliasConfigV1Alpha1": {
+       "properties": {
+```
+
+**File**: `pkg/machinery/config/types/network/layer2_vip.go` (modified, +3/-1)
+```diff
+@@ -44,7 +44,9 @@ var (
+ //	description: |
+ //	 Virtual IP configuration should be used only on controlplane nodes to provide virtual IP for Kubernetes API server.
+ //	 Any other use cases are not supported and may lead to unexpected behavior.
+-//	 Virtual IP will be announced from only one node at a time using gratuitous ARP announcements for IPv4.
++//	 Virtual IP will be announced from only one node at a time using gratuitous ARP announcements for IPv4,
++//	 and unsolicited Neighbor Advertisements for IPv6.
++//	 IPv6 virtual IP is assigned as deprecated (preferred lifetime 0), so it is never used as the source address for the outgoing connections.
+ //	examples:
+ //	  - value: exampleLayer2VIPConfigV1Alpha1()
+ //	alias: Layer2VIPConfig
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #15131** (2026-11-30): chore: sync pkgs (@smira)
-- **PR #15130** (2026-11-30): feat: add help popup to talosctl dashboard (@majabojarska)
-- **PR #15129** (2026-11-30): fix: redact registry TLS client key and kubelet cred provider files (@smira)
-- **PR #15128** (2026-11-30): fix: only wait for TPM-encrypted volumes before locking the PCR (@smira)
-- **PR #15127** (2026-11-30): fix: confine Kubernetes container log opens to /var/log/pods (@smira)
-- **PR #15126** (closed): fix: don't publish a partition whose device doesn't match the GPT (@florissmit10)
+- **PR #15165** (closed): fix: exclude virtual IPs from etcd listen addresses (@oscrx)
+- **PR #15163** (2026-12-01): fix: assign IPv6 VIP as deprecated (@smira)
+- **PR #15162** (2026-12-01): feat: server-side VM screenshot scaling (@majabojarska)
+- **PR #15161** (2026-12-01): feat: update to runc 1.6.0 (@smira)
+- **PR #15160** (2026-12-01): feat: add state_since to VirtualMachineStatusSpec (@Slessi)
+- **PR #15158** (2026-12-01): feat: remove unused device-mapper devices on machined exit (@smira)
 
 ---
 
@@ -3377,94 +2748,32 @@ Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. only wait for TPM-encrypted volumes before locking the PCR
+## X. unblock the screenshot capture if scaling panics
 
 **RULE**:
-When implementing operations in `internal/app/machined/pkg/controllers/hardware/pcr_status.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/app/hypervisord/screenshot.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `07fbc3e1`: only wait for TPM-encrypted volumes before locking the PCR. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c216cc98`: unblock the screenshot capture if scaling panics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/machined/pkg/controllers/hardware/pcr_status.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/hypervisord/screenshot.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"strconv"
-	"time"
-	"github.com/cosi-project/runtime/pkg/state"
-// DefaultPCRLockWarningInterval is the default interval between warnings about the PCR not being locked yet.
-const DefaultPCRLockWarningInterval = 5 * time.Minute
+	defer r.Close() //nolint:errcheck // Unblocks the capture if scaling panics; a no-op after CloseWithError.
 
-	// LockWarningInterval is the interval between warnings logged while the PCR is not locked yet.
-	//
-	// If not set, DefaultPCRLockWarningInterval is used.
-	LockWarningInterval time.Duration
-
-	unlockedSince      time.Time
-	if ctrl.LockWarningInterval == 0 {
-		ctrl.LockWarningInterval = DefaultPCRLockWarningInterval
-	}
-
-	// warn periodically while the PCR is not locked yet, as the TPM-sealed keys can be unsealed until then
-	var warnCh <-chan time.Time
-
-	if ctrl.numberOfExtensions < 2 {
-		warnTicker := time.NewTicker(ctrl.LockWarningInterval)
-		defer warnTicker.Stop()
-
-		warnCh = warnTicker.C
-	}
-
-		warn := false
-
-		case <-warnCh:
-			warn = true
-			// this unlocks initial PCR extension
-			ctrl.unlockedSince = time.Now()
-			waitingFor, err := ctrl.lockPCR(ctx, r)
-				return err
-			if len(waitingFor) > 0 {
-				if warn {
-					logger.Warn("TPM is not locked yet, privileged processes can unseal TPM-sealed disk encryption keys",
-						zap.Duration("unlocked_for", ti
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	"maps"
-			// this unlock initial PCR extension
-			volumeStatuses, err := safe.ReaderListAll[*block.VolumeStatus](ctx, r)
-				return fmt.Errorf("error listing volume statuses: %w", err)
-			volumesReady := map[string]struct{}{}
-			volumesPending := map[string]struct{}{}
-			volumeStatusObserved := map[string]struct{}{}
-
-			for volumeStatus := range volumeStatuses.All() {
-				switch volumeStatus.TypedSpec().Type {
-				case block.VolumeTypeDisk, block.VolumeTypePartition:
-					// can be encrypted
-				case block.VolumeTypeDirectory, block.VolumeTypeOverlay, block.VolumeTypeSymlink, block.VolumeTypeTmpfs, block.VolumeTypeExternal:
-					// skip it, not encryptable
-					continue
-				volumeStatusObserved[volumeStatus.Metadata().ID()] = struct{}{}
-
-				switch volumeStatus.TypedSpec().Phase {
-				case block.VolumePhaseMissing:
-					// skip it, missing
-				case block.VolumePhaseReady:
-					volumesReady[volumeStatus.Metadata().ID()] = struct{}{}
-				case block.VolumePhaseClosed:
-					// skip it, closed
-				case block.VolumePhaseLocated, block.VolumePhaseWaiting, block.VolumePhaseFailed,
-					block.VolumePhaseProvisioned, block.VolumePhasePrepared:
-					volumesPending[volumeStatus.Metadata().ID(
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `07fbc3e1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c216cc98` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
