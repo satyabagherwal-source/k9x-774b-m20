@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T22:57:16.267Z",
+  "last_updated": "2026-12-02T23:08:36.051Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T22:46:03.923Z",
@@ -213,7 +213,7 @@
       "staged_for_review": 1
     },
     "temporalio-temporal-learnings.md": {
-      "processed_at": "2026-12-02T03:43:42.453Z",
+      "processed_at": "2026-12-02T23:08:32.977Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-02T22:46:02.884Z",
+      "processed_at": "2026-12-02T23:08:34.576Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1333,7 +1333,7 @@
       "staged_for_review": 1
     },
     "kamgurgul-cpu-info-learnings.md": {
-      "processed_at": "2026-11-28T01:45:29.054Z",
+      "processed_at": "2026-12-02T23:08:31.381Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4273,7 +4273,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7053,
+  "total_dossiers_evaluated": 7056,
   "total_canonical_promoted": 684,
-  "total_staged_for_review": 5294
+  "total_staged_for_review": 5297
 }

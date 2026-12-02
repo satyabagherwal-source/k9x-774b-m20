@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T22:57:15.990Z",
+  "last_updated": "2026-12-02T23:08:35.780Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29294,
+  "total_items": 29298,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "84cd9b8b67382b515c3f378b2bfd044d3544493a09b79f5502a2c83bc039574c",
+      "content_hash": "ec1595676a3f4fce540595cc46cdd6f979c452b9816a9fe9d52fe4a8c078c3ae",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T22:46:03.488Z"
+      "persisted_at": "2026-12-02T23:08:35.469Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b658d230a1b58847ea00bbcfebbfc73abfe8b1214468b0312477a1b0beb8797",
+      "content_hash": "5e2c6af955766f2e36d212420d87519cc8c24dd3af64bb7703e685f603381c45",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T22:46:03.701Z"
+      "persisted_at": "2026-12-02T23:08:35.780Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -216068,8 +216068,8 @@
       "slug": "temporalio-temporal",
       "platform": "github",
       "source_url": "https://github.com/temporalio/temporal",
-      "source_version": "07f0225c",
-      "content_hash": "60e90cab1c769bdf8e103ce2b8f8dc067a84793c7a87335e09d9e2b5815776bd",
+      "source_version": "6123f9ee",
+      "content_hash": "31598930b79bce986411f1f7b44c3e510c5a35868b3a993c863572bf2ab69371",
       "dossier_path": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/temporalio-temporal-learnings.md",
       "promoted_rules": [
@@ -216142,6 +216142,11 @@
           "number": 11690,
           "title": "Exclude testdata fixtures from Makefile test discovery",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11854,
+          "title": "Send worker heartbeats to worker state machine",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216149,7 +216154,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T03:43:31.038Z",
+      "verified_at": "2026-12-02T23:08:26.867Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216203,10 +216208,10 @@
       "relative_path": "08_VERIFICATION/temporalio-temporal-verification-protocol-empirical-defect-shield-for-temporalio.md",
       "title": "Verification Protocol: Empirical Defect Shield for temporalio/temporal",
       "repository": "temporalio/temporal",
-      "source_version": "07f0225c",
-      "content_hash": "03cda632d346afee9b94d06f83f8832cb6d2324d018e90fcc46bc546a8f0a44d",
+      "source_version": "6123f9ee",
+      "content_hash": "edce218efc356f2bd1bc243d5d6b1cd7d2474224b0fecc85e0b01861f63e09ef",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:43:31.895Z"
+      "persisted_at": "2026-12-02T23:08:28.340Z"
     },
     "learn-github-alibaba-zvec": {
       "learning_id": "learn-github-alibaba-zvec",
@@ -216363,9 +216368,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for temporalio-temporal-learnings",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "e227759f2a1dc2e58843b9d5ebc1bf972f93b3154a9816a45bdf05c321b357a1",
+      "content_hash": "33a7f74800f1b11b172c791b6822d76f7f2653c7827a75361943cd15222d95e1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:43:43.260Z"
+      "persisted_at": "2026-12-02T23:08:34.246Z"
     },
     "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa": {
       "item_id": "candidate_directive-turbo-constrain-record-int8-kernels-to-dispatched-isa",
@@ -250552,10 +250557,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-architecture-intelligence-temporalio-temporal-core-invariant.md",
       "title": "Architecture Intelligence: temporalio/temporal Core Invariants",
       "repository": "temporalio/temporal",
-      "source_version": "4197dfdd",
-      "content_hash": "9718635278f12497e86f32aebea480db5ec071ea161315cc9191d6b441aef160",
+      "source_version": "6123f9ee",
+      "content_hash": "e6d4cfaddaddbe284b337e8051ca80b6f902f0dd8c2bb9ed415362e53fb87b42",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T12:45:43.013Z"
+      "persisted_at": "2026-12-02T23:08:28.024Z"
     },
     "rule-7277": {
       "learning_id": "rule-7277",
@@ -250603,9 +250608,9 @@
       "title": "Architecture Intelligence: temporalio-temporal-learnings Core Invariants",
       "repository": "temporalio-temporal-learnings",
       "source_version": "HEAD",
-      "content_hash": "d76fe3b4894fdc071ba744a5a2fe36906b536beb10ce2ac31dc584df2a9957ca",
+      "content_hash": "04ae81674314d1eb3bca767fca4b3f02c461efdb8b2dded3ef45de39baabff84",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T12:45:50.241Z"
+      "persisted_at": "2026-12-02T23:08:33.909Z"
     },
     "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants",
@@ -263713,8 +263718,8 @@
       "slug": "kamgurgul-cpu-info",
       "platform": "github",
       "source_url": "https://github.com/kamgurgul/cpu-info",
-      "source_version": "436166f7",
-      "content_hash": "9361a6f1ebf609a3f699d3092e35e88223341ee3c4b1d5d91b2cd27fe83389b7",
+      "source_version": "750ff240",
+      "content_hash": "53b66651c47314ca3a30bee6f2e45324c94ea760c6dd22ca637d23ddcb27c44c",
       "dossier_path": "07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kamgurgul-cpu-info-learnings.md",
       "promoted_rules": [
@@ -263732,6 +263737,11 @@
           "number": 9552,
           "title": "[JVM] Fix proguard config",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11853,
+          "title": "[SHARED] Update storage UI",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263739,7 +263749,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T01:45:23.720Z",
+      "verified_at": "2026-12-02T23:08:18.256Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263781,10 +263791,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kamgurgul-cpu-info-content-information-intelligence-kamgurgul-cpu-info-core-inva.md",
       "title": "Content & Information Intelligence: kamgurgul/cpu-info Core Invariants",
       "repository": "kamgurgul/cpu-info",
-      "source_version": "e0ad273c",
-      "content_hash": "3b50fcd796a5ca587bf2ee55aca7a137016ca6e53a7076a9abe162d32065c3ef",
+      "source_version": "750ff240",
+      "content_hash": "7f8eac8fe8729e26c3462841e8b6bac2f1c4a07871e831060dc1cc39abd69570",
       "domain_letter": "I",
-      "persisted_at": "2026-11-16T05:29:02.287Z"
+      "persisted_at": "2026-12-02T23:08:19.351Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kamgurgul-cpu-info": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kamgurgul-cpu-info",
@@ -263793,10 +263803,10 @@
       "relative_path": "08_VERIFICATION/kamgurgul-cpu-info-verification-protocol-empirical-defect-shield-for-kamgurgul-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for kamgurgul/cpu-info",
       "repository": "kamgurgul/cpu-info",
-      "source_version": "436166f7",
-      "content_hash": "dfe9b19ed2ce34c249f2fc5d99dd9d1ae7ffd205386ca78cf94db9ef64aac7e8",
+      "source_version": "750ff240",
+      "content_hash": "8a906abee3796dbd04ef3f10368accaf1eb5bb0f6d791fcca9f13f7170e6b70e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T01:45:25.005Z"
+      "persisted_at": "2026-12-02T23:08:19.654Z"
     },
     "candidate_directive-run-validateandnormalizeconfig-in-ordered-phases": {
       "item_id": "candidate_directive-run-validateandnormalizeconfig-in-ordered-phases",
@@ -263937,9 +263947,9 @@
       "title": "Content & Information Intelligence: kamgurgul-cpu-info-learnings Core Invariants",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "bf57e2b92c248fd290a5e05cf2cb0091719bf32e5184b5a1d15dcd6f029bb8d2",
+      "content_hash": "51ccc9ac870a708b23c734ff17d567369b8ff30be54003f3652f471b54e8af8e",
       "domain_letter": "I",
-      "persisted_at": "2026-11-16T05:29:12.763Z"
+      "persisted_at": "2026-12-02T23:08:32.336Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kamgurgul-cpu-info-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kamgurgul-cpu-info-learnings",
@@ -263949,9 +263959,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kamgurgul-cpu-info-learnings",
       "repository": "kamgurgul-cpu-info-learnings",
       "source_version": "HEAD",
-      "content_hash": "da8eb9657393de3e49698b23e3d311679e90d214beadb828c1c8bb209222cebd",
+      "content_hash": "ff0908552a2772fc2032dd2f14f492091ad99cb2852722a8f806f0ddb0b3038e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T01:45:30.169Z"
+      "persisted_at": "2026-12-02T23:08:32.653Z"
     },
     "candidate_directive-normalize-run-validateandnormalizeconfig-in-ordered-phases": {
       "item_id": "candidate_directive-normalize-run-validateandnormalizeconfig-in-ordered-phases",
@@ -365828,13 +365838,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SWKQ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-LVOS-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c83643569f65b6c4854f28bee9ffb77bd5d5d2d70ddc3920eaf1db99c61e34d",
+      "content_hash": "1bd1078f8f0fd61946b9fd9b94b380001069991a2cf74005867904c09396906f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T22:46:03.248Z"
+      "persisted_at": "2026-12-02T23:08:35.123Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -404903,6 +404913,58 @@
       "content_hash": "43d02c9880c078bddfa1378d784a8ff464b91501eab5ea9bed46e4d139a5d1f2",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T22:57:15.341Z"
+    },
+    "rule-11853": {
+      "learning_id": "rule-11853",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11853,
+      "title": "[SHARED] Update storage UI",
+      "source_url": "https://github.com/kamgurgul/cpu-info",
+      "source_version": "750ff240",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T23:08:18.256Z"
+    },
+    "candidate_directive-shared-update-storage-ui": {
+      "item_id": "candidate_directive-shared-update-storage-ui",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LT9Y-shared-update-storage-ui.md",
+      "title": "[SHARED] Update storage UI",
+      "repository": "kamgurgul-cpu-info-learnings",
+      "source_version": "HEAD",
+      "content_hash": "cdea70e497bcf47336539bfaf7cba5b773abbfda162bae77207f0840f298c80d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T23:08:31.991Z"
+    },
+    "rule-11854": {
+      "learning_id": "rule-11854",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11854,
+      "title": "Send worker heartbeats to worker state machine",
+      "source_url": "https://github.com/temporalio/temporal",
+      "source_version": "6123f9ee",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T23:08:26.867Z"
+    },
+    "candidate_directive-send-worker-heartbeats-to-worker-state-machine": {
+      "item_id": "candidate_directive-send-worker-heartbeats-to-worker-state-machine",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LUI7-send-worker-heartbeats-to-worker-state-machine.md",
+      "title": "Send worker heartbeats to worker state machine",
+      "repository": "temporalio-temporal-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c74cee9f099aec8a80e157d7a42679992831ef71cf1c9dfcbe564d8d19d2a934",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T23:08:33.590Z"
     }
   },
   "ai-builder-brain": {

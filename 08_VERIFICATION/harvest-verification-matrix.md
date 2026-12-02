@@ -15478,3 +15478,5 @@
 | `CYCLE-20261202-6UUF` | `2026-12-02T22:56:54.183Z` | `chrisbanes/skills` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11850` | Yes (`31508976...`) |
 | `CYCLE-20261202-6WFX` | `2026-12-02T22:56:56.253Z` | `opentofu/opentofu` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11851` | Yes (`429d1bf9...`) |
 | `CYCLE-20261202-73SV` | `2026-12-02T22:57:05.791Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11852` | Yes (`36dcb046...`) |
+| `CYCLE-20261202-LIYM` | `2026-12-02T23:08:18.622Z` | `kamgurgul/cpu-info` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11853` | Yes (`53b66651...`) |
+| `CYCLE-20261202-LPLY` | `2026-12-02T23:08:27.238Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11854` | Yes (`31598930...`) |

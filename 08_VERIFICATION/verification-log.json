@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-VG0T",
-    "timestamp": "2026-12-01T11:20:30.941Z",
-    "repository": "sentence-transformers/all-MiniLM-L6-v2",
-    "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-    "contentHash": "1cdd28bc5e4afb6f35d99c4ab1d627bdf62af02ad5c75c1c5eb53ed8e4ed684e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-AEVJ",
-    "timestamp": "2026-12-01T11:32:09.295Z",
-    "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
-    "learningId": "learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2",
-    "contentHash": "f6478dd65d39c2b4d2e85a8de9cae1e0f8593d7fd43a5177e60cc0ea19f00377",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-AKIN",
     "timestamp": "2026-12-01T11:32:16.607Z",
     "repository": "appwrite/appwrite",
@@ -7490,6 +7460,36 @@
     "repository": "ytsaurus/ytsaurus",
     "learningId": "learn-github-ytsaurus-ytsaurus",
     "contentHash": "36dcb046205b18765203e38b75840dbe35ec7bd176c0c847cc1f6519e467c596",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-LIYM",
+    "timestamp": "2026-12-02T23:08:18.622Z",
+    "repository": "kamgurgul/cpu-info",
+    "learningId": "learn-github-kamgurgul-cpu-info",
+    "contentHash": "53b66651c47314ca3a30bee6f2e45324c94ea760c6dd22ca637d23ddcb27c44c",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-LPLY",
+    "timestamp": "2026-12-02T23:08:27.238Z",
+    "repository": "temporalio/temporal",
+    "learningId": "learn-github-temporalio-temporal",
+    "contentHash": "31598930b79bce986411f1f7b44c3e510c5a35868b3a993c863572bf2ab69371",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

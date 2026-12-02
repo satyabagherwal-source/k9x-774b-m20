@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source**: github ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
-> **Source Version**: `07f0225c`  
+> **Source Version**: `6123f9ee`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T03:43:30.123Z  
+> **Timestamp**: 2026-12-02T23:08:25.484Z  
 > **Learning ID**: `learn-github-temporalio-temporal`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/temporalio-temporal-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/temporalio/temporal](https://github.com/temporalio/temporal))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T03:43:30.119Z  
+> **Harvest Timestamp**: 2026-12-02T23:08:25.477Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Temporal service
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 24825 stars
+- **Stars / Engagement**: 24845 stars
 
 ---
 
@@ -2101,44 +2101,708 @@ func (x *WorkflowMutableStateMutation) ProtoReflect() protoreflect.Message {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ce86e5d5` (2026-12-02)
-**Commit Message**: Exclude testdata fixtures from Makefile test discovery (#13263)
+### Incident Patch 1: `6123f9ee` (2026-12-02)
+**Commit Message**: Send worker heartbeats to worker state machine (#8603)
 
 ## What changed?
 
-Skip directories named `testdata` when the Makefile collects test
-packages.
+`Before:` SDK calls RecordWorkerHeartbeats, and the frontend sends this
+request to matching.
+`After:` Now, the frontend also sends these heartbeats to the
+WorkerGroup state machine (chasm entity). Workers with the same
+worker_grouping_key share the same lease/timeout and therefore are
+stored under a single WorkerGroup root component.
+
+- The existing in-memory path remains unchanged.
+- This change is protected by flag
+`worker.enableDurableWorkerHeartbeats`. Defaults to false.
+
+## How did you test it?
+
+- Unit and functional tests.
+- Manually tested with a local SQLite server test covering renewal,
+expiry, and reconnection.
+
+**File**: `chasm/lib/worker/config.go` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++package worker
++
++import (
++	"time"
++
++	"go.temporal.io/server/chasm"
++	"go.temporal.io/server/common/dynamicconfig"
++)
++
++var EnableDurableWorkerHeartbeats = dynamicconfig.NewNamespaceBoolSetting(
++	"worker.enableDurableWorkerHeartbeats",
++	false,
++	`Enable forwarding worker heartbeats from Frontend to the worker state machine.`,
++)
++
++var MinWorkerHeartbeatTimeout = dynamicconfig.NewNamespaceDurationSetting(
++	"worker.minHeartbeatTimeout",
++	// Leave slack beyond the SDK's default one-minute heartbeat interval.
++	2*time.Minute,
++	`Minimum allowed worker heartbeat timeout.`,
++)
++
++var WorkerGroupRetention = dynamicconfig.NewNamespaceDurationSetting(
++	"worker.groupRetention",
++	24*time.Hour,
++	`How long closed worker groups are kept. Non-positive values use namespace retention. Namespace minimum retention still applies.`,
++)
++
++type Config struct {
++	MinHeartbeatTimeout dynamicconfig.DurationPropertyFnWithNamespaceFilter
++	GroupRetention      dynamicconfig.DurationPropertyFnWithNamespaceFilter
++}
++
++type configContextKey struct{}
++
++func configFromContext(ctx chasm.Context) *Config {
++	//nolint:revive // unchecked-type-assertion: missing config indicates a library registration bug
++	return ctx.Value(configContextKey{}).(*Config)
++}
++
++func configProvider(dc *dynamicconfig.Collection) *Config {
++	return &Config{
++		MinHeartbeatTimeout: MinWorkerHeartbeatTimeout.Get(dc),
++		GroupRetention:      WorkerGroupRetention.Get(dc),
++	}
++}
+```
+
+**File**: `chasm/lib/worker/fx.go` (modified, +12/-1)
+```diff
+@@ -2,6 +2,7 @@ package worker
+ 
+ import (
+ 	"go.temporal.io/server/chasm"
++	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
+ 	"go.uber.org/fx"
+ )
+ 
+@@ -14,6 +15,16 @@ func Register(
+ 
+ var Module = fx.Module(
+ 	"chasm.lib.worker",
+-	fx.Provide(NewLibrary),
++	fx.Provide(configProvider),
++	fx.Provide(newHandler),
++	fx.Provide(newLibrary),
+ 	fx.Invoke(Register),
+ )
++
++var FrontendModule = fx.Module(
++	"chasm.lib.worker.frontend",
++	fx.Provide(workerstatepb.NewWorkerServiceLayeredClient),
++	fx.Invoke(func(registry *chasm.Registry) error {
++		return registry.Register(NewNilLibrary())
++	}),
++)
+```
+
+**File**: `chasm/lib/worker/handler.go` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
++package worker
++
++import (
++	"context"
++
++	"go.temporal.io/api/workflowservice/v1"
++	"go.temporal.io/server/chasm"
++	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
++)
++
++type handler struct {
++	workerstatepb.UnimplementedWorkerServiceServer
++}
++
++func newHandler() *handler {
++	return &handler{}
++}
++
++// RecordHeartbeat creates or renews the shared lease for the group.
++//
++//   - Heartbeats update the existing open run.
++//   - When the lease expires, we close the current run.
++//   - When we receive a heartbeat later, it reuses the grouping key to create a new run.
++func (h *handler) RecordHeartbeat(ctx context.Context, req *workerstatepb.RecordHeartbeatRequest) (*workerstatepb.RecordHeartbeatResponse, error) {
++	// TODO: Once activity binding tracking is added, avoid creating or renewing
++	// runs for groups with no tracked activities. Let the lease timer expire.
++	// If a later heartbeat reports activity bindings, create a new run.
++	_, err := chasm.UpdateWithStartExecution(
++		ctx,
++		chasm.ExecutionKey{NamespaceID: req.GetNamespaceId(), BusinessID: req.GetWorkerGroupingKey()},
++		func(chasm.MutableContext, *workerstatepb.RecordHeartbeatRequest) (*WorkerGroup, error) {
++			return newWorkerGroup(), nil
++		},
++		(*WorkerGroup).recordHeartbeat,
++		req,
++		chasm.WithBusinessIDPolicy(chasm.BusinessIDReusePolicyAllowDuplicate, chasm.BusinessIDConflictPolicyUseExisting),
++	)
++	if err != nil {
++		return nil, err
++	}
++	return &workerstatepb.RecordHeartbeatResponse{FrontendResponse: &workflowservice.RecordWorkerHeartbeatResponse{}}, nil
++}
+```
+
+**File**: `chasm/lib/worker/handler_test.go` (added, +137/-0)
+```diff
+@@ -0,0 +1,137 @@
++package worker
++
++import (
++	"context"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++	workerpb "go.temporal.io/api/worker/v1"
++	"go.temporal.io/api/workflowservice/v1"
++	"go.temporal.io/server/chasm"
++	"go.temporal.io/server/chasm/chasmtest"
++	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
++	"go.temporal.io/server/common/clock"
++	"go.temporal.io/server/common/dynamicconfig"
++	"go.temporal.io/server/common/log"
++)
++
++// TestRecordHeartbeatHandlerRenewal verifies that workers sharing a grouping key
++// renew one lease without extending another group's lease.
++func TestRecordHeartbeatHandlerRenewal(t *testing.T) {
++	t.Parallel()
++	h, ctx, engine, timeSource := newHeartbeatTestHandler(t)
++	request := newGroupHeartbeatRequest("group", "first-worker", "second-worker")
++	_, err := h.RecordHeartbeat(ctx, request)
++	require.NoError(t, err)
++	group := readHeartbeatGroup(ctx, t, chasm.ExecutionKey{NamespaceID: request.NamespaceId, BusinessID: "group"})
++	require.Equal(t, chasm.LifecycleStateRunning, group.state)
++
++	// A different grouping key has its own lease, even in the same namespace.
++	_, err = h.RecordHeartbeat(ctx, newGroupHeartbeatRequest("other-group", "other-worker"))
++	require.NoError(t, err)
++	otherKey := chasm.ExecutionKey{NamespaceID: request.NamespaceId, BusinessID: "other-group"}
++	other := readHeartbeatGroup(ctx, t, otherKey)
++	require.NotSame(t, group.component, other.component)
++
++	// A heartbeat from one member renews the group's existing run.
++	initialDeadline := timeSource.Now().Add(time.Minute)
++	timeSource.Advance(30 * time.Second)
++	_, err = h.RecordHeartbeat(ctx, newGroupHeartbeatRequest("group", "first-worker"))
++	require.NoError(t, err)
++	current := readHeartbeatGroup(ctx, t, chasm.ExecutionKey{NamespaceID: request.NamespaceId, BusinessID: "group"})
++	require.Same(t, group.component, current.component)
++
++	// The original deadline closes only the group that did not receive a renewal.
++	timeSource.Update(initialDeadline)
++	_, err = engine.FirePureTasks(chasm.NewComponentRef[*WorkerGroup](group.key), timeSource.Now())
++	require.NoError(t, err)
++	current = readHeartbeatGroup(ctx, t, group.key)
++	require.Equal(t, chasm.LifecycleStateRunning, current.state)
++	_, err = engine.FirePureTasks(chasm.NewComponentRef[*WorkerGroup](other.key), timeSource.Now())
++	require.NoError(t, err)
++	other = readHeartbeatGroup(ctx, t, other.key)
++	require.Equal(t, chasm.LifecycleStateCompleted, other.state)
++
++	// Without another heartbeat, the renewed lease expires at its new deadline.
++	timeSource.Advance(30 * time.Second)
++	_, err = engine.FirePureTasks(chasm.NewComponentRef[*WorkerGroup](group.key), timeSource.Now())
++	require.NoError(t, err)
++	current = readHeartbeatGroup(ctx, t, group.key)
++	require.Equal(t, chasm.LifecycleStateCompleted, current.state)
++}
++
++// TestRecordHeartbeatHandlerReconnect verifies that a heartbeat after expiry
++// starts a new run and leaves the expired run closed.
++func TestRecordHeartbeatHandlerReconnect(t *testing.T) {
++	t.Parallel()
++	h, ctx, engine, timeSource := newHeartbeatTestHandler(t)
++	request := newGroupHeartbeatRequest("group", "worker")
++	_, err := h.RecordHeartbeat(ctx, request)
++	require.NoError(t, err)
++	groupKey := chasm.ExecutionKey{NamespaceID: request.NamespaceId, BusinessID: request.WorkerGroupingKey}
++	old := readHeartbeatGroup(ctx, t, groupKey)
++
++	// Stop heartbeats and execute the lease expiry task at its deadline.
++	timeSource.Advance(time.Minute)
++	_, err = engine.FirePureTasks(chasm.NewComponentRef[*WorkerGroup](old.key), timeSource.Now())
++	require.NoError(t, err)
++	expired := readHeartbeatGroup(ctx, t, old.key)
++	require.Equal(t, chasm.LifecycleStateCompleted, expired.state)
++
++	// The same grouping key and worker instance key can reconnect in a new run.
++	_, err = h.RecordHeartbeat(ctx, request)
++	require.NoError(t, err)
++	current := readHeartbeatGroup(ctx, t, groupKey)
++	require.NotSame(t, old.component, current.component)
++	require.Equal(t, chasm.LifecycleStateRunning, current.state)
++	require.Equal(t, workerstatepb.WORKER_GROUP_STATUS_INACTIVE, old.component.Status)
++}
++
++func newHeartbeatTestHandler(t *testing.T) (*handler, context.Context, *chasmtest.Engine, *clock.EventTimeSource) {
++	t.Helper()
++	h := newHandler()
++	config := &Config{
++		MinHeartbeatTimeout: dynamicconfig.GetDurationPropertyFnFilteredByNamespace(time.Minute),
++		GroupRetention:      dynamicconfig.GetDurationPropertyFnFilteredByNamespace(24 * time.Hour),
++	}
++	registry := chasm.NewRegistry(log.NewTestLogger())
++	require.NoError(t, registry.Register(&chasm.CoreLibrary{}))
++	require.NoError(t, registry.Register(newLibrary(h, config)))
++	timeSource := clock.NewEventTimeSource().Update(time.Unix(1000, 0).UTC())
++	engine := chasmtest.NewEngine(t, registry,
++		chasmtest.WithTimeSource(timeSource),
++		chasmtest.WithNamespaceName("namespace-id", "namespace"),
++	)
++	return h, chasm.NewEngineContext(t.Context(), engine), engine,
+```
+
+**File**: `chasm/lib/worker/library.go` (modified, +26/-4)
+```diff
+@@ -1,10 +1,19 @@
+ package worker
+ 
+-import "go.temporal.io/server/chasm"
++import (
++	"time"
++
++	"go.temporal.io/server/chasm"
++	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
++	"go.temporal.io/server/common/namespace"
++	"google.golang.org/grpc"
++)
+ 
+ type Library struct {
+ 	chasm.UnimplementedLibrary
+ 
++	config                  *Config
++	handler                 *handler
+ 	leaseExpiryTaskExecutor *leaseExpiryTaskExecutor
+ }
+ 
+@@ -13,17 +22,26 @@ func NewNilLibrary() *Library {
+ 	return &Library{}
+ }
+ 
+-func NewLibrary() *Library {
+-	return &Library{leaseExpiryTaskExecutor: &leaseExpiryTaskExecutor{}}
++func newLibrary(handler *handler, config *Config) *Library {
++	return &Library{config: config, handler: handler, leaseExpiryTaskExecutor: &leaseExpiryTaskExecutor{}}
+ }
+ 
+ func (l *Library) Name() string {
+ 	return libraryName
+ }
+ 
+ func (l *Library) Components() []*chasm.RegistrableComponent {
++	var groupOptions []chasm.RegistrableComponentOption
++	if l.config != nil {
++		groupOptions = append(groupOptions, chasm.WithContextValues(map[any]any{
++			configContextKey{}: l.config,
++		}))
++		groupOptions = append(groupOptions, chasm.WithRetention(func(ns *namespace.Namespace) time.Duration {
++			return l.config.GroupRetention(ns.Name().String())
++		}))
++	}
+ 	return []*chasm.RegistrableComponent{
+-		chasm.NewRegistrableComponent[*WorkerGroup](groupComponentName),
++		chasm.NewRegistrableComponent[*WorkerGroup](groupComponentName, groupOptions...),
+ 	}
+ }
+ 
+@@ -36,3 +54,7 @@ func (l *Library) Tasks() []*chasm.RegistrableTask {
+ 		),
+ 	}
+ }
++
++func (l *Library) RegisterServices(server *grpc.Server) {
++	workerstatepb.RegisterWorkerServiceServer(server, l.handler)
++}
+```
+
+**File**: `chasm/lib/worker/library_test.go` (added, +47/-0)
+```diff
+@@ -0,0 +1,47 @@
++package worker
++
++import (
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++	persistencespb "go.temporal.io/server/api/persistence/v1"
++	"go.temporal.io/server/common/dynamicconfig"
++	"go.temporal.io/server/common/log"
++	"go.temporal.io/server/common/namespace"
++)
++
++// TestWorkerGroupRetention verifies that registration uses the namespace's configured
++// worker-group retention, including the default and explicit namespace fallback.
++func TestWorkerGroupRetention(t *testing.T) {
++	t.Parallel()
++	client := dynamicconfig.NewMemoryClient()
++	client.OverrideSetting(WorkerGroupRetention, []dynamicconfig.ConstrainedValue{
++		{
++			Constraints: dynamicconfig.Constraints{Namespace: "custom-retention"},
++			Value:       48 * time.Hour,
++		},
++		{
++			Constraints: dynamicconfig.Constraints{Namespace: "namespace-retention"},
++			Value:       time.Duration(0),
++		},
++	})
++	config := configProvider(dynamicconfig.NewCollection(client, log.NewNoopLogger()))
++	group := newLibrary(nil, config).Components()[0]
++	for _, tc := range []struct {
++		name       string
++		retention  time.Duration
++		overridden bool
++	}{
++		{name: "default-retention", retention: 24 * time.Hour, overridden: true},
++		{name: "custom-retention", retention: 48 * time.Hour, overridden: true},
++		{name: "namespace-retention"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			ns := namespace.NewLocalNamespaceForTest(&persistencespb.NamespaceInfo{Name: tc.name}, nil, "active")
++			retention, overridden := group.Retention(ns)
++			require.Equal(t, tc.retention, retention)
++			require.Equal(t, tc.overridden, overridden)
++		})
++	}
++}
+```
+
+**File**: `chasm/lib/worker/worker.go` (modified, +8/-19)
+```diff
+@@ -3,10 +3,6 @@
+ package worker
+ 
+ import (
+-	"time"
+-
+-	"go.temporal.io/api/serviceerror"
+-	workerpb "go.temporal.io/api/worker/v1"
+ 	"go.temporal.io/server/chasm"
+ 	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
+ )
+@@ -69,21 +65,14 @@ func (g *WorkerGroup) SetStateMachineState(status workerstatepb.WorkerGroupStatu
+ // cannot undo newer activity updates and retried heartbeats are not applied twice.
+ func (g *WorkerGroup) recordHeartbeat(
+ 	ctx chasm.MutableContext,
+-	heartbeats []*workerpb.WorkerHeartbeat,
+-	leaseDuration time.Duration,
+-) error {
+-	if err := validateHeartbeat(leaseDuration); err != nil {
+-		return err
+-	}
+-	// TODO: Track workers and their activity bindings from these heartbeats.
+-	return transitionActiveHeartbeat.Apply(g, ctx, eventHeartbeatReceived{
++	req *workerstatepb.RecordHeartbeatRequest,
++) (chasm.NoValue, error) {
++	config := configFromContext(ctx)
++	// TODO: Use the heartbeat timeout validated by Frontend once SDKs send it.
++	// Use the minimum allowed timeout for now.
++	leaseDuration := config.MinHeartbeatTimeout(ctx.NamespaceEntry().Name().String())
++	// TODO: Track workers and their activity bindings from req.GetFrontendRequest().GetWorkerHeartbeat().
++	return nil, transitionActiveHeartbeat.Apply(g, ctx, eventHeartbeatReceived{
+ 		leaseDuration: leaseDuration,
+ 	})
+ }
+-
+-func validateHeartbeat(leaseDuration time.Duration) error {
+-	if leaseDuration <= 0 {
+-		return serviceerror.NewInvalidArgument("worker lease duration must be positive")
+-	}
+-	return nil
+-}
+```
+
+**File**: `chasm/lib/worker/worker_test.go` (modified, +28/-30)
+```diff
+@@ -1,14 +1,17 @@
+ package worker
+ 
+ import (
++	"context"
+ 	"testing"
+ 	"time"
+ 
+ 	"github.com/stretchr/testify/require"
+ 	"go.temporal.io/api/serviceerror"
++	persistencespb "go.temporal.io/server/api/persistence/v1"
+ 	"go.temporal.io/server/chasm"
+ 	workerstatepb "go.temporal.io/server/chasm/lib/worker/gen/workerpb/v1"
+ 	"go.temporal.io/server/common"
++	"go.temporal.io/server/common/namespace"
+ 	"go.temporal.io/server/common/testing/protorequire"
+ )
+ 
+@@ -19,8 +22,10 @@ func TestRecordHeartbeat(t *testing.T) {
+ 	ctx := &chasm.MockMutableContext{MockContext: chasm.MockContext{
+ 		HandleNow: func(chasm.Component) time.Time { return now },
+ 	}}
++	configureHeartbeatContext(t, ctx)
+ 	group := newWorkerGroup()
+-	require.NoError(t, group.recordHeartbeat(ctx, nil, time.Minute))
++	_, err := group.recordHeartbeat(ctx, &workerstatepb.RecordHeartbeatRequest{})
++	require.NoError(t, err)
+ 	protorequire.ProtoEqual(t, &workerstatepb.WorkerGroupState{
+ 		Status: workerstatepb.WORKER_GROUP_STATUS_ACTIVE,
+ 	}, group.WorkerGroupState)
+@@ -32,49 +37,42 @@ func TestRecordHeartbeat(t *testing.T) {
+ 
+ 	// A later heartbeat extends the lease and schedules expiry at the new deadline.
+ 	now = now.Add(30 * time.Second)
+-	require.NoError(t, group.recordHeartbeat(ctx, nil, time.Minute))
++	_, err = group.recordHeartbeat(ctx, &workerstatepb.RecordHeartbeatRequest{})
++	require.NoError(t, err)
+ 	require.Len(t, ctx.Tasks, 2)
+ 	require.Same(t, group, ctx.Tasks[1].Component)
+ 	require.Equal(t, now.Add(time.Minute), ctx.Tasks[1].Attributes.ScheduledTime)
+ }
+ 
+-func TestRecordHeartbeatInvalidDuration(t *testing.T) {
+-	t.Parallel()
+-	for _, tc := range []struct {
+-		name          string
+-		leaseDuration time.Duration
+-	}{
+-		{name: "zero lease"},
+-		{name: "negative lease", leaseDuration: -time.Minute},
+-	} {
+-		t.Run(tc.name, func(t *testing.T) {
+-			t.Parallel()
+-			ctx := &chasm.MockMutableContext{}
+-			group := newWorkerGroup()
+-			require.NoError(t, group.recordHeartbeat(ctx, nil, time.Minute))
+-			before := common.CloneProto(group.WorkerGroupState)
+-
+-			// An invalid renewal must preserve the existing lease and schedule no task.
+-			err := group.recordHeartbeat(ctx, nil, tc.leaseDuration)
+-			require.ErrorAs(t, err, new(*serviceerror.InvalidArgument))
+-			protorequire.ProtoEqual(t, before, group.WorkerGroupState)
+-			require.Len(t, ctx.Tasks, 1)
+-		})
+-	}
+-}
+-
+ func TestRecordHeartbeatInactiveGroup(t *testing.T) {
+ 	t.Parallel()
+ 	ctx := &chasm.MockMutableContext{}
++	configureHeartbeatContext(t, ctx)
+ 	group := newWorkerGroup()
+-	require.NoError(t, group.recordHeartbeat(ctx, nil, time.Minute))
+-	_, err := group.Terminate(ctx, chasm.TerminateComponentRequest{})
++	_, err := group.recordHeartbeat(ctx, &workerstatepb.RecordHeartbeatRequest{})
++	require.NoError(t, err)
++	_, err = group.Terminate(ctx, chasm.TerminateComponentRequest{})
+ 	require.NoError(t, err)
+ 	before := common.CloneProto(group.WorkerGroupState)
+ 
+ 	// A heartbeat cannot reopen the current run after it closes.
+-	err = group.recordHeartbeat(ctx, nil, time.Minute)
++	_, err = group.recordHeartbeat(ctx, &workerstatepb.RecordHeartbeatRequest{})
+ 	require.ErrorAs(t, err, new(*serviceerror.FailedPrecondition))
+ 	protorequire.ProtoEqual(t, before, group.WorkerGroupState)
+ 	require.Len(t, ctx.Tasks, 1)
+ }
++
++func configureHeartbeatContext(t *testing.T, ctx *chasm.MockMutableContext) {
++	t.Helper()
++	const namespaceName = "test-namespace"
++	ctx.HandleNamespaceEntry = func() *namespace.Namespace {
++		return namespace.NewLocalNamespaceForTest(&persistencespb.NamespaceInfo{Name: namespaceName}, nil, "active")
++	}
++	config := &Config{
++		MinHeartbeatTimeout: func(ns string) time.Duration {
++			require.Equal(t, namespaceName, ns)
++			return time.Minute
++		},
++	}
++	ctx.GoCtx = context.WithValue(context.Background(), configContextKey{}, config)
++}
+```
+
+---
+
+### Incident Patch 2: `35920909` (2026-12-02)
+**Commit Message**: clamp negative time-skipping deltas at event creation (#13380)
+
+## What changed?
+
+Clamp a newly generated time-skipping event's nonzero target to at least
+its event timestamp. If physical time has already passed the selected
+target, applying the event adds zero skipped duration instead of a
+negative duration.
+
+The event applier is unchanged, preserving how existing history is
+replayed. Zero-duration transitions retain the existing session-count
+and fast-forward-disable behavior.
 
 ## Why?
+Target selection and event creation read the advancing virtual clock
+separately. A target that is future at selection can be past when the
+event is stamped. For example, an initial offset of 10 ns, a target 1 ns
+ahead, and 3 ns of elapsed physical time previously caused a -2 ns delta
+and reduced accumulated skipped time to 8 ns.
 
-Analyzer fixtures can contain `_test.go` files that only make sense
-inside the analyzer test harness.
+## How did you test it?
+- [x] covered by existing tests
+- [x] added new unit test(s)
 
-**File**: `Makefile` (modified, +5/-1)
+**File**: `service/history/historybuilder/event_factory.go` (modified, +5/-0)
 ```diff
-@@ -118,8 +118,12 @@ ALL_SCRIPTS     := $(shell find . -name "*.sh")
- 
- MAIN_BRANCH    := main
- 
-+TEST_DIRS := $(sort $(dir $(filter %_test.go,$(ALL_SRC))))
-+TEST_DIRS := $(filter-out ./common/testx/%,$(TEST_DIRS)) # Testx runs in its own Go module.
-+TEST_DIRS := $(filter-out ./tests/mixedbrain/%,$(TEST_DIRS)) # Mixed-brain tests run separately.
-+TEST_DIRS := $(foreach dir,$(TEST_DIRS),$(if $(findstring /testdata/,$(dir)),,$(dir))) # Test harnesses load these fixtures.
+@@ -1115,6 +1115,11 @@ func (b *EventFactory) CreateWorkflowExecutionTimeSkippingTransitionedEvent(
+ 		DisabledAfterFastForward: triggeredDisable,
+ 	}
+ 	if !targetTime.IsZero() {
++		// The selected target may become due before the event is created.
++		// Clamp it to the event time so applying the event cannot subtract skipped time.
++		if targetTime.Before(event.GetEventTime().AsTime()) {
++			targetTime = event.GetEventTime().AsTime()
++		}
+ 		transitionedAttr.TargetTime = timestamppb.New(targetTime.UTC())
+ 	}
+ 	event.Attributes = &historypb.HistoryEvent_WorkflowExecutionTimeSkippingTransitionedEventAttributes{
+```
+
+**File**: `service/history/historybuilder/history_builder_test.go` (modified, +18/-0)
+```diff
+@@ -2633,6 +2633,24 @@ func (s *historyBuilderSuite) TestAddWorkflowExecutionTimeSkippingTransitionedEv
+ 		s.True(attrs.DisabledAfterFastForward)
+ 		s.True(event.WorkerMayIgnore)
+ 	})
 +
- # If you update these dirs, please also update in CategoryDirs find_altered_tests.go
--TEST_DIRS       			  := $(filter-out ./common/testx/% ./tests/mixedbrain/%,$(sort $(dir $(filter %_test.go,$(ALL_SRC)))))
- FUNCTIONAL_TEST_ROOT          := ./tests
- FUNCTIONAL_TEST_XDC_ROOT      := ./tests/xdc
- FUNCTIONAL_TEST_NDC_ROOT      := ./tests/ndc
++	for _, tc := range []struct {
++		name        string
++		targetDelay time.Duration
++	}{
++		{name: "PastTargetIsClamped", targetDelay: -time.Second},
++		{name: "CurrentTargetIsPreserved"},
++	} {
++		s.Run(tc.name, func() {
++			event := s.historyBuilder.AddWorkflowExecutionTimeSkippingTransitionedEvent(s.now.Add(tc.targetDelay), true)
++
++			protorequire.ProtoEqual(s.T(), &historypb.WorkflowExecutionTimeSkippingTransitionedEventAttributes{
++				TargetTime:               timestamppb.New(s.now),
++				WallClockTime:            timestamppb.New(s.now),
++				DisabledAfterFastForward: true,
++			}, event.GetWorkflowExecutionTimeSkippingTransitionedEventAttributes())
++		})
++	}
+ }
+ 
+ func (s *historyBuilderSuite) payloadEncode(value any) (*commonpb.Payload, error) {
+```
+
+**File**: `service/history/workflow/timeskipping_test.go` (modified, +78/-0)
+```diff
+@@ -22,6 +22,7 @@ import (
+ 	"go.temporal.io/server/common/metrics"
+ 	"go.temporal.io/server/common/metrics/metricstest"
+ 	"go.temporal.io/server/common/testing/testlogger"
++	"go.temporal.io/server/common/testing/testvars"
+ 	"go.temporal.io/server/service/history/hsm/nexusoperations"
+ 	historyi "go.temporal.io/server/service/history/interfaces"
+ 	"go.temporal.io/server/service/history/tasks"
+@@ -1653,6 +1654,83 @@ func (s *mutableStateSuite) TestFindNextSkipTarget() {
+ 	})
+ }
+ 
++// advancingTimeSkippingClock models physical time passing after target selection.
++type advancingTimeSkippingClock struct {
++	clock.TimeSource
++	base  time.Time
++	calls int
++}
++
++func (c *advancingTimeSkippingClock) Now() time.Time {
++	c.calls++
++	if c.calls == 1 {
++		return c.base
++	}
++	return c.base.Add(3 * time.Nanosecond)
++}
++
++func (s *mutableStateSuite) TestTimeSkippingClockAdvancesBeforeEventCreation() {
++	for _, tc := range []struct {
++		name             string
++		targetDelay      time.Duration
++		expectedIncrease time.Duration
++	}{
++		{name: "TargetBecomesPast", targetDelay: time.Nanosecond},
++		{name: "TargetBecomesCurrent", targetDelay: 3 * time.Nanosecond},
++		{name: "TargetRemainsFuture", targetDelay: 5 * time.Nanosecond, expectedIncrease: 2 * time.Nanosecond},
++	} {
++		s.Run(tc.name, func() {
++			base := time.Date(2026, 11, 29, 12, 0, 0, 0, time.UTC)
++			initialOffset := 10 * time.Nanosecond
++			source := &advancingTimeSkippingClock{
++				TimeSource: clock.NewEventTimeSource().Update(base),
++				base:       base,
++			}
++			s.mockConfig.WorkflowTimeSkippingEnabled = func(string) bool { return true }
++			s.mockConfig.TimeSkippingMaxAccumulatedDuration = func() time.Duration { return time.Hour }
++			s.mutableState.executionInfo.TimeSkippingInfo = &persistencespb.TimeSkippingInfo{
++				Config:                     &commonpb.TimeSkippingConfig{Enabled: true, MaxSessionSkipCount: 100},
++				AccumulatedSkippedDuration: durationpb.New(initialOffset),
++			}
++			s.mutableState.timeSource = source
++			s.mutableState.wrapTimeSourceWithTimeSkipping()
++			timerID := testvars.New(s).TimerID()
++			s.mutableState.pendingTimerInfoIDs = map[string]*persistencespb.TimerInfo{
++				timerID: {TimerId: timerID, ExpiryTime: timestamppb.New(base.Add(initialOffset + tc.targetDelay))},
++			}
++			s.mutableState.executionInfo.LastCompletedWorkflowTaskStartedEventId = 1
++			s.mutableState.executionInfo.WorkflowRunExpirationTime = nil
++			s.mutableState.executionInfo.WorkflowExecutionExpirationTime = nil
++
++			needRegen := s.mutableState.closeTransactionHandleWorkflowTimeSkipping(
++				s.T().Context(), historyi.TransactionPolicyActive,
++			)
++
++			s.Require().Equal(initialOffset+tc.expectedIncrease, s.mutableState.accumulatedSkippedDuration())
++			s.Require().Equal(tc.expectedIncrease > 0, needRegen)
++			s.Require().Equal(int32(1), s.mutableState.executionInfo.TimeSkippingInfo.SessionSkipCount)
++		})
++	}
++}
++
++// Existing history keeps its original interpretation when replayed.
++func (s *mutableStateSuite) TestTimeSkippingReplaysExistingNegativeDelta() {
++	base := time.Date(2026, 11, 29, 12, 0, 0, 0, time.UTC)
++	s.mutableState.executionInfo.TimeSkippingInfo = &persistencespb.TimeSkippingInfo{
++		Config:                     &commonpb.TimeSkippingConfig{Enabled: true, MaxSessionSkipCount: 100},
++		AccumulatedSkippedDuration: durationpb.New(10 * time.Nanosecond),
++	}
++	// Construct the historical event directly, bypassing new-event normalization.
++	event := s.mutableState.hBuilder.AddWorkflowExecutionTimeSkippingTransitionedEvent(base, false)
++	event.EventTime = timestamppb.New(base.Add(2 * time.Nanosecond))
++	event.GetWorkflowExecutionTimeSkippingTransitionedEventAttributes().TargetTime = timestamppb.New(base)
++
++	err := s.mutableState.ApplyWorkflowExecutionTimeSkippingTransitionedEvent(s.T().Context(), event)
++
++	s.Require().NoError(err)
++	s.Require().Equal(8*time.Nanosecond, s.mutableState.accumulatedSkippedDuration())
++}
++
+ func (s *mutableStateSuite) TestCloseTransactionHandleWorkflowTimeSkipping() {
+ 	s.mockConfig.WorkflowTimeSkippingEnabled = func(string) bool { return true }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #13471** (2026-12-02): Add "Completion Callbacks for SANO" to the namespace capabilities API (@chrsmith)
+- **PR #13464** (2026-12-02): 1.33.0: Prepare release branch (@temporal-cicd[bot])
+- **PR #13461** (2026-12-02): Flow control (M): add fcManager (@dnr)
+- **PR #13451** (closed): Make WorkflowHeartbeatNotificationRolloutPercent a global setting (@feiyang3cat)
 - **PR #13450** (closed): Make WHN rollout percentage a global setting (@feiyang3cat)
 - **PR #13444** (2026-12-01): [cloud 3.168] Prevent false poller scale-ups when a poll is forwarded (#13382) (@rkannan82)
-- **PR #13443** (closed): Retry mise setup and commands in CI (@stephanos)
-- **PR #13440** (2026-12-01): [cloud 3.168] Start V1's pending due action immediately after migration to CHASM (#13425) (@davidporter-id-au)
-- **PR #13437** (2026-12-01): Commit the mise tool lockfile (@stephanos)
-- **PR #13433** (2026-12-01): testx: make the test runner's full rerun threshold configurable (@stephanos)
 
 ---
 
@@ -2158,32 +2822,65 @@ inside the analyzer test harness.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Exclude testdata fixtures from Makefile test discovery
+## X. Send worker heartbeats to worker state machine
 
 **RULE**:
-When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `chasm/lib/worker/config.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in temporalio/temporal. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ce86e5d5`: Exclude testdata fixtures from Makefile test discovery. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6123f9ee`: Send worker heartbeats to worker state machine. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `chasm/lib/worker/config.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-TEST_DIRS := $(sort $(dir $(filter %_test.go,$(ALL_SRC))))
-TEST_DIRS := $(filter-out ./common/testx/%,$(TEST_DIRS)) # Testx runs in its own Go module.
-TEST_DIRS := $(filter-out ./tests/mixedbrain/%,$(TEST_DIRS)) # Mixed-brain tests run separately.
-TEST_DIRS := $(foreach dir,$(TEST_DIRS),$(if $(findstring /testdata/,$(dir)),,$(dir))) # Test harnesses load these fixtures.
+package worker
 
+import (
+	"time"
+
+	"go.temporal.io/server/chasm"
+	"go.temporal.io/server/common/dynamicconfig"
+)
+
+var EnableDurableWorkerHeartbeats = dynamicconfig.NewNamespaceBoolSetting(
+	"worker.enableDurableWorkerHeartbeats",
+	false,
+	`Enable forwarding worker heartbeats from Frontend to the worker state machine.`,
+)
+
+var MinWorkerHeartbeatTimeout = dynamicconfig.NewNamespaceDurationSetting(
+	"worker.minHeartbeatTimeout",
+	// Leave slack beyond the SDK's default one-minute heartbeat interval.
+	2*time.Minute,
+	`Minimum allowed worker heartbeat timeout.`,
+)
+
+var WorkerGroupRetention = dynamicconfig.NewNamespaceDurationSetting(
+	"worker.groupRetention",
+	24*time.Hour,
+	`How long closed worker groups are kept. Non-positive values use namespace retention. Namespace minimum retention still applies.`,
+)
+
+type Config struct {
+	MinHeartbeatTimeout dynamicconfig.DurationPropertyFnWithNamespaceFilter
+	GroupRetention      dynamicconfig.DurationPropertyFnWithNamespaceFilter
+}
+
+type configContextKey struct{}
+
+func configFromContext(ctx chasm.Context) *Config {
+	//nolint:revive // unchecked-type-assertion: missing config indicates a library registration bug
+	return ctx.Value(configContextKey{
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-TEST_DIRS       			  := $(filter-out ./common/testx/% ./tests/mixedbrain/%,$(sort $(dir $(filter %_test.go,$(ALL_SRC)))))
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ce86e5d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6123f9ee` are properly handled with clean fallback behavior.

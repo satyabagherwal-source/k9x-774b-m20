@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T22:57:09.694Z",
-    "lastVerified": "2026-12-02T22:57:09.694Z",
+    "lastChecked": "2026-12-02T23:08:31.142Z",
+    "lastVerified": "2026-12-02T23:08:31.142Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -191,9 +191,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-02T22:26:26.117Z",
+    "lastChecked": "2026-12-02T23:08:22.201Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-02T22:26:26.117Z"
+    "lastVerified": "2026-12-02T23:08:22.201Z"
   },
   "sxyazi-yazi": {
     "name": "sxyazi/yazi",
@@ -1371,9 +1371,9 @@
   "build-trust-ockam": {
     "name": "ockam",
     "officialUrl": "https://github.com/build-trust/ockam",
-    "lastChecked": "2026-12-02T18:18:03.342Z",
+    "lastChecked": "2026-12-02T23:08:17.043Z",
     "revisionIdentifier": "0435d8d7",
-    "lastVerified": "2026-12-02T18:18:03.342Z"
+    "lastVerified": "2026-12-02T23:08:17.043Z"
   },
   "valeriansaliou-sonic": {
     "name": "sonic",
@@ -3946,9 +3946,9 @@
   "pimalaya-himalaya": {
     "name": "himalaya",
     "officialUrl": "https://github.com/pimalaya/himalaya",
-    "lastChecked": "2026-12-01T20:44:08.926Z",
+    "lastChecked": "2026-12-02T23:08:06.989Z",
     "revisionIdentifier": "4a408ddc",
-    "lastVerified": "2026-12-01T20:44:08.926Z"
+    "lastVerified": "2026-12-02T23:08:06.990Z"
   },
   "hf-openai-whisper-large-v3": {
     "name": "openai/whisper-large-v3",
@@ -5986,9 +5986,9 @@
   "apache-incubator-pegasus": {
     "name": "incubator-pegasus",
     "officialUrl": "https://github.com/apache/incubator-pegasus",
-    "lastChecked": "2026-12-02T02:28:43.256Z",
+    "lastChecked": "2026-12-02T23:08:19.825Z",
     "revisionIdentifier": "02051942",
-    "lastVerified": "2026-12-02T02:28:43.256Z"
+    "lastVerified": "2026-12-02T23:08:19.825Z"
   },
   "graykode-abtop": {
     "name": "abtop",
@@ -6461,14 +6461,14 @@
     "officialUrl": "https://github.com/temporalio/temporal",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T03:43:30.119Z",
-    "lastVerified": "2026-12-02T03:43:30.119Z",
+    "lastChecked": "2026-12-02T23:08:25.477Z",
+    "lastVerified": "2026-12-02T23:08:25.477Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-temporalio-temporal",
-    "contentHash": "60e90cab1c769bdf8e103ce2b8f8dc067a84793c7a87335e09d9e2b5815776bd",
+    "contentHash": "31598930b79bce986411f1f7b44c3e510c5a35868b3a993c863572bf2ab69371",
     "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9643,6 +9643,30 @@
     "contentHash": "31508976c6e2c95b266e2927aad959b14327f066b1c976078f81b08cd37384cb",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jafforgehq-site-analytics-tool": {
+    "name": "site-analytics-tool",
+    "officialUrl": "https://github.com/jafforgehq/site-analytics-tool",
+    "lastChecked": "2026-12-02T23:08:09.648Z",
+    "revisionIdentifier": "1788648c",
+    "lastVerified": "2026-12-02T23:08:09.648Z"
+  },
+  "kamgurgul-cpu-info": {
+    "name": "kamgurgul/cpu-info",
+    "officialUrl": "https://github.com/kamgurgul/cpu-info",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-02T23:08:16.564Z",
+    "lastVerified": "2026-12-02T23:08:16.564Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kamgurgul-cpu-info",
+    "contentHash": "53b66651c47314ca3a30bee6f2e45324c94ea760c6dd22ca637d23ddcb27c44c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

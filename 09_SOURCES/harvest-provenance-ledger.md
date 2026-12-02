@@ -15511,3 +15511,5 @@ Every entry in this ledger must capture:
 | `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `07c5350c` | Multi-dimensional audit evidence | 2026-12-02T22:56:54.188Z |
 | `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `cb42fab2` | Multi-dimensional audit evidence | 2026-12-02T22:56:56.258Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `b729e4a7` | Multi-dimensional audit evidence | 2026-12-02T22:57:05.796Z |
+| `learn-github-kamgurgul-cpu-info` | `https://github.com/kamgurgul/cpu-info` | `750ff240` | Multi-dimensional audit evidence | 2026-12-02T23:08:18.628Z |
+| `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `6123f9ee` | Multi-dimensional audit evidence | 2026-12-02T23:08:27.243Z |

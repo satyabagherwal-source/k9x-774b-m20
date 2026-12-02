@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T22:57:05.808Z",
+  "last_updated": "2026-12-02T23:08:27.257Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -9786,14 +9786,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-temporalio-temporal",
-      "content_hash": "60e90cab1c769bdf8e103ce2b8f8dc067a84793c7a87335e09d9e2b5815776bd",
-      "verified_at": "2026-12-02T03:43:31.274Z",
+      "content_hash": "31598930b79bce986411f1f7b44c3e510c5a35868b3a993c863572bf2ab69371",
+      "verified_at": "2026-12-02T23:08:27.256Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T03:43:31.274Z"
+      "last_updated": "2026-12-02T23:08:27.256Z"
     },
     "Mintplex-Labs/anything-llm": {
       "repository": "Mintplex-Labs/anything-llm",
@@ -13311,14 +13311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kamgurgul-cpu-info",
-      "content_hash": "9361a6f1ebf609a3f699d3092e35e88223341ee3c4b1d5d91b2cd27fe83389b7",
-      "verified_at": "2026-11-28T01:45:24.091Z",
+      "content_hash": "53b66651c47314ca3a30bee6f2e45324c94ea760c6dd22ca637d23ddcb27c44c",
+      "verified_at": "2026-12-02T23:08:18.639Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T01:45:24.091Z"
+      "last_updated": "2026-12-02T23:08:18.639Z"
     },
     "ugolbck/seofordev": {
       "repository": "ugolbck/seofordev",

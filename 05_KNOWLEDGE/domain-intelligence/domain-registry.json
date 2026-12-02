@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T22:57:15.682Z",
+  "last_updated": "2026-12-02T23:08:35.469Z",
   "total_records": 3186,
   "domains": {
     "A": {
@@ -9919,8 +9919,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "84cd9b8b67382b515c3f378b2bfd044d3544493a09b79f5502a2c83bc039574c",
-      "created_at": "2026-12-02T22:46:03.488Z"
+      "content_hash": "ec1595676a3f4fce540595cc46cdd6f979c452b9816a9fe9d52fe4a8c078c3ae",
+      "created_at": "2026-12-02T23:08:35.469Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -21015,8 +21015,8 @@
       "title": "Architecture Intelligence: temporalio/temporal Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-architecture-intelligence-temporalio-temporal-core-invariant.md",
       "repository": "temporalio/temporal",
-      "content_hash": "9718635278f12497e86f32aebea480db5ec071ea161315cc9191d6b441aef160",
-      "created_at": "2026-11-24T12:45:43.013Z"
+      "content_hash": "e6d4cfaddaddbe284b337e8051ca80b6f902f0dd8c2bb9ed415362e53fb87b42",
+      "created_at": "2026-12-02T23:08:28.024Z"
     },
     "DOM-D-3FA9CA89": {
       "record_id": "DOM-D-3FA9CA89",
@@ -21075,8 +21075,8 @@
       "title": "Architecture Intelligence: temporalio-temporal-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-temporalio-temporal-learnings-architecture-intelligence-temporalio-temporal-lear.md",
       "repository": "temporalio-temporal-learnings",
-      "content_hash": "d76fe3b4894fdc071ba744a5a2fe36906b536beb10ce2ac31dc584df2a9957ca",
-      "created_at": "2026-11-24T12:45:50.241Z"
+      "content_hash": "04ae81674314d1eb3bca767fca4b3f02c461efdb8b2dded3ef45de39baabff84",
+      "created_at": "2026-12-02T23:08:33.909Z"
     },
     "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-projectdiscovery-nuclei-learnings-core-invariants",
@@ -24735,8 +24735,8 @@
       "title": "Content & Information Intelligence: kamgurgul/cpu-info Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kamgurgul-cpu-info-content-information-intelligence-kamgurgul-cpu-info-core-inva.md",
       "repository": "kamgurgul/cpu-info",
-      "content_hash": "3b50fcd796a5ca587bf2ee55aca7a137016ca6e53a7076a9abe162d32065c3ef",
-      "created_at": "2026-11-16T05:29:02.287Z"
+      "content_hash": "7f8eac8fe8729e26c3462841e8b6bac2f1c4a07871e831060dc1cc39abd69570",
+      "created_at": "2026-12-02T23:08:19.351Z"
     },
     "domain_intelligence-quality-verification-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -24762,8 +24762,8 @@
       "title": "Content & Information Intelligence: kamgurgul-cpu-info-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-kamgurgul-cpu-info-learnings-content-information-intelligence-kamgurgul-cpu-info.md",
       "repository": "kamgurgul-cpu-info-learnings",
-      "content_hash": "bf57e2b92c248fd290a5e05cf2cb0091719bf32e5184b5a1d15dcd6f029bb8d2",
-      "created_at": "2026-11-16T05:29:12.763Z"
+      "content_hash": "51ccc9ac870a708b23c734ff17d567369b8ff30be54003f3652f471b54e8af8e",
+      "created_at": "2026-12-02T23:08:32.336Z"
     },
     "domain_intelligence-quality-verification-intelligence-dnscontrol-dnscontrol-learnings-core-invariant": {
       "record_id": "domain_intelligence-quality-verification-intelligence-dnscontrol-dnscontrol-learnings-core-invariant",
