@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
   "source_version": "hf-nvidia-qwen3.8-flash-next-fp4-local",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T01:32:23.018Z",
+  "timestamp": "2026-12-02T11:19:03.458Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nvidia/Qwen3.8-Flash-Next-FP4-Local](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local) (Revision: `hf-nvidia-`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T01:32:23.018Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T11:19:03.458Z`  
 > **Learning ID**: `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local](https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T01:32:21.977Z  
+> **Harvest Timestamp**: 2026-12-02T11:19:02.466Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-text
 - **Primary Language / Ecosystem**: Custom
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 32041 downloads | 452 likes
+- **Stars / Engagement**: 34423 downloads | 454 likes
 
 ---
 

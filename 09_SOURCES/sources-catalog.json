@@ -1665,8 +1665,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
     "sourceVersion": "hf-nvidia-qwen3.8-flash-next-fp4-local",
     "license": "Open-Source",
-    "contentHash": "0dff36f8aadc8e033de32c0c2d336f416a1ea818ee3e052072bb6391911da2ee",
-    "lastHarvestedAt": "2026-12-01T01:32:22.766Z",
+    "contentHash": "c7fa439a3860c9df153b913f82c61ea1e1815114b19ef54fd712b758f0aea7a8",
+    "lastHarvestedAt": "2026-12-02T11:19:03.197Z",
     "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local"
   },
   "hf-openmoss-team-moss-image-base": {
@@ -7493,10 +7493,10 @@
     "repository": "databendlabs/databend",
     "platform": "github",
     "sourceUrl": "https://github.com/databendlabs/databend",
-    "sourceVersion": "b327d5ad",
+    "sourceVersion": "745305c0",
     "license": "Apache-2.0",
-    "contentHash": "09afa7cf16a790ca8c1d34bf72a5655a1f350752e2900b80af87fafa034d59ed",
-    "lastHarvestedAt": "2026-12-01T15:11:09.465Z",
+    "contentHash": "66c85d1845ea129c6289349f24bf38943409991e6837f439d5a979f50411e9f1",
+    "lastHarvestedAt": "2026-12-02T11:19:18.304Z",
     "learningId": "learn-github-databendlabs-databend"
   },
   "atanunq-viu": {
@@ -11633,10 +11633,10 @@
     "repository": "vercel-labs/agent-desktop",
     "platform": "github",
     "sourceUrl": "https://github.com/vercel-labs/agent-desktop",
-    "sourceVersion": "43d839c1",
+    "sourceVersion": "3f4e8f8b",
     "license": "Apache-2.0",
-    "contentHash": "d600c360f0c5a2421b025b88a05a65c4c5b6773f3a484b0f2300c08c35279dcb",
-    "lastHarvestedAt": "2026-12-01T01:13:48.744Z",
+    "contentHash": "3a68a8a43386ea7ef8cfb8a8be6b9b6b790141c2e07a6c2b92357b0ddbe9b286",
+    "lastHarvestedAt": "2026-12-02T11:19:05.386Z",
     "learningId": "learn-github-vercel-labs-agent-desktop"
   },
   "hf-efficient-large-model-open-h3-regenerate-2k": {

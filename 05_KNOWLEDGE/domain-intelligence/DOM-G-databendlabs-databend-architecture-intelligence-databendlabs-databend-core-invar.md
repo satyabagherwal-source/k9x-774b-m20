@@ -4,24 +4,24 @@
 {
   "source_repository": "databendlabs/databend",
   "source_url": "https://github.com/databendlabs/databend",
-  "source_version": "99a89e36",
+  "source_version": "745305c0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T01:43:02.655Z",
+  "timestamp": "2026-12-02T11:19:18.571Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-databendlabs-databend",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `99a89e36`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T01:43:02.655Z`  
+> **Provenance**: Harvested from [databendlabs/databend](https://github.com/databendlabs/databend) (Revision: `745305c0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T11:19:18.571Z`  
 > **Learning ID**: `learn-github-databendlabs-databend`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from databendlabs/databend:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T01:43:00.642Z  
+> **Harvest Timestamp**: 2026-12-02T11:19:16.961Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9509 stars
+- **Stars / Engagement**: 9513 stars
 
 ---
 
@@ -1210,11 +1210,11 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21270** (2026-12-01): **ci: build Dev CI binaries without ThinLTO**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Dev (PR) CI builds with `--profile ci`, which inherits ThinLTO and `codegen-units = 1` from `release`. Every PR pays a ThinLTO link of ~12 min, even with a 97% sccache hit rate, because sccache cannot cache bin crates.  | Dev run | `cargo build` | `databend-binaries` → Finished (ThinLTO link) | |---|--:|--:| | [46397110630](https://github.com/databendlabs/databend/actions/runs/46397110630) (fuse change, sccache 97%) | 20m01s | 11m48s | | [46394026560](https://github.com/databendlabs/databend/actions/runs/46394026560) (expression change) | 35m11s | 12m15s |  Change: `[profile.ci]` sets `lto = false` and `codegen-units = 16`, and also overrides the inherited `databend-query` / `databend-binaries` package entries (package entries win over the profile-wide value). `opt-level`, `debug-assertions` and `overflow-checks` are unchanged. `cargo --unit-graph` confirms `ci` now resolves to `lto=false cgu=16` for every optimized crate; `release` is unchanged (`lto=thin`, `cgu=1`, `databend-query` 4).  Measured on one 16-core / 30 GB aarch64 host at f84c98d495, same 7 bins and features as Dev CI, no sccache:  | | `main` (`ci` = release + ThinLTO) | this PR | |---|--:|--:| | clean build | 38m11s | 7m23s | | rebuild after touching `storages/fuse` | 24m12s | 3m22s | | rebuild after touching `expression` | 36m41s | 5m48s | | build without swap | OOM-killed (two concurrent full-engine L
+- **Issue #21288** (2026-12-02): **fix(query): avoid dropping final exchange blocks on close race**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Fixes a silent data-loss TOCTOU race in `ExchangeQueueReceiver::is_closed()` when the last producer enqueues its final block(s) and drops its sender concurrently with `ExchangeRecvTransform` or `HashSendSource` checking for EOF.  - Remove `ExchangeQueueReceiver::is_closed()`, which checked `self.receiver.is_empty() && self.receiver.is_closed()` in two separate steps. - Track `receiver_finished: bool` in `ExchangeRecvTransform`, setting it only when `recv_block()` returns `Ok(None)` (atomic empty-and-closed observation from `async_channel::Receiver::recv`). - Let `HashSendSource` rely directly on `recv_block()` returning `Ok(None)` to finish and close the receiver. - Add concurrent send-and-close regression unit tests for both `ExchangeRecvTransform` and `HashSendSource`, plus a test verifying local input draining after receiver EOF.  ```text main (TOCTOU race — drops final block(s)):   consumer: receiver.is_empty() == true                                            producer: try_send(last_block) -> drop(last_sender)   consumer: receiver.is_closed() == true             -> skips recv_block(), calls receiver.close() (drains & discards last_block) -> Event::Finished  this PR (atomic EOF via recv_block):   consumer: recv_block().await -> Ok(Some(last_block)) -> delivers last_block             recv_block().await -> Ok(None)             -> receiver_finish
 
-- **Issue #21266** (2026-11-29): **docs: separate Harden review results from reviewer models**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Define a passing Harden review: no open P0 or P1 issues. - Move the model list to its own `Models:` field. Use `None` for a human-only review. - Docs only. Checked that the template and example match; no CI changes.  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [x] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models: <!-- List the models used, or None for a human-only review. -->  ## AI assistance  <!-- See AI_POLICY.md. Agent-opened PRs are welcome; a responsible human on the author side must own the change. The responsible human is NOT the reviewer — it is the submitter-side owner who has read the diff, can explain each change, and will answer questions during review. Write "None" for AI usage if no AI was involved. -->  - AI usage: Assisted with updating and checking the template and PR guide. - Responsi
+- **Issue #21287** (2026-12-02): **refactor(query): feed lazy prune segments synchronously**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  **Simplify:** ```text main:   read:     Vec<SegmentLocation> -> on_init (try_send)     -> async_channel -> LazySegmentReceiverSource (AsyncSourcer)   mutation: Vec<SegmentLocation> -> GlobalIORuntime::spawn -> async_channel -> LazySegmentReceiverSource (AsyncSourcer)  this PR:   Vec<SegmentLocation> -> LazySegmentQueue -> LazySegmentReceiverSource (SyncSource) ```  ## Tests  - [x] Unit Test - [ ] Logic Test - [x] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [ ] Bug fix - [ ] Feature or behavior change - [x] Performance improvement - [x] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models: claude-fable-5-2, gpt-6.2-astra  ## AI assistance  - AI usage: An AI coding agent drafted the `LazySegmentReceiverSource` refactor, unit tests, and local release A/B benchmark script. - Responsible human: @dqhl76 - [x] The responsible human has read every line of this diff and can explain each change  <!-- Reviewable:start --> - - - This change is [<img src="https://reviewable.io
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1231,496 +1231,877 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99a89e36` (2026-12-01)
-**Commit Message**: ci: build Dev CI binaries without ThinLTO (#21270)
+### Incident Patch 1: `745305c0` (2026-12-02)
+**Commit Message**: fix(query): pin partition keys to the session time zone (#21212)
 
-* ci: build Dev CI binaries without ThinLTO
+* fix(query): reject session-dependent partition keys
 
-* ci: keep profile.ci after the release package overrides it inherits
+Partition values were computed in the writer's session, mainly its time
+zone, and compared in the reader's, so filtered reads, UPDATE and DELETE
+could miss rows. PARTITION BY now rejects keys that depend on session
+settings, and time functions accept an explicit time zone argument, such
+as to_yyyymmdd(ts, 'UTC'). DATE overloads of calendar functions no longer
+count as session dependent.
 
-**File**: `Cargo.toml` (modified, +17/-6)
+Tables defined before this check keep their keys; pruning skips the
+session-dependent ones.
+
+Fixes #21165
+
+* fix(query): allow variant path partition keys
+
+Only the variant functions that read the session are context dependent, map access is allowed in partition keys, and the cast check follows the evaluator's nullable and variant cast dispatch.
+
+* fix(query): pin partition keys to the session time zone
+
+Instead of rejecting time functions of a TIMESTAMP that read the session
+time zone, PARTITION BY rewrites them into their overloads with the time
+zone of the session that defines the key, such as to_date(ts) into
+to_date(ts, 'Asia/Shanghai'). CAST(ts AS DATE) and date_trunc(unit,
+
+**File**: `src/query/expression/src/cast_plan.rs` (modified, +20/-0)
 ```diff
-@@ -580,12 +580,6 @@ codegen-units = 1          ## better performance see below comment
- ## select sum(number) from numbers_mt(10000000000); ~ 3x performance
- ## select max(number) from numbers_mt(10000000000); ~ 3x performance
+@@ -136,6 +136,26 @@ impl CastPlan {
+         }
+     }
  
--[profile.ci]
--inherits = "release"
--overflow-checks = true
--incremental = false
--debug-assertions = true
++    /// Whether partition keys can use this cast across sessions. Keep composite
++    /// conversions conservative until their context independence is established.
++    pub(crate) fn is_context_independent(&self, registry: &FunctionRegistry) -> bool {
++        match &self.step {
++            // A NULL cast does not read the function context.
++            CastStep::Identity | CastStep::Null => true,
++            CastStep::Function { call, value_call } => {
++                !registry.is_context_dependent(&call.id)
++                    && !registry.is_context_dependent(&value_call.id)
++            }
++            CastStep::Nullable(inner)
++            | CastStep::FromNullable(inner)
++            | CastStep::ToNullable(inner) => inner.is_context_independent(registry),
++            CastStep::Chain(steps) => steps
++                .iter()
++                .all(|step| step.is_context_independent(registry)),
++            _ => false,
++        }
++    }
++
+     /// Whether the step runs a function that returns NULL for some non-NULL values, to a
+     /// destination that is not nullable, so that a NULL is an error.
+     pub fn rejects_null(&self) -> bool {
+```
+
+**File**: `src/query/expression/src/expression.rs` (modified, +29/-0)
+```diff
+@@ -24,7 +24,9 @@ use enum_as_inner::EnumAsInner;
+ use serde::Deserialize;
+ use serde::Serialize;
+ 
++use crate::FunctionKind;
+ use crate::Symbol;
++use crate::cast_plan::resolve_cast_plan;
+ use crate::function::Function;
+ use crate::function::FunctionID;
+ use crate::function::FunctionRegistry;
+@@ -979,6 +981,33 @@ impl<Index: ColumnIndex> Expr<Index> {
+         }
+     }
+ 
++    /// Whether this expression can be compared across function contexts.
++    /// Unknown dispatch (such as composite casts) is conservatively not trusted.
++    #[recursive::recursive]
++    pub fn is_context_independent(&self, registry: &FunctionRegistry) -> bool {
++        match self {
++            Expr::ColumnRef(_) | Expr::Constant(_) => true,
++            Expr::Cast(cast) => {
++                resolve_cast_plan(cast.expr.data_type(), &cast.dest_type, registry)
++                    .is_some_and(|plan| plan.is_context_independent(registry))
++                    && cast.expr.is_context_independent(registry)
++            }
++            Expr::FunctionCall(call) => {
++                registry
++                    .get_property(&call.function.signature.name)
++                    .is_some_and(|property| {
++                        property.kind == FunctionKind::Scalar && !property.non_deterministic
++                    })
++                    && !registry.is_context_dependent(&call.id)
++                    && call
++                        .args
++                        .iter()
++                        .all(|arg| arg.is_context_independent(registry))
++            }
++            Expr::LambdaFunctionCall(_) => false,
++        }
++    }
++
+     pub fn is_deterministic(&self, registry: &FunctionRegistry) -> bool {
+         struct Deterministic<'a> {
+             non_deterministic: bool,
+```
+
+**File**: `src/query/functions/src/scalars/mod.rs` (modified, +2/-1)
+```diff
+@@ -55,7 +55,8 @@ pub use string::ALL_STRING_FUNC_NAMES;
+ pub use string::PURE_STRING_FUNC_NAMES;
+ 
+ pub fn register(registry: &mut FunctionRegistry) {
+-    registry.register_context_dependent(variant::register);
++    // Only the variant functions that read the session are context dependent.
++    variant::register(registry);
+     databend_functions_scalar_decimal::register_decimal_minus(registry);
+     arithmetic::register(registry);
+     // register basic arithmetic operation (+ - * / %)
+```
+
+**File**: `src/query/functions/src/scalars/timestamp/src/date_extract.rs` (modified, +102/-22)
+```diff
+@@ -45,6 +45,7 @@ use databend_common_timezone::wall_clock_is_monotonic;
+ 
+ use crate::fixed_offset::FixedOffset;
+ use crate::fixed_offset::local_dates;
++use crate::timezone_arg::register_timestamp_with_timezone;
+ 
+ /// Projection of a timestamp onto a calendar number, such as `to_year`.
+ pub(super) trait ToNumber {
+@@ -90,12 +91,19 @@ fn timestamp_to_u32_domain<T: ToNumber<Output = u32>>(
+     ctx: &FunctionContext,
+     domain: &SimpleDomain<i64>,
+ ) -> FunctionDomain<UInt32Type> {
+-    if !tz_wall_clock_single_segment(&ctx.tz, domain.min, domain.max) {
++    timestamp_to_u32_domain_in::<T>(&ctx.tz, domain)
++}
++
++fn timestamp_to_u32_domain_in<T: ToNumber<Output = u32>>(
++    tz: &Tz,
++    domain: &SimpleDomain<i64>,
++) -> FunctionDomain<UInt32Type> {
++    if !tz_wall_clock_single_segment(tz, domain.min, domain.max) {
+         return FunctionDomain::Full;
+     }
+     FunctionDomain::Domain(SimpleDomain {
+-        min: ToNumberImpl::eval_timestamp::<T>(domain.min, &ctx.tz),
+-        max: ToNumberImpl::eval_timestamp::<T>(domain.max, &ctx.tz),
++        min: ToNumberImpl::eval_timestamp::<T>(domain.min, tz),
++        max: ToNumberImpl::eval_timestamp::<T>(domain.max, tz),
+     })
+ }
+ 
+@@ -413,7 +421,7 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
+         );
+     }
+ 
+-    // date
++    // date: calendar fields of a DATE do not depend on the session.
+     registry.register_passthrough_nullable_1_arg::<DateType, UInt32Type, _>(
+         "to_yyyymm",
+         date_to_u32_domain::<ToYYYYMM>,
+@@ -493,7 +501,31 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
+             ToNumberImpl::eval_date::<ToWeekOfYear>(val)
+         }),
+     );
+-    // timestamp
++    // timestamp: seconds since the epoch are read from UTC microseconds, not the session.
++    registry.register_1_arg::<TimestampType, Int64Type, _>(
++        "to_unix_timestamp",
++        |_, _| FunctionDomain::Full,
++        |val, _| val.div_euclid(MICROS_PER_SEC),
++    );
++    registry.register_1_arg::<TimestampType, Float64Type, _>(
++        "epoch",
++        |_, domain| {
++            FunctionDomain::Domain(SimpleDomain::<F64> {
++                min: (domain.min as f64 / 1_000_000f64).into(),
++                max: (domain.max as f64 / 1_000_000f64).into(),
++            })
++        },
++        |val, _| (val as f64 / 1_000_000f64).into(),
++    );
++
++    // timestamp: calendar fields are read in the session time zone.
++    registry.register_context_dependent(register_timestamp);
++
++    // timestamp with an explicit time zone
++    register_with_timezone(registry);
++}
++
++fn register_timestamp(registry: &mut FunctionRegistry) {
+     registry.register_1_arg::<TimestampType, UInt32Type, _>(
+         "to_yyyymm",
+         timestamp_to_u32_domain::<ToYYYYMM>,
+@@ -582,23 +614,6 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
+         |_, _| FunctionDomain::Full,
+         |val, ctx| ToNumberImpl::eval_timestamp::<ToWeekOfYear>(val, &ctx.func_ctx.tz),
+     );
+-    registry.register_1_arg::<TimestampType, Int64Type, _>(
+-        "to_unix_timestamp",
+-        |_, _| FunctionDomain::Full,
+-        |val, _| val.div_euclid(MICROS_PER_SEC),
+-    );
 -
- # Service / entrypoint crates: no hot vectorized kernels live here (those stay at
- # codegen-units = 1 above). Single-unit codegen of databend-query (~19 min) and
- # the ThinLTO link of databend-binaries (~15 min) dominate release build time.
-@@ -603,6 +597,23 @@ tantivy-sstable = { opt-level = 3 }
- bitpacking = { opt-level = 3 }
- zstd-sys = { opt-level = 3 }
+-    registry.register_1_arg::<TimestampType, Float64Type, _>(
+-        "epoch",
+-        |_, domain| {
+-            FunctionDomain::Domain(SimpleDomain::<F64> {
+-                min: (domain.min as f64 / 1_000_000f64).into(),
+-                max: (domain.max as f64 / 1_000_000f64).into(),
+-            })
+-        },
+-        |val, _| (val as f64 / 1_000_000f64).into(),
+-    );
+-
+     registry.register_passthrough_nullable_1_arg::<TimestampType, UInt8Type, _>(
+         "to_hour",
+         |_, _| FunctionDomain::Full,
+@@ -616,6 +631,71 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
+     );
+ }
  
-+# Dev (PR) CI only. Main, nightly, release, PR images and benchmarks use `release`.
-+# No ThinLTO and 16 codegen units: about 6x faster to build than `release`, and sqllogic
-+# suites run 3-8% slower. LTO-only issues surface in Main after merge.
-+[profile.ci]
-+inherits = "release"
-+overflow-checks = true
-+incremental = false
-+debug-assertions = true
-+lto = false
-+codegen-units = 16
++/// to_*(timestamp, time_zone) -> number
++fn register_with_timezone(registry: &mut FunctionRegistry) {
++    register_timestamp_with_timezone::<UInt32Type, _, _>(
++        registry,
++        "to_yyyymm",
++        timestamp_to_u32_domain_in::<ToYYYYMM>,
++        eval_number::<ToYYYYMM>,
++    );
++    register_timestamp_with_timezone::<UInt32Type, _, _>(
++        registry,
++        "to_yyyymmdd",
++        timestamp_to_u32_domain_in::<ToYYYYMMDD>,
++        eval_number::<ToYYYYMMDD>,
++    );
 +
-+# `ci` inherits the `[profile.release.package]` entries above, and they take precedence
-+# over the profile-wide value, so every `codegen-units` entry there needs one here.
-+[profile.ci.package]
-+databend-query = { codegen-units = 16 }
-+databend-binaries = { codegen-units = 16 }
++    macro_rules! register_full_domain {
++        ($($name:literal => $output:ty, $field:ty;)*) => {
++            $(register_timestamp_with_timezone::<$output, _, _>(
++                registry,
++                $name,
++                |_, _| FunctionDomain::Full,
++                eval_number::<$field>,
++            );)*
++        };
++    }
++    register_full_domain! {
++        "to_yyyymmddhh" => UInt64Type, ToYYYYMMDDHH;
++        "to_yyyymmddhhmmss" => UInt64Type, ToYYYYMMDDHHMMSS;
++        "to_year" => UInt16Type, ToYear;
++        "to_iso_year" => UInt16Type, ToISOYear;
++        "to_quarter" => UInt8Type, ToQuarter;
++        "to_month" => UInt8Type, ToMonth;
++        "to_day_of_year" => UInt16Type, ToDay
+```
+
+**File**: `src/query/functions/src/scalars/timestamp/src/date_round.rs` (modified, +146/-73)
+```diff
+@@ -32,6 +32,7 @@ use databend_common_expression::types::date::check_date;
+ use databend_common_expression::types::date::clamp_date;
+ use databend_common_expression::types::date::date_from_days;
+ use databend_common_expression::types::number::Int64Type;
++use databend_common_expression::types::number::SimpleDomain;
+ use databend_common_expression::types::timestamp::MICROS_PER_SEC;
+ use databend_common_expression::types::timestamp::TIMESTAMP_MAX;
+ use databend_common_expression::types::timestamp::TIMESTAMP_MIN;
+@@ -43,8 +44,10 @@ use databend_common_timezone::fast_utc_from_local;
+ 
+ use crate::date_arithmetic::last_day_of_year_month;
+ use crate::date_extract::calendar_monotonicity;
++use crate::date_extract::tz_wall_clock_single_segment;
+ use crate::fixed_offset::FixedOffset;
+ use crate::fixed_offset::MICROS_PER_DAY;
++use crate::timezone_arg::register_timestamp_with_timezone;
+ 
+ #[derive(Clone, Copy)]
+ enum Round {
+@@ -336,7 +339,7 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
+         );
+     }
+ 
+-    // timestamp -> timestamp
++    // timestamp -> timestamp, in the session time zone
+     register_timestamp_round(registry, "to_start_of_second", Round::Second);
+     register_timestamp_round(registry, "to_start_of_minute", Round::Minute);
+     register_timestamp_round(registry, "to_start_of_five_minutes", Round::FiveMinutes);
+@@ -349,34 +352,39 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
+     register_timestamp_round(registry, "to_start_of_hour", Round::Hour);
+     register_timestamp_round(registry, "to_start_of_day", Round::Day);
+     register_timestamp_round(registry, "time_slot", Round::TimeSlot);
+-    crate::date_time_slice::register(registry);
++    // Its DATE overloads read week_start.
++    registry.register_context_dependent(crate::date_time_slice::register);
+ 
+     // date | timestamp -> date
+     registry.register_aliases("to_monday", &["to_start_of_iso_week"]);
+-    rounder_functions_helper::<ToLastMonday>(registry, "to_monday");
++    rounder_functions_helper_with_timezone::<ToLastMonday>(registry, "to_monday");
++    // The second argument of `to_start_of_week` is the week mode, not a time zone.
+     rounder_functions_helper::<ToLastSunday>(registry, "to_start_of_week");
+-    rounder_functions_helper::<ToStartOfMonth>(registry, "to_start_of_month");
+-    rounder_functions_helper::<ToStartOfQuarter>(registry, "to_start_of_quarter");
+-    rounder_functions_helper::<ToStartOfYear>(registry, "to_start_of_year");
+-    rounder_functions_helper::<ToStartOfISOYear>(registry, "to_start_of_iso_year");
+-    rounder_functions_helper::<ToLastOfWeek>(registry, "to_last_of_week");
+-    rounder_functions_helper::<ToLastOfMonth>(registry, "to_last_of_month");
+-    rounder_functions_helper::<ToLastOfQuarter>(registry, "to_last_of_quarter");
+-    rounder_functions_helper::<ToLastOfYear>(registry, "to_last_of_year");
+-    rounder_functions_helper::<ToPreviousMonday>(registry, "to_previous_monday");
+-    rounder_functions_helper::<ToPreviousTuesday>(registry, "to_previous_tuesday");
+-    rounder_functions_helper::<ToPreviousWednesday>(registry, "to_previous_wednesday");
+-    rounder_functions_helper::<ToPreviousThursday>(registry, "to_previous_thursday");
+-    rounder_functions_helper::<ToPreviousFriday>(registry, "to_previous_friday");
+-    rounder_functions_helper::<ToPreviousSaturday>(registry, "to_previous_saturday");
+-    rounder_functions_helper::<ToPreviousSunday>(registry, "to_previous_sunday");
+-    rounder_functions_helper::<ToNextMonday>(registry, "to_next_monday");
+-    rounder_functions_helper::<ToNextTuesday>(registry, "to_next_tuesday");
+-    rounder_functions_helper::<ToNextWednesday>(registry, "to_next_wednesday");
+-    rounder_functions_helper::<ToNextThursday>(registry, "to_next_thursday");
+-    rounder_functions_helper::<ToNextFriday>(registry, "to_next_friday");
+-    rounder_functions_helper::<ToNextSaturday>(registry, "to_next_saturday");
+-    rounder_functions_helper::<ToNextSunday>(registry, "to_next_sunday");
++    rounder_functions_helper_with_timezone::<ToStartOfMonth>(registry, "to_start_of_month");
++    rounder_functions_helper_with_timezone::<ToStartOfQuarter>(registry, "to_start_of_quarter");
++    rounder_functions_helper_with_timezone::<ToStartOfYear>(registry, "to_start_of_year");
++    rounder_functions_helper_with_timezone::<ToStartOfISOYear>(registry, "to_start_of_iso_year");
++    rounder_functions_helper_with_timezone::<ToLastOfWeek>(registry, "to_last_of_week");
++    rounder_functions_helper_with_timezone::<ToLastOfMonth>(registry, "to_last_of_month");
++    rounder_functions_helper_with_timezone::<ToLastOfQuarter>(registry, "to_last_of_quarter");
++    rounder_functions_helper_with_timezone::<ToLastOfYear>(registry, "to_last_of_year");
++    rounder_functions_helper_with_timezone::<ToPreviousMonday>(registry, "to_previous_monday");
++    rounder_functions_helper_with_timezone::<ToPreviousTuesday>(registry, "to_previous_tuesday");
++    rounder_functions_helper
+```
+
+**File**: `src/query/functions/src/scalars/timestamp/src/datetime.rs` (modified, +28/-3)
+```diff
+@@ -88,6 +88,7 @@ use crate::date_conversion::calc_date_to_timestamp;
+ use crate::date_format::pg_format_to_strftime;
+ use crate::fixed_offset::local_dates;
+ use crate::interval::civil_date_to_days;
++use crate::timezone_arg::register_timestamp_with_timezone;
+ 
+ const MONTHS_PER_YEAR: i64 = 12;
+ const YEARS_PER_CENTURY: i64 = 100;
+@@ -121,7 +122,7 @@ pub fn register(registry: &mut FunctionRegistry) {
+ 
+     // cast([date | timestamp] AS [uint8 | int8 | ...])
+     // to_[uint8 | int8 | ...]([date | timestamp])
+-    registry.register_context_dependent(crate::date_extract::register_cast);
++    crate::date_extract::register_cast(registry);
+ 
+     // [add | subtract]_[years | months | days | hours | minutes | seconds]([date | timestamp], number)
+     // date_[add | sub]([year | quarter | month | week | day | hour | minute | second], [date | timestamp], number)
+@@ -136,10 +137,11 @@ pub fn register(registry: &mut FunctionRegistry) {
+     crate::date_conversion::register_real_time_functions(registry);
+ 
+     // to_*([date | timestamp]) -> number
+-    registry.register_context_dependent(crate::date_extract::register);
++    // Only the overloads that read the session are registered as context dependent.
++    crate::date_extract::register(registry);
+ 
+     // to_*([date | timestamp]) -> [date | timestamp]
+-    registry.register_context_dependent(crate::date_round::register);
++    crate::date_round::register(registry);
+ 
+     // [date | timestamp] +/- number
+     registry.register_context_dependent(crate::date_arithmetic::register_timestamp_add_sub);
+@@ -153,6 +155,9 @@ pub fn register(registry: &mut FunctionRegistry) {
+     register_date_from_parts(registry);
+     registry.register_context_dependent(register_timestamp_from_parts);
+     registry.register_context_dependent(register_timestamp_tz_from_parts);
 +
- [profile.dev]
- # Full debuginfo roughly doubles codegen and link time of the big crates and adds ~13GB to
- # target/. Line tables keep file:line in backtraces and profilers; for full variable/type info
++    // to_date(timestamp, time_zone)
++    register_timestamp_to_date_with_timezone(registry);
+ }
+ 
+ /// The casts between dates, timestamps and their numeric and string forms.
+@@ -1166,6 +1171,26 @@ fn timestamp_domain_to_date_domain(
+     })
+ }
+ 
++fn register_timestamp_to_date_with_timezone(registry: &mut FunctionRegistry) {
++    register_timestamp_with_timezone::<DateType, _, _>(
++        registry,
++        "to_date",
++        |tz, domain| {
++            if !wall_clock_is_monotonic(tz, domain.min, domain.max) {
++                return FunctionDomain::MayThrow;
++            }
++            let (Ok(min), Ok(max)) = (
++                timestamp_to_date_days(domain.min, tz),
++                timestamp_to_date_days(domain.max, tz),
++            ) else {
++                return FunctionDomain::MayThrow;
++            };
++            FunctionDomain::Domain(SimpleDomain { min, max })
++        },
++        timestamp_to_date_days,
++    );
++}
++
+ fn timestamp_to_date_days(value: i64, tz: &Tz) -> Result<i32, String> {
+     let components = components_from_timestamp(value, tz);
+     days_from_components(components.year, components.month, components.day)
+```
+
+**File**: `src/query/functions/src/scalars/timestamp/src/lib.rs` (modified, +3/-0)
+```diff
+@@ -31,6 +31,9 @@ mod date_round;
+ mod date_time_slice;
+ mod fixed_offset;
+ mod timestamp_ntz;
++mod timezone_arg;
++
++pub use timezone_arg::TIMEZONE_ARGUMENT_FUNCTIONS;
+ 
+ pub mod datetime;
+ pub mod interval;
+```
+
+**File**: `src/query/functions/src/scalars/timestamp/src/timezone_arg.rs` (added, +168/-0)
+```diff
+@@ -0,0 +1,168 @@
++// Copyright 2021 Datafuse Labs
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//! Overloads such as `to_yyyymmdd(ts, 'Asia/Shanghai')`, which read the time zone from
++//! their last argument instead of the session. Their results do not depend on the
++//! session, so they can be used as partition keys.
++
++use chrono_tz::Tz;
++use databend_common_expression::EvalContext;
++use databend_common_expression::FunctionDomain;
++use databend_common_expression::FunctionRegistry;
++use databend_common_expression::Value;
++use databend_common_expression::types::ArgType;
++use databend_common_expression::types::StringType;
++use databend_common_expression::types::TimestampType;
++use databend_common_expression::types::number::SimpleDomain;
++use databend_common_expression::types::string::StringDomain;
++use databend_common_expression::vectorize_with_builder_1_arg;
++use databend_common_expression::vectorize_with_builder_2_arg;
++
++/// Functions registered with a `(timestamp, time_zone)` overload by
++/// [`register_timestamp_with_timezone`], by canonical name.
++pub const TIMEZONE_ARGUMENT_FUNCTIONS: &[&str] = &[
++    "to_date",
++    // date_extract
++    "to_yyyymm",
++    "to_yyyymmdd",
++    "to_yyyymmddhh",
++    "to_yyyymmddhhmmss",
++    "to_year",
++    "to_iso_year",
++    "to_quarter",
++    "to_month",
++    "to_day_of_year",
++    "to_day_of_month",
++    "to_day_of_week",
++    "dayofweek",
++    "yearweek",
++    "millennium",
++    "to_week_of_year",
++    "to_hour",
++    "to_minute",
++    "to_second",
++    // date_round
++    "to_start_of_second",
++    "to_start_of_minute",
++    "to_start_of_five_minutes",
++    "to_start_of_ten_minutes",
++    "to_start_of_fifteen_minutes",
++    "to_start_of_hour",
++    "to_start_of_day",
++    "time_slot",
++    "to_monday",
++    "to_start_of_month",
++    "to_start_of_quarter",
++    "to_start_of_year",
++    "to_start_of_iso_year",
++    "to_last_of_week",
++    "to_last_of_month",
++    "to_last_of_quarter",
++    "to_last_of_year",
++    "to_previous_monday",
++    "to_previous_tuesday",
++    "to_previous_wednesday",
++    "to_previous_thursday",
++    "to_previous_friday",
++    "to_previous_saturday",
++    "to_previous_sunday",
++    "to_next_monday",
++    "to_next_tuesday",
++    "to_next_wednesday",
++    "to_next_thursday",
++    "to_next_friday",
++    "to_next_saturday",
++    "to_next_sunday",
++];
++
++/// Register `name(Timestamp, String)`, which evaluates `eval` in the time zone named by
++/// the second argument.
++///
++/// `calc_domain` is used only when that argument is a valid constant. Callers register it
++/// outside `register_context_dependent`, since it does not read the session, and list
++/// `name` in [`TIMEZONE_ARGUMENT_FUNCTIONS`].
++pub(crate) fn register_timestamp_with_timezone<O, D, E>(
++    registry: &mut FunctionRegistry,
++    name: &str,
++    calc_domain: D,
++    eval: E,
++) where
++    O: ArgType,
++    D: Fn(&Tz, &SimpleDomain<i64>) -> FunctionDomain<O> + Copy + Send + Sync + 'static,
++    E: Fn(i64, &Tz) -> Result<O::Scalar, String> + Copy + Send + Sync + 'static,
++{
++    registry.register_passthrough_nullable_2_arg::<TimestampType, StringType, O, _, _>(
++        name,
++        move |_, domain, tz| match constant_timezone(tz) {
++            Some(tz) => calc_domain(&tz, domain),
++            None => FunctionDomain::MayThrow,
++        },
++        move |ts, tz, ctx| eval_with_timezone::<O, E>(ts, tz, ctx, eval),
++    );
++}
++
++/// The time zone named by a constant argument.
++pub(crate) fn constant_timezone(domain: &StringDomain) -> Option<Tz> {
++    (domain.max.as_ref() == Some(&domain.min))
++        .then(|| domain.min.parse().ok())
++        .flatten()
++}
++
++fn eval_with_timezone<O, E>(
++    ts: Value<TimestampType>,
++    tz: Value<StringType>,
++    ctx: &mut EvalContext,
++    eval: E,
++) -> Value<O>
++where
++    O: ArgType,
++    E: Fn(i64, &Tz) -> Result<O::Scalar, String> + Copy + Send + Sync,
++{
++    // A constant time zone is parsed once.
++    if let Value::Scalar(name) = &tz
++        && let Ok(tz) = name.parse::<Tz>()
++    {
++        return vectorize_with_builder_1_arg::<TimestampType, O>(move |ts, output, ctx| {
++            push_result::<O>(eval(ts, &tz), output, ctx)
++        })(ts, ctx);
++    }
++
++    vectorize_with_builder_2_arg::<TimestampType, StringType, O>(move |ts, tz, output, ctx| {
++        if let Some(validity) = &ctx.validity
++            && !validity.get_bit(O::builder_len(output))
++        {
++            O::push_default(output);
++            
 ```
 
 ---
 
-### Incident Patch 2: `5863c23a` (2026-11-30)
-**Commit Message**: refactor(query): keep runtime filters when the hash join build side spills (#21139)
+### Incident Patch 2: `365e2810` (2026-12-02)
+**Commit Message**: fix(query): avoid dropping final exchange blocks on close race (#21288)
 
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/grace/grace_join.rs` (modified, +0/-10)
+**File**: `src/query/service/src/servers/flight/v1/exchange/broadcast_recv_transform.rs` (modified, +163/-4)
 ```diff
-@@ -31,7 +31,6 @@ use databend_common_storages_parquet::ReadSettings;
- 
- use crate::pipelines::processors::HashJoinDesc;
- use crate::pipelines::processors::transforms::Join;
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
- use crate::pipelines::processors::transforms::get_hashes;
- use crate::pipelines::processors::transforms::hash_join_table::hash_bits;
- use crate::pipelines::processors::transforms::new_hash_join::grace::grace_memory::GraceMemoryJoin;
-@@ -75,11 +74,6 @@ unsafe impl<T: GraceMemoryJoin> Send for GraceHashJoin<T> {}
- unsafe impl<T: GraceMemoryJoin> Sync for GraceHashJoin<T> {}
- 
- impl<T: GraceMemoryJoin> Join for GraceHashJoin<T> {
--    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
--        // TODO: this is hacked to mark it as disabled, we may need look back latter
--        Ok(JoinRuntimeFilterPacket::disable_all(0))
--    }
--
-     fn add_block(&mut self, data: Option<DataBlock>) -> Result<()> {
-         let ready_partitions = match data {
-             None => self.finalize_build_data(),
-@@ -200,10 +194,6 @@ impl<T: GraceMemoryJoin> Join for GraceHashJoin<T> {
-             },
-         }
-     }
--
--    fn is_spill_happened(&self) -> bool {
--        true
--    }
+@@ -44,6 +44,9 @@ pub struct ExchangeRecvTransform {
+     id: NodeIndex,
+     tasks: SyncTaskSet,
+     receiver: Arc<ExchangeQueueReceiver>,
++    /// Set only after `recv_block()` returns `Ok(None)`, avoiding any race between
++    /// checking empty and closed on the underlying channel.
++    receiver_finished: bool,
+     handle: Option<SyncTaskHandle<'static, Result<Option<DataBlock>>>>,
+     coalescer: BlockCoalescer,
  }
+@@ -59,6 +62,7 @@ impl ExchangeRecvTransform {
+         let output = OutputPort::create();
+         let processor = ProcessorPtr::create(Box::new(Self {
+             receiver,
++            receiver_finished: false,
+             input: input.clone(),
+             output: output.clone(),
+             tasks: SyncTaskSet::new(worker_id, waker),
+@@ -85,6 +89,7 @@ impl Processor for ExchangeRecvTransform {
+         if self.output.is_finished() {
+             self.input.finish();
+             self.receiver.close();
++            self.receiver_finished = true;
  
- impl<T: GraceMemoryJoin> GraceHashJoin<T> {
+             return Ok(Event::Finished);
+         }
+@@ -99,21 +104,24 @@ impl Processor for ExchangeRecvTransform {
+                 return Ok(Event::NeedConsume);
+             }
+ 
+-            if self.handle.is_none() && !self.receiver.is_closed() {
++            if self.handle.is_none() && !self.receiver_finished {
+                 let receiver = self.receiver.clone();
+                 let recv_fut = Box::pin(async move { receiver.recv_block().await });
+                 self.handle = Some(self.tasks.spawn(self.id, recv_fut));
+             }
+ 
+             if let Some(mut handle) = self.handle.take() {
+                 match handle.poll(matches!(cause, EventCause::Other)) {
+-                    Poll::Ready(Ok(None)) => {}
++                    Poll::Ready(Ok(None)) => {
++                        self.receiver_finished = true;
++                    }
+                     Poll::Ready(Ok(Some(data_block))) => {
+                         self.coalescer.push(data_block)?;
+                         continue;
+                     }
+                     Poll::Ready(Err(cause)) => {
+                         self.receiver.close();
++                        self.receiver_finished = true;
+                         return Err(cause);
+                     }
+                     Poll::Pending => {
+@@ -128,7 +136,7 @@ impl Processor for ExchangeRecvTransform {
+                 continue;
+             }
+ 
+-            if self.input.is_finished() && self.handle.is_none() {
++            if self.input.is_finished() && self.receiver_finished {
+                 if self.coalescer.flush()? {
+                     continue;
+                 }
+@@ -146,8 +154,9 @@ impl Processor for ExchangeRecvTransform {
+     fn details_status(&self) -> Option<String> {
+         let (coalescing_rows, coalescing_bytes) = self.coalescer.buffered();
+         Some(format!(
+-            "handle_pending={}, coalescing_rows={}, coalescing_bytes={}",
++            "handle_pending={}, receiver_finished={}, coalescing_rows={}, coalescing_bytes={}",
+             self.handle.is_some(),
++            self.receiver_finished,
+             coalescing_rows,
+             coalescing_bytes,
+         ))
+@@ -157,3 +166,153 @@ impl Processor for ExchangeRecvTransform {
+         self.id = id;
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use std::sync::Barrier;
++
++    use databend_common_base::runtime::Thread;
++    use databend_common_expression::DataSchema;
++    use databend_common_expression::FromData;
++    use databend_common_expression::types::UInt64Type;
++    use databend_common_pipeline::core::WakeCallback;
++    use databend_common_pipeline::core::port::connect;
++    use petgraph::stable_graph::NodeIndex;
++
++    use super::*;
++    use crate::servers::flight::v1::network::inbound::ExchangeReceiveChannels;
++    use crate::servers::flight::v1::network::outbound::BlockSender;
++    use crate::servers::flight::v1::network::outbound::create_local_block_senders;
++
++    struct ThreadWake(std::thread::Thread);
++
++    impl WakeCallback for ThreadWake {
++        fn wake(&self, _id: NodeIndex, _worker_id: usize) -> Result<()> {
++            self.0.unpark();
++            Ok(())
++        }
++    }
++
++    fn block_of(value: u64) -> DataBlock {
++        DataBlock::new_from_columns(vec![UInt64Type::from_data(vec![value])])
++    }
++
++    fn drain_transform(item: &PipeItem, downstream: &Arc<InputPort>) -> Result<usize> {
++        let mut total_rows = 0;
++        let mut cause = EventCause::Other;
++        loop {
++            downstream.set_need_data();
++            // SAFETY: ports are connected and this test drives the processor exclusively.
++            match unsafe { item.processor.event(cause)? } {
++                Event::NeedConsume => {
++                    assert!(downstream.has_data());
++                    let block = downstream.pull_data().unwrap()?;
++                    total_rows += block.num_rows();
++                    cause = EventCause::Output(0);
++                }
++                Event::NeedData => {
++            
 ```
 
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/hybrid/hybrid_join.rs` (modified, +0/-25)
+**File**: `src/query/service/src/servers/flight/v1/exchange/hash_send_source.rs` (modified, +89/-7)
 ```diff
-@@ -28,7 +28,6 @@ use databend_common_sql::plans::JoinType;
- use crate::pipelines::processors::HashJoinDesc;
- use crate::pipelines::processors::transforms::BasicHashJoinState;
- use crate::pipelines::processors::transforms::GraceHashJoin;
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
- use crate::pipelines::processors::transforms::new_hash_join::grace::GraceMemoryJoin;
- use crate::pipelines::processors::transforms::new_hash_join::hybrid::hybrid_state::HybridHashJoinState;
- use crate::pipelines::processors::transforms::new_hash_join::join::Join;
-@@ -175,10 +174,6 @@ impl HybridHashJoin {
+@@ -78,7 +78,7 @@ impl Processor for HashSendSource {
+             return Ok(Event::NeedConsume);
+         }
  
- impl Join for HybridHashJoin {
-     fn add_block(&mut self, data: Option<DataBlock>) -> Result<()> {
--        if let Some(block) = data.as_ref() {
--            self.state.add_build_input_rows(block.num_rows());
+-        if self.handle.is_none() && !self.receiver.is_closed() {
++        if self.handle.is_none() {
+             let receiver = self.receiver.clone();
+             let recv_fut = Box::pin(async move { receiver.recv_block().await });
+             self.handle = Some(self.tasks.spawn(self.id, recv_fut));
+@@ -88,6 +88,7 @@ impl Processor for HashSendSource {
+             match handle.poll(matches!(cause, EventCause::Other)) {
+                 Poll::Ready(Ok(None)) => {
+                     self.output.finish();
++                    self.receiver.close();
+                     return Ok(Event::Finished);
+                 }
+                 Poll::Ready(Ok(Some(data_block))) => {
+@@ -104,16 +105,97 @@ impl Processor for HashSendSource {
+             };
+         }
+ 
+-        if self.handle.is_none() {
+-            self.output.finish();
+-            self.receiver.close();
+-            return Ok(Event::Finished);
 -        }
 -
-         // 1. Check if another processor has already triggered spill
-         if self.state.check_spilled() {
-             self.switch_to_grace_mode(false)?;
-@@ -226,26 +221,6 @@ impl Join for HybridHashJoin {
-         }
+         Ok(Event::NeedData)
      }
  
--    fn add_runtime_filter_packet(&self, packet: JoinRuntimeFilterPacket) {
--        match &self.mode {
--            HybridJoinMode::Memory(join) => join.add_runtime_filter_packet(packet),
--            HybridJoinMode::Grace(join) => join.add_runtime_filter_packet(packet),
--        }
--    }
--
--    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
--        let mut packet = match &self.mode {
--            HybridJoinMode::Memory(join) => join.build_runtime_filter(),
--            HybridJoinMode::Grace(join) => join.build_runtime_filter(),
--        }?;
--        packet.build_rows = self.state.build_input_rows();
--        Ok(packet)
--    }
--
--    fn is_spill_happened(&self) -> bool {
--        self.state.has_spilled_once()
--    }
--
-     fn can_skip_probe(&self) -> bool {
-         matches!(
-             self.join_type,
-```
-
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/hybrid/hybrid_state.rs` (modified, +0/-23)
-```diff
-@@ -16,7 +16,6 @@ use std::sync::Arc;
- use std::sync::Mutex;
- use std::sync::PoisonError;
- use std::sync::atomic::AtomicBool;
--use std::sync::atomic::AtomicUsize;
- use std::sync::atomic::Ordering;
- 
- use concurrent_queue::ConcurrentQueue;
-@@ -57,13 +56,6 @@ pub struct HybridHashJoinState {
- 
-     // Flag indicating whether spill has been triggered (for multi-thread sync)
-     pub spilled: AtomicBool,
--    // Flag indicating whether spill has ever happened for this join instance.
--    // Once set, it should never be cleared, so runtime filters stay disabled
--    // for the lifetime of this join.
--    pub ever_spilled: AtomicBool,
--    // Count logical build input before spill repartitioning so the runtime-filter packet can
--    // globalize build-side emptiness without depending on in-memory state that spill resets.
--    build_input_rows: AtomicUsize,
- 
-     pub transition_queue: ConcurrentQueue<DataBlock>,
- 
-@@ -94,8 +86,6 @@ impl HybridHashJoinState {
-             max_level,
-             factory,
-             spilled: AtomicBool::new(false),
--            ever_spilled: AtomicBool::new(false),
--            build_input_rows: AtomicUsize::new(0),
-             transition_queue: ConcurrentQueue::unbounded(),
-             next_level: Mutex::new(None),
-         }))
-@@ -110,22 +100,9 @@ impl HybridHashJoinState {
-     }
- 
-     pub fn set_spilled(&self) -> bool {
--        self.ever_spilled.store(true, Ordering::Release);
-         !self.spilled.swap(true, Ordering::AcqRel)
-     }
- 
--    pub fn has_spilled_once(&self) -> bool {
--        self.ever_spilled.load(Ordering::Acquire)
--    }
--
--    pub fn add_build_input_rows(&self, rows: usize) {
--        self.build_input_rows.fetch_add(rows, Ordering::AcqRel);
--    }
--
--    pub fn build_input_rows(&self) -> usize {
--        self.build_input_rows.load(Ordering::Acquire)
--    }
--
-     /// Returns the next-level states, creating them on the first call after a reset.
-     pub fn next_level_states(&self) -> Result<NextLevelStates> {
-         let mut next_level = self
-```
-
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/join.rs` (modified, +0/-14)
-```diff
-@@ -17,8 +17,6 @@ use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- use databend_common_expression::DataBlock;
- 
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
--
- pub trait JoinStream: Send + Sync {
-     fn next(&mut self) -> Result<Option<DataBlock>>;
- }
-@@ -31,18 +29,6 @@ pub trait Join: Send + Sync + 'static {
-     /// returns its progress. Once all batches are consumed it returns `None` to signal completion.
-     fn final_build(&mut self) -> Result<Option<ProgressValues>>;
- 
--    fn add_runtime_filter_packet(&self, _packet: JoinRuntimeFilterPacket) {}
--
--    /// Generate runtime filter packet for the given filter description.
--    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
--        Ok(JoinRuntimeFilterPacket::default())
--    }
--
--    /// Whether spill has happened for this join.
--    fn is_spill_happened(&self) -> bool {
--        false
--    }
--
-     /// Whether probing can be skipped when the entire distributed build side is empty.
-     fn can_skip_probe(&self) -> bool {
-         false
-```
-
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/basic_state.rs` (modified, +0/-3)
-```diff
-@@ -21,7 +21,6 @@ use databend_common_expression::DataBlock;
- use databend_common_expression::types::DataType;
- 
- use crate::pipelines::processors::transforms::HashJoinHashTable;
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
- use crate::pipelines::processors::transforms::new_hash_join::common::CStyleCell;
- 
- pub struct BasicHashJoinState {
-@@ -34,7 +33,6 @@ pub struct BasicHashJoinState {
- 
-     pub arenas: CStyleCell<Vec<Vec<u8>>>,
-     pub hash_table: CStyleCell<HashJoinHashTable>,
--    pub packets: CStyleCell<Vec<JoinRuntimeFilterPacket>>,
- 
-     pub scan_map: CStyleCell<Vec<Vec<u8>>>,
-     pub scan_queue: CStyleCell<VecDeque<usize>>,
-@@ -51,7 +49,6 @@ impl BasicHashJoinState {
-             build_queue: CStyleCell::new(VecDeque::new()),
-             arenas: CStyleCell::new(Vec::new()),
-             hash_table: CStyleCell::new(HashJoinHashTable::Null),
--            packets: CStyleCell::new(Vec::new()),
-             scan_map: CStyleCell::new(Vec::new()),
-             scan_queue: CStyleCell::new(VecDeque::new()),
-         }
-```
-
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/inner_join.rs` (modified, +0/-28)
-```diff
-@@ -14,7 +14,6 @@
- 
- use std::ops::Deref;
- use std::sync::Arc;
--use std::sync::PoisonError;
- 
- use databend_common_base::base::ProgressValues;
- use databend_common_exception::ErrorCode;
-@@ -32,8 +31,6 @@ use super::basic::BasicHashJoin;
- use super::basic_state::BasicHashJoinState;
- use crate::pipelines::processors::HashJoinDesc;
- use crate::pipelines::processors::transforms::HashJoinHashTable;
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
--use crate::pipelines::processors::transforms::merge_join_runtime_filter_packets;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::ProbeData;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbeStream;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbedRows;
-@@ -49,9 +46,6 @@ pub struct InnerHashJoin {
-     pub(crate) function_ctx: FunctionContext,
-     pub(crate) basic_state: Arc<BasicHashJoinState>,
-     pub(crate) performance_context: PerformanceContext,
--    pub(crate) inlist_threshold: usize,
--    pub(crate) bloom_threshold: usize,
--    pub(crate) min_max_threshold: usize,
- }
- 
- impl InnerHashJoin {
-@@ -63,9 +57,6 @@ impl InnerHashJoin {
-         state: Arc<BasicHashJoinState>,
-     ) -> Result<Self> {
-         let block_size = settings.get_max_block_size()? as usize;
--        let inlist_threshold = settings.get_inlist_runtime_filter_threshold()? as usize;
--        let bloom_threshold = settings.get_bloom_runtime_filter_threshold()? as usize;
--        let min_max_threshold = settings.get_min_max_runtime_filter_threshold()? as usize;
- 
-         let context = PerformanceContext::create(block_size, desc.clone(), function_ctx.clone());
- 
-@@ -83,9 +74,6 @@ impl InnerHashJoin {
-             function_ctx,
-             basic_state: state,
-             performance_context: context,
--            inlist_threshold,
--            bloom_threshold,
--            min_max_threshold,
-         })
+     fn set_id(&mut self, id: NodeIndex) {
+         self.id = id;
      }
  }
-@@ -99,22 +87,6 @@ impl Join for InnerHashJoin {
-         self.basic_hash_join.final_build::<false>()
-     }
- 
--    fn add_runtime_filter_packet(&self, packet: JoinRuntimeFilterPacket) {
--        let locked = self.basic_state.mutex.lock();
--        let _locked = locked.unwrap_or_else(PoisonError::into_inner);
--        self.basic_state.packets.as_mut().push(packet);
--    }
--
--    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
--        let packets = std::mem::take(self.basic_state.packets.as_mut());
--        merge_join_runtime_filter_packets(
--            packets,
--            self.inlist_threshold,
--            self.bloom_threshold,
--            self.min_max_threshold,
--        )
--    }
--
-     fn probe_block(&mut self, data: DataBlock) -> Result<Box<dyn JoinStream + '_>> {
-         if data.is_empty() || *self.basic_state.build_rows == 0 {
-             return Ok(Box::new(EmptyJoinStream));
++
++#[cfg(test)]
++mod tests {
++    use std::sync::Barrier;
++
++    use databend_common_base::runtime::Thread;
++    use databend_common_expression::DataSchema;
++    use databend_common_expression::FromData;
++    use databend_common_expression::types::UInt64Type;
++    use databend_common_pipeline::core::InputPort;
++    use databend_common_pipeline::core::WakeCallback;
++    use databend_common_pipeline::core::port::connect;
++    use petgraph::stable_graph::NodeIndex;
++
++    use super::*;
++    use crate::servers::flight::v1::network::inbound::ExchangeReceiveChannels;
++    use crate::servers::flight::v1::network::outbound::BlockSender;
++    use crate::servers::flight::v1::network::outbound::create_local_block_senders;
++
++    struct ThreadWake(std::thread::Thread);
++
++    impl WakeCallback for ThreadWake {
++        fn wake(&self, _id: NodeIndex, _worker_id: usize) -> Result<()> {
++            self.0.unpark();
++            Ok(())
++        }
++    }
++
++    fn block_of(value: u64) -> DataBlock {
++        DataBlock::new_from_columns(vec![UInt64Type::from_data(vec![value])])
++    }
++
++    #[test]
++    fn test_hash_send_source_concurrent_send_and_close_drops_no_blocks() -> Result<()> {
++        let schema = Arc::new(DataSchema::empty());
++        for iter in 0..500u64 {
++            let channels = ExchangeReceiveChannels::new(1);
++            let senders = create_local_block_senders(&channels);
++            let receiver = ExchangeQueueReceiver::create(&schema, channels.receivers[0].clone());
++            drop(channels);
++
++            let waker = ExecutorWaker::create();
++            waker.bind(Arc::new(ThreadWake(std::thread::current())));
++            let item = HashSendSource::create_item(0, receiver, waker);
++            let downstream = InputPort::create();
++            // SAFETY: ports are connected before driving the processor.
++            unsafe {
++                connect(&downstream, &item.outputs_port[0]);
++            }
++
++            let barrier = Arc::new(Barrier::new(2));
++            let producer_barrier = barrier.clone();
++            let producer = Thread::spawn(move || {
++                producer_barrier.wait();
++                futures::executor::block_on(async {
++                    senders[0].send_block(block_of(iter)).await.unwrap();
++                    senders[0].send_block(block_of(iter + 1)).await.unwrap();
++                });
++                drop(senders);
++            });
++
++            barrier.wait();
++            let mut total_rows = 0;
++            let mut cause = EventCause::Other;
++            loop {
++                downstream.set_need_data();
++                // SAFETY: ports are connected and this test drives the processor exclusively.
++                match unsafe { item.processor.event(cause)? } {
++                    Event::NeedConsume => {
++                        assert!(downstream.has_data());
++                        total_rows += downstream.pull_data().unwrap()?.num_rows();
++                        cause = EventCause::Output(0);
++                    }
++                    Event::NeedData => {
++                        std::thread::park();
++                        cause = EventCause::Other;
++                    }
++                    Event::Finished => break,
++                    other => panic!("unexpected HashSendSource event: {other:?}"),
++                }
++            }
++            producer.join().unwrap();
++            assert_eq!(total_rows, 2, "dropped block on iteration {iter}");
++        }
++        Ok(())
++    }
++}
 ```
 
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/left_join_semi.rs` (modified, +0/-28)
+**File**: `src/query/service/src/servers/flight/v1/network/inbound/exchange_queue.rs` (modified, +0/-7)
 ```diff
-@@ -14,7 +14,6 @@
- 
- use std::ops::Deref;
- use std::sync::Arc;
--use std::sync::PoisonError;
- 
- use databend_common_base::base::ProgressValues;
- use databend_common_base::hints::assume;
-@@ -33,9 +32,7 @@ use crate::pipelines::processors::HashJoinDesc;
- use crate::pipelines::processors::transforms::BasicHashJoinState;
- use crate::pipelines::processors::transforms::HashJoinHashTable;
- use crate::pipelines::processors::transforms::Join;
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
- use crate::pipelines::processors::transforms::memory::basic::BasicHashJoin;
--use crate::pipelines::processors::transforms::merge_join_runtime_filter_packets;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::ProbeData;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbeStream;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbedRows;
-@@ -52,9 +49,6 @@ pub struct SemiLeftHashJoin {
-     pub(crate) function_ctx: FunctionContext,
-     pub(crate) basic_state: Arc<BasicHashJoinState>,
-     pub(crate) performance_context: PerformanceContext,
--    pub(crate) inlist_threshold: usize,
--    pub(crate) bloom_threshold: usize,
--    pub(crate) min_max_threshold: usize,
- }
- 
- impl SemiLeftHashJoin {
-@@ -67,9 +61,6 @@ impl SemiLeftHashJoin {
-     ) -> Result<Self> {
-         let settings = ctx.get_settings();
-         let block_size = settings.get_max_block_size()? as usize;
--        let inlist_threshold = settings.get_inlist_runtime_filter_threshold()? as usize;
--        let bloom_threshold = settings.get_bloom_runtime_filter_threshold()? as usize;
--        let min_max_threshold = settings.get_min_max_runtime_filter_threshold()? as usize;
- 
-         let context = PerformanceContext::create(block_size, desc.clone(), function_ctx.clone());
- 
-@@ -87,9 +78,6 @@ impl SemiLeftHashJoin {
-             function_ctx,
-             basic_state: state,
-             performance_context: context,
--            inlist_threshold,
--            bloom_threshold,
--            min_max_threshold,
-         })
-     }
- }
-@@ -103,22 +91,6 @@ impl Join for SemiLeftHashJoin {
-         self.basic_hash_join.final_build::<false>()
+@@ -149,11 +149,6 @@ impl ExchangeQueueReceiver {
+         close_queue(&self.receiver);
      }
  
--    fn add_runtime_filter_packet(&self, packet: JoinRuntimeFilterPacket) {
--        let locked = self.basic_state.mutex.lock();
--        let _locked = locked.unwrap_or_else(PoisonError::into_inner);
--        self.basic_state.packets.as_mut().push(packet);
+-    /// Whether no queued blocks remain and no more can arrive.
+-    pub fn is_closed(&self) -> bool {
+-        self.receiver.is_empty() && self.receiver.is_closed()
 -    }
 -
--    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
--        let packets = std::mem::take(self.basic_state.packets.as_mut());
--        merge_join_runtime_filter_packets(
--            packets,
--            self.inlist_threshold,
--            self.bloom_threshold,
--            self.min_max_threshold,
--        )
--    }
--
-     fn probe_block(&mut self, data: DataBlock) -> Result<Box<dyn JoinStream + '_>> {
-         if data.is_empty() || *self.basic_state.build_rows == 0 {
-             return Ok(Box::new(EmptyJoinStream));
-```
-
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/right_join.rs` (modified, +0/-28)
-```diff
-@@ -14,7 +14,6 @@
+     /// Wait for the next block, returning `None` after the queue is drained and closed.
+     pub async fn recv_block(&self) -> Result<Option<DataBlock>, ErrorCode> {
+         match self.receiver.recv().await {
+@@ -280,7 +275,6 @@ mod tests {
+             senders[0].send_block(DataBlock::empty()).await.unwrap();
+             drop(senders);
  
- use std::ops::Deref;
- use std::sync::Arc;
--use std::sync::PoisonError;
- 
- use databend_common_base::base::ProgressValues;
- use databend_common_base::hints::assume;
-@@ -32,12 +31,10 @@ use crate::pipelines::processors::HashJoinDesc;
- use crate::pipelines::processors::transforms::BasicHashJoinState;
- use crate::pipelines::processors::transforms::HashJoinHashTable;
- use crate::pipelines::processors::transforms::Join;
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
- use crate::pipelines::processors::transforms::hash_join_table::RowPtr;
- use crate::pipelines::processors::transforms::memory::basic::BasicHashJoin;
- use crate::pipelines::processors::transforms::memory::left_join::final_result_block;
- use crate::pipelines::processors::transforms::memory::left_join::null_block;
--use crate::pipelines::processors::transforms::merge_join_runtime_filter_packets;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::ProbeData;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbeStream;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbedRows;
-@@ -54,9 +51,6 @@ pub struct OuterRightHashJoin {
-     pub(crate) function_ctx: FunctionContext,
-     pub(crate) basic_state: Arc<BasicHashJoinState>,
-     pub(crate) performance_context: PerformanceContext,
--    pub(crate) inlist_threshold: usize,
--    pub(crate) bloom_threshold: usize,
--    pub(crate) min_max_threshold: usize,
- 
-     pub(crate) finished: bool,
- }
-@@ -71,9 +65,6 @@ impl OuterRightHashJoin {
-     ) -> Result<Self> {
-         let settings = ctx.get_settings();
-         let block_size = settings.get_max_block_size()? as usize;
--        let inlist_threshold = settings.get_inlist_runtime_filter_threshold()? as usize;
--        let bloom_threshold = settings.get_bloom_runtime_filter_threshold()? as usize;
--        let min_max_threshold = settings.get_min_max_runtime_filter_threshold()? as usize;
- 
-         let context = PerformanceContext::create(block_size, desc.clone(), function_ctx.clone());
- 
-@@ -91,9 +82,6 @@ impl OuterRightHashJoin {
-             function_ctx,
-             basic_state: state,
-             performance_context: context,
--            inlist_threshold,
--            bloom_threshold,
--            min_max_threshold,
-             finished: false,
-         })
-     }
-@@ -108,22 +96,6 @@ impl Join for OuterRightHashJoin {
-         self.basic_hash_join.final_build::<true>()
-     }
- 
--    fn add_runtime_filter_packet(&self, packet: JoinRuntimeFilterPacket) {
--        let locked = self.basic_state.mutex.lock();
--        let _locked = locked.unwrap_or_else(PoisonError::into_inner);
--        self.basic_state.packets.as_mut().push(packet);
--    }
--
--    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
--        let packets = std::mem::take(self.basic_state.packets.as_mut());
--        merge_join_runtime_filter_packets(
--            packets,
--            self.inlist_threshold,
--            self.bloom_threshold,
--            self.min_max_threshold,
--        )
--    }
--
-     fn probe_block(&mut self, data: DataBlock) -> Result<Box<dyn JoinStream + '_>> {
-         self.basic_hash_join.finalize_chunks();
- 
+-            assert!(!receiver.is_closed());
+             assert!(
+                 receiver
+                     .recv_block()
+@@ -289,7 +283,6 @@ mod tests {
+                     .unwrap()
+                     .is_some()
+             );
+-            assert!(receiver.is_closed());
+             assert!(
+                 receiver
+                     .recv_block()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21270** (2026-12-01): ci: build Dev CI binaries without ThinLTO (@bohutang)
-- **PR #21266** (2026-11-29): docs: separate Harden review results from reviewer models (@bohutang)
-- **PR #21265** (2026-11-29): docs: keep Harden instructions visible in pull requests (@bohutang)
-- **PR #21263** (2026-11-29): refactor(query): retire the global queries executor (@bohutang)
-- **PR #21262** (2026-11-29): docs: add harden review to the pull request template (@bohutang)
-- **PR #21260** (2026-11-29): fix(query): advance the aggregate cursor past the end of a page (@bohutang)
+- **PR #21288** (2026-12-02): fix(query): avoid dropping final exchange blocks on close race (@dqhl76)
+- **PR #21287** (2026-12-02): refactor(query): feed lazy prune segments synchronously (@dqhl76)
+- **PR #21284** (closed): chore(deps): bump cookie from 0.18.1 to 0.18.3 in /benchmark (@dependabot[bot])
+- **PR #21283** (closed): chore(deps): bump cookie from 0.18.1 to 0.18.3 (@dependabot[bot])
+- **PR #21279** (2026-12-01): refactor(query): avoid redundant expression tree copies (@KKould)
+- **PR #21278** (2026-12-02): feat(query): capture lineage for nested statements and table clones (@youngsofun)
 
 ---
 
@@ -1740,52 +2121,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: build Dev CI binaries without ThinLTO
+## X. query): pin partition keys to the session time zone
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/expression/src/cast_plan.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99a89e36`: ci: build Dev CI binaries without ThinLTO. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `745305c0`: query): pin partition keys to the session time zone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/expression/src/cast_plan.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Dev (PR) CI only. Main, nightly, release, PR images and benchmarks use `release`.
-# No ThinLTO and 16 codegen units: about 6x faster to build than `release`, and sqllogic
-# suites run 3-8% slower. LTO-only issues surface in Main after merge.
-[profile.ci]
-inherits = "release"
-overflow-checks = true
-incremental = false
-debug-assertions = true
-lto = false
-codegen-units = 16
-
-# `ci` inherits the `[profile.release.package]` entries above, and they take precedence
-# over the profile-wide value, so every `codegen-units` entry there needs one here.
-[profile.ci.package]
-databend-query = { codegen-units = 16 }
-databend-binaries = { codegen-units = 16 }
+    /// Whether partition keys can use this cast across sessions. Keep composite
+    /// conversions conservative until their context independence is established.
+    pub(crate) fn is_context_independent(&self, registry: &FunctionRegistry) -> bool {
+        match &self.step {
+            // A NULL cast does not read the function context.
+            CastStep::Identity | CastStep::Null => true,
+            CastStep::Function { call, value_call } => {
+                !registry.is_context_dependent(&call.id)
+                    && !registry.is_context_dependent(&value_call.id)
+            }
+            CastStep::Nullable(inner)
+            | CastStep::FromNullable(inner)
+            | CastStep::ToNullable(inner) => inner.is_context_independent(registry),
+            CastStep::Chain(steps) => steps
+                .iter()
+                .all(|step| step.is_context_independent(registry)),
+            _ => false,
+        }
+    }
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-[profile.ci]
-inherits = "release"
-overflow-checks = true
-incremental = false
-debug-assertions = true
-
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99a89e36` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `745305c0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

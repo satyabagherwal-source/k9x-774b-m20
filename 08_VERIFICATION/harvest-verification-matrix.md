@@ -15342,3 +15342,6 @@
 | `CYCLE-20261202-ABY3` | `2026-12-02T10:51:46.299Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11761` | Yes (`ab642756...`) |
 | `CYCLE-20261202-MVDQ` | `2026-12-02T11:01:31.358Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11762` | Yes (`53e66155...`) |
 | `CYCLE-20261202-OW2E` | `2026-12-02T11:03:05.558Z` | `openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11763, Rule 11764` | Yes (`a2c170be...`) |
+| `CYCLE-20261202-9EZD` | `2026-12-02T11:19:03.193Z` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md` | Yes (`c7fa439a...`) |
+| `CYCLE-20261202-9GO5` | `2026-12-02T11:19:05.381Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11765` | Yes (`3a68a8a4...`) |
+| `CYCLE-20261202-9QMZ` | `2026-12-02T11:19:18.299Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11766` | Yes (`66c85d18...`) |

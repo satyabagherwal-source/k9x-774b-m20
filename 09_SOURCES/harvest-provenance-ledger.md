@@ -15375,3 +15375,6 @@ Every entry in this ledger must capture:
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `e8ebe186` | Multi-dimensional audit evidence | 2026-12-02T10:51:46.304Z |
 | `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `996d44a1` | Multi-dimensional audit evidence | 2026-12-02T11:01:31.363Z |
 | `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-02T11:03:05.563Z |
+| `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local` | `https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-02T11:19:03.197Z |
+| `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `3f4e8f8b` | Multi-dimensional audit evidence | 2026-12-02T11:19:05.386Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `745305c0` | Multi-dimensional audit evidence | 2026-12-02T11:19:18.304Z |

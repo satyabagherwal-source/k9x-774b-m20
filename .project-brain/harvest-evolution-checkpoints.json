@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T11:03:13.934Z",
+  "last_updated": "2026-12-02T11:19:24.693Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T03:15:48.355Z",
@@ -1048,7 +1048,7 @@
       "staged_for_review": 1
     },
     "vercel-labs-agent-desktop-learnings.md": {
-      "processed_at": "2026-12-01T01:14:06.270Z",
+      "processed_at": "2026-12-02T11:19:21.944Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2878,7 +2878,7 @@
       "staged_for_review": 0
     },
     "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md": {
-      "processed_at": "2026-12-01T01:32:44.394Z",
+      "processed_at": "2026-12-02T11:19:22.930Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2953,7 +2953,7 @@
       "staged_for_review": 0
     },
     "databendlabs-databend-learnings.md": {
-      "processed_at": "2026-12-01T15:11:44.361Z",
+      "processed_at": "2026-12-02T11:19:23.478Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4238,7 +4238,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6855,
+  "total_dossiers_evaluated": 6858,
   "total_canonical_promoted": 674,
-  "total_staged_for_review": 5114
+  "total_staged_for_review": 5116
 }

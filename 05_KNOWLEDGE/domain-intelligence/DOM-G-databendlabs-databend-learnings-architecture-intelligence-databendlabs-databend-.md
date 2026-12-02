@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T05:05:50.298Z",
+  "timestamp": "2026-12-02T11:19:23.896Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-databendlabs-databend-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [databendlabs-databend-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T05:05:50.298Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T11:19:23.896Z`  
 > **Learning ID**: `LEARN-EVO-databendlabs-databend-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from databendlabs-databend-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `9e220b43`  
+> **Source Version**: `745305c0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T05:05:44.522Z  
+> **Timestamp**: 2026-12-02T11:19:16.966Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T05:05:44.517Z  
+> **Harvest Timestamp**: 2026-12-02T11:19:16.961Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9508 stars
+- **Stars / Engagement**: 9513 stars
 
 ---
 
@@ -1224,11 +1224,11 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21266** (2026-11-29): **docs: separate Harden review results from reviewer models**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Define a passing Harden review: no open P0 or P1 issues. - Move the model list to its own `Models:` field. Use `None` for a human-only review. - Docs only. Checked that the template and example match; no CI changes.  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [x] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models: <!-- List the models used, or None for a human-only review. -->  ## AI assistance  <!-- See AI_POLICY.md. Agent-opened PRs are welcome; a responsible human on the author side must own the change. The responsible human is NOT the reviewer — it is the submitter-side owner who has read the diff, can explain each change, and will answer questions during review. Write "None" for AI usage if no AI was involved. -->  - AI usage: Assisted with updating and checking the template and PR guide. - Responsi
+- **Issue #21288** (2026-12-02): **fix(query): avoid dropping final exchange blocks on close race**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Fixes a silent data-loss TOCTOU race in `ExchangeQueueReceiver::is_closed()` when the last producer enqueues its final block(s) and drops its sender concurrently with `ExchangeRecvTransform` or `HashSendSource` checking for EOF.  - Remove `ExchangeQueueReceiver::is_closed()`, which checked `self.receiver.is_empty() && self.receiver.is_closed()` in two separate steps. - Track `receiver_finished: bool` in `ExchangeRecvTransform`, setting it only when `recv_block()` returns `Ok(None)` (atomic empty-and-closed observation from `async_channel::Receiver::recv`). - Let `HashSendSource` rely directly on `recv_block()` returning `Ok(None)` to finish and close the receiver. - Add concurrent send-and-close regression unit tests for both `ExchangeRecvTransform` and `HashSendSource`, plus a test verifying local input draining after receiver EOF.  ```text main (TOCTOU race — drops final block(s)):   consumer: receiver.is_empty() == true                                            producer: try_send(last_block) -> drop(last_sender)   consumer: receiver.is_closed() == true             -> skips recv_block(), calls receiver.close() (drains & discards last_block) -> Event::Finished  this PR (atomic EOF via recv_block):   consumer: recv_block().await -> Ok(Some(last_block)) -> delivers last_block             recv_block().await -> Ok(None)             -> receiver_finish
 
-- **Issue #21265** (2026-11-29): **docs: keep Harden instructions visible in pull requests**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  ```text main:    open PR -> see Passed checkbox (skill link hidden) this PR: open PR -> follow visible Harden skill link -> mark Passed after review ```  - Keep the required Harden review next to the separate AI assistance declaration. No new CI gate. - Prefer bullets for changes and tables for comparisons. For behavior changes, compare `main` and the PR on the same input; use ASCII when it shows the difference more clearly. - Docs only. Verified the skill URL and checked that the example matches the template’s headings, checkboxes and visible Harden link.  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [x] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Check `Passed` only after the review passes.  - [x] Passed — Model(s): <!-- optional -->  ## AI assistance  <!-- See AI_POLICY.md. Agent-opened PRs are welcome; a responsible human on the author side must own the change. The resp
+- **Issue #21287** (2026-12-02): **refactor(query): feed lazy prune segments synchronously**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  **Simplify:** ```text main:   read:     Vec<SegmentLocation> -> on_init (try_send)     -> async_channel -> LazySegmentReceiverSource (AsyncSourcer)   mutation: Vec<SegmentLocation> -> GlobalIORuntime::spawn -> async_channel -> LazySegmentReceiverSource (AsyncSourcer)  this PR:   Vec<SegmentLocation> -> LazySegmentQueue -> LazySegmentReceiverSource (SyncSource) ```  ## Tests  - [x] Unit Test - [ ] Logic Test - [x] Benchmark Test - [ ] No Test - _Explain why_  ## Type of change  - [ ] Bug fix - [ ] Feature or behavior change - [x] Performance improvement - [x] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [ ] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models: claude-fable-5-2, gpt-6.2-astra  ## AI assistance  - AI usage: An AI coding agent drafted the `LazySegmentReceiverSource` refactor, unit tests, and local release A/B benchmark script. - Responsible human: @dqhl76 - [x] The responsible human has read every line of this diff and can explain each change  <!-- Reviewable:start --> - - - This change is [<img src="https://reviewable.io
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1245,555 +1245,877 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9e220b43` (2026-11-29)
-**Commit Message**: refactor(query): unify enable_selector_executor in FilterExecutor (#21234)
+### Incident Patch 1: `745305c0` (2026-12-02)
+**Commit Message**: fix(query): pin partition keys to the session time zone (#21212)
 
-* fix(query): fix old outer joins with enable_selector_executor=0
+* fix(query): reject session-dependent partition keys
 
-FilterExecutor now picks the selector or the evaluator once, from
-enable_selector_executor, and fills true_selection with either one.
-The old hash join read stale indexes from true_selection after filter()
-when the selector was off, which produced wrong outer join rows.
+Partition values were computed in the writer's session, mainly its time
+zone, and compared in the reader's, so filtered reads, UPDATE and DELETE
+could miss rows. PARTITION BY now rejects keys that depend on session
+settings, and time functions accept an explicit time zone argument, such
+as to_yyyymmdd(ts, 'UTC'). DATE overloads of calendar functions no longer
+count as session dependent.
 
-Prewhere, DELETE/UPDATE, MERGE INTO, REPLACE INTO DELETE WHEN, range
-join filters and fuse_encoding now filter through FilterExecutor, so
-the setting applies to all of them.
+Tables defined before this check keep their keys; pruning skips the
+session-dependent ones.
 
-* refactor(query): simplify FilterExecutor strategy and trim tests
+Fixes #21165
 
-* refactor(storage): drop the prewhere filter expr kept beside its executor
+* fix(query): allow variant path partition keys
 
-* ci(sqllogictest): run filter tests with the selector off via settings matrix
+Only the variant functions that read the session are context dependent, map access is allowed in partition keys, and the cast check follows the evaluator's nullable and variant cast dispatch.
 
-**File**: `src/query/expression/src/filter/filter_executor.rs` (modified, +103/-46)
+* fix(query): pin partition keys to the session time zone
+
+Instead of rejecting time functions of a TIMESTAMP that read the session
+time zone, PARTITION BY rewrites them into their overloads with the time
+zone of the session that defines the key, such as to_date(ts) into
+to_date(ts, 'Asia/Shanghai'). CAST(ts AS DATE) and date_trunc(unit,
+
+**File**: `src/query/expression/src/cast_plan.rs` (modified, +20/-0)
 ```diff
-@@ -28,21 +28,32 @@ use crate::SelectExprBuilder;
- use crate::filter::SelectExpr;
- use crate::filter::Selector;
- use crate::types::BooleanType;
-+use crate::utils::filter_helper::FilterHelpers;
- 
--// FilterExecutor is used to filter `DataBlock` by `SelectExpr`.
-+/// How [`FilterExecutor`] evaluates its predicate, chosen by `enable_selector_executor`.
-+enum Strategy {
-+    /// Short-circuits AND/OR and writes the selected row indexes.
-+    Selector {
-+        select_expr: Box<SelectExpr>,
-+        /// With OR, the selected indexes may be out of row order.
-+        has_or: bool,
-+        false_selection: Vec<u32>,
-+    },
-+    /// Evaluates the predicate on every row as a boolean column.
-+    Evaluator,
-+}
-+
-+/// Filters a [`DataBlock`] by a predicate. Both strategies fill [`Self::true_selection`].
- pub struct FilterExecutor {
--    select_expr: SelectExpr,
-+    expr: Expr,
-+    strategy: Strategy,
-     func_ctx: FunctionContext,
-     true_selection: Vec<u32>,
--    false_selection: Vec<u32>,
--    has_or: bool,
-     projections: Option<ColumnSet>,
-     max_block_size: usize,
-     selection_range: Vec<Range<u32>>,
-     fn_registry: &'static FunctionRegistry,
-     keep_order: bool,
--
--    filter: Expr,
- }
- 
- impl FilterExecutor {
-@@ -54,66 +65,107 @@ impl FilterExecutor {
-         fn_registry: &'static FunctionRegistry,
-         keep_order: bool,
-     ) -> Self {
--        let (select_expr, has_or) = SelectExprBuilder::new(fn_registry).build(&expr).into();
--
--        let true_selection = vec![0; max_block_size];
--        let false_selection = if has_or {
--            vec![0; max_block_size]
-+        let strategy = if func_ctx.enable_selector_executor {
-+            let (select_expr, has_or) = SelectExprBuilder::new(fn_registry).build(&expr).into();
-+            Strategy::Selector {
-+                select_expr: Box::new(select_expr),
-+                has_or,
-+                false_selection: if has_or {
-+                    vec![0; max_block_size]
-+                } else {
-+                    vec![]
-+                },
-+            }
-         } else {
--            vec![]
-+            Strategy::Evaluator
-         };
- 
-         Self {
--            select_expr,
-+            expr,
-+            strategy,
-             func_ctx,
--            true_selection,
--            false_selection,
--            has_or,
-+            true_selection: vec![0; max_block_size],
-             projections,
-             max_block_size,
-             selection_range: vec![],
-             fn_registry,
-             keep_order,
--            filter: expr,
+@@ -136,6 +136,26 @@ impl CastPlan {
          }
      }
  
-     // Filter a DataBlock, return the filtered DataBlock.
-     pub fn filter(&mut self, data_block: DataBlock) -> Result<DataBlock> {
--        if self.func_ctx.enable_selector_executor {
--            debug_assert!(data_block.num_rows() <= self.max_block_size);
--            let origin_count = data_block.num_rows();
--            if self.max_block_size < origin_count {
--                self.incr_max_block_size(origin_count);
--            }
--            let result_count = self.select(&data_block)?;
--            self.take(data_block, origin_count, result_count)
--        } else {
--            let evaluator = Evaluator::new(&data_block, &self.func_ctx, self.fn_registry);
--            let filter = evaluator
--                .run(&self.filter)?
--                .try_downcast::<BooleanType>()
--                .unwrap();
--            let data_block = data_block.filter_boolean_value(&filter)?;
--            match &self.projections {
--                Some(projections) => Ok(data_block.project(projections)),
--                None => Ok(data_block),
--            }
--        }
-+        let origin_count = data_block.num_rows();
-+        let result_count = self.select(&data_block)?;
-+        self.take(data_block, origin_count, result_count)
-     }
- 
-     // Store the filtered indices of data_block in `true_selection` and return the number of filtered indices.
-     pub fn select(&mut self, data_block: &DataBlock) -> Result<usize> {
--        debug_assert!(data_block.num_rows() <= self.max_block_size);
-+        let num_rows = data_block.num_rows();
-+        if self.max_block_size < num_rows {
-+            self.incr_max_block_size(num_rows);
++    /// Whether partition keys can use this cast across sessions. Keep composite
++    /// conversions conservative until their context independence is established.
++    pub(crate) fn is_context_independent(&self, registry: &FunctionRegistry) -> bool {
++        match &self.step {
++            // A NULL cast does not read the function context.
++            CastStep::Identity | CastStep::Null => true,
++            CastStep::Function { call, value_call } => {
++                !registry.is_context_dependent(&call.id)
++                    && !registry.is_context_dependent(&value_call.id)
++            }
++            CastStep::Nullable(inner)
++            | CastStep::FromNullable(inner)
++            | CastStep::ToNullable(inner) => inner.is_context_independent(registry),
++            CastStep::Chain(steps) => steps
++                .iter()
++                .all(|step| step.is_context_independent(registry)),
++            _ => false,
 +        }
-+        let Strategy::Selector {
-+            select_expr,
-+            false_selection,
-+            ..
-+        } = &mut self.strategy
-+        else {
-+            let bitmap = self.evaluate(data_block)?;
-+            return Ok(self.from_bitmap(bitmap));
-+        };
-         let evaluator = Evaluator::new(data_block, &self.func_ctx, self.fn_registry);
--        let selector = Selector::new(evaluator, data_block.num_rows());
--        selector.select(
--            &mut self.select_expr,
-+        Selector::new(evaluator, num_rows).select(
-+            select_expr,
-             &mut self.true_selection,
--            &mut self.false_selection,
-+            false_selection,
-         )
++    }
++
+     /// Whether the step runs a function that returns NULL for some non-NULL values, to a
+     /// destination that is not nullable, so that a NULL is an error.
+     pub fn rejects_null(&self) -> bool {
+```
+
+**File**: `src/query/expression/src/expression.rs` (modified, +29/-0)
+```diff
+@@ -24,7 +24,9 @@ use enum_as_inner::EnumAsInner;
+ use serde::Deserialize;
+ use serde::Serialize;
+ 
++use crate::FunctionKind;
+ use crate::Symbol;
++use crate::cast_plan::resolve_cast_plan;
+ use crate::function::Function;
+ use crate::function::FunctionID;
+ use crate::function::FunctionRegistry;
+@@ -979,6 +981,33 @@ impl<Index: ColumnIndex> Expr<Index> {
+         }
      }
  
-+    /// The rows of `data_block` that the predicate selects, a
-```
-
-**File**: `src/query/service/src/pipelines/processors/transforms/utils.rs` (modified, +11/-8)
-```diff
-@@ -15,10 +15,9 @@
- use databend_common_exception::Result;
- use databend_common_expression::BlockEntry;
- use databend_common_expression::DataBlock;
--use databend_common_expression::Evaluator;
-+use databend_common_expression::FilterExecutor;
- use databend_common_expression::FunctionContext;
- use databend_common_expression::RemoteExpr;
--use databend_common_expression::types::BooleanType;
- use databend_common_expression::types::DataType;
- use databend_common_functions::BUILTIN_FUNCTIONS;
- use databend_common_sql::executor::cast_expr_to_non_null_boolean;
-@@ -54,10 +53,14 @@ pub fn filter_block(
-     let predicate = cast_expr_to_non_null_boolean(filter)?;
-     assert_eq!(predicate.data_type(), &DataType::Boolean);
- 
--    let evaluator = Evaluator::new(&block, func_ctx, &BUILTIN_FUNCTIONS);
--    let predicate = evaluator
--        .run(&predicate)?
--        .try_downcast::<BooleanType>()
--        .unwrap();
--    block.filter_boolean_value(&predicate)
-+    let num_rows = block.num_rows();
-+    FilterExecutor::new(
-+        predicate,
-+        func_ctx.clone(),
-+        num_rows,
-+        None,
-+        &BUILTIN_FUNCTIONS,
-+        true,
-+    )
-+    .filter(block)
- }
-```
-
-**File**: `src/query/storages/fuse/src/operations/merge_into/mutator/delete_by_expr_mutator.rs` (modified, +3/-15)
-```diff
-@@ -13,20 +13,17 @@
- // limitations under the License.
- 
- use databend_common_exception::Result;
--use databend_common_expression::Constant;
- use databend_common_expression::DataBlock;
--use databend_common_expression::Evaluator;
- use databend_common_expression::Expr;
- use databend_common_expression::FunctionContext;
- use databend_common_expression::Scalar;
- use databend_common_expression::Value;
- use databend_common_expression::types::BooleanType;
- use databend_common_expression::types::DataType;
--use databend_common_functions::BUILTIN_FUNCTIONS;
- use databend_common_sql::executor::cast_expr_to_non_null_boolean;
- 
- use super::utils::get_not;
--use crate::operations::merge_into::mutator::utils::expr2prdicate;
-+use crate::operations::merge_into::mutator::utils::eval_predicate;
- use crate::operations::merge_into::mutator::utils::get_and;
- pub struct DeleteByExprMutator {
-     expr: Option<Expr>,
-@@ -116,9 +113,7 @@ impl DeleteByExprMutator {
-             let filter: Expr = cast_expr_to_non_null_boolean(self.expr.as_ref().unwrap().clone())?;
-             assert_eq!(filter.data_type(), &DataType::Boolean);
- 
--            let evaluator = Evaluator::new(&data_block, &self.func_ctx, &BUILTIN_FUNCTIONS);
--
--            let predicates = expr2prdicate(&evaluator, &filter)?;
-+            let predicates = eval_predicate(&data_block, &filter, &self.func_ctx)?;
- 
-             // for delete, we don't need to add new filter to the result block,
-             // just filter it.
-@@ -145,14 +140,7 @@ impl DeleteByExprMutator {
-                     .clone()
-                     .filter_boolean_value(&predicates_not.try_downcast().unwrap())?;
- 
--                let const_expr = Expr::Constant(Constant {
--                    span: None,
--                    scalar: Scalar::Boolean(false),
--                    data_type: DataType::Boolean,
--                });
--
--                let const_predicates = expr2prdicate(&evaluator, &const_expr)?;
--                res_block.add_value(const_predicates.upcast(), DataType::Boolean);
-+                res_block.add_value(Value::Scalar(Scalar::Boolean(false)), DataType::Boolean);
- 
-                 Ok((res_block, self.get_row_id_block(filtered_block)))
-             }
-```
-
-**File**: `src/query/storages/fuse/src/operations/merge_into/mutator/split_by_expr_mutator.rs` (modified, +3/-9)
-```diff
-@@ -14,15 +14,15 @@
- 
- use databend_common_exception::Result;
- use databend_common_expression::DataBlock;
--use databend_common_expression::Evaluator;
- use databend_common_expression::Expr;
- use databend_common_expression::FunctionContext;
- use databend_common_expression::eval_function;
--use databend_common_expression::types::BooleanType;
- use databend_common_expression::types::DataType;
- use databend_common_functions::BUILTIN_FUNCTIONS;
- use databend_common_sql::executor::cast_expr_to_non_null_boolean;
- 
-+use super::utils::eval_predicate;
++    /// Whether this expression can be compared across function contexts.
++    /// Unknown dispatch (such as composite casts) is conservatively not trusted.
++    #[recursive::recursive]
++    pub fn is_context_independent(&self, registry: &FunctionRegistry) -> bool {
++        match self {
++            Expr::ColumnRef(_) | Expr::Constant(_) => true,
++            Expr::Cast(cast) => {
++                resolve_cast_plan(cast.expr.data_type(), &cast.dest_type, registry)
++                    .is_some_and(|plan| plan.is_context_independent(registry))
++                    && cast.expr.is_context_independent(registry)
++            }
++            Expr::FunctionCall(call) => {
++                registry
++                    .get_property(&call.function.signature.name)
++                    .is_some_and(|property| {
++                        property.kind == FunctionKind::Scalar && !property.non_deterministic
++                    })
++                    && !registry.is_context_dependent(&call.id)
++                    && call
++                        .args
++                        .iter()
++                        .all(|arg| arg.is_context_independent(registry))
++            }
++            Expr::LambdaFunctionCall(_) => false,
++        }
++    }
 +
- pub struct SplitByExprMutator {
-     expr: Option<Expr>,
-     func_ctx: FunctionContext,
-@@ -42,13 +42,7 @@ impl SplitByExprMutator {
-             let filter: Expr = cast_expr_to_non_null_boolean(self.expr.as_ref().unwrap().clone())?;
-             assert_eq!(filter.data_type(), &DataType::Boolean);
+     pub fn is_deterministic(&self, registry: &FunctionRegistry) -> bool {
+         struct Deterministic<'a> {
+             non_deterministic: bool,
+```
+
+**File**: `src/query/functions/src/scalars/mod.rs` (modified, +2/-1)
+```diff
+@@ -55,7 +55,8 @@ pub use string::ALL_STRING_FUNC_NAMES;
+ pub use string::PURE_STRING_FUNC_NAMES;
  
--            let evaluator = Evaluator::new(&data_block, &self.func_ctx, &BUILTIN_FUNCTIONS);
+ pub fn register(registry: &mut FunctionRegistry) {
+-    registry.register_context_dependent(variant::register);
++    // Only the variant functions that read the session are context dependent.
++    variant::register(registry);
+     databend_functions_scalar_decimal::register_decimal_minus(registry);
+     arithmetic::register(registry);
+     // register basic arithmetic operation (+ - * / %)
+```
+
+**File**: `src/query/functions/src/scalars/timestamp/src/date_extract.rs` (modified, +102/-22)
+```diff
+@@ -45,6 +45,7 @@ use databend_common_timezone::wall_clock_is_monotonic;
+ 
+ use crate::fixed_offset::FixedOffset;
+ use crate::fixed_offset::local_dates;
++use crate::timezone_arg::register_timestamp_with_timezone;
+ 
+ /// Projection of a timestamp onto a calendar number, such as `to_year`.
+ pub(super) trait ToNumber {
+@@ -90,12 +91,19 @@ fn timestamp_to_u32_domain<T: ToNumber<Output = u32>>(
+     ctx: &FunctionContext,
+     domain: &SimpleDomain<i64>,
+ ) -> FunctionDomain<UInt32Type> {
+-    if !tz_wall_clock_single_segment(&ctx.tz, domain.min, domain.max) {
++    timestamp_to_u32_domain_in::<T>(&ctx.tz, domain)
++}
++
++fn timestamp_to_u32_domain_in<T: ToNumber<Output = u32>>(
++    tz: &Tz,
++    domain: &SimpleDomain<i64>,
++) -> FunctionDomain<UInt32Type> {
++    if !tz_wall_clock_single_segment(tz, domain.min, domain.max) {
+         return FunctionDomain::Full;
+     }
+     FunctionDomain::Domain(SimpleDomain {
+-        min: ToNumberImpl::eval_timestamp::<T>(domain.min, &ctx.tz),
+-        max: ToNumberImpl::eval_timestamp::<T>(domain.max, &ctx.tz),
++        min: ToNumberImpl::eval_timestamp::<T>(domain.min, tz),
++        max: ToNumberImpl::eval_timestamp::<T>(domain.max, tz),
+     })
+ }
+ 
+@@ -413,7 +421,7 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
+         );
+     }
+ 
+-    // date
++    // date: calendar fields of a DATE do not depend on the session.
+     registry.register_passthrough_nullable_1_arg::<DateType, UInt32Type, _>(
+         "to_yyyymm",
+         date_to_u32_domain::<ToYYYYMM>,
+@@ -493,7 +501,31 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
+             ToNumberImpl::eval_date::<ToWeekOfYear>(val)
+         }),
+     );
+-    // timestamp
++    // timestamp: seconds since the epoch are read from UTC microseconds, not the session.
++    registry.register_1_arg::<TimestampType, Int64Type, _>(
++        "to_unix_timestamp",
++        |_, _| FunctionDomain::Full,
++        |val, _| val.div_euclid(MICROS_PER_SEC),
++    );
++    registry.register_1_arg::<TimestampType, Float64Type, _>(
++        "epoch",
++        |_, domain| {
++            FunctionDomain::Domain(SimpleDomain::<F64> {
++                min: (domain.min as f64 / 1_000_000f64).into(),
++                max: (domain.max as f64 / 1_000_000f64).into(),
++            })
++        },
++        |val, _| (val as f64 / 1_000_000f64).into(),
++    );
++
++    // timestamp: calendar fields are read in the session time zone.
++    registry.register_context_dependent(register_timestamp);
++
++    // timestamp with an explicit time zone
++    register_with_timezone(registry);
++}
++
++fn register_timestamp(registry: &mut FunctionRegistry) {
+     registry.register_1_arg::<TimestampType, UInt32Type, _>(
+         "to_yyyymm",
+         timestamp_to_u32_domain::<ToYYYYMM>,
+@@ -582,23 +614,6 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
+         |_, _| FunctionDomain::Full,
+         |val, ctx| ToNumberImpl::eval_timestamp::<ToWeekOfYear>(val, &ctx.func_ctx.tz),
+     );
+-    registry.register_1_arg::<TimestampType, Int64Type, _>(
+-        "to_unix_timestamp",
+-        |_, _| FunctionDomain::Full,
+-        |val, _| val.div_euclid(MICROS_PER_SEC),
+-    );
 -
--            let predicates = evaluator
--                .run(&filter)
--                .map_err(|e| e.add_message("eval filter failed:"))?
--                .try_downcast::<BooleanType>()
--                .unwrap();
-+            let predicates = eval_predicate(&data_block, &filter, &self.func_ctx)?;
-             let (predicates_not, _) = eval_function(
-                 None,
-                 "not",
-```
-
-**File**: `src/query/storages/fuse/src/operations/merge_into/mutator/update_by_expr_mutator.rs` (modified, +2/-4)
-```diff
-@@ -18,7 +18,6 @@ use databend_common_exception::Result;
- use databend_common_expression::BlockEntry;
- use databend_common_expression::Constant;
- use databend_common_expression::DataBlock;
--use databend_common_expression::Evaluator;
- use databend_common_expression::Expr;
- use databend_common_expression::FieldIndex;
- use databend_common_expression::FunctionContext;
-@@ -30,7 +29,7 @@ use databend_common_functions::BUILTIN_FUNCTIONS;
- use databend_common_sql::evaluator::BlockOperator;
- use databend_common_sql::executor::cast_expr_to_non_null_boolean;
- 
--use super::utils::expr2prdicate;
-+use super::utils::eval_predicate;
- use super::utils::get_and;
- use super::utils::get_not;
- use super::utils::get_or;
-@@ -91,8 +90,7 @@ impl UpdateByExprMutator {
-         expr: Expr,
-         has_filter: bool,
-     ) -> Result<DataBlock> {
--        let evaluator = Evaluator::new(&data_block, &self.func_ctx, &BUILTIN_FUNCTIONS);
--        let mut predicates = expr2prdicate(&evaluator, &expr)?;
-+        let mut predicates = eval_predicate(&data_block, &expr, &self.func_ctx)?;
- 
-         let mut data_block = data_block.clone();
-         let (last_filter, origin_block) = if has_filter {
-```
-
-**File**: `src/query/storages/fuse/src/operations/merge_into/mutator/utils.rs` (modified, +19/-7)
-```diff
-@@ -13,8 +13,9 @@
- // limitations under the License.
- 
- use databend_common_exception::Result;
--use databend_common_expression::Evaluator;
-+use databend_common_expression::DataBlock;
- use databend_common_expression::Expr;
-+use databend_common_expression::FilterExecutor;
- use databend_common_expression::FunctionContext;
- use databend_common_expression::Value;
- use databend_common_expression::eval_function;
-@@ -76,10 +77,21 @@ pub(crate) fn get_or(
-     )
- }
- 
--pub(crate) fn expr2prdicate(evaluator: &Evaluator, filter: &Expr) -> Result<Value<BooleanType>> {
--    Ok(evaluator
--        .run(filter)
--        .map_err(|e| e.add_message("eval filter failed:"))?
--        .try_downcast::<BooleanType>()
--        .unwrap())
-+/// The rows of `data_block` that `filter` selects, with NULL as false.
-+pub(crate) fn eval_predicate(
-+    data_block: &DataBlock,
-+    filter: &Expr,
-+    func_ctx: &FunctionContext,
-+) -> Result<Value<BooleanType>> {
-+    let bitmap = FilterExecutor::new(
-+        filter.clone(),
-+        func_ctx.clone(),
-+        data_block.num_rows(),
-+        None,
-+        &BUILTIN_FUNCTIONS,
-+        false,
-+    )
-+    .select_to_bitmap(data_block)
-+    .map_err(|e| e.add_message("eval filter failed:"))?;
-+    Ok(Value::Column(bitmap.into()))
- }
-```
-
-**File**: `src/query/storages/fuse/src/operations/mutation/processors/mutation_source.rs` (modified, +15/-18)
-```diff
-@@ -28,9 +28,10 @@ use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- use databend_common_expression::BlockMetaInfoPtr;
- use databend_common_expression::DataBlock;
--use databend_common_expression::Evaluator;
- use databend_common_expression::Expr;
-+use databend_common_expression::FilterExecutor;
- use databend_common_expression::Value;
-+use databend_common_expression::types::Bitmap;
- use databend_common_expression::types::BooleanType;
- use databend_common_expression::types::DataType;
- use databend_common_functions::BUILTIN_FUNCTIONS;
-@@ -206,24 +207,20 @@ impl Processor for MutationSource {
-                     assert_eq!(filter.data_type(), &DataType::Boolean);
- 
-                     let func_ctx = self.ctx.get_function_context()?;
--                    let evaluator = Evaluator::new(&data_block, &func_ctx, &BUILTIN_FUNCTIONS);
+-    registry.register_1_arg::<TimestampType, Float64Type, _>(
+-        "epoch",
+-        |_, domain| {
+-            FunctionDomain::Domain(SimpleDomain::<F64> {
+-                min: (domain.min as f64 / 1_000_000f64).into(),
+-                max: (domain.max as f64 / 1_000_000f64).into(),
+-            })
+-        },
+-        |val, _| (val as f64 / 1_000_000f64).into(),
+-    );
 -
--                    let predicates = evaluator
--                        .run(filter)
-+                    let mut executor = FilterExecutor::new(
-+                        filter.clone(),
-+                        func_ctx,
-+                        rows,
-+                        None,
-+                        &BUILTIN_FUNCTIONS,
-+                        false,
-+                    );
-+                    let bitmap: Bitmap = executor
-+                        .select_to_bitmap(&data_block)
-                         .map_err(|e| e.add_message("eval filter failed:"))?
--                        .try_downcast::<BooleanType>()
--                        .unwrap();
--
--                    let affect_rows = match &predicates {
--                        Value::Scalar(v) => {
--                            if *v {
--                                rows
--                            } else {
--                                0
--                            }
--                        }
--                        Value::Column(bitmap) => bitmap.len() - bitmap.null_count(),
--                    };
-+                        .into();
-+                    let affect_rows = bitmap.len() - bitmap.null_count();
-+                    let predicates = Value::<BooleanType>::Column(bitmap);
+     registry.register_passthrough_nullable_1_arg::<TimestampType, UInt8Type, _>(
+         "to_hour",
+         |_, _| FunctionDomain::Full,
+@@ -616,6 +631,71 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
+     );
+ }
  
-                     if affect_rows != 0 {
-                         self.update_mutation_status(affect_rows);
++/// to_*(timestamp, time_zone) -> number
++fn register_with_timezone(registry: &mut FunctionRegistry) {
++    register_timestamp_with_timezone::<UInt32Type, _, _>(
++        registry,
++        "to_yyyymm",
++        timestamp_to_u32_domain_in::<ToYYYYMM>,
++        eval_number::<ToYYYYMM>,
++    );
++    register_timestamp_with_timezone::<UInt32Type, _, _>(
++        registry,
++        "to_yyyymmdd",
++        timestamp_to_u32_domain_in::<ToYYYYMMDD>,
++        eval_number::<ToYYYYMMDD>,
++    );
++
++    macro_rules! register_full_domain {
++        ($($name:literal => $output:ty, $field:ty;)*) => {
++            $(register_timestamp_with_timezone::<$output, _, _>(
++                registry,
++                $name,
++                |_, _| FunctionDomain::Full,
++                eval_number::<$field>,
++            );)*
++        };
++    }
++    register_full_domain! {
++        "to_yyyymmddhh" => UInt64Type, ToYYYYMMDDHH;
++        "to_yyyymmddhhmmss" => UInt64Type, ToYYYYMMDDHHMMSS;
++        "to_year" => UInt16Type, ToYear;
++        "to_iso_year" => UInt16Type, ToISOYear;
++        "to_quarter" => UInt8Type, ToQuarter;
++        "to_month" => UInt8Type, ToMonth;
++        "to_day_of_year" => UInt16Type, ToDay
 ```
 
-**File**: `src/query/storages/fuse/src/operations/read/read_state.rs` (modified, +39/-180)
+**File**: `src/query/functions/src/scalars/timestamp/src/date_round.rs` (modified, +146/-73)
 ```diff
-@@ -38,12 +38,8 @@ use databend_common_expression::FieldIndex;
- use databend_common_expression::FilterExecutor;
- use databend_common_expression::FunctionCall;
- use databend_common_expression::FunctionContext;
--use databend_common_expression::SelectExpr;
--use databend_common_expression::SelectExprBuilder;
--use databend_common_expression::filter_helper::FilterHelpers;
- use databend_common_expression::type_check::check_function;
- use databend_common_expression::types::Bitmap;
--use databend_common_expression::types::BooleanType;
- use databend_common_expression::types::DataType;
- use databend_common_expression::types::MutableBitmap;
- use databend_common_functions::BUILTIN_FUNCTIONS;
-@@ -73,33 +69,19 @@ pub struct BloomRuntimeFilterRef {
-     pub sample_rows: u64,
+@@ -32,6 +32,7 @@ use databend_common_expression::types::date::check_date;
+ use databend_common_expression::types::date::clamp_date;
+ use databend_common_expression::types::date::date_from_days;
+ use databend_common_expression::types::number::Int64Type;
++use databend_common_expression::types::number::SimpleDomain;
+ use databend_common_expression::types::timestamp::MICROS_PER_SEC;
+ use databend_common_expression::types::timestamp::TIMESTAMP_MAX;
+ use databend_common_expression::types::timestamp::TIMESTAMP_MIN;
+@@ -43,8 +44,10 @@ use databend_common_timezone::fast_utc_from_local;
+ 
+ use crate::date_arithmetic::last_day_of_year_month;
+ use crate::date_extract::calendar_monotonicity;
++use crate::date_extract::tz_wall_clock_single_segment;
+ use crate::fixed_offset::FixedOffset;
+ use crate::fixed_offset::MICROS_PER_DAY;
++use crate::timezone_arg::register_timestamp_with_timezone;
+ 
+ #[derive(Clone, Copy)]
+ enum Round {
+@@ -336,7 +339,7 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
+         );
+     }
+ 
+-    // timestamp -> timestamp
++    // timestamp -> timestamp, in the session time zone
+     register_timestamp_round(registry, "to_start_of_second", Round::Second);
+     register_timestamp_round(registry, "to_start_of_minute", Round::Minute);
+     register_timestamp_round(registry, "to_start_of_five_minutes", Round::FiveMinutes);
+@@ -349,34 +352,39 @@ pub(super) fn register(registry: &mut FunctionRegistry) {
+     register_timestamp_round(registry, "to_start_of_hour", Round::Hour);
+     register_timestamp_round(registry, "to_start_of_day", Round::Day);
+     register_timestamp_round(registry, "time_slot", Round::TimeSlot);
+-    crate::date_time_slice::register(registry);
++    // Its DATE overloads read week_start.
++    registry.register_context_dependent(crate::date_time_slice::register);
+ 
+     // date | timestamp -> date
+     registry.register_aliases("to_monday", &["to_start_of_iso_week"]);
+-    rounder_functions_helper::<ToLastMonday>(registry, "to_monday");
++    rounder_functions_helper_with_timezone::<ToLastMonday>(registry, "to_monday");
++    // The second argument of `to_start_of_week` is the week mode, not a time zone.
+     rounder_functions_helper::<ToLastSunday>(registry, "to_start_of_week");
+-    rounder_functions_helper::<ToStartOfMonth>(registry, "to_start_of_month");
+-    rounder_functions_helper::<ToStartOfQuarter>(registry, "to_start_of_quarter");
+-    rounder_functions_helper::<ToStartOfYear>(registry, "to_start_of_year");
+-    rounder_functions_helper::<ToStartOfISOYear>(registry, "to_start_of_iso_year");
+-    rounder_functions_helper::<ToLastOfWeek>(registry, "to_last_of_week");
+-    rounder_functions_helper::<ToLastOfMonth>(registry, "to_last_of_month");
+-    rounder_functions_helper::<ToLastOfQuarter>(registry, "to_last_of_quarter");
+-    rounder_functions_helper::<ToLastOfYear>(registry, "to_last_of_year");
+-    rounder_functions_helper::<ToPreviousMonday>(registry, "to_previous_monday");
+-    rounder_functions_helper::<ToPreviousTuesday>(registry, "to_previous_tuesday");
+-    rounder_functions_helper::<ToPreviousWednesday>(registry, "to_previous_wednesday");
+-    rounder_functions_helper::<ToPreviousThursday>(registry, "to_previous_thursday");
+-    rounder_functions_helper::<ToPreviousFriday>(registry, "to_previous_friday");
+-    rounder_functions_helper::<ToPreviousSaturday>(registry, "to_previous_saturday");
+-    rounder_functions_helper::<ToPreviousSunday>(registry, "to_previous_sunday");
+-    rounder_functions_helper::<ToNextMonday>(registry, "to_next_monday");
+-    rounder_functions_helper::<ToNextTuesday>(registry, "to_next_tuesday");
+-    rounder_functions_helper::<ToNextWednesday>(registry, "to_next_wednesday");
+-    rounder_functions_helper::<ToNextThursday>(registry, "to_next_thursday");
+-    rounder_functions_helper::<ToNextFriday>(registry, "to_next_friday");
+-    rounder_functions_helper::<ToNextSaturday>(registry, "to_next_saturday");
+-    rounder_functions_helper::<ToNextSunday>(registry, "to_next_sunday");
++    rounder_functions_helper_with_timezone::<ToStartOfMonth>(registry, "to_start_of_month");
++    rounder_functions_helper_with_timezone::<ToStartOfQuarter>(registry, "to_start_of_quarter");
++    rounder_functions_helper_with_timezone::<ToStartOfYear>(registry, "to_start_of_year");
++    rounder_functions_helper_with_timezone::<ToStartOfISOYear>(registry, "to_start_of_iso_year");
++    rounder_functions_helper_with_timezone::<ToLastOfWeek>(registry, "to_last_of_week");
++    rounder_functions_helper_with_timezone::<ToLastOfMonth>(registry, "to_last_of_month");
++    rounder_functions_helper_with_timezone::<ToLastOfQuarter>(registry, "to_last_of_quarter");
++    rounder_functions_helper_with_timezone::<ToLastOfYear>(registry, "to_last_of_year");
++    rounder_functions_helper_with_timezone::<ToPreviousMonday>(registry, "to_previous_monday");
++    rounder_functions_helper_with_timezone::<ToPreviousTuesday>(registry, "to_previous_tuesday");
++    rounder_functions_helper
+```
+
+**File**: `src/query/functions/src/scalars/timestamp/src/datetime.rs` (modified, +28/-3)
+```diff
+@@ -88,6 +88,7 @@ use crate::date_conversion::calc_date_to_timestamp;
+ use crate::date_format::pg_format_to_strftime;
+ use crate::fixed_offset::local_dates;
+ use crate::interval::civil_date_to_days;
++use crate::timezone_arg::register_timestamp_with_timezone;
+ 
+ const MONTHS_PER_YEAR: i64 = 12;
+ const YEARS_PER_CENTURY: i64 = 100;
+@@ -121,7 +122,7 @@ pub fn register(registry: &mut FunctionRegistry) {
+ 
+     // cast([date | timestamp] AS [uint8 | int8 | ...])
+     // to_[uint8 | int8 | ...]([date | timestamp])
+-    registry.register_context_dependent(crate::date_extract::register_cast);
++    crate::date_extract::register_cast(registry);
+ 
+     // [add | subtract]_[years | months | days | hours | minutes | seconds]([date | timestamp], number)
+     // date_[add | sub]([year | quarter | month | week | day | hour | minute | second], [date | timestamp], number)
+@@ -136,10 +137,11 @@ pub fn register(registry: &mut FunctionRegistry) {
+     crate::date_conversion::register_real_time_functions(registry);
+ 
+     // to_*([date | timestamp]) -> number
+-    registry.register_context_dependent(crate::date_extract::register);
++    // Only the overloads that read the session are registered as context dependent.
++    crate::date_extract::register(registry);
+ 
+     // to_*([date | timestamp]) -> [date | timestamp]
+-    registry.register_context_dependent(crate::date_round::register);
++    crate::date_round::register(registry);
+ 
+     // [date | timestamp] +/- number
+     registry.register_context_dependent(crate::date_arithmetic::register_timestamp_add_sub);
+@@ -153,6 +155,9 @@ pub fn register(registry: &mut FunctionRegistry) {
+     register_date_from_parts(registry);
+     registry.register_context_dependent(register_timestamp_from_parts);
+     registry.register_context_dependent(register_timestamp_tz_from_parts);
++
++    // to_date(timestamp, time_zone)
++    register_timestamp_to_date_with_timezone(registry);
  }
  
--/// Build a selector executor for a prewhere predicate, or `None` to keep the evaluator.
--///
--/// The selector evaluates each AND/OR child only on the rows earlier children left
--/// undecided, and works on row indexes instead of a boolean column. A single comparison has
--/// nothing to short-circuit and keeps the evaluator.
--fn prewhere_selector(
-+fn prewhere_executor(
-     filter: &Expr,
-     func_ctx: &FunctionContext,
-     max_block_size: usize,
--) -> Option<FilterExecutor> {
--    if !func_ctx.enable_selector_executor {
--        return None;
--    }
--    let (select_expr, _) = SelectExprBuilder::new(&BUILTIN_FUNCTIONS)
--        .build(filter)
--        .into();
--    if matches!(select_expr, SelectExpr::Compare(_)) {
--        return None;
--    }
--    Some(FilterExecutor::new(
-+) -> FilterExecutor {
-+    FilterExecutor::new(
-         filter.clone(),
-         func_ctx.clone(),
-         max_block_size,
-         None,
-         &BUILTIN_FUNCTIONS,
-         false,
--    ))
-+    )
+ /// The casts between dates, timestamps and their numeric and string forms.
+@@ -1166,6 +1171,26 @@ fn timestamp_domain_to_date_domain(
+     })
  }
  
- /// The conjuncts of a filter, split at the non-nullable ANDs.
-@@ -139,8 +121,7 @@ struct EarlyStage {
-     column_ids: HashSet<ColumnId>,
-     /// Offsets in the early reader's block, in its column order.
-     retained_indices: BTreeSet<FieldIndex>,
--    filter: Expr,
--    selector: Option<FilterExecutor>,
-+    filter: FilterExecutor,
- }
++fn register_timestamp_to_date_with_timezone(registry: &mut FunctionRegistry) {
++    register_timestamp_with_timezone::<DateType, _, _>(
++        registry,
++        "to_date",
++        |tz, domain| {
++            if !wall_clock_is_monotonic(tz, domain.min, domain.max) {
++                return FunctionDomain::MayThrow;
++            }
++            let (Ok(min), Ok(max)) = (
++                timestamp_to_date_days(domain.min, tz),
++                timestamp_to_date_days(domain.max, tz),
++            ) else {
++                return FunctionDomain::MayThrow;
++            };
++            FunctionDomain::Domain(SimpleDomain { min, max })
++        },
++        timestamp_to_date_days,
++    );
++}
++
+ fn timestamp_to_date_days(value: i64, tz: &Tz) -> Result<i32, String> {
+     let components = components_from_timestamp(value, tz);
+     days_from_components(components.year, components.month, components.day)
+```
+
+**File**: `src/query/functions/src/scalars/timestamp/src/lib.rs` (modified, +3/-0)
+```diff
+@@ -31,6 +31,9 @@ mod date_round;
+ mod date_time_slice;
+ mod fixed_offset;
+ mod timestamp_ntz;
++mod timezone_arg;
++
++pub use timezone_arg::TIMEZONE_ARGUMENT_FUNCTIONS;
  
- struct EarlyStagePlan {
-@@ -303,9 +284,9 @@ pub struct ReadState {
-     /// owns its `ReadState`, so they are reused across its blocks without synchronization.
-     pre_field_levels: FieldLevelsCache,
-     remain_field_levels: FieldLevelsCache,
--    pub filters: Option<Expr>,
--    prewhere_selector: Option<FilterExecutor>,
--    /// Whether `filters` is set and deterministic. Evaluating a non-deterministic filter (e.g.
-+    /// The executor of the prewhere filter.
-+    prewhere_executor: Option<FilterExecutor>,
-+    /// Whether the prewhere filter is set and deterministic. Evaluating a non-deterministic filter (e.g.
-     /// seeded `rand()`) in batches yields different results than evaluating it on the whole
-     /// block, so such filters skip the batched scan.
-     filters_deterministic: bool,
-@@ -334,10 +315,8 @@ pub struct ReadState {
- /// The first conjunct of a prewhere filter and the other conjuncts. To record its rows, it is
- /// evaluated on the block, and the others on the rows it selects, as the filter would.
- struct LeadingFilter {
--    conjunct: Expr,
--    conjunct_selector: Option<FilterExecutor>,
--    rest: Expr,
--    rest_selector: Option<FilterExecutor>,
-+    conjunct: FilterExecutor,
-+    rest: FilterExecutor,
+ pub mod datetime;
+ pub mod interval;
+```
+
+**File**: `src/query/functions/src/scalars/timestamp/src/timezone_arg.rs` (added, +168/-0)
+```diff
+@@ -0,0 +1,168 @@
++// Copyright 2021 Datafuse Labs
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++//! Overloads such as `to_yyyymmdd(ts, 'Asia/Shanghai')`, which read the time zone from
++//! their last argument instead of the session. Their results do not depend on the
++//! session, so they can be used as partition keys.
++
++use chrono_tz::Tz;
++use databend_common_expression::EvalContext;
++use databend_common_expression::FunctionDomain;
++use databend_common_expression::FunctionRegistry;
++use databend_common_expression::Value;
++use databend_common_expression::types::ArgType;
++use databend_common_expression::types::StringType;
++use databend_common_expression::types::TimestampType;
++use databend_common_expression::types::number::SimpleDomain;
++use databend_common_expression::types::string::StringDomain;
++use databend_common_expression::vectorize_with_builder_1_arg;
++use databend_common_expression::vectorize_with_builder_2_arg;
++
++/// Functions registered with a `(timestamp, time_zone)` overload by
++/// [`register_timestamp_with_timezone`], by canonical name.
++pub const TIMEZONE_ARGUMENT_FUNCTIONS: &[&str] = &[
++    "to_date",
++    // date_extract
++    "to_yyyymm",
++    "to_yyyymmdd",
++    "to_yyyymmddhh",
++    "to_yyyymmddhhmmss",
++    "to_year",
++    "to_iso_year",
++    "to_quarter",
++    "to_month",
++    "to_day_of_year",
++    "to_day_of_month",
++    "to_day_of_week",
++    "dayofweek",
++    "yearweek",
++    "millennium",
++    "to_week_of_year",
++    "to_hour",
++    "to_minute",
++    "to_second",
++    // date_round
++    "to_start_of_second",
++    "to_start_of_minute",
++    "to_start_of_five_minutes",
++    "to_start_of_ten_minutes",
++    "to_start_of_fifteen_minutes",
++    "to_start_of_hour",
++    "to_start_of_day",
++    "time_slot",
++    "to_monday",
++    "to_start_of_month",
++    "to_start_of_quarter",
++    "to_start_of_year",
++    "to_start_of_iso_year",
++    "to_last_of_week",
++    "to_last_of_month",
++    "to_last_of_quarter",
++    "to_last_of_year",
++    "to_previous_monday",
++    "to_previous_tuesday",
++    "to_previous_wednesday",
++    "to_previous_thursday",
++    "to_previous_friday",
++    "to_previous_saturday",
++    "to_previous_sunday",
++    "to_next_monday",
++    "to_next_tuesday",
++    "to_next_wednesday",
++    "to_next_thursday",
++    "to_next_friday",
++    "to_next_saturday",
++    "to_next_sunday",
++];
++
++/// Register `name(Timestamp, String)`, which evaluates `eval` in the time zone named by
++/// the second argument.
++///
++/// `calc_domain` is used only when that argument is a valid constant. Callers register it
++/// outside `register_context_dependent`, since it does not read the session, and list
++/// `name` in [`TIMEZONE_ARGUMENT_FUNCTIONS`].
++pub(crate) fn register_timestamp_with_timezone<O, D, E>(
++    registry: &mut FunctionRegistry,
++    name: &str,
++    calc_domain: D,
++    eval: E,
++) where
++    O: ArgType,
++    D: Fn(&Tz, &SimpleDomain<i64>) -> FunctionDomain<O> + Copy + Send + Sync + 'static,
++    E: Fn(i64, &Tz) -> Result<O::Scalar, String> + Copy + Send + Sync + 'static,
++{
++    registry.register_passthrough_nullable_2_arg::<TimestampType, StringType, O, _, _>(
++        name,
++        move |_, domain, tz| match constant_timezone(tz) {
++            Some(tz) => calc_domain(&tz, domain),
++            None => FunctionDomain::MayThrow,
++        },
++        move |ts, tz, ctx| eval_with_timezone::<O, E>(ts, tz, ctx, eval),
++    );
++}
++
++/// The time zone named by a constant argument.
++pub(crate) fn constant_timezone(domain: &StringDomain) -> Option<Tz> {
++    (domain.max.as_ref() == Some(&domain.min))
++        .then(|| domain.min.parse().ok())
++        .flatten()
++}
++
++fn eval_with_timezone<O, E>(
++    ts: Value<TimestampType>,
++    tz: Value<StringType>,
++    ctx: &mut EvalContext,
++    eval: E,
++) -> Value<O>
++where
++    O: ArgType,
++    E: Fn(i64, &Tz) -> Result<O::Scalar, String> + Copy + Send + Sync,
++{
++    // A constant time zone is parsed once.
++    if let Value::Scalar(name) = &tz
++        && let Ok(tz) = name.parse::<Tz>()
++    {
++        return vectorize_with_builder_1_arg::<TimestampType, O>(move |ts, output, ctx| {
++            push_result::<O>(eval(ts, &tz), output, ctx)
++        })(ts, ctx);
++    }
++
++    vectorize_with_builder_2_arg::<TimestampType, StringType, O>(move |ts, tz, output, ctx| {
++        if let Some(validity) = &ctx.validity
++            && !validity.get_bit(O::builder_len(output))
++        {
++            O::push_default(output);
++            
+```
+
+---
+
+### Incident Patch 2: `365e2810` (2026-12-02)
+**Commit Message**: fix(query): avoid dropping final exchange blocks on close race (#21288)
+
+**File**: `src/query/service/src/servers/flight/v1/exchange/broadcast_recv_transform.rs` (modified, +163/-4)
+```diff
+@@ -44,6 +44,9 @@ pub struct ExchangeRecvTransform {
+     id: NodeIndex,
+     tasks: SyncTaskSet,
+     receiver: Arc<ExchangeQueueReceiver>,
++    /// Set only after `recv_block()` returns `Ok(None)`, avoiding any race between
++    /// checking empty and closed on the underlying channel.
++    receiver_finished: bool,
+     handle: Option<SyncTaskHandle<'static, Result<Option<DataBlock>>>>,
+     coalescer: BlockCoalescer,
  }
+@@ -59,6 +62,7 @@ impl ExchangeRecvTransform {
+         let output = OutputPort::create();
+         let processor = ProcessorPtr::create(Box::new(Self {
+             receiver,
++            receiver_finished: false,
+             input: input.clone(),
+             output: output.clone(),
+             tasks: SyncTaskSet::new(worker_id, waker),
+@@ -85,6 +89,7 @@ impl Processor for ExchangeRecvTransform {
+         if self.output.is_finished() {
+             self.input.finish();
+             self.receiver.close();
++            self.receiver_finished = true;
  
- impl ReadState {
-@@ -444,9 +423,8 @@ impl ReadState {
-                 field_levels: reader.field_levels_cache(),
-                 column_ids: reader.schema().to_leaf_column_id_set(),
-                 retained_indices: plan.retained_indices,
--                selector: prewhere_selector(&filter, &func_ctx, max_block_size),
-+                filter: prewhere_executor(&filter, &func_ctx, max_block_size),
-                 reader,
--                filter,
+             return Ok(Event::Finished);
+         }
+@@ -99,21 +104,24 @@ impl Processor for ExchangeRecvTransform {
+                 return Ok(Event::NeedConsume);
+             }
+ 
+-            if self.handle.is_none() && !self.receiver.is_closed() {
++            if self.handle.is_none() && !self.receiver_finished {
+                 let receiver = self.receiver.clone();
+                 let recv_fut = Box::pin(async move { receiver.recv_block().await });
+                 self.handle = Some(self.tasks.spawn(self.id, recv_fut));
+             }
+ 
+             if let Some(mut handle) = self.handle.take() {
+                 match handle.poll(matches!(cause, EventCause::Other)) {
+-                    Poll::Ready(Ok(None)) => {}
++                    Poll::Ready(Ok(None)) => {
++                        self.receiver_finished = true;
++                    }
+                     Poll::Ready(Ok(Some(data_block))) => {
+                         self.coalescer.push(data_block)?;
+                         continue;
+                     }
+                     Poll::Ready(Err(cause)) => {
+                         self.receiver.close();
++                        self.receiver_finished = true;
+                         return Err(cause);
+                     }
+                     Poll::Pending => {
+@@ -128,7 +136,7 @@ impl Processor for ExchangeRecvTransform {
+                 continue;
+             }
+ 
+-            if self.input.is_finished() && self.handle.is_none() {
++            if self.input.is_finished() && self.receiver_finished {
+                 if self.coalescer.flush()? {
+                     continue;
+                 }
+@@ -146,8 +154,9 @@ impl Processor for ExchangeRecvTransform {
+     fn details_status(&self) -> Option<String> {
+         let (coalescing_rows, coalescing_bytes) = self.coalescer.buffered();
+         Some(format!(
+-            "handle_pending={}, coalescing_rows={}, coalescing_bytes={}",
++            "handle_pending={}, receiver_finished={}, coalescing_rows={}, coalescing_bytes={}",
+             self.handle.is_some(),
++            self.receiver_finished,
+             coalescing_rows,
+             coalescing_bytes,
+         ))
+@@ -157,3 +166,153 @@ impl Processor for ExchangeRecvTransform {
+         self.id = id;
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use std::sync::Barrier;
++
++    use databend_common_base::runtime::Thread;
++    use databend_common_expression::DataSchema;
++    use databend_common_expression::FromData;
++    use databend_common_expression::types::UInt64Type;
++    use databend_common_pipeline::core::WakeCallback;
++    use databend_common_pipeline::core::port::connect;
++    use petgraph::stable_graph::NodeIndex;
++
++    use super::*;
++    use crate::servers::flight::v1::network::inbound::ExchangeReceiveChannels;
++    use crate::servers::flight::v1::network::outbound::BlockSender;
++    use crate::servers::flight::v1::network::outbound::create_local_block_senders;
++
++    struct ThreadWake(std::thread::Thread);
++
++    impl WakeCallback for ThreadWake {
++        fn wake(&self, _id: NodeIndex, _worker_id: usize) -> Result<()> {
++            self.0.unpark();
++            Ok(())
++        }
++    }
++
++    fn block_of(value: u64) -> DataBlock {
++        DataBlock::new_from_columns(vec![UInt64Type::from_data(vec![value])])
++    }
++
++    fn drain_transform(item: &PipeItem, downstream: &Arc<InputPort>) -> Result<usize> {
++        let mut total_rows = 0;
++        let mut cause = EventCause::Other;
++        loop {
++            downstream.set_need_data();
++            // SAFETY: ports are connected and this test drives the processor exclusively.
++            match unsafe { item.processor.event(cause)? } {
++                Event::NeedConsume => {
++                    assert!(downstream.has_data());
++                    let block = downstream.pull_data().unwrap()?;
++                    total_rows += block.num_rows();
++                    cause = EventCause::Output(0);
++                }
++                Event::NeedData => {
++            
+```
+
+**File**: `src/query/service/src/servers/flight/v1/exchange/hash_send_source.rs` (modified, +89/-7)
+```diff
+@@ -78,7 +78,7 @@ impl Processor for HashSendSource {
+             return Ok(Event::NeedConsume);
+         }
+ 
+-        if self.handle.is_none() && !self.receiver.is_closed() {
++        if self.handle.is_none() {
+             let receiver = self.receiver.clone();
+             let recv_fut = Box::pin(async move { receiver.recv_block().await });
+             self.handle = Some(self.tasks.spawn(self.id, recv_fut));
+@@ -88,6 +88,7 @@ impl Processor for HashSendSource {
+             match handle.poll(matches!(cause, EventCause::Other)) {
+                 Poll::Ready(Ok(None)) => {
+                     self.output.finish();
++                    self.receiver.close();
+                     return Ok(Event::Finished);
+                 }
+                 Poll::Ready(Ok(Some(data_block))) => {
+@@ -104,16 +105,97 @@ impl Processor for HashSendSource {
              };
-             (Some(early), Some(plan.late_filter))
-         } else {
-@@ -479,9 +457,9 @@ impl ReadState {
-         let prewhere_filter = prewhere_filter
-             .map(|filter| filter.project_column_ref(|name| prewhere_schema.index_of(name)))
-             .transpose()?;
--        let prewhere_selector = prewhere_filter
-+        let prewhere_executor = prewhere_filter
-             .as_ref()
--            .and_then(|filter| prewhere_selector(filter, &func_ctx, max_block_size));
-+            .map(|filter| prewhere_executor(filter, &func_ctx, max_block_size));
-         let filters_deterministic = prewhere_filter
-             .as_ref()
-             .is_some_and(|filter| filter.is_deterministic(&BUILTIN_FUNCTIONS));
-@@ -508,14 +486,8 @@ impl ReadState {
-                 let conjunct = project(leading.conjunct)?;
-                 let rest = project(leading.rest)?;
-                 Ok(LeadingFilter {
--                    conjunct_selector: self::prewhere_selector(
--                        &conjunct,
--                        &func_ctx,
--                        max_block_size,
--                    ),
--                    conjunct,
--                    r
+         }
+ 
+-        if self.handle.is_none() {
+-            self.output.finish();
+-            self.receiver.close();
+-            return Ok(Event::Finished);
+-        }
+-
+         Ok(Event::NeedData)
+     }
+ 
+     fn set_id(&mut self, id: NodeIndex) {
+         self.id = id;
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use std::sync::Barrier;
++
++    use databend_common_base::runtime::Thread;
++    use databend_common_expression::DataSchema;
++    use databend_common_expression::FromData;
++    use databend_common_expression::types::UInt64Type;
++    use databend_common_pipeline::core::InputPort;
++    use databend_common_pipeline::core::WakeCallback;
++    use databend_common_pipeline::core::port::connect;
++    use petgraph::stable_graph::NodeIndex;
++
++    use super::*;
++    use crate::servers::flight::v1::network::inbound::ExchangeReceiveChannels;
++    use crate::servers::flight::v1::network::outbound::BlockSender;
++    use crate::servers::flight::v1::network::outbound::create_local_block_senders;
++
++    struct ThreadWake(std::thread::Thread);
++
++    impl WakeCallback for ThreadWake {
++        fn wake(&self, _id: NodeIndex, _worker_id: usize) -> Result<()> {
++            self.0.unpark();
++            Ok(())
++        }
++    }
++
++    fn block_of(value: u64) -> DataBlock {
++        DataBlock::new_from_columns(vec![UInt64Type::from_data(vec![value])])
++    }
++
++    #[test]
++    fn test_hash_send_source_concurrent_send_and_close_drops_no_blocks() -> Result<()> {
++        let schema = Arc::new(DataSchema::empty());
++        for iter in 0..500u64 {
++            let channels = ExchangeReceiveChannels::new(1);
++            let senders = create_local_block_senders(&channels);
++            let receiver = ExchangeQueueReceiver::create(&schema, channels.receivers[0].clone());
++            drop(channels);
++
++            let waker = ExecutorWaker::create();
++            waker.bind(Arc::new(ThreadWake(std::thread::current())));
++            let item = HashSendSource::create_item(0, receiver, waker);
++            let downstream = InputPort::create();
++            // SAFETY: ports are connected before driving the processor.
++            unsafe {
++                connect(&downstream, &item.outputs_port[0]);
++            }
++
++            let barrier = Arc::new(Barrier::new(2));
++            let producer_barrier = barrier.clone();
++            let producer = Thread::spawn(move || {
++                producer_barrier.wait();
++                futures::executor::block_on(async {
++                    senders[0].send_block(block_of(iter)).await.unwrap();
++                    senders[0].send_block(block_of(iter + 1)).await.unwrap();
++                });
++                drop(senders);
++            });
++
++            barrier.wait();
++            let mut total_rows = 0;
++            let mut cause = EventCause::Other;
++            loop {
++                downstream.set_need_data();
++                // SAFETY: ports are connected and this test drives the processor exclusively.
++                match unsafe { item.processor.event(cause)? } {
++                    Event::NeedConsume => {
++                        assert!(downstream.has_data());
++                        total_rows += downstream.pull_data().unwrap()?.num_rows();
++                        cause = EventCause::Output(0);
++                    }
++                    Event::NeedData => {
++                        std::thread::park();
++                        cause = EventCause::Other;
++                    }
++                    Event::Finished => break,
++                    other => panic!("unexpected HashSendSource event: {other:?}"),
++                }
++            }
++            producer.join().unwrap();
++            assert_eq!(total_rows, 2, "dropped block on iteration {iter}");
++        }
++        Ok(())
++    }
++}
+```
+
+**File**: `src/query/service/src/servers/flight/v1/network/inbound/exchange_queue.rs` (modified, +0/-7)
+```diff
+@@ -149,11 +149,6 @@ impl ExchangeQueueReceiver {
+         close_queue(&self.receiver);
+     }
+ 
+-    /// Whether no queued blocks remain and no more can arrive.
+-    pub fn is_closed(&self) -> bool {
+-        self.receiver.is_empty() && self.receiver.is_closed()
+-    }
+-
+     /// Wait for the next block, returning `None` after the queue is drained and closed.
+     pub async fn recv_block(&self) -> Result<Option<DataBlock>, ErrorCode> {
+         match self.receiver.recv().await {
+@@ -280,7 +275,6 @@ mod tests {
+             senders[0].send_block(DataBlock::empty()).await.unwrap();
+             drop(senders);
+ 
+-            assert!(!receiver.is_closed());
+             assert!(
+                 receiver
+                     .recv_block()
+@@ -289,7 +283,6 @@ mod tests {
+                     .unwrap()
+                     .is_some()
+             );
+-            assert!(receiver.is_closed());
+             assert!(
+                 receiver
+                     .recv_block()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #21266** (2026-11-29): docs: separate Harden review results from reviewer models (@bohutang)
-- **PR #21265** (2026-11-29): docs: keep Harden instructions visible in pull requests (@bohutang)
-- **PR #21263** (2026-11-29): refactor(query): retire the global queries executor (@bohutang)
-- **PR #21262** (2026-11-29): docs: add harden review to the pull request template (@bohutang)
-- **PR #21260** (2026-11-29): fix(query): advance the aggregate cursor past the end of a page (@bohutang)
-- **PR #21256** (2026-11-29): feat(query): reuse idle legacy pipeline workers (@bohutang)
+- **PR #21288** (2026-12-02): fix(query): avoid dropping final exchange blocks on close race (@dqhl76)
+- **PR #21287** (2026-12-02): refactor(query): feed lazy prune segments synchronously (@dqhl76)
+- **PR #21284** (closed): chore(deps): bump cookie from 0.18.1 to 0.18.3 in /benchmark (@dependabot[bot])
+- **PR #21283** (closed): chore(deps): bump cookie from 0.18.1 to 0.18.3 (@dependabot[bot])
+- **PR #21279** (2026-12-01): refactor(query): avoid redundant expression tree copies (@KKould)
+- **PR #21278** (2026-12-02): feat(query): capture lineage for nested statements and table clones (@youngsofun)
 
 ---
 
@@ -1813,93 +2135,50 @@ the setting applies to all of them.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. query): unify enable_selector_executor in FilterExecutor
+## X. query): pin partition keys to the session time zone
 
 **RULE**:
-When implementing operations in `src/query/expression/src/filter/filter_executor.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/expression/src/cast_plan.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9e220b43`: query): unify enable_selector_executor in FilterExecutor. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `745305c0`: query): pin partition keys to the session time zone. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/expression/src/filter/filter_executor.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/expression/src/cast_plan.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use crate::utils::filter_helper::FilterHelpers;
-/// How [`FilterExecutor`] evaluates its predicate, chosen by `enable_selector_executor`.
-enum Strategy {
-    /// Short-circuits AND/OR and writes the selected row indexes.
-    Selector {
-        select_expr: Box<SelectExpr>,
-        /// With OR, the selected indexes may be out of row order.
-        has_or: bool,
-        false_selection: Vec<u32>,
-    },
-    /// Evaluates the predicate on every row as a boolean column.
-    Evaluator,
-}
-
-/// Filters a [`DataBlock`] by a predicate. Both strategies fill [`Self::true_selection`].
-    expr: Expr,
-    strategy: Strategy,
-        let strategy = if func_ctx.enable_selector_executor {
-            let (select_expr, has_or) = SelectExprBuilder::new(fn_registry).build(&expr).into();
-            Strategy::Selector {
-                select_expr: Box::new(select_expr),
-                has_or,
-                false_selection: if has_or {
-                    vec![0; max_block_size]
-                } else {
-                    vec![]
-                },
+    /// Whether partition keys can use this cast across sessions. Keep composite
+    /// conversions conservative until their context independence is established.
+    pub(crate) fn is_context_independent(&self, registry: &FunctionRegistry) -> bool {
+        match &self.step {
+            // A NULL cast does not read the function context.
+            CastStep::Identity | CastStep::Null => true,
+            CastStep::Function { call, value_call } => {
+                !registry.is_context_dependent(&call.id)
+                    && !registry.is_context_dependent(&value_call.id)
             }
-            Strategy::Evaluator
-            expr,
-            strategy,
-            true_selection: vec![0; max_block_size],
-        let o
+            CastStep::Nullable(inner)
+            | CastStep::FromNullable(inner)
+            | CastStep::ToNullable(inner) => inner.is_context_independent(registry),
+            CastStep::Chain(steps) => steps
+                .iter()
+                .all(|step| step.is_context_independent(registry)),
+            _ => false,
+        }
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// FilterExecutor is used to filter `DataBlock` by `SelectExpr`.
-    select_expr: SelectExpr,
-    false_selection: Vec<u32>,
-    has_or: bool,
-
-    filter: Expr,
-        let (select_expr, has_or) = SelectExprBuilder::new(fn_registry).build(&expr).into();
-
-        let true_selection = vec![0; max_block_size];
-        let false_selection = if has_or {
-            vec![0; max_block_size]
-            vec![]
-            select_expr,
-            true_selection,
-            false_selection,
-            has_or,
-            filter: expr,
-        if self.func_ctx.enable_selector_executor {
-            debug_assert!(data_block.num_rows() <= self.max_block_size);
-            let origin_count = data_block.num_rows();
-            if self.max_block_size < origin_count {
-                self.incr_max_block_size(origin_count);
-            }
-            let result_count = self.select(&data_block)?;
-            self.take(data_block, origin_count, result_count)
-        } else {
-            let evaluator = Evaluator::new(&data_block, &self.func_ctx, self.fn_registry);
-            let filter = evaluator
-                .run(&self.filter)?
-                .try_downcast::<BooleanType>()
-                .u
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9e220b43` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `745305c0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

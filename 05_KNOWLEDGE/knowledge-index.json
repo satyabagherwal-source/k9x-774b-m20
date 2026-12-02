@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T11:03:13.750Z",
+  "last_updated": "2026-12-02T11:19:24.498Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29012,
+  "total_items": 29017,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218665,8 +218665,8 @@
       "slug": "databendlabs-databend",
       "platform": "github",
       "source_url": "https://github.com/databendlabs/databend",
-      "source_version": "b327d5ad",
-      "content_hash": "09afa7cf16a790ca8c1d34bf72a5655a1f350752e2900b80af87fafa034d59ed",
+      "source_version": "745305c0",
+      "content_hash": "66c85d1845ea129c6289349f24bf38943409991e6837f439d5a979f50411e9f1",
       "dossier_path": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
       "promoted_rules": [
@@ -218769,6 +218769,11 @@
           "number": 11597,
           "title": "restore branch-free runtime bloom check on aarch64",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11766,
+          "title": "pin partition keys to the session time zone",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218776,7 +218781,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T15:11:09.181Z",
+      "verified_at": "2026-12-02T11:19:18.036Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218830,10 +218835,10 @@
       "relative_path": "08_VERIFICATION/databendlabs-databend-verification-protocol-empirical-defect-shield-for-databend.md",
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs/databend",
       "repository": "databendlabs/databend",
-      "source_version": "b327d5ad",
-      "content_hash": "6d4dd3581bec7a858601932e5ef23761008ecdbe79976324a911cfd2b5570b7d",
+      "source_version": "745305c0",
+      "content_hash": "bb82a7a185215af3fb50c4800e0d3c22ed613948a730fae3b099c6eb51ee969c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T15:11:10.205Z"
+      "persisted_at": "2026-12-02T11:19:19.024Z"
     },
     "learn-huggingface-google-t5-t5-small": {
       "learning_id": "learn-huggingface-google-t5-t5-small",
@@ -219415,8 +219420,8 @@
       "slug": "vercel-labs-agent-desktop",
       "platform": "github",
       "source_url": "https://github.com/vercel-labs/agent-desktop",
-      "source_version": "43d839c1",
-      "content_hash": "d600c360f0c5a2421b025b88a05a65c4c5b6773f3a484b0f2300c08c35279dcb",
+      "source_version": "3f4e8f8b",
+      "content_hash": "3a68a8a43386ea7ef8cfb8a8be6b9b6b790141c2e07a6c2b92357b0ddbe9b286",
       "dossier_path": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "promoted_rules": [
@@ -219454,6 +219459,11 @@
           "number": 11110,
           "title": "keep the user's window in front and identify twin refs across platforms",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11765,
+          "title": "report effects that landed as delivered, not as errors",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219461,7 +219471,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T01:13:48.441Z",
+      "verified_at": "2026-12-02T11:19:05.114Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219515,10 +219525,10 @@
       "relative_path": "08_VERIFICATION/vercel-labs-agent-desktop-verification-protocol-empirical-defect-shield-for-verc.md",
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs/agent-desktop",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "43d839c1",
-      "content_hash": "62ea01362d1a90d560632b7ad1ed0d8cff2805889b5500a90ea5fbb41d3832c7",
+      "source_version": "3f4e8f8b",
+      "content_hash": "68a0c1d1901d26a69043c21f8a0cbd1ba33e2c809d58c07fc5fb7d6654f0163f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:13:49.672Z"
+      "persisted_at": "2026-12-02T11:19:06.105Z"
     },
     "learn-github-nginx-kubernetes-ingress": {
       "learning_id": "learn-github-nginx-kubernetes-ingress",
@@ -219693,9 +219703,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs-agent-desktop-learnings",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef7dd2e99a70d7a7ed0dfb236cc63a60cf1885978695721168a38f10538ac0d9",
+      "content_hash": "ebd3b114335a3e68a0832a48444f73b83220659539e4f0bddca4ca7235c57490",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:14:08.592Z"
+      "persisted_at": "2026-12-02T11:19:22.715Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant",
@@ -249527,7 +249537,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
       "source_version": "hf-nvidia-qwen3.8-flash-next-fp4-local",
-      "content_hash": "0dff36f8aadc8e033de32c0c2d336f416a1ea818ee3e052072bb6391911da2ee",
+      "content_hash": "c7fa439a3860c9df153b913f82c61ea1e1815114b19ef54fd712b758f0aea7a8",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md",
       "promoted_rules": [
@@ -249552,7 +249562,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T01:32:22.469Z",
+      "verified_at": "2026-12-02T11:19:02.896Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249569,9 +249579,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Qwen3.8-Flash-Next-FP4-Local Core Invariants",
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
       "source_version": "hf-nvidia-qwen3.8-flash-next-fp4-local",
-      "content_hash": "16d5b9b0af6c6f2d31ccfe971d900bfec455b07892aa8b56f0891c643c53cb54",
+      "content_hash": "78a50a5518ea8b8fde8f0d03c9c1c2bff81bac07c11e82577304094892654230",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T01:32:23.019Z"
+      "persisted_at": "2026-12-02T11:19:03.459Z"
     },
     "learn-github-microsoft-react-native-windows": {
       "learning_id": "learn-github-microsoft-react-native-windows",
@@ -249689,9 +249699,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-qwen3.8-flash-next-fp4-local-learnings Core Invariants",
       "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
       "source_version": "HEAD",
-      "content_hash": "95eb0b2ce264a3d6ad25f4435f3c041f4b02f50d4586307364a31a14556d5250",
+      "content_hash": "291833ffb63f73e3e5f5804d35fbd8c2cf0eb1c94c5e0070e2b7e24911c19858",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T01:32:44.659Z"
+      "persisted_at": "2026-12-02T11:19:23.222Z"
     },
     "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-learnings-cor": {
       "item_id": "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-learnings-cor",
@@ -253124,9 +253134,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for databendlabs-databend-learnings",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "1d3ddd6f76fa10cb75e6a8b32075938ac2e1a8a47320689cfeccd8d57cdb0797",
+      "content_hash": "ff46f3736aa105555bc3ac6f6c907709b7860a8cab4c9781165d3bad8aa4c257",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T15:11:45.752Z"
+      "persisted_at": "2026-12-02T11:19:24.498Z"
     },
     "learn-huggingface-abiray-minimax-h3-image-gguf": {
       "learning_id": "learn-huggingface-abiray-minimax-h3-image-gguf",
@@ -269494,10 +269504,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-databendlabs-databend-architecture-intelligence-databendlabs-databend-core-invar.md",
       "title": "Architecture Intelligence: databendlabs/databend Core Invariants",
       "repository": "databendlabs/databend",
-      "source_version": "99a89e36",
-      "content_hash": "94f190e3f1579f41eb134036dc06c4d39a794980ed8d01ab5e63958b107df9b4",
+      "source_version": "745305c0",
+      "content_hash": "1d932ceac24e9c526086374bbb9f2c010d48a23898c2ebe49bc0587a611013db",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T01:43:02.961Z"
+      "persisted_at": "2026-12-02T11:19:18.802Z"
     },
     "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id": {
       "item_id": "candidate_directive-client-decide-the-reasoning-dialect-by-endpoint-not-by-model-id",
@@ -269543,9 +269553,9 @@
       "title": "Architecture Intelligence: databendlabs-databend-learnings Core Invariants",
       "repository": "databendlabs-databend-learnings",
       "source_version": "HEAD",
-      "content_hash": "d2798a055d3ec0d1d6c996755a50ceb4cc74ba3d0874c59ee8617aeaea8b3d3c",
+      "content_hash": "37d985fa194217f0918a962ec2b6b8a0414c7f144b3bdab8b488faeeaeb320cb",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T05:05:50.658Z"
+      "persisted_at": "2026-12-02T11:19:24.278Z"
     },
     "rule-8792": {
       "learning_id": "rule-8792",
@@ -307289,10 +307299,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-vercel-labs-agent-desktop-architecture-intelligence-vercel-labs-agent-desktop-co.md",
       "title": "Architecture Intelligence: vercel-labs/agent-desktop Core Invariants",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "e8934a5e",
-      "content_hash": "e05d9f33189dadaa91e7aab0b274d64f98d22dd30959ac24507de928b9a0c2d4",
+      "source_version": "3f4e8f8b",
+      "content_hash": "36fd2e9cdab4403c643335ac367970a5bb15237fe96351c436737e07a8aa7275",
       "domain_letter": "G",
-      "persisted_at": "2026-11-19T19:11:56.870Z"
+      "persisted_at": "2026-12-02T11:19:05.889Z"
     },
     "rule-9430": {
       "learning_id": "rule-9430",
@@ -307354,9 +307364,9 @@
       "title": "Architecture Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "0a8962640ab417d8f8c8e7da146a9b909051da39b85832d55672db68b0060531",
+      "content_hash": "bd20a6bfe092843f60ac183baea254a779efb6db7bce5b6a3298a9bf4d6cdf95",
       "domain_letter": "G",
-      "persisted_at": "2026-11-19T19:12:12.664Z"
+      "persisted_at": "2026-12-02T11:19:22.496Z"
     },
     "candidate_directive-cli-clean-up-stale-juicefs-mounts": {
       "item_id": "candidate_directive-cli-clean-up-stale-juicefs-mounts",
@@ -400768,6 +400778,70 @@
       "content_hash": "362bd0815d378c7aa8fbd3793bf2921514a2d5c3e6eb79ed506bade241f3e09f",
       "domain_letter": "K",
       "persisted_at": "2026-12-02T11:03:10.120Z"
+    },
+    "rule-11765": {
+      "learning_id": "rule-11765",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11765,
+      "title": "report effects that landed as delivered, not as errors",
+      "source_url": "https://github.com/vercel-labs/agent-desktop",
+      "source_version": "3f4e8f8b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T11:19:05.114Z"
+    },
+    "candidate_directive-report-effects-that-landed-as-delivered-not-as-errors": {
+      "item_id": "candidate_directive-report-effects-that-landed-as-delivered-not-as-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9TON-report-effects-that-landed-as-delivered-not-as-errors.md",
+      "title": "report effects that landed as delivered, not as errors",
+      "repository": "vercel-labs-agent-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a9124c6d4404c185faa466607a39acc01f6a0cb49eced3be40b178e2c1442425",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T11:19:22.251Z"
+    },
+    "rule-11766": {
+      "learning_id": "rule-11766",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11766,
+      "title": "pin partition keys to the session time zone",
+      "source_url": "https://github.com/databendlabs/databend",
+      "source_version": "745305c0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T11:19:18.036Z"
+    },
+    "candidate_directive-pin-partition-keys-to-the-session-time-zone": {
+      "item_id": "candidate_directive-pin-partition-keys-to-the-session-time-zone",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9QUJ-pin-partition-keys-to-the-session-time-zone.md",
+      "title": "pin partition keys to the session time zone",
+      "repository": "databendlabs/databend",
+      "source_version": "745305c0",
+      "content_hash": "16bd18b88917196e2d9856ca13e00624dee6c799ccf1a154c93805862aaef264",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T11:19:18.575Z"
+    },
+    "candidate_directive-query-pin-partition-keys-to-the-session-time-zone": {
+      "item_id": "candidate_directive-query-pin-partition-keys-to-the-session-time-zone",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-9V2C-query-pin-partition-keys-to-the-session-time-zone.md",
+      "title": "query): pin partition keys to the session time zone",
+      "repository": "databendlabs-databend-learnings",
+      "source_version": "HEAD",
+      "content_hash": "439035872352104fa354aa8e65204faf3789e7cf07a13719251dd03f7fe3ea26",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T11:19:24.039Z"
     }
   },
   "ai-builder-brain": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T11:03:05.571Z",
+  "last_updated": "2026-12-02T11:19:18.313Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2631,14 +2631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-      "content_hash": "0dff36f8aadc8e033de32c0c2d336f416a1ea818ee3e052072bb6391911da2ee",
-      "verified_at": "2026-12-01T01:32:22.774Z",
+      "content_hash": "c7fa439a3860c9df153b913f82c61ea1e1815114b19ef54fd712b758f0aea7a8",
+      "verified_at": "2026-12-02T11:19:03.206Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T01:32:22.774Z"
+      "last_updated": "2026-12-02T11:19:03.206Z"
     },
     "OpenMOSS-Team/MOSS-Image-Base": {
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
@@ -11286,14 +11286,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-databendlabs-databend",
-      "content_hash": "09afa7cf16a790ca8c1d34bf72a5655a1f350752e2900b80af87fafa034d59ed",
-      "verified_at": "2026-12-01T15:11:09.473Z",
+      "content_hash": "66c85d1845ea129c6289349f24bf38943409991e6837f439d5a979f50411e9f1",
+      "verified_at": "2026-12-02T11:19:18.312Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T15:11:09.473Z"
+      "last_updated": "2026-12-02T11:19:18.312Z"
     },
     "atanunq/viu": {
       "repository": "atanunq/viu",
@@ -17511,14 +17511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vercel-labs-agent-desktop",
-      "content_hash": "d600c360f0c5a2421b025b88a05a65c4c5b6773f3a484b0f2300c08c35279dcb",
-      "verified_at": "2026-12-01T01:13:48.807Z",
+      "content_hash": "3a68a8a43386ea7ef8cfb8a8be6b9b6b790141c2e07a6c2b92357b0ddbe9b286",
+      "verified_at": "2026-12-02T11:19:05.395Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T01:13:48.807Z"
+      "last_updated": "2026-12-02T11:19:05.395Z"
     },
     "Efficient-Large-Model/Open-H3-Regenerate-2K": {
       "repository": "Efficient-Large-Model/Open-H3-Regenerate-2K",
