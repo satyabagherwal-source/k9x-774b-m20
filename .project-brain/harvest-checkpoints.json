@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T20:27:21.601Z",
+  "last_updated": "2026-12-02T20:38:21.669Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "16d8b7af84dd6973da713727fb8dfeaf3df2f97496080d5e2b0b9482ccfae082",
-      "verified_at": "2026-12-01T10:08:54.214Z",
+      "content_hash": "ce2b1693856751756f926b00c07f86d660d1e47a2cc7ffd8b4fb4bd68a3bb2d3",
+      "verified_at": "2026-12-02T20:38:10.968Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T10:08:54.214Z"
+      "last_updated": "2026-12-02T20:38:10.968Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
@@ -7581,14 +7581,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apple-foundationdb",
-      "content_hash": "9ba788c4b580eeb30df357f0cae6bf74c8296ab95f7cf7e12a74bf6f9fd9a945",
-      "verified_at": "2026-12-02T00:05:53.687Z",
+      "content_hash": "15198e83e6d3ea5e3cb00e5f15ace64dfe32e2fee3c8cec327d0e6a509acc14e",
+      "verified_at": "2026-12-02T20:38:21.668Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T00:05:53.687Z"
+      "last_updated": "2026-12-02T20:38:21.668Z"
     },
     "kucherenko/jscpd": {
       "repository": "kucherenko/jscpd",

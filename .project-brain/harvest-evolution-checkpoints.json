@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T20:27:29.101Z",
+  "last_updated": "2026-12-02T20:38:31.625Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T16:55:02.370Z",
@@ -8,7 +8,7 @@
       "staged_for_review": 1
     },
     "zvec-ai-zvec-grep-learnings.md": {
-      "processed_at": "2026-12-02T19:46:14.839Z",
+      "processed_at": "2026-12-02T20:38:29.325Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -643,7 +643,7 @@
       "staged_for_review": 0
     },
     "gitoxidelabs-gitoxide-learnings.md": {
-      "processed_at": "2026-12-01T10:09:10.177Z",
+      "processed_at": "2026-12-02T20:38:25.803Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1708,7 +1708,7 @@
       "staged_for_review": 0
     },
     "apple-foundationdb-learnings.md": {
-      "processed_at": "2026-12-02T00:05:58.456Z",
+      "processed_at": "2026-12-02T20:38:27.532Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4273,7 +4273,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 7011,
+  "total_dossiers_evaluated": 7014,
   "total_canonical_promoted": 683,
-  "total_staged_for_review": 5254
+  "total_staged_for_review": 5257
 }

@@ -15448,3 +15448,5 @@
 | `CYCLE-20261202-GX8M` | `2026-12-02T20:16:46.150Z` | `Checkmarx/kics` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11833` | Yes (`ddd4fe22...`) |
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T20:17:19.576Z` | `checkmarx-kics` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6B831FB8` [Domain H] | Yes (`9e1e3259...`) |
 | `CYCLE-20261202-UJJN` | `2026-12-02T20:27:21.587Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`334a6e8c...`) |
+| `CYCLE-20261202-8GLJ` | `2026-12-02T20:38:10.951Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11834` | Yes (`ce2b1693...`) |
+| `CYCLE-20261202-8OUQ` | `2026-12-02T20:38:21.651Z` | `apple/foundationdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11835` | Yes (`15198e83...`) |

@@ -15481,3 +15481,5 @@ Every entry in this ledger must capture:
 | `learn-github-checkmarx-kics` | `https://github.com/Checkmarx/kics` | `2d912d0b` | Multi-dimensional audit evidence | 2026-12-02T20:16:46.155Z |
 | `learn-dom-h-6b831fb8` | `project://checkmarx-kics` | `2d912d0b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md` | 2026-12-02T20:17:19.576Z |
 | `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `48d70ff9` | Multi-dimensional audit evidence | 2026-12-02T20:27:21.592Z |
+| `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `b459e4c2` | Multi-dimensional audit evidence | 2026-12-02T20:38:10.957Z |
+| `learn-github-apple-foundationdb` | `https://github.com/apple/foundationdb` | `25d8e2c0` | Multi-dimensional audit evidence | 2026-12-02T20:38:21.656Z |

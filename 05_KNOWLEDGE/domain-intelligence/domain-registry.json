@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T20:27:28.676Z",
+  "last_updated": "2026-12-02T20:38:30.735Z",
   "total_records": 3179,
   "domains": {
     "A": {
@@ -17203,8 +17203,8 @@
       "title": "Quality & Verification Intelligence: apple/foundationdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-quality-verification-intelligence-apple-foundationdb-core-inv.md",
       "repository": "apple/foundationdb",
-      "content_hash": "74f82d2f68764830fb755ec758907caa6b8334c7cef0c39c84968ca9ace410fb",
-      "created_at": "2026-12-02T00:05:54.363Z"
+      "content_hash": "32a5f4e15e09d1d6a4ab0836c30ee3acc68a1f15c2722a5d8911c447571b580b",
+      "created_at": "2026-12-02T20:38:22.388Z"
     },
     "DOM-F-0C4992D6": {
       "record_id": "DOM-F-0C4992D6",
@@ -17305,8 +17305,8 @@
       "title": "Quality & Verification Intelligence: apple-foundationdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-apple-foundationdb-learnings-quality-verification-intelligence-apple-foundationd.md",
       "repository": "apple-foundationdb-learnings",
-      "content_hash": "b6fbb72b121281a0038a012786e26d63c94c6ecd50ae814cd15326ce6c771dd9",
-      "created_at": "2026-12-02T00:05:59.509Z"
+      "content_hash": "16909650ecac7217db8677b157e6f1834f854a120d592285ff7e3e72427a877b",
+      "created_at": "2026-12-02T20:38:28.700Z"
     },
     "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-baai-bge-large-en-v1-5-core-invariants",
@@ -21569,8 +21569,8 @@
       "title": "Architecture Intelligence: GitoxideLabs/gitoxide Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-architecture-intelligence-gitoxidelabs-gitoxide-core-invar.md",
       "repository": "GitoxideLabs/gitoxide",
-      "content_hash": "beab19ba76cb579536549eefc44dd003f427c214e1f0a8b47ff3f2ff00e0515b",
-      "created_at": "2026-11-28T23:01:16.290Z"
+      "content_hash": "2bd714ad55c8a42fc55eb1c8cefaa98ba79f5eeeb949eb7b33d9be231bbcfda7",
+      "created_at": "2026-12-02T20:38:11.724Z"
     },
     "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-melnixdev-seo-crawl-audit-core-invariants",
@@ -21587,8 +21587,8 @@
       "title": "Architecture Intelligence: gitoxidelabs-gitoxide-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-gitoxidelabs-gitoxide-learnings-architecture-intelligence-gitoxidelabs-gitoxide-.md",
       "repository": "gitoxidelabs-gitoxide-learnings",
-      "content_hash": "0d5077e6f9e2d73d3040249888ce116effab52ef0103f26f0ed3837493c18fe9",
-      "created_at": "2026-11-28T23:01:25.538Z"
+      "content_hash": "64e5dbf7e3e73915dbda2492c83fa517082c4b7608b64b7d2ae1af4a68a6d7d6",
+      "created_at": "2026-12-02T20:38:26.902Z"
     },
     "DOM-J-C5E210D6": {
       "record_id": "DOM-J-C5E210D6",
@@ -53968,8 +53968,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "47da47e8645e60a37f84146c5b4fc0c012145562ede68868c82e54190e321504",
-      "created_at": "2026-12-02T19:46:16.161Z"
+      "content_hash": "cb5f6546e110fe3f5a893a6d734a5e1a29ac0682978a34c1f995ec246ea0f938",
+      "created_at": "2026-12-02T20:38:30.735Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",

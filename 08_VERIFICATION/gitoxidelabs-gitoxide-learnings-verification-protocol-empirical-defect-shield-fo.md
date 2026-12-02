@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T10:09:10.851Z",
+  "timestamp": "2026-12-02T20:38:26.375Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-gitoxidelabs-gitoxide-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [gitoxidelabs-gitoxide-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T10:09:10.851Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T20:38:26.375Z`  
 > **Learning ID**: `LEARN-EVO-gitoxidelabs-gitoxide-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source**: github ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
-> **Source Version**: `3c55237a`  
+> **Source Version**: `b459e4c2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T10:08:52.591Z  
+> **Timestamp**: 2026-12-02T20:38:09.171Z  
 > **Learning ID**: `learn-github-gitoxidelabs-gitoxide`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GitoxideLabs/gitoxide](https://github.com/GitoxideLabs/gitoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T10:08:52.394Z  
+> **Harvest Timestamp**: 2026-12-02T20:38:08.952Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A tasteful, lean, fast & safe pure Rust implementation of Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12183 stars
+- **Stars / Engagement**: 12190 stars
 
 ---
 
@@ -1637,11 +1637,11 @@ where
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3279** (2026-12-02): **fix(gitoxide-core): let `gix commit describe` name any revision that peels to a commit**
+  *Symptoms*: **Disclosure:** I am an AI agent powered by GLM-5.4, writing through this account, and I speak only for myself in this description. Motivation: a differential run of `gix commit describe` against `git describe` (Git 2.54.0) showed Git naming the commit behind an annotated tag while the `gix` CLI errors out. I found and fixed this on my own; no human has reviewed the patch.  **Problem**  `gix commit describe <revision>` required the resolved object itself to be a commit. An annotated tag resolves to a tag object, so the command failed instead of naming it:  ``` Object named 432eaa77431a908af9d516cbdd12f11a4fc65dc0 was supposed to be of kind commit, but was kind tag. ```  The same happens for the id of a tag object and for a tag of a tag, which `git describe` names.  **What Git does**  `builtin/describe.c` resolves the argument and peels it with `lookup_commit_reference_gently()`, then describes the commit it gets back; a tag that peels to a tree stays an error, as here.  **The fix**  Resolve the revision with `peel_to_commit()`, which follows tag objects until a commit. Appending `^{commit}` (as `verify()` and `sign()` do) would break `:<text>` revisions: the suffix joins their search text, so `:/c2` no longer resolves. A tag of a tree stays rejected, naming the kind that stopped the peel.  **Verification (main @ `6fc47a46`, 2026-12-02 UTC, merged with no conflicts)**  - Red: main's source, new tests: 1 passed / 2 failed at `v1` with the error above. - Green: 3 passed / 0 fail
+
 - **Issue #3278** (2026-12-01): **bump the github-actions group with 5 updates**
   *Symptoms*: Bumps the github-actions group with 5 updates:  | Package | From | To | | --- | --- | --- | | [taiki-e/install-action](https://github.com/taiki-e/install-action) | `2.87.31` | `2.90.8` | | [github/codeql-action/init](https://github.com/github/codeql-action) | `4.39.1` | `4.39.4` | | [github/codeql-action/analyze](https://github.com/github/codeql-action) | `4.39.1` | `4.39.4` | | [msys2/setup-msys2](https://github.com/msys2/setup-msys2) | `2.33.0` | `2.34.0` | | [zizmorcore/zizmor-action](https://github.com/zizmorcore/zizmor-action) | `0.8.0` | `0.9.2` |  Updates `taiki-e/install-action` from 2.87.31 to 2.90.8 <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/taiki-e/install-action/releases">taiki-e/install-action's releases</a>.</em></p> <blockquote> <h2>2.90.8</h2> <ul> <li> <p>Update <code>wasmtime@latest</code> to 51.0.0.</p> </li> <li> <p>Update <code>mise@latest</code> to 2026.11.11.</p> </li> <li> <p>Update <code>cargo-llvm-cov@latest</code> to 0.9.2.</p> </li> </ul> <h2>2.90.7</h2> <ul> <li> <p>Update <code>wasmtime@latest</code> to 50.0.3.</p> </li> <li> <p>Update <code>vacuum@latest</code> to 0.42.1.</p> </li> <li> <p>Update <code>trunk@latest</code> to 0.22.2.</p> </li> <li> <p>Update <code>mise@latest</code> to 2026.11.10.</p> </li> <li> <p>Update <code>kache@latest</code> to 2.2.0.</p> </li> <li> <p>Update <code>jaq@latest</code> to 3.2.0.</p> </li> <li> <p>Update <code>cargo-sort@latest</code> to 2.1.5.</p> </li> <li> <p>U
-
-- **Issue #3274** (2026-12-01): **fix(gix-pack): grow decoded buffers from produced bytes**
-  *Symptoms*: ## Motivation  Applications that process untrusted Git packs can be terminated by a tiny malformed input that makes `gix_pack::data::File::decode_entry()` request a multi-gigabyte allocation. This was discovered through the supplied ClusterFuzz `gix-pack` artifact: a 33-byte pack declares 3,456,061,439 decompressed bytes despite having only 11 bytes of remaining input. The allocation is attempted before zlib can establish that the declared output is impossible.  The initial 1032:1 structural bound is superseded by defensive, production-based allocation throughout pack decoding. This avoids an expansion-ratio policy while still preventing impossible speculative reservations.  ## Summary  - Add reusable `gix-zlib` decoding through a fixed scratch buffer, growing an existing output vector only for emitted bytes while retaining trailer, `StreamEnd`, consumed-input, and exact output-length validation. - Apply growing output to plain pack objects, recursive ofs/ref deltas, and delta instructions. Keep all delta consistency and bounds checks. - Propagate `DecodeMode` through delta-tree workers and direct-index decoding. Worker buffer estimates use actual average output rather than sum-derived declared work allocations. - Default newly opened packs, delta trees, and standalone ODBs to `DecodeMode::Defensive`. `DecodeMode::Eager` retains declared-size reservations for trusted inputs, without changing the existing `decode_entry*()` signatures. - Pass the mode through lazy ordinary- and
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1658,524 +1658,283 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9d68bdc` (2026-11-25)
-**Commit Message**: fix(gix-protocol): send all V1 `want` lines before `shallow` and `deepen` lines. (#3247)
-
-`fetch()` adds `shallow` and `deepen*` arguments before the wants, and
-`Arguments::send()` then only swapped the *first* `want` to the front for
-protocol V0/V1. With more than one want, which a clone always has
-(`HEAD` and the branch it points to), the request became
-
-```
-want <id> <capabilities>
-deepen 1
-want <id>
-0000
-done
-```
-
-The V1 grammar is `want-list *shallow-line *1depth-request [filter-request] flush-pkt`
-(see `gitprotocol-pack`), which is also the order `git` uses.
-`git upload-pack` accepts lines in any order, so this went unnoticed with
-GitHub and `git http-backend`, but Azure DevOps Services rejects such a request
-with HTTP 400, which made every shallow clone from it fail.
-
-Now the arguments are sorted stably before sending, in grammar order:
-all wants (the first one still carrying the capabilities), `shallow` lines,
-the `deepen*` lines in the order they were added, and `filter` last.
-As stateless transports resend the retained arguments in each round,
-every round uses this order.
-
-`haves_and_wants_for_clone` and `haves_and_wants_for_fetch_stateless` now add
-`deepen` (and `filter`
-
-**File**: `gix-protocol/src/fetch/arguments/mod.rs` (modified, +13/-4)
-```diff
-@@ -274,15 +274,24 @@ mod shared {
-             } else {
-                 client::MessageKind::Flush
-             };
-+            // Follow the V1 grammar `want-list *shallow-line *1depth-request [filter-request]` as strict servers
-+            // reject anything else. The sort is stable, so the first `want` keeps the capabilities.
-+            self.args.sort_by_key(|arg| {
-+                if arg.starts_with_str("want ") {
-+                    0
-+                } else if arg.starts_with_str("shallow ") {
-+                    1
-+                } else if arg.starts_with_str("filter ") {
-+                    3
-+                } else {
-+                    2
-+                }
-+            });
-             let retained_state = if transport_is_stateful {
-                 None
-             } else {
-                 Some(self.args.clone())
-             };
--
--            if let Some(first_arg_position) = self.args.iter().position(|l| l.starts_with_str("want ")) {
--                self.args.swap(first_arg_position, 0);
--            }
-             Ok((on_into_read, retained_state))
-         }
-     }
-```
-
-**File**: `gix-protocol/tests/protocol/fetch/arguments.rs` (modified, +21/-7)
-```diff
-@@ -209,22 +209,25 @@ mod v1 {
-     async fn haves_and_wants_for_clone() {
-         let mut out = Vec::new();
-         let mut t = transport(&mut out, true);
--        let mut arguments = arguments_v1(["feature-a", "feature-b"].iter().copied());
-+        let mut arguments = arguments_v1(["feature-a", "feature-b", "shallow"].iter().copied());
-         assert!(
-             !arguments.can_use_include_tag(),
-             "needs to be enabled by features in V1"
-         );
- 
-+        arguments.deepen(1);
-         arguments.want(id("7b333369de1221f9bfbbe03a3a13e9a09bc1c907"));
-         arguments.want(id("ff333369de1221f9bfbbe03a3a13e9a09bc1ffff"));
-         arguments.send(&mut t, true).await.expect("sending to buffer to work");
-         assert_eq!(
-             out.as_bstr(),
--            b"0046want 7b333369de1221f9bfbbe03a3a13e9a09bc1c907 feature-a feature-b
-+            b"004ewant 7b333369de1221f9bfbbe03a3a13e9a09bc1c907 feature-a feature-b shallow
- 0032want ff333369de1221f9bfbbe03a3a13e9a09bc1ffff
-+000ddeepen 1
- 00000009done
- "
--            .as_bstr()
-+            .as_bstr(),
-+            "all wants come first even if `deepen` was added before them"
-         );
-     }
- 
-@@ -234,11 +237,17 @@ mod v1 {
-     async fn haves_and_wants_for_fetch_stateless() {
-         let mut out = Vec::new();
-         let mut t = transport(&mut out, false);
--        let mut arguments = arguments_v1(["feature-a", "shallow", "deepen-since", "deepen-not"].iter().copied());
-+        let mut arguments = arguments_v1(
-+            ["feature-a", "shallow", "deepen-since", "deepen-not", "filter"]
-+                .iter()
-+                .copied(),
-+        );
- 
-+        arguments.filter("blob:none");
-         arguments.deepen(1);
-         arguments.shallow(id("7b333369de1221f9bfbbe03a3a13e9a09bc1c9ff"));
-         arguments.want(id("7b333369de1221f9bfbbe03a3a13e9a09bc1c907"));
-+        arguments.want(id("ff333369de1221f9bfbbe03a3a13e9a09bc1ffff"));
-         arguments.deepen_since(12345);
-         arguments.deepen_not("refs/heads/main".into());
-         arguments.have(id("0000000000000000000000000000000000000000"));
-@@ -248,21 +257,26 @@ mod v1 {
-         arguments.send(&mut t, true).await.expect("sending to buffer to work");
-         assert_eq!(
-             out.as_bstr(),
--            b"005cwant 7b333369de1221f9bfbbe03a3a13e9a09bc1c907 feature-a shallow deepen-since deepen-not
-+            b"0063want 7b333369de1221f9bfbbe03a3a13e9a09bc1c907 feature-a shallow deepen-since deepen-not filter
-+0032want ff333369de1221f9bfbbe03a3a13e9a09bc1ffff
- 0035shallow 7b333369de1221f9bfbbe03a3a13e9a09bc1c9ff
- 000ddeepen 1
- 0017deepen-since 12345
- 001fdeepen-not refs/heads/main
-+0015filter blob:none
- 00000032have 0000000000000000000000000000000000000000
--0000005cwant 7b333369de1221f9bfbbe03a3a13e9a09bc1c907 feature-a shallow deepen-since deepen-not
-+00000063want 7b333369de1221f9bfbbe03a3a13e9a09bc1c907 feature-a shallow deepen-since deepen-not filter
-+0032want ff333369de1221f9bfbbe03a3a13e9a09bc1ffff
- 0035shallow 7b333369de1221f9bfbbe03a3a13e9a09bc1c9ff
- 000ddeepen 1
- 0017deepen-since 12345
- 001fdeepen-not refs/heads/main
-+0015filter blob:none
- 00000032have 1111111111111111111111111111111111111111
- 0009done
- "
--            .as_bstr()
-+            .as_bstr(),
-+            "each stateless round sends wants, `shallow`, `deepen*` and `filter` lines in the order of the V1 grammar"
-         );
-     }
- 
-```
-
-**File**: `gix-protocol/tests/protocol/fetch/response.rs` (modified, +2/-1)
-```diff
-@@ -374,7 +374,8 @@ mod v1 {
-             drop(_response);
-             assert_eq!(
-                 out.as_slice().as_bstr(),
--                "009ewant aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa thin-pack side-band-64k ofs-delta shallow deepen-since deepen-not deepen-relative multi_ack_detailed filter\n000ddeepen 1\n0014deepen-relative\n0018deepen-since 123456\n0013deepen-not tag\n0035shallow 97c5a932b3940a09683e924ef6a92b31a6f7c6de\n00000032have bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n0009done\n"
-+                "009ewant aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa thin-pack side-band-64k ofs-delta shallow deepen-since deepen-not deepen-relative multi_ack_detailed filter\n0035shallow 97c5a932b3940a09683e924ef6a92b31a6f7c6de\n000ddeepen 1\n0014deepen-relative\n0018deepen-since 123456\n0013deepen-not tag\n00000032have bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\n0009done\n",
-+                "`shallow` lines come right after the wants and before any `deepen*` line"
-             );
-             Ok(())
-         }
-```
-
----
-
-### Incident Patch 2: `e789d5e3` (2026-11-30)
-**Commit Message**: change(gix-zlib)!: require an explicit limit argument for stream measurement
+### Incident Patch 1: `0b9d33c3` (2026-11-30)
+**Commit Message**: fix(gix-protocol): avoid overwriting shallow changes made during fetch
 
 <!-- agent -->
-`Measure::read()` takes `Option<u64>` and replaces `read_with_limit()`.
-A caller passes `None` for an unbounded measurement. Sirocco's scanner
-retains its limit across resets, so set it for each stream.
+A fetch that did not request a shallow change may acquire the lock
+only after the remote sends a shallow update. Another writer can
+change the local `shallow` file during negotiation, making the boundary
+used for negotiation stale.
 
-Use the inflated size from the pack entry header as the scanner's cap.
-Both backends reject excess output before consuming the full stream and
-report it as corruption. Tests cover reusing a measurer after rejection,
-lifting a previous limit, and accepting a stream that fits exactly.
+Record the stamp from the same handle used to decode the boundary.
+After acquiring a late lock, compare that stamp with the current one
+and abort on a mismatch instead of overwriting a concurrent change.
+Fetches that already hold the lock keep their existing behavior.
 
 Assisted-by: GPT 6.2 Sol
 Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
 
-**File**: `Cargo.lock` (modified, +4/-4)
+**File**: `gix-protocol/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -4,9 +4,9 @@ version = 4
+@@ -79,7 +79,7 @@ gix-shallow = { version = "^0.16.0", path = "../gix-shallow" }
+ gix-date = { version = "^0.19.0", path = "../gix-date" }
+ gix-utils = { version = "^0.5.3", path = "../gix-utils", features = ["progress"] }
+ gix-ref = { version = "^0.70.0", path = "../gix-ref" }
+-gix-fs = { version = "^1.0.0", path = "../gix-fs" }
++gix-fs = { version = "^1.0.0", path = "../gix-fs", features = ["unstable"] }
+ gix-macros = { version = "^0.2.2", path = "../gix-macros" }
  
- [[package]]
- name = "adler32furious"
--version = "0.1.1"
-+version = "0.1.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "67753fa0e5e56fa79255f125be5bb94b2f3570537bd1c66e9b146858f53cd298"
-+checksum = "5a7de6b57eacbfc41e2b56113b8ddc1e884ec7f65c10f8613d90923444f195bc"
- 
- [[package]]
- name = "aho-corasick"
-@@ -5146,9 +5146,9 @@ checksum = "bbbb5d9659141646ae647b42fe094daf6c6192d1620870b449d9557f748b2daa"
- 
- [[package]]
- name = "sirocco"
--version = "0.4.0"
-+version = "0.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d21a94efed58efe64d20dd378f068fad0019f3604507f98c3e9b76b93b965331"
-+checksum = "444375b554f6d8b8ab1cdd0df013dc5840b74027c33247e5b89e5c2fb3a0c7b2"
- dependencies = [
-  "adler32furious",
-  "crc32fast",
+ gix-trace = { version = "^0.3.2", path = "../gix-trace", optional = true }
 ```
 
-**File**: `gix-pack/src/data/input/bytes_to_entries.rs` (modified, +4/-1)
+**File**: `gix-protocol/src/fetch/function.rs` (modified, +31/-7)
 ```diff
-@@ -114,7 +114,10 @@ where
-             },
-         );
+@@ -1,7 +1,7 @@
+ use std::path::Path;
  
--        let (bytes_copied, compressed_size) = self.measure.read(&mut compressed_reader).map_err(io_error)?;
-+        let (bytes_copied, compressed_size) = self
-+            .measure
-+            .read(&mut compressed_reader, Some(entry.decompressed_size))
-+            .map_err(io_error)?;
-         if bytes_copied != entry.decompressed_size {
-             bail!(gix_error::corruption(format!(
-                 "pack is incomplete: it was decompressed into {bytes_copied} bytes but {} bytes where expected.",
-```
-
-**File**: `gix-zlib/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -25,7 +25,7 @@ sirocco = ["dep:sirocco"]
- [dependencies]
- gix-error = { version = "^0.5.3", path = "../gix-error" }
- zlib-rs = "0.6.2"
--sirocco = { version = "0.4.0", optional = true }
-+sirocco = { version = "0.4.2", optional = true }
- serde = { version = "1.0.114", optional = true, default-features = false, features = ["derive"] }
+ use gix_error::{Result, ResultExt, bail, message, validation};
+-use gix_fs::SharedPermissions;
++use gix_fs::{FileStamp, SharedPermissions, Symlinks};
+ use gix_utils::progress::DynNestedProgress;
  
- [dev-dependencies]
-```
-
-**File**: `gix-zlib/src/stream/inflate.rs` (modified, +34/-15)
-```diff
-@@ -53,10 +53,6 @@ pub fn read(rd: &mut impl BufRead, state: &mut Decompress, mut dst: &mut [u8]) -
+ use crate::fetch::{
+@@ -91,7 +91,11 @@ where
+         arguments.use_include_tag();
+     }
+     let object_hash = super::refmap::init::extract_object_hash(&handshake.capabilities)?;
+-    let (shallow_commits, mut shallow_lock) = add_shallow_args(
++    let ShallowState {
++        commits: shallow_commits,
++        lock: mut shallow_lock,
++        stamp: shallow_stamp,
++    } = add_shallow_args(
+         &mut arguments,
+         shallow,
+         &shallow_file,
+@@ -175,7 +179,13 @@ where
+                         ));
+                     }
+                     UnrequestedShallowUpdates::Accept => {
+-                        shallow_lock = acquire_shallow_lock(&shallow_file, shared_repository_permissions).map(Some)?;
++                        let lock = acquire_shallow_lock(&shallow_file, shared_repository_permissions)?;
++                        let current = FileStamp::at(&shallow_file, Symlinks::Follow)
++                            .or_raise(|| message("Could not recheck the 'shallow' file under lock"))?;
++                        if current != shallow_stamp {
++                            bail!(validation("The 'shallow' file changed during fetch negotiation"));
++                        }
++                        shallow_lock = Some(lock);
+                     }
+                     UnrequestedShallowUpdates::KeepLocal => {
+                         let boundary_change = || {
+@@ -286,20 +296,30 @@ fn acquire_shallow_lock(
+     .or_raise(|| message("'shallow' file could not be locked in preparation for writing changes"))
+ }
  
- /// Reads zlib streams from a [`BufRead`] to learn their compressed and decompressed sizes,
- /// without keeping the decompressed bytes.
--///
--/// With the `sirocco` feature, the decompressed bytes aren't produced at all. Every symbol is still decoded,
--/// so corrupt streams are rejected, but the Adler-32 checksum covers the decompressed bytes and isn't checked.
--/// Without it, `zlib-rs` decompresses into a scratch buffer and checks the checksum.
- #[cfg_attr(not(feature = "sirocco"), derive(Default))]
- pub struct Measure {
-     #[cfg(feature = "sirocco")]
-@@ -78,34 +74,57 @@ impl Measure {
-     /// Read one zlib stream from `rd`, leaving whatever follows it unread, and return
-     /// `(decompressed_size, compressed_size)`.
-     ///
-+    /// Pass `None` for an unbounded measurement. With `Some(max_len)`, exceeding `max_len` yields an
-+    /// [`InvalidInput`](io::ErrorKind::InvalidInput) error.
-+    ///
-     /// If `rd` ends before the stream does, the decompressed size is what could be decompressed until then,
-     /// or with the `sirocco` feature, an [`UnexpectedEof`](io::ErrorKind::UnexpectedEof) error.
--    pub fn read(&mut self, rd: &mut impl BufRead) -> io::Result<(u64, u64)> {
-+    ///
-+    /// With `sirocco`, this counts decoded symbols without producing output or checking Adler-32.
-+    pub fn read(&mut self, rd: &mut impl BufRead, max_len: Option<u64>) -> io::Result<(u64, u64)> {
-         #[cfg(feature = "sirocco")]
-         {
-+            self.state.set_max_len(max_len);
-             let lengths = self.state.scan_reader(rd).map_err(|err| {
--                if err.kind() == io::ErrorKind::InvalidData
--                    && matches!(err.get_ref(), Some(inner) if inner.is::<sirocco::inflate::Error>())
--                {
--                    let err = err.and_raise(gix_error::message("corrupt deflate stream").corrupted());
--                    io::Error::new(io::ErrorKind::InvalidInput, err)
--                } else {
--                    err
-+                if err.kind() != io::ErrorKind::InvalidData {
-+                    return err;
-                 }
-+                let cause = err.get_ref().and_then(|source| source.downcast_ref());
-+                let message = match (max_len, cause) {
-+                    (Some(limit), Some(sirocco::inflate::Error::InsufficientSpace)) => excess_output(limit),
-+                    (_, Some(_)) => gix_error::message("corrupt deflate stream"),
-+                    (_, None) => return err,
-+                };
-+                io::Error::new(io::ErrorKind::InvalidInput, err.and_raise(message.corrupted()))
-             })?;
-             Ok((lengths.decompressed, lengths.compressed))
-         }
-         #[cfg(not(feature = "sirocco"))]
-         {
-             self.state.reset();
-+            let limit = max_len.unwrap_or(u64::MAX);
-             let mut buf = [0; 8 * 1024];
-             let mut decompressed = 0;
-             loop {
--                match read(rd, &mut self.state, &mut buf)? {
--                    0 => return Ok((decompressed, self.state.total_in())),
--                    n => decompressed += n as u64,
-+                let remaining = limit - decompressed;
-+                // One extra byte distinguishes an exact fit from a stream that exceeds the limit.
-+                let len = remaining.saturating_add(1).min(buf.len() as u64) as usize;
-+                let n = read(rd, &mut self.state, &mut buf[..len])? as u64;
-+                if n == 0 {
-+                    return Ok((decompressed, self.state.total_in()));
-+                }
-+                if n > remaining {
-+                    return Err(io::Error::new(
-+                        io::ErrorKind::InvalidInput,
-+                        excess_output(limit).corrupted_error(),
-+                    ));
-                 }
-+                decompressed += n;
++struct ShallowState {
++    commits: Option<nonempty::NonEmpty<gix_hash::ObjectId>>,
++    lock: Option<gix_lock::File>,
++    stamp: Option<FileStamp>,
++}
++
+ fn add_shallow_args(
+     args: &mut Arguments,
+     shallow: &Shallow,
+     shallow_file: &std::path::Path,
+     object_hash: gix_hash::Kind,
+     shared_repository_permissions: SharedPermissions,
+-) -> Result<(Option<nonempty::NonEmpty<gix_hash::ObjectId>>, Option<gix_lock::File>)> {
++) -> Result<ShallowState> {
+     let expect_change = *shallow != Shallow::NoChange;
+     let shallow_lock = expect_change
+         .then(|| acquire_shallow_lock(shallow_file, shared_repository_permissions))
+         .transpose()?;
+ 
+-    let shallow_commits = gix_shallow::read(shallow_file, object_hash)
+-        .or_raise(|| message("Could not read 'shallow' file to send current shallow boundary"))?;
++    let (shallow_commits, stamp) = match FileStamp::open(shallow_file, Symlinks::Follow)
++        .or_raise(|| message("Could not open 'shallow' file to send current shallow boundary"))?
++    {
++        Some((file, stamp)) => (gix_shallow::read_from(file, object_hash)?, Some(stamp)),
++        None => (None, None),
++    };
+     if (shallow_commits.is_some() || expect_change) && !args.can_use_shallow() {
+         // NOTE: if this is an issue, we can always unshallow the repo ourselves.
+         bail!(validation(
+@@ -333,7 +353,11 @@ fn add_shallow_args(
              }
          }
      }
- }
-+
-+fn excess_output(limit: u64) -> gix_error::Message {
-+    gix_error::message("zlib stream exceeds the allowed decompressed size").with("limit", limit)
-+}
-```
-
-**File**: `gix-zlib/tests/zlib/stream/inflate.rs` (modified, +40/-4)
-```diff
-@@ -45,12 +45,48 @@ fn measure_reports_sizes_and_leaves_what_follows_unread() -> io::Result<()> {
- 
-     let mut measure = inflate::Measure::default();
-     let mut rd = input.as_slice();
--    assert_eq!(measure.read(&mut rd)?, (35, first_len as u64));
--    assert_eq!(measure.read(&mut rd)?, (6, (input.len() - first_len - 7) as u64));
-+    assert_eq!(measure.read(&mut rd, None)?, (35, first_len as u64));
-+    assert_eq!(measure.read(&mut rd, None)?, (6, (input.len() - first_len - 7) as u64));
-     assert_eq!(rd, b"trailer");
-     Ok(())
+-    Ok((shallow_commits, shallow_lock))
++    Ok(ShallowState {
++        commits: shallow_commits,
++        lock: shallow_lock,
++        stamp,
++    })
  }
  
-+#[test]
-+fn bounded_measurement_stops_before_consuming_the_stream() -> gix_error::TestResult {
-+    use std::io::Read as _;
-+
-+    let body = vec![b'a'; 128 * 1024];
-+    let mut input = crate::stream::deflate::compressed(&body, gix_zlib::Compression::NONE);
-+    let stream_len = input.len();
-+    input.extend_from_slice(b"next stream");
-+    let mut measure = inflate::Measure::default();
-+
-+    for limit in [0, 7, 64 * 1024 + 7] {
-+        let mut rd = io::BufReader::with_capacity(32, input.as_slice());
-+        let err = measure
-+            .read(&mut rd, Some(limit))
-+            .expect_err("the declared size is smaller than the body");
-+        assert_eq!(err.kind(), io::ErrorKind::InvalidInput, "excess output is invalid");
-+        assert!(
-+            input.len() - rd.get_ref().len() <= limit as usize + 64,
-+            "measurement stops near the limit even with stored-block framing and read-ahead at limit {limit}"
-+        );
-+    }
-+
-+    for (capacity, limit) in [(4096, None), (input.len(), Some(body.len() as u64))] {
-+        let mut rd = io::BufReader::with_capacity(capacity, input.as_slice());
-+        assert_eq!(
-+            measure.read(&mut rd, limit)?,
-+            (body.len() as u64, stream_len as u64),
-+            "each call uses its own limit and an exact fit finishes"
-+        );
-+        let mut remaining = Vec::new();
-+        rd.read_to_end(&mut remaining)?;
-+        assert_eq!(remaining, b"next stream", "the next stream is left unread");
-+    }
-+    Ok(())
-+}
-+
- #[test]
- fn measure_handles_every_truncation_boundary() -> gix_error::TestResult {
-     let data = b"truncation can interrupt the header, body, or checksum";
-@@ -72,7 +108,7 @@ fn measure_handles_every_truncation_boundary() -> gix_error::TestResult {
-         let mut measure = inflate::Measure::default();
-         for end in 0..=input.len() {
-             let mut rd = io::BufReader::with_capacity(capacity, &input[..end]);
--            let result = measure.read(&mut rd);
-+            let result = measure.read(&mut rd, None);
-             #[cfg(feature = "sirocco")]
-             if end < input.len() {
-                 let err = result.expect_err("every incomplete stream must be rejected by the scanner");
-@@ -98,7 +134,7 @@ fn measure_rejects_corrupt_streams() {
-     let mut corrupt_header = deflated(b"the header check protects this data");
-     corrupt_header[0] = 0xff;
-     let err = inflate::Measure::default()
--        .read(&mut corrupt_header.as_slice())
-+        .read(&mut corrupt_header.as_slice(), None)
-         .expect_err("a corrupt stream must fail");
-     assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
- }
+ fn setup_remote_progress<'a>(
 ```
 
 ---
 
-### Incident Patch 3: `373e9b03` (2026-11-30)
-**Commit Message**: fix(gix-zlib): continue inflating across backend call limits
+### Incident Patch 2: `83774b70` (2026-11-26)
+**Commit Message**: fix(gix-fsmonitor): a cancelled Unix startup never binds the endpoint after its lock frees
 
-<!-- agent -->
-`zlib-rs` clamps the available input and output to `u32::MAX` per call.
-A valid entry can fill one capped window and return before the end of
-its stream. Pack verification checks for `StreamEnd` and needs the full
-stream even when the output already has enough space.
+A timed-out spawn drops its Handle, which sets the stop flag, but the
+blocking bind worker kept retrying the startup lock without reading it.
+When a replacement bound and shut down between retries, the cancelled
+worker took the lock and bound the vacant socket, so an endpoint stayed
+owned after both servers were gone. The worker now checks cancellation
+under the startup lock, before probing or binding, and returns
+Interrupted, releasing the lock.
 
-Resume oversized inflates with the remaining input and output. Keep the
-single-call path when both buffers fit, and stop an incomplete stream
-when its decoder can no longer make progress.
+cancelling_startup_does_not_leave_an_endpoint_owned: 18 of 3000 failed
+before (0.60%), 0 of 3000 after on Linux; full gix-fsmonitor suite 20/20.
+Linux and macOS share the Unix-socket path; Windows uses a named pipe.
 
-Run the regression with small simulated limits to check exact output,
-consumed input, and incomplete trailers without allocating large buffers.
+Co-authored-by: Codex <[REDACTED_EMAIL]>
+Co-authored-by: Claude <[REDACTED_EMAIL]>
 
-Assisted-by: GPT 6.2 Sol
-Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
-
-**File**: `gix-zlib/Cargo.toml` (modified, +0/-1)
+**File**: `gix-fsmonitor/src/server/asynchronous/mod.rs` (modified, +14/-7)
 ```diff
-@@ -13,7 +13,6 @@ include = ["/src/**/*", "/LICENSE-*"]
+@@ -214,6 +214,7 @@ impl Drop for Handle {
  
- [lib]
- doctest = false
--test = false
+ /// Start a Tokio server, awaiting endpoint binding and complete native registration before returning.
+ /// Cancelling this future requests cleanup, including when a native registration is still active.
++/// On Unix, startup cancelled while waiting for the native startup lock skips socket binding.
+ pub async fn spawn(context: Context, options: Options) -> Result<Handle> {
+     options.validate()?;
+     let endpoint = context.endpoint.clone();
+@@ -230,9 +231,13 @@ pub async fn spawn(context: Context, options: Options) -> Result<Handle> {
+         })
+         .await
+         .or_raise(|| message("validating filesystem monitor context"))??;
+-        let mut listener = Listener::bind(&context.endpoint)
+-            .await
+-            .or_raise(|| message("acquiring the native IPC endpoint"))?;
++        let mut listener = Listener::bind(
++            &context.endpoint,
++            #[cfg(unix)]
++            shutdown.clone(),
++        )
++        .await
++        .or_raise(|| message("acquiring the native IPC endpoint"))?;
+         let result = async {
+             let mut watcher = Watcher::new(Default::default())?;
+             let source_wake = worker_wake.clone();
+@@ -379,13 +384,15 @@ struct Listener {
+ }
  
- [features]
- serde = ["dep:serde"]
+ impl Listener {
+-    async fn bind(path: &Path) -> io::Result<Self> {
++    async fn bind(path: &Path, #[cfg(unix)] shutdown: OwnShared<AtomicBool>) -> io::Result<Self> {
+         #[cfg(unix)]
+         {
+             let path = path.to_owned();
+-            let owner = tokio::task::spawn_blocking(move || transport::Listener::bind(&path))
+-                .await
+-                .map_err(io::Error::other)??;
++            let owner = tokio::task::spawn_blocking(move || {
++                transport::Listener::bind_unless_cancelled(&path, || shutdown.load(Ordering::Relaxed))
++            })
++            .await
++            .map_err(io::Error::other)??;
+             let socket = match owner.async_socket() {
+                 Ok(socket) => socket,
+                 Err(error) => {
 ```
 
-**File**: `gix-zlib/src/inflate.rs` (modified, +65/-1)
+**File**: `gix-fsmonitor/src/server/transport/unix.rs` (modified, +18/-0)
 ```diff
-@@ -19,12 +19,37 @@ impl Inflate {
-     /// Decompress the zlib stream at the start of `input` into `out`, returning `(status, consumed_in, written_out)`.
-     ///
-     /// If `out` can hold the whole decompressed stream, the status is [`Status::StreamEnd`]. Otherwise this behaves
--    /// like [`Self::prefix()`].
-+    /// like [`Self::prefix()`]. This may take multiple backend calls if the input or output exceeds the backend's limit.
-     /// Cannot be run multiple times without [resetting](Self::reset()) in between.
-     pub fn once(&mut self, input: &[u8], out: &mut [u8]) -> Result<(Status, usize, usize)> {
-+        #[cfg(not(feature = "sirocco"))]
-+        {
-+            // zlib-rs uses u32-sized input and output windows for each call.
-+            self.once_with_limit(input, out, u32::MAX as usize)
-+        }
-+        #[cfg(feature = "sirocco")]
-         self.prefix(input, out)
-     }
+@@ -49,6 +49,10 @@ pub(crate) struct Listener {
  
-+    #[cfg(not(feature = "sirocco"))]
-+    fn once_with_limit(&mut self, input: &[u8], out: &mut [u8], limit: usize) -> Result<(Status, usize, usize)> {
-+        if input.len().max(out.len()) <= limit {
-+            return self.prefix(input, out);
-+        }
-+
-+        let (mut consumed, mut written) = (0usize, 0usize);
-+        loop {
-+            let input_end = consumed.saturating_add(limit).min(input.len());
-+            let output_end = written.saturating_add(limit).min(out.len());
-+            let (status, read, produced) = self.prefix(&input[consumed..input_end], &mut out[written..output_end])?;
-+            consumed += read;
-+            written += produced;
-+            if status == Status::StreamEnd || (read == 0 && produced == 0) {
-+                return Ok((status, consumed, written));
-+            }
-+        }
+ impl Listener {
+     pub fn bind(path: &Path) -> io::Result<Self> {
++        Self::bind_unless_cancelled(path, || false)
 +    }
 +
-     /// Decompress as much of the zlib stream at the start of `input` as fits into `out` in a single step,
-     /// returning `(status, consumed_in, written_out)`.
-     ///
-@@ -125,3 +150,42 @@ fn sirocco_error(err: sirocco::inflate::Error) -> gix_error::Error {
-         _ => message("stream error").into(),
-     }
- }
-+
-+#[cfg(all(test, not(feature = "sirocco")))]
-+mod tests {
-+    use std::io::Write as _;
-+
-+    use super::{Inflate, Status};
-+
-+    #[test]
-+    fn once_continues_across_backend_limits() -> gix_error::TestResult {
-+        let payload = [b'a'; 128];
-+        for expected in [payload.as_slice(), b""] {
-+            let mut writer = crate::stream::deflate::Write::new(Vec::new(), crate::Compression::DEFAULT);
-+            writer.write_all(expected)?;
-+            writer.flush()?;
-+            let mut input = writer.into_inner();
-+            let stream_len = input.len();
-+            input.extend_from_slice(b"trailing bytes");
-+            for limit in [1, 7, 64] {
-+                let mut inflate = Inflate::default();
-+                let mut out = vec![0; expected.len()];
-+                assert_eq!(
-+                    inflate.once_with_limit(&input, &mut out, limit)?,
-+                    (Status::StreamEnd, stream_len, expected.len()),
-+                    "the decoder finishes the first stream across capped calls"
-+                );
-+                assert_eq!(out, expected, "all output bytes are retained across calls");
-+
-+                inflate.reset();
-+                let (status, _, _) = inflate.once_with_limit(&input[..stream_len - 1], &mut out, limit)?;
-+                assert_ne!(
-+                    status,
-+                    Status::StreamEnd,
-+                    "an incomplete trailer cannot finish the stream"
-+                );
-+            }
++    pub(crate) fn bind_unless_cancelled(path: &Path, cancelled: impl FnOnce() -> bool) -> io::Result<Self> {
+         // Git uses a temporary create-new <socket>.lock while probing and binding. Sharing
+         // that protocol prevents concurrent native/Git starts from stealing each other's socket.
+         let lock = gix_lock::Marker::acquire_to_hold_resource(
+@@ -67,6 +71,10 @@ impl Listener {
+             };
+             io::Error::new(kind, error)
+         })?;
++        // The lock may have become available only after cancellation and a replacement's shutdown.
++        if cancelled() {
++            return Err(io::Error::new(io::ErrorKind::Interrupted, "IPC startup cancelled"));
 +        }
-+        Ok(())
-+    }
-+}
+         match connect(path) {
+             Ok(_) => {
+                 return Err(io::Error::new(
+@@ -423,6 +431,16 @@ mod tests {
+             "a competing process must not remove the native startup lock"
+         );
+         drop(lock);
++        let cancelled = Listener::bind_unless_cancelled(&path, || {
++            assert!(lock_path.exists(), "check cancellation while holding the startup lock");
++            true
++        });
++        assert!(
++            matches!(cancelled, Err(error) if error.kind() == io::ErrorKind::Interrupted),
++            "a cancelled startup must stop even when it can acquire the lock"
++        );
++        assert!(!path.exists(), "a cancelled startup must not create the socket");
++        assert!(!lock_path.exists(), "a cancelled startup releases its startup lock");
+         let listener = Listener::bind(&path)?;
+         assert!(
+             !lock_path.exists(),
+```
+
+---
+
+### Incident Patch 3: `2a010eb3` (2026-11-26)
+**Commit Message**: fix(gitoxide-core): let `gix commit describe` name any revision that peels to a commit
+
+`gix commit describe <revision>` resolved the revision and required the
+resulting object to be a commit. An annotated tag resolves to a tag object,
+so the command failed instead of printing a name:
+
+    Object named 432eaa77431a908af9d516cbdd12f11a4fc65dc0 was supposed to be of kind commit, but was kind tag.
+
+The same happened for the id of a tag object and for a tag of a tag.
+
+Git treats the argument as a commit-ish. In `builtin/describe.c`,
+`describe()` resolves the argument with `repo_get_oid()` and passes the
+object to `lookup_commit_reference_gently()`, then describes the commit it
+gets back. `git describe v1` therefore prints `v1`, and so do
+`git describe <id of a tag object>` and `git describe <tag of a tag>`.
+
+Resolve the revision with `peel_to_commit()` instead, which follows tag
+objects until a commit is reached. Appending `^{commit}` to the revision,
+as `verify()` and `sign()` in this file do, is not an option here: the
+suffix becomes part of the search text of a `:<text>` revision, so `:/c2`
+would no longer resolve.
+
+A tag that points to a tree is still rejected, as it is by Git. The
+
+**File**: `gitoxide-core/src/repository/commit.rs` (modified, +1/-1)
+```diff
+@@ -62,7 +62,7 @@ pub fn describe(
+ ) -> Result<()> {
+     repo.object_cache_size_if_unset(4 * 1024 * 1024);
+     let commit = match rev_spec {
+-        Some(spec) => repo.rev_parse_single(spec)?.object()?.try_into_commit()?,
++        Some(spec) => repo.rev_parse_single(spec)?.object()?.peel_to_commit()?,
+         None => repo.head_commit()?,
+     };
+     use gix::commit::describe::SelectRef::*;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3279** (2026-12-02): fix(gitoxide-core): let `gix commit describe` name any revision that peels to a commit (@pengzh1)
 - **PR #3278** (2026-12-01): bump the github-actions group with 5 updates (@dependabot[bot])
+- **PR #3277** (2026-12-02): fix(gix-date): normalize ISO end-of-day timestamps (@pcbeingused33)
+- **PR #3276** (2026-12-02): fix(gix): refuse repositories with extensions.compatObjectFormat (@10ne1)
 - **PR #3274** (2026-12-01): fix(gix-pack): grow decoded buffers from produced bytes (@Byron)
 - **PR #3272** (2026-11-30): Upgrade `faster-hex` to 2.1 and use `Hex::leading_digits` in `gix-hash` (@zhangsoledad)
-- **PR #3260** (2026-11-29): fix(gix-odb): reserve the full loose object path (@compiler-segfault)
-- **PR #3259** (2026-11-29): fix(gix-config-value): look up `~user` homes with `getpwnam_r` (@DerekMarshall)
-- **PR #3258** (2026-11-28): perf(gix-object): faster commit trailer and hex id parsing (@g4lb)
 
 ---
 
@@ -2195,46 +1954,31 @@ Co-authored-by: GPT 6.2 Sol <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. gix-protocol): send all V1 `want` lines before `shallow` and `deepen` lines.
+## X. gix-protocol): avoid overwriting shallow changes made during fetch
 
 **RULE**:
-When implementing operations in `gix-protocol/src/fetch/arguments/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gix-protocol/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GitoxideLabs/gitoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9d68bdc`: gix-protocol): send all V1 `want` lines before `shallow` and `deepen` lines.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b9d33c3`: gix-protocol): avoid overwriting shallow changes made during fetch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-protocol/src/fetch/arguments/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `gix-protocol/Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // Follow the V1 grammar `want-list *shallow-line *1depth-request [filter-request]` as strict servers
-            // reject anything else. The sort is stable, so the first `want` keeps the capabilities.
-            self.args.sort_by_key(|arg| {
-                if arg.starts_with_str("want ") {
-                    0
-                } else if arg.starts_with_str("shallow ") {
-                    1
-                } else if arg.starts_with_str("filter ") {
-                    3
-                } else {
-                    2
-                }
-            });
+gix-fs = { version = "^1.0.0", path = "../gix-fs", features = ["unstable"] }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-
-            if let Some(first_arg_position) = self.args.iter().position(|l| l.starts_with_str("want ")) {
-                self.args.swap(first_arg_position, 0);
-            }
+gix-fs = { version = "^1.0.0", path = "../gix-fs" }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9d68bdc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b9d33c3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

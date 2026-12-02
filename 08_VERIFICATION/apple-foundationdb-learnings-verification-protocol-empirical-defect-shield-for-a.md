@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T00:05:59.005Z",
+  "timestamp": "2026-12-02T20:38:28.172Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apple-foundationdb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apple-foundationdb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T00:05:59.005Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T20:38:28.172Z`  
 > **Learning ID**: `LEARN-EVO-apple-foundationdb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source**: github ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
-> **Source Version**: `fb585669`  
+> **Source Version**: `25d8e2c0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T00:05:52.053Z  
+> **Timestamp**: 2026-12-02T20:38:19.880Z  
 > **Learning ID**: `learn-github-apple-foundationdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apple-foundationdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apple/foundationdb](https://github.com/apple/foundationdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T00:05:52.046Z  
+> **Harvest Timestamp**: 2026-12-02T20:38:19.873Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: FoundationDB - the open source, distributed, transactional key-value store
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 16887 stars
+- **Stars / Engagement**: 16891 stars
 
 ---
 
@@ -1975,31 +1975,219 @@ constexpr std::string_view to_string(WaitState st) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fb585669` (2026-12-01)
-**Commit Message**: Fix key selector offset overflow (#14679)
+### Incident Patch 1: `25d8e2c0` (2026-12-02)
+**Commit Message**: Merge pull request #14680 from tclinkenbeard-oai/dev/tclinkenbeard/tlog-rejoin-validated-20261127
 
-* Fix key selector offset overflow
+Stop TLog rejoin when the shared TLog terminates
 
-* Add extreme-offset selector simulation regression
+**File**: `fdbserver/tlog/TLogServer.cpp` (modified, +60/-26)
+```diff
+@@ -3063,16 +3063,18 @@ Future<Void> initPersistentState(TLogData* self, Reference<LogData> logData) {
+ 	co_await self->persistentData->commit();
+ }
+ 
+-// send stopped promise instead of LogData* to avoid reference cycles
+-Future<Void> rejoinClusterController(TLogData* self,
++// LogData::removed can outlive the shared TLog. Own the state needed across suspension points.
++Future<Void> rejoinClusterController(Reference<AsyncVar<ServerDBInfo> const> dbInfo,
++                                     UID tlogDataId,
++                                     Future<Void> terminated,
+                                      TLogInterface tli,
+                                      DBRecoveryCount recoveryCount,
+                                      Promise<Void> stoppedPromise,
+                                      Future<Void> registerWithCC,
+                                      bool isPrimary) {
+ 	LifetimeToken lastMasterLifetime;
+-	while (true) {
+-		auto const& inf = self->dbInfo->get();
++	while (!terminated.isReady()) {
++		auto const& inf = dbInfo->get();
+ 		bool isDisplaced =
+ 		    std::find(inf.priorCommittedLogServers.begin(), inf.priorCommittedLogServers.end(), tli.id()) ==
+ 		    inf.priorCommittedLogServers.end();
+@@ -3094,48 +3096,49 @@ Future<Void> rejoinClusterController(TLogData* self,
+ 			    .detail("LogSysConf", describe(inf.logSystemConfig.tLogs))
+ 			    .detail("PriorLogs", describe(inf.priorCommittedLogServers))
+ 			    .detail("OldLogGens", inf.logSystemConfig.oldTLogs.size());
+-			if (buggify())
+-				co_await delay(SERVER_KNOBS->BUGGIFY_WORKER_REMOVED_MAX_LAG * deterministicRandom()->random01());
++			if (buggify()) {
++				co_await race(delay(SERVER_KNOBS->BUGGIFY_WORKER_REMOVED_MAX_LAG * deterministicRandom()->random01()),
++				              terminated);
++			}
+ 			throw worker_removed();
+ 		} else if (inf.recoveryCount > recoveryCount && stoppedPromise.canBeSet()) {
+ 			CODE_PROBE(true, "Stopping tlog because new dbinfo has a higher recovery count");
+-			TraceEvent("StoppingTLog", self->dbgid)
++			TraceEvent("StoppingTLog", tlogDataId)
+ 			    .detail("LogId", tli.id())
+ 			    .detail("NewRecoveryCount", inf.recoveryCount)
+ 			    .detail("MyRecoveryCount", recoveryCount);
+ 			stoppedPromise.send(Void());
+-		}
+-
+-		if (self->terminated.isSet()) {
+-			co_return;
++			if (terminated.isReady()) {
++				break;
++			}
+ 		}
+ 
+ 		if (registerWithCC.isReady()) {
+-			if (!lastMasterLifetime.isEqual(self->dbInfo->get().masterLifetime)) {
++			if (!lastMasterLifetime.isEqual(dbInfo->get().masterLifetime)) {
+ 				// The TLogRejoinRequest is needed to establish communications with a new master, which doesn't have our
+ 				// TLogInterface
+ 				TLogRejoinRequest req(tli);
+ 				TraceEvent("TLogRejoining", tli.id())
+-				    .detail("ClusterController", self->dbInfo->get().clusterInterface.id())
+-				    .detail("DbInfoMasterLifeTime", self->dbInfo->get().masterLifetime.toString())
++				    .detail("ClusterController", dbInfo->get().clusterInterface.id())
++				    .detail("DbInfoMasterLifeTime", dbInfo->get().masterLifetime.toString())
+ 				    .detail("LastMasterLifeTime", lastMasterLifetime.toString());
+-				auto res =
+-				    co_await race(brokenPromiseToNever(self->dbInfo->get().clusterInterface.tlogRejoin.getReply(req)),
+-				                  self->dbInfo->onChange());
++				auto res = co_await race(brokenPromiseToNever(dbInfo->get().clusterInterface.tlogRejoin.getReply(req)),
++				                         dbInfo->onChange(),
++				                         terminated);
+ 				if (res.index() == 0) {
+ 					TLogRejoinReply rep = std::get<0>(res);
+ 					if (rep.masterIsRecovered)
+-						lastMasterLifetime = self->dbInfo->get().masterLifetime;
+-				} else {
+-					ASSERT(res.index() == 1);
++						lastMasterLifetime = dbInfo->get().masterLifetime;
+ 				}
+ 			} else {
+-				co_await self->dbInfo->onChange();
++				co_await race(dbInfo->onChange(), terminated);
+ 			}
+ 		} else {
+-			co_await (registerWithCC || self->dbInfo->onChange());
++			co_await race(registerWithCC, dbInfo->onChange(), terminated);
+ 		}
+ 	}
++	// Callers race this future against initialization and expect it to finish with an error.
++	throw actor_cancelled();
+ }
+ 
+ Future<Void> respondToRecovered(TLogInterface tli, Promise<Void> recoveryComplete) {
+@@ -3996,8 +3999,14 @@ Future<Void> restorePersistentState(TLogData* self,
+ 		logData->version.set(ver);
+ 		logData->recoveryCount =
+ 		    BinaryReader::fromStringRef<DBRecoveryCount>(fRecoverCounts.get()[idx].value, Unversioned());
+-		logData->removed = rejoinClusterController(
+-		    self, recruited, logData->recoveryCount, logData->stoppedPromise, registerWithCC.getFuture(), false);
++		logData->removed = rejoinClusterController(self->dbInfo,
++		                                           self->dbgid,
++		                                           self->terminated.getFuture(),
++		                                           recruited,
++		                                           logData->recoveryCount,
++		        
+```
 
-Exercise 30 native selector boundary cases during SelectorCorrectness setup, consolidating the regression coverage from apple/foundationdb#14686.
+---
 
-* Test key-selector extreme offsets: findKey residuals and model-based simulation
+### Incident Patch 2: `67a2430a` (2026-12-02)
+**Commit Message**: Merge branch 'main' into dev/tclinkenbeard/tlog-rejoin-validated-20261127
 
-Key selectors with offsets near INT_MIN/INT_MAX, or near the number of
-keys, are only correct if the residual selector findKey hands back when
-the answer is not in the shard it read still resolves to the same key,
-and if getKey/getRange agree with a sorted-key model through both
-Transaction and ReadYourWritesTransaction. Nothing checked either,
-including across shard boundaries and when a byte limit stops the read.
+**File**: `documentation/sphinx/source/administration.rst` (modified, +1/-1)
+```diff
+@@ -608,7 +608,7 @@ To make configuring, starting, stopping, and restarting ``fdbserver`` processes
+ 
+ .. note:: |conf-file-change-detection|
+ 
+-During normal operation, ``fdbmonitor`` is transparent, and you interact with it only by modifying the configuration in :ref:`foundationdb.conf <foundationdb-conf>` and perhaps occasionally by :ref:`starting and stopping <administration-running-foundationdb>` it manually. If some problem prevents an ``fdbserver`` or ``backup-agent`` process from starting or causes it to stop unexpectedly, ``fdbmonitor`` will log errors to the system log.
++During normal operation, ``fdbmonitor`` is transparent, and you interact with it only by modifying the configuration in :ref:`foundationdb.conf <foundationdb-conf>` and perhaps occasionally by :ref:`starting and stopping <administration-running-foundationdb>` it manually. If some problem prevents an ``fdbserver`` or ``backup-agent`` process from starting or causes it to stop unexpectedly, ``fdbmonitor`` will log errors to the system log. (On macOS, managed by ``launchctl``, it will log to ``/usr/local/foundationdb/logs/fdbmonitor.log`` instead.)
+ 
+ If ``kill_on_configuration_change`` parameter is unset or set to ``true`` in foundationdb.conf then fdbmonitor will restart monitored processes on changes automatically. If this parameter is set to ``false`` it will not restart any monitored processes on changes.
+ 
+```
 
-Unit tests (storageserver.cpp):
-- keySelectorAfterFindKeyBounds: the residual encoder at its boundary
-  values, including the most negative residual findKey can produce.
-- findKeyResidualResolvesSameKey: for a full and a narrower range, with
-  large values so the byte-limit "more" path is taken, the selector built
-  from findKey's result resolves to the same key as the original; the
-  test asserts the byte-limit pa
+**File**: `fdbclient/NativeAPI.cpp` (modified, +64/-2)
+```diff
+@@ -3470,6 +3470,69 @@ Future<Standalone<VectorRef<KeyRef>>> getRangeSplitPoints(Reference<TransactionS
+                                                           KeyRange keys,
+                                                           int64_t chunkSize,
+                                                           int limit);
++
++static std::pair<Key, Key> getRangeStreamConflictRange(const KeySelector& begin,
++                                                       const KeySelector& end,
++                                                       const Key& resolvedBegin,
++                                                       const Key& resolvedEnd) {
++	Key originalBegin(begin.getKey(), begin.arena());
++	Key originalEnd(end.getKey(), end.arena());
++	// Either selector can depend on keys beyond the other selector's anchor, even for an empty result.
++	return { std::min({ resolvedBegin, resolvedEnd, originalBegin, originalEnd }),
++		     std::max({ resolvedBegin, resolvedEnd, originalBegin, originalEnd }) };
++}
++
++TEST_CASE("/fdbclient/NativeAPI/getRangeStream/selectorConflicts") {
++	auto check = [](KeySelector begin, KeySelector end, Key mutation, bool insert) {
++		std::vector<Key> keys;
++		keys.reserve(10);
++		for (int i = 0; i < 10; ++i) {
++			keys.emplace_back(format("%02d", i * 10));
++		}
++		begin.removeOrEqual(begin.arena());
++		end.removeOrEqual(end.arena());
++		auto resolve = [](const std::vector<Key>& keys, const KeySelector& selector) -> Key {
++			if (selector.isFirstGreaterOrEqual()) {
++				return Key(selector.getKey(), selector.arena());
++			}
++			auto index =
++			    std::lower_bound(keys.begin(), keys.end(), selector.getKey()) - keys.begin() + selector.offset - 1;
++			ASSERT(index >= 0 && static_cast<size_t>(index) < keys.size());
++			return keys[index];
++		};
++		auto read = [&](const std::vector<Key>& keys) {
++			Key b = resolve(keys, begin);
++			Key e = resolve(keys, end);
++			std::vector<Key> result;
++			for (const auto& key : keys) {
++				if (b <= key && key < e) {
++					result.push_back(key);
++				}
++			}
++			return result;
++		};
++		auto before = read(keys);
++		auto conflict = getRangeStreamConflictRange(begin, end, resolve(keys, begin), resolve(keys, end));
++		auto pos = std::lower_bound(keys.begin(), keys.end(), mutation);
++		if (insert) {
++			ASSERT(pos == keys.end() || *pos != mutation);
++			keys.insert(pos, mutation);
++		} else {
++			ASSERT(pos != keys.end() && *pos == mutation);
++			keys.erase(pos);
++		}
++		ASSERT(before != read(keys));
++		ASSERT(KeyRangeRef(conflict.first, conflict.second).contains(mutation));
++	};
++
++	check(KeySelectorRef("82"_sr, true, -3), firstGreaterOrEqual("58"_sr), "81"_sr, true);
++	check(firstGreaterOrEqual("42"_sr), KeySelectorRef("18"_sr, false, 5), "19"_sr, true);
++	check(KeySelectorRef("82"_sr, true, -3), firstGreaterOrEqual("48"_sr), "80"_sr, false);
++	check(firstGreaterOrEqual("42"_sr), KeySelectorRef("18"_sr, false, 4), "20"_sr, false);
++	check(firstGreaterOrEqual("50"_sr), firstGreaterOrEqual("58"_sr), "50"_sr, false);
++	co_return;
++}
++
+ // Streams the requested key range directly from storage servers without fragment-level parallelism.
+ Future<Void> getRangeStream(Reference<TransactionState> trStateInput,
+                             PromiseStream<RangeResult> _resultsInput,
+@@ -3500,8 +3563,7 @@ Future<Void> getRangeStream(Reference<TransactionState> trStateInput,
+ 
+ 	if (!snapshot) {
+ 		// FIXME: this conflict range is too large, and should be updated continuously as results are returned
+-		conflictRange.send(std::make_pair(std::min(b, Key(begin.getKey(), begin.arena())),
+-		                                  std::max(e, Key(end.getKey(), end.arena()))));
++		conflictRange.send(getRangeStreamConflictRange(begin, end, b, e));
+ 	}
+ 
+ 	if (b >= e) {
+```
 
 **File**: `fdbclient/ReadYourWrites.cpp` (modified, +57/-15)
 ```diff
@@ -2232,273 +2420,6 @@ Unit tests (storageserver.cpp):
 @@ -6465,8 +6467,8 @@ Future<V
 ```
 
-**File**: `fdbserver/workloads/SelectorCorrectness.cpp` (modified, +338/-0)
-```diff
-@@ -21,12 +21,18 @@
- #include "fdbclient/NativeAPI.h"
- #include "fdbserver/core/TesterInterface.h"
- #include "fdbclient/ReadYourWrites.h"
-+#include "fdbclient/SystemData.h"
- #include "fdbserver/tester/workloads.h"
-+#include <algorithm>
-+#include <limits>
-+#include <set>
-+#include <vector>
- 
- struct SelectorCorrectnessWorkload : TestWorkload {
- 	static constexpr auto NAME = "SelectorCorrectness";
- 
- 	int minOperationsPerTransaction, maxOperationsPerTransaction, maxKeySpace, maxOffset;
-+	int minShards;
- 	bool testReadYourWrites;
- 	double testDuration;
- 
-@@ -42,12 +48,16 @@ struct SelectorCorrectnessWorkload : TestWorkload {
- 		maxOffset = getOption(options, "maxOffset"_sr, 20);
- 		testReadYourWrites = getOption(options, "testReadYourWrites"_sr, true);
- 		testDuration = getOption(options, "testDuration"_sr, 10.0);
-+		minShards = getOption(options, "minShards"_sr, 0);
- 	}
- 
- 	Future<Void> setup(Database const& cx) override { return SelectorCorrectnessSetup(cx->clone(), this); }
- 
- 	Future<Void> start(Database const& cx) override {
- 		clients.push_back(timeout(SelectorCorrectnessClient(cx->clone(), this), testDuration, Void()));
-+		if (clientId == 0) {
-+			return waitForAll(std::vector<Future<Void>>{ delay(testDuration), checkExtremeOffsets(cx->clone()) });
-+		}
- 		return delay(testDuration);
- 	}
- 
-@@ -61,6 +71,334 @@ struct SelectorCorrectnessWorkload : TestWorkload {
- 		m.push_back(retries.getMetric());
- 	}
- 
-+	// Resolves a selector against the sorted key list `keys` using 64-bit arithmetic, so that extreme offsets cannot
-+	// overflow the model itself. Returns the index of the selected key; -1 or keys.size() when it falls off an end.
-+	static int64_t resolveIndex(std::vector<Key> const& keys, KeySelectorRef const& sel) {
-+		auto it = sel.orEqual ? std::upper_bound(keys.begin(), keys.end(), sel.getKey())
-+		                      : std::lower_bound(keys.begin(), keys.end(), sel.getKey());
-+		return int64_t(it - keys.begin()) + int64_t(sel.offset) - 1;
-+	}
-+
-+	static std::vector<int> extremeOffsets(int n) {
-+		constexpr int kMin = std::numeric_limits<int>::min();
-+		constexpr int kMax = std::numeric_limits<int>::max();
-+		std::set<int> offsets = { kMin, kMin + 1, kMin + 2, kMin / 2, -1,     0,     1, kMax / 2, kMax - 2, kMax - 1,
-+			                      kMax, -n - 2,   -n - 1,   -n,       -n + 1, n - 1, n, n + 1,    n + 2,    n / 2 };
-+		return std::vector<int>(offsets.begin(), offsets.end());
-+	}
-+
-+	// Reads every normal key. The data is static while start() runs, because the random clients never commit.
-+	static Future<std::vector<Key>> readAllKeys(Database cx) {
-+		Transaction tr(cx);
-+		std::vector<Key> keys;
-+		Key begin = normalKeys.begin;
-+		while (true) {
-+			Error err;
-+			try {
-+				RangeResult r = co_await tr.getRange(KeyRangeRef(begin, normalKeys.end), 10000);
-+				for (auto& kv : r)
-+					keys.push_back(Key(kv.key));
-+				if (!r.more)
-+					co_return keys;
-+				begin = keyAfter(r.back().key);
-+				continue;
-+			} catch (Error& e) {
-+				err = e;
-+			}
-+			co_await tr.onError(err);
-+		}
-+	}
-+
-+	// A write made locally in the transaction under test and never committed. Sets and clears are idempotent, so
-+	// they can be reapplied before every attempt: onError resets the transaction and drops them.
-+	enum class LocalWriteMode { None, Random, ClearEachKey };
-+
-+	struct LocalWrite {
-+		bool isSet;
-+		Key begin;
-+		Key end; // exclusive; unused for sets
-+	};
-+
-+	template <class Tr>
-+	static void applyLocalWrites(Tr* tr, std::vector<LocalWrite> const& writes) {
-+		for (auto const& w : writes) {
-+			if (w.isSet)
-+				tr->set(w.begin, "v"_sr);
-+			else
-+				tr->clear(KeyRangeRef(w.begin, w.end));
-+		}
-+	}
-+
-+	// Each operation retries on its own: the whole check takes much longer than the 5 s transaction lifetime.
-+	template <class Tr>
-+	static Future<Key> getKeyRetry(Tr* tr, KeySelectorRef sel, std::vector<LocalWrite> const* writes) {
-+		while (true) {
-+			Error err;
-+			try {
-+				applyLocalWrites(tr, *writes);
-+				Key k = co_await tr->getKey(sel);
-+				co_return k;
-+			} catch (Error& e) {
-+				err = e;
-+			}
-+			co_await tr->onError(err);
-+		}
-+	}
-+
-+	// Returns the normal keys in [begin, end), in the requested direction. Pages to the end of the range, or with
-+	// !page returns the answer to a single limited request.
-+	template <class Tr>
-+	static Future<std::vector<Key>> getRangeRetry(Tr* tr,
-+	                                              KeySelectorRef begin,
-+	                                              KeySelectorRef end,
-+	                                              Reverse reverse,
-+	                                              int limit,
-+	                                              bool page,
-+	                                              std::vector<LocalWrite> const* writes) {
-+		std::vector<Key> got;
-+		KeySelector cursorBegin = begin, cursorEnd = end;
-+		while (true) {
-+			Error err;
-+			try {
-+				applyLocalWrites(tr, *writes);
-+				RangeResult r = co_await tr->getRange(cursor
-```
-
-**File**: `tests/CMakeLists.txt` (modified, +1/-0)
-```diff
-@@ -287,6 +287,7 @@ if(WITH_PYTHON)
-   add_fdb_test(TEST_FILES fast/RestoreDispatchRecovery.toml)
-   add_fdb_test(TEST_FILES fast/RestoreWriterRecovery.toml)
-   add_fdb_test(TEST_FILES fast/SelectorCorrectness.toml)
-+  add_fdb_test(TEST_FILES fast/SelectorCorrectnessExtremeOffsets.toml)
-   add_fdb_test(TEST_FILES fast/ShardedRocksNondeterministicTest.toml)
-   add_fdb_test(TEST_FILES fast/StaleCoordinatorProtocolMonitor.toml)
-   add_fdb_test(TEST_FILES fast/StalePeerTest.toml)
-```
-
-**File**: `tests/fast/SelectorCorrectnessExtremeOffsets.toml` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+# Key selectors with offsets near INT_MIN/INT_MAX and near the key count, on a database split into many small shards
-+# so that residual offsets must cross shard boundaries. SelectorCorrectness checks every result against a model.
-+#
-+# The sharded RocksDB engine is excluded because it does not cope with this many shards.
-+[configuration]
-+storageEngineExcludeTypes = [5]
-+
-+[[knobs]]
-+min_shard_bytes = 10000
-+allow_large_shard = false
-+shard_bytes_per_sqrt_bytes = 0
-+
-+[[test]]
-+testTitle = 'SelectorCorrectnessExtremeOffsets'
-+
-+    [[test.workload]]
-+    testName = 'SelectorCorrectness'
-+    maxKeySpace = 40000
-+    minShards = 4
-+    testDuration = 5.0
-```
-
----
-
-### Incident Patch 2: `f56c772a` (2026-12-01)
-**Commit Message**: Fix missing read conflicts for crossing range-stream selectors (#14687)
-
-* Preserve read conflicts for crossing stream selectors
-
-A non-snapshot streaming range read can omit read dependencies when one selector reaches beyond the other selector's anchor. A concurrent mutation can then change the result without preventing commit, allowing a non-serializable outcome even after the read has completed.
-
-* Add end-to-end range stream selector conflict regression
-
-**File**: `fdbclient/NativeAPI.cpp` (modified, +64/-2)
-```diff
-@@ -3470,6 +3470,69 @@ Future<Standalone<VectorRef<KeyRef>>> getRangeSplitPoints(Reference<TransactionS
-                                                           KeyRange keys,
-                                                           int64_t chunkSize,
-                                                           int limit);
-+
-+static std::pair<Key, Key> getRangeStreamConflictRange(const KeySelector& begin,
-+                                                       const KeySelector& end,
-+                                                       const Key& resolvedBegin,
-+                                                       const Key& resolvedEnd) {
-+	Key originalBegin(begin.getKey(), begin.arena());
-+	Key originalEnd(end.getKey(), end.arena());
-+	// Either selector can depend on keys beyond the other selector's anchor, even for an empty result.
-+	return { std::min({ resolvedBegin, resolvedEnd, originalBegin, originalEnd }),
-+		     std::max({ resolvedBegin, resolvedEnd, originalBegin, originalEnd }) };
-+}
-+
-+TEST_CASE("/fdbclient/NativeAPI/getRangeStream/selectorConflicts") {
-+	auto check = [](KeySelector begin, KeySelector end, Key mutation, bool insert) {
-+		std::vector<Key> keys;
-+		keys.reserve(10);
-+		for (int i = 0; i < 10; ++i) {
-+			keys.emplace_back(format("%02d", i * 10));
-+		}
-+		begin.removeOrEqual(begin.arena());
-+		end.removeOrEqual(end.arena());
-+		auto resolve = [](const std::vector<Key>& keys, const KeySelector& selector) -> Key {
-+			if (selector.isFirstGreaterOrEqual()) {
-+				return Key(selector.getKey(), selector.arena());
-+			}
-+			auto index =
-+			    std::lower_bound(keys.begin(), keys.end(), selector.getKey()) - keys.begin() + selector.offset - 1;
-+			ASSERT(index >= 0 && static_cast<size_t>(index) < keys.size());
-+			return keys[index];
-+		};
-+		auto read = [&](const std::vector<Key>& keys) {
-+			Key b = resolve(keys, begin);
-+			Key e = resolve(keys, end);
-+			std::vector<Key> result;
-+			for (const auto& key : keys) {
-+				if (b <= key && key < e) {
-+					result.push_back(key);
-+				}
-+			}
-+			return result;
-+		};
-+		auto before = read(keys);
-+		auto conflict = getRangeStreamConflictRange(begin, end, resolve(keys, begin), resolve(keys, end));
-+		auto pos = std::lower_bound(keys.begin(), keys.end(), mutation);
-+		if (insert) {
-+			ASSERT(pos == keys.end() || *pos != mutation);
-+			keys.insert(pos, mutation);
-+		} else {
-+			ASSERT(pos != keys.end() && *pos == mutation);
-+			keys.erase(pos);
-+		}
-+		ASSERT(before != read(keys));
-+		ASSERT(KeyRangeRef(conflict.first, conflict.second).contains(mutation));
-+	};
-+
-+	check(KeySelectorRef("82"_sr, true, -3), firstGreaterOrEqual("58"_sr), "81"_sr, true);
-+	check(firstGreaterOrEqual("42"_sr), KeySelectorRef("18"_sr, false, 5), "19"_sr, true);
-+	check(KeySelectorRef("82"_sr, true, -3), firstGreaterOrEqual("48"_sr), "80"_sr, false);
-+	check(firstGreaterOrEqual("42"_sr), KeySelectorRef("18"_sr, false, 4), "20"_sr, false);
-+	check(firstGreaterOrEqual("50"_sr), firstGreaterOrEqual("58"_sr), "50"_sr, false);
-+	co_return;
-+}
-+
- // Streams the requested key range directly from storage servers without fragment-level parallelism.
- Future<Void> getRangeStream(Reference<TransactionState> trStateInput,
-                             PromiseStream<RangeResult> _resultsInput,
-@@ -3500,8 +3563,7 @@ Future<Void> getRangeStream(Reference<TransactionState> trStateInput,
- 
- 	if (!snapshot) {
- 		// FIXME: this conflict range is too large, and should be updated continuously as results are returned
--		conflictRange.send(std::make_pair(std::min(b, Key(begin.getKey(), begin.arena())),
--		                                  std::max(e, Key(end.getKey(), end.arena()))));
-+		conflictRange.send(getRangeStreamConflictRange(begin, end, b, e));
- 	}
- 
- 	if (b >= e) {
-```
-
 **File**: `fdbserver/workloads/GetRangeStreamSelectorConflicts.cpp` (added, +150/-0)
 ```diff
 @@ -0,0 +1,150 @@
@@ -2643,7 +2564,156 @@ A non-snapshot streaming range read can omit read dependencies when one selector
 +			{ KeySelectorRef("82"_sr, true, -3), firstGreaterOrEqual("58
 ```
 
-**File**: `tests/CMakeLists.txt` (modified, +1/-0)
+**File**: `fdbserver/workloads/SelectorCorrectness.cpp` (modified, +338/-0)
+```diff
+@@ -21,12 +21,18 @@
+ #include "fdbclient/NativeAPI.h"
+ #include "fdbserver/core/TesterInterface.h"
+ #include "fdbclient/ReadYourWrites.h"
++#include "fdbclient/SystemData.h"
+ #include "fdbserver/tester/workloads.h"
++#include <algorithm>
++#include <limits>
++#include <set>
++#include <vector>
+ 
+ struct SelectorCorrectnessWorkload : TestWorkload {
+ 	static constexpr auto NAME = "SelectorCorrectness";
+ 
+ 	int minOperationsPerTransaction, maxOperationsPerTransaction, maxKeySpace, maxOffset;
++	int minShards;
+ 	bool testReadYourWrites;
+ 	double testDuration;
+ 
+@@ -42,12 +48,16 @@ struct SelectorCorrectnessWorkload : TestWorkload {
+ 		maxOffset = getOption(options, "maxOffset"_sr, 20);
+ 		testReadYourWrites = getOption(options, "testReadYourWrites"_sr, true);
+ 		testDuration = getOption(options, "testDuration"_sr, 10.0);
++		minShards = getOption(options, "minShards"_sr, 0);
+ 	}
+ 
+ 	Future<Void> setup(Database const& cx) override { return SelectorCorrectnessSetup(cx->clone(), this); }
+ 
+ 	Future<Void> start(Database const& cx) override {
+ 		clients.push_back(timeout(SelectorCorrectnessClient(cx->clone(), this), testDuration, Void()));
++		if (clientId == 0) {
++			return waitForAll(std::vector<Future<Void>>{ delay(testDuration), checkExtremeOffsets(cx->clone()) });
++		}
+ 		return delay(testDuration);
+ 	}
+ 
+@@ -61,6 +71,334 @@ struct SelectorCorrectnessWorkload : TestWorkload {
+ 		m.push_back(retries.getMetric());
+ 	}
+ 
++	// Resolves a selector against the sorted key list `keys` using 64-bit arithmetic, so that extreme offsets cannot
++	// overflow the model itself. Returns the index of the selected key; -1 or keys.size() when it falls off an end.
++	static int64_t resolveIndex(std::vector<Key> const& keys, KeySelectorRef const& sel) {
++		auto it = sel.orEqual ? std::upper_bound(keys.begin(), keys.end(), sel.getKey())
++		                      : std::lower_bound(keys.begin(), keys.end(), sel.getKey());
++		return int64_t(it - keys.begin()) + int64_t(sel.offset) - 1;
++	}
++
++	static std::vector<int> extremeOffsets(int n) {
++		constexpr int kMin = std::numeric_limits<int>::min();
++		constexpr int kMax = std::numeric_limits<int>::max();
++		std::set<int> offsets = { kMin, kMin + 1, kMin + 2, kMin / 2, -1,     0,     1, kMax / 2, kMax - 2, kMax - 1,
++			                      kMax, -n - 2,   -n - 1,   -n,       -n + 1, n - 1, n, n + 1,    n + 2,    n / 2 };
++		return std::vector<int>(offsets.begin(), offsets.end());
++	}
++
++	// Reads every normal key. The data is static while start() runs, because the random clients never commit.
++	static Future<std::vector<Key>> readAllKeys(Database cx) {
++		Transaction tr(cx);
++		std::vector<Key> keys;
++		Key begin = normalKeys.begin;
++		while (true) {
++			Error err;
++			try {
++				RangeResult r = co_await tr.getRange(KeyRangeRef(begin, normalKeys.end), 10000);
++				for (auto& kv : r)
++					keys.push_back(Key(kv.key));
++				if (!r.more)
++					co_return keys;
++				begin = keyAfter(r.back().key);
++				continue;
++			} catch (Error& e) {
++				err = e;
++			}
++			co_await tr.onError(err);
++		}
++	}
++
++	// A write made locally in the transaction under test and never committed. Sets and clears are idempotent, so
++	// they can be reapplied before every attempt: onError resets the transaction and drops them.
++	enum class LocalWriteMode { None, Random, ClearEachKey };
++
++	struct LocalWrite {
++		bool isSet;
++		Key begin;
++		Key end; // exclusive; unused for sets
++	};
++
++	template <class Tr>
++	static void applyLocalWrites(Tr* tr, std::vector<LocalWrite> const& writes) {
++		for (auto const& w : writes) {
++			if (w.isSet)
++				tr->set(w.begin, "v"_sr);
++			else
++				tr->clear(KeyRangeRef(w.begin, w.end));
++		}
++	}
++
++	// Each operation retries on its own: the whole check takes much longer than the 5 s transaction lifetime.
++	template <class Tr>
++	static Future<Key> getKeyRetry(Tr* tr, KeySelectorRef sel, std::vector<LocalWrite> const* writes) {
++		while (true) {
++			Error err;
++			try {
++				applyLocalWrites(tr, *writes);
++				Key k = co_await tr->getKey(sel);
++				co_return k;
++			} catch (Error& e) {
++				err = e;
++			}
++			co_await tr->onError(err);
++		}
++	}
++
++	// Returns the normal keys in [begin, end), in the requested direction. Pages to the end of the range, or with
++	// !page returns the answer to a single limited request.
++	template <class Tr>
++	static Future<std::vector<Key>> getRangeRetry(Tr* tr,
++	                                              KeySelectorRef begin,
++	                                              KeySelectorRef end,
++	                                              Reverse reverse,
++	                                              int limit,
++	                                              bool page,
++	                                              std::vector<LocalWrite> const* writes) {
++		std::vector<Key> got;
++		KeySelector cursorBegin = begin, cursorEnd = end;
++		while (true) {
++			Error err;
++			try {
++				applyLocalWrites(tr, *writes);
++				RangeResult r = co_await tr->getRange(cursor
+```
+
+**File**: `packaging/osx/com.foundationdb.fdbmonitor.plist` (modified, +4/-0)
+```diff
+@@ -14,5 +14,9 @@
+     </array>
+     <key>KeepAlive</key>
+     <true/>
++    <key>StandardOutPath</key>
++    <string>/usr/local/foundationdb/logs/fdbmonitor.log</string>
++    <key>StandardErrorPath</key>
++    <string>/usr/local/foundationdb/logs/fdbmonitor.log</string>
+   </dict>
+ </plist>
+```
+
+**File**: `tests/CMakeLists.txt` (modified, +2/-0)
 ```diff
 @@ -244,6 +244,7 @@ if(WITH_PYTHON)
    add_fdb_test(TEST_FILES fast/GetEstimatedRangeSize.toml)
@@ -2653,25 +2723,23 @@ A non-snapshot streaming range read can omit read dependencies when one selector
  
    add_fdb_test(TEST_FILES fast/PerpetualWiggleStats.toml)
    add_fdb_test(TEST_FILES fast/PrivateEndpoints.toml)
-```
-
-**File**: `tests/fast/GetRangeStreamSelectorConflicts.toml` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+[[test]]
-+testTitle = 'GetRangeStreamSelectorConflicts'
-+
-+    [[test.workload]]
-+    testName = 'GetRangeStreamSelectorConflicts'
+@@ -286,6 +287,7 @@ if(WITH_PYTHON)
+   add_fdb_test(TEST_FILES fast/RestoreDispatchRecovery.toml)
+   add_fdb_test(TEST_FILES fast/RestoreWriterRecovery.toml)
+   add_fdb_test(TEST_FILES fast/SelectorCorrectness.toml)
++  add_fdb_test(TEST_FILES fast/SelectorCorrectnessExtremeOffsets.toml)
+   add_fdb_test(TEST_FILES fast/ShardedRocksNondeterministicTest.toml)
+   add_fdb_test(TEST_FILES fast/StaleCoordinatorProtocolMonitor.toml)
+   add_fdb_test(TEST_FILES fast/StalePeerTest.toml)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #14693** (2026-12-02): [release-7.4] Backport #14090: Fix CP admission control (@sburkule1)
 - **PR #14687** (2026-12-01): Fix missing read conflicts for crossing range-stream selectors (@Waterpine)
 - **PR #14686** (closed): Fix integer overflow in storage key selectors (@Waterpine)
+- **PR #14680** (2026-12-02): Stop TLog rejoin when the shared TLog terminates (@tclinkenbeard-oai)
 - **PR #14679** (2026-12-01): Fix key selector offset overflow (@Waterpine)
 - **PR #14653** (2026-11-30): Send fdbmonitor output to a log file in the macOS package (@MaxonT)
-- **PR #14620** (2026-11-21): [release-8.0] packaging: use golang 1.26.11 for fdb-kubernetes-monitor (@ploxiln)
-- **PR #14619** (2026-11-20): [release-8.0] python vexillographer now matching csharp implementation (@ploxiln)
 
 ---
 
@@ -2691,67 +2759,76 @@ A non-snapshot streaming range read can omit read dependencies when one selector
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. key selector offset overflow
+## X. Empirical Invariant Guard in TLogServer.cpp
 
 **RULE**:
-When implementing operations in `fdbclient/ReadYourWrites.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fdbserver/tlog/TLogServer.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apple/foundationdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fb585669`: key selector offset overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `25d8e2c0`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbclient/ReadYourWrites.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `fdbserver/tlog/TLogServer.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-	static int getClearLimit(int beginOffset, int endOffset, int requestCount) {
-		int64_t clearLimit = requestCount ? 1 << std::min(requestCount, 20) : 0;
-		// Skipping local clears must not move either wire selector outside its signed offset range.
-		if (beginOffset < 1) {
-			clearLimit = std::min(clearLimit, int64_t(beginOffset) - std::numeric_limits<int>::min());
-		}
-		if (endOffset > 1) {
-			clearLimit = std::min(clearLimit, int64_t(std::numeric_limits<int>::max()) - endOffset);
-		}
-		return clearLimit;
-	}
-
-	static void setRequestLimits(GetRangeLimits& requestLimit,
-	                             int64_t additionalRows,
-	                             int64_t offset,
-	                             int requestCount) {
-		int64_t itemsPastEnd = 0;
-			if (limits.isReached() && itemsPastEnd >= 1 - int64_t(end.offset))
-				    itemsPastEnd >= 1 - int64_t(end.offset)) {
-				int clearLimit = getClearLimit(begin.offset, end.offset, requestCount);
-						additionalRows += 1 - int64_t(end.offset); // extra for items past end
-					additionalRows += 1 - int64_t(end.offset);
-				setRequestLimits(requestLimit, additionalRows, 2 - int64_t(read_begin.offset), requestCount);
-		int64_t itemsPastBegin = 
+// LogData::removed can outlive the shared TLog. Own the state needed across suspension points.
+Future<Void> rejoinClusterController(Reference<AsyncVar<ServerDBInfo> const> dbInfo,
+                                     UID tlogDataId,
+                                     Future<Void> terminated,
+	while (!terminated.isReady()) {
+		auto const& inf = dbInfo->get();
+			if (buggify()) {
+				co_await race(delay(SERVER_KNOBS->BUGGIFY_WORKER_REMOVED_MAX_LAG * deterministicRandom()->random01()),
+				              terminated);
+			}
+			TraceEvent("StoppingTLog", tlogDataId)
+			if (terminated.isReady()) {
+				break;
+			}
+			if (!lastMasterLifetime.isEqual(dbInfo->get().masterLifetime)) {
+				    .detail("ClusterController", dbInfo->get().clusterInterface.id())
+				    .detail("DbInfoMasterLifeTime", dbInfo->get().masterLifetime.toString())
+				auto res = co_await race(brokenPromiseToNever(dbInfo->get().clusterInterface.tlogRejoin.getReply(req)),
+				                         dbInfo->onChange(),
+				                         terminated);
+						lastMasterLifetime = dbInfo->get().masterLifetime;
+				co_await race(dbInfo->onChange(), terminated);
+			co_await race(registerWithCC, dbInfo->onChange(), t
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-	static void setRequestLimits(GetRangeLimits& requestLimit, int64_t additionalRows, int offset, int requestCount) {
-		int itemsPastEnd = 0;
-			if (limits.isReached() && itemsPastEnd >= 1 - end.offset)
-				    itemsPastEnd >= 1 - end.offset) {
-				int clearLimit = requestCount ? 1 << std::min(requestCount, 20) : 0;
-						additionalRows += 1 - end.offset; // extra for items past end
-					additionalRows += 1 - end.offset;
-				setRequestLimits(requestLimit, additionalRows, 2 - read_begin.offset, requestCount);
-		int itemsPastBegin = 0;
-			if (itemsPastBegin >= begin.offset - 1 && !it.is_unreadable() && !it.is_unknown_range() &&
-			if (limits.isReached() && itemsPastBegin >= begin.offset - 1)
-				if (itemsPastBegin >= begin.offset - 1 && it == itEnd)
-				if (limits.hasByteLimit() && !result.empty() && itemsPastBegin >= begin.offset - 1) {
-				int clearLimit = requestCount ? 1 << std::min(requestCount, 20) : 0;
+// send stopped promise instead of LogData* to avoid reference cycles
+Future<Void> rejoinClusterController(TLogData* self,
+	while (true) {
+		auto const& inf = self->dbInfo->get();
+			if (buggify())
+				co_await delay(SERVER_KNOBS->BUGGIFY_WORKER_REMOVED_MAX_LAG * deterministicRandom()->random01());
+			TraceEvent("StoppingTLog", self->dbgid)
+		}
+
+		if (self->terminated.isSet()) {
+			co_return;
+			if (!lastMasterLifetime.isEqual(self->dbInfo->get().masterLifetime)) {
+				    .detail("ClusterController", self->dbInfo->get().clusterInterface.id())
+				    .detail("DbInfoMasterLifeTime", self->dbInfo->get().masterLifetime.toString())
+				auto res =
+				    co_await race(brokenPromiseToNever(self->dbInfo->get().clusterInterface.tlogRejoin.getReply(req)),
+				                  self->dbInfo->onChange());
+						lastMasterLifetime = self->dbInfo->get().masterLifetime;
+				} else {
+					ASSERT(res.index() == 1);
+				co_await self->dbInfo->onChange();
+			co_await (registerWithCC || self->dbInfo->onChange());
+		logData->removed = rejoinClusterController(
+		    self, recruited, logData->recoveryCount, logData->stoppedPromise, registerWithCC.getFuture(), false);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fb585669` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `25d8e2c0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-TC8O",
-    "timestamp": "2026-12-01T07:34:55.800Z",
-    "repository": "freenet/freenet-core",
-    "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "0e1442bc7b0b007df5169253d0d712695deb494333cfe490a175a68367fb2523",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-405P",
-    "timestamp": "2026-12-01T07:43:13.357Z",
-    "repository": "Kuddev/pebrel",
-    "learningId": "learn-github-kuddev-pebrel",
-    "contentHash": "9e05f4f96783125b94ea804697d584067a1be156c10e81e3f7919104b1ca7283",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-ABK4",
     "timestamp": "2026-12-01T08:16:07.684Z",
     "repository": "ratatui/ratatui",
@@ -7490,6 +7460,36 @@
     "repository": "rqlite/rqlite",
     "learningId": "learn-github-rqlite-rqlite",
     "contentHash": "334a6e8ca53fc0ef3e75bdf5e8c6a9362527370bae7868251d522b0d17fb0ebb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-8GLJ",
+    "timestamp": "2026-12-02T20:38:10.951Z",
+    "repository": "GitoxideLabs/gitoxide",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "ce2b1693856751756f926b00c07f86d660d1e47a2cc7ffd8b4fb4bd68a3bb2d3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-8OUQ",
+    "timestamp": "2026-12-02T20:38:21.651Z",
+    "repository": "apple/foundationdb",
+    "learningId": "learn-github-apple-foundationdb",
+    "contentHash": "15198e83e6d3ea5e3cb00e5f15ace64dfe32e2fee3c8cec327d0e6a509acc14e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

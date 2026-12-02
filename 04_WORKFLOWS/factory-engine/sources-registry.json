@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-02T19:56:56.233Z",
+    "lastChecked": "2026-12-02T20:38:17.211Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-02T19:56:56.233Z"
+    "lastVerified": "2026-12-02T20:38:17.211Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T20:27:25.055Z",
-    "lastVerified": "2026-12-02T20:27:25.055Z",
+    "lastChecked": "2026-12-02T20:38:25.562Z",
+    "lastVerified": "2026-12-02T20:38:25.562Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -258,8 +258,8 @@
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-12-02T15:55:27.148Z",
-    "lastVerified": "2026-12-02T15:55:27.148Z",
+    "lastChecked": "2026-12-02T20:38:12.428Z",
+    "lastVerified": "2026-12-02T20:38:12.428Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -2990,11 +2990,21 @@
     "lastVerified": "2026-12-02T14:03:13.398Z"
   },
   "gitoxidelabs-gitoxide": {
-    "name": "gitoxide",
+    "name": "GitoxideLabs/gitoxide",
     "officialUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "lastChecked": "2026-12-01T18:01:39.403Z",
-    "revisionIdentifier": "3c55237a",
-    "lastVerified": "2026-12-01T18:01:39.403Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T20:38:08.952Z",
+    "lastVerified": "2026-12-02T20:38:08.952Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "ce2b1693856751756f926b00c07f86d660d1e47a2cc7ffd8b4fb4bd68a3bb2d3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 17,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-unsloth-qwen3.8-27b-gguf": {
     "name": "unsloth/Qwen3.8-27B-GGUF",
@@ -5128,14 +5138,14 @@
     "officialUrl": "https://github.com/apple/foundationdb",
     "sourceType": "github",
     "technology": "C++",
-    "lastChecked": "2026-12-02T00:05:52.046Z",
-    "lastVerified": "2026-12-02T00:05:52.046Z",
+    "lastChecked": "2026-12-02T20:38:19.873Z",
+    "lastVerified": "2026-12-02T20:38:19.873Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-apple-foundationdb",
-    "contentHash": "9ba788c4b580eeb30df357f0cae6bf74c8296ab95f7cf7e12a74bf6f9fd9a945",
+    "contentHash": "15198e83e6d3ea5e3cb00e5f15ace64dfe32e2fee3c8cec327d0e6a509acc14e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -5609,9 +5619,9 @@
   "architect-architect": {
     "name": "architect",
     "officialUrl": "https://github.com/architect/architect",
-    "lastChecked": "2026-12-02T01:25:53.000Z",
+    "lastChecked": "2026-12-02T20:38:09.757Z",
     "revisionIdentifier": "9924cd0a",
-    "lastVerified": "2026-12-02T01:25:53.000Z"
+    "lastVerified": "2026-12-02T20:38:09.757Z"
   },
   "greptimeteam-greptimedb": {
     "name": "GreptimeTeam/greptimedb",
@@ -9340,5 +9350,19 @@
     "lastChecked": "2026-12-02T20:27:07.568Z",
     "revisionIdentifier": "6c1890ea",
     "lastVerified": "2026-12-02T20:27:07.568Z"
+  },
+  "aliarifsoydas-sitemap-checker": {
+    "name": "sitemap-checker",
+    "officialUrl": "https://github.com/aliarifsoydas/sitemap-checker",
+    "lastChecked": "2026-12-02T20:38:04.691Z",
+    "revisionIdentifier": "8eef8767",
+    "lastVerified": "2026-12-02T20:38:04.691Z"
+  },
+  "hi-manshu-charty": {
+    "name": "charty",
+    "officialUrl": "https://github.com/hi-manshu/charty",
+    "lastChecked": "2026-12-02T20:38:07.176Z",
+    "revisionIdentifier": "c7ba0b05",
+    "lastVerified": "2026-12-02T20:38:07.176Z"
   }
 }
