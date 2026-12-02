@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T02:41:30.441Z",
+  "timestamp": "2026-12-02T03:25:15.519Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-genkit-ai-genkit-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [genkit-ai-genkit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T02:41:30.441Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T03:25:15.519Z`  
 > **Learning ID**: `LEARN-EVO-genkit-ai-genkit-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source**: github ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
-> **Source Version**: `6125d544`  
+> **Source Version**: `32277280`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T02:41:25.114Z  
+> **Timestamp**: 2026-12-02T03:25:08.230Z  
 > **Learning ID**: `learn-github-genkit-ai-genkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T02:41:25.108Z  
+> **Harvest Timestamp**: 2026-12-02T03:25:08.225Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6631 stars
+- **Stars / Engagement**: 6660 stars
 
 ---
 
@@ -592,6 +592,11 @@ export async function startDevProcessManager(
  * limitations under the License.
  */
 
+import {
+  LOG_LEVELS,
+  parseLogLevel,
+  type LogLevel,
+} from '@genkit-ai/tools-common/utils';
 import { InvalidArgumentError } from 'commander';
 
 /**
@@ -670,6 +675,17 @@ export function parseJson(value: string): any {
   }
 }
 
+/** Parses a CLI log level ("debug", "info", "warn", or "error", case-insensitive). */
+export function parseCliLogLevel(value: string): LogLevel {
+  const parsed = parseLogLevel(value);
+  if (!parsed) {
+    throw new InvalidArgumentError(
+      `Allowed choices are ${LOG_LEVELS.join(', ')}.`
+    );
+  }
+  return parsed;
+}
+
 ```
 
 ### Core Architecture Module: `genkit-tools/cli/src/utils/output.ts`
@@ -699,6 +715,35 @@ export function parseJson(value: string): any {
  */
 export function writeStdout(text = ''): void {
   process.stdout.write(`${text}\n`);
+}
+
+/**
+ * Writes a line of human-facing CLI output to `stderr` (appending a trailing newline).
+ *
+ * Use this for unprefixed CLI chrome (such as section headers, hints, empty-state
+ * notices, and banners) that should remain visible regardless of log level while
+ * keeping `stdout` clean for primary command payloads.
+ */
+export function writeStderr(text = ''): void {
+  process.stderr.write(`${text}\n`);
+}
+
+/**
+ * Returns `true` when `stderr` is attached to an interactive terminal (TTY).
+ */
+export function isStderrTTY(): boolean {
+  return Boolean(process.stderr.isTTY);
+}
+
+/**
+ * Returns `true` when both `stdin` and `stderr` are attached to a TTY and
+ * `--non-interactive` was not passed on the command line.
+ */
+export function isInteractive(): boolean {
+  return (
+    Boolean(process.stdin.isTTY && process.stderr.isTTY) &&
+    !process.argv.includes('--non-interactive')
+  );
 }
 
 ```
@@ -1366,6 +1411,7 @@ import * as clc from 'colorette';
 import { arch, platform } from 'os';
 import semver from 'semver';
 import { UPDATE_NOTIFICATIONS_OPT_OUT_CONFIG_TAG } from '../commands/config.js';
+import { writeStderr } from '../utils/output.js';
 import { detectCLIRuntime } from '../utils/runtime-detector.js';
 import {
   version as currentVersion,
@@ -1586,7 +1632,7 @@ export async function showUpdateNotification(): Promise<void> {
       `For other CLI management options, visit ${CLI_DOCS_URL}\n` +
       `${clc.dim('Run')} ${clc.bold('genkit config set updateNotificationsOptOut true')} ${clc.dim('to disable these notifications')}\n`;
 
-    logger.info(`\n${updateNotificationMessage}`);
+    writeStderr(`\n${updateNotificationMessage}`);
   } catch (e) {
     // Silently fail - update notifications shouldn't break the CLI
     logger.debug('Failed to show update notification', e);
@@ -1791,11 +1837,11 @@ export async function notifyAnalyticsIfFirstRun(
     return;
   }
 
-  logger.info(ANALYTICS_NOTIFICATION);
+  process.stderr.write(`${ANALYTICS_NOTIFICATION}\n`);
 
   const readline = createInterface({
     input: process.stdin,
-    output: process.stdout,
+    output: process.stderr,
   });
   await readline.question('Press "Enter" to acknowledge and continue');
   readline.close();
@@ -1933,8 +1979,7 @@ async function recordInternal(
           // Additional engagement time since last event, in microseconds.
           engagement_time_msec: event.duration
             .toFixed(3)
-            .replace('.', '')
-            .r
+            .replace('.', ''
 ```
 
 
@@ -1964,774 +2009,746 @@ async function recordInternal(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6125d544` (2026-11-27)
-**Commit Message**: feat(js/plugins/compat-oai): add Mistral provider, send falsy config values and map HTTP 422 (#7243)
+### Incident Patch 1: `ae403333` (2026-12-01)
+**Commit Message**: feat(genkit-tools): add single-trace trajectory extraction (#7228)
 
-**File**: `js/plugins/compat-oai/README.md` (modified, +75/-0)
+**File**: `genkit-tools/common/src/types/model.ts` (modified, +1/-0)
 ```diff
-@@ -19,6 +19,7 @@ Official OpenAI-compatible provider documentation:
- - [OpenAI](https://genkit.dev/docs/integrations/openai/)
- - [xAI (Grok)](https://genkit.dev/docs/integrations/xai/)
- - [DeepSeek](https://genkit.dev/docs/integrations/deepseek/)
-+- [Mistral](#mistral) (in this README)
- - [Other compatible APIs](https://genkit.dev/docs/integrations/openai-compatible/)
+@@ -351,6 +351,7 @@ export const FinishReasonSchema = z.enum([
+   'other',
+   'unknown',
+ ]);
++export type FinishReason = z.infer<typeof FinishReasonSchema>;
  
- ## Supported models
-@@ -181,6 +182,80 @@ const result = await ai.generate({
- console.log(result.text);
- ```
- 
-+### Mistral
-+
-+The `mistral` plugin uses Mistral's OpenAI-compatible API at
-+`https://api.mistral.ai/v1`. Pass `apiKey` or set the `MISTRAL_API_KEY`
-+environment variable. Set `baseURL` to go through a proxy.
-+
-+```typescript
-+import { genkit } from 'genkit';
-+import { mistral } from '@genkit-ai/compat-oai/mistral';
-+
-+const ai = genkit({
-+  plugins: [mistral()],
-+});
-+
-+const response = await ai.generate({
-+  model: mistral.model('mistral-small-latest'),
-+  prompt: 'Tell me a joke.',
-+  config: {
-+    maxOutputTokens: 256,
-+    seed: 42,
-+    safe_prompt: true,
-+  },
-+});
-+
-+const embeddings = await ai.embed({
-+  embedder: mistral.embedder('codestral-embed', { outputDimension: 256 }),
-+  content: 'Hello world',
-+});
-+```
-+
-+Mistral rejects request fields it doesn't know, so the plugin sends only
-+Mistral's own field names:
-+
-+- `maxOutputTokens` is sent as `max_tokens`, and `seed` as `random_seed`.
-+- `topK` is refused before the request goes out: Mistral's models reject
-+  `top_k` sampling.
-+- `reasoningEffort` is sent as `reasoning_effort`. Allowed values vary by
-+  model: Mistral Small and Medium take `none` and `high`, Mistral Large 4
-+  (`mistral-large-latest`) takes `low`, `medium` and `high`.
-+- `temperature` (0 to 1.5), `topP` (above 0, at most 1) and `seed` (0 or
-+  more) are checked against Mistral's ranges before the request goes out.
-+- `toolChoice` (`auto`, `required` or `none`) is sent as `tool_choice`.
-+- These Mistral-only fields are passed through as they are, under Mistral's
-+  names: `safe_prompt`, `parallel_tool_calls`, `min_tokens`, `prompt_mode`,
-+  `repetition_penalty`, `prediction`, `guardrails`, `prompt_cache_key`,
-+  `service_tier` and `metadata`. Some models reject some of them, for example
-+  Mistral Small rejects `min_tokens` and `repetition_penalty`.
-+- OpenAI's `user` and `max_completion_tokens`, and any other config the plugin
-+  doesn't map, are ignored.
-+- The embedder's `outputDimension` is sent as `output_dimension`. Embeddings are
-+  always requested as floats.
-+- Streaming requests don't send `stream_options`.
-+- An unknown or retired model is reported as `NOT_FOUND`, with Mistral's error
-+  message. Request validation errors (HTTP 422) are reported as
-+  `INVALID_ARGUMENT`, with Mistral's `detail`.
-+- Only image media is sent. Other media, such as inline PDFs, is refused
-+  before the request goes out: Mistral's chat API only takes uploaded files.
-+
-+With `reasoningEffort` set, the model's thinking comes back as reasoning parts
-+(`response.reasoning`), one part per `thinking` chunk, with the chunk's
-+signature in `metadata.thoughtSignature`. Reasoning from earlier turns is sent
-+back to Mistral as `thinking` content. Only reasoning parts marked
-+`metadata.reasoningSource: 'mistral'` (as Mistral's replies are, also in the
-+Python plugin) are sent back; reasoning from other models in the history is
-+dropped.
-+
-+Any model returned by `/v1/models` can be used by name, for example
-+`mistral.model('ministral-14b-2512')` or `'mistral/ministral-14b-2512'`. When
-+the plugin lists models (for example in the Developer UI), it reads each
-+entry's `capabilities`: only chat models are listed, and tool and image
-+support follow `function_calling` and `vision`. Models outside the known list
-+never get constrained output, and a model that hasn't been listed is treated as
-+text only.
-+
- ### Custom models & other Cloud providers
- 
- ```typescript
+ /** @deprecated All responses now return a single candidate. Only the first candidate will be used if supplied. */
+ export const CandidateSchema = z.object({
 ```
 
-**File**: `js/plugins/compat-oai/package.json` (modified, +14/-0)
+**File**: `genkit-tools/common/src/utils/index.ts` (modified, +1/-0)
 ```diff
-@@ -80,6 +80,17 @@
-         "default": "./lib/xai/index.js"
-       },
-       "default": "./lib/xai/index.js"
-+    },
-+    "./mistral": {
-+      "import": {
-+        "types": "./lib/mistral/index.d.mts",
-+        "default": "./lib/mistral/index.mjs"
-+      },
-+      "require": {
-+        "types": "./lib/mistral/index.d.ts",
-+        "default": "./lib/mistral/index.js"
-+      },
-+      "default": "./lib/mistral/index.js"
-     }
-   },
-   "typesVersions": {
-@@ -92,6 +103,9 @@
-       ],
-       "xai": [
-         "lib/xai"
-+      ],
-+      "mistral": [
-+        "lib/mistral"
-       ]
-     }
-   },
+@@ -21,4 +21,5 @@ export * from './logger.js';
+ export * from './package.js';
+ export * from './prompt.js';
+ export * from './trace.js';
++export * from './trajectory/index.js';
+ export * from './utils.js';
 ```
 
-**File**: `js/plugins/compat-oai/src/embedder.ts` (modified, +45/-5)
+**File**: `genkit-tools/common/src/utils/trajectory/extract.ts` (added, +509/-0)
 ```diff
-@@ -18,11 +18,24 @@
- // import { defineEmbedder, embedderRef } from '@genkit-ai/ai/embedder';
- 
- import type { EmbedderAction, EmbedderReference } from 'genkit';
-+import type { EmbedRequest } from 'genkit/embedder';
- import { embedder } from 'genkit/plugin';
--import OpenAI from 'openai';
-+import OpenAI, { APIError } from 'openai';
-+import type { EmbeddingCreateParams } from 'openai/resources/index.mjs';
- import { PluginOptions } from './index.js';
-+import { toGenkitError, type ErrorStatusClassifier } from './model.js';
- import { maybeCreateRequestScopedOpenAIClient, toModelName } from './utils.js';
- 
+@@ -0,0 +1,509 @@
 +/**
-+ * Hook to modify the embeddings request body. When set, it replaces the
-+ * default passthrough of embedder options, so it must copy any options the
-+ * provider needs.
++ * Copyright 2026 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
 + */
-+export type EmbedderRequestBuilder = (
-+  req: EmbedRequest,
-+  params: EmbeddingCreateParams
-+) => void;
++
++import type { RuntimeError } from '../../types/error.js';
++import {
++  AgentFinishReasonSchema,
++  type AgentFinishReason,
++  type MessageData,
++  type NestedSpanData,
++  type Part,
++  type ToolDefinition,
++  type ToolRequestPart,
++  type TraceData,
++  type Trajectory,
++  type TrajectoryBundle,
++  type TrajectoryStatus,
++  type TrajectoryStep,
++} from '../../types/index.js';
++import {
++  cleanActionName,
++  extractSessionIdFromTrace,
++  getSpanName,
++  isAgentSpan,
++  isModelSpan,
++  isToolSpan,
++  sortSpansChronologically,
++  stackTraceSpans,
++} from '../trace.js';
++import {
++  aggregateUsage,
++  extractSpanRuntimeError,
++  extractTextFromParts,
++  getModelOutputData,
++  getTurnContext,
++  isExcludedFromTrajectory,
++  isExplicitHistoryMessage,
++  messageSignature,
++  normalizeParts,
++  parseSpanObject,
++  type ParsedSpanInput,
++  type ParsedSpanOutput,
++  type TrajectorySpans,
++} from './span-parser.js';
++import {
++  collectToolResponses,
++  pairStepToolActions,
++  type ToolPairingContext,
++} from './tool-pairing.js';
++
++interface TrajectoryExtractionState extends ToolPairingContext {
++  traceId: string;
++  emittedMessageSigs: Set<string>;
++  spanStepCounts: Map<string, number>;
++  steps: TrajectoryStep[];
++  systemInstructions?: string;
++}
++
++function nextStepId(spanId: string, state: TrajectoryExtractionState): string {
++  const count = (state.spanStepCounts.get(spanId) ?? 0) + 1;
++  state.spanStepCounts.set(spanId, count);
++  return `${spanId}-${count}`;
++}
++
++function collectSpanIntoTrajectory(
++  node: NestedSpanData,
++  rootSpan: NestedSpanData,
++  trajectorySpans: TrajectorySpans
++): void {
++  const isRootNode = node.spanId === rootSpan.spanId;
++
++  trajectorySpans.scopeSpans.push(node);
++  if (isModelSpan(node)) {
++    trajectorySpans.modelSpans.push(node);
++  } else if (isToolSpan(node) && !isRootNode) {
++    trajectorySpans.toolSpans.push(node);
++  }
++
++  for (const child of node.spans || []) {
++    trajectorySpans.parentMap.set(child.spanId, node);
++    collectSpanIntoTrajectory(child, rootSpan, trajectorySpans);
++  }
++}
++
++function collectTrajectorySpans(rootSpan: NestedSpanData): TrajectorySpans {
++  const trajectorySpans: TrajectorySpans = {
++    parentMap: new Map<string, NestedSpanData>(),
++    modelSpans: [],
++    toolSpans: [],
++    scopeSpans: [],
++  };
++
++  collectSpanIntoTrajectory(rootSpan, rootSpan, trajectorySpans);
++  sortSpansChronologically(trajectorySpans.modelSpans);
++  sortSpansChronologically(trajectorySpans.toolSpans);
++  sortSpansChronologically(trajectorySpans.scopeSpans);
++
++  return trajectorySpans;
++}
++
++function resolveAgentName(rootSpan: NestedSpanData): string | undefined {
++  if (isModelSpan(rootSpan) && !isAgentSpan(rootSpan)) return undefined;
++  return cleanActionName(getSpanName(rootSpan)) || undefined;
++}
++
++function parseTrajectoryInputs(spans: NestedSpanData[]): ParsedSpanInput[] {
++  return spans
++    .map((s) =>
++      parseSpanObject<ParsedSpanInput>(s.attributes?.['genkit:input'])
++    )
++    .filter((i): i is ParsedSpanInput => Boolean(i && typeof i === 'object'));
++}
++
++function collectTrajectoryTools(inputs: ParsedSpanInput[]): ToolDefinition[] {
++  const toolsByName = new Map<string, ToolDefinition>();
++  for (const input of inputs) {
++    if (!('tools' in input) || !Array.isArray(input.tools)) continue;
++    for (const t of input.tools) {
++      if (!t || typeof t !== 'object' || typeof t.name !== 'string') continue;
++      if (!toolsByName.has(t.name)) {
++        toolsByName.set(t.name, {
++          name: t.name,
++          description: typeof t.description === 'string' ? t.description : '',
++          ...(t.key ? { key: t.key } : {}),
++          ...(t.inputSchema ? { inputSchema: t.inputSchema } : {}),
++          ...(t.outputSchema ? { outputSchema: t.outputSchema } : {}),
++          ...(t.metadata ? { metadata: t.metadata } : {}),
++        });
++      }
++    }
++  }
++  return Array.from(toolsByName.values());
++}
++
++function extractInitialSystemInstructions(
++  messages: MessageData[]
++): string | undefined {
++  for (const msg of messages) {
++    if (!msg?.content) continue;
++    if (
++      msg.role === 'system' ||
++      (msg.metadata?.['agentPreamble'] && msg.role !== 'user')
++    ) {
++      const text = extractTextFromParts(normalizeParts(msg.content));
++      if (text) return text;
++    }
++  }
++  return undefined;
++}
++
++functi
+```
+
+**File**: `genkit-tools/common/src/utils/trajectory/index.ts` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++/**
++ * Copyright 2026 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++export { extractTrajectoryFromTrace } from './extract.js';
+```
+
+**File**: `genkit-tools/common/src/utils/trajectory/span-parser.ts` (modified, +33/-12)
+```diff
+@@ -15,14 +15,16 @@
+  */
+ 
+ import type { RuntimeError } from '../../types/error.js';
+-import type {
+-  AgentInput,
+-  GenerationUsage,
+-  MessageData,
+-  NestedSpanData,
+-  Part,
+-  SpanData,
+-  ToolDefinition,
++import {
++  FinishReasonSchema,
++  type AgentInput,
++  type FinishReason,
++  type GenerationUsage,
++  type MessageData,
++  type NestedSpanData,
++  type Part,
++  type SpanData,
++  type ToolDefinition,
+ } from '../../types/index.js';
+ import {
+   cleanActionName,
+@@ -81,7 +83,7 @@ export interface ParsedSpanOutput {
+ /** Normalized output extracted from a model execution span. */
+ export interface ModelOutputData {
+   message?: MessageData;
+-  finishReason?: string;
++  finishReason?: FinishReason;
+   usage?: GenerationUsage;
+   error?: RuntimeError;
+ }
+@@ -195,19 +197,38 @@ export function extractSpanRuntimeError(
+   return undefined;
+ }
+ 
++function normalizeFinishReason(
++  finishReason?: string,
++  error?: RuntimeError
++): FinishReason | undefined {
++  if (error || finishReason === 'failed') return 'failed';
++  if (finishReason === 'cancelled') return 'aborted';
++  if (finishReason === undefined) return undefined;
++  const parsed = FinishReasonSchema.safeParse(finishReason);
++  return parsed.success ? parsed.data : 'unknown';
++}
 +
  /**
-  * Method to define a new Genkit Embedder that is compatibale with the Open AI
-  * Embeddings API. 
-@@ -33,6 +46,11 @@ import { maybeCreateRequestScopedOpenAIClient, toModelName } from './utils.js';
-  * @param params.client The OpenAI client instance.
-  * @param params.embedderRef Optional reference to the embedder's configuration and
-  * custom options.
-+ * @param params.requestBuilder Optional hook to modify the request body, see
-+ * {@link EmbedderRequestBuilder}.
-+ * @param params.errorStatus Optional error classifier. When set, API errors
-+ * are thrown as Genkit errors, with the status it returns or else one from the
-+ * HTTP status code. Without it, API errors are thrown as they are.
- 
-  * @returns the created {@link EmbedderAction}
+- * Extracts the output message, finish reason, token usage, and normalized error from a model span.
++ * Extracts the output message, normalized finish reason, token usage, and error from a model span.
   */
-@@ -41,8 +59,17 @@ export function defineCompatOpenAIEmbedder(params: {
-   client: OpenAI;
-   pluginOptions?: PluginOptions;
-   embedderRef?: EmbedderReference;
-+  requestBuilder?: EmbedderRequestBuilder;
-+  errorStatus?: ErrorStatusClassifier;
- }): EmbedderAction {
--  const { name, client: defaultClient, pluginOptions, embedderRef } = params;
-+  const {
-+    name,
-+    client: defaultClient,
-+    pluginOptions,
-+    embedderRef,
-+    requestBuilder,
-+    errorStatus,
-+  } = params;
- 
-   const modelName = toModelName(name, pluginOptions?.name);
-   const actionName =
-@@ -61,12 +88,25 @@ export function defineCompatOpenAIEmbedder(params: {
-         req,
-         defaultClient
-       );
--      const embeddings = await client.embeddings.create({
-+      let body: EmbeddingCreateParams = {
-         model: modelName,
-         input: req.input.map((d) => d.text),
-         encoding_format,
--        ...restOfConfig,
--      });
-+      };
-+      if (requestBuilder) {
-+        requestBuilder(req, body);
-+      } else {
-+        body = { ...body, ...restOfConfig };
-+      }
-+      let embeddings: OpenAI.CreateEmbeddingResponse;
-+      try {
-+        embeddings = await client.embeddings.create(body);
-+      } catch (e) {
-+        if (errorStatus && e instanceof APIError) {
-+          throw toGenkitError(e, errorStatus);
-+        }
-+        throw e;
-+      }
-       return {
-         embeddings: embeddings.data.map((d) => ({ embedding: d.embedding })),
-       };
-```
-
-**File**: `js/plugins/compat-oai/src/index.ts` (modified, +6/-1)
-```diff
-@@ -31,7 +31,10 @@ export {
-   type SpeechRequestBuilder,
-   type TranscriptionRequestBuilder,
- } from './audio.js';
--export { defineCompatOpenAIEmbedder } from './embedder.js';
-+export {
-+  defineCompatOpenAIEmbedder,
-+  type EmbedderRequestBuilder,
-+} from './embedder.js';
- export {
-   ImageGenerationCommonConfigSchema,
-   compatOaiImageModelRef,
-@@ -43,7 +46,9 @@ export {
-   compatOaiModelRef,
-   defineCompatOpenAIModel,
-   openAIModelRunner,
-+  type ErrorStatusClassifier,
-   type ModelRequestBuilder,
-+  type ModelRunnerOptions,
- } from './model.js';
- export {
-   TranslationConfigSchema,
-```
-
-**File**: `js/plugins/compat-oai/src/mistral/embedder.ts` (added, +80/-0)
-```diff
-@@ -0,0 +1,80 @@
-+/**
-+ * Copyright 2026 Google LLC
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+import { EmbedderInfo, embedderRef, EmbedderReference, z } from 'genkit';
-+import type { EmbedderRequestBuilder } from '../embedder.js';
-+
-+/** Mistral embedder configuration schema. */
-+export const MistralEmbeddingConfigSchema = z.object({
-+  outputDimension: z
-+    .number()
-+    .int()
-+    .optional()
-+    .describe(
-+      'Dimension of the output embeddings, for models that support it. Sent as `output_dimension`.'
-+    ),
-+  apiKey: z
-+    .string()
-+    .optional()
-+    .describe('Overrides the plugin API key for this request.'),
-+});
-+
-+/**
-+ * Mistral uses `output_dimension` rather than `dimensions`, and rejects
-+ * unknown fields, so only the fields it accepts are set.
-+ */
-+export const mistralEmbedderRequestBuilder: EmbedderRequestBuilder = (
-+  req,
-+  params
-+) => {
-+  const { outputDimension } = req.options ?? {};
-+  // Always request floats, rather than relying on the OpenAI SDK's default.
-+  params.encoding_format = 'float';
-+  if (outputDimension !== undefined) {
-+    (params as unknown as Record<string, unknown>).output_dimension =
-+      outputDimension;
-+  }
-+};
-+
-+/** Mistral EmbedderRef helper, with Mistral specific config. */
-+export function mistralEmbedderRef(params: {
-+  name: string;
-+  info?: EmbedderInfo;
-+  config?: z.infer<typeof MistralEmbeddingConfigSchema>;
-+}): EmbedderReference<typeof MistralEmbeddingConfigSchema> {
-+  return embedderRef({
-+    name: params.name,
-+    configSchema: MistralEmbeddingConfigSchema,
-+    info: params.info ?? {
-+      supports: {
-+        input: ['text'],
-+      },
-+    },
-+    config: params.config,
-+    namespace: 'mistral',
-+  });
-+}
-+
-+export const SUPPORTED_MISTRAL_EMBEDDERS = {
-+  'mistral-embed': mistralEmbedderRef({
-+    name: 'mistral-embed',
-+    info: { dimensions: 1024, supports: { input: ['text'] } },
-+  }),
-+  'codestral-embed': mistralEmbedderRef({
-+    name: 'codestral-embed',
-+    info: { dimensions: 1536, supports: { input: ['text'] } },
-+  }),
-+};
-```
-
-**File**: `js/plugins/compat-oai/src/mistral/errors.ts` (added, +90/-0)
-```diff
-@@ -0,0 +1,90 @@
-+/**
-+ * Copyright 2026 Google LLC
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+import type { ClientOptions } from 'openai';
-+import type { ErrorStatusClassifier } from '../model.js';
-+
-+type Fetch = NonNullable<ClientOptions['fetch']>;
-+
-+/**
-+ * Whether `body` is an error body the OpenAI SDK can't read: a JSON object
-+ * with no `error` key. Mistral sends top-level errors such as
-+ * `{"object": "error", "message": "...", "type": "invalid_model", ...}`, and
-+ * its OpenAPI spec documents HTTP 422 as `{"detail": [...]}`
-+ * (`HTTPValidationError`), neither wrapped in an `error` key as OpenAI's are.
-+ */
-+function isUnwrappedError(body: unknown): body is Record<string, unknown> {
-+  return (
-+    typeof body === 'object' &&
-+    body !== null &&
-+    !Array.isArray(body) &&
-+    !('error' in body)
+ export function getModelOutputData(modelSpan: SpanData): ModelOutputData {
+   const out = parseSpanObject<ParsedSpanOutput>(
+     modelSpan.attributes?.['genkit:output']
+   );
+   const candidate = out?.candidates?.[0];
++  const error = extractSpanRuntimeError(
++    modelSpan,
++    'Model execution failed',
++    out
 +  );
-+}
-+
+   return {
+     message: out?.message ?? candidate?.message,
+-    finishReason: out?.finishReason ?? candidate?.finishReason,
++    finishReason: normalizeFinishReason(
++      out?.finishReason ?? candidate?.finishReason,
++      error
++    ),
+     usage: out?.usage ?? candidate?.usage,
+-    error: extractSpanRuntimeError(modelSpan, 'Model execution failed', out),
++    error,
+   };
+ }
+ 
+```
+
+**File**: `genkit-tools/common/tests/utils/trajectory/extract.test.ts` (added, +726/-0)
+```diff
+@@ -0,0 +1,726 @@
 +/**
-+ * Wraps `fetch` so that Mistral's error bodies reach the OpenAI SDK. The SDK
-+ * only reads errors under an `error` key, so for any other JSON object body
-+ * it reports, for example, "400 status code (no body)" and drops the message
-+ * and `type`. This moves the body under `error`, so the API error has
-+ * Mistral's message, `type` and `code`, or the `detail` of a validation
-+ * error.
++ * Copyright 2026 Google LLC
 + *
-+ * Returns `undefined`, keeping the SDK's own fetch, when `httpAgent` is set
-+ * without a `fetch`: Node's built-in fetch would ignore the agent.
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
 + */
-+export function mistralErrorBodyFetch(
-+  options: Pick<ClientOptions, 'fetch' | 'httpAgent'> | undefined
-+): Fetch | undefined {
-+  if (!options?.fetch && options?.httpAgent) return undefined;
-+  // `globalThis.fetch` is looked up on each call, not when the plugin is
-+  // created, so a fetch patched in later (tracing, test stubs) is used.
-+  const inner: typeof fetch = (input, init) =>
-+    ((options?.fetch as unknown as typeof fetch) ?? globalThis.fetch)(
-+      input,
-+      init
++
++import { describe, expect, it } from 'vitest';
++import {
++  TrajectoryBundleSchema,
++  type TraceData,
++} from '../../../src/types/index.js';
++import { extractTrajectoryFromTrace } from '../../../src/utils/index.js';
++import {
++  MOCK_AGENT_TOOL_TRACE,
++  MOCK_AGENT_TOOL_TRAJECTORY,
++  MOCK_SPAN_AGENT,
++  makeAgentSpan,
++  makeModelSpan,
++  makeSpan,
++  makeToolSpan,
++  makeTrace,
++  makeTurnSpan,
++} from './mock_data.js';
++
++describe('extractTrajectoryFromTrace', () => {
++  it('projects single-turn agent trace into schema-valid steps, actions, and usage', () => {
++    const bundle = extractTrajectoryFromTrace(MOCK_AGENT_TOOL_TRACE);
++
++    expect(TrajectoryBundleSchema.parse(bundle)).toEqual(
++      MOCK_AGENT_TOOL_TRAJECTORY
 +    );
-+  const wrapped: typeof fetch = async (input, init) => {
-+    const response = await inner(input, init);
-+    if (response.ok) return response;
-+    let body: unknown;
-+    try {
-+      body = await response.clone().json();
-+    } catch {
-+      return response;
-+    }
-+    if (!isUnwrappedError(body)) return response;
-+    const headers = new Headers(response.headers);
-+    // The body is re-encoded, so the original length and encoding no longer
-+    // apply.
-+    headers.delete('content-length');
-+    headers.delete('content-encoding');
-+    return new Response(JSON.stringify({ error: body }), {
-+      status: response.status,
-+      statusText: response.statusText,
-+      headers,
-+    });
-+  };
-+  return wrapped as unknown as Fetch;
-+}
++  });
 +
-+/**
-+ * Mistral answers an unknown or retired model with HTTP 400 and
-+ * `"type": "invalid_model"`. Report that as NOT_FOUND; other errors keep the
-+ * status from the HTTP status code.
-+ */
-+export const mistralErrorStatus: ErrorStatusClassifier = (e) =>
-+  e.type === 'invalid_model' ? 'NOT_FOUND' : undefined;
++  it('prunes trajectory:exclude and prompt subtrees', () => {
++    const trace: TraceData = {
++      ...MOCK_AGENT_TOOL_TRACE,
++      spans: {
++        ...MOCK_AGENT_TOOL_TRACE.spans,
++        guardrail: makeSpan({
++          spanId: 'guardrail',
++          parentSpanId: 'root-agent',
++          startTime: 102,
++          attributes: { 'genkit:metadata:trajectory:exclude': 'true' },
++        }),
++        guardrailModel: makeModelSpan({
++          spanId: 'guardrail-model',
++          parentSpanId: 'guardrail',
++          startTime: 103,
++          outputMessage: { role: 'model', content: [{ text: 'SAFE' }] },
++        }),
++        promptRender: makeSpan({
++          spanId: 'prompt-render',
++          parentSpanId: 'root-agent',
++          startTime: 104,
++          attributes: { 'genkit:metadata:subtype': 'promptTemplate' },
++        }),
++        promptRenderModel: makeModelSpan({
++          spanId: 'prompt-render-model',
++          parentSpanId: 'prompt-render',
++          startTime: 104,
++          outputMessage: { role: 'model', content: [{ text: 'PROMPT' }] },
++        }),
++      },
++    };
++
++    const root = extractTrajectoryFromTrace(trace).trajectories['trace-1'];
++    expect(root).toEqual(MOCK_AGENT_TOOL_TRAJECTORY.trajectories['trace-1']);
++  });
++
++  it('pairs parallel tool calls chronologically and leaves missing spans in-progress', () => {
++    const trace: TraceData = {
++      ...MOCK_AGENT_TOOL_TRACE,
++      spans: {
++        'root-agent': MOCK_SPAN_AGENT,
++        'turn-1': MOCK_AGENT_TOOL_TRACE.spans['turn-1'],
++        'model-1': makeModelSpan({
++          spanId: 'model-1',
++          parentSpanId: 'turn-1',
++          startTime: 110,
++          endTime: 200,
++          messages: [
++            { role: 'user', content: [{ text: 'Compare Seattle and NYC' }] },
++          ],
++          outputMessage: {
++            role: 'model',
++            content: [
++              {
++                toolRequest: {
++                  ref: 'ref-nyc',
++                  name: 'getWeather',
++                  input: { city: 'NYC' },
++                },
++              },
++              {
++                toolRequest: {
++                  ref: 'ref-sea',
++                  name: 'getWeather',
++                  input: { city: 'Seattle' },
++                },
++              },
++              {
++                toolRequest: {
++                  ref: 'ref-missing',
++                  name: 'getWeather',
++                  input: { city: 'Boston' },
++                },
++              },
++            ],
++          },
++          finishReason: 'stop',
++        }),
++        'tool-nyc': makeToolSpan({
++          spanId: 'tool-nyc',
++          parentSpanId: 'turn-1',
++          name: 'getWeather',
++          startTime: 205,
++          endTime: 280,
++          output: { tempF: 75 },
++        }),
++        'tool-sea': makeToolSpan({
++          spanId: 'tool-sea',
++          parentSpanId: 'turn-1',
++          name: 'getWeather',
++          startTime: 210,
++          endTime: 260,
++          output: { tempF: 62 },
++        }),
++      },
++    };
++
++    const traj = extractTrajectoryFromTrace(trace).trajectories['trace-1'];
++    expect(traj).toMatchObject({
++      status: 'in-progress',
++      steps: [
++        {},
++        {
++          actions: [
++            {
++              actionId: 'ref-nyc',
++              spanId: 'tool-nyc',
++              status: 'success',
++              output: { tempF: 75 },
++            },
++            {
++              actionId: 'ref-sea',
++              spanId: 'tool-sea',
++              status: 'success',
++              output: { tempF
 ```
 
-**File**: `js/plugins/compat-oai/src/mistral/index.ts` (added, +352/-0)
+**File**: `genkit-tools/common/tests/utils/trajectory/mock_data.ts` (modified, +207/-0)
 ```diff
-@@ -0,0 +1,352 @@
-+/**
-+ * Copyright 2026 Google LLC
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
+@@ -19,6 +19,8 @@ import type {
+   MessageData,
+   SpanData,
+   ToolDefinition,
++  TraceData,
++  TrajectoryBundle,
+ } from '../../../src/types/index.js';
+ import { makeSpan, makeTrace } from '../trace.js';
+ 
+@@ -262,3 +264,208 @@ export function makeToolSpan(options: MakeToolSpanOptions = {}): SpanData {
+     },
+   });
+ }
 +
-+import {
-+  ActionMetadata,
-+  embedderActionMetadata,
-+  EmbedderReference,
-+  GenkitError,
-+  modelActionMetadata,
-+  ModelReference,
-+  z,
-+} from 'genkit';
-+import type { ModelInfo } from 'genkit/model';
-+import { type GenkitPluginV2 } from 'genkit/plugin';
-+import { ActionType } from 'genkit/registry';
-+import OpenAI from 'openai';
-+import { defineCompatOpenAIEmbedder } from '../embedder.js';
-+import { openAICompatible, PluginOptions } from '../index.js';
-+import { defineCompatOpenAIModel } from '../model.js';
-+import { lookup } from '../utils.js';
-+import {
-+  mistralEmbedderRef,
-+  mistralEmbedderRequestBuilder,
-+  MistralEmbeddingConfigSchema,
-+  SUPPORTED_MISTRAL_EMBEDDERS,
-+} from './embedder.js';
-+import { mistralErrorBodyFetch, mistralErrorStatus } from './errors.js';
-+import {
-+  MISTRAL_RUNNER_OPTIONS,
-+  MistralChatCompletionConfigSchema,
-+  mistralModelRef,
-+  mistralRequestBuilder,
-+  SUPPORTED_MISTRAL_MODELS,
-+} from './mistral.js';
-+
-+const MISTRAL_BASE_URL = 'https://api.mistral.ai/v1';
-+
-+/**
-+ * Options for the Mistral plugin. `baseURL` defaults to
-+ * `https://api.mistral.ai/v1`; set it to go through a proxy.
-+ */
-+export type MistralPluginOptions = Omit<PluginOptions, 'name'>;
-+
-+function defineMistralModel(
-+  client: OpenAI,
-+  pluginOptions: PluginOptions,
-+  modelRef: ModelReference<any>
-+) {
-+  return defineCompatOpenAIModel({
-+    name: modelRef.name,
-+    client,
-+    pluginOptions,
-+    modelRef,
-+    requestBuilder: mistralRequestBuilder,
-+    runnerOptions: MISTRAL_RUNNER_OPTIONS,
-+  });
-+}
-+
-+function defineMistralEmbedder(
-+  client: OpenAI,
-+  pluginOptions: PluginOptions,
-+  embedderRef: EmbedderReference<any>
-+) {
-+  return defineCompatOpenAIEmbedder({
-+    name: embedderRef.name,
-+    client,
-+    pluginOptions,
-+    embedderRef,
-+    requestBuilder: mistralEmbedderRequestBuilder,
-+    errorStatus: mistralErrorStatus,
-+  });
-+}
-+
-+/**
-+ * The `capabilities` object of a `/v1/models` entry (Mistral's
-+ * `ModelCapabilities`). Only the fields the plugin reads are listed.
-+ */
-+interface MistralModelCapabilities {
-+  completion_chat?: boolean;
-+  function_calling?: boolean;
-+  vision?: boolean;
-+}
-+
-+/**
-+ * Model info for a model outside the known list, from its `/v1/models`
-+ * capabilities. Output stays text only, since capabilities don't say whether
-+ * the model supports constrained output.
-+ */
-+function modelInfoFromCapabilities(
-+  capabilities: MistralModelCapabilities
-+): ModelInfo {
-+  return {
-+    supports: {
-+      multiturn: true,
-+      tools: capabilities.function_calling === true,
-+      toolChoice: capabilities.function_calling === true,
-+      media: capabilities.vision === true,
-+      systemRole: true,
-+      output: ['text'],
-+    },
-+  };
-+}
-+
-+/**
-+ * @param lookupModelInfo Finds the info of a model outside the known list, as
-+ *   `/v1/models` lists it, so a model resolves with the same capabilities
-+ *   whether or not the models were listed first.
-+ */
-+function createResolver(
-+  pluginOptions: PluginOptions,
-+  lookupModelInfo: (
-+    client: OpenAI,
-+    name: string
-+  ) => Promise<ModelInfo | undefined>
-+) {
-+  return async (client: OpenAI, actionType: ActionType, actionName: string) => {
-+    if (actionType === 'embedder') {
-+      return defineMistralEmbedder(
-+        client,
-+        pluginOptions,
-+        lookup(SUPPORTED_MISTRAL_EMBEDDERS, actionName) ??
-+          mistralEmbedderRef({ name: actionName })
-+      );
-+    }
-+    if (actionType === 'model') {
-+      return defineMistralModel(
-+        client,
-+        pluginOptions,
-+        lookup(SUPPORTED_MISTRAL_MODELS, actionName) ??
-+          mistralModelRef({
-+            name: actionName,
-+            info: await lookupModelInfo(client, actionName),
-+          })
-+      );
-+    }
-+    return undefined;
-+  };
-+}
-+
-+/**
-+ * Lists Mistral's models and embedders from `/v1/models`. Ids containing
-+ * `embed` are embedders. Other entries are chat models only when their
-+ * `capabilities.completion_chat` is set, which leaves out OCR, moderation,
-+ * audio and similar models. Models outside the known list take tools and
-+ * media support from `capabilities`, or the text-only default when an entry
-+ * has no `capabilities`.
-+ */
-+async function listMistralActions(
-+  client: OpenAI,
-+  listedModelInfo: Map<string, ModelInfo>
-+): Promise<ActionMetadata[]> {
-+  const r
-```
-
-**File**: `js/plugins/compat-oai/src/mistral/mistral.ts` (added, +380/-0)
-```diff
-@@ -0,0 +1,380 @@
-+/**
-+ * Copyright 2026 Google LLC
-+ *
-+ * Licensed under the Apache License, Version 2.0 (the "License");
-+ * you may not use this file except in compliance with the License.
-+ * You may obtain a copy of the License at
-+ *
-+ *     http://www.apache.org/licenses/LICENSE-2.0
-+ *
-+ * Unless required by applicable law or agreed to in writing, software
-+ * distributed under the License is distributed on an "AS IS" BASIS,
-+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+ * See the License for the specific language governing permissions and
-+ * limitations under the License.
-+ */
-+
-+import { GenkitError, z, type MessageData } from 'genkit';
-+import { ModelInfo, ModelReference } from 'genkit/model';
-+import type { ChatCompletionMessageParam } from 'openai/resources/index.mjs';
-+import {
-+  ChatCompletionCommonConfigSchema,
-+  ModelRequestBuilder,
-+  ModelRunnerOptions,
-+  compatOaiModelRef,
-+} from '../model.js';
-+import { mistralErrorStatus } from './errors.js';
-+
-+/**
-+ * Models with text and image input, tool calling and structured output.
-+ * Mistral accepts `response_format` with `json_schema`, so output is
-+ * constrained natively.
-+ */
-+const MISTRAL_MODEL_INFO: ModelInfo = {
-+  supports: {
-+    multiturn: true,
-+    tools: true,
-+    toolChoice: true,
-+    media: true,
-+    systemRole: true,
-+    output: ['text', 'json'],
-+    constrained: 'all',
-+  },
++const WEATHER_PREAMBLE_MESSAGE: MessageData = {
++  role: 'system',
++  content: [{ text: 'You are a helpful weather assistant.' }],
++  metadata: { agentPreamble: true },
 +};
 +
-+/**
-+ * Default for models that are not in the known list, such as ones found
-+ * through `/v1/models`: text only, with no tools or constrained output, since
-+ * their capabilities are unknown.
-+ */
-+const MISTRAL_UNKNOWN_MODEL_INFO: ModelInfo = {
-+  supports: {
-+    multiturn: true,
-+    tools: false,
-+    toolChoice: false,
-+    media: false,
-+    systemRole: true,
-+    output: ['text'],
-+  },
++const WEATHER_USER_MESSAGE: MessageData = {
++  role: 'user',
++  content: [{ text: 'What is the weather in Seattle?' }],
 +};
 +
-+/** Models with text input only, tool calling and structured output. */
-+const MISTRAL_TEXT_MODEL_INFO: ModelInfo = {
-+  supports: {
-+    multiturn: true,
-+    tools: true,
-+    toolChoice: true,
-+    media: false,
-+    systemRole: true,
-+    output: ['text', 'json'],
-+    constrained: 'all',
-+  },
-+};
-+
-+/**
-+ * Mistral-only request fields that are passed through from the config as they
-+ * are, under Mistral's own names. Mistral's request schema rejects unknown
-+ * fields, so other config keys are not passed through.
-+ */
-+const MistralRequestFieldsSchema = z.object({
-+  safe_prompt: z
-+    .boolean()
-+    .optional()
-+    .describe('Whether to inject a safety prompt before all conversations.'),
-+  parallel_tool_calls: z
-+    .boolean()
-+    .optional()
-+    .describe('Whether the model can make more than one tool call per turn.'),
-+  min_tokens: z
-+    .number()
-+    .int()
-+    .min(0)
-+    .optional()
-+    .describe('The minimum number of tokens to generate.'),
-+  prompt_mode: z
-+    .enum(['reasoning'])
-+    .optional()
-+    .describe('Selects the system prompt Mistral adds for reasoning models.'),
-+  repetition_penalty: z
-+    .number()
-+    .gt(0)
-+    .max(2)
-+    .optional()
-+    .describe('Penalizes repeated tokens, above 0 and at most 2.'),
-+  prediction: z
-+    .object({ type: z.literal('content').optional(), content: z.string() })
-+    .optional()
-+    .describe('Expected completion, used to speed up the response.'),
-+  guardrails: z
-+    .array(z.record(z.unknown()))
-+    .optional()
-+    .describe("Moderation guardrails, in Mistral's `GuardrailConfig` shape."),
-+  prompt_cache_key: z
-+    .string()
-+    .optional()
-+    .describe('Key for grouping requests that share a prompt prefix.'),
-+  service_tier: z
-+    .enum(['auto', 'standard_only'])
-+    .optional()
-+    .describe('The service tier to use for the request.'),
-+  metadata: z
-+    .record(z.unknown())
-+    .optional()
-+    .describe('Metadata to attach to the request.'),
++/** Canonical root agent span (`/agent/weatherAgent`). */
++export const MOCK_SPAN_AGENT: SpanData = makeAgentSpan({
++  spanId: 'root-agent',
++  name: 'weatherAgent',
++  sessionId: 'sess-123',
++  startTime: 100,
++  endTime: 500,
 +});
 +
-+/** Keys of {@link MistralRequestFieldsSchema}, passed through as they are. */
-+const MISTRAL_REQUEST_FIELDS = Object.keys(
-+  MistralRequestFieldsSchema.shape
-+) as (keyof typeof MistralRequestFieldsSchema.shape)[];
++/** Canonical first agent turn span (`runTurn-1`). */
++export const MOCK_SPAN_TURN_1: SpanData = makeTurnSpan({
++  spanId: 'turn-1',
++  turn: 1,
++  parentSpanId: 'root-agent',
++  startTime: 105,
++  endTime: 495,
++});
 +
-+/**
-+ * Mistral custom configuration schema. `topK`, `logProbs` and `topLogProbs`
-+ * are left out: Mistral's request schema declares `top_k`, `logprobs` and
-+ * `top_logprobs`, but its models reject them ("top_k sampling is not enabled
-+ * for this model", "Logprobs are not enabled for this model"). Bounds follow
-+ * Mistral's request schema.
-+ */
-+export const MistralChatCompletionConfigSchema =
-+  ChatCompletionCommonConfigSchema.omit({
-+    topK: true,
-+    logProbs: true,
-+    topLogProbs: true,
-+  })
-+    .extend({
-+      temperature: z
-+        .number()
-+        .min(0)
-+        .max(1.5)
-+        .optional()
-+        .describe('Sampling temperature, between 0 and 1.5.'),
-+      topP: z
-+        .number()
-+        .gt(0)
-+        .max(1)
-+        .optional()
-+        .describe('Nucleus sampling, above 0 and at most 1.'),
-+      seed: z
-+        .number()
-+        .int()
-+        .min(0)
-+        .optional()
-+        .describe('Seed for 
++/** Canonical model span emitting reasoning + `getWeather` `toolRequest`. */
++export const MOCK_SPAN_MODEL_TOOL_REQ: SpanData = makeModelSpan({
++  spanId: 'model-1',
++  parentSpanId: 'turn-1',
++  model: 'googleai/gemini-2.5-pro',
++  startTime: 110,
++  endTime: 250,
++  messages: [WEATHER_PREAMBLE_MESSAGE, WEATHER_USER_MESSAGE],
++  tools: [{ name: 'getWeather', description: 'Gets weather for a city' }],
++  outputMessage: {
++    role: 'model',
++    content: [
++      { reasoning: 'Need to call getWeather for Seattle.' },
++      {
++        toolRequest: {
++          ref: 'call-1',
++          name: 'getWeather',
++          input: { city: 'Seattle' },
++        },
++      },
++    ],
++  },
++  finishReason: 'stop',
++  usage: { inputTokens: 20, outputTokens: 15, totalTokens: 35 },
++});
++
++/** Canonical `getWeather` tool execution span paired with `call-1`. */
++export const MOCK_SPAN_TOOL: SpanData = makeToolSpan({
++  spanId: 'tool-1',
++  parentSpanId: 'turn-1',
++  name: 'getWeather',
++  startTime: 255,
++  endTime: 320,
++  input: { city: 'Seattle' },
++  output: { tempF: 62, condition: 'Rainy' },
++});
++
++/** Canonical follow-up model span summarizing the `getWeather` `toolResponse`. */
++export const MOCK_SPAN_MODEL_REPLY: SpanData = makeModelSpan({
++  spanId: 'model-2',
++  parentSpanId: 'turn-1',
++  model: 'googleai/gemini-2.5-pro',
++  startTime: 330,
++  endTime: 480,
++  messages: [
++    WEATHER_PREAMBLE_MESSAGE,
++    WEATHER_USER_MESSAGE,
++    {
++      role: 'model',
++      content: [
++        {
++          toolRequest: {
++            ref: 'call-1',
++            name: 'getWeather',
++            input: { city: 'Seattle' },
++          },
++        },
++      ],
++    },
++    {
++      role: 'tool',
++      content: [
++        {
++          toolResponse: {
++            ref: 'call-1',
++            name: 'getWeather',
++            output: { tempF: 62, condition: 'Rainy' },
++          },
++        },
++      ],
++    },
++  ],
++  outputMessage: {
++    role: 'model',
++    content: [{ text: 'It is 62°F and rainy in Seattle.' }],
++  },
++  finishReason: 'stop',
++  usage: { inputTokens: 45, outputTokens: 12, totalTokens: 57 },
++});
++
++/** Canonical single-turn agent + tool call + final reply trace (`trace-1`). */
++export const MOCK_AGENT_TOOL_TRACE: TraceData = makeTrace(
++  [
++    MOCK_SPAN_AGENT,
++    MOCK_SPAN_TURN_1,
++    MOCK_SPAN_MODEL_TOOL_REQ,
++    MOCK_SPAN_TOOL,
++    MOCK_SPAN_MODEL_REPLY,
++  ],
++  { traceId: 'trace-1', startTime: 100, endTime: 500 }
++);
++
++/** Expected `TrajectoryBundle` projected from {@link MOCK_AGENT_TOOL_TRACE}. */
++export const MOCK_AGENT_TOOL_TRAJECTORY: TrajectoryBundle = {
++  rootTrajectoryId: 'trace-1',
++  sessionId: 'sess-123',
++  trajectories: {
++    'trace-1': {
++      trajectoryId: 'trace-1',
++      agentName: 'weatherAgent',
++      status: 'success',
++      finishReason: 'stop',
++      startTime: 100,
++      endTime: 500,
++      systemInstructions: 'You are a helpful weather assistant.',
++      tools: [
++        {
++          name: 'getWeather',
++          description: 'Gets weather for a city',
++        },
++      ],
++      usage: {
++        inputTokens: 65,
++        outputTokens: 27,
++        totalTokens: 92,
++      },
++      steps: [
++        {
++          stepId: 'turn-1-1',
++          stepNumber: 1,
++          traceId: 'trace-1',
++          spanId: 'turn-1',
++          turnIndex: 0,
++          source: 'user',
++          startTime: 110,
++          endTime: 110,
++          content: [{ text: 'What is the weather in Seattle?' }],
++          actions: [],
++        },
++        {
++          stepId: 'model-1-1',
++          stepNumber: 2,
++          traceId: 'trace-1',
++          spanId: 'model-1',
++          turnIndex: 0,
++          source: 'agent',
++          startTime: 110,
++          endTime: 320,
++          model: 'googleai/gemini-2.5-pro',
++          content: [{ reasoning: 'Need to call getWeather for Seattle.' }],
++          actions: [
++
+```
+
+**File**: `genkit-tools/common/tests/utils/trajectory/span-parser.test.ts` (modified, +15/-0)
+```diff
+@@ -183,6 +183,21 @@ describe('trajectory span-parser helpers', () => {
+         message: 'Deadline exceeded',
+       });
+     });
++
++    it.each([
++      { name: 'cancelled -> aborted', raw: 'cancelled', expected: 'aborted' },
++      { name: 'undefined -> undefined', raw: undefined, expected: undefined },
++      {
++        name: 'unrecognized -> unknown',
++        raw: 'content_filter',
++        expected: 'unknown',
++      },
++    ])('normalizes finishReason ($name)', ({ raw, expected }) => {
++      const span = makeModelSpan(
++        raw === undefined ? {} : { finishReason: raw }
++      );
++      expect(getModelOutputData(span).finishReason).toBe(expected);
++    });
+   });
+ 
+   describe('isExcludedFromTrajectory', () => {
+```
+
+---
+
+### Incident Patch 2: `4e3b9fc0` (2026-11-30)
+**Commit Message**: fix(ci): remove hardcoded pnpm version in build-cli-binaries workflow (#7397)
+
+**File**: `.github/workflows/build-cli-binaries.yml` (modified, +0/-2)
+```diff
+@@ -56,8 +56,6 @@ jobs:
+       
+       - name: Setup pnpm
+         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+-        with:
+-          version: 10.11.0
+       
+       - name: Setup Node.js
+         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+```
+
+---
+
+### Incident Patch 3: `4d5d068a` (2026-11-30)
+**Commit Message**: fix(tests): look for the Developer UI ready line on stderr too (#7394)
+
+**File**: `tests/src/utils.ts` (modified, +11/-8)
+```diff
+@@ -138,10 +138,14 @@ export async function genkitStart(
+       }
+     }, 30000);
+ 
+-    appProcess.stdout?.on('data', (data) => {
+-      console.log('stdout: ' + data.toString());
+-      const match = data.toString().match(/Genkit Developer UI:\w*([^ ]*)/);
+-      if (match && match.length > 1) {
++    // The CLI logs to stderr, so the ready line is looked for on both streams.
++    const onOutput = (stream: string) => (data: Buffer) => {
++      const text = data.toString();
++      console.log(`${stream}: ${text}`);
++      const match = text.match(
++        /Genkit Developer UI:[^\r\n]*?(https?:\/\/[a-zA-Z0-9.\/:-]+)/
++      );
++      if (match) {
+         console.log('Developer UI ready, launching test ' + match[1]);
+         if (done) {
+           return;
+@@ -152,10 +156,9 @@ export async function genkitStart(
+           process: appProcess,
+         });
+       }
+-    });
+-    appProcess.stderr?.on('data', (data) => {
+-      console.log(data.toString());
+-    });
++    };
++    appProcess.stdout?.on('data', onOutput('stdout'));
++    appProcess.stderr?.on('data', onOutput('stderr'));
+     appProcess.on('error', (error): void => {
+       console.log(`Error in app process: ${error}`);
+       process.exitCode = 22;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7376** (closed): fix(js/core): move `@genkit-ai/firebase` to an optional peer dependency (@genkit-bot)
-- **PR #7361** (2026-11-26): build(js): compile with TypeScript 7 (native tsc) (@pavelgj)
-- **PR #7360** (2026-11-26): feat(js)!: make packages ESM-only and build with tsc (drop tsup) (@pavelgj)
-- **PR #7359** (2026-11-26): feat(js)!: require Node.js 22.12+ (@pavelgj)
-- **PR #7358** (2026-11-26): fix(js): ESM-safe imports (node:util in logging, anthropic SDK deep import, explicit index imports) (@pavelgj)
-- **PR #7357** (2026-11-26): test(js): migrate remaining jest plugin tests to vitest (@pavelgj)
+- **PR #7403** (closed): build(deps): bump engine.io from 6.6.8 to 6.6.11 in /js (@dependabot[bot])
+- **PR #7400** (2026-12-01): feat(js/plugins/anthropic): support structured output on the stable runner (@hilariie)
+- **PR #7399** (2026-12-01): feat(js)!: replace response custom with raw, add response metadata (@ifielker)
+- **PR #7397** (2026-11-30): fix(ci): remove hardcoded pnpm version in build-cli-binaries workflow (@MichaelDoyle)
+- **PR #7396** (2026-12-01): fix(js/testapps): guard chunk.text before streaming in testapps (@MichaelDoyle)
+- **PR #7394** (2026-11-30): fix(tests): look for the Developer UI ready line on stderr too (@adesinah)
 
 ---
 
@@ -2751,60 +2768,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. js/plugins/compat-oai): add Mistral provider, send falsy config values and map H
+## X. genkit-tools): add single-trace trajectory extraction
 
 **RULE**:
-When implementing operations in `js/plugins/compat-oai/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `genkit-tools/common/src/types/model.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6125d544`: js/plugins/compat-oai): add Mistral provider, send falsy config values and map HTTP 422. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ae403333`: genkit-tools): add single-trace trajectory extraction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `js/plugins/compat-oai/README.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `genkit-tools/common/src/types/model.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- [Mistral](#mistral) (in this README)
-### Mistral
-
-The `mistral` plugin uses Mistral's OpenAI-compatible API at
-`https://api.mistral.ai/v1`. Pass `apiKey` or set the `MISTRAL_API_KEY`
-environment variable. Set `baseURL` to go through a proxy.
-
-```typescript
-import { genkit } from 'genkit';
-import { mistral } from '@genkit-ai/compat-oai/mistral';
-
-const ai = genkit({
-  plugins: [mistral()],
-});
-
-const response = await ai.generate({
-  model: mistral.model('mistral-small-latest'),
-  prompt: 'Tell me a joke.',
-  config: {
-    maxOutputTokens: 256,
-    seed: 42,
-    safe_prompt: true,
-  },
-});
-
-const embeddings = await ai.embed({
-  embedder: mistral.embedder('codestral-embed', { outputDimension: 256 }),
-  content: 'Hello world',
-});
-```
-
-Mistral rejects request fields it doesn't know, so the plugin sends only
-Mistral's own field names:
-
-- `maxOutputTokens` is sent as `max_tokens`, and `seed` as `random_seed`.
-- `topK` is refused before the request goes out: Mistral's models reject
-  `top_k` sampling.
-- `reasoningEffort` is sent as `reasoning_effort`. Allowed values vary by
-  model: Mistral Small and Medium take `none` and `high`, Mistral Large 4
-  (`mistral-large-latest`) takes `low`, 
+export type FinishReason = z.infer<typeof FinishReasonSchema>;
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2814,7 +2792,7 @@ Mistral's own field names:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6125d544` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ae403333` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

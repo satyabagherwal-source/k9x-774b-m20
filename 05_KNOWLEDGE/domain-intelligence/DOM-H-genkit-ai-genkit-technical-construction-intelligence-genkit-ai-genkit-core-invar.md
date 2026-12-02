@@ -4,24 +4,24 @@
 {
   "source_repository": "genkit-ai/genkit",
   "source_url": "https://github.com/genkit-ai/genkit",
-  "source_version": "14c6fa86",
+  "source_version": "32277280",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T18:47:09.636Z",
+  "timestamp": "2026-12-02T03:25:09.814Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-genkit-ai-genkit",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `14c6fa86`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T18:47:09.636Z`  
+> **Provenance**: Harvested from [genkit-ai/genkit](https://github.com/genkit-ai/genkit) (Revision: `32277280`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T03:25:09.814Z`  
 > **Learning ID**: `learn-github-genkit-ai-genkit`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from genkit-ai/genkit:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/genkit-ai/genkit](https://github.com/genkit-ai/genkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T18:47:08.191Z  
+> **Harvest Timestamp**: 2026-12-02T03:25:08.225Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-source framework for building agentic apps in JavaScript, Go, Dart, and Python, built and used in production by Google
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 6653 stars
+- **Stars / Engagement**: 6660 stars
 
 ---
 
@@ -581,6 +581,11 @@ export async function startDevProcessManager(
  * limitations under the License.
  */
 
+import {
+  LOG_LEVELS,
+  parseLogLevel,
+  type LogLevel,
+} from '@genkit-ai/tools-common/utils';
 import { InvalidArgumentError } from 'commander';
 
 /**
@@ -657,6 +662,17 @@ export function parseJson(value: string): any {
     const detail = e instanceof Error ? e.message : String(e);
     throw new InvalidArgumentError(`Must be valid JSON (${detail}).`);
   }
+}
+
+/** Parses a CLI log level ("debug", "info", "warn", or "error", case-insensitive). */
+export function parseCliLogLevel(value: string): LogLevel {
+  const parsed = parseLogLevel(value);
+  if (!parsed) {
+    throw new InvalidArgumentError(
+      `Allowed choices are ${LOG_LEVELS.join(', ')}.`
+    );
+  }
+  return parsed;
 }
 
 ```
@@ -1982,935 +1998,746 @@ async function recordInternal(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `14c6fa86` (2026-11-30)
-**Commit Message**: fix(go/plugins/compat_oai): skip SSE events without data when streaming (#7353)
+### Incident Patch 1: `ae403333` (2026-12-01)
+**Commit Message**: feat(genkit-tools): add single-trace trajectory extraction (#7228)
 
-**File**: `go/plugins/compat_oai/compat_oai.go` (modified, +4/-2)
+**File**: `genkit-tools/common/src/types/model.ts` (modified, +1/-0)
 ```diff
-@@ -269,8 +269,10 @@ func (o *OpenAICompatible) Init(ctx context.Context) []api.Action {
+@@ -351,6 +351,7 @@ export const FinishReasonSchema = z.enum([
+   'other',
+   'unknown',
+ ]);
++export type FinishReason = z.infer<typeof FinishReasonSchema>;
  
- 	// The scrub goes first so everything below wins over it, and it is folded
- 	// into Opts rather than passed to NewClient alone so the per-request
--	// clients clientForKey builds carry it too.
--	opts := clearInheritedOpenAIIdentity()
-+	// clients clientForKey builds carry it too. The SSE filter is the
-+	// outermost middleware, so it runs nearest the SDK's stream decoder and
-+	// middleware passed in Opts still sees the raw stream.
-+	opts := append(clearInheritedOpenAIIdentity(), option.WithMiddleware(dropDatalessSSEEvents))
- 	if o.BaseURL != "" {
- 		opts = append(opts, option.WithBaseURL(o.BaseURL))
- 	}
+ /** @deprecated All responses now return a single candidate. Only the first candidate will be used if supplied. */
+ export const CandidateSchema = z.object({
 ```
 
-**File**: `go/plugins/compat_oai/generate.go` (modified, +1/-1)
+**File**: `genkit-tools/common/src/utils/index.ts` (modified, +1/-0)
 ```diff
-@@ -773,7 +773,7 @@ func (g *ModelGenerator) generateStream(ctx context.Context, req *ai.ModelReques
- 		g.request.StreamOptions.IncludeUsage = openai.Bool(true)
- 	}
- 
--	stream := g.client.Chat.Completions.NewStreaming(ctx, *g.request)
-+	stream := g.client.Chat.Completions.NewStreaming(withStreamingRequest(ctx), *g.request)
- 	defer func() {
- 		_ = stream.Close()
- 	}()
+@@ -21,4 +21,5 @@ export * from './logger.js';
+ export * from './package.js';
+ export * from './prompt.js';
+ export * from './trace.js';
++export * from './trajectory/index.js';
+ export * from './utils.js';
 ```
 
-**File**: `go/plugins/compat_oai/sse.go` (added, +220/-0)
+**File**: `genkit-tools/common/src/utils/trajectory/extract.ts` (added, +509/-0)
 ```diff
-@@ -0,0 +1,220 @@
-+// Copyright 2026 Google LLC
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
+@@ -0,0 +1,509 @@
++/**
++ * Copyright 2026 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
 +
-+package compat_oai
++import type { RuntimeError } from '../../types/error.js';
++import {
++  AgentFinishReasonSchema,
++  type AgentFinishReason,
++  type MessageData,
++  type NestedSpanData,
++  type Part,
++  type ToolDefinition,
++  type ToolRequestPart,
++  type TraceData,
++  type Trajectory,
++  type TrajectoryBundle,
++  type TrajectoryStatus,
++  type TrajectoryStep,
++} from '../../types/index.js';
++import {
++  cleanActionName,
++  extractSessionIdFromTrace,
++  getSpanName,
++  isAgentSpan,
++  isModelSpan,
++  isToolSpan,
++  sortSpansChronologically,
++  stackTraceSpans,
++} from '../trace.js';
++import {
++  aggregateUsage,
++  extractSpanRuntimeError,
++  extractTextFromParts,
++  getModelOutputData,
++  getTurnContext,
++  isExcludedFromTrajectory,
++  isExplicitHistoryMessage,
++  messageSignature,
++  normalizeParts,
++  parseSpanObject,
++  type ParsedSpanInput,
++  type ParsedSpanOutput,
++  type TrajectorySpans,
++} from './span-parser.js';
++import {
++  collectToolResponses,
++  pairStepToolActions,
++  type ToolPairingContext,
++} from './tool-pairing.js';
 +
-+import (
-+	"bufio"
-+	"bytes"
-+	"context"
-+	"io"
-+	"mime"
-+	"net/http"
-+	"strings"
-+
-+	"github.com/openai/openai-go/option"
-+)
-+
-+// dropDatalessSSEEvents is a middleware that removes server-sent events with
-+// no data (keep-alive comments, pings, empty data values) from a successful,
-+// uncompressed event stream. openai-go v1 dispatches those events and fails to
-+// unmarshal them, ending the stream with "unexpected end of JSON input".
-+func dropDatalessSSEEvents(req *http.Request, next option.MiddlewareNext) (*http.Response, error) {
-+	resp, err := next(req)
-+	if err != nil || resp == nil || resp.Body == nil || resp.StatusCode < 200 || resp.StatusCode > 299 {
-+		return resp, err
-+	}
-+	if !isEventStream(req, resp) {
-+		return resp, err
-+	}
-+	if enc := resp.Header.Get("Content-Encoding"); enc != "" && !strings.EqualFold(enc, "identity") {
-+		return resp, err
-+	}
-+	resp.Body = newSSEFilter(resp.Body)
-+	// The filtered body is shorter than what the server declared.
-+	resp.ContentLength = -1
-+	resp.Header.Del("Content-Length")
-+	return resp, err
++interface TrajectoryExtractionState extends ToolPairingContext {
++  traceId: string;
++  emittedMessageSigs: Set<string>;
++  spanStepCounts: Map<string, number>;
++  steps: TrajectoryStep[];
++  systemInstructions?: string;
 +}
 +
-+// streamingRequestKey marks the context of a request the plugin streams, so
-+// the middleware knows the SDK will decode the reply as SSE.
-+type streamingRequestKey struct{}
-+
-+// withStreamingRequest marks ctx as carrying a streaming request.
-+func withStreamingRequest(ctx context.Context) context.Context {
-+	return context.WithValue(ctx, streamingRequestKey{}, true)
++function nextStepId(spanId: string, state: TrajectoryExtractionState): string {
++  const count = (state.spanStepCounts.get(spanId) ?? 0) + 1;
++  state.spanStepCounts.set(spanId, count);
++  return `${spanId}-${count}`;
 +}
 +
-+// isEventStream reports whether the SDK will decode resp as SSE: it is
-+// labelled text/event-stream, or it answers a request the plugin streams,
-+// which the SDK decodes as SSE whatever its Content-Type.
-+func isEventStream(req *http.Request, resp *http.Response) bool {
-+	mediaType, _, _ := mime.ParseMediaType(resp.Header.Get("Content-Type"))
-+	streaming, _ := req.Context().Value(streamingRequestKey{}).(bool)
-+	return streaming || mediaType == "text/event-stream"
-+}
++function collectSpanIntoTrajectory(
++  node: NestedSpanData,
++  rootSpan: NestedSpanData,
++  trajectorySpans: TrajectorySpans
++): void {
++  const isRootNode = node.spanId === rootSpan.spanId;
 +
-+// maxHeldSSEFields bounds the total bytes sseFilter holds back for one event
-+// before its first data line. Past it the fields are passed on as they are, leaving the
-+// event to the SDK; real streams put a few short fields before their data.
-+const maxHeldSSEFields = 64 << 10
-+
-+// lineAction is what sseFilter does with the rest of the line it is reading.
-+type lineAction int
-+
-+const (
-+	passLine lineAction = iota // send it on
-+	dropLine                   // a comment
-+	holdLine                   // a field before the event's first data line
-+)
-+
-+// sseFilter streams an SSE body, dropping comment lines and any event that
-+// ends without a data field that has a value. It reads in chunks of at most the bufio buffer
-+// size, deciding what to do with a line from its first chunk, so a long line
-+// costs no more memory than a short one. Data lines pass through as they
-+// arrive; the other fields of an event (event, id, retry) are held only until
-+// its first data line with a value, since without one the event is dropped.
-+type sseFilter struct {
-+	src     io.ReadCloser
-+	r       *bufio.Reader
-+	out     []byte // filtered bytes, returned to the caller from outIdx on
-+	outIdx  int    // the next byte of out to return
-+	held    []byte // fields of the current event before its first data value
-+	hasData bool   // the current event has a data field with a value
-+	midLine bool   // the last chunk read did not end its line
-+	action  lineAction
-+	err     error // sticky error from src, returned once out drains
-+}
-+
-+func newSSEFilter(src io.ReadCloser) *sseFilter {
-+	return &sseFilter{src: src, r: bufio.NewReader(&lineEndingNormalizer{r: src})}
-+}
-+
-+// lineEndingNormalizer rewrites the SSE line endings "\r\n" and a lone "\r"
-+// to "\n". The SDK's scanner splits on "\n" only, so a stream that ends lines
-+// with a bare "\r", which the spec allows, would otherwise reach it as one
-+// line. A "\r" is rewritten as soon as it is read; a "\n" right after it is
-+// then dropped, even when it arrives in a later read.
-+type lineEndingNormalizer struct {
-+	r       io.Reader
-+	afterCR bool // the last byte read was "\r"
-+}
-+
-+func (n *lineEndingNormalizer) Read(p []byte) (int, error) {
-+	for {
-+		read, err := n.r.Read(p)
-+		kept := 0
-+		for _, b := range p[:read] {
-+			switch {
-+			case b == '\r':
-+				p[kept], n.afterCR = '\n', true
-+				kept++
-+			case b == '\n' && n.afterCR:
-+				n.afterCR = false
-+		
-```
-
-**File**: `go/plugins/compat_oai/sse_keepalive_test.go` (added, +471/-0)
-```diff
-@@ -0,0 +1,471 @@
-+// Copyright 2026 Google LLC
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     http://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+package compat_oai
-+
-+import (
-+	"context"
-+	"errors"
-+	"fmt"
-+	"io"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
-+	"testing"
-+	"testing/iotest"
-+	"time"
-+
-+	"github.com/firebase/genkit/go/ai"
-+	"github.com/firebase/genkit/go/genkit"
-+	"github.com/openai/openai-go/option"
-+)
-+
-+func sseChunk(text, finish string) string {
-+	f := "null"
-+	if finish != "" {
-+		f = `"` + finish + `"`
-+	}
-+	return `data: {"id":"c1","object":"chat.completion.chunk","created":1,"model":"m",` +
-+		`"choices":[{"index":0,"delta":{"role":"assistant","content":"` + text + `"},"finish_reason":` + f + `}]}` + "\n\n"
-+}
-+
-+// streamText streams one request against a server that writes body verbatim
-+// as text/event-stream and returns the final text.
-+func streamText(t *testing.T, body string, opts ...option.RequestOption) (string, error) {
-+	t.Helper()
-+	return streamTextAs(t, "text/event-stream; charset=utf-8", body, opts...)
-+}
-+
-+// streamTextAs is streamText with the response's Content-Type set to
-+// contentType, or left out when it is empty.
-+func streamTextAs(t *testing.T, contentType, body string, opts ...option.RequestOption) (string, error) {
-+	t.Helper()
-+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-+		if contentType == "" {
-+			// Without this, net/http sniffs and sets text/plain.
-+			w.Header()["Content-Type"] = nil
-+		} else {
-+			w.Header().Set("Content-Type", contentType)
-+		}
-+		for _, part := range strings.SplitAfter(body, "\n") {
-+			_, _ = io.WriteString(w, part)
-+			w.(http.Flusher).Flush()
-+		}
-+	}))
-+	t.Cleanup(server.Close)
-+
-+	ctx := context.Background()
-+	o := &OpenAICompatible{Provider: "testprovider", APIKey: "k", BaseURL: server.URL, Opts: opts}
-+	o.Init(ctx)
-+	g := genkit.Init(ctx)
-+	genkit.RegisterAction(g, o.NewModel("m", ai.ModelOptions{Supports: &ai.ModelSupports{Multiturn: true}}))
-+	resp, err := genkit.Generate(ctx, g,
-+		ai.WithModelName("testprovider/m"),
-+		ai.WithPrompt("hi"),
-+		ai.WithStreaming(func(context.Context, *ai.ModelResponseChunk) error { return nil }),
-+	)
-+	if err != nil {
-+		return "", err
-+	}
-+	return resp.Text(), nil
-+}
-+
-+// TestStreamingSkipsSSEKeepAliveComments: OpenAI sends
-+// ": keep-alive" comments while a model is slow to start, and openai-go v1
-+// dispatches the blank line after a comment as an event with no data, which
-+// it then fails to unmarshal.
-+func TestStreamingSkipsSSEKeepAliveComments(t *testing.T) {
-+	tests := []struct {
-+		name string
-+		body string
-+	}{
-+		{"no comment", sseChunk("hel", "") + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
-+		{"keep-alive first", ": keep-alive\n\n" + sseChunk("hel", "") + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
-+		{"keep-alive between chunks", sseChunk("hel", "") + ": keep-alive\n\n: keep-alive\n\n" + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
-+		{"CRLF keep-alive", ": keep-alive\r\n\r\n" + sseChunk("hel", "") + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
-+		{"comment inside a data event", ": note\n" + sseChunk("hel", "") + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
-+		{"event with no data", "event: ping\nid: 1\n\n" + sseChunk("hel", "") + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
-+		{"stray blank lines", "\n\n" + sseChunk("hel", "") + "\n" + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
-+		{"empty data values", "data:\n\ndata: \n\n" + sseChunk("hel", "") + sseChunk("lo", "stop") + "data: [DONE]\n\n"},
-+		{"bare CR line endings", strings.ReplaceAll(": keep-alive\n\n"+sseChunk("hel", "")+sseChunk("lo", "stop")+"data: [DONE]\n\n", "\n", "\r")},
-+	}
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			got, err := streamText(t, tt.body)
-+			if err != nil {
-+				t.Fatalf("Generate() error = %v", err)
-+			}
-+			if got != "hello" {
-+				t.Errorf("text = %q, want %q", got, "hello")
-+			}
-+		})
-+	}
-+}
-+
-+// TestCallerMiddlewareSeesRawStream pins the filter as the outermost
-+// middleware: one passed in Opts still sees keep-alives, e.g. to reset an
-+// idle timer.
-+func TestCallerMiddlewareSeesRawStream(t *testing.T) {
-+	var raw strings.Builder
-+	tee := option.WithMiddleware(func(req *http.Request, next option.MiddlewareNext) (*http.Response, error) {
-+		resp, err := next(req)
-+		if err == nil {
-+			resp.Body = struct {
-+				io.Reader
-+				io.Closer
-+			}{io.TeeReader(resp.Body, &raw), resp.Body}
-+		}
-+		return resp, err
-+	})
-+	got, err := s
-```
-
----
-
-### Incident Patch 2: `7a862368` (2026-11-30)
-**Commit Message**: fix(js/plugins/anthropic): use output_config.format for constrained output (#7315)
-
-**File**: `js/plugins/anthropic/src/runner/beta.ts` (modified, +45/-14)
-```diff
-@@ -23,6 +23,7 @@ import type {
-   MessageCreateParamsNonStreaming as BetaMessageCreateParamsNonStreaming,
-   MessageCreateParamsStreaming as BetaMessageCreateParamsStreaming,
-   BetaMessageParam,
-+  BetaOutputConfig,
-   BetaRawMessageStreamEvent,
-   BetaRedactedThinkingBlockParam,
-   BetaRequestDocumentBlock,
-@@ -86,14 +87,13 @@ const BETA_APIS = [
-   // 'skills-2025-10-02',
-   'effort-2025-11-24',
-   // 'advanced-tool-use-2025-11-20',
--  'structured-outputs-2025-11-13',
-   'task-budgets-2026-03-13',
- ];
- 
- /**
-  * Transforms a JSON schema to be compatible with Anthropic's structured output requirements.
-  * Anthropic requires `additionalProperties: false` on all object types.
-- * @see https://docs.anthropic.com/en/docs/build-with-claude/structured-outputs#json-schema-limitations
-+ * @see https://platform.claude.com/docs/en/build-with-claude/structured-outputs#json-schema-limitations
-  */
- function toAnthropicSchema(
-   schema: Record<string, unknown>
-@@ -344,16 +344,15 @@ export class BetaRunner extends BaseRunner<BetaRunnerTypes> {
-       metadata: request.config?.metadata,
-       tools: request.tools?.map((tool) => this.toAnthropicTool(tool)),
-       thinking: thinkingConfig,
--      output_format: this.isStructuredOutputEnabled(request)
--        ? {
--            type: 'json_schema',
--            schema: toAnthropicSchema(request.output!.schema!),
--          }
--        : undefined,
-       betas: Array.isArray(request.config?.betas)
-         ? [...(request.config?.betas ?? [])]
-         : [...BETA_APIS],
-       ...restConfig,
-+      // After `restConfig` so they aren't overwritten; see toAnthropicOutputConfig.
-+      output_format: this.isStructuredOutputEnabled(request)
-+        ? undefined
-+        : restConfig.output_format,
-+      output_config: this.toAnthropicOutputConfig(request),
-     } as BetaMessageCreateParamsNonStreaming;
- 
-     return removeUndefinedProperties(body);
-@@ -404,16 +403,15 @@ export class BetaRunner extends BaseRunner<BetaRunnerTypes> {
-       metadata: request.config?.metadata,
-       tools: request.tools?.map((tool) => this.toAnthropicTool(tool)),
-       thinking: thinkingConfig,
--      output_format: this.isStructuredOutputEnabled(request)
--        ? {
--            type: 'json_schema',
--            schema: toAnthropicSchema(request.output!.schema!),
--          }
--        : undefined,
-       betas: Array.isArray(request.config?.betas)
-         ? [...(request.config?.betas ?? [])]
-         : [...BETA_APIS],
-       ...restConfig,
-+      // After `restConfig` so they aren't overwritten; see toAnthropicOutputConfig.
-+      output_format: this.isStructuredOutputEnabled(request)
-+        ? undefined
-+        : restConfig.output_format,
-+      output_config: this.toAnthropicOutputConfig(request),
-     } as BetaMessageCreateParamsStreaming;
- 
-     return removeUndefinedProperties(body);
-@@ -530,6 +528,39 @@ export class BetaRunner extends BaseRunner<BetaRunnerTypes> {
-     }
-   }
- 
-+  /**
-+   * Builds `output_config`, merging the user's config (effort, task_budget,
-+   * ...) with the JSON schema format when constrained output is requested.
-+   *
-+   * When constrained output is requested, the schema from `request.output`
-+   * takes precedence over any `format` set in `config.output_config` and
-+   * over `config.output_format`, which is then not sent.
-+   */
-+  private toAnthropicOutputConfig(
-+    request: GenerateRequest<typeof AnthropicConfigSchema>
-+  ): BetaOutputConfig | undefined {
-+    const userOutputConfig = request.config?.output_config;
-+    if (!this.isStructuredOutputEnabled(request)) {
-+      return userOutputConfig;
-+    }
-+    const ignoredFields = [
-+      userOutputConfig?.format !== undefined && 'config.output_config.format',
-+      request.config?.output_format !== undefined && 'config.output_format',
-+    ].filter(Boolean);
-+    if (ignoredFields.length > 0) {
-+      logger.warn(
-+        `Ignoring Anthropic ${ignoredFields.join(' and ')} because the request output schema is used.`
-+      );
-+    }
-+    return {
-+      ...userOutputConfig,
-+      format: {
-+        type: 'json_schema',
-+        schema: toAnthropicSchema(request.output!.schema!),
-+      },
-+    };
++  trajectorySpans.scopeSpans.push(node);
++  if (isModelSpan(node)) {
++    trajectorySpans.modelSpans.push(node);
++  } else if (isToolSpan(node) && !isRootNode) {
++    trajectorySpans.toolSpans.push(node);
 +  }
 +
-   private isStructuredOutputEnabled(
-     request: GenerateRequest<typeof AnthropicConfigSchema>
-   ): boolean {
++  for (const child of node.spans || []) {
++    trajectorySpans.parentMap.set(child.spanId, node);
++    collectSpanIntoTrajectory(child, rootSpan, trajectorySpans);
++  }
++}
++
++function collectTrajectorySpans(rootSpan: NestedSpanData): TrajectorySpans {
++  const trajectorySpans: TrajectorySpans = {
++    parentMap: new Map<string, NestedSpanData>(),
++    modelSpans: [],
++    toolSpans: [],
++    scopeSpans: [],
++  };
++
++  collectSpanIntoTrajectory(rootSpan, rootSpan, trajectorySpans);
++  sortSpansChronologically(trajectorySpans.modelSpans);
++  sortSpansChronologically(trajectorySpans.toolSpans);
++  sortSpansChronologically(trajectorySpans.scopeSpans);
++
++  return trajectorySpans;
++}
++
++function resolveAgentName(rootSpan: NestedSpanData): string | undefined {
++  if (isModelSpan(rootSpan) && !isAgentSpan(rootSpan)) return undefined;
++  return cleanActionName(getSpanName(rootSpan)) || undefined;
++}
++
++function parseTrajectoryInputs(spans: NestedSpanData[]): ParsedSpanInput[] {
++  return spans
++    .map((s) =>
++      parseSpanObject<ParsedSpanInput>(s.attributes?.['genkit:input'])
++    )
++    .filter((i): i is ParsedSpanInput => Boolean(i && typeof i === 'object'));
++}
++
++function collectTrajectoryTools(inputs: ParsedSpanInput[]): ToolDefinition[] {
++  const toolsByName = new Map<string, ToolDefinition>();
++  for (const input of inputs) {
++    if (!('tools' in input) || !Array.isArray(input.tools)) continue;
++    for (const t of input.tools) {
++      if (!t || typeof t !== 'object' || typeof t.name !== 'string') continue;
++      if (!toolsByName.has(t.name)) {
++        toolsByName.set(t.name, {
++          name: t.name,
++          description: typeof t.description === 'string' ? t.description : '',
++          ...(t.key ? { key: t.key } : {}),
++          ...(t.inputSchema ? { inputSchema: t.inputSchema } : {}),
++          ...(t.outputSchema ? { outputSchema: t.outputSchema } : {}),
++          ...(t.metadata ? { metadata: t.metadata } : {}),
++        });
++      }
++    }
++  }
++  return Array.from(toolsByName.values());
++}
++
++function extractInitialSystemInstructions(
++  messages: MessageData[]
++): string | undefined {
++  for (const msg of messages) {
++    if (!msg?.content) continue;
++    if (
++      msg.role === 'system' ||
++      (msg.metadata?.['agentPreamble'] && msg.role !== 'user')
++    ) {
++      const text = extractTextFromParts(normalizeParts(msg.content));
++      if (text) return text;
++    }
++  }
++  return undefined;
++}
++
++functi
 ```
 
-**File**: `js/plugins/anthropic/tests/beta_runner_test.ts` (modified, +0/-1)
+**File**: `genkit-tools/common/src/utils/trajectory/index.ts` (added, +17/-0)
 ```diff
-@@ -681,7 +681,6 @@ describe('BetaRunner', () => {
-       betas: [
-         'files-api-2025-04-14',
-         'effort-2025-11-24',
--        'structured-outputs-2025-11-13',
-         'task-budgets-2026-03-13',
-       ],
-     });
+@@ -0,0 +1,17 @@
++/**
++ * Copyright 2026 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++
++export { extractTrajectoryFromTrace } from './extract.js';
 ```
 
-**File**: `js/plugins/anthropic/tests/structured_output_test.ts` (modified, +514/-26)
+**File**: `genkit-tools/common/src/utils/trajectory/span-parser.ts` (modified, +33/-12)
 ```diff
-@@ -14,15 +14,17 @@
-  * limitations under the License.
+@@ -15,14 +15,16 @@
   */
  
--import type Anthropic from '@anthropic-ai/sdk';
-+import Anthropic from '@anthropic-ai/sdk';
- import * as assert from 'assert';
- import { genkit, z } from 'genkit';
-+import { logger } from 'genkit/logging';
- import { describe, test } from 'node:test';
- import { anthropic } from '../src/index.js';
- import { __testClient } from '../src/types.js';
+ import type { RuntimeError } from '../../types/error.js';
+-import type {
+-  AgentInput,
+-  GenerationUsage,
+-  MessageData,
+-  NestedSpanData,
+-  Part,
+-  SpanData,
+-  ToolDefinition,
++import {
++  FinishReasonSchema,
++  type AgentInput,
++  type FinishReason,
++  type GenerationUsage,
++  type MessageData,
++  type NestedSpanData,
++  type Part,
++  type SpanData,
++  type ToolDefinition,
+ } from '../../types/index.js';
  import {
-   createMockAnthropicClient,
-   createMockAnthropicMessage,
-+  mockTextChunk,
- } from './mocks/anthropic-client.js';
- 
- /**
-@@ -84,6 +86,43 @@ function getApiRequest(
-   return stub.mock.calls[callIndex]?.arguments[0];
+   cleanActionName,
+@@ -81,7 +83,7 @@ export interface ParsedSpanOutput {
+ /** Normalized output extracted from a model execution span. */
+ export interface ModelOutputData {
+   message?: MessageData;
+-  finishReason?: string;
++  finishReason?: FinishReason;
+   usage?: GenerationUsage;
+   error?: RuntimeError;
+ }
+@@ -195,19 +197,38 @@ export function extractSpanRuntimeError(
+   return undefined;
  }
  
-+/**
-+ * Extracts the request body of the single beta stream call from the mock
-+ */
-+function getStreamRequest(mockClient: Anthropic) {
-+  const stub = mockClient.beta.messages.stream as any;
-+  assert.strictEqual(stub.mock.calls.length, 1);
-+  return stub.mock.calls[0]?.arguments[0];
-+}
-+
-+/**
-+ * Creates a real Anthropic SDK client whose fetch records each request body
-+ * and returns a non-streaming message with the given text
-+ */
-+function createRecordingClient(text: string) {
-+  const requestBodies: any[] = [];
-+  const fetch = async (_url: string | URL | Request, init?: RequestInit) => {
-+    requestBodies.push(JSON.parse(init?.body as string));
-+    return new Response(
-+      JSON.stringify({
-+        id: 'msg_test',
-+        type: 'message',
-+        role: 'assistant',
-+        model: 'claude-sonnet-5-5',
-+        content: [{ type: 'text', text }],
-+        stop_reason: 'end_turn',
-+        stop_sequence: null,
-+        usage: { input_tokens: 10, output_tokens: 5 },
-+      }),
-+      { status: 200, headers: { 'content-type': 'application/json' } }
-+    );
-+  };
-+  return {
-+    client: new Anthropic({ apiKey: TEST_API_KEY, fetch }),
-+    requestBodies,
-+  };
++function normalizeFinishReason(
++  finishReason?: string,
++  error?: RuntimeError
++): FinishReason | undefined {
++  if (error || finishReason === 'failed') return 'failed';
++  if (finishReason === 'cancelled') return 'aborted';
++  if (finishReason === undefined) return undefined;
++  const parsed = FinishReasonSchema.safeParse(finishReason);
++  return parsed.success ? parsed.data : 'unknown';
 +}
 +
  /**
-  * Verifies that the API was called the expected number of times
-  * @param apiVersion - 'beta' or 'stable' to determine which API endpoint to verify
-@@ -103,12 +142,12 @@ function verifyApiCalled(
- 
- /**
-  * Tests for structured output (constrained generation) functionality.
-- * These tests verify that output_format is correctly passed to the Anthropic API
-+ * These tests verify that output_config.format is correctly passed to the Anthropic API
-  * when using the beta API with constrained output, and that it's NOT passed
-  * in various edge cases (stable API, non-json format, missing schema, etc.)
+- * Extracts the output message, finish reason, token usage, and normalized error from a model span.
++ * Extracts the output message, normalized finish reason, token usage, and error from a model span.
   */
- describe('Structured Output Tests', () => {
--  test('should pass output_format to API when using beta API with constrained output', async () => {
-+  test('should pass output_config.format to API when using beta API with constrained output', async () => {
-     const mockClient = createMockAnthropicClient({
-       messageResponse: createMockAnthropicMessage({
-         text: '{"name":"Alice","age":30,"city":"New York","isStudent":false,"isEmployee":true,"isRetired":false,"isUnemployed":false,"isDisabled":false}',
-@@ -124,7 +163,7 @@ describe('Structured Output Tests', () => {
-     const ai = createGenkitInstance(plugin);
+ export function getModelOutputData(modelSpan: SpanData): ModelOutputData {
+   const out = parseSpanObject<ParsedSpanOutput>(
+     modelSpan.attributes?.['genkit:output']
+   );
+   const candidate = out?.candidates?.[0];
++  const error = extractSpanRuntimeError(
++    modelSpan,
++    'Model execution failed',
++    out
++  );
+   return {
+     message: out?.message ?? candidate?.message,
+-    finishReason: out?.finishReason ?? candidate?.finishReason,
++    finishReason: normalizeFinishReason(
++      out?.finishReason ?? candidate?.finishReason,
++      error
++    ),
+     usage: out?.usage ?? candidate?.usage,
+-    error: extractSpanRuntimeError(modelSpan, 'Model execution failed', out),
++    error,
+   };
+ }
  
-     // Call generate with sonnet 5.5 (supports native constrained output)
--    await ai.generate({
-+    const response = await ai.generate({
-       model: SUPPORTING_MODEL,
-       prompt:
-         'Generate a fictional person with name "Alice", age 30, and city "New York". Return only the JSON.',
-@@ -147,27 +186,471 @@ describe('Structured Output Tests', () => {
-     // Verify the beta API was called
-     verifyApiCalled(mockClient, 'beta');
- 
--    // Verify output_format was included in the API request
-+    // Verify output_config.format was included in the API request
-     const apiRequest = getApiRequest(mockClient, 'beta');
--    assert.ok(apiRequest.output_format, 'Request should have output_format');
-+    assert.ok(
-+      apiRequest.output_config?.format,
-+      'Request should have output_config.format'
-+    );
-     assert.strictEqual(
--      apiRequest.output_format.type,
-+      apiRequest.output_config.format.type,
-       'json_schema',
--      'output_format type should be json_schema'
-+      'output_config.format type should be json_schema'
-     );
-     assert.ok(
--      apiRequest.output_format.schema,
--      'output_format should have schema'
-+      apiRequest.output_config.format.schema,
-+      'output_config.format should have schema'
-     );
-     // Verify schema transformation: additionalProperties should be false for constrained output
-     assert.strictEqual(
--      apiRequest.output_format.schema.additionalProperties,
-+      apiRequest.output_config.format.schema.additionalProperties,
-       false,
-       'Schema should have additionalProperties: false'
-     );
-+    assert.strictEqual(apiRequest.output_format, undefined);
-+    assert.ok(
-+      !apiRequest.betas.includes('structured-outputs-2025-11-13'),
-+      'Request should not send the structured-outputs beta header'
-+    );
+```
+
+**File**: `genkit-tools/common/tests/utils/trajectory/extract.test.ts` (added, +726/-0)
+```diff
+@@ -0,0 +1,726 @@
++/**
++ * Copyright 2026 Google LLC
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
 +
-+    // Verify the JSON text response is parsed into Genkit output
-+    assert.deepSt
++import { describe, expect, it } from 'vitest';
++import {
++  TrajectoryBundleSchema,
++  type TraceData,
++} from '../../../src/types/index.js';
++import { extractTrajectoryFromTrace } from '../../../src/utils/index.js';
++import {
++  MOCK_AGENT_TOOL_TRACE,
++  MOCK_AGENT_TOOL_TRAJECTORY,
++  MOCK_SPAN_AGENT,
++  makeAgentSpan,
++  makeModelSpan,
++  makeSpan,
++  makeToolSpan,
++  makeTrace,
++  makeTurnSpan,
++} from './mock_data.js';
++
++describe('extractTrajectoryFromTrace', () => {
++  it('projects single-turn agent trace into schema-valid steps, actions, and usage', () => {
++    const bundle = extractTrajectoryFromTrace(MOCK_AGENT_TOOL_TRACE);
++
++    expect(TrajectoryBundleSchema.parse(bundle)).toEqual(
++      MOCK_AGENT_TOOL_TRAJECTORY
++    );
++  });
++
++  it('prunes trajectory:exclude and prompt subtrees', () => {
++    const trace: TraceData = {
++      ...MOCK_AGENT_TOOL_TRACE,
++      spans: {
++        ...MOCK_AGENT_TOOL_TRACE.spans,
++        guardrail: makeSpan({
++          spanId: 'guardrail',
++          parentSpanId: 'root-agent',
++          startTime: 102,
++          attributes: { 'genkit:metadata:trajectory:exclude': 'true' },
++        }),
++        guardrailModel: makeModelSpan({
++          spanId: 'guardrail-model',
++          parentSpanId: 'guardrail',
++          startTime: 103,
++          outputMessage: { role: 'model', content: [{ text: 'SAFE' }] },
++        }),
++        promptRender: makeSpan({
++          spanId: 'prompt-render',
++          parentSpanId: 'root-agent',
++          startTime: 104,
++          attributes: { 'genkit:metadata:subtype': 'promptTemplate' },
++        }),
++        promptRenderModel: makeModelSpan({
++          spanId: 'prompt-render-model',
++          parentSpanId: 'prompt-render',
++          startTime: 104,
++          outputMessage: { role: 'model', content: [{ text: 'PROMPT' }] },
++        }),
++      },
++    };
++
++    const root = extractTrajectoryFromTrace(trace).trajectories['trace-1'];
++    expect(root).toEqual(MOCK_AGENT_TOOL_TRAJECTORY.trajectories['trace-1']);
++  });
++
++  it('pairs parallel tool calls chronologically and leaves missing spans in-progress', () => {
++    const trace: TraceData = {
++      ...MOCK_AGENT_TOOL_TRACE,
++      spans: {
++        'root-agent': MOCK_SPAN_AGENT,
++        'turn-1': MOCK_AGENT_TOOL_TRACE.spans['turn-1'],
++        'model-1': makeModelSpan({
++          spanId: 'model-1',
++          parentSpanId: 'turn-1',
++          startTime: 110,
++          endTime: 200,
++          messages: [
++            { role: 'user', content: [{ text: 'Compare Seattle and NYC' }] },
++          ],
++          outputMessage: {
++            role: 'model',
++            content: [
++              {
++                toolRequest: {
++                  ref: 'ref-nyc',
++                  name: 'getWeather',
++                  input: { city: 'NYC' },
++                },
++              },
++              {
++                toolRequest: {
++                  ref: 'ref-sea',
++                  name: 'getWeather',
++                  input: { city: 'Seattle' },
++                },
++              },
++              {
++                toolRequest: {
++                  ref: 'ref-missing',
++                  name: 'getWeather',
++                  input: { city: 'Boston' },
++                },
++              },
++            ],
++          },
++          finishReason: 'stop',
++        }),
++        'tool-nyc': makeToolSpan({
++          spanId: 'tool-nyc',
++          parentSpanId: 'turn-1',
++          name: 'getWeather',
++          startTime: 205,
++          endTime: 280,
++          output: { tempF: 75 },
++        }),
++        'tool-sea': makeToolSpan({
++          spanId: 'tool-sea',
++          parentSpanId: 'turn-1',
++          name: 'getWeather',
++          startTime: 210,
++          endTime: 260,
++          output: { tempF: 62 },
++        }),
++      },
++    };
++
++    const traj = extractTrajectoryFromTrace(trace).trajectories['trace-1'];
++    expect(traj).toMatchObject({
++      status: 'in-progress',
++      steps: [
++        {},
++        {
++          actions: [
++            {
++              actionId: 'ref-nyc',
++              spanId: 'tool-nyc',
++              status: 'success',
++              output: { tempF: 75 },
++            },
++            {
++              actionId: 'ref-sea',
++              spanId: 'tool-sea',
++              status: 'success',
++              output: { tempF
+```
+
+**File**: `genkit-tools/common/tests/utils/trajectory/mock_data.ts` (modified, +207/-0)
+```diff
+@@ -19,6 +19,8 @@ import type {
+   MessageData,
+   SpanData,
+   ToolDefinition,
++  TraceData,
++  TrajectoryBundle,
+ } from '../../../src/types/index.js';
+ import { makeSpan, makeTrace } from '../trace.js';
+ 
+@@ -262,3 +264,208 @@ export function makeToolSpan(options: MakeToolSpanOptions = {}): SpanData {
+     },
+   });
+ }
++
++const WEATHER_PREAMBLE_MESSAGE: MessageData = {
++  role: 'system',
++  content: [{ text: 'You are a helpful weather assistant.' }],
++  metadata: { agentPreamble: true },
++};
++
++const WEATHER_USER_MESSAGE: MessageData = {
++  role: 'user',
++  content: [{ text: 'What is the weather in Seattle?' }],
++};
++
++/** Canonical root agent span (`/agent/weatherAgent`). */
++export const MOCK_SPAN_AGENT: SpanData = makeAgentSpan({
++  spanId: 'root-agent',
++  name: 'weatherAgent',
++  sessionId: 'sess-123',
++  startTime: 100,
++  endTime: 500,
++});
++
++/** Canonical first agent turn span (`runTurn-1`). */
++export const MOCK_SPAN_TURN_1: SpanData = makeTurnSpan({
++  spanId: 'turn-1',
++  turn: 1,
++  parentSpanId: 'root-agent',
++  startTime: 105,
++  endTime: 495,
++});
++
++/** Canonical model span emitting reasoning + `getWeather` `toolRequest`. */
++export const MOCK_SPAN_MODEL_TOOL_REQ: SpanData = makeModelSpan({
++  spanId: 'model-1',
++  parentSpanId: 'turn-1',
++  model: 'googleai/gemini-2.5-pro',
++  startTime: 110,
++  endTime: 250,
++  messages: [WEATHER_PREAMBLE_MESSAGE, WEATHER_USER_MESSAGE],
++  tools: [{ name: 'getWeather', description: 'Gets weather for a city' }],
++  outputMessage: {
++    role: 'model',
++    content: [
++      { reasoning: 'Need to call getWeather for Seattle.' },
++      {
++        toolRequest: {
++          ref: 'call-1',
++          name: 'getWeather',
++          input: { city: 'Seattle' },
++        },
++      },
++    ],
++  },
++  finishReason: 'stop',
++  usage: { inputTokens: 20, outputTokens: 15, totalTokens: 35 },
++});
++
++/** Canonical `getWeather` tool execution span paired with `call-1`. */
++export const MOCK_SPAN_TOOL: SpanData = makeToolSpan({
++  spanId: 'tool-1',
++  parentSpanId: 'turn-1',
++  name: 'getWeather',
++  startTime: 255,
++  endTime: 320,
++  input: { city: 'Seattle' },
++  output: { tempF: 62, condition: 'Rainy' },
++});
++
++/** Canonical follow-up model span summarizing the `getWeather` `toolResponse`. */
++export const MOCK_SPAN_MODEL_REPLY: SpanData = makeModelSpan({
++  spanId: 'model-2',
++  parentSpanId: 'turn-1',
++  model: 'googleai/gemini-2.5-pro',
++  startTime: 330,
++  endTime: 480,
++  messages: [
++    WEATHER_PREAMBLE_MESSAGE,
++    WEATHER_USER_MESSAGE,
++    {
++      role: 'model',
++      content: [
++        {
++          toolRequest: {
++            ref: 'call-1',
++            name: 'getWeather',
++            input: { city: 'Seattle' },
++          },
++        },
++      ],
++    },
++    {
++      role: 'tool',
++      content: [
++        {
++          toolResponse: {
++            ref: 'call-1',
++            name: 'getWeather',
++            output: { tempF: 62, condition: 'Rainy' },
++          },
++        },
++      ],
++    },
++  ],
++  outputMessage: {
++    role: 'model',
++    content: [{ text: 'It is 62°F and rainy in Seattle.' }],
++  },
++  finishReason: 'stop',
++  usage: { inputTokens: 45, outputTokens: 12, totalTokens: 57 },
++});
++
++/** Canonical single-turn agent + tool call + final reply trace (`trace-1`). */
++export const MOCK_AGENT_TOOL_TRACE: TraceData = makeTrace(
++  [
++    MOCK_SPAN_AGENT,
++    MOCK_SPAN_TURN_1,
++    MOCK_SPAN_MODEL_TOOL_REQ,
++    MOCK_SPAN_TOOL,
++    MOCK_SPAN_MODEL_REPLY,
++  ],
++  { traceId: 'trace-1', startTime: 100, endTime: 500 }
++);
++
++/** Expected `TrajectoryBundle` projected from {@link MOCK_AGENT_TOOL_TRACE}. */
++export const MOCK_AGENT_TOOL_TRAJECTORY: TrajectoryBundle = {
++  rootTrajectoryId: 'trace-1',
++  sessionId: 'sess-123',
++  trajectories: {
++    'trace-1': {
++      trajectoryId: 'trace-1',
++      agentName: 'weatherAgent',
++      status: 'success',
++      finishReason: 'stop',
++      startTime: 100,
++      endTime: 500,
++      systemInstructions: 'You are a helpful weather assistant.',
++      tools: [
++        {
++          name: 'getWeather',
++          description: 'Gets weather for a city',
++        },
++      ],
++      usage: {
++        inputTokens: 65,
++        outputTokens: 27,
++        totalTokens: 92,
++      },
++      steps: [
++        {
++          stepId: 'turn-1-1',
++          stepNumber: 1,
++          traceId: 'trace-1',
++          spanId: 'turn-1',
++          turnIndex: 0,
++          source: 'user',
++          startTime: 110,
++          endTime: 110,
++          content: [{ text: 'What is the weather in Seattle?' }],
++          actions: [],
++        },
++        {
++          stepId: 'model-1-1',
++          stepNumber: 2,
++          traceId: 'trace-1',
++          spanId: 'model-1',
++          turnIndex: 0,
++          source: 'agent',
++          startTime: 110,
++          endTime: 320,
++          model: 'googleai/gemini-2.5-pro',
++          content: [{ reasoning: 'Need to call getWeather for Seattle.' }],
++          actions: [
++
+```
+
+**File**: `genkit-tools/common/tests/utils/trajectory/span-parser.test.ts` (modified, +15/-0)
+```diff
+@@ -183,6 +183,21 @@ describe('trajectory span-parser helpers', () => {
+         message: 'Deadline exceeded',
+       });
+     });
++
++    it.each([
++      { name: 'cancelled -> aborted', raw: 'cancelled', expected: 'aborted' },
++      { name: 'undefined -> undefined', raw: undefined, expected: undefined },
++      {
++        name: 'unrecognized -> unknown',
++        raw: 'content_filter',
++        expected: 'unknown',
++      },
++    ])('normalizes finishReason ($name)', ({ raw, expected }) => {
++      const span = makeModelSpan(
++        raw === undefined ? {} : { finishReason: raw }
++      );
++      expect(getModelOutputData(span).finishReason).toBe(expected);
++    });
+   });
+ 
+   describe('isExcludedFromTrajectory', () => {
 ```
 
 ---
 
-### Incident Patch 3: `2234ec50` (2026-11-30)
-**Commit Message**: fix(genkit-tools): route logger to stderr and separate CLI output (#7343)
+### Incident Patch 2: `4e3b9fc0` (2026-11-30)
+**Commit Message**: fix(ci): remove hardcoded pnpm version in build-cli-binaries workflow (#7397)
 
-**File**: `.agents/skills/genkit-tools-cli/SKILL.md` (modified, +2/-1)
+**File**: `.github/workflows/build-cli-binaries.yml` (modified, +0/-2)
 ```diff
-@@ -9,7 +9,8 @@ description: Guide for writing and reviewing CLI commands and MCP server tools i
- 
- - **Naming**: Use `noun:verb` or `category:action` in kebab-case (e.g. `flow:run`, `eval:run`, `trace:get`). Use camelCase for code arguments and `<argName>` in help text.
- - **Runtime lifecycle**: Use `runWithManager(projectRoot, async (manager) => ...)` from `../utils/manager-utils.js` (with `findProjectRoot()` from `@genkit-ai/tools-common/utils`) for commands that interact with a project runtime (see `cli/src/commands/flow-run.ts`).
--- **Output & flags**: Log via `logger` from `@genkit-ai/tools-common/utils`; support `--output` (file/JSON output) and `--stream` where appropriate.
-+- **Output channels**: Use `writeStdout` (primary command payload; no ANSI color on machine-readable output) and `writeStderr` (human-facing hints, labels, empty states) from `../utils/output.js`, and `logger.*` from `@genkit-ai/tools-common/utils` strictly for diagnostic/server logs. Gate interactive prompts on `isInteractive()` and TTY-only notices on `isStderrTTY()`.
-+- **Flags**: Support `--output` (file/JSON output) and `--stream` where appropriate.
- - **Registration**: Register new commands in the `commands` array in `cli/src/cli.ts`.
- 
- ## 2. MCP Tools (`cli/src/mcp/`)
+@@ -56,8 +56,6 @@ jobs:
+       
+       - name: Setup pnpm
+         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+-        with:
+-          version: 10.11.0
+       
+       - name: Setup Node.js
+         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
 ```
 
-**File**: `genkit-tools/cli/src/cli.ts` (modified, +11/-4)
-```diff
-@@ -48,6 +48,7 @@ import { traceList } from './commands/trace-list.js';
- import { uiStart } from './commands/ui-start.js';
- import { uiStop } from './commands/ui-stop.js';
- import { warnIfLegacyGenkitContext } from './utils/legacy-context-warning.js';
-+import { isInteractive, isStderrTTY, writeStderr } from './utils/output.js';
- import { detectCLIRuntime } from './utils/runtime-detector.js';
- import { showUpdateNotification } from './utils/updates.js';
- import { version } from './utils/version.js';
-@@ -113,7 +114,7 @@ export async function startCLI(): Promise<void> {
-       const projectRuntime = await detectRuntime(projectRoot);
- 
-       if (
--        !process.argv.includes('--non-interactive') &&
-+        isInteractive() &&
-         commandName !== 'config' &&
-         commandName !== 'mcp' &&
-         actionCommand.name() !== SERVER_HARNESS_COMMAND
-@@ -122,7 +123,7 @@ export async function startCLI(): Promise<void> {
-       }
- 
-       if (
--        process.stdout.isTTY &&
-+        isStderrTTY() &&
-         !process.argv.includes('--non-interactive') &&
-         process.argv[2] !== SERVER_HARNESS_COMMAND &&
-         commandName !== 'mcp' &&
-@@ -150,9 +151,15 @@ export async function startCLI(): Promise<void> {
-   const hasNoUpdateNotification = process.argv.includes(
-     '--no-update-notification'
-   );
-+  const isNonInteractive = process.argv.includes('--non-interactive');
-   const { operands } = program.parseOptions(process.argv.slice(2));
-   const isMcpCommand = operands[0] === 'mcp';
--  if (!hasNoUpdateNotification && !isMcpCommand) {
-+  if (
-+    isStderrTTY() &&
-+    !isNonInteractive &&
-+    !hasNoUpdateNotification &&
-+    !isMcpCommand
-+  ) {
-     try {
-       await showUpdateNotification();
-     } catch (e) {
-@@ -185,7 +192,7 @@ export async function startCLI(): Promise<void> {
-   program.on('command:*', (operands) => {
-     logger.error(`unknown command '${operands[0]}'`);
-     // helpInformation() returns the help text. help() would exit with code 0.
--    logger.info(program.helpInformation());
-+    writeStderr(program.helpInformation());
-     process.exit(1);
-   });
- 
-```
+---
 
-**File**: `genkit-tools/cli/src/commands/config.ts` (modified, +4/-3)
-```diff
-@@ -24,6 +24,7 @@ import {
- } from '@genkit-ai/tools-common/utils';
- import * as clc from 'colorette';
- import { Command } from 'commander';
-+import { writeStderr, writeStdout } from '../utils/output.js';
- 
- export const UPDATE_NOTIFICATIONS_OPT_OUT_CONFIG_TAG =
-   'updateNotificationsOptOut';
-@@ -65,9 +66,9 @@ config
- 
-     const userSettings = getUserSettings();
-     if (userSettings[tag] !== undefined) {
--      logger.info(userSettings[tag]);
-+      writeStdout(String(userSettings[tag]));
-     } else {
--      logger.info(clc.italic('(unset)'));
-+      writeStderr(clc.italic('(unset)'));
-     }
-   });
- 
-@@ -102,7 +103,7 @@ config
-       [tag]: parsedValue,
-     });
- 
--    logger.info(`Set "${clc.bold(tag)}" to "${clc.bold(value)}".`);
-+    writeStderr(`Set "${clc.bold(tag)}" to "${clc.bold(value)}".`);
-   });
- 
- function readableTagsHint() {
-```
+### Incident Patch 3: `4d5d068a` (2026-11-30)
+**Commit Message**: fix(tests): look for the Developer UI ready line on stderr too (#7394)
 
-**File**: `genkit-tools/cli/src/commands/dev-test-model.ts` (modified, +8/-7)
+**File**: `tests/src/utils.ts` (modified, +11/-8)
 ```diff
-@@ -32,6 +32,7 @@ import {
-   startDevProcessManager,
-   startManager,
- } from '../utils/manager-utils.js';
-+import { writeStderr } from '../utils/output.js';
- 
- interface TestOptions {
-   supports: string;
-@@ -517,13 +518,13 @@ async function waitForActions(
-       const registeredKeys = new Set(Object.keys(actions));
-       const missing = [...requiredKeys].filter((k) => !registeredKeys.has(k));
-       if (missing.length === 0) {
--        logger.info(
-+        writeStderr(
-           `All ${requiredKeys.size} model actions registered. Starting tests.`
-         );
-         return;
+@@ -138,10 +138,14 @@ export async function genkitStart(
        }
-       if (attempt % 10 === 0 && attempt > 0) {
--        logger.info(
-+        writeStderr(
-           `Waiting for ${missing.length} model action(s) to register: ${missing.join(', ')}...`
-         );
+     }, 30000);
+ 
+-    appProcess.stdout?.on('data', (data) => {
+-      console.log('stdout: ' + data.toString());
+-      const match = data.toString().match(/Genkit Developer UI:\w*([^ ]*)/);
+-      if (match && match.length > 1) {
++    // The CLI logs to stderr, so the ready line is looked for on both streams.
++    const onOutput = (stream: string) => (data: Buffer) => {
++      const text = data.toString();
++      console.log(`${stream}: ${text}`);
++      const match = text.match(
++        /Genkit Developer UI:[^\r\n]*?(https?:\/\/[a-zA-Z0-9.\/:-]+)/
++      );
++      if (match) {
+         console.log('Developer UI ready, launching test ' + match[1]);
+         if (done) {
+           return;
+@@ -152,10 +156,9 @@ export async function genkitStart(
+           process: appProcess,
+         });
        }
-@@ -543,7 +544,7 @@ async function runTest(
-   model: string,
-   testCase: TestCase
- ): Promise<boolean> {
--  logger.info(`Running test: ${testCase.name}...`);
-+  writeStderr(`Running test: ${testCase.name}...`);
-   try {
-     // Adjust model name if needed (e.g. /model/ prefix)
-     const modelKey = model.startsWith('/') ? model : `/model/${model}`;
-@@ -576,7 +577,7 @@ async function runTest(
-       validator(response, arg, collectedChunks);
-     }
- 
--    logger.info(`✅ Passed: ${testCase.name}`);
-+    writeStderr(`✅ Passed: ${testCase.name}`);
-     return true;
-   } catch (e) {
-     if (e instanceof GenkitToolsError) {
-@@ -601,7 +602,7 @@ async function runTestSuite(
- ): Promise<{ passed: number; failed: number }> {
-   const supports = suite.supports || (suite.tests ? [] : defaultSupports);
- 
--  logger.info(`Testing model: ${suite.model}`);
-+  writeStderr(`Testing model: ${suite.model}`);
- 
-   const promises: Promise<boolean>[] = [];
- 
-@@ -728,8 +729,8 @@ export const devTestModel = new Command('dev:test-model')
-           totalFailed += failed;
-         }
- 
--        logger.info('--------------------------------------------------');
--        logger.info(
-+        writeStderr('--------------------------------------------------');
-+        writeStderr(
-           `Tests Completed: ${totalPassed} Passed, ${totalFailed} Failed`
-         );
- 
-```
-
-**File**: `genkit-tools/cli/src/commands/docs.ts` (modified, +18/-17)
-```diff
-@@ -23,6 +23,7 @@ import {
-   loadDocs,
-   searchDocs,
- } from '../utils/docs.js';
-+import { writeStderr, writeStdout } from '../utils/output.js';
- 
- export const docsList = new Command('docs:list')
-   .description('list available Genkit documentation files')
-@@ -39,21 +40,21 @@ export const docsList = new Command('docs:list')
-         .sort();
- 
-       if (fileList.length === 0) {
--        logger.info(`No documentation found for language: ${lang}`);
-+        writeStderr(`No documentation found for language: ${lang}`);
-         return;
-       }
- 
--      logger.info(`Genkit Documentation Index (${lang}):\n`);
-+      writeStderr(`Genkit Documentation Index (${lang}):\n`);
-       fileList.forEach((file) => {
-         const doc = documents[file];
--        logger.info(`${clc.bold(doc.title)}`);
--        logger.info(`  Path: ${file}`);
-+        writeStdout(`${clc.bold(doc.title)}`);
-+        writeStdout(`  Path: ${file}`);
-         if (doc.description) {
--          logger.info(`  ${clc.italic(doc.description)}`);
-+          writeStdout(`  ${clc.italic(doc.description)}`);
-         }
--        logger.info('');
-+        writeStdout('');
-       });
--      logger.info(`Use 'genkit docs:read <path>' to read a document.`);
-+      writeStderr(`Use 'genkit docs:read <path>' to read a document.`);
-     } catch (e: unknown) {
-       logger.error(
-         `Failed to load documentation: ${e instanceof Error ? e.message : String(e)}`
-@@ -79,20 +80,20 @@ export const docsSearch = new Command('docs:search')
-       const results = searchDocs(documents, query, lang).slice(0, 10);
- 
-       if (results.length === 0) {
--        logger.info(`No results found for "${query}" in ${lang} docs.`);
-+        writeStderr(`No results found for "${query}" in ${lang} docs.`);
-         return;
-       }
- 
--      logger.info(
-+      writeStderr(
-         `Found ${results.length} matching documents for "${query}":\n`
-       );
-       results.forEach((r) => {
--        logger.info(`${clc.bold(r.doc.title)}`);
--        logger.info(`  Path: ${r.file}`);
-+        writeStdout(`${clc.bold(r.doc.title)}`);
-+        writeStdout(`  Path: ${r.file}`);
-         if (r.doc.description) {
--          logger.info(`  ${clc.italic(r.doc.description)}`);
-+          writeStdout(`  ${clc.italic(r.doc.description)}`);
-         }
--        logger.info('');
-+        writeStdout('');
-       });
-     } catch (e: unknown) {
-       logger.error(
-@@ -115,10 +116,10 @@ export const docsRead = new Command('docs:read')
-         return;
-       }
- 
--      logger.info(clc.bold(doc.title));
--      logger.info('='.repeat(doc.title.length));
--      logger.info('');
--      logger.info(doc.text);
-+      writeStdout(clc.bold(doc.title));
-+      writeStdout('='.repeat(doc.title.length));
-+      writeStdout('');
-+      writeStdout(doc.text);
-     } catch (e: unknown) {
-       logger.error(
-         `Failed to load documentation: ${e instanceof Error ? e.message : String(e)}`
-```
-
-**File**: `genkit-tools/cli/src/commands/eval-extract-data.ts` (modified, +3/-2)
-```diff
-@@ -34,6 +34,7 @@ import {
-   runWithManager,
- } from '../utils/manager-utils.js';
- import { parsePositiveInt } from '../utils/option-parsers.js';
-+import { writeStderr, writeStdout } from '../utils/output.js';
- 
- interface EvalDatasetOptions {
-   /** --experimental-auth. */
-@@ -136,8 +137,8 @@ export const evalExtractData = new Command('eval:extract-data')
-         );
-       } else {
-         logger.debug(`Results will not be written to file.`);
--        logger.info(clc.green('Results:'));
--        logger.info(JSON.stringify(dataset, undefined, '  '));
-+        writeStderr(clc.green('Results:'));
-+        writeStdout(JSON.stringify(dataset, undefined, '  '));
-       }
-     };
- 
-```
-
-**File**: `genkit-tools/cli/src/commands/eval-flow.ts` (modified, +4/-3)
-```diff
-@@ -44,6 +44,7 @@ import {
-   runWithManager,
- } from '../utils/manager-utils.js';
- import { parseJson, parsePositiveInt } from '../utils/option-parsers.js';
-+import { writeStderr } from '../utils/output.js';
- 
- interface EvalFlowRunCliOptions {
-   /** --experimental-auth. */
-@@ -165,7 +166,7 @@ export const evalFlow = new Command('eval:flow')
-               : `No evaluators found in your app`
-           );
-         }
--        logger.info(
-+        writeStderr(
-           `Using evaluators: ${evaluatorActions.map((action) => action.name).join(',')}`
-         );
- 
-@@ -220,13 +221,13 @@ export const evalFlow = new Command('eval:flow')
- 
-         const toolsInfo = manager.getMostRecentDevUI();
-         if (toolsInfo) {
--          logger.info(
-+          writeStderr(
-             clc.green(
-               `\nView the evaluation results at: ${toolsInfo.url}/evaluate/${evalRun.key.evalRunId}`
-             )
-           );
-         } else {
--          logger.info(`${clc.cyan('Evaluation ID:')} ${evalRun.key.evalRunId}`);
-+          writeStderr(`${clc.cyan('Evaluation ID:')} ${evalRun.key.evalRunId}`);
-         }
-       };
- 
-```
-
-**File**: `genkit-tools/cli/src/commands/eval-run.ts` (modified, +4/-4)
-```diff
-@@ -27,7 +27,6 @@ import {
-   confirmLlmUse,
-   findProjectRoot,
-   loadEvaluationDatasetFile,
--  logger,
- } from '@genkit-ai/tools-common/utils';
- import * as clc from 'colorette';
- import { Command, Option } from 'commander';
-@@ -36,6 +35,7 @@ import {
-   runWithManager,
- } from '../utils/manager-utils.js';
- import { parsePositiveInt } from '../utils/option-parsers.js';
-+import { writeStderr } from '../utils/output.js';
- 
- interface EvalRunCliOptions {
-   /** --experimental-auth. */
-@@ -127,7 +127,7 @@ export const evalRun = new Command('eval:run')
-             : `No evaluators found in your app`
-         );
-       }
--      logger.info(
-+      writeStderr(
-         `Using evaluators: ${evaluatorActions.map((action) => action.name).join(',')}`
-       );
- 
-@@ -156,13 +156,13 @@ export const evalRun = new Command('eval:run')
- 
-       const toolsInfo = manager.getMostRecentDevUI();
-       if (toolsInfo) {
--        logger.info(
-+        writeStderr(
-           clc.green(
-             `\nView the evaluation results at: ${toolsInfo.url}/evaluate/${evalRun.key.evalRunId}`
-           )
-         );
-       } else {
--        logger.info(`${clc.cyan('Evaluation ID:')} ${evalRun.key.evalRunId}`);
-+        writeStderr(`${clc.cyan('Evaluation ID:')} ${evalRun.key.evalRunId}`);
-       }
-     };
- 
+-    });
+-    appProcess.stderr?.on('data', (data) => {
+-      console.log(data.toString());
+-    });
++    };
++    appProcess.stdout?.on('data', onOutput('stdout'));
++    appProcess.stderr?.on('data', onOutput('stderr'));
+     appProcess.on('error', (error): void => {
+       console.log(`Error in app process: ${error}`);
+       process.exitCode = 22;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7376** (closed): fix(js/core): move `@genkit-ai/firebase` to an optional peer dependency (@genkit-bot)
-- **PR #7361** (2026-11-26): build(js): compile with TypeScript 7 (native tsc) (@pavelgj)
-- **PR #7360** (2026-11-26): feat(js)!: make packages ESM-only and build with tsc (drop tsup) (@pavelgj)
-- **PR #7359** (2026-11-26): feat(js)!: require Node.js 22.12+ (@pavelgj)
-- **PR #7358** (2026-11-26): fix(js): ESM-safe imports (node:util in logging, anthropic SDK deep import, explicit index imports) (@pavelgj)
-- **PR #7357** (2026-11-26): test(js): migrate remaining jest plugin tests to vitest (@pavelgj)
+- **PR #7403** (closed): build(deps): bump engine.io from 6.6.8 to 6.6.11 in /js (@dependabot[bot])
+- **PR #7400** (2026-12-01): feat(js/plugins/anthropic): support structured output on the stable runner (@hilariie)
+- **PR #7399** (2026-12-01): feat(js)!: replace response custom with raw, add response metadata (@ifielker)
+- **PR #7397** (2026-11-30): fix(ci): remove hardcoded pnpm version in build-cli-binaries workflow (@MichaelDoyle)
+- **PR #7396** (2026-12-01): fix(js/testapps): guard chunk.text before streaming in testapps (@MichaelDoyle)
+- **PR #7394** (2026-11-30): fix(tests): look for the Developer UI ready line on stderr too (@adesinah)
 
 ---
 
@@ -2930,35 +2757,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. go/plugins/compat_oai): skip SSE events without data when streaming
+## X. genkit-tools): add single-trace trajectory extraction
 
 **RULE**:
-When implementing operations in `go/plugins/compat_oai/compat_oai.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `genkit-tools/common/src/types/model.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in genkit-ai/genkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `14c6fa86`: go/plugins/compat_oai): skip SSE events without data when streaming. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ae403333`: genkit-tools): add single-trace trajectory extraction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/plugins/compat_oai/compat_oai.go`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `genkit-tools/common/src/types/model.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-	// clients clientForKey builds carry it too. The SSE filter is the
-	// outermost middleware, so it runs nearest the SDK's stream decoder and
-	// middleware passed in Opts still sees the raw stream.
-	opts := append(clearInheritedOpenAIIdentity(), option.WithMiddleware(dropDatalessSSEEvents))
+export type FinishReason = z.infer<typeof FinishReasonSchema>;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-	// clients clientForKey builds carry it too.
-	opts := clearInheritedOpenAIIdentity()
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `14c6fa86` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ae403333` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

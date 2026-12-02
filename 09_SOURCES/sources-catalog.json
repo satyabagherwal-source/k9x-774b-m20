@@ -35,8 +35,8 @@
     "sourceUrl": "https://huggingface.co/Bingsu/adetailer",
     "sourceVersion": "hf-bingsu-adetailer",
     "license": "Open-Source",
-    "contentHash": "6662769bb49a6c791e03069c2bd0e75a846c59d7a26d35f579294675470221d9",
-    "lastHarvestedAt": "2026-11-30T18:26:13.947Z",
+    "contentHash": "a54d1de28513f47d7c8e5c4b1dcaa97d09d033936d7ddb6e935486761e6d111d",
+    "lastHarvestedAt": "2026-12-02T03:24:54.005Z",
     "learningId": "learn-huggingface-bingsu-adetailer"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
@@ -5973,10 +5973,10 @@
     "repository": "genkit-ai/genkit",
     "platform": "github",
     "sourceUrl": "https://github.com/genkit-ai/genkit",
-    "sourceVersion": "14c6fa86",
+    "sourceVersion": "32277280",
     "license": "Apache-2.0",
-    "contentHash": "3e32b4a546ffee407b337ffc6fffcdfe6be773c32d0ee94473b7ef047b72d182",
-    "lastHarvestedAt": "2026-11-30T18:47:09.386Z",
+    "contentHash": "a2fba9eb86f6344078a25c45ff4a517a4859c89250645a508a8d564ae53a7692",
+    "lastHarvestedAt": "2026-12-02T03:25:09.554Z",
     "learningId": "learn-github-genkit-ai-genkit"
   },
   "guokaigdg-animal-island-ui": {
@@ -6213,10 +6213,10 @@
     "repository": "linkerd/linkerd2",
     "platform": "github",
     "sourceUrl": "https://github.com/linkerd/linkerd2",
-    "sourceVersion": "ea2cdc13",
+    "sourceVersion": "5270206b",
     "license": "Apache-2.0",
-    "contentHash": "7637d1254d83eda11f1eaa9ffbedb01c4a5b427170d10b39addd1bcf75e5e277",
-    "lastHarvestedAt": "2026-11-27T17:19:32.227Z",
+    "contentHash": "a8bdc99a50f3ad484abe5b8d9235beb6cb4654f5c17e00389b0cc422946fc37c",
+    "lastHarvestedAt": "2026-12-02T03:25:03.684Z",
     "learningId": "learn-github-linkerd-linkerd2"
   },
   "libsql-libsql": {

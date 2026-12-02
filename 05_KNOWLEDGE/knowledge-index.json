@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T03:15:49.610Z",
+  "last_updated": "2026-12-02T03:25:16.105Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28804,
+  "total_items": 28810,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215336,8 +215336,8 @@
       "slug": "linkerd-linkerd2",
       "platform": "github",
       "source_url": "https://github.com/linkerd/linkerd2",
-      "source_version": "ea2cdc13",
-      "content_hash": "7637d1254d83eda11f1eaa9ffbedb01c4a5b427170d10b39addd1bcf75e5e277",
+      "source_version": "5270206b",
+      "content_hash": "a8bdc99a50f3ad484abe5b8d9235beb6cb4654f5c17e00389b0cc422946fc37c",
       "dossier_path": "07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md",
       "promoted_rules": [
@@ -215385,6 +215385,11 @@
           "number": 10934,
           "title": "Handle Server delete tombstones",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11685,
+          "title": "JSON-escape patch metadata values",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215392,7 +215397,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T17:19:31.865Z",
+      "verified_at": "2026-12-02T03:25:03.407Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215434,10 +215439,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-architecture-intelligence-linkerd-linkerd2-core-invariants.md",
       "title": "Architecture Intelligence: linkerd/linkerd2 Core Invariants",
       "repository": "linkerd/linkerd2",
-      "source_version": "ea2cdc13",
-      "content_hash": "90793f08515fc0720199de21498cf9f7616ea6b9380266152af7f076abfaaffd",
+      "source_version": "5270206b",
+      "content_hash": "737684cd56197b1a20cd611545eb1b4d7061946b9f9942726c919194f55cca93",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T17:19:32.800Z"
+      "persisted_at": "2026-12-02T03:25:04.167Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkerd-linkerd2": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkerd-linkerd2",
@@ -215446,10 +215451,10 @@
       "relative_path": "08_VERIFICATION/linkerd-linkerd2-verification-protocol-empirical-defect-shield-for-linkerd-linke.md",
       "title": "Verification Protocol: Empirical Defect Shield for linkerd/linkerd2",
       "repository": "linkerd/linkerd2",
-      "source_version": "ea2cdc13",
-      "content_hash": "a40acd2e21fe64bed392e0ad880c4a7e508af9d26427ddcb61dd4f3b2ad6bf96",
+      "source_version": "5270206b",
+      "content_hash": "3aa1cfb058d78e1c0019e542c15c316e6eaa03612c378bf079b0fa3192c2d990",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T17:19:33.035Z"
+      "persisted_at": "2026-12-02T03:25:04.381Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-cloudflare-clef-learnings-core-invariants",
@@ -215483,9 +215488,9 @@
       "title": "Architecture Intelligence: linkerd-linkerd2-learnings Core Invariants",
       "repository": "linkerd-linkerd2-learnings",
       "source_version": "HEAD",
-      "content_hash": "270e0988f0d66b5f0871214023f2e3fd522584272244e5521735807a8d5c4daf",
+      "content_hash": "1f27752861555a923e39e30f5700c571fa8bbb13c29ee8533284387103be9efe",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T17:19:38.218Z"
+      "persisted_at": "2026-12-02T03:25:14.472Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-linkerd-linkerd2-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-linkerd-linkerd2-learnings",
@@ -215495,9 +215500,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for linkerd-linkerd2-learnings",
       "repository": "linkerd-linkerd2-learnings",
       "source_version": "HEAD",
-      "content_hash": "eca28c62f18c4c2498a9219b4eeded36a2374e6b17f9e162705fe874f94abb64",
+      "content_hash": "b81d387f11a6f0e6d5e4df96d1afb0968103186dcc5ac5d756b259fcf629d365",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T17:19:38.445Z"
+      "persisted_at": "2026-12-02T03:25:14.684Z"
     },
     "candidate_directive-clean-up-stdin-source-logging-for-per-source-debug": {
       "item_id": "candidate_directive-clean-up-stdin-source-logging-for-per-source-debug",
@@ -235365,7 +235370,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "6662769bb49a6c791e03069c2bd0e75a846c59d7a26d35f579294675470221d9",
+      "content_hash": "a54d1de28513f47d7c8e5c4b1dcaa97d09d033936d7ddb6e935486761e6d111d",
       "dossier_path": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md",
       "promoted_rules": [],
@@ -235374,7 +235379,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T18:26:13.579Z",
+      "verified_at": "2026-12-02T03:24:53.718Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235391,9 +235396,9 @@
       "title": "Research & Knowledge Intelligence: Bingsu/adetailer Core Invariants",
       "repository": "Bingsu/adetailer",
       "source_version": "hf-bingsu-adetailer",
-      "content_hash": "0a62adb4a6b7341fe81510274ac7fbb3f045218d0989e8c2d0be21f361b07af8",
+      "content_hash": "5e73f324b7f4d08a4ce3611b8d5a4719cee6c0bd3dae5eefd888e7acc2f82260",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T18:26:14.294Z"
+      "persisted_at": "2026-12-02T03:24:54.263Z"
     },
     "learn-github-argoproj-argo-events": {
       "learning_id": "learn-github-argoproj-argo-events",
@@ -235721,9 +235726,9 @@
       "title": "Research & Knowledge Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
       "repository": "hf-bingsu-adetailer-learnings",
       "source_version": "HEAD",
-      "content_hash": "c473df826f1f38edf7bdfcea2c60adf49f53a91c73ef5fb75cbae4ad75a70493",
+      "content_hash": "9ccaac58edeeff68e0959f3a29e047aa6d28c8c2f3630f12bcef0f523bc9a616",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T18:26:34.112Z"
+      "persisted_at": "2026-12-02T03:25:13.442Z"
     },
     "candidate_directive-deps-update-go-and-crypto-security-baseline": {
       "item_id": "candidate_directive-deps-update-go-and-crypto-security-baseline",
@@ -243131,8 +243136,8 @@
       "slug": "genkit-ai-genkit",
       "platform": "github",
       "source_url": "https://github.com/genkit-ai/genkit",
-      "source_version": "14c6fa86",
-      "content_hash": "3e32b4a546ffee407b337ffc6fffcdfe6be773c32d0ee94473b7ef047b72d182",
+      "source_version": "32277280",
+      "content_hash": "a2fba9eb86f6344078a25c45ff4a517a4859c89250645a508a8d564ae53a7692",
       "dossier_path": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/genkit-ai-genkit-learnings.md",
       "promoted_rules": [
@@ -243185,6 +243190,11 @@
           "number": 11413,
           "title": "go/plugins/compat_oai): skip SSE events without data when streaming",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11686,
+          "title": "add single-trace trajectory extraction",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243192,7 +243202,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T18:47:09.099Z",
+      "verified_at": "2026-12-02T03:25:09.282Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243234,10 +243244,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "repository": "genkit-ai/genkit",
-      "source_version": "6125d544",
-      "content_hash": "3fdb013ebd0939b91c30c7f0249d470fa6e5eb57e7215d35b524f6278d0ef412",
+      "source_version": "32277280",
+      "content_hash": "1fb280ac37a37b1513805d35dd8cbdb12bc9b1f001c22a79a53b7c01598d9959",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T02:41:26.273Z"
+      "persisted_at": "2026-12-02T03:25:10.056Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit",
@@ -243246,10 +243256,10 @@
       "relative_path": "08_VERIFICATION/genkit-ai-genkit-verification-protocol-empirical-defect-shield-for-genkit-ai-gen.md",
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai/genkit",
       "repository": "genkit-ai/genkit",
-      "source_version": "14c6fa86",
-      "content_hash": "070c7ce0ad5ab18da305e4532cf82a8a607486f7bd596efb65cbd7f2bc865e84",
+      "source_version": "32277280",
+      "content_hash": "bc7c5928286dfcac8d8ffb1c63ecd2849789f9098da83c38861a9a3a7669717f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:47:10.188Z"
+      "persisted_at": "2026-12-02T03:25:10.275Z"
     },
     "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they": {
       "item_id": "candidate_directive-theytothem-avoid-flagging-coordinating-conjunction-for-they",
@@ -303042,9 +303052,9 @@
       "title": "Technical Construction Intelligence: genkit-ai-genkit-learnings Core Invariants",
       "repository": "genkit-ai-genkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "36796d7afb5e75d5d850ac42d065b40319caae4443d573ead6d60ff8f6ddef0f",
+      "content_hash": "48c1c1e71636c8aeea7660730108e137e9384147aefc84a58971b690baba36a6",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T02:41:30.827Z"
+      "persisted_at": "2026-12-02T03:25:15.896Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-genkit-ai-genkit-learnings",
@@ -303054,9 +303064,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for genkit-ai-genkit-learnings",
       "repository": "genkit-ai-genkit-learnings",
       "source_version": "HEAD",
-      "content_hash": "219f851a8e029cdbb8cd9c78855fd4293747f602a5d8089cfa5dfacf7b8f95ce",
+      "content_hash": "8f6fd692f43b5c69258b76a27c833b2968d441437dc2b9ebc2b2ec6591a85c41",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T02:41:31.042Z"
+      "persisted_at": "2026-12-02T03:25:16.105Z"
     },
     "rule-9334": {
       "learning_id": "rule-9334",
@@ -397689,6 +397699,82 @@
       "content_hash": "acd5b9a025e75934dc69ca4432ce6807e844ac069680ff4529ed6610fe947d15",
       "domain_letter": "K",
       "persisted_at": "2026-12-02T03:06:16.006Z"
+    },
+    "rule-11685": {
+      "learning_id": "rule-11685",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11685,
+      "title": "JSON-escape patch metadata values",
+      "source_url": "https://github.com/linkerd/linkerd2",
+      "source_version": "5270206b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T03:25:03.407Z"
+    },
+    "candidate_directive-json-escape-patch-metadata-values": {
+      "item_id": "candidate_directive-json-escape-patch-metadata-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BV4B-json-escape-patch-metadata-values.md",
+      "title": "JSON-escape patch metadata values",
+      "repository": "linkerd/linkerd2",
+      "source_version": "5270206b",
+      "content_hash": "d1e4abd08c887ae490c38b9e8af9d1f646b49fe505bec77466d975f41c068b93",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T03:25:03.948Z"
+    },
+    "rule-11686": {
+      "learning_id": "rule-11686",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11686,
+      "title": "add single-trace trajectory extraction",
+      "source_url": "https://github.com/genkit-ai/genkit",
+      "source_version": "32277280",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T03:25:09.282Z"
+    },
+    "candidate_directive-add-single-trace-trajectory-extraction": {
+      "item_id": "candidate_directive-add-single-trace-trajectory-extraction",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BZN9-add-single-trace-trajectory-extraction.md",
+      "title": "add single-trace trajectory extraction",
+      "repository": "genkit-ai/genkit",
+      "source_version": "32277280",
+      "content_hash": "d4968df48e9198a528cfa8f3b39a9c4a5332820808cab50bd485dc94539cc9bf",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T03:25:09.817Z"
+    },
+    "candidate_directive-inject-json-escape-patch-metadata-values": {
+      "item_id": "candidate_directive-inject-json-escape-patch-metadata-values",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C32M-inject-json-escape-patch-metadata-values.md",
+      "title": "inject): JSON-escape patch metadata values",
+      "repository": "linkerd-linkerd2-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3788ffeb0fd0e904abe7fcddae356d8a86d5afd448f36cdb2601ac87e3239a43",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T03:25:14.254Z"
+    },
+    "candidate_directive-genkit-tools-add-single-trace-trajectory-extraction": {
+      "item_id": "candidate_directive-genkit-tools-add-single-trace-trajectory-extraction",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-C45V-genkit-tools-add-single-trace-trajectory-extraction.md",
+      "title": "genkit-tools): add single-trace trajectory extraction",
+      "repository": "genkit-ai-genkit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2d5d51f86fc174436ecb5c6b90966a6d33959b7cf9cf5e56286d6c10dee069c9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T03:25:15.670Z"
     }
   },
   "ai-builder-brain": {

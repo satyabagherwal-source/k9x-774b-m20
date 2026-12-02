@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T03:15:49.062Z",
+  "last_updated": "2026-12-02T03:25:15.670Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92265,6 +92265,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-210B66-send-custom-email-fix-crash-when-sending.md",
       "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-BV4B",
+      "directive_title": "JSON-escape patch metadata values",
+      "source_repo": "linkerd/linkerd2",
+      "source_commit": "5270206b",
+      "staged_file": "11_INBOX/candidate-directives/CD-BV4B-json-escape-patch-metadata-values.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-BZN9",
+      "directive_title": "add single-trace trajectory extraction",
+      "source_repo": "genkit-ai/genkit",
+      "source_commit": "32277280",
+      "staged_file": "11_INBOX/candidate-directives/CD-BZN9-add-single-trace-trajectory-extraction.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-C32M",
+      "directive_title": "inject): JSON-escape patch metadata values",
+      "source_repo": "linkerd-linkerd2-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-C32M-inject-json-escape-patch-metadata-values.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-C45V",
+      "directive_title": "genkit-tools): add single-trace trajectory extraction",
+      "source_repo": "genkit-ai-genkit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-C45V-genkit-tools-add-single-trace-trajectory-extraction.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
     }
   ]
 }

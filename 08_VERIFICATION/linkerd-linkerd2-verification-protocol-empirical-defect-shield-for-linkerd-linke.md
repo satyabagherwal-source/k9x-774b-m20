@@ -4,22 +4,22 @@
 {
   "source_repository": "linkerd/linkerd2",
   "source_url": "https://github.com/linkerd/linkerd2",
-  "source_version": "ea2cdc13",
+  "source_version": "5270206b",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T17:19:32.517Z",
+  "timestamp": "2026-12-02T03:25:03.947Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-linkerd-linkerd2",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [linkerd/linkerd2](https://github.com/linkerd/linkerd2) (Revision: `ea2cdc13`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T17:19:32.517Z`  
+> **Provenance**: Harvested from [linkerd/linkerd2](https://github.com/linkerd/linkerd2) (Revision: `5270206b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T03:25:03.947Z`  
 > **Learning ID**: `learn-github-linkerd-linkerd2`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `linkerd/linkerd2` (Commit: `ea2cdc13`)
+- **Target Repository**: `linkerd/linkerd2` (Commit: `5270206b`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/linkerd-linkerd2-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/linkerd/linkerd2](https://github.com/linkerd/linkerd2))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T17:19:30.836Z  
+> **Harvest Timestamp**: 2026-12-02T03:25:02.327Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Ultralight, security-first service mesh for Kubernetes. Main repo for Linkerd 2.x.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 11546 stars
+- **Stars / Engagement**: 11556 stars
 
 ---
 
@@ -1643,237 +1643,135 @@ func (pw *ProbeWorker) doProbe() error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c386ba32` (2026-11-26)
-**Commit Message**: fix(destination): Handle Server delete tombstones (#15790)
+### Incident Patch 1: `5270206b` (2026-11-30)
+**Commit Message**: fix(inject): JSON-escape patch metadata values (#15814)
 
 Problem
 
-EndpointsWatcher.deleteServer casts its argument straight to
-*v1beta3.Server. When the Server informer misses a delete, for example
-while its watch is disconnected, client-go delivers the delete on
-relist as a cache.DeletedFinalStateUnknown, and the cast panics.
-client-go re-panics handler panics by default, so in a cluster this
-would restart the destination container. The other delete handlers in
-this file already unwrap the tombstone.
+When a namespace sets `config.linkerd.io/proxy-additional-env`,
+`AppendNamespaceAnnotations` copies the annotation onto pods that do not
+override it, and `GetPodPatch` passes its value into
+`charts/patch/templates/patch.json`. Because `patch.json` wraps `{{$value}}`
+in double quotes without JSON escaping, any annotation value containing
+quotes, backslashes, or newlines produces invalid JSON and causes the API
+server to reject the webhook patch. The labels loop in `patch.json` uses the
+same unescaped `"{{$value}}"` pattern.
 
 Solution
 
-Unwrap the tombstone the same way deleteService does, and log and
-return for anything that is not a Server.
+Encode annotation and label values with `toJson` (`{{$value | toJson}}`) in
+`charts/patch/templates/patch.json` instead of wrapping `{{$value}}` in
+quotes.
 
 Validation
 
-Added TestEndpointsWatcherDeleteServer, which covers a direct delete, a
-delete wrapped in a DeletedFinalStateUnknown, and a tombstone holding
-another type. The tombstone case panics without this change.
+- Added `by checking pod inherits proxy-additional-env annotation from
+  namespace` (single-line JSON and multiline JSON with backslash) to
+  `TestGetPodPatch` in `controller/proxy-injector/webhook_test.go`; both
+  cases fail before this change and pass with it.
+- `GOTOOLCHAIN=auto go test -race -count=1 ./controller/proxy-injector/... ./controller/webhook/... ./charts/... ./pkg/charts/... ./pkg/inject/... ./cli/cmd/...` 
 
-  go test -race ./controller/api/destination/watcher/...
-
-Fixes #15789
-
-Signed-off-by: Donald Anyamba <[REDACTED_EMAIL]>
-Co-authored-by: Raymond Kroeker <[REDACTED_EMAIL]>
-
-**File**: `controller/api/destination/watcher/endpoints_watcher.go` (modified, +14/-1)
+**File**: `charts/patch/templates/patch.json` (modified, +2/-2)
 ```diff
-@@ -471,9 +471,22 @@ func (ew *EndpointsWatcher) updateServer(oldObj interface{}, newObj interface{})
- }
- 
- func (ew *EndpointsWatcher) deleteServer(obj interface{}) {
-+	server, ok := obj.(*v1beta3.Server)
-+	if !ok {
-+		tombstone, ok := obj.(cache.DeletedFinalStateUnknown)
-+		if !ok {
-+			ew.log.Errorf("couldn't get object from DeletedFinalStateUnknown %#v", obj)
-+			return
-+		}
-+		server, ok = tombstone.Obj.(*v1beta3.Server)
-+		if !ok {
-+			ew.log.Errorf("DeletedFinalStateUnknown contained object that is not a Server %#v", obj)
-+			return
-+		}
-+	}
-+
- 	ew.Lock()
- 	defer ew.Unlock()
--	server := obj.(*v1beta3.Server)
- 	for _, sp := range ew.publishers {
- 		sp.updateServer(server, nil)
- 	}
+@@ -28,7 +28,7 @@ structs.
+   {
+     "op": "add",
+     "path": "{{$prefix}}/metadata/annotations/{{$label | replace "/" "~1"}}",
+-    "value": "{{$value}}"
++    "value": {{$value | toJson}}
+   },
+   {{- end }}
+   {{- if .Values.addRootLabels }}
+@@ -42,7 +42,7 @@ structs.
+   {
+     "op": "add",
+     "path": "{{$prefix}}/metadata/labels/{{$label | replace "/" "~1"}}",
+-    "value": "{{$value}}"
++    "value": {{$value | toJson}}
+   },
+   {{- end }}
+   {{- if or .Values.proxyInit .Values.proxy }}
 ```
 
-**File**: `controller/api/destination/watcher/endpoints_watcher_test.go` (modified, +111/-0)
+**File**: `controller/proxy-injector/webhook_test.go` (modified, +61/-0)
 ```diff
-@@ -19,6 +19,7 @@ import (
- 	kerrors "k8s.io/apimachinery/pkg/api/errors"
- 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
- 	"k8s.io/apimachinery/pkg/util/intstr"
-+	"k8s.io/client-go/tools/cache"
- )
+@@ -252,6 +252,67 @@ func TestGetPodPatch(t *testing.T) {
+ 		}
+ 	})
  
- type bufferingEndpointListener struct {
-@@ -756,6 +757,116 @@ status:
- 	listener.ExpectRemoved([]string{}, t)
- }
- 
-+func TestEndpointsWatcherDeleteServer(t *testing.T) {
-+	k8sConfigs := []string{`
-+apiVersion: v1
-+kind: Service
-+metadata:
-+  name: name1
-+  namespace: ns
-+spec:
-+  type: LoadBalancer
-+  ports:
-+  - port: 8989`, `
-+apiVersion: v1
-+kind: Endpoints
-+metadata:
-+  name: name1
-+  namespace: ns
-+subsets:
-+- addresses:
-+  - ip: 172.17.0.12
-+    targetRef:
-+      kind: Pod
-+      name: name1-1
-+      namespace: ns
-+  ports:
-+  - port: 8989`, `
-+apiVersion: v1
-+kind: Pod
-+metadata:
-+  name: name1-1
-+  namespace: ns
-+  labels:
-+    app: name1
-+status:
-+  phase: Running
-+  podIP: 172.17.0.12`}
-+
-+	server := &v1beta3.Server{
-+		ObjectMeta: metav1.ObjectMeta{
-+			Name:      "srv",
-+			Namespace: "ns",
-+		},
-+		Spec: v1beta3.ServerSpec{
-+			PodSelector: &metav1.LabelSelector{
-+				MatchLabels: map[string]string{
-+					"app": "name1",
-+				},
++	t.Run("by checking pod inherits proxy-additional-env annotation from namespace", func(t *testing.T) {
++		testCases := []struct {
++			name        string
++			envJSON     string
++			injectProxy bool
++		}{
++			{
++				name:        "single-line JSON",
++				envJSON:     `[{"name":"LINKERD2_PROXY_INBOUND_CONNECT_EXP_BACKOFF_MIN","value":"100ms"},{"name":"LINKERD2_PROXY_INBOUND_CONNECT_EXP_BACKOFF_MAX","value":"500ms"}]`,
++				injectProxy: true,
 +			},
-+			Port:          intstr.FromInt(8989),
-+			ProxyProtocol: opaqueProtocol,
-+		},
-+	}
-+
-+	for _, tt := range []struct {
-+		name           string
-+		objectToDelete interface{}
-+		expected       []string
-+	}{
-+		{
-+			name:           "deletes a Server",
-+			objectToDelete: server,
-+			expected:       []string{"172.17.0.12:8989:false", "172.17.0.12:8989:false", "172.17.0.12:8989:true"},
-+		},
-+		{
-+			name:           "deletes a Server wrapped in a DeletedFinalStateUnknown",
-+			objectToDelete: cache.DeletedFinalStateUnknown{Key: "ns/srv", Obj: server},
-+			expected:       []string{"172.17.0.12:8989:false", "172.17.0.12:8989:false", "172.17.0.12:8989:true"},
-+		},
-+		{
-+			name: "ignores a DeletedFinalStateUnknown that does not contain a Server",
-+			objectToDelete: cache.DeletedFinalStateUnknown{
-+				Key: "ns/name1",
-+				Obj: &corev1.Service{ObjectMeta: metav1.ObjectMeta{Name: "name1", Namespace: "ns"}},
++			{
++				name:        "multiline JSON with backslash",
++				envJSON:     "[\n  {\"name\":\"FOO\",\"value\":\"a\\\\b\"}\n]\n",
++				injectProxy: false,
 +			},
-+			expected: []string{"172.17.0.12:8989:false", "172.17.0.12:8989:true"},
-+		},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			k8sAPI, err := k8s.NewFakeAPI(k8sConfigs...)
-+			if err != nil {
-+				t.Fatalf("NewFakeAPI returned an error: %s", err)
-+			}
++		}
 +
-+			metadataAPI, err := k8s.NewFakeMetadataAPI(nil)
-+			if err != nil {
-+				t.Fatalf("NewFakeMetadataAPI returned an error: %s", err)
-+			}
++		for _, tc := range testCases {
++			tc := tc // pin
++			t.Run(tc.name, func(t *testing.T) {
++				pod := fileContents(factory, t, "pod-inject-enabled.yaml")
++				fakeReq := getFakePodReq(pod)
++				conf := inject.
++					NewResourceConfig(values, inject.OriginWebhook, "linkerd").
++					WithNsAnnotations(map[string]string{
++						pkgK8s.ProxyInjectAnnotation:        pkgK8s.ProxyInjectEnabled,
++						pkgK8s.ProxyAdditionalEnvAnnotation: tc.envJSON,
++					}).
++					WithKind(fakeReq.Kind.Kind).
++					WithOwnerRetriever(ownerRetrieverFake)
++				if _, err := conf.ParseMetaAndYAML(fakeReq.Object.Raw); err != nil {
++					t.Fatal(err)
++				}
 +
-+			watcher, err := NewEndpointsWatcher(k8sAPI, metadataAPI, logging.WithField("test", t.Name()), false, false, "local")
-+			if err != nil {
-+				t.Fatalf("can't create Endpoints watcher: %s", err)
-+			}
++				inject.AppendNamespaceAnnotations(conf.GetOverrideAnnotations(), conf.GetNsAnnotations(), conf.GetWorkloadAnnotations())
++				patchJSON, err := conf.GetPodPatch(tc.injectProxy, inject.GetOverriddenValues)
++				if err != nil {
++					t.Fatalf("Unexpected PatchForAdmissionRequest error: %s", err)
++				}
++				actualPatch := unmarshalPatch(t, patchJSON)
 +
-+			k8sAPI.Sync(nil)
-+			metadataAPI.Sync(nil)
++				var gotValue interface{}
++				var found bool
++				for _, op := range actualPatch {
++					if op["op"] == "add" && op["path"] == "/metadata/annotations/config.linkerd.io~1proxy-additional-env" {
++						found = true
++						gotValue = op["value"]
++						break
++					}
++				}
++				if !found {
++					t.Fatalf("Expected proxy-additional-env annotation op in patch")
++				}
++				if gotValue != tc.envJSON {
++					t.Fatalf("Expected annotation value %q, got %v", tc.envJSON, gotValue)
++				}
++			})
++		}
++	})
 +
-+			listener := newBufferingEndpointListener()
-+			err = watcher.Subscribe(ServiceID{Name: "name1", Namespace: "ns"}, 8989, testFilterKey(""), listener)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
-+
-+			watcher.addServer(server)
-+			listener.ExpectAddedWithOpaqueProtocol([]string{"172.17.0.12:8989:false", "172.17.0.12:8989:true"}, t)
-+
-+			watcher.deleteServer(tt.objectToDelete)
-+			listener.ExpectAddedWithOpaqueProtocol(tt.expected, t)
-+		})
-+	}
-+}
-+
- func TestEndpointsWatcherWithEndpointSlices(t *testing.T) {
- 	for _, tt := range []struct {
- 		serviceType                string
-```
-
----
-
-### Incident Patch 2: `ea2cdc13` (2026-11-27)
-**Commit Message**: build(deps): bump http-body-util from 0.1.4 to 0.1.5 (#15688)
-
-Bumps [http-body-util](https://github.com/hyperium/http-body) from 0.1.4 to 0.1.5.
-- [Release notes](https://github.com/hyperium/http-body/releases)
-- [Commits](https://github.com/hyperium/http-body/compare/http-body-util-v0.1.4...http-body-util-v0.1.5)
-
----
-updated-dependencies:
-- dependency-name: http-body-util
-  dependency-version: 0.1.5
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -797,9 +797,9 @@ dependencies = [
- 
- [[package]]
- name = "http-body-util"
--version = "0.1.4"
-+version = "0.1.5"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "e9f41fd6a08e4d4ec69df65976da761afd5ad5e58a9d4acb46bd1c953a9e3ff2"
-+checksum = "23169fe34a5fbcdd3f3862e78fb9b6fccd5f02a6dc6f732547005d45631ce71c"
- dependencies = [
-  "bytes",
-  "futures-core",
+ 	t.Run("by checking container spec", func(t *testing.T) {
+ 		deployment := fileContents(factory, t, "deployment-with-injected-proxy.yaml")
+ 		fakeReq := getFakePodReq(deployment)
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #15823** (2026-11-26): fix(viz): stat test (@raykroeker)
 - **PR #15821** (2026-11-24): chore(deps): bump golang.org/x/crypto to 0.59.0 (@arichardet)
 - **PR #15815** (2026-11-23): chore(build): update golang to 1.26.11 (@arichardet)
+- **PR #15814** (2026-11-30): fix(inject): JSON-escape patch metadata values (@shafiktanbir)
 - **PR #15790** (2026-11-26): fix(destination): Handle Server delete tombstones (@donaldraph)
 - **PR #15788** (2026-11-19): build(deps): bump go.opentelemetry.io/otel/trace from 1.44.0 to 1.47.0 (@dependabot[bot])
-- **PR #15785** (2026-11-23): chore: add k8s level warning for malformed ports on annotation (@anthoturc)
 
 ---
 
@@ -1893,44 +1791,33 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. destination): Handle Server delete tombstones
+## X. inject): JSON-escape patch metadata values
 
 **RULE**:
-When implementing operations in `controller/api/destination/watcher/endpoints_watcher.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkerd/linkerd2. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `charts/patch/templates/patch.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in linkerd/linkerd2. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c386ba32`: destination): Handle Server delete tombstones. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5270206b`: inject): JSON-escape patch metadata values. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `controller/api/destination/watcher/endpoints_watcher.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/patch/templates/patch.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	server, ok := obj.(*v1beta3.Server)
-	if !ok {
-		tombstone, ok := obj.(cache.DeletedFinalStateUnknown)
-		if !ok {
-			ew.log.Errorf("couldn't get object from DeletedFinalStateUnknown %#v", obj)
-			return
-		}
-		server, ok = tombstone.Obj.(*v1beta3.Server)
-		if !ok {
-			ew.log.Errorf("DeletedFinalStateUnknown contained object that is not a Server %#v", obj)
-			return
-		}
-	}
-
+    "value": {{$value | toJson}}
+    "value": {{$value | toJson}}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	server := obj.(*v1beta3.Server)
+    "value": "{{$value}}"
+    "value": "{{$value}}"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c386ba32` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5270206b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

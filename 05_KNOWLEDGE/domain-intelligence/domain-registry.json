@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T03:15:49.353Z",
+  "last_updated": "2026-12-02T03:25:15.896Z",
   "total_records": 3127,
   "domains": {
     "A": {
@@ -11291,8 +11291,8 @@
       "title": "Architecture Intelligence: linkerd/linkerd2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-architecture-intelligence-linkerd-linkerd2-core-invariants.md",
       "repository": "linkerd/linkerd2",
-      "content_hash": "90793f08515fc0720199de21498cf9f7616ea6b9380266152af7f076abfaaffd",
-      "created_at": "2026-11-27T17:19:32.800Z"
+      "content_hash": "737684cd56197b1a20cd611545eb1b4d7061946b9f9942726c919194f55cca93",
+      "created_at": "2026-12-02T03:25:04.167Z"
     },
     "DOM-D-43004423": {
       "record_id": "DOM-D-43004423",
@@ -11351,8 +11351,8 @@
       "title": "Architecture Intelligence: linkerd-linkerd2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-linkerd-linkerd2-learnings-architecture-intelligence-linkerd-linkerd2-learnings-.md",
       "repository": "linkerd-linkerd2-learnings",
-      "content_hash": "270e0988f0d66b5f0871214023f2e3fd522584272244e5521735807a8d5c4daf",
-      "created_at": "2026-11-27T17:19:38.218Z"
+      "content_hash": "1f27752861555a923e39e30f5700c571fa8bbb13c29ee8533284387103be9efe",
+      "created_at": "2026-12-02T03:25:14.472Z"
     },
     "DOM-D-4CA3BD2A": {
       "record_id": "DOM-D-4CA3BD2A",
@@ -16986,8 +16986,8 @@
       "title": "Research & Knowledge Intelligence: Bingsu/adetailer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bingsu-adetailer-research-knowledge-intelligence-bingsu-adetailer-core-invari.md",
       "repository": "Bingsu/adetailer",
-      "content_hash": "0a62adb4a6b7341fe81510274ac7fbb3f045218d0989e8c2d0be21f361b07af8",
-      "created_at": "2026-11-30T18:26:14.294Z"
+      "content_hash": "5e73f324b7f4d08a4ce3611b8d5a4719cee6c0bd3dae5eefd888e7acc2f82260",
+      "created_at": "2026-12-02T03:24:54.263Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-events-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-events-core-invariants",
@@ -17115,8 +17115,8 @@
       "title": "Research & Knowledge Intelligence: hf-bingsu-adetailer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-bingsu-adetailer-learnings-research-knowledge-intelligence-hf-bingsu-adetaile.md",
       "repository": "hf-bingsu-adetailer-learnings",
-      "content_hash": "c473df826f1f38edf7bdfcea2c60adf49f53a91c73ef5fb75cbae4ad75a70493",
-      "created_at": "2026-11-30T18:26:34.112Z"
+      "content_hash": "9ccaac58edeeff68e0959f3a29e047aa6d28c8c2f3630f12bcef0f523bc9a616",
+      "created_at": "2026-12-02T03:25:13.442Z"
     },
     "domain_intelligence-architecture-intelligence-argoproj-argo-events-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-argoproj-argo-events-learnings-core-invariants",
@@ -18997,8 +18997,8 @@
       "title": "Technical Construction Intelligence: genkit-ai/genkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-technical-construction-intelligence-genkit-ai-genkit-core-invar.md",
       "repository": "genkit-ai/genkit",
-      "content_hash": "83a7a0f39b82184b75b150cabde59b0186d3c16112e375e40c88dc6b2cb4186e",
-      "created_at": "2026-11-30T18:47:09.889Z"
+      "content_hash": "1fb280ac37a37b1513805d35dd8cbdb12bc9b1f001c22a79a53b7c01598d9959",
+      "created_at": "2026-12-02T03:25:10.056Z"
     },
     "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-automattic-harper-learnings-core-invariants",
@@ -33807,8 +33807,8 @@
       "title": "Technical Construction Intelligence: genkit-ai-genkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-genkit-ai-genkit-learnings-technical-construction-intelligence-genkit-ai-genkit-.md",
       "repository": "genkit-ai-genkit-learnings",
-      "content_hash": "36796d7afb5e75d5d850ac42d065b40319caae4443d573ead6d60ff8f6ddef0f",
-      "created_at": "2026-11-28T02:41:30.827Z"
+      "content_hash": "48c1c1e71636c8aeea7660730108e137e9384147aefc84a58971b690baba36a6",
+      "created_at": "2026-12-02T03:25:15.896Z"
     },
     "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onejs-one-core-invariants",

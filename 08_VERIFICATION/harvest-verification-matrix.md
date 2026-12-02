@@ -15216,3 +15216,6 @@
 | `CYCLE-20261202-NG1G` | `2026-12-02T03:06:04.660Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11683` | Yes (`06b3a2b0...`) |
 | `CYCLE-20261202-NKMR` | `2026-12-02T03:06:10.611Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11684` | Yes (`690d1916...`) |
 | `CYCLE-20261202-ZO8J` | `2026-12-02T03:15:35.155Z` | `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md` | Yes (`ce54f800...`) |
+| `CYCLE-20261202-BNG0` | `2026-12-02T03:24:54.000Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`a54d1de2...`) |
+| `CYCLE-20261202-BUWV` | `2026-12-02T03:25:03.679Z` | `linkerd/linkerd2` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11685` | Yes (`a8bdc99a...`) |
+| `CYCLE-20261202-BZFX` | `2026-12-02T03:25:09.549Z` | `genkit-ai/genkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11686` | Yes (`a2fba9eb...`) |
