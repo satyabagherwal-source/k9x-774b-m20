@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T22:22:25.446Z",
+  "timestamp": "2026-12-02T17:25:48.561Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pulumi-pulumi-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pulumi-pulumi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T22:22:25.446Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T17:25:48.561Z`  
 > **Learning ID**: `LEARN-EVO-pulumi-pulumi-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source**: github ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
-> **Source Version**: `b73f82f4`  
+> **Source Version**: `376bf74f`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T22:22:15.072Z  
+> **Timestamp**: 2026-12-02T17:25:38.243Z  
 > **Learning ID**: `learn-github-pulumi-pulumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pulumi-pulumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pulumi/pulumi](https://github.com/pulumi/pulumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T22:22:15.067Z  
+> **Harvest Timestamp**: 2026-12-02T17:25:38.236Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Pulumi - Infrastructure as Code in any programming language 🚀
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 25969 stars
+- **Stars / Engagement**: 25975 stars
 
 ---
 
@@ -1714,15 +1714,15 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #25969** (2026-12-02): **Workflow failure: Pull Request on #25968**
+  *Symptoms*: ## Workflow Failure  Triggered by PR: https://github.com/pulumi/pulumi/pull/25968  [Pull Request](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-pr.yml) has failed. See the list of failures below:  - [2026-12-02T10:02:00.000Z](https://github.com/pulumi/pulumi/actions/runs/46846944643)
+  **Post-Mortem & Fix Analysis**:
+  > This issue has been automatically closed because the associated PR #25968 was merged.  PR: https://github.com/pulumi/pulumi/pull/25968
+
 - **Issue #25955** (2026-12-01): **Workflow failure: On Push at dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64 (+5 more)**
   *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-01T17:44:51.000Z](https://github.com/pulumi/pulumi/actions/runs/46704924763)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692086): Package (cancelled)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692147): Package (cancelled)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692197): Package (cancelled)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692270): Install jsign (failure)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692324): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/46704924763/job/142853692534): Package (cancelled)
   **Post-Mortem & Fix Analysis**:
   > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-01T18:15:50.000Z](https://github.com/pulumi/pulumi/actions/runs/46709423409)
-
-- **Issue #25929** (2026-12-01): **Workflow failure: On Push at dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64 (+5 more)**
-  *Symptoms*: ## Workflow Failure  [On Push](https://github.com/pulumi/pulumi/blob/master/.github/workflows/on-push.yml) has failed. See the list of failures below:  - [2026-12-01T10:59:10.000Z](https://github.com/pulumi/pulumi/actions/runs/46631054393)   - ❌ [dev-release / build-release (darwin, arm64, ubuntu-latest) / darwin-arm64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095083): Package (cancelled)   - ❌ [dev-release / build-release (windows, amd64, ubuntu-latest) / windows-amd64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095092): Install jsign (failure)   - ❌ [dev-release / build-release (linux, amd64, ubuntu-latest) / linux-amd64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095115): Package (cancelled)   - ❌ [dev-release / build-release (windows, arm64, ubuntu-latest) / windows-arm64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095126): Package (cancelled)   - ❌ [dev-release / build-release (darwin, amd64, ubuntu-latest) / darwin-amd64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095233): Package (cancelled)   - ❌ [dev-release / build-release (linux, arm64, ubuntu-latest) / linux-arm64](https://github.com/pulumi/pulumi/actions/runs/46631054393/job/142588095311): Package (cancelled)
-  **Post-Mortem & Fix Analysis**:
-  > This issue has been automatically closed because the workflow succeeded.  Successful run: [2026-12-01T13:39:44.000Z](https://github.com/pulumi/pulumi/actions/runs/46655833429)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1739,113 +1739,276 @@ func marshalVerbatimCheckpointRequest(req apitype.PatchUpdateVerbatimCheckpointR
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9b355e85` (2026-12-01)
-**Commit Message**: Fix source positions for symlinked projects (#25927)
+### Incident Patch 1: `f1a9baf3` (2026-12-02)
+**Commit Message**: fix engine hang on pending replacements (#25916)
 
-An SDK can report a path through the real project directory while the
-engine has a symlinked project root. If the reported path falls outside
-the original root, compare it against the resolved root so the engine
-can record a project-relative source position.
+Currently `pulumi up` can hang forever, when a `delete-before-replace`
+has to delete a dependent that is protected and already marked for
+deletion. The delete step we're generating is refused, because the
+resource is protected, and the error swallowed. However, since this is
+already a replacement in progress, we should no longer be checking for
+`protect`, as the resource has already been deleted and is just left as
+a marker in the state file.
 
-**File**: `changelog/pending/engine-fix-20261201-103133.yaml` (added, +4/-0)
+We can fix this by issuing a `DeleteReplacementStep` instead of the
+`DeleteStep`, in which case we'll carry the deletion out correctly.
+
+Fixes #25014
+Closes  https://github.com/pulumi/pulumi/pull/25029
+
+---------
+
+Co-authored-by: bunnysayzz <[REDACTED_EMAIL]>
+
+**File**: `changelog/pending/fix-25014-protect-pending-delete.yaml` (added, +3/-0)
 ```diff
-@@ -0,0 +1,4 @@
-+component: engine
+@@ -0,0 +1,3 @@
 +kind: fix
-+body: Fix source positions for projects opened through a symlink
-+time: 2026-12-01T10:31:33.982637+01:00
++body: Delete protected pending-delete dependents as part of the replacement chain instead of hanging when a delete-before-replace must delete them
++component: cli/engine
 ```
 
-**File**: `pkg/resource/deploy/source_eval.go` (modified, +14/-1)
+**File**: `pkg/engine/lifecycletest/protect_test.go` (modified, +100/-0)
 ```diff
-@@ -2162,6 +2162,9 @@ type parentStackTrace struct {
- 
- type sourcePositions struct {
- 	projectRoot string
-+	// projectRoot can contain symlinks. Cache the resolved root so we can
-+	// recognize SDK source paths that already use the resolved directory.
-+	resolvedProjectRoot string
- 
- 	stackTraces gsync.Map[string, parentStackTrace]
- }
-@@ -2173,7 +2176,11 @@ func newSourcePositions(projectRoot string) *sourcePositions {
- 		contract.Assertf(filepath.IsAbs(projectRoot), "projectRoot is not an absolute path")
- 		projectRoot = filepath.Clean(projectRoot)
- 	}
--	return &sourcePositions{projectRoot: projectRoot}
-+	positions := &sourcePositions{projectRoot: projectRoot}
-+	if resolved, err := filepath.EvalSymlinks(projectRoot); err == nil && resolved != projectRoot {
-+		positions.resolvedProjectRoot = resolved
-+	}
-+	return positions
+@@ -27,6 +27,7 @@ import (
+ 	"github.com/pulumi/pulumi/pkg/v3/engine"
+ 	. "github.com/pulumi/pulumi/pkg/v3/engine"
+ 	lt "github.com/pulumi/pulumi/pkg/v3/engine/lifecycletest/framework"
++	pkgresource "github.com/pulumi/pulumi/pkg/v3/resource"
+ 	"github.com/pulumi/pulumi/pkg/v3/resource/deploy"
+ 	"github.com/pulumi/pulumi/pkg/v3/resource/deploy/deploytest"
+ 	"github.com/pulumi/pulumi/pkg/v3/resource/plugin"
+@@ -327,6 +328,105 @@ func TestProtectedDeleteChainsWithDuplicateDeletedResources(t *testing.T) {
+ 	require.Equal(t, "resB", snap.Resources[2].URN.Name())
  }
  
- func (s *sourcePositions) parseSourcePosition(raw *pulumirpc.SourcePosition) (string, error) {
-@@ -2210,6 +2217,12 @@ func (s *sourcePositions) parseSourcePosition(raw *pulumirpc.SourcePosition) (st
- 		return "", errors.New("source positions must include absolute paths")
- 	}
- 	rel, err := filepath.Rel(s.projectRoot, file)
-+	if s.resolvedProjectRoot != "" && (err != nil || !filepath.IsLocal(rel)) {
-+		if resolvedRel, resolvedErr := filepath.Rel(s.resolvedProjectRoot, file); resolvedErr == nil &&
-+			filepath.IsLocal(resolvedRel) {
-+			rel, err = resolvedRel, nil
-+		}
-+	}
- 	if err != nil {
- 		return "", fmt.Errorf("making relative path: %w", err)
- 	}
-```
-
-**File**: `pkg/resource/deploy/source_eval_test.go` (modified, +25/-0)
-```diff
-@@ -20,6 +20,9 @@ import (
- 	"encoding/json"
- 	"errors"
- 	"net"
-+	"net/url"
-+	"os"
-+	"path/filepath"
- 	"reflect"
- 	"runtime"
- 	"strings"
-@@ -2843,6 +2846,28 @@ func TestParseSourcePositionAbsoluteFileURI(t *testing.T) {
- 	assert.Equal(t, "project:///my%20program.ts#12,3", position)
- }
- 
-+func TestParseSourcePositionSymlinkedProjectRoot(t *testing.T) {
++// Regression test for https://github.com/pulumi/pulumi/issues/25014.
++func TestDeleteBeforeReplaceWithProtectedPendingDeleteDependent(t *testing.T) {
 +	t.Parallel()
 +
-+	projectRoot, err := filepath.EvalSymlinks(t.TempDir())
-+	require.NoError(t, err)
-+	alias := filepath.Join(t.TempDir(), "project")
-+	err = os.Symlink(projectRoot, alias)
-+	if err != nil && runtime.GOOS == "windows" {
-+		t.Skipf("symlinks unavailable: %v", err)
-+	}
-+	require.NoError(t, err)
++	p := &lt.TestPlan{}
 +
-+	positions := newSourcePositions(alias)
-+	for _, root := range []string{alias, projectRoot} {
-+		filename := filepath.ToSlash(filepath.Join(root, "main.go"))
-+		uri := (&url.URL{Scheme: "file", Path: "/" + strings.TrimPrefix(filename, "/")}).String()
-+		position, err := positions.parseSourcePosition(&pulumirpc.SourcePosition{Uri: uri, Line: 12})
-+		require.NoError(t, err)
-+		assert.Equal(t, "project:///main.go#12", position, "source path %s", filename)
++	resAURN := p.NewURN("pkgA:m:typA", "resA", "")
++	resBURN := p.NewURN("pkgA:m:typA", "resB", "")
++
++	loaders := []*deploytest.ProviderLoader{
++		deploytest.NewProviderLoader("pkgA", semver.MustParse("1.0.0"), func() (plugin.Provider, error) {
++			return &deploytest.Provider{
++				DiffF: func(_ context.Context, req plugin.DiffRequest) (plugin.DiffResult, error) {
++					if req.URN.Name() == "resA" {
++						return plugin.DiffResult{
++							Changes:             plugin.DiffSome,
++							ReplaceKeys:         []resource.PropertyKey{"foo"},
++							DeleteBeforeReplace: true,
++						}, nil
++					}
++					return plugin.DiffResult{}, nil
++				},
++			}, nil
++		}),
 +	}
++
++	// The program registers resA with a changed input so the provider reports a
++	// delete-before-replace. resB stays out of the program: it is pending deletion.
++	programF := deploytest.NewLanguageRuntimeF(func(_ plugin.RunInfo, monitor *deploytest.ResourceMonitor) error {
++		_, err := monitor.RegisterResource("pkgA:m:typA", "resA", true, deploytest.ResourceOptions{
++			Inputs: property.NewMap(map[string]property.Value{"foo": property.New("changed")}),
++		})
++		require.NoError(t, err)
++		return nil
++	})
++
++	hostF := deploytest.NewPluginHostF(nil, nil, programF, nil, nil, loaders...)
++	p.Options.HostF = hostF
++	p.Options.T = t
++
++	// Starting state: resA, plus resB which is protected, pending deletion, and deletedWith resA.
++	old := &deploy.Snapshot{
++		Resources: []*pkgresource.State{
++			{
++				Type:    resAURN.Type(),
++				URN:     resAURN,
++				Custom:  true,
++				ID:      "resA-id",
++				Inputs:  resource.PropertyMap{},
++				Outputs: resource.PropertyMap{},
++			},
++			{
++				Type:        resBURN.Type(),
++				URN:         resBURN,
++				Custom:      true,
++				ID:          "resB-id",
++				Inputs:      resource.PropertyMap{},
++				Outputs:     resource.PropertyMap{},
++				Protect:     true,
++				Delete:      true,
++				DeletedWith: resAURN,
++			},
++		},
++	}
++
++	p.Steps = []lt.TestStep{{
++		Op:          Update,
++		SkipPreview: true,
++		Validate: func(_ workspace.Project, _ deploy.Target, entries JournalEntries,
++			_ []Event, err error,
++		) error {
++			require.NoError(t, err)
++
++			// resB must be deleted as part of the replacement chain
++			// (OpDeleteReplaced), not as a standalone delete (OpDelete),
++			// which the protection check would refuse and which broke the
++			// replacement chain.
++			var sawReplacementDelete bool
++			for _, s := range SuccessfulSteps(entries) {
++				if s.URN() == resBURN {
++					assert.NotEqual(t, deploy.OpDelete, s.Op(),
++						"resB must not be deleted as a standalone step")
++					if s.Op() == deploy.OpDeleteReplaced {
++						sawReplacementDelete = true
++					}
++				}
++			}
++			assert.True(t, sawReplacementDelete,
++				"expected a replacement delete step for resB")
++			return err
++		},
++	}}
++	snap := p.Run(t, old)
++
++	// resB is gone from the state and resA was replaced.
++	require.Len(t, snap.Resources, 2)
++	assert.Equal(t, "resA", snap.Resources[1].URN.Name())
 +}
 +
- func TestParseSourcePosition(t *testing.T) {
- 	t.Parallel()
- 
+ // TestIgnoreProtect tests that a preview and up can delete protected resources when
+ // IgnoreProtect is set (i.e. the --ignore-protect flag), and that the flag does not
+ // modify the protect option of resources that remain in the state.
+```
+
+**File**: `pkg/engine/lifecycletest/testdata/output/TestDeleteBeforeReplaceWithProtectedPendingDeleteDependent/-0-0/diff.stdout.txt` (added, +18/-0)
+```diff
+@@ -0,0 +1,18 @@
++<{%fg 9%}>--pkgA:m:typA: (delete-replaced) 🔒
++<{%fg 9%}>    [id=3]
++<{%reset%}><{%fg 9%}>    [urn=urn:pulumi:test::test::pkgA:m:typA::resB]
++<{%reset%}><{%reset%}><{%fg 9%}>--pkgA:m:typA: (delete-replaced)
++<{%fg 9%}>    [id=4]
++<{%reset%}><{%fg 9%}>    [urn=urn:pulumi:test::test::pkgA:m:typA::resA]
++<{%reset%}><{%reset%}><{%fg 13%}>+-pkgA:m:typA: (replace)
++<{%reset%}>    [id=4]
++<{%reset%}><{%reset%}>    [urn=urn:pulumi:test::test::pkgA:m:typA::resA]
++<{%reset%}><{%fg 2%}>  + foo: <{%reset%}><{%fg 2%}>"changed"<{%reset%}><{%fg 2%}>
++<{%reset%}><{%reset%}><{%fg 10%}>++pkgA:m:typA: (create-replacement)
++<{%reset%}>    [id=4]
++<{%reset%}><{%reset%}>    [urn=urn:pulumi:test::test::pkgA:m:typA::resA]
++<{%reset%}><{%fg 2%}>  + foo: <{%reset%}><{%fg 2%}>"changed"<{%reset%}><{%fg 2%}>
++<{%reset%}><{%reset%}><{%fg 13%}><{%bold%}>Resources:<{%reset%}>
++    <{%fg 13%}>+-1 replaced<{%reset%}>
++
++<{%fg 13%}><{%bold%}>Duration:<{%reset%}> 1s
+```
+
+**File**: `pkg/engine/lifecycletest/testdata/output/TestDeleteBeforeReplaceWithProtectedPendingDeleteDependent/-0-0/eventstream.json` (added, +11/-0)
+```diff
+@@ -0,0 +1,11 @@
++{"sequence":0,"timestamp":0,"preludeEvent":{"config":{}}}
++{"sequence":0,"timestamp":0,"resourcePreEvent":{"metadata":{"op":"delete-replaced","urn":"urn:pulumi:test::test::pkgA:m:typA::resB","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resB","custom":true,"delete":true,"id":"3","parent":"","protect":true,"inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":null,"detailedDiff":null,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
++{"sequence":0,"timestamp":0,"resOutputsEvent":{"metadata":{"op":"delete-replaced","urn":"urn:pulumi:test::test::pkgA:m:typA::resB","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resB","custom":true,"delete":true,"id":"3","parent":"","protect":true,"inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":null,"detailedDiff":null,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
++{"sequence":0,"timestamp":0,"resourcePreEvent":{"metadata":{"op":"delete-replaced","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"4","parent":"","inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":null,"detailedDiff":null,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
++{"sequence":0,"timestamp":0,"resOutputsEvent":{"metadata":{"op":"delete-replaced","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"4","parent":"","inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":null,"detailedDiff":null,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
++{"sequence":0,"timestamp":0,"resourcePreEvent":{"metadata":{"op":"replace","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"4","parent":"","inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"2","parent":"","inputs":{"foo":"changed"},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"keys":["foo"],"detailedDiff":null,"logical":true,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
++{"sequence":0,"timestamp":0,"resOutputsEvent":{"metadata":{"op":"replace","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"4","parent":"","inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"2","parent":"","inputs":{"foo":"changed"},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"keys":["foo"],"detailedDiff":null,"logical":true,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
++{"sequence":0,"timestamp":0,"resourcePreEvent":{"metadata":{"op":"create-replacement","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"4","parent":"","inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"2","parent":"","inputs":{"foo":"changed"},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"keys":["foo"],"detailedDiff":null,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
++{"sequence":0,"timestamp":0,"resOutputsEvent":{"metadata":{"op":"create-replacement","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","type":"pkgA:m:typA","old":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"4","parent":"","inputs":{},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"new":{"type":"pkgA:m:typA","urn":"urn:pulumi:test::test::pkgA:m:typA::resA","custom":true,"id":"5","parent":"","inputs":{"foo":"changed"},"outputs":{},"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"},"keys":["foo"],"detailedDiff":null,"provider":"urn:pulumi:test::test::pulumi:providers:pkgA::default::1"}}}
++{"sequence":0,"timestamp":0,"summaryEvent":{"maybeCorrupt":false,"durationSeconds":1,"resourceChanges":{"replace":1},"PolicyPacks":{},"isPreview":false,"result":"succeeded"}}
++{"sequence":0,"timestamp":0,"cancelEv
+```
+
+**File**: `pkg/engine/lifecycletest/testdata/output/TestDeleteBeforeReplaceWithProtectedPendingDeleteDependent/-0-0/progress.stdout.txt` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++<{%fg 13%}><{%bold%}>View Live: <{%underline%}><{%fg 12%}>http://example.com<{%reset%}>
++
++
++ <{%bold%}><{%fg 9%}>--<{%reset%}> pkgA:m:typA resB <{%bold%}><{%fg 9%}>deleting original<{%reset%}> 
++ <{%fg 9%}>--<{%reset%}> pkgA:m:typA resB <{%fg 9%}>deleted original<{%reset%}> 
++ <{%bold%}><{%fg 9%}>--<{%reset%}> pkgA:m:typA resA <{%bold%}><{%fg 9%}>deleting original<{%reset%}> 
++ <{%fg 9%}>--<{%reset%}> pkgA:m:typA resA <{%fg 9%}>deleted original<{%reset%}> 
++ <{%bold%}><{%fg 13%}>+-<{%reset%}> pkgA:m:typA resA <{%bold%}><{%fg 13%}>replacing<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
++ <{%fg 13%}>+-<{%reset%}> pkgA:m:typA resA <{%fg 13%}>replaced<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
++ <{%bold%}><{%fg 10%}>++<{%reset%}> pkgA:m:typA resA <{%bold%}><{%fg 10%}>creating replacement<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
++ <{%fg 10%}>++<{%reset%}> pkgA:m:typA resA <{%fg 10%}>created replacement<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
++ <{%reset%}>  <{%reset%}> pulumi:pulumi:Stack project-stack <{%reset%}><{%reset%}> 
++<{%fg 13%}><{%bold%}>Resources:<{%reset%}>
++    <{%fg 13%}>+-1 replaced<{%reset%}>
++
++<{%fg 13%}><{%bold%}>Duration:<{%reset%}> 1s
++
+```
+
+**File**: `pkg/engine/lifecycletest/testdata/output/TestDeleteBeforeReplaceWithProtectedPendingDeleteDependent/-0-0/urns-diff.stdout.txt` (added, +14/-0)
+```diff
+@@ -0,0 +1,14 @@
++<{%fg 9%}>--urn:pulumi:test::test::pkgA:m:typA::resB: (delete-replaced) 🔒
++<{%fg 9%}>    [id=3]
++<{%reset%}><{%reset%}><{%fg 9%}>--urn:pulumi:test::test::pkgA:m:typA::resA: (delete-replaced)
++<{%fg 9%}>    [id=4]
++<{%reset%}><{%reset%}><{%fg 13%}>+-urn:pulumi:test::test::pkgA:m:typA::resA: (replace)
++<{%reset%}>    [id=4]
++<{%reset%}><{%fg 2%}>  + foo: <{%reset%}><{%fg 2%}>"changed"<{%reset%}><{%fg 2%}>
++<{%reset%}><{%reset%}><{%fg 10%}>++urn:pulumi:test::test::pkgA:m:typA::resA: (create-replacement)
++<{%reset%}>    [id=4]
++<{%reset%}><{%fg 2%}>  + foo: <{%reset%}><{%fg 2%}>"changed"<{%reset%}><{%fg 2%}>
++<{%reset%}><{%reset%}><{%fg 13%}><{%bold%}>Resources:<{%reset%}>
++    <{%fg 13%}>+-1 replaced<{%reset%}>
++
++<{%fg 13%}><{%bold%}>Duration:<{%reset%}> 1s
+```
+
+**File**: `pkg/engine/lifecycletest/testdata/output/TestDeleteBeforeReplaceWithProtectedPendingDeleteDependent/-0-0/urns-progress.stdout.txt` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++<{%fg 13%}><{%bold%}>View Live: <{%underline%}><{%fg 12%}>http://example.com<{%reset%}>
++
++
++ <{%bold%}><{%fg 9%}>--<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resB <{%bold%}><{%fg 9%}>deleting original<{%reset%}> 
++ <{%fg 9%}>--<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resB <{%fg 9%}>deleted original<{%reset%}> 
++ <{%bold%}><{%fg 9%}>--<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resA <{%bold%}><{%fg 9%}>deleting original<{%reset%}> 
++ <{%fg 9%}>--<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resA <{%fg 9%}>deleted original<{%reset%}> 
++ <{%bold%}><{%fg 13%}>+-<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resA <{%bold%}><{%fg 13%}>replacing<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
++ <{%fg 13%}>+-<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resA <{%fg 13%}>replaced<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
++ <{%bold%}><{%fg 10%}>++<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resA <{%bold%}><{%fg 10%}>creating replacement<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
++ <{%fg 10%}>++<{%reset%}> urn:pulumi:test::test::pkgA:m:typA::resA <{%fg 10%}>created replacement<{%reset%}> [diff: <{%fg 2%}>+foo<{%reset%}><{%reset%}>]
++ <{%reset%}>  <{%reset%}> urn:pulumi:stack::project::pulumi:pulumi:Stack::project-stack <{%reset%}><{%reset%}> 
++<{%fg 13%}><{%bold%}>Resources:<{%reset%}>
++    <{%fg 13%}>+-1 replaced<{%reset%}>
++
++<{%fg 13%}><{%bold%}>Duration:<{%reset%}> 1s
++
+```
+
+**File**: `pkg/resource/deploy/step_generator.go` (modified, +2/-1)
+```diff
+@@ -2221,7 +2221,8 @@ func (sg *stepGenerator) continueStepsFromDiff(diffEvent ContinueResourceDiffEve
+ 					// This resource might already be pending-delete
+ 					if dependentResource.Delete {
+ 						oldViews := sg.deployment.GetOldViews(dependentResource.URN)
+-						steps = append(steps, NewDeleteStep(sg.deployment, sg.deletes, dependentResource, oldViews))
++						steps = append(steps, NewDeleteReplacementStep(
++							sg.deployment, sg.deletes, dependentResource, false, oldViews))
+ 					} else {
+ 						// Check if the resource is protected, if it is we can't do this replacement chain.
+ 						if dependentResource.Protect && !sg.deployment.opts.IgnoreProtect {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #25941** (2026-12-01): Keep output value dependencies in Node.js transform results (@iwahbe)
-- **PR #25938** (closed): Add `ID` to `policyx` policy args (@danbiwer)
-- **PR #25937** (2026-12-01): Regenerate automation APIs (@pulumi-bot)
-- **PR #25932** (2026-12-01): Publish npm packages with trusted publishing (@iwahbe)
-- **PR #25931** (2026-12-01): Install Go dev releases by commit instead of `@master` (@iwahbe)
-- **PR #25927** (2026-12-01): Fix source positions for symlinked projects (@julienp)
+- **PR #25990** (closed): Run the golangci-lint plugin tests in CI (@iwahbe)
+- **PR #25978** (2026-12-02): Replace multierror with errors.Join (@julienp)
+- **PR #25972** (2026-12-02): Changelog for v3.279.0 (@pulumi-bot)
+- **PR #25970** (2026-12-02): Detect a freeze anywhere in a push to master (@i-am-tom)
+- **PR #25968** (2026-12-02): Freeze v3.279.0 (@pulumi-bot)
+- **PR #25961** (2026-12-02): Regenerate automation APIs (@pulumi-bot)
 
 ---
 
@@ -1865,24 +2028,23 @@ can record a project-relative source position.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. source positions for symlinked projects
+## X. engine hang on pending replacements
 
 **RULE**:
-When implementing operations in `changelog/pending/engine-fix-20261201-103133.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog/pending/fix-25014-protect-pending-delete.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pulumi/pulumi. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9b355e85`: source positions for symlinked projects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f1a9baf3`: engine hang on pending replacements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/engine-fix-20261201-103133.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog/pending/fix-25014-protect-pending-delete.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-component: engine
 kind: fix
-body: Fix source positions for projects opened through a symlink
-time: 2026-12-01T10:31:33.982637+01:00
+body: Delete protected pending-delete dependents as part of the replacement chain instead of hanging when a delete-before-replace must delete them
+component: cli/engine
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1892,7 +2054,7 @@ time: 2026-12-01T10:31:33.982637+01:00
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9b355e85` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f1a9baf3` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

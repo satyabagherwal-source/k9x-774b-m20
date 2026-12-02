@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "e95f838f",
+    "sourceVersion": "509885e3",
     "license": "MIT",
-    "contentHash": "6667bc75e6a5607885d905ff32765dee7c330693b182aedaa72bb5b7d22dbe12",
-    "lastHarvestedAt": "2026-12-01T15:01:15.557Z",
+    "contentHash": "5d1fbfb21901dec69179466ec5d15dee9ca89602db8badecc9be95a76ef93819",
+    "lastHarvestedAt": "2026-12-02T17:25:28.170Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -4713,10 +4713,10 @@
     "repository": "pulumi/pulumi",
     "platform": "github",
     "sourceUrl": "https://github.com/pulumi/pulumi",
-    "sourceVersion": "b73f82f4",
+    "sourceVersion": "376bf74f",
     "license": "Apache-2.0",
-    "contentHash": "7a83b8f5ad4f166402cc6d8cd12c57a783a02e335f0c3ab27ea7d686edda0d4d",
-    "lastHarvestedAt": "2026-12-01T22:22:16.570Z",
+    "contentHash": "c926ef1b98174b1901306c08e20d982cf677dbe73ef54c255550c9e3b9092006",
+    "lastHarvestedAt": "2026-12-02T17:25:40.020Z",
     "learningId": "learn-github-pulumi-pulumi"
   },
   "sqlpage-sqlpage": {

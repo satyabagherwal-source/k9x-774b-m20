@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T20:14:37.408Z",
+  "timestamp": "2026-12-02T17:25:45.403Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-fallow-rs-fallow-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [fallow-rs-fallow-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T20:14:37.408Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T17:25:45.403Z`  
 > **Learning ID**: `LEARN-EVO-fallow-rs-fallow-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from fallow-rs-fallow-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
-> **Source Version**: `4258eab3`  
+> **Source Version**: `509885e3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T20:14:26.917Z  
+> **Timestamp**: 2026-12-02T17:25:27.298Z  
 > **Learning ID**: `learn-github-fallow-rs-fallow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T20:14:26.911Z  
+> **Harvest Timestamp**: 2026-12-02T17:25:27.012Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Codebase intelligence for TypeScript and JavaScript. Health, complexity hotspots, duplication, architecture boundaries, circular dependencies, design-system drift, and unused code, from one graph. CLI, GitHub Action, LSP, MCP, and VS Code. Rust, MIT licensed.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5422 stars
+- **Stars / Engagement**: 5447 stars
 
 ---
 
@@ -439,11 +439,11 @@ export { default as Orphan } from "./Orphan.vue";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5482** (2026-11-28): **mutation: one test file with a failing baseline test turns the dry-run cache off for the run**
-  *Symptoms*: ## Problem  One test file with a failing baseline test turns the dry-run cache off for the whole run. Each later `fallow mutation` run does the full dry run again, although the result cache gives every mutant verdict.  A test file with a failed test gets no entry in the dry-run store (`new_entries` in `crates/api/src/mutation/scheduler/dry_store.rs`). Each stored entry is bound to other test files (`bound`), and `reuse` drops an entry when one of its bound files has no valid entry, and repeats that until nothing changes. So the file that never gets an entry removes the entries that are bound to it, and those remove the next ones. In both cases below, every entry is dropped.  A failing or flaky baseline test is common in a large suite. The run reports it in `baseline_failures` and continues, so the user sees no reason for the slow repeat run.  ## Measurements  fallow built from `main` at `2ec5f77e4b9` (release profile), Vitest 4.1.0, Node 26.13.0, Apple M5.  Minimal project (see "Reproduction"): 240 mutants, 7 passing test files, and one test file that fails.  | Project | Run | `dry_run_ms` | `cache.dry_run_hits` | `cache.dry_run_misses` | `cache.dry_run_stored` | |---|---|---|---|---|---| | with the failing file | first | 21,412 | 0 | 8 | 7 | | with the failing file | second | 21,784 | 0 | 8 | 7 | | without it | first | 20,809 | 0 | 7 | 7 | | without it | second | 8 | 7 | 0 | 0 |  Both second runs take each of the 210 mutant results from the result cache (`cache.hits` 210).  
+- **Issue #5700** (2026-12-02): **Oracle Seeds: reach seed sweep fails when a generated case has no covered mutant**
+  *Symptoms*: ## Problem  The scheduled `Oracle Seeds` workflow failed on `main` at `834b7cb` ([run 46731425658](https://github.com/fallow-rs/fallow/actions/runs/46731425658)). The job "Mutation result cache model wide seed range" stops in `mutation::cache_model::reach_differential::reach_seed_sweep` (`crates/api/src/mutation/cache_model/reach_differential.rs:754`).  Two seeds fail with the same message:  - `0x5eac0aa3` - `0x5eac0acc`  ```text BROKEN: the full run has no covered mutant, so the oracle compares nothing change: a removed export extra ```  The generator makes a case where no test covers a mutant. The oracle then has nothing to compare, and the sweep counts the seed as broken. The fault is in the test generator or in the oracle rule for such a case, not in a product result.  The scheduled runs from 2026-11-26 to 2026-11-30 passed. The failing seeds come from the wider seed range of a later run number, so the cause can be older than `834b7cb`. That commit changed only the VS Code lockfile.  ## Expected  The seed sweep passes. A seed with no covered mutant is skipped or is made valid by the generator, so it does not fail the sweep.  ## Reproduce  Run the sweep with the two seeds (see the `INPUT_SEEDS` input of the workflow), or start `Oracle Seeds` by hand with these seeds. 
 
-- **Issue #5453** (2026-11-28): **upload-inventory: send a compact (or gzipped) body; pretty JSON exceeds the 25 MiB API cap**
-  *Symptoms*: `fallow coverage upload-inventory` serialises the inventory request body as pretty-printed JSON. On a large repository (~47k functions) that body is 26.4 MB, above api.fallow.cloud's request cap of 25 MiB (26,214,400 bytes, measured: 26,214,400 → 400, 26,214,401 → 413), so the upload fails.  The same payload re-serialised without whitespace is ~19 MB, so whitespace alone pushes it over the cap. The API does not accept `Content-Encoding: gzip`, so a client-side workaround today is a loopback proxy that re-parses and compacts the JSON before forwarding it.  **Request** - Serialise the inventory body compactly (`serde_json::to_vec` instead of `to_vec_pretty`, or equivalent), and/or - accept `Content-Encoding: gzip` on the upload endpoints and send gzip from the CLI.  Thanks for v3.47.0 mapping a 413 to the payload-too-large exit code; before that, it surfaced as `network error: Broken pipe` (exit 7). This issue is only about the body size.  **Environment:** fallow 3.42 (verified the release notes up to 3.50.0 mention no change to the body encoding), CI on Linux. 
+- **Issue #5673** (2026-12-01): **unused-export: a tsc -p project file that another project file imports is an entry point**
+  *Symptoms*: ## Problem  A `tsc -p <dir>` script makes each file of the project an entry point (#5627). An entry point makes its exports public. This is correct for a type test, because no module imports a type test.  A project that only selects files in its own directory can also hold program source. One file of the project then imports another file of the project. Fallow makes the imported file an entry point, and does not report its unused exports.  #5672 removes the entry points of a project that includes a path outside its config directory. It does not cover this case.  ## Reproduction  `vitejs/vite` at `v8.0.1`, root `package.json`:  ```json "typecheck": "tsc -p scripts && pnpm -r --parallel run typecheck" ```  `scripts/tsconfig.json` sets `"include": ["."]` and `noEmit`. `scripts/release.ts` imports `logRecentCommits` and `updateTemplateVersions` from `scripts/releaseUtils.ts`.  `fallow list --entry-points --format json` gives `scripts/releaseUtils.ts` with the source `typescript`. Fallow does not report an unused export of that file.  ## Expected  A file of a `tsc -p` project that a module of the project imports by name is a module of the program. Its exports need an importer, as for a plugin fixture file that a test imports by name (`imported_fixture_entries` in `crates/core/src/graph_build/mod.rs`).  A file of the project that no module imports stays an entry point with public exports.  ## Possible approach  Give the files of a `tsc -p` project the fixture-entry semantics: the e
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -460,1306 +460,964 @@ export { default as Orphan } from "./Orphan.vue";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4258eab3` (2026-11-28)
-**Commit Message**: fix(mcp): end a code mode snippet near its time limit in every case (#5496)
+### Incident Patch 1: `9f249501` (2026-12-02)
+**Commit Message**: fix(security): accept a same-origin helper with a try block or an href fallback (#5717)
 
-* fix(mcp): stop a code mode snippet at its deadline in every case
+* fix(security): accept a same-origin helper with a try block or an href fallback
 
-The JS engine calls its interrupt handler between bytecode steps, not
-inside a native builtin. A snippet inside one long builtin call, for
-example `reverse` on an array-like object with a very large `length`,
-did not see `timeout_ms` or a client cancel. The call got no answer,
-used a full CPU core, and kept the server running after the client
-closed stdin.
+A same-origin path helper gave a react-router-open-redirect candidate
+in two cases:
 
-The server now runs each snippet in a snippet process: the server
-binary, started again with an internal flag. The server kills that
-process tree when `timeout_ms` plus 2 seconds passes, or on a cancel.
-The snippet process sends each host call and each batch to the server
-as one line of JSON, so host calls still run in the server process with
-the warm parse store, the abandoned-call count and the existing limits.
-The server also keeps its own host-call budget for the snippet process.
+- The parse, the check and the path return were in a try block. A
+  helper needs the try block, because new URL throws on a value such as
+  "http://[".
+- The fallback was href("/") from react-router, or a const bound to
+  that call.
 
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+The helper check now accepts a try block as the last statement of the
+helper. The catch block must return a fixed path or throw. The try
+statement must have no finally block, because a return in finally
+replaces the result of the try block. A const of the try block is out
+of scope in the catch block, so the check reads the catch block first.
 
-* fix(mcp): keep one idle code mode snippet process and check its build
+A fixed path is now also an href call with one string-literal
+argument, when the module imports href from react-router or
+react-router-dom and the helper does not bind the name again. A const
+bound to a fixed path is also a fixed path, when the helper binds the
+name one time only.
 
-A normal snippet paid a process start and a process cleanup. The server
-now keep
+The cached extraction changes, so CACHE_VERSION goes to 516.
 
-**File**: `.github/workflows/ci.yml` (modified, +1/-0)
-```diff
-@@ -249,6 +249,7 @@ jobs:
-               - 'crates/cli/tests/integration/trace_error_tests.rs'
-               - 'crates/lsp/**'
-               - 'crates/mcp/src/tools/code_mode_subprocess.rs'
-+              - 'crates/mcp/src/tools/code_mode_worker.rs'
-               - 'crates/mcp/src/tools/mod.rs'
-               - 'crates/mcp/src/tools/rust.rs'
-               - 'crates/mcp/Cargo.toml'
-```
+Closes #5714
 
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -1424,6 +1424,7 @@ dependencies = [
-  "fallow-output",
-  "fallow-process",
-  "fallow-types",
-+ "libc",
-  "mimalloc",
-  "regex",
-  "rmcp",
-```
+Signe
 
-**File**: `changelog.d/fix-code-mode-stop.md` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+### Fixed
-+
-+- **A `code_execute` snippet now always ends near its `timeout_ms`.** The MCP server runs each Code Mode snippet in a separate process and kills that process at most 4 seconds after `timeout_ms`, or when the client cancels the call. The limit is 2 seconds after `timeout_ms` for a running snippet process, and up to 2 seconds more when the process must start first. Before, a snippet inside one long native builtin call (for example `Array.prototype.reverse` on an array-like object with a very large `length`) did not see the deadline or the cancel. The call then got no answer, used a full CPU core, and kept `fallow-mcp` running after the client disconnected. Host calls still run in the server process, so the shared parse store and the existing limits do not change.
-```
-
-**File**: `crates/mcp/Cargo.toml` (modified, +4/-1)
-```diff
-@@ -22,7 +22,7 @@ path = "src/main.rs"
- 
- [dependencies]
- rmcp = { version = "3.10", features = ["transport-io", "elicitation"] }
--rquickjs = "0.14"
-+rquickjs = { version = "0.14", features = ["allocator"] }
- fallow-api.workspace = true
- fallow-output.workspace = true
- fallow-process = { workspace = true, features = ["tokio"] }
-@@ -39,6 +39,9 @@ tracing-subscriber.workspace = true
- xxhash-rust.workspace = true
- mimalloc = { workspace = true }
- 
-+[target.'cfg(target_os = "linux")'.dependencies]
-+libc = { workspace = true }
-+
- [dev-dependencies]
- fallow-api = { workspace = true, features = ["testing"] }
- regex.workspace = true
-```
-
-**File**: `crates/mcp/src/lib.rs` (modified, +9/-0)
-```diff
-@@ -51,6 +51,15 @@ mod test_support {
- /// `#[tokio::main]`) so the synchronous CLI can call this without an ambient
- /// async context.
- pub fn run_stdio_server() -> ExitCode {
-+    // The server starts itself again with this flag to run one Code Mode
-+    // snippet in a process that it can kill.
-+    if std::env::args()
-+        .skip(1)
-+        .any(|arg| arg == tools::CODE_MODE_WORKER_FLAG)
-+    {
-+        return tools::run_code_mode_worker();
-+    }
-+
-     // Honor `--version` / `-V` / `-v` before starting the stdio server, so a
-     // version probe gets a parseable `<bin> <version>` line instead of the
-     // server hanging on an absent MCP handshake. Matches the CLI's clap shape.
-```
-
-**File**: `crates/mcp/src/server/mod.rs` (modified, +22/-15)
-```diff
-@@ -23,14 +23,15 @@ use crate::params::{
-     TraceImportPathParams,
- };
- use crate::tools::{
--    analyze_call, architecture_call, dupes_call, execute_code_mode, health_call, inspect_target,
--    mutation_inspect_call, mutation_plan_call, request_cancellation, resolve_cargo_fallow,
--    run_analyze, run_architecture, run_audit, run_check_changed, run_check_runtime_coverage,
--    run_decision_surface, run_explain, run_feature_flags, run_find_dupes, run_find_similar_code,
--    run_fix_apply_confirmed, run_fix_preview, run_get_blast_radius, run_get_cleanup_candidates,
--    run_get_cloud_deployment_changes, run_get_cloud_review_packet, run_get_cloud_runtime_context,
--    run_get_hot_paths, run_get_importance, run_get_token_blast_radius, run_guard, run_health,
--    run_impact, run_impact_all, run_impact_closure, run_inspect_similar_code, run_list_boundaries,
-+    analyze_call, architecture_call, dupes_call, execute_code_mode_isolated, health_call,
-+    inspect_target, mutation_inspect_call, mutation_plan_call, request_cancellation,
-+    resolve_cargo_fallow, run_analyze, run_architecture, run_audit, run_check_changed,
-+    run_check_runtime_coverage, run_decision_surface, run_explain, run_feature_flags,
-+    run_find_dupes, run_find_similar_code, run_fix_apply_confirmed, run_fix_preview,
-+    run_get_blast_radius, run_get_cleanup_candidates, run_get_cloud_deployment_changes,
-+    run_get_cloud_review_packet, run_get_cloud_runtime_context, run_get_hot_paths,
-+    run_get_importance, run_get_token_blast_radius, run_guard, run_health, run_impact,
-+    run_impact_all, run_impact_closure, run_inspect_similar_code, run_list_boundaries,
-     run_list_suppressions, run_mutation_inspect, run_mutation_plan, run_mutation_tasks,
-     run_project_info, run_recommend, run_rust_call, run_security_candidates, run_submit_feedback,
-     run_symbol_impact, run_symbol_trace, run_trace_clone_tool, run_trace_dependency_tool,
-@@ -80,6 +81,8 @@ pub struct FallowMcp {
-     confirm_timeout: std::time::Duration,
-     /// The MCP tasks of this server. All clones share one store.
-     tasks: crate::tasks::TaskStore,
-+    /// The process that runs each Code Mode snippet: this server binary.
-+    code_mode_worker: Option<crate::tools::CodeModeWorker>,
- }
- 
- impl FallowMcp {
-@@ -91,6 +94,7 @@ impl FallowMcp {
-             tool_router: Self::tool_router(),
-             confirm_timeout: crate::tools::CONFIRM_TIMEOUT,
-             tasks: crate::tasks::TaskStore::new(),
-+            code_mode_worker: crate::tools::CodeModeWorker::current(),
-         }
-     }
- 
-@@ -168,13 +172,16 @@ impl FallowMcp {
-         // The blocking thread is outside the task-local request scope, so the
-         // token goes to the snippet as an argument.
-         let request = request_cancellation();
--        tokio::task::spawn_blocking(move || execute_code_mode(binary, params, request))
--            .await
--            .map_err(|err| McpError::internal_error(format!("code mode task failed: {err}"), None))
--            .map(|result| match result {
--                Ok(output) => CallToolResult::success(vec![ContentBlock::text(output)]),
--                Err(output) => CallToolResult::error(vec![ContentBlock::text(output)]),
--            })
-+        let worker = self.code_mode_worker.clone();
-+        tokio::task::spawn_blocking(move || {
-+            execute_code_mode_isolated(worker.as_ref(), binary, params, request.as_ref())
-+        })
-+        .await
-+        .map_err(|err| McpError::internal_error(format!("code mode task failed: {err}"), None))
-+        .map(|result| match result {
-+            Ok(output) => CallToolResult::success(vec![ContentBlock::text(output)]),
-+            Err(output) => CallToolResult::error(vec![ContentBlock::text(output)]),
-+        })
-     }
- 
-     /// Analyze a TypeScript/JavaScript project for unused code and dependency cycles. On a Rust root, it runs `cargo fallow check` (deps, visibility; no score) and takes only root. Detects unused files, exports, types, dependencies, enum/class members, unresolved imports, unlisted dependencies, duplicate exports, circular dependencies, re-export cycles (barrel files that form a structural loop, silently breaking re-exports), package cycles (workspace packages that import each other in a loop), boundary violations, rule-pack policy violations (banned calls, imports, and catalogue-derived effects declared via the rulePacks config key), stale suppression comments, missing suppression reasons when rules.require-suppression-reason is enabled, unused pnpm catalog entries (entries in pnpm-workspace.yaml `catalog:` / `catalogs:` not referenced by any workspace package), empty pnpm catalog groups, unresolved catalog references (workspace package.json declares `catalog:` but the catalog has no entry), unused dependency overrides (entries in `pnpm-workspace.yaml#overrides`, `package.json#pnpm.overrides`, top-level `package.json#overrides`, or Bun `package.json#resolutions` whose target package no workspace pac
-```
-
-**File**: `crates/mcp/src/server/tests/cancellation.rs` (modified, +15/-2)
-```diff
-@@ -90,6 +90,17 @@ fn fake_cli(dir: &std::path::Path, pid_path: &std::path::Path) -> std::path::Pat
-     binary
- }
- 
-+/// The built `fallow-mcp` binary, which runs each Code Mode snippet in its own
-+/// process. `cargo test -p fallow-mcp` builds it for the integration tests.
-+fn code_mode_worker() -> crate::tools::CodeModeWorker {
-+    let path = super::e2e::cargo_profile_dir().join("fallow-mcp");
-+    assert!(
-+        path.is_file(),
-+        "fallow-mcp binary not found at {path:?}. Build it first: cargo build -p fallow-mcp"
-+    );
-+    crate::tools::CodeModeWorker::server_binary(path)
-+}
-+
- /// Start a server on the fake CLI, send `tools/call` request 2 with `name`
- /// and `arguments`, cancel it once the CLI runs, and report whether the CLI
- /// process exited in time.
-@@ -104,6 +115,7 @@ async fn cancel_tool_call(name: &str, arguments: serde_json::Value) -> (u32, boo
-         tool_router: FallowMcp::tool_router(),
-         confirm_timeout: crate::tools::CONFIRM_TIMEOUT,
-         tasks: crate::tasks::TaskStore::new(),
-+        code_mode_worker: Some(code_mode_worker()),
-     };
-     let (client, server_io) = tokio::io::duplex(64 * 1024);
-     let (server_read, server_write) = tokio::io::split(server_io);
-@@ -177,8 +189,9 @@ async fn a_client_cancel_kills_the_subprocess_of_a_direct_tool_call() {
-     );
- }
- 
--/// Code Mode runs its snippet on a blocking thread, outside the request
--/// scope. The cancel must still reach the subprocess of a host call.
-+/// Code Mode waits for its snippet process on a blocking thread, outside the
-+/// request scope. The cancel must still reach the subprocess of a host call,
-+/// which runs in the server process.
- #[tokio::test]
- async fn a_client_cancel_kills_the_subprocess_of_a_code_mode_host_call() {
-     // The test process runs in `crates/mcp`, a Rust root, where Code Mode
-```
-
-**File**: `crates/mcp/src/server/tests/e2e.rs` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ use crate::tools::{
- /// `<target>/<profile>/build/<pkg>/<hash>/out`. The `fallow` binary is in
- /// `<target>/<profile>` for both, so this follows `CARGO_TARGET_DIR` and
- /// `build.target-dir`.
--fn cargo_profile_dir() -> PathBuf {
-+pub(super) fn cargo_profile_dir() -> PathBuf {
-     let exe = std::env::current_exe().expect("test binary path");
-     let dir = exe.parent().expect("test binary directory");
-     dir.ancestors()
-```
-
----
-
-### Incident Patch 2: `542f1c8d` (2026-11-28)
-**Commit Message**: fix(fix): apply scope flags and keep the edits of a fix valid (#5489)
-
-* fix(fix): skip a file with a bare CR line ending
-
-The fixers split lines on LF only, but the parser also ends a line at a
-bare CR. An edit in such a file used the offsets of the wrong line. The
-file now gets the mixed line endings skip.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(fix): keep the end of a class field when a removed method follows it
-
-A class field with no semicolon ends at a line break only when the next
-token cannot continue it. When the removed method was that token, a
-following member that starts with a bracket, a star or a parenthesis
-joined the field. The fixer now puts an empty semicolon element in front
-of that member.
-
-Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
-
-* fix(fix): skip a catalog entry of a map with an anchor or a merge key
-
-Another key can use an anchored catalog map through an alias, and a map
-with a merge key takes keys from another map. A line edit of one entry
-can then change more than that entry. The delta check already refused
-such an edit as unsafe_edit. The planner now refuses the entry first,
-with the unsupported_yaml_style reason and a descripti
-
-**File**: `.agents/skills/fallow/references/cli/fix.md` (modified, +3/-1)
-```diff
-@@ -16,6 +16,8 @@ Common global flags for this command: [`--format`](global-flags.md), [`--quiet`]
- 
- `--force` is an alias for `--yes`.
- 
-+`fix` plans only the findings that `dead-code` reports with the same scope: the positional path, `--workspace`, `--changed-workspaces`, `--changed-since`, the package baselines of `workspaces.changedSince`, and a diff from `--diff-file`, `--diff-stdin` or `FALLOW_DIFF_FILE`. An unknown workspace or a `--changed-workspaces` ref that does not resolve exits with code 2.
-+
- ## What gets fixed
- 
- - Unused exports (removes the `export` keyword; whole-enum block when every member is unused). In an `export { ... }` list, on one line or over several lines, it removes the unused names and keeps the layout and comments of the names that stay. It deletes the full statement when no name is left.
-@@ -76,7 +78,7 @@ Before `fallow fix` writes a file, it applies the planned edits to the text and
- 
- - **UTF-8 BOM round-trip.** Files with a leading UTF-8 byte-order mark (`EF BB BF`, common on Windows-authored TypeScript) are read with the BOM stripped before line-offset computation and parsing, so reported line numbers do not shift by the BOM codepoint, and the BOM is re-prepended on write so the file's encoding is preserved on round-trip. fallow neither adds nor removes a BOM; if your input has one, the output has one.
- 
--- **Mixed CRLF / LF rejection.** Files containing both `\r\n` and bare-LF line endings (common after cross-platform edits without `core.autocrlf`) are skipped instead of silently rewritten to the wrong offsets. The stderr message names the remediation: `Skipping <path>: file has mixed CRLF/LF line endings. Normalize with dos2unix or set git config core.autocrlf input, then re-run fallow fix.`. JSON output carries `{"type": "skipped", "path": "...", "skipped": true, "skip_reason": "mixed_line_endings"}` plus a top-level counter `skipped_mixed_line_endings: number` (always present) disjoint from `skipped_content_changed`. Any non-zero mixed-EOL count exits the run with code 2.
-+- **Mixed CRLF / LF rejection.** Files containing both `\r\n` and bare-LF line endings (common after cross-platform edits without `core.autocrlf`), or a bare `\r` line ending, are skipped instead of silently rewritten to the wrong offsets. The stderr message names the remediation: `Skipping <path>: file has mixed CRLF/LF line endings or a bare CR line ending. Normalize it, then re-run fallow fix.`. JSON output carries `{"type": "skipped", "path": "...", "skipped": true, "skip_reason": "mixed_line_endings"}` plus a top-level counter `skipped_mixed_line_endings: number` (always present) disjoint from `skipped_content_changed`. Any non-zero mixed-EOL count exits the run with code 2.
- 
-   **The skip is NOT self-healing**. Re-running `fallow fix` produces the same skip; the AI agent or user must run `dos2unix <path>` (or set `git config core.autocrlf input` and re-checkout) before fallow can act on the file. When the same file carries findings for multiple fixers (e.g. an unused export AND an unused enum member), the skip is reported once per file, not once per fixer.
- 
-```
-
-**File**: `.claude/skills/fallow/references/cli/fix.md` (modified, +3/-1)
-```diff
-@@ -16,6 +16,8 @@ Common global flags for this command: [`--format`](global-flags.md), [`--quiet`]
- 
- `--force` is an alias for `--yes`.
- 
-+`fix` plans only the findings that `dead-code` reports with the same scope: the positional path, `--workspace`, `--changed-workspaces`, `--changed-since`, the package baselines of `workspaces.changedSince`, and a diff from `--diff-file`, `--diff-stdin` or `FALLOW_DIFF_FILE`. An unknown workspace or a `--changed-workspaces` ref that does not resolve exits with code 2.
-+
- ## What gets fixed
- 
- - Unused exports (removes the `export` keyword; whole-enum block when every member is unused). In an `export { ... }` list, on one line or over several lines, it removes the unused names and keeps the layout and comments of the names that stay. It deletes the full statement when no name is left.
-@@ -76,7 +78,7 @@ Before `fallow fix` writes a file, it applies the planned edits to the text and
- 
- - **UTF-8 BOM round-trip.** Files with a leading UTF-8 byte-order mark (`EF BB BF`, common on Windows-authored TypeScript) are read with the BOM stripped before line-offset computation and parsing, so reported line numbers do not shift by the BOM codepoint, and the BOM is re-prepended on write so the file's encoding is preserved on round-trip. fallow neither adds nor removes a BOM; if your input has one, the output has one.
- 
--- **Mixed CRLF / LF rejection.** Files containing both `\r\n` and bare-LF line endings (common after cross-platform edits without `core.autocrlf`) are skipped instead of silently rewritten to the wrong offsets. The stderr message names the remediation: `Skipping <path>: file has mixed CRLF/LF line endings. Normalize with dos2unix or set git config core.autocrlf input, then re-run fallow fix.`. JSON output carries `{"type": "skipped", "path": "...", "skipped": true, "skip_reason": "mixed_line_endings"}` plus a top-level counter `skipped_mixed_line_endings: number` (always present) disjoint from `skipped_content_changed`. Any non-zero mixed-EOL count exits the run with code 2.
-+- **Mixed CRLF / LF rejection.** Files containing both `\r\n` and bare-LF line endings (common after cross-platform edits without `core.autocrlf`), or a bare `\r` line ending, are skipped instead of silently rewritten to the wrong offsets. The stderr message names the remediation: `Skipping <path>: file has mixed CRLF/LF line endings or a bare CR line ending. Normalize it, then re-run fallow fix.`. JSON output carries `{"type": "skipped", "path": "...", "skipped": true, "skip_reason": "mixed_line_endings"}` plus a top-level counter `skipped_mixed_line_endings: number` (always present) disjoint from `skipped_content_changed`. Any non-zero mixed-EOL count exits the run with code 2.
- 
-   **The skip is NOT self-healing**. Re-running `fallow fix` produces the same skip; the AI agent or user must run `dos2unix <path>` (or set `git config core.autocrlf input` and re-checkout) before fallow can act on the file. When the same file carries findings for multiple fixers (e.g. an unused export AND an unused enum member), the skip is reported once per file, not once per fixer.
- 
-```
-
-**File**: `changelog.d/fix-fix-command-edit-safety.md` (added, +5/-0)
+**File**: `changelog.d/fix-issue-5714.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +### Fixed
 +
-+- **`fallow fix` skips a file with a bare CR line ending.** The fixers split lines on LF, but the parser also ends a line at a bare CR. An edit in such a file used offsets from the wrong line. The file is now skipped with `skip_reason: "mixed_line_endings"`, as a file with mixed CRLF and LF line endings is, and the run exits with code 2.
-+- **`fallow fix --type-aware` removes more unused class methods.** A class field with no `;`, such as `value = 1`, ends at a line break only when the next member cannot continue it. When the next kept member starts with `[` or `*`, the fixer refused the removal of the method between them, because the result did not parse. The fixer now writes a `;` in front of that kept member (`;[key]() {}`), so the removal applies and the class still parses.
-+- **`fallow fix` applies the scope flags.** `--workspace`, `--changed-workspaces`, `--changed-since`, the package baselines and a diff from `--diff-file`, `--diff-stdin` or `FALLOW_DIFF_FILE` narrowed the `dead-code` report but not the fixes, so a scoped `fix` run edited the whole project. `fix` now plans only the findings that `dead-code` reports with the same flags. An unknown workspace exits with code 2. This also applies to the `workspace` parameter of the MCP `fix_preview` and `fix_apply` tools and to the GitHub Action with `command: fix`.
++- **A same-origin path helper with a `try` block or an `href()` fallback is no longer an open-redirect candidate.** The helper can now hold the `new URL(value, origin)` parse, the same-origin check and the path return in a `try` block. That `try` block must be the last statement of the helper. Its `catch` block must return a fixed path or throw, and the `try` statement must have no `finally` block. A fixed path is now also a call of `href` from `react-router` or `react-router-dom` with one string-literal argument, or a `const` bound to such a call. A `catch` block that returns the value or text built from it, a `let` URL that the code reads after the `try` block, and an `href()` call with a params argument or a non-literal path stay candidates. The extraction cache is rebuilt once.
++  (Closes [#5714](https://github.com/fallow-rs/fallow/issues/5714))
++  Thanks [@cr101](https://github.com/cr101) for the report.
 ```
 
-**File**: `crates/cli/src/dispatch.rs` (modified, +1/-1)
+**File**: `crates/core/tests/integration_test/security_react_router_open_redirect.rs` (modified, +18/-0)
 ```diff
-@@ -1414,7 +1414,7 @@ fn dispatch_fix(dispatch: &DispatchContext<'_>, args: &FixDispatchArgs) -> ExitC
-         type_aware: cli.type_aware_override(),
-         type_aware_projects: &cli.type_aware_project,
-         type_aware_require: cli.type_aware_require.map(Into::into),
--        scope: args.scope.clone(),
-+        scope: fix::FixScope::of_cli(cli, args.scope.clone()),
-         show_cascade: cli.show_cascade,
-     })
- }
+@@ -143,6 +143,11 @@ fn same_origin_path_guard_does_not_fire() {
+         "app/routes/safe-inline.tsx",
+         "app/routes/safe-inline-binding.tsx",
+         "app/routes/safe-throw-and-search-params.tsx",
++        "app/routes/safe-try-catch.tsx",
++        "app/routes/safe-try-catch-throw.tsx",
++        "app/routes/safe-href-fallback.tsx",
++        "app/routes/safe-href-binding.tsx",
++        "app/routes/safe-try-href.tsx",
+     ] {
+         let findings = findings_on(&results, suffix);
+         assert!(
+@@ -181,6 +186,19 @@ fn look_alike_same_origin_guards_still_fire() {
+         "app/routes/unsafe-hoisted-function.tsx",
+         "app/routes/unsafe-helper-spread.tsx",
+         "app/routes/unsafe-local-url-class.tsx",
++        "app/routes/unsafe-catch-returns-value.tsx",
++        "app/routes/unsafe-catch-built-value.tsx",
++        "app/routes/unsafe-try-finally.tsx",
++        "app/routes/unsafe-try-let-url.tsx",
++        "app/routes/unsafe-try-const-out-of-scope.tsx",
++        "app/routes/unsafe-catch-try-const.tsx",
++        "app/routes/unsafe-catch-param-shadow.tsx",
++        "app/routes/unsafe-href-type-import.tsx",
++        "app/routes/unsafe-href-params.tsx",
++        "app/routes/unsafe-href-dynamic.tsx",
++        "app/routes/unsafe-href-local.tsx",
++        "app/routes/unsafe-href-shadowed-binding.tsx",
++        "app/routes/unsafe-href-shadowed-callee.tsx",
+     ] {
+         assert_one_candidate(&results, suffix, "redirect");
+     }
 ```
 
-**File**: `crates/cli/src/fix/class_member_boundary.rs` (added, +237/-0)
+**File**: `crates/extract/src/cache/types.rs` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,237 @@
-+//! Statement boundaries around a removed class member.
+@@ -10,7 +10,7 @@ use crate::MemberKind;
+ /// extraction semantics change, and give the reason in the commit message and
+ /// the CHANGELOG. A stale version serves old extraction results from a warm
+ /// cache. The `assert_cached_type_size!` guards below catch shape changes.
+-pub(super) const CACHE_VERSION: u32 = 515;
++pub(super) const CACHE_VERSION: u32 = 516;
+ 
+ /// Duplication token cache version. Bump it when duplicate tokenization,
+ /// normalization, or the on-disk token cache schema changes, and give the
+```
+
+**File**: `crates/extract/src/visitor/mod.rs` (modified, +4/-0)
+```diff
+@@ -1258,6 +1258,10 @@ pub(crate) struct ModuleInfoExtractor {
+     /// Module-scope helpers that return only a same-origin path or a literal,
+     /// with the index of the origin argument that the call must trust.
+     module_same_origin_path_helpers: FxHashMap<String, Option<u32>>,
++    /// Local names of the value imports of the React Router `href` function.
++    /// A pre-pass records them, because a helper declaration is recorded
++    /// before the visitor reaches the imports.
++    react_router_href_bindings: Vec<String>,
+     /// Harvested Pinia store members keyed by the store binding's local name
+     /// (`state` / `getters` / `actions` keys, or setup-store returned keys).
+     /// `enrich_store_exports` copies them onto the matching `ExportInfo`, the same
+```
+
+**File**: `crates/extract/src/visitor/visit_impl.rs` (modified, +1/-0)
+```diff
+@@ -238,6 +238,7 @@ impl<'a> Visit<'a> for ModuleInfoExtractor {
+         self.record_program_module_require_names(program);
+         self.record_program_spy_api_locals(program);
+         self.record_program_type_aliases(program);
++        self.record_react_router_href_bindings(program);
+         self.record_program_prologue(program);
+         self.record_program_function_facts(program);
+         self.record_local_function_return_types(program);
+```
+
+**File**: `crates/extract/src/visitor/visit_impl_same_origin_paths.rs` (modified, +147/-33)
+```diff
+@@ -24,6 +24,17 @@
+ //! The URL binding must be `const`, and the function may read only its
+ //! properties. A property assignment or a bare reference (`Object.assign(url,
+ //! ...)`) can change the path after the guard, so it disables the guard.
 +//!
-+//! A class field with no `;` ends at a line break only when the next token
-+//! cannot continue its initializer or type (automatic semicolon insertion).
-+//! When the removed member was that next token, the following kept member can
-+//! join the field: `value = 1` followed by `[key]() {}` reads as
-+//! `value = 1[key]() {}`. An empty `;` class element is always valid, so the
-+//! fixer puts one in front of such a member.
-+
-+use std::ops::Range;
-+
-+/// Replacement for one removed member range.
-+pub(super) struct BoundaryEdit {
-+    pub(super) range: Range<usize>,
-+    pub(super) replacement: String,
-+}
-+
-+/// Compute the edit for each removed range. `ranges` must be sorted by start
-+/// and must not overlap. The result has the same order and length.
-+pub(super) fn boundary_edits(content: &str, ranges: &[Range<usize>]) -> Vec<BoundaryEdit> {
-+    let bytes = content.as_bytes();
-+    let mut edits = Vec::with_capacity(ranges.len());
-+    let mut run_start: Option<usize> = None;
-+    for (index, range) in ranges.iter().enumerate() {
-+        let boundary_start = *run_start.get_or_insert(range.start);
-+        let next_token = next_token_start(bytes, range.end);
-+        let followed_by_removed = ranges
-+            .get(index + 1)
-+            .is_some_and(|next| next_token.is_none_or(|token| next.start <= token));
-+        if followed_by_removed {
-+            edits.push(plain_removal(range));
-+            continue;
-+        }
-+        run_start = None;
-+        let needs_semicolon = next_token.is_some_and(|token| {
-+            starts_a_continuation(&content[token..])
-+                && !previous_token_ends_element(bytes, boundary_start)
-+        });
-+        if !needs_semicolon {
-+            edits.push(plain_removal(range));
-+            continue;
-+        }
-+        let token = next_token.unwrap_or(range.end);
-+        edits.push(semicolon_edit(content, range, token));
-+    }
-+    edits
-+}
-+
-+fn plain_removal(range: &Range<usize>) -> BoundaryEdit {
-+    BoundaryEdit {
-+        range: range.clone(),
-+        replacement: String::new(),
-+    }
-+}
-+
-+fn semicolon_edit(content: &str, range: &Range<usize>, token: usize) -> BoundaryEdit {
-+    let bytes = content.as_bytes();
-+    let whole_lines = range.start == 0 || bytes[range.start - 1] == b'\n';
-+    if !whole_lines {
-+        return BoundaryEdit {
-+            range: range.clone(),
-+            replacement: ";".to_string(),
-+        };
-+    }
-+    let indent_len = bytes[range.start..range.end]
-+        .iter()
-+        .take_while(|byte| matches!(byte, b' ' | b'\t'))
-+        .count();
-+    let indent = &content[range.start..range.start + indent_len];
-+    if bytes[range.end..token].iter().all(u8::is_ascii_whitespace) {
-+        // `;` goes directly in front of the kept member, in the place of its
-+        // own indentation.
-+        return BoundaryEdit {
-+            range: range.start..token,
-+            replacement: format!("{indent};"),
-+        };
-+    }
-+    let line_ending = if content[..range.end].ends_with("\r\n") {
-+        "\r\n"
-+    } else {
-+        "\n"
-+    };
-+    BoundaryEdit {
-+        range: range.clone(),
-+        replacement: format!("{indent};{line_ending}"),
-+    }
-+}
-+
-+/// Offset of the first byte after `from` that is not whitespace or a comment.
-+fn next_token_start(bytes: &[u8], from: usize) -> Option<usize> {
-+    let mut index = from;
-+    while index < bytes.len() {
-+        match bytes[index] {
-+            byte if byte.is_ascii_whitespace() => index += 1,
-+            b'/' if bytes.get(index + 1) == Some(&b'/') => {
-+                index = bytes[index..]
-+                    .iter()
-+                    .position(|byte| *byte == b'\n')
-+                    .map_or(bytes.len(), |offset| index + offset + 1);
-+            }
-+            b'/' if bytes.get(index + 1) == Some(&b'*') => {
-+                let close = bytes[index + 2..]
-+                    .windows(2)
-+                    .position(|pair| pair == b"*/")?;
-+                index += 2 + close + 2;
-+            }
-+            _ => return Some(index),
-+        }
-+    }
-+    None
-+}
-+
-+/// True when the text at the next kept token can continue an expression or a
-+/// type on the line before it. Other tokens (an identifier other than `in`
-+/// and `instanceof`, `#`, a quote, a digit, `@`, `}`, `;`) cannot, so the
-+/// line break still ends the field.
-+fn starts_a_continuation(rest: &str) -> bool {
-+    let Some(first) = rest.bytes().next() else {
-+        return false;
-+    };
-+    if matches!(
-+        first,
-+        b'[' | b'(' | b'`' | b'*' | b'+' | b'-' | b'.' | b'<' | b'?' | b'!' | b'=' | b',' | b'/'
-+    ) {
-+        return true;
-+    }
-+    let word_len = rest
-+        .bytes()
-+        .take_while(|byte| byte.is_ascii_alphanumeric() || matches!(byte, b'_' | b'$'))
-+        .count();
-+    // TypeScript does not continue an expression with `as` or `satisfies`
-+    // after a lin
-```
-
-**File**: `crates/cli/src/fix/class_members.rs` (modified, +88/-5)
-```diff
-@@ -11,6 +11,7 @@ use fallow_types::semantic::{
- use rustc_hash::FxHashMap;
- use sha2::{Digest, Sha256};
++//! A helper function can hold the three parts in a `try` block that is its
++//! last statement (issue #5714). `new URL` throws on a value such as
++//! `http://[`. The `catch` block must return a fixed path or throw, and the
++//! `try` statement must have no `finally` block, because a `return` in
++//! `finally` replaces the result of the `try` block.
++//!
++//! Each other exit of a helper returns a fixed path: a string literal, a
++//! React Router `href` call with one string-literal argument, or a `const`
++//! bound to one of them. Without a params argument, the result of `href`
++//! depends only on the literal.
  
-+use super::class_member_boundary::boundary_edits;
- use super::plan::{CapturedHashes, FixPlan, SkipReason, skip_generated_source};
- use super::source_edits::{QueueOutcome, SourceEdit, read_source_snapshot};
- 
-@@ -155,14 +156,16 @@ fn apply_file(input: ClassMemberFileInput<'_>) {
-         plan.skip(path.to_path_buf(), SkipReason::ContentChanged);
-         return;
-     };
--    planned.sort_by_key(|member| std::cmp::Reverse(member.range.start));
-+    planned.sort_by_key(|member| member.range.start);
-+    let ranges: Vec<Range<usize>> = planned.iter().map(|member| member.range.clone()).collect();
-+    let boundary_edits = boundary_edits(&content, &ranges);
- 
-     let relative = path.strip_prefix(root).unwrap_or(path);
--    for member in &planned {
-+    for (member, boundary) in planned.iter().zip(boundary_edits).rev() {
-         let edit = SourceEdit {
--            start: member.range.start,
--            end: member.range.end,
--            replacement: String::new(),
-+            start: boundary.range.start,
-+            end: boundary.range.end,
-+            replacement: boundary.replacement,
-         };
-         if plan.sources_mut().queue(path, vec![edit]) != QueueOutcome::Queued {
-             continue;
-@@ -431,6 +434,86 @@ mod tests {
-         assert_eq!(fixes[0]["applied"], true);
+ use oxc_ast::ast::*;
+ use oxc_ast_visit::{Visit, walk};
+@@ -413,20 +424,26 @@ impl<'a> Visit<'a> for UrlUseCheck<'_> {
      }
- 
-+    fn apply_one_member_fix(source: &str) -> String {
-+        let directory = tempfile::tempdir().unwrap();
-+        let path = directory.path().join("src/worker.ts");
-+        std::fs::create_dir_all(path.parent().unwrap()).unwrap();
-+        std::fs::write(&path, source).unwrap();
-+        let finding = eligible_finding(path.clone(), source);
-+        let mut hashes = CapturedHashes::default();
-+        hashes.insert(path.clone(), xxhash_rust::xxh3::xxh3_64(source.as_bytes()));
-+        let mut plan = FixPlan::for_root(directory.path()).unwrap();
-+        let mut fixes = Vec::new();
-+        apply_class_member_fixes(ClassMemberFixInput {
-+            root: directory.path(),
-+            findings: &[finding],
-+            hashes: &hashes,
-+            plan: &mut plan,
-+            output: OutputFormat::Json,
-+            dry_run: false,
-+            fixes: &mut fixes,
-+        });
-+        assert!(plan.commit().failed.is_empty());
-+        std::fs::read_to_string(path).unwrap()
-+    }
-+
-+    fn parses_as_typescript(text: &str) -> bool {
-+        let allocator = oxc_allocator::Allocator::default();
-+        let parsed = oxc_parser::Parser::new(&allocator, text, oxc_span::SourceType::ts()).parse();
-+        !parsed.fatal_error && !parsed.diagnostics.has_errors()
-+    }
-+
-+    /// A field with no `;` ends at the next line only because the next token
-+    /// cannot continue its expression. When the removed method was that next
-+    /// token, a following member that starts with `[`, `*` or `(` joins the
-+    /// field and changes or breaks the class.
-+    #[test]
-+    fn keeps_a_statement_boundary_after_a_field_without_a_semicolon() {
-+        for (source, expected) in [
-+            (
-+                "class Worker {\n  value = 1\n  execute(): void {}\n  [Symbol.iterator](): void {}\n}\n",
-+                "class Worker {\n  value = 1\n  ;[Symbol.iterator](): void {}\n}\n",
-+            ),
-+            (
-+                "class Worker {\n  value = 1\n  execute(): void {}\n\n  *items(): Generator<number> {}\n}\n",
-+                "class Worker {\n  value = 1\n  ;*items(): Generator<number> {}\n}\n",
-+            ),
-+            (
-+                "class Worker {\n  value: number\n  execute(): void {}\n  ['key']: string\n}\n",
-+                "class Worker {\n  value: number\n  ;['key']: string\n}\n",
-+            ),
-+            (
-+                "class Worker { value = 1\n  execute(): void {} ['key'] = 2 }\n",
-+                "class Worker { value = 1\n  ; ['key'] = 2 }\n",
-+            ),
-+        ] {
-+            assert!(parses_as_typescript(source), "{source:?}");
-+            let fixed = apply_one_member_fix(source);
-+            assert_eq!(fixed, expected);
-+            assert!(parses_as_typescript(&fixed), "{fixed:?}");
-+        }
-+    }
-+
-+    #[test]
-+    fn adds_no_semicolon_when_the_boundary_is_already_explicit() {
-+        for (source, expected) in [
-+            (
-+                "class Worker {\n  value = 1;\n  execute(): void {}\n  [Symbol.iterator](): void {}\n}\n",
-+                "class Worker {\n  value = 1;\n  [Symbol.iterator](): void {}\n}\n",
-+            ),
-+            (
-+                "class Worker {\n  execute(): void {}\n  [Symbol.iterator](): void {}\n}\n",
-+                "class Worker {\n  [Symbol.iterator](): void {}\n}\n",
-+            ),
-+            (
-+                "class Worker {\n  value = 1\n  execute(): void {}\n  keep(): void {}\n}\n",
-+                "class Worker {\n  value = 1\n  keep(): void {}\n}\n",
-+            ),
-+        ] {
-+            assert_eq!(apply_
-```
-
-**File**: `crates/cli/src/fix/io.rs` (modified, +40/-8)
-```diff
-@@ -18,16 +18,19 @@ pub(super) struct EncodingMetadata {
- 
- /// Errors that block a file from being fixed safely. Today there is one
- /// variant; we keep the enum shape so future encoding checks (e.g. invalid
--/// UTF-8 bytes, lone-CR Mac-classic files) can land additively.
-+/// UTF-8 bytes) can land additively.
- #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- pub(super) enum EncodingError {
--    /// The file contains both CRLF and bare-LF line endings. The fix
--    /// pipeline detects line endings by presence check then splits / joins
--    /// on the detected style; on a mixed file that would silently rewrite
--    /// to the wrong offsets. Skipping is safer than a destructive guess.
-+    /// The file contains both CRLF and bare-LF line endings, or a bare CR
-+    /// line ending. The fix pipeline detects line endings by presence check
-+    /// then splits / joins on the detected style; on a mixed file that would
-+    /// silently rewrite to the wrong offsets. A bare CR ends a line for the
-+    /// parser but not for the `\n` line split of the fixers, so its file has
-+    /// the same offset problem. Skipping is safer than a destructive guess.
-     MixedLineEndings {
-         crlf_count: usize,
-         lf_only_count: usize,
-+        lone_cr_count: usize,
-     },
  }
  
-@@ -41,7 +44,7 @@ pub(super) enum EncodingError {
- ///   `.git` or `node_modules` directory below it, or is unreadable
- ///   (existing skip-with-warn semantics preserved).
- /// - `Err(EncodingError::MixedLineEndings { .. })` when the file mixes CRLF
--///   and bare-LF line endings; the caller translates this into a per-file
-+///   and bare-LF line endings or has a bare CR line ending; the caller translates this into a per-file
- ///   skip with a clear remediation message.
- pub(super) fn read_source(
-     root: &Path,
-@@ -71,7 +74,8 @@ pub(super) fn read_source(
-     classify_source(&raw).map(|(content, metadata)| Some((content, metadata)))
- }
- 
--/// Pure shape-classification helper: strip BOM, detect mixed CRLF/LF, and
-+/// Pure shape-classification helper: strip BOM, detect mixed CRLF/LF and
-+/// bare CR line endings, and
- /// pick the line-ending style. Factored out of `read_source` so the staged
- /// fast path in `plan.rs` (cross-fixer composition) can reuse the same
- /// classifier on in-memory bytes without a disk round-trip.
-@@ -82,10 +86,12 @@ pub(super) fn classify_source(raw: &str) -> Result<(String, EncodingMetadata), E
-     let crlf_count = content.matches("\r\n").count();
-     let lf_total = content.matches('\n').count();
-     let lf_only_count = lf_total.saturating_sub(crlf_count);
--    if crlf_count > 0 && lf_only_count > 0 {
-+    let lone_cr_count = content.matches('\r').count().saturating_sub(crlf_count);
-+    if (crlf_count > 0 && lf_only_count > 0) || lone_cr_count > 0 {
-         return Err(EncodingError::MixedLineEndings {
-             crlf_count,
-             lf_only_count,
-+            lone_cr_count,
-         });
-     }
- 
-@@ -341,9 +347,11 @@ mod tests {
-             EncodingError::MixedLineEndings {
-                 crlf_count,
-                 lf_only_count,
-+                lone_cr_count,
-             } => {
-                 assert_eq!(crlf_count, 2, "two CRLF lines");
-                 assert_eq!(lf_only_count, 1, "one bare-LF line");
-+                assert_eq!(lone_cr_count, 0, "no bare CR");
-             }
+-fn scan_statements(statements: &[Statement<'_>], params: &[&str]) -> GuardScan {
++/// Scan the statements of the guard. `body` is the complete statement list of
++/// the function, which the binding checks read.
++fn scan_statements<'s, 'a: 's>(
++    scanned: impl IntoIterator<Item = &'s Statement<'a>>,
++    body: &[Statement<'a>],
++    params: &[&str],
++) -> GuardScan {
+     let mut scan = GuardScan::default();
+-    for statement in statements {
++    for statement in scanned {
+         match statement {
+             Statement::VariableDeclaration(decl) => scan.record_declaration(decl, params),
+             Statement::IfStatement(if_stmt) => scan.record_guard(if_stmt),
+             _ => {}
          }
      }
-@@ -359,6 +367,30 @@ mod tests {
-         assert!(matches!(err, EncodingError::MixedLineEndings { .. }));
+     scan.validated
+-        .retain(|url, (origin, _)| url_binding_stays_intact(statements, url, origin));
++        .retain(|url, (origin, _)| url_binding_stays_intact(body, url, origin));
+     if !scan.trusted_origins.is_empty() {
+         let mut counter = BindingCounter::default();
+-        for statement in statements {
++        for statement in body {
+             counter.visit_statement(statement);
+         }
+         scan.trusted_origins
+@@ -466,11 +483,15 @@ pub(super) enum HelperOrigin {
+     Argument(u32),
+ }
+ 
+-/// The origin of a helper whose every return is a literal or a same-origin
+-/// path.
++/// The origin of a helper whose every return is a fixed path or a
++/// same-origin path.
++///
++/// `fixed_path_callees` holds the local names of the React Router `href`
++/// imports of the module.
+ pub(super) fn same_origin_path_helper(
+     params: &FormalParameters<'_>,
+     body: &FunctionBody<'_>,
++    fixed_path_callees: &[String],
+ ) -> Option<HelperOrigin> {
+     let names: Vec<&str> = params
+         .items
+@@ -484,44 +505,137 @@ pub(super) fn same_origin_path_helper(
+         return None;
+     }
+     let statements = body.statements.as_slice();
+-    let (last, init) = statements.split_last()?;
+-    let all_exits_safe = init.iter().all(|statement| match statement {
+-        Statement::VariableDeclaration(_) | Statement::ExpressionStatement(_) => true,
+-        Statement::IfStatement(if_stmt) => {
+-            if_stmt.alternate.is_none() && exit_returns_literal(&if_stmt.consequent)
++    let (last, outer) = statements.split_last()?;
++    let (guarded, ret, catch_body) = match last {
++        Statement::ReturnStatement(ret) => (&[][..], &**ret, None),
++        Statement::TryStatement(try_stmt) if try_stmt.finalizer.is_none() => {
++            let handler = try_stmt.handler.as_ref()?;
++            let (Statement::ReturnStatement(ret), guarded) = try_stmt.block.body.split_last()?
++            else {
++                return None;
++            };
++            (guarded, &**ret, Some(handler.body.body.as_slice()))
+         }
+-        _ => false,
+-    });
+-    if !all_exits_safe {
+-        return None;
+-    }
+-    let Statement::ReturnStatement(ret) = last else {
+-        return None;
++        _ => return None,
+     };
++    // The shape checks above reject most functions before the binding walk.
+     let url = same_origin_path_target(ret.argument.as_ref()?)?;
+-    let scan = scan_statements(statements, &names);
++    let mut counter = BindingCounter::default();
++    for statement in statements {
++        counter.visit_statement(statement);
++    }
++    let mut fixed = FixedPaths {
++        callees: fixed_path_callees
++            .iter()
++            .map(String::as_str)
++            .filter(|callee| counter.count(callee) == 0 && !names.contains(callee))
++            .collect(),
++        consts: FxHashSet::default(),
++        params: &names,
++        counter: &counter,
++    };
++    // A `const` of the `try` block is out of scope in the `catch` block, so
++    // the `catch` block is checked before the `try` block records its consts.
++    if !fixed.prefix_exits_are_fixed(outer)
++        || catch_body.is_some_and(|body| !fixed.block_exits_with_fixed_path(body))
++        || !fixed.prefix_exits_are_fixed(guarded)
++    {
++ 
+```
+
+**File**: `crates/extract/src/visitor/visit_impl_security_sanitizers.rs` (modified, +35/-1)
+```diff
+@@ -17,6 +17,9 @@ mod trusted_paths;
+ #[path = "visit_impl_same_origin_paths.rs"]
+ mod same_origin_paths;
+ 
++/// Packages that export the React Router `href` path builder.
++const REACT_ROUTER_HREF_SOURCES: &[&str] = &["react-router", "react-router-dom"];
++
+ fn statement_exits_current_flow(stmt: &Statement<'_>) -> bool {
+     match stmt {
+         Statement::ReturnStatement(_) | Statement::ThrowStatement(_) => true,
+@@ -245,7 +248,14 @@ impl ModuleInfoExtractor {
+         if !self.is_module_scope() {
+             return;
+         }
+-        match body.and_then(|body| same_origin_paths::same_origin_path_helper(params, body)) {
++        let helper = body.and_then(|body| {
++            same_origin_paths::same_origin_path_helper(
++                params,
++                body,
++                &self.react_router_href_bindings,
++            )
++        });
++        match helper {
+             Some(origin) => {
+                 let origin_arg = match origin {
+                     same_origin_paths::HelperOrigin::Trusted => None,
+@@ -260,6 +270,30 @@ impl ModuleInfoExtractor {
+         }
      }
  
-+    /// The fixers split lines on `\n` only. A bare CR does not end a line for
-+    /// them, but it ends a line for the parser, so the edit offsets would be
-+    /// wrong. The file is refused like a mixed CRLF and LF file.
-+    #[test]
-+    fn classify_source_refuses_a_bare_carriage_return_line_ending() {
-+        for raw in [
-+            "export const a = 1;\rexport const b = 2;\r",
-+            "export const a = 1;\nexport const b = 2;\rexport const c = 3;\n",
-+            "export const a = 1;\r\nexport const b = 2;\rexport const c = 3;\r\n",
-+        ] {
-+            let err = classify_source(raw).unwrap_err();
-+            assert!(
-+                matches!(
-+                    err,
-+                    EncodingError::MixedLineEndings {
-+                        lone_cr_count: 1..,
-+                        ..
-+                    }
-+                ),
-+                "{raw:?} must be refused, got {err:?}",
-+            );
++    /// Record the local name of each value import of `href` from React
++    /// Router.
++    pub(super) fn record_react_router_href_bindings(&mut self, program: &Program<'_>) {
++        for statement in &program.body {
++            let Statement::ImportDeclaration(decl) = statement else {
++                continue;
++            };
++            if decl.import_kind.is_type()
++                || !REACT_ROUTER_HREF_SOURCES.contains(&decl.source.value.text().as_ref())
++            {
++                continue;
++            }
++            for specifier in decl.specifiers.iter().flatten() {
++                if let ImportDeclarationSpecifier::ImportSpecifier(specifier) = specifier
++                    && !specifier.import_kind.is_type()
++                    && specifier.imported.name() == "href"
++                {
++                    self.react_router_href_bindings
++                        .push(specifier.local.name.to_string());
++                }
++            }
 +        }
 +    }
 +
-     #[test]
-     fn classify_source_pure_lf_no_bom_round_trips() {
-         let (content, meta) = classify_source("a\nb\nc\n").unwrap();
+     pub(super) fn record_sanitizer_function_declaration(&mut self, function: &Function<'_>) {
+         let (Some(id), Some(body)) = (function.id.as_ref(), function.body.as_deref()) else {
+             return;
 ```
 
-**File**: `crates/cli/src/fix/mod.rs` (modified, +14/-12)
+**File**: `tests/fixtures/security-react-router-same-origin-guard/app/routes/safe-href-binding.tsx` (added, +17/-0)
 ```diff
-@@ -7,6 +7,7 @@ use fallow_config::{CatalogPrecedingCommentPolicy, OutputFormat};
- use fallow_types::output_dead_code::{MutationEvidence, ReachabilityCaveat};
- 
- mod catalog;
-+mod class_member_boundary;
- mod class_members;
- mod config;
- mod deps;
-@@ -18,9 +19,11 @@ mod incomplete_analysis;
- mod io;
- mod list_imports;
- mod plan;
-+mod scope;
- mod source_edits;
- 
- pub use fallow_config::is_config_fixable;
-+pub use scope::FixScope;
- 
- use crate::exit_codes::exit_invalid_input;
- use plan::{CapturedHashes, CommitOutcome, FixPlan, SkippedFile};
-@@ -131,6 +134,7 @@ fn run_analyze(
-         file_hashes: output_struct.file_hashes,
-         re_exports,
-         diagnostics,
-+        workspaces: session.workspaces().to_vec(),
-     })
- }
- 
-@@ -144,6 +148,8 @@ struct AnalyzedProject {
-     /// The workspace and source-discovery diagnostics of the analysis, read
-     /// after the parse so that read and parse failures are in the list.
-     diagnostics: Vec<fallow_config::WorkspaceDiagnostic>,
-+    /// The workspace packages, for the package baselines of the change scope.
-+    workspaces: Vec<fallow_config::WorkspaceInfo>,
- }
- 
- pub struct FixOptions<'a> {
-@@ -169,11 +175,10 @@ pub struct FixOptions<'a> {
-     pub type_aware: Option<bool>,
-     pub type_aware_projects: &'a [PathBuf],
-     pub type_aware_require: Option<fallow_config::TypeAwareRequire>,
--    /// Positional `[PATH]` scope: root-joined absolute file or directory inside
--    /// the root. Only fixes touching scoped files are planned and applied;
--    /// the analysis itself still runs whole-project so fixability stays sound.
--    /// `None` means whole-project scope.
--    pub scope: Option<PathBuf>,
-+    /// The positional path and the global scope flags. `fix` plans only the
-+    /// findings that `dead-code` reports with the same scope; the analysis
-+    /// itself still runs whole-project so fixability stays sound.
-+    pub scope: FixScope<'a>,
-     /// `--show-cascade`: also fix the export and member findings of unused
-     /// files. By default `fix` skips them, as the report hides them.
-     pub show_cascade: bool,
-@@ -249,17 +254,14 @@ fn run_fix_impl(opts: &FixOptions<'_>, fix_count: &mut usize) -> ExitCode {
-         file_hashes,
-         re_exports,
-         diagnostics,
-+        workspaces,
-     } = match run_analyze(run, &config, opts.output, opts.quiet) {
-         Ok(r) => r,
-         Err(code) => return code,
-     };
- 
--    // `fix` changes only what the report shows: the rule pass removes each
--    // finding whose rule an `overrides` entry turns `off` for its file, and
--    // hides the findings of unused files.
--    fallow_engine::dead_code::apply_rule_severities(&mut results, &config);
--    if let Some(scope) = opts.scope.as_ref() {
--        fallow_engine::dead_code::filter_to_workspaces(&mut results, &vec![scope.clone()].into());
-+    if let Err(code) = scope::narrow_to_report(opts, &config, &workspaces, &mut results) {
-+        return code;
-     }
- 
-     if results.total_issues() == 0 {
-@@ -1181,7 +1183,7 @@ fn residual_skip_warnings(input: &HumanSummaryInput<'_>) -> [SkipWarning; 9] {
-             prefix: "Skipped ",
-             singular: "file",
-             plural: "files",
--            suffix: " with mixed CRLF/LF line endings. Normalize each file (`dos2unix <path>` or `git config core.autocrlf input` + re-checkout) before re-running.",
-+            suffix: " with mixed CRLF/LF line endings or a bare CR line ending. Normalize each file (`dos2unix <path>` or `git config core.autocrlf input` + re-checkout) before re-running.",
-         },
-         SkipWarning {
-             count: input.low_confidence_count,
+@@ -0,0 +1,17 @@
++import { href, redirect } from "react-router";
++
++function getSafeReturnPath(value: string | null, origin: string) {
++  const home = href("/");
++  if (value === null) return home;
++  const url = new URL(value, origin);
++  if (url.origin !== origin || url.pathname.startsWith("//")) return home;
++  return `${url.pathname}${url.search}${url.hash}`;
++}
++
++export async function action({ request }: { request: Request }) {
++  const formData = await request.formData();
++  const next = formData.get("returnTo");
++  return redirect(
++    getSafeReturnPath(typeof next === "string" ? next : null, new URL(request.url).origin),
++  );
++}
 ```
 
 ---
 
-### Incident Patch 3: `51821236` (2026-11-28)
-**Commit Message**: fix: memoize and bound recursion in extraction and dupes tokenizing (#5478)
+### Incident Patch 2: `16a98085` (2026-12-02)
+**Commit Message**: fix(extract): keep template stylesheet links of merged script blocks (#5713)
 
-* fix(extract): resolve each spread object once in component contracts
+* fix(extract): keep template stylesheet links of merged script blocks
 
-The key resolution of a module-scope `const` object followed every spread
-again. A chain of objects that each spread the previous object several
-times made the work and the key list grow exponentially.
+An html template in a Vue or Svelte script block, in an inline script of
+an HTML page, or in an inline script of an Astro template can link a
+stylesheet by a root-absolute URL. A server serves that URL at runtime.
+The merge of a script block into its host file dropped the template
+links, so dead-code reported the URL as unresolved-import.
 
-Resolution now keeps the keys of each object in a memo, walks the objects
-in declaration order, and sorts and dedupes the keys of each object. It
-stops at a fixed spread depth and at 512 keys. An object above a limit
-gets no spread binding, the same result as a spread of an unknown value.
+Each host file now collects the template links of all its script blocks.
+It computes runtime_stylesheet_urls after the last merge, against all
+imports of the file. An import of the same URL in any block, a script
+src, a modulepreload link and a relative href still give the report.
+
+The extraction result of these files changes, so CACHE_VERSION goes to
+515.
+
+Closes #5598
 
 Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
 
-* fix(config): limit the exclude globs of negated extglob groups
+* fix(extract): keep template stylesheet links of markup expressions
 
-An include pattern gets one exclude glob per top-level negated group, and
-each exclude glob repeats the whole pattern. A pattern with thousands of
-`!(...)` groups, for example in `import.meta.glob`, made the exclude size
-and the matcher build grow with the square of the group count.
+An html template can also sit in a markup expression: a Vue or Svelte
+template expression, or an Astro { ... } region. The merge of these
+expressions dropped the template links too, so dead-code reported a
+root-a
 
-A pattern with more than 32 negated groups now gets no exclude glob. The
-include glob then matches more paths, which is the safe direction for an
-include 
-
-**File**: `changelog.d/fix-extract-recursion-memo.md` (added, +10/-0)
+**File**: `changelog.d/fix-issue-5598.md` (added, +3/-0)
 ```diff
-@@ -0,0 +1,10 @@
+@@ -0,0 +1,3 @@
 +### Fixed
 +
-+- **A small source file with repeated or nested references no longer makes a run use all memory or run without end.** Five places did the same work again for each reference, so a short file could make the work grow exponentially or with the square of its size. Each place now keeps a memo or has a limit, and a value above a limit gets the result of an unknown value:
-+  - The component contract pass resolves the keys of each spread `const` object once. An object with more than 512 keys, or a spread chain deeper than the limit, gets no spread binding.
-+  - The StyleX consumer scan checks each constant once per resolution, with a step budget and a depth limit. A value above a limit is not static.
-+  - The duplication tokenizer tokenizes the parameter patterns of a function nested 4 or more parameter lists deep once instead of twice.
-+  - The MDX scan checks an open `import` or `export` statement after at most 256 of its lines. After that it checks the statement only at a blank line, at most 64 more times, so a long statement still ends at the blank line after it. A statement that is still open after these checks is read as prose: Fallow does not see its imports and exports.
-+  - An extglob include pattern with more than 32 negated groups, for example in `import.meta.glob`, gets no exclude glob and matches more paths.
-+
-+  The extraction and duplication cache versions change, so the first run after an upgrade parses all files again.
++- **`fallow dead-code` no longer reports a root-absolute stylesheet link in an `html` template of an SFC script block.** A server serves a URL such as `/custom.css` at runtime, so a link to it is not a defect. A JS or TS module already accepted such a link, but a Vue or Svelte `<script>` block, an inline script of an HTML page, an inline script of an Astro template and a markup expression of a Vue, Svelte or Astro file reported it as `unresolved-import`. These files now collect the template links of all their script blocks and markup expressions. A relative `href`, a script `src`, a `modulepreload` link and an import of the same URL in any block still give the report. (Closes [#5598](https://github.com/fallow-rs/fallow/issues/5598))
 ```
 
-**File**: `crates/config/src/extglob.rs` (modified, +40/-2)
+**File**: `crates/core/tests/integration_test/html_entry.rs` (modified, +3/-1)
 ```diff
-@@ -27,7 +27,8 @@
- //! glob with `literal_separator(true)`, so that its `*` stays in one path
- //! segment. Then an exclude glob never removes a path that the tool matches
- //! through a different path segment. A negated group inside another group
--//! becomes `*` and excludes nothing.
-+//! becomes `*` and excludes nothing. A pattern with more than
-+//! 32 negated groups gets no exclude glob.
- //!
- //! Compile every rewritten glob with `empty_alternates(true)`, because the
- //! rewrite of `?(a|b)` has an empty alternative.
-@@ -38,12 +39,19 @@ use globset::{Candidate, GlobBuilder, GlobSet, GlobSetBuilder};
+@@ -370,14 +370,16 @@ fn root_absolute_stylesheet_link_is_a_runtime_url() {
+         unresolved,
+         [
+             "./missing.css",
++            "./sfc-missing.css",
+             "./template-missing.css",
+             "/inline-only.css",
+             "/missing-entry.js",
+             "/preload.js",
+             "/shared.css",
+         ],
+         "a root-absolute stylesheet link that no file holds is served at \
+-         runtime; relative links, module scripts, modulepreload links and \
++         runtime, also from a template in an SFC script block or an inline \
++         script; relative links, module scripts, modulepreload links and \
+          inline imports must still resolve"
+     );
  
- use crate::PathMatcher;
- 
-+/// Most top-level negated groups that get an exclude glob. Each exclude glob
-+/// repeats the whole pattern, so the exclude size grows with the square of
-+/// the group count. A pattern with more groups gets no exclude glob and
-+/// matches more paths, which is safe for an include pattern.
-+const MAX_NEGATED_GROUPS: usize = 32;
-+
- /// The `globset` form of an include pattern with extglob groups.
- #[derive(Debug, Clone, PartialEq, Eq)]
- pub struct ExtglobInclude {
-     /// The include glob. It matches each path that the pattern matches.
-     pub include: String,
--    /// One exclude glob per negated group. A path that an exclude glob
-+    /// One exclude glob per negated group, or none for a pattern with more
-+    /// than 32 negated groups. A path that an exclude glob
-     /// matches does not match the pattern.
-     pub excludes: Vec<String>,
- }
-@@ -54,6 +62,12 @@ pub struct ExtglobInclude {
- pub fn rewrite_include(pattern: &str) -> ExtglobInclude {
-     let (include, negated_groups) =
-         rewrite(pattern, Mode::Include { focus: None }).unwrap_or_else(|| (pattern.to_string(), 0));
-+    if negated_groups > MAX_NEGATED_GROUPS {
-+        return ExtglobInclude {
-+            include,
-+            excludes: Vec::new(),
-+        };
-+    }
-     let excludes = (0..negated_groups)
-         .filter_map(|group| rewrite(pattern, Mode::Include { focus: Some(group) }))
-         .map(|(exclude, _)| exclude)
-@@ -519,4 +533,28 @@ mod tests {
-         assert!(matches("[{]group[}]/[*][?]/*.js", "{group}/*?/a.js"));
-         assert!(matches("x[(]a)/*.js", "x(a)/b.js"));
+```
+
+**File**: `crates/extract/src/astro/mod.rs` (modified, +9/-1)
+```diff
+@@ -397,6 +397,7 @@ fn extend_template_expression_usage(
+     template_offset: usize,
+     regions: &[(usize, usize)],
+     context: &TemplateRegionContext,
++    html_template_assets: &mut Vec<(String, crate::html::AssetRefKind)>,
+ ) -> Vec<(usize, usize)> {
+     let mut parsed_regions = Vec::with_capacity(regions.len());
+     if regions.is_empty() {
+@@ -451,7 +452,8 @@ fn extend_template_expression_usage(
+         region_extractors.push(extractor);
+         parsed_regions.push((start, end));
      }
-+
-+    #[test]
-+    fn many_negated_groups_keep_the_exclude_size_linear() {
-+        let groups = 2_000;
-+        let pattern = format!("./pages/{}", "!(a)".repeat(groups));
-+
-+        let rewritten = rewrite_include(&pattern);
-+
-+        let exclude_bytes: usize = rewritten.excludes.iter().map(String::len).sum();
-+        assert!(
-+            exclude_bytes <= MAX_NEGATED_GROUPS * pattern.len(),
-+            "exclude bytes: {exclude_bytes}"
-+        );
-+        assert!(rewritten.excludes.is_empty());
-+        let matcher = ExtglobMatcher::new(pattern.trim_start_matches("./"), &[])
-+            .expect("include glob compiles");
-+        assert!(matcher.is_match(Path::new("pages/a")));
-+    }
-+
-+    #[test]
-+    fn negated_groups_up_to_the_limit_keep_their_excludes() {
-+        let pattern = format!("./pages/{}.js", "!(a)".repeat(MAX_NEGATED_GROUPS));
-+        assert_eq!(rewrite_include(&pattern).excludes.len(), MAX_NEGATED_GROUPS);
-+    }
- }
-```
-
-**File**: `crates/engine/src/duplication_detector/token_visitor.rs` (modified, +50/-0)
-```diff
-@@ -15,6 +15,14 @@ use super::token_types::{
-     KeywordType, OperatorType, PunctuationType, SourceToken, TokenKind, point_span,
- };
- 
-+/// Nesting of parameter lists below which the function walk tokenizes the
-+/// parameter patterns a second time. The function visitors tokenize each
-+/// parameter pattern before the walk, and the walk tokenizes it again. A
-+/// default value in a pattern can hold another function, so each nested level
-+/// doubles the tokens of the functions inside it. A function nested this deep
-+/// in parameter lists tokenizes its patterns once.
-+const MAX_PARAM_REPLAY_DEPTH: u32 = 4;
-+
- /// AST visitor that extracts a flat sequence of normalized tokens.
- pub(super) struct TokenExtractor<'s> {
-     /// The text that the parser read. Token spans index into it.
-@@ -29,6 +37,11 @@ pub(super) struct TokenExtractor<'s> {
-     /// When true, skip all `import` declarations from the token stream to reduce
-     /// noise from sorted import blocks that naturally look similar across files.
-     skip_imports: bool,
-+    /// The parameters of the function whose walk starts next, and whether the
-+    /// walk tokenizes their patterns again.
-+    replayed_params: Option<(Span, bool)>,
-+    /// Nesting of the parameter lists that the visitor is inside.
-+    param_depth: u32,
- }
- 
- impl<'s> TokenExtractor<'s> {
-@@ -41,6 +54,8 @@ impl<'s> TokenExtractor<'s> {
-             literal_argument_spans: Vec::new(),
-             strip_types,
-             skip_imports,
-+            replayed_params: None,
-+            param_depth: 0,
-         }
+-    for extractor in region_extractors {
++    for mut extractor in region_extractors {
++        html_template_assets.append(&mut extractor.take_html_template_assets());
+         extractor.merge_into(info);
      }
+     extend_member_accesses(info, accesses);
+@@ -731,6 +733,9 @@ pub(crate) fn parse_astro_to_module_with_mode(
+     // Capture the frontmatter facts that the template regions read before
+     // `into_module_info` consumes the extractor (issue #1713).
+     let region_context = TemplateRegionContext::from_frontmatter(&extractor);
++    // The list needs the imports of the markup expressions too, so it is
++    // computed after the expression pass below.
++    let mut html_template_assets = extractor.take_html_template_assets();
  
-@@ -757,20 +772,52 @@ impl<'a> Visit<'a> for TokenExtractor<'_> {
-         }
-         let params_span = expr.params.span;
-         self.push_punc(PunctuationType::OpenParen, point_span(params_span.start));
-+        self.param_depth += 1;
-         for param in &expr.params.items {
-             self.visit_binding_pattern(&param.pattern);
-             self.push_op(OperatorType::Comma, point_span(param.span.end));
-         }
-+        self.param_depth -= 1;
-         self.push_punc(
-             PunctuationType::CloseParen,
-             point_span(params_span.end.saturating_sub(1)),
-         );
-         // The return type tokens come after the arrow token, so with a return
-         // type the arrow keeps an empty span at the end of the parameters.
-         self.push_op(OperatorType::Arrow, self.next_text(params_span.end, "=>"));
-+        self.replayed_params = Some((params_span, self.param_depth < MAX_PARAM_REPLAY_DEPTH));
-         walk::walk_arrow_function_expression(self, expr);
-     }
- 
-+    fn visit_formal_parameters(&mut self, params: &FormalParameters<'a>) {
-+        let Some((_, replay)) = self
-+            .replayed_params
-+            .filter(|&(span, _)| span == params.span)
-+        else {
-+            walk::walk_formal_parameters(self, params);
-+            return;
-+        };
-+        self.replayed_params = None;
-+        self.param_depth += 1;
-+        if replay {
-+            walk::walk_formal_parameters(self, params);
-+        } else {
-+            for param in &params.items {
-+                self.visit_decorators(&param.decorators);
-+                if let Some(annotation) = &param.type_annotation {
-+                    self.visit_ts_type_annotation(annotation);
-+                }
-+                if let Some(initializer) = &param.initializer {
-+                    self.visit_expression(initializer);
-+                }
-+            }
-+            if let Some(rest) = &params.rest {
-+                self.visit_formal_parameter_rest(rest);
-+            }
-+        }
-+        self.param_depth -= 1;
-+    }
-+
-     fn visit_yield_expression(&mut self, expr: &YieldExpression<'a>) {
-         self.push_keyword(KeywordType::Yield, self.word(expr.span.start));
-         walk::walk_yield_expression(self, expr);
-@@ -818,14 +865,17 @@ impl<'a> Visit<'a> for TokenExtractor<'_> {
-         }
-         let params_span = func.params.span;
-         self.push_punc(PunctuationType::OpenParen, point_span(params_span.start));
-+        self.param_depth += 1;
-         for param in &func.params.items {
-             self.visit_binding_pattern(&param.pattern);
-             self.push_op(OperatorType::Comma, point_span(param.span.end));
-         }
-+        self.param_depth -= 1;
-         self.push_punc(
-             PunctuationType::CloseParen,
-             point_span(params_span.end.saturating_sub(1)),
-         );
-+        self.replayed_params = Some((params_span, self.param_depth < MAX_PARAM_REPLAY_DEPTH));
-         walk::walk_function(self, func, flags);
-     }
- 
+     let mut info = extractor.into_module_info(file_id, content_hash, parsed_suppressions);
+     degradation.apply_to(&mut info);
+@@ -760,7 +765,10 @@ pub(crate) fn parse_astro_to_module_with_mode(
+         template_offset,
+         &collect_template_expression_regions(template, &masked),
+         &region_context,
++        &mut html_template_assets,
+     );
++    info.runtime_stylesheet_urls =
++        crate::html::runtime_stylesheet_urls_of_links(&html_template_assets, &info.imports);
+     // Every mention the two passes above did not classify keeps its binding on
+     // the mark-all path (issue #2355), in the markup and in the frontmatter.
+     extend_unexplained_template_mentions(&mut info, template, &masked, parsed_regions);
 ```
 
-**File**: `crates/engine/src/duplication_detector/tokenize/tests/mod.rs` (modified, +1/-0)
+**File**: `crates/extract/src/cache/types.rs` (modified, +1/-1)
 ```diff
-@@ -6,6 +6,7 @@ mod es_modules;
- mod expressions;
- mod ignore_imports;
- mod jsx;
-+mod nested_param_defaults;
- mod operators;
- mod proptests;
- mod statements;
-```
-
-**File**: `crates/engine/src/duplication_detector/tokenize/tests/nested_param_defaults.rs` (added, +29/-0)
-```diff
-@@ -0,0 +1,29 @@
-+use super::*;
-+
-+/// `({a=({a=...})=>1})=>1` with `levels` functions.
-+fn nested_destructured_defaults(levels: usize) -> String {
-+    format!(
-+        "export const f = {}1{};",
-+        "({a=".repeat(levels),
-+        "})=>1".repeat(levels)
-+    )
-+}
-+
-+#[test]
-+fn nested_destructured_parameter_defaults_keep_the_token_count_linear() {
-+    let levels = 16;
-+    let tokens = tokenize(&nested_destructured_defaults(levels));
-+    // Each parameter pattern is tokenized twice. Without a limit the copy of
-+    // a pattern also copies the functions in its defaults, so the count
-+    // doubles per level.
-+    assert!(tokens.len() <= 64 * 11 * levels, "tokens: {}", tokens.len());
-+}
-+
-+/// Code with a few nested defaults keeps the tokens it had before the limit.
-+#[test]
-+fn shallow_destructured_parameter_defaults_keep_their_tokens() {
-+    for (levels, expected) in [(1, 17), (2, 39), (3, 83), (4, 171)] {
-+        let tokens = tokenize(&nested_destructured_defaults(levels));
-+        assert_eq!(tokens.len(), expected, "levels: {levels}");
-+    }
-+}
-```
-
-**File**: `crates/extract/src/cache/types.rs` (modified, +2/-2)
-```diff
-@@ -10,12 +10,12 @@ use crate::MemberKind;
+@@ -10,7 +10,7 @@ use crate::MemberKind;
  /// extraction semantics change, and give the reason in the commit message and
  /// the CHANGELOG. A stale version serves old extraction results from a warm
  /// cache. The `assert_cached_type_size!` guards below catch shape changes.
--pub(super) const CACHE_VERSION: u32 = 506;
-+pub(super) const CACHE_VERSION: u32 = 507;
+-pub(super) const CACHE_VERSION: u32 = 514;
++pub(super) const CACHE_VERSION: u32 = 515;
  
  /// Duplication token cache version. Bump it when duplicate tokenization,
  /// normalization, or the on-disk token cache schema changes, and give the
- /// reason in the commit message and the CHANGELOG.
--pub const DUPES_CACHE_VERSION: u32 = 27;
-+pub const DUPES_CACHE_VERSION: u32 = 28;
- 
- /// Default maximum cache size (256 MB). Overridable per-project via
- /// `cache.maxSizeMb` in the config file or `FALLOW_CACHE_MAX_SIZE` env var.
 ```
 
-**File**: `crates/extract/src/component_contracts/mod.rs` (modified, +111/-22)
+**File**: `crates/extract/src/html.rs` (modified, +34/-9)
 ```diff
-@@ -4,6 +4,11 @@
- //! explicit so analysis never interprets an uninspected consumer as an empty call.
- 
- mod classes;
-+#[cfg(test)]
-+mod spread_tests;
-+
-+use std::cell::RefCell;
-+use std::rc::Rc;
- 
- use oxc_ast::{AstKind, ast::*};
- use oxc_semantic::Semantic;
-@@ -17,6 +22,35 @@ use fallow_types::extract::{
- 
- use crate::js_text::JsText;
- 
-+/// Most keys that a spread binding records. A larger object is not recorded.
-+const MAX_SPREAD_KEYS: usize = 512;
-+
-+/// Deepest nesting of spreads and object literals that key resolution
-+/// follows. Bindings declared before their use resolve one level deep,
-+/// because resolution walks the objects in declaration order.
-+const MAX_SPREAD_DEPTH: usize = 64;
-+
-+/// Why the keys of an object are not known.
-+#[derive(Clone, Copy)]
-+enum KeysUnknown {
-+    /// The object has a key that is not static, or a spread of an unknown
-+    /// value. This does not depend on where resolution started.
-+    Opaque,
-+    /// Resolution reached [`MAX_SPREAD_DEPTH`]. A start nearer to the object
-+    /// can still resolve it, so this result is not memoized.
-+    TooDeep,
-+}
-+
-+enum KeysMemo {
-+    InProgress,
-+    Done(Result<Rc<[String]>, KeysUnknown>),
-+}
-+
-+#[cfg(test)]
-+thread_local! {
-+    static OBJECT_KEY_CALLS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
-+}
-+
- #[derive(Clone)]
- struct PropShape {
-     name: String,
-@@ -39,6 +73,7 @@ pub fn collect(
-         types: FxHashMap::default(),
-         aliases: FxHashMap::default(),
-         objects: FxHashMap::default(),
-+        object_keys_memo: RefCell::default(),
-         inspected_references: FxHashSet::default(),
-         components: FxHashSet::default(),
-     };
-@@ -76,6 +111,9 @@ struct ContractCollector<'s, 'a> {
-     types: FxHashMap<u32, Option<Vec<PropShape>>>,
-     aliases: FxHashMap<u32, &'s IdentifierReference<'a>>,
-     objects: FxHashMap<u32, &'s ObjectExpression<'a>>,
-+    /// Keys of each `objects` entry, so that an object that many spreads
-+    /// name resolves once.
-+    object_keys_memo: RefCell<FxHashMap<u32, KeysMemo>>,
-     inspected_references: FxHashSet<u32>,
-     components: FxHashSet<u32>,
+@@ -396,7 +396,7 @@ fn parse_html_to_module(file_id: FileId, source: &str, content_hash: u64) -> Mod
+ struct HtmlModuleParts {
+     imports: Vec<ImportInfo>,
+     /// See `ModuleInfo::runtime_stylesheet_urls`. `html_module_info` removes
+-    /// the URLs that an inline script imports.
++    /// the URLs that an inline script also names.
+     runtime_stylesheet_urls: Vec<String>,
+     /// The facts of the inline scripts. Their imports are in `imports`.
+     inline_scripts: InlineScriptFacts,
+@@ -506,6 +506,29 @@ pub fn runtime_stylesheet_urls(asset_refs: &[(String, AssetRefKind)]) -> Vec<Str
+     urls
  }
-@@ -205,7 +243,12 @@ impl ContractCollector<'_, '_> {
-     }
  
-     fn collect_spread_bindings(&mut self) {
--        for (&span, object) in &self.objects {
-+        let mut declaration_order: Vec<u32> = self.objects.keys().copied().collect();
-+        declaration_order.sort_unstable();
-+        for span in declaration_order {
-+            let _ = self.binding_keys(span, 0);
-+        }
-+        for &span in self.objects.keys() {
-             let Some(symbol) = self
-                 .semantic
-                 .scoping()
-@@ -220,11 +263,10 @@ impl ContractCollector<'_, '_> {
-             {
-                 continue;
-             }
--            let Some(mut keys) = self.object_keys(object, 0) else {
-+            let Ok(keys) = self.binding_keys(span, 0) else {
-                 continue;
-             };
--            keys.sort_unstable();
--            keys.dedup();
-+            let keys = keys.to_vec();
-             self.facts
-                 .spread_bindings
-                 .push(fallow_types::extract::ComponentSpreadBinding {
-@@ -653,7 +695,7 @@ impl ContractCollector<'_, '_> {
-                     if let Some(Expression::ObjectExpression(defaults)) =
-                         call.arguments.get(1).and_then(Argument::as_expression)
-                     {
--                        let keys = self.object_keys(defaults, 0);
-+                        let keys = self.object_keys(defaults, 0).ok();
-                         for prop in &mut self.facts.declarations[start..] {
-                             if keys.as_ref().is_some_and(|keys| keys.contains(&prop.name)) {
-                                 prop.has_default = true;
-@@ -830,8 +872,8 @@ impl ContractCollector<'_, '_> {
-                         JSXAttributeName::NamespacedName(_) => unknown_props = true,
-                     },
-                     JSXAttributeItem::SpreadAttribute(spread) => {
--                        if let Some(keys) = self.expression_keys(&spread.argument, 0) {
--                            supplied.extend(keys);
-+                        if let Ok(keys) = self.expression_keys(&spread.argument, 0) {
-+                            supplied.extend(keys.iter().cloned());
-                         } else {
-                             unknown_props = true;
-                         }
-@@ -860,44 +902,91 @@ impl ContractCollector<'_, '_> {
-         }
++/// The root-absolute stylesheet URLs of `links` that no other import of the
++/// file names, sorted and without duplicates.
++///
++/// `links` holds every asset link of the file that also gives an import in
++/// `imports`. A URL stays in the list only when each import of the URL comes
++/// from a stylesheet link. A script `src`, a `modulepreload` link or an ESM
++/// import of the same URL needs the file at build time.
++pub fn runtime_stylesheet_urls_of_links(
++    links: &[(String, AssetRefKind)],
++    imports: &[ImportInfo],
++) -> Vec<String> {
++    let mut urls = runtime_stylesheet_urls(links);
++    urls.retain(|url| {
++        let link_count = links.iter().filter(|(source, _)| source == url).count();
++        let import_count = imports
++            .iter()
++            .filter(|import| import.source == *url)
++            .count();
++        link_count == import_count
++    });
++    urls
++}
++
+ /// Parse an HTML file and optionally compute Angular template complexity.
+ pub fn parse_html_to_module_with_complexity(
+     file_id: FileId,
+@@ -535,7 +558,7 @@ fn html_module_info(
+ ) -> ModuleInfo {
+     let HtmlModuleParts {
+         imports,
+-        mut runtime_stylesheet_urls,
++        runtime_stylesheet_urls,
+         inline_scripts,
+         member_accesses,
+         semantic_facts,
+@@ -573,15 +596,17 @@ fn html_module_info(
+         has_dynamic_component_render,
+         ..ModuleInfo::empty(file_id)
+     };
+-    let asset_import_count = info.imports.len();
+-    for extractor in inline_scripts.extractors {
++    // The page gives one import per URL, so each page stylesheet URL counts
++    // as one link. The links of the inline-script templates follow.
++    let mut links: Vec<(String, AssetRefKind)> = runtime_stylesheet_urls
++        .into_iter()
++        .map(|url| (url, AssetRefKind::Stylesheet))
++        .collect();
++    for mut extractor in inline_scripts.extractors {
++        links.append(&mut extractor.take_html_template_assets());
+         extractor.merge_into(&mut info);
      }
- 
--    fn expression_keys(&self, expression: &Expression<'_>, depth: usize) -> Option<Vec<String>> {
--        if depth > self.objects.len() + 16 {
--            return None;
-+    /// The sorted, unique keys of the `objects` entry declared at `span`.
-+    fn binding_keys(&self, span: u32, depth: usize) -> Result<Rc<[String]>, KeysUnknown> {
-+        match self.object_keys_memo.borrow().get(&span) {
-+            Some(KeysMemo::Done(keys)) => return keys.clone(),
-+            // A spread cycle has no 
+-    // An inline module script that imports the same URL needs the file at
+-    // build time, so that import must still resolve.
+-    let inline_imports = &info.imports[asset_import_count..];
+-    runtime_stylesheet_urls.retain(|url| inline_imports.iter().all(|import| import.source != *url));
+-    info.runtime_stylesheet_urls = runtime_stylesheet_urls;
++    info.runtime_stylesheet_urls = runtime_stylesheet_urls_of_links(&links, &info.imports);
+     let contracts = crate::sfc_template::component_contracts::collect(
+         source,
+         &info.imports,
 ```
 
-**File**: `crates/extract/src/component_contracts/spread_tests.rs` (added, +93/-0)
+**File**: `crates/extract/src/sfc.rs` (modified, +10/-82)
 ```diff
-@@ -0,0 +1,93 @@
-+//! Work bounds for the spread key resolution of module-scope `const` objects.
+@@ -398,6 +398,7 @@ pub(crate) fn parse_sfc_to_module_with_mode(
+     let mut shared_scope_references = SharedScopeReferences::default();
+     let mut script_binding_context = crate::template_usage::ScriptBindingContext::default();
+     let has_setup_script = scripts.iter().any(|script| script.is_setup);
++    let mut html_template_assets = Vec::new();
+ 
+     for script in &scripts {
+         merge_script_into_module(&mut SfcScriptMergeInput {
+@@ -412,6 +413,7 @@ pub(crate) fn parse_sfc_to_module_with_mode(
+             props_return_binding: &mut props_return_binding,
+             emit_return_binding: &mut emit_return_binding,
+             script_binding_context: &mut script_binding_context,
++            html_template_assets: &mut html_template_assets,
+             need_complexity,
+             gates,
+         });
+@@ -456,6 +458,7 @@ pub(crate) fn parse_sfc_to_module_with_mode(
+         props_return_binding: props_return_binding.as_deref(),
+         credit_load_data: kind == SfcKind::Svelte && is_sveltekit_route_data_component(path),
+         combined: &mut combined,
++        html_template_assets: &mut html_template_assets,
+     });
+ 
+     if need_complexity {
+@@ -471,7 +474,7 @@ pub(crate) fn parse_sfc_to_module_with_mode(
+             crate::sfc_template::collect_svelte_listened_events(source);
+     }
+ 
+-    append_template_asset_imports(source, &mut combined);
++    append_template_asset_imports(source, &html_template_assets, &mut combined);
+     dedup_import_binding_lists(&mut combined);
+     if gates.component_contracts {
+         apply_component_contracts(kind, source, &mut combined);
+@@ -502,24 +505,6 @@ fn append_template_complexity(kind: SfcKind, source: &str, combined: &mut Module
+     }
+ }
+ 
+-/// Turn static relative asset references in markup (`<img src="./logo.png">`)
+-/// into `SideEffect` imports so a genuinely-missing asset surfaces as
+-/// `unresolved-import` (existing assets resolve to `ExternalFile`, no finding).
+-fn append_template_asset_imports(source: &str, combined: &mut ModuleInfo) {
+-    for (specifier, span) in collect_template_asset_refs(source) {
+-        combined.imports.push(ImportInfo {
+-            source: specifier,
+-            imported_name: ImportedName::SideEffect,
+-            local_name: String::new(),
+-            is_type_only: false,
+-            is_type_only_star: false,
+-            from_style: false,
+-            span,
+-            source_span: span,
+-        });
+-    }
+-}
+-
+ /// Sort and dedup the per-script import-binding accumulator lists so the merged
+ /// SFC module reports each binding once in a stable order.
+ fn dedup_import_binding_lists(combined: &mut ModuleInfo) {
+@@ -582,12 +567,18 @@ fn empty_sfc_module(file_id: FileId, source: &str, content_hash: u64) -> ModuleI
+ mod component_contracts_apply;
+ #[path = "sfc_script_merge.rs"]
+ mod script_merge;
++#[path = "sfc_template_asset_imports.rs"]
++mod template_asset_imports;
++#[path = "sfc_template_usage_apply.rs"]
++mod template_usage_apply;
+ use component_contracts_apply::apply_component_contracts;
+ pub(crate) use script_merge::translate_script_complexity;
+ use script_merge::{
+     SfcScriptMergeInput, SharedScopeReferences, credit_shared_scope_references,
+     merge_script_into_module,
+ };
++use template_asset_imports::append_template_asset_imports;
++use template_usage_apply::{TemplateUsageInput, apply_template_usage};
+ 
+ /// Compute and merge this script's import-binding usage (unused / type- and
+ /// value-referenced) plus auto-import candidates into `combined`. A
+@@ -942,69 +933,6 @@ fn build_generic_attr_probe_source(script: &SfcScript) -> Option<String> {
+     (!constraint.is_empty() && crate::nesting::fragment_within_limits(&probe)).then_some(probe)
+ }
+ 
+-struct TemplateUsageInput<'a> {
+-    kind: SfcKind,
+-    source: &'a str,
+-    script_binding_context: crate::template_usage::ScriptBindingContext,
+-    template_visible_imports: FxHashSet<String>,
+-    template_visible_bound_targets: FxHashMap<String, String>,
+-    template_visible_iterable_types: &'a FxHashMap<String, String>,
+-    props_return_binding: Option<&'a str>,
+-    credit_load_data: bool,
+-    combined: &'a mut ModuleInfo,
+-}
+-
+-fn apply_template_usage(input: TemplateUsageInput<'_>) {
+-    let TemplateUsageInput {
+-        kind,
+-        source,
+-        script_binding_context,
+-        template_visible_imports,
+-        template_visible_bound_targets,
+-        template_visible_iterable_types,
+-        props_return_binding,
+-        credit_load_data,
+-        combined,
+-    } = input;
+-    let credited = build_template_credited_set(
+-        template_visible_imports,
+-        props_return_binding,
+-        credit_load_data,
+-        combined,
+-    );
+-    let file_id = combined.file_id;
+-    let seed = crate::template_usage::TemplateUsage::with_markup_sink(
+-        script_binding_context,
+-        std::mem::replace(combined, ModuleInfo::empty(file_id)),
+-    );
+-    let mut template_visible_bound_targets = template_visible_bound_targets;
+-   
+```
+
+**File**: `crates/extract/src/sfc_script_merge.rs` (modified, +5/-0)
+```diff
+@@ -15,6 +15,8 @@ pub(super) struct SfcScriptMergeInput<'a> {
+     pub(super) emit_return_binding: &'a mut Option<String>,
+     /// The script bindings that the markup of the component can call.
+     pub(super) script_binding_context: &'a mut crate::template_usage::ScriptBindingContext,
++    /// The asset links of the `` html`...` `` templates of all merged blocks.
++    pub(super) html_template_assets: &'a mut Vec<(String, crate::html::AssetRefKind)>,
+     pub(super) need_complexity: bool,
+     pub(super) gates: crate::module_parse::ExtractionGates,
+ }
+@@ -118,6 +120,9 @@ pub(super) fn merge_script_into_module(input: &mut SfcScriptMergeInput<'_>) {
+     // source via the script byte offset so the finding line/col points at the
+     // real `dispatch(...)` call, not a body-relative position.
+     let dispatch_base = input.combined.svelte_dispatched_events.len();
++    input
++        .html_template_assets
++        .append(&mut extractor.take_html_template_assets());
+     extractor.merge_into(input.combined);
+     crate::visitor::mark_template_callers(input.combined);
+     for event in &mut input.combined.svelte_dispatched_events[dispatch_base..] {
+```
+
+**File**: `crates/extract/src/sfc_template_asset_imports.rs` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++//! Asset links of the markup and of the script-block templates of an SFC.
++use super::*;
 +
-+use std::fmt::Write as _;
-+
-+use oxc_allocator::Allocator;
-+use oxc_parser::Parser;
-+use oxc_semantic::SemanticBuilder;
-+use oxc_span::SourceType;
-+
-+use super::OBJECT_KEY_CALLS;
-+
-+/// Stack size of a normal spawned thread.
-+const NORMAL_STACK: usize = 2 * 1024 * 1024;
-+
-+fn collect_counting(source: &str) -> (fallow_types::extract::ComponentContractFacts, usize) {
-+    let allocator = Allocator::default();
-+    let parsed = Parser::new(&allocator, source, SourceType::mjs()).parse();
-+    assert!(parsed.diagnostics.is_empty(), "test source must parse");
-+    let semantic = SemanticBuilder::new()
-+        .with_build_nodes(true)
-+        .build(&parsed.program)
-+        .semantic;
-+    OBJECT_KEY_CALLS.with(|calls| calls.set(0));
-+    let facts = super::collect(&semantic, &[], &[]);
-+    (facts, OBJECT_KEY_CALLS.with(std::cell::Cell::get))
-+}
-+
-+fn keys_of<'f>(
-+    facts: &'f fallow_types::extract::ComponentContractFacts,
-+    local: &str,
-+) -> Option<&'f [String]> {
-+    facts
-+        .spread_bindings
-+        .iter()
-+        .find(|binding| binding.local == local)
-+        .map(|binding| binding.keys.as_slice())
-+}
-+
-+#[test]
-+fn repeated_spreads_of_one_object_resolve_each_object_once() {
-+    let levels = 9;
-+    let mut source = String::from("const a0 = { id: 'x' };\n");
-+    for level in 1..=levels {
-+        let previous = level - 1;
-+        writeln!(
-+            source,
-+            "const a{level} = {{ ...a{previous}, ...a{previous}, ...a{previous}, ...a{previous} }};"
-+        )
-+        .unwrap();
++/// Turn static relative asset references in markup (`<img src="./logo.png">`)
++/// into `SideEffect` imports so a genuinely-missing asset surfaces as
++/// `unresolved-import` (existing assets resolve to `ExternalFile`, no finding).
++///
++/// Then compute `ModuleInfo::runtime_stylesheet_urls` from the
++/// `` html`...` `` template links of all script blocks, against all imports
++/// of the SFC. An import of the same URL in any block keeps the report.
++pub(super) fn append_template_asset_imports(
++    source: &str,
++    html_template_assets: &[(String, crate::html::AssetRefKind)],
++    combined: &mut ModuleInfo,
++) {
++    for (specifier, span) in collect_template_asset_refs(source) {
++        combined.imports.push(ImportInfo {
++            source: specifier,
++            imported_name: ImportedName::SideEffect,
++            local_name: String::new(),
++            is_type_only: false,
++            is_type_only_star: false,
++            from_style: false,
++            span,
++            source_span: span,
++        });
 +    }
-+    writeln!(source, "const sink = {{ ...a{levels} }};").unwrap();
++    combined.runtime_stylesheet_urls =
++        crate::html::runtime_stylesheet_urls_of_links(html_template_assets, &combined.imports);
++}
+```
+
+---
+
+### Incident Patch 3: `aba60f8c` (2026-12-02)
+**Commit Message**: fix(hooks): skip the audit when jq cannot read the hook input (#5715)
+
+* fix(hooks): skip the audit when jq cannot read the hook input
+
+The gate reads a hook input over 8192 characters with an external reader.
+When jq was that reader and the input was not valid JSON, set -e ended the
+gate with the exit code of jq. A harness treats that code as a hook error
+that does not block.
+
+The gate now handles a failed jq read in the same way as a failed fallow
+read. It prints a notice and exits 0. When the raw input can hold a git
+write, FALLOW_GATE_STRICT blocks it.
+
+Closes #5616
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(hooks): skip the audit when mktemp fails in the agent gate
+
+A failed mktemp call on the hook input read or before the audit ended
+the gate with exit 1. A harness treats that code as a hook error that
+does not block. The gate now prints a notice and exits 0. Strict mode
+blocks a git commit or push.
+
+A new test also covers the strict block for a failed read of the fallow
+reader.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/fix-5616-gate-jq-read-failure.md` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++### Fixed
 +
-+    let (facts, calls) = collect_counting(&source);
-+
-+    assert_eq!(keys_of(&facts, "sink"), Some(&["id".to_string()][..]));
-+    // One resolution per object, plus the object literals themselves. Without
-+    // a memo the count grows as 4 to the power of the chain length.
-+    assert!(calls <= 4 * (levels + 1), "object key resolutions: {calls}");
++- **The agent gate no longer exits with the jq exit code when jq cannot read the hook input.** The gate reads a hook input over 8192 characters with an external reader. When jq was that reader and the input was not valid JSON, the gate ended with the exit code of jq, for example 5. A harness treats that code as a hook error that does not block, so the commit or push continued without a notice. The gate now prints `invalid tool input, skipping audit.` and exits 0, as it does when fallow cannot read the input. When the input can hold a git commit or push, `FALLOW_GATE_STRICT=1` blocks it. A failed `mktemp` call now follows the same rules: the gate exits 0 with a notice, and strict mode blocks a git commit or push. Run `fallow agent install` again to get the new gate script. (Closes [#5616](https://github.com/fallow-rs/fallow/issues/5616))
+```
+
+**File**: `crates/cli/src/setup_hooks/fallow-gate.sh` (modified, +29/-7)
+```diff
+@@ -67,6 +67,7 @@ GATE_JOIN_LIMIT=1024
+ # refuses a longer path (PATH_MAX is 4096 bytes on Linux and less on macOS).
+ GATE_CD_PATH_LIMIT=4096
+ GATE_NL=$'\n'
++GATE_TMP_FIX="check that TMPDIR names a directory that the gate can write."
+ # Becomes 1 when the gate knows that the command is a git commit or push.
+ GIT_WRITE=0
+ 
+@@ -123,6 +124,16 @@ gate_cannot_return() {
+   exit 0
+ }
+ 
++# The external reader cannot read the hook input. A raw input that can hold
++# a git write goes to gate_skip_audit, so strict mode blocks it.
++gate_invalid_input() {
++  if gate_input_can_write "$INPUT"; then
++    gate_skip_audit "invalid tool input" "check the hook input that the harness sends."
++  fi
++  echo "fallow-gate: invalid tool input, skipping audit." >&2
++  exit 0
 +}
 +
+ gate_skip_not_git_write() {
+   if [ -n "${FALLOW_GATE_DEBUG:-}" ]; then
+     echo "fallow-gate: not a git commit/push, skipping audit." >&2
+@@ -1418,15 +1429,23 @@ fi
+ if [ "$GATE_SMALL_READ" -eq 1 ]; then
+   :
+ elif [ "$GATE_INPUT_READER" != "${GATE_JSON_RUNNER[0]:-}" ]; then
+-  CMD="$("$GATE_INPUT_READER" -r '.tool_input.command // empty' <<<"$INPUT")"
++  # Without the check, `set -e` ends the gate with the exit code of jq, which
++  # a harness reads as a hook error that does not block.
++  if ! CMD="$("$GATE_INPUT_READER" -r '.tool_input.command // empty' <<<"$INPUT" 2>/dev/null)"; then
++    gate_invalid_input
++  fi
+   SESSION_CWD="$("$GATE_INPUT_READER" -r '.cwd // empty' <<<"$INPUT" 2>/dev/null || true)"
+ else
+   GATE_RAN_TOOLS+=(mktemp rm)
+-  GATE_INPUT="$(mktemp)"
++  if ! GATE_INPUT="$(mktemp)"; then
++    if gate_input_can_write "$INPUT"; then
++      gate_skip_audit "cannot create a temporary file for the hook input" "$GATE_TMP_FIX"
++    fi
++    gate_skip_not_git_write
++  fi
+   if ! gate_json input <<<"$INPUT" >"$GATE_INPUT"; then
+     rm -f "$GATE_INPUT"
+-    echo "fallow-gate: invalid tool input, skipping audit." >&2
+-    exit 0
++    gate_invalid_input
+   fi
+   {
+     IFS= read -r -d '' CMD
+@@ -2175,8 +2194,11 @@ run_audit() {
+     fi
+   fi
+ 
+-  TMP_JSON="$(mktemp)"
+-  TMP_ERR="$(mktemp)"
++  TMP_JSON="$(mktemp)" || gate_skip_audit "cannot create a temporary file" "$GATE_TMP_FIX"
++  if ! TMP_ERR="$(mktemp)"; then
++    rm -f "$TMP_JSON"
++    gate_skip_audit "cannot create a temporary file" "$GATE_TMP_FIX"
++  fi
+   KEEP_TMP_JSON=""
+   # shellcheck disable=SC2329 # Called by the EXIT trap.
+   cleanup() {
+@@ -2195,7 +2217,7 @@ run_audit() {
+ 
+   MSG=""
+   if [ "${#GATE_JSON_RUNNER[@]}" -gt 0 ]; then
+-    GATE_RESULT="$(mktemp)"
++    GATE_RESULT="$(mktemp)" || gate_skip_audit "cannot create a temporary file" "$GATE_TMP_FIX"
+     if ! gate_json report <"$TMP_JSON" >"$GATE_RESULT"; then
+       rm -f "$GATE_RESULT"
+       gate_skip_audit "cannot read audit report" "run fallow audit --format json to see the error."
+```
+
+**File**: `crates/cli/src/setup_hooks_resolution_tests.rs` (modified, +133/-0)
+```diff
+@@ -1295,6 +1295,107 @@ fn gate_blocks_a_possible_write_when_no_trusted_reader_can_read_the_input() {
+     }
+ }
+ 
++/// When jq cannot read a long hook input, the gate gives the same notice and
++/// exit code as for a fallow reader that cannot read it. Without the guard,
++/// `set -e` ends the gate with the exit code of jq, which a harness treats
++/// as a hook error that does not block (issue #5616). Strict mode blocks an
++/// input that can hold a git write.
 +#[test]
-+fn long_spread_chain_stays_inside_a_normal_stack() {
-+    let objects = 3_000;
-+    let mut source = String::new();
-+    for index in 0..objects {
-+        let next = index + 1;
-+        writeln!(source, "const a{index} = {{ ...a{next} }};").unwrap();
++fn gate_skips_an_input_that_jq_cannot_read() {
++    for (command, strict, code) in [
++        ("git commit -m x", "", 0),
++        ("ls", "", 0),
++        ("git commit -m x", "1", 2),
++        ("ls", "1", 0),
++    ] {
++        let tmp = tempdir().unwrap();
++        let base = tmp.path().canonicalize().unwrap();
++        let project = base.join("project");
++        std::fs::create_dir_all(&project).unwrap();
++        let sys = system_bin_without_jq(&base);
++        let bin = base.join("bin");
++        std::fs::create_dir_all(&bin).unwrap();
++        link_host_jq(&bin);
++        let input = format!(
++            r#"{{"tool_input":{{"command":"{command} # {}"}}"#,
++            "x".repeat(9000)
++        );
++
++        let output = probe_gate_with_path(
++            &rendered_gate_script(),
++            &project.join(".claude/hooks/fallow-gate.sh"),
++            &project,
++            &format!("{}:{}", bin.display(), sys.display()),
++            input.as_bytes(),
++            &[("FALLOW_GATE_STRICT", Path::new(strict))],
++        );
++        let stderr = String::from_utf8_lossy(&output.stderr);
++
++        assert_eq!(output.status.code(), Some(code), "{command}: {stderr}");
++        let notice = if code == 2 {
++            "fallow-gate: blocked: invalid tool input"
++        } else {
++            "fallow-gate: invalid tool input, skipping audit."
++        };
++        assert!(stderr.contains(notice), "{command}: {stderr}");
 +    }
-+    writeln!(source, "const a{objects} = {{ id: 'x' }};").unwrap();
-+
-+    let calls = std::thread::Builder::new()
-+        .stack_size(NORMAL_STACK)
-+        .spawn(move || collect_counting(&source).1)
-+        .expect("spawn test thread")
-+        .join()
-+        .expect("spread resolution must not overflow the stack");
-+
-+    assert!(calls <= 200 * objects, "object key resolutions: {calls}");
 +}
 +
++/// A fallow reader that cannot read a long hook input, or a failed `mktemp`
++/// for its output, never ends the gate with an exit code other than 0 or 2.
++/// Strict mode blocks an input that can hold a git write.
 +#[test]
-+fn spread_object_with_too_many_keys_is_not_recorded() {
-+    let mut source = String::from("const base = {");
-+    for key in 0..=super::MAX_SPREAD_KEYS {
-+        write!(source, " k{key}: 1,").unwrap();
++fn gate_skips_an_input_that_the_fallow_reader_cannot_read() {
++    for (failing, command, strict, code) in [
++        ("input", "git commit -m x", "", 0),
++        ("input", "git commit -m x", "1", 2),
++        ("input", "ls", "1", 0),
++        ("mktemp", "git commit -m x", "", 0),
++        ("mktemp", "git commit -m x", "1", 2),
++        ("mktemp", "ls", "1", 0),
++    ] {
++        let tmp = tempdir().unwrap();
++        let base = tmp.path().canonicalize().unwrap();
++        let project = base.join("project");
++        std::fs::create_dir_all(&project).unwrap();
++        let sys = system_bin_without_jq(&base);
++        let input_exit = i32::from(failing == "input");
++        write_stale_fallow(
++            &base.join("bin/fallow"),
++            &format!(
++                "#!/bin/sh\ncase \"$*\" in\n  'hooks gate-runtime probe') echo fallow-gate-json-v1 ;;\n  'hooks gate-runtime input') exit {input_exit} ;;\n  --version) echo 'fallow 2.30.0' ;;\nesac\n"
++            ),
++        );
++        if failing == "mktemp" {
++            std::fs::remove_file(sys.join("mktemp")).unwrap();
++            write_stale_fallow(&base.join("bin/mktemp"), "#!/bin/sh\nexit 1\n");
++        }
++        let input = format!(
++            r#"{{"tool_input":{{"command":"{command} # {}"}}}}"#,
++            "x".repeat(9000)
++        );
++
++        let output = probe_gate_with_path(
++            &rendered_gate_script(),
++            &project.join(".claude/hooks/fallow-gate.sh"),
++            &project,
++            &format!("{}:{}", base.join("bin").display(), sys.display()),
++            input.as_bytes(),
++            &[("FALLOW_GATE_STRICT", Path::new(strict))],
++        );
++        let stderr = String::from_utf8_lossy(&output.stderr);
++
++        assert_eq!(
++            output.status.code(),
++            Some(code),
++            "{failing} {command} {strict}: {stderr}"
++        );
++        if code == 2 {
++            assert!(stderr.contains("fallow-gate: blocked:"), "{stderr}");
++        }
 +    }
-+    source.push_str(" };\nconst wide = { ...base };\n");
-+
-+    let (facts, _) = collect_counting(&source);
-+
-+    assert!(keys_of(&facts, "base").is_none());
-+    assert!(keys_of(&facts, "wide").is_none());
 +}
++
+ /// A nested `cwd` key can come before the `cwd` of the session. The gate
+ /// removes the tree of every `cwd` value from PATH before a reader runs.
+ #[test]
+@@ -1945,6 +2046,38 @@ fn gate_strict_mode_blocks_on_an_audit_runtime_error() {
+     assert!(stderr.contains("set FALLOW_GATE_STRICT=1"), "{stderr}");
+ }
+ 
++/// A failed `mktemp` before the audit never ends the gate with an exit code
++/// other than 0 or 2. Strict mode blocks, the default keeps the commit.
++#[test]
++fn gate_strict_mode_blocks_when_mktemp_fails_before_the_audit() {
++    let tmp = tempdir().unwrap();
++    let base = tmp.path().canonicalize().unwrap();
++    let project = base.join("project");
++    std::fs::create_dir_all(&project).unwrap();
++    write_stale_fallow(
++        &base.join("bin/fallow"),
++        "#!/bin/sh\ncase \"$1\" in\n  --version) echo 'fallow 2.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5496** (2026-11-28): fix(mcp): end a code mode snippet near its time limit in every case (@BartWaardenburg)
-- **PR #5494** (2026-11-28): perf(config): compile a config glob in validation only when it can fail (@BartWaardenburg)
-- **PR #5492** (2026-11-28): fix: bound cycle listing, config hash, source map and cloud answer work (@BartWaardenburg)
-- **PR #5491** (2026-11-28): feat(mutation): report the cost of wide survivor retries and order retries under a budget (@BartWaardenburg)
-- **PR #5490** (2026-11-28): perf(discover): check the probe scope once per root and directory (@BartWaardenburg)
-- **PR #5489** (2026-11-28): fix(fix): apply scope flags and keep the edits of a fix valid (@BartWaardenburg)
+- **PR #5741** (2026-12-02): fix(audit): return the cleared complexity facts on the typed audit route (@BartWaardenburg)
+- **PR #5740** (2026-12-02): fix(trace): agree with the report on credited names in dependencies (@BartWaardenburg)
+- **PR #5739** (2026-12-02): feat(audit): report facts about a cleared complexity finding (@BartWaardenburg)
+- **PR #5737** (2026-12-02): fix(type-aware): end the backend without a signal (@BartWaardenburg)
+- **PR #5736** (2026-12-02): perf(plugins): cut the filesystem calls of plugin activation in a monorepo (@BartWaardenburg)
+- **PR #5733** (2026-12-02): feat(health): name readability as the goal of the refactor advice (@BartWaardenburg)
 
 ---
 
@@ -1779,21 +1437,25 @@ include
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mcp): end a code mode snippet near its time limit in every case
+## X. security): accept a same-origin helper with a try block or an href fallback
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/fix-issue-5714.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4258eab3`: mcp): end a code mode snippet near its time limit in every case. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9f249501`: security): accept a same-origin helper with a try block or an href fallback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-issue-5714.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-              - 'crates/mcp/src/tools/code_mode_worker.rs'
+### Fixed
+
+- **A same-origin path helper with a `try` block or an `href()` fallback is no longer an open-redirect candidate.** The helper can now hold the `new URL(value, origin)` parse, the same-origin check and the path return in a `try` block. That `try` block must be the last statement of the helper. Its `catch` block must return a fixed path or throw, and the `try` statement must have no `finally` block. A fixed path is now also a call of `href` from `react-router` or `react-router-dom` with one string-literal argument, or a `const` bound to such a call. A `catch` block that returns the value or text built from it, a `let` URL that the code reads after the `try` block, and an `href()` call with a params argument or a non-literal path stay candidates. The extraction cache is rebuilt once.
+  (Closes [#5714](https://github.com/fallow-rs/fallow/issues/5714))
+  Thanks [@cr101](https://github.com/cr101) for the report.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1803,7 +1465,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4258eab3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9f249501` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

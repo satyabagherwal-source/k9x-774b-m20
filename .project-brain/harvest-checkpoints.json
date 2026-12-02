@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T17:14:34.237Z",
+  "last_updated": "2026-12-02T17:25:40.032Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "6667bc75e6a5607885d905ff32765dee7c330693b182aedaa72bb5b7d22dbe12",
-      "verified_at": "2026-12-01T15:01:15.568Z",
+      "content_hash": "5d1fbfb21901dec69179466ec5d15dee9ca89602db8badecc9be95a76ef93819",
+      "verified_at": "2026-12-02T17:25:28.251Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T15:01:15.568Z"
+      "last_updated": "2026-12-02T17:25:28.251Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -7191,14 +7191,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pulumi-pulumi",
-      "content_hash": "7a83b8f5ad4f166402cc6d8cd12c57a783a02e335f0c3ab27ea7d686edda0d4d",
-      "verified_at": "2026-12-01T22:22:16.579Z",
+      "content_hash": "c926ef1b98174b1901306c08e20d982cf677dbe73ef54c255550c9e3b9092006",
+      "verified_at": "2026-12-02T17:25:40.031Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T22:22:16.579Z"
+      "last_updated": "2026-12-02T17:25:40.031Z"
     },
     "sqlpage/SQLPage": {
       "repository": "sqlpage/SQLPage",

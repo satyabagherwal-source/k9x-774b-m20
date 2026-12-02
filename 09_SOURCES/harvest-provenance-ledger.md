@@ -15446,3 +15446,5 @@ Every entry in this ledger must capture:
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `09b9d9a4` | Multi-dimensional audit evidence | 2026-12-02T17:04:43.718Z |
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `3af761ef` | Multi-dimensional audit evidence | 2026-12-02T17:14:27.726Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `77928381` | Multi-dimensional audit evidence | 2026-12-02T17:14:34.228Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `509885e3` | Multi-dimensional audit evidence | 2026-12-02T17:25:28.170Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `376bf74f` | Multi-dimensional audit evidence | 2026-12-02T17:25:40.020Z |

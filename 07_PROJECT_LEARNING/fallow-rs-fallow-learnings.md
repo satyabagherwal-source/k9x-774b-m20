@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source**: github ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
-> **Source Version**: `e95f838f`  
+> **Source Version**: `509885e3`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T15:01:13.862Z  
+> **Timestamp**: 2026-12-02T17:25:27.298Z  
 > **Learning ID**: `learn-github-fallow-rs-fallow`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fallow-rs/fallow](https://github.com/fallow-rs/fallow))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:01:13.856Z  
+> **Harvest Timestamp**: 2026-12-02T17:25:27.012Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Codebase intelligence for TypeScript and JavaScript. Health, complexity hotspots, duplication, architecture boundaries, circular dependencies, design-system drift, and unused code, from one graph. CLI, GitHub Action, LSP, MCP, and VS Code. Rust, MIT licensed.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5442 stars
+- **Stars / Engagement**: 5447 stars
 
 ---
 
@@ -411,11 +411,11 @@ export { default as Orphan } from "./Orphan.vue";
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5627** (2026-12-01): **unused-file: tsc -p with a directory argument does not make the tsconfig include files entries**
-  *Symptoms*: ## Problem  Fallow does not use a `tsc -p <directory>` script as an entry source. The files that the `include` of that tsconfig selects are then reported as unused.  ## Reproduction  `preactjs/preact` at `320ee88` has these scripts:  ```json "test:ts:core": "tsc -p test/ts/", "test:ts:compat": "tsc -p compat/test/ts/" ```  `test/ts/tsconfig.json` sets `"include": ["./**/*.ts", "./**/*.tsx"]`. `tsc` type-checks these files, but nothing imports them.  `fallow dead-code` reports them as unused files, for example `test/ts/dom-attributes.test-d.tsx`, `test/ts/jsx-namespace.test-d.tsx`, `compat/test/ts/index.tsx` and `compat/test/ts/memo.tsx`.  `sindresorhus/ky` uses the file form `tsc --project tsconfig.test.json`. Fallow handles that form correctly: it reports none of the `test-d/*.ts` files. Thus the probable cause is the directory form of `-p`, where `tsc` reads `<directory>/tsconfig.json`.  ## Expected  `tsc -p <dir>` and `tsc --project <dir>` resolve to `<dir>/tsconfig.json`. The files that its `include` and `files` select are entries, the same as for the file form.  ## Acceptance  - A fixture with a `tsc -p types/` script and `types/tsconfig.json` with an `include` glob gives no unused-file finding for the included files. - The preact run gives no unused-file finding under `test/ts/` and `compat/test/ts/`. 
+- **Issue #5700** (2026-12-02): **Oracle Seeds: reach seed sweep fails when a generated case has no covered mutant**
+  *Symptoms*: ## Problem  The scheduled `Oracle Seeds` workflow failed on `main` at `834b7cb` ([run 46731425658](https://github.com/fallow-rs/fallow/actions/runs/46731425658)). The job "Mutation result cache model wide seed range" stops in `mutation::cache_model::reach_differential::reach_seed_sweep` (`crates/api/src/mutation/cache_model/reach_differential.rs:754`).  Two seeds fail with the same message:  - `0x5eac0aa3` - `0x5eac0acc`  ```text BROKEN: the full run has no covered mutant, so the oracle compares nothing change: a removed export extra ```  The generator makes a case where no test covers a mutant. The oracle then has nothing to compare, and the sweep counts the seed as broken. The fault is in the test generator or in the oracle rule for such a case, not in a product result.  The scheduled runs from 2026-11-26 to 2026-11-30 passed. The failing seeds come from the wider seed range of a later run number, so the cause can be older than `834b7cb`. That commit changed only the VS Code lockfile.  ## Expected  The seed sweep passes. A seed with no covered mutant is skipped or is made valid by the generator, so it does not fail the sweep.  ## Reproduce  Run the sweep with the two seeds (see the `INPUT_SEEDS` input of the workflow), or start `Oracle Seeds` by hand with these seeds. 
 
-- **Issue #5626** (2026-12-01): **unused-export: public API of a sub-path package is missed when a nested package.json names the source file**
-  *Symptoms*: ## Problem  Fallow reports the public API of a sub-path package as unused when the root `exports` map points to build output and a nested `package.json` names the source file.  ## Reproduction  `preactjs/preact` at `320ee88`.  - The root `package.json` maps `./compat` to `./compat/dist/compat.mjs` (`default`) and `./compat/src/index.d.ts` (`types`). - `compat/package.json` is not a workspace member. It sets `"source": "src/index.js"` and `"main": "dist/compat.mjs"`. - `scripts/build.mjs` builds `compat/dist/compat.mjs` from that `source` field.  `fallow dead-code` reports the named exports of `compat/src/index.js` as unused, for example `Children`, `createContext`, `createElement`, `forwardRef`, `Fragment`, `createPortal` and `hydrate`. It also reports `jsx-runtime/src/index.js` as an unused file. The same pattern applies to `jsx-runtime/package.json`.  ## Expected  When an `exports` target is the `main` or `module` path of a nested `package.json`, fallow maps the target to the `source` field of that `package.json`. The source file is then a public entry, and its exports are used.  ## Acceptance  - A fixture with a root `exports` entry to `sub/dist/x.mjs` and `sub/package.json` with `source` and `main` makes `sub/src/index.js` an entry, with no unused-export finding on its public names. - The preact run gives no unused-export finding on the public names of `compat/src/index.js`. 
+- **Issue #5673** (2026-12-01): **unused-export: a tsc -p project file that another project file imports is an entry point**
+  *Symptoms*: ## Problem  A `tsc -p <dir>` script makes each file of the project an entry point (#5627). An entry point makes its exports public. This is correct for a type test, because no module imports a type test.  A project that only selects files in its own directory can also hold program source. One file of the project then imports another file of the project. Fallow makes the imported file an entry point, and does not report its unused exports.  #5672 removes the entry points of a project that includes a path outside its config directory. It does not cover this case.  ## Reproduction  `vitejs/vite` at `v8.0.1`, root `package.json`:  ```json "typecheck": "tsc -p scripts && pnpm -r --parallel run typecheck" ```  `scripts/tsconfig.json` sets `"include": ["."]` and `noEmit`. `scripts/release.ts` imports `logRecentCommits` and `updateTemplateVersions` from `scripts/releaseUtils.ts`.  `fallow list --entry-points --format json` gives `scripts/releaseUtils.ts` with the source `typescript`. Fallow does not report an unused export of that file.  ## Expected  A file of a `tsc -p` project that a module of the project imports by name is a module of the program. Its exports need an importer, as for a plugin fixture file that a test imports by name (`imported_fixture_entries` in `crates/core/src/graph_build/mod.rs`).  A file of the project that no module imports stays an entry point with public exports.  ## Possible approach  Give the files of a `tsc -p` project the fixture-entry semantics: the e
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -432,218 +432,964 @@ export { default as Orphan } from "./Orphan.vue";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c2ca67ba` (2026-12-01)
-**Commit Message**: chore(deps): bump napi-build from 2.6.0 to 2.7.0 (#5659)
+### Incident Patch 1: `9f249501` (2026-12-02)
+**Commit Message**: fix(security): accept a same-origin helper with a try block or an href fallback (#5717)
 
-Bumps [napi-build](https://github.com/napi-rs/napi-rs) from 2.6.0 to 2.7.0.
-- [Release notes](https://github.com/napi-rs/napi-rs/releases)
-- [Commits](https://github.com/napi-rs/napi-rs/compare/napi-build-v2.6.0...napi-build-v2.7.0)
+* fix(security): accept a same-origin helper with a try block or an href fallback
 
----
-updated-dependencies:
-- dependency-name: napi-build
-  dependency-version: 2.7.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
+A same-origin path helper gave a react-router-open-redirect candidate
+in two cases:
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+- The parse, the check and the path return were in a try block. A
+  helper needs the try block, because new URL throws on a value such as
+  "http://[".
+- The fallback was href("/") from react-router, or a const bound to
+  that call.
 
-**File**: `Cargo.lock` (modified, +10/-10)
-```diff
-@@ -560,7 +560,7 @@ version = "3.1.1"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "faf9468729b8cbcea668e36183cb69d317348c2e08e994829fb56ebfdfbaac34"
- dependencies = [
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -1079,7 +1079,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
- dependencies = [
-  "libc",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -2188,7 +2188,7 @@ checksum = "3640c1c38b8e4e43584d8df18be5fc6b0aa314ce6ebf51b53313d4306cca8e46"
- dependencies = [
-  "hermit-abi",
-  "libc",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -2599,9 +2599,9 @@ dependencies = [
- 
- [[package]]
- name = "napi-build"
--version = "2.6.0"
-+version = "2.7.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b899b545d3aa6dca985939059f258c5488d34e4ecf39c274e20009748f4b846d"
-+checksum = "adb4c45ca811160461dba7eccc68b66702ddb5c9f30afb16007caac3c0eb6e2a"
- 
- [[package]]
- name = "napi-derive"
-@@ -2712,7 +2712,7 @@ version = "0.50.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
- dependencies = [
-- "windows-sys 0.59.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -4001,7 +4001,7 @@ dependencies = [
-  "errno",
-  "libc",
-  "linux-raw-sys",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -4518,7 +4518,7 @@ dependencies = [
-  "getrandom 0.4.3",
-  "once_cell",
-  "rustix",
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -4528,7 +4528,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "230a1b821ccbd75b185820a1f1ff7b14d21da1e442e22c0863ea5f08771a8874"
- dependencies = [
-  "rustix",
-- "windows-sys 0.59.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-@@ -5102,7 +5102,7 @@ version = "0.1.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
- dependencies = [
-- "windows-sys 0.52.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-```
+The helper check now accepts a try block as the last statement of the
+helper. The catch block must return a fixed path or throw. The try
+statement must have no finally block, because a return in finally
+replaces the result of the try block. A const of the try block is out
+of scope in the catch block, so the check reads the catch block first.
 
----
+A fixed path is now also an href call with one string-literal
+argument, when the module imports href from react-router or
+react-router-dom and the helper does not bind the name again. A const
+bound to a fixed path is also a fixed path, when the helper binds the
+name one time only.
 
-### Incident Patch 2: `7c292ef1` (2026-12-01)
-**Commit Message**: fix(mutation): preserve returned calls in reach-probed arrows (#5606)
+The cached extraction changes, so CACHE_VERSION goes to 516.
 
-Signed-off-by: John Michael Manlupig <[REDACTED_EMAIL]>
+Closes #5714
 
-**File**: `changelog.d/fix-5605-arrow-probe.md` (added, +5/-0)
+Signe
+
+**File**: `changelog.d/fix-issue-5714.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +### Fixed
 +
-+- Reach selection preserves visible return calls in expression-bodied arrow handlers.
-+  Frameworks such as Elysia can detect and await those calls during mutation testing.
-+  ([#5605](https://github.com/fallow-rs/fallow/issues/5605))
++- **A same-origin path helper with a `try` block or an `href()` fallback is no longer an open-redirect candidate.** The helper can now hold the `new URL(value, origin)` parse, the same-origin check and the path return in a `try` block. That `try` block must be the last statement of the helper. Its `catch` block must return a fixed path or throw, and the `try` statement must have no `finally` block. A fixed path is now also a call of `href` from `react-router` or `react-router-dom` with one string-literal argument, or a `const` bound to such a call. A `catch` block that returns the value or text built from it, a `let` URL that the code reads after the `try` block, and an `href()` call with a params argument or a non-literal path stay candidates. The extraction cache is rebuilt once.
++  (Closes [#5714](https://github.com/fallow-rs/fallow/issues/5714))
++  Thanks [@cr101](https://github.com/cr101) for the report.
 ```
 
-**File**: `crates/mutation/src/emit.rs` (modified, +2/-2)
+**File**: `crates/core/tests/integration_test/security_react_router_open_redirect.rs` (modified, +18/-0)
 ```diff
-@@ -180,8 +180,8 @@ impl Emitter<'_, '_> {
-     /// A mutated branch copies its text with no probe.
-     ///
-     /// A probe goes into the first copy that reaches its offset, so a probe
--    /// at the start of a site goes before the site. The `)` that ends a comma
--    /// expression goes only into a copy of the same branch as its opening
-+    /// at the start of a site goes before the site. The closing brace of an
-+    /// arrow body goes only into a copy of the same branch as its opening
-     /// part, so a probe pair around a site expression stays outside the
-     /// site, and a pair inside a branch stays inside it.
-     fn copy_original(&mut self, from: u32, to: u32) {
+@@ -143,6 +143,11 @@ fn same_origin_path_guard_does_not_fire() {
+         "app/routes/safe-inline.tsx",
+         "app/routes/safe-inline-binding.tsx",
+         "app/routes/safe-throw-and-search-params.tsx",
++        "app/routes/safe-try-catch.tsx",
++        "app/routes/safe-try-catch-throw.tsx",
++        "app/routes/safe-href-fallback.tsx",
++        "app/routes/safe-href-binding.tsx",
++        "app/routes/safe-try-href.tsx",
+     ] {
+         let findings = findings_on(&results, suffix);
+         assert!(
+@@ -181,6 +186,19 @@ fn look_alike_same_origin_guards_still_fire() {
+         "app/routes/unsafe-hoisted-function.tsx",
+         "app/routes/unsafe-helper-spread.tsx",
+         "app/routes/unsafe-local-url-class.tsx",
++        "app/routes/unsafe-catch-returns-value.tsx",
++        "app/routes/unsafe-catch-built-value.tsx",
++        "app/routes/unsafe-try-finally.tsx",
++        "app/routes/unsafe-try-let-url.tsx",
++        "app/routes/unsafe-try-const-out-of-scope.tsx",
++        "app/routes/unsafe-catch-try-const.tsx",
++        "app/routes/unsafe-catch-param-shadow.tsx",
++        "app/routes/unsafe-href-type-import.tsx",
++        "app/routes/unsafe-href-params.tsx",
++        "app/routes/unsafe-href-dynamic.tsx",
++        "app/routes/unsafe-href-local.tsx",
++        "app/routes/unsafe-href-shadowed-binding.tsx",
++        "app/routes/unsafe-href-shadowed-callee.tsx",
+     ] {
+         assert_one_candidate(&results, suffix, "redirect");
+     }
 ```
 
-**File**: `crates/mutation/src/reach.rs` (modified, +5/-5)
+**File**: `crates/extract/src/cache/types.rs` (modified, +1/-1)
 ```diff
-@@ -66,7 +66,7 @@ enum ProbeSite {
-     /// `after_directive` asks for a `;` first, as a directive can end with
-     /// no semicolon.
-     Statement { offset: u32, after_directive: bool },
--    /// A comma expression around the expression of an arrow.
-+    /// A block that probes entry and returns the arrow's original expression.
-     Expression,
+@@ -10,7 +10,7 @@ use crate::MemberKind;
+ /// extraction semantics change, and give the reason in the commit message and
+ /// the CHANGELOG. A stale version serves old extraction results from a warm
+ /// cache. The `assert_cached_type_size!` guards below catch shape changes.
+-pub(super) const CACHE_VERSION: u32 = 515;
++pub(super) const CACHE_VERSION: u32 = 516;
+ 
+ /// Duplication token cache version. Bump it when duplicate tokenization,
+ /// normalization, or the on-disk token cache schema changes, and give the
+```
+
+**File**: `crates/extract/src/visitor/mod.rs` (modified, +4/-0)
+```diff
+@@ -1258,6 +1258,10 @@ pub(crate) struct ModuleInfoExtractor {
+     /// Module-scope helpers that return only a same-origin path or a literal,
+     /// with the index of the origin argument that the call must trust.
+     module_same_origin_path_helpers: FxHashMap<String, Option<u32>>,
++    /// Local names of the value imports of the React Router `href` function.
++    /// A pre-pass records them, because a helper declaration is recorded
++    /// before the visitor reaches the imports.
++    react_router_href_bindings: Vec<String>,
+     /// Harvested Pinia store members keyed by the store binding's local name
+     /// (`state` / `getters` / `actions` keys, or setup-store returned keys).
+     /// `enrich_store_exports` copies them onto the matching `ExportInfo`, the same
+```
+
+**File**: `crates/extract/src/visitor/visit_impl.rs` (modified, +1/-0)
+```diff
+@@ -238,6 +238,7 @@ impl<'a> Visit<'a> for ModuleInfoExtractor {
+         self.record_program_module_require_names(program);
+         self.record_program_spy_api_locals(program);
+         self.record_program_type_aliases(program);
++        self.record_react_router_href_bindings(program);
+         self.record_program_prologue(program);
+         self.record_program_function_facts(program);
+         self.record_local_function_return_types(program);
+```
+
+**File**: `crates/extract/src/visitor/visit_impl_same_origin_paths.rs` (modified, +147/-33)
+```diff
+@@ -24,6 +24,17 @@
+ //! The URL binding must be `const`, and the function may read only its
+ //! properties. A property assignment or a bare reference (`Object.assign(url,
+ //! ...)`) can change the path after the guard, so it disables the guard.
++//!
++//! A helper function can hold the three parts in a `try` block that is its
++//! last statement (issue #5714). `new URL` throws on a value such as
++//! `http://[`. The `catch` block must return a fixed path or throw, and the
++//! `try` statement must have no `finally` block, because a `return` in
++//! `finally` replaces the result of the `try` block.
++//!
++//! Each other exit of a helper returns a fixed path: a string literal, a
++//! React Router `href` call with one string-literal argument, or a `const`
++//! bound to one of them. Without a params argument, the result of `href`
++//! depends only on the literal.
+ 
+ use oxc_ast::ast::*;
+ use oxc_ast_visit::{Visit, walk};
+@@ -413,20 +424,26 @@ impl<'a> Visit<'a> for UrlUseCheck<'_> {
+     }
  }
  
-@@ -156,7 +156,7 @@ pub fn outline_of(program: &Program<'_>, source: &str) -> Outline {
- pub struct Probe {
-     pub offset: u32,
-     pub text: String,
--    /// For the `)` that ends a comma expression: the index of the probe
-+    /// For the closing brace of an arrow body: the index of the probe
-     /// that opens it. The emitter writes both in the same branch.
-     pub opener: Option<usize>,
- }
-@@ -189,18 +189,18 @@ pub fn probes(program: &Program<'_>, source: &str, key: &str) -> (Vec<Probe>, Ou
-                 let opener = probes.len();
-                 probes.push(Probe {
-                     offset: body.span.0,
--                    text: format!("({call}, "),
-+                    text: format!("{{{call}; return "),
-                     opener: None,
-                 });
-                 probes.push(Probe {
-                     offset: body.span.1,
--                    text: ")".to_owned(),
-+                    text: ";}".to_owned(),
-                     opener: Some(opener),
-                 });
-             }
+-fn scan_statements(statements: &[Statement<'_>], params: &[&str]) -> GuardScan {
++/// Scan the statements of the guard. `body` is the complete statement list of
++/// the function, which the binding checks read.
++fn scan_statements<'s, 'a: 's>(
++    scanned: impl IntoIterator<Item = &'s Statement<'a>>,
++    body: &[Statement<'a>],
++    params: &[&str],
++) -> GuardScan {
+     let mut scan = GuardScan::default();
+-    for statement in statements {
++    for statement in scanned {
+         match statement {
+             Statement::VariableDeclaration(decl) => scan.record_declaration(decl, params),
+             Statement::IfStatement(if_stmt) => scan.record_guard(if_stmt),
+             _ => {}
          }
      }
--    // Outer bodies never nest, so a stable sort by offset keeps the `)` of
-+    // Outer bodies never nest, so a stable sort by offset keeps the end of
-     // one arrow before the start of a body at the same offset.
-     let order: Vec<usize> = {
-         let mut order: Vec<usize> = (0..probes.len()).collect();
-```
-
-**File**: `crates/mutation/tests/reach.rs` (modified, +12/-0)
-```diff
-@@ -149,6 +149,18 @@ fn probes_report_the_entered_functions() {
-     );
+     scan.validated
+-        .retain(|url, (origin, _)| url_binding_stays_intact(statements, url, origin));
++        .retain(|url, (origin, _)| url_binding_stays_intact(body, url, origin));
+     if !scan.trusted_origins.is_empty() {
+         let mut counter = BindingCounter::default();
+-        for statement in statements {
++        for statement in body {
+             counter.visit_statement(statement);
+         }
+         scan.trusted_origins
+@@ -466,11 +483,15 @@ pub(super) enum HelperOrigin {
+     Argument(u32),
  }
  
-+#[test]
-+fn arrow_source_keeps_the_returned_call_visible() {
-+    let source = r"const getCount = value => ({ count: value });
-+const handler = value => getCount(value);
-+console.log(/(?:return|=>)\s*getCount\(/.test(handler.toString()), handler(3).count);";
-+    let (code, _) = probed(source, SourceKind::Js, &no_mutants());
-+    let Some(lines) = entered(&code) else {
-+        return;
+-/// The origin of a helper whose every return is a literal or a same-origin
+-/// path.
++/// The origin of a helper whose every return is a fixed path or a
++/// same-origin path.
++///
++/// `fixed_path_callees` holds the local names of the React Router `href`
++/// imports of the module.
+ pub(super) fn same_origin_path_helper(
+     params: &FormalParameters<'_>,
+     body: &FunctionBody<'_>,
++    fixed_path_callees: &[String],
+ ) -> Option<HelperOrigin> {
+     let names: Vec<&str> = params
+         .items
+@@ -484,44 +505,137 @@ pub(super) fn same_origin_path_helper(
+         return None;
+     }
+     let statements = body.statements.as_slice();
+-    let (last, init) = statements.split_last()?;
+-    let all_exits_safe = init.iter().all(|statement| match statement {
+-        Statement::VariableDeclaration(_) | Statement::ExpressionStatement(_) => true,
+-        Statement::IfStatement(if_stmt) => {
+-            if_stmt.alternate.is_none() && exit_returns_literal(&if_stmt.consequent)
++    let (last, outer) = statements.split_last()?;
++    let (guarded, ret, catch_body) = match last {
++        Statement::ReturnStatement(ret) => (&[][..], &**ret, None),
++        Statement::TryStatement(try_stmt) if try_stmt.finalizer.is_none() => {
++            let handler = try_stmt.handler.as_ref()?;
++            let (Statement::ReturnStatement(ret), guarded) = try_stmt.block.body.split_last()?
++            else {
++                return None;
++            };
++            (guarded, &**ret, Some(handler.body.body.as_slice()))
+         }
+-        _ => false,
+-    });
+-    if !all_exits_safe {
+-        return None;
+-    }
+-    let Statement::ReturnStatement(ret) = last else {
+-        return None;
++        _ => return None,
+     };
++    // The shape checks above reject most functions before the binding walk.
+     let url = same_origin_path_target(ret.argument.as_ref()?)?;
+-    let scan = scan_statements(statements, &names);
++    let mut counter = BindingCounter::default();
++    for statement in statements {
++        counter.visit_statement(statement);
++    }
++    let mut fixed = FixedPaths {
++        callees: fixed_path_callees
++            .iter()
++            .map(String::as_str)
++            .filter(|callee| counter.count(callee) == 0 && !names.contains(callee))
++            .collect(),
++        consts: FxHashSet::default(),
++        params: &names,
++        counter: &counter,
 +    };
-+    assert_eq!(lines.last().map(String::as_str), Some("true 3"), "{code}");
++    // A `const` of the `try` block is out of scope in the `catch` block, so
++    // the `catch` block is checked before the `try` block records its consts.
++    if !fixed.prefix_exits_are_fixed(outer)
++        || catch_body.is_some_and(|body| !fixed.block_exits_with_fixed_path(body))
++        || !fixed.prefix_exits_are_fixed(guarded)
++    {
++ 
+```
+
+**File**: `crates/extract/src/visitor/visit_impl_security_sanitizers.rs` (modified, +35/-1)
+```diff
+@@ -17,6 +17,9 @@ mod trusted_paths;
+ #[path = "visit_impl_same_origin_paths.rs"]
+ mod same_origin_paths;
+ 
++/// Packages that export the React Router `href` path builder.
++const REACT_ROUTER_HREF_SOURCES: &[&str] = &["react-router", "react-router-dom"];
++
+ fn statement_exits_current_flow(stmt: &Statement<'_>) -> bool {
+     match stmt {
+         Statement::ReturnStatement(_) | Statement::ThrowStatement(_) => true,
+@@ -245,7 +248,14 @@ impl ModuleInfoExtractor {
+         if !self.is_module_scope() {
+             return;
+         }
+-        match body.and_then(|body| same_origin_paths::same_origin_path_helper(params, body)) {
++        let helper = body.and_then(|body| {
++            same_origin_paths::same_origin_path_helper(
++                params,
++                body,
++                &self.react_router_href_bindings,
++            )
++        });
++        match helper {
+             Some(origin) => {
+                 let origin_arg = match origin {
+                     same_origin_paths::HelperOrigin::Trusted => None,
+@@ -260,6 +270,30 @@ impl ModuleInfoExtractor {
+         }
+     }
+ 
++    /// Record the local name of each value import of `href` from React
++    /// Router.
++    pub(super) fn record_react_router_href_bindings(&mut self, program: &Program<'_>) {
++        for statement in &program.body {
++            let Statement::ImportDeclaration(decl) = statement else {
++                continue;
++            };
++            if decl.import_kind.is_type()
++                || !REACT_ROUTER_HREF_SOURCES.contains(&decl.source.value.text().as_ref())
++            {
++                continue;
++            }
++            for specifier in decl.specifiers.iter().flatten() {
++                if let ImportDeclarationSpecifier::ImportSpecifier(specifier) = specifier
++                    && !specifier.import_kind.is_type()
++                    && specifier.imported.name() == "href"
++                {
++                    self.react_router_href_bindings
++                        .push(specifier.local.name.to_string());
++                }
++            }
++        }
++    }
++
+     pub(super) fn record_sanitizer_function_declaration(&mut self, function: &Function<'_>) {
+         let (Some(id), Some(body)) = (function.id.as_ref(), function.body.as_deref()) else {
+             return;
+```
+
+**File**: `tests/fixtures/security-react-router-same-origin-guard/app/routes/safe-href-binding.tsx` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++import { href, redirect } from "react-router";
++
++function getSafeReturnPath(value: string | null, origin: string) {
++  const home = href("/");
++  if (value === null) return home;
++  const url = new URL(value, origin);
++  if (url.origin !== origin || url.pathname.startsWith("//")) return home;
++  return `${url.pathname}${url.search}${url.hash}`;
 +}
 +
++export async function action({ request }: { request: Request }) {
++  const formData = await request.formData();
++  const next = formData.get("returnTo");
++  return redirect(
++    getSafeReturnPath(typeof next === "string" ? next : null, new URL(request.url).origin),
++  );
++}
+```
+
+---
+
+### Incident Patch 2: `16a98085` (2026-12-02)
+**Commit Message**: fix(extract): keep template stylesheet links of merged script blocks (#5713)
+
+* fix(extract): keep template stylesheet links of merged script blocks
+
+An html template in a Vue or Svelte script block, in an inline script of
+an HTML page, or in an inline script of an Astro template can link a
+stylesheet by a root-absolute URL. A server serves that URL at runtime.
+The merge of a script block into its host file dropped the template
+links, so dead-code reported the URL as unresolved-import.
+
+Each host file now collects the template links of all its script blocks.
+It computes runtime_stylesheet_urls after the last merge, against all
+imports of the file. An import of the same URL in any block, a script
+src, a modulepreload link and a relative href still give the report.
+
+The extraction result of these files changes, so CACHE_VERSION goes to
+515.
+
+Closes #5598
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(extract): keep template stylesheet links of markup expressions
+
+An html template can also sit in a markup expression: a Vue or Svelte
+template expression, or an Astro { ... } region. The merge of these
+expressions dropped the template links too, so dead-code reported a
+root-a
+
+**File**: `changelog.d/fix-issue-5598.md` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++### Fixed
++
++- **`fallow dead-code` no longer reports a root-absolute stylesheet link in an `html` template of an SFC script block.** A server serves a URL such as `/custom.css` at runtime, so a link to it is not a defect. A JS or TS module already accepted such a link, but a Vue or Svelte `<script>` block, an inline script of an HTML page, an inline script of an Astro template and a markup expression of a Vue, Svelte or Astro file reported it as `unresolved-import`. These files now collect the template links of all their script blocks and markup expressions. A relative `href`, a script `src`, a `modulepreload` link and an import of the same URL in any block still give the report. (Closes [#5598](https://github.com/fallow-rs/fallow/issues/5598))
+```
+
+**File**: `crates/core/tests/integration_test/html_entry.rs` (modified, +3/-1)
+```diff
+@@ -370,14 +370,16 @@ fn root_absolute_stylesheet_link_is_a_runtime_url() {
+         unresolved,
+         [
+             "./missing.css",
++            "./sfc-missing.css",
+             "./template-missing.css",
+             "/inline-only.css",
+             "/missing-entry.js",
+             "/preload.js",
+             "/shared.css",
+         ],
+         "a root-absolute stylesheet link that no file holds is served at \
+-         runtime; relative links, module scripts, modulepreload links and \
++         runtime, also from a template in an SFC script block or an inline \
++         script; relative links, module scripts, modulepreload links and \
+          inline imports must still resolve"
+     );
+ 
+```
+
+**File**: `crates/extract/src/astro/mod.rs` (modified, +9/-1)
+```diff
+@@ -397,6 +397,7 @@ fn extend_template_expression_usage(
+     template_offset: usize,
+     regions: &[(usize, usize)],
+     context: &TemplateRegionContext,
++    html_template_assets: &mut Vec<(String, crate::html::AssetRefKind)>,
+ ) -> Vec<(usize, usize)> {
+     let mut parsed_regions = Vec::with_capacity(regions.len());
+     if regions.is_empty() {
+@@ -451,7 +452,8 @@ fn extend_template_expression_usage(
+         region_extractors.push(extractor);
+         parsed_regions.push((start, end));
+     }
+-    for extractor in region_extractors {
++    for mut extractor in region_extractors {
++        html_template_assets.append(&mut extractor.take_html_template_assets());
+         extractor.merge_into(info);
+     }
+     extend_member_accesses(info, accesses);
+@@ -731,6 +733,9 @@ pub(crate) fn parse_astro_to_module_with_mode(
+     // Capture the frontmatter facts that the template regions read before
+     // `into_module_info` consumes the extractor (issue #1713).
+     let region_context = TemplateRegionContext::from_frontmatter(&extractor);
++    // The list needs the imports of the markup expressions too, so it is
++    // computed after the expression pass below.
++    let mut html_template_assets = extractor.take_html_template_assets();
+ 
+     let mut info = extractor.into_module_info(file_id, content_hash, parsed_suppressions);
+     degradation.apply_to(&mut info);
+@@ -760,7 +765,10 @@ pub(crate) fn parse_astro_to_module_with_mode(
+         template_offset,
+         &collect_template_expression_regions(template, &masked),
+         &region_context,
++        &mut html_template_assets,
+     );
++    info.runtime_stylesheet_urls =
++        crate::html::runtime_stylesheet_urls_of_links(&html_template_assets, &info.imports);
+     // Every mention the two passes above did not classify keeps its binding on
+     // the mark-all path (issue #2355), in the markup and in the frontmatter.
+     extend_unexplained_template_mentions(&mut info, template, &masked, parsed_regions);
+```
+
+**File**: `crates/extract/src/cache/types.rs` (modified, +1/-1)
+```diff
+@@ -10,7 +10,7 @@ use crate::MemberKind;
+ /// extraction semantics change, and give the reason in the commit message and
+ /// the CHANGELOG. A stale version serves old extraction results from a warm
+ /// cache. The `assert_cached_type_size!` guards below catch shape changes.
+-pub(super) const CACHE_VERSION: u32 = 514;
++pub(super) const CACHE_VERSION: u32 = 515;
+ 
+ /// Duplication token cache version. Bump it when duplicate tokenization,
+ /// normalization, or the on-disk token cache schema changes, and give the
+```
+
+**File**: `crates/extract/src/html.rs` (modified, +34/-9)
+```diff
+@@ -396,7 +396,7 @@ fn parse_html_to_module(file_id: FileId, source: &str, content_hash: u64) -> Mod
+ struct HtmlModuleParts {
+     imports: Vec<ImportInfo>,
+     /// See `ModuleInfo::runtime_stylesheet_urls`. `html_module_info` removes
+-    /// the URLs that an inline script imports.
++    /// the URLs that an inline script also names.
+     runtime_stylesheet_urls: Vec<String>,
+     /// The facts of the inline scripts. Their imports are in `imports`.
+     inline_scripts: InlineScriptFacts,
+@@ -506,6 +506,29 @@ pub fn runtime_stylesheet_urls(asset_refs: &[(String, AssetRefKind)]) -> Vec<Str
+     urls
+ }
+ 
++/// The root-absolute stylesheet URLs of `links` that no other import of the
++/// file names, sorted and without duplicates.
++///
++/// `links` holds every asset link of the file that also gives an import in
++/// `imports`. A URL stays in the list only when each import of the URL comes
++/// from a stylesheet link. A script `src`, a `modulepreload` link or an ESM
++/// import of the same URL needs the file at build time.
++pub fn runtime_stylesheet_urls_of_links(
++    links: &[(String, AssetRefKind)],
++    imports: &[ImportInfo],
++) -> Vec<String> {
++    let mut urls = runtime_stylesheet_urls(links);
++    urls.retain(|url| {
++        let link_count = links.iter().filter(|(source, _)| source == url).count();
++        let import_count = imports
++            .iter()
++            .filter(|import| import.source == *url)
++            .count();
++        link_count == import_count
++    });
++    urls
++}
++
+ /// Parse an HTML file and optionally compute Angular template complexity.
+ pub fn parse_html_to_module_with_complexity(
+     file_id: FileId,
+@@ -535,7 +558,7 @@ fn html_module_info(
+ ) -> ModuleInfo {
+     let HtmlModuleParts {
+         imports,
+-        mut runtime_stylesheet_urls,
++        runtime_stylesheet_urls,
+         inline_scripts,
+         member_accesses,
+         semantic_facts,
+@@ -573,15 +596,17 @@ fn html_module_info(
+         has_dynamic_component_render,
+         ..ModuleInfo::empty(file_id)
+     };
+-    let asset_import_count = info.imports.len();
+-    for extractor in inline_scripts.extractors {
++    // The page gives one import per URL, so each page stylesheet URL counts
++    // as one link. The links of the inline-script templates follow.
++    let mut links: Vec<(String, AssetRefKind)> = runtime_stylesheet_urls
++        .into_iter()
++        .map(|url| (url, AssetRefKind::Stylesheet))
++        .collect();
++    for mut extractor in inline_scripts.extractors {
++        links.append(&mut extractor.take_html_template_assets());
+         extractor.merge_into(&mut info);
+     }
+-    // An inline module script that imports the same URL needs the file at
+-    // build time, so that import must still resolve.
+-    let inline_imports = &info.imports[asset_import_count..];
+-    runtime_stylesheet_urls.retain(|url| inline_imports.iter().all(|import| import.source != *url));
+-    info.runtime_stylesheet_urls = runtime_stylesheet_urls;
++    info.runtime_stylesheet_urls = runtime_stylesheet_urls_of_links(&links, &info.imports);
+     let contracts = crate::sfc_template::component_contracts::collect(
+         source,
+         &info.imports,
+```
+
+**File**: `crates/extract/src/sfc.rs` (modified, +10/-82)
+```diff
+@@ -398,6 +398,7 @@ pub(crate) fn parse_sfc_to_module_with_mode(
+     let mut shared_scope_references = SharedScopeReferences::default();
+     let mut script_binding_context = crate::template_usage::ScriptBindingContext::default();
+     let has_setup_script = scripts.iter().any(|script| script.is_setup);
++    let mut html_template_assets = Vec::new();
+ 
+     for script in &scripts {
+         merge_script_into_module(&mut SfcScriptMergeInput {
+@@ -412,6 +413,7 @@ pub(crate) fn parse_sfc_to_module_with_mode(
+             props_return_binding: &mut props_return_binding,
+             emit_return_binding: &mut emit_return_binding,
+             script_binding_context: &mut script_binding_context,
++            html_template_assets: &mut html_template_assets,
+             need_complexity,
+             gates,
+         });
+@@ -456,6 +458,7 @@ pub(crate) fn parse_sfc_to_module_with_mode(
+         props_return_binding: props_return_binding.as_deref(),
+         credit_load_data: kind == SfcKind::Svelte && is_sveltekit_route_data_component(path),
+         combined: &mut combined,
++        html_template_assets: &mut html_template_assets,
+     });
+ 
+     if need_complexity {
+@@ -471,7 +474,7 @@ pub(crate) fn parse_sfc_to_module_with_mode(
+             crate::sfc_template::collect_svelte_listened_events(source);
+     }
+ 
+-    append_template_asset_imports(source, &mut combined);
++    append_template_asset_imports(source, &html_template_assets, &mut combined);
+     dedup_import_binding_lists(&mut combined);
+     if gates.component_contracts {
+         apply_component_contracts(kind, source, &mut combined);
+@@ -502,24 +505,6 @@ fn append_template_complexity(kind: SfcKind, source: &str, combined: &mut Module
+     }
+ }
+ 
+-/// Turn static relative asset references in markup (`<img src="./logo.png">`)
+-/// into `SideEffect` imports so a genuinely-missing asset surfaces as
+-/// `unresolved-import` (existing assets resolve to `ExternalFile`, no finding).
+-fn append_template_asset_imports(source: &str, combined: &mut ModuleInfo) {
+-    for (specifier, span) in collect_template_asset_refs(source) {
+-        combined.imports.push(ImportInfo {
+-            source: specifier,
+-            imported_name: ImportedName::SideEffect,
+-            local_name: String::new(),
+-            is_type_only: false,
+-            is_type_only_star: false,
+-            from_style: false,
+-            span,
+-            source_span: span,
+-        });
+-    }
+-}
+-
+ /// Sort and dedup the per-script import-binding accumulator lists so the merged
+ /// SFC module reports each binding once in a stable order.
+ fn dedup_import_binding_lists(combined: &mut ModuleInfo) {
+@@ -582,12 +567,18 @@ fn empty_sfc_module(file_id: FileId, source: &str, content_hash: u64) -> ModuleI
+ mod component_contracts_apply;
+ #[path = "sfc_script_merge.rs"]
+ mod script_merge;
++#[path = "sfc_template_asset_imports.rs"]
++mod template_asset_imports;
++#[path = "sfc_template_usage_apply.rs"]
++mod template_usage_apply;
+ use component_contracts_apply::apply_component_contracts;
+ pub(crate) use script_merge::translate_script_complexity;
+ use script_merge::{
+     SfcScriptMergeInput, SharedScopeReferences, credit_shared_scope_references,
+     merge_script_into_module,
+ };
++use template_asset_imports::append_template_asset_imports;
++use template_usage_apply::{TemplateUsageInput, apply_template_usage};
+ 
+ /// Compute and merge this script's import-binding usage (unused / type- and
+ /// value-referenced) plus auto-import candidates into `combined`. A
+@@ -942,69 +933,6 @@ fn build_generic_attr_probe_source(script: &SfcScript) -> Option<String> {
+     (!constraint.is_empty() && crate::nesting::fragment_within_limits(&probe)).then_some(probe)
+ }
+ 
+-struct TemplateUsageInput<'a> {
+-    kind: SfcKind,
+-    source: &'a str,
+-    script_binding_context: crate::template_usage::ScriptBindingContext,
+-    template_visible_imports: FxHashSet<String>,
+-    template_visible_bound_targets: FxHashMap<String, String>,
+-    template_visible_iterable_types: &'a FxHashMap<String, String>,
+-    props_return_binding: Option<&'a str>,
+-    credit_load_data: bool,
+-    combined: &'a mut ModuleInfo,
+-}
+-
+-fn apply_template_usage(input: TemplateUsageInput<'_>) {
+-    let TemplateUsageInput {
+-        kind,
+-        source,
+-        script_binding_context,
+-        template_visible_imports,
+-        template_visible_bound_targets,
+-        template_visible_iterable_types,
+-        props_return_binding,
+-        credit_load_data,
+-        combined,
+-    } = input;
+-    let credited = build_template_credited_set(
+-        template_visible_imports,
+-        props_return_binding,
+-        credit_load_data,
+-        combined,
+-    );
+-    let file_id = combined.file_id;
+-    let seed = crate::template_usage::TemplateUsage::with_markup_sink(
+-        script_binding_context,
+-        std::mem::replace(combined, ModuleInfo::empty(file_id)),
+-    );
+-    let mut template_visible_bound_targets = template_visible_bound_targets;
+-   
+```
+
+**File**: `crates/extract/src/sfc_script_merge.rs` (modified, +5/-0)
+```diff
+@@ -15,6 +15,8 @@ pub(super) struct SfcScriptMergeInput<'a> {
+     pub(super) emit_return_binding: &'a mut Option<String>,
+     /// The script bindings that the markup of the component can call.
+     pub(super) script_binding_context: &'a mut crate::template_usage::ScriptBindingContext,
++    /// The asset links of the `` html`...` `` templates of all merged blocks.
++    pub(super) html_template_assets: &'a mut Vec<(String, crate::html::AssetRefKind)>,
+     pub(super) need_complexity: bool,
+     pub(super) gates: crate::module_parse::ExtractionGates,
+ }
+@@ -118,6 +120,9 @@ pub(super) fn merge_script_into_module(input: &mut SfcScriptMergeInput<'_>) {
+     // source via the script byte offset so the finding line/col points at the
+     // real `dispatch(...)` call, not a body-relative position.
+     let dispatch_base = input.combined.svelte_dispatched_events.len();
++    input
++        .html_template_assets
++        .append(&mut extractor.take_html_template_assets());
+     extractor.merge_into(input.combined);
+     crate::visitor::mark_template_callers(input.combined);
+     for event in &mut input.combined.svelte_dispatched_events[dispatch_base..] {
+```
+
+**File**: `crates/extract/src/sfc_template_asset_imports.rs` (added, +30/-0)
+```diff
+@@ -0,0 +1,30 @@
++//! Asset links of the markup and of the script-block templates of an SFC.
++use super::*;
++
++/// Turn static relative asset references in markup (`<img src="./logo.png">`)
++/// into `SideEffect` imports so a genuinely-missing asset surfaces as
++/// `unresolved-import` (existing assets resolve to `ExternalFile`, no finding).
++///
++/// Then compute `ModuleInfo::runtime_stylesheet_urls` from the
++/// `` html`...` `` template links of all script blocks, against all imports
++/// of the SFC. An import of the same URL in any block keeps the report.
++pub(super) fn append_template_asset_imports(
++    source: &str,
++    html_template_assets: &[(String, crate::html::AssetRefKind)],
++    combined: &mut ModuleInfo,
++) {
++    for (specifier, span) in collect_template_asset_refs(source) {
++        combined.imports.push(ImportInfo {
++            source: specifier,
++            imported_name: ImportedName::SideEffect,
++            local_name: String::new(),
++            is_type_only: false,
++            is_type_only_star: false,
++            from_style: false,
++            span,
++            source_span: span,
++        });
++    }
++    combined.runtime_stylesheet_urls =
++        crate::html::runtime_stylesheet_urls_of_links(html_template_assets, &combined.imports);
++}
+```
+
+---
+
+### Incident Patch 3: `aba60f8c` (2026-12-02)
+**Commit Message**: fix(hooks): skip the audit when jq cannot read the hook input (#5715)
+
+* fix(hooks): skip the audit when jq cannot read the hook input
+
+The gate reads a hook input over 8192 characters with an external reader.
+When jq was that reader and the input was not valid JSON, set -e ended the
+gate with the exit code of jq. A harness treats that code as a hook error
+that does not block.
+
+The gate now handles a failed jq read in the same way as a failed fallow
+read. It prints a notice and exits 0. When the raw input can hold a git
+write, FALLOW_GATE_STRICT blocks it.
+
+Closes #5616
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+* fix(hooks): skip the audit when mktemp fails in the agent gate
+
+A failed mktemp call on the hook input read or before the audit ended
+the gate with exit 1. A harness treats that code as a hook error that
+does not block. The gate now prints a notice and exits 0. Strict mode
+blocks a git commit or push.
+
+A new test also covers the strict block for a failed read of the fallow
+reader.
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Bart Waardenburg <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/fix-5616-gate-jq-read-failure.md` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++### Fixed
++
++- **The agent gate no longer exits with the jq exit code when jq cannot read the hook input.** The gate reads a hook input over 8192 characters with an external reader. When jq was that reader and the input was not valid JSON, the gate ended with the exit code of jq, for example 5. A harness treats that code as a hook error that does not block, so the commit or push continued without a notice. The gate now prints `invalid tool input, skipping audit.` and exits 0, as it does when fallow cannot read the input. When the input can hold a git commit or push, `FALLOW_GATE_STRICT=1` blocks it. A failed `mktemp` call now follows the same rules: the gate exits 0 with a notice, and strict mode blocks a git commit or push. Run `fallow agent install` again to get the new gate script. (Closes [#5616](https://github.com/fallow-rs/fallow/issues/5616))
+```
+
+**File**: `crates/cli/src/setup_hooks/fallow-gate.sh` (modified, +29/-7)
+```diff
+@@ -67,6 +67,7 @@ GATE_JOIN_LIMIT=1024
+ # refuses a longer path (PATH_MAX is 4096 bytes on Linux and less on macOS).
+ GATE_CD_PATH_LIMIT=4096
+ GATE_NL=$'\n'
++GATE_TMP_FIX="check that TMPDIR names a directory that the gate can write."
+ # Becomes 1 when the gate knows that the command is a git commit or push.
+ GIT_WRITE=0
+ 
+@@ -123,6 +124,16 @@ gate_cannot_return() {
+   exit 0
+ }
+ 
++# The external reader cannot read the hook input. A raw input that can hold
++# a git write goes to gate_skip_audit, so strict mode blocks it.
++gate_invalid_input() {
++  if gate_input_can_write "$INPUT"; then
++    gate_skip_audit "invalid tool input" "check the hook input that the harness sends."
++  fi
++  echo "fallow-gate: invalid tool input, skipping audit." >&2
++  exit 0
++}
++
+ gate_skip_not_git_write() {
+   if [ -n "${FALLOW_GATE_DEBUG:-}" ]; then
+     echo "fallow-gate: not a git commit/push, skipping audit." >&2
+@@ -1418,15 +1429,23 @@ fi
+ if [ "$GATE_SMALL_READ" -eq 1 ]; then
+   :
+ elif [ "$GATE_INPUT_READER" != "${GATE_JSON_RUNNER[0]:-}" ]; then
+-  CMD="$("$GATE_INPUT_READER" -r '.tool_input.command // empty' <<<"$INPUT")"
++  # Without the check, `set -e` ends the gate with the exit code of jq, which
++  # a harness reads as a hook error that does not block.
++  if ! CMD="$("$GATE_INPUT_READER" -r '.tool_input.command // empty' <<<"$INPUT" 2>/dev/null)"; then
++    gate_invalid_input
++  fi
+   SESSION_CWD="$("$GATE_INPUT_READER" -r '.cwd // empty' <<<"$INPUT" 2>/dev/null || true)"
+ else
+   GATE_RAN_TOOLS+=(mktemp rm)
+-  GATE_INPUT="$(mktemp)"
++  if ! GATE_INPUT="$(mktemp)"; then
++    if gate_input_can_write "$INPUT"; then
++      gate_skip_audit "cannot create a temporary file for the hook input" "$GATE_TMP_FIX"
++    fi
++    gate_skip_not_git_write
++  fi
+   if ! gate_json input <<<"$INPUT" >"$GATE_INPUT"; then
+     rm -f "$GATE_INPUT"
+-    echo "fallow-gate: invalid tool input, skipping audit." >&2
+-    exit 0
++    gate_invalid_input
+   fi
+   {
+     IFS= read -r -d '' CMD
+@@ -2175,8 +2194,11 @@ run_audit() {
+     fi
+   fi
+ 
+-  TMP_JSON="$(mktemp)"
+-  TMP_ERR="$(mktemp)"
++  TMP_JSON="$(mktemp)" || gate_skip_audit "cannot create a temporary file" "$GATE_TMP_FIX"
++  if ! TMP_ERR="$(mktemp)"; then
++    rm -f "$TMP_JSON"
++    gate_skip_audit "cannot create a temporary file" "$GATE_TMP_FIX"
++  fi
+   KEEP_TMP_JSON=""
+   # shellcheck disable=SC2329 # Called by the EXIT trap.
+   cleanup() {
+@@ -2195,7 +2217,7 @@ run_audit() {
+ 
+   MSG=""
+   if [ "${#GATE_JSON_RUNNER[@]}" -gt 0 ]; then
+-    GATE_RESULT="$(mktemp)"
++    GATE_RESULT="$(mktemp)" || gate_skip_audit "cannot create a temporary file" "$GATE_TMP_FIX"
+     if ! gate_json report <"$TMP_JSON" >"$GATE_RESULT"; then
+       rm -f "$GATE_RESULT"
+       gate_skip_audit "cannot read audit report" "run fallow audit --format json to see the error."
+```
+
+**File**: `crates/cli/src/setup_hooks_resolution_tests.rs` (modified, +133/-0)
+```diff
+@@ -1295,6 +1295,107 @@ fn gate_blocks_a_possible_write_when_no_trusted_reader_can_read_the_input() {
+     }
+ }
+ 
++/// When jq cannot read a long hook input, the gate gives the same notice and
++/// exit code as for a fallow reader that cannot read it. Without the guard,
++/// `set -e` ends the gate with the exit code of jq, which a harness treats
++/// as a hook error that does not block (issue #5616). Strict mode blocks an
++/// input that can hold a git write.
++#[test]
++fn gate_skips_an_input_that_jq_cannot_read() {
++    for (command, strict, code) in [
++        ("git commit -m x", "", 0),
++        ("ls", "", 0),
++        ("git commit -m x", "1", 2),
++        ("ls", "1", 0),
++    ] {
++        let tmp = tempdir().unwrap();
++        let base = tmp.path().canonicalize().unwrap();
++        let project = base.join("project");
++        std::fs::create_dir_all(&project).unwrap();
++        let sys = system_bin_without_jq(&base);
++        let bin = base.join("bin");
++        std::fs::create_dir_all(&bin).unwrap();
++        link_host_jq(&bin);
++        let input = format!(
++            r#"{{"tool_input":{{"command":"{command} # {}"}}"#,
++            "x".repeat(9000)
++        );
++
++        let output = probe_gate_with_path(
++            &rendered_gate_script(),
++            &project.join(".claude/hooks/fallow-gate.sh"),
++            &project,
++            &format!("{}:{}", bin.display(), sys.display()),
++            input.as_bytes(),
++            &[("FALLOW_GATE_STRICT", Path::new(strict))],
++        );
++        let stderr = String::from_utf8_lossy(&output.stderr);
++
++        assert_eq!(output.status.code(), Some(code), "{command}: {stderr}");
++        let notice = if code == 2 {
++            "fallow-gate: blocked: invalid tool input"
++        } else {
++            "fallow-gate: invalid tool input, skipping audit."
++        };
++        assert!(stderr.contains(notice), "{command}: {stderr}");
++    }
++}
++
++/// A fallow reader that cannot read a long hook input, or a failed `mktemp`
++/// for its output, never ends the gate with an exit code other than 0 or 2.
++/// Strict mode blocks an input that can hold a git write.
++#[test]
++fn gate_skips_an_input_that_the_fallow_reader_cannot_read() {
++    for (failing, command, strict, code) in [
++        ("input", "git commit -m x", "", 0),
++        ("input", "git commit -m x", "1", 2),
++        ("input", "ls", "1", 0),
++        ("mktemp", "git commit -m x", "", 0),
++        ("mktemp", "git commit -m x", "1", 2),
++        ("mktemp", "ls", "1", 0),
++    ] {
++        let tmp = tempdir().unwrap();
++        let base = tmp.path().canonicalize().unwrap();
++        let project = base.join("project");
++        std::fs::create_dir_all(&project).unwrap();
++        let sys = system_bin_without_jq(&base);
++        let input_exit = i32::from(failing == "input");
++        write_stale_fallow(
++            &base.join("bin/fallow"),
++            &format!(
++                "#!/bin/sh\ncase \"$*\" in\n  'hooks gate-runtime probe') echo fallow-gate-json-v1 ;;\n  'hooks gate-runtime input') exit {input_exit} ;;\n  --version) echo 'fallow 2.30.0' ;;\nesac\n"
++            ),
++        );
++        if failing == "mktemp" {
++            std::fs::remove_file(sys.join("mktemp")).unwrap();
++            write_stale_fallow(&base.join("bin/mktemp"), "#!/bin/sh\nexit 1\n");
++        }
++        let input = format!(
++            r#"{{"tool_input":{{"command":"{command} # {}"}}}}"#,
++            "x".repeat(9000)
++        );
++
++        let output = probe_gate_with_path(
++            &rendered_gate_script(),
++            &project.join(".claude/hooks/fallow-gate.sh"),
++            &project,
++            &format!("{}:{}", base.join("bin").display(), sys.display()),
++            input.as_bytes(),
++            &[("FALLOW_GATE_STRICT", Path::new(strict))],
++        );
++        let stderr = String::from_utf8_lossy(&output.stderr);
++
++        assert_eq!(
++            output.status.code(),
++            Some(code),
++            "{failing} {command} {strict}: {stderr}"
++        );
++        if code == 2 {
++            assert!(stderr.contains("fallow-gate: blocked:"), "{stderr}");
++        }
++    }
++}
++
+ /// A nested `cwd` key can come before the `cwd` of the session. The gate
+ /// removes the tree of every `cwd` value from PATH before a reader runs.
  #[test]
- fn probes_and_mutants_share_one_text() {
-     let sources = [
+@@ -1945,6 +2046,38 @@ fn gate_strict_mode_blocks_on_an_audit_runtime_error() {
+     assert!(stderr.contains("set FALLOW_GATE_STRICT=1"), "{stderr}");
+ }
+ 
++/// A failed `mktemp` before the audit never ends the gate with an exit code
++/// other than 0 or 2. Strict mode blocks, the default keeps the commit.
++#[test]
++fn gate_strict_mode_blocks_when_mktemp_fails_before_the_audit() {
++    let tmp = tempdir().unwrap();
++    let base = tmp.path().canonicalize().unwrap();
++    let project = base.join("project");
++    std::fs::create_dir_all(&project).unwrap();
++    write_stale_fallow(
++        &base.join("bin/fallow"),
++        "#!/bin/sh\ncase \"$1\" in\n  --version) echo 'fallow 2.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5662** (2026-12-01): chore(deps): bump debian from `734a72b` to `e67eeea` (@dependabot[bot])
-- **PR #5661** (2026-12-01): chore(deps): bump rmcp from 3.10.0 to 3.11.0 (@dependabot[bot])
-- **PR #5660** (2026-12-01): chore(deps): bump hashbrown from 0.17.1 to 0.17.2 (@dependabot[bot])
-- **PR #5659** (2026-12-01): chore(deps): bump napi-build from 2.6.0 to 2.7.0 (@dependabot[bot])
-- **PR #5658** (2026-12-01): chore(deps): bump napi-derive from 3.7.1 to 3.7.2 (@dependabot[bot])
-- **PR #5657** (2026-12-01): chore(deps): bump napi from 3.16.2 to 3.16.3 (@dependabot[bot])
+- **PR #5741** (2026-12-02): fix(audit): return the cleared complexity facts on the typed audit route (@BartWaardenburg)
+- **PR #5740** (2026-12-02): fix(trace): agree with the report on credited names in dependencies (@BartWaardenburg)
+- **PR #5739** (2026-12-02): feat(audit): report facts about a cleared complexity finding (@BartWaardenburg)
+- **PR #5737** (2026-12-02): fix(type-aware): end the backend without a signal (@BartWaardenburg)
+- **PR #5736** (2026-12-02): perf(plugins): cut the filesystem calls of plugin activation in a monorepo (@BartWaardenburg)
+- **PR #5733** (2026-12-02): feat(health): name readability as the goal of the refactor advice (@BartWaardenburg)
 
 ---
 
@@ -663,46 +1409,32 @@ Signed-off-by: John Michael Manlupig <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump napi-build from 2.6.0 to 2.7.0
+## X. security): accept a same-origin helper with a try block or an href fallback
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/fix-issue-5714.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fallow-rs/fallow. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c2ca67ba`: deps): bump napi-build from 2.6.0 to 2.7.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9f249501`: security): accept a same-origin helper with a try block or an href fallback. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/fix-issue-5714.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "windows-sys 0.61.2",
- "windows-sys 0.61.2",
- "windows-sys 0.61.2",
-version = "2.7.0"
-checksum = "adb4c45ca811160461dba7eccc68b66702ddb5c9f30afb16007caac3c0eb6e2a"
- "windows-sys 0.61.2",
- "windows-sys 0.61.2",
- "windows-sys 0.61.2",
- "windows-sys 0.61.2",
- "windows-sys 0.61.2",
+### Fixed
+
+- **A same-origin path helper with a `try` block or an `href()` fallback is no longer an open-redirect candidate.** The helper can now hold the `new URL(value, origin)` parse, the same-origin check and the path return in a `try` block. That `try` block must be the last statement of the helper. Its `catch` block must return a fixed path or throw, and the `try` statement must have no `finally` block. A fixed path is now also a call of `href` from `react-router` or `react-router-dom` with one string-literal argument, or a `const` bound to such a call. A `catch` block that returns the value or text built from it, a `let` URL that the code reads after the `try` block, and an `href()` call with a params argument or a non-literal path stay candidates. The extraction cache is rebuilt once.
+  (Closes [#5714](https://github.com/fallow-rs/fallow/issues/5714))
+  Thanks [@cr101](https://github.com/cr101) for the report.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "windows-sys 0.52.0",
- "windows-sys 0.52.0",
- "windows-sys 0.52.0",
-version = "2.6.0"
-checksum = "b899b545d3aa6dca985939059f258c5488d34e4ecf39c274e20009748f4b846d"
- "windows-sys 0.59.0",
- "windows-sys 0.52.0",
- "windows-sys 0.52.0",
- "windows-sys 0.59.0",
- "windows-sys 0.52.0",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c2ca67ba` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9f249501` are properly handled with clean fallback behavior.

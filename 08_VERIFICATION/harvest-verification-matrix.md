@@ -15413,3 +15413,5 @@
 | `CYCLE-20261202-LYGX` | `2026-12-02T17:04:43.713Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11811` | Yes (`8774a537...`) |
 | `CYCLE-20261202-YH3E` | `2026-12-02T17:14:27.722Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md` | Yes (`281a815e...`) |
 | `CYCLE-20261202-YM3Z` | `2026-12-02T17:14:34.223Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11812` | Yes (`549167c6...`) |
+| `CYCLE-20261202-CMP0` | `2026-12-02T17:25:28.164Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`5d1fbfb2...`) |
+| `CYCLE-20261202-CVU6` | `2026-12-02T17:25:40.014Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11813` | Yes (`c926ef1b...`) |
