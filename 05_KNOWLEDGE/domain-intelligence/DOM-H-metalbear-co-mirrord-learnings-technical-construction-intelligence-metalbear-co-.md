@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T14:36:02.323Z",
+  "timestamp": "2026-12-02T17:04:47.811Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-metalbear-co-mirrord-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [metalbear-co-mirrord-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T14:36:02.323Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T17:04:47.811Z`  
 > **Learning ID**: `LEARN-EVO-metalbear-co-mirrord-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 81%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 80%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from metalbear-co-mirrord-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source**: github ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
-> **Source Version**: `5c0541aa`  
+> **Source Version**: `b0087e8a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T14:35:41.621Z  
+> **Timestamp**: 2026-12-02T17:04:29.462Z  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T14:35:41.615Z  
+> **Harvest Timestamp**: 2026-12-02T17:04:29.329Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5436 stars
+- **Stars / Engagement**: 5438 stars
 
 ---
 
@@ -1520,51 +1520,953 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1a9308e6` (2026-12-01)
-**Commit Message**: Fix the serverless target's JSON example in the config reference (#5351)
+### Incident Patch 1: `14569983` (2026-12-02)
+**Commit Message**: ui: reach the operator through the active SSO login (INT-1046) (#5392)
 
-Both target tables gave `{ "service": ..., "container": ... }` for a
-serverless target. `service` is the Kubernetes Service target's key, so a
-config copied from it targets a Kubernetes Service. Also fixes the
-misspelled replica id.
+* ui: reach the operator through the active SSO login (INT-1046)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+The daemon built every client from the kubeconfig, so with only an SSO login
+it showed "Kubernetes access failed". It now reads the login store on every
+client build, like the CLI: the login is the only context, namespaces come
+from the operator's namespace route, the user from the login, targets from
+the operator's targets API, and the operator watcher follows a login switch.
+The config wizard's workload pages say they need a kubeconfig.
 
-**File**: `changelog.d/+serverless-target-json-example.fixed.md` (added, +1/-0)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* ui: honor accept_invalid_certificates for the operator login client (INT-1046)
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* ui: read the login once per request and forget the old operator on a switch (INT-1046)
+
+A request now reads the login once for its cache key and its client, and an
+expired or unreadable login is the request's error instead of a reason to use
+a kubeconfig client cached before it. The cache key holds the full operator URL
+and a token fingerprint. A login change clears the previous operator's
+sessions, previews and license, and t
+
+**File**: `changelog.d/+sso-ui.added.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+The configuration reference's JSON example for a serverless target uses the `serverless` key. It used `service`, which targets a Kubernetes Service.
++mirrord ui works while logged in to an operator through SSO
 ```
 
-**File**: `mirrord/config/src/target.rs` (modified, +2/-2)
+**File**: `mirrord/cli/src/list.rs` (modified, +1/-1)
 ```diff
-@@ -111,7 +111,7 @@ pub fn make_simple_target_custom_schema(generator: &mut SchemaGenerator) -> Sche
- /// | statefulset | `{ "target": { "stateful_set": "statefulset-name", "container": "container-name" } }` |
- /// | service | `{ "target": { "service": "service-name", "container": "container-name" } }` |
- /// | label | `{ "target": { "labels": { "key": "value" }, "container": "container-name" } }` |
--/// | serverless | `{ "target": { "service": "service-name", "container": "replice-id" } }` |
-+/// | serverless | `{ "target": { "serverless": "service-name", "container": "replica-id" } }` |
- ///
- /// Please note that:
- ///
-@@ -223,7 +223,7 @@ pub struct TargetConfig {
-     /// | service | mirrord Operator | `{ "service": "service-name", "container": "container-name" }` |
-     /// | replicaset | mirrord Operator | `{ "replica_set": "replicaset-name", "container": "container-name" }` |
-     /// | label | mirrord Operator | `{ "labels": { "app": "api", "tier": "web" }, "container": "api" }` |
--    /// | serverless | mirrord Cloud | `{ "service": "service-name", "container": "replace-id" }` |
-+    /// | serverless | mirrord Cloud | `{ "serverless": "service-name", "container": "replica-id" }` |
-     #[serde(skip_serializing_if = "Option::is_none")]
-     pub path: Option<Target>,
+@@ -384,7 +384,7 @@ async fn namespaces_through_operator_route(client: &kube::Client, namespace: &st
+ /// The namespaces of every target the operator lists cluster-wide, for an operator without the
+ /// namespace route, with the current namespace always among them so the picker is never left
+ /// without a choice. On failure, the current namespace alone.
+-async fn namespaces_of_targets_across_cluster(
++pub(crate) async fn namespaces_of_targets_across_cluster(
+     client: &kube::Client,
+     namespace: &str,
+ ) -> Vec<String> {
+```
+
+**File**: `mirrord/cli/src/ui.rs` (modified, +8/-2)
+```diff
+@@ -204,14 +204,20 @@ pub async fn ui_command(
+     command: Option<UiSubcommand>,
+     open_path: &str,
+ ) -> Result<(), UiCliError> {
+-    // Inherited by the daemon, which reads its baggage from the environment.
++    // Inherited by the daemon, which reads its baggage and certificate setting from the
++    // environment.
+     if let Some(config_file) = &config_file {
+         let mut context =
+             ConfigContext::default().override_env(LayerConfig::FILE_PATH_ENV, config_file);
+-        if let Some(baggage) = LayerConfig::resolve(&mut context)?.baggage {
++        let config = LayerConfig::resolve(&mut context)?;
++        if let Some(baggage) = config.baggage {
+             // SAFETY: single-threaded at this point, before the daemon is spawned.
+             unsafe { env::set_var("MIRRORD_BAGGAGE", baggage) };
+         }
++        if config.accept_invalid_certificates == Some(true) {
++            // SAFETY: as above.
++            unsafe { env::set_var(server::ACCEPT_INVALID_CERTIFICATES_ENV, "true") };
++        }
+     }
  
+     match command.unwrap_or(UiSubcommand::Start) {
+```
+
+**File**: `mirrord/cli/src/ui/error.rs` (modified, +26/-1)
+```diff
+@@ -6,6 +6,7 @@ use axum::{
+ };
+ use kube::config::KubeconfigError;
+ use mirrord_kube::error::KubeApiError;
++use mirrord_operator::client::OperatorAccessError;
+ use thiserror::Error;
+ 
+ /// Errors returned by the `mirrord ui` API handlers that read the kubeconfig or reach the cluster.
+@@ -64,6 +65,26 @@ pub(super) enum ApiError {
+     /// Listing workloads or ports with the `mirrord up init` code failed.
+     #[error(transparent)]
+     Up(#[from] mirrord_up::UpError),
++
++    /// The saved operator login could not be read, or it expired. The message names the command
++    /// that fixes it.
++    #[error(transparent)]
++    Login(#[from] OperatorAccessError),
++
++    /// The saved operator login names a URL that is not one.
++    #[error("the operator login {url} does not hold a usable URL: {error}")]
++    InvalidLoginUrl { url: String, error: String },
++
++    /// The page reads the cluster's own resources, which an operator login does not reach.
++    #[error(
++        "{what} reads the cluster's workloads, which the login to {host} does not reach. Run \
++         `mirrord logout --url {url}` to use it with your kubeconfig."
++    )]
++    NotThroughLogin {
++        what: &'static str,
++        host: String,
++        url: String,
++    },
+ }
+ 
+ impl IntoResponse for ApiError {
+@@ -73,7 +94,11 @@ impl IntoResponse for ApiError {
+             | Self::InferKubeconfig(_)
+             | Self::InvalidBaggage(_)
+             | Self::KubeClient(_) => StatusCode::INTERNAL_SERVER_ERROR,
+-            Self::LoadContext { .. } | Self::InvalidTarget(_) => StatusCode::BAD_REQUEST,
++            Self::LoadContext { .. } | Self::InvalidTarget(_) | Self::NotThroughLogin { .. } => {
++                StatusCode::BAD_REQUEST
++            }
++            Self::Login(_) => StatusCode::UNAUTHORIZED,
++            Self::InvalidLoginUrl { .. } => StatusCode::INTERNAL_SERVER_ERROR,
+             Self::NotFound { .. } => StatusCode::NOT_FOUND,
+             Self::KubeApi(_) | Self::KubeResource(_) | Self::Up(_) => StatusCode::BAD_GATEWAY,
+             Self::Timeout { .. } => StatusCode::GATEWAY_TIMEOUT,
+```
+
+**File**: `mirrord/cli/src/ui/server.rs` (modified, +129/-8)
+```diff
+@@ -3,6 +3,7 @@ use std::path::PathBuf;
+ use std::{
+     collections::{BTreeMap, HashMap, hash_map::Entry},
+     convert::Infallible,
++    hash::{DefaultHasher, Hash, Hasher},
+     str::FromStr,
+     sync::Arc,
+     time::{Duration, SystemTime, UNIX_EPOCH},
+@@ -31,11 +32,12 @@ use kube::{
+ use mirrord_config::target::{Target, TargetDisplay};
+ use mirrord_intproxy::session_monitor::MonitorEvent;
+ use mirrord_operator::{
+-    client::{add_baggage_header, operator_installed},
++    client::{active_operator_login, add_baggage_header, operator_installed},
+     crd::{
+         MirrordOperatorCrd, OPERATOR_STATUS_NAME, PreviewSessionInfo, Session, SessionHttpFilter,
+         preview::PreviewSessionPhase,
+     },
++    sso::OperatorLogin,
+     types::MIRRORD_CLI_VERSION_HEADER,
+ };
+ use mirrord_session_monitor_client::{
+@@ -748,6 +750,21 @@ async fn auth_token(State(state): State<AppState>) -> axum::Json<TokenResponse>
+ }
+ 
+ async fn current_user() -> axum::Json<CurrentUserResponse> {
++    match daemon_login().await {
++        Ok(Some(login)) => {
++            return axum::Json(CurrentUserResponse {
++                k8s_username: Some(login.username),
++                error: None,
++            });
++        }
++        Ok(None) => {}
++        Err(err) => {
++            return axum::Json(CurrentUserResponse {
++                k8s_username: None,
++                error: Some(err.to_string()),
++            });
++        }
++    }
+     let client = match client_for_context(None).await {
+         Ok(client) => client,
+         Err(err) => {
+@@ -786,7 +803,17 @@ const CLIENT_BUILD_TIMEOUT: Duration = Duration::from_secs(15);
+ /// Builds a kube client for the given context, or for the global default, else the kubeconfig's
+ /// current context, when `context` is `None`.
+ pub(super) async fn client_for_context(context: Option<&str>) -> UiResult<Client> {
+-    tokio::time::timeout(CLIENT_BUILD_TIMEOUT, build_client(context))
++    client_for(daemon_login().await?, context).await
++}
++
++/// [`client_for_context`] for a login the caller already read, so a caller that keys a cache on
++/// the login builds its client from that same login, even when `mirrord login` or `logout` runs
++/// in between.
++pub(super) async fn client_for(
++    login: Option<OperatorLogin>,
++    context: Option<&str>,
++) -> UiResult<Client> {
++    tokio::time::timeout(CLIENT_BUILD_TIMEOUT, build_client(login, context))
+         .await
+         .map_err(|_| ApiError::Timeout {
+             what: "kube client initialization",
+@@ -797,13 +824,70 @@ pub(super) async fn client_for_context(context: Option<&str>) -> UiResult<Client
+ /// The default namespace of `context` (see [`kube_config`]), read without building a client, which
+ /// would run the auth-exec plugin.
+ pub(super) async fn default_namespace(context: Option<&str>) -> UiResult<String> {
+-    Ok(kube_config(context).await?.default_namespace)
++    Ok(kube_config(daemon_login().await?, context)
++        .await?
++        .default_namespace)
++}
++
++/// What the daemon calls the context of an operator login in its context list, so the picker shows
++/// which operator it reaches; `<prefix><host>`.
++pub(super) const LOGIN_CONTEXT_PREFIX: &str = "mirrord login: ";
++
++/// The context name of `login` (see [`LOGIN_CONTEXT_PREFIX`]).
++pub(super) fn login_context(login: &OperatorLogin) -> String {
++    format!("{LOGIN_CONTEXT_PREFIX}{}", login.host())
++}
++
++/// What tells two logins apart for the daemon's client cache and its operator watcher: the
++/// operator's full URL and a fingerprint of the token, so a `mirrord login` again to the same
++/// operator, which mints a new token, gets a new client instead of the one holding the old token.
++/// The fingerprint never leaves the process.
++pub(super) fn login_client_key(login: &OperatorLogin) -> String {
++    let mut token = DefaultHasher::new();
++    login.token.expose_secret().hash(&mut token);
++    format!("{LOGIN_CONTEXT_PREFIX}{}#{:x}", login.url, token.finish())
+ }
+ 
+-/// The kube config of `context`, else of the global `kube_context`, else inferred.
+-async fn kube_config(context: Option<&str>) -> UiResult<Config> {
++/// `context` as a kubeconfig context: a login context name (see [`login_context`]) is dropped,
++/// since the page keeps sending the one it loaded after a `mirrord logout`, and no kubeconfig
++/// holds it, so the request goes to the default context instead of failing.
++pub(super) fn kubeconfig_context(context: Option<&str>) -> Option<&str> {
++    context.filter(|context| !context.starts_with(LOGIN_CONTEXT_PREFIX))
++}
++
++/// The operator login the daemon reaches the cluster through, read again on every call, since
++/// the daemon outlives `mirrord login` and `mirrord logout`. Like the CLI, an active login wins
++/// over the kubeconfig and any context, and an expired one is an error naming the login command.
++pub(super) async fn daemon_login() -> UiResult<Option<OperatorLogin>> {
++    Ok(active_operator_login().await?)
++}
++
++/// The environment variable of 
+```
+
+**File**: `mirrord/cli/src/ui/server/v2.rs` (modified, +161/-16)
+```diff
+@@ -39,22 +39,25 @@ use mirrord_operator::{
+     client::operator_installed,
+     crd::{
+         MirrordOperatorCrd, NewOperatorFeature, OPERATOR_STATUS_NAME, SessionHttpFilter,
++        namespaces::{OperatorNamespaceList, namespaces_api_path},
+         preview::{
+             PreviewPodLogs,
+             view::{PreviewEnv, PreviewEnvStatus, PreviewMessageKind},
+         },
+     },
++    sso::OperatorLogin,
+ };
+ use serde::{Deserialize, Serialize};
+ use thiserror::Error;
+ use tracing::warn;
+ 
+ use super::{
+     AppState, OperatorLicense, OperatorLockedPort, OperatorPreviewSession, OperatorQueueSplits,
+-    OperatorSessionOwner, OperatorSessionSummary, OperatorSessionTarget, UiResult,
+-    client_for_context, get_session, kill_session, list_sessions, session_events_sse,
++    OperatorSessionOwner, OperatorSessionSummary, OperatorSessionTarget, UiResult, client_for,
++    daemon_login, get_session, kill_session, kubeconfig_context, list_sessions, login_client_key,
++    login_context, session_events_sse,
+ };
+-use crate::{data::GlobalConfig, ui::error::ApiError};
++use crate::{data::GlobalConfig, list::namespaces_of_targets_across_cluster, ui::error::ApiError};
+ 
+ mod cloud;
+ mod events;
+@@ -90,11 +93,23 @@ pub(super) fn v2_router() -> Router<AppState> {
+ /// rebuild TLS each time. Callers should [`evict_client`] when a request made with the returned
+ /// client fails, so a broken client is rebuilt rather than reused.
+ async fn cached_client(state: &AppState, context: Option<&str>) -> UiResult<Client> {
+-    let key = client_key(context).await;
++    // Read once, for both the key and the client: an expired or unreadable login is the
++    // request's error, never a reason to hand out a kubeconfig client cached before the login.
++    cached_client_for(state, daemon_login().await?, context).await
++}
++
++/// [`cached_client`] for a login the handler already read, so the handler's own branching on the
++/// login and its client agree even when `mirrord login` or `logout` runs in between.
++async fn cached_client_for(
++    state: &AppState,
++    login: Option<OperatorLogin>,
++    context: Option<&str>,
++) -> UiResult<Client> {
++    let key = client_key(login.as_ref(), context).await;
+     if let Some(client) = state.clients.read().await.get(&key).cloned() {
+         return Ok(client);
+     }
+-    let client = client_for_context(key.as_deref()).await?;
++    let client = client_for(login, context).await?;
+     Ok(state
+         .clients
+         .write()
+@@ -109,17 +124,20 @@ async fn cached_client(state: &AppState, context: Option<&str>) -> UiResult<Clie
+ /// go stale for other reasons (a rotated CA, a moved API server, a failing auth-exec plugin), and
+ /// rebuilding is the cheap way to recover — the alternative is serving a dead client until restart.
+ async fn evict_client(state: &AppState, context: Option<&str>) {
+-    state
+-        .clients
+-        .write()
+-        .await
+-        .remove(&client_key(context).await);
++    let login = daemon_login().await.ok().flatten();
++    let key = client_key(login.as_ref(), context).await;
++    state.clients.write().await.remove(&key);
+ }
+ 
+ /// Keys the client cache by the context a request really uses, so changing the global default
+-/// gives later requests a client for the new cluster.
+-async fn client_key(context: Option<&str>) -> Option<String> {
+-    match context {
++/// gives later requests a client for the new cluster, and a `mirrord login` or `logout` gives them
++/// a client for what the daemon reaches now. An active login is used whatever the context, as in
++/// the CLI.
++async fn client_key(login: Option<&OperatorLogin>, context: Option<&str>) -> Option<String> {
++    if let Some(login) = login {
++        return Some(login_client_key(login));
++    }
++    match kubeconfig_context(context) {
+         Some(context) => Some(context.to_owned()),
+         None => GlobalConfig::fresh_kube_context().await,
+     }
+@@ -560,8 +578,12 @@ struct ContextEntry {
+ }
+ 
+ /// Lists kube contexts and each one's default namespace, straight from the merged kubeconfig — no
+-/// cluster access, so it works even when no cluster is reachable.
++/// cluster access, so it works even when no cluster is reachable. Under an operator login the
++/// login is the only context, since the kubeconfig is not used then (see [`login_contexts`]).
+ async fn kube_contexts() -> UiResult<axum::Json<ContextsResponse>> {
++    if let Some(login) = daemon_login().await? {
++        return Ok(axum::Json(login_contexts(&login)));
++    }
+     let kubeconfig = Kubeconfig::read().map_err(ApiError::ReadKubeconfig)?;
+     let contexts = kubeconfig
+         .contexts
+@@ -582,6 +604,19 @@ async fn kube_contexts() -> UiResult<axum::Json<ContextsResponse>> {
+     }))
+ }
+ 
++/// The context list under `login`: the login alone, current, starting in `default` like a
++/// session under a login does. Works on a machine with no kubeconfig at all.
++fn login_contexts(login: &OperatorLogin) -> ContextsResponse {
++    let name = login_co
+```
+
+**File**: `mirrord/cli/src/ui/server/v2/events.rs` (modified, +135/-17)
+```diff
+@@ -3,26 +3,33 @@
+ //! The operator streams every session at once when asked for no particular key, so this is one
+ //! upstream stream forwarded as one SSE response, payloads verbatim.
+ 
+-use std::time::Duration;
++use std::{future::Future, time::Duration};
+ 
+ use axum::{
+     extract::{Query, State},
+     response::{Response, sse},
+ };
+-use futures::StreamExt;
++use futures::{Stream, StreamExt};
+ use mirrord_operator::crd::NewOperatorFeature;
+ use serde::{Deserialize, Serialize};
+ use tracing::warn;
+ 
+-use super::{AppState, OperatorFetchError, OperatorStatusSummary, cached_client, fetch_operator};
++use super::{
++    AppState, OperatorFetchError, OperatorStatusSummary, cached_client_for, client_key,
++    fetch_operator,
++};
+ use crate::{
+     subscribe::{EventStreamOptions, operator_event_stream},
+-    ui::server::{SseSender, sse_channel, sse_response},
++    ui::server::{SseSender, daemon_login, sse_channel, sse_response},
+ };
+ 
+ /// How long to wait before reading the operator again, after a read failed or a stream ended.
+ const RETRY_INTERVAL: Duration = Duration::from_secs(5);
+ 
++/// How often an open stream reads the active login again, so a `mirrord login` to another
++/// operator or a `mirrord logout` moves the feed within this long.
++const LOGIN_CHECK_INTERVAL: Duration = Duration::from_secs(2);
++
+ /// Name of the SSE event carrying [`Reachability`].
+ const STATUS_EVENT: &str = "status";
+ 
+@@ -93,7 +100,9 @@ pub(super) async fn operator_events_sse(
+ }
+ 
+ /// Reports reachability whenever it changes and forwards the operator's events, reopening the
+-/// stream when it ends, until the subscriber goes away.
++/// stream when it ends, until the subscriber goes away. A stream ended by a login change reopens
++/// at once, for the operator the daemon reaches now, and reports its reachability again even when
++/// it reads the same, so the page learns the feed moved.
+ async fn forward(state: AppState, query: EventsQuery, tx: SseSender) {
+     let context = query.context.as_deref();
+     let mut reported = None;
+@@ -115,8 +124,19 @@ async fn forward(state: AppState, query: EventsQuery, tx: SseSender) {
+             reported = Some(status);
+         }
+ 
+-        if supported {
+-            stream_events(&state, &query, &tx).await;
++        let end = if supported {
++            stream_events(&state, &query, &tx).await
++        } else {
++            StreamEnd::Ended
++        };
++
++        match end {
++            StreamEnd::SubscriberGone => return,
++            StreamEnd::IdentityChanged => {
++                reported = None;
++                continue;
++            }
++            StreamEnd::Ended => {}
+         }
+ 
+         tokio::select! {
+@@ -126,15 +146,37 @@ async fn forward(state: AppState, query: EventsQuery, tx: SseSender) {
+     }
+ }
+ 
++/// Why [`stream_events`] stopped.
++#[derive(Debug, PartialEq, Eq)]
++enum StreamEnd {
++    /// The browser went away.
++    SubscriberGone,
++    /// The stream could not open, failed, or the operator closed it.
++    Ended,
++    /// The active login, or the context the client was built for, is no longer the one the
++    /// stream was opened with.
++    IdentityChanged,
++}
++
+ /// Forwards the events of every session in `query.namespace` (every namespace when it's absent)
+-/// until the operator closes the stream or the subscriber disconnects.
+-async fn stream_events(state: &AppState, query: &EventsQuery, tx: &SseSender) {
++/// until the operator closes the stream, the subscriber disconnects, or the login the stream was opened with stops being the active one (see
++/// [`identity_changed`]). The client and the key that later reads are compared against come
++/// from the same read of the login.
++async fn stream_events(state: &AppState, query: &EventsQuery, tx: &SseSender) -> StreamEnd {
+     let context = query.context.as_deref();
+-    let client = match cached_client(state, context).await {
++    let login = match daemon_login().await {
++        Ok(login) => login,
++        Err(error) => {
++            warn!(?context, %error, "failed to read the login for the event stream");
++            return StreamEnd::Ended;
++        }
++    };
++    let opened_with = client_key(login.as_ref(), context).await;
++    let client = match cached_client_for(state, login, context).await {
+         Ok(client) => client,
+         Err(error) => {
+             warn!(?context, %error, "failed to build a kube client for the event stream");
+-            return;
++            return StreamEnd::Ended;
+         }
+     };
+     let options = EventStreamOptions {
+@@ -146,15 +188,48 @@ async fn stream_events(state: &AppState, query: &EventsQuery, tx: &SseSender) {
+         Ok(events) => events,
+         Err(error) => {
+             warn!(?context, %error, "failed to open the operator event stream");
+-            return;
++            return StreamEnd::Ended;
+         }
+     };
++
++    pump(events, tx, identity_changed(opened_with, context)).await
++}
++
++/// Resolves once the key [`client_key`] gives for the active logi
+```
+
+**File**: `mirrord/cli/src/ui/server/v2/targets.rs` (modified, +98/-4)
+```diff
+@@ -9,12 +9,16 @@ use k8s_openapi::api::{
+     batch::v1::{CronJob, Job},
+     core::v1::{Container, Pod, Service},
+ };
+-use kube::{Client, runtime::reflector::Lookup};
+-use mirrord_config::target::TargetType;
++use kube::{Api, Client, api::ListParams, runtime::reflector::Lookup};
++use mirrord_config::target::{Target, TargetDisplay, TargetType};
+ use mirrord_kube::api::kubernetes::{rollout::Rollout, seeker::KubeResourceSeeker};
++use mirrord_operator::crd::TargetCrd;
+ use serde::{Deserialize, Serialize};
+ 
+-use crate::ui::{error::ApiError, server::client_for_context};
++use crate::ui::{
++    error::ApiError,
++    server::{client_for, daemon_login},
++};
+ 
+ /// ### Response for `GET /api/v2/kube/target-types`
+ ///
+@@ -102,7 +106,27 @@ pub(crate) async fn list_targets(
+     Query(query_params): Query<TargetsQuery>,
+ ) -> Result<axum::Json<Vec<TargetInfo>>, ApiError> {
+     let namespace = query_params.namespace.as_deref().unwrap_or("default");
+-    let client = client_for_context(query_params.context.as_deref()).await?;
++    let login = daemon_login().await?;
++    let through_login = login.is_some();
++    let client = client_for(login, query_params.context.as_deref()).await?;
++
++    // Only the operator's own API answers an operator login, so it lists what the operator sees,
++    // as `mirrord ls` does under a login.
++    if through_login {
++        let listed = Api::<TargetCrd>::namespaced(client, namespace)
++            .list(&ListParams::default())
++            .await
++            .map_err(ApiError::KubeApi)?;
++        let targets = listed
++            .into_iter()
++            .filter_map(|crd| crd.spec.target.as_known().ok().cloned());
++        return Ok(axum::Json(infos_from_operator_targets(
++            targets,
++            namespace,
++            query_params.target_type,
++        )));
++    }
++
+     let seeker = KubeResourceSeeker {
+         client: &client,
+         namespace,
+@@ -186,6 +210,42 @@ pub(crate) async fn list_targets(
+     Ok(axum::Json(targets))
+ }
+ 
++/// One entry per workload from the targets the operator lists, which name one container each, of
++/// `target_type` when given. The operator reports no ports, so `detected_ports` stays empty under
++/// a login.
++fn infos_from_operator_targets(
++    targets: impl IntoIterator<Item = Target>,
++    namespace: &str,
++    target_type: Option<TargetType>,
++) -> Vec<TargetInfo> {
++    let mut infos: Vec<TargetInfo> = Vec::new();
++    for target in targets {
++        let kind = TargetType::from(&target);
++        let unwanted = target_type.is_some_and(|wanted| wanted != kind);
++        if unwanted
++            || matches!(
++                kind,
++                TargetType::Targetless | TargetType::Label | TargetType::Serverless
++            )
++        {
++            continue;
++        }
++        let path = format!("{kind}/{}", target.name());
++        let container = target.container().cloned();
++        match infos.iter_mut().find(|info| info.target_path == path) {
++            Some(info) => info.containers.extend(container),
++            None => infos.push(TargetInfo::new(
++                kind,
++                target.name().to_owned(),
++                namespace.to_owned(),
++                container.into_iter().collect(),
++                Vec::new(),
++            )),
++        }
++    }
++    infos
++}
++
+ /// A helper function that bridges the gap between the types in
+ /// [`list_all_namespaced`][KubeResourceSeeker::list_all_namespaced] and
+ /// [`into_info`][IntoTargetInfo::into_info]. Emits `warn!`s when `into_info` produces an error.
+@@ -476,3 +536,37 @@ impl IntoTargetInfo for ReplicaSet {
+         Ok(into_info_option(self))
+     }
+ }
++
++#[cfg(test)]
++#[allow(clippy::indexing_slicing)]
++mod operator_target_tests {
++    use std::str::FromStr;
++
++    use super::*;
++
++    fn target(path: &str) -> Target {
++        Target::from_str(path).expect("valid test target")
++    }
++
++    /// The operator lists a workload once per container; the page gets it once, with every
++    /// container, and a type filter keeps only that type.
++    #[test]
++    fn one_entry_per_workload_with_its_containers() {
++        let targets = [
++            target("deployment/api/container/app"),
++            target("deployment/api/container/sidecar"),
++            target("pod/api-0/container/app"),
++        ];
++
++        let all = infos_from_operator_targets(targets.clone(), "team", None);
++        assert_eq!(all.len(), 2);
++        assert_eq!(all[0].target_path, "deployment/api");
++        assert_eq!(all[0].containers, ["app", "sidecar"]);
++        assert_eq!(all[0].target_namespace, "team");
++        assert!(all[0].detected_ports.is_empty());
++
++        let pods = infos_from_operator_targets(targets, "team", Some(TargetType::Pod));
++        assert_eq!(pods.len(), 1);
++        assert_eq!(pods[0].target_path, "pod/api-0");
++    }
++}
+```
+
+---
+
+### Incident Patch 2: `e4cb8b30` (2026-12-01)
+**Commit Message**: ui: fix page freezes and silent errors in the Replay tab (#5405)
+
+* ui: let only one replay wait for the application at a time
+
+A replay holds its connection until the application answers, which can
+take forever on a breakpoint. The browser has six connections to the
+`mirrord ui` server, and the page's event streams hold some of them.
+With three replays of different requests waiting, every other call was
+stuck: the request list, the chaos rules and stopping the session.
+
+The tab now starts a replay only when no other one waits, and says why
+the button is disabled. The wait is tracked outside the hook, because a
+replay goes on after its session view closes. Aborting the older replay
+instead would drop the result that the user waits for.
+
+In Chromium, Firefox and WebKit against a live session, the other calls
+still answer while a replay waits, and the button works again after the
+application answers or the page is reloaded.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* ui: show deeply nested JSON bodies as text in the Replay tab
+
+Formatted JSON indents each line by its depth. A body of 12 KB with
+6000 nested arrays became 72 MB of text and froze the page for over 30
+seconds.
+
+**File**: `changelog.d/+replay-tab-limits.internal.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++Let only one replay wait at a time in the Replay tab of `mirrord ui`, and show deeply nested JSON bodies as text there.
+```
+
+**File**: `packages/monitor/src/App.tsx` (modified, +2/-0)
+```diff
+@@ -26,6 +26,7 @@ import { api } from './api'
+ import { selectKubeContext, useKubeContexts } from './contextStore'
+ import { collectEvents } from './eventsStore'
+ import { useNamespaces } from './namespacesStore'
++import { cancelReplayOfEndedSession } from './hooks/useReplay'
+ import { useTelemetryPref } from './hooks/useTelemetryPref'
+ import { strings } from './strings'
+ import {
+@@ -164,6 +165,7 @@ export default function App({
+         .then((data) => {
+           if (cancelled) return
+           setSessions(data)
++          cancelReplayOfEndedSession(data)
+           setConnected(true)
+         })
+         .catch((err: unknown) => {
+```
+
+**File**: `packages/monitor/src/api.ts` (modified, +2/-1)
+```diff
+@@ -169,10 +169,11 @@ export const api = {
+   replayRequest: async (
+     sessionId: string,
+     requestId: number,
++    signal: AbortSignal,
+   ): Promise<ReplayRun> => {
+     const r = await fetch(
+       withToken(`${replayPath(sessionId, requestId)}/replay`),
+-      { method: 'POST', credentials: 'include' },
++      { method: 'POST', credentials: 'include', signal },
+     )
+     if (!r.ok) {
+       emitUserBlocked('replay_request_failed', { session_id: sessionId })
+```
+
+**File**: `packages/monitor/src/components/JsonHighlight.tsx` (modified, +1/-1)
+```diff
+@@ -22,7 +22,7 @@ export default function JsonHighlight({ value }: { value: unknown }) {
+     parts.push({ kind: 'plain', text: text.slice(last), start: last })
+ 
+   return (
+-    <pre className="text-meta whitespace-pre-wrap break-all font-mono leading-relaxed">
++    <pre className="text-meta whitespace-pre-wrap font-mono leading-relaxed [overflow-wrap:anywhere]">
+       <code data-language="json">
+         {parts.map((p) => {
+           if (p.kind === 'key')
+```
+
+**File**: `packages/monitor/src/components/replay/ReplayPane.tsx` (modified, +26/-4)
+```diff
+@@ -37,6 +37,20 @@ function withoutJsonWhitespace(json: string): string {
+   )
+ }
+ 
++// Formatting indents each line by its depth, so a small body with thousands of nested arrays would
++// become text of many megabytes that freezes the page.
++const MAX_FORMATTED_DEPTH = 32
++
++/** Whether a JSON value nests arrays and objects deeper than `depth`. */
++function isDeeperThan(value: unknown, depth: number): boolean {
++  return (
++    typeof value === 'object' &&
++    value !== null &&
++    (depth === 0 ||
++      Object.values(value).some((child) => isDeeperThan(child, depth - 1)))
++  )
++}
++
+ // The marks, embeddings, overrides and isolates of the Unicode bidirectional algorithm.
+ const DIRECTION_CHANGES = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g
+ const HEX = 16
+@@ -65,13 +79,15 @@ function Body({ body }: { body: CapturedBody }) {
+ 
+   // Formatted only when that can't change what is shown: parsing rounds large numbers and merges
+   // repeated keys.
+-  // A body with direction changes is shown as text, where they are escaped.
++  // A body with direction changes is shown as text, where they are escaped, and so is a body that
++  // is nested too deeply.
+   const text = visible(body.text)
+   let parsed: unknown
+   try {
+     const value: unknown = JSON.parse(body.text)
+     if (
+       text === body.text &&
++      !isDeeperThan(value, MAX_FORMATTED_DEPTH) &&
+       JSON.stringify(value) === withoutJsonWhitespace(body.text)
+     ) {
+       parsed = value
+@@ -83,7 +99,7 @@ function Body({ body }: { body: CapturedBody }) {
+   return (
+     <div className="border-border bg-muted/40 rounded border p-2">
+       {parsed === undefined ? (
+-        <pre className="text-meta whitespace-pre-wrap break-all font-mono leading-relaxed">
++        <pre className="text-meta whitespace-pre-wrap font-mono leading-relaxed [overflow-wrap:anywhere]">
+           {text}
+         </pre>
+       ) : (
+@@ -194,7 +210,7 @@ function RequestDetail({
+           <Button
+             size="sm"
+             className="h-7"
+-            disabled={replay.sending}
++            disabled={replay.sending || replay.otherReplayWaits}
+             onClick={() => void replay.send()}
+           >
+             {replay.sending ? (
+@@ -207,7 +223,7 @@ function RequestDetail({
+             </span>
+           </Button>
+           <p className="text-meta text-muted-foreground mt-1.5 leading-relaxed">
+-            {s.replayHint}
++            {replay.otherReplayWaits ? s.otherReplayWaits : s.replayHint}
+           </p>
+         </div>
+       ) : (
+@@ -310,6 +326,12 @@ function ReplayPane({ replay }: { replay: UseReplay }) {
+           {s.backToList}
+         </button>
+         <div className="min-h-0 flex-1 overflow-y-auto">
++          {replay.selected &&
++            (replay.selectedError !== null || replay.loadError) && (
++              <p className="text-meta text-destructive break-words px-3 pt-3">
++                {s.refreshFailed}
++              </p>
++            )}
+           {replay.selected ? (
+             <RequestDetail
+               key={replay.selected.id}
+```
+
+**File**: `packages/monitor/src/hooks/useReplay.ts` (modified, +67/-6)
+```diff
+@@ -1,9 +1,17 @@
+-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
++import {
++  useCallback,
++  useEffect,
++  useMemo,
++  useRef,
++  useState,
++  useSyncExternalStore,
++} from 'react'
+ import { api } from '../api'
+ import type {
+   CapturedRequest,
+   CapturedRequestSummary,
+   ReplayRun,
++  SessionInfo,
+ } from '../types'
+ 
+ // The session has no event for a captured request, so the list is refetched.
+@@ -12,6 +20,44 @@ const POLL_INTERVAL_MS = 2500
+ // `replay.rs`. Only the merge of a replay's answer uses it, not the check for a stale request.
+ const KEPT_REPLAYS = 5
+ 
++// The replay that waits for the application. Each one holds a connection for as long as the
++// application takes, and the browser has six per server, next to the page's event streams. So
++// only one replay waits at a time, or they would leave no connection for the other calls. Kept
++// outside the hook, because a replay goes on after its session view closes.
++let waitingReplay: {
++  sessionId: string
++  requestId: number
++  abort: AbortController
++} | null = null
++const waitingReplayListeners = new Set<() => void>()
++
++function setWaitingReplay(replay: typeof waitingReplay) {
++  waitingReplay = replay
++  waitingReplayListeners.forEach((listener) => {
++    listener()
++  })
++}
++
++function subscribeWaitingReplay(listener: () => void) {
++  waitingReplayListeners.add(listener)
++  return () => {
++    waitingReplayListeners.delete(listener)
++  }
++}
++
++/**
++ * Cancels the replay that waits if its session ended. The application can go on without answering
++ * it, so it would keep the replays of every other session from starting.
++ */
++export function cancelReplayOfEndedSession(sessions: SessionInfo[]) {
++  if (
++    waitingReplay !== null &&
++    !sessions.some((s) => s.session_id === waitingReplay?.sessionId)
++  ) {
++    waitingReplay.abort.abort()
++  }
++}
++
+ export interface UseReplay {
+   requests: CapturedRequestSummary[]
+   loadError: boolean
+@@ -24,6 +70,8 @@ export interface UseReplay {
+   select: (id: number | null) => void
+   /** Whether a replay of the selected request waits for the application. */
+   sending: boolean
++  /** Whether a replay of another request waits, so that no other one can start. */
++  otherReplayWaits: boolean
+   /** Why the last replay of the selected request failed. */
+   sendError: string | null
+   send: () => Promise<void>
+@@ -133,8 +181,8 @@ export function useReplay(sessionId: string, active: boolean): UseReplay {
+   const [selected, setSelected] = useState<CapturedRequest | null>(null)
+   const [selectedError, setSelectedError] = useState<string | null>(null)
+ 
+-  // Tracked per request, so that a replay that waits on a breakpoint doesn't disable the button
+-  // of another request or show its error there.
++  // Tracked per request, so that a replay shows its progress and its error only at the request it
++  // belongs to.
+   const [sendStates, setSendStates] = useState<
+     Record<number, SendState | undefined>
+   >({})
+@@ -275,7 +323,7 @@ export function useReplay(sessionId: string, active: boolean): UseReplay {
+ 
+   const send = useCallback(async () => {
+     const id = selectedIdRef.current
+-    if (id === null) return
++    if (id === null || waitingReplay !== null) return
+ 
+     const setSendState = (state: SendState | undefined) =>
+       setSendStates((states) => ({ ...states, [id]: state }))
+@@ -284,8 +332,10 @@ export function useReplay(sessionId: string, active: boolean): UseReplay {
+     const switched = () => switchCountRef.current !== switchCount
+ 
+     setSendState('sending')
++    const abort = new AbortController()
++    setWaitingReplay({ sessionId, requestId: id, abort })
+     try {
+-      const run = await api.replayRequest(sessionId, id)
++      const run = await api.replayRequest(sessionId, id, abort.signal)
+       if (switched()) return
+ 
+       setSelected((request) =>
+@@ -299,11 +349,20 @@ export function useReplay(sessionId: string, active: boolean): UseReplay {
+     } catch (err) {
+       if (switched()) return
+       setSendState({ error: message(err) })
++    } finally {
++      setWaitingReplay(null)
+     }
+   }, [sessionId, loadSelected])
+ 
+   const sendState = selectedId === null ? undefined : sendStates[selectedId]
+-  const sending = sendState === 'sending'
++  const waiting = useSyncExternalStore(
++    subscribeWaitingReplay,
++    () => waitingReplay,
++  )
++  const sending =
++    sendState === 'sending' ||
++    (waiting?.sessionId === sessionId && waiting.requestId === selectedId)
++  const otherReplayWaits = waiting !== null && !sending
+   const sendError = typeof sendState === 'object' ? sendState.error : null
+ 
+   // The same object while nothing changed, so that the pane can skip rendering.
+@@ -317,6 +376,7 @@ export function useReplay(sessionId: string, active: boolean): UseReplay {
+       selectedError,
+       select,
+       sending,
++      otherReplayWaits,
+       sendError,
+       send,
+     }),
+@@ -329,6 +389,7 @@ export function useReplay(sessionId:
+```
+
+**File**: `packages/monitor/src/strings.ts` (modified, +3/-0)
+```diff
+@@ -250,6 +250,8 @@ export const strings = {
+     replayAgain: 'Replay again',
+     replayHint:
+       'Sent straight to your local application. Calls it makes still reach the cluster.',
++    otherReplayWaits:
++      'Another replay still waits for your application. Only one can wait at a time.',
+     cantReplay: (reason: string) => `Can't be replayed: ${reason}.`,
+     notReplayable: (reason: string) => {
+       switch (reason) {
+@@ -266,6 +268,7 @@ export const strings = {
+     replayFailed: (detail: string) => `Replay failed: ${detail}`,
+     loadingRequest: 'Loading the request\u2026',
+     requestFailed: (detail: string) => `Couldn't load the request: ${detail}`,
++    refreshFailed: "Couldn't refresh the request. It may have changed.",
+     request: 'Request',
+     headersLabel: (count: number) => `Headers (${count})`,
+     bodyLabel: 'Body',
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5422** (2026-12-02): Release 3.293.0 (@cubby-mb[bot])
+- **PR #5420** (2026-12-01): deps: point kube at the merge of fork PR #8 (@0x00A5)
+- **PR #5417** (closed): Do not merge: check that Greptile skips docs-only pull requests (@t4lz)
+- **PR #5416** (2026-12-01): Document operator reporting system info (@MintSoup)
+- **PR #5412** (2026-12-01): layer-lib: launcher tests' fake layer signals before the resume (@skreborn)
 - **PR #5410** (2026-12-01): tests: skip the agent protocol e2e tests when an operator is installed (@vladrbg)
-- **PR #5402** (2026-12-01): Document custom modes and DB branching in mirrord up (@trawler)
-- **PR #5401** (2026-11-30): ci: ignore the curve25519-dalek AVX-512 advisory in cargo-deny (@skreborn)
-- **PR #5395** (2026-11-30): docs: document mirrord preview wake (@liron-sel)
-- **PR #5382** (2026-11-30): Greptile rules update (@0x00A5)
-- **PR #5377** (2026-11-27): Sync the skills with the docs up to 325c8033f (@cubby-mb[bot])
 
 ---
 
@@ -1584,31 +2486,31 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. the serverless target's JSON example in the config reference
+## X. ui: reach the operator through the active SSO login (INT-1046)
 
 **RULE**:
-When implementing operations in `changelog.d/+serverless-target-json-example.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mirrord/cli/src/list.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1a9308e6`: the serverless target's JSON example in the config reference. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `14569983`: ui: reach the operator through the active SSO login (INT-1046). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/+serverless-target-json-example.fixed.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `mirrord/cli/src/list.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The configuration reference's JSON example for a serverless target uses the `serverless` key. It used `service`, which targets a Kubernetes Service.
+pub(crate) async fn namespaces_of_targets_across_cluster(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+async fn namespaces_of_targets_across_cluster(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1a9308e6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `14569983` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

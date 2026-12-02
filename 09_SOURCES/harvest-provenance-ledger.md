@@ -15442,3 +15442,5 @@ Every entry in this ledger must capture:
 | `learn-github-watchexec-watchexec` | `https://github.com/watchexec/watchexec` | `29a833d4` | Multi-dimensional audit evidence | 2026-12-02T16:35:21.141Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `d4ef4ca7` | Multi-dimensional audit evidence | 2026-12-02T16:35:34.156Z |
 | `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `e0c55ecb` | Multi-dimensional audit evidence | 2026-12-02T16:45:08.307Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `b0087e8a` | Multi-dimensional audit evidence | 2026-12-02T17:04:30.833Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `09b9d9a4` | Multi-dimensional audit evidence | 2026-12-02T17:04:43.718Z |

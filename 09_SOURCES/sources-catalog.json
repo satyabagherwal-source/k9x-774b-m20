@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "5c0541aa",
+    "sourceVersion": "b0087e8a",
     "license": "MIT",
-    "contentHash": "76043fc22c4ba8877ff1404f7230435f2abfa107b96225413618d371ae1e3ee3",
-    "lastHarvestedAt": "2026-12-01T14:35:43.419Z",
+    "contentHash": "c167db75aa37fa2bfcdf6e2fb748eb88bd51c83ade3cb6f0bbe9dcc8c5204903",
+    "lastHarvestedAt": "2026-12-02T17:04:30.833Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "382220fb",
+    "sourceVersion": "09b9d9a4",
     "license": "NOASSERTION",
-    "contentHash": "86d79b146a1ddcfb9e5e4754fd4d3bc79b595b510f0598dc45f264cf9663cc75",
-    "lastHarvestedAt": "2026-12-01T20:44:27.767Z",
+    "contentHash": "8774a537ab41793a1d2749c57ceb7f1ece1677d30da049df65e1bd88c8971d3e",
+    "lastHarvestedAt": "2026-12-02T17:04:43.718Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {

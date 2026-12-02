@@ -15409,3 +15409,5 @@
 | `CYCLE-20261202-K6GG` | `2026-12-02T16:35:21.136Z` | `watchexec/watchexec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11807` | Yes (`362875d2...`) |
 | `CYCLE-20261202-KGHZ` | `2026-12-02T16:35:34.151Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11808` | Yes (`bcc1d1b3...`) |
 | `CYCLE-20261202-WRIM` | `2026-12-02T16:45:08.302Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11809` | Yes (`86a33bc4...`) |
+| `CYCLE-20261202-LOIZ` | `2026-12-02T17:04:30.827Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11810` | Yes (`c167db75...`) |
+| `CYCLE-20261202-LYGX` | `2026-12-02T17:04:43.713Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11811` | Yes (`8774a537...`) |

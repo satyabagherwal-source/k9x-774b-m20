@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T16:55:04.929Z",
+  "last_updated": "2026-12-02T17:04:52.040Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T16:55:02.370Z",
@@ -13,7 +13,7 @@
       "staged_for_review": 1
     },
     "zleap-ai-sag-learnings.md": {
-      "processed_at": "2026-12-02T16:45:17.927Z",
+      "processed_at": "2026-12-02T17:04:50.446Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -428,7 +428,7 @@
       "staged_for_review": 1
     },
     "metalbear-co-mirrord-learnings.md": {
-      "processed_at": "2026-12-01T14:36:01.986Z",
+      "processed_at": "2026-12-02T17:04:47.584Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -498,7 +498,7 @@
       "staged_for_review": 1
     },
     "materializeinc-materialize-learnings.md": {
-      "processed_at": "2026-12-01T20:44:32.866Z",
+      "processed_at": "2026-12-02T17:04:48.670Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4263,7 +4263,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6951,
+  "total_dossiers_evaluated": 6954,
   "total_canonical_promoted": 678,
-  "total_staged_for_review": 5200
+  "total_staged_for_review": 5203
 }

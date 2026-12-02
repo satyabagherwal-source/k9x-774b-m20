@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T16:55:04.763Z",
+  "last_updated": "2026-12-02T17:04:51.802Z",
   "total_verified_learnings": 9191,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29159,
+  "total_items": 29165,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229929,8 +229929,8 @@
       "slug": "materializeinc-materialize",
       "platform": "github",
       "source_url": "https://github.com/MaterializeInc/materialize",
-      "source_version": "382220fb",
-      "content_hash": "86d79b146a1ddcfb9e5e4754fd4d3bc79b595b510f0598dc45f264cf9663cc75",
+      "source_version": "09b9d9a4",
+      "content_hash": "8774a537ab41793a1d2749c57ceb7f1ece1677d30da049df65e1bd88c8971d3e",
       "dossier_path": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
       "promoted_rules": [
@@ -230023,6 +230023,11 @@
           "number": 11638,
           "title": "frontegg-auth: reject tokens lacking a required permission",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11811,
+          "title": "Shut down controllers gracefully on SIGTERM",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230030,7 +230035,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T20:44:27.408Z",
+      "verified_at": "2026-12-02T17:04:43.436Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230084,10 +230089,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/materializeinc-materialize-agent-contract-materializeinc-materialize-autonomous-.md",
       "title": "Agent Contract: MaterializeInc/materialize Autonomous Specialist Persona",
       "repository": "MaterializeInc/materialize",
-      "source_version": "382220fb",
-      "content_hash": "490ed36b4e02125964ceb19e7c74ce49dd24b679fc128b56d1a1634f07064192",
+      "source_version": "09b9d9a4",
+      "content_hash": "d7bd36d8979d516725caedcd53538dbfb69e49134444e97c6d99da1dd9da44fd",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T20:44:28.765Z"
+      "persisted_at": "2026-12-02T17:04:44.466Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize",
@@ -230096,10 +230101,10 @@
       "relative_path": "08_VERIFICATION/materializeinc-materialize-verification-protocol-empirical-defect-shield-for-mat.md",
       "title": "Verification Protocol: Empirical Defect Shield for MaterializeInc/materialize",
       "repository": "MaterializeInc/materialize",
-      "source_version": "382220fb",
-      "content_hash": "1523e900e37d6da2f90e39dab381954d28926443930a6085fa8b79c611c91a50",
+      "source_version": "09b9d9a4",
+      "content_hash": "1f8064f054288fce4ca6315b2d22038a15165b64cae6151099e4f5483e36ddc1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:44:29.032Z"
+      "persisted_at": "2026-12-02T17:04:44.664Z"
     },
     "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100": {
       "item_id": "candidate_directive-windows-fix-the-unit-test-binary-crashing-at-startup-on-rust-1-100",
@@ -242171,9 +242176,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "b63791ca2f060219cfe0e8bf0e4948e6417bbad211ef9b0eb3f476bbc01a51be",
+      "content_hash": "5f99ef66c68ac3cde3fb3dba702171df1235ab475848c96bb1beff3cbfd1bb3a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T16:45:19.218Z"
+      "persisted_at": "2026-12-02T17:04:51.802Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -247356,8 +247361,8 @@
       "slug": "metalbear-co-mirrord",
       "platform": "github",
       "source_url": "https://github.com/metalbear-co/mirrord",
-      "source_version": "5c0541aa",
-      "content_hash": "76043fc22c4ba8877ff1404f7230435f2abfa107b96225413618d371ae1e3ee3",
+      "source_version": "b0087e8a",
+      "content_hash": "c167db75aa37fa2bfcdf6e2fb748eb88bd51c83ade3cb6f0bbe9dcc8c5204903",
       "dossier_path": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md",
       "promoted_rules": [
@@ -247430,6 +247435,11 @@
           "number": 11589,
           "title": "the serverless target's JSON example in the config reference",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11810,
+          "title": "reach the operator through the active SSO login (INT-1046)",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247437,7 +247447,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T14:35:42.954Z",
+      "verified_at": "2026-12-02T17:04:30.539Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247479,10 +247489,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-metalbear-co-mirrord-technical-construction-intelligence-metalbear-co-mirrord-co.md",
       "title": "Technical Construction Intelligence: metalbear-co/mirrord Core Invariants",
       "repository": "metalbear-co/mirrord",
-      "source_version": "5c0541aa",
-      "content_hash": "01cd5d0822b49591e590ea1a0154c4773fd820b0e51cc8758807297e093254df",
+      "source_version": "b0087e8a",
+      "content_hash": "2599bdbae766546e8737b7668fb613125a8e2f2ba9fdcbd4e44cac50549fb6a1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T14:35:44.148Z"
+      "persisted_at": "2026-12-02T17:04:31.373Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord",
@@ -247491,10 +247501,10 @@
       "relative_path": "08_VERIFICATION/metalbear-co-mirrord-verification-protocol-empirical-defect-shield-for-metalbear.md",
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co/mirrord",
       "repository": "metalbear-co/mirrord",
-      "source_version": "5c0541aa",
-      "content_hash": "0899d6edab9d0f9b2ed98d64b1c4040da2c86a0ef8dd1a9a8aac96c71b0a8ba3",
+      "source_version": "b0087e8a",
+      "content_hash": "d065b4fafca1ce66227761051b7e1f8b816a4a34a604ec99b249173604e18bd9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:35:44.493Z"
+      "persisted_at": "2026-12-02T17:04:31.601Z"
     },
     "learn-github-run-llama-llama_index": {
       "learning_id": "learn-github-run-llama-llama_index",
@@ -247665,9 +247675,9 @@
       "title": "Technical Construction Intelligence: metalbear-co-mirrord-learnings Core Invariants",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "951c150ff0c7ca2bdae1b43ee2234eb5ef7d3a9383276da4d6621660bcaf0288",
+      "content_hash": "049a1c140ffd8dff18ca7814a938d1978583fd497e2eeb5c52fe6f2b75f58777",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T14:36:02.899Z"
+      "persisted_at": "2026-12-02T17:04:48.213Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-metalbear-co-mirrord-learnings",
@@ -247677,9 +247687,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for metalbear-co-mirrord-learnings",
       "repository": "metalbear-co-mirrord-learnings",
       "source_version": "HEAD",
-      "content_hash": "55423684ccbafd7ce0d3f25262275a66ff43bd1d26d624c9d4a090331255bc7c",
+      "content_hash": "65af3bfbd7b985db3d5307d6d743f4ad30238437f7e173fea2bc8247eb0f13fa",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:36:03.218Z"
+      "persisted_at": "2026-12-02T17:04:48.434Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-dealignai-deepseek-v4-1-flash-uncensored-fp8-",
@@ -257337,9 +257347,9 @@
       "title": "Agent Contract: materializeinc-materialize-learnings Autonomous Specialist Persona",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "064d94e926f592e82fdaaec18ddcf4c01dac064c5ba5f6e11e9f3b45af3c6e61",
+      "content_hash": "cc04b609a06e5cc75683f160399c32d08f8b33b7b07a2403a457a1d29e1e37f9",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T20:44:35.122Z"
+      "persisted_at": "2026-12-02T17:04:50.015Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-materializeinc-materialize-lea",
@@ -257349,9 +257359,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for materializeinc-materialize-learnings",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "02561b6d4cb72fa801bfbb6138542c43902e8e3919aa709b55e4ed781737cdcb",
+      "content_hash": "77a4750c2c5d330842e6db9a849abc76dbec41e0f6e510fa4f274d92fb9248c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:44:35.393Z"
+      "persisted_at": "2026-12-02T17:04:50.214Z"
     },
     "learn-github-mlua-rs-mlua": {
       "learning_id": "learn-github-mlua-rs-mlua",
@@ -320774,10 +320784,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-materializeinc-materialize-technical-construction-intelligence-materializeinc-ma.md",
       "title": "Technical Construction Intelligence: MaterializeInc/materialize Core Invariants",
       "repository": "MaterializeInc/materialize",
-      "source_version": "382220fb",
-      "content_hash": "bbe95bf57f46f25b2b4352067ac37dc5439cdd4deaf0ca9769d330d17c429ff9",
+      "source_version": "09b9d9a4",
+      "content_hash": "1a3fd83413388a4bbae392f63b16977b7f97024ee63e76af64033a17b2272110",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T20:44:28.453Z"
+      "persisted_at": "2026-12-02T17:04:44.244Z"
     },
     "candidate_directive-deps-update-dependency-faker-js-faker-to-v10-security": {
       "item_id": "candidate_directive-deps-update-dependency-faker-js-faker-to-v10-security",
@@ -320799,9 +320809,9 @@
       "title": "Technical Construction Intelligence: materializeinc-materialize-learnings Core Invariants",
       "repository": "materializeinc-materialize-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fa6063cba2a747bf34875639269d98f9282b01171c1c63baa20d5b0feb9b8f0",
+      "content_hash": "7fcbb51bd0b7ce481ce03e53b64efa6c28a77ef49fa80c00fdb677a4f2eb6377",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T20:44:34.824Z"
+      "persisted_at": "2026-12-02T17:04:49.781Z"
     },
     "rule-9716": {
       "learning_id": "rule-9716",
@@ -402929,6 +402939,82 @@
       "content_hash": "dd329bf2e73809375cb70473083449a1e230b8c4ac1cb23d58c2d195f6d4f6bc",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T16:45:15.636Z"
+    },
+    "rule-11810": {
+      "learning_id": "rule-11810",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11810,
+      "title": "reach the operator through the active SSO login (INT-1046)",
+      "source_url": "https://github.com/metalbear-co/mirrord",
+      "source_version": "b0087e8a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T17:04:30.539Z"
+    },
+    "candidate_directive-reach-the-operator-through-the-active-sso-login-int-1046": {
+      "item_id": "candidate_directive-reach-the-operator-through-the-active-sso-login-int-1046",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LOQW-reach-the-operator-through-the-active-sso-login-int-1046.md",
+      "title": "reach the operator through the active SSO login (INT-1046)",
+      "repository": "metalbear-co/mirrord",
+      "source_version": "b0087e8a",
+      "content_hash": "f5a856dcf0fdaa0c0471c80e97bd371f08cb8b18c0a1dfcc713374181ba23f50",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T17:04:31.116Z"
+    },
+    "rule-11811": {
+      "learning_id": "rule-11811",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11811,
+      "title": "Shut down controllers gracefully on SIGTERM",
+      "source_url": "https://github.com/MaterializeInc/materialize",
+      "source_version": "09b9d9a4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T17:04:43.436Z"
+    },
+    "candidate_directive-shut-down-controllers-gracefully-on-sigterm": {
+      "item_id": "candidate_directive-shut-down-controllers-gracefully-on-sigterm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LYON-shut-down-controllers-gracefully-on-sigterm.md",
+      "title": "Shut down controllers gracefully on SIGTERM",
+      "repository": "MaterializeInc/materialize",
+      "source_version": "09b9d9a4",
+      "content_hash": "0d99e81897da6e26471c365bd63c49841b2b3e3fd28dc93525e238878c571c23",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T17:04:43.995Z"
+    },
+    "candidate_directive-ui-reach-the-operator-through-the-active-sso-login-int-1046": {
+      "item_id": "candidate_directive-ui-reach-the-operator-through-the-active-sso-login-int-1046",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M1QZ-ui-reach-the-operator-through-the-active-sso-login-int-1046.md",
+      "title": "ui: reach the operator through the active SSO login (INT-1046)",
+      "repository": "metalbear-co-mirrord-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a7d0a7ca3cdd32b97c622d6f9bb9e07440e89ee18de46c3ef9ebd94fa137ad3f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T17:04:47.967Z"
+    },
+    "candidate_directive-orchestratord-shut-down-controllers-gracefully-on-sigterm": {
+      "item_id": "candidate_directive-orchestratord-shut-down-controllers-gracefully-on-sigterm",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M2Z1-orchestratord-shut-down-controllers-gracefully-on-sigterm.md",
+      "title": "orchestratord: Shut down controllers gracefully on SIGTERM",
+      "repository": "materializeinc-materialize-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c6f1ef553a6dc09213d507b76a1492c7b8aeee802ec7f6c3c771834c7672e152",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T17:04:49.553Z"
     }
   },
   "ai-builder-brain": {

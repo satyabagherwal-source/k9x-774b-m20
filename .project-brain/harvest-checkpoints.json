@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T16:45:08.316Z",
+  "last_updated": "2026-12-02T17:04:43.727Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "76043fc22c4ba8877ff1404f7230435f2abfa107b96225413618d371ae1e3ee3",
-      "verified_at": "2026-12-01T14:35:43.430Z",
+      "content_hash": "c167db75aa37fa2bfcdf6e2fb748eb88bd51c83ade3cb6f0bbe9dcc8c5204903",
+      "verified_at": "2026-12-02T17:04:30.841Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T14:35:43.430Z"
+      "last_updated": "2026-12-02T17:04:30.841Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",
@@ -6006,14 +6006,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-materializeinc-materialize",
-      "content_hash": "86d79b146a1ddcfb9e5e4754fd4d3bc79b595b510f0598dc45f264cf9663cc75",
-      "verified_at": "2026-12-01T20:44:27.778Z",
+      "content_hash": "8774a537ab41793a1d2749c57ceb7f1ece1677d30da049df65e1bd88c8971d3e",
+      "verified_at": "2026-12-02T17:04:43.727Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T20:44:27.778Z"
+      "last_updated": "2026-12-02T17:04:43.727Z"
     },
     "react-bootstrap/react-bootstrap": {
       "repository": "react-bootstrap/react-bootstrap",

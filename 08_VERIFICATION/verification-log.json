@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-IYBB",
-    "timestamp": "2026-12-01T04:10:53.879Z",
-    "repository": "vanniktech/gradle-maven-publish-plugin",
-    "learningId": "learn-github-vanniktech-gradle-maven-publish-plugin",
-    "contentHash": "110f8d2a5a7feec580ec7875c8c480f59963836ac199fe8beeca67dd3eb118e6",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-W1NR",
-    "timestamp": "2026-12-01T04:21:04.743Z",
-    "repository": "Automattic/harper",
-    "learningId": "learn-github-automattic-harper",
-    "contentHash": "4cc4290d9e4d23c41521f88086c96025e8a960449265fc6dc76648ca23fd3a78",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-W9FD",
     "timestamp": "2026-12-01T04:21:14.809Z",
     "repository": "sigstore/cosign",
@@ -7490,6 +7460,36 @@
     "repository": "FalkorDB/FalkorDB",
     "learningId": "learn-github-falkordb-falkordb",
     "contentHash": "86a33bc4a78dcfba14d91502703acace845e2efaeb3cab5843099a8e03066d25",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-LOIZ",
+    "timestamp": "2026-12-02T17:04:30.827Z",
+    "repository": "metalbear-co/mirrord",
+    "learningId": "learn-github-metalbear-co-mirrord",
+    "contentHash": "c167db75aa37fa2bfcdf6e2fb748eb88bd51c83ade3cb6f0bbe9dcc8c5204903",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-LYGX",
+    "timestamp": "2026-12-02T17:04:43.713Z",
+    "repository": "MaterializeInc/materialize",
+    "learningId": "learn-github-materializeinc-materialize",
+    "contentHash": "8774a537ab41793a1d2749c57ceb7f1ece1677d30da049df65e1bd88c8971d3e",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
