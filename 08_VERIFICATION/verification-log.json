@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-CR7W",
-    "timestamp": "2026-11-30T21:06:10.508Z",
-    "repository": "autotrust/GEV-26B-Decide-NVFP4",
-    "learningId": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
-    "contentHash": "3357782722f3ae646f523863ee6b99f651f32893d9a2c8f4cf6a4f9048a3c5c6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-CXRP",
-    "timestamp": "2026-11-30T21:06:18.997Z",
-    "repository": "tw93/Mole",
-    "learningId": "learn-github-tw93-mole",
-    "contentHash": "c181c3da3e85b54844d9a539c9d5360974b2fe55f956692fa1ab411a7df6edce",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-D383",
-    "timestamp": "2026-11-30T21:06:26.067Z",
-    "repository": "kividbio/kividb",
-    "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "985f16c3467d6abc558bd8afb571099042cef740188ff3257caa40d0415cf530",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-QM00",
     "timestamp": "2026-11-30T21:16:56.928Z",
     "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
@@ -7490,6 +7445,51 @@
     "repository": "pingcap/tidb",
     "learningId": "learn-github-pingcap-tidb",
     "contentHash": "6541fa0c28014e859a33a60e0dd059d2a9054258d8343fc7d980fff219237d5f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-GUPX",
+    "timestamp": "2026-12-02T07:12:53.637Z",
+    "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+    "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+    "contentHash": "b74f0a74524e3eae2c0c266985ff19301a8bbaa59d923c88d0cbab4dcd27c565",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-GZIF",
+    "timestamp": "2026-12-02T07:12:59.847Z",
+    "repository": "msasikanth/twine",
+    "learningId": "learn-github-msasikanth-twine",
+    "contentHash": "2981b4a9ad3e908c83941752cc34e0d0f26a8719d957baf7ffaa7580984ba2e0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-H4O1",
+    "timestamp": "2026-12-02T07:13:06.529Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "06743657c53a4acee5ef5ecadab4cbeb31a42d5c427ef1f97fc5d1d6a834ba6b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

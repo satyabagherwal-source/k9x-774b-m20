@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T07:03:45.665Z",
-  "total_records": 3141,
+  "last_updated": "2026-12-02T07:13:12.312Z",
+  "total_records": 3143,
   "domains": {
     "A": {
       "total": 30,
@@ -2683,7 +2683,7 @@
       ]
     },
     "I": {
-      "total": 187,
+      "total": 189,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2871,7 +2871,9 @@
         "domain_intelligence-content-information-intelligence-tencent-tds-kuiklyui-core-invariants",
         "domain_intelligence-content-information-intelligence-tencent-tds-kuiklyui-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-core-invariants",
-        "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants"
+        "domain_intelligence-content-information-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
+        "domain_intelligence-content-information-intelligence-msasikanth-twine-core-invariants",
+        "domain_intelligence-content-information-intelligence-msasikanth-twine-learnings-core-invariants"
       ]
     },
     "J": {
@@ -9245,10 +9247,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "a922e103a4426718de2b010e678ae62eda96ceeb10b23a3d6bbdbbbb54ecef97",
-      "created_at": "2026-12-02T05:02:32.890Z"
+      "content_hash": "3c7dfc81462dacc120c212444a33a2985dc4a7d9c37f349ac243ef091ca7971b",
+      "created_at": "2026-12-02T07:13:07.013Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10480,8 +10482,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "72627ed3ba51ed3e0da1a760b1b28376ade19b81f667716e6ce8f66a4e0c265e",
-      "created_at": "2026-12-02T02:48:01.656Z"
+      "content_hash": "8f17fbef8e90411e9123eda83cc98071ee2bcbeb6ce0ed2bea0ba90fd44bbd83",
+      "created_at": "2026-12-02T07:13:12.312Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -19236,8 +19238,8 @@
       "title": "Research & Knowledge Intelligence: nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro.md",
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
-      "content_hash": "5c8831efe1ad53afd60b89b1d7a1528eef2cba615917c2d69a8f5089380e0918",
-      "created_at": "2026-11-30T22:25:23.616Z"
+      "content_hash": "04d80a5fa95136e97d4ed57e7e5c15ed489136dadcdcede27f490103bbf1c953",
+      "created_at": "2026-12-02T07:12:53.878Z"
     },
     "domain_intelligence-architecture-intelligence-onejs-one-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-onejs-one-core-invariants",
@@ -19254,8 +19256,8 @@
       "title": "Research & Knowledge Intelligence: hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro.md",
       "repository": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings",
-      "content_hash": "b5387596cad66692c8fed8f47bef3c97f63152910100a1565883c0e6a299ec58",
-      "created_at": "2026-11-30T22:25:43.882Z"
+      "content_hash": "f11dd87728a4e1beb0a9ebf19017487019a8d4d92a68f7c8a5b3f738cbf6fe63",
+      "created_at": "2026-12-02T07:13:10.377Z"
     },
     "DOM-F-053419E8": {
       "record_id": "DOM-F-053419E8",
@@ -54020,6 +54022,24 @@
       "repository": "erkamyaman-unslop-anything-learnings",
       "content_hash": "ee4bfdf60119f54b1e69b712e618b07207ca29ba5e9c446c25097a1dc167beb6",
       "created_at": "2026-12-02T06:54:30.764Z"
+    },
+    "domain_intelligence-content-information-intelligence-msasikanth-twine-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-msasikanth-twine-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: msasikanth/twine Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-msasikanth-twine-content-information-intelligence-msasikanth-twine-core-invarian.md",
+      "repository": "msasikanth/twine",
+      "content_hash": "70628103093f021517a2734d40adea5c1444638f3149b70ff2209dfa2e493818",
+      "created_at": "2026-12-02T07:13:00.311Z"
+    },
+    "domain_intelligence-content-information-intelligence-msasikanth-twine-learnings-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-msasikanth-twine-learnings-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: msasikanth-twine-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-msasikanth-twine-learnings-content-information-intelligence-msasikanth-twine-lea.md",
+      "repository": "msasikanth-twine-learnings",
+      "content_hash": "3051810d4c9c1de5e236f9b8a42538cbe12f725b2ea977462641cf0d66183d30",
+      "created_at": "2026-12-02T07:13:11.371Z"
     }
   }
 }

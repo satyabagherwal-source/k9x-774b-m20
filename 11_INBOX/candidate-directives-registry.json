@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T07:03:45.369Z",
+  "last_updated": "2026-12-02T07:13:12.096Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92116,11 +92116,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-TDVO",
+      "id": "CD-H8YL",
       "directive_title": "Empirical Invariant Guard in storage.rs",
-      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_repo": "provablehq-snarkos-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-TDVO-empirical-invariant-guard-in-storage-rs.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-H8YL-empirical-invariant-guard-in-storage-rs.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -93208,6 +93208,44 @@
       "source_repo": "pingcap-tidb",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-2920D1-build-compute-tidb-release-version-sh-ch.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-H887",
+      "directive_title": "NewArticlesScrollToTopButton enter and exit animations",
+      "source_repo": "msasikanth-twine-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-H887-newarticlesscrolltotopbutton-enter-and-exit-animations.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-2F4D1B",
+      "directive_title": "Forensic Learning Record (Deep Inspection): nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2F4D1B-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-533D97",
+      "directive_title": "NewArticlesScrollToTopButton enter and exit animations",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "msasikanth-twine",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-533D97-newarticlesscrolltotopbutton-enter-and-e.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-D7818F",
+      "directive_title": "Empirical Invariant Guard in storage.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "provablehq-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D7818F-empirical-invariant-guard-in-storage-rs.md",
       "staged_date": "2026-12-02"
     }
   ]

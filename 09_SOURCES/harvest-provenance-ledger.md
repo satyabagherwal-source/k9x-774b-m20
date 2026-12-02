@@ -15319,3 +15319,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-12-02T07:03:28.408Z |
 | `learn-github-agent-of-empires-agent-of-empires` | `https://github.com/agent-of-empires/agent-of-empires` | `8c0587a8` | Multi-dimensional audit evidence | 2026-12-02T07:03:31.504Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `5d20b5fc` | Multi-dimensional audit evidence | 2026-12-02T07:03:39.326Z |
+| `learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2` | `https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | `hf-nerkyor` | Multi-dimensional audit evidence | 2026-12-02T07:12:53.641Z |
+| `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `fc71ff81` | Multi-dimensional audit evidence | 2026-12-02T07:12:59.851Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `03f9d2a6` | Multi-dimensional audit evidence | 2026-12-02T07:13:06.533Z |

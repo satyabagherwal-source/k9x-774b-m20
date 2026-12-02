@@ -15286,3 +15286,6 @@
 | `CYCLE-20261202-4QKY` | `2026-12-02T07:03:28.402Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | Yes (`ad2175ff...`) |
 | `CYCLE-20261202-4SYZ` | `2026-12-02T07:03:31.499Z` | `agent-of-empires/agent-of-empires` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11727` | Yes (`17a167ce...`) |
 | `CYCLE-20261202-4Z08` | `2026-12-02T07:03:39.320Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11728` | Yes (`6541fa0c...`) |
+| `CYCLE-20261202-GUPX` | `2026-12-02T07:12:53.637Z` | `nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md` | Yes (`b74f0a74...`) |
+| `CYCLE-20261202-GZIF` | `2026-12-02T07:12:59.847Z` | `msasikanth/twine` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11729` | Yes (`2981b4a9...`) |
+| `CYCLE-20261202-H4O1` | `2026-12-02T07:13:06.529Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11679` | Yes (`06743657...`) |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T07:03:45.880Z",
+  "last_updated": "2026-12-02T07:13:12.523Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28926,
+  "total_items": 28930,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "03f9d2a6",
-      "content_hash": "a922e103a4426718de2b010e678ae62eda96ceeb10b23a3d6bbdbbbb54ecef97",
+      "content_hash": "3c7dfc81462dacc120c212444a33a2985dc4a7d9c37f349ac243ef091ca7971b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T05:02:32.890Z"
+      "persisted_at": "2026-12-02T07:13:07.013Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
       "source_version": "03f9d2a6",
-      "content_hash": "7ad45d2914ec445d0c2172728b4bce5b1d995dc4cbe07a83c37754e6879573ee",
+      "content_hash": "bb1fcfecfd2cbe45ca9b8325aa73ab23f4793f53e02c4646447ddd68a05ab9c3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T05:02:33.116Z"
+      "persisted_at": "2026-12-02T07:13:07.216Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -114598,9 +114598,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "72627ed3ba51ed3e0da1a760b1b28376ade19b81f667716e6ce8f66a4e0c265e",
+      "content_hash": "8f17fbef8e90411e9123eda83cc98071ee2bcbeb6ce0ed2bea0ba90fd44bbd83",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T02:48:01.656Z"
+      "persisted_at": "2026-12-02T07:13:12.312Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -216658,13 +216658,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
       "source_version": "03f9d2a6",
-      "content_hash": "f61fddaeeaf9260fa06b262f14134fb047b433036541c035895bbfbd785a0d7d",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "content_hash": "06743657c53a4acee5ef5ecadab4cbeb31a42d5c427ef1f97fc5d1d6a834ba6b",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216832,7 +216832,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T05:02:32.078Z",
+      "verified_at": "2026-12-02T07:13:06.283Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221822,9 +221822,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "5761b7c52ac05665f2828640868e14e7990abc65e028eda8a86d22ae72438a97",
+      "content_hash": "b47ea8bbc5a20d3cc93529be95265726a5adf9f3fdcf632a9cf1be746db24413",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:48:01.870Z"
+      "persisted_at": "2026-12-02T07:13:12.523Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -244041,7 +244041,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
       "source_version": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-      "content_hash": "062e26ee8b99dea39897aeb397a0ed4bf8f6698ff28bf2efb0726001f3312f8f",
+      "content_hash": "b74f0a74524e3eae2c0c266985ff19301a8bbaa59d923c88d0cbab4dcd27c565",
       "dossier_path": "07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings.md",
       "promoted_rules": [],
@@ -244050,7 +244050,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T22:25:22.950Z",
+      "verified_at": "2026-12-02T07:12:53.376Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -244067,9 +244067,9 @@
       "title": "Research & Knowledge Intelligence: nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2 Core Invariants",
       "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
       "source_version": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-      "content_hash": "5c8831efe1ad53afd60b89b1d7a1528eef2cba615917c2d69a8f5089380e0918",
+      "content_hash": "04d80a5fa95136e97d4ed57e7e5c15ed489136dadcdcede27f490103bbf1c953",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T22:25:23.616Z"
+      "persisted_at": "2026-12-02T07:12:53.878Z"
     },
     "learn-github-onejs-one": {
       "learning_id": "learn-github-onejs-one",
@@ -244306,9 +244306,9 @@
       "title": "Research & Knowledge Intelligence: hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings Core Invariants",
       "repository": "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2-learnings",
       "source_version": "HEAD",
-      "content_hash": "b5387596cad66692c8fed8f47bef3c97f63152910100a1565883c0e6a299ec58",
+      "content_hash": "f11dd87728a4e1beb0a9ebf19017487019a8d4d92a68f7c8a5b3f738cbf6fe63",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T22:25:43.882Z"
+      "persisted_at": "2026-12-02T07:13:10.377Z"
     },
     "candidate_directive-one-render-blocking-head-scripts-ahead-of-the-css-links-in-the-root-layout": {
       "item_id": "candidate_directive-one-render-blocking-head-scripts-ahead-of-the-css-links-in-the-root-layout",
@@ -295826,8 +295826,8 @@
       "slug": "msasikanth-twine",
       "platform": "github",
       "source_url": "https://github.com/msasikanth/twine",
-      "source_version": "58f61d0f",
-      "content_hash": "320a56cf79bdd76da2a7be6ca80b7f99f477ac4cc23e021a0118c871c9f89869",
+      "source_version": "fc71ff81",
+      "content_hash": "2981b4a9ad3e908c83941752cc34e0d0f26a8719d957baf7ffaa7580984ba2e0",
       "dossier_path": "07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/msasikanth-twine-learnings.md",
       "promoted_rules": [
@@ -295855,6 +295855,11 @@
           "number": 10886,
           "title": "Add debug overrides for billing, in-app rating, and cache clearing",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11729,
+          "title": "NewArticlesScrollToTopButton enter and exit animations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -295862,7 +295867,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T23:00:48.275Z",
+      "verified_at": "2026-12-02T07:12:59.600Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295980,10 +295985,10 @@
       "relative_path": "08_VERIFICATION/msasikanth-twine-verification-protocol-empirical-defect-shield-for-msasikanth-tw.md",
       "title": "Verification Protocol: Empirical Defect Shield for msasikanth/twine",
       "repository": "msasikanth/twine",
-      "source_version": "0ad4751d",
-      "content_hash": "ddb82417d25f603b5014dea7e98bea9ceea670e6dcc64a9f7b2d62809768c54c",
+      "source_version": "fc71ff81",
+      "content_hash": "a8851112312ee829564e0663ec50a69cf875893d7d8043d8b6e7f358bacb917c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T11:24:51.725Z"
+      "persisted_at": "2026-12-02T07:13:00.523Z"
     },
     "candidate_directive-dual-identity-token-index-disambiguation": {
       "item_id": "candidate_directive-dual-identity-token-index-disambiguation",
@@ -296065,9 +296070,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for msasikanth-twine-learnings",
       "repository": "msasikanth-twine-learnings",
       "source_version": "HEAD",
-      "content_hash": "c15d2c5e1b3f922920d8cfdbdcffed04e17cca63da7deef5cbe984a9213dd90b",
+      "content_hash": "3b0f9a90c1e955338305bbf02efa633ba70b352df119fd71a51e86246beb1a29",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:35:28.572Z"
+      "persisted_at": "2026-12-02T07:13:11.567Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -397730,26 +397735,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11679,
       "title": "Empirical Invariant Guard in storage.rs",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
       "source_version": "03f9d2a6",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-02T05:02:32.078Z"
+      "verified_at": "2026-12-02T07:13:06.283Z"
     },
     "candidate_directive-empirical-invariant-guard-in-storage-rs": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-storage-rs",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TDVO-empirical-invariant-guard-in-storage-rs.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-H8YL-empirical-invariant-guard-in-storage-rs.md",
       "title": "Empirical Invariant Guard in storage.rs",
-      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "da969bb7e49c6d96aeff5cd338c691377e27501010e3051d7e2c38d5746940ef",
+      "content_hash": "8e9b2d737e103c5b433ee8fbe88030b5669f1c4e198da1f2774d5e9302777060",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T05:02:40.263Z"
+      "persisted_at": "2026-12-02T07:13:12.096Z"
     },
     "rule-11680": {
       "learning_id": "rule-11680",
@@ -399498,6 +399503,56 @@
       "content_hash": "c9bff7485b90caa45303fa186fd39f478c0aeba5fa117e4f46168f2d099a9f9c",
       "domain_letter": "K",
       "persisted_at": "2026-12-02T07:03:43.472Z"
+    },
+    "rule-11729": {
+      "learning_id": "rule-11729",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11729,
+      "title": "NewArticlesScrollToTopButton enter and exit animations",
+      "source_url": "https://github.com/msasikanth/twine",
+      "source_version": "fc71ff81",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T07:12:59.600Z"
+    },
+    "candidate_directive-newarticlesscrolltotopbutton-enter-and-exit-animations": {
+      "item_id": "candidate_directive-newarticlesscrolltotopbutton-enter-and-exit-animations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-H887-newarticlesscrolltotopbutton-enter-and-exit-animations.md",
+      "title": "NewArticlesScrollToTopButton enter and exit animations",
+      "repository": "msasikanth-twine-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e734069087b7963cd8e00123ab62949e7bd1f779213166d6dc26221a4c317650",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T07:13:11.144Z"
+    },
+    "domain_intelligence-content-information-intelligence-msasikanth-twine-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-msasikanth-twine-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-msasikanth-twine-content-information-intelligence-msasikanth-twine-core-invarian.md",
+      "title": "Content & Information Intelligence: msasikanth/twine Core Invariants",
+      "repository": "msasikanth/twine",
+      "source_version": "fc71ff81",
+      "content_hash": "70628103093f021517a2734d40adea5c1444638f3149b70ff2209dfa2e493818",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T07:13:00.311Z"
+    },
+    "domain_intelligence-content-information-intelligence-msasikanth-twine-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-msasikanth-twine-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-msasikanth-twine-learnings-content-information-intelligence-msasikanth-twine-lea.md",
+      "title": "Content & Information Intelligence: msasikanth-twine-learnings Core Invariants",
+      "repository": "msasikanth-twine-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3051810d4c9c1de5e236f9b8a42538cbe12f725b2ea977462641cf0d66183d30",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T07:13:11.371Z"
     }
   },
   "ai-builder-brain": {
