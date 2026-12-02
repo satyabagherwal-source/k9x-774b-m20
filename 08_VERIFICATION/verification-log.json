@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-QM00",
-    "timestamp": "2026-11-30T21:16:56.928Z",
-    "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-    "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-    "contentHash": "4e2c11e41dd9d78bea291dc329775c69ada9818c00c67e3a0dc5baeb7c74990b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-QVBR",
-    "timestamp": "2026-11-30T21:17:09.015Z",
-    "repository": "smallstep/cli",
-    "learningId": "learn-github-smallstep-cli",
-    "contentHash": "8307a9c26c0402a0407c2ef7a755ce7b8a4b5fda00b8685576e145f696d9785e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-2IS1",
     "timestamp": "2026-11-30T21:26:12.625Z",
     "repository": "agent-of-empires/agent-of-empires",
@@ -7490,6 +7460,36 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
     "contentHash": "06743657c53a4acee5ef5ecadab4cbeb31a42d5c427ef1f97fc5d1d6a834ba6b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-T1YT",
+    "timestamp": "2026-12-02T07:22:22.901Z",
+    "repository": "facebook/sam3",
+    "learningId": "learn-huggingface-facebook-sam3",
+    "contentHash": "63ab3da062da839ecc75bf9bf19429281c30c6c724d94f3b119d45d45cfc340b",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-TBP9",
+    "timestamp": "2026-12-02T07:22:35.517Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "b0e1748139d502acb6e08f065f6b286df78f42c06869efbe760188df462cac86",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

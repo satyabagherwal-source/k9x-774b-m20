@@ -625,8 +625,8 @@
     "sourceUrl": "https://huggingface.co/facebook/sam3",
     "sourceVersion": "hf-facebook-sam3",
     "license": "Open-Source",
-    "contentHash": "e8b01527a0b4452f3eeb2c11b9b4772bcb64bcb951c6bfd3438d9b20ae6350b6",
-    "lastHarvestedAt": "2026-11-30T22:35:07.433Z",
+    "contentHash": "63ab3da062da839ecc75bf9bf19429281c30c6c724d94f3b119d45d45cfc340b",
+    "lastHarvestedAt": "2026-12-02T07:22:22.907Z",
     "learningId": "learn-huggingface-facebook-sam3"
   },
   "hf-unsloth-qwen3.8-27b-gguf": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "279d102e",
+    "sourceVersion": "c51cb93c",
     "license": "NOASSERTION",
-    "contentHash": "6eab716e8e58f9530e8202bd37a9083712b644bd249d9c57f445361c604fd40a",
-    "lastHarvestedAt": "2026-12-02T02:56:37.105Z",
+    "contentHash": "b0e1748139d502acb6e08f065f6b286df78f42c06869efbe760188df462cac86",
+    "lastHarvestedAt": "2026-12-02T07:22:35.523Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T07:13:06.541Z",
+  "last_updated": "2026-12-02T07:22:35.531Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1909,14 +1909,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-sam3",
-      "content_hash": "e8b01527a0b4452f3eeb2c11b9b4772bcb64bcb951c6bfd3438d9b20ae6350b6",
-      "verified_at": "2026-11-30T22:35:07.440Z",
+      "content_hash": "63ab3da062da839ecc75bf9bf19429281c30c6c724d94f3b119d45d45cfc340b",
+      "verified_at": "2026-12-02T07:22:22.915Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T22:35:07.440Z"
+      "last_updated": "2026-12-02T07:22:22.915Z"
     },
     "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF": {
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "6eab716e8e58f9530e8202bd37a9083712b644bd249d9c57f445361c604fd40a",
-      "verified_at": "2026-12-02T02:56:37.111Z",
+      "content_hash": "b0e1748139d502acb6e08f065f6b286df78f42c06869efbe760188df462cac86",
+      "verified_at": "2026-12-02T07:22:35.530Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T02:56:37.111Z"
+      "last_updated": "2026-12-02T07:22:35.530Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",

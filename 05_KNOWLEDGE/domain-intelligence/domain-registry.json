@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T07:13:12.312Z",
+  "last_updated": "2026-12-02T07:22:41.754Z",
   "total_records": 3143,
   "domains": {
     "A": {
@@ -10509,8 +10509,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "9ab2715b477da8e59bd5de466c1dec418443fa882be062d7e134008060b3d180",
-      "created_at": "2026-12-02T02:56:37.547Z"
+      "content_hash": "9c811b2ad68705be22dcbae5b020b32cedadbfd9072acc7c85f71b2397bbfa76",
+      "created_at": "2026-12-02T07:22:36.022Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10587,8 +10587,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "601a4ce9257ec995af9a424d1b10ae56144721dc45bb9a769d244d8c68477958",
-      "created_at": "2026-12-02T02:56:44.432Z"
+      "content_hash": "901fd9cb184ebfd4d5e318892692031a882b5b72e15389aac5043bcfd7fcf575",
+      "created_at": "2026-12-02T07:22:40.377Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -19325,8 +19325,8 @@
       "title": "Research & Knowledge Intelligence: facebook/sam3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam3-research-knowledge-intelligence-facebook-sam3-core-invariants.md",
       "repository": "facebook/sam3",
-      "content_hash": "4317b6c9bc217df58a7a500f0efba70ebb4e323f1e4d24de0c63803ba74cf1e6",
-      "created_at": "2026-11-30T22:35:07.661Z"
+      "content_hash": "21298f4e086e1745ca59d8611c1a26eae6ca76933959a7636a640ee0c9408a5c",
+      "created_at": "2026-12-02T07:22:23.170Z"
     },
     "DOM-D-DD21AD65": {
       "record_id": "DOM-D-DD21AD65",
@@ -19376,8 +19376,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebook-sam3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebook-sam3-learnings-research-knowledge-intelligence-hf-facebook-sam3-lear.md",
       "repository": "hf-facebook-sam3-learnings",
-      "content_hash": "18ca70f492d6562d903503729567c32309a90746fd6f25522b975e5185c5be79",
-      "created_at": "2026-11-30T22:35:27.388Z"
+      "content_hash": "c52f5599e950aee8b44d3b4d8215a979118677072c86fd23a82eeca32ca99953",
+      "created_at": "2026-12-02T07:22:39.418Z"
     },
     "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clickhouse-clickhouse-learnings-core-invaria",
@@ -53932,8 +53932,8 @@
       "title": "Content & Information Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zvec-ai-zvec-grep-learnings-content-information-intelligence-zvec-ai-zvec-grep-l.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "a2bb57a8c9bb26c78f11c20d952d121d0e8e231bc9d966d96a1fabc5d7b98eb8",
-      "created_at": "2026-12-02T05:34:04.729Z"
+      "content_hash": "8ccd4b9358a40fd8d74000c5f1fbc86d81976efaf63ac9585fe87c232aab02d6",
+      "created_at": "2026-12-02T07:22:41.754Z"
     },
     "DOM-H-918FF851": {
       "record_id": "DOM-H-918FF851",
