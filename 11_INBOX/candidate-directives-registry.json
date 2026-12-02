@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T20:17:23.830Z",
+  "last_updated": "2026-12-02T20:27:28.452Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3678,11 +3678,11 @@
       "learning_id": "learn-github-prometheus-prometheus"
     },
     {
-      "id": "CD-13NG",
+      "id": "CD-UN2O",
       "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_repo": "str4d-rage-learnings",
+      "source_repo": "rqlite-rqlite-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-13NG-empirical-invariant-guard-in-changelog-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-UN2O-empirical-invariant-guard-in-changelog-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-HQB9",
+      "id": "CD-UOUC",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-bootsplash-learnings",
+      "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-HQB9-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-UOUC-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -96174,6 +96174,33 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-40DBDE-bump-version-number.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-9145EB",
+      "directive_title": "Empirical Invariant Guard in CHANGELOG.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rqlite-rqlite",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9145EB-empirical-invariant-guard-in-changelog-m.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-A62BD9",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A62BD9-bump-version-number.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-87B1E8",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-87B1E8-bump-version-number.md",
       "staged_date": "2026-12-02"
     }
   ]

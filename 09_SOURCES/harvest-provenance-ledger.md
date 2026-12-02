@@ -15480,3 +15480,4 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `c8366000` | Multi-dimensional audit evidence | 2026-12-02T20:07:03.823Z |
 | `learn-github-checkmarx-kics` | `https://github.com/Checkmarx/kics` | `2d912d0b` | Multi-dimensional audit evidence | 2026-12-02T20:16:46.155Z |
 | `learn-dom-h-6b831fb8` | `project://checkmarx-kics` | `2d912d0b` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md` | 2026-12-02T20:17:19.576Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `48d70ff9` | Multi-dimensional audit evidence | 2026-12-02T20:27:21.592Z |

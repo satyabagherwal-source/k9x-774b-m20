@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T20:17:20.117Z",
+  "updated_at": "2026-12-02T20:27:25.852Z",
   "stats": {
-    "total_discovered": 13108,
-    "approved_pending_harvest": 12445,
+    "total_discovered": 13111,
+    "approved_pending_harvest": 12448,
     "harvested_count": 0,
     "rejected_count": 663,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12490,
+      "COMMUNITY_AND_EXPERT": 12493,
       "OFFICIAL_DOCUMENTATION": 347,
       "STANDARDS_AND_SPECIFICATIONS": 176,
       "ENGINEERING_BLOGS": 7,
@@ -283765,6 +283765,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/checkmarx-kics-learnings.md",
         "fileName": "checkmarx-kics-learnings.md"
+      }
+    },
+    "SRC-2DABC14871BE": {
+      "id": "SRC-2DABC14871BE",
+      "url": "https://github.com/rqlite/rqlite/pull/3098",
+      "title": "https://github.com/rqlite/rqlite/pull/3098",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:27:25.648Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
+        "fileName": "rqlite-rqlite-learnings.md"
+      }
+    },
+    "SRC-7045B5DF1A4D": {
+      "id": "SRC-7045B5DF1A4D",
+      "url": "https://github.com/rqlite/rqlite/pull/3105",
+      "title": "https://github.com/rqlite/rqlite/pull/3105",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:27:25.751Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
+        "fileName": "rqlite-rqlite-learnings.md"
+      }
+    },
+    "SRC-6EAA0097D36F": {
+      "id": "SRC-6EAA0097D36F",
+      "url": "https://github.com/rqlite/rqlite/pull/3102",
+      "title": "https://github.com/rqlite/rqlite/pull/3102",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T20:27:25.852Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
+        "fileName": "rqlite-rqlite-learnings.md"
       }
     }
   }

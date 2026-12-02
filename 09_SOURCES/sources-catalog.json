@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "5d5bfe40",
+    "sourceVersion": "48d70ff9",
     "license": "MIT",
-    "contentHash": "c7d14fe4580f2e5b4ef6841b39204a58ab6a9ec5c0d8a0b8ed7aafb35e5307c5",
-    "lastHarvestedAt": "2026-12-01T23:55:23.816Z",
+    "contentHash": "334a6e8ca53fc0ef3e75bdf5e8c6a9362527370bae7868251d522b0d17fb0ebb",
+    "lastHarvestedAt": "2026-12-02T20:27:21.592Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {

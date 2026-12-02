@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T20:16:46.164Z",
+  "last_updated": "2026-12-02T20:27:21.601Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "c7d14fe4580f2e5b4ef6841b39204a58ab6a9ec5c0d8a0b8ed7aafb35e5307c5",
-      "verified_at": "2026-12-01T23:55:23.826Z",
+      "content_hash": "334a6e8ca53fc0ef3e75bdf5e8c6a9362527370bae7868251d522b0d17fb0ebb",
+      "verified_at": "2026-12-02T20:27:21.600Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T23:55:23.826Z"
+      "last_updated": "2026-12-02T20:27:21.600Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",

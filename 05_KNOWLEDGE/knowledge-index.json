@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T20:17:24.351Z",
+  "last_updated": "2026-12-02T20:27:28.906Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -220377,9 +220377,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "08fd123da62f1aa97b419052223d3ca6f76ecb033d88075b137b0433908b53f4",
+      "content_hash": "12ccecc5bde9d8c3d22e8100d8514ec3744fa5384679559938c4a1f711e369e4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T19:35:26.050Z"
+      "persisted_at": "2026-12-02T20:27:28.676Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220389,9 +220389,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "392655f3c09ba96da6b83158d10c6382b9fcf6613b62796c30fdf63b8d95c825",
+      "content_hash": "21e1adb3f74361a7506171c011d110f8e727aff075233175f9a9db9f8a8afd67",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T19:35:26.267Z"
+      "persisted_at": "2026-12-02T20:27:28.906Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -222036,13 +222036,13 @@
       "item_id": "candidate_directive-empirical-invariant-guard-in-changelog-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-13NG-empirical-invariant-guard-in-changelog-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UN2O-empirical-invariant-guard-in-changelog-md.md",
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "repository": "str4d-rage-learnings",
+      "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "467edb4551bf2dd5b8bd0fc50ec39629abd2a74fe34b9e3b54b3d635abb7af11",
+      "content_hash": "d7380db706a6445199b75e0a15cb062ef3a6f061d2e0d32439767b2c0f2b6043",
       "domain_letter": "D",
-      "persisted_at": "2026-12-02T06:04:39.491Z"
+      "persisted_at": "2026-12-02T20:27:26.163Z"
     },
     "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-yvgude-lean-ctx-core-invariants",
@@ -231821,9 +231821,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0511513db7f965b78f301f5bc84657fa7ae30729917dd171a94c2993812418e6",
+      "content_hash": "d07c47b70dd52a686eab88cf6ae88f61598d635081b06043d02a5b293f90c6e6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T20:17:24.089Z"
+      "persisted_at": "2026-12-02T20:27:27.589Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231833,9 +231833,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c84119cdb002e50c650c8f5768e738d2dba2c6bf892dd643559f234cda034f6d",
+      "content_hash": "7725b743bf8cb70023acac0e449b974295761c9c3b6f0efb67daa20d490d1666",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T20:17:24.351Z"
+      "persisted_at": "2026-12-02T20:27:27.809Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -235811,8 +235811,8 @@
       "slug": "rqlite-rqlite",
       "platform": "github",
       "source_url": "https://github.com/rqlite/rqlite",
-      "source_version": "5d5bfe40",
-      "content_hash": "c7d14fe4580f2e5b4ef6841b39204a58ab6a9ec5c0d8a0b8ed7aafb35e5307c5",
+      "source_version": "48d70ff9",
+      "content_hash": "334a6e8ca53fc0ef3e75bdf5e8c6a9362527370bae7868251d522b0d17fb0ebb",
       "dossier_path": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rqlite-rqlite-learnings.md",
       "promoted_rules": [
@@ -235882,7 +235882,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T23:55:23.456Z",
+      "verified_at": "2026-12-02T20:27:21.305Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -235924,10 +235924,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "repository": "rqlite/rqlite",
-      "source_version": "5d5bfe40",
-      "content_hash": "a44da081ef39f2a2fef57e35bbf9106385b57ed0bece4fb98d1585890415b033",
+      "source_version": "48d70ff9",
+      "content_hash": "e75679de3c6dae52ecaacea2444752adc0fe3b033717c797e826f9db4b3352b7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T23:55:24.479Z"
+      "persisted_at": "2026-12-02T20:27:22.098Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite",
@@ -235936,10 +235936,10 @@
       "relative_path": "08_VERIFICATION/rqlite-rqlite-verification-protocol-empirical-defect-shield-for-rqlite-rqlite.md",
       "title": "Verification Protocol: Empirical Defect Shield for rqlite/rqlite",
       "repository": "rqlite/rqlite",
-      "source_version": "5d5bfe40",
-      "content_hash": "6c493bd0086beba5bf1447465eb65d8615dce0683ee66c559b684b524159d315",
+      "source_version": "48d70ff9",
+      "content_hash": "5d41d0d40a47298932395ce27eb5057d1b9e9aa359cb78dce8658aee54fb0e4d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T23:55:24.773Z"
+      "persisted_at": "2026-12-02T20:27:22.324Z"
     },
     "rule-8495": {
       "learning_id": "rule-8495",
@@ -244966,14 +244966,14 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8545,
       "title": "Empirical Invariant Guard in CHANGELOG.md",
-      "source_url": "https://github.com/str4d/rage",
-      "source_version": "90d57f84",
+      "source_url": "https://github.com/rqlite/rqlite",
+      "source_version": "48d70ff9",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-02T06:04:28.243Z"
+      "verified_at": "2026-12-02T20:27:21.305Z"
     },
     "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-sharkdp-fd-core-invariants",
@@ -260161,9 +260161,9 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "59baf85eeb46688a7a9dd3cf0b4dd2c0226cf5eabda15046dc0ed1e43735ebc6",
+      "content_hash": "4a463caf5791da921b680977f0db930afccd8e6246fd1a0cd1bc9cfa15010f41",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T15:09:46.080Z"
+      "persisted_at": "2026-12-02T20:27:26.398Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rqlite-rqlite-learnings",
@@ -260173,9 +260173,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rqlite-rqlite-learnings",
       "repository": "rqlite-rqlite-learnings",
       "source_version": "HEAD",
-      "content_hash": "90601081b3d5482996ad8d57d12808eb90019c9e722cfaafcf5462948e05c626",
+      "content_hash": "0c90ccab035a6e55e88c72384dde1c60951b9e651936787e4b6512d984deabbe",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T15:09:46.381Z"
+      "persisted_at": "2026-12-02T20:27:26.614Z"
     },
     "learn-huggingface-unsloth-qwen3-8-flash-next-gguf": {
       "learning_id": "learn-huggingface-unsloth-qwen3-8-flash-next-gguf",
@@ -354775,13 +354775,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-HQB9-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UOUC-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "159205e55d76c2ff7ed8ca04055fc530488bc703859998bcf4bd5269544db329",
+      "content_hash": "8a99acc131aaba76512da4307bbe6ade7d01fc9aeb3904d2727804289686a93f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T20:17:23.830Z"
+      "persisted_at": "2026-12-02T20:27:28.452Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",

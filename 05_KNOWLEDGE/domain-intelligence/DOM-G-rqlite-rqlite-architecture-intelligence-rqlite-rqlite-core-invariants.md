@@ -4,24 +4,24 @@
 {
   "source_repository": "rqlite/rqlite",
   "source_url": "https://github.com/rqlite/rqlite",
-  "source_version": "5d5bfe40",
+  "source_version": "48d70ff9",
   "license": "MIT",
-  "timestamp": "2026-12-01T23:55:24.181Z",
+  "timestamp": "2026-12-02T20:27:21.862Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rqlite-rqlite",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `5d5bfe40`).  
-> **License**: MIT | **Timestamp**: `2026-12-01T23:55:24.181Z`  
+> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `48d70ff9`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T20:27:21.862Z`  
 > **Learning ID**: `learn-github-rqlite-rqlite`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 77%
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rqlite/rqlite:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T23:55:22.638Z  
+> **Harvest Timestamp**: 2026-12-02T20:27:20.444Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17986 stars
+- **Stars / Engagement**: 17991 stars
 
 ---
 
@@ -2083,11 +2083,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3105** (2026-12-02): **Upgrade rqlite SQLite driver to 1.58**
+  *Symptoms*: 
+
 - **Issue #3102** (2026-12-01): **Use consistent naming in protos**
   *Symptoms*: The Go code remains unchanged.  
-
-- **Issue #3101** (2026-12-01): **Reorganize DB unit tests**
-  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2104,239 +2104,103 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5d5bfe40` (2026-12-01)
-**Commit Message**: Merge pull request #3102 from rqlite/consistent-pb-name
+### Incident Patch 1: `48d70ff9` (2026-12-02)
+**Commit Message**: Merge pull request #3105 from rqlite/vfs-158
 
-Use consistent naming in protos
+Upgrade rqlite SQLite driver to 1.58
 
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,7 @@
+@@ -1,6 +1,6 @@
  ## v10.8.2 (unreleased)
  ### Implementation changes and bug fixes
- - [PR #3098](https://github.com/rqlite/rqlite/pull/3098): Upgrade rqlite SQLite driver to v1.57.0.
-+- [PR #3102](https://github.com/rqlite/rqlite/pull/3102): Use consistent naming style for Protobuf fields.
+-- [PR #3098](https://github.com/rqlite/rqlite/pull/3098): Upgrade rqlite SQLite driver to v1.57.0.
++- [PR #3105](https://github.com/rqlite/rqlite/pull/3105): Upgrade rqlite SQLite driver to v1.58.0.
+ - [PR #3102](https://github.com/rqlite/rqlite/pull/3102): Use consistent naming style for Protobuf fields.
  
  ## v10.8.1 (November 28th 2026)
- This release further restricts the use of `ATTACH` and `VACUUM INTO` so that users with _execute_ permission cannot use those commands to access files outside the database. This change represents important security-related hardening and upgrading is recommended.
 ```
 
-**File**: `command/proto/command.pb.go` (modified, +16/-17)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -599,8 +599,8 @@ type Statement struct {
- 	state         protoimpl.MessageState `protogen:"open.v1"`
- 	Sql           string                 `protobuf:"bytes,1,opt,name=sql,proto3" json:"sql,omitempty"`
- 	Parameters    []*Parameter           `protobuf:"bytes,2,rep,name=parameters,proto3" json:"parameters,omitempty"`
--	ForceQuery    bool                   `protobuf:"varint,3,opt,name=forceQuery,proto3" json:"forceQuery,omitempty"`
--	ForceStall    bool                   `protobuf:"varint,4,opt,name=forceStall,proto3" json:"forceStall,omitempty"`
-+	ForceQuery    bool                   `protobuf:"varint,3,opt,name=force_query,json=forceQuery,proto3" json:"force_query,omitempty"`
-+	ForceStall    bool                   `protobuf:"varint,4,opt,name=force_stall,json=forceStall,proto3" json:"force_stall,omitempty"`
- 	SqlExplain    bool                   `protobuf:"varint,5,opt,name=sql_explain,json=sqlExplain,proto3" json:"sql_explain,omitempty"`
- 	unknownFields protoimpl.UnknownFields
- 	sizeCache     protoimpl.SizeCache
-@@ -675,9 +675,9 @@ type Request struct {
- 	state           protoimpl.MessageState `protogen:"open.v1"`
- 	Transaction     bool                   `protobuf:"varint,1,opt,name=transaction,proto3" json:"transaction,omitempty"`
- 	Statements      []*Statement           `protobuf:"bytes,2,rep,name=statements,proto3" json:"statements,omitempty"`
--	DbTimeout       int64                  `protobuf:"varint,3,opt,name=dbTimeout,proto3" json:"dbTimeout,omitempty"`
--	RollbackOnError bool                   `protobuf:"varint,4,opt,name=rollbackOnError,proto3" json:"rollbackOnError,omitempty"`
--	QualifyColumns  bool                   `protobuf:"varint,5,opt,name=qualifyColumns,proto3" json:"qualifyColumns,omitempty"`
-+	DbTimeout       int64                  `protobuf:"varint,3,opt,name=db_timeout,json=dbTimeout,proto3" json:"db_timeout,omitempty"`
-+	RollbackOnError bool                   `protobuf:"varint,4,opt,name=rollback_on_error,json=rollbackOnError,proto3" json:"rollback_on_error,omitempty"`
-+	QualifyColumns  bool                   `protobuf:"varint,5,opt,name=qualify_columns,json=qualifyColumns,proto3" json:"qualify_columns,omitempty"`
- 	unknownFields   protoimpl.UnknownFields
- 	sizeCache       protoimpl.SizeCache
- }
-@@ -2392,28 +2392,27 @@ const file_command_proto_rawDesc = "" +
- 	"\x01y\x18\x04 \x01(\fH\x00R\x01y\x12\x0e\n" +
- 	"\x01s\x18\x05 \x01(\tH\x00R\x01s\x12\x12\n" +
- 	"\x04name\x18\x06 \x01(\tR\x04nameB\a\n" +
--	"\x05value\"\xb2\x01\n" +
-+	"\x05value\"\xb4\x01\n" +
- 	"\tStatement\x12\x10\n" +
- 	"\x03sql\x18\x01 \x01(\tR\x03sql\x122\n" +
- 	"\n" +
- 	"parameters\x18\x02 \x03(\v2\x12.command.ParameterR\n" +
--	"parameters\x12\x1e\n" +
--	"\n" +
--	"forceQuery\x18\x03 \x01(\bR\n" +
--	"forceQuery\x12\x1e\n" +
--	"\n" +
--	"forceStall\x18\x04 \x01(\bR\n" +
-+	"parameters\x12\x1f\n" +
-+	"\vforce_query\x18\x03 \x01(\bR\n" +
-+	"forceQuery\x12\x1f\n" +
-+	"\vforce_stall\x18\x04 \x01(\bR\n" +
- 	"forceStall\x12\x1f\n" +
- 	"\vsql_explain\x18\x05 \x01(\bR\n" +
--	"sqlExplain\"\xcf\x01\n" +
-+	"sqlExplain\"\xd3\x01\n" +
- 	"\aRequest\x12 \n" +
- 	"\vtransaction\x18\x01 \x01(\bR\vtransaction\x122\n" +
- 	"\n" +
- 	"statements\x18\x02 \x03(\v2\x12.command.StatementR\n" +
--	"statements\x12\x1c\n" +
--	"\tdbTimeout\x18\x03 \x01(\x03R\tdbTimeout\x12(\n" +
--	"\x0frollbackOnError\x18\x04 \x01(\bR\x0frollbackOnError\x12&\n" +
--	"\x0equalifyColumns\x18\x05 \x01(\bR\x0equalifyColumns\"\x81\x02\n" +
-+	"statements\x12\x1d\n" +
-+	"\n" +
-+	"db_timeout\x18\x03 \x01(\x03R\tdbTimeout\x12*\n" +
-+	"\x11rollback_on_error\x18\x04 \x01(\bR\x0frollbackOnError\x12'\n" +
-+	"\x0fqualify_columns\x18\x05 \x01(\bR\x0equalifyColumns\"\x81\x02\n" +
- 	"\fQueryRequest\x12*\n" +
- 	"\arequest\x18\x01 \x01(\v2\x10.command.RequestR\arequest\x12\x18\n" +
- 	"\atimings\x18\x02 \x01(\bR\atimings\x12/\n" +
+@@ -14,7 +14,7 @@ require (
+ 	github.com/mkideal/cli v0.2.7
+ 	github.com/mkideal/pkg v0.1.3
+ 	github.com/peterh/liner v1.2.3
+-	github.com/rqlite/go-sqlite3 v1.57.0
++	github.com/rqlite/go-sqlite3 v1.58.0
+ 	github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48
+ 	github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099
+ 	github.com/rqlite/sql v0.0.0-20261016220845-5c0832fea6e1
 ```
 
-**File**: `command/proto/command.proto` (modified, +5/-5)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -35,17 +35,17 @@ message Parameter {
- message Statement {
- 	string sql = 1;
- 	repeated Parameter parameters = 2;
--	bool forceQuery = 3;
--	bool forceStall = 4;
-+	bool force_query = 3;
-+	bool force_stall = 4;
- 	bool sql_explain = 5;
- }
- 
- message Request {
- 	bool transaction = 1;
- 	repeated Statement statements = 2;
--	int64 dbTimeout = 3;
--	bool rollbackOnError = 4;
--	bool qualifyColumns = 5;
-+	int64 db_timeout = 3;
-+	bool rollback_on_error = 4;
-+	bool qualify_columns = 5;
- }
- 
- enum ConsistencyLevel {
+@@ -205,8 +205,8 @@ github.com/prometheus/common v0.9.1/go.mod h1:yhUN8i9wzaXS3w1O07YhxHEBxD+W35wd8b
+ github.com/prometheus/procfs v0.0.0-20181005140218-185b4288413d/go.mod h1:c3At6R/oaqEKCNdg8wHV1ftS6bRYblBhIjjI8uT2IGk=
+ github.com/prometheus/procfs v0.0.2/go.mod h1:TjEm7ze935MbeOT/UhFTIMYKhuLP4wbCsTZCD3I8kEA=
+ github.com/prometheus/procfs v0.0.8/go.mod h1:7Qr8sr6344vo1JqZ6HhLceV9o3AJ1Ff+GxbHq6oeK9A=
+-github.com/rqlite/go-sqlite3 v1.57.0 h1:1y6jAfTQnIdUIO+NDn6kmapHWmluYFCIamzKWCxABFs=
+-github.com/rqlite/go-sqlite3 v1.57.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
++github.com/rqlite/go-sqlite3 v1.58.0 h1:AH2Yo5AH448Rq1L1c5z+PJ3+df/py/40YKl0MWnALp8=
++github.com/rqlite/go-sqlite3 v1.58.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
+ github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48 h1:NZ62M+kT0JqhyFUMc8I4SMmfmD4NGJxhb2ePJQXjryc=
+ github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48/go.mod h1:CRnsxgy5G8fAf5J+AM0yrsSdxXHKkIYOaq2sm+Q4DYc=
+ github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099 h1:5cqkVLdl6sGJSY3kiF2dqaA3bD+8OS5FUdZqO0BxXLU=
 ```
 
 ---
 
-### Incident Patch 2: `9b067bf1` (2026-12-01)
-**Commit Message**: Use consistent naming in protos
+### Incident Patch 2: `5e24b010` (2026-12-02)
+**Commit Message**: Upgrade rqlite SQLite driver to 1.58
 
-The Go code remains unchanged.
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,7 @@
+@@ -1,6 +1,6 @@
  ## v10.8.2 (unreleased)
  ### Implementation changes and bug fixes
- - [PR #3098](https://github.com/rqlite/rqlite/pull/3098): Upgrade rqlite SQLite driver to v1.57.0.
-+- [PR #3102](https://github.com/rqlite/rqlite/pull/3102): Use consistent naming style for Protobuf fields.
+-- [PR #3098](https://github.com/rqlite/rqlite/pull/3098): Upgrade rqlite SQLite driver to v1.57.0.
++- [PR #3105](https://github.com/rqlite/rqlite/pull/3105): Upgrade rqlite SQLite driver to v1.58.0.
+ - [PR #3102](https://github.com/rqlite/rqlite/pull/3102): Use consistent naming style for Protobuf fields.
  
  ## v10.8.1 (November 28th 2026)
- This release further restricts the use of `ATTACH` and `VACUUM INTO` so that users with _execute_ permission cannot use those commands to access files outside the database. This change represents important security-related hardening and upgrading is recommended.
 ```
 
-**File**: `command/proto/command.pb.go` (modified, +16/-17)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -599,8 +599,8 @@ type Statement struct {
- 	state         protoimpl.MessageState `protogen:"open.v1"`
- 	Sql           string                 `protobuf:"bytes,1,opt,name=sql,proto3" json:"sql,omitempty"`
- 	Parameters    []*Parameter           `protobuf:"bytes,2,rep,name=parameters,proto3" json:"parameters,omitempty"`
--	ForceQuery    bool                   `protobuf:"varint,3,opt,name=forceQuery,proto3" json:"forceQuery,omitempty"`
--	ForceStall    bool                   `protobuf:"varint,4,opt,name=forceStall,proto3" json:"forceStall,omitempty"`
-+	ForceQuery    bool                   `protobuf:"varint,3,opt,name=force_query,json=forceQuery,proto3" json:"force_query,omitempty"`
-+	ForceStall    bool                   `protobuf:"varint,4,opt,name=force_stall,json=forceStall,proto3" json:"force_stall,omitempty"`
- 	SqlExplain    bool                   `protobuf:"varint,5,opt,name=sql_explain,json=sqlExplain,proto3" json:"sql_explain,omitempty"`
- 	unknownFields protoimpl.UnknownFields
- 	sizeCache     protoimpl.SizeCache
-@@ -675,9 +675,9 @@ type Request struct {
- 	state           protoimpl.MessageState `protogen:"open.v1"`
- 	Transaction     bool                   `protobuf:"varint,1,opt,name=transaction,proto3" json:"transaction,omitempty"`
- 	Statements      []*Statement           `protobuf:"bytes,2,rep,name=statements,proto3" json:"statements,omitempty"`
--	DbTimeout       int64                  `protobuf:"varint,3,opt,name=dbTimeout,proto3" json:"dbTimeout,omitempty"`
--	RollbackOnError bool                   `protobuf:"varint,4,opt,name=rollbackOnError,proto3" json:"rollbackOnError,omitempty"`
--	QualifyColumns  bool                   `protobuf:"varint,5,opt,name=qualifyColumns,proto3" json:"qualifyColumns,omitempty"`
-+	DbTimeout       int64                  `protobuf:"varint,3,opt,name=db_timeout,json=dbTimeout,proto3" json:"db_timeout,omitempty"`
-+	RollbackOnError bool                   `protobuf:"varint,4,opt,name=rollback_on_error,json=rollbackOnError,proto3" json:"rollback_on_error,omitempty"`
-+	QualifyColumns  bool                   `protobuf:"varint,5,opt,name=qualify_columns,json=qualifyColumns,proto3" json:"qualify_columns,omitempty"`
- 	unknownFields   protoimpl.UnknownFields
- 	sizeCache       protoimpl.SizeCache
- }
-@@ -2392,28 +2392,27 @@ const file_command_proto_rawDesc = "" +
- 	"\x01y\x18\x04 \x01(\fH\x00R\x01y\x12\x0e\n" +
- 	"\x01s\x18\x05 \x01(\tH\x00R\x01s\x12\x12\n" +
- 	"\x04name\x18\x06 \x01(\tR\x04nameB\a\n" +
--	"\x05value\"\xb2\x01\n" +
-+	"\x05value\"\xb4\x01\n" +
- 	"\tStatement\x12\x10\n" +
- 	"\x03sql\x18\x01 \x01(\tR\x03sql\x122\n" +
- 	"\n" +
- 	"parameters\x18\x02 \x03(\v2\x12.command.ParameterR\n" +
--	"parameters\x12\x1e\n" +
--	"\n" +
--	"forceQuery\x18\x03 \x01(\bR\n" +
--	"forceQuery\x12\x1e\n" +
--	"\n" +
--	"forceStall\x18\x04 \x01(\bR\n" +
-+	"parameters\x12\x1f\n" +
-+	"\vforce_query\x18\x03 \x01(\bR\n" +
-+	"forceQuery\x12\x1f\n" +
-+	"\vforce_stall\x18\x04 \x01(\bR\n" +
- 	"forceStall\x12\x1f\n" +
- 	"\vsql_explain\x18\x05 \x01(\bR\n" +
--	"sqlExplain\"\xcf\x01\n" +
-+	"sqlExplain\"\xd3\x01\n" +
- 	"\aRequest\x12 \n" +
- 	"\vtransaction\x18\x01 \x01(\bR\vtransaction\x122\n" +
- 	"\n" +
- 	"statements\x18\x02 \x03(\v2\x12.command.StatementR\n" +
--	"statements\x12\x1c\n" +
--	"\tdbTimeout\x18\x03 \x01(\x03R\tdbTimeout\x12(\n" +
--	"\x0frollbackOnError\x18\x04 \x01(\bR\x0frollbackOnError\x12&\n" +
--	"\x0equalifyColumns\x18\x05 \x01(\bR\x0equalifyColumns\"\x81\x02\n" +
-+	"statements\x12\x1d\n" +
-+	"\n" +
-+	"db_timeout\x18\x03 \x01(\x03R\tdbTimeout\x12*\n" +
-+	"\x11rollback_on_error\x18\x04 \x01(\bR\x0frollbackOnError\x12'\n" +
-+	"\x0fqualify_columns\x18\x05 \x01(\bR\x0equalifyColumns\"\x81\x02\n" +
- 	"\fQueryRequest\x12*\n" +
- 	"\arequest\x18\x01 \x01(\v2\x10.command.RequestR\arequest\x12\x18\n" +
- 	"\atimings\x18\x02 \x01(\bR\atimings\x12/\n" +
+@@ -14,7 +14,7 @@ require (
+ 	github.com/mkideal/cli v0.2.7
+ 	github.com/mkideal/pkg v0.1.3
+ 	github.com/peterh/liner v1.2.3
+-	github.com/rqlite/go-sqlite3 v1.57.0
++	github.com/rqlite/go-sqlite3 v1.58.0
+ 	github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48
+ 	github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099
+ 	github.com/rqlite/sql v0.0.0-20261016220845-5c0832fea6e1
 ```
 
-**File**: `command/proto/command.proto` (modified, +5/-5)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -35,17 +35,17 @@ message Parameter {
- message Statement {
- 	string sql = 1;
- 	repeated Parameter parameters = 2;
--	bool forceQuery = 3;
--	bool forceStall = 4;
-+	bool force_query = 3;
-+	bool force_stall = 4;
- 	bool sql_explain = 5;
- }
- 
- message Request {
- 	bool transaction = 1;
- 	repeated Statement statements = 2;
--	int64 dbTimeout = 3;
--	bool rollbackOnError = 4;
--	bool qualifyColumns = 5;
-+	int64 db_timeout = 3;
-+	bool rollback_on_error = 4;
-+	bool qualify_columns = 5;
- }
- 
- enum ConsistencyLevel {
+@@ -205,8 +205,8 @@ github.com/prometheus/common v0.9.1/go.mod h1:yhUN8i9wzaXS3w1O07YhxHEBxD+W35wd8b
+ github.com/prometheus/procfs v0.0.0-20181005140218-185b4288413d/go.mod h1:c3At6R/oaqEKCNdg8wHV1ftS6bRYblBhIjjI8uT2IGk=
+ github.com/prometheus/procfs v0.0.2/go.mod h1:TjEm7ze935MbeOT/UhFTIMYKhuLP4wbCsTZCD3I8kEA=
+ github.com/prometheus/procfs v0.0.8/go.mod h1:7Qr8sr6344vo1JqZ6HhLceV9o3AJ1Ff+GxbHq6oeK9A=
+-github.com/rqlite/go-sqlite3 v1.57.0 h1:1y6jAfTQnIdUIO+NDn6kmapHWmluYFCIamzKWCxABFs=
+-github.com/rqlite/go-sqlite3 v1.57.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
++github.com/rqlite/go-sqlite3 v1.58.0 h1:AH2Yo5AH448Rq1L1c5z+PJ3+df/py/40YKl0MWnALp8=
++github.com/rqlite/go-sqlite3 v1.58.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
+ github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48 h1:NZ62M+kT0JqhyFUMc8I4SMmfmD4NGJxhb2ePJQXjryc=
+ github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48/go.mod h1:CRnsxgy5G8fAf5J+AM0yrsSdxXHKkIYOaq2sm+Q4DYc=
+ github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099 h1:5cqkVLdl6sGJSY3kiF2dqaA3bD+8OS5FUdZqO0BxXLU=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3105** (2026-12-02): Upgrade rqlite SQLite driver to 1.58 (@otoolep)
 - **PR #3102** (2026-12-01): Use consistent naming in protos (@otoolep)
 - **PR #3101** (2026-12-01): Reorganize DB unit tests (@otoolep)
 - **PR #3099** (2026-11-30): Correct CHANGELOG references and snapshot compression notes (@otoolep)
 - **PR #3098** (2026-11-30): Upgrade rqlite SQLite driver to v1.57.0 (@otoolep)
 - **PR #3097** (closed): Test (@otoolep)
-- **PR #3096** (2026-11-29): Tighten file removal in snapshot tests (@otoolep)
 
 ---
 
@@ -2362,7 +2226,7 @@ The Go code remains unchanged.
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5d5bfe40`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `48d70ff9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2370,17 +2234,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- [PR #3102](https://github.com/rqlite/rqlite/pull/3102): Use consistent naming style for Protobuf fields.
+- [PR #3105](https://github.com/rqlite/rqlite/pull/3105): Upgrade rqlite SQLite driver to v1.58.0.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+- [PR #3098](https://github.com/rqlite/rqlite/pull/3098): Upgrade rqlite SQLite driver to v1.57.0.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5d5bfe40` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `48d70ff9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -15447,3 +15447,4 @@
 | `CYCLE-20261202-4FWR` | `2026-12-02T20:07:03.819Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11814` | Yes (`e7d8c2f7...`) |
 | `CYCLE-20261202-GX8M` | `2026-12-02T20:16:46.150Z` | `Checkmarx/kics` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11833` | Yes (`ddd4fe22...`) |
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T20:17:19.576Z` | `checkmarx-kics` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-6B831FB8` [Domain H] | Yes (`9e1e3259...`) |
+| `CYCLE-20261202-UJJN` | `2026-12-02T20:27:21.587Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`334a6e8c...`) |

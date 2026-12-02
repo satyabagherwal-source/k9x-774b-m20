@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T20:16:46.161Z",
-  "total_cycles_completed": 14638,
-  "total_learnings_persisted": 14638,
-  "total_rules_promoted": 12821,
+  "last_updated": "2026-12-02T20:27:21.598Z",
+  "total_cycles_completed": 14639,
+  "total_learnings_persisted": 14639,
+  "total_rules_promoted": 12822,
   "history": [
-    {
-      "timestamp": "2026-12-02T04:24:07.301Z",
-      "repository": "fabio-rovai/open-ontologies",
-      "learningId": "learn-github-fabio-rovai-open-ontologies",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T04:24:09.736Z",
       "repository": "projectdiscovery/nuclei",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-02T20:16:46.161Z",
       "repository": "Checkmarx/kics",
       "learningId": "learn-github-checkmarx-kics",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T20:27:21.598Z",
+      "repository": "rqlite/rqlite",
+      "learningId": "learn-github-rqlite-rqlite",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
