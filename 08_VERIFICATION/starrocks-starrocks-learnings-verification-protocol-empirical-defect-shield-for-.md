@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T00:57:16.367Z",
+  "timestamp": "2026-12-02T21:30:48.157Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-starrocks-starrocks-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [starrocks-starrocks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T00:57:16.367Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T21:30:48.157Z`  
 > **Learning ID**: `LEARN-EVO-starrocks-starrocks-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `f2f07521`  
+> **Source Version**: `075c97de`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T00:56:42.788Z  
+> **Timestamp**: 2026-12-02T21:30:40.775Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T00:56:42.783Z  
+> **Harvest Timestamp**: 2026-12-02T21:30:40.767Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12305 stars
+- **Stars / Engagement**: 12307 stars
 
 ---
 
@@ -1843,599 +1843,855 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b2b3ca5` (2026-12-01)
-**Commit Message**: [BugFix] Release the routine load job lock when a transaction state change does not complete (#85169)
+### Incident Patch 1: `23af3785` (2026-12-02)
+**Commit Message**: [Enhancement] Add the building blocks of the coordinated execution mode for Kafka routine load (#85172)
 
+Signed-off-by: meegoo <[REDACTED_EMAIL]>
 Co-authored-by: mervinsr <[REDACTED_EMAIL]>
+Co-authored-by: meegoo <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/load/routineload/RoutineLoadJob.java` (modified, +11/-1)
+**File**: `docs/en/administration/configuration/FE_parameters/user_query_loading.md` (modified, +9/-0)
 ```diff
-@@ -1148,7 +1148,7 @@ public void beforeCommitted(TransactionState txnState) throws TransactionExcepti
-      */
-     private void executeBeforeCheck(TransactionState txnState, TransactionStatus transactionStatus)
-             throws TransactionException {
--        // this lock will be released in afterCommitted/afterAborted function if no exception thrown
-+        // this lock will be released in afterCommitted, afterAborted or onStateTransformAbandoned if no exception thrown
-         writeLock();
+@@ -1495,6 +1495,15 @@ Starting from version 3.3.0, the system defaults to refreshing one partition at
+ - Description: Number of daily partitions to keep in the internal `_statistics_.rejected_records` system table. The value is passed to `TableKeeper` (clamped to a minimum of 1) and reconciled into the target table's `partition_live_number` property on every keeper tick. Adjust this value when you need rejected row history beyond the default week (for audit or longer replay windows) or when storage budgets are tight. The value only affects new daily partitions and the keeper's TTL reconciliation; it does not retroactively restore already-dropped partitions.
+ - Introduced in: -
  
-         // task already pass the checker
-@@ -1398,6 +1398,16 @@ public void afterAborted(TransactionState txnState, String txnStatusChangeReason
++### `routine_load_max_backoff_interval_second`
++
++- Default: 60
++- Type: Long
++- Unit: Seconds
++- Is mutable: Yes
++- Description: The upper bound of the wait before a Routine Load job in `coordinated` mode retries after consecutive failed rounds. The wait doubles from 1 second with each failure, and is reset when a round succeeds. While the failed rounds all ran out of time, for example while the object storage is slow, the wait is at most 1 second or the job's `max_consume_duration`, whichever is longer, and each such round halves how long the rounds after it consume, until rounds succeed again. The next round starts after this wait or the job's `load_interval`, whichever is longer.
++- Introduced in: -
++
+ ### `routine_load_task_consume_second`
+ 
+ - Default: 15
+```
+
+**File**: `docs/en/administration/management/monitoring/metric_details/q-r.md` (modified, +13/-1)
+```diff
+@@ -201,10 +201,22 @@ products: [oss, enterprise, cloud, anywhere]
+ - Unit: Count
+ - Description: Number of blocks in the result buffer.
+ 
++## `routine_load_round_backoffs`
++
++- Unit: Count
++- Type: Counter
++- Description: Total number of failed rounds of Routine Load jobs in the `coordinated` execution mode that wait for a backoff before they retry. FE metric.
++
++## `routine_load_rounds`
++
++- Unit: Count
++- Type: Counter
++- Description: Total number of rounds (tasks) of Routine Load jobs that started, by the way they ran. Label `execution_path`: `coordinated` or `classic`. Its rate is the round frequency of the cluster. FE metric.
++
+ ## `routine_load_task_count`
+ 
+ - Unit: Count
+-- Description: Number of currently running Routine Load tasks.
++- Description: Number of Routine Load tasks that are queued or running on the BE. In the `coordinated` execution mode, each instance of a round on the BE counts as one task until it finishes consuming from Kafka.
+ 
+ ## `rowset_count_generated_and_in_use`
+ 
+```
+
+**File**: `docs/ja/administration/configuration/FE_parameters/user_query_loading.md` (modified, +9/-0)
+```diff
+@@ -1467,6 +1467,15 @@ ADMIN SET FRONTEND CONFIG ("key" = "value");
+ - 説明：内部システムテーブル `_statistics_.rejected_records` に保持する日次パーティション数。値は `TableKeeper` に渡され（最小 1 にクランプされます）、各 keeper ティックでターゲットテーブルの `partition_live_number` プロパティに反映されます。拒否された行の履歴をデフォルトの 1 週間より長く保持したい場合（監査または長めの再取り込みウィンドウ用）や、ストレージ予算が厳しい場合にこの値を調整します。この値は新しい日次パーティションと keeper の TTL 調整にのみ影響し、すでに削除されたパーティションを復元することはありません。
+ - 導入時期：-
+ 
++### `routine_load_max_backoff_interval_second`
++
++- デフォルト：60
++- タイプ：Long
++- 単位：Seconds
++- 変更可能：Yes
++- 説明：`coordinated` モードのルーチンロードジョブが連続してラウンドに失敗した後、再試行までの待機時間の上限。待機時間は 1 秒から失敗ごとに倍になり、ラウンドが成功するとリセットされます。失敗したラウンドがすべてタイムアウトである間（オブジェクトストレージが遅いときなど）は、待機時間は 1 秒とジョブの `max_consume_duration` のうち長いほう以下になり、タイムアウトしたラウンドごとに以降のラウンドの消費時間が半分になります。これはラウンドが再び成功するまで続きます。次のラウンドは、この待機時間とジョブの `load_interval` のうち長いほうが経過した後に開始されます。
++- 導入時期：-
++
+ ### `routine_load_task_consume_second`
+ 
+ - デフォルト：15
+```
+
+**File**: `docs/ja/administration/management/monitoring/metric_details/q-r.md` (modified, +13/-1)
+```diff
+@@ -159,10 +159,22 @@ products: [oss, enterprise, cloud, anywhere]
+ - 単位: カウント
+ - 説明: 結果バッファ内のブロック数。
+ 
++## `routine_load_round_backoffs`
++
++- 単位: カウント
++- タイプ: Counter
++- 説明: `coordinated` 実行モードのルーチンロードジョブで、失敗後にバックオフを待ってから再試行したラウンドの累計数。FE メトリクス。
++
++## `routine_load_rounds`
++
++- 単位: カウント
++- タイプ: Counter
++- 説明: 開始したルーチンロードジョブのラウンド（タスク）の累計数。実際の実行方法ごとに集計されます。ラベル `execution_path`: `coordinated` または `classic`。増加率はクラスターのラウンド頻度です。FE メトリクス。
++
+ ## `routine_load_task_count`
+ 
+ - 単位: カウント
+-- 説明: 現在実行中のルーチンロードタスクの数。
++- 説明: BE 上でキュー待ちまたは実行中のルーチンロードタスクの数。`coordinated` 実行モードでは、BE 上のラウンドの各インスタンスが、Kafka からの消費を終えるまで 1 つのタスクとして数えられます。
+ 
+ ## `rowset_count_generated_and_in_use`
+ 
+```
+
+**File**: `docs/zh/administration/configuration/FE_parameters/user_query_loading.md` (modified, +9/-0)
+```diff
+@@ -1494,6 +1494,15 @@ ADMIN SET FRONTEND CONFIG ("key" = "value");
+ - 描述: 内部系统表 `_statistics_.rejected_records` 保留的每日分区数。该值会被传递给 `TableKeeper`（下限为 1），并在每次 keeper 调度时被反写到目标表的 `partition_live_number` 属性。当需要将拒绝行历史保留更久（用于审计或更长时间窗口的回放）或存储预算紧张时，可调整此值。该值只影响新建的每日分区及 keeper 的 TTL 对齐，不会使已被清理的分区恢复。
+ - 引入版本: -
+ 
++### `routine_load_max_backoff_interval_second`
++
++- 默认值: 60
++- 类型: Long
++- 单位: 秒
++- 是否可变: Yes
++- 描述: `coordinated` 方式的 Routine Load 作业连续多轮失败后，重试前等待时间的上限。等待时间从 1 秒起随每次失败翻倍，任一轮成功后重新计算。如果失败的轮次都是超时（例如对象存储变慢时），等待时间不超过 1 秒和作业的 `max_consume_duration` 中较长的一个，并且每个超时的轮次会让之后轮次的消费时间减半，直到再有轮次成功。下一轮在这个等待时间和作业的 `load_interval` 中较长的一个过去之后开始。
++- 引入版本: -
++
+ ### `routine_load_task_consume_second`
+ 
+ - 默认值: 15
+```
+
+**File**: `docs/zh/administration/management/monitoring/metric_details/q-r.md` (modified, +13/-1)
+```diff
+@@ -201,10 +201,22 @@ products: [oss, enterprise, cloud, anywhere]
+ - 单位：计数
+ - 描述：结果缓冲区中的块数量。
+ 
++## `routine_load_round_backoffs`
++
++- 单位：计数
++- 类型：Counter
++- 描述：`coordinated` 执行方式的 Routine Load 作业中，失败后等待退避再重试的轮数累计值。FE 指标。
++
++## `routine_load_rounds`
++
++- 单位：计数
++- 类型：Counter
++- 描述：Routine Load 作业已开始的轮（任务）数累计值，按实际执行方式区分。标签 `execution_path`：`coordinated` 或 `classic`。其增长速率即集群的轮次频率。FE 指标。
++
+ ## `routine_load_task_count`
+ 
+ - 单位：计数
+-- 描述：当前正在运行的Routine Load任务数量。
++- 描述：BE 上排队或正在运行的 Routine Load 任务数量。`coordinated` 执行方式下，一轮中在该 BE 上的每个实例在完成 Kafka 消费之前计为一个任务。
+ 
+ ## `rowset_count_generated_and_in_use`
+ 
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/common/Config.java` (modified, +10/-0)
+```diff
+@@ -2545,6 +2545,16 @@ public class Config extends ConfigBase {
+     @ConfField(mutable = true)
+     public static long routine_load_task_timeout_second = 60;
+ 
++    /**
++     * The upper bound of the retry wait of a coordinated routine load job after consecutive failed rounds. The wait
++     * doubles from 1s with each failure. While the failed rounds all ran out of time, the wait stays within the job's
++     * max_consume_duration, or 1s if that is shorter. The next round starts after this wait or the job's load_interval,
++     * whichever is longer.
++     */
++    @ConfField(mutable = true, comment = "The upper bound of the retry wait of a coordinated routine load job " +
++            "after consecutive failed rounds")
++    public static long routine_load_max_backoff_interval_second = 60;
++
+     /**
+      * kafka util request timeout
+      */
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/common/util/KafkaUtil.java` (modified, +81/-1)
+```diff
+@@ -42,6 +42,7 @@
+ import com.starrocks.common.LoadException;
+ import com.starrocks.common.StarRocksException;
+ import com.starrocks.common.util.concurrent.lock.BlockingCallValidator;
++import com.starrocks.proto.PKafkaCommitOffsetProxyRequest;
+ import com.starrocks.proto.PKafkaLoadInfo;
+ import com.starrocks.proto.PKafkaMetaProxyRequest;
+ import com.starrocks.proto.PKafkaOffsetBatchProxyRequest;
+@@ -69,6 +70,7 @@
+ import java.util.Map;
+ import java.util.concurrent.Future;
+ import java.util.concurrent.TimeUnit;
++import java.util.function.Predicate;
+ 
+ public class KafkaUtil {
+     private static final Logger LOG = LogManager.getLogger(KafkaUtil.class);
+@@ -101,6 +103,18 @@ public static List<PKafkaOffsetProxyResult> getBatchOffsets(List<PKafkaOffsetPro
+         return PROXY_API.getBatchOffsets(requests);
+     }
+ 
++    /**
++     * Commits consumer group offsets through the node {@code nodeId}, whose consumer pool most likely holds a
++     * consumer of the job; another alive node does it when that one is not alive. Only a node whose heartbeat says it
++     * consumes Kafka scan ranges does it: a node of an older version does not know the request and answers OK without
++     * committing. {@code offsets} maps a partition to its last consumed offset.
++     */
++    public static void commitOffsets(String brokerList, String topic, ImmutableMap<String, String> properties,
++                                     Map<Integer, Long> offsets, long nodeId, ComputeResource computeResource)
++            throws StarRocksException {
++        PROXY_API.commitOffsets(brokerList, topic, properties, offsets, nodeId, computeResource);
++    }
++
+     public static PKafkaLoadInfo genPKafkaLoadInfo(String brokerList, String topic,
+                                                    ImmutableMap<String, String> properties,
+                                                    ComputeResource computeResource) {
+@@ -194,7 +208,62 @@ public List<PKafkaOffsetProxyResult> getBatchOffsets(List<PKafkaOffsetProxyReque
+             return result.kafkaOffsetBatchResult.results;
+         }
+ 
++        public void commitOffsets(String brokerList, String topic, ImmutableMap<String, String> properties,
++                                  Map<Integer, Long> offsets, long nodeId, ComputeResource computeResource)
++                throws StarRocksException {
++            PKafkaCommitOffsetProxyRequest commitRequest = new PKafkaCommitOffsetProxyRequest();
++            commitRequest.kafkaInfo = genPKafkaLoadInfo(brokerList, topic, properties, computeResource);
++            commitRequest.partitionIds = new ArrayList<>(offsets.keySet());
++            commitRequest.offsets = new ArrayList<>();
++            for (int partitionId : commitRequest.partitionIds) {
++                commitRequest.offsets.add(offsets.get(partitionId));
++            }
++            PProxyRequest request = new PProxyRequest();
++            request.kafkaCommitOffsetRequest = commitRequest;
++
++            ComputeNode node = GlobalStateMgr.getCurrentState().getNodeMgr().getClusterInfo()
++                    .getBackendOrComputeNode(nodeId);
++            if (!canCommitOffsets(node)) {
++                sendProxyRequest(request, ProxyAPI::canCommitOffsets);
++                return;
++            }
++            BlockingCallValidator.validateNotUnderLock("kafka");
++            TNetworkAddress address = new TNetworkAddress(node.getHost(), node.getBrpcPort());
++            long kafkaTimeoutSecond = Config.routine_load_kafka_timeout_second;
++            try {
++                request.timeout = kafkaTimeoutSecond;
++                PProxyResult result = BackendServiceClient.getInstance().getInfo(address, request)
++                        .get(kafkaTimeoutSecond, TimeUnit.SECONDS);
++                TStatusCode code = TStatusCode.findByValue(result.status.statusCode);
++                if (code != TStatusCode.OK) {
++                    throw new LoadException(String.format("Failed to commit kafka offsets in BE %s, err: %s",
++                            address, StringUtils.join(result.status.errorMsgs, ",")));
++                }
++            } catch (InterruptedException e) {
++                Thread.currentThread().interrupt();
++                throw new LoadException("Got interrupted when committing kafka offsets in BE " + address);
++            } catch (LoadException e) {
++                throw e;
++            } catch (Exception e) {
++                throw new LoadException(String.format("Failed to commit kafka offsets in BE %s, err: %s",
++                        address, e.getMessage()));
++            }
++        }
++
++        // whether the node commits consumer group offsets: alive, and of a version that consumes Kafka scan ranges,
++        // which came with the commit request
++        private static boolean canCommitOffsets(ComputeNode node) {
++            return node != null && node.isAlive() && node.isKafkaScanRangeSupported();
++        }
++
+         private PProxyResult sendProxyRequest(PProxyReques
+```
+
+---
+
+### Incident Patch 2: `6d3527fb` (2026-12-02)
+**Commit Message**: [BugFix] Make the LoadMgr label lists safe for INSERT registration without the write lock (#85176)
+
+Signed-off-by: meegoo <[REDACTED_EMAIL]>
+Co-authored-by: mervinsr <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: meegoo <[REDACTED_EMAIL]>
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/loadv2/LoadMgr.java` (modified, +40/-30)
+```diff
+@@ -96,6 +96,7 @@
+ import java.util.Set;
+ import java.util.TreeSet;
+ import java.util.concurrent.ConcurrentHashMap;
++import java.util.concurrent.CopyOnWriteArrayList;
+ import java.util.concurrent.locks.ReentrantReadWriteLock;
+ import java.util.stream.Collectors;
+ 
+@@ -208,16 +209,25 @@ private void createLoadJob(LoadJob loadJob) {
+     }
+ 
+     protected void addLoadJob(LoadJob loadJob) {
+-        idToLoadJob.put(loadJob.getId(), loadJob);
+-        long dbId = loadJob.getDbId();
+-        if (!dbIdToLabelToLoadJobs.containsKey(dbId)) {
+-            dbIdToLabelToLoadJobs.put(loadJob.getDbId(), new ConcurrentHashMap<>());
+-        }
+-        Map<String, List<LoadJob>> labelToLoadJobs = dbIdToLabelToLoadJobs.get(dbId);
+-        if (!labelToLoadJobs.containsKey(loadJob.getLabel())) {
+-            labelToLoadJobs.put(loadJob.getLabel(), new ArrayList<>());
+-        }
+-        labelToLoadJobs.get(loadJob.getLabel()).add(loadJob);
++        addLoadJobs(loadJob.getDbId(), loadJob.getLabel(), List.of(loadJob));
++    }
++
++    // Adds jobs that all have this database and label. INSERT registration and journal replay get here without the
++    // write lock, while readers scan the lists under the read lock. Every change to a database's labels runs inside
++    // compute on its entry, and the lists are copy-on-write, so a scan works on a snapshot of each list.
++    private void addLoadJobs(long dbId, String label, List<LoadJob> loadJobs) {
++        dbIdToLabelToLoadJobs.compute(dbId, (id, labelToLoadJobs) -> {
++            // The jobs go into idToLoadJob first, inside this compute, so a scan that lists a job under its label also
++            // finds it by its id. The cleanup finds the jobs to remove in idToLoadJob and removes their label entries
++            // in a computeIfPresent on this database, which waits for this compute, so no label entry stays behind.
++            for (LoadJob loadJob : loadJobs) {
++                idToLoadJob.put(loadJob.getId(), loadJob);
++            }
++            Map<String, List<LoadJob>> labels = labelToLoadJobs != null ? labelToLoadJobs : new ConcurrentHashMap<>();
++            // one copy of the label's list for all the jobs
++            labels.computeIfAbsent(label, k -> new CopyOnWriteArrayList<>()).addAll(loadJobs);
++            return labels;
++        });
+     }
+ 
+     public void recordFinishedOrCancelledLoadJob(long jobId, EtlJobType jobType, String failMsg, String trackingUrl)
+@@ -399,20 +409,17 @@ private void unprotectedRemoveJobReleatedMeta(LoadJob job) {
+         // 1. remove from idToLoadJob
+         idToLoadJob.remove(job.getId());
+ 
+-        // 2. remove from dbIdToLabelToLoadJobs
+-        Map<String, List<LoadJob>> labelToLoadJobs = dbIdToLabelToLoadJobs.get(dbId);
+-        if (labelToLoadJobs != null) {
++        // 2. remove from dbIdToLabelToLoadJobs, atomically with addLoadJob on this database's entry
++        dbIdToLabelToLoadJobs.computeIfPresent(dbId, (id, labelToLoadJobs) -> {
+             List<LoadJob> sameLabelJobs = labelToLoadJobs.get(label);
+             if (sameLabelJobs != null) {
+                 sameLabelJobs.remove(job);
+                 if (sameLabelJobs.isEmpty()) {
+                     labelToLoadJobs.remove(label);
+                 }
+             }
+-            if (labelToLoadJobs.isEmpty()) {
+-                dbIdToLabelToLoadJobs.remove(dbId);
+-            }
+-        }
++            return labelToLoadJobs.isEmpty() ? null : labelToLoadJobs;
++        });
+         // 3. remove spark launcher log
+         if (job instanceof SparkLoadJob) {
+             ((SparkLoadJob) job).clearSparkLauncherLog();
+@@ -891,15 +898,21 @@ public void updateJobPrgress(Long jobId, TReportExecStatusParams params) {
+     public void loadLoadJobsV2JsonFormat(SRMetaBlockReader reader)
+             throws IOException, SRMetaBlockException, SRMetaBlockEOFException {
+         long now = System.currentTimeMillis();
++        // Adding a job copies its label's list, so the jobs of each label are collected first, in image order, and go
++        // into the list together.
++        Map<Long, Map<String, List<LoadJob>>> dbIdToLabelToImageJobs = new HashMap<>();
+         reader.readCollection(LoadJob.class, loadJob -> {
+             // discard expired job right away
+             if (isJobExpired(loadJob, now)) {
+                 LOG.info("discard expired job: {}", loadJob);
+                 return;
+             }
+ 
+-            putLoadJob(loadJob);
++            dbIdToLabelToImageJobs.computeIfAbsent(loadJob.getDbId(), k -> new HashMap<>())
++                    .computeIfAbsent(loadJob.getLabel(), k -> new ArrayList<>()).add(loadJob);
+         });
++        dbIdToLabelToImageJobs.forEach((dbId, labelToJobs) -> labelToJobs.forEach(
++                (label, jobs) -> putLoadJobs(dbId, label, jobs)));
+     }
+ 
+     public Map<Long, WarehouseLoadStatusInfo> getWarehouseLoadInfo() {
+@@ -911,18 +924,15 @@ public Map<Long, WarehouseLoadStatusInfo> getWarehouseLoadInfo() {
          }
      }
  
-+    // the transaction gave up the change that beforeCommitted or beforeAborted locked the job for, or the job was
-+    // stopped and left the callback registry meanwhile, so neither afterCommitted nor afterAborted will run to release
-+    // the lock
-+    @Override
-+    public void onStateTransformAbandoned(TransactionState txnState, TransactionStatus targetStatus) {
-+        // this lock is locked in executeBeforeCheck function
-+        writeUnlock();
-+        LOG.debug("unlock write lock of routine load job after abandoned change to {}: {}", targetStatus, id);
+-    pr
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/load/loadv2/LoadMgrTest.java` (modified, +422/-0)
+```diff
+@@ -39,8 +39,10 @@
+ import com.starrocks.common.Config;
+ import com.starrocks.common.MetaNotFoundException;
+ import com.starrocks.common.jmockit.Deencapsulation;
++import com.starrocks.persist.metablock.SRMetaBlockID;
+ import com.starrocks.persist.metablock.SRMetaBlockReader;
+ import com.starrocks.persist.metablock.SRMetaBlockReaderV2;
++import com.starrocks.persist.metablock.SRMetaBlockWriter;
+ import com.starrocks.server.GlobalStateMgr;
+ import com.starrocks.server.WarehouseManager;
+ import com.starrocks.sql.ast.BrokerDesc;
+@@ -52,10 +54,26 @@
+ import org.junit.jupiter.api.Test;
+ 
+ import java.io.File;
++import java.lang.management.ManagementFactory;
++import java.lang.management.ThreadInfo;
++import java.lang.management.ThreadMXBean;
++import java.util.ArrayList;
++import java.util.Arrays;
++import java.util.Collection;
+ import java.util.HashMap;
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
++import java.util.concurrent.ConcurrentHashMap;
++import java.util.concurrent.CopyOnWriteArrayList;
++import java.util.concurrent.CyclicBarrier;
++import java.util.concurrent.ExecutorService;
++import java.util.concurrent.Executors;
++import java.util.concurrent.Future;
++import java.util.concurrent.FutureTask;
++import java.util.concurrent.TimeUnit;
++import java.util.concurrent.locks.LockSupport;
++import java.util.stream.Collectors;
+ 
+ public class LoadMgrTest {
+     private LoadMgr loadManager;
+@@ -502,4 +520,408 @@ public void testRemoveLoadJobsByDb(@Mocked GlobalStateMgr globalStateMgr,
+         Assertions.assertFalse(dbIdToLabelToLoadJobs.containsKey(dbId2));
+         Assertions.assertEquals(0, dbIdToLabelToLoadJobs.size());
+     }
++
++    @Test
++    public void testGetLoadJobsWhileItsLabelGetsAnotherJob() {
++        LoadMgr loadMgr = new LoadMgr(null);
++        loadMgr.addLoadJob(newInsertLoadJob(1L, 100L, "same_label"));
++
++        assertScanSurvivesRegistrationToItsLabel(loadMgr, 100L, "same_label");
++    }
++
++    @Test
++    public void testGetLoadJobsFromImageWhileItsLabelGetsAnotherJob(@Mocked GlobalStateMgr globalStateMgr)
++            throws Exception {
++        LoadMgr source = new LoadMgr(new LoadJobScheduler());
++        LoadJob job = new InsertLoadJob("same_label", 100L, 1L, System.currentTimeMillis(), "", "", null);
++        job.id = 1L;
++        // an unfinished job is saved whatever label_keep_max_second is
++        job.state = JobState.LOADING;
++        source.addLoadJob(job);
++
++        LoadMgr loaded = deserializeFromFile(serializeToFile(source));
++        // the label's list is the one that loading the image made
++        assertJobIds(List.of(1L), loaded.getLoadJobsByDb(100L, "same_label", true));
++
++        assertScanSurvivesRegistrationToItsLabel(loaded, 100L, "same_label");
++    }
++
++    // Adds a job to the label while getLoadJobs is scanning that label's list, as an INSERT that registers without the
++    // write lock does. The label has job 1 only. The scan returns what the list held when it reached it.
++    private static void assertScanSurvivesRegistrationToItsLabel(LoadMgr loadMgr, long dbId, String label) {
++        LabelReadHookJob scanned = new LabelReadHookJob(1001L, dbId, label);
++        LoadJob registered = newInsertLoadJob(1002L, dbId, label);
++        loadMgr.addLoadJob(scanned);
++        scanned.runAtLabelRead(1, () -> loadMgr.addLoadJob(registered));
++
++        assertJobIds(List.of(1L, 1001L), loadMgr.getLoadJobs(label));
++        Assertions.assertTrue(scanned.ran());
++        assertJobIds(List.of(1L, 1001L, 1002L), loadMgr.getLoadJobs(label));
++    }
++
++    @Test
++    public void testAddLoadJobWhileLastJobOfItsDatabaseIsRemovedAtFirstLabelRead() {
++        // addLoadJob reads the label at least once, so this removal runs
++        Assertions.assertTrue(addWhileLastOtherJobOfLabelIsRemoved(1));
++    }
++
++    @Test
++    public void testAddLoadJobWhileLastJobOfItsLabelIsRemovedAtSecondLabelRead() {
++        // The old addLoadJob read the label again between checking that the label had a list and getting the list, and
++        // the removal there made it throw NullPointerException. addLoadJob now reads the label once, so the removal does
++        // not run.
++        addWhileLastOtherJobOfLabelIsRemoved(2);
++    }
++
++    // Removes the label's only other job at the given read of the label by addLoadJob, which drops the label and the
++    // database from dbIdToLabelToLoadJobs while the job is being added. Both indexes then hold the added job, and the
++    // other job only if the removal did not run. Returns whether the removal ran.
++    private static boolean addWhileLastOtherJobOfLabelIsRemoved(int labelRead) {
++        LoadMgr loadMgr = new LoadMgr(null);
++        LoadJob finished = newInsertLoadJob(1L, 100L, "reused_label");
++        finished.state = JobState.FINISHED;
++        loadMgr.addLoadJob(finished);
++
++        LabelReadHookJob added = new LabelReadHookJob(2L, 100L, "reused_label");
++        added.runAtLabelRead(labelRead, () -> removeLoadJob(loadMgr, finishe
+```
+
+---
+
+### Incident Patch 3: `3d74ea12` (2026-12-02)
+**Commit Message**: [BugFix] Fetch Hive partition column stats in batches and keep cached stats on failure (#85287)
+
+Signed-off-by: tqqq <[REDACTED_EMAIL]>
+Co-authored-by: tqqq <[REDACTED_EMAIL]>
+
+**File**: `docs/en/administration/configuration/FE_parameters/shared_lake_other.md` (modified, +18/-0)
+```diff
+@@ -1380,6 +1380,24 @@ Use `ADMIN SET FRONTEND CONFIG` for dynamic changes; you do not need to edit eac
+ - Description: The amount of time after which a connection to a Hive metastore times out.
+ - Introduced in: -
+ 
++### `hive_partition_stats_rpc_batch_size`
++
++- Default: 100
++- Type: Int
++- Unit: -
++- Is mutable: Yes
++- Description: The maximum number of partitions in one partition column statistics request to the Hive metastore. A request for many partitions can be slow, for example when the metastore is backed by AWS Glue, which serves it one partition at a time, and a request that times out returns nothing. StarRocks therefore fetches the partition column statistics in batches of this size.
++- Introduced in: -
++
++### `hive_partition_stats_rpc_max_split_depth`
++
++- Default: 3
++- Type: Int
++- Unit: -
++- Is mutable: Yes
++- Description: The number of times a batch of the partition column statistics request is split in half and retried after it fails with a transport error, such as a read timeout. Only the failed batch is retried. If the batch still fails, StarRocks stops fetching the remaining batches of the request, and the partitions that were not fetched have no column statistics; a background refresh keeps their cached column statistics. `0` disables the retry.
++- Introduced in: -
++
+ ### `jdbc_connection_idle_timeout_ms`
+ 
+ - Default: 600000
+```
+
+**File**: `docs/ja/administration/configuration/FE_parameters/shared_lake_other.md` (modified, +18/-0)
+```diff
+@@ -1420,6 +1420,24 @@ replication 移行では、`lake_compaction_max_tasks = 0` を維持したまま
+ - 説明：Hive メタストアへの接続がタイムアウトするまでの時間。
+ - 導入時期：-
+ 
++### `hive_partition_stats_rpc_batch_size`
++
++- デフォルト：100
++- タイプ：Int
++- 単位：-
++- 変更可能：Yes
++- 説明：Hive メタストアにパーティション列統計情報を要求する際、1 回のリクエストに含めるパーティションの最大数。多数のパーティションを含むリクエストは遅くなることがあり（例えば AWS Glue はパーティションを 1 つずつ処理します）、タイムアウトしたリクエストは何も返しません。そのため StarRocks はこのサイズごとにパーティション列統計情報を分割して取得します。
++- 導入時期：-
++
++### `hive_partition_stats_rpc_max_split_depth`
++
++- デフォルト：3
++- タイプ：Int
++- 単位：-
++- 変更可能：Yes
++- 説明：パーティション列統計情報リクエストのバッチが転送エラー（読み取りタイムアウトなど）で失敗した後、そのバッチを半分に分割して再試行する最大回数。再試行されるのは失敗したバッチのみです。それでも失敗した場合、StarRocks はそのリクエストの残りのバッチを取得せず、取得できなかったパーティションには列統計情報がありません。バックグラウンド更新では、それらのパーティションのキャッシュ済み列統計情報が保持されます。`0` を指定すると再試行しません。
++- 導入時期：-
++
+ ### `jdbc_connection_idle_timeout_ms`
+ 
+ - デフォルト：600000
+```
+
+**File**: `docs/zh/administration/configuration/FE_parameters/shared_lake_other.md` (modified, +18/-0)
+```diff
+@@ -1416,6 +1416,24 @@ ADMIN SET FRONTEND CONFIG ("key" = "value");
+ - 描述: 连接 Hive metastore 的超时时长。
+ - 引入版本: -
+ 
++### `hive_partition_stats_rpc_batch_size`
++
++- 默认值: 100
++- 类型: Int
++- 单位: -
++- 是否可变: Yes
++- 描述: 向 Hive metastore 请求分区列统计信息时，单次请求包含的最大分区数。一次请求的分区过多时可能很慢（例如 AWS Glue 会逐个分区处理），而超时的请求不会返回任何结果。因此 StarRocks 按该大小分批获取分区列统计信息。
++- 引入版本: -
++
++### `hive_partition_stats_rpc_max_split_depth`
++
++- 默认值: 3
++- 类型: Int
++- 单位: -
++- 是否可变: Yes
++- 描述: 分区列统计信息请求中的某一批因传输错误（例如读超时）失败后，将其对半拆分并重试的最大次数。只重试失败的那一批。如果仍然失败，StarRocks 不再获取该请求剩余的批次，未获取到的分区没有列统计信息；后台刷新时会保留这些分区已缓存的列统计信息。设置为 `0` 表示不重试。
++- 引入版本: -
++
+ ### `jdbc_connection_idle_timeout_ms`
+ 
+ - 默认值: 600000
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/common/Config.java` (modified, +9/-0)
+```diff
+@@ -3654,6 +3654,15 @@ public class Config extends ConfigBase {
+     @ConfField(mutable = true)
+     public static boolean enable_refresh_hive_partitions_statistics = true;
+ 
++    @ConfField(mutable = true, comment = "Max number of partitions in one partition column statistics request " +
++            "to the hive metastore. A request for many partitions can be slow (e.g. AWS Glue serves it one " +
++            "partition at a time) and time out as a whole, so the partitions are fetched in batches of this size.")
++    public static int hive_partition_stats_rpc_batch_size = 100;
++
++    @ConfField(mutable = true, comment = "How many times a partition column statistics batch that fails with a " +
++            "transport error (e.g. a read timeout) is split in half and retried. 0 disables the retry.")
++    public static int hive_partition_stats_rpc_max_split_depth = 3;
++
+     /**
+      * Enable reuse spark column statistics.
+      */
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/connector/hive/CachingHiveMetastore.java` (modified, +32/-2)
+```diff
+@@ -649,7 +649,7 @@ private void refreshPartitionStatisticsAsync(DatabaseTableName databaseTableName
+                         i, Math.min(i + Config.max_hive_partitions_per_rpc, presentPartitionStatistics.size()));
+                 Map<HivePartitionName, HivePartitionStats> updatedPartitionStats =
+                         loadPartitionsStatistics(partsToFetch);
+-                partitionStatsCache.synchronous().putAll(updatedPartitionStats);
++                putReloadedPartitionStatistics(updatedPartitionStats);
+             }
+         }, partitionStatsCacheExecutor).whenComplete((ignored, throwable) -> {
+             refreshingPartitionStatsTables.remove(databaseTableName);
+@@ -659,6 +659,36 @@ private void refreshPartitionStatisticsAsync(DatabaseTableName databaseTableName
+         });
+     }
+ 
++    /**
++     * Puts reloaded partition statistics into the cache. When the column statistics of a partition could not be
++     * fetched, its cached column statistics are kept (with the reloaded common statistics), so a failed refresh
++     * does not replace good statistics with empty ones. The partition is fetched again on the next refresh.
++     */
++    private void putReloadedPartitionStatistics(Map<HivePartitionName, HivePartitionStats> reloaded) {
++        Map<HivePartitionName, HivePartitionStats> toPut = Maps.newHashMapWithExpectedSize(reloaded.size());
++        int keptCount = 0;
++        for (Map.Entry<HivePartitionName, HivePartitionStats> entry : reloaded.entrySet()) {
++            HivePartitionStats stats = entry.getValue();
++            if (stats.isColumnStatsFetchFailed()) {
++                CompletableFuture<HivePartitionStats> cachedFuture = partitionStatsCache.getIfPresent(entry.getKey());
++                // Only look at an entry that is already loaded; never wait for an in-flight load here.
++                HivePartitionStats cached = cachedFuture == null || cachedFuture.isCompletedExceptionally() ?
++                        null : cachedFuture.getNow(null);
++                if (cached != null && !cached.isColumnStatsFetchFailed() && !cached.getColumnStats().isEmpty()) {
++                    stats = new HivePartitionStats(stats.getCommonStats(), cached.getColumnStats());
++                    keptCount++;
++                }
++            }
++            toPut.put(entry.getKey(), stats);
++        }
++        partitionStatsCache.synchronous().putAll(toPut);
++        if (keptCount > 0) {
++            HivePartitionName name = reloaded.keySet().iterator().next();
++            LOG.warn("Failed to refresh column statistics of {} partitions on [{}.{}], keep the cached ones",
++                    keptCount, name.getDatabaseName(), name.getTableName());
++        }
++    }
++
+     private <T> List<HivePartitionName> refreshPartitions(List<HivePartitionName> presentInCache,
+                                                           List<String> partitionNamesInHMS,
+                                                           Function<List<HivePartitionName>, Map<HivePartitionName, T>> reload,
+@@ -694,7 +724,7 @@ public synchronized void refreshPartition(List<HivePartitionName> partitionNames
+             partitionCache.putAll(updatedPartitions);
+ 
+             Map<HivePartitionName, HivePartitionStats> updatePartitionStats = loadPartitionsStatistics(partitionNames);
+-            partitionStatsCache.synchronous().putAll(updatePartitionStats);
++            putReloadedPartitionStatistics(updatePartitionStats);
+ 
+             if (enableListNameCache && !partitionNames.isEmpty()) {
+                 HivePartitionName firstName = partitionNames.get(0);
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/connector/hive/HiveMetaClient.java` (modified, +104/-57)
+```diff
+@@ -16,6 +16,7 @@
+ 
+ import com.google.common.collect.Lists;
+ import com.starrocks.common.Config;
++import com.starrocks.common.Pair;
+ import com.starrocks.common.profile.Timer;
+ import com.starrocks.common.profile.Tracers;
+ import com.starrocks.common.util.concurrent.lock.BlockingCallValidator;
+@@ -41,10 +42,14 @@
+ import org.apache.thrift.transport.TTransportException;
+ 
+ import java.lang.reflect.Method;
++import java.util.ArrayDeque;
++import java.util.Deque;
+ import java.util.HashMap;
++import java.util.HashSet;
+ import java.util.LinkedList;
+ import java.util.List;
+ import java.util.Map;
++import java.util.Set;
+ 
+ import static com.starrocks.common.profile.Tracers.Module.EXTERNAL;
+ import static com.starrocks.connector.hive.HiveConnector.HIVE_METASTORE_CONNECTION_POOL_SIZE;
+@@ -414,83 +419,125 @@ private List<Partition> getPartitionsWithRetry(String dbName, String tableName,
+         }
+     }
+ 
++    /**
++     * Fetches the partition column statistics in batches of {@code hive_partition_stats_rpc_batch_size}
++     * partitions, so that one slow request (e.g. AWS Glue serves it one partition at a time) does not time out
++     * as a whole. A batch that fails with a transport error is split in half and retried, at most
++     * {@code hive_partition_stats_rpc_max_split_depth} times; the other batches are not fetched again.
++     * A client that failed is closed, not returned to the pool, and at most one client is in use at a time.
++     *
++     * @throws PartitionColumnStatsException when a batch still fails. The fetch stops there; the exception
++     *                                       carries the statistics fetched so far and the partitions not fetched.
++     */
+     public Map<String, List<ColumnStatisticsObj>> getPartitionColumnStats(String dbName, String tblName,
+                                                                           List<String> partitionNames, List<String> columnNames) {
+         int size = partitionNames.size();
+-        Map<String, List<ColumnStatisticsObj>> partitionStats;
+         Tracers.record(EXTERNAL, "HMS.PARTITIONS.getPartitionColumnStats." + tblName, size + " partitionStats");
+         try (Timer ignored = Tracers.watchScope(EXTERNAL, "HMS.getPartitionColumnStats")) {
++            Map<String, List<ColumnStatisticsObj>> partitionStats =
++                    getPartitionColumnStatsInBatches(dbName, tblName, partitionNames, columnNames);
++            if (partitionStats.size() != partitionNames.size()) {
++                LOG.warn("Expect to fetch {} partitionStats on [{}.{}], but actually fetched {} partition",
++                        partitionNames.size(), dbName, tblName, partitionStats.size());
++            }
++            return partitionStats;
++        }
++    }
++
++    private Map<String, List<ColumnStatisticsObj>> getPartitionColumnStatsInBatches(String dbName,
++                                                                                   String tableName,
++                                                                                   List<String> partNames,
++                                                                                   List<String> columnNames) {
++        int batchSize = Math.max(1, Config.hive_partition_stats_rpc_batch_size);
++        int maxSplitDepth = Math.max(0, Config.hive_partition_stats_rpc_max_split_depth);
++        // Each element is a batch of partition names and the number of times it has been split.
++        Deque<Pair<List<String>, Integer>> pending = new ArrayDeque<>();
++        for (List<String> batch : Lists.partition(partNames, batchSize)) {
++            pending.addLast(Pair.create(batch, 0));
++        }
++
++        Map<String, List<ColumnStatisticsObj>> partitionStats = new HashMap<>();
++        int splitCount = 0;
++        while (!pending.isEmpty()) {
++            Pair<List<String>, Integer> batch = pending.pollFirst();
++            List<String> parts = batch.first;
++            int depth = batch.second;
+             RecyclableClient client = null;
+-            StarRocksConnectorException connectionException = null;
++            boolean succeeded = false;
+             try {
+                 client = getClient();
+-                partitionStats = client.hiveClient.getPartitionColumnStatistics(dbName, tblName, partitionNames, columnNames);
+-                if (partitionStats.size() != partitionNames.size()) {
+-                    LOG.warn("Expect to fetch {} partitionStats on [{}.{}], but actually fetched {} partition",
+-                            partitionNames.size(), dbName, tblName, partitionStats.size());
+-                }
++                partitionStats.putAll(client.hiveClient.getPartitionColumnStatistics(dbName, tableName, parts, columnNames));
++                succeeded = true;
+             } catch (TTransportException te) {
+-                partitionStats = getPartitionColumnStatsWithRetry(dbName, tblName, partitionNames, columnNames, 1);
++                if (parts.size() > 1 && depth < maxSplitDepth) {
++      
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/connector/hive/HiveMetastore.java` (modified, +13/-1)
+```diff
+@@ -16,6 +16,7 @@
+ 
+ import com.google.common.collect.ImmutableList;
+ import com.google.common.collect.ImmutableMap;
++import com.google.common.collect.ImmutableSet;
+ import com.starrocks.catalog.Database;
+ import com.starrocks.catalog.HiveTable;
+ import com.starrocks.catalog.Table;
+@@ -39,6 +40,7 @@
+ import java.util.List;
+ import java.util.Map;
+ import java.util.Optional;
++import java.util.Set;
+ import java.util.function.Function;
+ import java.util.stream.Collectors;
+ 
+@@ -326,11 +328,20 @@ public Map<String, HivePartitionStats> getPartitionStatistics(Table table, List<
+ 
+         ImmutableMap.Builder<String, HivePartitionStats> resultBuilder = ImmutableMap.builder();
+         Map<String, List<ColumnStatisticsObj>> partitionNameToColumnStatsObj;
++        // Partitions whose column statistics could not be fetched. They degrade to empty column statistics.
++        Set<String> columnStatsFetchFailed;
+         try {
+             partitionNameToColumnStatsObj = client.getPartitionColumnStats(dbName, tblName, partitionNames, dataColumns);
++            columnStatsFetchFailed = ImmutableSet.of();
++        } catch (HiveMetaClient.PartitionColumnStatsException e) {
++            LOG.warn("Failed to get column statistics of {} partitions on [{}.{}], degrade them to empty statistics",
++                    e.getUnfetchedPartitions().size(), dbName, tblName);
++            partitionNameToColumnStatsObj = e.getFetchedStats();
++            columnStatsFetchFailed = e.getUnfetchedPartitions();
+         } catch (Exception e) {
+             LOG.warn("Failed to get partition column statistics on [{}.{}], degrade to empty statistics", dbName, tblName, e);
+             partitionNameToColumnStatsObj = ImmutableMap.of();
++            columnStatsFetchFailed = ImmutableSet.copyOf(partitionNames);
+         }
+ 
+         Map<String, Map<String, HiveColumnStats>> partitionColumnStats = HiveMetastoreApiConverter
+@@ -340,7 +351,8 @@ public Map<String, HivePartitionStats> getPartitionStatistics(Table table, List<
+             HiveCommonStats commonStats = partitionCommonStats.get(partitionName);
+             Map<String, HiveColumnStats> columnStatistics = partitionColumnStats
+                     .getOrDefault(partitionName, ImmutableMap.of());
+-            resultBuilder.put(partitionName, new HivePartitionStats(commonStats, columnStatistics));
++            resultBuilder.put(partitionName, new HivePartitionStats(commonStats, columnStatistics,
++                    columnStatsFetchFailed.contains(partitionName)));
+         }
+ 
+         return resultBuilder.build();
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/connector/hive/HivePartitionStats.java` (modified, +13/-0)
+```diff
+@@ -23,6 +23,9 @@ public class HivePartitionStats {
+ 
+     private final HiveCommonStats commonStats;
+     private final Map<String, HiveColumnStats> columnStats;
++    // True when the column statistics could not be fetched from the metastore, as opposed to the partition
++    // having none. A cache refresh keeps the cached column statistics of such a partition.
++    private final boolean columnStatsFetchFailed;
+ 
+     public static HivePartitionStats empty() {
+         return EMPTY;
+@@ -34,8 +37,14 @@ public static HivePartitionStats fromCommonStats(long rowNums, long totalFileByt
+     }
+ 
+     public HivePartitionStats(HiveCommonStats commonStats, Map<String, HiveColumnStats> columnStats) {
++        this(commonStats, columnStats, false);
++    }
++
++    public HivePartitionStats(HiveCommonStats commonStats, Map<String, HiveColumnStats> columnStats,
++                              boolean columnStatsFetchFailed) {
+         this.commonStats = commonStats;
+         this.columnStats = columnStats;
++        this.columnStatsFetchFailed = columnStatsFetchFailed;
+     }
+ 
+     public HiveCommonStats getCommonStats() {
+@@ -46,6 +55,10 @@ public Map<String, HiveColumnStats> getColumnStats() {
+         return columnStats;
+     }
+ 
++    public boolean isColumnStatsFetchFailed() {
++        return columnStatsFetchFailed;
 +    }
 +
      @Override
-     public void replayOnAborted(TransactionState txnState) {
-         // Attachment may be null if this task is aborted by FE.
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/transaction/DatabaseTransactionMgr.java` (modified, +36/-6)
-```diff
-@@ -509,6 +509,8 @@ public VisibleStateWaiter commitPreparedTransaction(long transactionId) throws S
-             throw new TransactionNotFoundException(transactionId);
-         }
-         lockedState.writeLock();
-+        // The callbacks that beforeStateTransform prepared, kept until afterStateTransform is about to run.
-+        List<TxnStateChangeCallback> pendingCallbacks = null;
-         try {
-             // A rollback sent together with this commit may have aborted the transaction after the lookup above.
-             // Commit the current state: committing the looked-up PREPARED copy would write COMMITTED over the abort,
-@@ -538,7 +540,7 @@ public VisibleStateWaiter commitPreparedTransaction(long transactionId) throws S
-             }
- 
-             // before state transform
--            transactionState.beforeStateTransform(TransactionStatus.COMMITTED);
-+            pendingCallbacks = transactionState.beforeStateTransform(TransactionStatus.COMMITTED);
-             // COW
-             TransactionState copiedState = new TransactionState(transactionState);
-             Span unprotectedCommitSpan = TraceManager.startSpan("unprotectedCommitPreparedTransaction", txnSpan);
-@@ -572,8 +574,10 @@ public VisibleStateWaiter commitPreparedTransaction(long transactionId) throws S
-             txnSpan.setAttribute("num_partition", calculateNumPartitions(copiedState));
-             unprotectedCommitSpan.end();
-             // after state transform
-+            List<TxnStateChangeCallback> preparedCallbacks = pendingCallbacks;
-+            pendingCallbacks = null;
-             try {
--                copiedState.afterStateTransform(TransactionStatus.COMMITTED, true, null);
-+                copiedState.afterStateTransform(preparedCallbacks, TransactionStatus.COMMITTED, null);
-             } catch (Throwable t) {
-                 LOG.warn("transaction after state transform failed: {}", transactionState, t);
-             }
-@@ -590,6 +594,9 @@ public VisibleStateWaiter commitPreparedTransaction(long transactionId) throws S
-             LOG.info("transaction:[{}] successfully committed", copiedState);
-             return waiter;
-         } finally {
-+            if (pendingCallbacks != null) {
-+                lockedState.abandonStateTransform(pendingCallbacks, TransactionStatus.COMMITTED);
-+            }
-             lockedState.writeUnlock();
-         }
-     }
-@@ -707,6 +714,8 @@ public void abortTransaction(long transactionId, boolean abortPrepared, String r
-         final TransactionState lockedState = transactionState;
-         lockedState.writeLock();
-         TransactionState copiedState = null;
-+        // The callbacks that beforeStateTransform prepared, kept until afterStateTransform is about to run.
-+        List<TxnStateChangeCallback> pendingCallbacks = null;
-         try {
-             // Re-fetch the latest TransactionState under writeLock. Between releasing
-             // readLock above and acquiring writeLock here, a concurrent commit path may
-@@ -729,8 +738,14 @@ public void abortTransaction(long transactionId, boolean abortPrepared, String r
-             }
-             // COW
-             copiedState = new TransactionState(transactionState);
-+            // Decide on the copy before calling the callbacks. beforeAborted may keep a resource for afterAborted, as
-+            // RoutineLoadJob keeps its write lock, and a transaction that cannot be aborted never gets to afterAborted.
-+            if (!checkAbortable(copiedState, abortPrepared)) {
-+                return;
-+            }
-             // before state transform
--            copiedState.beforeStateTransform(TransactionStatus.ABORTED);
-+            pendingCallbacks = copiedState.beforeStateTransform(TransactionStatus.ABORTED);
-+            // Marking the copy ABORTED counts a failed transaction and ends its span, so it waits for the callbacks.
-             boolean txnOperated = unprotectAbortTransaction(copiedState, abortPrepared, reason);
-             if (!txnOperated) {
-                 return;
-@@ -746,12 +761,17 @@ public void abortTransaction(long transactionId, boolean abortPrepared, String r
-                 }
-             });
- 
-+            List<TxnStateChangeCallback> preparedCallbacks = pendingCallbacks;
-+            pendingCallbacks = null;
-             try {
--                copiedState.afterStateTransform(TransactionStatus.ABORTED, true, reason);
-+                copiedState.afterStateTransform(preparedCallbacks, TransactionStatus.ABORTED, reason);
-             } catch (Throwable t) {
-                 LOG.warn("transaction after state transform failed: {}", transactionState, t);
-             }
-         } finally {
-+            if (pendingCallbacks != null) {
-+                copiedState.abandonStateTransform(pendingCallbacks, TransactionStatus.ABORTED);
-+            }
-             lockedState.writeUnlock();
-         }
- 
-@@ -2271,8 +2291,10 @@ private void processNotFoundTxn(long transactionId, String reason, TxnCommitAtta
-         }
- 
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/transaction/TransactionState.java` (modified, +127/-26)
-```diff
-@@ -37,6 +37,7 @@
- import com.google.common.base.Joiner;
- import com.google.common.base.Preconditions;
- import com.google.common.base.Strings;
-+import com.google.common.base.Throwables;
- import com.google.common.collect.ImmutableSet;
- import com.google.common.collect.Lists;
- import com.google.common.collect.Maps;
-@@ -921,40 +922,117 @@ public void notifyVisible() {
-         }
-     }
- 
--    public void beforeStateTransform(TransactionStatus transactionStatus)
-+    /**
-+     * Calls the before method of each callback of this transaction for the status it is changing to, and returns the
-+     * callbacks whose before method returned. A change to COMMITTED or ABORTED ends on these objects, through
-+     * {@link #afterStateTransform(List, TransactionStatus, String)} or {@link #abandonStateTransform}, rather than on
-+     * what the registry holds by then: a callback can leave the registry while the status changes, as a routine load
-+     * job stopped by another thread does. When a before method of such a change throws, the callbacks prepared before
-+     * it are told that the change is abandoned.
-+     */
-+    public List<TxnStateChangeCallback> beforeStateTransform(TransactionStatus transactionStatus)
-             throws TransactionException {
-+        List<TxnStateChangeCallback> preparedCallbacks = new ArrayList<>();
-+        boolean allPrepared = false;
-+        try {
-+            for (Long callbackId : getCallbackId()) {
-+                TxnStateChangeCallback callback = GlobalStateMgr.getCurrentState().getGlobalTransactionMgr()
-+                        .getCallbackFactory().getCallback(callbackId);
-+                // before status changed
-+                if (callback != null) {
-+                    switch (transactionStatus) {
-+                        case ABORTED:
-+                            callback.beforeAborted(this);
-+                            break;
-+                        case COMMITTED:
-+                            callback.beforeCommitted(this);
-+                            break;
-+                        case PREPARED:
-+                            callback.beforePrepared(this);
-+                            break;
-+                        default:
-+                            break;
-+                    }
-+                    preparedCallbacks.add(callback);
-+                } else if (callbackId > 0) {
-+                    if (Objects.requireNonNull(transactionStatus) == TransactionStatus.COMMITTED
-+                            && this.sourceType != LoadJobSourceType.BACKEND_STREAMING) {
-+                        // BACKEND_STREAMING allows callback to be null
-+                        // Maybe listener has been deleted. The txn need to be aborted later.
-+                        throw new TransactionException(
-+                                "Failed to commit txn when callback " + callbackId + "could not be found");
-+                    }
-+                }
-+            }
-+            allPrepared = true;
-+        } finally {
-+            if (!allPrepared && !preparedCallbacks.isEmpty()
-+                    && (transactionStatus == TransactionStatus.COMMITTED
-+                    || transactionStatus == TransactionStatus.ABORTED)) {
-+                abandonStateTransform(preparedCallbacks, transactionStatus);
-+            }
-+        }
-+        return preparedCallbacks;
-+    }
-+
-+    /**
-+     * Ends a change to COMMITTED or ABORTED on the callbacks that {@link #beforeStateTransform} returned for it. A
-+     * callback still registered gets its after method. One that left the registry or was replaced in it meanwhile gets
-+     * onStateTransformAbandoned instead: its after method would act on an object no longer in use, while what its
-+     * before method kept must still be released. A callback that was registered only after beforeStateTransform looked
-+     * for it, as a stream load task can be while its transaction is rolled back, gets its after method, as it did
-+     * when the callbacks were looked up by id. A failing callback does not keep the later ones from being called; the
-+     * first failure is thrown once all of them ran.
-+     */
-+    public void afterStateTransform(List<TxnStateChangeCallback> callbacks, TransactionStatus transactionStatus,
-+                                    String txnStatusChangeReason) throws StarRocksException {
-+        TxnStateCallbackFactory registry = GlobalStateMgr.getCurrentState().getGlobalTransactionMgr()
-+                .getCallbackFactory();
-+        List<TxnStateChangeCallback> notifiedCallbacks = new ArrayList<>();
-+        Set<Long> preparedCallbackIds = Sets.newHashSet();
-+        for (TxnStateChangeCallback callback : callbacks) {
-+            preparedCallbackIds.add(callback.getId());
-+            if (registry.getCallback(callback.getId()) == callback) {
-+                notifiedCallbacks.add(callback);
-+            } else {
-+                LOG.info("callback {} left the registry while transaction {} changed to {}",
-+                 
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/transaction/TxnStateChangeCallback.java` (modified, +12/-0)
-```diff
-@@ -58,6 +58,18 @@ public interface TxnStateChangeCallback {
-      */
-     void beforeAborted(TransactionState txnState) throws TransactionException;
- 
-+    /**
-+     * this interface is executed instead of afterCommitted or afterAborted after beforeCommitted or beforeAborted
-+     * returned, when the transaction gives up the status change, for example because the edit log could not be
-+     * written, or when this callback left the registry while the status changed, as a stopped routine load job does.
-+     * A callback that keeps a resource from its before method to its after method must release it here.
-+     *
-+     * @param txnState
-+     * @param targetStatus the status the transaction was changing to, COMMITTED or ABORTED
-+     */
-+    default void onStateTransformAbandoned(TransactionState txnState, TransactionStatus targetStatus) {
-+    }
-+
-     /**
-      * update globalStateMgr of job which has related txn after transaction has been committed
-      *
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/transaction/DatabaseTransactionMgrTest.java` (modified, +355/-0)
-```diff
-@@ -105,6 +105,7 @@
- import org.junit.jupiter.api.Assertions;
- import org.junit.jupiter.api.BeforeEach;
- import org.junit.jupiter.api.Test;
-+import org.junit.jupiter.api.function.Executable;
- import org.junit.jupiter.params.ParameterizedTest;
- import org.junit.jupiter.params.provider.ValueSource;
- 
-@@ -120,6 +121,7 @@
- import java.util.concurrent.atomic.AtomicBoolean;
- import java.util.concurrent.atomic.AtomicInteger;
- import java.util.concurrent.atomic.AtomicReference;
-+import java.util.concurrent.locks.ReentrantReadWriteLock;
- 
- import static org.hamcrest.CoreMatchers.containsString;
- import static org.hamcrest.MatcherAssert.assertThat;
-@@ -130,6 +132,7 @@
- import static org.junit.jupiter.api.Assertions.assertThrows;
- import static org.junit.jupiter.api.Assertions.assertTrue;
- import static org.mockito.ArgumentMatchers.any;
-+import static org.mockito.Mockito.doAnswer;
- import static org.mockito.Mockito.doThrow;
- import static org.mockito.Mockito.spy;
- 
-@@ -2248,6 +2251,358 @@ private void assertTxnStaysAborted(DatabaseTransactionMgr dbTxnMgr, long txnId,
-                 "no partition version may be handed to the aborted transaction");
-     }
- 
-+    // StarRocksTest#12762: the commit of a routine load task reached COMMITTED but its reply was lost, so the backend
-+    // rolls the transaction back. The refused abort must not keep the job's write lock: the publish of this
-+    // transaction and the commit of the job's next task wait for that lock while holding the table lock.
-+    @Test
-+    public void testRefusedAbortOfCommittedRoutineLoadTxnReleasesJobLock() throws Exception {
-+        DatabaseTransactionMgr dbTxnMgr = masterTransMgr.getDatabaseTransactionMgr(GlobalStateMgrTestUtil.testDbId1);
-+        KafkaRoutineLoadJob job = addRoutineLoadJob(20100);
-+        UUID taskId = UUID.randomUUID();
-+        long txnId = beginRoutineLoadTaskTxn(job, taskId);
-+        masterTransMgr.commitTransaction(GlobalStateMgrTestUtil.testDbId1, txnId, buildTabletCommitInfoList(),
-+                Lists.newArrayList(), routineLoadAttachment(job, taskId));
-+        assertEquals(TransactionStatus.COMMITTED, dbTxnMgr.getTransactionState(txnId).getTransactionStatus());
-+        assertJobLockFree(job);
-+
-+        assertThrows(TransactionAlreadyCommitException.class,
-+                () -> dbTxnMgr.abortTransaction(txnId, "commit reply lost", null));
-+
-+        assertJobLockFree(job);
-+        assertEquals(TransactionStatus.COMMITTED, dbTxnMgr.getTransactionState(txnId).getTransactionStatus());
-+        assertEquals(0L, routineLoadTaskCount(job, "abortedTaskNum"), "no task was aborted");
-+    }
-+
-+    // A rollback from the backend and the timeout checker abort the same transaction. The one that gets the
-+    // transaction lock second finds it ABORTED, which is not an error, and must not keep the job's write lock.
-+    @Test
-+    public void testSecondOfTwoConcurrentRoutineLoadAbortsReleasesJobLock() throws Exception {
-+        DatabaseTransactionMgr dbTxnMgr = masterTransMgr.getDatabaseTransactionMgr(GlobalStateMgrTestUtil.testDbId1);
-+        KafkaRoutineLoadJob job = addRoutineLoadJob(20101);
-+        long txnId = beginRoutineLoadTaskTxn(job, UUID.randomUUID());
-+
-+        Throwable[] errors = raceWithRollback(dbTxnMgr, txnId, () -> {
-+            dbTxnMgr.abortTransaction(txnId, "transaction timeout", null);
-+            return null;
-+        });
-+
-+        assertNull(errors[0], "the abort that finds the transaction ABORTED must return normally");
-+        assertNull(errors[1], "the first abort must succeed");
-+        assertEquals(TransactionStatus.ABORTED, dbTxnMgr.getTransactionState(txnId).getTransactionStatus());
-+        assertJobLockFree(job);
-+        assertEquals(1L, routineLoadTaskCount(job, "abortedTaskNum"), "only the abort that took effect counts");
-+    }
-+
-+    // An abort with abortPrepared=false leaves a PREPARED transaction alone. Routine load does not take this path
-+    // today: its only caller, abortTxnWhenCoordinateBeDown, picks transactions coordinated by a BE, and routine load
-+    // transactions are coordinated by the FE. The declined abort must still not keep the job's write lock.
-+    @Test
-+    public void testDeclinedAbortOfPreparedRoutineLoadTxnReleasesJobLock() throws Exception {
-+        DatabaseTransactionMgr dbTxnMgr = masterTransMgr.getDatabaseTransactionMgr(GlobalStateMgrTestUtil.testDbId1);
-+        KafkaRoutineLoadJob job = addRoutineLoadJob(20102);
-+        UUID taskId = UUID.randomUUID();
-+        long txnId = beginRoutineLoadTaskTxn(job, taskId);
-+        masterTransMgr.prepareTransaction(GlobalStateMgrTestUtil.testDbId1, txnId, -1, buildTabletCommitInfoList(),
-+                Lists.newArrayList(), routineLoadAttachment(job, taskId));
-+
-+        dbTxnMgr.abortTransaction(txnId, false, "coordinate BE is down", null,
-+                Lists.newArrayList(), Lists.newArrayList());
-+
-+        assertJobLockFree(job);
-+        assertEquals(TransactionStatus.PREPARED, dbTxnMgr.getTransac
-```
-
----
-
-### Incident Patch 2: `8da2b440` (2026-12-01)
-**Commit Message**: [BugFix] Lock and pre-resolve the tables read by a parenthesized query's WITH clause (#85105)
-
-Signed-off-by: trueeyu <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/PlannerMetaLocker.java` (modified, +16/-0)
-```diff
-@@ -44,6 +44,7 @@
- import com.starrocks.sql.ast.SelectRelation;
- import com.starrocks.sql.ast.SetOperationRelation;
- import com.starrocks.sql.ast.StatementBase;
-+import com.starrocks.sql.ast.SubqueryRelation;
- import com.starrocks.sql.ast.TableRef;
- import com.starrocks.sql.ast.TableRelation;
- import com.starrocks.sql.ast.UnionRelation;
-@@ -689,6 +690,21 @@ public Void visitSetOp(SetOperationRelation node, Void context) {
-             return null;
-         }
- 
-+        /**
-+         * In {@code WITH x AS (...) (SELECT ...)} the parser puts the with clause on the parenthesized query, a
-+         * subquery, and the analyzer reads it there as on any query. {@link AstTraverser} walks only the subquery's
-+         * query, so walk its CTEs here: their tables are read whether or not the query uses them, and a name the
-+         * query reads that they define is a CTE, not a table.
-+         */
-+        @Override
-+        public Void visitSubqueryRelation(SubqueryRelation node, Void context) {
-+            withCtes(node.getCteRelations(), node.isHasRecursiveCTE(), () -> {
-+                node.getCteRelations().forEach(cte -> visit(cte, context));
-+                super.visitSubqueryRelation(node, context);
-+            });
-+            return null;
-+        }
-+
-         /**
-          * Run {@code body} in a new with-clause scope, which {@link #visitCTE} fills as the CTEs are walked.
-          * {@code recursive}: whether the clause is WITH RECURSIVE.
-```
-
-**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/QueryAnalyzer.java` (modified, +15/-0)
-```diff
-@@ -2262,6 +2262,21 @@ public Void visitSetOp(SetOperationRelation node, Void context) {
-             return null;
-         }
- 
-+        /**
-+         * In {@code WITH x AS (...) (SELECT ...)} the parser puts the with clause on the parenthesized query, a
-+         * subquery, and the analyzer reads it there as on any query. {@link AstTraverser} walks only the subquery's
-+         * query, so walk its CTEs here: an external table they read is fetched whether or not the query uses them,
-+         * and a name the query reads that they define is a CTE, not a table to look up in the current catalog.
-+         */
-+        @Override
-+        public Void visitSubqueryRelation(SubqueryRelation node, Void context) {
-+            inWithClauseOf(node, () -> {
-+                node.getCteRelations().forEach(cte -> visit(cte, context));
-+                super.visitSubqueryRelation(node, context);
-+            });
-+            return null;
-+        }
-+
-         /** Run {@code body} in the scope of the with clause of {@code node}, which {@link #visitCTE} fills. */
-         private void inWithClauseOf(QueryRelation node, Runnable body) {
-             boolean scoped = node.hasWithClause();
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/StatementPlannerExternalTablesLockTest.java` (modified, +18/-0)
-```diff
-@@ -384,6 +384,24 @@ public void testSameNameCteDefinitionFromExternalTableNotUnderLock() throws Exce
-                 "with tbl0 as (select * from tbl0) select * from default_catalog.test.t0 join tbl0 on true"));
-     }
- 
-+    /**
-+     * In WITH x AS (...) (SELECT ...) the with clause belongs to the parenthesized query, a subquery, and the
-+     * analyzer reads it there. The JDBC table its CTE reads has to be fetched before the lock is taken, and the
-+     * query's w is that CTE, not a table to look up in the current catalog.
-+     */
-+    @Test
-+    public void testWithClauseOfAParenthesizedQueryFromExternalTableNotUnderLock() throws Exception {
-+        assertInJdbcDatabase(() -> assertExternalMetadataFetchedBeforeLock(
-+                "with w as (select * from tbl0) (select * from default_catalog.test.t0 join w on true)"));
-+    }
-+
-+    /** As above, with a CTE the query does not use: the analyzer still reads its body. */
-+    @Test
-+    public void testUnusedCteOfAParenthesizedQueryFromExternalTableNotUnderLock() throws Exception {
-+        assertInJdbcDatabase(() -> assertExternalMetadataFetchedBeforeLock(
-+                "with x as (select * from tbl0) (select * from default_catalog.test.t0)"));
-+    }
-+
-     /**
-      * In WITH RECURSIVE a CTE is in scope after its anchor, so the self-reference in its recursive member is the
-      * CTE. With a JDBC current database, taking it for a table would send a lookup through the connector for a table
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/sql/analyzer/CopyUnsafeTablesCollectorTest.java` (modified, +17/-0)
-```diff
-@@ -158,6 +158,23 @@ public void testACteIsNotLockedAsATable() throws Exception {
-                         + "delete from test.tprimary using t1 where tprimary.pk = t1.v1"));
-     }
- 
-+    /**
-+     * In WITH x AS (...) (SELECT ...) the with clause belongs to the parenthesized query, a subquery, and the
-+     * analyzer reads it there. The tables its CTEs read are locked, used or not, and a name the query reads that a
-+     * CTE defines is that CTE: w is no table, and the t0 CTE leaves the table t0 unlocked.
-+     */
-+    @Test
-+    public void testWithClauseOfAParenthesizedQueryIsLocked() throws Exception {
-+        Assertions.assertEquals(Set.of(tableId("test", "t1")),
-+                lockedTableIds("with w as (select v4 from test.t1) (select * from w)"));
-+        Assertions.assertEquals(Set.of(tableId("test", "t0"), tableId("test", "t1")),
-+                lockedTableIds("with x as (select v4 from test.t1) (select v1 from test.t0)"));
-+        Assertions.assertEquals(Set.of(tableId("test", "t1")),
-+                lockedTableIds("with t0 as (select v4 as v1 from test.t1) (select v1 from t0)"));
-+        Assertions.assertEquals(Set.of(tableId("test", "t1")),
-+                lockedTableIds("select * from (with w as (select v4 from test.t1) (select * from w)) s"));
-+    }
-+
-     /**
-      * In WITH RECURSIVE a CTE defined by a union is in scope after its anchor, as the analyzer has it: a
-      * self-reference in a recursive member is the CTE, not a table of that name, and stays out of the lock set.
-```
-
----
-
-### Incident Patch 3: `fbb304c6` (2026-12-01)
-**Commit Message**: [BugFix] Pass starlet_star_cache_skip_fresh_block_checksum_verification to the unified Data Cache instance (#85088)
-
-Signed-off-by: Yixin Luo <[REDACTED_EMAIL]>
-Co-authored-by: code-factory <[REDACTED_EMAIL]>
-
-**File**: `be/src/cache/datacache.cpp` (modified, +9/-0)
-```diff
-@@ -27,6 +27,7 @@
- #include "cache/mem_space_monitor.h"
- #include "common/config_cache_fwd.h"
- #include "common/config_starlet_fwd.h"
-+#include "common/config_staros_worker_fwd.h"
- #include "common/config_storage_fwd.h"
- #include "common/status.h"
- #include "fs/fs.h"
-@@ -355,6 +356,14 @@ StatusOr<DiskCacheOptions> DataCache::_init_disk_cache_options() {
-     cache_options.skip_read_factor = config::datacache_skip_read_factor;
-     cache_options.scheduler_threads_per_cpu = config::datacache_scheduler_threads_per_cpu;
-     cache_options.enable_datacache_persistence = config::datacache_persistence_enable;
-+#ifdef USE_STAROS
-+    // A unified instance is the cache starlet reads through, and starlet only applies this setting to an
-+    // instance it creates itself, so pass it here.
-+    if (config::datacache_unified_instance_enable) {
-+        cache_options.skip_fresh_block_checksum_verification =
-+                config::starlet_star_cache_skip_fresh_block_checksum_verification;
-+    }
-+#endif
-     cache_options.inline_item_count_limit = config::datacache_inline_item_count_limit;
-     cache_options.eviction_policy = config::datacache_eviction_policy;
-     cache_options.lru_shard_evict_fallback_enable = config::datacache_lru_shard_evict_fallback_enable;
-```
-
-**File**: `be/src/cache/disk_cache/local_disk_cache_engine.h` (modified, +2/-0)
-```diff
-@@ -36,6 +36,8 @@ struct DiskCacheOptions {
-     bool enable_checksum = false;
-     bool enable_direct_io = false;
-     bool enable_datacache_persistence = false;
-+    // Whether a disk block written by this process skips its first full-block checksum verification.
-+    bool skip_fresh_block_checksum_verification = true;
-     size_t max_concurrent_inserts = 0;
-     size_t max_flying_memory_mb = 0;
-     double scheduler_threads_per_cpu = 0;
-```
-
-**File**: `be/src/cache/disk_cache/starcache_engine.cpp` (modified, +1/-0)
-```diff
-@@ -37,6 +37,7 @@ Status StarCacheEngine::init(const DiskCacheOptions& options) {
-     }
-     opt.block_size = options.block_size;
-     opt.enable_disk_checksum = options.enable_checksum;
-+    opt.skip_fresh_block_checksum_verification = options.skip_fresh_block_checksum_verification;
-     opt.max_concurrent_writes = options.max_concurrent_inserts;
-     opt.enable_os_page_cache = !options.enable_direct_io;
-     opt.scheduler_thread_ratio_per_cpu = options.scheduler_threads_per_cpu;
-```
-
-**File**: `be/test/cache/disk_cache/starcache_engine_test.cpp` (modified, +51/-0)
-```diff
-@@ -17,7 +17,11 @@
- #include <gtest/gtest.h>
- 
- #include "base/testutil/assert.h"
-+#include "base/utility/defer_op.h"
-+#include "cache/datacache.h"
- #include "cache/disk_cache/test_cache_utils.h"
-+#include "common/config_cache_fwd.h"
-+#include "common/config_staros_worker_fwd.h"
- #include "fs/fs_util.h"
- 
- namespace starrocks {
-@@ -91,4 +95,51 @@ TEST_F(StarCacheEngineTest, adjust_inline_cache_count_limit) {
-         ASSERT_OK(_cache->read(key, 0, val.size(), &buffer, nullptr));
-     }
- }
-+
-+TEST_F(StarCacheEngineTest, pass_skip_fresh_block_checksum_verification) {
-+    for (bool skip : {false, true}) {
-+        DiskCacheOptions options = TestCacheUtils::create_simple_options(256 * KB, _mem_quota);
-+        // A sibling of the fixture's cache directory, which another instance already owns.
-+        options.dir_spaces.push_back({.path = _cache_dir + "_skip_fresh", .size = 50 * MB});
-+        options.skip_fresh_block_checksum_verification = skip;
-+        ASSERT_OK(fs::create_directories(options.dir_spaces[0].path));
-+
-+        auto cache = std::make_shared<StarCacheEngine>();
-+        ASSERT_OK(cache->init(options));
-+        EXPECT_EQ(skip, cache->starcache_instance()->options()->skip_fresh_block_checksum_verification);
-+        ASSERT_OK(cache->shutdown());
-+        ASSERT_OK(fs::remove_all(options.dir_spaces[0].path));
-+    }
-+}
-+
-+#ifdef USE_STAROS
-+// The unified instance is created by the BE, not by starlet, so it must take starlet's setting from the BE config.
-+TEST_F(StarCacheEngineTest, unified_instance_takes_starlet_skip_fresh_block_checksum_verification) {
-+    const bool old_unified = config::datacache_unified_instance_enable;
-+    const bool old_skip = config::starlet_star_cache_skip_fresh_block_checksum_verification;
-+    DeferOp restore([&] {
-+        config::datacache_unified_instance_enable = old_unified;
-+        config::starlet_star_cache_skip_fresh_block_checksum_verification = old_skip;
-+    });
-+
-+    const std::string root_path = _cache_dir + "_unified";
-+    ASSERT_OK(fs::create_directories(root_path));
-+    DeferOp remove_root([&] { (void)fs::remove_all(root_path); });
-+
-+    DataCache datacache;
-+    datacache._storage_root_paths = {root_path};
-+    config::starlet_star_cache_skip_fresh_block_checksum_verification = false;
-+
-+    // StarCacheEngine::init hands the option on to starcache, see pass_skip_fresh_block_checksum_verification.
-+    config::datacache_unified_instance_enable = true;
-+    ASSIGN_OR_ABORT(auto options, datacache._init_disk_cache_options());
-+    EXPECT_FALSE(options.skip_fresh_block_checksum_verification);
-+
-+    // A separate instance only serves the BE's own reads, and starlet configures its own instance.
-+    config::datacache_unified_instance_enable = false;
-+    ASSIGN_OR_ABORT(options, datacache._init_disk_cache_options());
-+    EXPECT_TRUE(options.skip_fresh_block_checksum_verification);
-+}
-+#endif
-+
- } // namespace starrocks
+     public String toString() {
+         final StringBuffer sb = new StringBuffer("HivePartitionStats{");
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #85184** (2026-12-01): [BugFix] Give each concurrent dynamic overwrite of a partition its own temporary partition (backport #85175) (@mergify[bot])
-- **PR #85182** (2026-12-01): [BugFix] Clear a follower session's transaction id when COMMIT or ROLLBACK runs with enable_sql_transaction off (backport #85173) (@mergify[bot])
-- **PR #85180** (2026-12-01): [BugFix] Prune the subfields of a JSON key that holds a '-' (backport #85168) (@mergify[bot])
-- **PR #85179** (2026-12-01): [BugFix] Release the routine load job lock when a transaction state change does not complete (backport #85169) (@mergify[bot])
-- **PR #85178** (2026-12-01): [BugFix] Send each index its own schema key in a lake DELETE (backport #85171) (@mergify[bot])
-- **PR #85175** (2026-12-01): [BugFix] Give each concurrent dynamic overwrite of a partition its own temporary partition (@starrocks-bot[bot])
+- **PR #85310** (2026-12-02): [BugFix] Compare string literals as unsigned UTF-8 bytes in partition pruning (backport #85288) (@mergify[bot])
+- **PR #85309** (2026-12-02): [BugFix] Compare string literals as unsigned UTF-8 bytes in partition pruning (backport #85288) (@mergify[bot])
+- **PR #85308** (2026-12-02): [BugFix] Compare string literals as unsigned UTF-8 bytes in partition pruning (backport #85288) (@mergify[bot])
+- **PR #85307** (2026-12-02): [BugFix] Fetch Hive partition column stats in batches and keep cached stats on failure (backport #85287) (@mergify[bot])
+- **PR #85306** (2026-12-02): [BugFix] Fetch Hive partition column stats in batches and keep cached stats on failure (backport #85287) (@mergify[bot])
+- **PR #85305** (2026-12-02): [BugFix] Fetch Hive partition column stats in batches and keep cached stats on failure (backport #85287) (@mergify[bot])
 
 ---
 
@@ -2455,41 +2711,39 @@ Co-authored-by: code-factory <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Release the routine load job lock when a transaction state change does 
+## X. [Enhancement] Add the building blocks of the coordinated execution mode for Kafk
 
 **RULE**:
-When implementing operations in `fe/fe-core/src/main/java/com/starrocks/load/routineload/RoutineLoadJob.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/en/administration/configuration/FE_parameters/user_query_loading.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b2b3ca5`: [BugFix] Release the routine load job lock when a transaction state change does not complete. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23af3785`: [Enhancement] Add the building blocks of the coordinated execution mode for Kafka routine load. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/load/routineload/RoutineLoadJob.java`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/en/administration/configuration/FE_parameters/user_query_loading.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-        // this lock will be released in afterCommitted, afterAborted or onStateTransformAbandoned if no exception thrown
-    // the transaction gave up the change that beforeCommitted or beforeAborted locked the job for, or the job was
-    // stopped and left the callback registry meanwhile, so neither afterCommitted nor afterAborted will run to release
-    // the lock
-    @Override
-    public void onStateTransformAbandoned(TransactionState txnState, TransactionStatus targetStatus) {
-        // this lock is locked in executeBeforeCheck function
-        writeUnlock();
-        LOG.debug("unlock write lock of routine load job after abandoned change to {}: {}", targetStatus, id);
-    }
+### `routine_load_max_backoff_interval_second`
+
+- Default: 60
+- Type: Long
+- Unit: Seconds
+- Is mutable: Yes
+- Description: The upper bound of the wait before a Routine Load job in `coordinated` mode retries after consecutive failed rounds. The wait doubles from 1 second with each failure, and is reset when a round succeeds. While the failed rounds all ran out of time, for example while the object storage is slow, the wait is at most 1 second or the job's `max_consume_duration`, whichever is longer, and each such round halves how long the rounds after it consume, until rounds succeed again. The next round starts after this wait or the job's `load_interval`, whichever is longer.
+- Introduced in: -
 
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        // this lock will be released in afterCommitted/afterAborted function if no exception thrown
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b2b3ca5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23af3785` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

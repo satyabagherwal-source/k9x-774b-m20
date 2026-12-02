@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T21:19:57.600Z",
-  "total_records": 3179,
+  "last_updated": "2026-12-02T21:30:50.288Z",
+  "total_records": 3181,
   "domains": {
     "A": {
       "total": 30,
@@ -1407,7 +1407,7 @@
       ]
     },
     "G": {
-      "total": 523,
+      "total": 525,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1931,7 +1931,9 @@
         "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-core-invariants",
         "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-zacharee-bifrost-core-invariants",
-        "domain_intelligence-architecture-intelligence-zacharee-bifrost-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-zacharee-bifrost-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-core-invariants",
+        "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants"
       ]
     },
     "H": {
@@ -15970,8 +15972,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "b062069ffd132a598d799886c8f641a2e8b465d0b8c82665ce3a6efd2fb79840",
-      "created_at": "2026-12-02T21:19:57.600Z"
+      "content_hash": "e30a55589957453100ff89387ce6ec0057b14349dac4fc72c0dd2f0ad9550498",
+      "created_at": "2026-12-02T21:30:50.288Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -17740,8 +17742,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "81994bcef8b52a48c685ae3352728b5fe9cf6fd59b2bcbe5e7b56225bcacbca7",
-      "created_at": "2026-12-02T00:56:44.502Z"
+      "content_hash": "b3dbd7ce7f9150da48d8516b03f0083b5b8a67a8ec3cbb0d0bb5f52408688947",
+      "created_at": "2026-12-02T21:30:42.367Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -17818,8 +17820,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "e1b546d628c0c3f3ca1f94d0904193c189c7f1b6dc3886b97f74718ce8c19e7c",
-      "created_at": "2026-12-02T00:57:16.746Z"
+      "content_hash": "9deb873215333a07395f08bc2f8a2e4b5e9507557c8f465898d0f84feb516382",
+      "created_at": "2026-12-02T21:30:48.638Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",
@@ -54730,6 +54732,24 @@
       "confidence": 0.86,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-02T20:17:19.532Z"
+    },
+    "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: yshrsmz/BuildKonfig Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yshrsmz-buildkonfig-architecture-intelligence-yshrsmz-buildkonfig-core-invariant.md",
+      "repository": "yshrsmz/BuildKonfig",
+      "content_hash": "5450434f2331e5cd281d64014ac5b58948797940ed0dbe1f3676acc3c743bf8f",
+      "created_at": "2026-12-02T21:30:32.286Z"
+    },
+    "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-yshrsmz-buildkonfig-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: yshrsmz-buildkonfig-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yshrsmz-buildkonfig-learnings-architecture-intelligence-yshrsmz-buildkonfig-lear.md",
+      "repository": "yshrsmz-buildkonfig-learnings",
+      "content_hash": "6731514fc0fd7483e0e53d89921e83d72c1d6b5a25088977921aab655e1e48ab",
+      "created_at": "2026-12-02T21:30:46.629Z"
     }
   }
 }

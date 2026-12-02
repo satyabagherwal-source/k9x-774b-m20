@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "f2f07521",
+    "sourceVersion": "075c97de",
     "license": "Apache-2.0",
-    "contentHash": "342162f61b51a0c2b03778644a0d6814898909af632807624c0f53f0bed130af",
-    "lastHarvestedAt": "2026-12-02T00:56:44.037Z",
+    "contentHash": "fcebc869858fd6b03074742a5a5febb42bd8340520db68d195b074a835afa9f6",
+    "lastHarvestedAt": "2026-12-02T21:30:41.602Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -8703,10 +8703,10 @@
     "repository": "yshrsmz/BuildKonfig",
     "platform": "github",
     "sourceUrl": "https://github.com/yshrsmz/BuildKonfig",
-    "sourceVersion": "56c6977f",
+    "sourceVersion": "19f325e8",
     "license": "Apache-2.0",
-    "contentHash": "dfebc9858d63b20523c514675fdffc4d7e51adcbc205d9fdd46836c5fb4c317f",
-    "lastHarvestedAt": "2026-11-20T07:03:00.692Z",
+    "contentHash": "e7313456a0ade7abe3a2953abeafc6843217ec9a251f8591a3dcbca7c70ddaa6",
+    "lastHarvestedAt": "2026-12-02T21:30:31.589Z",
     "learningId": "learn-github-yshrsmz-buildkonfig"
   },
   "aliarifsoydas-sitemap-checker": {

@@ -15492,3 +15492,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2187cd4b` | Multi-dimensional audit evidence | 2026-12-02T21:08:31.356Z |
 | `learn-github-prof18-feed-flow` | `https://github.com/prof18/feed-flow` | `7b400055` | Multi-dimensional audit evidence | 2026-12-02T21:19:41.717Z |
 | `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `0151b108` | Multi-dimensional audit evidence | 2026-12-02T21:19:49.407Z |
+| `learn-github-yshrsmz-buildkonfig` | `https://github.com/yshrsmz/BuildKonfig` | `19f325e8` | Multi-dimensional audit evidence | 2026-12-02T21:30:31.589Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `075c97de` | Multi-dimensional audit evidence | 2026-12-02T21:30:41.602Z |

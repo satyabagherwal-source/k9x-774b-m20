@@ -15459,3 +15459,5 @@
 | `CYCLE-20261202-BH87` | `2026-12-02T21:08:31.351Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3556` | Yes (`c353359e...`) |
 | `CYCLE-20261202-PUHC` | `2026-12-02T21:19:41.712Z` | `prof18/feed-flow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11838` | Yes (`5adb264f...`) |
 | `CYCLE-20261202-Q0EX` | `2026-12-02T21:19:49.401Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11839` | Yes (`841074c7...`) |
+| `CYCLE-20261202-3RXC` | `2026-12-02T21:30:31.584Z` | `yshrsmz/BuildKonfig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8350` | Yes (`e7313456...`) |
+| `CYCLE-20261202-3ZNG` | `2026-12-02T21:30:41.596Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md` | Yes (`fcebc869...`) |

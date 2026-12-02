@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-HCAI",
-    "timestamp": "2026-12-01T09:17:34.458Z",
-    "repository": "rainbow-me/rainbow",
-    "learningId": "learn-github-rainbow-me-rainbow",
-    "contentHash": "28763e6dfd179bedffeae86bd174e2481c6d36e7b61f8f2b156888c28245ae3f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-TZYG",
-    "timestamp": "2026-12-01T09:27:25.000Z",
-    "repository": "trufflesecurity/trufflehog",
-    "learningId": "learn-github-trufflesecurity-trufflehog",
-    "contentHash": "96affa0dd2ccebe0d7ee879ad3370dec3e60c84bc2c60a94af8805f869f4bdc2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-EQYT",
     "timestamp": "2026-12-01T09:43:33.125Z",
     "repository": "CrawlCove/hreflang-checker",
@@ -7492,6 +7462,36 @@
     "contentHash": "841074c7f47aa8c21ff7d95d114b8b8d6adfe32283fbda331289b35a5d1f840b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-3RXC",
+    "timestamp": "2026-12-02T21:30:31.584Z",
+    "repository": "yshrsmz/BuildKonfig",
+    "learningId": "learn-github-yshrsmz-buildkonfig",
+    "contentHash": "e7313456a0ade7abe3a2953abeafc6843217ec9a251f8591a3dcbca7c70ddaa6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-3ZNG",
+    "timestamp": "2026-12-02T21:30:41.596Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "fcebc869858fd6b03074742a5a5febb42bd8340520db68d195b074a835afa9f6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
