@@ -5623,10 +5623,10 @@
     "repository": "ytsaurus/ytsaurus",
     "platform": "github",
     "sourceUrl": "https://github.com/ytsaurus/ytsaurus",
-    "sourceVersion": "a1ebd4e3",
+    "sourceVersion": "b729e4a7",
     "license": "Apache-2.0",
-    "contentHash": "9347f216d51f3adf63ac7a90983b63e4132c6b8b25ec8c132fb6af90303741bf",
-    "lastHarvestedAt": "2026-12-02T02:19:13.766Z",
+    "contentHash": "36dcb046205b18765203e38b75840dbe35ec7bd176c0c847cc1f6519e467c596",
+    "lastHarvestedAt": "2026-12-02T22:57:05.796Z",
     "learningId": "learn-github-ytsaurus-ytsaurus"
   },
   "franken-ui-ui": {
@@ -6363,10 +6363,10 @@
     "repository": "opentofu/opentofu",
     "platform": "github",
     "sourceUrl": "https://github.com/opentofu/opentofu",
-    "sourceVersion": "408fcf8c",
+    "sourceVersion": "cb42fab2",
     "license": "MPL-2.0",
-    "contentHash": "30130321be3b07eaf0af320e8018dfc75a0b0e8c1ef882326fd67d80f646361d",
-    "lastHarvestedAt": "2026-12-02T03:34:51.177Z",
+    "contentHash": "429d1bf9ba8f5532d0ac115701a18dec64105fab9fc4ca48c9fd19ee4c0e468d",
+    "lastHarvestedAt": "2026-12-02T22:56:56.258Z",
     "learningId": "learn-github-opentofu-opentofu"
   },
   "surrealdb-surrealdb": {
@@ -8873,10 +8873,10 @@
     "repository": "chrisbanes/skills",
     "platform": "github",
     "sourceUrl": "https://github.com/chrisbanes/skills",
-    "sourceVersion": "2975135e",
+    "sourceVersion": "07c5350c",
     "license": "Apache-2.0",
-    "contentHash": "1505dbbbc006152b73efb7e87865dcde8e881e96c56e01c3e5d1f45251d348c2",
-    "lastHarvestedAt": "2026-11-28T01:35:28.685Z",
+    "contentHash": "31508976c6e2c95b266e2927aad959b14327f066b1c976078f81b08cd37384cb",
+    "lastHarvestedAt": "2026-12-02T22:56:54.188Z",
     "learningId": "learn-github-chrisbanes-skills"
   },
   "joreilly-confetti": {

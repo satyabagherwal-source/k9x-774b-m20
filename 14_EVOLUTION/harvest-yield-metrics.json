@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T22:45:57.986Z",
-  "total_cycles_completed": 14665,
-  "total_learnings_persisted": 14665,
-  "total_rules_promoted": 12845,
+  "last_updated": "2026-12-02T22:57:05.804Z",
+  "total_cycles_completed": 14668,
+  "total_learnings_persisted": 14668,
+  "total_rules_promoted": 12848,
   "history": [
-    {
-      "timestamp": "2026-12-02T05:55:00.850Z",
-      "repository": "apache/shardingsphere",
-      "learningId": "learn-github-apache-shardingsphere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T06:04:26.576Z",
-      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-      "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T06:04:28.567Z",
-      "repository": "str4d/rage",
-      "learningId": "learn-github-str4d-rage",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T06:04:33.947Z",
       "repository": "NativeScript/NativeScript",
@@ -1403,6 +1382,27 @@
       "repository": "linkerd/linkerd2",
       "learningId": "learn-github-linkerd-linkerd2",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T22:56:54.196Z",
+      "repository": "chrisbanes/skills",
+      "learningId": "learn-github-chrisbanes-skills",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T22:56:56.266Z",
+      "repository": "opentofu/opentofu",
+      "learningId": "learn-github-opentofu-opentofu",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T22:57:05.804Z",
+      "repository": "ytsaurus/ytsaurus",
+      "learningId": "learn-github-ytsaurus-ytsaurus",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

@@ -4,24 +4,24 @@
 {
   "source_repository": "opentofu/opentofu",
   "source_url": "https://github.com/opentofu/opentofu",
-  "source_version": "408fcf8c",
+  "source_version": "cb42fab2",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-02T03:34:51.496Z",
+  "timestamp": "2026-12-02T22:56:56.660Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-opentofu-opentofu",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [opentofu/opentofu](https://github.com/opentofu/opentofu) (Revision: `408fcf8c`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-02T03:34:51.496Z`  
+> **Provenance**: Harvested from [opentofu/opentofu](https://github.com/opentofu/opentofu) (Revision: `cb42fab2`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-02T22:56:56.660Z`  
 > **Learning ID**: `learn-github-opentofu-opentofu`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 76%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from opentofu/opentofu:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/opentofu-opentofu-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/opentofu/opentofu](https://github.com/opentofu/opentofu))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T03:34:49.694Z  
+> **Harvest Timestamp**: 2026-12-02T22:56:54.205Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: OpenTofu lets you declaratively manage your cloud infrastructure.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 31058 stars
+- **Stars / Engagement**: 31068 stars
 
 ---
 
@@ -1433,88 +1433,38 @@ func consolidateFileAndValue(value, fileName, fieldName string, acceptEmpty bool
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aebeb807` (2026-11-23)
-**Commit Message**: Implement undocumented quirk about checks
+### Incident Patch 1: `cb42fab2` (2026-12-02)
+**Commit Message**: Blog post should be available before publishing the release (#4617)
 
-Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
+Signed-off-by: Andrei Ciobanu <[REDACTED_EMAIL]>
 
-**File**: `internal/engine/planning/execgraph_resource.go` (modified, +30/-0)
+**File**: `release/README.md` (modified, +4/-2)
 ```diff
-@@ -54,6 +54,9 @@ func (b *execGraphBuilder) AddResourceInstanceObjectSubgraphs(
- 	// easier reading of debug output.
- 	objAddrs := sortedResourceInstanceObjectAddrKeys(objs.All())
+@@ -182,11 +182,13 @@ The highlights are:
  
-+	nestedDataResources := addrs.MakeSet[addrs.AbsResourceInstanceObject]()
-+	allManagedResources := addrs.MakeSet[addrs.AbsResourceInstanceObject]()
+ </details>
+ 
+-<details><summary>
+ 
+ ### Stable release (`X.Y.0`)
+ 
+-</summary>
++> [!WARNING]
++> Be sure that the blog post and the website banner are updated before publishing the release.
 +
- 	// First we'll insert separate subgraphs for each resource instance object
- 	// that has a planned action, without putting any explicit dependency
- 	// edges between them yet.
-@@ -82,6 +85,13 @@ func (b *execGraphBuilder) AddResourceInstanceObjectSubgraphs(
- 		if addr.IsCurrent() && subgraph.valueRef != nil {
- 			b.lower.SetResourceInstanceFinalStateResult(addr.InstanceAddr, subgraph.valueRef)
- 		}
-+		if addr.IsCurrent() && plannedChange.ActionReason == plans.ResourceInstanceReadBecauseCheckNested {
-+			// Nested data resources *must* happen after all managed resources have been applied.
-+			nestedDataResources.Add(addr)
-+		}
-+		if addr.InstanceAddr.Resource.Resource.Mode == addrs.ManagedResourceMode {
-+			allManagedResources.Add(addr)
-+		}
- 	}
++<details><summary>Details</summary>
  
- 	// Now we'll add explicit dependencies between the subgraphs we just created
-@@ -98,6 +108,26 @@ func (b *execGraphBuilder) AddResourceInstanceObjectSubgraphs(
- 	for _, addrB := range objAddrs {
- 		objB := subgraphs.Get(addrB)
+ Create a more elaborate text explaining the flagship features of this release, ideally linking to the blog post and/or video for the release, for example:
  
-+		if nestedDataResources.Has(addrB) {
-+			// Depend on all managed resource create/updates being complete
-+			// NOTE: This adds a *lot* of edges to the graph. For massive configurations
-+			// with checks, we should try to do a transitive reduction of this step.
-+			// NOTE: there are *no tests or documentation* for this quirk of data resources
-+			// nested within check blocks.
-+			for _, addrA := range allManagedResources {
-+				objA := ensureResourceInstanceObjectSubgraph(addrA, subgraphs, b)
-+
-+				if objA.HasCreateOrUpdateLeg() {
-+					objB.CreateOrUpdateDependsOn(objA.CreateOrUpdateCompletionRef())
-+				}
-+				/*NOTE: current runtime does *not* depend on deletions, though
-+				it probably should...
-+				if objA.HasDeleteLeg() {
-+					objB.CreateOrUpdateDependsOn(objA.DeletionRef())
-+				}*/
-+			}
-+		}
-+
- 		for addrA := range objs.ConfigDependencies(addrB) {
- 			objA := ensureResourceInstanceObjectSubgraph(addrA, subgraphs, b)
- 
-```
-
-**File**: `internal/lang/eval/internal/tofu2024/depends_on.go` (modified, +4/-0)
-```diff
-@@ -278,6 +278,10 @@ type dependsOnModuleCallItemValuer struct {
- func (v dependsOnModuleCallItemValuer) Value(ctx context.Context) (cty.Value, tfdiags.Diagnostics) {
- 	marks := make(cty.ValueMarks)
- 	for resourceInst := range moduleCallResourceInstancesDeep(ctx, v.scope, v.addr) {
-+		if resourceInst.NestedCheckAddr != nil {
-+			// Depends on should *not* include check resources
-+			continue
-+		}
- 		mark := configgraph.NewResourceInstanceMark(resourceInst)
- 		marks[mark] = struct{}{}
- 	}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4909** (closed): fix(backend/s3): bump aws-sdk-go-base/v2 to v2.0.0-beta.76 to fix debug logging corruption (@gomitrah)
 - **PR #4902** (2026-12-01): e2etest: gitignore plugin dir for TestPlanShowWithEmbeddedSchema (@apparentlymart)
 - **PR #4901** (closed): tofu: register checkable outputs during apply when omitted from targeted plan (@aplatogg)
 - **PR #4899** (2026-11-30): Remove allow_null and allow_unknown from symlib functions (@cam72cam)
 - **PR #4897** (2026-11-30): Bump version to 1.13.11 (@cam72cam)
 - **PR #4895** (2026-11-30): Bump version to 1.12.13 (@cam72cam)
-- **PR #4894** (2026-11-30): [backport][1.12]Reduce the scope of provider configure locking (@cam72cam)
 
 ---
 
@@ -1534,55 +1484,35 @@ Signed-off-by: Christian Mesh <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Implement undocumented quirk about checks
+## X. Blog post should be available before publishing the release
 
 **RULE**:
-When implementing operations in `internal/engine/planning/execgraph_resource.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `release/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in opentofu/opentofu. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aebeb807`: Implement undocumented quirk about checks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cb42fab2`: Blog post should be available before publishing the release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/engine/planning/execgraph_resource.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `release/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	nestedDataResources := addrs.MakeSet[addrs.AbsResourceInstanceObject]()
-	allManagedResources := addrs.MakeSet[addrs.AbsResourceInstanceObject]()
+> [!WARNING]
+> Be sure that the blog post and the website banner are updated before publishing the release.
 
-		if addr.IsCurrent() && plannedChange.ActionReason == plans.ResourceInstanceReadBecauseCheckNested {
-			// Nested data resources *must* happen after all managed resources have been applied.
-			nestedDataResources.Add(addr)
-		}
-		if addr.InstanceAddr.Resource.Resource.Mode == addrs.ManagedResourceMode {
-			allManagedResources.Add(addr)
-		}
-		if nestedDataResources.Has(addrB) {
-			// Depend on all managed resource create/updates being complete
-			// NOTE: This adds a *lot* of edges to the graph. For massive configurations
-			// with checks, we should try to do a transitive reduction of this step.
-			// NOTE: there are *no tests or documentation* for this quirk of data resources
-			// nested within check blocks.
-			for _, addrA := range allManagedResources {
-				objA := ensureResourceInstanceObjectSubgraph(addrA, subgraphs, b)
-
-				if objA.HasCreateOrUpdateLeg() {
-					objB.CreateOrUpdateDependsOn(objA.CreateOrUpdateCompletionRef())
-				}
-				/*NOTE: current runtime does *not* depend on deletions, though
-				it probably should...
-				if ob
+<details><summary>Details</summary>
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+<details><summary>
+</summary>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aebeb807` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cb42fab2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source**: github ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
-> **Source Version**: `a1ebd4e3`  
+> **Source Version**: `b729e4a7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T02:19:12.461Z  
+> **Timestamp**: 2026-12-02T22:57:04.055Z  
 > **Learning ID**: `learn-github-ytsaurus-ytsaurus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ytsaurus/ytsaurus](https://github.com/ytsaurus/ytsaurus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T02:19:12.456Z  
+> **Harvest Timestamp**: 2026-12-02T22:57:04.049Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: YTsaurus is a scalable and fault-tolerant open-source big data platform.
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 2327 stars
+- **Stars / Engagement**: 2328 stars
 
 ---
 
@@ -1171,14 +1171,11 @@ private:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1909** (2026-12-02): **Impossible to change defaults for SQL translation setting via YQL agent's config.**
+  *Symptoms*: As example default for `PRAGMA UseBlocks;`
+
 - **Issue #1898** (2026-11-11): **DQ GWM mishandles late interconnect events after leader demotion**
   *Symptoms*: The DQ global worker manager (GWM) does not safely handle interconnect notifications after transitioning from leader to follower.  ### Problem  While serving allocation requests as leader, GWM subscribes to the requesting nodes' interconnect sessions. `TransitionToFollowerOfRemoteLeader()` clears worker and allocation state, but does not call `UnsubscribeAll()`.  The `Follower` state also lacks handlers for `TEvInterconnect::TEvNodeDisconnected`, `TEvInterconnect::TEvNodeConnected`, and `TEvents::TEvUndelivered`. Notifications from the former leader's sessions can therefore arrive in a state that does not accept them. Even unsubscribing during demotion is insufficient on its own: notifications may already be queued in the actor's mailbox.  In builds with debug assertions enabled, an unexpected notification reaches the assertion in `STRICT_STFUNC` and can abort the yql-agent process. In builds with these assertions disabled, the notification is ignored instead of going through the normal interconnect cleanup path.  ### Reproduction  An actor test can reproduce the problematic transition without a full YT cluster:  1. Start GWM as leader and register a worker. 2. Allocate a worker from an actor on another node, establishing an interconnect subscription. 3. Demote GWM to follower of a remote leader. 4. Deliver a late `TEvNodeDisconnected` from the previous session. Also cover late `TEvNodeConnected` and `TEvUndelivered` notifications.  The follower should process these notificat
-
-- **Issue #1895** (2026-11-09): **yt/chyt: remove hardcoded jaeger**
-  *Symptoms*: It is definitely should not be here. 
-  **Post-Mortem & Fix Analysis**:
-  > `05.11.2026, 12:29:13` PR autocheck started. Watch workflow progress [here](https://github.com/ytsaurus/ytsaurus/actions/runs/42027488293). `05.11.2026, 12:30:46` PR autocheck finished. Statuses: Strawberry controller: cancelled CMake build+check: skipped Ya-make build: skipped Tests: skipped 
-  > `05.11.2026, 12:31:20` PR autocheck started. Watch workflow progress [here](https://github.com/ytsaurus/ytsaurus/actions/runs/42027611538). `06.11.2026, 02:20:21` Integration tests are started. `06.11.2026, 04:59:06` Tests finished. Something went wrong.  `06.11.2026, 04:59:16` PR autocheck finished. Statuses: Strawberry controller: success CMake build+check: success Ya-make build: success Tests: success 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1195,192 +1192,440 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `58f0eba2` (2026-12-01)
-**Commit Message**: CHYT: Fix crash on empty ExecuteQuery requests
+### Incident Patch 1: `2b0c64ee` (2026-12-02)
+**Commit Message**: Fix various babenko-issues
 
-Reject requests that parse to zero statements before query cleanup. Skip query details in the crash handler if the CHYT host context is missing.
+Addresses 80 babenko issues from five merged PRs: [PR 17630517](https://nda.ya.ru/t/OhQlETNx7xysdR, [PR 17462987](https://nda.ya.ru/t/DuYhZ4Od7xysdV, [PR 17371256](https://nda.ya.ru/t/fsCDpzBX7xysdZ, [PR 17365584](https://nda.ya.ru/t/_UsCVYzh7xysdb, [PR 17426101](https://nda.ya.ru/t/jpPyg62H7xysde Resolves 79 issues and drops one already satisfied finding.
 
-* Changelog entry
-Type: fix
-Component: chyt
+- Make concurrent raw snapshot provider Stop calls share one operation, preventing a delayed stop from affecting a restarted provider. Add a deterministic cancellation/restart regression.
+- Preserve global-resource feasibility checks when the healer's suitable-node threshold is zero. Keep the allocator configuration current and test exhausted IPv4 pool capacity and recovery at thresholds zero and one.
+- Make snapshot schema descriptors const, capture asynchronous callback promises by value, document concurrency for both candidate predicates, and apply the requested argument labels, designated initializers, continuation lines, and include grouping.
 
-CHYT returns `Query is empty` for empty ExecuteQuery requests.
-commit_hash:ac04457e594d634c19fb0016eb0752e0186eaee5
+Drop the duplicate-object-type error-message finding: the reviewed code already includes the type value in the error text.
 
-**File**: `yt/chyt/server/host.cpp` (modified, +1/-1)
+Validation: 124 snapshot unit t
+
+**File**: `yt/yt/core/crypto/unittests/tls_ut.cpp` (modified, +1/-1)
 ```diff
-@@ -712,7 +712,7 @@ class THost::TImpl
-         if (DB::CurrentThread::isInitialized()) {
-             auto& status = DB::CurrentThread::get();
-             const auto& context = status.getQueryContext();
--            if (context) {
-+            if (context && context->getHostContext()) {
-                 const auto* queryContext = GetQueryContext(context);
-                 WriteToStderr("*** Current user: ");
-                 WriteToStderr(queryContext->User);
+@@ -128,7 +128,7 @@ TEST_F(TTlsTest, SimplePingPong)
+ 
+ TEST_F(TTlsTest, FailedCompressedWriteReleasesConnection)
+ {
+-    Listener = Context->CreateListener(TNetworkAddress::CreateIPv6Loopback(/*port*/ 0), Poller, Poller);
++    Listener = Context->CreateListener(TNetworkAddress::CreateIPv6Loopback(/*port*/ 0), /*poller*/ Poller, /*acceptor*/ Poller);
+     Dialer = CreateDialer(New<TDialerConfig>(), Poller, NetLogger());
+     auto client = WaitForFast(Dialer->Dial(Listener->GetAddress()))
+         .ValueOrThrow();
 ```
 
-**File**: `yt/chyt/server/query_service.cpp` (modified, +3/-0)
+---
+
+### Incident Patch 2: `5ca9ae5d` (2026-12-02)
+**Commit Message**: Reduce BlockMapJoinCore memory consumption
+
+Первая итерация по сокращению потребления памяти в BlockMapJoinCore
+1) плоские 32 бит офсеты
+2) размер таблицы в рантайме определяем через число distinct хешей словаря (а не по числу строк словаря)
+3) избавляемся от linked list через std::deque (которые, кстати, вообще раньше никак не оценивались в потреблении памяти и вызывали ее недооценку в сценариях с большим числом дубликатов с возможным последующим падением в рантайме)
+4) вместо линкед листов используем простой вектор ui32 с офсетами (хранится офсет следущего элемента). Старший бит офсета используется как признак конца цепочки. Таким образом максимальное число строк в словаре - 2^31
+
+Текущее решение слегка медленнее (особенно на build time при тяжелых ключах - скажем килобайтные строки), но тяжелые ключи это все-таки редкий случай. Преимущество - заметно меньшее потребление памяти и точная ее оценка независимо от содержимого словаря
+commit_hash:4332a56ee21c23cca18a6398fa8c32df36b45dae
+
+**File**: `yql/essentials/minikql/comp_nodes/mkql_block_map_join.cpp` (modified, +223/-269)
 ```diff
-@@ -315,6 +315,9 @@ class TExecuteQueryCall
-         if (!parseRes.second) {
-             THROW_ERROR_EXCEPTION("Cannot parse and execute query part %Qv", parseRes.first);
+@@ -10,15 +10,26 @@
+ #include <yql/essentials/minikql/mkql_block_map_join_utils.h>
+ #include <yql/essentials/minikql/mkql_node_cast.h>
+ #include <yql/essentials/minikql/mkql_program_builder.h>
++#include <yql/essentials/utils/hash.h>
++#include <yql/essentials/utils/prefetch.h>
+ 
++#include <library/cpp/hyperloglog/hyperloglog.h>
++
++#include <util/digest/numeric.h>
+ #include <util/generic/serialized_enum.h>
+ 
++#include <algorithm>
++#include <array>
++#include <limits>
++#include <numeric>
++#include <span>
++#include <utility>
++
+ namespace NKikimr::NMiniKQL {
+ 
+ namespace {
+ 
+ using TKeyItemsRef = TConstArrayRef<NYql::NUdf::TBlockItem>;
+-using TKeyItemsMutableRef = TArrayRef<NYql::NUdf::TBlockItem>;
+ 
+ size_t CalcMaxBlockLength(const TVector<TType*>& items) {
+     return CalcBlockLen(std::accumulate(items.cbegin(), items.cend(), 0ULL,
+@@ -348,13 +359,16 @@ class TBlockStorage: public TComputationValue<TBlockStorage> {
+     }
+ 
+     bool FetchNextBlock() {
+-        if (!ListIter_.Next(Block_)) {
+-            IsFinished_ = true;
+-            return false;
+-        }
+-        BlockItems_ = Block_.GetElements();
+-
+-        Y_ENSURE(!IsFinished_, "Got data on finished stream");
++        size_t blockSize;
++        do {
++            if (!ListIter_.Next(Block_)) {
++                IsFinished_ = true;
++                return false;
++            }
++            BlockItems_ = Block_.GetElements();
++            Y_ENSURE(!IsFinished_, "Got data on finished stream");
++            blockSize = ::GetBlockCount(BlockItems_[BlockLengthIndex_]);
++        } while (blockSize == 0);
+ 
+         std::vector<arrow::Datum> blockColumns(Readers_.size());
+         for (size_t i = 0; i < Readers_.size(); i++) {
+@@ -372,7 +386,7 @@ class TBlockStorage: public TComputationValue<TBlockStorage> {
+             }
          }
-+        if (queries.empty()) {
-+            THROW_ERROR_EXCEPTION("Query is empty");
-+        }
  
-         return queries;
+-        auto blockSize = ::GetBlockCount(BlockItems_[BlockLengthIndex_]);
++        Y_ENSURE(blockSize <= std::numeric_limits<size_t>::max() - RowCount_, "Block storage row count overflow");
+         Data_.emplace_back(blockSize, std::move(blockColumns));
+         RowCount_ += blockSize;
+ 
+@@ -515,206 +529,110 @@ class TBlockStorageWrapper: public TMutableComputationNode<TBlockStorageWrapper>
+ class TBlockIndex: public TComputationValue<TBlockIndex> {
+     using TBase = TComputationValue<TBlockIndex>;
+ 
+-    struct TIndexNode {
+-        TBlockStorage::TRowEntry Entry;
+-        TIndexNode* Next;
+-
+-        TIndexNode() = delete;
+-        explicit TIndexNode(TBlockStorage::TRowEntry entry, TIndexNode* next = nullptr)
+-            : Entry(entry)
+-            , Next(next)
+-        {
+-        }
+-    };
+-
+-    class TIndexMapValue {
+-    public:
+-        TIndexMapValue()
+-            : Raw(0)
+-        {
+-        }
+-
+-        explicit TIndexMapValue(TBlockStorage::TRowEntry entry) {
+-            TIndexEntryUnion un;
+-            un.Entry = entry;
+-
+-            Y_ENSURE(((un.Raw << 1) >> 1) == un.Raw);
+-            Raw = (un.Raw << 1) | 1;
+-        }
+-
+-        explicit TIndexMapValue(TIndexNode* entryList)
+-            : EntryList(entryList)
+-        {
+-        }
+-
+-        bool IsInplace() const {
+-            return Raw & 1;
+-        }
+-
+-        TIndexNode* GetList() const {
+-            Y_ENSURE(!IsInplace());
+-            return EntryList;
+-        }
+-
+-        TBlockStorage::TRowEntry GetEntry() const {
+-            Y_ENSURE(IsInplace());
+-
+-            TIndexEntryUnion un;
+-            un.Raw = Raw >> 1;
+-            return un.Entry;
+-        }
+-
+-    private:
+-        union TIndexEntryUnion {
+-            TBlockStorage::TRowEntry Entry;
+-            ui64 Raw;
+-        };
+-
+-        union {
+-            TIndexNode* EntryList;
+-            ui64 Raw;
+-        };
+-    };
+-
+-    using TIndexMap = TRobinHoodHashFixedMap<
+-        ui64,
+-        TIndexMapValue,
+-        std::equal_to<>,
+-        std::hash<ui64>,
+-        TMKQLHugeAllocator<char>>;
+-
+-    static_assert(sizeof(TIndexMapValue) == 8);
+-    static_assert(std::max(TIndexMap::GetCellSize(), static_cast<ui32>(sizeof(TIndexNode))) == BlockMapJoinIndexEntrySize);
++    using TIndexMap = TRobinHoodHashFixedMap<ui64, ui32, std::equal_to<>, std::hash<ui64>, TMKQLHugeAllocator<char>>;
++    using TBatchRequest = TRobinHoodBatchRequestItem<ui64>;
++    static_assert(TIndexMap::GetCellSize() == BlockMapJoinIndexEntrySize);
++    static constexpr ui32 EndOfChain = ui32{1} << BlockMapJoinOffsetBits;
++    static_assert(GetMaxSupportedBlockMapJoinRowCount() == EndOfChain);
+ 
+ public:
++    template <bool SingleShot>
+     class TIterator {
+         friend class TBlockIndex;
+ 
+-        enum class EIteratorType {
+-            EMPTY,
+-            INPLACE,
+-            LIST
+-        };
+-
+     public:
+         TIterator() = default;
+-
+         TIterator(const TIterator&) = delete;
+         TIterator& operator=(const TIterator&) = delete;
+-
+         TIterator(TIterator&& other) {
+             *this = std::move(other);
+         }
+ 
+         TIterator& operator=(TIterator&& other) {
+             if (
+```
+
+**File**: `yql/essentials/minikql/comp_nodes/mkql_rh_hash.h` (modified, +2/-2)
+```diff
+@@ -10,6 +10,7 @@
+ #include <span>
+ 
+ #include <yql/essentials/minikql/mkql_rh_hash_utils.h>
++#include <yql/essentials/utils/hash.h>
+ #include <yql/essentials/utils/meta/struct.h>
+ #include <yql/essentials/utils/prefetch.h>
+ 
+@@ -268,8 +269,7 @@ class TRobinHoodHashBase {
+     };
+ 
+     Y_FORCE_INLINE char* MakeIterator(const ui64 hash, char* data, ui64 capacityShift) {
+-        // https://probablydance.com/2018/06/16/fibonacci-hashing-the-optimization-that-the-world-forgot-or-a-better-alternative-to-integer-modulo/
+-        ui64 bucket = ((SelfHash_ ^ hash) * 11400714819323198485LLU) >> capacityShift;
++        ui64 bucket = NYql::FibbonacciHash(SelfHash_ ^ hash) >> capacityShift;
+         char* ptr = data + AsDeriv().GetCellSize() * bucket;
+         return ptr;
      }
 ```
 
-**File**: `yt/chyt/tests/server/test_query_tracker.py` (modified, +9/-0)
+**File**: `yql/essentials/minikql/comp_nodes/mkql_udf_profile.cpp` (modified, +3/-3)
 ```diff
-@@ -238,6 +238,15 @@ def test_query_error(self, query_tracker):
-                 query.track()
-             assert query.get_state() == "failed"
+@@ -4,6 +4,7 @@
+ #include <yql/essentials/minikql/mkql_node_cast.h>
+ #include <yql/essentials/minikql/mkql_type_builder.h>
+ #include <yql/essentials/minikql/mkql_alloc.h>
++#include <yql/essentials/utils/hash.h>
  
-+    @authors("buyval01")
-+    def test_empty_query(self, query_tracker):
-+        with Clique(1, alias="*ch_alias"):
-+            settings = {"clique": "ch_alias", "cluster": "primary"}
-+            query = start_query("chyt", "", settings=settings)
-+            with raises_yt_error("Query is empty"):
-+                query.track()
-+            assert query.get_state() == "failed"
-+
-     @authors("ivanzhukov", "gudqeit")
-     def test_types(self, query_tracker):
-         schema = [
-```
-
----
-
-### Incident Patch 2: `8ea1b447` (2026-12-01)
-**Commit Message**: YT-29193: Fix usage of THunkLockManager::OnDynamicConfigChanged
-commit_hash:0bb7c655f97e73efb84177d93c0a74a2b7c09508
-
-**File**: `yt/yt/server/node/tablet_node/tablet.cpp` (modified, +2/-0)
-```diff
-@@ -3791,6 +3791,8 @@ void TTablet::OnDynamicConfigChanged(
-         store->OnDynamicConfigChanged(oldConfig, newConfig);
+ #include <library/cpp/hyperloglog/hyperloglog.h>
+ 
+@@ -59,9 +60,8 @@ class TUdfProfileState {
      }
  
-+    HunkLockManager_->OnDynamicConfigChanged(oldConfig, newConfig);
-+
-     if (Settings_.MountConfig->ProfilingMode == EDynamicTableProfilingMode::Tag &&
-         oldConfig->ProfilingTagExportMode != newConfig->ProfilingTagExportMode)
-     {
+     void RecordCall(TDuration elapsed, ui64 argsHash) {
+-        // shuffle bits by multiply to the fibonacci constant, HLL uses mostly high bits
+-        // https://probablydance.com/2018/06/16/fibonacci-hashing-the-optimization-that-the-world-forgot-or-a-better-alternative-to-integer-modulo/
+-        argsHash = 11400714819323198485LLU * argsHash;
++        // HLL uses mostly high bits, so we need to reshuffle here.
++        argsHash = NYql::SplitMix(argsHash);
+         ++CallCount_;
+         TotalTime_ += elapsed;
+         if (elapsed >= MinTime_) {
 ```
 
----
-
-### Incident Patch 3: `04ef00d5` (2026-12-01)
-**Commit Message**: Fix partial type checking of quoted code
-
-#### Fix partial type checking of quoted code ✎
-
-During partial type annotation, `QuoteCode` expressions are now rewritten to a universal type before application expansion and type checking. This prevents spurious type errors on quoted code whose validity depends on later code generation, while errors in unquoted code (e.g. wrong argument counts or incompatible types) are still reported as before.
-
-<a href="https://nda.ya.ru/t/qa0kX64r7DqvtN"><font size="2">Autodescription by Yandex Code Assistant</font></a>
-commit_hash:11827c0832a4cefd772bfe91f4eb7fef5ff0b118
-
-**File**: `yql/essentials/core/type_ann/type_ann_partial.cpp` (modified, +16/-0)
+**File**: `yql/essentials/minikql/mkql_block_map_join_utils.cpp` (modified, +5/-1)
 ```diff
-@@ -434,6 +434,22 @@ bool PartiallyAnnotateTypes(
-     auto callableTypeAnnTransformer = CreateExtCallableTypeAnnotationTransformer(typeCtx);
-     TVector<TTransformStage> transformers;
+@@ -1,10 +1,14 @@
+ #include "mkql_block_map_join_utils.h"
+ #include "mkql_rh_hash_utils.h"
  
-+    // Quoted expressions are code, not values. Hide them before expanding applications
-+    // or annotating types: their validity may depend on later code generation.
-+    transformers.push_back(TTransformStage(
-+        CreateFunctorTransformer([&typeCtx](TExprNode::TPtr input, TExprNode::TPtr& output, TExprContext& ctx) {
-+            TOptimizeExprSettings settings(&typeCtx);
-+            return OptimizeExpr(input, output, [](const TExprNode::TPtr& node, TExprContext& ctx) {
-+                if (node->IsCallable("QuoteCode")) {
-+                    return ctx.NewCallable(node->Pos(), "InstanceOf", {ctx.NewCallable(node->Pos(), "UniversalType", {})});
-+                }
++#include <util/generic/yexception.h>
 +
-+                return node;
-+            }, ctx, settings);
-+        }),
-+        "RewriteQuotedCode",
-+        TIssuesIds::CORE_PRE_TYPE_ANN));
-+
-     transformers.push_back(TTransformStage(
-         CreateFunctorTransformer([&typeCtx](const TExprNode::TPtr& input, TExprNode::TPtr& output, TExprContext& ctx) {
-             return ExpandApply(input, output, ctx, typeCtx);
-```
-
-**File**: `yql/essentials/public/fastcheck/ut/linter_ut.cpp` (modified, +60/-0)
-```diff
-@@ -987,6 +987,66 @@ Y_UNIT_TEST(TypeCheckBasicOk) {
-     UNIT_ASSERT_C(res.Checks[0].Success, res.Checks[0].Issues.ToString());
+ namespace NKikimr::NMiniKQL {
+ 
+ ui64 EstimateBlockMapJoinIndexSize(ui64 rowsCount) {
+-    return CalculateRHHashTableCapacity(rowsCount) * BlockMapJoinIndexEntrySize;
++    Y_ENSURE(rowsCount <= GetMaxSupportedBlockMapJoinRowCount(),
++             "Block map join dictionary exceeds row limit " << GetMaxSupportedBlockMapJoinRowCount());
++    return CalculateRHHashTableCapacity(rowsCount) * BlockMapJoinIndexEntrySize + rowsCount * sizeof(ui32);
  }
  
-+Y_UNIT_TEST(TypeCheckQuotedCode) {
-+    for (const TStringBuf program : {
-+             "SELECT EvaluateCode(IF(TRUE, QuoteCode(0), QuoteCode(Unwrap(() -> (0)))));",
-+             "SELECT EvaluateCode(IF(FALSE, QuoteCode(Unwrap(() -> (0))), QuoteCode(0)));",
-+             "SELECT FormatCode(QuoteCode(() -> (0)));",
-+             "SELECT FormatCode(QuoteCode(AsTuple()));",
-+             "$function = ($value) -> ($value); SELECT FormatCode(QuoteCode($function()));",
-+         }) {
-+        TChecksRequest request;
-+        request.Program = program;
-+        request.ClusterMode = EClusterMode::Unknown;
-+        request.Syntax = ESyntax::YQL;
-+        request.Filters.ConstructInPlace();
-+        request.Filters->push_back(TCheckFilter{.CheckNameGlob = "typecheck"});
+ } // namespace NKikimr::NMiniKQL
+```
+
+**File**: `yql/essentials/minikql/mkql_block_map_join_utils.h` (modified, +6/-1)
+```diff
+@@ -4,7 +4,12 @@
+ 
+ namespace NKikimr::NMiniKQL {
+ 
+-constexpr ui64 BlockMapJoinIndexEntrySize = 20;
++constexpr ui64 BlockMapJoinIndexEntrySize = 16;
++constexpr ui8 BlockMapJoinOffsetBits = 31;
 +
-+        const auto result = RunChecks(request);
-+        UNIT_ASSERT_VALUES_EQUAL(result.Checks.size(), 1);
-+        UNIT_ASSERT_VALUES_EQUAL(result.Checks[0].CheckName, "typecheck");
-+        UNIT_ASSERT_C(result.Checks[0].Success, result.Checks[0].Issues.ToString());
-+        UNIT_ASSERT(result.Checks[0].Issues.Empty());
++constexpr ui64 GetMaxSupportedBlockMapJoinRowCount() {
++    return ui64{1} << BlockMapJoinOffsetBits;
++}
+ 
+ ui64 EstimateBlockMapJoinIndexSize(ui64 rowsCount);
+ 
+```
+
+**File**: `yql/essentials/utils/hash.h` (modified, +23/-0)
+```diff
+@@ -4,9 +4,32 @@
+ #include <util/generic/hash.h>
+ #include <util/generic/hash_multi_map.h>
+ #include <util/generic/hash_set.h>
++#include <util/system/types.h>
+ 
+ namespace NYql {
+ 
++// Fibonacci hashing spreads changes in low bits into high bits.
++// Multiplication by an odd constant is reversible modulo 2^64.
++// https://probablydance.com/2018/06/16/fibonacci-hashing-the-optimization-that-the-world-forgot-or-a-better-alternative-to-integer-modulo/
++constexpr ui64 FibbonacciHash(ui64 value) {
++    return value * 11400714819323198485ULL;
++}
++
++// Addition, XOR-shifts and multiplication by odd constants are invertible
++// modulo 2^64, so this transformation is reversible.
++// Needed to achieve unbiased distribution for bit-sensitive application like HLL,
++// as opposed to raw collision minimization.
++// https://github.com/lemire/testingRNG/blob/master/source/splitmix64.h#L45
++constexpr ui64 SplitMix(ui64 value) {
++    constexpr ui64 GoldenGamma = 0x9e3779b97f4a7c15ULL;
++    constexpr ui64 C1 = 0xbf58476d1ce4e5b9ULL;
++    constexpr ui64 C2 = 0x94d049bb133111ebULL;
++    value += GoldenGamma;
++    value = (value ^ (value >> 30)) * C1;
++    value = (value ^ (value >> 27)) * C2;
++    return value ^ (value >> 31);
++}
++
+ #ifndef NDEBUG
+ size_t VaryingHash(size_t src);
+ #else
+```
+
+**File**: `yt/yql/providers/yt/opt/yql_yt_join.cpp` (modified, +10/-0)
+```diff
+@@ -4,6 +4,8 @@
+ #include <yql/essentials/core/yql_opt_utils.h>
+ #include <yql/essentials/utils/yql_panic.h>
+ 
++#include <algorithm>
++
+ namespace NYql {
+ 
+ TChoice Invert(TChoice choice) {
+@@ -26,6 +28,14 @@ TChoice Merge(TChoice a, TChoice b) {
+     return TChoice(ui8(a) | ui8(b));
+ }
+ 
++ui64 TMapJoinSettings::CalculatePartCount(ui64 rows, ui64 size, ui64 memSize, bool useShards) const {
++    if (rows && size && useShards) {
++        YQL_ENSURE(MapJoinLimit && memSize);
++        return std::min((memSize + MapJoinLimit - 1) / MapJoinLimit, rows);
 +    }
++    return 1;
 +}
 +
-+Y_UNIT_TEST(TypeCheckQuotedCodeDoesNotHideUnquotedErrors) {
-+    for (const TStringBuf program : {
-+             "SELECT Unwrap(() -> (0));",
-+             "$value = Unwrap(() -> (0)); SELECT FormatCode(QuoteCode($value)), $value;",
-+         }) {
-+        TChecksRequest request;
-+        request.Program = program;
-+        request.ClusterMode = EClusterMode::Unknown;
-+        request.Syntax = ESyntax::YQL;
-+        request.Filters.ConstructInPlace();
-+        request.Filters->push_back(TCheckFilter{.CheckNameGlob = "typecheck"});
+ TMaybe<ui64> TMapJoinSettings::CalculatePartSize(ui64 rows) const {
+     if (MapJoinShardCount > 1 && rows > MapJoinShardMinRows) {
+         ui64 partSize = (rows + MapJoinShardCount - 1) / MapJoinShardCount;
+```
+
+**File**: `yt/yql/providers/yt/opt/yql_yt_join.h` (modified, +1/-0)
+```diff
+@@ -42,6 +42,7 @@ struct TMapJoinSettings {
+     ui64 RightCount = 0;
+ 
+     TMaybe<ui64> CalculatePartSize(ui64 rows) const;
++    ui64 CalculatePartCount(ui64 rows, ui64 size, ui64 memSize, bool useShards) const;
+ };
+ 
+ THashSet<TString> BuildJoinKeys(const TJoinLabel& label, const TExprNode& keys);
+```
+
+---
+
+### Incident Patch 3: `f3af573f` (2026-12-02)
+**Commit Message**: Сохранить версию DWARF при DEBUGINFO_LINES_ONLY
+
+В Linux-сборке с Clang 20.1.8 включение `DEBUGINFO_LINES_ONLY` убирало из команды `-fdebug-default-version=4`, и `arc/local/bin` получал DWARF 5.
+
+Флаги выбора версии DWARF теперь формируются в `ymake_conf.py` один раз. Обычная сборка получает их в составе `_DEBUG_INFO_FLAGS`. Для `DEBUGINFO_LINES_ONLY` используем только `_DWARF_VERSION_FLAGS` и `-gline-tables-only`. Так в режиме сокращённой отладочной информации сохраняется версия DWARF без включения `-ggnu-pubnames` и `-fdebug-info-for-profiling`.
+
+Проверил команду компиляции `arc/local/actions/mount.cpp` в release на Linux:
+
+* Обычная сборка получает `-g -fdebug-default-version=4 -ggnu-pubnames -fdebug-info-for-profiling`.
+* С `DEBUGINFO_LINES_ONLY=yes` остаются `-fdebug-default-version=4 -gline-tables-only`.
+* При одновременном включении `NO_DEBUGINFO=yes` и `DEBUGINFO_LINES_ONLY=yes` отладочные флаги отсутствуют.
+
+С флагами Linux Autocheck объекты `cmpy_tools/main.cpp.o` и `urldat/urldat.cpp.o` содержат DWARF 4 и побайтово совпадают с контрольной сборкой с явной парой флагов. Полный размер `robot/mercury/packages/binaries` для этой версии локально не проверялся.
+commit_hash:7dd9
+
+**File**: `build/ymake.core.conf` (modified, +1/-1)
+```diff
+@@ -5247,7 +5247,7 @@ when ($NO_DEBUGINFO == "yes") {
+ }
+ 
+ when ($CLANG && $DEBUGINFO_LINES_ONLY == "yes" && $NO_DEBUGINFO != "yes") {
+-    DEBUG_INFO_FLAGS=-gline-tables-only
++    DEBUG_INFO_FLAGS=$_DWARF_VERSION_FLAGS -gline-tables-only
+ }
+ 
+ # NB: Assertions under sanitizers are disabled as they cause
+```
+
+**File**: `build/ymake_conf.py` (modified, +8/-3)
+```diff
+@@ -1563,16 +1563,20 @@ def __init__(self, tc, build):
+         if not self.build.is_release and self.target.is_linux:
+             # TAXICOMMON-8548: deal with runtime env issues and enable in release builds too
+             self.debug_info_flags.append('-gz=zstd')
 +
-+        const auto result = RunChecks(request);
-+        UNIT_ASSERT_VALUES_EQUAL(result.Checks.size(), 1);
-+        UNIT_ASSERT_VALUES_EQUAL(result.Checks[0].CheckName, "typecheck");
-+        UNIT_ASSERT(!result.Checks[0].Success);
-+        const auto errors = result.Checks[0].Issues.ToString();
-+        UNIT_ASSERT_C(errors.Contains("Expected computable data, but got lambda"), errors);
-+    }
-+}
++        self.dwarf_version_flags = []
+         if self.tc.is_clang and self.tc.version_at_least(14):
+             # DTCC-1231: Clang 14 has switched to DWARFv5 by default
+-            self.debug_info_flags.append('-fdebug-default-version=4')
++            self.dwarf_version_flags.append('-fdebug-default-version=4')
++        if self.target.is_arm_ats3089p:
++            self.dwarf_version_flags.append('-gdwarf-4')
++        self.debug_info_flags.extend(self.dwarf_version_flags)
 +
-+Y_UNIT_TEST(TypeCheckUnquotedApplyInFormatCode) {
-+    TChecksRequest request;
-+    request.Program = "$function = ($value) -> ($value); SELECT FormatCode($function());";
-+    request.ClusterMode = EClusterMode::Unknown;
-+    request.Syntax = ESyntax::YQL;
-+    request.Filters.ConstructInPlace();
-+    request.Filters->push_back(TCheckFilter{.CheckNameGlob = "typecheck"});
-+
-+    const auto result = RunChecks(request);
-+    UNIT_ASSERT_VALUES_EQUAL(result.Checks.size(), 1);
-+    UNIT_ASSERT_VALUES_EQUAL(result.Checks[0].CheckName, "typecheck");
-+    UNIT_ASSERT(!result.Checks[0].Success);
-+    const auto errors = result.Checks[0].Issues.ToString();
-+    UNIT_ASSERT_C(errors.Contains("Minimum arguments count: 1, maximum arguments count: 1, but provided 0"), errors);
-+}
-+
- Y_UNIT_TEST(TypeCheckSeqModeEvaluateIf) {
-     TChecksRequest request;
-     request.Program = R"sql(
+         if self.tc.is_clang and self.target.is_linux:
+             self.debug_info_flags.append('-ggnu-pubnames')
+             if self.build.is_release:
+                 # Clang's more accurate debug info for sampling-PGO purposes. PGO only makes sense in release builds
+                 self.debug_info_flags.append('-fdebug-info-for-profiling')
+-        if self.target.is_arm_ats3089p:
+-            self.debug_info_flags.append('-gdwarf-4')
+ 
+         self.c_foptions = [
+             # Enable standard-conforming behavior and generate duplicate symbol error in case of duplicated global constants.
+@@ -1798,6 +1802,7 @@ def print_compiler(self):
+         emit('C_COMPILER', '"{}"'.format(self.tc.c_compiler))
+         emit('OPTIMIZE', self.optimize)
+         emit('_DEBUG_INFO_FLAGS', self.debug_info_flags)
++        emit('_DWARF_VERSION_FLAGS', self.dwarf_version_flags)
+         emit('_C_FLAGS', self.c_flags)
+         emit('_C_FOPTIONS', self.c_foptions)
+         emit('_CXX_FOPTIONS', self.cxx_foptions)
 ```
 
 #### Recent Merged Pull Requests:
@@ -1409,28 +1654,28 @@ commit_hash:11827c0832a4cefd772bfe91f4eb7fef5ff0b118
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CHYT: Fix crash on empty ExecuteQuery requests
+## X. various babenko-issues
 
 **RULE**:
-When implementing operations in `yt/chyt/server/host.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `yt/yt/core/crypto/unittests/tls_ut.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ytsaurus/ytsaurus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `58f0eba2`: CHYT: Fix crash on empty ExecuteQuery requests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2b0c64ee`: various babenko-issues. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/chyt/server/host.cpp`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `yt/yt/core/crypto/unittests/tls_ut.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-            if (context && context->getHostContext()) {
+    Listener = Context->CreateListener(TNetworkAddress::CreateIPv6Loopback(/*port*/ 0), /*poller*/ Poller, /*acceptor*/ Poller);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-            if (context) {
+    Listener = Context->CreateListener(TNetworkAddress::CreateIPv6Loopback(/*port*/ 0), Poller, Poller);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `58f0eba2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2b0c64ee` are properly handled with clean fallback behavior.

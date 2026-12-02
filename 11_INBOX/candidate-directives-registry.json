@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T22:46:04.508Z",
+  "last_updated": "2026-12-02T22:57:15.341Z",
   "directives": [
     {
       "id": "CD-001",
@@ -96779,6 +96779,66 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4FF0EC-send-custom-email-fix-crash-when-sending.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-77RB",
+      "directive_title": "Arm auto-merge under sole-writer protection and batch review pushes",
+      "source_repo": "chrisbanes-skills-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-77RB-arm-auto-merge-under-sole-writer-protection-and-batch-review-pushes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-797E",
+      "directive_title": "Blog post should be available before publishing the release",
+      "source_repo": "opentofu-opentofu-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-797E-blog-post-should-be-available-before-publishing-the-release.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-7B65",
+      "directive_title": "various babenko-issues",
+      "source_repo": "ytsaurus-ytsaurus-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7B65-various-babenko-issues.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-3E503C",
+      "directive_title": "Arm auto-merge under sole-writer protection and batch review pushes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "chrisbanes-skills",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3E503C-arm-auto-merge-under-sole-writer-protect.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-A629F9",
+      "directive_title": "Blog post should be available before publishing the release",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "opentofu-opentofu",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A629F9-blog-post-should-be-available-before-pub.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-693D90",
+      "directive_title": "various babenko-issues",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ytsaurus-ytsaurus",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-693D90-various-babenko-issues.md",
       "staged_date": "2026-12-02"
     }
   ]

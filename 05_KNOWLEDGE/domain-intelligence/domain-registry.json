@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T22:46:04.734Z",
+  "last_updated": "2026-12-02T22:57:15.682Z",
   "total_records": 3186,
   "domains": {
     "A": {
@@ -11497,8 +11497,8 @@
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "repository": "opentofu/opentofu",
-      "content_hash": "d159eed5914255ee5a7f836e7aa51e7f7abe2257bfd4ded009da8d025242aa57",
-      "created_at": "2026-12-02T03:34:51.794Z"
+      "content_hash": "23676dfb42547f520e157e59fb71d22a5f9dd6ffe7aa9523c1e2aa843b567dbf",
+      "created_at": "2026-12-02T22:56:57.024Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -24445,8 +24445,8 @@
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "repository": "ytsaurus/ytsaurus",
-      "content_hash": "7765454a27a47fec7ca417e850f7489587b17913908e0e722ddd5982eaf5ce04",
-      "created_at": "2026-12-02T02:19:14.257Z"
+      "content_hash": "1bc483152acfad3dcd11c3b6b08267df009e3525be091adc5c0157d60d5335da",
+      "created_at": "2026-12-02T22:57:06.518Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -24463,8 +24463,8 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-learnings-technical-construction-intelligence-ytsaurus-ytsauru.md",
       "repository": "ytsaurus-ytsaurus-learnings",
-      "content_hash": "57096c6e479b89ef75ed8c7da987fe1cdfa07dba5bca30bf07c312777a79fbd6",
-      "created_at": "2026-12-02T02:19:18.705Z"
+      "content_hash": "326cf21d984852418c178d2aef683a0373e09eefef4661d2ee468b3f39a2402e",
+      "created_at": "2026-12-02T22:57:15.682Z"
     },
     "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cilium-cilium-core-invariants",
@@ -24717,8 +24717,8 @@
       "title": "Technical Construction Intelligence: chrisbanes/skills Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-technical-construction-intelligence-chrisbanes-skills-core-inv.md",
       "repository": "chrisbanes/skills",
-      "content_hash": "938dad22c43b025618cd074a63e59509efd8b91f1d5dc3e5cc48b797e3f67c92",
-      "created_at": "2026-11-28T01:35:29.131Z"
+      "content_hash": "e2dc722577906550ec2680760280e270f13ac479bce28b1f67b5fc5c3b92fc35",
+      "created_at": "2026-12-02T22:56:55.014Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants",
@@ -24726,8 +24726,8 @@
       "title": "Technical Construction Intelligence: chrisbanes-skills-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-learnings-technical-construction-intelligence-chrisbanes-skill.md",
       "repository": "chrisbanes-skills-learnings",
-      "content_hash": "008504486ff83bcca795e67aa97dc0ff17d70e0c1f84cec1b84b48a45d4f72d9",
-      "created_at": "2026-11-28T01:35:44.828Z"
+      "content_hash": "9323056ee1b79c3599c0f5dd8abb29bd5e4828f5cd6647dd3b789df6ebfc4ddf",
+      "created_at": "2026-12-02T22:57:11.258Z"
     },
     "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kamgurgul-cpu-info-core-invariants",
@@ -29103,8 +29103,8 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-learnings-architecture-intelligence-opentofu-opentofu-learning.md",
       "repository": "opentofu-opentofu-learnings",
-      "content_hash": "35c4c190943517475b44a404e81a347fb0256ae2d882e54d15ae40d6444d59aa",
-      "created_at": "2026-12-02T03:35:02.135Z"
+      "content_hash": "53bf92be58739a0b85c22c0959815abd8cf38b579d06fcc95323b0606fc9b2a0",
+      "created_at": "2026-12-02T22:57:13.116Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16-core",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T22:46:04.974Z",
+  "last_updated": "2026-12-02T22:57:15.990Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29288,
+  "total_items": 29294,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -215836,8 +215836,8 @@
       "slug": "opentofu-opentofu",
       "platform": "github",
       "source_url": "https://github.com/opentofu/opentofu",
-      "source_version": "408fcf8c",
-      "content_hash": "30130321be3b07eaf0af320e8018dfc75a0b0e8c1ef882326fd67d80f646361d",
+      "source_version": "cb42fab2",
+      "content_hash": "429d1bf9ba8f5532d0ac115701a18dec64105fab9fc4ca48c9fd19ee4c0e468d",
       "dossier_path": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/opentofu-opentofu-learnings.md",
       "promoted_rules": [
@@ -215890,6 +215890,11 @@
           "number": 11687,
           "title": "Implement undocumented quirk about checks",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11851,
+          "title": "Blog post should be available before publishing the release",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215897,7 +215902,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T03:34:50.821Z",
+      "verified_at": "2026-12-02T22:56:55.873Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215939,10 +215944,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-opentofu-opentofu-architecture-intelligence-opentofu-opentofu-core-invariants.md",
       "title": "Architecture Intelligence: opentofu/opentofu Core Invariants",
       "repository": "opentofu/opentofu",
-      "source_version": "408fcf8c",
-      "content_hash": "d159eed5914255ee5a7f836e7aa51e7f7abe2257bfd4ded009da8d025242aa57",
+      "source_version": "cb42fab2",
+      "content_hash": "23676dfb42547f520e157e59fb71d22a5f9dd6ffe7aa9523c1e2aa843b567dbf",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T03:34:51.794Z"
+      "persisted_at": "2026-12-02T22:56:57.024Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu",
@@ -215951,10 +215956,10 @@
       "relative_path": "08_VERIFICATION/opentofu-opentofu-verification-protocol-empirical-defect-shield-for-opentofu-ope.md",
       "title": "Verification Protocol: Empirical Defect Shield for opentofu/opentofu",
       "repository": "opentofu/opentofu",
-      "source_version": "408fcf8c",
-      "content_hash": "55cd5039be152b3d4bea9087f3a73357cbe9c476f410c2b75c775e9afdc89a83",
+      "source_version": "cb42fab2",
+      "content_hash": "d50b35d3b8ee5514ef02029ec7f5d9335a71e4609a9935b8c758a7db5b02aaa9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:34:52.047Z"
+      "persisted_at": "2026-12-02T22:56:57.334Z"
     },
     "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-salvo-rs-salvo-learnings-core-invariants",
@@ -241706,8 +241711,8 @@
       "slug": "ytsaurus-ytsaurus",
       "platform": "github",
       "source_url": "https://github.com/ytsaurus/ytsaurus",
-      "source_version": "a1ebd4e3",
-      "content_hash": "9347f216d51f3adf63ac7a90983b63e4132c6b8b25ec8c132fb6af90303741bf",
+      "source_version": "b729e4a7",
+      "content_hash": "36dcb046205b18765203e38b75840dbe35ec7bd176c0c847cc1f6519e467c596",
       "dossier_path": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ytsaurus-ytsaurus-learnings.md",
       "promoted_rules": [
@@ -241790,6 +241795,11 @@
           "number": 11674,
           "title": "Fix crash on empty ExecuteQuery requests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11852,
+          "title": "various babenko-issues",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241797,7 +241807,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T02:19:13.493Z",
+      "verified_at": "2026-12-02T22:57:05.423Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241851,10 +241861,10 @@
       "relative_path": "08_VERIFICATION/ytsaurus-ytsaurus-verification-protocol-empirical-defect-shield-for-ytsaurus-yts.md",
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus/ytsaurus",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "a1ebd4e3",
-      "content_hash": "516044221e1f8f88340fe51281557d9bcb8d76d4c36d1788c46e782d8bb314c8",
+      "source_version": "b729e4a7",
+      "content_hash": "c6dd7dc4241870386edd6032620bbd8c015c9082fa46ccea6385031509b114e7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:19:14.475Z"
+      "persisted_at": "2026-12-02T22:57:06.828Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-autotrust-gev-26b-decide-nvfp4-learnings-core",
@@ -241912,9 +241922,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ytsaurus-ytsaurus-learnings",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "a131ed7ae146fd288d2dc5e5bdf9b35c0401d606bd891160d2df2b580966c111",
+      "content_hash": "9f988c13d7146bbad1355ac868d4c7985ab18b836d7d3c18e7c62193ed8257d5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T02:19:18.926Z"
+      "persisted_at": "2026-12-02T22:57:15.990Z"
     },
     "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf": {
       "learning_id": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
@@ -262394,10 +262404,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-ytsaurus-ytsaurus-technical-construction-intelligence-ytsaurus-ytsaurus-core-inv.md",
       "title": "Technical Construction Intelligence: ytsaurus/ytsaurus Core Invariants",
       "repository": "ytsaurus/ytsaurus",
-      "source_version": "a1ebd4e3",
-      "content_hash": "7765454a27a47fec7ca417e850f7489587b17913908e0e722ddd5982eaf5ce04",
+      "source_version": "b729e4a7",
+      "content_hash": "1bc483152acfad3dcd11c3b6b08267df009e3525be091adc5c0157d60d5335da",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T02:19:14.257Z"
+      "persisted_at": "2026-12-02T22:57:06.518Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-ernie-5-5-flash-base-learnings-core-inv",
@@ -262419,9 +262429,9 @@
       "title": "Technical Construction Intelligence: ytsaurus-ytsaurus-learnings Core Invariants",
       "repository": "ytsaurus-ytsaurus-learnings",
       "source_version": "HEAD",
-      "content_hash": "57096c6e479b89ef75ed8c7da987fe1cdfa07dba5bca30bf07c312777a79fbd6",
+      "content_hash": "326cf21d984852418c178d2aef683a0373e09eefef4661d2ee468b3f39a2402e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T02:19:18.705Z"
+      "persisted_at": "2026-12-02T22:57:15.682Z"
     },
     "rule-8701": {
       "learning_id": "rule-8701",
@@ -263545,8 +263555,8 @@
       "slug": "chrisbanes-skills",
       "platform": "github",
       "source_url": "https://github.com/chrisbanes/skills",
-      "source_version": "2975135e",
-      "content_hash": "1505dbbbc006152b73efb7e87865dcde8e881e96c56e01c3e5d1f45251d348c2",
+      "source_version": "07c5350c",
+      "content_hash": "31508976c6e2c95b266e2927aad959b14327f066b1c976078f81b08cd37384cb",
       "dossier_path": "07_PROJECT_LEARNING/chrisbanes-skills-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/chrisbanes-skills-learnings.md",
       "promoted_rules": [
@@ -263574,6 +263584,11 @@
           "number": 11008,
           "title": "Require unique scratch files in every subagent brief",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11850,
+          "title": "Arm auto-merge under sole-writer protection and batch review pushes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -263581,7 +263596,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T01:35:28.409Z",
+      "verified_at": "2026-12-02T22:56:53.818Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -263623,10 +263638,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-chrisbanes-skills-technical-construction-intelligence-chrisbanes-skills-core-inv.md",
       "title": "Technical Construction Intelligence: chrisbanes/skills Core Invariants",
       "repository": "chrisbanes/skills",
-      "source_version": "2975135e",
-      "content_hash": "938dad22c43b025618cd074a63e59509efd8b91f1d5dc3e5cc48b797e3f67c92",
+      "source_version": "07c5350c",
+      "content_hash": "e2dc722577906550ec2680760280e270f13ac479bce28b1f67b5fc5c3b92fc35",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T01:35:29.131Z"
+      "persisted_at": "2026-12-02T22:56:55.014Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chrisbanes-skills": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chrisbanes-skills",
@@ -263635,10 +263650,10 @@
       "relative_path": "08_VERIFICATION/chrisbanes-skills-verification-protocol-empirical-defect-shield-for-chrisbanes-s.md",
       "title": "Verification Protocol: Empirical Defect Shield for chrisbanes/skills",
       "repository": "chrisbanes/skills",
-      "source_version": "2975135e",
-      "content_hash": "27f99a834b1f8aaa39927bdae8b8a3627c69c201aaf4f552b63cd5151e01ad0e",
+      "source_version": "07c5350c",
+      "content_hash": "abb2e641ae590e9c98d419ed00ba1da11e556cd5cb75215d8293b5e7f48f2997",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T01:35:29.713Z"
+      "persisted_at": "2026-12-02T22:56:55.356Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-learnings-core-invariants",
@@ -263648,9 +263663,9 @@
       "title": "Technical Construction Intelligence: chrisbanes-skills-learnings Core Invariants",
       "repository": "chrisbanes-skills-learnings",
       "source_version": "HEAD",
-      "content_hash": "008504486ff83bcca795e67aa97dc0ff17d70e0c1f84cec1b84b48a45d4f72d9",
+      "content_hash": "9323056ee1b79c3599c0f5dd8abb29bd5e4828f5cd6647dd3b789df6ebfc4ddf",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T01:35:44.828Z"
+      "persisted_at": "2026-12-02T22:57:11.258Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-chrisbanes-skills-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-chrisbanes-skills-learnings",
@@ -263660,9 +263675,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for chrisbanes-skills-learnings",
       "repository": "chrisbanes-skills-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ea515c59f5ddfb000224b0012c5cb50c32cc8d8020527caf2e667c6eda51d7b",
+      "content_hash": "88e5401ee610a44105fe4ded1e63eb674b5da570c323b771f00fcea113e14225",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T01:35:45.401Z"
+      "persisted_at": "2026-12-02T22:57:11.567Z"
     },
     "rule-8717": {
       "learning_id": "rule-8717",
@@ -284994,9 +285009,9 @@
       "title": "Architecture Intelligence: opentofu-opentofu-learnings Core Invariants",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "35c4c190943517475b44a404e81a347fb0256ae2d882e54d15ae40d6444d59aa",
+      "content_hash": "53bf92be58739a0b85c22c0959815abd8cf38b579d06fcc95323b0606fc9b2a0",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T03:35:02.135Z"
+      "persisted_at": "2026-12-02T22:57:13.116Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-opentofu-opentofu-learnings",
@@ -285006,9 +285021,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for opentofu-opentofu-learnings",
       "repository": "opentofu-opentofu-learnings",
       "source_version": "HEAD",
-      "content_hash": "d59b67574fc798a2ed8ac4a823f94747b149901a4c10305ea881b3b2afe99ad8",
+      "content_hash": "bd571ee18a44fb62c38b49cd493d100f325461d2409d45aab0c58d62300c363b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:35:02.459Z"
+      "persisted_at": "2026-12-02T22:57:13.464Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-labs-dory1-0-4b-bf16",
@@ -404810,6 +404825,84 @@
       "content_hash": "0dfc66ec3fede33eff8dfeb8f1eedc2d08a4051ea47ec8f43ed2173cfed7c635",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T22:46:02.185Z"
+    },
+    "rule-11850": {
+      "learning_id": "rule-11850",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11850,
+      "title": "Arm auto-merge under sole-writer protection and batch review pushes",
+      "source_url": "https://github.com/chrisbanes/skills",
+      "source_version": "07c5350c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T22:56:53.818Z"
+    },
+    "candidate_directive-arm-auto-merge-under-sole-writer-protection-and-batch-review-pushes": {
+      "item_id": "candidate_directive-arm-auto-merge-under-sole-writer-protection-and-batch-review-pushes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-77RB-arm-auto-merge-under-sole-writer-protection-and-batch-review-pushes.md",
+      "title": "Arm auto-merge under sole-writer protection and batch review pushes",
+      "repository": "chrisbanes-skills-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6cc3e7107ae896fee0bc5b216935fa4d5e3a90924df6b9f397492db99ad18034",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T22:57:10.920Z"
+    },
+    "rule-11851": {
+      "learning_id": "rule-11851",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11851,
+      "title": "Blog post should be available before publishing the release",
+      "source_url": "https://github.com/opentofu/opentofu",
+      "source_version": "cb42fab2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T22:56:55.873Z"
+    },
+    "candidate_directive-blog-post-should-be-available-before-publishing-the-release": {
+      "item_id": "candidate_directive-blog-post-should-be-available-before-publishing-the-release",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-797E-blog-post-should-be-available-before-publishing-the-release.md",
+      "title": "Blog post should be available before publishing the release",
+      "repository": "opentofu-opentofu-learnings",
+      "source_version": "HEAD",
+      "content_hash": "794bb6a87d1dc1809b55cf7c9ea293cbdc44f0d7b23a6726c377839511b50434",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T22:57:12.795Z"
+    },
+    "rule-11852": {
+      "learning_id": "rule-11852",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11852,
+      "title": "various babenko-issues",
+      "source_url": "https://github.com/ytsaurus/ytsaurus",
+      "source_version": "b729e4a7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T22:57:05.423Z"
+    },
+    "candidate_directive-various-babenko-issues": {
+      "item_id": "candidate_directive-various-babenko-issues",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7B65-various-babenko-issues.md",
+      "title": "various babenko-issues",
+      "repository": "ytsaurus-ytsaurus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "43d02c9880c078bddfa1378d784a8ff464b91501eab5ea9bed46e4d139a5d1f2",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T22:57:15.341Z"
     }
   },
   "ai-builder-brain": {

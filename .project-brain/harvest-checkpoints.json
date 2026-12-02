@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T22:45:57.990Z",
+  "last_updated": "2026-12-02T22:57:05.808Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -8556,14 +8556,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ytsaurus-ytsaurus",
-      "content_hash": "9347f216d51f3adf63ac7a90983b63e4132c6b8b25ec8c132fb6af90303741bf",
-      "verified_at": "2026-12-02T02:19:13.774Z",
+      "content_hash": "36dcb046205b18765203e38b75840dbe35ec7bd176c0c847cc1f6519e467c596",
+      "verified_at": "2026-12-02T22:57:05.808Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T02:19:13.774Z"
+      "last_updated": "2026-12-02T22:57:05.808Z"
     },
     "franken-ui/ui": {
       "repository": "franken-ui/ui",
@@ -9636,14 +9636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-opentofu-opentofu",
-      "content_hash": "30130321be3b07eaf0af320e8018dfc75a0b0e8c1ef882326fd67d80f646361d",
-      "verified_at": "2026-12-02T03:34:51.186Z",
+      "content_hash": "429d1bf9ba8f5532d0ac115701a18dec64105fab9fc4ca48c9fd19ee4c0e468d",
+      "verified_at": "2026-12-02T22:56:56.270Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T03:34:51.186Z"
+      "last_updated": "2026-12-02T22:56:56.270Z"
     },
     "surrealdb/surrealdb": {
       "repository": "surrealdb/surrealdb",
@@ -13356,14 +13356,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-chrisbanes-skills",
-      "content_hash": "1505dbbbc006152b73efb7e87865dcde8e881e96c56e01c3e5d1f45251d348c2",
-      "verified_at": "2026-11-28T01:35:28.693Z",
+      "content_hash": "31508976c6e2c95b266e2927aad959b14327f066b1c976078f81b08cd37384cb",
+      "verified_at": "2026-12-02T22:56:54.200Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T01:35:28.693Z"
+      "last_updated": "2026-12-02T22:56:54.200Z"
     },
     "joreilly/Confetti": {
       "repository": "joreilly/Confetti",

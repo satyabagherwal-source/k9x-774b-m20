@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-E515",
-    "timestamp": "2026-12-01T11:07:03.545Z",
-    "repository": "storybookjs/storybook",
-    "learningId": "learn-github-storybookjs-storybook",
-    "contentHash": "df96fe452f455f5b76420ed14fca7204323b159d05a116fafd3fda03b4615d19",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-E5OZ",
-    "timestamp": "2026-12-01T11:07:04.403Z",
-    "repository": "microsoft/agent-governance-toolkit",
-    "learningId": "learn-github-microsoft-agent-governance-toolkit",
-    "contentHash": "78f9212a8f0739db4d854f64b507a97510f7c7a811c5f3686194c4afde3d6e96",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-UX6X",
-    "timestamp": "2026-12-01T11:20:06.537Z",
-    "repository": "run-llama/llama_index",
-    "learningId": "learn-github-run-llama-llama_index",
-    "contentHash": "0a9c710714aee401d64eab89fa8018f6850178f8fc919bcebfb3e9c02e78518c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-VG0T",
     "timestamp": "2026-12-01T11:20:30.941Z",
     "repository": "sentence-transformers/all-MiniLM-L6-v2",
@@ -7492,6 +7447,51 @@
     "contentHash": "e462ad4b0519fd716367b7f7fabfd86e90545e1e8e89b5752e653842db2f2aa8",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-6UUF",
+    "timestamp": "2026-12-02T22:56:54.183Z",
+    "repository": "chrisbanes/skills",
+    "learningId": "learn-github-chrisbanes-skills",
+    "contentHash": "31508976c6e2c95b266e2927aad959b14327f066b1c976078f81b08cd37384cb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-6WFX",
+    "timestamp": "2026-12-02T22:56:56.253Z",
+    "repository": "opentofu/opentofu",
+    "learningId": "learn-github-opentofu-opentofu",
+    "contentHash": "429d1bf9ba8f5532d0ac115701a18dec64105fab9fc4ca48c9fd19ee4c0e468d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-73SV",
+    "timestamp": "2026-12-02T22:57:05.791Z",
+    "repository": "ytsaurus/ytsaurus",
+    "learningId": "learn-github-ytsaurus-ytsaurus",
+    "contentHash": "36dcb046205b18765203e38b75840dbe35ec7bd176c0c847cc1f6519e467c596",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

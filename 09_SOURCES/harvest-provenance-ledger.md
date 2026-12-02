@@ -15508,3 +15508,6 @@ Every entry in this ledger must capture:
 | `learn-github-mikepenz-multiplatform-markdown-renderer` | `https://github.com/mikepenz/multiplatform-markdown-renderer` | `5ff425ae` | Multi-dimensional audit evidence | 2026-12-02T22:37:17.457Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `20786ed7` | Multi-dimensional audit evidence | 2026-12-02T22:37:22.103Z |
 | `learn-github-linkerd-linkerd2` | `https://github.com/linkerd/linkerd2` | `11d42580` | Multi-dimensional audit evidence | 2026-12-02T22:45:57.935Z |
+| `learn-github-chrisbanes-skills` | `https://github.com/chrisbanes/skills` | `07c5350c` | Multi-dimensional audit evidence | 2026-12-02T22:56:54.188Z |
+| `learn-github-opentofu-opentofu` | `https://github.com/opentofu/opentofu` | `cb42fab2` | Multi-dimensional audit evidence | 2026-12-02T22:56:56.258Z |
+| `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `b729e4a7` | Multi-dimensional audit evidence | 2026-12-02T22:57:05.796Z |
