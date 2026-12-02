@@ -15220,3 +15220,8 @@ Every entry in this ledger must capture:
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `0d493382` | Multi-dimensional audit evidence | 2026-12-02T01:16:22.313Z |
 | `learn-huggingface-facebookai-xlm-roberta-base` | `https://huggingface.co/FacebookAI/xlm-roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-12-02T01:25:49.063Z |
 | `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `5e5b2166` | Multi-dimensional audit evidence | 2026-12-02T01:26:05.011Z |
+| `learn-huggingface-openai-community-gpt2` | `https://huggingface.co/openai-community/gpt2` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-02T01:40:21.981Z |
+| `learn-github-nezhahq-nezha` | `https://github.com/nezhahq/nezha` | `741abd42` | Multi-dimensional audit evidence | 2026-12-02T01:40:23.925Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `88f1747e` | Multi-dimensional audit evidence | 2026-12-02T01:40:40.280Z |
+| `learn-github-ydb-platform-ydb` | `https://github.com/ydb-platform/ydb` | `db25f56f` | Multi-dimensional audit evidence | 2026-12-02T01:40:40.297Z |
+| `learn-dom-d-fb0e7299` | `project://nezhahq-nezha` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nezhahq-nezha-learnings.md` | 2026-12-02T01:41:18.169Z |

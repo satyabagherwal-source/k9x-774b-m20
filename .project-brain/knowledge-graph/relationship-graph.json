@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-02T00:57:14.578Z",
+  "updated_at": "2026-12-02T01:41:18.165Z",
   "statistics": {
-    "total_nodes": 675,
+    "total_nodes": 676,
     "total_edges": 264,
     "domain_distribution": {
-      "D": 395,
+      "D": 396,
       "M": 1,
       "H": 140,
       "J": 23,
@@ -15060,6 +15060,28 @@
       ],
       "created_at": "2026-12-02T00:57:14.578Z",
       "updated_at": "2026-12-02T00:57:14.578Z"
+    },
+    "DOM-D-FB0E7299": {
+      "id": "DOM-D-FB0E7299",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): nezhahq/nezha",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  \n> **Source**: github ([https://github.com/nezhahq/nezh -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  \n> **Source**: github ([https://github.com/nezhahq/nezh",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://nezhahq-nezha/nezhahq-nezha-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-02T01:40:44.065Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nezhahq-nezha)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-02T01:41:18.165Z",
+      "updated_at": "2026-12-02T01:41:18.165Z"
     }
   },
   "edges": [

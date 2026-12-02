@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T15:44:22.565Z",
+  "timestamp": "2026-12-02T01:41:19.156Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nezhahq-nezha-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nezhahq-nezha-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T15:44:22.565Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T01:41:19.156Z`  
 > **Learning ID**: `LEARN-EVO-nezhahq-nezha-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nezhahq-nezha-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source**: github ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
-> **Source Version**: `abd6e301`  
+> **Source Version**: `741abd42`  
 > **License**: WTFPL  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T15:44:02.990Z  
+> **Timestamp**: 2026-12-02T01:40:23.217Z  
 > **Learning ID**: `learn-github-nezhahq-nezha`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nezhahq/nezha](https://github.com/nezhahq/nezha))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T15:44:02.985Z  
+> **Harvest Timestamp**: 2026-12-02T01:40:23.213Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :trollface: Self-hosted, lightweight server and website monitoring and O&M tool
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 10443 stars
+- **Stars / Engagement**: 10444 stars
 
 ---
 
@@ -986,11 +986,13 @@ func (w *GinCustomWriter) WriteHeader(code int) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1256** (2026-12-02): **有计划添加mysql作为数据源吗**
+  *Symptoms*: 有计划支持mysql存储吗，sqlite文件不太方便备份
+  **Post-Mortem & Fix Analysis**:
+  > mysql太重了 sqlite单文件复制就拿走了 具体什么场景和用法不方便备份呢 现在也支持自动备份到s3了 可以更新一下面板
+
 - **Issue #1255** (2026-11-29): **fix(auth): explain logins refused by the same-origin check / 登录被同源检查拒绝时给出明确提示**
   *Symptoms*: 关联 PR：文档 nezhahq/nezhahq.github.io#178  ## 背景 从 v2.6.0 起，密码登录会检查浏览器请求的 `Origin` 是否与面板收到的 `Host` 一致。如果反向代理、CDN 或隧道改写了 Host，或者丢掉了端口（例如 Nginx 的 `$host` 遇到非标准端口），即使密码正确也无法登录。接口返回的却是通用的 `ApiErrorUnauthorized`，管理后台显示「用户名或密码错误」，用户会误以为是密码问题，进而重置密码或反复尝试。  ## 改动 - 新增 `loginSameOrigin()`，只用于密码登录：Origin 所用 scheme 的默认端口视为不带端口，`https` 时 `example.com:443` 等同于 `example.com`，`http` 时 `:80` 同理。scheme 只取自 Origin，其他端口或 scheme 组合不会因此被放行。Debug 模式下 WebSocket 使用的 `checkSameOrigin()` 不变，仍按 host:port 精确比较。 - `authenticator()` 中，登录只因 Origin 与 Host 不一致被拒时，返回专用错误并在请求上下文中做标记；`unauthorized()` 识别到标记后，返回一条可翻译的提示，指向反向代理的 Host 转发。以下情况仍返回 `ApiErrorUnauthorized`：密码错误、用户不存在、禁止密码登录、`Sec-Fetch-Site: cross-site`。 - 服务端日志只记录 Origin 和 Host 的 host 部分：用 `%q` 输出，各自截断到 255 字节，不含路径和凭据。登录接口无需认证即可访问，所以这条日志全局限流，每分钟最多一行。 - 翻译：`template.pot` 追加新的 msgid；en_US、zh_CN、zh_TW 追加译文并重新编译 `.mo`，其他语言在翻译前显示英文原文。只追加这一条，没有整体重新生成模板，以免带入大量与本 PR 无关的变动。  管理后台中的新提示（截图使用演示账号和地址，通过一个把 Host 改写为上游地址的代理复现）：  ![登录被同源检查拒绝时的新提示](https://raw.githubusercontent.com/AkkiaS7/nezha/571f2b6dee3178d00f55a15dd45cfeea03abec5e/login-origin-mismatch/zh-CN.png)  ## 兼容性 - HTTP 状态码不变，仍为 200 + `success: false`。登录成功路径、跨站拒绝、密码校验和 WAF 计数都不变；Origin 不一致原本就不计入 WAF，现在仍不计入。 - 前端无需改动：管理后台登录时，只有收到 `ApiErrorUnauthorized` 或 `Unauthorized` 才显示「用户名或密码错误」，其他错误文案直接 toast 显示，因此现有管理后台即可显示新提示。展示页前端不调用登录接口。  ## 测试 新增 `cmd/dashboard/controller/login_origin_test.go`： - `TestLoginHandlerResponses`：取 `jwt.New(initParams())` 的 `LoginHandler`，按 `routers()` 的方式挂在 `/api/v1` 请求体限长之后发送 HTTP 请求，覆盖 1
-
-- **Issue #1254** (2026-11-28): **fix: omit blank probe errors from service notifications**
-  *Symptoms*: Addresses the empty Error field reported in #1239.  Service notifications now use a separate localized message when the probe returns no error text. Reports carrying a diagnostic still keep the original message, including when the aggregate service state is Good. The notification conditions and status calculation are unaffected.  ### Verification  - The new English and Chinese recovery assertions failed on the original source and passed with the patch. A probe diagnostic still appears in the notification. - Verified the updated compiled catalogs retain their previous translations and include the new message. - Ran the full Windows Go package suite with CGO enabled and built the dashboard.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1007,393 +1009,254 @@ func (w *GinCustomWriter) WriteHeader(code int) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a41a983` (2026-11-29)
-**Commit Message**: fix(auth): explain logins refused by the same-origin check (#1255)
+### Incident Patch 1: `741abd42` (2026-12-01)
+**Commit Message**: ci: retire the Gitee mirror
 
-- Return a translatable hint pointing at the reverse proxy's Host forwarding when a password login is refused only because Origin and Host differ; wrong passwords, cross-site requests and opaque Origins keep ApiErrorUnauthorized.
-- Treat the default port of the Origin's scheme as absent in checkSameOrigin, which now guards both the password login and the WebSocket upgrade.
-- Log the host parts of Origin and Host, throttled to one line per minute.
+Stop syncing code and releases to Gitee, and fetch the mainland China
+install script from AtomGit. AtomGit only mirrors the main branch, so the
+legacy v0 script now always comes from GitHub.
 
-Co-authored-by: naiba <[REDACTED_EMAIL]>
 Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 
-**File**: `cmd/dashboard/controller/jwt.go` (modified, +9/-2)
+**File**: `.github/sync.py` (removed, +0/-208)
 ```diff
-@@ -212,9 +212,12 @@ func jwtSessionStillLive(tx *gorm.DB, keyID string, userID uint64) bool {
- func authenticator() func(c *gin.Context) (any, error) {
- 	return func(c *gin.Context) (any, error) {
- 		var loginVals model.LoginRequest
--		if !checkSameOrigin(c.Request) || c.GetHeader("Sec-Fetch-Site") == "cross-site" {
-+		if c.GetHeader("Sec-Fetch-Site") == "cross-site" {
- 			return nil, jwt.ErrFailedAuthentication
- 		}
-+		if !checkSameOrigin(c.Request) {
-+			return nil, refuseLoginOriginMismatch(c)
-+		}
- 		if c.ContentType() != "application/json" {
- 			return nil, jwt.ErrMissingLoginValues
- 		}
-@@ -262,9 +265,13 @@ func authorizator() func(data any, c *gin.Context) bool {
+@@ -1,208 +0,0 @@
+-import os
+-import time
+-import requests
+-from github import Github
+-
+-MAX_RETRIES = 5
+-REQUEST_TIMEOUT = 120
+-# Gitee can need more than five minutes to write a 30 MB dashboard ZIP.
+-# Keep per-file retries low and let the workflow timeout bound worst-case hangs.
+-UPLOAD_TIMEOUT = 1800
+-UPLOAD_MAX_RETRIES = 2
+-
+-
+-def request_with_retries(client, method, url, retry_statuses=(429, 500, 502, 503, 504), **kwargs):
+-    kwargs.setdefault('timeout', REQUEST_TIMEOUT)
+-    response = None
+-    last_error = None
+-
+-    for attempt in range(1, MAX_RETRIES + 1):
+-        try:
+-            response = client.request(method, url, **kwargs)
+-            if response.status_code not in retry_statuses:
+-                return response
+-            print(f"{method} {url} returned {response.status_code}, retrying... (attempt {attempt})")
+-        except requests.exceptions.RequestException as err:
+-            last_error = err
+-            print(f"{method} {url} failed: {err}, retrying... (attempt {attempt})")
+-
+-        if attempt < MAX_RETRIES:
+-            time.sleep(min(60, attempt * 10))
+-
+-    if last_error is not None:
+-        raise last_error
+-    return response
+-
+-
+-def get_github_latest_release():
+-    g = Github()
+-    repo = g.get_repo("nezhahq/nezha")
+-    release = repo.get_latest_release()
+-    if release:
+-        print(f"Latest release tag is: {release.tag_name}")
+-        print(f"Latest release info is: {release.body}")
+-        files = []
+-        for asset in release.get_assets():
+-            url = asset.browser_download_url
+-            name = asset.name
+-
+-            response = requests.get(url, timeout=REQUEST_TIMEOUT)
+-            if response.status_code == 200:
+-                with open(name, 'wb') as f:
+-                    f.write(response.content)
+-                print(f"Downloaded {name}")
+-            else:
+-                print(f"Failed to download {name}")
+-            file_abs_path = get_abs_path(asset.name)
+-            files.append(file_abs_path)
+-        sync_to_gitee(release.tag_name, release.body, files)
+-    else:
+-        print("No releases found.")
+-
+-
+-def delete_gitee_releases(keep_id, keep_tag, client, uri, token):
+-    get_data = {
+-        'access_token': token
+-    }
+-
+-    release_info = []
+-    release_response = request_with_retries(client, 'GET', uri, params=get_data)
+-    if release_response.status_code == 200:
+-        release_info = release_response.json()
+-    else:
+-        raise ValueError(
+-            f"List releases failed with status code {release_response.status_code}")
+-
+-    release_ids = []
+-    for block in release_info:
+-        release_id = block.get('id')
+-        release_tag = block.get('tag_name')
+-        if release_id == keep_id or release_tag == keep_tag:
+-            print(f'Keep current release {release_tag} #{release_id}.')
+-            continue
+-        if release_id is not None:
+-            release_ids.append((release_id, release_tag))
+-
+-    print(f'Older release ids: {[release_id for release_id, _ in release_ids]}')
+-
+-    for release_id, release_tag in release_ids:
+-        release_uri = f"{uri}/{release_id}"
+-        delete_data = {
+-            'access_token': token
+-        }
+-        delete_response = request_with_retries(client, 'DELETE', release_uri, params=delete_data)
+-        if delete_response.status_code == 204:
+-            print(f'Successfully deleted older release {release_tag} #{release_id}.')
+-        else:
+-            raise ValueError(
+-                f"Request failed with status code {delete_response.status_code}")
+-
+-
+-def sync_to_gitee(tag: str, body: str, files: slice):
+-    owner = "naibahq"
+-    repo = "nezha"
+-    release_api_uri = f"https://gitee.com/api/v5/repos/{owner}/{repo}/releases"
+-    api_client = requests.Session()
+-    api_client.headers.update({
+-        'Accept': 'application/json',
+-    })
+-
+-    access_token = os.environ['GITEE_TOKEN']
+-    release_data = {
+-        'access_token': access_token,
+-        'tag_name': tag,
+-        'name': tag,
+-        'body': body,
+-        'prerelease': False,
+-        'target_commitish': 'master'
+-    }
+-    release_info = get_existing_gitee_release(api_client, release_api_uri, tag, access_token)
+-    if release_info is None:
+-        release_api_response = request_with_retries(api_client, 'POST', release_api_uri, json=release_data)
+-        if release_api_response.status_code == 201:
+-            release_info = release_api_response.json()
+-        else:
+-            print(f"Create release failed with status code {release_api_response.status_code}: {release_api_response.text}")
+-            release_info = get_existing_gitee_release(api_client, release_api_uri, tag, access_token)
+-            if release_info is None:
+-                raise ValueError(f"Unable to create or find Gitee release for {tag}")
+-
+-    release_id = release_info.get('id')
+-
+-    print(f"Gitee release id: {release_id}")
+-
+-    # Free Gitee release storage before dashboard 
+```
+
+**File**: `.github/workflows/release.yml` (modified, +0/-1)
+```diff
+@@ -180,7 +180,6 @@ jobs:
+           GH_TOKEN: ${{ github.token }}
+           GH_DEBUG: api
+         run: |
+-          gh workflow run sync-release.yml
+           gh workflow run sync-release-atomgit.yml
  
- func unauthorized() func(c *gin.Context, code int, message string) {
- 	return func(c *gin.Context, code int, message string) {
-+		errMsg := "ApiErrorUnauthorized"
-+		if c.GetBool(ctxKeyLoginOriginMismatch) {
-+			errMsg = loginOriginMismatchMessage()
-+		}
- 		c.JSON(http.StatusOK, model.CommonResponse[any]{
- 			Success: false,
--			Error:   "ApiErrorUnauthorized",
-+			Error:   errMsg,
- 		})
- 	}
- }
+   release-docker:
 ```
 
-**File**: `cmd/dashboard/controller/login_origin.go` (added, +84/-0)
+**File**: `.github/workflows/sync-code.yml` (removed, +0/-22)
 ```diff
-@@ -0,0 +1,84 @@
-+package controller
-+
-+import (
-+	"errors"
-+	"log"
-+	"net/http"
-+	"net/url"
-+	"sync/atomic"
-+	"time"
-+
-+	jwt "github.com/appleboy/gin-jwt/v2"
-+	"github.com/gin-gonic/gin"
-+
-+	"github.com/nezhahq/nezha/service/singleton"
-+)
-+
-+// errLoginOriginMismatch is returned by the authenticator when the browser's
-+// Origin does not name the Host the dashboard received. That is almost always
-+// a reverse proxy that rewrites Host (or drops its port), not a wrong
-+// password, so the login response says so instead of "incorrect password".
-+var errLoginOriginMismatch = errors.New("login request origin does not match host")
-+
-+// ctxKeyLoginOriginMismatch marks a login refused by the same-origin check, so
-+// that unauthorized() can tell it apart from a failed credential check.
-+const ctxKeyLoginOriginMismatch = "nz-login-origin-mismatch"
-+
-+const (
-+	loginOriginLogInterval = time.Minute
-+	loginOriginLogMaxHost  = 255
-+)
-+
-+// lastLoginOriginLog throttles the server log line: the login route is
-+// reachable without authentication, so every refused request must not write
-+// one.
-+var lastLoginOriginLog atomic.Int64
-+
-+func loginOriginMismatchMessage() string {
-+	return singleton.Localizer.T("Login was refused because the request Origin does not match the Host received by the dashboard. If you use a reverse proxy, make sure it forwards the original Host header, including the port.")
-+}
-+
-+func originHost(r *http.Request) string {
-+	origin := r.Header["Origin"]
-+	if len(origin) == 0 {
-+		return ""
-+	}
-+	u, err := url.Parse(origin[0])
-+	if err != nil {
-+		return ""
-+	}
-+	return u.Host
-+}
-+
-+func boundedLogHost(host string) string {
-+	if len(host) > loginOriginLogMaxHost {
-+		return host[:loginOriginLogMaxHost] + "..."
-+	}
-+	return host
-+}
-+
-+// logLoginOriginMismatch writes the host parts of Origin and Host, at most once
-+// per loginOriginLogInterval. Neither carries credentials.
-+func logLoginOriginMismatch(r *http.Request) {
-+	now := time.Now().UnixNano()
-+	last := lastLoginOriginLog.Load()
-+	if now-last < int64(loginOriginLogInterval) || !lastLoginOriginLog.CompareAndSwap(last, now) {
-+		return
-+	}
-+	// #nosec G706 -- both values are printed with %q, which escapes CR/LF and
-+	// other control characters, and are length-bounded by boundedLogHost.
-+	log.Printf("NEZHA>> login refused: request Origin host %q does not match Host %q; check that the reverse proxy forwards the original Host header, including the port",
-+		boundedLogHost(originHost(r)), boundedLogHost(r.Host))
-+}
-+
-+func refuseLoginOriginMismatch(c *gin.Context) error {
-+	// An opaque Origin such as "null" (sandboxed frames, some privacy tools)
-+	// names no host, so it cannot be a proxy rewriting Host; the reverse-proxy
-+	// hint would mislead, so keep the generic error for it.
-+	if originHost(c.Request) == "" {
-+		return jwt.ErrFailedAuthentication
-+	}
-+	c.Set(ctxKeyLoginOriginMismatch, true)
-+	logLoginOriginMismatch(c.Request)
-+	return errLoginOriginMismatch
-+}
+@@ -1,22 +0,0 @@
+-name: Sync
+-
+-on:
+-  push:
+-    branches: [master]
+-
+-# 仓库的默认 workflow 权限是可写；同步只需要读代码，显式收紧。
+-permissions:
+-  contents: read
+-
+-jobs:
+-  sync-to-jihulab:
+-    runs-on: ubuntu-latest
+-    steps:
+-      - uses: actions/checkout@v7.0.1
+-      # 这个第三方 action 会拿到镜像仓库的 SSH 私钥，固定到提交 SHA，
+-      # tag 被改写时不会跟着执行新代码。
+-      - uses: adambirds/sync-github-to-gitlab-action@654ee4b668b2746fe8367c7c3c254b6575ee1bab # v1.1.0
+-        with:
+-          destination_repository: git@gitee.com:naibahq/nezha.git
+-          destination_branch_name: master
+-          destination_ssh_key: ${{ secrets.GITEE_SSH_KEY }}
 ```
 
-**File**: `cmd/dashboard/controller/login_origin_test.go` (added, +280/-0)
+**File**: `.github/workflows/sync-release.yml` (removed, +0/-21)
 ```diff
-@@ -0,0 +1,280 @@
-+package controller
-+
-+import (
-+	"bytes"
-+	"encoding/json"
-+	"log"
-+	"net/http"
-+	"net/http/httptest"
-+	"strings"
-+	"testing"
-+
-+	jwt "github.com/appleboy/gin-jwt/v2"
-+	"github.com/gin-gonic/gin"
-+	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"golang.org/x/crypto/bcrypt"
-+
-+	"github.com/nezhahq/nezha/model"
-+	"github.com/nezhahq/nezha/pkg/i18n"
-+	"github.com/nezhahq/nezha/service/singleton"
-+)
-+
-+func TestCheckSameOriginDefaultPorts(t *testing.T) {
-+	cases := []struct {
-+		host, origin string
-+		want         bool
-+	}{
-+		{"panel.example.com", "", true},
-+		{"panel.example.com", "https://panel.example.com", true},
-+		{"PANEL.example.com", "https://panel.EXAMPLE.com", true},
-+		{"panel.example.com:443", "https://panel.example.com", true},
-+		{"panel.example.com", "https://panel.example.com:443", true},
-+		{"panel.example.com:80", "http://panel.example.com", true},
-+		{"panel.example.com", "http://panel.example.com:80", true},
-+		{"[2001:db8::1]:443", "https://[2001:db8::1]", true},
-+		{"panel.example.com:8443", "https://panel.example.com:8443", true},
-+		// The default port belongs to the Origin's scheme only.
-+		{"panel.example.com:80", "https://panel.example.com", false},
-+		{"panel.example.com:443", "http://panel.example.com", false},
-+		{"panel.example.com", "https://panel.example.com:8443", false},
-+		{"127.0.0.1:8008", "https://panel.example.com", false},
-+		{"panel.example.com", "https://other.example.com", false},
-+		{"panel.example.com", "null", false},
-+	}
-+	for _, tc := range cases {
-+		r := httptest.NewRequest(http.MethodPost, "/api/v1/login", nil)
-+		r.Host = tc.host
-+		if tc.origin != "" {
-+			r.Header.Set("Origin", tc.origin)
-+		}
-+		assert.Equal(t, tc.want, checkSameOrigin(r), "Host %q, Origin %q", tc.host, tc.origin)
-+	}
-+}
-+
-+// The WebSocket upgrade must accept exactly the origins the password login
-+// accepts; otherwise a Host with the default port logs in but every live-data,
-+// terminal and file-manager connection is refused with 403.
-+func TestWebSocketOriginMatchesLogin(t *testing.T) {
-+	cleanup := setupJWTSessionTest(t)
-+	defer cleanup()
-+	oldDebug := singleton.Conf.Debug
-+	// Restore before cleanup() resets singleton.Conf (defers run in reverse).
-+	defer func() { singleton.Conf.Debug = oldDebug; InitUpgrader() }()
-+
-+	cases := []struct {
-+		host, origin string
-+		want         bool
-+	}{
-+		{"panel.example.com", "https://panel.example.com", true},
-+		{"panel.example.com:443", "https://panel.example.com", true},
-+		{"panel.example.com", "https://panel.example.com:443", true},
-+		{"panel.example.com:80", "https://panel.example.com", false},
-+		{"panel.example.com", "https://other.example.com", false},
-+		{"panel.example.com", "null", false},
-+	}
-+	for _, debug := range []bool{false, true} {
-+		singleton.Conf.Debug = debug
-+		InitUpgrader()
-+		for _, tc := range cases {
-+			r := httptest.NewRequest(http.MethodGet, "/api/v1/ws/server", nil)
-+			r.Host = tc.host
-+			r.Header.Set("Origin", tc.origin)
-+			r.Header.Set("Connection", "Upgrade")
-+			r.Header.Set("Upgrade", "websocket")
-+			r.Header.Set("Sec-WebSocket-Version", "13")
-+			r.Header.Set("Sec-WebSocket-Key", "dGhlIHNhbXBsZSBub25jZQ==")
-+			w := httptest.NewRecorder()
-+			_, err := upgrader.Upgrade(w, r, nil)
-+			require.Error(t, err, "the recorder cannot be hijacked")
-+			originAllowed := w.Code != http.StatusForbidden
-+			assert.Equal(t, tc.want, originAllowed, "debug %v, Host %q, Origin %q", debug, tc.host, tc.origin)
-+			assert.Equal(t, tc.want, checkSameOrigin(r), "the password login applies the same rule")
-+		}
-+	}
-+}
-+
-+func TestHostWithoutDefaultPort(t *testing.T) {
-+	assert.Equal(t, "example.com", hostWithoutDefaultPort("https", "example.com:443"))
-+	assert.Equal(t, "example.com", hostWithoutDefaultPort("HTTP", "example.com:80"))
-+	assert.Equal(t, "example.com:80", hostWithoutDefaultPort("https", "example.com:80"))
-+	assert.Equal(t, "[::1]", hostWithoutDefaultPort("https", "[::1]:443"))
-+	assert.Equal(t, "example.com:443", hostWithoutDefaultPort("ws", "example.com:443"))
-+	assert.Equal(t, "example.com", hostWithoutDefaultPort("https", "example.com"))
-+}
-+
-+type loginAttempt struct {
-+	host, origin, secFetchSite, password string
-+}
-+
-+// newLoginRouter registers the login route the way routers() does: the
-+// LoginHandler of the JWT middleware built from initParams(), behind the
-+// /api/v1 body limit. The real-IP middleware is replaced by a fixed address.
-+func newLoginRouter(t *testing.T) *gin.Engine {
-+	t.Helper()
-+	singleton.Conf.JWTSecretKey = jwtSessionTestMasterKey
-+	pw, err := bcrypt.GenerateFromPassword([]byte("correct horse"), bcrypt.MinCost)
-+	require.NoError(t, err)
-+	require.NoError(t, singleton.DB.Model(&model.User{}).Where("id = ?", 100).Update("password", string(pw)).Error)
-+
-+	mw, err := jwt.New(initParams())
-+	require.NoError(t, err)
-+	gin.SetMode(gin.TestMode)
-+	r := gin.New()
-+	api := r.Group("api/v1", func(c *gin.Context) {
-+		c.Set(model.CtxKeyRealIPS
+@@ -1,21 +0,0 @@
+-name: Sync Release to Gitee
+-
+-on:
+-  workflow_dispatch:
+-    
+-# 仓库的默认 workflow 权限是可写；同步只需要读代码，显式收紧。
+-permissions:
+-  contents: read
+-
+-jobs:
+-  sync-release-to-gitee:
+-    runs-on: ubuntu-latest
+-    timeout-minutes: 120
+-    env:
+-      GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
+-    steps:
+-      - uses: actions/checkout@v7.0.1
+-      - name: Sync to Gitee
+-        run: |
+-          pip3 install PyGitHub
+-          python3 .github/sync.py
+\ No newline at end of file
 ```
 
-**File**: `cmd/dashboard/controller/ws.go` (modified, +33/-2)
+**File**: `script/install.sh` (modified, +7/-7)
 ```diff
-@@ -25,7 +25,11 @@ import (
- var upgrader *websocket.Upgrader
+@@ -71,18 +71,18 @@ fi
+ if [ "$is_v1" = true ]; then
+     echo "将使用 v1 面板安装脚本..."
+     if [ "$USE_CN_MIRROR" = true ]; then
+-        shell_url="https://gitee.com/naibahq/scripts/raw/main/install.sh"
++        # AtomGit's raw web URLs refuse to serve .sh files; its API serves the
++        # default branch (main).
++        shell_url="https://api.atomgit.com/api/v5/repos/naiba/nezha-scripts/raw/install.sh"
+     else
+         shell_url="https://raw.githubusercontent.com/nezhahq/scripts/main/install.sh"
+     fi
+     file_name="nezha.sh"
+ else
+     echo "将使用 v0 面板安装脚本，脚本将会下载为nezha_v0.sh"
+-    if [ "$USE_CN_MIRROR" = true ]; then
+-        shell_url="https://gitee.com/naibahq/scripts/raw/v0/install.sh"
+-    else
+-        shell_url="https://raw.githubusercontent.com/nezhahq/scripts/refs/heads/v0/install.sh"
+-    fi
++    # The AtomGit mirror only carries the main branch, so the legacy v0
++    # script always comes from GitHub.
++    shell_url="https://raw.githubusercontent.com/nezhahq/scripts/refs/heads/v0/install.sh"
+     file_name="nezha_v0.sh"
+ fi
  
- func InitUpgrader() {
--	var checkOrigin func(r *http.Request) bool
-+	// Use checkSameOrigin instead of gorilla's built-in exact host:port check,
-+	// so WebSocket accepts exactly the origins the password login accepts;
-+	// otherwise a Host carrying the default port could log in while every
-+	// live-data, terminal and file-manager connection got 403.
-+	checkOrigin := checkSameOrigin
- 
- 	// Allow CORS from loopback addresses in debug mode
- 	if singleton.Conf.Debug {
-@@ -85,6 +89,33 @@ func equalASCIIFold(s, t string) bool {
- 	return s == t
- }
- 
-+// hostWithoutDefaultPort drops the port from host when it is the default port
-+// of scheme, so "example.com:443" and "example.com" compare equal for https.
-+// The scheme always comes from the Origin, so this never matches a different
-+// scheme or a non-default port.
-+func hostWithoutDefaultPort(scheme, host string) string {
-+	var defaultPort string
-+	switch strings.ToLower(scheme) {
-+	case "https":
-+		defaultPort = "443"
-+	case "http":
-+		defaultPort = "80"
-+	default:
-+		return host
-+	}
-+	h, port, err := net.SplitHostPort(host)
-+	if err != nil || port != defaultPort {
-+		return host
-+	}
-+	if strings.Contains(h, ":") {
-+		return "[" + h + "]"
-+	}
-+	return h
-+}
-+
-+// checkSameOrigin guards both the password login and the WebSocket upgrade.
-+// It treats the default port of the Origin's scheme as absent on both sides,
-+// so Host "example.com:443" matches Origin "https://example.com".
- func checkSameOrigin(r *http.Request) bool {
- 	origin := r.Header["Origin"]
- 	if len(origin) == 0 {
-@@ -94,7 +125,7 @@ func checkSameOrigin(r *http.Request) bool {
- 	if err != nil {
- 		return false
- 	}
--	return equalASCIIFold(u.Host, r.Host)
-+	return equalASCIIFold(hostWithoutDefaultPort(u.Scheme, u.Host), hostWithoutDefaultPort(u.Scheme, r.Host))
- }
- 
- // Websocket server stream
-```
-
-**File**: `pkg/i18n/template.pot` (modified, +7/-0)
-```diff
-@@ -315,3 +315,10 @@ msgstr ""
- #: service/singleton/user.go:60
- msgid "user id not specified"
- msgstr ""
-+
-+#: cmd/dashboard/controller/login_origin.go:39
-+msgid ""
-+"Login was refused because the request Origin does not match the Host "
-+"received by the dashboard. If you use a reverse proxy, make sure it forwards "
-+"the original Host header, including the port."
-+msgstr ""
-```
-
-**File**: `pkg/i18n/translations/en_US/LC_MESSAGES/nezha.po` (modified, +10/-0)
-```diff
-@@ -320,3 +320,13 @@ msgstr "Down"
- #: service/singleton/user.go:60
- msgid "user id not specified"
- msgstr "user id not specified"
-+
-+#: cmd/dashboard/controller/login_origin.go:39
-+msgid ""
-+"Login was refused because the request Origin does not match the Host "
-+"received by the dashboard. If you use a reverse proxy, make sure it forwards "
-+"the original Host header, including the port."
-+msgstr ""
-+"Login was refused because the request Origin does not match the Host "
-+"received by the dashboard. If you use a reverse proxy, make sure it forwards "
-+"the original Host header, including the port."
-```
-
-**File**: `pkg/i18n/translations/zh_CN/LC_MESSAGES/nezha.po` (modified, +9/-0)
-```diff
-@@ -318,3 +318,12 @@ msgstr "故障"
- #: service/singleton/user.go:60
- msgid "user id not specified"
- msgstr "用户 ID 未指定"
-+
-+#: cmd/dashboard/controller/login_origin.go:39
-+msgid ""
-+"Login was refused because the request Origin does not match the Host "
-+"received by the dashboard. If you use a reverse proxy, make sure it forwards "
-+"the original Host header, including the port."
-+msgstr ""
-+"登录被拒绝：请求的 Origin 与面板收到的 Host 不一致。如果使用了反向代理，请确"
-+"认它原样转发了浏览器的 Host 请求头（包括端口）。"
-```
-
-**File**: `pkg/i18n/translations/zh_TW/LC_MESSAGES/nezha.po` (modified, +9/-0)
-```diff
-@@ -318,3 +318,12 @@ msgstr "故障"
- #: service/singleton/user.go:60
- msgid "user id not specified"
- msgstr "使用者 ID 未指定"
-+
-+#: cmd/dashboard/controller/login_origin.go:39
-+msgid ""
-+"Login was refused because the request Origin does not match the Host "
-+"received by the dashboard. If you use a reverse proxy, make sure it forwards "
-+"the original Host header, including the port."
-+msgstr ""
-+"登入被拒絕：請求的 Origin 與面板收到的 Host 不一致。如果使用了反向代理，請確"
-+"認它原樣轉發了瀏覽器的 Host 請求標頭（包括連接埠）。"
+@@ -111,4 +111,4 @@ chmod +x "$tmp_dir/nezha.sh" || download_failed
+ mv "$tmp_dir/nezha.sh" "./$file_name" || download_failed
+ rm -rf "$tmp_dir"
+ # 携带原参数运行新脚本
+-exec ./"$file_name" "$@"
+\ No newline at end of file
++exec ./"$file_name" "$@"
 ```
 
 #### Recent Merged Pull Requests:
@@ -1416,46 +1279,6 @@ Co-authored-by: naiba/CloudCode <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. auth): explain logins refused by the same-origin check
-
-**RULE**:
-When implementing operations in `cmd/dashboard/controller/jwt.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nezhahq/nezha. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `6a41a983`: auth): explain logins refused by the same-origin check. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/dashboard/controller/jwt.go`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```go
-// Verified production-grade fix pattern:
-		if c.GetHeader("Sec-Fetch-Site") == "cross-site" {
-		if !checkSameOrigin(c.Request) {
-			return nil, refuseLoginOriginMismatch(c)
-		}
-		errMsg := "ApiErrorUnauthorized"
-		if c.GetBool(ctxKeyLoginOriginMismatch) {
-			errMsg = loginOriginMismatchMessage()
-		}
-			Error:   errMsg,
-```
-
-**NEGATIVE CONSTRAINT**:
-```go
-// Induced defect failure mode:
-		if !checkSameOrigin(c.Request) || c.GetHeader("Sec-Fetch-Site") == "cross-site" {
-			Error:   "ApiErrorUnauthorized",
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a41a983` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

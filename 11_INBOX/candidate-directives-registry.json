@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T01:26:10.762Z",
+  "last_updated": "2026-12-02T01:41:20.632Z",
   "directives": [
     {
       "id": "CD-001",
@@ -91885,6 +91885,26 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-390758-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-MH65",
+      "directive_title": "lost EvBlock after rolling VDisk wipe",
+      "source_repo": "ydb-platform-ydb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-MH65-lost-evblock-after-rolling-vdisk-wipe.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-AF6B6D",
+      "directive_title": "lost EvBlock after rolling VDisk wipe",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ydb-platform-ydb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AF6B6D-lost-evblock-after-rolling-vdisk-wipe.md",
       "staged_date": "2026-12-02"
     }
   ]

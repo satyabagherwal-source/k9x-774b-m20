@@ -1145,8 +1145,8 @@
     "sourceUrl": "https://huggingface.co/openai-community/gpt2",
     "sourceVersion": "hf-openai-community-gpt2",
     "license": "Open-Source",
-    "contentHash": "85c9614f3e731377fda606e7c9ec757f80fe6249fd4dfdd598af0bc251d6e51b",
-    "lastHarvestedAt": "2026-11-30T16:39:37.878Z",
+    "contentHash": "2e7a4c2c31fac3af35670e3459c052d3539c2c249b7267ea96f62c6eba794219",
+    "lastHarvestedAt": "2026-12-02T01:40:21.981Z",
     "learningId": "learn-huggingface-openai-community-gpt2"
   },
   "hf-qwen-qwen3-vl-8b-instruct": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "068903cc",
+    "sourceVersion": "88f1747e",
     "license": "Apache-2.0",
-    "contentHash": "7bc358fddc5a2c648e6e8adf60186d10ffd0adeed711e8b6489a4e0ca046aaef",
-    "lastHarvestedAt": "2026-12-01T23:35:17.229Z",
+    "contentHash": "a26c53cbf3511aa02d8c7ea7c7494eaa9512edf5f933ad072206cea12a194162",
+    "lastHarvestedAt": "2026-12-02T01:40:40.280Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -5423,10 +5423,10 @@
     "repository": "ydb-platform/ydb",
     "platform": "github",
     "sourceUrl": "https://github.com/ydb-platform/ydb",
-    "sourceVersion": "7304e211",
+    "sourceVersion": "db25f56f",
     "license": "Apache-2.0",
-    "contentHash": "f7fc8a17185d62d392942685f321c90f0bf16c47e7c6b62045af830b250fe4f8",
-    "lastHarvestedAt": "2026-11-30T16:58:33.131Z",
+    "contentHash": "9418f6ceec389e9447dd199b24e68a9c38d1bd6f0f9d0da0354230bc45f1e567",
+    "lastHarvestedAt": "2026-12-02T01:40:40.297Z",
     "learningId": "learn-github-ydb-platform-ydb"
   },
   "arco-design-arco-design-vue": {
@@ -5993,10 +5993,10 @@
     "repository": "nezhahq/nezha",
     "platform": "github",
     "sourceUrl": "https://github.com/nezhahq/nezha",
-    "sourceVersion": "abd6e301",
+    "sourceVersion": "741abd42",
     "license": "WTFPL",
-    "contentHash": "63bff3811012cb322b12566de43aabd42e5ccac137878b84d521573bffcf915a",
-    "lastHarvestedAt": "2026-11-30T15:44:04.413Z",
+    "contentHash": "27106da10acd9bb64e2643b8dab42c4e196fda93627e1d0e77fffa68655f46e7",
+    "lastHarvestedAt": "2026-12-02T01:40:23.925Z",
     "learningId": "learn-github-nezhahq-nezha"
   },
   "tiajinsha-jkvideo": {

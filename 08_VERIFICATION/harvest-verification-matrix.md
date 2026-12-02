@@ -15187,3 +15187,8 @@
 | `CYCLE-20261202-QD2C` | `2026-12-02T01:16:22.308Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11669` | Yes (`200aa6a0...`) |
 | `CYCLE-20261202-2IDE` | `2026-12-02T01:25:49.058Z` | `FacebookAI/xlm-roberta-base` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md` | Yes (`cda59675...`) |
 | `CYCLE-20261202-2UOE` | `2026-12-02T01:26:05.006Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11670` | Yes (`db565bcb...`) |
+| `CYCLE-20261202-L7X4` | `2026-12-02T01:40:21.976Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`2e7a4c2c...`) |
+| `CYCLE-20261202-L9F4` | `2026-12-02T01:40:23.920Z` | `nezhahq/nezha` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nezhahq-nezha-learnings.md` | Yes (`27106da1...`) |
+| `CYCLE-20261202-LM1E` | `2026-12-02T01:40:40.274Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11671` | Yes (`a26c53cb...`) |
+| `CYCLE-20261202-LM1W` | `2026-12-02T01:40:40.292Z` | `ydb-platform/ydb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11671` | Yes (`9418f6ce...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T01:41:18.169Z` | `nezhahq-nezha` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FB0E7299` [Domain D] | Yes (`0d56fefd...`) |
