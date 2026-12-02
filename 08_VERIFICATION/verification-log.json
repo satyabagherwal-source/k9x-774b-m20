@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-FUEX",
-    "timestamp": "2026-12-01T06:56:26.553Z",
-    "repository": "MaterializeInc/materialize",
-    "learningId": "learn-github-materializeinc-materialize",
-    "contentHash": "4bbe7038eeee6210ef6ff54d2497ece73a8a36c180dcc338301f446333af9826",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-RV83",
     "timestamp": "2026-12-01T07:05:47.475Z",
     "repository": "fallow-rs/fallow",
@@ -7490,6 +7475,21 @@
     "repository": "trufflesecurity/trufflehog",
     "learningId": "learn-github-trufflesecurity-trufflehog",
     "contentHash": "cad5abc6299669f8e0bb440f54b52db993e78910a820dd0c04b6bb5e664909bf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-DJT3",
+    "timestamp": "2026-12-02T19:46:09.159Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "4beb7da0656c6f22059d0a9b6f1b0ecbd5ceed6aebc39a0b86cdffd8871bee3f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

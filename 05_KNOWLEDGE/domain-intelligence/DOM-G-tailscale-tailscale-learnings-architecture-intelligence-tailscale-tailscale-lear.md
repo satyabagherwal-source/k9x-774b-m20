@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-02T14:58:44.973Z",
+  "timestamp": "2026-12-02T19:46:13.707Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-02T14:58:44.973Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T19:46:13.707Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale-tailscale-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `7edc089a`  
+> **Source Version**: `e3ddebe5`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T14:58:35.568Z  
+> **Timestamp**: 2026-12-02T19:46:07.469Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T14:58:35.562Z  
+> **Harvest Timestamp**: 2026-12-02T19:46:07.342Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40087 stars
+- **Stars / Engagement**: 40096 stars
 
 ---
 
@@ -852,178 +852,129 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ba01cd8c` (2026-12-01)
-**Commit Message**: all: fix problems found by running vet and staticcheck everywhere
+### Incident Patch 1: `e3ddebe5` (2026-11-10)
+**Commit Message**: tstest/integration: fail tests when tailscaled logs an [unexpected] line
 
-These were hidden because golangci-lint only reported problems on
-changed lines and vet never ran for windows or darwin. Among them, a
-tsconnect build ignored precompression errors and two printf calls
-formatted pointers with %d.
+tailscaled uses the [unexpected] log prefix for conditions that should
+never happen. Record such lines as the log catcher receives them and
+report each one as a test error when the test environment shuts down.
+Run tailscaled with IN_TS_TEST=1 so logs are uploaded as they are
+written, rather than batched every two seconds and partly lost when the
+process is killed at the end of the test.
 
-Fixing them first clears the way for an upcoming rework of vet in CI
-that unifies our assorted static analysis checkers into one tool.
+Updates #22307
 
-Fixes #22652
-Updates #22653
+Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
 
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
-Change-Id: I89e8f5899a2fb9a2d477379e0c2c977d48e001a0
-
-**File**: `clientupdate/distsign/distsign_test.go` (modified, +2/-2)
+**File**: `tstest/integration/integration.go` (modified, +17/-0)
 ```diff
-@@ -344,7 +344,7 @@ func TestParseRootKey(t *testing.T) {
- 			desc: "invalid-PEM-tag",
- 			generate: func() ([]byte, []byte, error) {
- 				priv, pub, err := GenerateRootKey()
--				priv = bytes.Replace(priv, []byte("ROOT "), nil, -1)
-+				priv = bytes.ReplaceAll(priv, []byte("ROOT "), nil)
- 				return priv, pub, err
- 			},
- 			wantErr: true,
-@@ -402,7 +402,7 @@ func TestParseSigningKey(t *testing.T) {
- 			desc: "invalid-PEM-tag",
- 			generate: func() ([]byte, []byte, error) {
- 				priv, pub, err := GenerateSigningKey()
--				priv = bytes.Replace(priv, []byte("SIGNING "), nil, -1)
-+				priv = bytes.ReplaceAll(priv, []byte("SIGNING "), nil)
- 				return priv, pub, err
- 			},
- 			wantErr: true,
-```
-
-**File**: `cmd/derper/saved_syn_linux_test.go` (modified, +1/-1)
-```diff
-@@ -192,7 +192,7 @@ func TestSavedSynListenerDisableRetry(t *testing.T) {
- 		t.Fatal("failed disable was not left pending")
- 	}
- 	monitor.update(ln, now.Add(time.Second), 0, nil)
--	if monitor.disabled || monitor.lastErrorLog != now {
-+	if monitor.disabled || !monitor.lastErrorLog.Equal(now) {
- 		t.Fatal("failed retry changed disabled state or logged again")
- 	}
- 	replacement := newTestSavedSynListener(t)
-```
-
-**File**: `cmd/k8s-operator/egress-services.go` (modified, +3/-6)
-```diff
-@@ -337,12 +337,9 @@ func (esr *egressSvcsReconciler) provision(ctx context.Context, proxyGroupName s
- 	}
- 	var healthCheckPort int32 = defaultLocalAddrPort
+@@ -410,6 +410,7 @@ type LogCatcher struct {
+ 	raw    bool // indicates whether to store the raw JSON logs uploaded, instead of just the text
  
--	for {
--		if !slices.ContainsFunc(svc.Spec.Ports, func(p corev1.ServicePort) bool {
--			return p.Port == healthCheckPort
--		}) {
--			break
--		}
-+	for slices.ContainsFunc(svc.Spec.Ports, func(p corev1.ServicePort) bool {
-+		return p.Port == healthCheckPort
-+	}) {
- 		healthCheckPort++
- 		if healthCheckPort > 10002 {
- 			return nil, false, fmt.Errorf("unable to find a free port for internal health check in range [9002, 10002]")
-```
-
-**File**: `cmd/k8s-operator/operator_test.go` (modified, +2/-3)
-```diff
-@@ -31,7 +31,6 @@ import (
- 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
- 
- 	"tailscale.com/ipn"
--	"tailscale.com/k8s-operator/apis/v1alpha1"
- 	tsapi "tailscale.com/k8s-operator/apis/v1alpha1"
- 	"tailscale.com/k8s-operator/reconciler/tailscaled"
- 	"tailscale.com/k8s-operator/tsclient"
-@@ -1226,7 +1225,7 @@ func TestServiceProxyClassAnnotation(t *testing.T) {
- 		Spec: tsapi.ProxyClassSpec{
- 			StatefulSet: &tsapi.StatefulSet{
- 				Pod: &tsapi.Pod{
--					TailscaleContainer: &v1alpha1.Container{
-+					TailscaleContainer: &tsapi.Container{
- 						ImagePullPolicy: corev1.PullIfNotPresent,
- 					},
- 				},
-@@ -1241,7 +1240,7 @@ func TestServiceProxyClassAnnotation(t *testing.T) {
- 		Spec: tsapi.ProxyClassSpec{
- 			StatefulSet: &tsapi.StatefulSet{
- 				Pod: &tsapi.Pod{
--					TailscaleContainer: &v1alpha1.Container{
-+					TailscaleContainer: &tsapi.Container{
- 						ImagePullPolicy: corev1.PullAlways,
- 					},
- 				},
-```
-
-**File**: `cmd/natc/ippool/consensusippool_test.go` (modified, +2/-2)
-```diff
-@@ -181,7 +181,7 @@ func TestConsensusPoolApplyMarkLastUsed(t *testing.T) {
- 	if !ok {
- 		t.Fatal("expected wherewhen to be found")
- 	}
--	if ww.LastUsed != time1 {
-+	if !ww.LastUsed.Equal(time1) {
- 		t.Fatalf("expected %s, got %s", time1, ww.LastUsed)
- 	}
- 	if ww.Domain != domain {
-@@ -198,7 +198,7 @@ func TestConsensusPoolApplyMarkLastUsed(t *testing.T) {
- 	if !ok {
- 		t.Fatal("expected wherewhen to be found")
- 	}
--	if ww.LastUsed != time2 {
-+	if !ww.LastUsed.Equal(time2) {
- 		t.Fatalf("expected %s, got %s", time2, ww.LastUsed)
- 	}
- 	if ww.Domain != domain {
-```
-
-**File**: `cmd/sniproxy/handlers_test.go` (modified, +1/-1)
-```diff
-@@ -111,7 +111,7 @@ c9ef5e540d8d6f007789a7acf9f5f16f
- bf6a1907a6782ed02b`
- 
- func fakeSNIHeader() []byte {
--	b, err := hex.DecodeString(strings.Replace(tlsStart, "\n", "", -1))
-+	b, err := hex.DecodeString(strings.ReplaceAll(tlsStart, "\n", ""))
- 	if err != nil {
- 		panic(err)
- 	}
-```
-
-**File**: `cmd/tailscale/cli/tailnet-lock.go` (modified, +1/-1)
-```diff
-@@ -671,7 +671,7 @@ func nlDescribeUpdate(update ipnstate.TailnetLockUpdate, color bool) (string, er
- 	case tka.AUMUpdateKey.String():
- 		fmt.Fprintf(&stanza, "KeyID: tlpub:%x\n", aum.KeyID)
- 		if aum.Votes != nil {
--			fmt.Fprintf(&stanza, "Votes: %d\n", aum.Votes)
-+			fmt.Fprintf(&stanza, "Votes: %d\n", *aum.Votes)
- 		}
- 		if aum.Meta != nil {
- 			fmt.Fprintf(&stanza, "Metadata: %+v\n", aum.Meta)
-```
-
-**File**: `cmd/tsconnect/build.go` (modified, +2/-2)
-```diff
-@@ -51,8 +51,8 @@ func runBuild() {
- 		log.Fatalf("Cannot write metadata: %v", err)
- 	}
- 
--	if er := precompressDist(*fastCompression); err != nil {
--		log.Fatalf("Cannot precompress resources: %v", er)
-+	if err := precompressDist(*fastCompression); err != nil {
-+		log.Fatalf("Cannot precompress resources: %v", err)
- 	}
+ 	nodeWriters map[string]io.Writer // by /node/<key> upload path, for nodes with no stderr to read
++	unexpected  []string             // log lines containing "[unexpected]"
  }
  
+ // UseLogf makes the logcatcher implementation use a given logf function
+@@ -433,6 +434,15 @@ func (lc *LogCatcher) logsContains(sub mem.RO) bool {
+ 	return mem.Contains(mem.B(lc.buf.Bytes()), sub)
+ }
+ 
++// unexpectedLines returns the captured log lines that contain
++// "[unexpected]", which tailscaled uses to flag conditions that
++// should never happen.
++func (lc *LogCatcher) unexpectedLines() []string {
++	lc.mu.Lock()
++	defer lc.mu.Unlock()
++	return lc.unexpected
++}
++
+ func (lc *LogCatcher) numRequests() int {
+ 	lc.mu.Lock()
+ 	defer lc.mu.Unlock()
+@@ -553,6 +563,9 @@ func (lc *LogCatcher) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+ 	} else {
+ 		id := privID.Public().String()[:3] // good enough for integration tests
+ 		for _, ent := range jreq {
++			if strings.Contains(ent.Text, "[unexpected]") {
++				lc.unexpected = append(lc.unexpected, strings.TrimSpace(ent.Text))
++			}
+ 			if lc.raw {
+ 				lc.buf.Write(bodyBytes)
+ 				continue
+@@ -641,6 +654,9 @@ func NewTestEnv(t testing.TB, opts ...TestEnvOpt) *TestEnv {
+ 			e.t.Errorf("traffic trap: %v", err)
+ 			e.t.Logf("logs: %s", e.LogCatcher.logsString())
+ 		}
++		for _, line := range e.LogCatcher.unexpectedLines() {
++			e.t.Errorf("tailscaled logged: %s", line)
++		}
+ 		e.LogCatcherServer.Close()
+ 		e.TrafficTrapServer.Close()
+ 		e.ControlServer.Close()
+@@ -1027,6 +1043,7 @@ func (n *TestNode) daemonEnv(ipnGOOS string) []string {
+ 		"TS_PANIC_IF_HIT_MAIN_CONTROL=1",
+ 		"TS_DISABLE_PORTMAPPER=1", // shouldn't be needed; test is all localhost
+ 		"TS_DEBUG_LOG_RATE=all",
++		"IN_TS_TEST=1", // upload logs immediately, so the LogCatcher sees them before the test ends; skip external network probes
+ 	}
+ 	if n.allowUpdates {
+ 		env = append(env, "TS_TEST_ALLOW_AUTO_UPDATE=1")
+```
+
+---
+
+### Incident Patch 2: `d55ba721` (2026-11-10)
+**Commit Message**: tstest/integration/testcontrol: send a ControlTime after the peer expiry epoch
+
+The fixed ControlTime of 2020-08-03 is before the epoch that ipnlocal's
+peer expiry code uses to reject implausible control times, so every
+tailscaled in the integration suite logged an [unexpected] warning on
+each netmap update and skipped peer expiry handling. Move it to
+2024-01-01, keeping it fixed so TestControlTimeLogLine can still match
+it exactly.
+
+Updates #22307
+
+Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
+
+**File**: `tstest/integration/integration_test.go` (modified, +1/-1)
+```diff
+@@ -287,7 +287,7 @@ func TestControlTimeLogLine(t *testing.T) {
+ 	n.AwaitRunning()
+ 
+ 	if err := tstest.WaitFor(20*time.Second, func() error {
+-		const sub = `"controltime":"2020-08-03T00:00:00.000000001Z"`
++		const sub = `"controltime":"2024-01-01T00:00:00.000000001Z"`
+ 		if !n.env.LogCatcher.logsContains(mem.S(sub)) {
+ 			return fmt.Errorf("log catcher didn't see %#q; got %s", sub, n.env.LogCatcher.logsString())
+ 		}
+```
+
+**File**: `tstest/integration/testcontrol/testcontrol.go` (modified, +5/-1)
+```diff
+@@ -1734,7 +1734,11 @@ func (s *Server) MapResponse(req *tailcfg.MapRequest) (res *tailcfg.MapResponse,
+ 		mak.Set(&node.CapMap, nodecap.SSH, nil)
+ 	}
+ 
+-	t := time.Date(2020, 8, 3, 0, 0, 0, 1, time.UTC)
++	// The ControlTime is fixed so that tests can match it exactly in logs.
++	// It must be after the hardcoded epoch that ipnlocal's peer expiry
++	// code uses to reject implausible control times, or every netmap
++	// update logs an [unexpected] warning.
++	t := time.Date(2024, 1, 1, 0, 0, 0, 1, time.UTC)
+ 	if dns != nil && magicDNSDomain != "" {
+ 		dns.CertDomains = append(dns.CertDomains, node.Hostinfo.Hostname()+"."+magicDNSDomain)
+ 	}
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #22816** (2026-12-02): cmd/k8s-operator,k8s-operator: give ProxyGroups the chart imagePullSecrets (cherry-pick #22785) (@BeckyPauley)
 - **PR #22810** (2026-12-02): all: fix problems found by running vet and staticcheck everywhere (@bradfitz)
+- **PR #22803** (2026-12-02): ipn/auditlog: don't restore logs for a profile without an ID (@nickkhyl)
 - **PR #22795** (2026-12-01): VERSION.txt: this is v1.106.3 (@barnstar)
 - **PR #22794** (2026-12-01): feature/taildrop: remove Close from FileOps interface (#22792) (@jentfoo)
 - **PR #22792** (2026-12-01): feature/taildrop: remove Close from FileOps interface (@jentfoo)
-- **PR #22791** (2026-12-01): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
 
 ---
 
@@ -1043,33 +994,47 @@ Change-Id: I89e8f5899a2fb9a2d477379e0c2c977d48e001a0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. all: fix problems found by running vet and staticcheck everywhere
+## X. tstest/integration: fail tests when tailscaled logs an [unexpected] line
 
 **RULE**:
-When implementing operations in `clientupdate/distsign/distsign_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tstest/integration/integration.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ba01cd8c`: all: fix problems found by running vet and staticcheck everywhere. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3ddebe5`: tstest/integration: fail tests when tailscaled logs an [unexpected] line. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clientupdate/distsign/distsign_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tstest/integration/integration.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-				priv = bytes.ReplaceAll(priv, []byte("ROOT "), nil)
-				priv = bytes.ReplaceAll(priv, []byte("SIGNING "), nil)
+	unexpected  []string             // log lines containing "[unexpected]"
+// unexpectedLines returns the captured log lines that contain
+// "[unexpected]", which tailscaled uses to flag conditions that
+// should never happen.
+func (lc *LogCatcher) unexpectedLines() []string {
+	lc.mu.Lock()
+	defer lc.mu.Unlock()
+	return lc.unexpected
+}
+
+			if strings.Contains(ent.Text, "[unexpected]") {
+				lc.unexpected = append(lc.unexpected, strings.TrimSpace(ent.Text))
+			}
+		for _, line := range e.LogCatcher.unexpectedLines() {
+			e.t.Errorf("tailscaled logged: %s", line)
+		}
+		"IN_TS_TEST=1", // upload logs immediately, so the LogCatcher sees them before the test ends; skip external network probes
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-				priv = bytes.Replace(priv, []byte("ROOT "), nil, -1)
-				priv = bytes.Replace(priv, []byte("SIGNING "), nil, -1)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ba01cd8c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3ddebe5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

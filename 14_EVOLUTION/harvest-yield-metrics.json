@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T19:35:20.222Z",
-  "total_cycles_completed": 14631,
-  "total_learnings_persisted": 14631,
-  "total_rules_promoted": 12816,
+  "last_updated": "2026-12-02T19:46:09.172Z",
+  "total_cycles_completed": 14632,
+  "total_learnings_persisted": 14632,
+  "total_rules_promoted": 12817,
   "history": [
-    {
-      "timestamp": "2026-12-02T04:02:30.667Z",
-      "repository": "mudler/locate-anything.cpp-gguf",
-      "learningId": "learn-huggingface-mudler-locate-anything-cpp-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T04:02:40.067Z",
       "repository": "k3s-io/k3s",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-02T19:35:20.222Z",
       "repository": "trufflesecurity/trufflehog",
       "learningId": "learn-github-trufflesecurity-trufflehog",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T19:46:09.172Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -15471,3 +15471,4 @@ Every entry in this ledger must capture:
 | `learn-github-rainbow-me-rainbow` | `https://github.com/rainbow-me/rainbow` | `69fb4d0a` | Multi-dimensional audit evidence | 2026-12-02T19:24:41.953Z |
 | `learn-dom-h-feef566b` | `project://rainbow-me-rainbow` | `69fb4d0a` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md` | 2026-12-02T19:25:27.723Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `122c692c` | Multi-dimensional audit evidence | 2026-12-02T19:35:20.217Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `e3ddebe5` | Multi-dimensional audit evidence | 2026-12-02T19:46:09.164Z |

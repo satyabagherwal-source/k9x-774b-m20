@@ -15438,3 +15438,4 @@
 | `CYCLE-20261202-LYL8` | `2026-12-02T19:24:41.948Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11828` | Yes (`31de0326...`) |
 | `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T19:25:27.723Z` | `rainbow-me-rainbow` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-FEEF566B` [Domain H] | Yes (`ee82d5d0...`) |
 | `CYCLE-20261202-ZN2R` | `2026-12-02T19:35:20.211Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11829` | Yes (`cad5abc6...`) |
+| `CYCLE-20261202-DJT3` | `2026-12-02T19:46:09.159Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11830` | Yes (`4beb7da0...`) |
