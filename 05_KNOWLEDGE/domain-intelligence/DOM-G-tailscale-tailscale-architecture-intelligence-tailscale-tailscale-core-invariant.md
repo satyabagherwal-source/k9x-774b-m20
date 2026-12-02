@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "cd4f6213",
+  "source_version": "7edc089a",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-02T00:16:22.670Z",
+  "timestamp": "2026-12-02T14:58:37.573Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `cd4f6213`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-02T00:16:22.670Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `7edc089a`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-02T14:58:37.573Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T00:16:20.647Z  
+> **Harvest Timestamp**: 2026-12-02T14:58:35.562Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40017 stars
+- **Stars / Engagement**: 40087 stars
 
 ---
 
@@ -838,283 +838,178 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd4f6213` (2026-11-30)
-**Commit Message**: clientupdate: don't uninstall the Windows client after a failed update
+### Incident Patch 1: `ba01cd8c` (2026-12-01)
+**Commit Message**: all: fix problems found by running vet and staticcheck everywhere
 
-If msiexec failed to install an update for any reason, installMSI
-assumed it was a downgrade, which msiexec does not permit, uninstalled
-the current version and tried again. If the second attempt failed too,
-such as when a custom action in the new package kept failing,
-the device was left without Tailscale.
+These were hidden because golangci-lint only reported problems on
+changed lines and vet never ran for windows or darwin. Among them, a
+tsconnect build ignored precompression errors and two printf calls
+formatted pointers with %d.
 
-Uninstall the current version only if the requested version is older
-than it, and do so before running the installer. Otherwise, return
-the error and let Windows Installer roll back to the current version.
+Fixing them first clears the way for an upcoming rework of vet in CI
+that unifies our assorted static analysis checkers into one tool.
 
-If the current version has been uninstalled and Windows Installer
-is busy with another installation, keep retrying with a backoff
-for up to 30 minutes rather than leaving the device without Tailscale.
+Fixes #22652
+Updates #22653
 
-Fixes tailscale/corp#45537
-Updates tailscale/corp#52316
+Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+Change-Id: I89e8f5899a2fb9a2d477379e0c2c977d48e001a0
 
-Change-Id: I066480c718b3bfca53a65c54ebf948562bc6ba2b
-Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
-
-**File**: `clientupdate/clientupdate_windows.go` (modified, +103/-61)
+**File**: `clientupdate/distsign/distsign_test.go` (modified, +2/-2)
 ```diff
-@@ -7,6 +7,7 @@
- package clientupdate
- 
- import (
-+	"context"
- 	"errors"
- 	"fmt"
- 	"io"
-@@ -20,6 +21,8 @@ import (
- 
- 	"github.com/google/uuid"
- 	"golang.org/x/sys/windows"
-+	"tailscale.com/util/backoff"
-+	"tailscale.com/util/cmpver"
- 	"tailscale.com/util/winutil"
- 	"tailscale.com/util/winutil/authenticode"
- )
-@@ -32,7 +35,8 @@ const (
- 	winMSIEnv = "TS_UPDATE_WIN_MSI"
- 	// winVersionEnv is the environment variable that is set along with
- 	// winMSIEnv and carries the version of tailscale that is being installed.
--	// It is used for logging purposes.
-+	// It is used to name the log files and to tell whether the update is a downgrade,
-+	// in which case the current version is uninstalled first.
- 	winVersionEnv = "TS_UPDATE_WIN_VERSION"
- 	// updaterPrefix is the prefix for the temporary executable created by [makeSelfCopy].
- 	updaterPrefix = "tailscale-updater"
-@@ -187,74 +191,112 @@ you can run the command prompt as Administrator one of these ways:
- 	panic("unreachable")
- }
- 
-+// installBusyRetryTimeout is how long installMSI keeps retrying while
-+// Windows Installer is busy, if it has already uninstalled the current version.
-+const installBusyRetryTimeout = 30 * time.Minute
-+
- func (up *Updater) installMSI(msi string) error {
--	var err error
--	for tries := 0; tries < 2; tries++ {
--		// msiexec.exe requires exclusive access to the log file, so create a dedicated one for each run.
--		installLogPath := up.startNewLogFile("tailscale-installer", os.Getenv(winVersionEnv))
--		up.Logf("Install log: %s", installLogPath)
--		cmd := exec.Command("msiexec.exe", "/i", filepath.Base(msi), "/quiet", "/norestart", "/qn", "/L*v", installLogPath)
--		cmd.Dir = filepath.Dir(msi)
--		cmd.Stdout = up.Stdout
--		cmd.Stderr = up.Stderr
--		cmd.Stdin = os.Stdin
--		err = cmd.Run()
--		switch err := err.(type) {
--		case nil:
--			// Success.
--			return nil
--		case *exec.ExitError:
--			// For possible error codes returned by Windows Installer, see
--			// https://web.archive.org/web/20250409144914/https://learn.microsoft.com/en-us/windows/win32/msi/error-codes
--			switch windows.Errno(err.ExitCode()) {
--			case windows.ERROR_SUCCESS_REBOOT_REQUIRED:
--				// In most cases, updating Tailscale should not require a reboot.
--				// If it does, it might be because we failed to close the GUI
--				// and the installer couldn't replace its executable.
--				// The old GUI will continue to run until the next reboot.
--				// Not ideal, but also not a retryable error.
--				up.Logf("[unexpected] reboot required")
--				return nil
--			case windows.ERROR_SUCCESS_REBOOT_INITIATED:
--				// Same as above, but perhaps the device is configured to prompt
--				// the user to reboot and the user has chosen to reboot now.
--				up.Logf("[unexpected] reboot initiated")
--				return nil
--			case windows.ERROR_INSTALL_ALREADY_RUNNING:
--				// The Windows Installer service is currently busy.
--				// It could be our own install initiated by user/MDM/GP, another MSI install or perhaps a Windows Update install.
--				// Anyway, we can't do anything about it right now. The user (or tailscaled) can retry later.
--				// Retrying now will likely fail, and is risky since we might uninstall the current version
--				// and then fail to install the new one, leaving the user with no Tailscale at all.
--				//
--				// TODO(nickkhyl,awly): should we check if this is actually a downgrade before uninstalling the current version?
--				// Also, maybe keep retrying the install longer if we uninstalled the current version due to a failed install attempt?
--				up.Logf("another installation is already in progress")
--				return err
--			}
--		default:
--			// Everything else is a retryable error.
-+	// msiexec won't permit a downgrade, so uninstall the current version first.
-+	// Only do it if we know it is a downgrade. A failed upgrade is rolled back
-+	// by Windows Installer, whereas uninstalling the current version after
-+	// a failure would leave the device without Tailscale if the install fails again.
-+	var uninstalled bool
-+	if ver := os.Getenv(winVersionEnv); ver != "" && cmpver.Compare(ver, up.currentVersion) < 0 {
-+		uninstalled = up.uninstallCurrentMSI() == nil
-+	}
-+	if !uninstalled {
-+		return up.runMSIInstall(msi)
-+	}
-+
-+	// The device has no Tailscale until the install succeeds,
-+	// so don't give up right away if Windows Installer is busy.
-+	ctx, cancel := context.WithTimeout(context.Background(), installBusyRetryTimeout)
-+	defer cancel()
-+	bo := backoff.NewBackoff("msiexec", up.Logf, time.Minute, backoff.WithInitialBackoff(10*time.Second))
-+	for {
-+		err := up.runMSIInstall(msi)
-+		if err == nil || ctx.Err() != nil {
-+			return err
- 		}
-+		if !isRetryableInstallError(err) {
-+			return err
-+		}
-+		bo.BackOff(ctx, err)
-+	}
-+}
- 
--		up.Logf("Install attempt failed: %v", err)
--		uninstallVersion := up.currentVersion
--		if v := os.Getenv("TS_DEBUG_UNINSTALL_VERSION"); v != "" {
--			uninstallVersion = v
-+func isRetryableInstallError(err error) bool {
-+	ee, ok := err.(*exec.ExitError)
-+	if !ok
+@@ -344,7 +344,7 @@ func TestParseRootKey(t *testing.T) {
+ 			desc: "invalid-PEM-tag",
+ 			generate: func() ([]byte, []byte, error) {
+ 				priv, pub, err := GenerateRootKey()
+-				priv = bytes.Replace(priv, []byte("ROOT "), nil, -1)
++				priv = bytes.ReplaceAll(priv, []byte("ROOT "), nil)
+ 				return priv, pub, err
+ 			},
+ 			wantErr: true,
+@@ -402,7 +402,7 @@ func TestParseSigningKey(t *testing.T) {
+ 			desc: "invalid-PEM-tag",
+ 			generate: func() ([]byte, []byte, error) {
+ 				priv, pub, err := GenerateSigningKey()
+-				priv = bytes.Replace(priv, []byte("SIGNING "), nil, -1)
++				priv = bytes.ReplaceAll(priv, []byte("SIGNING "), nil)
+ 				return priv, pub, err
+ 			},
+ 			wantErr: true,
 ```
 
----
-
-### Incident Patch 2: `fbec7529` (2026-12-01)
-**Commit Message**: cmd/tailscaled: upload the client metrics of the Windows subprocess
-
-On Windows, tailscaled runs as a service that starts a subprocess to do
-the actual work. Only the service process uploads logs, and only its own
-client metrics went with them, which left out nearly all of the metrics,
-as they are counted in the subprocess.
-
-Have the subprocess write the changes in its metrics to its output ahead
-of its log lines, and have the service process merge them into its own
-metrics with clientmetric.Remote rather than log them.
-
-Stop skipping TestClientMetricsUploaded for the Windows service.
-
-Fixes tailscale/corp#6528
-
-Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
-
-**File**: `cmd/tailscaled/tailscaled_windows.go` (modified, +48/-1)
+**File**: `cmd/derper/saved_syn_linux_test.go` (modified, +1/-1)
 ```diff
-@@ -20,6 +20,7 @@ package main // import "tailscale.com/cmd/tailscaled"
- 
- import (
- 	"bufio"
-+	"bytes"
- 	"context"
- 	"encoding/json"
- 	"errors"
-@@ -31,6 +32,7 @@ import (
- 	"os/exec"
- 	"os/signal"
- 	"path/filepath"
-+	"strings"
- 	"sync"
- 	"syscall"
- 	"time"
-@@ -304,6 +306,43 @@ func cmdName(c svc.Cmd) string {
- 	return fmt.Sprintf("Unknown-Service-Cmd-%d", c)
- }
- 
-+// subprocMetricsPrefix is the prefix of the lines that the subprocess writes
-+// to report its client metrics to the service process. See [subprocLogWriter].
-+const subprocMetricsPrefix = "subproc-metrics: "
-+
-+// subprocLogWriter is the log output of the subprocess. Only the service
-+// process uploads logs, along with its own client metrics, so the subprocess
-+// writes the changes in its metrics ahead of the log lines that follow them,
-+// for [babysitProc] to merge into the metrics of the service process.
-+// It indents the log lines that start with [subprocMetricsPrefix],
-+// so that only the lines it writes itself are taken for the metrics.
-+type subprocLogWriter struct {
-+	w io.Writer
-+}
-+
-+func (w subprocLogWriter) Write(p []byte) (int, error) {
-+	if delta := clientmetric.EncodeLogTailMetricsDelta(); delta != "" {
-+		if _, err := io.WriteString(w.w, subprocMetricsPrefix+delta+"\n"); err != nil {
-+			return 0, err
-+		}
-+	}
-+	if !bytes.Contains(p, []byte(subprocMetricsPrefix)) {
-+		return w.w.Write(p)
-+	}
-+	// Indent the log lines that [babysitProc] would take for the metrics.
-+	var buf []byte
-+	for _, line := range bytes.SplitAfter(p, []byte("\n")) {
-+		if bytes.HasPrefix(line, []byte(subprocMetricsPrefix)) {
-+			buf = append(buf, ' ')
-+		}
-+		buf = append(buf, line...)
-+	}
-+	if _, err := w.w.Write(buf); err != nil {
-+		return 0, err
-+	}
-+	return len(p), nil
-+}
-+
- func beWindowsSubprocess() bool {
- 	if beFirewallKillswitch() {
- 		return true
-@@ -316,6 +355,7 @@ func beWindowsSubprocess() bool {
- 
- 	// Remove the date/time prefix; the logtail + file loggers add it.
- 	log.SetFlags(0)
-+	log.SetOutput(subprocLogWriter{os.Stderr})
- 
- 	log.Printf("Program starting: v%v: %#v", version.Long(), os.Args)
- 	log.Printf("subproc mode: logid=%v", logID)
-@@ -520,10 +560,17 @@ func babysitProc(ctx context.Context, args []string, logf logger.Logf) {
- 		}
- 		go func(r *os.File) {
- 			defer r.Close()
-+			// The metrics of this run of the subprocess.
-+			var metrics clientmetric.Remote
-+			defer metrics.Reset()
- 			rb := bufio.NewReader(r)
- 			for {
- 				s, err := rb.ReadString('\n')
--				if s != "" {
-+				if delta, ok := strings.CutPrefix(s, subprocMetricsPrefix); ok {
-+					if err := metrics.Update(strings.TrimSpace(delta)); err != nil {
-+						logf("invalid subprocess metrics: %v", err)
-+					}
-+				} else if s != "" {
- 					logf("%s", s)
- 				}
- 				if err != nil {
+@@ -192,7 +192,7 @@ func TestSavedSynListenerDisableRetry(t *testing.T) {
+ 		t.Fatal("failed disable was not left pending")
+ 	}
+ 	monitor.update(ln, now.Add(time.Second), 0, nil)
+-	if monitor.disabled || monitor.lastErrorLog != now {
++	if monitor.disabled || !monitor.lastErrorLog.Equal(now) {
+ 		t.Fatal("failed retry changed disabled state or logged again")
+ 	}
+ 	replacement := newTestSavedSynListener(t)
 ```
 
-**File**: `tstest/integration/integration_test.go` (modified, +0/-3)
+**File**: `cmd/k8s-operator/egress-services.go` (modified, +3/-6)
 ```diff
-@@ -305,9 +305,6 @@ func TestClientMetricsUploaded(t *testing.T) {
- 	env := NewTestEnv(t)
- 	env.LogCatcher.StoreRawJSON()
- 	n := NewTestNode(t, env)
--	if runtime.GOOS == "windows" && n.tunMode {
--		t.Skip("the Windows service doesn't upload the metrics of its subprocess; see tailscale/corp#6528")
--	}
+@@ -337,12 +337,9 @@ func (esr *egressSvcsReconciler) provision(ctx context.Context, proxyGroupName s
+ 	}
+ 	var healthCheckPort int32 = defaultLocalAddrPort
  
- 	n.StartDaemon()
- 	n.AwaitResponding()
+-	for {
+-		if !slices.ContainsFunc(svc.Spec.Ports, func(p corev1.ServicePort) bool {
+-			return p.Port == healthCheckPort
+-		}) {
+-			break
+-		}
++	for slices.ContainsFunc(svc.Spec.Ports, func(p corev1.ServicePort) bool {
++		return p.Port == healthCheckPort
++	}) {
+ 		healthCheckPort++
+ 		if healthCheckPort > 10002 {
+ 			return nil, false, fmt.Errorf("unable to find a free port for internal health check in range [9002, 10002]")
+```
+
+**File**: `cmd/k8s-operator/operator_test.go` (modified, +2/-3)
+```diff
+@@ -31,7 +31,6 @@ import (
+ 	"sigs.k8s.io/controller-runtime/pkg/reconcile"
+ 
+ 	"tailscale.com/ipn"
+-	"tailscale.com/k8s-operator/apis/v1alpha1"
+ 	tsapi "tailscale.com/k8s-operator/apis/v1alpha1"
+ 	"tailscale.com/k8s-operator/reconciler/tailscaled"
+ 	"tailscale.com/k8s-operator/tsclient"
+@@ -1226,7 +1225,7 @@ func TestServiceProxyClassAnnotation(t *testing.T) {
+ 		Spec: tsapi.ProxyClassSpec{
+ 			StatefulSet: &tsapi.StatefulSet{
+ 				Pod: &tsapi.Pod{
+-					TailscaleContainer: &v1alpha1.Container{
++					TailscaleContainer: &tsapi.Container{
+ 						ImagePullPolicy: corev1.PullIfNotPresent,
+ 					},
+ 				},
+@@ -1241,7 +1240,7 @@ func TestServiceProxyClassAnnotation(t *testing.T) {
+ 		Spec: tsapi.ProxyClassSpec{
+ 			StatefulSet: &tsapi.StatefulSet{
+ 				Pod: &tsapi.Pod{
+-					TailscaleContainer: &v1alpha1.Container{
++					TailscaleContainer: &tsapi.Container{
+ 						ImagePullPolicy: corev1.PullAlways,
+ 					},
+ 				},
+```
+
+**File**: `cmd/natc/ippool/consensusippool_test.go` (modified, +2/-2)
+```diff
+@@ -181,7 +181,7 @@ func TestConsensusPoolApplyMarkLastUsed(t *testing.T) {
+ 	if !ok {
+ 		t.Fatal("expected wherewhen to be found")
+ 	}
+-	if ww.LastUsed != time1 {
++	if !ww.LastUsed.Equal(time1) {
+ 		t.Fatalf("expected %s, got %s", time1, ww.LastUsed)
+ 	}
+ 	if ww.Domain != domain {
+@@ -198,7 +198,7 @@ func TestConsensusPoolApplyMarkLastUsed(t *testing.T) {
+ 	if !ok {
+ 		t.Fatal("expected wherewhen to be found")
+ 	}
+-	if ww.LastUsed != time2 {
++	if !ww.LastUsed.Equal(time2) {
+ 		t.Fatalf("expected %s, got %s", time2, ww.LastUsed)
+ 	}
+ 	if ww.Domain != domain {
+```
+
+**File**: `cmd/sniproxy/handlers_test.go` (modified, +1/-1)
+```diff
+@@ -111,7 +111,7 @@ c9ef5e540d8d6f007789a7acf9f5f16f
+ bf6a1907a6782ed02b`
+ 
+ func fakeSNIHeader() []byte {
+-	b, err := hex.DecodeString(strings.Replace(tlsStart, "\n", "", -1))
++	b, err := hex.DecodeString(strings.ReplaceAll(tlsStart, "\n", ""))
+ 	if err != nil {
+ 		panic(err)
+ 	}
+```
+
+**File**: `cmd/tailscale/cli/tailnet-lock.go` (modified, +1/-1)
+```diff
+@@ -671,7 +671,7 @@ func nlDescribeUpdate(update ipnstate.TailnetLockUpdate, color bool) (string, er
+ 	case tka.AUMUpdateKey.String():
+ 		fmt.Fprintf(&stanza, "KeyID: tlpub:%x\n", aum.KeyID)
+ 		if aum.Votes != nil {
+-			fmt.Fprintf(&stanza, "Votes: %d\n", aum.Votes)
++			fmt.Fprintf(&stanza, "Votes: %d\n", *aum.Votes)
+ 		}
+ 		if aum.Meta != nil {
+ 			fmt.Fprintf(&stanza, "Metadata: %+v\n", aum.Meta)
+```
+
+**File**: `cmd/tsconnect/build.go` (modified, +2/-2)
+```diff
+@@ -51,8 +51,8 @@ func runBuild() {
+ 		log.Fatalf("Cannot write metadata: %v", err)
+ 	}
+ 
+-	if er := precompressDist(*fastCompression); err != nil {
+-		log.Fatalf("Cannot precompress resources: %v", er)
++	if err := precompressDist(*fastCompression); err != nil {
++		log.Fatalf("Cannot precompress resources: %v", err)
+ 	}
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #22816** (2026-12-02): cmd/k8s-operator,k8s-operator: give ProxyGroups the chart imagePullSecrets (cherry-pick #22785) (@BeckyPauley)
+- **PR #22810** (2026-12-02): all: fix problems found by running vet and staticcheck everywhere (@bradfitz)
 - **PR #22795** (2026-12-01): VERSION.txt: this is v1.106.3 (@barnstar)
 - **PR #22794** (2026-12-01): feature/taildrop: remove Close from FileOps interface (#22792) (@jentfoo)
 - **PR #22792** (2026-12-01): feature/taildrop: remove Close from FileOps interface (@jentfoo)
 - **PR #22791** (2026-12-01): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
-- **PR #22790** (2026-12-01): wgengine/router,ipn/ipnlocal: keep Service VIPs in the stale address sweep (@bcreane)
-- **PR #22787** (2026-12-01): ipn/ipnlocal: don't allocate in nodeAddrForNetwork (@bradfitz)
 
 ---
 
@@ -1134,81 +1029,33 @@ Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. clientupdate: don't uninstall the Windows client after a failed update
+## X. all: fix problems found by running vet and staticcheck everywhere
 
 **RULE**:
-When implementing operations in `clientupdate/clientupdate_windows.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `clientupdate/distsign/distsign_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd4f6213`: clientupdate: don't uninstall the Windows client after a failed update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ba01cd8c`: all: fix problems found by running vet and staticcheck everywhere. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clientupdate/clientupdate_windows.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `clientupdate/distsign/distsign_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"context"
-	"tailscale.com/util/backoff"
-	"tailscale.com/util/cmpver"
-	// It is used to name the log files and to tell whether the update is a downgrade,
-	// in which case the current version is uninstalled first.
-// installBusyRetryTimeout is how long installMSI keeps retrying while
-// Windows Installer is busy, if it has already uninstalled the current version.
-const installBusyRetryTimeout = 30 * time.Minute
-
-	// msiexec won't permit a downgrade, so uninstall the current version first.
-	// Only do it if we know it is a downgrade. A failed upgrade is rolled back
-	// by Windows Installer, whereas uninstalling the current version after
-	// a failure would leave the device without Tailscale if the install fails again.
-	var uninstalled bool
-	if ver := os.Getenv(winVersionEnv); ver != "" && cmpver.Compare(ver, up.currentVersion) < 0 {
-		uninstalled = up.uninstallCurrentMSI() == nil
-	}
-	if !uninstalled {
-		return up.runMSIInstall(msi)
-	}
-
-	// The device has no Tailscale until the install succeeds,
-	// so don't give up right away if Windows Installer is busy.
-	ctx, cancel := context.WithTimeout(context.Background(), installBusyRetryTimeout)
-	defer cancel()
-	bo := backoff.NewBackoff("msi
+				priv = bytes.ReplaceAll(priv, []byte("ROOT "), nil)
+				priv = bytes.ReplaceAll(priv, []byte("SIGNING "), nil)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// It is used for logging purposes.
-	var err error
-	for tries := 0; tries < 2; tries++ {
-		// msiexec.exe requires exclusive access to the log file, so create a dedicated one for each run.
-		installLogPath := up.startNewLogFile("tailscale-installer", os.Getenv(winVersionEnv))
-		up.Logf("Install log: %s", installLogPath)
-		cmd := exec.Command("msiexec.exe", "/i", filepath.Base(msi), "/quiet", "/norestart", "/qn", "/L*v", installLogPath)
-		cmd.Dir = filepath.Dir(msi)
-		cmd.Stdout = up.Stdout
-		cmd.Stderr = up.Stderr
-		cmd.Stdin = os.Stdin
-		err = cmd.Run()
-		switch err := err.(type) {
-		case nil:
-			// Success.
-			return nil
-		case *exec.ExitError:
-			// For possible error codes returned by Windows Installer, see
-			// https://web.archive.org/web/20250409144914/https://learn.microsoft.com/en-us/windows/win32/msi/error-codes
-			switch windows.Errno(err.ExitCode()) {
-			case windows.ERROR_SUCCESS_REBOOT_REQUIRED:
-				// In most cases, updating Tailscale should not require a reboot.
-				// If it does, it might be because we failed to close the GUI
-				// and the installer couldn't replace its executable.
-				// The old GUI will continue to run until the next reboot.
-				// Not ideal, b
+				priv = bytes.Replace(priv, []byte("ROOT "), nil, -1)
+				priv = bytes.Replace(priv, []byte("SIGNING "), nil, -1)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd4f6213` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ba01cd8c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

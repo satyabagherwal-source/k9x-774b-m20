@@ -15392,3 +15392,6 @@
 | `CYCLE-20261202-PN8Q` | `2026-12-02T14:47:37.706Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11792` | Yes (`ef4fb8ed...`) |
 | `CYCLE-20261202-PRIE` | `2026-12-02T14:47:43.238Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md` | Yes (`138107e7...`) |
 | `CYCLE-20261202-PUCG` | `2026-12-02T14:47:46.912Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11793` | Yes (`77fb5e27...`) |
+| `CYCLE-20261202-3JCV` | `2026-12-02T14:58:25.855Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11794` | Yes (`14cc0f64...`) |
+| `CYCLE-20261202-3N4T` | `2026-12-02T14:58:30.749Z` | `zacharee/Bifrost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11795` | Yes (`31a5a624...`) |
+| `CYCLE-20261202-3S48` | `2026-12-02T14:58:37.208Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11796` | Yes (`e833abac...`) |

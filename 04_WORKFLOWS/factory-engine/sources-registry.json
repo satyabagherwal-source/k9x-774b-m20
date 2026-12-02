@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-02T14:14:10.248Z",
+    "lastChecked": "2026-12-02T14:58:33.852Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-02T14:14:10.248Z"
+    "lastVerified": "2026-12-02T14:58:33.852Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T14:47:50.322Z",
-    "lastVerified": "2026-12-02T14:47:50.322Z",
+    "lastChecked": "2026-12-02T14:58:41.020Z",
+    "lastVerified": "2026-12-02T14:58:41.020Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -777,14 +777,14 @@
     "officialUrl": "https://github.com/max-sixty/worktrunk",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T12:23:51.762Z",
-    "lastVerified": "2026-12-01T12:23:51.762Z",
+    "lastChecked": "2026-12-02T14:58:24.044Z",
+    "lastVerified": "2026-12-02T14:58:24.044Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-max-sixty-worktrunk",
-    "contentHash": "e432f14da831d2741aa5c89c8d5dbaefb5e431f2ba523c339ac3a5adac11a3d4",
+    "contentHash": "14cc0f64b1003b7ca8baf8b57c5bb9bed5ca3f121e441288acd3851dbf3bc958",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1958,22 +1958,21 @@
     "revisionIdentifier": "d15bc75b"
   },
   "tailscale-tailscale": {
-    "name": "tailscale",
+    "name": "tailscale/tailscale",
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T09:53:32.367Z",
-    "lastVerified": "2026-12-02T09:53:32.367Z",
+    "lastChecked": "2026-12-02T14:58:35.562Z",
+    "lastVerified": "2026-12-02T14:58:35.562Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "c06caa4ca5456bcf27749c73fa0d939b26bd7188641d8ce5c020e52254f66085",
+    "contentHash": "e833abac373a17c374c3ee089948ff62dee401167e337208e95936ebd3816e70",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "cd4f6213"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "oceanbase-oceanbase": {
     "name": "oceanbase",
@@ -3231,9 +3230,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-12-01T18:43:15.235Z",
+    "lastChecked": "2026-12-02T14:58:31.415Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-12-01T18:43:15.235Z"
+    "lastVerified": "2026-12-02T14:58:31.415Z"
   },
   "hf-amazon-fmr-ergo": {
     "name": "Amazon-FMR/Ergo",
@@ -3673,12 +3672,12 @@
     "lastVerified": "2026-12-01T20:00:05.780Z"
   },
   "krakend-krakend-ce": {
-    "name": "krakend/krakend-ce",
+    "name": "krakend-ce",
     "officialUrl": "https://github.com/krakend/krakend-ce",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T20:00:14.072Z",
-    "lastVerified": "2026-12-01T20:00:14.072Z",
+    "lastChecked": "2026-12-02T14:58:26.404Z",
+    "lastVerified": "2026-12-02T14:58:26.404Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-krakend-krakend-ce",
@@ -3687,7 +3686,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c7ad5ee1"
   },
   "pixeltable-pixeltable": {
     "name": "pixeltable/pixeltable",
@@ -8711,5 +8711,29 @@
     "lastChecked": "2026-12-02T14:47:30.242Z",
     "revisionIdentifier": "69e998da",
     "lastVerified": "2026-12-02T14:47:30.242Z"
+  },
+  "luzikov-codex-seo-skill": {
+    "name": "codex-seo-skill",
+    "officialUrl": "https://github.com/Luzikov/codex-seo-skill",
+    "lastChecked": "2026-12-02T14:58:21.162Z",
+    "revisionIdentifier": "cdbf66bf55",
+    "lastVerified": "2026-12-02T14:58:21.162Z"
+  },
+  "zacharee-bifrost": {
+    "name": "zacharee/Bifrost",
+    "officialUrl": "https://github.com/zacharee/Bifrost",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-02T14:58:29.003Z",
+    "lastVerified": "2026-12-02T14:58:29.003Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zacharee-bifrost",
+    "contentHash": "31a5a624e96bffb9bf78e2b671aebe04dd635468ae9d9cd947fa687b2e0f33d2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

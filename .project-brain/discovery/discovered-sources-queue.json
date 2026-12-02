@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T14:47:55.208Z",
+  "updated_at": "2026-12-02T14:58:43.308Z",
   "stats": {
-    "total_discovered": 13013,
-    "approved_pending_harvest": 12356,
+    "total_discovered": 13017,
+    "approved_pending_harvest": 12360,
     "harvested_count": 0,
     "rejected_count": 657,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12398,
+      "COMMUNITY_AND_EXPERT": 12402,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 175,
       "ENGINEERING_BLOGS": 7,
@@ -281717,6 +281717,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
         "fileName": "matrixorigin-matrixone-learnings.md"
+      }
+    },
+    "SRC-714321611546": {
+      "id": "SRC-714321611546",
+      "url": "https://github.com/max-sixty/worktrunk/actions/runs/46825896157",
+      "title": "https://github.com/max-sixty/worktrunk/actions/runs/46825896157",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T14:58:41.596Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
+        "fileName": "max-sixty-worktrunk-learnings.md"
+      }
+    },
+    "SRC-B1238B25A52E": {
+      "id": "SRC-B1238B25A52E",
+      "url": "https://github.com/max-sixty/worktrunk/pull/4972",
+      "title": "https://github.com/max-sixty/worktrunk/pull/4972",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T14:58:41.733Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
+        "fileName": "max-sixty-worktrunk-learnings.md"
+      }
+    },
+    "SRC-C0E82EC6829D": {
+      "id": "SRC-C0E82EC6829D",
+      "url": "https://github.com/zacharee/Bifrost",
+      "title": "https://github.com/zacharee/Bifrost",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T14:58:43.165Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zacharee-bifrost-learnings.md",
+        "fileName": "zacharee-bifrost-learnings.md"
+      }
+    },
+    "SRC-592B4760F8D4": {
+      "id": "SRC-592B4760F8D4",
+      "url": "https://github.com/zacharee/SamloaderKotlin/assets/157152820/7a3e6222-64ba-488b-80ff-ebf57af812af",
+      "title": "https://github.com/zacharee/SamloaderKotlin/assets/157152820/7a3e6222-64ba-488b-80ff-ebf57af812af",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T14:58:43.308Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zacharee-bifrost-learnings.md",
+        "fileName": "zacharee-bifrost-learnings.md"
       }
     }
   }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T14:47:55.948Z",
-  "total_verified_learnings": 9190,
+  "last_updated": "2026-12-02T14:58:45.740Z",
+  "total_verified_learnings": 9191,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29110,
+  "total_items": 29122,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112413,10 +112413,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "cd4f6213",
-      "content_hash": "7601426c8519b4a82abe13620a683b0923263cfc8b5d439a8b206be1082fa80e",
+      "source_version": "7edc089a",
+      "content_hash": "dc7f740a25ad77d3408eed4703f8a1473eaaa069ad5c9ce8828e7fecbc33160d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T00:16:22.972Z"
+      "persisted_at": "2026-12-02T14:58:37.877Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "cd4f6213",
-      "content_hash": "5ea9768b14e653da5f46ad38ab8dd150b88594927f26b7d13983c4fc99da6ec3",
+      "source_version": "7edc089a",
+      "content_hash": "7a79d91e6f639f0126d22068fb6be80bb85f890b162e5df14c2d1caada4a6dd9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T00:16:23.282Z"
+      "persisted_at": "2026-12-02T14:58:38.173Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -225735,8 +225735,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "cd4f6213",
-      "content_hash": "c06caa4ca5456bcf27749c73fa0d939b26bd7188641d8ce5c020e52254f66085",
+      "source_version": "7edc089a",
+      "content_hash": "e833abac373a17c374c3ee089948ff62dee401167e337208e95936ebd3816e70",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -225959,6 +225959,11 @@
           "number": 11661,
           "title": "don't uninstall the Windows client after a failed update",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11796,
+          "title": "fix problems found by running vet and staticcheck everywhere",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225966,7 +225971,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T00:16:21.951Z",
+      "verified_at": "2026-12-02T14:58:36.861Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226057,9 +226062,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "3604bff589f8368d87a57cea890e288a03d2587c87d581d02d911f34482fb07e",
+      "content_hash": "9af9df79e603938fdf985c56ed147b8bbb39467aa68e0b776e9f08b0ba0ff414",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T00:16:32.703Z"
+      "persisted_at": "2026-12-02T14:58:45.444Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -226069,9 +226074,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "c376aabb3fb5af6bff4f4aa05ae2dba8a53cc866ff9060e9629e2e6953f2ce28",
+      "content_hash": "c56d662ce16d355668a78050d2a629c22057f5e028480a3565e3aa89f0b491f1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T00:16:32.992Z"
+      "persisted_at": "2026-12-02T14:58:45.740Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -243670,8 +243675,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "00913fa6",
-      "content_hash": "e432f14da831d2741aa5c89c8d5dbaefb5e431f2ba523c339ac3a5adac11a3d4",
+      "source_version": "352ce807",
+      "content_hash": "14cc0f64b1003b7ca8baf8b57c5bb9bed5ca3f121e441288acd3851dbf3bc958",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -243754,6 +243759,11 @@
           "number": 11567,
           "title": "docs(readme): refresh status month to December 2026",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11794,
+          "title": "test(helpers): remove unused fixtures and placeholder filters no snapshot uses",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -243761,7 +243771,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T12:23:52.819Z",
+      "verified_at": "2026-12-02T14:58:25.485Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -243803,10 +243813,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "00913fa6",
-      "content_hash": "34a2999b8eb81f73adb758e286f20e84d5d83771556568e9bc85a7cf1818d6ab",
+      "source_version": "352ce807",
+      "content_hash": "85dceb8bf1a686fb70859c6af998af2dc6ea9a1ca19134442e8969fa594960c4",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T12:23:53.614Z"
+      "persisted_at": "2026-12-02T14:58:26.635Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -243815,10 +243825,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "00913fa6",
-      "content_hash": "c5e578e27fec203aae1f7b22aed7f060810934b1a789f27856a5dc176057a697",
+      "source_version": "352ce807",
+      "content_hash": "7104ac2d886e29363c61ecc858ce7509592c5c2979f45b966dd4571cd4260254",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T12:23:53.827Z"
+      "persisted_at": "2026-12-02T14:58:26.927Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -243840,9 +243850,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "851fecce0df096134c6dcdc57232197739e9e4ee18dba3882e578c5c9cd1d75c",
+      "content_hash": "1fb4e9bee4a2089c144ba88c79b93ce435a5653d6a46cac300177d2a37af7c86",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T12:24:10.541Z"
+      "persisted_at": "2026-12-02T14:58:42.501Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -243852,9 +243862,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "59b7c5390c0c0c6258aad7a44d50dd3a4fc7b5a42aa878c2e599c63f1bcfdc2f",
+      "content_hash": "a56d0a1daa40614f55ba8466d2dc54cbac23754e417dfa7310c26e02f8c0b871",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T12:24:10.765Z"
+      "persisted_at": "2026-12-02T14:58:42.798Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -402213,6 +402223,177 @@
       "content_hash": "4540ca03fb410ef00903d3504df8a73240115fd8feb8f15cfd844851f5544905",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T14:47:55.528Z"
+    },
+    "rule-11794": {
+      "learning_id": "rule-11794",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11794,
+      "title": "test(helpers): remove unused fixtures and placeholder filters no snapshot uses",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "352ce807",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T14:58:25.485Z"
+    },
+    "candidate_directive-test-helpers-remove-unused-fixtures-and-placeholder-filters-no-snapshot-uses": {
+      "item_id": "candidate_directive-test-helpers-remove-unused-fixtures-and-placeholder-filters-no-snapshot-uses",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3VXZ-test-helpers-remove-unused-fixtures-and-placeholder-filters-no-snapshot-uses.md",
+      "title": "test(helpers): remove unused fixtures and placeholder filters no snapshot uses",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9acd244eeecdc715d812e22d5c6834fec2010b3026c41e2485936a9c25bba188",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T14:58:42.175Z"
+    },
+    "learn-github-zacharee-bifrost": {
+      "learning_id": "learn-github-zacharee-bifrost",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "zacharee/Bifrost",
+      "repository": "zacharee/Bifrost",
+      "slug": "zacharee-bifrost",
+      "platform": "github",
+      "source_url": "https://github.com/zacharee/Bifrost",
+      "source_version": "e070022d",
+      "content_hash": "31a5a624e96bffb9bf78e2b671aebe04dd635468ae9d9cd947fa687b2e0f33d2",
+      "dossier_path": "07_PROJECT_LEARNING/zacharee-bifrost-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/zacharee-bifrost-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11795,
+          "title": "Update TACs",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-02T14:58:30.390Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11795": {
+      "learning_id": "rule-11795",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11795,
+      "title": "Update TACs",
+      "source_url": "https://github.com/zacharee/Bifrost",
+      "source_version": "e070022d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T14:58:30.390Z"
+    },
+    "candidate_directive-update-tacs": {
+      "item_id": "candidate_directive-update-tacs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3X4T-update-tacs.md",
+      "title": "Update TACs",
+      "repository": "zacharee-bifrost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0c0ed22bb4c896e8cd414ff5f5c0be87681d6ae7fdaee5d2b9ba099c435e45b8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T14:58:43.709Z"
+    },
+    "domain_intelligence-architecture-intelligence-zacharee-bifrost-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-zacharee-bifrost-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zacharee-bifrost-architecture-intelligence-zacharee-bifrost-core-invariants.md",
+      "title": "Architecture Intelligence: zacharee/Bifrost Core Invariants",
+      "repository": "zacharee/Bifrost",
+      "source_version": "e070022d",
+      "content_hash": "47c26b6c5cd048ec1e0ed1a66eea6b5c103ef23117c8b3e542b97e4e761d450a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T14:58:31.442Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-zacharee-bifrost": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zacharee-bifrost",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/zacharee-bifrost-verification-protocol-empirical-defect-shield-for-zacharee-bifr.md",
+      "title": "Verification Protocol: Empirical Defect Shield for zacharee/Bifrost",
+      "repository": "zacharee/Bifrost",
+      "source_version": "e070022d",
+      "content_hash": "bc9a98d20b2a68eaa355e881a6c33f3c925f0679b6adbdd9cf3e03e264d7f1f8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T14:58:31.744Z"
+    },
+    "rule-11796": {
+      "learning_id": "rule-11796",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11796,
+      "title": "fix problems found by running vet and staticcheck everywhere",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "7edc089a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T14:58:36.861Z"
+    },
+    "candidate_directive-fix-problems-found-by-running-vet-and-staticcheck-everywhere": {
+      "item_id": "candidate_directive-fix-problems-found-by-running-vet-and-staticcheck-everywhere",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3SEC-fix-problems-found-by-running-vet-and-staticcheck-everywhere.md",
+      "title": "fix problems found by running vet and staticcheck everywhere",
+      "repository": "tailscale/tailscale",
+      "source_version": "7edc089a",
+      "content_hash": "011cd30e40042754c394171e1129028ab1c4028d9d895c4b31624a1f81a4b606",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T14:58:37.574Z"
+    },
+    "domain_intelligence-architecture-intelligence-zacharee-bifrost-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-zacharee-bifrost-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zacharee-bifrost-learnings-architecture-intelligence-zacharee-bifrost-learnings-.md",
+      "title": "Architecture Intelligence: zacharee-bifrost-learnings Core Invariants",
+      "repository": "zacharee-bifrost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "91dec7b3b950782e2b22fdbbb2d19ec804e3a929172aacb55c12df96ab1bde36",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T14:58:44.017Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-zacharee-bifrost-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zacharee-bifrost-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/zacharee-bifrost-learnings-verification-protocol-empirical-defect-shield-for-zac.md",
+      "title": "Verification Protocol: Empirical Defect Shield for zacharee-bifrost-learnings",
+      "repository": "zacharee-bifrost-learnings",
+      "source_version": "HEAD",
+      "content_hash": "046479b0c5b828abc65180adc55e2923c53a35fb2e15e5b2f11e5d805315b77e",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T14:58:44.331Z"
+    },
+    "candidate_directive-all-fix-problems-found-by-running-vet-and-staticcheck-everywhere": {
+      "item_id": "candidate_directive-all-fix-problems-found-by-running-vet-and-staticcheck-everywhere",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3Y8L-all-fix-problems-found-by-running-vet-and-staticcheck-everywhere.md",
+      "title": "all: fix problems found by running vet and staticcheck everywhere",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2bb19f255740f50df1bc212980cd7f01f5a56b1d6fef50799674dc1015e63127",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T14:58:45.142Z"
     }
   },
   "ai-builder-brain": {

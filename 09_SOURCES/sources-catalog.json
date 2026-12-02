@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "00913fa6",
+    "sourceVersion": "352ce807",
     "license": "Apache-2.0",
-    "contentHash": "e432f14da831d2741aa5c89c8d5dbaefb5e431f2ba523c339ac3a5adac11a3d4",
-    "lastHarvestedAt": "2026-12-01T12:23:53.121Z",
+    "contentHash": "14cc0f64b1003b7ca8baf8b57c5bb9bed5ca3f121e441288acd3851dbf3bc958",
+    "lastHarvestedAt": "2026-12-02T14:58:25.863Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "cd4f6213",
+    "sourceVersion": "7edc089a",
     "license": "BSD-3-Clause",
-    "contentHash": "c06caa4ca5456bcf27749c73fa0d939b26bd7188641d8ce5c020e52254f66085",
-    "lastHarvestedAt": "2026-12-02T00:16:22.302Z",
+    "contentHash": "e833abac373a17c374c3ee089948ff62dee401167e337208e95936ebd3816e70",
+    "lastHarvestedAt": "2026-12-02T14:58:37.214Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -8173,10 +8173,10 @@
     "repository": "zacharee/Bifrost",
     "platform": "github",
     "sourceUrl": "https://github.com/zacharee/Bifrost",
-    "sourceVersion": "ed73a034",
+    "sourceVersion": "e070022d",
     "license": "MIT",
-    "contentHash": "2fcbb6e6afffbf6faba32a47549a00d119bf3c710d36d813f79a13609d73dd96",
-    "lastHarvestedAt": "2026-10-19T14:27:18.163Z",
+    "contentHash": "31a5a624e96bffb9bf78e2b671aebe04dd635468ae9d9cd947fa687b2e0f33d2",
+    "lastHarvestedAt": "2026-12-02T14:58:30.755Z",
     "learningId": "learn-github-zacharee-bifrost"
   },
   "vinceglb-filekit": {

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T14:47:55.750Z",
-  "total_records": 3160,
+  "last_updated": "2026-12-02T14:58:45.444Z",
+  "total_records": 3162,
   "domains": {
     "A": {
       "total": 30,
@@ -1397,7 +1397,7 @@
       ]
     },
     "G": {
-      "total": 521,
+      "total": 523,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1919,7 +1919,9 @@
         "domain_intelligence-architecture-intelligence-different-ai-openwork-core-invariants",
         "domain_intelligence-architecture-intelligence-different-ai-openwork-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-core-invariants",
-        "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-linkwarden-linkwarden-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-zacharee-bifrost-core-invariants",
+        "domain_intelligence-architecture-intelligence-zacharee-bifrost-learnings-core-invariants"
       ]
     },
     "H": {
@@ -9047,8 +9049,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "7601426c8519b4a82abe13620a683b0923263cfc8b5d439a8b206be1082fa80e",
-      "created_at": "2026-12-02T00:16:22.972Z"
+      "content_hash": "dc7f740a25ad77d3408eed4703f8a1473eaaa069ad5c9ce8828e7fecbc33160d",
+      "created_at": "2026-12-02T14:58:37.877Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -14074,8 +14076,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "3604bff589f8368d87a57cea890e288a03d2587c87d581d02d911f34482fb07e",
-      "created_at": "2026-12-02T00:16:32.703Z"
+      "content_hash": "9af9df79e603938fdf985c56ed147b8bbb39467aa68e0b776e9f08b0ba0ff414",
+      "created_at": "2026-12-02T14:58:45.444Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -19117,8 +19119,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "repository": "max-sixty/worktrunk",
-      "content_hash": "34a2999b8eb81f73adb758e286f20e84d5d83771556568e9bc85a7cf1818d6ab",
-      "created_at": "2026-12-01T12:23:53.614Z"
+      "content_hash": "85dceb8bf1a686fb70859c6af998af2dc6ea9a1ca19134442e8969fa594960c4",
+      "created_at": "2026-12-02T14:58:26.635Z"
     },
     "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-max-sixty-worktrunk-learnings-core-invariants",
@@ -19126,8 +19128,8 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-learnings-research-knowledge-intelligence-max-sixty-worktrun.md",
       "repository": "max-sixty-worktrunk-learnings",
-      "content_hash": "851fecce0df096134c6dcdc57232197739e9e4ee18dba3882e578c5c9cd1d75c",
-      "created_at": "2026-12-01T12:24:10.541Z"
+      "content_hash": "1fb4e9bee4a2089c144ba88c79b93ce435a5653d6a46cac300177d2a37af7c86",
+      "created_at": "2026-12-02T14:58:42.501Z"
     },
     "DOM-D-88E5B240": {
       "record_id": "DOM-D-88E5B240",
@@ -54375,6 +54377,24 @@
       "repository": "librechat-ai-librechat-learnings",
       "content_hash": "c5a0254b9c56aab9819e42a979796854161d7818a3aeee3beb125e47ef16a0f3",
       "created_at": "2026-12-02T14:38:51.920Z"
+    },
+    "domain_intelligence-architecture-intelligence-zacharee-bifrost-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-zacharee-bifrost-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: zacharee/Bifrost Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zacharee-bifrost-architecture-intelligence-zacharee-bifrost-core-invariants.md",
+      "repository": "zacharee/Bifrost",
+      "content_hash": "47c26b6c5cd048ec1e0ed1a66eea6b5c103ef23117c8b3e542b97e4e761d450a",
+      "created_at": "2026-12-02T14:58:31.442Z"
+    },
+    "domain_intelligence-architecture-intelligence-zacharee-bifrost-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-zacharee-bifrost-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: zacharee-bifrost-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zacharee-bifrost-learnings-architecture-intelligence-zacharee-bifrost-learnings-.md",
+      "repository": "zacharee-bifrost-learnings",
+      "content_hash": "91dec7b3b950782e2b22fdbbb2d19ec804e3a929172aacb55c12df96ab1bde36",
+      "created_at": "2026-12-02T14:58:44.017Z"
     }
   }
 }

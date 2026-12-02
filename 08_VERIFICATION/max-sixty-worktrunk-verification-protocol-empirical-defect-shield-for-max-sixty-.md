@@ -4,22 +4,22 @@
 {
   "source_repository": "max-sixty/worktrunk",
   "source_url": "https://github.com/max-sixty/worktrunk",
-  "source_version": "00913fa6",
+  "source_version": "352ce807",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T12:23:53.398Z",
+  "timestamp": "2026-12-02T14:58:26.283Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-max-sixty-worktrunk",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `00913fa6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T12:23:53.398Z`  
+> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `352ce807`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T14:58:26.283Z`  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `max-sixty/worktrunk` (Commit: `00913fa6`)
+- **Target Repository**: `max-sixty/worktrunk` (Commit: `352ce807`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T12:23:51.762Z  
+> **Harvest Timestamp**: 2026-12-02T14:58:24.044Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12869 stars
+- **Stars / Engagement**: 12892 stars
 
 ---
 
@@ -2027,134 +2027,323 @@ fn no_matching_commands_error(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `00913fa6` (2026-12-01)
-**Commit Message**: docs(readme): refresh status month to December 2026 (#4969)
+### Incident Patch 1: `6852f2f7` (2026-12-02)
+**Commit Message**: test(helpers): remove unused fixtures and placeholder filters no snapshot uses (#4973)
 
-The README blockquote still opened with **November 2026**. This updates
-it to December 2026. Only the month changes.
+Removes test-helper code that nothing reaches. No test changes behavior.
 
-Co-authored-by: worktrunk-bot <[REDACTED_EMAIL]>
+- **Unused fixtures in `tests/common/mod.rs`**: `pty_safe` and
+`merge_scenario_multi_commit` have no callers. The module-wide
+`#![allow(dead_code)]` hid that. PTY tests get the SIGTTIN/SIGTTOU block
+through `native_pty_system` and `open_pty`, so `ignore_tty_signals`'
+docstring now points there instead of at the deleted fixture.
+`merge_scenario_multi_commit` was also a near-copy of
+`repo_with_multi_commit_feature`.
+- **A log-name filter for a layout that no longer exists**: the
+`post-start-NAME-SHA-HHMMSS.log` filter predates `HookLog::path`'s
+`{branch}/{source}/{hook_type}/{name}.log` layout.
+- **Three docs-sync placeholders in `readme_sync.rs`**:
+`[TMPDIR]/repo.<branch>`, `[TMPDIR]/repo` and `[REPO]`. No `.snap` file
+anywhere in the repo contains these placeholders, or the
+`[TIMESTAMP].log` output of the filter above, so none of these
+replacements has fired in any accepted snapshot.
+- **A wrong step number** in `test_docs_are_in_sync`'s ordering comment
+("step 5" → "step 6").
 
-**File**: `README.md` (modified, +1/-1)
+Verified locally with `cargo clippy --tests -
+
+**File**: `tests/common/mod.rs` (modified, +2/-65)
 ```diff
-@@ -13,7 +13,7 @@
- [![Stars](https://img.shields.io/github/stars/max-sixty/worktrunk?style=for-the-badge&logo=github)](https://github.com/max-sixty/worktrunk/stargazers)
- [![maintained with tend](https://img.shields.io/badge/maintained_with-tend-bba580?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwxNikgc2NhbGUoMC4wMTI1LC0wLjAxMjUpIiBmaWxsPSIjZmZmIiBzdHJva2U9Im5vbmUiPjxwYXRoIGQ9Ik02ODAgMTEyOCBjNjIgLTk2IDY5IC0xNzggMjAgLTI0MSAtMTcgLTIyIC0yMCAtNDAgLTIwIC0xMzQgbDEgLTEwOCAyMSAyOCBjMTEgMTYgMzAgNDcgNDIgNzAgMTIgMjIgMzIgNDkgNDYgNTkgMzcgMjcgMTE0IDM4IDE4NCAyNyA5MyAtMTUgOTQgLTE4IDQ0IC03OSAtNzIgLTg4IC0xMDkgLTExMyAtMTc2IC0xMTcgLTMxIC0yIC02NCAxIC03MiA2IC0yMyAxNSAyMSA1NiAxMDcgOTggNDAgMjAgNzEgMzggNjkgNDAgLTYgNyAtODggLTE3IC0xMjYgLTM3IC00OSAtMjUgLTEwMCAtNzggLTEyMSAtMTI1IC0xNSAtMzMgLTE5IC02NiAtMTkgLTE4OCAwIC0xNTcgOCAtMTk1IDUwIC0yMzIgMTcgLTE2IDM2IC0yMCA4NSAtMTkgNjIgMSA2MyAxIDczIC0zMiA5IC0zMiA5IC0zMyAtMjIgLTQwIC01MCAtMTIgLTEzMiAtNyAtMTY0IDEwIC00MCAyMSAtNzkgNjkgLTkyIDExNCAtNSAyMCAtMTAgMTAyIC0xMCAxODIgMCA4MCAtNSAxNjIgLTExIDE4NCAtMjIgNzkgLTEzNSAxNjYgLTIzNCAxODEgLTM3IDYgLTM1IDMgMzAgLTI4IDc4IC0zOSAxNDQgLTkxIDEzMiAtMTA0IC01IC00IC0zNyAtOCAtNzEgLTggLTc3IDAgLTExNyAyNCAtMTgyIDEwOSAtNTIgNjggLTUxIDcwIDQyIDg1IDcxIDExIDE0MyAwIDE4MyAtMjkgMTYgLTExIDQwIC00MyA1NCAtNzMgMTMgLTI5IDMyIC01OSA0MSAtNjYgMTQgLTEyIDE2IC03IDE2IDU4IDAgNTkgNCA3NyAyMyAxMDIgMTkgMjYgMjMgNDYgMjUgMTMwIDMgNjcgMCA5OSAtNyA5OSAtNyAwIC0xMSAtMjMgLTEyIC01NyAwIC0zMiAtNiAtNzYgLTEyIC05NyBsLTEyIC00MCAtMjcgMzIgYy0zNCA0MSAtNDMgOTYgLTI0IDE1MSAxNCA0MSA3NSAxNDEgODYgMTQxIDMgMCAyMSAtMjQgNDAgLTUyeiIvPjwvZz48L3N2Zz4K)](https://github.com/max-sixty/tend)
+@@ -216,16 +216,8 @@ impl Drop for SignalJob {
+ /// performs PTY operations. It's idempotent within a thread (safe to call
+ /// multiple times on the same thread).
+ ///
+-/// **Preferred usage**: Use the `pty_safe` rstest fixture instead of calling directly:
+-/// ```ignore
+-/// use rstest::rstest;
+-/// use crate::common::pty_safe;
+-///
+-/// #[rstest]
+-/// fn test_something(_pty_safe: ()) {
+-///     // PTY operations here won't cause SIGTTIN/SIGTTOU stops
+-/// }
+-/// ```
++/// PTY tests get this through `native_pty_system` (and `open_pty`, which calls
++/// it) rather than calling it directly.
+ #[cfg(unix)]
+ pub fn ignore_tty_signals() {
+     use std::cell::Cell;
+@@ -248,27 +240,6 @@ pub fn ignore_tty_signals() {
+     });
+ }
  
--> **November 2026**: Worktrunk was [released](https://x.com/max_sixty/status/2006077845391724739?s=20) at the start of the year, and has quickly become the most popular git worktree manager. It's built with love (there's no slop!). Please let me know any frictions at all; I'm intensely focused on continuing to make Worktrunk excellent, and the biggest help is folks posting problems they perceive.
-+> **December 2026**: Worktrunk was [released](https://x.com/max_sixty/status/2006077845391724739?s=20) at the start of the year, and has quickly become the most popular git worktree manager. It's built with love (there's no slop!). Please let me know any frictions at all; I'm intensely focused on continuing to make Worktrunk excellent, and the biggest help is folks posting problems they perceive.
+-/// Rstest fixture that blocks SIGTTIN/SIGTTOU signals before each test.
+-///
+-/// Use this for any test that performs PTY operations to prevent the test
+-/// from being stopped when running in background process groups (e.g., Codex).
+-///
+-/// # Example
+-/// ```ignore
+-/// use rstest::rstest;
+-/// use crate::common::pty_safe;
+-///
+-/// #[rstest]
+-/// fn test_pty_interaction(_pty_safe: ()) {
+-///     // PTY operations here are safe from SIGTTIN/SIGTTOU stops
+-/// }
+-/// ```
+-#[cfg(unix)]
+-#[rstest::fixture]
+-pub fn pty_safe() {
+-    ignore_tty_signals();
+-}
+-
+ // =============================================================================
+ // rstest fixtures
+ // =============================================================================
+@@ -528,33 +499,6 @@ pub fn merge_scenario(mut repo: TestRepo) -> (TestRepo, PathBuf) {
+     (repo, feature_wt)
+ }
  
- Worktrunk is a CLI for git worktree management, designed for running AI agents in parallel.
+-/// Merge test setup with multiple commits on feature branch.
+-///
+-/// Creates a repo with:
+-/// - Primary worktree on main (unchanged)
+-/// - A feature worktree with two commits: `file1.txt` and `file2.txt`
+-///
+-/// Returns `(repo, feature_worktree_path)`.
+-///
+-/// # Example
+-/// ```ignore
+-/// #[rstest]
+-/// fn test_squash(merge_scenario_multi_commit: (TestRepo, PathBuf)) {
+-///     let (repo, feature_wt) = merge_scenario_multi_commit;
+-///     // feature_wt has two commits ready to squash-merge
+-/// }
+-/// ```
+-#[rstest::fixture]
+-pub fn merge_scenario_multi_commit(mut repo: TestRepo) -> (TestRepo, PathBuf) {
+-    // Create a feature worktree and make multiple commits
+-    // Primary stays on main - no need for separate main worktree
+-    let feature_wt = repo.add_worktree("feature");
+-    repo.commit_in_worktree(&feature_wt, "file1.txt", "content 1", "feat: add file 1");
+-    repo.commit_in_worktree(&feature_wt, "file2.txt", "content 2", "feat: add file 2");
+-
+-    (repo, feature_wt)
+-}
+-
+ // =============================================================================
+ // PTY functions
+ // =============================================================================
+@@ -1259,13 +1203,6 @@ fn setup_snapshot_settings_for_paths_with_home(
+ 
+     add_standard_env_redactions(&mut settings);
+ 
+-    // Normalize timestamps in log filenames (format: YYYYMMDD-HHMMSS)
+-    // Match: post-start-NAME-SHA-HHMMSS.log
+-    settings.add_filter(
+-        r"post-start-[^-]+-[0-9a-f]{7,40}-\d{6}\.log",
+-        "post-start-[NAME]-[TIMESTAMP].log",
+-    );
+-
+     add_remove_stats_byte_filter(&mut settings);
+ 
+     // Normalize the platform shell basename so cross-platform snapshots match.
+```
+
+**File**: `tests/integration_tests/readme_sync.rs` (modified, +1/-19)
+```diff
+@@ -73,18 +73,6 @@ static DOCS_SNAPSHOT_MARKER_PATTERN: LazyLock<Regex> = LazyLock::new(|| {
+ /// Regex for HASH placeholder (used by shell_wrapper tests)
+ static HASH_REGEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[HASH\]").unwrap());
+ 
+-/// Regex for TMPDIR paths with branch suffix (e.g., [TMPDIR]/repo.fix-auth)
+-static TMPDIR_BRANCH_REGEX: LazyLock<Regex> =
+-    LazyLock::new(|| Regex::new(r"\[TMPDIR\]/repo\.([^\s/]+)").unwrap());
+-
+-/// Regex for TMPDIR paths without branch suffix (e.g., [TMPDIR]/repo at end or followed by space/newline)
+-/// Matches [TMPDIR]/repo when followed by end-of-string, whitespace, or non-word character (but not dot)
+-static TMPDIR_MAIN_REGEX: LazyLock<Regex> =
+-    LazyLock::new(|| Regex::new(r"\[TMPDIR\]/repo(\s|$)").unwrap());
+-
+-/// Regex for REPO placeholder
+-static REPO_REGEX: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\[REPO\]").unwrap());
+-
+ /// Regex for _REPO_ placeholder (used in insta-cmd snapshots)
+ /// Matches _REPO_ followed by optional .branch suffix
+ static REPO_UNDERSCORE_REGEX: LazyLock<Regex> =
+@@ -315,16 +303,10 @@ fn extract_command_from_snapshot(content: &str) -> Option<String> {
+ ///
+ /// Transforms:
+ /// - `[HASH]` → `a1b2c3d`
+-/// - `[TMPDIR]/repo.branch` → `../repo.branch`
+-/// - `[TMPDIR]/repo` → `../repo`
+-/// - `[REPO]` → `../repo`
+ /// - `_REPO_` → `~/repo` (worktree path; tilde so it reads as a path, not a project name)
+ /// - `_REPO_.branch` → `~/repo.branch`
+ fn replace_placeholders(content: &str) -> String {
+     let content = HASH_REGEX.replace_all(content, "a1b2c3d");
+-    let content = TMPDIR_BRANCH_REGEX.replace_all(&content, "../repo.$1");
+-    let content = TMPDIR_MAIN_REGEX.replace_all(&content, "../repo$1");
+-    let content = REPO_REGEX.replace_all(&content, "../repo");
+     // Handle _REPO_.branch -> ~/repo.branch and _REPO_ -> ~/repo
+     REPO_UNDERSCORE_REGEX
+         .replace_all(&content, |caps: &regex::Captures| {
+@@ -2833,7 +2815,7 @@ fn test_docs_are_in_sync() {
+     tag("command pages", cmd_errors, cmd_files);
+ 
+     // Step 2: Sync standalone docs files from snapshots.
+-    // README extraction in step 5 reads these, so they must be current first.
++    // README extraction in step 6 reads these, so they must be current first.
+     let mut docs_errors: Vec<String> = Vec::new();
+     let mut docs_files: Vec<String> = Vec::new();
+     for doc_file in STANDALONE_DOC_FILES {
+```
+
+---
+
+### Incident Patch 2: `3927e13e` (2026-12-02)
+**Commit Message**: docs: fix stale ^…± type comment, statusline command name, and relative WORKTRUNK_BIN example (#4972)
+
+Three documentation claims no longer match the code; each is a one-line
+correction.
+
+- **`plugins/worktrunk/types/index.d.ts`**: `Row.committed` (`^…±`) was
+documented as "committed changes since the merge base". Since #4931 the
+field (filled from v2 JSON `default_branch.diff`) measures what merging
+into the default branch would add, falling back to the merge-base diff
+only when the merge would conflict. The two differ most for
+squash-merged branches, where the merge measure is ~0.
+- **`.config/clawpatch/features/feat_custom_performance.json`**: named a
+nonexistent `wt statusline` command running "on every shell prompt". The
+command is `wt list statusline`; the summary now describes it as used by
+asynchronous statuslines such as Claude Code and tmux, without claiming
+a per-redraw frequency.
+- **Shell integration troubleshooting**
+(`docs/src/content/docs/shell-integration.md`, plus the two generated
+skill mirrors): the dev-build example `export
+WORKTRUNK_BIN=./target/debug/wt` breaks after the first `wt switch`,
+because no wrapper resolves the path and it is looked up relative to t
+
+**File**: `.config/clawpatch/features/feat_custom_performance.json` (modified, +1/-1)
+```diff
+@@ -2,7 +2,7 @@
+   "schemaVersion": 1,
+   "featureId": "feat_custom_performance",
+   "title": "Startup latency and parallel status collection",
+-  "summary": "`wt` runs on the interactive path: `wt list` and `wt statusline` execute constantly, statusline on every shell prompt, so time-to-first-output (TTFP) and the parallelism of worktree-status collection are first-class concerns. The collection layer fans per-worktree git queries out across worker threads; the parallelism must be correct (independent work not serialized, no over-spawn beyond the logical CPU count, cached Repository values reused rather than re-queried) and must stream results rather than buffer. Findings here are `performance` and `concurrency` category, code-level anti-patterns (needless work, blocking I/O on the hot path, missing parallelism); the benchmarks measure the actual latency. Pair with `cargo bench --bench time_to_first_output` / `--bench list` and `cargo run -p wt-perf -- timeline` for evidence.",
++  "summary": "`wt` runs on the interactive path: users run `wt list` constantly, and asynchronous statuslines such as Claude Code and tmux run `wt list statusline`, so time-to-first-output (TTFP) and the parallelism of worktree-status collection are first-class concerns. The collection layer fans per-worktree git queries out across worker threads; the parallelism must be correct (independent work not serialized, no over-spawn beyond the logical CPU count, cached Repository values reused rather than re-queried) and must stream results rather than buffer. Findings here are `performance` and `concurrency` category, code-level anti-patterns (needless work, blocking I/O on the hot path, missing parallelism); the benchmarks measure the actual latency. Pair with `cargo bench --bench time_to_first_output` / `--bench list` and `cargo run -p wt-perf -- timeline` for evidence.",
+   "kind": "library",
+   "source": "manual",
+   "confidence": "high",
+```
+
+**File**: `docs/src/content/docs/shell-integration.md` (modified, +1/-1)
+```diff
+@@ -65,7 +65,7 @@ When shell integration isn't working, `wt switch` shows a warning explaining why
+ **Fix**: Use `wt` without a path. For testing dev builds, set `WORKTRUNK_BIN`:
+ 
+ ```bash
+-export WORKTRUNK_BIN=./target/debug/wt
++export WORKTRUNK_BIN="$PWD/target/debug/wt"
+ wt switch feature  # Now uses the dev build with shell integration
+ ```
+ 
+```
+
+**File**: `plugins/worktrunk/skills/worktrunk/reference/shell-integration.md` (modified, +1/-1)
+```diff
+@@ -61,7 +61,7 @@ When shell integration isn't working, `wt switch` shows a warning explaining why
+ **Fix**: Use `wt` without a path. For testing dev builds, set `WORKTRUNK_BIN`:
+ 
+ ```bash
+-export WORKTRUNK_BIN=./target/debug/wt
++export WORKTRUNK_BIN="$PWD/target/debug/wt"
+ wt switch feature  # Now uses the dev build with shell integration
+ ```
+ 
+```
+
+**File**: `plugins/worktrunk/types/index.d.ts` (modified, +1/-1)
+```diff
+@@ -20,7 +20,7 @@ export type Row = {
+   /** Commits ahead of and behind the default branch. */
+   ahead: number
+   behind: number
+-  /** `^…±`: committed changes since the merge base. */
++  /** `^…±`: lines merging into the default branch would add and delete (the merge-base diff when the merge would conflict). */
+   committed: Lines
+   /** `@±`: uncommitted changes, untracked files included. */
+   uncommitted: Lines
+```
+
+**File**: `skills/worktrunk/reference/shell-integration.md` (modified, +1/-1)
+```diff
+@@ -61,7 +61,7 @@ When shell integration isn't working, `wt switch` shows a warning explaining why
+ **Fix**: Use `wt` without a path. For testing dev builds, set `WORKTRUNK_BIN`:
+ 
+ ```bash
+-export WORKTRUNK_BIN=./target/debug/wt
++export WORKTRUNK_BIN="$PWD/target/debug/wt"
+ wt switch feature  # Now uses the dev build with shell integration
+ ```
  
 ```
 
 ---
 
-### Incident Patch 2: `4239df01` (2026-12-01)
-**Commit Message**: docs: correct stale comments on wt list's git commands, LLM prompt variables, and SHA cache size (#4968)
+### Incident Patch 3: `352ce807` (2026-12-02)
+**Commit Message**: skills(running-tend): stop claiming the statusline renders on every redraw (#4975)
 
-Comment-only corrections found by the nightly survey; no code or output
-changes.
+The weekly Statusline Cache-Check section of `running-tend` said the
+render "runs on every Claude Code prompt redraw". This PR replaces that
+frequency claim with the description the maintainer asked for on #4972:
+asynchronous statuslines such as Claude Code and tmux run `wt list
+statusline` repeatedly through a session. The section's instructions are
+unchanged.
 
-- **`src/commands/list/mod.rs`**: the module doc's "Git Commands Per
-Worktree" still described `^…±` as `git diff-tree <merge-base> <head>`.
-Since the merge-tree measure (see
-[`merge_add_diff_stats_by_sha`](https://github.com/max-sixty/worktrunk/blob/main/src/git/repository/diff.rs)),
-the column simulates the merge with `git merge-tree --write-tree
-<target> <head>`, a spawn shared with the conflict and integration
-probes, then diffs the target against the merged tree. A conflicting
-merge falls back to the merge-base diff. The doc now lists the
-merge-tree command, includes it in the cold-cache costs, and adds it to
-the bottlenecks. `integration.rs` already calls it the costliest
-operation in `wt list`.
-- **`src/llm.rs`**: `build_prompt`'s list of template variables left out
-`git_diff_stat`, `user_guidance` and `project_guidance`. The default
-templates use all three, and all three are passed in the render context.
-- **`src/git/repository/sha_cache.rs`**: the size note estimated "5000
-entries × ~80 b
+Why it matters: nightly run
+[46825896157](https://github.com/max-sixty/worktrunk/actions/runs/46825896157)
+loaded this skill and then wrote "the statusline on every Claude Code or
+tmux status redraw" into
+`.config/clawpatch/features/feat_custom_performance.json` on #4972. The
+maintainer [corrected
+it](https://github.com/max-sixty/worktrunk/pull/4972#issuecomment-7337813271),
+because tmux redraws from cached output while the job runs or if it ran
+in the same second. The PR was fixed before merge, but the skill still
+carried the same claim for future sessions to repeat.
 
-**File**: `src/commands/list/mod.rs` (modified, +11/-6)
+The `statusline.rs` comments that mention "every prompt redraw" refer to
+shell prompts (PS1), where the claim holds, so this PR leaves them
+alone.
+
+Evidence is logged on the r
+
+**File**: `.claude/skills/running-tend/SKILL.md` (modified, +4/-3)
 ```diff
-@@ -61,8 +61,12 @@
- //!   - Without untracked files: `git diff-index --shortstat --find-renames HEAD`
- //!   - With untracked files: `git ls-files --others`, a temporary index copy plus
- //!     `git add --intent-to-add`, and two `git diff-index --numstat -z --find-renames HEAD` calls
--//! - `git diff-tree -r --shortstat --find-renames <merge-base> <head>` - Branch line diffs
--//!   (uses tree objects)
-+//! - `git merge-tree --write-tree <target> <head>` - Simulated merge into the default
-+//!   branch, shared by the conflict probe, the integration probe and the branch line
-+//!   diff (one spawn per pair; see `Repository::merge_tree_outcome`)
-+//! - `git diff-tree -r --shortstat --find-renames <target> <merged-tree>` - Branch line
-+//!   diffs: what merging would add. A conflicting merge falls back to
-+//!   `<merge-base> <head>` (uses tree objects)
- //! - `git rev-parse <ref>` - Ref resolution (uses ref cache)
- //!
- //! Both line-diff columns use plumbing with rename detection on, so the user's diff
-@@ -109,9 +113,9 @@
- //! `wt config state default-branch clear`.
- //!
- //! A collect also reads and writes the on-disk caches under `.git/wt/cache/`, so some of the
--//! per-worktree git commands above — the ahead/behind counts and the branch line diff — are
--//! what a *cold* cache costs, while `git status` and the working-tree diff run on every
--//! invocation regardless. The authoritative inventory — every directory, its key scheme, and
-+//! per-worktree git commands above — the ahead/behind counts, the merge-tree simulation and the
-+//! branch line diff — are what a *cold* cache costs, while `git status` and the working-tree
-+//! diff run on every invocation regardless. The authoritative inventory — every directory, its key scheme, and
- //! when an entry goes stale — is the `## Caching` table in [`collect`]; don't restate it
- //! here. Clear those with `wt config state cache clear`.
- //!
-@@ -126,7 +130,8 @@
- //! Bottlenecks:
- //! 1. `git status --porcelain` - Slowest when index is cold or many files changed
- //! 2. `git rev-list --count` - Slow without commit graph in repos with deep history
--//! 3. Working tree diff - Slow for large tracked diffs or cold pack files; untracked
-+//! 3. `git merge-tree --write-tree` - The costliest single command on a cold cache
-+//! 4. Working tree diff - Slow for large tracked diffs or cold pack files; untracked
- //!    paths also require enumeration, a temporary index write, and two numstat diffs
- //!
- //! Optimization tips:
-```
-
-**File**: `src/git/repository/sha_cache.rs` (modified, +3/-2)
-```diff
-@@ -22,8 +22,9 @@ use crate::cache;
- use crate::git::LineDiff;
+@@ -324,9 +324,10 @@ Discovery shortcut: a recent green CI run on `main` flags cargo-install drift di
+ ## Weekly Maintenance: Statusline Cache-Check
  
- /// Maximum cached entries per task kind before the LRU sweep removes the
--/// oldest entries. 5000 entries × ~80 bytes ≈ 400 KB per kind — small
--/// enough to ignore, large enough to cover years of typical use.
-+/// oldest entries. Each entry is its own small file, so a full kind occupies
-+/// 5000 filesystem blocks (~20 MB at 4 KiB) — large enough to cover years of
-+/// typical use.
- const MAX_ENTRIES_PER_KIND: usize = 5000;
+ Detect new in-process cache-miss duplicates introduced by recent changes by
+-profiling a real `wt list statusline --format=claude-code` trace. The render
+-runs on every Claude Code prompt redraw, so duplicate git subprocesses there
+-compound into measurable fseventsd / IPC load.
++profiling a real `wt list statusline --format=claude-code` trace. Asynchronous
++statuslines such as Claude Code and tmux run the render repeatedly through a
++session, so duplicate git subprocesses there compound into measurable
++fseventsd / IPC load.
  
- const KIND_MERGE_TREE_CONFLICTS: &str = "merge-tree-conflicts";
-```
-
-**File**: `src/llm.rs` (modified, +3/-0)
-```diff
-@@ -560,9 +560,12 @@ enum TemplateType {
- ///
- /// Template variables available to both commit and squash templates:
- /// - `git_diff`: The diff to describe
-+/// - `git_diff_stat`: Diffstat summary of the same changes
- /// - `branch`: Current branch name
- /// - `recent_commits`: Recent commit subjects for style reference
- /// - `repo`: Repository directory name
-+/// - `user_guidance` / `project_guidance`: The rendered `template-append`
-+///   fragments from user and project config, empty when absent
- ///
- /// Squash-specific variables (empty for regular commits):
- /// - `commit_details`: Commits being squashed. Each element renders as its
+ ```bash
+ # Run from any worktree of this repo. `jq -n` builds the stdin JSON so the
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4975** (2026-12-02): skills(running-tend): stop claiming the statusline renders on every redraw (@worktrunk-bot)
+- **PR #4973** (2026-12-02): test(helpers): remove unused fixtures and placeholder filters no snapshot uses (@worktrunk-bot)
+- **PR #4972** (2026-12-02): docs: fix stale ^…± type comment, statusline command name, and relative WORKTRUNK_BIN example (@worktrunk-bot)
 - **PR #4969** (2026-12-01): docs(readme): refresh status month to December 2026 (@worktrunk-bot)
 - **PR #4968** (2026-12-01): docs: correct stale comments on wt list's git commands, LLM prompt variables, and SHA cache size (@worktrunk-bot)
 - **PR #4966** (closed): fix: regenerate Cargo.lock so builds on main stop rewriting it (@worktrunk-bot)
-- **PR #4964** (2026-11-30): chore(clawpatch): point the merge-safety feature at merge's current approval gate (@worktrunk-bot)
-- **PR #4963** (2026-11-30): test(config): make the env-override type tests able to fail (@worktrunk-bot)
-- **PR #4961** (2026-11-30): fix(list): give the dirty-worktree conflict probe's ephemeral commit a fixed identity (@worktrunk-bot)
 
 ---
 
@@ -2174,31 +2363,74 @@ entries × ~80 b
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(readme): refresh status month to December 2026
+## X. test(helpers): remove unused fixtures and placeholder filters no snapshot uses
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/common/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `00913fa6`: docs(readme): refresh status month to December 2026. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6852f2f7`: test(helpers): remove unused fixtures and placeholder filters no snapshot uses. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/common/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-> **December 2026**: Worktrunk was [released](https://x.com/max_sixty/status/2006077845391724739?s=20) at the start of the year, and has quickly become the most popular git worktree manager. It's built with love (there's no slop!). Please let me know any frictions at all; I'm intensely focused on continuing to make Worktrunk excellent, and the biggest help is folks posting problems they perceive.
+/// PTY tests get this through `native_pty_system` (and `open_pty`, which calls
+/// it) rather than calling it directly.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-> **November 2026**: Worktrunk was [released](https://x.com/max_sixty/status/2006077845391724739?s=20) at the start of the year, and has quickly become the most popular git worktree manager. It's built with love (there's no slop!). Please let me know any frictions at all; I'm intensely focused on continuing to make Worktrunk excellent, and the biggest help is folks posting problems they perceive.
+/// **Preferred usage**: Use the `pty_safe` rstest fixture instead of calling directly:
+/// ```ignore
+/// use rstest::rstest;
+/// use crate::common::pty_safe;
+///
+/// #[rstest]
+/// fn test_something(_pty_safe: ()) {
+///     // PTY operations here won't cause SIGTTIN/SIGTTOU stops
+/// }
+/// ```
+/// Rstest fixture that blocks SIGTTIN/SIGTTOU signals before each test.
+///
+/// Use this for any test that performs PTY operations to prevent the test
+/// from being stopped when running in background process groups (e.g., Codex).
+///
+/// # Example
+/// ```ignore
+/// use rstest::rstest;
+/// use crate::common::pty_safe;
+///
+/// #[rstest]
+/// fn test_pty_interaction(_pty_safe: ()) {
+///     // PTY operations here are safe from SIGTTIN/SIGTTOU stops
+/// }
+/// ```
+#[cfg(unix)]
+#[rstest::fixture]
+pub fn pty_safe() {
+    ignore_tty_signals();
+}
+
+/// Merge test setup with multiple commits on feature branch.
+///
+/// Creates a repo with:
+/// - Primary worktree on main (unchanged)
+/// - A feature worktree with two commits: `file1.txt` and `file2.txt`
+///
+/// Returns `(repo, feature_worktree_path)`.
+///
+/// # Example
+/// ```ignore
+/// #[rstest]
+/// fn test_squash(merge_scenario_multi_commit: (TestRepo, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `00913fa6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6852f2f7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

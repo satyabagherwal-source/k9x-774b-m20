@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T14:47:46.923Z",
+  "last_updated": "2026-12-02T14:58:37.225Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3621,14 +3621,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-max-sixty-worktrunk",
-      "content_hash": "e432f14da831d2741aa5c89c8d5dbaefb5e431f2ba523c339ac3a5adac11a3d4",
-      "verified_at": "2026-12-01T12:23:53.130Z",
+      "content_hash": "14cc0f64b1003b7ca8baf8b57c5bb9bed5ca3f121e441288acd3851dbf3bc958",
+      "verified_at": "2026-12-02T14:58:25.874Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T12:23:53.130Z"
+      "last_updated": "2026-12-02T14:58:25.874Z"
     },
     "mattermost/mattermost": {
       "repository": "mattermost/mattermost",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "c06caa4ca5456bcf27749c73fa0d939b26bd7188641d8ce5c020e52254f66085",
-      "verified_at": "2026-12-02T00:16:22.312Z",
+      "content_hash": "e833abac373a17c374c3ee089948ff62dee401167e337208e95936ebd3816e70",
+      "verified_at": "2026-12-02T14:58:37.224Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T00:16:22.312Z"
+      "last_updated": "2026-12-02T14:58:37.224Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -12291,14 +12291,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zacharee-bifrost",
-      "content_hash": "2fcbb6e6afffbf6faba32a47549a00d119bf3c710d36d813f79a13609d73dd96",
-      "verified_at": "2026-10-19T14:27:18.171Z",
+      "content_hash": "31a5a624e96bffb9bf78e2b671aebe04dd635468ae9d9cd947fa687b2e0f33d2",
+      "verified_at": "2026-12-02T14:58:30.765Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T14:27:18.171Z"
+      "last_updated": "2026-12-02T14:58:30.765Z"
     },
     "vinceglb/FileKit": {
       "repository": "vinceglb/FileKit",

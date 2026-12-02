@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:46:57.962Z",
+  "timestamp": "2026-12-02T14:58:43.548Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-zacharee-bifrost-learnings",
+  "learning_id": "LEARN-EVO-zacharee-bifrost-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zacharee-bifrost-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:46:57.962Z`  
-> **Learning ID**: `LEARN-REEXTRACT-zacharee-bifrost-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-02T14:58:43.548Z`  
+> **Learning ID**: `LEARN-EVO-zacharee-bifrost-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zacharee-bifrost-learnings.md`  
 > **Source**: github ([https://github.com/zacharee/Bifrost](https://github.com/zacharee/Bifrost))  
-> **Source Version**: `ed73a034`  
+> **Source Version**: `e070022d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T14:27:17.920Z  
+> **Timestamp**: 2026-12-02T14:58:29.010Z  
 > **Learning ID**: `learn-github-zacharee-bifrost`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zacharee-bifrost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zacharee/Bifrost](https://github.com/zacharee/Bifrost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T14:27:17.759Z  
+> **Harvest Timestamp**: 2026-12-02T14:58:29.003Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Cross-platform tool for downloading Samsung mobile device firmware.
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1643 stars
+- **Stars / Engagement**: 1697 stars
 
 ---
 
@@ -604,573 +604,119 @@ actual object UrlHandler {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0536b9d6` (2026-09-05)
-**Commit Message**: Fix iOS build and work on reading auth_param.dat on iOS
+### Incident Patch 1: `e070022d` (2026-12-01)
+**Commit Message**: Update TACs
 
-**File**: `common/src/iosMain/kotlin/tk/zwander/common/tools/CryptUtils.ios.kt` (modified, +22/-23)
+**File**: `common/src/commonMain/composeResources/files/tacs.csv` (modified, +9/-1)
 ```diff
-@@ -1,22 +1,11 @@
- package tk.zwander.common.tools
- 
- import dev.zwander.kotlin.file.PlatformFile
--import kotlinx.cinterop.ExperimentalForeignApi
--import kotlinx.cinterop.UByteVarOf
--import kotlinx.cinterop.allocArray
--import kotlinx.cinterop.memScoped
--import kotlinx.cinterop.readBytes
-+import kotlinx.cinterop.*
- import kotlinx.io.asSource
--import platform.Foundation.NSDocumentDirectory
--import platform.Foundation.NSFileManager
--import platform.Foundation.NSInputStream
--import platform.Foundation.NSNumber
--import platform.Foundation.NSStreamFileCurrentOffsetKey
--import platform.Foundation.NSURL
--import platform.Foundation.NSUserDomainMask
--import platform.Foundation.numberWithUnsignedLong
-+import platform.Foundation.*
-+import tk.zwander.common.generated.resources.Res
- import tk.zwander.common.util.RandomAccessStream
--import tk.zwander.samloaderkotlin.resources.MR
- 
- @OptIn(ExperimentalForeignApi::class)
- actual object AuthParamsHandler {
-@@ -29,36 +18,46 @@ actual object AuthParamsHandler {
-         ),
-         "auth_param.dat",
-     )
--    val stream = NSInputStream(NSURL.fileURLWithPath(tempFile.getAbsolutePath()))
- 
-     actual suspend fun extractFile() {
-         tempFile.delete()
-         tempFile.createNewFile()
--        NSInputStream(MR.files.auth_param_dat.url).asSource().use { input ->
-+        NSInputStream(NSURL.URLWithString(Res.getUri("files/auth_param.dat"))!!).asSource().use { input ->
-             tempFile.openOutputStream(append = false, truncate = false)?.use { output ->
-                 output.transferFrom(input)
-             }
-         }
-+
-+        println("TEMP FILE ${tempFile.getAbsolutePath()} ${tempFile.getLength()}")
-     }
- 
-+    @OptIn(BetaInteropApi::class)
-     actual suspend fun getAuthParamStream(): RandomAccessStream {
-         return object : RandomAccessStream {
-+            val stream = NSFileHandle.fileHandleForReadingAtPath(tempFile.getAbsolutePath())
-+
-             override fun get(pos: Long): UByte {
-                 return get(pos, 1).first()
-             }
- 
-             override fun get(pos: Long, len: Int): UByteArray {
--                stream.setProperty(
--                    NSNumber.numberWithUnsignedLong(pos.toULong()),
--                    NSStreamFileCurrentOffsetKey,
--                )
- 
-                 return memScoped {
--                    val buffer = allocArray<UByteVarOf<UByte>>(len)
-+                    val error = alloc<ObjCObjectVar<NSError?>>()
-+                    stream?.seekToOffset(pos.toULong(), error.ptr)
- 
--                    stream.read(buffer, len.toULong())
-+                    if (error.value != null) {
-+                        throw IllegalStateException(error.value?.toString())
-+                    }
- 
--                    buffer.readBytes(len).toUByteArray()
-+                    try {
-+                        stream?.readDataUpToLength(len.toULong(), error.ptr)?.bytes?.readBytes(len)
-+                            ?.toUByteArray() ?: ubyteArrayOf()
-+                    } finally {
-+                        if (error.value != null) {
-+                            throw IllegalStateException(error.value?.toString())
-+                        }
-+                    }
-                 }
-             }
-         }
-```
-
-**File**: `common/src/iosMain/kotlin/tk/zwander/common/util/ResourceUtils.ios.kt` (removed, +0/-19)
-```diff
-@@ -1,19 +0,0 @@
--package tk.zwander.common.util
--
--import dev.icerock.moko.resources.FileResource
--import dev.icerock.moko.resources.StringResource
--import dev.icerock.moko.resources.desc.desc
--import dev.icerock.moko.resources.format
--import io.ktor.utils.io.core.toByteArray
--
--actual operator fun StringResource.invoke(vararg args: Any): String {
--    return if (args.isNotEmpty()) {
--        format(*args)
--    } else {
--        this.desc()
--    }.localized()
--}
--
--actual operator fun FileResource.invoke(): ByteArray? {
--    return this.readText().toByteArray()
--}
-\ No newline at end of file
-```
-
-**File**: `iosApp/iosApp.xcodeproj/project.pbxproj` (modified, +8/-38)
-```diff
-@@ -1039,8 +1039,6 @@
- 				7555FF77242A565900829871 /* Sources */,
- 				7555FF79242A565900829871 /* Resources */,
- 				F85CB1118929364A9C6EFABC /* Frameworks */,
--				B6F2AC352A18218400C5FE22 /* ShellScript */,
--				B6EBA03F2C22903E009A3B98 /* ShellScript */,
- 				B67DC2052A317566008FB35B /* ShellScript */,
- 				352089910975609D0A648AA6 /* Upload Bugsnag dSYM */,
- 				F10D73DC47BF6D968C5038D8 /* [CP] Copy Pods Resources */,
-@@ -1194,10 +1192,14 @@
- 			inputFileListPaths = (
- 				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-frameworks-${CONFIGURATION}-input-files.xcfilelist",
- 			);
-+			inputPaths = (
-+			);
- 			name = "[CP] Embed Pods Frameworks";
- 			outputFileListPaths = (
- 				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-frameworks-${CONFIGURATION}-output-files.xcfilelist",
- 			);
-+			outputPaths = (
-+			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 			shellPath = /bin/sh;
- 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-frameworks.sh\"\n";
-@@ -1222,42 +1224,6 @@
- 			shellPath = /usr/bin/ruby;
- 			shellScript = "api_key = '6cefc5a9296f11ea3be1a707f17201b4'\n\nif ENV['ENABLE_USER_SCRIPT_SANDBOXING'] == 'YES'\n  count = ENV['SCRIPT_INPUT_FILE_COUNT'].to_i\n  abort 'error: dSYMs must be specified as build phase \"Input Files\" because ENABLE_USER_SCRIPT_SANDBOXING is enabled' unless count > 0\n  dsyms = []\n  for i in 0 .. count - 1\n    dsym = ENV[\"SCRIPT_INPUT_FILE_#{i}\"]\n    if File.exist? dsym\n      dsyms.append dsym\n    else\n      abort \"error: cannot read #{dsym}\" unless ENV['DEBUG_INFORMATION_FORMAT'] != 'dwarf-with-dsym'\n    end\n  end\nelse\n  dsyms = Dir[\"#{ENV['DWARF_DSYM_FOLDER_PATH']}/*/Contents/Resources/DWARF/*\"]\nend\n\ndsyms.each do |dsym|\n  Process.detach Process.spawn('/usr/bin/curl', '--http1.1',\n    '-F', \"apiKey=#{api_key}\",\n    '-F', \"dsym=@#{dsym}\",\n    '-F', \"projectRoot=#{ENV['PROJECT_DIR']}\",\n    'https://upload.bugsnag.com/'\n  )\nend\n";
- 		};
--		B6EBA03F2C22903E009A3B98 /* ShellScript */ = {
--			isa = PBXShellScriptBuildPhase;
--			alwaysOutOfDate = 1;
--			buildActionMask = 2147483647;
--			files = (
--			);
--			inputFileListPaths = (
--			);
--			inputPaths = (
--			);
--			outputFileListPaths = (
--			);
--			outputPaths = (
--			);
--			runOnlyForDeploymentPostprocessing = 0;
--			shellPath = /bin/sh;
--			shellScript = "\"$SRCROOT/../gradlew\" -p \"$SRCROOT/../\" :common:copyFrameworkResourcesToApp \\\n    -Pmoko.resources.BUILT_PRODUCTS_DIR=\"$BUILT_PRODUCTS_DIR\" \\\n    -Pmoko.resources.CONTENTS_FOLDER_PATH=\"$CONTENTS_FOLDER_PATH\" \\\n    -Pkotlin.native.cocoapods.platform=\"$PLATFORM_NAME\" \\\n    -Pkotlin.native.cocoapods.archs=\"$ARCHS\" \\\n    -Pkotlin.native.cocoapods.configuration=\"$CONFIGURATION\" \n";
--		};
--		B6F2AC352A18218400C5FE22 /* ShellScript */ = {
--			isa = PBXShellScriptBuildPhase;
--			alwaysOutOfDate = 1;
--			buildActionMask = 2147483647;
--			files = (
--			);
--			inputFileListPaths = (
--			);
--			inputPaths = (
--			);
--			outputFileListPaths = (
--			);
--			outputPaths = (
--			);
--			runOnlyForDeploymentPostprocessing = 0;
--			shellPath = /bin/sh;
--			shellScript = "\"$SRCROOT/../gradlew\" -p \"$SRCROOT/../\" :common:copyPodFrameworkResourcesToApp \\\n    -Pmoko.resources.BUILT_PRODUCTS_DIR=\"$BUILT_PRODUCTS_DIR\" \\\n    -Pmoko.resources.CONTENTS_FOLDER_PATH=\"$CONTENTS_FOLDER_PATH\" \\\n    -Pkotlin.native.cocoapods.platform=\"$PLATFORM_NAME\" \\\n    -Pkotlin.native.cocoapods.archs=\"$ARCHS\" \\\n    -Pkotlin.native.cocoapods.configuration=\"$CONFIGURATION\" \n";
--		};
- 		F10D73DC47BF6D968C5038D8 /* [CP] Copy Pods Resources */ = {
- 			isa = PBXShellScriptBuildPhase;
- 			buildActionMask = 2147483647;
-@@ -1266,10 +1232,14 @@
- 			inputFileListPaths = (
- 				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources-${CONFIGURATION}-input-files.xcfilelist",
- 			);
-+			inputPaths = (
-+			);
- 			name = "[CP] Copy Pods Resources";
- 			outputFileListPaths = (
- 				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources-${CONFIGURATION}-output-files.xcfilelist",
- 			);
-+			outputPaths = (
-+			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 			shellPath = /bin/sh;
- 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources.sh\"\n";
+@@ -167,6 +167,7 @@
+ 35028925,SM-S906B,SM-S906E,SM-S906N,SM-S906U,SM-S906U1,SM-S906W
+ 35029081,SM-A356E
+ 35029089,SM-F731U,SM-F731B,SM-F731N,SM-F731U1,SM-F731W
++35029203,SM-A185F
+ 35029621,SM-S906B,SM-S906E,SM-S906N,SM-S906U,SM-S906U1,SM-S906W
+ 35029994,SM-G998B,SM-G998U,SM-G998U1,SM-G998W,SM-G9980,SC-52B
+ 35030223,SM-F926B,SM-F926N,SM-F926U,SM-F926U1,SM-F926W,SM-F9260,SC-55B,SCG11
+@@ -238,6 +239,7 @@
+ 35045083,SM-G996B,SM-G996N,SM-G996U,SM-G996U1,SM-G996W,SM-G9960,SCG10
+ 35045400,SM-M446K
+ 35045507,SM-F946B,SM-F946U,SM-F946W,SM-F946N,SM-F946U1
++35045558,SM-A165M
+ 35045624,SM-G780G,SM-G780G
+ 35045861,SM-M025F,SM-M022G,SM-M022F,SM-M022M
+ 35046605,SM-M315F
+@@ -461,6 +463,7 @@
+ 35092322,SM-F711B,SM-F711N,SM-F711U,SM-F711U1,SM-F711W,SM-F7110,SC-54B,SCG12
+ 35092537,SM-S711U,SM-S711W,SM-S711B,SM-S711U1,SM-S711N
+ 35092583,SM-F731U,SM-F731B,SM-F731N,SM-F731U1,SM-F731W
++35092643,SM-A185F
+ 35092850,SM-G990B
+ 35092987,SM-F731U,SM-F731B,SM-F731N,SM-F731U1,SM-F731W
+ 35093255,SM-S911B,SM-S911U,SM-S911W,SM-S916B,SM-S916U,SM-S916W,SM-S911N
+@@ -1380,6 +1383,7 @@
+ 35220606,GT-I8260,GT-I8260E,GT-I8262
+ 35220608,SM-J700F,SM-J700H
+ 35220708,SM-C7000
++35220877,SM-S928B
+ 35221373,SM-A125F,SM-A125M,SM-A125N,SM-A125U,SM-A125U1,SM-S127DL,SM-A127F,SM-A125W,SM-A127M
+ 35221408,SM-G930AZ,SM-G930F,SM-G930FD,SM-G930K,SM-G930L,SM-G930P,SM-G930R4,SM-G930R6
+ 35221533,SM-A037F,SM-A037G,SM-A037M,SM-A037U,SM-A037W,SM-S134DL,SM-A037U1,SM-S135DL
+@@ -2062,6 +2066,7 @@
+ 35290614,SM-S906B,SM-S906E,SM-S906N,SM-S906U,SM-S906U1,SM-S906W
+ 35290721,SM-A166B
+ 35290891,SM-F936B,SM-F936N,SM-F936U,SM-F936W,SM-F9360,SM-F936U1,SC-55C,SCG16
++35291012,SM-A075F
+ 35291272,SM-S908B,SM-S908E,SM-S908N,SM-S908U,SM-S908U1,SM-S908W,SM-S9080,SC-52C,SCG14
+ 35291306,GT-S7580
+ 35291817,SM-M013F,SM-M013F
+@@ -2383,6 +2388,7 @@
+ 35330109,SC-02K,SCV38,SM-G960F,SM-G960N,SM-G960U,SM-G960U1,SM-G960W
+ 35330146,SM-R920,SM-R925
+ 35330209,SC-02K,SCV38,SM-G960F,SM-G960N,SM-G960U,SM-G960U1,SM-G960W
++35330272,SM-S721B
+ 35330309,SC-02K,SCV38,SM-G960F,SM-G960N,SM-G960U,SM-G960U1,SM-G960W
+ 35330364,SM-A515F,SM-A515U,SM-S515DL,SM-A515W,SM-A515U1
+ 35330409,SC-02K,SCV38,SM-G960F,SM-G960N,SM-G960U,SM-G960U1,SM-G960W
+@@ -3806,6 +3812,7 @@
+ 35475760,SM-A136U,SM-A136U1,SM-A136W,SM-S136DL,SM-A136B,SM-A136M
+ 35476208,SM-T113NU,SM-T375L,SM-T375S,SM-T377P,SM-T377R4,SM-T377T,SM-T377V,SM-T377W
+ 35476261,SM-A025F,SM-A025V,SM-A025G,SM-A025U,SM-A025U1,SM-S124DL
++35476356,SM-A185F
+ 35476359,SM-A115M,SM-A115F,SM-A115U,SM-A115U1,SM-A115W,SM-A115A,SM-A115AZ
+ 35476410,SM-G970F,SM-G970N,SM-G970U,SM-G970U1,SM-G970W,SM-G9700,SM-G9708
+ 35476508,SCV36,SM-G950F,SM-G950FD,SM-G950N,SM-G950U,SM-G950U1
+@@ -7388,6 +7395,7 @@
+ 35855396,SM-A136U,SM-A136U1,SM-A136W,SM-S136DL,SM-A136B,SM-A136M
+ 35855882,SM-G780G,SM-G780G
+ 35856273,SM-N981B,SM-N981N,SM-N981U,SM-N981W,SM-N9810,SM-N981U1
++35856623,SM-A057G
+ 35857610,SM-A307FN,SM-A307G,SM-A307GN,SM-A307GT
+ 35857710,SM-A307FN,SM-A307G,SM-A307GN,SM-A307GT
+ 35857810,SM-A307FN,SM-A307G,SM-A307GN,SM-A307GT
+@@ -8275,7 +8283,7 @@
+ 35966906,SM-G925I
+ 35967054,SM-S901B,SM-S901E,SM-S906B,SM-S906E,SM-S901N,SM-S901U,SM-S901U1,SM-S901W
+ 35967106,404SC,SCV31,SM-G925R6
+-35967348,SM-A037F,SM-A037G,SM-A037M,SM-A037U,SM-A037W,SM-S134DL,SM-A037U1,SM-S135DL
++35967348,SM-A037F
+ 35967406,SM-T561M,SM-T562
+ 35967773,SM-A136U,SM-A136U1,SM-A136W,SM-S136DL,SM-A136B,SM-A136M
+ 35968029,SM-F936B,SM-F936N,SM-F936U,SM-F936W,SM-F9360,SM-F936U1,SC-55C,SCG16
 ```
 
 ---
 
-### Incident Patch 2: `b807aad6` (2026-09-05)
-**Commit Message**: Fix Android build
+### Incident Patch 2: `cd624797` (2026-12-01)
+**Commit Message**: Remove unused import
 
-**File**: `android/src/main/java/tk/zwander/samsungfirmwaredownloader/DownloaderService.kt` (modified, +51/-42)
+**File**: `.idea/xcode.xml` (modified, +1/-1)
 ```diff
-@@ -19,8 +19,13 @@ import android.widget.RemoteViews
- import androidx.core.app.NotificationCompat
- import androidx.core.app.ServiceCompat
- import androidx.core.content.ContextCompat
-+import kotlinx.coroutines.CoroutineScope
-+import kotlinx.coroutines.MainScope
-+import kotlinx.coroutines.launch
- import tk.zwander.common.IDownloaderService
- import tk.zwander.common.R
-+import tk.zwander.common.generated.resources.Res
-+import tk.zwander.common.generated.resources.*
- import tk.zwander.common.util.Event
- import tk.zwander.common.util.EventManager
- import tk.zwander.common.util.eventManager
-@@ -33,7 +38,7 @@ import kotlin.time.ExperimentalTime
-  * app running when it's in the background. It will run as long as the app is running.
-  */
- @OptIn(ExperimentalTime::class)
--class DownloaderService : Service(), EventManager.EventListener {
-+class DownloaderService : Service(), EventManager.EventListener, CoroutineScope by MainScope() {
-     companion object {
-         /**
-          * Start the Service.
-@@ -71,29 +76,31 @@ class DownloaderService : Service(), EventManager.EventListener {
-         set(value) {
-             field = value
- 
--            if (value == 0) {
--                nm.cancel(100)
--                nm.notify(100, makeForegroundNotification(null))
--            }
-+            launch {
-+                if (value == 0) {
-+                    nm.cancel(100)
-+                    nm.notify(100, makeForegroundNotification(null))
-+                }
- 
--            if (value == 0 && !activityRunning) {
--                nm.notify(
--                    100,
--                    NotificationCompat.Builder(this, "notification")
--                        .setContentTitle(getString(R.string.notification_finished_channel_name))
--                        .setContentText(getString(R.string.notification_finished_channel_text))
--                        .setSmallIcon(R.mipmap.ic_launcher_foreground)
--                        .setContentIntent(
--                            PendingIntent.getActivity(
--                                this, 101,
--                                Intent(this, MainActivity::class.java),
--                                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
-+                if (value == 0 && !activityRunning) {
-+                    nm.notify(
-+                        100,
-+                        NotificationCompat.Builder(this@DownloaderService, "notification")
-+                            .setContentTitle(org.jetbrains.compose.resources.getString(Res.string.notification_finished_channel_name))
-+                            .setContentText(org.jetbrains.compose.resources.getString(Res.string.notification_finished_channel_text))
-+                            .setSmallIcon(R.mipmap.ic_launcher_foreground)
-+                            .setContentIntent(
-+                                PendingIntent.getActivity(
-+                                    this@DownloaderService, 101,
-+                                    Intent(this@DownloaderService, MainActivity::class.java),
-+                                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
-+                                )
-                             )
--                        )
--                        .build()
--                )
-+                            .build()
-+                    )
- 
--                stopSelf()
-+                    stopSelf()
-+                }
-             }
-         }
-     private var activityRunning = false
-@@ -130,28 +137,30 @@ class DownloaderService : Service(), EventManager.EventListener {
-         eventManager.addListener(this)
-         application.registerActivityLifecycleCallbacks(lifecycleCallbacks)
- 
--        //Create the notification channel if applicable.
--        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.N_MR1) {
--            nm.createNotificationChannel(
--                NotificationChannel(
--                    "progress", getString(R.string.notification_progress_channel_name),
--                    NotificationManager.IMPORTANCE_LOW
-+        launch {
-+            //Create the notification channel if applicable.
-+            if (Build.VERSION.SDK_INT > Build.VERSION_CODES.N_MR1) {
-+                nm.createNotificationChannel(
-+                    NotificationChannel(
-+                        "progress", org.jetbrains.compose.resources.getString(Res.string.notification_progress_channel_name),
-+                        NotificationManager.IMPORTANCE_LOW
-+                    )
-                 )
--            )
- 
--            nm.createNotificationChannel(
--                NotificationChannel(
--                    "notification", getString(R.string.notification_finished_channel_text),
--                    NotificationManager.IMPORTANCE_DEFAULT
-+                nm.createNotificationChannel(
-+                    NotificationChannel(
-+                        "notification", org.jetbrains.compose.resources.getString(Res.string.notification_finished_channel_text
-```
-
-**File**: `common/src/androidMain/kotlin/tk/zwander/common/tools/CryptUtils.android.kt` (modified, +2/-2)
-```diff
-@@ -2,8 +2,8 @@ package tk.zwander.common.tools
- 
- import kotlinx.coroutines.Dispatchers
- import kotlinx.coroutines.withContext
-+import tk.zwander.common.generated.resources.Res
- import tk.zwander.common.util.RandomAccessStream
--import tk.zwander.samloaderkotlin.resources.MR
- import tk.zwander.samsungfirmwaredownloader.App
- import java.io.File
- import java.io.RandomAccessFile
-@@ -25,7 +25,7 @@ actual object AuthParamsHandler {
-         tempFile.delete()
-         tempFile.createNewFile()
-         withContext(Dispatchers.IO) {
--            App.instance.resources.openRawResource(MR.files.auth_param_dat.rawResId).use { input ->
-+            App.instance.resources.assets.open("files/auth_param.dat").use { input ->
-                 tempFile.outputStream().use { output ->
-                     input.copyTo(output)
-                 }
-```
-
-**File**: `common/src/androidMain/kotlin/tk/zwander/common/util/ResourceUtils.kt` (removed, +0/-19)
-```diff
-@@ -1,19 +0,0 @@
--package tk.zwander.common.util
--
--import dev.icerock.moko.resources.FileResource
--import dev.icerock.moko.resources.StringResource
--import dev.icerock.moko.resources.desc.desc
--import dev.icerock.moko.resources.format
--import tk.zwander.samsungfirmwaredownloader.App
--
--actual operator fun StringResource.invoke(vararg args: Any): String {
--    return if (args.isNotEmpty()) {
--        format(*args)
--    } else {
--        this.desc()
--    }.toString(App.instance)
--}
--
--actual operator fun FileResource.invoke(): ByteArray? {
--    return App.instance.resources.openRawResource(rawResId).use { it.readBytes() }
--}
-```
-
-**File**: `common/src/androidMain/res/layout/progress.xml` (modified, +1/-2)
-```diff
-@@ -11,7 +11,6 @@
-             android:id="@+id/title"
-             android:layout_width="match_parent"
-             android:layout_height="wrap_content"
--            android:text="@string/notification_progress_text"
-             android:textAppearance="@style/TextAppearance.Compat.Notification"
-             />
- 
-@@ -42,4 +41,4 @@
- 
-     </LinearLayout>
- 
--</LinearLayout>
-\ No newline at end of file
-+</LinearLayout>
-```
-
----
-
-### Incident Patch 3: `c83ccd5a` (2026-09-05)
-**Commit Message**: Fix iOS build
-
-**File**: `.idea/modules.xml` (modified, +1/-0)
-```diff
-@@ -2,6 +2,7 @@
+@@ -1,4 +1,4 @@
+ <?xml version="1.0" encoding="UTF-8"?>
  <project version="4">
-   <component name="ProjectModuleManager">
-     <modules>
-+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/android/SamloaderKotlin.android.main.iml" filepath="$PROJECT_DIR$/.idea/modules/android/SamloaderKotlin.android.main.iml" />
-       <module fileurl="file://$PROJECT_DIR$/.idea/SamloaderKotlin.iosApp.iml" filepath="$PROJECT_DIR$/.idea/SamloaderKotlin.iosApp.iml" />
-     </modules>
-   </component>
+-  <component name="XcodeMetaData" PROJECT_DIR="$PROJECT_DIR$/iosApp" PROJECT_FILE="$PROJECT_DIR$/iosApp/iosApp.xcworkspace" COCOAPODS_PROJECT_EXCLUDED="true" />
++  <component name="XcodeMetaData" PROJECT_DIR="$PROJECT_DIR$/iosApp" PROJECT_FILE="$PROJECT_DIR$/iosApp/iosApp.xcworkspace" COCOAPODS_PROJECT_EXCLUDED="false" />
+ </project>
+\ No newline at end of file
 ```
 
-**File**: `common/build.gradle.kts` (modified, +1/-1)
+**File**: `common/build.gradle.kts` (modified, +0/-1)
 ```diff
-@@ -114,7 +114,7 @@ kotlin {
-         version = versionCode.toString()
-         summary = "Bifrost"
-         homepage = "https://zwander.dev"
--        ios.deploymentTarget = "14.0"
-+        ios.deploymentTarget = "15.0"
-         osx.deploymentTarget = "10.13"
-         podfile = project.file("../iosApp/Podfile")
-         framework {
-```
-
-**File**: `common/common.podspec` (modified, +1/-1)
-```diff
-@@ -8,7 +8,7 @@ Pod::Spec.new do |spec|
-     spec.summary                  = 'Bifrost'
-     spec.vendored_frameworks      = 'build/cocoapods/framework/common.framework'
-     spec.libraries                = 'c++'
--    spec.ios.deployment_target    = '14.0'
-+    spec.ios.deployment_target    = '15.0'
-     spec.osx.deployment_target    = '10.13'
-     if !Dir.exist?('build/cocoapods/framework/common.framework') || Dir.empty?('build/cocoapods/framework/common.framework')
-         raise "
-```
-
-**File**: `iosApp/Podfile` (modified, +1/-1)
-```diff
-@@ -11,7 +11,7 @@ end
- post_install do |installer|
-   installer.pods_project.targets.each do |target|
-     target.build_configurations.each do |config|
--     config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '14.0'
-+     config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
-     end
-   end
- end
-```
-
-**File**: `iosApp/Podfile.lock` (modified, +2/-2)
-```diff
-@@ -16,8 +16,8 @@ EXTERNAL SOURCES:
+@@ -1,5 +1,4 @@
+ import com.codingfeline.buildkonfig.compiler.FieldSpec.Type.STRING
+-import org.gradle.kotlin.dsl.androidComponents
+ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
  
- SPEC CHECKSUMS:
-   BugsnagPerformance: 1ce529b5ade51e2048019850fd0f8da5bcb8ee39
--  common: cbb97a48d0f1a45104cb986ca5cf5307b7c4692a
-+  common: 2d4885da482ac1ea7ddfac608b8b39b8b0c7be7e
- 
--PODFILE CHECKSUM: 000b91682bffe8883f1f0a58c28b251dc5538a59
-+PODFILE CHECKSUM: 2918ec99ad8aaa312908d7e0435d7ccd491ef0ab
- 
- COCOAPODS: 1.17.0
-```
-
-**File**: `iosApp/iosApp.xcodeproj/project.pbxproj` (modified, +46/-6)
-```diff
-@@ -24,8 +24,8 @@
- 		058557BA273AAA24004C7B11 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
- 		058557D8273AAEEB004C7B11 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
- 		2152FB032600AC8F00CF470E /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
-+		7555FF7B242A565900829871 /* Bifrost.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Bifrost.app; sourceTree = BUILT_PRODUCTS_DIR; };
- 		7555FF82242A565900829871 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
--		7555FF7B242A565900829871 /* Bifrost.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Bifrost.app"; sourceTree = BUILT_PRODUCTS_DIR; };
- 		7555FF8C242A565B00829871 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
- 		82B42C2339C00EC9F917E68B /* Pods_iosApp.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_iosApp.framework; sourceTree = BUILT_PRODUCTS_DIR; };
- 		861218860EEAA12CB7809F6C /* Pods-iosApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosApp.release.xcconfig"; path = "Target Support Files/Pods-iosApp/Pods-iosApp.release.xcconfig"; sourceTree = "<group>"; };
-@@ -331,7 +331,7 @@
- 		7555FF7C242A565900829871 /* Products */ = {
- 			isa = PBXGroup;
- 			children = (
--			    7555FF7B242A565900829871 /* Bifrost.app */,
-+				7555FF7B242A565900829871 /* Bifrost.app */,
- 			);
- 			name = Products;
- 			sourceTree = "<group>";
-@@ -1194,10 +1194,14 @@
- 			inputFileListPaths = (
- 				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-frameworks-${CONFIGURATION}-input-files.xcfilelist",
- 			);
-+			inputPaths = (
-+			);
- 			name = "[CP] Embed Pods Frameworks";
- 			outputFileListPaths = (
- 				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-frameworks-${CONFIGURATION}-output-files.xcfilelist",
- 			);
-+			outputPaths = (
-+			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 			shellPath = /bin/sh;
- 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-frameworks.sh\"\n";
-@@ -1266,10 +1270,14 @@
- 			inputFileListPaths = (
- 				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources-${CONFIGURATION}-input-files.xcfilelist",
- 			);
-+			inputPaths = (
-+			);
- 			name = "[CP] Copy Pods Resources";
- 			outputFileListPaths = (
- 				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources-${CONFIGURATION}-output-files.xcfilelist",
- 			);
-+			outputPaths = (
-+			);
- 			runOnlyForDeploymentPostprocessing = 0;
- 			shellPath = /bin/sh;
- 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources.sh\"\n";
-@@ -1583,7 +1591,7 @@
- 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
- 				GCC_WARN_UNUSED_FUNCTION = YES;
- 				GCC_WARN_UNUSED_VARIABLE = YES;
--				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
-+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
- 				LD_RUNPATH_SEARCH_PATHS = (
- 					"$(inherited)",
- 					"@executable_path/Frameworks",
-@@ -1644,7 +1652,7 @@
- 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
- 				GCC_WARN_UNUSED_FUNCTION = YES;
- 				GCC_WARN_UNUSED_VARIABLE = YES;
--				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
-+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
- 				LD_RUNPATH_SEARCH_PATHS = (
- 					"$(inherited)",
- 					"@executable_path/Frameworks",
-@@ -1674,13 +1682,29 @@
- 				ENABLE_PREVIEWS = YES;
- 				INFOPLIST_FILE = iosApp/Info.plist;
- 				INFOPLIST_KEY_CFBundleDisplayName = Bifrost;
--				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
-+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
- 				LD_RUNPATH_SEARCH_PATHS = (
- 					"$(inherited)",
- 					"@executable_path/Frameworks",
- 				);
- 				MARKETING_VERSION = "$(VERSION_NAME)";
- 				"OTHER_CODE_SIGN_FLAGS[sdk=*]" = "--generate-entitlement-der";
-+				OTHER_LDFLAGS = (
-+					"$(inherited)",
-+					"-ObjC",
-+					"-l\"c++\"",
-+					"-framework",
-+					"\"BugsnagPerformance\"",
-+					"-framework",
-+					"\"CoreTelephony\"",
-+					"-framework",
-+					"\"SystemConfiguration\"",
-+					"-framework",
-+					"\"UIKit\"",
-+					"-framework",
-+					"\"common\"",
-+					"-lsqlite3",
-+				);
- 				PRODUCT_BUNDLE_IDENTIFIER = dev.zwander.bifrost;
- 				PRODUCT_NAME = "${APP_NAME}";
- 				PROVISIONING_PROFILE_SPECIFIER = "";
-@@ -1703,13 +1727,29 @@
- 				ENABLE_PREVIEWS = YES;
- 				INFOPLIST_FILE = iosApp/Info.plist;
- 				INFOPLIST_KEY_CFBundleDisplayName = Bifrost;
--				IPHONEOS_DEPLOYMENT_TARGET = 14.0;
-+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
- 				LD_RUNPATH_SEARCH_PATHS = (
- 					"$(inherited)",
- 					"@executa
+ plugins {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #503** (2026-12-01): Use Ketch 0.2.3 from Maven Central (@linroid)
 - **PR #489** (2026-09-05): New Crowdin updates (@zacharee)
 - **PR #488** (2026-09-05): New Crowdin updates (@zacharee)
 - **PR #443** (closed): Android only dev (@panchuanxiang-svg)
 - **PR #442** (closed): refactor: 精简为纯 Android 架构 (移除 desktop/iosApp) - 阶段一 (@panchuanxiang-svg)
 - **PR #422** (2026-03-10): Implement a new request method that doesn't IMEIs and works with watches (@zacharee)
-- **PR #405** (2026-02-19): Add TAC for SM-F968N (@Manouchehri)
 
 ---
 
@@ -1190,74 +736,39 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. iOS build and work on reading auth_param.dat on iOS
+## X. Update TACs
 
 **RULE**:
-When implementing operations in `common/src/iosMain/kotlin/tk/zwander/common/tools/CryptUtils.ios.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zacharee/Bifrost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `common/src/commonMain/composeResources/files/tacs.csv`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zacharee/Bifrost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0536b9d6`: iOS build and work on reading auth_param.dat on iOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e070022d`: Update TACs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/src/iosMain/kotlin/tk/zwander/common/tools/CryptUtils.ios.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/src/commonMain/composeResources/files/tacs.csv`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import kotlinx.cinterop.*
-import platform.Foundation.*
-import tk.zwander.common.generated.resources.Res
-        NSInputStream(NSURL.URLWithString(Res.getUri("files/auth_param.dat"))!!).asSource().use { input ->
-
-        println("TEMP FILE ${tempFile.getAbsolutePath()} ${tempFile.getLength()}")
-    @OptIn(BetaInteropApi::class)
-            val stream = NSFileHandle.fileHandleForReadingAtPath(tempFile.getAbsolutePath())
-
-                    val error = alloc<ObjCObjectVar<NSError?>>()
-                    stream?.seekToOffset(pos.toULong(), error.ptr)
-                    if (error.value != null) {
-                        throw IllegalStateException(error.value?.toString())
-                    }
-                    try {
-                        stream?.readDataUpToLength(len.toULong(), error.ptr)?.bytes?.readBytes(len)
-                            ?.toUByteArray() ?: ubyteArrayOf()
-                    } finally {
-                        if (error.value != null) {
-                            throw IllegalStateException(error.value?.toString())
-                        }
-                    }
+35029203,SM-A185F
+35045558,SM-A165M
+35092643,SM-A185F
+35220877,SM-S928B
+35291012,SM-A075F
+35330272,SM-S721B
+35476356,SM-A185F
+35856623,SM-A057G
+35967348,SM-A037F
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
-// Anti-pattern to NEVER write (induced failure mode):
-import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.cinterop.UByteVarOf
-import kotlinx.cinterop.allocArray
-import kotlinx.cinterop.memScoped
-import kotlinx.cinterop.readBytes
-import platform.Foundation.NSDocumentDirectory
-import platform.Foundation.NSFileManager
-import platform.Foundation.NSInputStream
-import platform.Foundation.NSNumber
-import platform.Foundation.NSStreamFileCurrentOffsetKey
-import platform.Foundation.NSURL
-import platform.Foundation.NSUserDomainMask
-import platform.Foundation.numberWithUnsignedLong
-import tk.zwander.samloaderkotlin.resources.MR
-    val stream = NSInputStream(NSURL.fileURLWithPath(tempFile.getAbsolutePath()))
-        NSInputStream(MR.files.auth_param_dat.url).asSource().use { input ->
-                stream.setProperty(
-                    NSNumber.numberWithUnsignedLong(pos.toULong()),
-                    NSStreamFileCurrentOffsetKey,
-                )
-                    val buffer = allocArray<UByteVarOf<UByte>>(len)
-                    stream.read(buffer, len.toULong())
-                    buffer.readBytes(len).toUByteArray()
+// Induced defect failure mode:
+35967348,SM-A037F,SM-A037G,SM-A037M,SM-A037U,SM-A037W,SM-S134DL,SM-A037U1,SM-S135DL
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0536b9d6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e070022d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

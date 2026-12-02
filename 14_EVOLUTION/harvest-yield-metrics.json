@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T14:47:46.920Z",
-  "total_cycles_completed": 14588,
-  "total_learnings_persisted": 14588,
-  "total_rules_promoted": 12777,
+  "last_updated": "2026-12-02T14:58:37.220Z",
+  "total_cycles_completed": 14591,
+  "total_learnings_persisted": 14591,
+  "total_rules_promoted": 12780,
   "history": [
-    {
-      "timestamp": "2026-12-02T01:25:49.069Z",
-      "repository": "FacebookAI/xlm-roberta-base",
-      "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T01:26:05.017Z",
-      "repository": "GreptimeTeam/greptimedb",
-      "learningId": "learn-github-greptimeteam-greptimedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T01:40:21.987Z",
-      "repository": "openai-community/gpt2",
-      "learningId": "learn-huggingface-openai-community-gpt2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T01:40:23.930Z",
       "repository": "nezhahq/nezha",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-02T14:47:46.920Z",
       "repository": "matrixorigin/matrixone",
       "learningId": "learn-github-matrixorigin-matrixone",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T14:58:25.871Z",
+      "repository": "max-sixty/worktrunk",
+      "learningId": "learn-github-max-sixty-worktrunk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T14:58:30.762Z",
+      "repository": "zacharee/Bifrost",
+      "learningId": "learn-github-zacharee-bifrost",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T14:58:37.220Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

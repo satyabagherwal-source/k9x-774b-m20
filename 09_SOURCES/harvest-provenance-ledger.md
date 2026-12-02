@@ -15425,3 +15425,6 @@ Every entry in this ledger must capture:
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `c3706549` | Multi-dimensional audit evidence | 2026-12-02T14:47:37.709Z |
 | `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `4fbdcc42` | Multi-dimensional audit evidence | 2026-12-02T14:47:43.242Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `6302cd4e` | Multi-dimensional audit evidence | 2026-12-02T14:47:46.915Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `352ce807` | Multi-dimensional audit evidence | 2026-12-02T14:58:25.863Z |
+| `learn-github-zacharee-bifrost` | `https://github.com/zacharee/Bifrost` | `e070022d` | Multi-dimensional audit evidence | 2026-12-02T14:58:30.755Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `7edc089a` | Multi-dimensional audit evidence | 2026-12-02T14:58:37.214Z |
