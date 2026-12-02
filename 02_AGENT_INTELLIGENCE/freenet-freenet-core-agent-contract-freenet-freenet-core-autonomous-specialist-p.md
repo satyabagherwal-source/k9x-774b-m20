@@ -4,17 +4,17 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "5f391408",
+  "source_version": "20786ed7",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-28T22:26:52.605Z",
+  "timestamp": "2026-12-02T22:37:22.478Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "agent_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `5f391408`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-28T22:26:52.605Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `20786ed7`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-02T22:37:22.478Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
@@ -29,7 +29,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:26:51.015Z  
+> **Harvest Timestamp**: 2026-12-02T22:37:20.383Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -39,7 +39,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3137 stars
+- **Stars / Engagement**: 3138 stars
 
 ---
 
@@ -1750,11 +1750,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6432** (2026-11-28): **fix: require a reply's contract key to match the request's**
-  *Symptoms*: ## Problem  GET, PUT and SUBSCRIBE replies carry a contract key, but the originator, relays and the PUT probe did not compare it with the key they had requested. A reply naming a different contract could be treated as the answer to the request: forwarded upstream, credited as a routing success, or used to key follow-up work (local-access flag, child subscribe, client response).  ## Approach  Every reply is now compared with the requested key at the originator, at each relay hop and at the PUT probe. GET and SUBSCRIBE compare the contract instance id (a request may not carry the code hash). PUT compares the full key, instance id and code hash. A reply for another contract is a failed attempt:  - it is not cached, hosted or credited under the reply's key, and GET/PUT/SUBSCRIBE relays do not forward it as an answer (a GET relay that is already piping a stream upstream stops crediting the sender once the assembled payload names another key; the originator then refuses the payload); - no route success is recorded, and the sender is labelled `AttemptFailure::WrongReply` at the originator and at relays (PUT relays through `record_relay_wrong_reply`); - the next attempt skips that neighbour, and a PUT probe reply for another key also excludes the probed peer from the full-state pick that follows; - the PUT originator reports the requested key to the client.  SUBSCRIBE renewals keep their existing NotFound exemption (the renewer is in the visited bloom), but a wrong-key reply during a
+- **Issue #6522** (2026-12-02): **CI: Claude rule review is failing to run**
+  *Symptoms*: <!-- claude-rule-review-outage --> @sanity: the `Claude PR Rule Review` workflow could not complete a review, so affected PRs were not reviewed. They show a red `rule-review/warnings` status; the required `Claude Rule Review` check stays green, so merges are not blocked.  If the run ended within about a turn, before any model work, that points at the credential or account behind `CLAUDE_CODE_OAUTH_TOKEN` rather than the diff (usage exhausted, or the token revoked or expired); see #5628 for that pattern. This was opened for a run that did not complete; the error annotation on the run below carries what the action recorded.  First failing run: https://github.com/freenet/freenet-core/actions/runs/46977959887  This issue is opened and closed automatically. It closes itself after the next review that completes, so a flaky reviewer can open and close it repeatedly.
+  **Post-Mortem & Fix Analysis**:
+  > A review completed again: https://github.com/freenet/freenet-core/actions/runs/46978882229. Closing.
 
-- **Issue #6431** (2026-11-28): **perf(anti-entropy): digest-first NeighborHosting and Interests heartbeats (#5157)**
-  *Symptoms*: ## Problem  Live fleet telemetry on `0.2.167` shows periodic full-set anti-entropy heartbeats in `interest_heartbeat` (every ~5 minutes per peer) account for ~41% of total peer TX bandwidth:  - `NeighborHosting` (`HostingStateRequest` / `HostingStateResponse`): ~1,872 MB/day/peer (36.7% of TX), resending every hosted `ContractInstanceId` (~200 KB per peer per heartbeat for ~6,200 contracts) even when nothing changed. - `InterestSync::Interests`: ~235 MB/day/peer (4.6% of TX), resending the full `Vec<u32>` hash list every ~5 minutes even when incremental `ChangeInterests` already kept peers in sync.  ## Solution  Upgrade both periodic anti-entropy loops in `interest_heartbeat` to digest-first reconciliation behind a single fail-closed version gate (`ANTI_ENTROPY_DIGEST_MIN_VERSION = (0, 2, 168)`, `ANTI_ENTROPY_DIGEST_SHIPPED_IN = None`):  - **`NeighborHostingMessage`**:   - Append `HostingStateDigestRequest { digest: u64, count: u32 }` (variant 3, 16 wire bytes) and `HostingStateUnchanged` (variant 4, 4 wire bytes).   - Maintain `(xor_digest, count)` atomically under `my_contracts`'s shard guard via `my_contracts_digest: Mutex<(u64, usize)>` (no torn reads or count underflow) and on each `NeighborView` (marking views truncated over `MAX_ADVERTISED_CONTRACTS_PER_NEIGHBOR` so they fall back cleanly to `HostingStateRequest`).   - Capable peers with a warm, non-truncated view send `HostingStateDigestRequest`. Matching receivers reply with 4-byte `HostingStateUnchanged`; mismatches
+- **Issue #6521** (2026-12-02): **fix(telemetry): compute elapsed_ms from local monotonic start times**
+  *Symptoms*: Fixes #6514.  ## Summary  Telemetry `elapsed_ms` previously called `Transaction::elapsed()`, which subtracts the originator's ULID wall-clock timestamp from the local peer's wall clock. Whenever a remote peer's clock is skewed behind the local node (or the local clock jumps via NTP), relay telemetry reports multi-hour `elapsed_ms` values; whenever a remote peer's clock is ahead, `elapsed_ms` clamps to `0 ms`.  ## Changes  - Added a bounded two-generation `TxStartTimes` table on `LiveTransactionTracker` (`crates/core/src/ring/live_tx.rs`, 10-minute retention per generation, 16,384 entries per generation cap, first-sighting-wins).   - Read lookups (`tx_elapsed`) never insert or rotate so unsolicited responses with arbitrary transaction IDs cannot pollute or evict live entries.   - `remove_finished_transaction` deliberately preserves start timestamps until natural rotation so post-release terminal events (`ClientTerminal`, `PutSuccess`, `ConnectEvent::ResponseReceived`) still report accurate durations. - Added `Ring::record_tx_start` and `Ring::tx_elapsed_ms` (`crates/core/src/ring.rs`) using `self.time_source.now()` so both production (OS monotonic clock) and deterministic simulation (virtual tokio clock) measure true local elapsed time. - Replaced all 19 `Transaction::elapsed()` telemetry sites in `crates/core/src/tracing/register.rs` with `ring.tx_elapsed_ms(...)` and anchored start times on inbound/outbound request messages and request-level constructors (including before `o
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1771,1787 +1773,1409 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `64591569` (2026-11-28)
-**Commit Message**: fix: tighten config location and fdev xz bounds plus regression tests for #6422-#6426 (#6428)
+### Incident Patch 1: `20786ed7` (2026-12-02)
+**Commit Message**: fix(telemetry): compute elapsed_ms from local monotonic start times (#6521)
 
-**File**: `crates/core/src/bin/commands/update.rs` (modified, +245/-0)
+**File**: `crates/core/src/message.rs` (modified, +13/-0)
 ```diff
-@@ -6011,6 +6011,33 @@ done
-             "expected symlink rejection, got: {sym_err}"
-         );
- 
-+        // An archive containing a hardlink entry must also be rejected before extraction.
-+        let hardlink_archive = dir.path().join("freenet-hardlink.tar.gz");
-+        {
-+            let file = File::create(&hardlink_archive).expect("create hardlink archive");
-+            let enc = flate2::write::GzEncoder::new(file, flate2::Compression::default());
-+            let mut tar = tar::Builder::new(enc);
-+            let mut header = tar::Header::new_gnu();
-+            header.set_entry_type(tar::EntryType::Link);
-+            header.set_size(0);
-+            header.set_mode(0o755);
-+            header.set_cksum();
-+            tar.append_link(&mut header, "freenet", "/etc/passwd")
-+                .expect("append hardlink");
-+            tar.into_inner()
-+                .expect("finish tar")
-+                .finish()
-+                .expect("finish gzip");
-+        }
-+        let dest_hard = dir.path().join("extract-hardlink");
-+        fs::create_dir_all(&dest_hard).expect("mkdir");
-+        let hard_err = extract_binary(&hardlink_archive, &dest_hard, "freenet", Some(&expected))
-+            .expect_err("hardlink entry in release archive must be rejected");
-+        assert!(
-+            hard_err.to_string().contains("hardlink"),
-+            "expected hardlink rejection, got: {hard_err}"
-+        );
-+
-         // Non-zero exit from --version is rejected, but stays a transient error
-         // (not ReleaseVerificationError) so a transient failure does not gate.
-         let failing_stub = dir.path().join("freenet-fail");
-@@ -6148,4 +6175,222 @@ done
-             "macOS bundle binary path + version verification must run before spawning the detached updater"
-         );
+@@ -75,6 +75,19 @@ impl Transaction {
+         Self::update(ty.0, id, None)
      }
-+
-+    #[test]
-+    fn parse_reported_freenet_version_matches_real_freenet_version_output() {
-+        let pkg_ver = env!("CARGO_PKG_VERSION");
-+        let expected = Version::parse(pkg_ver).expect("CARGO_PKG_VERSION must be valid semver");
-+        let real_stdout = crate::format_version_output(
-+            pkg_ver,
-+            crate::build_info::GIT_COMMIT,
-+            crate::build_info::GIT_DIRTY,
-+            crate::build_info::BUILD_TIMESTAMP,
-+        );
-+        verify_version_output(&real_stdout, Some(&expected))
-+            .expect("verify_version_output must accept real freenet --version output");
-+
-+        let wrong = Version::new(expected.major, expected.minor, expected.patch + 1);
-+        let err = verify_version_output(&real_stdout, Some(&wrong))
-+            .expect_err("real freenet --version output must fail against a different target");
-+        assert!(is_release_verification_failure(&err));
+ 
++    /// Construct a transaction carrying a caller-chosen ULID millisecond
++    /// timestamp (simulating a remote peer whose wall clock is skewed ahead or
++    /// behind the local host).
++    #[cfg(test)]
++    pub(crate) fn new_with_timestamp_ms_for_test<T: TxType>(timestamp_ms: u64) -> Self {
++        let ty = <T as TxType>::tx_type_id();
++        let id = crate::config::GlobalSimulationTime::new_ulid();
++        const RANDOM_MASK: u128 = 0x0000_0000_0000_FFFF_FFFF_FFFF_FFFF_FFFF;
++        let shifted_ts = ((timestamp_ms as u128) & 0xFFFF_FFFF_FFFF) << 80;
++        let skewed = Ulid(shifted_ts | (id.0 & RANDOM_MASK));
++        Self::update(ty.0, skewed, None)
 +    }
 +
-+    #[test]
-+    fn ensure_regular_binary_in_root_handles_windows_and_non_file_layouts() {
-+        let dir = tempfile::tempdir().expect("tempdir");
-+        let exe_path = dir.path().join("freenet.exe");
-+        fs::write(&exe_path, b"MZ").expect("write stub exe");
-+        let resolved = ensure_regular_binary_in_root(dir.path(), &["freenet.exe"])
-+            .expect("regular freenet.exe must pass");
-+        assert_eq!(resolved, exe_path);
-+
-+        // A directory disguised as the target binary must be rejected as ReleaseVerificationError.
-+        let dir_as_bin = dir.path().join("fake-root");
-+        fs::create_dir_all(dir_as_bin.join("freenet.exe")).expect("mkdir fake exe");
-+        let err = ensure_regular_binary_in_root(&dir_as_bin, &["freenet.exe"])
-+            .expect_err("directory in place of binary must fail");
-+        assert!(is_release_verification_failure(&err));
-+
-+        #[cfg(not(target_os = "windows"))]
-+        {
-+            let zip_path = dir.path().join("freenet.zip");
-+            fs::write(&zip_path, b"PK\x03\x04").expect("write dummy zip");
-+            let dest = dir.path().join("zip-out");
-+            fs::create_dir_all(&dest).expect("mkdir");
-+            let zip_err = extract_binary(&zip_path, &dest, "freenet", None)
-+                .expect_err("zip extraction on non-Windows must return an error");
-+            assert!(
-+                zip_err
-+                    .to_string()
-+                    .contains("Zip extraction is only supported on Windows"),
-+                "unexpected zip error: {zip_err}"
-+            );
-+        }
-+    }
-+
-+    #[tokio::test]
-+    async fn download_and_install_binds_target_version_from_release_tag() {
-+        let meter = staged::ByteMeter::new(1024 * 1024);
-+        let cmd = UpdateCommand {
-+            check: false,
-+            force: false,
-+            quiet: true,
-+        };
-+
-+        // Equal and lower release tags must fail closed at the non-upgrade guard
-+        // before any asset lookup.
-+        for tag in ["v0.2.167", "v0.2.100"] {
-+            let release = Release {
-+                tag_name: tag.to_string(),
-+                assets: Vec::new(),
-+            };
-+            let err = cmd
-+                .downloa
+     /// Creates a child transaction with the specified type, linked to the parent
+     /// for atomicity tracking in composite operations.
+     pub(crate) fn new_child_of<T: TxType>(parent: &Transaction) -> Self {
 ```
 
-**File**: `crates/core/src/bin/freenet.rs` (modified, +20/-6)
+**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +7/-0)
 ```diff
-@@ -1956,15 +1956,29 @@ fn parse_listening_inode(contents: &str, port_hex: &str) -> Option<String> {
-     None
- }
+@@ -393,6 +393,10 @@ async fn drive_client_get_inner(
+     subscribe: bool,
+     blocking_subscribe: bool,
+ ) -> Result<DriverOutcome, OpError> {
++    // Anchor monotonic local start time on `client_tx` before any attempt mints
++    // a per-attempt wire tx so `GetEvent::ClientTerminal.elapsed_ms` always
++    // reflects the full client operation duration (#6514).
++    op_manager.ring.record_tx_start(client_tx);
+     let htl = op_manager.ring.max_hops_to_live;
  
-+/// Format the two-line stdout emitted by `freenet --version`.
-+pub(crate) fn format_version_output(
-+    version: &str,
-+    git_commit: &str,
-+    git_dirty: &str,
-+    build_timestamp: &str,
-+) -> String {
-+    format!(
-+        "Freenet version: {version} ({git_commit}{git_dirty})\nBuild timestamp: {build_timestamp}\n"
-+    )
+     // Pre-select initial target for the driver's retry state. Actual
+@@ -3458,6 +3462,9 @@ async fn drive_sub_op_get(
+     initial_target: Option<PeerKeyLocation>,
+     pinned_only: bool,
+ ) -> SubOpGetOutcome {
++    // Anchor monotonic local start time on `tx` before per-attempt wire txs are
++    // minted so sub-op `GetEvent::ClientTerminal.elapsed_ms` is accurate (#6514).
++    op_manager.ring.record_tx_start(tx);
+     let mut driver = sub_op_driver(op_manager, tx, instance_id, initial_target, pinned_only);
+ 
+     let (loop_result, streaming_assembly) = drive_get_with_assembly_retry(
+```
+
+**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +4/-0)
+```diff
+@@ -346,6 +346,10 @@ async fn drive_client_put_inner(
+     blocking_subscribe: bool,
+     mut inflight_put_guard: Option<crate::node::InflightPutGuard>,
+ ) -> Result<DriverOutcome, OpError> {
++    // Anchor monotonic local start time on `client_tx` before summary-first
++    // probing or per-attempt wire txs run so `PutSuccess` and `PutFailure`
++    // measure the full client PUT duration (#6514).
++    op_manager.ring.record_tx_start(client_tx);
+     let key = contract.key();
+ 
+     // Always send through send_and_await so process_message handles
+```
+
+**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +4/-0)
+```diff
+@@ -694,6 +694,10 @@ async fn drive_client_subscribe_inner(
+     is_renewal: bool,
+     first_hop: Option<PeerKeyLocation>,
+ ) -> Result<DriverOutcome, OpError> {
++    // Anchor monotonic local start time on `client_tx` at driver entry so
++    // `SubscribeSuccess`, `SubscribeNotFound`, and `SubscribeTimeout` measure
++    // the full client subscribe duration (#6514).
++    op_manager.ring.record_tx_start(client_tx);
+     // Decide: local-completion, give up, or send to the network.
+     // `prepare_initial_request` uses `client_tx` for its visited-peers
+     // bloom filter seed and telemetry; this is fine because the bloom
+```
+
+**File**: `crates/core/src/operations/update/op_ctx_task.rs` (modified, +1/-0)
+```diff
+@@ -176,6 +176,7 @@ async fn drive_client_update(
+     update_data: UpdateData<'static>,
+     related_contracts: RelatedContracts<'static>,
+ ) -> Result<DriverOutcome, OpError> {
++    op_manager.ring.record_tx_start(client_tx);
+     let sender_addr = op_manager.ring.connection_manager.peer_addr()?;
+ 
+     // Whether this client update is a pure DELTA — the only convergence-proving
+```
+
+**File**: `crates/core/src/ring.rs` (modified, +17/-0)
+```diff
+@@ -1421,6 +1421,23 @@ impl Ring {
+         most_keyward_among(my_distance, candidates)
+     }
+ 
++    /// Record the first local monotonic sighting of `tx` so telemetry
++    /// `elapsed_ms` reflects local elapsed duration rather than cross-peer ULID
++    /// wall-clock subtraction (#6514).
++    pub(crate) fn record_tx_start(&self, tx: Transaction) {
++        self.live_tx_tracker
++            .record_tx_start(tx, self.time_source.now());
++    }
++
++    /// Local monotonic milliseconds elapsed since `tx` was first seen on this
++    /// node, or `0` if `tx` was never recorded (for example a local-cache hit
++    /// or an unsolicited response).
++    pub(crate) fn tx_elapsed_ms(&self, tx: Transaction) -> u64 {
++        self.live_tx_tracker
++            .tx_elapsed(tx, self.time_source.now())
++            .map_or(0, |d| u64::try_from(d.as_millis()).unwrap_or(u64::MAX))
++    }
++
+     /// Check if a contract-directed CONNECT is currently in backoff.
+     fn is_in_contract_connect_backoff(&self, contract_key: &ContractKey) -> bool {
+         let backoff = self.contract_connect_backoff.lock();
+```
+
+**File**: `crates/core/src/ring/live_tx.rs` (modified, +289/-0)
+```diff
+@@ -1,7 +1,119 @@
+ use crate::message::Transaction;
+ use dashmap::{DashMap, DashSet};
++use parking_lot::Mutex;
++use std::collections::HashMap;
+ use std::net::SocketAddr;
+ use std::sync::Arc;
++use std::time::Duration;
++use tokio::time::Instant;
++
++/// Retention period for one generation of local transaction start timestamps.
++///
++/// Two generations are kept (`current` + `previous`), so an entry survives for
++/// at least 10 minutes and at most 20 minutes unless capacity rotation evicts
++/// it sooner. This exceeds `5 * OPERATION_TTL` (5 minutes) so every active
++/// operation and post-completion telemetry event retains its monotonic start
++/// timestamp.
++const TX_START_RETENTION: Duration = Duration::from_secs(600);
++
++/// Maximum number of transaction start timestamps stored in one generation.
++/// Total memory is bounded to at most `2 * MAX_TX_START_ENTRIES_PER_GEN`
++/// entries (~32,768 entries).
++const MAX_TX_START_ENTRIES_PER_GEN: usize = 16_384;
++
++/// Bounded two-generation map of `Transaction -> local monotonic Instant` used
++/// to compute telemetry `elapsed_ms` locally instead of subtracting remote ULID
++/// wall-clock timestamps (#6514).
++///
++/// Uses a single `parking_lot::Mutex` rather than `DashMap` because generation
++/// rotation (`current -> previous` + `rotated_at` update) must happen
++/// atomically across all keys in one critical section (see
++/// `.claude/rules/code-style.md` DashMap exception).
++struct TxStartTimes {
++    current: HashMap<Transaction, Instant>,
++    previous: HashMap<Transaction, Instant>,
++    rotated_at: Option<Instant>,
++    retention: Duration,
++    max_per_gen: usize,
 +}
 +
- fn run_node(config_args: ConfigArgs) -> anyhow::Result<()> {
-     if config_args.version {
--        println!(
--            "Freenet version: {} ({}{})",
--            config_args.current_version(),
--            build_info::GIT_COMMIT,
--            build_info::GIT_DIRTY
-+        print!(
-+            "{}",
-+            format_version_output(
-+                config_args.current_version(),
-+                build_info::GIT_COMMIT,
-+                build_info::GIT_DIRTY,
-+                build_info::BUILD_TIMESTAMP,
-+            )
-         );
--        println!("Build timestamp: {}", build_info::BUILD_TIMESTAMP);
-         return Ok(());
-     }
++impl TxStartTimes {
++    fn new(retention: Duration, max_per_gen: usize) -> Self {
++        Self {
++            current: HashMap::new(),
++            previous: HashMap::new(),
++            rotated_at: None,
++            retention,
++            max_per_gen,
++        }
++    }
++
++    fn expire_if_needed(&mut self, now: Instant) {
++        let Some(rotated) = self.rotated_at else {
++            self.rotated_at = Some(now);
++            return;
++        };
++        let elapsed = now.saturating_duration_since(rotated);
++        if elapsed >= self.retention.saturating_mul(2) {
++            // Replace with fresh empty maps so burst heap capacity is released.
++            self.current = HashMap::new();
++            self.previous = HashMap::new();
++            self.rotated_at = Some(now);
++        } else if elapsed >= self.retention {
++            self.previous = std::mem::take(&mut self.current);
++            self.rotated_at = Some(now);
++        }
++    }
++
++    /// Record the first local sighting of `tx`. Subsequent calls for an
++    /// already-tracked transaction are no-ops (first-sighting-wins) and never
++    /// rotate `previous`.
++    fn record_start(&mut self, tx: Transaction, now: Instant) {
++        if tx == *Transaction::NULL || self.max_per_gen == 0 {
++            return;
++        }
++        self.expire_if_needed(now);
++        if self.current.contains_key(&tx) || self.previous.contains_key(&tx) {
++            return;
++        }
++        if self.current.len() >= self.max_per_gen {
++            self.previous = std::mem::take(&mut self.current);
++            self.rotated_at = Some(now);
++        }
++        self.current.insert(tx, now);
++    }
++
++    /// Look up the local monotonic duration since `tx` was first recorded.
++    ///
++    /// Strictly read-only: misses never insert or rotate, so unsolicited
++    /// responses with random transaction IDs cannot pollute or evict active
++    /// start timestamps.
++    fn elapsed(&self, tx: Transaction, now: Instant) -> Option<Duration> {
++        if tx == *Transaction::NULL {
++            return None;
++        }
++        let rotated = self.rotated_at?;
++        let since_rotation = now.saturating_duration_since(rotated);
++        let max_age = self.retention.saturating_mul(2);
++        let start = if since_rotation >= max_age {
++            return None;
++        } else if since_rotation >= self.retention {
++            self.current.get(&tx)?
++        } else {
++            self.current.get(&tx).or_else(|| self.previous.get(&tx))?
++        };
++        let age = now.saturating_duration_since(*start);
++        if age >= max_age {
++            return None;
++        }
++        Some(age)
++    }
++
++    #[cfg(test)]
++    fn len(&self) -> usize {
++        self.current.len() + self.previous.len()
++    }
++}
  
+ /// Tracks live transactions per peer address.
+ ///
+@@ -38,6 +150,12 @@ pub struct LiveTransactionTracker {
+     /// leak, and tying cleanup to completion alone keeps the gauge race-free
+     /// under concurrent rebinds.
+     acquisition_txs: Arc<DashSet<Transaction>>,
++    /// Bounded two-generation local monotonic start timestamps per transaction,
++    /// used for telemetry `elapsed_ms` (#6514). Deliberately NOT cleared by
++    /// `remove_finished_transaction` so post-release terminal events (such as
++    /// `ClientTerminal`, `PutSuccess`, or `Conne
 ```
 
-**File**: `crates/core/src/node.rs` (modified, +132/-5)
+**File**: `crates/core/src/router/sim_e2e_tests.rs` (modified, +2/-2)
 ```diff
-@@ -847,11 +847,26 @@ impl NodeConfig {
-                     continue;
-                 }
-             };
--            gateway_addrs.push(address);
-             let peer_key_location = PeerKeyLocation::new(transport_pub_key, address);
--            let location = location
--                .map(Location::new)
--                .unwrap_or_else(|| Location::from_address(&address));
-+            let location = match location {
-+                Some(loc) => match Location::try_from(*loc) {
-+                    Ok(valid) => valid,
-+                    Err(error) => {
-+                        tracing::warn!(
-+                            address = %address,
-+                            location = %loc,
-+                            error = %error,
-+                            "Skipping gateway with invalid configured location"
-+                        );
-+                        skipped_reasons.push(format!(
-+                            "{address}: invalid configured gateway location {loc}: {error}"
-+                        ));
-+                        continue;
-+                    }
-+                },
-+                None => Location::from_address(&address),
-+            };
-+            gateway_addrs.push(address);
-             gateways.push(InitPeerNode::new(peer_key_location, location).with_native(*native));
-         }
-         // A gateway may run with no bootstrap peers (isolated gateways are a
-@@ -906,6 +921,16 @@ impl NodeConfig {
-         }
-         let connection_limit = config.network_api.connection_limit();
-         connection_limit.log();
-+        let location = config
-+            .location
-+            .map(Location::try_from)
-+            .transpose()
-+            .map_err(|e| {
-+                anyhow::anyhow!(
-+                    "invalid configured node location {:?} (expected a finite value in [0.0, 1.0]): {e}",
-+                    config.location
-+                )
-+            })?;
-         Ok(NodeConfig {
-             should_connect: true,
-             is_gateway: config.is_gateway,
-@@ -914,7 +939,7 @@ impl NodeConfig {
-             own_addr: config.peer_id.clone().map(|p| p.socket_addr()),
-             network_listener_ip: config.network_api.address,
-             network_listener_port: config.network_api.port,
--            location: config.location.map(Location::new),
-+            location,
-             config: Arc::new(config.clone()),
-             max_hops_to_live: None,
-             rnd_if_htl_above: None,
-@@ -17235,4 +17260,106 @@ mod tests {
+@@ -440,8 +440,8 @@ fn build_workload(
+ /// `GlobalSimulationTime` is a deterministic monotonic counter incremented once
+ /// per ULID generated: an ordering proxy, NOT a virtual-clock reading (its own
+ /// rustdoc says so). The returned latency IS virtual milliseconds: `elapsed_ms`
+-/// comes from `Transaction::elapsed`, which reads
+-/// `GlobalSimulationTime::read_time_ms`. The log's `datetime` field is
++/// comes from `Ring::tx_elapsed_ms`, which reads `ring.time_source.now()`
++/// (virtual tokio time under Turmoil). The log's `datetime` field is
+ /// `Utc::now()` and is deliberately not used anywhere here, so nothing in this
+ /// module depends on wall-clock time.
+ ///
+```
+
+---
+
+### Incident Patch 2: `2ae5b7d5` (2026-12-02)
+**Commit Message**: fix(connect): bound relay retries and dedup recently relayed txs (#6517)
+
+**File**: `crates/core/src/node.rs` (modified, +73/-25)
+```diff
+@@ -1656,28 +1656,62 @@ where
+             // joiner-side legacy state machine.
+             if let connect::ConnectMsg::Request { id, payload } = op {
+                 if let Some(upstream_addr) = source_addr {
+-                    if !op_manager.active_relay_connect_txs.contains(id) {
+-                        if let Err(err) = connect::op_ctx_task::start_relay_connect(
+-                            op_manager.clone(),
+-                            *id,
+-                            payload.clone(),
+-                            upstream_addr,
+-                        )
+-                        .await
+-                        {
+-                            tracing::error!(
++                    match op_manager.active_relay_connect_txs.get(id).map(|v| *v) {
++                        None => {
++                            if let Err(err) = connect::op_ctx_task::start_relay_connect(
++                                op_manager.clone(),
++                                *id,
++                                payload.clone(),
++                                upstream_addr,
++                            )
++                            .await
++                            {
++                                tracing::error!(
++                                    tx = %id,
++                                    %upstream_addr,
++                                    error = %err,
++                                    "CONNECT relay dispatch: start_relay_connect failed"
++                                );
++                            }
++                        }
++                        Some(active_upstream) if active_upstream == upstream_addr => {
++                            tracing::debug!(
+                                 tx = %id,
+                                 %upstream_addr,
+-                                error = %err,
+-                                "CONNECT relay dispatch: start_relay_connect failed"
++                                "CONNECT: duplicate Request from same upstream, relay driver already running"
+                             );
+                         }
+-                    } else {
+-                        tracing::debug!(
+-                            tx = %id,
+-                            %upstream_addr,
+-                            "CONNECT: duplicate Request, relay driver already running"
+-                        );
++                        Some(_active_upstream) => {
++                            // Distinct upstream (DFS sibling branch or active cycle):
++                            // the running driver serves `active_upstream` and will
++                            // never reply to `upstream_addr`, so reject immediately
++                            // instead of stalling the sibling until OPERATION_TTL (#6512).
++                            tracing::debug!(
++                                tx = %id,
++                                %upstream_addr,
++                                "CONNECT: Request from distinct upstream while relay driver active, rejecting"
++                            );
++                            let mut ctx = op_manager.op_ctx(*id);
++                            if let Err(err) = ctx
++                                .send_fire_and_forget(
++                                    upstream_addr,
++                                    NetMessage::V1(NetMessageV1::Connect(
++                                        connect::ConnectMsg::Rejected {
++                                            id: *id,
++                                            desired_location: payload.desired_location,
++                                        },
++                                    )),
++                                )
++                                .await
++                            {
++                                tracing::debug!(
++                                    tx = %id,
++                                    %upstream_addr,
++                                    error = %err,
++                                    "CONNECT: failed to send Rejected to distinct upstream"
++                                );
++                            }
++                        }
+                     }
+                 } else {
+                     tracing::debug!(
+@@ -12238,24 +12272,38 @@ mod tests {
              );
          }
-     }
-+
-+    mod configured_location_validation {
-+        use super::*;
-+        use crate::config::{Address, GatewayConfig};
-+        use crate::contract::OperationMode;
-+
-+        #[tokio::test]
-+        async fn node_config_rejects_invalid_configured_node_location_at_startup() {
-+            for bad in [1.5, -0.1, f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
-+                let temp_dir = tempfile::tempdir().expect("tempdir");
-+                let mut config =
-+                    crate::config::event_log_test_args(temp_dir.path(), OperationMode::Network)
-+                        .build()
-+                        .await
-+                        .expect("build Config");
-+                config.is_gateway = true;
-+                config.gateways.clear();
-+                config.location = Some(bad);
-+
-+                let err = NodeConfig::new(config)
-+                    .await
-+                    .expect_err("invalid configured node location must fail startup");
-+                assert!(
-+                    err.to_string().contains("invalid configured node location"),
-+                    "unexpected error for {bad}: {err:#}"
-+                );
-+            }
-+
-+            let temp_dir = tempfile::tempdir().expect("tempdir");
-+            let mut config =
-+                crate::config::event_log_test_args(temp_dir.path(), OperationMode::Network)
-+                    .build()
-+                    .await
-+                    .expect("build Config");
-+            config.is_gateway = true;
-+            config.gateways.clear();
-+            config.location = Some(0.5);
-+
-+            let node_config = NodeConfig::new(config)
-+                .await
-+                .expect("valid configured node location must succeed");
-+            assert_eq!(node_config.location, Some(Location::new(0.5)));
-+        }
-+
-+        #[tokio::test]
-+        async fn node_config_skips_remote_gateway_with_invalid_configured_location() {
-+            let temp_dir = tempfile::tempdir().expect("tempdir");
-+            let dir = temp_dir.path();
-+            let mut config = crate::config::event_log_test_args(dir, OperationMode::Network)
-+                .build()
-+                .await
-+                .expect("build Config");
-+            config.is_gateway = false;
-+            let key_path = dir.join("bad_loc_gw.pub");
-+            std::fs::write(&key_path, hex::encode([9u8; 32])).expect("write pubkey");
-+            config.gateways = vec
+ 
+-        /// Relay dispatch must also check `!active_relay_connect_txs.contains(id)`
+-        /// to avoid re-spawning a driver while a previous one is still running
+-        /// (e.g. duplicate Request retransmission while the driver is mid-
+-        /// handle_request).
++        /// Relay dispatch must check `active_relay_connect_txs` before
++        /// spawning a driver: same-upstream retransmits drop silently while
++        /// distinct-upstream sibling branches receive an immediate `Rejected`
++        /// instead of stalling until `OPERATION_TTL` (#6512).
+         #[test]
+         fn connect_relay_dispatch_guarded_by_active_relay_set() {
+             let window = connect_branch_window()
 ```
 
-**File**: `crates/core/src/ring/location.rs` (modified, +127/-0)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/dispatch.rs` (modified, +52/-1)
 ```diff
-@@ -162,6 +162,15 @@ impl Display for Location {
-     }
- }
- 
-+/// Approximate equality using `f64::EPSILON` tolerance for legacy callers and
-+/// arithmetic comparisons.
-+///
-+/// Note on `Eq`/`Ord`/`Hash` consistency: `Ord` and `Hash` use canonical exact
-+/// IEEE-754 bits (with `-0.0` normalized to `+0.0`), so `BTreeMap`/`BTreeSet`
-+/// (`Ord`) is completely self-consistent and `a.cmp(&b) == Ordering::Equal`
-+/// implies both `a == b` and equal hashes. However, values differing by less
-+/// than `f64::EPSILON` compare equal under `PartialEq` while hashing
-+/// differently, so `HashMap`/`HashSet` lookups require bit-identical keys.
- impl PartialEq for Location {
-     fn eq(&self, other: &Self) -> bool {
-         (self.0 - other.0).abs() < f64::EPSILON
-@@ -1096,4 +1105,122 @@ mod test {
-         }
-         assert_eq!(Distance(-0.0).cmp(&Distance(0.0)), Ordering::Equal);
-     }
-+
-+    #[test]
-+    fn location_property_roundtrip_for_arithmetic_and_derived_locations() {
-+        use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
-+
-+        let assert_roundtrip = |loc: Location, label: &str| {
-+            let v = loc.as_f64();
-+            let validated = Location::try_from(v)
-+                .unwrap_or_else(|e| panic!("{label}: Location::try_from({v}) failed: {e}"));
-+            let encoded = bincode::serialize(&loc).expect("bincode serialize");
-+            let decoded: Location = bincode::deserialize(&encoded)
-+                .unwrap_or_else(|e| panic!("{label}: bincode deserialize({v}) failed: {e}"));
-+            assert_eq!(
-+                decoded.as_f64().to_bits(),
-+                validated.as_f64().to_bits(),
-+                "{label}: bincode round-trip mismatch for {v}"
-+            );
-+
-+            let json = serde_json::to_string(&loc).expect("json serialize");
-+            let json_decoded: Location = serde_json::from_str(&json)
-+                .unwrap_or_else(|e| panic!("{label}: json deserialize({json}) failed: {e}"));
-+            assert!(
-+                json_decoded.as_f64().is_finite() && (0.0..=1.0).contains(&json_decoded.as_f64()),
-+                "{label}: json round-trip out of range for {v}"
-+            );
-+        };
-+
-+        // 1. IPv4, loopback, IPv6, and IPv4-mapped IPv6 derived locations.
-+        for i in 0u32..2_000 {
-+            let a = ((i.wrapping_mul(2654435761)) >> 24) as u8;
-+            let b = ((i.wrapping_mul(2246822519)) >> 16) as u8;
-+            let c = ((i.wrapping_mul(3266489917)) >> 8) as u8;
-+            let port = (i as u16).wrapping_mul(37).saturating_add(1024);
-+
-+            let v4 = SocketAddr::new(IpAddr::V4(Ipv4Addr::new(a, b, c, 1)), port);
-+            assert_roundtrip(Location::from_address(&v4), "ipv4");
-+
-+            let loopback = SocketAddr::new(IpAddr::V4(Ipv4Addr::new(127, 0, 0, 1)), port);
-+            assert_roundtrip(Location::from_address(&loopback), "loopback-v4");
-+
-+            let mapped =
-+                SocketAddr::new(IpAddr::V6(Ipv4Addr::new(a, b, c, 1).to_ipv6_mapped()), port);
-+            assert_roundtrip(Location::from_address(&mapped), "ipv4-mapped-v6");
-+
-+            let v6 = SocketAddr::new(
-+                IpAddr::V6(Ipv6Addr::new(
-+                    u16::from_be_bytes([a, b]),
-+                    u16::from_be_bytes([b, c]),
-+                    u16::from_be_bytes([c, a]),
-+                    0,
-+                    0,
-+                    0,
-+                    0,
-+                    1,
-+                )),
-+                port,
-+            );
-+            assert_roundtrip(Location::from_address(&v6), "ipv6");
-+        }
-+
-+        // 2. Contract-key derived locations.
-+        for i in 0u32..1_000 {
-+            let mut key_bytes = [0u8; 32];
-+            for (j, slot) in key_bytes.iter_mut().enumerate() {
-+                *slot = (i.wrapping_mul(31).wrapping_add(j as u32 * 17)) as u8;
-+            }
-+            assert_roundtrip(Location::from_contract_key(&key_bytes), "contract-key");
-+        }
-+
-+        // 3. Arithmetic-derived locations (`new_rounded` and rational fractions).
-+        for n in -200i32..=200 {
-+            let raw = (n as f64) * 0.137;
-+            assert_roundtrip(Location::new_rounded(raw), "new_rounded");
-+        }
-+        for n in 0u64..=1_000 {
-+            assert_roundtrip(Location::new(n as f64 / 1_000.0), "rational");
-+        }
-+    }
-+
-+    #[test]
-+    fn location_eq_ord_hash_consistency_and_documented_epsilon_gap() {
-+        use std::cmp::Ordering;
-+        use std::collections::hash_map::DefaultHasher;
-+
-+        let hash_of = |loc: Location| -> u64 {
-+            let mut h = DefaultHasher::new();
-+            loc.hash(&mut h);
-+            h.finish()
-+        };
-+
-+        // For any pair with `a.cmp(&b) == Equal`, both `Hash` and `PartialEq` agree.
-+        let sample = [
-+            Location(-0.0),
-+            Location(0.0),
-+            Location(f64::MIN_POSITIVE),
-+            Location(0.25),
-+            Location(0.5),
-+            Location(0.75),
-+  
-```
-
-**File**: `crates/core/src/server.rs` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ use crate::{
-     wasm_runtime::UserSecretContext,
- };
- 
--pub use app_packaging::WebApp;
-+pub use app_packaging::{MAX_XZ_DECODER_MEM_BYTES, WebApp};
- 
- // Export types needed for integration testing
- pub use client_api::{OriginContract, OriginContractMap};
-```
-
-**File**: `crates/core/src/server/app_packaging.rs` (modified, +1/-1)
-```diff
-@@ -144,7 +144,7 @@ const MAX_DECOMPRESSED_STREAM_BYTES: u64 =
- /// dictionary (~65 MiB total decoder memory); 96 MiB admits every standard
- /// preset with headroom while rejecting streams that request gigabytes of
- /// dictionary memory from a few dozen bytes of input.
--const MAX_XZ_DECODER_MEM_BYTES: u64 = 96 * 1024 * 1024;
-+pub const MAX_XZ_DECODER_MEM_BYTES: u64 = 96 * 1024 * 1024;
- 
- /// A reader that fails (rather than reporting a clean EOF) once more than
- /// `remaining` bytes have been read.
-```
-
-**File**: `crates/core/src/wasm_runtime/delegate/execution.rs` (modified, +126/-0)
-```diff
-@@ -918,6 +918,132 @@ mod bound_tests {
-         }
-     }
- 
-+    fn forge_delegate_context(len: usize) -> DelegateContext {
-+        let raw = bincode::serialize(&vec![0x5Au8; len]).expect("serialize raw vec");
-+        bincode::deserialize(&raw).expect("deserialize forged DelegateContext")
-+    }
-+
-+    #[test]
-+    fn decode_delegate_result_checks_every_outbound_variant_at_max_size() {
-+        use freenet_stdlib::prelude::{
-+            ApplicationMessage, ClientResponse, CodeHash, ContractCode, ContractContainer,
-+            ContractInstanceId, ContractWasmAPIVersion, DelegateMessage, GetContractRequest,
-+            Parameters, PutContractRequest, RelatedContracts, SubscribeContractRequest,
-+            UnsubscribeContractRequest, UpdateContractRequest, UpdateData, UserInputRequest,
-+            WrappedContract, WrappedState,
-+        };
-+
-+        let contract_id = ContractInstanceId::new([0x11; 32]);
-+        let contract = ContractContainer::from(ContractWasmAPIVersion::V1(WrappedContract::new(
-+            std::sync::Arc::new(ContractCode::from(b"wasm".to_vec())),
-+            Parameters::from(Vec::new()),
-+        )));
-+        let sender = DelegateKey::new([1u8; 32], CodeHash::from_code(b"sender"));
-+        let target = DelegateKey::new([2u8; 32], CodeHash::from_code(b"target"));
-+
-+        let build_variants = |len: usize| -> Vec<(&'static str, OutboundDelegateMsg)> {
-+            let ctx = || forge_delegate_context(len);
-+            let mut app_msg = ApplicationMessage::new(b"hi".to_vec());
-+            app_msg.context = ctx();
-+            let mut dm = DelegateMessage::new(target.clone(), sender.clone(), b"body".to_vec());
-+            dm.context = ctx();
-+            vec![
-+                (
-+                    "ApplicationMessage",
-+                    OutboundDelegateMsg::ApplicationMessage(app_msg),
-+                ),
-+                ("ContextUpdated", OutboundDelegateMsg::ContextUpdated(ctx())),
-+                (
-+                    "GetContractRequest",
-+                    OutboundDelegateMsg::GetContractRequest(GetContractRequest {
-+                        contract_id,
-+                        context: ctx(),
-+                        processed: false,
-+                    }),
-+                ),
-+                (
-+                    "PutContractRequest",
-+                    OutboundDelegateMsg::PutContractRequest(PutContractRequest {
-+                        contract: contract.clone(),
-+                        state: WrappedState::new(b"s".to_vec()),
-+                        related_contracts: RelatedContracts::default(),
-+                        context: ctx(),
-+                        processed: false,
-+                    }),
-+                ),
-+                (
-+                    "UpdateContractRequest",
-+                    OutboundDelegateMsg::UpdateContractRequest(UpdateContractRequest {
-+                        contract_id,
-+                        update: UpdateData::State(freenet_stdlib::prelude::State::from(
-+                            b"u".to_vec(),
-+                        )),
-+                        context: ctx(),
-+                        processed: false,
-+                    }),
-+                ),
-+                (
-+                    "SubscribeContractRequest",
-+                    OutboundDelegateMsg::SubscribeContractRequest(SubscribeContractRequest {
-+                        contract_id,
-+                        context: ctx(),
-+                        processed: false,
-+                    }),
-+                ),
-+                (
-+                    "UnsubscribeContractRequest",
-+                    OutboundDelegateMsg::UnsubscribeContractRequest(UnsubscribeContractRequest {
-+                        contract_id,
-+                        context: ctx(),
-+                        processed: false,
-+                    }),
-+                ),
-+                (
-+                    "SendDelegateMessage",
-+                    OutboundDelegateMsg::SendDelegateMessage(dm),
-+                ),
-+            ]
-+        };
-+
-+        for (name, msg) in build_variants(DelegateContext::MAX_SIZE - 1) {
-+            let encoded = bincode::serialize(&Ok::<_, DelegateError>(vec![msg]))
-+                .expect("serialize ok variant");
-+            let decoded = decode_delegate_result(&encoded)
-+                .unwrap_or_else(|e| panic!("{name} at MAX_SIZE - 1 must decode, got: {e}"));
-+            assert_eq!(decoded.len(), 1);
-+            assert_eq!(
-+                outbound_context_len(&decoded[0]),
-+                DelegateContext::MAX_SIZE - 1
-+            );
-+        }
-+
-+        for (name, msg) in build_variants(DelegateContext::MAX_SIZE) {
-+            let encoded = bincode::serialize(&Ok::<_, DelegateError>(vec![msg]))
-+                .expect("serialize oversize variant");
-+            let Err(err) = decode_delegate_result(&encoded) else {
-+                panic!("{name} at MAX_SIZE must be rejected");
-+            };
-+            assert!(
-+      
-```
-
-**File**: `crates/core/src/wasm_runtime/delegate/interface.rs` (modified, +53/-12)
-```diff
-@@ -143,21 +143,11 @@ impl DelegateRuntimeInterface for Runtime {
-                         processed,
-                         ..
-                     }) => {
--                        if context.len() >= DelegateContext::MAX_SIZE {
--                            tracing::warn!(
--                                delegate_key = %delegate_key,
--                                bytes = context.len(),
--                                max = DelegateContext::MAX_SIZE,
--                                "Delegate context met or exceeded DelegateContext::MAX_SIZE \
--                                 between batch messages; clearing context"
--                            );
--                            context.clear();
--                        }
--                        // clone kept: delegates read message-level context
-+                        let msg_ctx = bounded_context_for_message(delegate_key, &mut context);
-                         let app_msg = InboundDelegateMsg::ApplicationMessage(
-                             ApplicationMessage::new(payload)
-                                 .processed(processed)
--                                .with_context(DelegateContext::new(context.clone())),
-+                                .with_context(msg_ctx),
-                         );
- 
-                         let (outbound, updated_context) = self.exec_inbound_with_env(
-@@ -391,3 +381,54 @@ impl DelegateRuntimeInterface for Runtime {
-         Ok(())
+@@ -269,7 +269,15 @@ impl P2pConnManager {
+                         // disconnects — a known limitation documented in
+                         // `LiveTransactionTracker::add_transaction`'s rustdoc.
+                         let tx = *msg.id();
+-                        if state.pending_op_results.contains_key(&tx) {
++                        // Do not register unrelated peers receiving a
++                        // fire-and-forget `ConnectMsg::Rejected` in
++                        // `live_tx_tracker`: we never await a reply from them,
++                        // and registering them would let their disconnect
++                        // orphan a live client CONNECT or active relay driver
++                        // sharing `tx` (#6512).
++                        if should_track_live_tx_for_outbound(&msg)
++                            && state.pending_op_results.contains_key(&tx)
++                        {
+                             self.bridge
+                                 .op_manager
+                                 .ring
+@@ -514,3 +522,46 @@ pub(super) fn install_pending_op_callback(
+         );
      }
  }
 +
-+/// Build a bounded `DelegateContext` for an inbound batch message.
++/// Whether an outbound message sent to `target_addr` should register
++/// `(target_addr, tx)` in `live_tx_tracker` when `pending_op_results` holds a
++/// live waiter for `tx`.
 +///
-+/// Clears `context` if it met or exceeded `DelegateContext::MAX_SIZE` so
-+/// `DelegateContext::new` cannot panic between batch messages.
-+fn bounded_context_for_message(
-+    delegate_key: &DelegateKey,
-+    context: &mut Vec<u8>,
-+) -> DelegateContext {
-+    if context.len() >= DelegateContext::MAX_SIZE {
-+        tracing::warn!(
-+            delegate_key = %delegate_key,
-+            bytes = context.len(),
-+            max = DelegateContext::MAX_SIZE,
-+            "Delegate context met or exceeded DelegateContext::MAX_SIZE \
-+             between batch messages; clearing context"
-+        );
-+        context.clear();
-+    }
-+    // clone kept: delegates read message-level context
-+    DelegateContext::new(context.clone())
++/// `ConnectMsg::Rejected` is a fire-and-forget upstream refusal that never
++/// awaits a reply from `target_addr`; registering it would let an unrelated
++/// sibling branch or reflecting peer's disconnect orphan a live client CONNECT
++/// or active relay driver (#6512).
++fn should_track_live_tx_for_outbound(msg: &NetMessage) -> bool {
++    !matches!(
++        msg,
++        NetMessage::V1(NetMessageV1::Connect(
++            crate::operations::connect::ConnectMsg::Rejected { .. }
++        ))
++    )
 +}
 +
 +#[cfg(test)]
-+mod batch_context_guard_tests {
++mod tests {
 +    use super::*;
-+    use freenet_stdlib::prelude::CodeHash;
++    use crate::dev_tool::Location;
++    use crate::operations::connect::ConnectMsg;
 +
 +    #[test]
-+    fn bounded_context_for_message_clears_at_and_above_max_size_without_panicking() {
-+        let key = DelegateKey::new([0x44; 32], CodeHash::from_code(b"batch-guard-test"));
++    fn connect_rejected_outbound_does_not_track_live_tx() {
++        let tx = Transaction::new::<ConnectMsg>();
++        let rejected = NetMessage::V1(NetMessageV1::Connect(ConnectMsg::Rejected {
++            id: tx,
++            desired_location: Location::new(0.5),
++        }));
++        assert!(
++            !should_track_live_tx_for_outbound(&rejected),
++            "ConnectMsg::Rejected must not register target in live_tx_tracker (#6512)"
++        );
 +
-+        let mut ok_buf = vec![0x11; DelegateContext::MAX_SIZE - 1];
-+        let ok_ctx = bounded_context_for_message(&key, &mut ok_buf);
-+        assert_eq!(ok_ctx.as_ref().len(), DelegateContext::MAX_SIZE - 1);
-+        assert_eq!(ok_buf.len(), DelegateContext::MAX_SIZE - 1);
-+
-+        for bad_len in [DelegateContext::MAX_SIZE, DelegateContext::MAX_SIZE + 1] {
-+            let mut bad_buf = vec![0x22; bad_len];
-+            let ctx = bounded_context_for_message(&key, &mut bad_buf);
-+            assert!(
-+                ctx.as_ref().is_empty(),
-+                "oversize context ({bad_len}) must yield empty DelegateContext"
-+            );
-+            assert!(
-+                bad_buf.is_empty(),
-+                "oversize context ({bad_len}) must be cleared in place"
-+            );
-+        }
++        let connect_failed = NetMessage::V1(NetMessageV1::Connect(ConnectMsg::ConnectFailed {
++            id: tx,
++            failed_acceptor_addr: "127.0.0.1:9000".parse().unwrap(),
++        }));
++        assert!(should_track_live_tx_for_outbound(&connect_failed));
 +    }
 +}
 ```
 
----
-
-### Incident Patch 2: `2cc834f5` (2026-11-28)
-**Commit Message**: fix: require a reply's contract key to match the request's (#6432)
-
-**File**: `crates/core/src/lib.rs` (modified, +3/-0)
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +21/-11)
 ```diff
-@@ -290,6 +290,9 @@ pub mod dev_tool {
-     // Silent loss of a node's inline UPDATE legs for one contract (#6143).
-     #[cfg(any(test, feature = "testing"))]
-     pub use crate::operations::update::inline_leg_fault_injection::seam as inline_leg_fault_injection;
-+    // A neighbour that answers with a different contract key than requested.
-+    #[cfg(any(test, feature = "testing"))]
-+    pub use crate::operations::reply_key_fault_injection::seam as reply_key_fault_injection;
-     // Per-contract record of the summary-mismatch heal path (#6143).
-     #[cfg(any(test, feature = "testing"))]
-     pub use crate::node::stale_peer_heal_observations;
+@@ -410,15 +410,17 @@ pub(crate) struct OpManager {
+     /// the client driver owns cross-peer retry. Rejects duplicate
+     /// inbound `SubscribeMsg::Request`.
+     pub(crate) active_relay_subscribe_txs: Arc<DashSet<Transaction>>,
+-    /// Same role as `active_relay_get_txs` but for CONNECT relay.
+-    /// Rejects duplicate inbound `ConnectMsg::Request` — prevents
+-    /// bloom-filter rekey re-entries and uphill-retry false-positive
+-    /// retransmissions from spawning
+-    /// redundant drivers. The driver covers the Request→Response
+-    /// forward path; Rejected within-relay retries and ConnectFailed
+-    /// downstream propagation stay on legacy `process_message`, gated
+-    /// by the dedup set's absence on those branches.
+-    pub(crate) active_relay_connect_txs: Arc<DashSet<Transaction>>,
++    /// In-flight CONNECT relay drivers keyed by transaction ID, storing the
++    /// `upstream_addr` each active driver is serving. Same-upstream duplicates
++    /// are dropped silently while distinct-upstream sibling branches receive an
++    /// immediate `Rejected` instead of stalling until `OPERATION_TTL` (#6512).
++    pub(crate) active_relay_connect_txs: Arc<DashMap<Transaction, SocketAddr>>,
++    /// CONNECT transactions this node has already relayed, remembered past the
++    /// driver's lifetime so DFS backtracking branches that reach an already
++    /// exhausted relay reject immediately instead of spawning a new relay
++    /// driver and re-exploring the neighbor table (#6512).
++    pub(crate) recent_relay_connect_requests:
++        Arc<crate::operations::update::recent_requests::RecentRelayedRequests>,
+     /// Count of client-originated operation drivers currently running.
+     /// Bumped by `ClientOpGuard::new` (held inside each `run_client_*`
+     /// task) and decremented when the guard is dropped. Read by the
+@@ -510,6 +512,7 @@ impl Clone for OpManager {
+             related_fetches: self.related_fetches.clone(),
+             active_relay_subscribe_txs: self.active_relay_subscribe_txs.clone(),
+             active_relay_connect_txs: self.active_relay_connect_txs.clone(),
++            recent_relay_connect_requests: self.recent_relay_connect_requests.clone(),
+             inflight_client_ops: self.inflight_client_ops.clone(),
+             inflight_client_op_deadlines: self.inflight_client_op_deadlines.clone(),
+             shutting_down: self.shutting_down.clone(),
+@@ -857,7 +860,8 @@ impl OpManager {
+         let active_relay_update_txs: Arc<DashSet<Transaction>> = Arc::new(DashSet::new());
+         let active_relay_put_txs: Arc<DashSet<Transaction>> = Arc::new(DashSet::new());
+         let active_relay_subscribe_txs: Arc<DashSet<Transaction>> = Arc::new(DashSet::new());
+-        let active_relay_connect_txs: Arc<DashSet<Transaction>> = Arc::new(DashSet::new());
++        let active_relay_connect_txs: Arc<DashMap<Transaction, SocketAddr>> =
++            Arc::new(DashMap::new());
+ 
+         // Verify-soon checks of this node's own originated UPDATEs (#6143).
+         // Started here so every node builder gets it; the task reaches the
+@@ -1061,6 +1065,12 @@ impl OpManager {
+             related_fetches: Arc::new(crate::contract::related_fetch::RelatedFetches::default()),
+             active_relay_subscribe_txs,
+             active_relay_connect_txs,
++            recent_relay_connect_requests: Arc::new(
++                crate::operations::update::recent_requests::RecentRelayedRequests::with_limits(
++                    crate::operations::connect::CONNECT_RECENT_TX_RETENTION,
++                    crate::operations::connect::CONNECT_RECENT_TX_GENERATION_CAP,
++                ),
++            ),
+             inflight_client_ops: Arc::new(AtomicUsize::new(0)),
+             inflight_client_op_deadlines: Arc::new(ClientOpDeadlines::default()),
+             shutting_down: Arc::new(AtomicBool::new(false)),
+@@ -3162,7 +3172,7 @@ async fn garbage_cleanup_task(
+     active_relay_update_txs: Arc<DashSet<Transaction>>,
+     active_relay_put_txs: Arc<DashSet<Transaction>>,
+     active_relay_subscribe_txs: Arc<DashSet<Transaction>>,
+-    active_relay_connect_txs: Arc<DashSet<Transaction>>,
++    active_relay_connect_txs: Arc<DashMap<Transaction, SocketAddr>>,
+ ) {
+     const CLEANUP_INTERVAL: Duration = Duration::from_secs(5);
+     /// How often to clean up stale contract_waiters entries (every N ticks).
 ```
 
-**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +8/-0)
+**File**: `crates/core/src/operations/connect.rs` (modified, +539/-20)
 ```diff
-@@ -2030,6 +2030,14 @@ impl P2pConnManager {
-                                 .await?;
-                         }
-                         ConnEvent::OutboundMessageWithTarget { target_addr, msg } => {
-+                            // Test seam: every outbound message (bridge sends and
-+                            // op-driver sends alike) passes here. Identity in
-+                            // release builds.
-+                            let msg = crate::operations::reply_key_fault_injection::outbound(
-+                                &ctx.bridge.op_manager,
-+                                target_addr,
-+                                msg,
-+                            );
-                             // This variant uses an explicit target address from P2pBridge::send(),
-                             // which is critical for NAT scenarios where the address in the message
-                             // differs from the actual transport address we should send to.
-```
-
-**File**: `crates/core/src/operations.rs` (modified, +26/-0)
-```diff
-@@ -24,6 +24,9 @@ pub(crate) mod op_ctx;
- pub(crate) mod orphan_streams;
- pub(crate) mod put;
- pub(crate) mod relay_admission;
-+pub(crate) mod reply_key_fault_injection;
-+#[cfg(all(test, feature = "simulation_tests"))]
-+mod reply_key_sim_e2e_tests;
- pub(crate) mod route_attempt;
- pub(crate) mod stream_progress;
- pub(crate) mod subscribe;
-@@ -1060,6 +1063,29 @@ pub(crate) fn record_relay_route_event(
-     );
+@@ -317,6 +317,31 @@ impl fmt::Display for ConnectMsg {
+ /// 8 candidates give P(at least one success) ≈ 1 - 0.84^8 ≈ 72%.
+ pub(crate) const DEFAULT_UPHILL_BUDGET: u8 = 8;
+ 
++/// Maximum number of retries a single relay may attempt after receiving
++/// downstream `ConnectMsg::Rejected` for one CONNECT transaction (1 initial
++/// forward + up to 2 retries = 3 forwards). Bounds DFS branching factor per
++/// relay so dead-end joiner transactions cannot explode combinatorially across
++/// the ring (#6512).
++pub(crate) const MAX_RELAY_REJECT_RETRIES: usize = 2;
++
++/// Maximum number of re-routes a single relay may attempt after receiving
++/// `ConnectMsg::ConnectFailed` (hole-punch failure) for one CONNECT
++/// transaction. Kept separate from [`MAX_RELAY_REJECT_RETRIES`] so synchronous
++/// rejections cannot starve NAT hole-punch recovery, which is already
++/// naturally paced by the joiner's dial timeouts.
++pub(crate) const MAX_RELAY_CONNECT_FAILED_RETRIES: usize = DEFAULT_UPHILL_BUDGET as usize;
++
++/// Minimum retention window for remembering recently relayed CONNECT
++/// transaction IDs (`OpManager::recent_relay_connect_requests`). Matches
++/// `OPERATION_TTL` (60 s); entries live 1 to 2 generations (60 to 120 s) so
++/// late DFS sibling branches never re-enter an already-exhausted relay (#6512).
++pub(crate) const CONNECT_RECENT_TX_RETENTION: Duration = Duration::from_secs(60);
++
++/// Maximum transaction IDs per generation in `recent_relay_connect_requests`.
++/// Two generations hold at most 32,768 `Transaction` IDs (~3.2 MiB with hash
++/// table overhead), covering bursts far above normal fleet CONNECT rates.
++pub(crate) const CONNECT_RECENT_TX_GENERATION_CAP: usize = 16_384;
++
+ /// Two-message request payload.
+ #[derive(Debug, Clone, Serialize, Deserialize)]
+ pub(crate) struct ConnectRequest {
+@@ -403,6 +428,14 @@ pub(crate) struct RelayState {
+     /// Prevents false "uphill route timed out" logging in GC, and preserves
+     /// `forwarded_to` for ConnectFailed downstream propagation.
+     pub response_forwarded: bool,
++    /// Number of downstream `Rejected` replies already handled by this relay
++    /// for this transaction. Capped at [`MAX_RELAY_REJECT_RETRIES`] (#6512).
++    pub reject_retries: usize,
++    /// Number of downstream `ConnectFailed` re-routes already handled by this
++    /// relay for this transaction. Capped separately at
++    /// [`MAX_RELAY_CONNECT_FAILED_RETRIES`] so hole-punch recovery is not
++    /// starved by synchronous rejections (#6512).
++    pub connect_failed_retries: usize,
  }
  
-+/// Label `next_hop` a failure for answering with a reply that names another
-+/// contract than the one requested, as a relay that forwarded the request.
-+/// Router-only, like [`record_relay_route_event`], and counted under
-+/// `AttemptFailure::WrongReply` for `op_type`.
-+pub(crate) fn record_relay_wrong_reply(
-+    op_manager: &OpManager,
-+    next_hop: PeerKeyLocation,
-+    contract_location: Location,
-+    op_type: crate::node::network_status::OpType,
-+) {
-+    count_relay_route_event(op_type);
-+    op_manager.ring.record_route_failure(
-+        crate::router::RouteEvent {
-+            peer: next_hop,
-+            contract_location,
-+            outcome: crate::router::RouteOutcome::Failure,
-+            op_type: Some(op_type),
-+        },
-+        route_attempt::AttemptFailure::WrongReply,
-+        crate::router::dataset::RouteSource::Relay,
-+    );
-+}
-+
- /// Advance the per-op-type `RELAY_*_ROUTE_EVENT_COUNT` test hook. A no-op in
- /// production builds. Shared by [`record_relay_route_event`] and the relay-side
- /// [`route_attempt::RouteAttemptRecorder`], so relay successes and relay
+ /// Abstractions required to evaluate an inbound connect request at an
+@@ -488,16 +521,18 @@ pub(crate) struct AcceptOutcome {
+     pub native_admission: Option<native::SetupTicket>,
+ }
+ 
+-/// Why a relay at terminus could not accept and rejected the request.
++/// Why a relay could not accept/forward and rejected the request.
+ ///
+-/// Three diagnostically different conditions that must stay distinguishable
++/// Four diagnostically different conditions that must stay distinguishable
+ /// downstream: [`NoUphillPeers`](Self::NoUphillPeers) is a
+ /// topology/connectivity condition (nothing unvisited left to route to),
+ /// [`UphillBudgetExhausted`](Self::UphillBudgetExhausted) is the
+-/// amplification bound working as designed, and
++/// amplification bound working as designed,
+ /// [`TtlExhausted`](Self::TtlExhausted) is the request running out of network
+-/// reach. The latter two have different remedies, which is why they are
+-/// separate variants rather than one.
++/// reach, and [`RetryLimitReached`](Self::RetryLimitReached) is the per-relay
++/// backtracking retry cap bounding DFS fan-out (#6512). The budget and TTL
++/// bounds have different remedies, which is why they are separate variants
++/// rather than one.
+ ///
+ /// Carried *inside* [`RelayActions::rejected`] rather than as a second field
+ /// beside a bool, so that a call site cannot consume the fact of a rejection
+@@ -518,6 +553,10 @@ pub(crate) enum RejectReason {
+     /// At terminus, cannot accept, and the TTL is spent. The request ran
+     /// out of network reach; the knob is `max_hops_to_live`.
+     TtlExhausted,
++    /// This relay already exhausted its per-transaction retry limit
++    /// ([`MAX_RELAY_REJECT_RETRIES`] or [`MAX_RELAY_CONNECT_FAILED_RETRIES`])
++    /// and stopped backtracking (#6512).
++    RetryLimitReached,
+ }
+ 
+ impl RejectReason {
+@@ -544,6 +583,7 @@ impl RejectReason {
+             Self::NoUphillPeers => "no uphill peers available",
+             Self::UphillBudgetExhausted => "uphill budget exhausted",
+             Self::TtlExhausted => "TTL exhausted",
++            Self::RetryLimitReached => "relay retry limit reached",
+         }
+     }
+ }
+@@ -725,6 +765,18 @@ impl RelayState {
+         (Some(decision), arm, admission)
+     }
+ 
++    /// Record a downstream `ConnectMsg::Rejected` before re-running
++    /// [`Self::handle_request`] (#6512).
++    pub(crate) fn record_downstream_rejected(&mut self) {
++        s
 ```
 
-**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +425/-40)
+**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +885/-44)
 ```diff
-@@ -49,6 +49,7 @@ use crate::node::OpManager;
- #[rustfmt::skip]
- use crate::operations::op_ctx::{
-     AdvanceOutcome, AttemptOutcome, RetryDriver, RetryLoopOutcome, drive_retry_loop,
-+    reply_key_matches_request,
- };
+@@ -38,10 +38,11 @@ use crate::node::{OpManager, WaiterReply};
  use crate::operations::OpError;
- use crate::operations::VisitedPeers;
-@@ -462,6 +463,7 @@ async fn drive_client_get_inner(
-         ),
-         terminal_hop: None,
-         not_found_hops: Vec::new(),
-+        last_reply_wrong_key: false,
-         asked_hops: Vec::new(),
-         guesses_exhausted: false,
-         first_hop_pin: None,
-@@ -946,6 +948,10 @@ struct GetRetryDriver<'a> {
-     /// exclusions (see `first_hop_exclusions`), so a retry starts from a
-     /// different peer.
-     not_found_hops: Vec<SocketAddr>,
-+    /// The last classified reply named a different contract than the one
-+    /// asked for; `retry_failure_label` consumes it. That hop is already in
-+    /// `not_found_hops` through `on_not_found_hop`, so retries skip it.
-+    last_reply_wrong_key: bool,
-     /// Every peer an attempt of this GET was actually forwarded to, whatever
-     /// the outcome, with the number of attempts forwarded to it. `advance`
-     /// falls back on these when its own `tried` guesses run out. An attempt
-@@ -1019,7 +1025,37 @@ enum Terminal {
+ use crate::ring::{ConnectionFailureReason, Location, ObservedAddrOutcome, PeerKeyLocation};
+ use crate::tracing::NetEventLog;
++use crate::util::time_source::TimeSource;
  
- /// Classify a reply into a driver outcome. Extracted from the
- /// `RetryDriver::classify` impl so it's reachable from unit tests.
--fn classify(reply: NetMessage) -> AttemptOutcome<Terminal> {
-+///
-+/// `requested` is the contract the request was for. A `Found` or streaming
-+/// reply carrying any other key is a failed attempt (`Retry`), so the caller
-+/// advances to the next candidate and nothing is cached, forwarded or
-+/// credited under the reply's key. The second element is true when the
-+/// `Retry` is because of that key mismatch, so the client driver, sub-op
-+/// driver and relay label the attempt without comparing the key again.
-+fn classify_checked(
-+    requested: &ContractInstanceId,
-+    reply: NetMessage,
-+) -> (AttemptOutcome<Terminal>, bool) {
-+    match reply {
-+        NetMessage::V1(NetMessageV1::Get(
-+            GetMsg::Response {
-+                result: GetMsgResult::Found { key, .. },
-+                ..
-+            }
-+            | GetMsg::ResponseStreaming { key, .. },
-+        )) if !reply_key_matches_request(requested, &key) => {
-+            tracing::warn!(
-+                requested = %requested,
-+                reply_key = %key,
-+                "get: reply key differs from the requested key; treating as a failed attempt"
-+            );
-+            (AttemptOutcome::Retry, true)
-+        }
-+        other => (classify_matching_key(other), false),
-+    }
-+}
-+
-+fn classify_matching_key(reply: NetMessage) -> AttemptOutcome<Terminal> {
-     match reply {
-         NetMessage::V1(NetMessageV1::Get(GetMsg::Response {
-             result:
-@@ -1160,15 +1196,17 @@ impl RetryDriver for GetRetryDriver<'_> {
-     }
- 
-     fn classify(&mut self, reply: NetMessage) -> AttemptOutcome<Terminal> {
--        let outcome = classify(reply);
-+        let (outcome, wrong_key) = classify_checked(&self.instance_id, reply);
-+        self.last_reply_wrong_key = wrong_key;
-         if matches!(outcome, AttemptOutcome::Terminal(_)) {
-             // Only capture on Terminal so non-terminal Retry/Unexpected
-             // outcomes leave the field as None until a terminal arrives.
-             self.response_received_at = Some(tokio::time::Instant::now());
-         }
--        // GET's ONLY source of `AttemptOutcome::Retry` is a
--        // `GetMsg::Response{NotFound}` (see the free `classify` fn — the
--        // NotFound arm is the sole `Retry` producer). Record it so the
-+        // GET's sources of `AttemptOutcome::Retry` are a
-+        // `GetMsg::Response{NotFound}` and a reply for a different key (see
-+        // the free `classify` fn; a mismatched key is treated like a peer
-+        // that could not serve the request). Record it so the
-         // terminal-telemetry event can report `not_found` vs
-         // `timeout_exhausted` on exhaustion. If a future non-NotFound Retry
-         // source is added to `classify`, this must be narrowed accordingly.
-@@ -1249,6 +1287,14 @@ impl RetryDriver for GetRetryDriver<'_> {
-         }
-     }
- 
-+    fn retry_failure_label(&mut self) -> AttemptFailure {
-+        if std::mem::take(&mut self.last_reply_wrong_key) {
-+            AttemptFailure::WrongReply
-+        } else {
-+            AttemptFailure::NotFound
-+        }
-+    }
-+
-     fn on_attempt_hop(&mut self, hop: Option<&PeerKeyLocation>) {
-         self.first_hops.record_attempt(hop);
-         if let Some(addr) = hop.and_then(|h| h.socket_addr()) {
-@@ -3091,6 +3137,7 @@ fn sub_op_driver<'a>(
-         ),
-         terminal_hop: None,
-         not_found_hops: Vec::new(),
-+        last_reply_wrong_key: false,
-         asked_hops: Vec::new(),
-         guesses_exhausted: false,
-         first_hop_pin,
-@@ -5057,7 +5104,7 @@ where
-         };
- 
-         //
-```
-
-**File**: `crates/core/src/operations/op_ctx.rs` (modified, +48/-5)
-```diff
-@@ -402,6 +402,43 @@ impl OpCtx {
- use crate::config::OPERATION_TTL;
- use crate::node::OpManager;
- 
-+/// Whether a reply's contract key is the one the request was for.
-+///
-+/// Every driver's `classify`/`classify_reply` (and every relay that forwards
-+/// or credits a reply) must consult this before accepting a reply that
-+/// carries a contract key: a reply for any other contract is a failed
-+/// attempt, never a terminal success, and nothing may be keyed by it.
-+#[inline]
-+pub(crate) fn reply_key_matches_request(
-+    requested: &freenet_stdlib::prelude::ContractInstanceId,
-+    reply_key: &freenet_stdlib::prelude::ContractKey,
-+) -> bool {
-+    let matches = reply_key.id() == requested;
-+    #[cfg(any(test, feature = "testing"))]
-+    if !matches {
-+        crate::operations::reply_key_fault_injection::seam::note_refused(requested);
-+    }
-+    matches
-+}
-+
-+/// [`reply_key_matches_request`] for a request that names the full contract
-+/// key (instance id and code hash), as a PUT does. A reply with the same
-+/// instance id but another code hash does not match. (`ContractKey`'s `==`
-+/// compares the instance id only, so the code hash is compared explicitly.)
-+#[inline]
-+pub(crate) fn reply_full_key_matches_request(
-+    requested: &freenet_stdlib::prelude::ContractKey,
-+    reply_key: &freenet_stdlib::prelude::ContractKey,
-+) -> bool {
-+    let matches =
-+        reply_key.id() == requested.id() && reply_key.code_hash() == requested.code_hash();
-+    #[cfg(any(test, feature = "testing"))]
-+    if !matches {
-+        crate::operations::reply_key_fault_injection::seam::note_refused(requested.id());
-+    }
-+    matches
-+}
-+
- /// What `classify` returns for each terminal reply.
- #[allow(dead_code)] // Retry used by SUBSCRIBE; all variants needed for future ops
- pub(crate) enum AttemptOutcome<T> {
-@@ -513,6 +550,15 @@ pub(crate) trait RetryDriver {
-     /// and disconnects are not reported here. Default: ignore.
-     fn on_not_found_hop(&mut self, _hop: Option<&crate::ring::PeerKeyLocation>) {}
- 
-+    /// How the router labels the attempt that just ended in
-+    /// [`AttemptOutcome::Retry`]. Defaults to `NotFound`; a driver whose
-+    /// `classify` saw a reply for a different contract than the one requested
-+    /// returns `WrongReply`, a definite failure for the peer that sent it.
-+    /// Called once per `Retry`, after [`Self::on_not_found_hop`].
-+    fn retry_failure_label(&mut self) -> crate::operations::route_attempt::AttemptFailure {
-+        crate::operations::route_attempt::AttemptFailure::NotFound
-+    }
-+
-     /// Called once per attempt, before its outcome is handled, with the peer
-     /// the attempt was actually forwarded to (`None` when none was recorded).
-     /// Not called for an attempt that ends in a local infra retry (a callback
-@@ -982,11 +1028,8 @@ pub(crate) async fn drive_retry_loop<D: RetryDriver>(
-                 // ANT-2026-K0YQ8CG4). Both are recorded as a NotFound-class
-                 // attempt failure against that hop.
-                 driver.on_not_found_hop(attempt_hop.as_ref());
--                record_attempt_failure(
--                    driver,
--                    attempt_hop,
--                    crate::operations::route_attempt::AttemptFailure::NotFound,
--                );
-+                let retry_label = driver.retry_failure_label();
-+                record_attempt_failure(driver, attempt_hop, retry_label);
-                 match driver.advance() {
-                     AdvanceOutcome::Next => continue,
-                     AdvanceOutcome::Exhausted => {
-```
-
-**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +552/-51)
-```diff
-@@ -38,6 +38,7 @@ use crate::operations::OpError;
- use crate::operations::bootstrap::bootstrap_gateway_target;
- use crate::operations::op_ctx::{
-     AdvanceOutcome, AttemptOutcome, OpCtx, RetryDriver, RetryLoopOutcome, drive_retry_loop,
-+    reply_full_key_matches_request,
+ use super::{
+-    ConnectMsg, ConnectRequest, ForwardAttempt, RejectReason, RelayEnv, RelayState,
+-    dispatch_expect_connection_from,
++    ConnectMsg, ConnectRequest, DEFAULT_UPHILL_BUDGET, ForwardAttempt, RejectReason, RelayEnv,
++    RelayState, dispatch_expect_connection_from,
  };
- use crate::operations::orphan_streams::{OrphanStreamError, STREAM_CLAIM_TIMEOUT};
- use crate::ring::{HopSelection, Location, PeerKeyLocation, is_strictly_closer};
-@@ -311,26 +312,29 @@ async fn drive_client_put_inner(
-     // a summary-first failure must never break a PUT (risk-bounded graceful
-     // fallback; the full-state path remains the default and the fallback,
-     // per the hosting redesign's demand-driven invariants).
-+    let mut initial_exclusions: Vec<SocketAddr> = Vec::new();
-     if let Some(target_addr) = current_target.socket_addr() {
-         if op_manager
-             .ring
-             .connection_manager
-             .supports_summary_first_put(target_addr)
-         {
--            if let SummaryFirstOutcome::ReconciledExisting { target, hop_count } =
--                try_summary_first_put(
--                    op_manager,
--                    client_tx,
--                    key,
--                    &contract,
--                    &related,
--                    &value,
--                    htl,
--                    &current_target,
--                    target_addr,
--                )
--                .await
--            {
-+            let summary_first = try_summary_first_put(
-+                op_manager,
-+                client_tx,
-+                key,
-+                &contract,
-+                &related,
-+                &value,
-+                htl,
-+                &current_target,
-+                target_addr,
-+            )
-+            .await;
-+            if let SummaryFirstOutcome::FallThroughExcluding(addr) = &summary_first {
-+                initial_exclusions.push(*addr);
-+            }
-+            if let SummaryFirstOutcome::ReconciledExisting { target, hop_count } = summary_first {
-                 // Existing-mesh delta case: the reconcile (if any delta was
-                 // needed) has already been dispatched best-effort and the
-                 // PUT is complete. The originator already holds a
-@@ -416,6 +420,12 @@ async fn drive_client_put_inner(
-         /// `on_not_found_hop`, which `drive_retry_loop` calls with that
-         /// attempt's recorded hop on every `Retry`.
-         last_reply_overloaded: bool,
-+        /// The last classified reply named a different contract than the one
-+        /// asked for. Like `last_reply_overloaded`, it puts the answering hop
-+        /// in the first-pick exclusions, so a retry does not re-pick that peer
-+        /// while another candidate exists; `retry_failure_label` then
-+        /// consumes it.
-+        last_reply_wrong_key: bool,
-     }
  
-     impl RetryDriver for PutRetryDriver<'_> {
-@@ -452,9 +462,10 @@ async fn drive_client_put_inner(
-         }
+ // ─── Relay CONNECT scaffolding ───────────────────────────────────────
+@@ -195,6 +196,12 @@ pub(crate) async fn start_client_connect_counted(
+     // `start_relay_connect` and are deliberately NOT counted (#4348). Registered
+     // before the first send below so it precedes any reply or completion.
+     op_manager.ring.live_tx_tracker.register_acquisition(tx);
++    // Record our own originated CONNECT tx so a reflected `ConnectMsg::Request`
++    // for `tx` is rejected immediately without spawning a relay driver that
++    // would call `release_pending_op_slot(tx)` and abort our live join (#6512).
++    op_manager
++        .recent_relay_connect_requests
++        .record(tx, op_manager.ring.time_source.now());
  
-         fn classify(&mut self, reply: NetMessage) -> AttemptOutcome<Self::Terminal> {
--            match classify_reply(&reply) {
--                ReplyClass::Stored { key, hop_count } => {
--                    AttemptOutcome::Terminal((Ok(key), Some(hop_count)))
-+            self.last_reply_wrong_key = false;
-+            match classify_reply(&self.key, &reply) {
-+                ReplyClass::Stored { hop_count } => {
-+                    AttemptOutcome::Terminal((Ok(self.key), Some(hop_count)))
-                 }
-                 // LocalCompletion = no remote hops traversed (originator
-                 // is the storer). Forward depth is exactly 0.
-@@ -464,6 +475,12 @@ async fn drive_client_put_inner(
-                     self.last_reply_overloaded = true;
-                     AttemptOutcome::Retry
-                 }
-+                // A reply for another contract is a failed attempt: try the
-+                // next peer, never report the PUT as stored under that key.
-+                ReplyClass::WrongKey => {
-+                    self.last_reply_wrong_key = true;
-+                    AttemptOutcome::Retry
-+                }
-                 ReplyClass::Unexpected => AttemptOutcome::Unexpected,
-             }
-         }
-@@ -509,10 +526,12 @@ async fn drive_client_put_inner(
-         }
+     // Snapshot whether the joiner knows its own external address before
+     // contacting the gateway. Mirrors legacy `JoinerState`'s
+@@ -1516,31 +1523,37 @@ const RELAY_RECV_POLL_INTERVAL: std::time::Duration = std::time::Duration::from_
+ /// Spawn a relay driver for a fresh inbound `ConnectMsg::Request`.
+ ///
+ /// Gated by the dispatch site in `node.rs::handle_pure_network_message_v1`
+-/// (commit 3) on `source_addr.is_some() && !has_connect_op(id) &&
+-/// !active_relay_connect_txs.contains(id)`. The driver owns the entire
+-/// transaction lifetime in task locals — initial `handle_request`
+-/// decision, downstream forward, upstream emits (ObservedAddress,
+-/// Response, Rejected), and re-entry processing (Response, Rejected,
+-/// ObservedAddress, ConnectFailed) — and exits when:
++/// on `source_addr.is_some()` and `active_relay_connect_txs.get(id)`. The
++/// driver owns the entire transaction lifetime in task locals: initial
++/// `handle_request` decision, downstream forward, upstream emits
++/// (ObservedAddress, Response, Rejected), and re-entry processing (Response,
++/// Rejected, ObservedAddress, ConnectFailed). It exits when:
+ ///
+-/// 1. A successful Response is forwarded upstream (joiner satisfied
+-///    on this branch),
+-/// 2. A `Rejected` is forwarded upstream after retries exhausted,
+-/// 3. The transaction TTL expires (`should_exit_for_ttl`),
++/// 1. A `Rejected` is forwarded upstream after retries are exhausted,
++/// 2. The transaction TTL expires (`should_exit_for_ttl`),
++/// 3. The downstream peer disconnects,
+ /// 4. Or the bypass receiver closes (executor shutdown).
+ ///
+ /// Returns immediately after spawning. All side effects publish from
+ /// the spawned task.
+ ///
+-/// # Dedup gate
++/// # Dedup and recent-tx gates (#6512)
++///
++/// `start_relay_connect` serializes `active_relay_connect_txs.entry(incoming_tx)`
++/// with `recent_relay_connect_requests.is_seen(incoming_tx, now)` under the
++/// `DashMap` shard guard:
+ ///
+-/// `active_relay_connect_txs.insert(incoming_tx)` returns `false` if
+-/// a driver for the same tx is already in flight on this node (e.g.
+-/// gateway retransmit, multi-path Request arriving via two distinct
+-/// hops). The duplicate is dropped silently — no `Rejected` upstream,
+-/// because the in-flight driver will service the original. The
+-/// telemetry counter `RELAY_CONNECT_DEDUP_REJECTS` increments so
+-/// re-entry storms are visible.
++/// - Active driver for the same `upstream_addr`: dropped silently (the running
++///   driver will service that upstream) and counted in
++///   `RELAY_CONNECT_DEDUP_REJECTS`.
++/// - Active driver for a distinct `upstream_addr`: immediately answered with
++///   `ConnectMsg::Rejected` so sibling branches do not stall until
++///   `OPERATION_TTL`, and counted in `RELAY_CONNECT_DEDUP_REJECTS`.
++/// - Not active, already seen in `recent_relay_connect_requests`: answered
++///   with `ConnectMsg::Rejected` without touching `active_relay_connect_txs`
++///   or spawning a driver.
++/// - Fresh transaction: inserted into `active_relay_connect_txs` atomically
++///   before constructing `RelayConnectInflightGuard` and spawning.
+ pub(crate) async fn start_relay_connect(
+     op_manager: Arc<OpManager>,
+     incoming_tx: Transaction,
+@@ -1550,15 +1563,124 @@ pub(crate) async fn start_relay_connect(
+     #[cfg(any(test, feature = "testing"))]
+     RELAY_CONNECT_DRIVER_CALL_COUNT.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
  
-         // Called on every `Retry`, with the hop the loopback relay forwarded
--        // that attempt to. For PUT only an overload reply produces `Retry`;
--        // the flag keeps it so if that ever changes.
-+        // that attempt to. For PUT only an overload reply or a reply for
-+        // another contract produces `Retry`; the flags keep it so if that
-+        // ever changes.
-         fn on_not_found_hop(&mut self, hop: Option<&PeerKeyLocation>) {
--            if !std::mem::take(&mut self.last_reply_overloaded) {
-+            let overloaded = std::mem::take(&mut self.last_reply_overloaded);
-+            if !overloaded && !self.last_reply_wrong_key {
-                 return;
-             }
-        
+-    if !op_manager.active_relay_connect_txs.insert(incoming_tx) {
+-        RELAY_CONNECT_DEDUP_REJECTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+-        tracing::debug!(
+-            tx = %incoming_tx,
+-            %upstream_addr,
+-            pha
 ```
 
-**File**: `crates/core/src/operations/reply_key_fault_injection.rs` (added, +354/-0)
+**File**: `crates/core/src/operations/update/recent_requests.rs` (modified, +114/-8)
 ```diff
-@@ -0,0 +1,354 @@
-+//! Test seam that makes one node reply with a different contract key than
-+//! the one requested.
-+//!
-+//! A rule names the sender's address and the requested contract id. Every
-+//! reply that sender sends for that contract (`GET` Found and streaming
-+//! header, `SUBSCRIBE` Subscribed, `PUT` Response and probe response)
-+//! carries another key. The envelope instance id is unchanged, so the reply
-+//! is routed like any other.
-+//!
-+//! The rewrite runs in the `OutboundMessageWithTarget` handler in
-+//! `p2p_protoc.rs`, which covers op-driver sends and bridge sends.
-+//!
-+//! Process-wide and keyed by contract: simulation tests run in parallel in
-+//! one process, so each test uses its own contract.
-+
-+#[cfg(any(test, feature = "testing"))]
-+pub mod seam {
-+    use crate::message::{NetMessage, NetMessageV1};
-+    use crate::operations::get::{GetMsg, GetMsgResult};
-+    use crate::operations::put::PutMsg;
-+    use crate::operations::subscribe::{SubscribeMsg, SubscribeMsgResult};
-+    use freenet_stdlib::prelude::{ContractInstanceId, ContractKey};
-+    use std::collections::HashMap;
-+    use std::net::SocketAddr;
-+    use std::sync::atomic::{AtomicBool, Ordering};
-+    use std::sync::{Mutex, OnceLock};
-+
-+    /// True while any rule exists. Every outbound message of every node
-+    /// passes `rewrite`, and fdev builds with the `testing` feature, so the
-+    /// common case (no rule configured) must not touch the mutex.
-+    static ANY_RULE: AtomicBool = AtomicBool::new(false);
-+
-+    #[derive(Default)]
-+    struct State {
-+        rules: HashMap<(SocketAddr, ContractInstanceId), ContractKey>,
-+        told: HashMap<ContractInstanceId, usize>,
-+        /// `told`, split by the message variant that was rewritten.
-+        told_by_variant: HashMap<(ContractInstanceId, &'static str), usize>,
-+        /// `told`, split by (requested, variant, sender, receiver).
-+        told_between: HashMap<(ContractInstanceId, &'static str, SocketAddr, SocketAddr), usize>,
-+        rejected: HashMap<ContractInstanceId, usize>,
-+        /// Refusals by the code site that acted on them (`SITE_*`).
-+        refused_at: HashMap<(ContractInstanceId, &'static str), usize>,
-+        forwarded: HashMap<ContractInstanceId, usize>,
+@@ -89,35 +89,81 @@ impl RecentRelayedRequests {
+         }
+     }
+ 
+-    /// Record `tx` as relayed by this node. Returns `true` the first time a
+-    /// transaction is seen within the retention window and `false` when it has
+-    /// already been relayed here, in which case the caller must drop it.
+-    pub(crate) fn first_sighting(&self, tx: Transaction, now: Instant) -> bool {
+-        let mut g = self.inner.lock();
++    fn rotate_expired(g: &mut Generations, now: Instant, retention: Duration) {
+         let started = *g.current_started.get_or_insert(now);
+         let age = now.saturating_duration_since(started);
+-        if age >= self.retention.saturating_mul(2) {
++        if age >= retention.saturating_mul(2) {
+             // Both generations are older than the retention window.
+             g.current.clear();
+             g.previous.clear();
+             g.current_started = Some(now);
+-        } else if age >= self.retention || g.current.len() >= self.generation_cap {
++        } else if age >= retention {
+             let Generations {
+                 current, previous, ..
+-            } = &mut *g;
++            } = g;
+             std::mem::swap(current, previous);
+             current.clear();
+             g.current_started = Some(now);
+         }
 +    }
 +
-+    fn state() -> std::sync::MutexGuard<'static, State> {
-+        static STATE: OnceLock<Mutex<State>> = OnceLock::new();
-+        STATE
-+            .get_or_init(|| Mutex::new(State::default()))
-+            .lock()
-+            .unwrap_or_else(|e| e.into_inner())
++    /// Record `tx` as relayed by this node. Returns `true` the first time a
++    /// transaction is seen within the retention window and `false` when it has
++    /// already been relayed here, in which case the caller must drop it.
++    pub(crate) fn first_sighting(&self, tx: Transaction, now: Instant) -> bool {
++        let mut g = self.inner.lock();
++        Self::rotate_expired(&mut g, now, self.retention);
+         if g.current.contains(&tx) || g.previous.contains(&tx) {
+             drop(g);
+             self.returned_total.fetch_add(1, Ordering::Relaxed);
+             return false;
+         }
++        // Only rotate for capacity when inserting a genuinely new transaction,
++        // so a lookup hit against `previous` never prematurely evicts itself.
++        if g.current.len() >= self.generation_cap {
++            let Generations {
++                current, previous, ..
++            } = &mut *g;
++            std::mem::swap(current, previous);
++            current.clear();
++            g.current_started = Some(now);
++        }
+         g.current.insert(tx);
+         true
+     }
+ 
++    /// Check whether `tx` was already recorded within the retention window
++    /// without inserting it. Increments `returned_total` on a hit.
++    pub(crate) fn is_seen(&self, tx: Transaction, now: Instant) -> bool {
++        let mut g = self.inner.lock();
++        Self::rotate_expired(&mut g, now, self.retention);
++        if g.current.contains(&tx) || g.previous.contains(&tx) {
++            drop(g);
++            self.returned_total.fetch_add(1, Ordering::Relaxed);
++            return true;
++        }
++        false
 +    }
 +
-+    /// Make `sender` answer requests for `requested` with `claimed`.
-+    pub fn answer_with_other_key(
-+        sender: SocketAddr,
-+        requested: ContractInstanceId,
-+        claimed: ContractKey,
-+    ) {
-+        let mut s = state();
-+        s.rules.insert((sender, requested), claimed);
-+        ANY_RULE.store(true, Ordering::Release);
-+    }
-+
-+    /// Replies of one message variant rewritten for `requested`, by the names
-+    /// `GET_RESPONSE`, `GET_STREAMING`, `SUBSCRIBE_RESPONSE`, `PUT_RESPONSE`,
-+    /// `PUT_STREAMING` and `PUT_PROBE`.
-+    pub fn replies_rewritten_as(requested: &ContractInstanceId, variant: &str) -> usize {
-+        state()
-+            .told_by_variant
-+            .iter()
-+            .filter(|((id, v), _)| id == requested && *v == variant)
-+            .map(|(_, n)| *n)
-+            .sum()
-+    }
-+
-+    /// Replies of one variant that `sender` put on the wire to `receiver`
-+    /// for `requested` carrying another key.
-+    pub fn replies_rewritten_between(
-+        requested: &ContractInstanceId,
-+        variant: &str,
-+        sender: SocketAddr,
-+        receiver: SocketAddr,
-+    ) -> usize {
-+        state()
-+            .told_between
-+            .iter()
-+            .filter(|((id, v, from, to), _)| {
-+                id == requested && *v == variant && *from == sender && *to == receiver
-+            })
-+            .map(|(_, n)| *n)
-+            .sum()
-+    }
-+
-+    pub const GET_RESPONSE: &str = "GET_RESPONSE";
-+    pub const GET_STREAMING: &str = "GET_STREAMING";
-+    pub const SUBSCRIBE_RESPONSE: &str = "SUBSCRIBE_RESPONSE";
-+    pub const PUT_RESPONSE: &str = "PUT_RESPONSE";
-+    pub const PUT_STREAMING: &str = "PUT_STREAMING";
-+    pub const PUT_PROBE: &str = "PUT_PROBE";
-+
-+    /// The streaming PUT relay's arm for a downstream reply with another key.
-+    pub const SITE_PUT_STREAMING_RELAY: &str = "PUT_STREAMING_RELAY";
-+
-+    /// Count that the code at `site` acted on a refused reply for `requested`.
-+    /// Like [`note_refused`], only while a rule exists for `requested`.
-+    pub(crate) fn note_refused_at(requested: &ContractInstanceId, site: &'static str) {
-+        if !ANY_RULE.load(Ordering::Acquire) {
++    /// Record `tx` as seen within the current generation without incrementing
++    /// `returned_total` if it is already present.
++    pub(crate) fn record(&self, tx: Transaction, now: Instant) {
++        let mut g = self.inner.lock();
++        Self::rotate_expired(&mut g, now, self.retention);
++        if g.current.contains(&tx) || g.previous.contains(&tx) {
 +            return;
 +        }
-+        let mut s = state();
-+        if s.rules.keys().any(|(_, id)| id == requested) {
-+            *s.refused_at.entry((*requested, site)).or_insert(0) += 1;
++        if g.current.len() >= self.generation_cap {
++            let Generations {
++                current, previous, ..
++            } = &mut *g;
++            std::mem::swap(current, previous);
++            current.clear();
++            g.current_started = Some(now);
 +        }
++        g.current.insert(tx);
 +    }
 +
-+    /// Refusals acted on at `site
+     /// Requests dropped so far because they returned to this node.
+     pub(crate) fn returned_total(&self) -> u64 {
+         self.returned_total.load(Ordering::Relaxed)
+@@ -186,4 +232,64 @@ mod tests {
+             assert!(recent.len() <= 16, "held {}", recent.len());
+         }
+     }
++
++    #[test]
++    fn previous_generation_hit_is_not_evicted_when_current_is_full() {
++        let recent = RecentRelayedRequests::with_limits(Duration::from_secs(600), 4);
++        let now = Instant::now();
++        let old_tx = tx();
++        assert!(recent.first_sighting(old_tx, now));
++        // Fill the first generation (total 4) and trigger rotation into previous.
++        for _ in 0..3 {
++            assert!(recent.first_sighting(tx(), now));
++        }
++        // Fill the new current generation to exact capacity (4).
++        for _ in 0..4 {
++            assert!(recent.first_sighting(tx(), now));
++        }
++        // Looking up `old_tx` in `previous` while `current` is full must still
++        // recognize it as already seen instead of rotating and erasing it first.
++        assert!(
++            !recent.first_sighting(old_tx, now),
++            "hit in previous must not be prematurely evicted by capacity rotation"
++        );
++        assert!(recent.is_seen(old_tx, now));
++        assert_eq!(recent.returned_total(), 2);
++    }
++
++ 
 ```
 
-**File**: `crates/core/src/operations/reply_key_sim_e2e_tests.rs` (added, +1315/-0)
+**File**: `crates/core/tests/simulation_integration.rs` (modified, +13/-17)
 ```diff
-@@ -0,0 +1,1315 @@
-+//! Simulation coverage for a neighbour that answers a request with a different
-+//! contract key than the one requested.
-+//!
-+//! In each scenario `reply_key_fault_injection` makes some nodes answer the
-+//! contract under test with another contract's key, while the gateway holds
-+//! the contract. The requester must end up with the requested contract, and
-+//! nothing may be hosted, subscribed or stored under the substituted key.
-+//!
-+//! The module name carries `sim_e2e_tests` so the simulation job's filter
-+//! (`test(sim_e2e_tests)`) selects these.
-+
-+// Event logs are filtered for the few variants a scenario reads; naming every
-+// other `EventKind` would only restate "not this one".
-+#![allow(clippy::wildcard_enum_match_arm)]
-+
-+use std::time::Duration;
-+
-+use freenet_stdlib::prelude::{ContractInstanceId, ContractKey};
-+
-+use crate::node::testing_impl::{
-+    ControlledSimulationResult, NodeLabel, ScheduledOperation, SimNetwork, SimOperation,
-+};
-+use crate::operations::reply_key_fault_injection::seam;
-+use crate::tracing::event_kind::{EventKind, GetEvent, GetTerminalOutcome};
-+
-+const NODES: usize = 4;
-+
-+/// Above this many bytes a state is streamed.
-+const STREAMING_THRESHOLD: usize = 64 * 1024;
-+
-+/// Shape of one simulated network: how many nodes, how connected, and which
-+/// of them answer with another key. Node 1 is always the requester.
-+struct Topo {
-+    nodes: usize,
-+    max_connections: usize,
-+    min_connections: usize,
-+    mismatch_nodes: Vec<usize>,
-+    /// Payloads above this many bytes are streamed (off in every simulation
-+    /// unless set).
-+    streaming_threshold: Option<usize>,
-+    /// Also apply the rule to the gateway, so a reply from whichever node
-+    /// answers passes through it (control runs).
-+    gateway_rule: bool,
-+}
-+
-+impl Topo {
-+    /// [`Self::direct`] with the rule on every node that can answer. For
-+    /// control runs whose rule leaves the key naming the requested contract.
-+    fn control() -> Self {
-+        Self {
-+            gateway_rule: true,
-+            ..Self::direct()
-+        }
-+    }
-+
-+    /// Everyone is connected to everyone; nodes 2..=4 answer with another key.
-+    fn direct() -> Self {
-+        Self {
-+            nodes: NODES,
-+            max_connections: 10,
-+            min_connections: 2,
-+            mismatch_nodes: (2..=NODES).collect(),
-+            streaming_threshold: None,
-+            gateway_rule: false,
-+        }
-+    }
-+}
-+
-+/// Per-thread simulation state, as `crates/core/tests/simulation_integration.rs`
-+/// resets it before every simulation.
-+fn reset_simulation_state(seed: u64) {
-+    use crate::config::{
-+        GlobalRng, GlobalSimulationTime, GlobalTestMetrics, SimulationTransportOpt,
-+    };
-+
-+    GlobalRng::set_seed(seed);
-+    const BASE_EPOCH_MS: u64 = 1577836800000;
-+    const RANGE_MS: u64 = 5 * 365 * 24 * 60 * 60 * 1000;
-+    GlobalSimulationTime::set_time_ms(BASE_EPOCH_MS + (seed % RANGE_MS));
-+    GlobalTestMetrics::reset();
-+    SimulationTransportOpt::disable();
-+    crate::contract::clear_crdt_contracts();
-+    crate::client_events::RequestId::reset_counter();
-+    crate::client_events::ClientId::reset_counter();
-+    crate::contract::reset_event_id_counter();
-+    crate::node::reset_channel_id_counter();
-+    crate::transport::StreamId::reset_counter();
-+    crate::transport::reset_nonce_counter();
-+    crate::test_utils::reset_global_node_index();
-+}
-+
-+struct Scenario {
-+    result: ControlledSimulationResult,
-+    logs: Vec<crate::tracing::NetLogMessage>,
-+    network: String,
-+    requested: ContractKey,
-+    claimed: ContractKey,
-+    mismatch_nodes: Vec<std::net::SocketAddr>,
-+    nodes: usize,
-+    requester_addr: std::net::SocketAddr,
-+}
-+
-+impl Scenario {
-+    /// Route events the requester recorded against the mismatching neighbours
-+    /// for the requested contract, as (is_success, op_type).
-+    fn mismatch_node_route_outcomes(&self) -> Vec<bool> {
-+        let location = crate::ring::Location::from(self.requested.id());
-+        self.logs
-+            .iter()
-+            .filter_map(|l| match &l.kind {
-+                EventKind::Route(re)
-+                    if re.contract_location == location
-+                        && re
-+                            .peer
-+                            .socket_addr()
-+                            .is_some_and(|a| self.mismatch_nodes.contains(&a)) =>
-+                {
-+                    l.kind.route_outcome_is_success()
-+                }
-+                _ => None,
-+            })
-+            .collect()
-+    }
-+
-+    /// A mismatching neighbour that answered with another key is never credited
-+    /// with a route success for the contract.
-+    /// No correct node put the claimed key on the wire.
-+    fn assert_no_other_node_forwarded_the_claimed_key(&self) {
-+        assert_eq!(
-+            seam::claimed_key_forwarded(self.requested.id()),
-+            0,
-+            "a correct node passed a reply carrying the clai
+@@ -10251,19 +10251,15 @@ fn test_router_receives_failures_for_dead_end_gets() {
+             )
+             .await
+         });
+-        // 15 s between operations. With 5 s the last node's second-round GET
+-        // fails to store the state, which is NOT this change and not GET
+-        // overlap: that node never joins the ring (every CONNECT is rejected),
+-        // the gateway's zombie sweep silently drops its only connection after
+-        // 90 s with no close message, and the node keeps sending GETs into the
+-        // dead link until its 120 s idle timeout (#5654). The spacing only
+-        // decides which of its GETs lands in that dead window; at 15 s it is a
+-        // first-round GET, which this test does not require to resolve. Its
+-        // first-round timeouts are genuine routing failures caused by that bug,
+-        // so the timeout assertion below excludes the node. The #5654 fix
+-        // (PR #5656) may remove that failure mode; revisit this exclusion
+-        // and the spacing when it lands.
+-        sim.with_controlled_op_interval(Duration::from_secs(15));
++        // 5 s between operations so the post-crash GET rounds (`second_id` and
++        // `sparse_id`) execute while the crashed nodes (`1..=3`) are still in
++        // surviving neighbors' routing tables (< 120 s keepalive timeout).
++        // Previously 15 s was used as a workaround for node 12 failing to join
++        // under #5654, which stretched the 8 post-crash `second_id` GETs to
++        // 120 s (right at keepalive pruning). With #6512 eliminating CONNECT
++        // backtracking loops, all 12 nodes join cleanly and 5 s exercises
++        // post-crash routing across all surviving nodes including node 12.
++        sim.with_controlled_op_interval(Duration::from_secs(5));
+         let mut ops = Vec::new();
+         operations(&mut ops);
+         let result = sim.run_controlled_simulation(
+@@ -10461,13 +10457,13 @@ fn test_router_receives_failures_for_dead_end_gets() {
+         "some GET must label a NotFound hop a failure once this node stored a \
+          later reply's state; per node={per_node:?}"
+     );
+-    // Per node: of the nodes that were neither crashed nor #5654's node (see
+-    // the spacing comment), at least MIN_NODES_WITH_TIMEOUT_LABELS must have
+-    // fed their OWN router a timeout or send-failure label.
++    // Per node: of the surviving (non-crashed) nodes, at least
++    // MIN_NODES_WITH_TIMEOUT_LABELS must have fed their OWN router a timeout
++    // or send-failure label.
+     const MIN_NODES_WITH_TIMEOUT_LABELS: usize = 2;
+     let eligible: Vec<_> = per_node
+         .iter()
+-        .filter(|(i, _, _)| !crashed.contains(i) && *i != num_nodes)
++        .filter(|(i, _, _)| !crashed.contains(i))
+         .collect();
+     let labelled: Vec<usize> = eligible
+         .iter()
 ```
 
 ---
 
-### Incident Patch 3: `0d44b566` (2026-11-28)
-**Commit Message**: fix(service): fix Linux system install directory ownership and unit permissions under umask 077 (#6430)
+### Incident Patch 3: `1f94d8ff` (2026-12-02)
+**Commit Message**: fix(subscribe): skip relay wait when no PUT is in flight (#6518)
 
-**File**: `crates/core/src/bin/commands/service.rs` (modified, +79/-7)
+**File**: `.claude/rules/operations.md` (modified, +5/-3)
 ```diff
-@@ -152,32 +152,70 @@ pub enum ServiceCommand {
- }
- 
- impl ServiceCommand {
-+    /// Whether this service subcommand reads node `ConfigPaths` directories.
-+    /// Subcommands that return `false` (notably `Install`, which may run as
-+    /// root via `sudo`) must never eagerly call `ConfigPathsArgs::build`, which
-+    /// creates node data directories under `umask(0o077)`.
-+    pub(crate) fn needs_config_paths(&self) -> bool {
-+        matches!(
-+            self,
-+            ServiceCommand::Status { .. }
-+                | ServiceCommand::Disable { .. }
-+                | ServiceCommand::Enable { .. }
-+                | ServiceCommand::Report(_)
-+        )
-+    }
-+
-     pub fn run(
-         &self,
-         version: &str,
-         git_commit: &str,
-         git_dirty: &str,
-         build_timestamp: &str,
--        config_dirs: Arc<ConfigPaths>,
-+        build_config_dirs: impl FnOnce() -> Result<Arc<ConfigPaths>>,
-     ) -> Result<()> {
-+        let config_dirs = if self.needs_config_paths() {
-+            Some(build_config_dirs()?)
-+        } else {
-+            None
-+        };
-         match self {
-             ServiceCommand::Install { system, no_linger } => install_service(*system, *no_linger),
-             ServiceCommand::Uninstall {
-                 system,
-                 purge,
-                 keep_data,
-             } => uninstall_service(*system, *purge, *keep_data),
--            ServiceCommand::Status { system } => service_status_reporting(*system, &config_dirs),
-+            ServiceCommand::Status { system } => service_status_reporting(
-+                *system,
-+                config_dirs
-+                    .as_ref()
-+                    .expect("Status requires ConfigPaths per needs_config_paths"),
-+            ),
-             ServiceCommand::Start { system } => start_service(*system),
-             ServiceCommand::Stop { system } => stop_service(*system),
-             ServiceCommand::Restart { system } => restart_service(*system),
--            ServiceCommand::Disable { system } => disable_daemon(*system, &config_dirs),
--            ServiceCommand::Enable { system } => enable_daemon(*system, &config_dirs),
-+            ServiceCommand::Disable { system } => disable_daemon(
-+                *system,
-+                config_dirs
-+                    .as_ref()
-+                    .expect("Disable requires ConfigPaths per needs_config_paths"),
-+            ),
-+            ServiceCommand::Enable { system } => enable_daemon(
-+                *system,
-+                config_dirs
-+                    .as_ref()
-+                    .expect("Enable requires ConfigPaths per needs_config_paths"),
-+            ),
-             ServiceCommand::Doctor { system } => service_doctor(*system),
-             ServiceCommand::Logs { err } => service_logs(*err),
--            ServiceCommand::Report(cmd) => {
--                cmd.run(version, git_commit, git_dirty, build_timestamp, config_dirs)
--            }
-+            ServiceCommand::Report(cmd) => cmd.run(
-+                version,
-+                git_commit,
-+                git_dirty,
-+                build_timestamp,
-+                config_dirs.expect("Report requires ConfigPaths per needs_config_paths"),
-+            ),
-             ServiceCommand::UrlHandler(cmd) => cmd.run(),
-             ServiceCommand::RunWrapper => run_wrapper(version),
-         }
-@@ -547,6 +585,11 @@ pub use linux::generate_system_service_file;
- pub use linux::generate_user_service_file;
- #[cfg(target_os = "linux")]
- pub use linux::stop_and_remove_service;
-+#[cfg(target_os = "linux")]
-+pub(crate) use linux::{
-+    SYSTEM_UNIT_FILE_MODE, copy_regular_file_nofollow, ensure_regular_file_readable_for_euid,
-+    write_regular_file_nofollow,
-+};
- 
- #[cfg(target_os = "macos")]
- pub use macos::generate_wrapper_script;
-@@ -5468,4 +5511,33 @@ echo "RC=$?"
-         );
-         child.wait().ok();
-     }
-+
-+    #[test]
-+    fn service_command_needs_config_paths_matches_variants() {
-+        assert!(
-+            !ServiceCommand::Install {
-+                system: true,
-+                no_linger: false,
-+            }
-+            .needs_config_paths()
-+        );
-+        assert!(
-+            !ServiceCommand::Uninstall {
-+                system: true,
-+                purge: false,
-+                keep_data: true,
-+            }
-+            .needs_config_paths()
-+        );
-+        assert!(!ServiceCommand::Start { system: false }.needs_config_paths());
-+        assert!(!ServiceCommand::Stop { system: false }.needs_config_paths());
-+        assert!(!ServiceCommand::Restart { system: false }.needs_config_paths());
-+        assert!(!ServiceCommand::Doctor { system: true }.needs_config_paths());
-+        assert!(!ServiceCommand::Logs { err: false }.needs_config_paths());
-+        assert!(!ServiceCommand::RunWrapper.needs_config_paths());
-+
-+        assert!(ServiceCommand::Status { system: false }.needs_config_paths());
-+        assert!(ServiceCommand::Disable { system: false }.needs_config_p
+@@ -289,9 +289,11 @@ the handler through `OpManager::notify_contract_handler_relay`
+ `update_contract` when called at `Priority::NetworkRelay`). A relay GET or
+ SUBSCRIBE whose local query is refused for overload (or times out on the relay
+ lane) answers `NotFound` and does NOT forward
+-(`check_local_with_interest_gate` / `wait_for_contract_with_timeout_for_relay`
+-returns `HandlerOverloaded`); the node's own GET and SUBSCRIBE query on the
+-client lane instead. A relay PUT whose permit or local store is refused for
++(`check_local_with_interest_gate` / `wait_for_inflight_put_for_relay` /
++`wait_for_contract_with_timeout_for_relay` returns `HandlerOverloaded`;
++relay SUBSCRIBE uses `wait_for_inflight_put_for_relay` so hops without an
++in-flight local PUT forward immediately without sleeping 2 s, #6513); the
++node's own GET and SUBSCRIBE query on the client lane instead. A relay PUT whose permit or local store is refused for
+ overload is NOT forwarded: the relay answers `PUT_RELAY_OVERLOADED_CAUSE`. A
+ first hop's answer reaches the originator's client driver directly (the
+ loopback relay forwards without waiting), which classifies it `Overloaded` and
 ```
 
-**File**: `crates/core/src/bin/commands/service/linux.rs` (modified, +1405/-50)
+**File**: `crates/core/src/node.rs` (modified, +1/-1)
 ```diff
-@@ -9,6 +9,21 @@ use std::path::Path;
- #[cfg(target_os = "linux")]
- const SYSTEM_SERVICE_PATH: &str = "/etc/systemd/system/freenet.service";
+@@ -111,7 +111,7 @@ pub(crate) use op_state_manager::OpManager;
+ #[cfg(test)]
+ pub(crate) use op_state_manager::test_support as op_state_manager_test_support;
+ pub(crate) use op_state_manager::{
+-    note_client_op_phase_end, note_client_op_progress, with_client_op_drain,
++    InflightPutGuard, note_client_op_phase_end, note_client_op_progress, with_client_op_drain,
+ };
  
-+/// Standard permissions for root-owned system systemd unit files and sidecars
-+/// under `/etc/systemd/system/`. Explicit `chmod` is required because `main()`
-+/// tightens the process umask to `0o077` for secret files (#4196).
-+#[cfg(target_os = "linux")]
-+pub(crate) const SYSTEM_UNIT_FILE_MODE: u32 = 0o644;
-+
-+/// Mode for newly created XDG parent directories (`~/.local`, `~/.local/state`)
-+/// when `sudo freenet service install --system` creates them for the service user.
-+#[cfg(target_os = "linux")]
-+const XDG_PARENT_DIR_MODE: u32 = 0o755;
-+
-+/// Mode for Freenet's own state/log directory (`~/.local/state/freenet`).
-+#[cfg(target_os = "linux")]
-+const LOG_DIR_MODE: u32 = 0o700;
-+
- /// The `ExecStartPre` orphan reaper shared VERBATIM by the user and system
- /// units (#3967, #5187). The reap conditions and the escaping rules are
- /// documented in the user unit template, next to where it is rendered. It is
-@@ -70,35 +85,912 @@ fn has_user_service() -> bool {
-         .unwrap_or(false)
- }
- 
--/// Recursively chown a directory to the given user (best-effort).
--/// Used after creating directories with sudo so the service user can write to them.
-+/// Validate a Linux service username before using it in `getent`, systemd unit
-+/// templates, or path fallbacks. Rejects empty strings, `root`, `.`/`..`,
-+/// leading `-` (option injection), `:` (`chown` group separator), `/` or `\`
-+/// (path traversal), and whitespace/control bytes (unit directive injection).
- #[cfg(target_os = "linux")]
--fn chown_to_user(path: &Path, username: &str) {
--    let _status = std::process::Command::new("chown")
--        .args(["-R", username, &path.display().to_string()])
--        .status();
-+fn validate_service_username(username: &str) -> Result<()> {
-+    if username == "root" {
-+        anyhow::bail!(
-+            "Refusing to install system service running as root.\n\
-+             Run with sudo from a non-root user account so SUDO_USER is set,\n\
-+             or set the USER environment variable to the desired service user."
-+        );
-+    }
-+    if username.is_empty()
-+        || username == "."
-+        || username == ".."
-+        || username.starts_with('-')
-+        || !username
-+            .bytes()
-+            .all(|b| b > 0x20 && b < 0x7f && b != b':' && b != b'/' && b != b'\\')
-+    {
-+        anyhow::bail!(
-+            "Invalid service username {username:?}. Must be a non-empty Unix account name \
-+             without leading '-', ':', '/', whitespace, or control characters."
-+        );
-+    }
-+    Ok(())
- }
- 
--/// Look up a user's home directory from /etc/passwd via `getent passwd`.
--/// Falls back to `/home/{username}` if getent is unavailable.
-+/// Parse `(uid, gid, home_dir)` from a single colon-delimited `/etc/passwd`
-+/// line (`username:x:uid:gid:gecos:home:shell`), requiring field 0 to match
-+/// `expected_username` exactly so multi-line output or numeric UIDs cannot
-+/// alias another account (such as `root`).
- #[cfg(target_os = "linux")]
--pub(super) fn home_dir_for_user(username: &str) -> std::path::PathBuf {
--    // Try getent passwd which works with NSS (LDAP, NIS, etc.)
-+fn parse_passwd_entry(
-+    line: &str,
-+    expected_username: &str,
-+) -> Option<(u32, u32, std::path::PathBuf)> {
-+    let mut fields = line.trim_end_matches(['\r', '\n']).split(':');
-+    let user = fields.next()?;
-+    if user != expected_username {
-+        return None;
-+    }
-+    let _passwd = fields.next()?;
-+    let uid = fields.next()?.parse::<u32>().ok()?;
-+    let gid = fields.next()?.parse::<u32>().ok()?;
-+    let _gecos = fields.next()?;
-+    let home = fields.next()?.trim();
-+    if home.is_empty() {
-+        return None;
-+    }
-+    Some((uid, gid, std::path::PathBuf::from(home)))
-+}
-+
-+/// Look up `(uid, gid, home_dir)` for `username` via `getent passwd --`,
-+/// falling back to scanning `/etc/passwd` line-by-line if `getent` is
-+/// unavailable.
-+#[cfg(target_os = "linux")]
-+fn lookup_passwd_entry(username: &str) -> Option<(u32, u32, std::path::PathBuf)> {
-+    if validate_service_username(username).is_err() {
-+        return None;
-+    }
-     if let Ok(output) = std::process::Command::new("getent")
--        .args(["passwd", username])
-+        .args(["passwd", "--", username])
-         .output()
-     {
-         if output.status.success() {
--            let line = String::from_utf8_lossy(&output.stdout);
--            // Format: username:x:uid:gid:gecos:home:shell
--            if let Some(home) = line.split(':').nth(5) {
--                let home = home.trim();
--                if !home.is_empty() {
--                    return std::path::PathBuf::from(home);
-+            let stdout = String::from_utf8_lossy(&output.stdout);
-+            if let Some(first_line) = stdout.lines().next() {
-+                if let Some(entry) = parse_passwd_entry(first_line, username) {
-+       
+ mod network_bridge;
 ```
 
-**File**: `crates/core/src/bin/commands/update.rs` (modified, +453/-41)
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +189/-0)
 ```diff
-@@ -2452,22 +2452,62 @@ fn verify_binary(binary_path: &Path, expected_version: Option<&Version>) -> Resu
- /// `update_service_file` (equality-based since #4287).
- #[cfg(target_os = "linux")]
- fn ensure_service_file_updated(binary_path: &Path, quiet: bool) -> Result<()> {
--    // Try user service first
-+    // SAFETY: `geteuid(2)` is always safe and touches no memory.
-+    let euid = unsafe { libc::geteuid() };
-+
-     let home_dir = dirs::home_dir();
-     let user_service_path = home_dir
-         .as_ref()
-         .map(|h| h.join(".config/systemd/user/freenet.service"));
-+    let system_service_path = Path::new("/etc/systemd/system/freenet.service");
-+
-+    ensure_service_file_updated_at(
-+        binary_path,
-+        user_service_path.as_deref(),
-+        system_service_path,
-+        quiet,
-+        euid,
-+    )
-+}
- 
--    if let Some(ref service_path) = user_service_path {
--        if service_path.exists() {
--            return update_service_file(binary_path, service_path, false, quiet);
-+#[cfg(target_os = "linux")]
-+fn ensure_service_file_updated_at(
-+    binary_path: &Path,
-+    user_service_path: Option<&Path>,
-+    system_service_path: &Path,
-+    quiet: bool,
-+    euid: u32,
-+) -> Result<()> {
-+    use std::os::unix::fs::MetadataExt;
-+
-+    // Try user service first, unless running as root with a preserved non-root
-+    // HOME (e.g. `sudo -E freenet update`) where we must not modify another
-+    // user's unit file as root.
-+    if let Some(service_path) = user_service_path {
-+        if let Ok(meta) = fs::symlink_metadata(service_path) {
-+            if meta.file_type().is_file() && (euid != 0 || meta.uid() == 0) {
-+                return update_service_file_with_euid(
-+                    binary_path,
-+                    service_path,
-+                    false,
-+                    quiet,
-+                    euid,
-+                );
-+            }
-         }
-     }
- 
-     // Try system service
--    let system_service_path = Path::new("/etc/systemd/system/freenet.service");
--    if system_service_path.exists() {
--        return update_service_file(binary_path, system_service_path, true, quiet);
-+    if let Ok(meta) = fs::symlink_metadata(system_service_path) {
-+        if meta.file_type().is_file() {
-+            return update_service_file_with_euid(
-+                binary_path,
-+                system_service_path,
-+                true,
-+                quiet,
-+                euid,
-+            );
-+        }
-     }
- 
-     Ok(())
-@@ -2513,6 +2553,63 @@ fn render_current_systemd_unit(
-     }
- }
- 
-+/// Backup, rewrite, and record the hash sidecar for a systemd unit file using
-+/// `O_NOFOLLOW` + fd-based `fchmod` so masked units (`-> /dev/null`) or
-+/// planted symlinks are never written or chmodded.
-+#[cfg(target_os = "linux")]
-+fn write_updated_service_files(
-+    service_path: &Path,
-+    new_content: &str,
-+    hash_path: &Path,
-+    new_hash: &str,
-+    system_mode: bool,
-+    quiet: bool,
-+) -> Result<()> {
-+    let target_mode = system_mode.then_some(super::service::SYSTEM_UNIT_FILE_MODE);
-+
-+    // Create backup of existing service file in case user had customizations.
-+    // Never widen permissions on the backup file (stays private under umask 077).
-+    let backup_path = service_path.with_extension("service.bak");
-+    if let Err(e) = super::service::copy_regular_file_nofollow(service_path, &backup_path) {
-+        if !quiet {
-+            stderr_line!(
-+                "Warning: Failed to backup service file: {}. Continuing anyway.",
-+                e
-+            );
-+        }
-+    } else if !quiet {
-+        println!("Backed up existing service file to {:?}", backup_path);
-+    }
-+
-+    // Write the updated service file. In system mode, explicitly fchmod to
-+    // 0o644 so `umask(0o077)` (#4196) does not lock out systemd or non-root
-+    // `freenet update` readers.
-+    super::service::write_regular_file_nofollow(service_path, new_content.as_bytes(), target_mode)
-+        .context("Failed to write updated service file")?;
-+
-+    // Record the hash of what we just wrote. A failed sidecar write only
-+    // weakens future user-modification detection (it falls back to
-+    // treating the unit as ours), so warn but continue.
-+    let sidecar_bytes = format!("{new_hash}\n");
-+    if let Err(e) = super::service::write_regular_file_nofollow(
-+        hash_path,
-+        sidecar_bytes.as_bytes(),
-+        target_mode,
-+    ) {
-+        if !quiet {
-+            stderr_line!(
-+                "Warning: failed to write service hash sidecar at {}: {}. \
-+                 User-modification detection on the next `freenet update` \
-+                 will fall back to treating the unit as ours.",
-+                hash_path.display(),
-+                e
-+            );
-+        }
-+    }
-+
-+    Ok(())
-+}
-+
- /// Update a specific service file if its on-disk content has drifted
- /// from the current template.
- ///
-@@ -2537,24 +2634,65 @@ fn render_current_systemd_unit(
- /// whether the artifac
-```
-
-**File**: `crates/core/src/bin/freenet.rs` (modified, +57/-23)
-```diff
-@@ -2133,18 +2133,21 @@ fn freenet_main() -> anyhow::Result<()> {
-         // ConfigPaths, which creates them (and has no default in debug builds).
-         Some(Command::Service(ServiceCommand::UrlHandler(cmd))) => cmd.run(),
-         Some(Command::Service(cmd)) => {
--            // Build only ConfigPaths (directory layout), not the full Config
--            // which triggers a remote gateway fetch that fails on fresh
--            // installs or before the network is ready (see #3717).
--            let config_paths =
--                std::sync::Arc::new(cli.config.config_paths.build(cli.config.id.as_deref())?);
--
-+            // Build ConfigPaths lazily only for service subcommands that read
-+            // node config/data directories (Status, Disable, Enable, Report).
-+            // Commands like `sudo freenet service install --system` must not
-+            // eagerly create root-owned 0o700 data directories inside $HOME
-+            // before their own handler runs (see #3717).
-             cmd.run(
-                 build_info::VERSION,
-                 build_info::GIT_COMMIT,
-                 build_info::GIT_DIRTY,
-                 build_info::BUILD_TIMESTAMP,
--                config_paths,
-+                || {
-+                    Ok(std::sync::Arc::new(
-+                        cli.config.config_paths.build(cli.config.id.as_deref())?,
-+                    ))
-+                },
-             )
-         }
-         Some(Command::Update(cmd)) => {
-@@ -3543,6 +3546,43 @@ mod tests {
-         }
-     }
- 
-+    /// Guard for tests that temporarily change `umask(2)`. Serializes all
-+    /// `ScopedUmask` callers in this test binary via a process-wide mutex and
-+    /// restores the previous mask on drop (including on panic).
+@@ -169,6 +169,21 @@ pub(crate) struct OpManager {
+     /// Operations can register to be notified when a specific contract is stored.
+     contract_waiters:
+         Arc<Mutex<std::collections::HashMap<ContractInstanceId, Vec<oneshot::Sender<()>>>>>,
++    /// Tracks contracts with an active local or relayed PUT on this node (#6513).
 +    ///
-+    /// Note: `umask(2)` is process-global on Linux (and POSIX), so this only
-+    /// serializes tests that opt in via `ScopedUmask`, and nested calls on the
-+    /// same thread would deadlock.
-+    #[cfg(unix)]
-+    pub(crate) struct ScopedUmask {
-+        prior: libc::mode_t,
-+        _lock: std::sync::MutexGuard<'static, ()>,
++    /// Relay SUBSCRIBE hops consult this map so they only wait up to
++    /// `CONTRACT_WAIT_TIMEOUT_MS` when a PUT for the requested contract is
++    /// actually in flight locally, and forward immediately otherwise.
++    ///
++    /// Bounded-exemption invariant: every guard is held across local storage
++    /// (dropped before downstream forwarding after `relay_put_store_or_skip`
++    /// and before `maybe_subscribe_child` on client PUTs) or by `put_contract`
++    /// bounded by handler timeouts, and removed unconditionally on drop.
++    inflight_puts: Arc<DashMap<ContractInstanceId, InflightPutEntry>>,
++    /// Monotonic counter incremented on every `notify_contract_stored` call
++    /// (#6513) so `wait_for_inflight_put_for_relay` detects a PUT that both
++    /// started and finished storing during poll 1 at two atomic loads cost.
++    contract_store_seq: Arc<std::sync::atomic::AtomicU64>,
+     /// Neighbor hosting manager for tracking neighbor contract hosting
+     pub neighbor_hosting: Arc<NeighborHostingManager>,
+     /// Fan-out payload-mix accumulator (#3335): which arm of the broadcast
+@@ -452,6 +467,8 @@ impl Clone for OpManager {
+             peer_ready: self.peer_ready.clone(),
+             is_gateway: self.is_gateway,
+             contract_waiters: self.contract_waiters.clone(),
++            inflight_puts: self.inflight_puts.clone(),
++            contract_store_seq: self.contract_store_seq.clone(),
+             neighbor_hosting: self.neighbor_hosting.clone(),
+             payload_mix: self.payload_mix.clone(),
+             outbound_mix: self.outbound_mix.clone(),
+@@ -519,6 +536,47 @@ pub(crate) struct ClientOpGuard {
+     id: u64,
+ }
+ 
++struct InflightPutEntry {
++    count: usize,
++    /// Dropped when `count` reaches 0, waking any `watch::Receiver<()>`
++    /// waiting for in-flight PUTs on this contract to complete.
++    done_tx: tokio::sync::watch::Sender<()>,
++}
++
++/// RAII guard tracking an in-flight PUT for a specific contract on this node
++/// (#6513).
++///
++/// Construct via [`OpManager::track_inflight_put`] before spawning a PUT
++/// driver (or entering `put_contract`) and hold it for the driver's lifetime.
++/// Dropping the last guard for a contract removes the map entry and closes its
++/// completion watch channel so waiting SUBSCRIBE relays wake promptly.
++#[must_use = "dropping InflightPutGuard immediately clears the in-flight PUT entry"]
++pub(crate) struct InflightPutGuard {
++    inflight_puts: Arc<DashMap<ContractInstanceId, InflightPutEntry>>,
++    instance_id: ContractInstanceId,
++}
++
++impl Drop for InflightPutGuard {
++    fn drop(&mut self) {
++        let removed = match self.inflight_puts.entry(self.instance_id) {
++            dashmap::mapref::entry::Entry::Occupied(mut entry) => {
++                debug_assert!(entry.get().count > 0);
++                let next = entry.get().count.saturating_sub(1);
++                if next == 0 {
++                    Some(entry.remove())
++                } else {
++                    entry.get_mut().count = next;
++                    None
++                }
++            }
++            dashmap::mapref::entry::Entry::Vacant(_) => None,
++        };
++        // Drop `done_tx` outside the DashMap shard guard so waking waiters
++        // never runs while holding the tracker shard lock.
++        drop(removed);
++    }
++}
++
+ /// How long the shutdown drain may still wait for each in-flight
+ /// client-originated driver, keyed by a monotonically increasing id.
+ ///
+@@ -912,6 +970,8 @@ impl OpManager {
+             peer_ready,
+             is_gateway,
+             contract_waiters,
++            inflight_puts: Arc::new(DashMap::new()),
++            contract_store_seq: Arc::new(std::sync::atomic::AtomicU64::new(0)),
+             neighbor_hosting,
+             outbound_mix: Arc::new(
+                 crate::node::network_bridge::outbound_message_mix::OutboundMix::new(),
+@@ -2237,6 +2297,8 @@ impl OpManager {
+     /// here when we remove all senders for the key. The send() will fail silently
+     /// for dropped receivers, which is harmless.
+     pub fn notify_contract_stored(&self, key: &ContractKey) {
++        self.contract_store_seq
++            .fetch_add(1, std::sync::atomic::Ordering::Release);
+         let mut waiters = self.contract_waiters.lock();
+         if let Some(senders) = waiters.remove(key.id()) {
+             let count = senders.len();
+@@ -2268,6 +2330,63 @@ impl OpManager {
+         self.contract_waiters.lock().len() as u32
+     }
+ 
++    pub(crate) fn contract_store_seq(&self) -> u64 {
++        self.contract_store_seq
++            .load(std::sync::atomic::Ordering::Acquire)
 +    }
 +
-+    #[cfg(unix)]
-+    impl ScopedUmask {
-+        pub(crate) fn new(mask: libc::mode_t) -> Self {
-+            static UMASK_TEST_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
-+            let lock = UMASK_TEST_LOCK
-+                .lock()
-+                .unwrap_or_else(|poisoned| poisoned.into_inner());
-+            // SAFETY: `umask(2)` is a thread-safe POSIX syscall and `UMASK_TEST_LOCK`
-+            // serializes all umask-mutating tests in this binary.
-+            let prior = unsafe { libc::umask(mask) };
-+            Self { prior, _lock: lock }
++    /// Mar
+```
+
+**File**: `crates/core/src/operations/put.rs` (modified, +6/-0)
+```diff
+@@ -251,6 +251,12 @@ pub(super) async fn put_contract(
+         ));
+     }
+ 
++    // Track this contract as having an in-flight PUT for the duration of
++    // storage so concurrent relay SUBSCRIBE hops wait for `notify_contract_stored`
++    // rather than forwarding immediately (#6513). Nested guards (from a PUT
++    // driver) are refcounted and harmless.
++    let _inflight_put_guard = op_manager.track_inflight_put(*key.id());
++
+     let event = ContractHandlerEvent::PutQuery {
+         key,
+         state,
+```
+
+**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +233/-6)
+```diff
+@@ -110,6 +110,11 @@ pub(crate) async fn start_client_put(
+         Some(g) => g,
+         None => return Err(OpError::NodeShuttingDown),
+     };
++    // Track this contract as having an in-flight PUT before spawning so a
++    // concurrent relay SUBSCRIBE on this node waits for it (#6513). Passed
++    // into `run_client_put` so it drops before `maybe_subscribe_child` (which
++    // can block for minutes under `blocking_subscribe`).
++    let inflight_put_guard = op_manager.track_inflight_put(*contract.key().id());
+     GlobalExecutor::spawn(async move {
+         let _inflight_guard = inflight_guard;
+         // Lets the streaming phases extend this op's shutdown-drain
+@@ -126,6 +131,7 @@ pub(crate) async fn start_client_put(
+                 htl,
+                 subscribe,
+                 blocking_subscribe,
++                Some(inflight_put_guard),
+             ),
+         )
+         .await;
+@@ -144,6 +150,7 @@ async fn run_client_put(
+     htl: usize,
+     subscribe: bool,
+     blocking_subscribe: bool,
++    inflight_put_guard: Option<crate::node::InflightPutGuard>,
+ ) {
+     #[cfg(any(test, feature = "testing"))]
+     let key = contract.key();
+@@ -156,6 +163,7 @@ async fn run_client_put(
+         htl,
+         subscribe,
+         blocking_subscribe,
++        inflight_put_guard,
+     )
+     .await;
+     #[cfg(any(test, feature = "testing"))]
+@@ -306,6 +314,7 @@ async fn drive_client_put(
+     htl: usize,
+     subscribe: bool,
+     blocking_subscribe: bool,
++    inflight_put_guard: Option<crate::node::InflightPutGuard>,
+ ) -> DriverOutcome {
+     match drive_client_put_inner(
+         &op_manager,
+@@ -316,6 +325,7 @@ async fn drive_client_put(
+         htl,
+         subscribe,
+         blocking_subscribe,
++        inflight_put_guard,
+     )
+     .await
+     {
+@@ -334,6 +344,7 @@ async fn drive_client_put_inner(
+     htl: usize,
+     subscribe: bool,
+     blocking_subscribe: bool,
++    mut inflight_put_guard: Option<crate::node::InflightPutGuard>,
+ ) -> Result<DriverOutcome, OpError> {
+     let key = contract.key();
+ 
+@@ -438,6 +449,10 @@ async fn drive_client_put_inner(
+                 )
+                 .await;
+ 
++                // Drop in-flight PUT guard before spawning/awaiting optional
++                // follow-up subscription (`blocking_subscribe` can run for
++                // minutes long after the PUT itself finished, #6513).
++                drop(inflight_put_guard.take());
+                 maybe_subscribe_child(op_manager, client_tx, key, subscribe, blocking_subscribe)
+                     .await;
+ 
+@@ -899,6 +914,7 @@ async fn drive_client_put_inner(
+             )
+             .await;
+ 
++            drop(inflight_put_guard.take());
+             maybe_subscribe_child(
+                 op_manager,
+                 client_tx,
+@@ -947,6 +963,7 @@ async fn drive_client_put_inner(
+                      stream, but the contract is already durably stored on this \
+                      node; reporting success (#5671, #5458)"
+                 );
++                drop(inflight_put_guard.take());
+                 return Ok(publish_locally_stored_put(
+                     op_manager,
+                     client_tx,
+@@ -989,6 +1006,7 @@ async fn drive_client_put_inner(
+                      reply, but the contract is already durably stored on this \
+                      node; reporting success instead of the timeout (#5458)"
+                 );
++                drop(inflight_put_guard.take());
+                 return Ok(publish_locally_stored_put(
+                     op_manager,
+                     client_tx,
+@@ -2163,9 +2181,11 @@ where
+     // blind-spot for that tx. Mirrors UPDATE's pre-spawn guard pattern.
+     RELAY_PUT_INFLIGHT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+     RELAY_PUT_SPAWNED_TOTAL.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++    let inflight_put_guard = Some(op_manager.track_inflight_put(*contract.key().id()));
+     let guard = RelayPutInflightGuard {
+         op_manager: op_manager.clone(),
+         incoming_tx,
++        inflight_put_guard,
+     };
+ 
+     GlobalExecutor::spawn(run_relay_put(
+@@ -2250,16 +2270,22 @@ where
+ 
+     RELAY_PUT_INFLIGHT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+     RELAY_PUT_SPAWNED_TOTAL.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+-    let guard = RelayPutInflightGuard {
++    // Only mark the contract as having an in-flight PUT if `(key, params)`
++    // passes the cheap synchronous hash check so forged code-hash requests
++    // never insert into `inflight_puts` (#6513).
++    let key_matches_params = crate::operations::put::verify_key_matches_params(&key, &params);
++    let inflight_put_guard = key_matches_params.then(|| op_manager.track_inflight_put(*key.id()));
++    let mut guard = RelayPutInflightGuard {
+         op_manager: op_manager.clone(),
+         incoming_tx,
++        inflight_put_guard,
+     };
+ 
+     GlobalExecutor::spawn(async move {
+         // Cheap cryptographic pre-check BEFORE touching dis
+```
+
+**File**: `crates/core/src/operations/subscribe.rs` (modified, +112/-1)
+```diff
+@@ -10,7 +10,8 @@
+ //!
+ //! The wire-format types, the originator-shared helpers
+ //! (`InitialRequest`, `prepare_initial_request`,
+-//! `complete_local_subscription`, `wait_for_contract_with_timeout_for_relay`),
++//! `complete_local_subscription`, `wait_for_contract_with_timeout_for_relay`,
++//! `wait_for_inflight_put_for_relay`),
+ //! the inbound `Unsubscribe` handler, and
+ //! `register_downstream_subscriber` survive here because the
+ //! drivers consume them.
+@@ -150,6 +151,116 @@ pub(super) async fn wait_for_contract_with_timeout_for_relay(
+     has_contract_for_relay(op_manager, instance_id, originator_loopback).await
+ }
+ 
++/// Check local contract availability for a relay SUBSCRIBE hop, waiting up to
++/// `timeout_ms` only when a PUT for `instance_id` is in flight on this node
++/// (#6513).
++///
++/// Without an in-flight PUT, this returns `LocalContractWait::Missing` after a
++/// single local check (0 ms sleep) so intermediate hops forward immediately
++/// instead of sleeping `CONTRACT_WAIT_TIMEOUT_MS` per hop.
++///
++/// If an in-flight PUT finishes storing while poll 1 is running, the snapshot
++/// taken before poll 1 ensures poll 2 still observes the stored contract. If
++/// the last in-flight PUT exits without storing (error, skip, or cancel), the
++/// completion watch channel wakes the wait immediately instead of burning the
++/// remaining timeout.
++pub(super) async fn wait_for_inflight_put_for_relay(
++    op_manager: &OpManager,
++    instance_id: ContractInstanceId,
++    timeout_ms: u64,
++    originator_loopback: bool,
++) -> Result<LocalContractWait, OpError> {
++    let put_was_inflight = op_manager.has_inflight_put(&instance_id);
++    let store_seq_before = op_manager.contract_store_seq();
++    match has_contract_for_relay(op_manager, instance_id, originator_loopback).await? {
++        LocalContractWait::Missing => {}
++        other @ (LocalContractWait::Found(_) | LocalContractWait::HandlerOverloaded) => {
++            return Ok(other);
 +        }
 +    }
 +
-+    #[cfg(unix)]
-+    impl Drop for ScopedUmask {
-+        fn drop(&mut self) {
-+            // SAFETY: `umask(2)` is a thread-safe POSIX syscall.
-+            unsafe {
-+                libc::umask(self.prior);
++    let mut put_done = op_manager.subscribe_inflight_put_done(&instance_id);
++    let store_seq_after = op_manager.contract_store_seq();
++    if !put_was_inflight && put_done.is_none() && store_seq_after == store_seq_before {
++        return Ok(LocalContractWait::Missing);
++    }
++
++    // If a PUT completed during poll 1 (`put_done` is `None`), check storage
++    // once without allocating a `contract_waiters` entry. Track
++    // `contract_store_seq` across poll 2 too, so a replacement PUT that both
++    // starts and commits strictly during poll 2 is still caught.
++    if put_done.is_none() {
++        let poll2_seq_before = op_manager.contract_store_seq();
++        match has_contract_for_relay(op_manager, instance_id, originator_loopback).await? {
++            LocalContractWait::Missing => {}
++            other @ (LocalContractWait::Found(_) | LocalContractWait::HandlerOverloaded) => {
++                return Ok(other);
 +            }
 +        }
++        put_done = op_manager.subscribe_inflight_put_done(&instance_id);
++        if put_done.is_none() && op_manager.contract_store_seq() != poll2_seq_before {
++            return has_contract_for_relay(op_manager, instance_id, originator_loopback).await;
++        }
 +    }
 +
-     /// Regression test for issue #4196: a plain `File::create` from
-     /// inside a `tokio::spawn`'d task on a tokio worker thread must
-     /// land at mode `0o600` after `set_secure_umask` runs, even though
-@@ -3557,12 +3597,9 @@ mod tests {
++    let Some(mut done_rx) = put_done else {
++        return Ok(LocalContractWait::Missing);
++    };
++
++    // Single shared deadline and single `contract_waiters` registration across
++    // any sequential replacement PUTs (e.g. `RequestCodeHash -> NeedCode ->
++    // Request`), bounding total wait to `timeout_ms` without duplicate storage
++    // polls or orphaned `oneshot::Sender` entries on generation turnover.
++    let deadline = tokio::time::Instant::now() + Duration::from_millis(timeout_ms);
++    let mut notifier = op_manager.wait_for_contract(instance_id);
++    match has_contract_for_relay(op_manager, instance_id, originator_loopback).await? {
++        LocalContractWait::Missing => {}
++        other @ (LocalContractWait::Found(_) | LocalContractWait::HandlerOverloaded) => {
++            return Ok(other);
++        }
++    }
++
++    loop {
++        let woke_by_done = crate::deterministic_select! {
++            _ = &mut notifier => false,
++            _ = done_rx.changed() => true,
++            _ = tokio::time::sleep_until(deadline) => false,
++        };
++
++        if !woke_by_done {
++            return has_contract_for_relay(op_manager, instance_id, originator_loopback).await;
++        }
++
++        // The previous in-flight PUT generation finished. Check whether it
++        // stored the contract, and if not, whether a replacement PUT is now in
++        // flight within the remaining timeout budget.
++        let post_done_seq_before = op_manager.contract_store_seq();
++        match has_contract_for_relay(op_manager, instance_id, originator_loopback).await? {
++            LocalContractWait::Missing => {}
++            other @ (LocalContractWait::Found(_) | LocalContractWait::HandlerOverloaded) => {
++                return
+```
+
+**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +1271/-7)
+```diff
+@@ -1915,8 +1915,9 @@ async fn drive_relay_subscribe(
+         "SUBSCRIBE relay: processing Request"
+     );
  
-         // Force a permissive baseline umask so we are actually testing
-         // that `set_secure_umask` tightens it (not that the test
--        // harness already happened to start at 0o077). Capture the
--        // prior value so we can restore it before returning — leaking
--        // a tight umask into the rest of the test binary would mask
--        // bugs in other tests' file-permission assertions.
--        // SAFETY: `umask(2)` is a thread-safe POSIX syscall.
--        let prior = unsafe { libc::umask(0o022) };
-+        // harness already happened to start at 0o077). `ScopedUmask`
-+        // serializes umask-mutating tests and restores the prior mask on drop.
-+        let _umask_guard = ScopedUmask::new(0o022);
+-    // ── Step 1: Local-hit fast path (with brief wait-for-in-flight-PUT) ──
+-    match super::wait_for_contract_with_timeout_for_relay(
++    // Step 1: Local-hit fast path (only waits up to CONTRACT_WAIT_TIMEOUT_MS
++    // when a PUT for `instance_id` is actually in flight on this node, #6513).
++    match super::wait_for_inflight_put_for_relay(
+         op_manager,
+         instance_id,
+         super::CONTRACT_WAIT_TIMEOUT_MS,
+@@ -7040,12 +7041,12 @@ mod relay_subscribe_admission_tests {
+         assert!(guard < attr && attr < spawn);
+     }
  
-         // Sanity-check the baseline by creating a file BEFORE
-         // tightening: under `umask(0o022)` it should land at `0o644`.
-@@ -3621,16 +3658,13 @@ mod tests {
-             .mode()
-             & 0o777;
+-    /// If the relay lane becomes overloaded mid-wait (after poll 1 returns
+-    /// `Missing`), poll 3 of `wait_for_contract_with_timeout_for_relay` still
+-    /// detects `HandlerOverloaded` so `drive_relay_subscribe` answers `NotFound`
+-    /// instead of forwarding.
++    /// If the relay lane becomes overloaded mid-wait (while waiting on an
++    /// in-flight PUT after poll 1 returns `Missing`), poll 3 of
++    /// `wait_for_inflight_put_for_relay` still detects `HandlerOverloaded` so
++    /// `drive_relay_subscribe` answers `NotFound` instead of forwarding.
+     #[tokio::test(flavor = "current_thread", start_paused = true)]
+-    async fn wait_for_contract_with_timeout_for_relay_detects_overload_on_later_poll() {
++    async fn wait_for_inflight_put_for_relay_detects_overload_on_later_poll() {
+         let label = "relay-sub-overload-poll3";
+         let (op_manager, mut rx, _peers, _guards, _store) =
+             op_manager_with_peers_and_store(label, 2).await;
+@@ -7063,6 +7064,9 @@ mod relay_subscribe_admission_tests {
  
--        // Restore the prior umask on the test-runner thread BEFORE
--        // asserting so a failure does not leak a tightened mask into
--        // subsequent tests. We deliberately do NOT restore on the
--        // tokio worker threads: macOS umask is per-thread, but the
--        // runtime is dropped at the end of this block, so the worker
--        // threads exit before any other test can observe their state.
--        // SAFETY: `umask(2)` is a thread-safe POSIX syscall.
--        unsafe {
--            libc::umask(prior);
--        }
-+        // Restore the prior umask BEFORE asserting (via ScopedUmask::drop) so
-+        // a failure does not leak a tightened mask into subsequent tests. We
-+        // deliberately do NOT restore on the tokio worker threads: macOS umask
-+        // is per-thread, but the runtime is dropped at the end of thi
+         let tx = Transaction::new::<SubscribeMsg>();
+         let instance_id = ContractInstanceId::new([0x8e; 32]);
++        // Hold an in-flight PUT guard so `drive_relay_subscribe` enters the
++        // wait path rather than forwarding immediately (#6513).
++        let _put_guard = op_manager.track_inflight_put(instance_id);
+         start_relay_subscribe(
+             op_manager.clone(),
+             tx,
+@@ -7535,4 +7539,1264 @@ mod relay_subscribe_admission_tests {
+             "non-loopback finalize_host_subscribe matching own_addr must shed on overloaded relay lane"
+         );
+     }
++
++    /// Regression test for #6513: an intermediate relay hop with NO in-flight
++    /// PUT for `instance_id` must forward `SubscribeMsg::Request` downstream
++    /// immediately rather than sleeping `CONTRACT_WAIT_TIMEOUT_MS` (2 s).
++    #[tokio::test(flavor = "current_thread", start_paused = true)]
++    async fn drive_relay_subscribe_forwards_immediately_without_inflight_put() {
++        let (op_manager, mut rx, _peers, _guards, _store) =
++            op_manager_with_peers_and_store("relay-sub-no-inflight-put-fast", 3).await;
++        let forwarded = Arc::new(parking_lot::Mutex::new(Vec::new()));
++        let log = forwarded.clone();
++        tokio::spawn(async move {
++            let mut held = Vec::new();
++            while let Some((reply_tx, msg, target)) = rx.recv().await {
++                if matches!(
++                    msg,
++                    NetMessage::V1(NetMessageV1::Subscribe(SubscribeMsg::Request { .. }))
++                ) {
++                    log.lock().push((msg, target));
++                }
++                held.push(reply_tx);
++            }
++        });
++
++        let tx = Transaction::new::<SubscribeMsg>();
++        let instance_id = ContractInstanceId::new([0x99; 32]);
++        // Hold an in-flight PUT for an UNRELATED contract to verify per-contract
++        // isolation: only a PUT for `instance_id` itself may trigger the wait.
++        let _unrelated_put = op_manager.track_inflight_put(ContractInstanceId::new([0x9a; 32]));
++        start_relay_subscribe(
++            op_manager.clone(),
++            tx,
++            instance_id,
++            5,
++            VisitedPeers::new(&tx),
++            false,
++            upstream(),
++            false,
++        )
++        .await
++        .expect("subscribe starts");
++
++        // Advance far less than CONTRACT_WAIT_TIMEOUT_MS (2000 ms).
++        tokio::time::sleep(Duration::from_millis(50)).await;
++
++        assert!(
++            !forwarded.lock().is_empty(),
++            "relay subscribe with no in-flight PUT must forward immediately without sleeping \
++             CONTRACT_WAIT_TIMEOUT_MS (2 s)"
++        );
++        assert_eq!(
++            op_manager.contract_waiters_count(),
++            0,
++            "fast path without an in-flight PUT must not allocate a contract_waiters entry"
++        );
++    }
++
++    /// Regression test for #6513: when a PUT for `instance_id` IS in flight,
++    /// `drive_relay_subscribe` waits for `notify_contract_stored` (up to
++    /// `CONTRACT_WAIT_TIMEOUT_MS`) and fulfills locally without forwarding.
++    #[tokio::test(flavor = "current_thread", start_paused = true)]
++    async fn drive_relay_subscribe_waits_for_inflight_put_and_fulf
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #6432** (2026-11-28): fix: require a reply's contract key to match the request's (@sanity)
-- **PR #6431** (2026-11-28): perf(anti-entropy): digest-first NeighborHosting and Interests heartbeats (#5157) (@sanity)
-- **PR #6430** (2026-11-28): fix(service): fix Linux system install directory ownership and unit permissions under umask 077 (@sanity)
-- **PR #6428** (2026-11-28): fix: tighten config location and fdev xz bounds plus regression tests for #6422-#6426 (@sanity)
-- **PR #6426** (2026-11-28): fix(ci): isolate workspace checkout and harden Claude rule review (@sanity)
-- **PR #6425** (2026-11-28): fix(update): bind verified binary version and release tag before install (@sanity)
+- **PR #6521** (2026-12-02): fix(telemetry): compute elapsed_ms from local monotonic start times (@sanity)
+- **PR #6518** (2026-12-02): fix(subscribe): skip relay wait when no PUT is in flight (@sanity)
+- **PR #6517** (2026-12-02): fix(connect): bound relay retries and dedup recently relayed txs (@sanity)
+- **PR #6511** (2026-12-02): perf(transport): make PeerConnection::recv idle timers event-driven (@sanity)
+- **PR #6509** (2026-12-02): fix(quic): bias every select on the QUIC path so a simulation seed is deterministic (@sanity)
+- **PR #6508** (2026-12-02): fix(installer): verify signature and checksum before installing fdev (@sanity)
 
 ---
 
@@ -3571,44 +3195,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tighten config location and fdev xz bounds plus regression tests for #6422-#6426
+## X. telemetry): compute elapsed_ms from local monotonic start times
 
 **RULE**:
-When implementing operations in `crates/core/src/bin/commands/update.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/message.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `64591569`: tighten config location and fdev xz bounds plus regression tests for #6422-#6426. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `20786ed7`: telemetry): compute elapsed_ms from local monotonic start times. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/bin/commands/update.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/message.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // An archive containing a hardlink entry must also be rejected before extraction.
-        let hardlink_archive = dir.path().join("freenet-hardlink.tar.gz");
-        {
-            let file = File::create(&hardlink_archive).expect("create hardlink archive");
-            let enc = flate2::write::GzEncoder::new(file, flate2::Compression::default());
-            let mut tar = tar::Builder::new(enc);
-            let mut header = tar::Header::new_gnu();
-            header.set_entry_type(tar::EntryType::Link);
-            header.set_size(0);
-            header.set_mode(0o755);
-            header.set_cksum();
-            tar.append_link(&mut header, "freenet", "/etc/passwd")
-                .expect("append hardlink");
-            tar.into_inner()
-                .expect("finish tar")
-                .finish()
-                .expect("finish gzip");
-        }
-        let dest_hard = dir.path().join("extract-hardlink");
-        fs::create_dir_all(&dest_hard).expect("mkdir");
-        let hard_err = extract_binary(&hardlink_archive, &dest_hard, "freenet", Some(&expected))
-            .expect_err("hardlink entry in release archive must be rejected");
-        assert!(
-            hard_er
+    /// Construct a transaction carrying a caller-chosen ULID millisecond
+    /// timestamp (simulating a remote peer whose wall clock is skewed ahead or
+    /// behind the local host).
+    #[cfg(test)]
+    pub(crate) fn new_with_timestamp_ms_for_test<T: TxType>(timestamp_ms: u64) -> Self {
+        let ty = <T as TxType>::tx_type_id();
+        let id = crate::config::GlobalSimulationTime::new_ulid();
+        const RANDOM_MASK: u128 = 0x0000_0000_0000_FFFF_FFFF_FFFF_FFFF_FFFF;
+        let shifted_ts = ((timestamp_ms as u128) & 0xFFFF_FFFF_FFFF) << 80;
+        let skewed = Ulid(shifted_ts | (id.0 & RANDOM_MASK));
+        Self::update(ty.0, skewed, None)
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3618,7 +3231,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `64591569` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `20786ed7` are properly handled with clean fallback behavior.
 
 
 ## 3. Decision Protocol & Boundary Restrictions

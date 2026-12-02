@@ -4,22 +4,22 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "b51284ea",
+  "source_version": "20786ed7",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-02T13:01:26.484Z",
+  "timestamp": "2026-12-02T22:37:22.478Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `b51284ea`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-02T13:01:26.484Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `20786ed7`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-02T22:37:22.478Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `freenet/freenet-core` (Commit: `b51284ea`)
+- **Target Repository**: `freenet/freenet-core` (Commit: `20786ed7`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T13:01:24.750Z  
+> **Harvest Timestamp**: 2026-12-02T22:37:20.383Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1749,11 +1749,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6511** (2026-12-02): **perf(transport): make PeerConnection::recv idle timers event-driven**
-  *Symptoms*: ## Summary  Profiling a live desktop Freenet peer (`i7-1370P`, 24 peer connections) showed that over 30% of user-space CPU was spent in Tokio timer/clock/scheduler churn from `PeerConnection::recv()`, which woke ~21 times/sec per connection even while completely idle or QUIC-upgraded (100 ms `ack_check`, 100 ms `rate_update_check`, 1 s idle `resend`).  This PR replaces those three idle polling timers with strictly event-driven one-shot `DeadlineSleep` timers backed by `TimeSource::sleep_until_cancelable`:  - **`TimeSource::sleep_until_cancelable`** (`simulation/time.rs`, `PathClock`, `LateTime`): absolute-deadline cancelable sleep eliminating relative `deadline - now` drift and `VirtualTime` wakeup leaks on drop; `RealTime::sleep_until` uses `checked_add` with overflow fallback. - **`ack_deadline`** (`peer_connection.rs`, `received_packet_tracker.rs`): armed only while `received_tracker.has_pending_receipts()`, disarmed on flush or piggybacked outbound short messages. Dedup-window cleanup also runs on the 5 s `timeout_check` tick while idle (`checked_sub` prevents underflow on uptime < 60 s). - **`rate_update`** (`peer_connection.rs`): fires once after startup alignment (`ACK_CHECK_INTERVAL`), then arms only while deferred by the `[50 ms, 500 ms]` RTT-adaptive throttle. Idle `global_bandwidth` share changes are checked on the 5 s `timeout_check` tick and before spawning outbound streams; BBR cold-start recovery is synced when waking from an empty flight. - **`resend` & `NewFl
+- **Issue #6522** (2026-12-02): **CI: Claude rule review is failing to run**
+  *Symptoms*: <!-- claude-rule-review-outage --> @sanity: the `Claude PR Rule Review` workflow could not complete a review, so affected PRs were not reviewed. They show a red `rule-review/warnings` status; the required `Claude Rule Review` check stays green, so merges are not blocked.  If the run ended within about a turn, before any model work, that points at the credential or account behind `CLAUDE_CODE_OAUTH_TOKEN` rather than the diff (usage exhausted, or the token revoked or expired); see #5628 for that pattern. This was opened for a run that did not complete; the error annotation on the run below carries what the action recorded.  First failing run: https://github.com/freenet/freenet-core/actions/runs/46977959887  This issue is opened and closed automatically. It closes itself after the next review that completes, so a flaky reviewer can open and close it repeatedly.
+  **Post-Mortem & Fix Analysis**:
+  > A review completed again: https://github.com/freenet/freenet-core/actions/runs/46978882229. Closing.
 
-- **Issue #6509** (2026-12-02): **fix(quic): bias every select on the QUIC path so a simulation seed is deterministic**
-  *Symptoms*: ## Problem  `test_same_seed_same_trace_in_one_process_past_four_minutes` runs one seed several times and requires the same event trace each time. With native connects on (the release native share plus the version ack, the configuration #6491 moves simulations toward), it diverged in about one run in eight (9 of 72 in-process comparisons), between runs in one process and between processes. That makes any seed-based conclusion from a native simulation unreliable.  Cause: an unbiased `tokio::select!` picks its first arm from tokio's runtime RNG. turmoil 0.7.2 seeds that RNG only under `--cfg tokio_unstable` (`rt.rs`: `#[cfg(tokio_unstable)] tokio_builder.rng_seed(...)`), and this crate does not set it. So when two arms of such a select are ready on the same poll, the order differs from run to run. A native connection's data goes through the QUIC inbound path, which had five unbiased selects. A task then ran one poll earlier, the GlobalRng draws moved with it, and transaction ids and Connect events differed.  How it was found: - **Per-call-site logging of every seeded GlobalRng draw.** Two good runs had identical draw sequences (235,825 draws). A bad run first differed where one draw (a QUIC connection-id draw in one case, `connection_manager.rs:3492` in another) happened one or two `deterministic_select` polls earlier. That is a task-order shift, not a different decision. - **Ruled out:**   - extra OS threads: only the main and test threads exist during a run;   - state carried 
+- **Issue #6521** (2026-12-02): **fix(telemetry): compute elapsed_ms from local monotonic start times**
+  *Symptoms*: Fixes #6514.  ## Summary  Telemetry `elapsed_ms` previously called `Transaction::elapsed()`, which subtracts the originator's ULID wall-clock timestamp from the local peer's wall clock. Whenever a remote peer's clock is skewed behind the local node (or the local clock jumps via NTP), relay telemetry reports multi-hour `elapsed_ms` values; whenever a remote peer's clock is ahead, `elapsed_ms` clamps to `0 ms`.  ## Changes  - Added a bounded two-generation `TxStartTimes` table on `LiveTransactionTracker` (`crates/core/src/ring/live_tx.rs`, 10-minute retention per generation, 16,384 entries per generation cap, first-sighting-wins).   - Read lookups (`tx_elapsed`) never insert or rotate so unsolicited responses with arbitrary transaction IDs cannot pollute or evict live entries.   - `remove_finished_transaction` deliberately preserves start timestamps until natural rotation so post-release terminal events (`ClientTerminal`, `PutSuccess`, `ConnectEvent::ResponseReceived`) still report accurate durations. - Added `Ring::record_tx_start` and `Ring::tx_elapsed_ms` (`crates/core/src/ring.rs`) using `self.time_source.now()` so both production (OS monotonic clock) and deterministic simulation (virtual tokio clock) measure true local elapsed time. - Replaced all 19 `Transaction::elapsed()` telemetry sites in `crates/core/src/tracing/register.rs` with `ring.tx_elapsed_ms(...)` and anchored start times on inbound/outbound request messages and request-level constructors (including before `o
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1770,546 +1772,1409 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fc1ad62b` (2026-12-02)
-**Commit Message**: fix(quic): bias every select on the QUIC path so a simulation seed is deterministic (#6509)
+### Incident Patch 1: `20786ed7` (2026-12-02)
+**Commit Message**: fix(telemetry): compute elapsed_ms from local monotonic start times (#6521)
 
-**File**: `.claude/rules/transport.md` (modified, +1/-0)
+**File**: `crates/core/src/message.rs` (modified, +13/-0)
 ```diff
-@@ -532,6 +532,7 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § QUIC identit
- - Setup admission: before deciding Native the acceptor admits the setup (`NativeConnectState::admit_acceptor_setup`), by joiner ADDRESS: at most `acceptor_pending_setups_max(max_connections)` addresses pending (half the native setup slots, so the node's own joiner dials keep the rest; another CONNECT to a pending address shares its entry), at most `ACCEPTOR_PENDING_SETUPS_PER_SOURCE` (4) per source (an IPv4 address or an IPv6 /64), and only with a known address. A refusal decides Udp AT ONCE (`connect_native_admission_refused`), so a joiner never waits out the native fallback because the acceptor had no room; a control pair dropped for lack of room is counted (`connect_native_admission_control_dropped`). The `SetupTicket` rides the `AcceptOutcome` into `dispatch_expect_connection_from` and drops at the acceptor's native dial deadline (`NATIVE_CONNECT_WITHIN`), NOT at the dial's answer; an accept never dispatched, or a failed dispatch, drops it. The per-source cap bounds honest crowding, not forged addresses: the node cap is what holds. The cap bounds distinct pending addresses, not decisions, and the node's own native dials as joiner take setup slots uncapped. After phase D a refusal cannot "decide UDP" and will need another answer (a Rejected).
- - A native dial does not drop an existing connection to that peer; success binds `IdentitySource::Proven`.
- - Determinism: `bounded_send` and the native setup selects are `biased`, NOT `deterministic_select!` (it shifts GlobalRng for later tests; `test_quic_native_connect_is_deterministic`).
-+- NEVER add an unbiased `select!` on the QUIC path (`transport/quic/`, `quic.rs`, `connection_handler.rs`): an unbiased select takes its first arm from tokio's runtime RNG, which simulations do not seed, so one seed took different paths (#6509). Use `biased;` and state arm order, starvation and cancellation safety at the site. `every_quic_select_is_biased` enforces it and pins the site count per file (`EXPECTED_SELECT_SITES`; update it with a deliberate change). Same-seed traces with native connects on: `test_same_seed_same_trace_with_native_connects`.
- 
- Mechanism detail: docs/architecture/transport/rules-reference.md § QUIC-native setup (`quic/native/`, #5940 QUIC-native connect, A4)
- 
-```
-
-**File**: `.config/nextest.toml` (modified, +11/-0)
-```diff
-@@ -109,6 +109,17 @@ filter = "test(test_same_seed_same_trace_in_one_process_past_four_minutes)"
- slow-timeout = { period = "300s", terminate-after = 2 }
- retries = 0
- 
-+# The same check with QUIC-native connects on (#6509): one 1-gateway / 9-node
-+# Turmoil simulation of about 130s virtual time, run thirty times in one
-+# process. Measured about 7s a run alone (about 210s in all) and 280-290s
-+# with six copies running side by side, past the default 120s period.
-+# retries = 0: the regression it guards made about one run in twenty diverge,
-+# which a retry would turn into a pass.
-+[[profile.ci.overrides]]
-+filter = "test(test_same_seed_same_trace_with_native_connects)"
-+slow-timeout = { period = "300s", terminate-after = 2 }
-+retries = 0
-+
- # test_ping_blocked_peers is the canary for the CONNECT promotion-drop bug
- # class (#3838, fixed in #3893). The profile-wide retries = 2 masked a ~40%
- # per-run failure rate as ~6% effective during the flaky period, making an
-```
-
-**File**: `crates/core/src/transport/connection_handler.rs` (modified, +81/-21)
-```diff
-@@ -1173,6 +1173,9 @@ pub struct InboundConnectionHandler<S = UdpSocket, TS: TimeSource = RealTime> {
-     /// once every sender is gone.
-     native_joins:
-         Option<mpsc::Receiver<super::peer_connection::native_connection::NativePeerConnection>>,
-+    /// Which channel [`super::InboundAcceptor::next_connection`] checks first:
-+    /// the one that did not deliver the last connection ([`next_of_two`]).
-+    native_first: bool,
- }
- 
- /// Completed QUIC gateway joins waiting for the node to take them; the
-@@ -1195,33 +1198,89 @@ impl<S: Socket> super::InboundAcceptor for InboundConnectionHandler<S> {
-         // a connection is taken from a channel only by the branch that
-         // returns it.
-         Box::pin(async move {
--            loop {
--                let native_closed = {
--                    let native = async {
--                        match self.native_joins.as_mut() {
--                            Some(native_joins) => native_joins.recv().await,
--                            None => std::future::pending().await,
--                        }
--                    };
--                    tokio::select! {
--                        conn = self.new_connection_notifier.recv() => {
--                            return conn.map(|conn| Box::new(conn) as Box<dyn super::PeerConnectionApi>);
--                        }
--                        joined = native => match joined {
--                            Some(conn) => return Some(Box::new(conn) as Box<dyn super::PeerConnectionApi>),
--                            None => true,
--                        },
--                    }
--                };
--                // The upgrades are gone: only the UDP listener is left.
--                if native_closed {
--                    self.native_joins = None;
-+            match next_of_two(
-+                &mut self.new_connection_notifier,
-+                &mut self.native_joins,
-+                &mut self.native_first,
-+            )
-+            .await?
-+            {
-+                Delivered::Udp(conn) => Some(Box::new(conn) as Box<dyn super::PeerConnectionApi>),
-+                Delivered::Native(conn) => {
-+                    Some(Box::new(conn) as Box<dyn super::PeerConnectionApi>)
-                 }
-             }
-         })
+@@ -75,6 +75,19 @@ impl Transaction {
+         Self::update(ty.0, id, None)
      }
- }
  
-+/// Which of [`next_of_two`]'s channels delivered.
-+#[derive(Debug, PartialEq, Eq)]
-+enum Delivered<U, N> {
-+    Udp(U),
-+    Native(N),
-+}
++    /// Construct a transaction carrying a caller-chosen ULID millisecond
++    /// timestamp (simulating a remote peer whose wall clock is skewed ahead or
++    /// behind the local host).
++    #[cfg(test)]
++    pub(crate) fn new_with_timestamp_ms_for_test<T: TxType>(timestamp_ms: u64) -> Self {
++        let ty = <T as TxType>::tx_type_id();
++        let id = crate::config::GlobalSimulationTime::new_ulid();
++        const RANDOM_MASK: u128 = 0x0000_0000_0000_FFFF_FFFF_FFFF_FFFF_FFFF;
++        let shifted_ts = ((timestamp_ms as u128) & 0xFFFF_FFFF_FFFF) << 80;
++        let skewed = Ulid(shifted_ts | (id.0 & RANDOM_MASK));
++        Self::update(ty.0, skewed, None)
++    }
 +
-+/// The next connection from the UDP listener or the native join hand-off,
-+/// `None` once the UDP listener is gone. A closed `native` is set to `None`
-+/// and the wait goes on with UDP alone.
+     /// Creates a child transaction with the specified type, linked to the parent
+     /// for atomicity tracking in composite operations.
+     pub(crate) fn new_child_of<T: TxType>(parent: &Transaction) -> Self {
+```
+
+**File**: `crates/core/src/operations/get/op_ctx_task.rs` (modified, +7/-0)
+```diff
+@@ -393,6 +393,10 @@ async fn drive_client_get_inner(
+     subscribe: bool,
+     blocking_subscribe: bool,
+ ) -> Result<DriverOutcome, OpError> {
++    // Anchor monotonic local start time on `client_tx` before any attempt mints
++    // a per-attempt wire tx so `GetEvent::ClientTerminal.elapsed_ms` always
++    // reflects the full client operation duration (#6514).
++    op_manager.ring.record_tx_start(client_tx);
+     let htl = op_manager.ring.max_hops_to_live;
+ 
+     // Pre-select initial target for the driver's retry state. Actual
+@@ -3458,6 +3462,9 @@ async fn drive_sub_op_get(
+     initial_target: Option<PeerKeyLocation>,
+     pinned_only: bool,
+ ) -> SubOpGetOutcome {
++    // Anchor monotonic local start time on `tx` before per-attempt wire txs are
++    // minted so sub-op `GetEvent::ClientTerminal.elapsed_ms` is accurate (#6514).
++    op_manager.ring.record_tx_start(tx);
+     let mut driver = sub_op_driver(op_manager, tx, instance_id, initial_target, pinned_only);
+ 
+     let (loop_result, streaming_assembly) = drive_get_with_assembly_retry(
+```
+
+**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +4/-0)
+```diff
+@@ -346,6 +346,10 @@ async fn drive_client_put_inner(
+     blocking_subscribe: bool,
+     mut inflight_put_guard: Option<crate::node::InflightPutGuard>,
+ ) -> Result<DriverOutcome, OpError> {
++    // Anchor monotonic local start time on `client_tx` before summary-first
++    // probing or per-attempt wire txs run so `PutSuccess` and `PutFailure`
++    // measure the full client PUT duration (#6514).
++    op_manager.ring.record_tx_start(client_tx);
+     let key = contract.key();
+ 
+     // Always send through send_and_await so process_message handles
+```
+
+**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +4/-0)
+```diff
+@@ -694,6 +694,10 @@ async fn drive_client_subscribe_inner(
+     is_renewal: bool,
+     first_hop: Option<PeerKeyLocation>,
+ ) -> Result<DriverOutcome, OpError> {
++    // Anchor monotonic local start time on `client_tx` at driver entry so
++    // `SubscribeSuccess`, `SubscribeNotFound`, and `SubscribeTimeout` measure
++    // the full client subscribe duration (#6514).
++    op_manager.ring.record_tx_start(client_tx);
+     // Decide: local-completion, give up, or send to the network.
+     // `prepare_initial_request` uses `client_tx` for its visited-peers
+     // bloom filter seed and telemetry; this is fine because the bloom
+```
+
+**File**: `crates/core/src/operations/update/op_ctx_task.rs` (modified, +1/-0)
+```diff
+@@ -176,6 +176,7 @@ async fn drive_client_update(
+     update_data: UpdateData<'static>,
+     related_contracts: RelatedContracts<'static>,
+ ) -> Result<DriverOutcome, OpError> {
++    op_manager.ring.record_tx_start(client_tx);
+     let sender_addr = op_manager.ring.connection_manager.peer_addr()?;
+ 
+     // Whether this client update is a pure DELTA — the only convergence-proving
+```
+
+**File**: `crates/core/src/ring.rs` (modified, +17/-0)
+```diff
+@@ -1421,6 +1421,23 @@ impl Ring {
+         most_keyward_among(my_distance, candidates)
+     }
+ 
++    /// Record the first local monotonic sighting of `tx` so telemetry
++    /// `elapsed_ms` reflects local elapsed duration rather than cross-peer ULID
++    /// wall-clock subtraction (#6514).
++    pub(crate) fn record_tx_start(&self, tx: Transaction) {
++        self.live_tx_tracker
++            .record_tx_start(tx, self.time_source.now());
++    }
++
++    /// Local monotonic milliseconds elapsed since `tx` was first seen on this
++    /// node, or `0` if `tx` was never recorded (for example a local-cache hit
++    /// or an unsolicited response).
++    pub(crate) fn tx_elapsed_ms(&self, tx: Transaction) -> u64 {
++        self.live_tx_tracker
++            .tx_elapsed(tx, self.time_source.now())
++            .map_or(0, |d| u64::try_from(d.as_millis()).unwrap_or(u64::MAX))
++    }
++
+     /// Check if a contract-directed CONNECT is currently in backoff.
+     fn is_in_contract_connect_backoff(&self, contract_key: &ContractKey) -> bool {
+         let backoff = self.contract_connect_backoff.lock();
+```
+
+**File**: `crates/core/src/ring/live_tx.rs` (modified, +289/-0)
+```diff
+@@ -1,7 +1,119 @@
+ use crate::message::Transaction;
+ use dashmap::{DashMap, DashSet};
++use parking_lot::Mutex;
++use std::collections::HashMap;
+ use std::net::SocketAddr;
+ use std::sync::Arc;
++use std::time::Duration;
++use tokio::time::Instant;
++
++/// Retention period for one generation of local transaction start timestamps.
 +///
-+/// Biased, with the preference in `native_first`: an unbiased select takes
-+/// its first arm from tokio's runtime RNG, which a simulation does not seed,
-+/// so one seed took different paths. The preference changes only when a
-+/// connection is delivered, to the channel that did NOT deliver, so a steady
-+/// stream on one channel cannot keep the other waiting, and a call dropped
-+/// before it delivers (its caller's select chose another arm) changes
-+/// nothing. Cancellation: both receivers are cancel-safe, and a connection is
-+/// taken from a channel only by the arm that returns it.
-+async fn next_of_two<U, N>(
-+    udp: &mut mpsc::Receiver<U>,
-+    native: &mut Option<mpsc::Receiver<N>>,
-+    native_first: &mut bool,
-+) -> Option<Delivered<U, N>> {
-+    enum Got<U, N> {
-+        Udp(Option<U>),
-+        Native(Option<N>),
++/// Two generations are kept (`current` + `previous`), so an entry survives for
++/// at least 10 minutes and at most 20 minutes unless capacity rotation evicts
++/// it sooner. This exceeds `5 * OPERATION_TTL` (5 minutes) so every active
++/// operation and post-completion telemetry event retains its monotonic start
++/// timestamp.
++const TX_START_RETENTION: Duration = Duration::from_secs(600);
++
++/// Maximum number of transaction start timestamps stored in one generation.
++/// Total memory is bounded to at most `2 * MAX_TX_START_ENTRIES_PER_GEN`
++/// entries (~32,768 entries).
++const MAX_TX_START_ENTRIES_PER_GEN: usize = 16_384;
++
++/// Bounded two-generation map of `Transaction -> local monotonic Instant` used
++/// to compute telemetry `elapsed_ms` locally instead of subtracting remote ULID
++/// wall-clock timestamps (#6514).
++///
++/// Uses a single `parking_lot::Mutex` rather than `DashMap` because generation
++/// rotation (`current -> previous` + `rotated_at` update) must happen
++/// atomically across all keys in one critical section (see
++/// `.claude/rules/code-style.md` DashMap exception).
++struct TxStartTimes {
++    current: HashMap<Transaction, Instant>,
++    previous: HashMap<Transaction, Instant>,
++    rotated_at: Option<Instant>,
++    retention: Duration,
++    max_per_gen: usize,
++}
++
++impl TxStartTimes {
++    fn new(retention: Duration, max_per_gen: usize) -> Self {
++        Self {
++            current: HashMap::new(),
++            previous: HashMap::new(),
++            rotated_at: None,
++            retention,
++            max_per_gen,
++        }
 +    }
-+    loop {
-+        let got = {
-+            let udp = udp.recv();
-+            let native = async {
-+                match native.as_mut() {
-+                    Some(native) => native.recv().await,
-+                    None => std::future::pending().await,
-+                }
-+            };
-+            if *native_first {
-+                tokio::select! {
-+                    biased;
-+                    joined = native => Got::Native(joined),
-+                    conn = udp => Got::Udp(conn),
-+                }
-+            } else {
-+                tokio::select! {
-+                    biased;
-+                    conn = udp => Got::Udp(conn),
-+                    joined = native => Got::Native(joined),
-+                }
-+            }
++
++    fn expire_if_needed(&mut self, now: Instant) {
++        let Some(rotated) = self.rotated_at else {
++            self.rotated_at = Some(now);
++            return;
 +        };
-+        match got {
-+            Got::Udp(Some(conn)) => {
-+                *native_first = true;
-+                return Some(Delivered::Udp(conn));
-+            }
-+            Got::Udp(None) => return None,
-+            Got::Native(Some(conn)) => {
-+                *native_first = false;
-+                return Some(Delivered::Native(conn));
-+            }
-+            // The upgrades are gone: only the UDP listener is left.
-+            Got::Native(None) => *native = None,
++        let elapsed = now.saturating_duration_since(rotated);
++        if elapsed >= self.retention.saturating_mul(2) {
++            // Replace with fresh empty maps so burst heap capacity is released.
++            self.current = HashMap::new();
++            self.previous = HashMap::new();
++            self.rotated_at = Some(now);
++        } else if elapsed >= self.retention {
++            self.previous = std::mem::take(&mut self.current);
++            self.rotated_at = Some(now);
 +        }
 +    }
-+}
 +
- /// Requests a new outbound connection to a remote peer.
- pub struct OutboundConnectionHandler<S = UdpSocket, TS: TimeSource = RealTime> {
-     send_queue: mpsc::Sender<(SocketAddr, ConnectionEvent<S, TS>)>,
-@@ -1536,6 +1595,7 @@ impl<S: Socket> OutboundCo
++    /// Record the first local sighting of `tx`. Subsequent calls for an
++    /// already-tracked transaction are no-ops (first-sighting-wins) and never
++    /// rotate `previous`.
++    fn record_start(&mut self, tx: Transaction, now: Instant) {
++        if tx == *Transaction::NULL || self.max_per_gen == 0 {
++            return;
++        }
++        self.expire_if_needed(now);
++        if self.current.contains_key(&tx) || self.previous.contains_key(&tx) {
++            return;
++        }
++        if self.current.len() >= self.max_per_gen {
++            self.previous = std::mem::take(&mut self.current);
++            self.rotated_at = Some(now);
++        }
++        self.current.insert(tx, now);
++    }
++
++    /// Look up the local monotonic duration since `tx` was first recorded.
++    ///
++    /// Strictly read-only: misses never insert or rotate, so unsolicited
++    /// responses with random transaction IDs cannot pollute or evict active
++    /// start timestamps.
++    fn elapsed(&self, tx: Transaction, now: Instant) -> Option<Duration> {
++        if tx == *Transaction::NULL {
++            return None;
++        }
++        let rotated = self.rotated_at?;
++        let since_rotation = now.saturating_duration_since(rotated);
++        let max_age = self.retention.saturating_mul(2);
++        let start = if since_rotation >= max_age {
++            return None;
++        } else if since_rotation >= self.retention {
++            self.current.get(&tx)?
++        } else {
++            self.current.get(&tx).or_else(|| self.previous.get(&tx))?
++        };
++        let age = now.saturating_duration_since(*start);
++        if age >= max_age {
++            return None;
++        }
++        Some(age)
++    }
++
++    #[cfg(test)]
++    fn len(&self) -> usize {
++        self.current.len() + self.previous.len()
++    }
++}
+ 
+ /// Tracks live transactions per peer address.
+ ///
+@@ -38,6 +150,12 @@ pub struct LiveTransactionTracker {
+     /// leak, and tying cleanup to completion alone keeps the gauge race-free
+     /// under concurrent rebinds.
+     acquisition_txs: Arc<DashSet<Transaction>>,
++    /// Bounded two-generation local monotonic start timestamps per transaction,
++    /// used for telemetry `elapsed_ms` (#6514). Deliberately NOT cleared by
++    /// `remove_finished_transaction` so post-release terminal events (such as
++    /// `ClientTerminal`, `PutSuccess`, or `Conne
 ```
 
-**File**: `crates/core/src/transport/connection_handler/tests/inbound_acceptor.rs` (modified, +131/-0)
+**File**: `crates/core/src/router/sim_e2e_tests.rs` (modified, +2/-2)
 ```diff
-@@ -20,6 +20,7 @@ async fn acceptor_yields_the_joiners_connection_and_survives_cancellation() -> a
-     let mut handler = InboundConnectionHandler {
-         new_connection_notifier: gw_inbound,
-         native_joins: None,
-+        native_first: false,
-     };
-     let acceptor: &mut dyn InboundAcceptor = &mut handler;
+@@ -440,8 +440,8 @@ fn build_workload(
+ /// `GlobalSimulationTime` is a deterministic monotonic counter incremented once
+ /// per ULID generated: an ordering proxy, NOT a virtual-clock reading (its own
+ /// rustdoc says so). The returned latency IS virtual milliseconds: `elapsed_ms`
+-/// comes from `Transaction::elapsed`, which reads
+-/// `GlobalSimulationTime::read_time_ms`. The log's `datetime` field is
++/// comes from `Ring::tx_elapsed_ms`, which reads `ring.time_source.now()`
++/// (virtual tokio time under Turmoil). The log's `datetime` field is
+ /// `Utc::now()` and is deliberately not used anywhere here, so nothing in this
+ /// module depends on wall-clock time.
+ ///
+```
+
+---
+
+### Incident Patch 2: `2ae5b7d5` (2026-12-02)
+**Commit Message**: fix(connect): bound relay retries and dedup recently relayed txs (#6517)
+
+**File**: `crates/core/src/node.rs` (modified, +73/-25)
+```diff
+@@ -1656,28 +1656,62 @@ where
+             // joiner-side legacy state machine.
+             if let connect::ConnectMsg::Request { id, payload } = op {
+                 if let Some(upstream_addr) = source_addr {
+-                    if !op_manager.active_relay_connect_txs.contains(id) {
+-                        if let Err(err) = connect::op_ctx_task::start_relay_connect(
+-                            op_manager.clone(),
+-                            *id,
+-                            payload.clone(),
+-                            upstream_addr,
+-                        )
+-                        .await
+-                        {
+-                            tracing::error!(
++                    match op_manager.active_relay_connect_txs.get(id).map(|v| *v) {
++                        None => {
++                            if let Err(err) = connect::op_ctx_task::start_relay_connect(
++                                op_manager.clone(),
++                                *id,
++                                payload.clone(),
++                                upstream_addr,
++                            )
++                            .await
++                            {
++                                tracing::error!(
++                                    tx = %id,
++                                    %upstream_addr,
++                                    error = %err,
++                                    "CONNECT relay dispatch: start_relay_connect failed"
++                                );
++                            }
++                        }
++                        Some(active_upstream) if active_upstream == upstream_addr => {
++                            tracing::debug!(
+                                 tx = %id,
+                                 %upstream_addr,
+-                                error = %err,
+-                                "CONNECT relay dispatch: start_relay_connect failed"
++                                "CONNECT: duplicate Request from same upstream, relay driver already running"
+                             );
+                         }
+-                    } else {
+-                        tracing::debug!(
+-                            tx = %id,
+-                            %upstream_addr,
+-                            "CONNECT: duplicate Request, relay driver already running"
+-                        );
++                        Some(_active_upstream) => {
++                            // Distinct upstream (DFS sibling branch or active cycle):
++                            // the running driver serves `active_upstream` and will
++                            // never reply to `upstream_addr`, so reject immediately
++                            // instead of stalling the sibling until OPERATION_TTL (#6512).
++                            tracing::debug!(
++                                tx = %id,
++                                %upstream_addr,
++                                "CONNECT: Request from distinct upstream while relay driver active, rejecting"
++                            );
++                            let mut ctx = op_manager.op_ctx(*id);
++                            if let Err(err) = ctx
++                                .send_fire_and_forget(
++                                    upstream_addr,
++                                    NetMessage::V1(NetMessageV1::Connect(
++                                        connect::ConnectMsg::Rejected {
++                                            id: *id,
++                                            desired_location: payload.desired_location,
++                                        },
++                                    )),
++                                )
++                                .await
++                            {
++                                tracing::debug!(
++                                    tx = %id,
++                                    %upstream_addr,
++                                    error = %err,
++                                    "CONNECT: failed to send Rejected to distinct upstream"
++                                );
++                            }
++                        }
+                     }
+                 } else {
+                     tracing::debug!(
+@@ -12238,24 +12272,38 @@ mod tests {
+             );
+         }
  
-@@ -57,6 +58,7 @@ async fn acceptor_yields_none_once_the_transport_stops() {
-     let mut handler = InboundConnectionHandler {
-         new_connection_notifier: receiver,
-         native_joins: None,
-+        native_first: false,
-     };
-     let acceptor: &mut dyn InboundAcceptor = &mut handler;
-     assert!(acceptor.next_connection().await.is_none());
-@@ -88,6 +90,7 @@ async fn acceptor_keeps_a_connection_that_arrives_while_a_dropped_call_waited()
-     let mut handler = InboundConnectionHandler {
-         new_connection_notifier: rx,
-         native_joins: None,
-+        native_first: false,
-     };
-     let acceptor: &mut dyn InboundAcceptor = &mut handler;
-     let mut waiting = acceptor.next_connection();
-@@ -378,3 +381,131 @@ async fn closed_new_connection_notifier_exits_listener_cleanly() -> anyhow::Resu
-     );
-     Ok(())
+-        /// Relay dispatch must also check `!active_relay_connect_txs.contains(id)`
+-        /// to avoid re-spawning a driver while a previous one is still running
+-        /// (e.g. duplicate Request retransmission while the driver is mid-
+-        /// handle_request).
++        /// Relay dispatch must check `active_relay_connect_txs` before
++        /// spawning a driver: same-upstream retransmits drop silently while
++        /// distinct-upstream sibling branches receive an immediate `Rejected`
++        /// instead of stalling until `OPERATION_TTL` (#6512).
+         #[test]
+         fn connect_relay_dispatch_guarded_by_active_relay_set() {
+             let window = connect_branch_window()
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/dispatch.rs` (modified, +52/-1)
+```diff
+@@ -269,7 +269,15 @@ impl P2pConnManager {
+                         // disconnects — a known limitation documented in
+                         // `LiveTransactionTracker::add_transaction`'s rustdoc.
+                         let tx = *msg.id();
+-                        if state.pending_op_results.contains_key(&tx) {
++                        // Do not register unrelated peers receiving a
++                        // fire-and-forget `ConnectMsg::Rejected` in
++                        // `live_tx_tracker`: we never await a reply from them,
++                        // and registering them would let their disconnect
++                        // orphan a live client CONNECT or active relay driver
++                        // sharing `tx` (#6512).
++                        if should_track_live_tx_for_outbound(&msg)
++                            && state.pending_op_results.contains_key(&tx)
++                        {
+                             self.bridge
+                                 .op_manager
+                                 .ring
+@@ -514,3 +522,46 @@ pub(super) fn install_pending_op_callback(
+         );
+     }
  }
 +
-+/// With both channels holding connections, `next_of_two` alternates between
-+/// them, starting from the preferred one: a steady stream on one channel
-+/// cannot keep the other waiting.
-+#[tokio::test]
-+async fn next_of_two_alternates_between_two_busy_channels() {
-+    let (udp_tx, mut udp) = mpsc::channel::<u32>(8);
-+    let (native_tx, native_rx) = mpsc::channel::<u32>(8);
-+    let mut native = Some(native_rx);
-+    for i in 0..3 {
-+        udp_tx.try_send(10 + i).unwrap();
-+        native_tx.try_send(20 + i).unwrap();
-+    }
-+    let mut native_first = false;
-+    let mut got = Vec::new();
-+    for _ in 0..6 {
-+        got.push(
-+            next_of_two(&mut udp, &mut native, &mut native_first)
-+                .await
-+                .expect("a connection"),
-+        );
-+    }
-+    assert_eq!(
-+        got,
-+        vec![
-+            Delivered::Udp(10),
-+            Delivered::Native(20),
-+            Delivered::Udp(11),
-+            Delivered::Native(21),
-+            Delivered::Udp(12),
-+            Delivered::Native(22),
-+        ]
-+    );
++/// Whether an outbound message sent to `target_addr` should register
++/// `(target_addr, tx)` in `live_tx_tracker` when `pending_op_results` holds a
++/// live waiter for `tx`.
++///
++/// `ConnectMsg::Rejected` is a fire-and-forget upstream refusal that never
++/// awaits a reply from `target_addr`; registering it would let an unrelated
++/// sibling branch or reflecting peer's disconnect orphan a live client CONNECT
++/// or active relay driver (#6512).
++fn should_track_live_tx_for_outbound(msg: &NetMessage) -> bool {
++    !matches!(
++        msg,
++        NetMessage::V1(NetMessageV1::Connect(
++            crate::operations::connect::ConnectMsg::Rejected { .. }
++        ))
++    )
 +}
 +
-+/// The preference changes only when a connection is delivered: a call
-+/// dropped before it delivers (its caller chose another arm) leaves it as it
-+/// was, so whether the caller polled it does not move the order.
-+#[tokio::test]
-+async fn next_of_two_changes_preference_only_on_delivery() {
-+    let (_udp_tx, mut udp) = mpsc::channel::<u32>(1);
-+    let (_native_tx, native_rx) = mpsc::channel::<u32>(1);
-+    let mut native = Some(native_rx);
-+    let mut native_first = false;
-+    {
-+        let mut call = std::pin::pin!(next_of_two(&mut udp, &mut native, &mut native_first));
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::dev_tool::Location;
++    use crate::operations::connect::ConnectMsg;
++
++    #[test]
++    fn connect_rejected_outbound_does_not_track_live_tx() {
++        let tx = Transaction::new::<ConnectMsg>();
++        let rejected = NetMessage::V1(NetMessageV1::Connect(ConnectMsg::Rejected {
++            id: tx,
++            desired_location: Location::new(0.5),
++        }));
 +        assert!(
-+            futures::poll!(&mut call).is_pending(),
-+            "premise: nothing yet"
++            !should_track_live_tx_for_outbound(&rejected),
++            "ConnectMsg::Rejected must not register target in live_tx_tracker (#6512)"
 +        );
++
++        let connect_failed = NetMessage::V1(NetMessageV1::Connect(ConnectMsg::ConnectFailed {
++            id: tx,
++            failed_acceptor_addr: "127.0.0.1:9000".parse().unwrap(),
++        }));
++        assert!(should_track_live_tx_for_outbound(&connect_failed));
 +    }
-+    assert!(!native_first, "a dropped call changed nothing");
 +}
-+
-+/// A closed native channel falls through to the UDP listener: the wait goes
-+/// on with UDP alone, and the handle to the gone channel is dropped.
-+#[tokio::test]
-+async fn next_of_two_falls_through_to_udp_when_native_closes() {
-+    let (udp_tx, mut udp) = mpsc::channel::<u32>(1);
-+    let (native_tx, native_rx) = mpsc::channel::<u32>(1);
-+    drop(native_tx);
-+    let mut native = Some(native_rx);
-+    udp_tx.try_send(7).unwrap();
-+    let mut native_first = true;
-+    assert_eq!(
-+        next_of_two(&mut udp, &mut native, &mut native_first).await,
-+        Some(Delivered::Udp(7))
-+    );
-+    assert!(native.is_none(), "the closed channel is dropped");
-+    drop(udp_tx);
-+    assert_eq!(
-+        next_of_two(&mut udp, &mut native, &mut native_first).await,
-+        None,
-+        "UDP gone ends the acceptor"
-+    );
-+}
-+
-+/// The acceptor itself: with the native hand-off closed it falls through to
-+/// UDP, and yields `None` once UDP is gone too.
-+#[tokio::test]
-+async fn acceptor_with_a_closed_native_hand_off_falls_through_to_udp() {
-+    let (sender, receiver) = mpsc::channel::<PeerConnection<MockSocket>>(1);
-+    drop(sender);
-+    let (native_tx, native_rx) = mpsc::channel(1);
-+    drop(native_tx);
-+    let mut handler = InboundConnectionHandler {
-+        new_connection_notifier: receiver,
-+        native_joins: Some(native_rx),
-+        native_first: true,
-+    };
-+    let acceptor: &mut dyn InboundAcceptor = &mut handler;
-+    assert!(acceptor.next_connection().await.is_none());
-+    assert!(handler.native_joins.is_none());
-+}
-+
-+/// The acceptor keeps the preference `next_of_two` sets: after it hands out a
-+/// UDP connection, the handler itself prefers the native hand-off next. A
-+/// handler that passed a copy of its flag would keep preferring UDP.
-+#[tokio::test]
-+async fn acceptor_prefers_native_after_handing_out_a_udp_connection() -> anyhow::Result<()> {
-+    let channels = Arc::new(DashMap::new());
-+    let (_peer_pub, mut
 ```
 
-**File**: `crates/core/src/transport/connection_handler/tests/transport_handle.rs` (modified, +1/-0)
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +21/-11)
 ```diff
-@@ -56,6 +56,7 @@ async fn udp_handle_shares_one_expected_ip_set_and_reports_the_listener() {
-     let inbound = InboundConnectionHandler {
-         new_connection_notifier: inbound_rx,
-         native_joins: None,
-+        native_first: false,
-     };
-     let (stop_tx, stop_rx) = tokio::sync::oneshot::channel::<()>();
-     let listen_task = tokio::spawn(async move {
-```
-
-**File**: `crates/core/src/transport/quic.rs` (modified, +7/-0)
-```diff
-@@ -1594,7 +1594,14 @@ impl QuicConnection {
-                     std::future::pending::<()>().await;
-                 }
-             };
-+            // Biased: an unbiased select takes its first arm from tokio's
-+            // runtime RNG, which a simulation does not seed (see
-+            // `every_quic_select_is_biased`). A connection already closed
-+            // first: closing it again would be a no-op at best. A single turn,
-+            // so nothing starves. Cancellation: `close_now` holds only watch
-+            // receivers, and dropping it closes nothing.
-             tokio::select! {
-+                biased;
-                 _ = watched.closed() => {}
-                 _ = close_now => {
-                     down_closer.close(QuicCloseCode::Downgrade);
-```
-
-**File**: `crates/core/src/transport/quic/path.rs` (modified, +54/-11)
-```diff
-@@ -2034,14 +2034,21 @@ impl QuicPath {
-         let wait = deadlines
-             .gap_for(true)
-             .map_or(deadlines.total, |gap| gap.min(deadlines.total));
-+        // Biased: an unbiased select takes its first arm from tokio's runtime RNG, which a
-+        // simulation does not seed (see `every_quic_select_is_biased`). A single turn, so nothing
-+        // starves. On a tie: a lost connection is reported as such, and a chunk is taken over the
-+        // timer; when the wait was the whole deadline (`wait == total`) that chunk is still dropped
-+        // as `TimedOut` just below. Cancellation: nothing is held yet (no permit, no stream), and
-+        // `chunks` is the caller's.
-         let first = tokio::select! {
-+            biased;
-+            error = connection.closed() => {
-+                return BoundedSend::Failed(SendFailure::NotOpened(NotOpened::ConnectionLost(error)));
-+            }
-             first = chunks.next() => first,
-             () = time.sleep_cancelable(wait) => {
-                 return BoundedSend::Failed(SendFailure::NotOpened(NotOpened::TimedOut));
-             }
--            error = connection.closed() => {
--                return BoundedSend::Failed(SendFailure::NotOpened(NotOpened::ConnectionLost(error)));
--            }
-         };
-         let first = match first_chunk(first, total_len) {
-             Ok(first) => first,
-@@ -2158,11 +2165,16 @@ impl QuicPath {
-         }
-         self.stats.node.record_permit(true);
-         let connection = self.connection.inner();
-+        // Biased: an unbiased select takes its first arm from tokio's runtime RNG, which a
-+        // simulation does not seed (see `every_quic_select_is_biased`). A single turn, so nothing
-+        // starves; on a tie the lost connection is reported rather than a permit taken for a send
-+        // that cannot happen. Cancellation: a permit not yet granted is not taken.
-         let permit = tokio::select! {
-+            biased;
-+            error = connection.closed() => Err(error.into()),
-             permit = Arc::clone(&self.stream_slots).acquire_owned() => {
-                 permit.map_err(|_| QuicSendError::Closed)
-             }
--            error = connection.closed() => Err(error.into()),
-         };
-         if permit.is_ok() {
-             self.stream_opens.record(len);
-@@ -2428,8 +2440,13 @@ async fn supervise_receive<T: TimeSource>(
-         &mut report,
-     ))
-     .catch_unwind();
-+    // Biased: an unbiased select takes its first arm from tokio's runtime RNG, which a simulation
-+    // does not seed (see `every_quic_select_is_biased`). A single turn. The watch first: when both
-+    // end on the same poll, its panic is still logged, and the receive task's end is then taken
-+    // by the `receive.await` in that arm, which is ready at once. Cancellation: `receive` is
-+    // pinned and awaited in the watch's arm.
-     let ended = tokio::select! {
--        ended = &mut receive => ended,
-+        biased;
-         watched = watch => {
-             if watched.is_err() {
-                 // The path still works; only guard 2 is gone for it.
-@@ -2441,6 +2458,7 @@ async fn supervise_receive<T: TimeSource>(
-             }
-             receive.await
-         }
-+        ended = &mut receive => ended,
-     };
-     if ended.is_err() {
-         stats.record(QuicInboundOutcome::ReceiveTaskPanicked);
-@@ -3170,18 +3188,28 @@ impl Outgoing {
-     /// at once instead of holding its uni-stream credit (and, for a blocked
-     /// write, the connection's flow-control credit).
-     async fn race<F: Future>(&mut self, fut: F) -> Result<F::Output, QuicSendError> {
-+        // Biased: an unbiased select takes its first arm from tokio's runtime RNG, which a
-+        // simulation does not seed (see `every_quic_select_is_biased`). The peer's stop first, as
-+        // the control arm: a stopped stream is reset at once rather than after one more write. One
-+        // turn per call, so the work cannot be starved by it (a stop ends the stream).
-+        // Cancellation: `fut` is dropped when the stop wins, as before.
-         tokio::select! {
--            out = fut => Ok(out),
-+            biased;
-             stopped = &mut self.stopped => Err(self.stopped_early(stopped)),
-+            out = fut => Ok(out),
-         }
-     }
+@@ -410,15 +410,17 @@ pub(crate) struct OpManager {
+     /// the client driver owns cross-peer retry. Rejects duplicate
+     /// inbound `SubscribeMsg::Request`.
+     pub(crate) active_relay_subscribe_txs: Arc<DashSet<Transaction>>,
+-    /// Same role as `active_relay_get_txs` but for CONNECT relay.
+-    /// Rejects duplicate inbound `ConnectMsg::Request` — prevents
+-    /// bloom-filter rekey re-entries and uphill-retry false-positive
+-    /// retransmissions from spawning
+-    /// redundant drivers. The driver covers the Request→Response
+-    /// forward path; Rejected within-relay retries and ConnectFailed
+-    /// downstream propagation stay on legacy `process_message`, gated
+-    /// by the dedup set's absence on those branches.
+-    pub(crate) active_relay_connect_txs: Arc<DashSet<Transaction>>,
++    /// In-flight CONNECT relay drivers keyed by transaction ID, storing the
++    /// `upstream_addr` each active driver is serving. Same-upstream duplicates
++    /// are dropped silently while distinct-upstream sibling branches receive an
++    /// immediate `Rejected` instead of stalling until `OPERATION_TTL` (#6512).
++    pub(crate) active_relay_connect_txs: Arc<DashMap<Transaction, SocketAddr>>,
++    /// CONNECT transactions this node has already relayed, remembered past the
++    /// driver's lifetime so DFS backtracking branches that reach an already
++    /// exhausted relay reject immediately instead of spawning a new relay
++    /// driver and re-exploring the neighbor table (#6512).
++    pub(crate) recent_relay_connect_requests:
++        Arc<crate::operations::update::recent_requests::RecentRelayedRequests>,
+     /// Count of client-originated operation drivers currently running.
+     /// Bumped by `ClientOpGuard::new` (held inside each `run_client_*`
+     /// task) and decremented when the guard is dropped. Read by the
+@@ -510,6 +512,7 @@ impl Clone for OpManager {
+             related_fetches: self.related_fetches.clone(),
+             active_relay_subscribe_txs: self.active_relay_subscribe_txs.clone(),
+             active_relay_connect_txs: self.active_relay_connect_txs.clone(),
++            recent_relay_connect_requests: self.recent_relay_connect_requests.clone(),
+             inflight_client_ops: self.inflight_client_ops.clone(),
+             inflight_client_op_deadlines: self.inflight_client_op_deadlines.clone(),
+             shutting_down: self.shutting_down.clone(),
+@@ -857,7 +860,8 @@ impl OpManager {
+         let active_relay_update_txs: Arc<DashSet<Transaction>> = Arc::new(DashSet::new());
+         let active_relay_put_txs: Arc<DashSet<Transaction>> = Arc::new(DashSet::new());
+         let active_relay_subscribe_txs: Arc<DashSet<Transaction>> = Arc::new(DashSet::new());
+-        let active_relay_connect_txs: Arc<DashSet<Transaction>> = Arc::new(DashSet::new());
++        let active_relay_connect_txs: Arc<DashMap<Transaction, SocketAddr>> =
++            Arc::new(DashMap::new());
  
-     async fn write_all(&mut self, buf: &[u8]) -> Result<(), QuicSendError> {
-         let Self { send, stopped, .. } = self;
-         let send = send.as_mut().ok_or(QuicSendError::Closed)?;
-+        // Biased (an unbiased select takes its first arm from tokio's runtime RNG, which a
-+        // simulation does not seed): the stop first, as in [`Self::race`]. Cancellation: quinn's
-+        // `write_all` may have buffered part of `buf`; the stream is ended by the stop anyway.
-         let written = tokio::select! {
--            written = send.write_all(buf) => written,
-+            biased;
-             result = stopped => return Err(self.stopped_early(result)),
-+            writte
+         // Verify-soon checks of this node's own originated UPDATEs (#6143).
+         // Started here so every node builder gets it; the task reaches the
+@@ -1061,6 +1065,12 @@ impl OpManager {
+             related_fetches: Arc::new(crate::contract::related_fetch::RelatedFetches::default()),
+             active_relay_subscribe_txs,
+             active_relay_connect_txs,
++            recent_relay_connect_requests: Arc::new(
++                crate::operations::update::recent_requests::RecentRelayedRequests::with_limits(
++                    crate::operations::connect::CONNECT_RECENT_TX_RETENTION,
++                    crate::operations::connect::CONNECT_RECENT_TX_GENERATION_CAP,
++                ),
++            ),
+             inflight_client_ops: Arc::new(AtomicUsize::new(0)),
+             inflight_client_op_deadlines: Arc::new(ClientOpDeadlines::default()),
+             shutting_down: Arc::new(AtomicBool::new(false)),
+@@ -3162,7 +3172,7 @@ async fn garbage_cleanup_task(
+     active_relay_update_txs: Arc<DashSet<Transaction>>,
+     active_relay_put_txs: Arc<DashSet<Transaction>>,
+     active_relay_subscribe_txs: Arc<DashSet<Transaction>>,
+-    active_relay_connect_txs: Arc<DashSet<Transaction>>,
++    active_relay_connect_txs: Arc<DashMap<Transaction, SocketAddr>>,
+ ) {
+     const CLEANUP_INTERVAL: Duration = Duration::from_secs(5);
+     /// How often to clean up stale contract_waiters entries (every N ticks).
 ```
 
-**File**: `crates/core/src/transport/quic/path/inbound.rs` (modified, +260/-7)
+**File**: `crates/core/src/operations/connect.rs` (modified, +539/-20)
 ```diff
-@@ -628,30 +628,66 @@ pub(in crate::transport::quic) async fn receive<T: TimeSource>(
-     // peer's stream grant.
-     let mut refusal_close: Option<std::pin::Pin<Box<dyn std::future::Future<Output = ()> + Send>>> =
-         None;
-+    let mut turns = ReceiveTurns::default();
-     loop {
-         if refusal_close.is_none() && receiver.refused_data.load(Ordering::Relaxed) {
-             refusal_close = Some(receiver.time.sleep(REFUSAL_CLOSE_DELAY));
-         }
-+        // The cap that keeps the busy arms from starving send progress (see
-+        // the order below): after `SENDING_TURN_AFTER` accept or reader turns
-+        // in a row, send progress is checked first, once, whatever else is
-+        // ready ([`take_due_send_progress`]).
-+        let took = std::future::poll_fn(|cx| {
-+            std::task::Poll::Ready(take_due_send_progress(
-+                &mut turns,
-+                sending.as_mut(),
-+                cx,
-+                || evaluate_send_progress(&meter, &receiver),
-+                || send_progress(&meter),
-+            ))
-+        })
-+        .await;
-+        if took {
-+            continue;
-+        }
-         #[cfg(test)]
-         receiver
-             .readers_peak
-             .fetch_max(readers.len(), Ordering::Relaxed);
-+        // Biased, in a fixed order: unbiased, tokio picks the first arm from
-+        // its runtime RNG, which a simulation does not seed, so a seed did not
-+        // fix the order of this path's work and runs diverged.
-+        // Order, and why no arm starves (reasoned from the bounds below, not
-+        // measured under load):
-+        // 1. The refusal close: one-shot (it disarms itself), so it can take
-+        //    at most one turn.
-+        // 2. Accepting a stream: ready only while the peer has opened streams
-+        //    not yet accepted, which its stream limit bounds (`MAX_UNI_STREAMS`,
-+        //    64, plus whatever a limit raise grants a round trip later).
-+        // 3. A reader finishing: ready at most once per accepted stream.
-+        // Arms 2 and 3 refill each other: a finished reader returns stream
-+        // credit, which lets the peer open another stream. Under sustained
-+        // small-stream traffic they can stay ready on every turn, so they
-+        // alone are not bounded; `turns` caps them (above).
-+        // 4. Send progress (window evaluation): last, as the one arm whose
-+        //    readiness this loop does not bound (every send re-arms it). It
-+        //    runs when the arms above are pending, and at least once every
-+        //    `SENDING_TURN_AFTER` busy turns through the cap.
-+        // Cancellation: `accept` and `sending` are pinned outside the loop and
-+        // kept across iterations, so an arm that loses a turn loses nothing;
-+        // `readers` is a `FuturesUnordered` polled in place.
-         tokio::select! {
-+            biased;
-             // The precondition makes this arm run only while a close is armed,
-             // and `select!` evaluates it before polling the arm, so the
-             // `expect` cannot fire.
-             () = async { refusal_close.as_mut().expect("the precondition checks it is armed").await }, if refusal_close.is_some() => {
-                 refusal_close = Some(Box::pin(std::future::pending()));
-                 receiver.close_refusing_data();
-             }
--            () = &mut sending => {
--                if let Some(meter) = &meter {
--                    meter.maybe_evaluate(receiver.time.now_nanos());
--                }
--                sending.set(send_progress(&meter));
--            }
-             accepted = &mut accept => match accepted {
-                 Ok(recv) => {
-+                    turns.busy();
-                     let ticket = receiver.stream_limit.open();
-                     readers.push(read_one(recv, receiver.clone(), ticket));
-                     receiver.stats.node().record_streams_open(
-@@ -665,12 +701,78 @@ pub(in crate::transport::quic) async fn receive<T: TimeSource>(
-                     break;
-                 }
-             },
--            Some(()) = readers.next(), if !readers.is_empty() => {}
-+            Some(()) = readers.next(), if !readers.is_empty() => turns.busy(),
-+            () = &mut sending => {
-+                evaluate_send_progress(&meter, &receiver);
-+                sending.set(send_progress(&meter));
-+                turns.sending_ran();
-+            }
-         }
-     }
-     while readers.next().await.is_some() {}
+@@ -317,6 +317,31 @@ impl fmt::Display for ConnectMsg {
+ /// 8 candidates give P(at least one success) ≈ 1 - 0.84^8 ≈ 72%.
+ pub(crate) const DEFAULT_UPHILL_BUDGET: u8 = 8;
+ 
++/// Maximum number of retries a single relay may attempt after receiving
++/// downstream `ConnectMsg::Rejected` for one CONNECT transaction (1 initial
++/// forward + up to 2 retries = 3 forwards). Bounds DFS branching factor per
++/// relay so dead-end joiner transactions cannot explode combinatorially across
++/// the ring (#6512).
++pub(crate) const MAX_RELAY_REJECT_RETRIES: usize = 2;
++
++/// Maximum number of re-routes a single relay may attempt after receiving
++/// `ConnectMsg::ConnectFailed` (hole-punch failure) for one CONNECT
++/// transaction. Kept separate from [`MAX_RELAY_REJECT_RETRIES`] so synchronous
++/// rejections cannot starve NAT hole-punch recovery, which is already
++/// naturally paced by the joiner's dial timeouts.
++pub(crate) const MAX_RELAY_CONNECT_FAILED_RETRIES: usize = DEFAULT_UPHILL_BUDGET as usize;
++
++/// Minimum retention window for remembering recently relayed CONNECT
++/// transaction IDs (`OpManager::recent_relay_connect_requests`). Matches
++/// `OPERATION_TTL` (60 s); entries live 1 to 2 generations (60 to 120 s) so
++/// late DFS sibling branches never re-enter an already-exhausted relay (#6512).
++pub(crate) const CONNECT_RECENT_TX_RETENTION: Duration = Duration::from_secs(60);
++
++/// Maximum transaction IDs per generation in `recent_relay_connect_requests`.
++/// Two generations hold at most 32,768 `Transaction` IDs (~3.2 MiB with hash
++/// table overhead), covering bursts far above normal fleet CONNECT rates.
++pub(crate) const CONNECT_RECENT_TX_GENERATION_CAP: usize = 16_384;
++
+ /// Two-message request payload.
+ #[derive(Debug, Clone, Serialize, Deserialize)]
+ pub(crate) struct ConnectRequest {
+@@ -403,6 +428,14 @@ pub(crate) struct RelayState {
+     /// Prevents false "uphill route timed out" logging in GC, and preserves
+     /// `forwarded_to` for ConnectFailed downstream propagation.
+     pub response_forwarded: bool,
++    /// Number of downstream `Rejected` replies already handled by this relay
++    /// for this transaction. Capped at [`MAX_RELAY_REJECT_RETRIES`] (#6512).
++    pub reject_retries: usize,
++    /// Number of downstream `ConnectFailed` re-routes already handled by this
++    /// relay for this transaction. Capped separately at
++    /// [`MAX_RELAY_CONNECT_FAILED_RETRIES`] so hole-punch recovery is not
++    /// starved by synchronous rejections (#6512).
++    pub connect_failed_retries: usize,
  }
  
-+/// Accept or reader turns in a row after which [`receive`] gives send
-+/// progress a turn first. Each busy turn is one stream accepted or finished,
-+/// so a window evaluation waits at most this many streams.
-+const SENDING_TURN_AFTER: u32 = 32;
+ /// Abstractions required to evaluate an inbound connect request at an
+@@ -488,16 +521,18 @@ pub(crate) struct AcceptOutcome {
+     pub native_admission: Option<native::SetupTicket>,
+ }
+ 
+-/// Why a relay at terminus could not accept and rejected the request.
++/// Why a relay could not accept/forward and rejected the request.
+ ///
+-/// Three diagnostically different conditions that must stay distinguishable
++/// Four diagnostically different conditions that must stay distinguishable
+ /// downstream: [`NoUphillPeers`](Self::NoUphillPeers) is a
+ /// topology/connectivity condition (nothing unvisited left to route to),
+ /// [`UphillBudgetExhausted`](Self::UphillBudgetExhausted) is the
+-/// amplification bound working as designed, and
++/// amplification bound working as designed,
+ /// [`TtlExhausted`](Self::TtlExhausted) is the request running out of network
+-/// reach. The latter two have different remedies, which is why they are
+-/// separate variants rather than one.
++/// reach, and [`RetryLimitReached`](Self::RetryLimitReached) is the per-relay
++/// backtracking retry cap bounding DFS fan-out (#6512). The budget and TTL
++/// bounds have different remedies, which is why they are separate variants
++/// rather than one.
+ ///
+ /// Carried *inside* [`RelayActions::rejected`] rather than as a second field
+ /// beside a bool, so that a call site cannot consume the fact of a rejection
+@@ -518,6 +553,10 @@ pub(crate) enum RejectReason {
+     /// At terminus, cannot accept, and the TTL is spent. The request ran
+     /// out of network reach; the knob is `max_hops_to_live`.
+     TtlExhausted,
++    /// This relay already exhausted its per-transaction retry limit
++    /// ([`MAX_RELAY_REJECT_RETRIES`] or [`MAX_RELAY_CONNECT_FAILED_RETRIES`])
++    /// and stopped backtracking (#6512).
++    RetryLimitReached,
+ }
+ 
+ impl RejectReason {
+@@ -544,6 +583,7 @@ impl RejectReason {
+             Self::NoUphillPeers => "no uphill peers available",
+             Self::UphillBudgetExhausted => "uphill budget exhausted",
+             Self::TtlExhausted => "TTL exhausted",
++            Self::RetryLimitReached => "relay retry limit reached",
+         }
+     }
+ }
+@@ -725,6 +765,18 @@ impl RelayState {
+         (Some(decision), arm, admission)
+     }
+ 
++    /// Record a downstream `ConnectMsg::Rejected` before re-running
++    /// [`Self::handle_request`] (#6512).
++    pub(crate) fn record_downstream_rejected(&mut self) {
++        s
+```
+
+**File**: `crates/core/src/operations/connect/op_ctx_task.rs` (modified, +885/-44)
+```diff
+@@ -38,10 +38,11 @@ use crate::node::{OpManager, WaiterReply};
+ use crate::operations::OpError;
+ use crate::ring::{ConnectionFailureReason, Location, ObservedAddrOutcome, PeerKeyLocation};
+ use crate::tracing::NetEventLog;
++use crate::util::time_source::TimeSource;
+ 
+ use super::{
+-    ConnectMsg, ConnectRequest, ForwardAttempt, RejectReason, RelayEnv, RelayState,
+-    dispatch_expect_connection_from,
++    ConnectMsg, ConnectRequest, DEFAULT_UPHILL_BUDGET, ForwardAttempt, RejectReason, RelayEnv,
++    RelayState, dispatch_expect_connection_from,
+ };
+ 
+ // ─── Relay CONNECT scaffolding ───────────────────────────────────────
+@@ -195,6 +196,12 @@ pub(crate) async fn start_client_connect_counted(
+     // `start_relay_connect` and are deliberately NOT counted (#4348). Registered
+     // before the first send below so it precedes any reply or completion.
+     op_manager.ring.live_tx_tracker.register_acquisition(tx);
++    // Record our own originated CONNECT tx so a reflected `ConnectMsg::Request`
++    // for `tx` is rejected immediately without spawning a relay driver that
++    // would call `release_pending_op_slot(tx)` and abort our live join (#6512).
++    op_manager
++        .recent_relay_connect_requests
++        .record(tx, op_manager.ring.time_source.now());
+ 
+     // Snapshot whether the joiner knows its own external address before
+     // contacting the gateway. Mirrors legacy `JoinerState`'s
+@@ -1516,31 +1523,37 @@ const RELAY_RECV_POLL_INTERVAL: std::time::Duration = std::time::Duration::from_
+ /// Spawn a relay driver for a fresh inbound `ConnectMsg::Request`.
+ ///
+ /// Gated by the dispatch site in `node.rs::handle_pure_network_message_v1`
+-/// (commit 3) on `source_addr.is_some() && !has_connect_op(id) &&
+-/// !active_relay_connect_txs.contains(id)`. The driver owns the entire
+-/// transaction lifetime in task locals — initial `handle_request`
+-/// decision, downstream forward, upstream emits (ObservedAddress,
+-/// Response, Rejected), and re-entry processing (Response, Rejected,
+-/// ObservedAddress, ConnectFailed) — and exits when:
++/// on `source_addr.is_some()` and `active_relay_connect_txs.get(id)`. The
++/// driver owns the entire transaction lifetime in task locals: initial
++/// `handle_request` decision, downstream forward, upstream emits
++/// (ObservedAddress, Response, Rejected), and re-entry processing (Response,
++/// Rejected, ObservedAddress, ConnectFailed). It exits when:
+ ///
+-/// 1. A successful Response is forwarded upstream (joiner satisfied
+-///    on this branch),
+-/// 2. A `Rejected` is forwarded upstream after retries exhausted,
+-/// 3. The transaction TTL expires (`should_exit_for_ttl`),
++/// 1. A `Rejected` is forwarded upstream after retries are exhausted,
++/// 2. The transaction TTL expires (`should_exit_for_ttl`),
++/// 3. The downstream peer disconnects,
+ /// 4. Or the bypass receiver closes (executor shutdown).
+ ///
+ /// Returns immediately after spawning. All side effects publish from
+ /// the spawned task.
+ ///
+-/// # Dedup gate
++/// # Dedup and recent-tx gates (#6512)
++///
++/// `start_relay_connect` serializes `active_relay_connect_txs.entry(incoming_tx)`
++/// with `recent_relay_connect_requests.is_seen(incoming_tx, now)` under the
++/// `DashMap` shard guard:
+ ///
+-/// `active_relay_connect_txs.insert(incoming_tx)` returns `false` if
+-/// a driver for the same tx is already in flight on this node (e.g.
+-/// gateway retransmit, multi-path Request arriving via two distinct
+-/// hops). The duplicate is dropped silently — no `Rejected` upstream,
+-/// because the in-flight driver will service the original. The
+-/// telemetry counter `RELAY_CONNECT_DEDUP_REJECTS` increments so
+-/// re-entry storms are visible.
++/// - Active driver for the same `upstream_addr`: dropped silently (the running
++///   driver will service that upstream) and counted in
++///   `RELAY_CONNECT_DEDUP_REJECTS`.
++/// - Active driver for a distinct `upstream_addr`: immediately answered with
++///   `ConnectMsg::Rejected` so sibling branches do not stall until
++///   `OPERATION_TTL`, and counted in `RELAY_CONNECT_DEDUP_REJECTS`.
++/// - Not active, already seen in `recent_relay_connect_requests`: answered
++///   with `ConnectMsg::Rejected` without touching `active_relay_connect_txs`
++///   or spawning a driver.
++/// - Fresh transaction: inserted into `active_relay_connect_txs` atomically
++///   before constructing `RelayConnectInflightGuard` and spawning.
+ pub(crate) async fn start_relay_connect(
+     op_manager: Arc<OpManager>,
+     incoming_tx: Transaction,
+@@ -1550,15 +1563,124 @@ pub(crate) async fn start_relay_connect(
+     #[cfg(any(test, feature = "testing"))]
+     RELAY_CONNECT_DRIVER_CALL_COUNT.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+ 
+-    if !op_manager.active_relay_connect_txs.insert(incoming_tx) {
+-        RELAY_CONNECT_DEDUP_REJECTS.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+-        tracing::debug!(
+-            tx = %incoming_tx,
+-            %upstream_addr,
+-            pha
+```
+
+**File**: `crates/core/src/operations/update/recent_requests.rs` (modified, +114/-8)
+```diff
+@@ -89,35 +89,81 @@ impl RecentRelayedRequests {
+         }
+     }
+ 
+-    /// Record `tx` as relayed by this node. Returns `true` the first time a
+-    /// transaction is seen within the retention window and `false` when it has
+-    /// already been relayed here, in which case the caller must drop it.
+-    pub(crate) fn first_sighting(&self, tx: Transaction, now: Instant) -> bool {
+-        let mut g = self.inner.lock();
++    fn rotate_expired(g: &mut Generations, now: Instant, retention: Duration) {
+         let started = *g.current_started.get_or_insert(now);
+         let age = now.saturating_duration_since(started);
+-        if age >= self.retention.saturating_mul(2) {
++        if age >= retention.saturating_mul(2) {
+             // Both generations are older than the retention window.
+             g.current.clear();
+             g.previous.clear();
+             g.current_started = Some(now);
+-        } else if age >= self.retention || g.current.len() >= self.generation_cap {
++        } else if age >= retention {
+             let Generations {
+                 current, previous, ..
+-            } = &mut *g;
++            } = g;
+             std::mem::swap(current, previous);
+             current.clear();
+             g.current_started = Some(now);
+         }
++    }
 +
-+/// Counts [`receive`]'s busy turns (an accept or a finished reader) since
-+/// send progress last had a turn, so the busy arms cannot starve it.
-+#[derive(Debug, Default)]
-+struct ReceiveTurns {
-+    busy_since_sending: u32,
++    /// Record `tx` as relayed by this node. Returns `true` the first time a
++    /// transaction is seen within the retention window and `false` when it has
++    /// already been relayed here, in which case the caller must drop it.
++    pub(crate) fn first_sighting(&self, tx: Transaction, now: Instant) -> bool {
++        let mut g = self.inner.lock();
++        Self::rotate_expired(&mut g, now, self.retention);
+         if g.current.contains(&tx) || g.previous.contains(&tx) {
+             drop(g);
+             self.returned_total.fetch_add(1, Ordering::Relaxed);
+             return false;
+         }
++        // Only rotate for capacity when inserting a genuinely new transaction,
++        // so a lookup hit against `previous` never prematurely evicts itself.
++        if g.current.len() >= self.generation_cap {
++            let Generations {
++                current, previous, ..
++            } = &mut *g;
++            std::mem::swap(current, previous);
++            current.clear();
++            g.current_started = Some(now);
++        }
+         g.current.insert(tx);
+         true
+     }
+ 
++    /// Check whether `tx` was already recorded within the retention window
++    /// without inserting it. Increments `returned_total` on a hit.
++    pub(crate) fn is_seen(&self, tx: Transaction, now: Instant) -> bool {
++        let mut g = self.inner.lock();
++        Self::rotate_expired(&mut g, now, self.retention);
++        if g.current.contains(&tx) || g.previous.contains(&tx) {
++            drop(g);
++            self.returned_total.fetch_add(1, Ordering::Relaxed);
++            return true;
++        }
++        false
++    }
++
++    /// Record `tx` as seen within the current generation without incrementing
++    /// `returned_total` if it is already present.
++    pub(crate) fn record(&self, tx: Transaction, now: Instant) {
++        let mut g = self.inner.lock();
++        Self::rotate_expired(&mut g, now, self.retention);
++        if g.current.contains(&tx) || g.previous.contains(&tx) {
++            return;
++        }
++        if g.current.len() >= self.generation_cap {
++            let Generations {
++                current, previous, ..
++            } = &mut *g;
++            std::mem::swap(current, previous);
++            current.clear();
++            g.current_started = Some(now);
++        }
++        g.current.insert(tx);
++    }
++
+     /// Requests dropped so far because they returned to this node.
+     pub(crate) fn returned_total(&self) -> u64 {
+         self.returned_total.load(Ordering::Relaxed)
+@@ -186,4 +232,64 @@ mod tests {
+             assert!(recent.len() <= 16, "held {}", recent.len());
+         }
+     }
++
++    #[test]
++    fn previous_generation_hit_is_not_evicted_when_current_is_full() {
++        let recent = RecentRelayedRequests::with_limits(Duration::from_secs(600), 4);
++        let now = Instant::now();
++        let old_tx = tx();
++        assert!(recent.first_sighting(old_tx, now));
++        // Fill the first generation (total 4) and trigger rotation into previous.
++        for _ in 0..3 {
++            assert!(recent.first_sighting(tx(), now));
++        }
++        // Fill the new current generation to exact capacity (4).
++        for _ in 0..4 {
++            assert!(recent.first_sighting(tx(), now));
++        }
++        // Looking up `old_tx` in `previous` while `current` is full must still
++        // recognize it as already seen instead of rotating and erasing it first.
++        assert!(
++            !recent.first_sighting(old_tx, now),
++            "hit in previous must not be prematurely evicted by capacity rotation"
++        );
++        assert!(recent.is_seen(old_tx, now));
++        assert_eq!(recent.returned_total(), 2);
++    }
++
++ 
+```
+
+**File**: `crates/core/tests/simulation_integration.rs` (modified, +13/-17)
+```diff
+@@ -10251,19 +10251,15 @@ fn test_router_receives_failures_for_dead_end_gets() {
+             )
+             .await
+         });
+-        // 15 s between operations. With 5 s the last node's second-round GET
+-        // fails to store the state, which is NOT this change and not GET
+-        // overlap: that node never joins the ring (every CONNECT is rejected),
+-        // the gateway's zombie sweep silently drops its only connection after
+-        // 90 s with no close message, and the node keeps sending GETs into the
+-        // dead link until its 120 s idle timeout (#5654). The spacing only
+-        // decides which of its GETs lands in that dead window; at 15 s it is a
+-        // first-round GET, which this test does not require to resolve. Its
+-        // first-round timeouts are genuine routing failures caused by that bug,
+-        // so the timeout assertion below excludes the node. The #5654 fix
+-        // (PR #5656) may remove that failure mode; revisit this exclusion
+-        // and the spacing when it lands.
+-        sim.with_controlled_op_interval(Duration::from_secs(15));
++        // 5 s between operations so the post-crash GET rounds (`second_id` and
++        // `sparse_id`) execute while the crashed nodes (`1..=3`) are still in
++        // surviving neighbors' routing tables (< 120 s keepalive timeout).
++        // Previously 15 s was used as a workaround for node 12 failing to join
++        // under #5654, which stretched the 8 post-crash `second_id` GETs to
++        // 120 s (right at keepalive pruning). With #6512 eliminating CONNECT
++        // backtracking loops, all 12 nodes join cleanly and 5 s exercises
++        // post-crash routing across all surviving nodes including node 12.
++        sim.with_controlled_op_interval(Duration::from_secs(5));
+         let mut ops = Vec::new();
+         operations(&mut ops);
+         let result = sim.run_controlled_simulation(
+@@ -10461,13 +10457,13 @@ fn test_router_receives_failures_for_dead_end_gets() {
+         "some GET must label a NotFound hop a failure once this node stored a \
+          later reply's state; per node={per_node:?}"
+     );
+-    // Per node: of the nodes that were neither crashed nor #5654's node (see
+-    // the spacing comment), at least MIN_NODES_WITH_TIMEOUT_LABELS must have
+-    // fed their OWN router a timeout or send-failure label.
++    // Per node: of the surviving (non-crashed) nodes, at least
++    // MIN_NODES_WITH_TIMEOUT_LABELS must have fed their OWN router a timeout
++    // or send-failure label.
+     const MIN_NODES_WITH_TIMEOUT_LABELS: usize = 2;
+     let eligible: Vec<_> = per_node
+         .iter()
+-        .filter(|(i, _, _)| !crashed.contains(i) && *i != num_nodes)
++        .filter(|(i, _, _)| !crashed.contains(i))
+         .collect();
+     let labelled: Vec<usize> = eligible
+         .iter()
+```
+
+---
+
+### Incident Patch 3: `1f94d8ff` (2026-12-02)
+**Commit Message**: fix(subscribe): skip relay wait when no PUT is in flight (#6518)
+
+**File**: `.claude/rules/operations.md` (modified, +5/-3)
+```diff
+@@ -289,9 +289,11 @@ the handler through `OpManager::notify_contract_handler_relay`
+ `update_contract` when called at `Priority::NetworkRelay`). A relay GET or
+ SUBSCRIBE whose local query is refused for overload (or times out on the relay
+ lane) answers `NotFound` and does NOT forward
+-(`check_local_with_interest_gate` / `wait_for_contract_with_timeout_for_relay`
+-returns `HandlerOverloaded`); the node's own GET and SUBSCRIBE query on the
+-client lane instead. A relay PUT whose permit or local store is refused for
++(`check_local_with_interest_gate` / `wait_for_inflight_put_for_relay` /
++`wait_for_contract_with_timeout_for_relay` returns `HandlerOverloaded`;
++relay SUBSCRIBE uses `wait_for_inflight_put_for_relay` so hops without an
++in-flight local PUT forward immediately without sleeping 2 s, #6513); the
++node's own GET and SUBSCRIBE query on the client lane instead. A relay PUT whose permit or local store is refused for
+ overload is NOT forwarded: the relay answers `PUT_RELAY_OVERLOADED_CAUSE`. A
+ first hop's answer reaches the originator's client driver directly (the
+ loopback relay forwards without waiting), which classifies it `Overloaded` and
+```
+
+**File**: `crates/core/src/node.rs` (modified, +1/-1)
+```diff
+@@ -111,7 +111,7 @@ pub(crate) use op_state_manager::OpManager;
+ #[cfg(test)]
+ pub(crate) use op_state_manager::test_support as op_state_manager_test_support;
+ pub(crate) use op_state_manager::{
+-    note_client_op_phase_end, note_client_op_progress, with_client_op_drain,
++    InflightPutGuard, note_client_op_phase_end, note_client_op_progress, with_client_op_drain,
+ };
+ 
+ mod network_bridge;
+```
+
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +189/-0)
+```diff
+@@ -169,6 +169,21 @@ pub(crate) struct OpManager {
+     /// Operations can register to be notified when a specific contract is stored.
+     contract_waiters:
+         Arc<Mutex<std::collections::HashMap<ContractInstanceId, Vec<oneshot::Sender<()>>>>>,
++    /// Tracks contracts with an active local or relayed PUT on this node (#6513).
++    ///
++    /// Relay SUBSCRIBE hops consult this map so they only wait up to
++    /// `CONTRACT_WAIT_TIMEOUT_MS` when a PUT for the requested contract is
++    /// actually in flight locally, and forward immediately otherwise.
++    ///
++    /// Bounded-exemption invariant: every guard is held across local storage
++    /// (dropped before downstream forwarding after `relay_put_store_or_skip`
++    /// and before `maybe_subscribe_child` on client PUTs) or by `put_contract`
++    /// bounded by handler timeouts, and removed unconditionally on drop.
++    inflight_puts: Arc<DashMap<ContractInstanceId, InflightPutEntry>>,
++    /// Monotonic counter incremented on every `notify_contract_stored` call
++    /// (#6513) so `wait_for_inflight_put_for_relay` detects a PUT that both
++    /// started and finished storing during poll 1 at two atomic loads cost.
++    contract_store_seq: Arc<std::sync::atomic::AtomicU64>,
+     /// Neighbor hosting manager for tracking neighbor contract hosting
+     pub neighbor_hosting: Arc<NeighborHostingManager>,
+     /// Fan-out payload-mix accumulator (#3335): which arm of the broadcast
+@@ -452,6 +467,8 @@ impl Clone for OpManager {
+             peer_ready: self.peer_ready.clone(),
+             is_gateway: self.is_gateway,
+             contract_waiters: self.contract_waiters.clone(),
++            inflight_puts: self.inflight_puts.clone(),
++            contract_store_seq: self.contract_store_seq.clone(),
+             neighbor_hosting: self.neighbor_hosting.clone(),
+             payload_mix: self.payload_mix.clone(),
+             outbound_mix: self.outbound_mix.clone(),
+@@ -519,6 +536,47 @@ pub(crate) struct ClientOpGuard {
+     id: u64,
+ }
+ 
++struct InflightPutEntry {
++    count: usize,
++    /// Dropped when `count` reaches 0, waking any `watch::Receiver<()>`
++    /// waiting for in-flight PUTs on this contract to complete.
++    done_tx: tokio::sync::watch::Sender<()>,
 +}
 +
-+impl ReceiveTurns {
-+  
++/// RAII guard tracking an in-flight PUT for a specific contract on this node
++/// (#6513).
++///
++/// Construct via [`OpManager::track_inflight_put`] before spawning a PUT
++/// driver (or entering `put_contract`) and hold it for the driver's lifetime.
++/// Dropping the last guard for a contract removes the map entry and closes its
++/// completion watch channel so waiting SUBSCRIBE relays wake promptly.
++#[must_use = "dropping InflightPutGuard immediately clears the in-flight PUT entry"]
++pub(crate) struct InflightPutGuard {
++    inflight_puts: Arc<DashMap<ContractInstanceId, InflightPutEntry>>,
++    instance_id: ContractInstanceId,
++}
++
++impl Drop for InflightPutGuard {
++    fn drop(&mut self) {
++        let removed = match self.inflight_puts.entry(self.instance_id) {
++            dashmap::mapref::entry::Entry::Occupied(mut entry) => {
++                debug_assert!(entry.get().count > 0);
++                let next = entry.get().count.saturating_sub(1);
++                if next == 0 {
++                    Some(entry.remove())
++                } else {
++                    entry.get_mut().count = next;
++                    None
++                }
++            }
++            dashmap::mapref::entry::Entry::Vacant(_) => None,
++        };
++        // Drop `done_tx` outside the DashMap shard guard so waking waiters
++        // never runs while holding the tracker shard lock.
++        drop(removed);
++    }
++}
++
+ /// How long the shutdown drain may still wait for each in-flight
+ /// client-originated driver, keyed by a monotonically increasing id.
+ ///
+@@ -912,6 +970,8 @@ impl OpManager {
+             peer_ready,
+             is_gateway,
+             contract_waiters,
++            inflight_puts: Arc::new(DashMap::new()),
++            contract_store_seq: Arc::new(std::sync::atomic::AtomicU64::new(0)),
+             neighbor_hosting,
+             outbound_mix: Arc::new(
+                 crate::node::network_bridge::outbound_message_mix::OutboundMix::new(),
+@@ -2237,6 +2297,8 @@ impl OpManager {
+     /// here when we remove all senders for the key. The send() will fail silently
+     /// for dropped receivers, which is harmless.
+     pub fn notify_contract_stored(&self, key: &ContractKey) {
++        self.contract_store_seq
++            .fetch_add(1, std::sync::atomic::Ordering::Release);
+         let mut waiters = self.contract_waiters.lock();
+         if let Some(senders) = waiters.remove(key.id()) {
+             let count = senders.len();
+@@ -2268,6 +2330,63 @@ impl OpManager {
+         self.contract_waiters.lock().len() as u32
+     }
+ 
++    pub(crate) fn contract_store_seq(&self) -> u64 {
++        self.contract_store_seq
++            .load(std::sync::atomic::Ordering::Acquire)
++    }
++
++    /// Mar
+```
+
+**File**: `crates/core/src/operations/put.rs` (modified, +6/-0)
+```diff
+@@ -251,6 +251,12 @@ pub(super) async fn put_contract(
+         ));
+     }
+ 
++    // Track this contract as having an in-flight PUT for the duration of
++    // storage so concurrent relay SUBSCRIBE hops wait for `notify_contract_stored`
++    // rather than forwarding immediately (#6513). Nested guards (from a PUT
++    // driver) are refcounted and harmless.
++    let _inflight_put_guard = op_manager.track_inflight_put(*key.id());
++
+     let event = ContractHandlerEvent::PutQuery {
+         key,
+         state,
+```
+
+**File**: `crates/core/src/operations/put/op_ctx_task.rs` (modified, +233/-6)
+```diff
+@@ -110,6 +110,11 @@ pub(crate) async fn start_client_put(
+         Some(g) => g,
+         None => return Err(OpError::NodeShuttingDown),
+     };
++    // Track this contract as having an in-flight PUT before spawning so a
++    // concurrent relay SUBSCRIBE on this node waits for it (#6513). Passed
++    // into `run_client_put` so it drops before `maybe_subscribe_child` (which
++    // can block for minutes under `blocking_subscribe`).
++    let inflight_put_guard = op_manager.track_inflight_put(*contract.key().id());
+     GlobalExecutor::spawn(async move {
+         let _inflight_guard = inflight_guard;
+         // Lets the streaming phases extend this op's shutdown-drain
+@@ -126,6 +131,7 @@ pub(crate) async fn start_client_put(
+                 htl,
+                 subscribe,
+                 blocking_subscribe,
++                Some(inflight_put_guard),
+             ),
+         )
+         .await;
+@@ -144,6 +150,7 @@ async fn run_client_put(
+     htl: usize,
+     subscribe: bool,
+     blocking_subscribe: bool,
++    inflight_put_guard: Option<crate::node::InflightPutGuard>,
+ ) {
+     #[cfg(any(test, feature = "testing"))]
+     let key = contract.key();
+@@ -156,6 +163,7 @@ async fn run_client_put(
+         htl,
+         subscribe,
+         blocking_subscribe,
++        inflight_put_guard,
+     )
+     .await;
+     #[cfg(any(test, feature = "testing"))]
+@@ -306,6 +314,7 @@ async fn drive_client_put(
+     htl: usize,
+     subscribe: bool,
+     blocking_subscribe: bool,
++    inflight_put_guard: Option<crate::node::InflightPutGuard>,
+ ) -> DriverOutcome {
+     match drive_client_put_inner(
+         &op_manager,
+@@ -316,6 +325,7 @@ async fn drive_client_put(
+         htl,
+         subscribe,
+         blocking_subscribe,
++        inflight_put_guard,
+     )
+     .await
+     {
+@@ -334,6 +344,7 @@ async fn drive_client_put_inner(
+     htl: usize,
+     subscribe: bool,
+     blocking_subscribe: bool,
++    mut inflight_put_guard: Option<crate::node::InflightPutGuard>,
+ ) -> Result<DriverOutcome, OpError> {
+     let key = contract.key();
+ 
+@@ -438,6 +449,10 @@ async fn drive_client_put_inner(
+                 )
+                 .await;
+ 
++                // Drop in-flight PUT guard before spawning/awaiting optional
++                // follow-up subscription (`blocking_subscribe` can run for
++                // minutes long after the PUT itself finished, #6513).
++                drop(inflight_put_guard.take());
+                 maybe_subscribe_child(op_manager, client_tx, key, subscribe, blocking_subscribe)
+                     .await;
+ 
+@@ -899,6 +914,7 @@ async fn drive_client_put_inner(
+             )
+             .await;
+ 
++            drop(inflight_put_guard.take());
+             maybe_subscribe_child(
+                 op_manager,
+                 client_tx,
+@@ -947,6 +963,7 @@ async fn drive_client_put_inner(
+                      stream, but the contract is already durably stored on this \
+                      node; reporting success (#5671, #5458)"
+                 );
++                drop(inflight_put_guard.take());
+                 return Ok(publish_locally_stored_put(
+                     op_manager,
+                     client_tx,
+@@ -989,6 +1006,7 @@ async fn drive_client_put_inner(
+                      reply, but the contract is already durably stored on this \
+                      node; reporting success instead of the timeout (#5458)"
+                 );
++                drop(inflight_put_guard.take());
+                 return Ok(publish_locally_stored_put(
+                     op_manager,
+                     client_tx,
+@@ -2163,9 +2181,11 @@ where
+     // blind-spot for that tx. Mirrors UPDATE's pre-spawn guard pattern.
+     RELAY_PUT_INFLIGHT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+     RELAY_PUT_SPAWNED_TOTAL.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
++    let inflight_put_guard = Some(op_manager.track_inflight_put(*contract.key().id()));
+     let guard = RelayPutInflightGuard {
+         op_manager: op_manager.clone(),
+         incoming_tx,
++        inflight_put_guard,
+     };
+ 
+     GlobalExecutor::spawn(run_relay_put(
+@@ -2250,16 +2270,22 @@ where
+ 
+     RELAY_PUT_INFLIGHT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+     RELAY_PUT_SPAWNED_TOTAL.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+-    let guard = RelayPutInflightGuard {
++    // Only mark the contract as having an in-flight PUT if `(key, params)`
++    // passes the cheap synchronous hash check so forged code-hash requests
++    // never insert into `inflight_puts` (#6513).
++    let key_matches_params = crate::operations::put::verify_key_matches_params(&key, &params);
++    let inflight_put_guard = key_matches_params.then(|| op_manager.track_inflight_put(*key.id()));
++    let mut guard = RelayPutInflightGuard {
+         op_manager: op_manager.clone(),
+         incoming_tx,
++        inflight_put_guard,
+     };
+ 
+     GlobalExecutor::spawn(async move {
+         // Cheap cryptographic pre-check BEFORE touching dis
+```
+
+**File**: `crates/core/src/operations/subscribe.rs` (modified, +112/-1)
+```diff
+@@ -10,7 +10,8 @@
+ //!
+ //! The wire-format types, the originator-shared helpers
+ //! (`InitialRequest`, `prepare_initial_request`,
+-//! `complete_local_subscription`, `wait_for_contract_with_timeout_for_relay`),
++//! `complete_local_subscription`, `wait_for_contract_with_timeout_for_relay`,
++//! `wait_for_inflight_put_for_relay`),
+ //! the inbound `Unsubscribe` handler, and
+ //! `register_downstream_subscriber` survive here because the
+ //! drivers consume them.
+@@ -150,6 +151,116 @@ pub(super) async fn wait_for_contract_with_timeout_for_relay(
+     has_contract_for_relay(op_manager, instance_id, originator_loopback).await
+ }
+ 
++/// Check local contract availability for a relay SUBSCRIBE hop, waiting up to
++/// `timeout_ms` only when a PUT for `instance_id` is in flight on this node
++/// (#6513).
++///
++/// Without an in-flight PUT, this returns `LocalContractWait::Missing` after a
++/// single local check (0 ms sleep) so intermediate hops forward immediately
++/// instead of sleeping `CONTRACT_WAIT_TIMEOUT_MS` per hop.
++///
++/// If an in-flight PUT finishes storing while poll 1 is running, the snapshot
++/// taken before poll 1 ensures poll 2 still observes the stored contract. If
++/// the last in-flight PUT exits without storing (error, skip, or cancel), the
++/// completion watch channel wakes the wait immediately instead of burning the
++/// remaining timeout.
++pub(super) async fn wait_for_inflight_put_for_relay(
++    op_manager: &OpManager,
++    instance_id: ContractInstanceId,
++    timeout_ms: u64,
++    originator_loopback: bool,
++) -> Result<LocalContractWait, OpError> {
++    let put_was_inflight = op_manager.has_inflight_put(&instance_id);
++    let store_seq_before = op_manager.contract_store_seq();
++    match has_contract_for_relay(op_manager, instance_id, originator_loopback).await? {
++        LocalContractWait::Missing => {}
++        other @ (LocalContractWait::Found(_) | LocalContractWait::HandlerOverloaded) => {
++            return Ok(other);
++        }
++    }
++
++    let mut put_done = op_manager.subscribe_inflight_put_done(&instance_id);
++    let store_seq_after = op_manager.contract_store_seq();
++    if !put_was_inflight && put_done.is_none() && store_seq_after == store_seq_before {
++        return Ok(LocalContractWait::Missing);
++    }
++
++    // If a PUT completed during poll 1 (`put_done` is `None`), check storage
++    // once without allocating a `contract_waiters` entry. Track
++    // `contract_store_seq` across poll 2 too, so a replacement PUT that both
++    // starts and commits strictly during poll 2 is still caught.
++    if put_done.is_none() {
++        let poll2_seq_before = op_manager.contract_store_seq();
++        match has_contract_for_relay(op_manager, instance_id, originator_loopback).await? {
++            LocalContractWait::Missing => {}
++            other @ (LocalContractWait::Found(_) | LocalContractWait::HandlerOverloaded) => {
++                return Ok(other);
++            }
++        }
++        put_done = op_manager.subscribe_inflight_put_done(&instance_id);
++        if put_done.is_none() && op_manager.contract_store_seq() != poll2_seq_before {
++            return has_contract_for_relay(op_manager, instance_id, originator_loopback).await;
++        }
++    }
++
++    let Some(mut done_rx) = put_done else {
++        return Ok(LocalContractWait::Missing);
++    };
++
++    // Single shared deadline and single `contract_waiters` registration across
++    // any sequential replacement PUTs (e.g. `RequestCodeHash -> NeedCode ->
++    // Request`), bounding total wait to `timeout_ms` without duplicate storage
++    // polls or orphaned `oneshot::Sender` entries on generation turnover.
++    let deadline = tokio::time::Instant::now() + Duration::from_millis(timeout_ms);
++    let mut notifier = op_manager.wait_for_contract(instance_id);
++    match has_contract_for_relay(op_manager, instance_id, originator_loopback).await? {
++        LocalContractWait::Missing => {}
++        other @ (LocalContractWait::Found(_) | LocalContractWait::HandlerOverloaded) => {
++            return Ok(other);
++        }
++    }
++
++    loop {
++        let woke_by_done = crate::deterministic_select! {
++            _ = &mut notifier => false,
++            _ = done_rx.changed() => true,
++            _ = tokio::time::sleep_until(deadline) => false,
++        };
++
++        if !woke_by_done {
++            return has_contract_for_relay(op_manager, instance_id, originator_loopback).await;
++        }
++
++        // The previous in-flight PUT generation finished. Check whether it
++        // stored the contract, and if not, whether a replacement PUT is now in
++        // flight within the remaining timeout budget.
++        let post_done_seq_before = op_manager.contract_store_seq();
++        match has_contract_for_relay(op_manager, instance_id, originator_loopback).await? {
++            LocalContractWait::Missing => {}
++            other @ (LocalContractWait::Found(_) | LocalContractWait::HandlerOverloaded) => {
++                return
+```
+
+**File**: `crates/core/src/operations/subscribe/op_ctx_task.rs` (modified, +1271/-7)
+```diff
+@@ -1915,8 +1915,9 @@ async fn drive_relay_subscribe(
+         "SUBSCRIBE relay: processing Request"
+     );
+ 
+-    // ── Step 1: Local-hit fast path (with brief wait-for-in-flight-PUT) ──
+-    match super::wait_for_contract_with_timeout_for_relay(
++    // Step 1: Local-hit fast path (only waits up to CONTRACT_WAIT_TIMEOUT_MS
++    // when a PUT for `instance_id` is actually in flight on this node, #6513).
++    match super::wait_for_inflight_put_for_relay(
+         op_manager,
+         instance_id,
+         super::CONTRACT_WAIT_TIMEOUT_MS,
+@@ -7040,12 +7041,12 @@ mod relay_subscribe_admission_tests {
+         assert!(guard < attr && attr < spawn);
+     }
+ 
+-    /// If the relay lane becomes overloaded mid-wait (after poll 1 returns
+-    /// `Missing`), poll 3 of `wait_for_contract_with_timeout_for_relay` still
+-    /// detects `HandlerOverloaded` so `drive_relay_subscribe` answers `NotFound`
+-    /// instead of forwarding.
++    /// If the relay lane becomes overloaded mid-wait (while waiting on an
++    /// in-flight PUT after poll 1 returns `Missing`), poll 3 of
++    /// `wait_for_inflight_put_for_relay` still detects `HandlerOverloaded` so
++    /// `drive_relay_subscribe` answers `NotFound` instead of forwarding.
+     #[tokio::test(flavor = "current_thread", start_paused = true)]
+-    async fn wait_for_contract_with_timeout_for_relay_detects_overload_on_later_poll() {
++    async fn wait_for_inflight_put_for_relay_detects_overload_on_later_poll() {
+         let label = "relay-sub-overload-poll3";
+         let (op_manager, mut rx, _peers, _guards, _store) =
+             op_manager_with_peers_and_store(label, 2).await;
+@@ -7063,6 +7064,9 @@ mod relay_subscribe_admission_tests {
+ 
+         let tx = Transaction::new::<SubscribeMsg>();
+         let instance_id = ContractInstanceId::new([0x8e; 32]);
++        // Hold an in-flight PUT guard so `drive_relay_subscribe` enters the
++        // wait path rather than forwarding immediately (#6513).
++        let _put_guard = op_manager.track_inflight_put(instance_id);
+         start_relay_subscribe(
+             op_manager.clone(),
+             tx,
+@@ -7535,4 +7539,1264 @@ mod relay_subscribe_admission_tests {
+             "non-loopback finalize_host_subscribe matching own_addr must shed on overloaded relay lane"
+         );
+     }
++
++    /// Regression test for #6513: an intermediate relay hop with NO in-flight
++    /// PUT for `instance_id` must forward `SubscribeMsg::Request` downstream
++    /// immediately rather than sleeping `CONTRACT_WAIT_TIMEOUT_MS` (2 s).
++    #[tokio::test(flavor = "current_thread", start_paused = true)]
++    async fn drive_relay_subscribe_forwards_immediately_without_inflight_put() {
++        let (op_manager, mut rx, _peers, _guards, _store) =
++            op_manager_with_peers_and_store("relay-sub-no-inflight-put-fast", 3).await;
++        let forwarded = Arc::new(parking_lot::Mutex::new(Vec::new()));
++        let log = forwarded.clone();
++        tokio::spawn(async move {
++            let mut held = Vec::new();
++            while let Some((reply_tx, msg, target)) = rx.recv().await {
++                if matches!(
++                    msg,
++                    NetMessage::V1(NetMessageV1::Subscribe(SubscribeMsg::Request { .. }))
++                ) {
++                    log.lock().push((msg, target));
++                }
++                held.push(reply_tx);
++            }
++        });
++
++        let tx = Transaction::new::<SubscribeMsg>();
++        let instance_id = ContractInstanceId::new([0x99; 32]);
++        // Hold an in-flight PUT for an UNRELATED contract to verify per-contract
++        // isolation: only a PUT for `instance_id` itself may trigger the wait.
++        let _unrelated_put = op_manager.track_inflight_put(ContractInstanceId::new([0x9a; 32]));
++        start_relay_subscribe(
++            op_manager.clone(),
++            tx,
++            instance_id,
++            5,
++            VisitedPeers::new(&tx),
++            false,
++            upstream(),
++            false,
++        )
++        .await
++        .expect("subscribe starts");
++
++        // Advance far less than CONTRACT_WAIT_TIMEOUT_MS (2000 ms).
++        tokio::time::sleep(Duration::from_millis(50)).await;
++
++        assert!(
++            !forwarded.lock().is_empty(),
++            "relay subscribe with no in-flight PUT must forward immediately without sleeping \
++             CONTRACT_WAIT_TIMEOUT_MS (2 s)"
++        );
++        assert_eq!(
++            op_manager.contract_waiters_count(),
++            0,
++            "fast path without an in-flight PUT must not allocate a contract_waiters entry"
++        );
++    }
++
++    /// Regression test for #6513: when a PUT for `instance_id` IS in flight,
++    /// `drive_relay_subscribe` waits for `notify_contract_stored` (up to
++    /// `CONTRACT_WAIT_TIMEOUT_MS`) and fulfills locally without forwarding.
++    #[tokio::test(flavor = "current_thread", start_paused = true)]
++    async fn drive_relay_subscribe_waits_for_inflight_put_and_fulf
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6521** (2026-12-02): fix(telemetry): compute elapsed_ms from local monotonic start times (@sanity)
+- **PR #6518** (2026-12-02): fix(subscribe): skip relay wait when no PUT is in flight (@sanity)
+- **PR #6517** (2026-12-02): fix(connect): bound relay retries and dedup recently relayed txs (@sanity)
 - **PR #6511** (2026-12-02): perf(transport): make PeerConnection::recv idle timers event-driven (@sanity)
 - **PR #6509** (2026-12-02): fix(quic): bias every select on the QUIC path so a simulation seed is deterministic (@sanity)
 - **PR #6508** (2026-12-02): fix(installer): verify signature and checksum before installing fdev (@sanity)
-- **PR #6507** (2026-12-02): test(sim): read convergence from node stores in every simulation runner (@sanity)
-- **PR #6506** (2026-12-02): feat(telemetry): attribute operation stream bytes and retransmit bytes (#6171) (@sanity)
-- **PR #6505** (2026-12-02): chore(release): raise min-compatible-version floor to 0.2.157 (@sanity)
 
 ---
 
@@ -2329,21 +3194,33 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. quic): bias every select on the QUIC path so a simulation seed is deterministic
+## X. telemetry): compute elapsed_ms from local monotonic start times
 
 **RULE**:
-When implementing operations in `.claude/rules/transport.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/core/src/message.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fc1ad62b`: quic): bias every select on the QUIC path so a simulation seed is deterministic. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `20786ed7`: telemetry): compute elapsed_ms from local monotonic start times. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/transport.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/message.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- NEVER add an unbiased `select!` on the QUIC path (`transport/quic/`, `quic.rs`, `connection_handler.rs`): an unbiased select takes its first arm from tokio's runtime RNG, which simulations do not seed, so one seed took different paths (#6509). Use `biased;` and state arm order, starvation and cancellation safety at the site. `every_quic_select_is_biased` enforces it and pins the site count per file (`EXPECTED_SELECT_SITES`; update it with a deliberate change). Same-seed traces with native connects on: `test_same_seed_same_trace_with_native_connects`.
+    /// Construct a transaction carrying a caller-chosen ULID millisecond
+    /// timestamp (simulating a remote peer whose wall clock is skewed ahead or
+    /// behind the local host).
+    #[cfg(test)]
+    pub(crate) fn new_with_timestamp_ms_for_test<T: TxType>(timestamp_ms: u64) -> Self {
+        let ty = <T as TxType>::tx_type_id();
+        let id = crate::config::GlobalSimulationTime::new_ulid();
+        const RANDOM_MASK: u128 = 0x0000_0000_0000_FFFF_FFFF_FFFF_FFFF_FFFF;
+        let shifted_ts = ((timestamp_ms as u128) & 0xFFFF_FFFF_FFFF) << 80;
+        let skewed = Ulid(shifted_ts | (id.0 & RANDOM_MASK));
+        Self::update(ty.0, skewed, None)
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2353,7 +3230,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fc1ad62b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `20786ed7` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

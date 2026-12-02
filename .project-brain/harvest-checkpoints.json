@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T22:26:28.182Z",
+  "last_updated": "2026-12-02T22:37:22.114Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4416,14 +4416,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-freenet-freenet-core",
-      "content_hash": "df9b5f3b6f345b93402e1761459a92e1f9d8e375e7c02b959360157b2c6dd18f",
-      "verified_at": "2026-12-02T13:01:26.206Z",
+      "content_hash": "536e92167153438d91e19ade4718945ea03e69b834dcbdb50d6185185442d373",
+      "verified_at": "2026-12-02T22:37:22.113Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T13:01:26.206Z"
+      "last_updated": "2026-12-02T22:37:22.113Z"
     },
     "vearch/vearch": {
       "repository": "vearch/vearch",
@@ -13296,14 +13296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mikepenz-multiplatform-markdown-renderer",
-      "content_hash": "799eaca739471117f8aecd3291a88807338ccba9474236c7181dbc511f5272d1",
-      "verified_at": "2026-11-16T04:53:22.667Z",
+      "content_hash": "5c4b32fa4adc56a524f55bf9b91c82a3d927c6b7cd5afd412955dfeb5b914f44",
+      "verified_at": "2026-12-02T22:37:17.467Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-16T04:53:22.667Z"
+      "last_updated": "2026-12-02T22:37:17.467Z"
     },
     "kamgurgul/cpu-info": {
       "repository": "kamgurgul/cpu-info",

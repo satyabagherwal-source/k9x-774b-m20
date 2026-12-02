@@ -15505,3 +15505,5 @@ Every entry in this ledger must capture:
 | `learn-github-svenstaro-miniserve` | `https://github.com/svenstaro/miniserve` | `e62a928e` | Multi-dimensional audit evidence | 2026-12-02T22:26:16.318Z |
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `dd98d180` | Multi-dimensional audit evidence | 2026-12-02T22:26:23.058Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `48a6c6a1` | Multi-dimensional audit evidence | 2026-12-02T22:26:28.173Z |
+| `learn-github-mikepenz-multiplatform-markdown-renderer` | `https://github.com/mikepenz/multiplatform-markdown-renderer` | `5ff425ae` | Multi-dimensional audit evidence | 2026-12-02T22:37:17.457Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `20786ed7` | Multi-dimensional audit evidence | 2026-12-02T22:37:22.103Z |

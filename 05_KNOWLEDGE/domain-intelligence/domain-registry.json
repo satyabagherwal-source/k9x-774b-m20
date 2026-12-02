@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T22:26:36.214Z",
+  "last_updated": "2026-12-02T22:37:31.220Z",
   "total_records": 3186,
   "domains": {
     "A": {
@@ -9001,8 +9001,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "4a0783f4f3bdf65a7943fe6b20ac18a15cd9517aece31f5e0ee79472c5d0d4ea",
-      "created_at": "2026-12-02T16:55:03.124Z"
+      "content_hash": "fc15f3b38af208b30ad25af6c4f8267e352369322040c1af075c04ea6653368c",
+      "created_at": "2026-12-02T22:37:31.220Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10552,8 +10552,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "c89ea96652fa95fd489be008b70c27107961ff9cfd314e28302b9e692f63303d",
-      "created_at": "2026-12-02T13:01:26.727Z"
+      "content_hash": "7aa18de7785796d92264046e8df295b48ee8af1c3c84001cfe0cb9f362847926",
+      "created_at": "2026-12-02T22:37:22.782Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -10630,8 +10630,8 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-learnings-technical-construction-intelligence-freenet-freen.md",
       "repository": "freenet-freenet-core-learnings",
-      "content_hash": "9c92d43c3113238d633659c525b42f25240016d94db03ecbed26b74f9c35c1ce",
-      "created_at": "2026-12-02T13:02:02.229Z"
+      "content_hash": "ccd821f1d8a5c666a9bd9c017d7fbb989217237cd0b395c8ceea7bcdc721f5fd",
+      "created_at": "2026-12-02T22:37:29.202Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -24690,8 +24690,8 @@
       "title": "Content & Information Intelligence: mikepenz/multiplatform-markdown-renderer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mikepenz-multiplatform-markdown-renderer-content-information-intelligence-mikepe.md",
       "repository": "mikepenz/multiplatform-markdown-renderer",
-      "content_hash": "5147dcc96d201bb21899d75383bc2469ba2386fa7eee805ac57417afee5894e2",
-      "created_at": "2026-11-16T04:53:23.030Z"
+      "content_hash": "c8bd0ede3c6882c382fdc549457f26d918528d9a7e60b597425ccb52f81034ed",
+      "created_at": "2026-12-02T22:37:18.175Z"
     },
     "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-learni": {
       "record_id": "domain_intelligence-content-information-intelligence-mikepenz-multiplatform-markdown-renderer-learni",
@@ -24699,8 +24699,8 @@
       "title": "Content & Information Intelligence: mikepenz-multiplatform-markdown-renderer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-mikepenz-multiplatform-markdown-renderer-learnings-content-information-intellige.md",
       "repository": "mikepenz-multiplatform-markdown-renderer-learnings",
-      "content_hash": "2dd3598b969f12e805813208c5814af52833ce757ef83d65a459aaf63be78b0a",
-      "created_at": "2026-11-16T04:53:35.715Z"
+      "content_hash": "2ece4e654a08db9f6d95a797e8b306300c404f3fe552027c71a430ad1ccfabb1",
+      "created_at": "2026-12-02T22:37:27.610Z"
     },
     "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-learnings-core-invariants",

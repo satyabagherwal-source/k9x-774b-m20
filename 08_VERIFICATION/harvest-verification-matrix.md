@@ -15472,3 +15472,5 @@
 | `CYCLE-20261202-3GQH` | `2026-12-02T22:26:16.313Z` | `svenstaro/miniserve` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11846` | Yes (`342370a3...`) |
 | `CYCLE-20261202-3LXO` | `2026-12-02T22:26:23.052Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/open-policy-agent-opa-learnings.md` | Yes (`afcd7b1d...`) |
 | `CYCLE-20261202-3PVS` | `2026-12-02T22:26:28.168Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11847` | Yes (`2282d820...`) |
+| `CYCLE-20261202-HMVF` | `2026-12-02T22:37:17.451Z` | `mikepenz/multiplatform-markdown-renderer` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11848` | Yes (`5c4b32fa...`) |
+| `CYCLE-20261202-HQGI` | `2026-12-02T22:37:22.098Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11849` | Yes (`536e9216...`) |
