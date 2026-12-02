@@ -85,8 +85,8 @@
     "sourceUrl": "https://huggingface.co/jialinyyzz/humanizer",
     "sourceVersion": "hf-jialinyyzz-humanizer",
     "license": "Open-Source",
-    "contentHash": "e8ef55bc84da0afc583086bd584e63b504f0189e530baf681457f59130433515",
-    "lastHarvestedAt": "2026-11-30T19:15:27.185Z",
+    "contentHash": "b6c64ed2ff9c2d47bb333055537802e8044bd339688e3ccd9c425797e564f471",
+    "lastHarvestedAt": "2026-12-02T04:15:22.867Z",
     "learningId": "learn-huggingface-jialinyyzz-humanizer"
   },
   "hf-autotrust-jev-27b-vl": {
@@ -6413,10 +6413,10 @@
     "repository": "prometheus/prometheus",
     "platform": "github",
     "sourceUrl": "https://github.com/prometheus/prometheus",
-    "sourceVersion": "abe91c0c",
+    "sourceVersion": "f211ea68",
     "license": "Apache-2.0",
-    "contentHash": "464e9bf12c259849bc8a85b55318d1614a188d5eaaf2b1478f7a0c49152458b2",
-    "lastHarvestedAt": "2026-11-30T19:24:57.066Z",
+    "contentHash": "cd1d1f6ecb88b0bd76f44a1302d21809101f4d7d559ceb7e0da677d15cf89c72",
+    "lastHarvestedAt": "2026-12-02T04:15:33.469Z",
     "learningId": "learn-github-prometheus-prometheus"
   },
   "meilisearch-meilisearch": {

@@ -15232,3 +15232,5 @@
 | `CYCLE-20261202-O0OX` | `2026-12-02T04:02:30.657Z` | `mudler/locate-anything.cpp-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mudler-locate-anything.cpp-gguf-learnings.md` | Yes (`bd4a569b...`) |
 | `CYCLE-20261202-O7XZ` | `2026-12-02T04:02:40.055Z` | `k3s-io/k3s` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11694` | Yes (`a62211e9...`) |
 | `CYCLE-20261202-OCRZ` | `2026-12-02T04:02:46.319Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11695` | Yes (`c5e74f84...`) |
+| `CYCLE-20261202-4KJ1` | `2026-12-02T04:15:22.861Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`b6c64ed2...`) |
+| `CYCLE-20261202-4SPK` | `2026-12-02T04:15:33.464Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11696` | Yes (`cd1d1f6e...`) |

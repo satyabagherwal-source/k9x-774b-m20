@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T04:02:46.330Z",
-  "total_cycles_completed": 14434,
-  "total_learnings_persisted": 14434,
-  "total_rules_promoted": 12672,
+  "last_updated": "2026-12-02T04:15:33.475Z",
+  "total_cycles_completed": 14436,
+  "total_learnings_persisted": 14436,
+  "total_rules_promoted": 12673,
   "history": [
-    {
-      "timestamp": "2026-12-01T15:01:15.564Z",
-      "repository": "fallow-rs/fallow",
-      "learningId": "learn-github-fallow-rs-fallow",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T15:01:24.651Z",
-      "repository": "chaos-mesh/chaos-mesh",
-      "learningId": "learn-github-chaos-mesh-chaos-mesh",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T15:01:25.912Z",
       "repository": "tailscale/tailscale",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T04:02:46.330Z",
       "repository": "ClickHouse/ClickHouse",
       "learningId": "learn-github-clickhouse-clickhouse",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T04:15:22.872Z",
+      "repository": "jialinyyzz/humanizer",
+      "learningId": "learn-huggingface-jialinyyzz-humanizer",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T04:15:33.475Z",
+      "repository": "prometheus/prometheus",
+      "learningId": "learn-github-prometheus-prometheus",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

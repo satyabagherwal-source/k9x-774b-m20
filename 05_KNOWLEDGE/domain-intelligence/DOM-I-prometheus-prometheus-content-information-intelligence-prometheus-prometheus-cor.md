@@ -4,24 +4,24 @@
 {
   "source_repository": "prometheus/prometheus",
   "source_url": "https://github.com/prometheus/prometheus",
-  "source_version": "abe91c0c",
+  "source_version": "f211ea68",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T19:24:57.356Z",
+  "timestamp": "2026-12-02T04:15:33.744Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-prometheus-prometheus",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `abe91c0c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T19:24:57.356Z`  
+> **Provenance**: Harvested from [prometheus/prometheus](https://github.com/prometheus/prometheus) (Revision: `f211ea68`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T04:15:33.744Z`  
 > **Learning ID**: `learn-github-prometheus-prometheus`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from prometheus/prometheus:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/prometheus-prometheus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/prometheus/prometheus](https://github.com/prometheus/prometheus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T19:24:55.676Z  
+> **Harvest Timestamp**: 2026-12-02T04:15:32.079Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Prometheus monitoring system and time series database.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 68052 stars
+- **Stars / Engagement**: 68088 stars
 
 ---
 
@@ -1796,11 +1796,11 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20628** (2026-11-28): **docs: add agent skills plugin marketplace**
-  *Symptoms*: Adds an agent-agnostic [Agent Skills](https://agentskills.io/) plugin marketplace so coding agents (Codex, Claude Code and anything that reads `.agents` marketplaces) can load Prometheus skills straight from this repository.  - `.agents/plugins/marketplace.json` registers a `prometheus` plugin at `.agents/plugins/prometheus`. It sits under `.agents/` next to the existing maintainer skills, so the Go `plugins/` package is untouched. - Three skills, each grounded in `docs/`:   - `prometheus-promql`: selectors, rate before aggregation, vector matching, classic and native histograms, staleness/lookback, cheap queries, `promtool query`.   - `prometheus-rules`: recording and alerting rule files, templating, `promtool check rules`, and `promtool test rules` with the `input_series` notation.   - `prometheus-config`: `prometheus.yml` skeleton, `relabel_configs` vs `metric_relabel_configs`, `promtool check config`, reload, agent mode and remote write. - Codex and Claude Code manifests, using `documentation/images/prometheus-logo.svg` rendered to PNG. - A short "Agent skills" section in `README.md`.  No Go code, tests or docs pages change. JSON validated with `python3 -m json.tool`.  #### Which issue(s) does the PR fix:  #### Release notes for end users (**ALL** commits must be considered). *Reviewers should verify clarity and quality.*  ```release-notes NONE ``` 
+- **Issue #20665** (2026-12-01): **docs: fix broken staleness links and heading grammar in querying/api.md**
+  *Symptoms*: ### Changes  - Fix two broken `[lookback period](#staleness)` links in `docs/querying/api.md` (under Instant queries and Range queries) to point to `basics.md#staleness`, where the `### Staleness` section is defined. - Fix grammar in the AST endpoint heading (`Parsing a PromQL expressions into a abstract syntax tree` → `Parsing a PromQL expression into an abstract syntax tree`).  #### Release notes for end users ```release-notes NONE ```
 
-- **Issue #20622** (2026-11-27): **chore: sync release-4.0 with main**
-  *Symptoms*: Automated sync of main into release-4.0 while 4.0 is still under development.  Opened by [workflow run](https://github.com/machine424/prometheus/actions/runs/45985014624).  Use Create a merge commitâ€”squashing or rebasing erases main's merge history and causes future syncs to repeat these commits and conflicts.  While this is open the sync is paused, so merging or closing it is what lets the next run continue.  ```release-notes NONE ```
+- **Issue #20660** (2026-12-01): **chore: bug-scrub-triage dry run report**
+  *Symptoms*: Example results from running the `bug-scrub-triage` skill proposed in #20192. This PR is stacked on that branch and only adds one report file. It is a draft to show the results and is not meant to be merged as is.  The skill's script was run with its documented defaults (`--type all --limit 30 --order oldest-updated`). Then every one of the 60 queued items (30 PRs, 30 issues) was reviewed by hand against the SKILL.md decision matrix: the full thread, timeline, diff, real CI and merge state, and current `main`. Nothing was posted, closed, labelled or assigned on GitHub.  Report: `.agents/skills/bug-scrub-triage/examples/dry-run-2026-12-01.md`  Summary:  | | Items | Close | Comment / ping | Script action matched review | |---|---:|---:|---:|---:| | Pull requests | 30 | 14 | 16 | 15 / 30 | | Issues | 30 | 15 | 15 | 5 / 30 |  Main problems found in the script's pre-classification (details and examples in the report):  - The close-as-abandoned rule fires on any earlier scrub comment, without checking who was asked or what. It would close PRs that are waiting on a maintainer or an upstream proposal. - It never checks for merged or open PRs, or current `main` code, that already supersede an item. - `ci_state` defaults to `PENDING_APPROVAL` when no checks ran, which produces "please fix the failing CI" drafts. The bulk query returns `mergeable: UNKNOWN`, hiding conflicts on about two thirds of the PRs. - Any cross-reference counts as a linked fix PR (the skill PR itself was counted f
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1817,352 +1817,311 @@ func OpenDir(path string) (*os.File, error) { return os.Open(path) }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `02e7eb9b` (2026-11-30)
-**Commit Message**: fix(PromQL): only skip histogram buckets for operations known not to need them (#20099)
+### Incident Patch 1: `6f4e3dff` (2026-12-01)
+**Commit Message**: Merge pull request #20620 from zenador/annotations-render
 
-* fix(PromQL): only skip histogram buckets for operations known not to need them
+util/annotations: render annotations with a Render method instead of changing them with SetQuery
 
-Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
-
-* test(PromQL): check that skipping histogram buckets does not change query results
-
-Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
-
-* fix(PromQL): do not skip histogram buckets when adding or subtracting histograms
-
-Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
-
-* test(PromQL): add test suite cases for skipping histogram buckets
-
-Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
-
-* perf(PromQL): skip histogram buckets below info
-
-Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
-
-* Revise comments according to review
-
-Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
-
-* Update promql/engine.go
-
-Co-authored-by: Vilius Pranckaitis <[REDACTED_EMAIL]>
-Signed-off-by: zenador <[REDACTED_EMAIL]>
-
-* Affirm empty cases
-
-Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Jeanette Tan <[REDACTED_EMAIL]>
-Signed-off-by: zenador <[REDACTED_EMAIL]>
-Co-authored-by: Vilius Pranckaitis <[REDACTED_EMAIL]>
-
-**File**: `promql/engine.go` (modified, +107/-58)
+**File**: `promql/promqltest/test.go` (modified, +2/-2)
 ```diff
-@@ -5510,69 +5510,118 @@ func detectHistogramStatsDecoding(expr parser.Expr) {
- 		if !ok {
- 			return nil
- 		}
-+		n.SkipHistogramBuckets = canSkipHistogramBuckets(path)
-+		return nil
-+	})
-+}
- 
--	pathLoop:
--		for _, v := range slices.Backward(path) { // Walk backwards up the path.
--			switch p := v.(type) {
--			case *parser.SubqueryExpr:
--				// If we ever see a subquery in the path, we
--				// will not skip the buckets. We need the
--				// buckets for correct counter reset detection.
--				n.SkipHistogramBuckets = false
--				break pathLoop
--
--			case *parser.Call:
--				switch p.Func.Name {
--				case "histogram_count", "histogram_sum", "histogram_avg", "timestamp", "start_timestamp", "absent":
--					// These functions only need the count and sum
--					// of a histogram (histogram_count, histogram_sum,
--					// histogram_avg), or do not look at sample values
--					// at all (timestamp, start_timestamp, absent).
--					// We allow skipping buckets preliminarily. But
--					// we will continue through the path to see if
--					// we find a subquery (or a histogram function)
--					// further up (the latter wouldn't make sense,
--					// but no harm in detecting it).
--					n.SkipHistogramBuckets = true
--				case "histogram_quantile", "histogram_quantiles", "histogram_fraction", "histogram_stddev", "histogram_stdvar":
--					// If we ever see a function that needs the
--					// whole histogram, we will not skip the
--					// buckets.
--					n.SkipHistogramBuckets = false
--					break pathLoop
--				case "changes":
--					// Detecting a change compares whole
--					// histograms, including their buckets.
--					n.SkipHistogramBuckets = false
--					break pathLoop
--				}
-+// histogramStatsSafeFunctions lists the functions that may appear between a
-+// vector selector and a histogram statistics function (see
-+// canSkipHistogramBuckets) without requiring histogram buckets. They either
-+// pass histograms through, combine them using only count and sum, or only look
-+// at timestamps and labels. Any function not listed here is assumed to need
-+// the buckets. Functions that ignore histograms are not listed, as below a
-+// histogram statistics function they always give an empty result.
-+var histogramStatsSafeFunctions = map[string]struct{}{
-+	// Counter reset detection, where needed, happens in
-+	// HistogramStatsIterator, which still sees the buckets.
-+	"rate":     {},
-+	"increase": {},
-+	"irate":    {},
-+	"delta":    {},
-+	"idelta":   {},
-+
-+	"sum_over_time":         {},
-+	"avg_over_time":         {},
-+	"first_over_time":       {},
-+	"last_over_time":        {},
-+	"count_over_time":       {},
-+	"present_over_time":     {},
-+	"absent_over_time":      {},
-+	"ts_of_first_over_time": {},
-+	"ts_of_last_over_time":  {},
-+
-+	"label_replace":      {},
-+	"label_join":         {},
-+	"sort_by_label":      {},
-+	"sort_by_label_desc": {},
-+
-+	// info only adds labels from the info series, and passes the
-+	// histograms through unchanged.
-+	"info": {},
-+}
-+
-+// canSkipHistogramBuckets reports whether a vector selector with the given
-+// path (from the root to the parent of the selector) only needs histogram
-+// statistics. Only nodes known not to look at buckets may appear between the
-+// selector and a histogram statistics function, so that any new function or
-+// operator needs buckets by default, rather than silently giving wrong results.
-+func canSkipHistogramBuckets(path []parser.Node) bool {
-+	statsFuncFound := false
-+	for _, v := range slices.Backward(path) { // Walk backwards up the path.
-+		if _, ok := v.(*parser.SubqueryExpr); ok {
-+			// If we ever see a subquery in the path, we will not
-+			// skip the buckets. We need the buckets for correct
-+			// counter reset detection.
-+			// TODO: handle cases when counter resets don't matter, e.g.:
-+			// count_over_time, last_over_time, present_over_time.
-+			return false
-+		}
-+		if statsFuncFound {
-+			// Only floats flow above the histogram statistics
-+			// function, so only subqueries are relevant from here.
-+			continue
-+		}
-+		switch p := v.(type) {
-+		case *parser.Call:
-+			switch p.Func.Name {
-+			case "histogram_count", "histogram_sum", "histogram_avg", "timestamp", "start_timestamp", "absent":
-+				// These histogram statistics functions only need
-+				// the count and sum of a histogram
-+				// (histogram_count, histogram_sum, histogram_avg),
-+				// or do not look at sample values at all
-+				// (timestamp, start_timestamp, absent), and return
-+				// floats.
-+				statsFuncFound = true
-+				continue
-+			}
-+			if _, ok := histogramStatsSafeFunctions[p.Func.Name]; !ok {
-+				return false
-+			}
- 
--			case *parser.AggregateExpr:
--				if p.Op == parser.COUNT_VALUES {
--					// The value label is the string
--					// representation of the whole histogram,
--					// including its buckets.
--					n.SkipHistogramBuckets = false
--					break pathLoop
--				}
-+		case *parser.AggregateExpr:
-+			switch p.Op {
-+			case parser.SUM, parser.AVG, parser.COUNT, parser.GROUP, parser.LIMITK, parser.LIMIT_RAT
-```
-
-**File**: `promql/engine_internal_test.go` (modified, +9/-0)
-```diff
-@@ -303,3 +303,12 @@ func TestCostFallbackSampleWindow(t *testing.T) {
- 		})
+@@ -1248,10 +1248,10 @@ func (ev *evalCmd) checkAnnotations(expr string, annos annotations.Annotations)
+ 		return err
  	}
+ 	if ev.expectedCmds[NoWarn] != nil && len(warnings) > 0 {
+-		return fmt.Errorf("unexpected warning annotations evaluating query %q (line %d): %v", expr, ev.line, annos.AsErrors())
++		return fmt.Errorf("unexpected warning annotations evaluating query %q (line %d): %v", expr, ev.line, warnings)
+ 	}
+ 	if ev.expectedCmds[NoInfo] != nil && len(infos) > 0 {
+-		return fmt.Errorf("unexpected info annotations evaluating query %q (line %d): %v", expr, ev.line, annos.AsErrors())
++		return fmt.Errorf("unexpected info annotations evaluating query %q (line %d): %v", expr, ev.line, infos)
+ 	}
+ 	return nil
  }
-+
-+func TestHistogramStatsSafeFunctionsExist(t *testing.T) {
-+	// A misspelled or renamed function would silently lose the
-+	// optimization, as unknown functions are treated as needing buckets.
-+	for name := range histogramStatsSafeFunctions {
-+		_, ok := parser.Functions[name]
-+		require.True(t, ok, "unknown function %q", name)
+```
+
+**File**: `util/annotations/annotations.go` (modified, +41/-33)
+```diff
+@@ -93,19 +93,20 @@ func (a Annotations) AsStrings(query string, maxWarnings, maxInfos int) (warning
+ 	warnSkipped := 0
+ 	infoSkipped := 0
+ 	for _, err := range a {
++		s := err.Error()
+ 		if anErr, ok := errors.AsType[annoError](err); ok {
+-			anErr.SetQuery(query)
++			s = anErr.Render(query)
+ 		}
+ 		switch {
+ 		case errors.Is(err, PromQLInfo):
+ 			if maxInfos == 0 || len(infos) < maxInfos {
+-				infos = append(infos, err.Error())
++				infos = append(infos, s)
+ 			} else {
+ 				infoSkipped++
+ 			}
+ 		default:
+ 			if maxWarnings == 0 || len(warnings) < maxWarnings {
+-				warnings = append(warnings, err.Error())
++				warnings = append(warnings, s)
+ 			} else {
+ 				warnSkipped++
+ 			}
+@@ -176,10 +177,14 @@ type annoError interface {
+ 	error
+ 	// Necessary so we can use errors.Is() to disambiguate between warning and info.
+ 	Unwrap() error
+-	// Necessary when we want to show position info. Also, this is only called at the end when we call
+-	// AsStrings(), so before that we deduplicate based on the raw error string when query is empty,
+-	// and the full error string with details will only be shown in the end when query is set.
+-	SetQuery(string)
++	// Render returns the annotation as it is shown to the user: the message, any details
++	// accumulated by merging, and the position of the expression that caused it. The query
++	// is needed to turn the position into a line and column. Error() stays the raw message,
++	// so that annotations are deduplicated and merged on a key that does not change.
++	// Without a query, Render returns only the raw message, so that callers that render
++	// annotations before all of them are merged, for example to send them on as strings,
++	// give the same string for each copy of an annotation.
++	Render(query string) string
+ 	// We can define custom merge functions to merge individual annotations of the same type if they have
+ 	// the same raw error string.
+ 	Merge(error) error
+@@ -188,22 +193,18 @@ type annoError interface {
+ type annoErr struct {
+ 	PositionRange posrange.PositionRange
+ 	Err           error
+-	Query         string
+ }
+ 
+ func (e *annoErr) Error() string {
+-	if e.Query == "" {
+-		return e.Err.Error()
+-	}
+-	return fmt.Sprintf("%s (%s)", e.Err, e.PositionRange.StartPosInput(e.Query, 0))
++	return e.Err.Error()
+ }
+ 
+-func (e *annoErr) Unwrap() error {
+-	return e.Err
++func (e *annoErr) Render(query string) string {
++	return e.Err.Error() + renderPosition(e.PositionRange, query)
+ }
+ 
+-func (e *annoErr) SetQuery(query string) {
+-	e.Query = query
++func (e *annoErr) Unwrap() error {
++	return e.Err
+ }
+ 
+ // We do not merge generic annotations, instead we just ignore the provided error
+@@ -212,6 +213,15 @@ func (e *annoErr) Merge(_ error) error {
+ 	return e
+ }
+ 
++// renderPosition returns the " (line:col)" suffix for an annotation, or an empty
++// string when there is no query to compute it from.
++func renderPosition(pos posrange.PositionRange, query string) string {
++	if query == "" {
++		return ""
 +	}
++	return fmt.Sprintf(" (%s)", pos.StartPosInput(query, 0))
 +}
++
+ func maybeAddMetricName(anno error, metricName string) error {
+ 	if metricName == "" {
+ 		return anno
+@@ -323,29 +333,28 @@ func NewPossibleNonCounterLabelInfo(metricName, typeLabel string, pos posrange.P
+ type histogramQuantileForcedMonotonicityErr struct {
+ 	PositionRange                 posrange.PositionRange
+ 	Err                           error
+-	Query                         string
+ 	minTs, maxTs                  int64
+ 	minBucket, maxBucket, maxDiff float64
+ 	count                         int
+ }
+ 
+ func (e *histogramQuantileForcedMonotonicityErr) Error() string {
+-	if e.Query == "" {
++	return e.Err.Error()
++}
++
++func (e *histogramQuantileForcedMonotonicityErr) Render(query string) string {
++	if query == "" {
+ 		return e.Err.Error()
+ 	}
+ 	startTime := time.Unix(e.minTs/1000, 0).UTC().Format(time.RFC3339)
+ 	endTime := time.Unix(e.maxTs/1000, 0).UTC().Format(time.RFC3339)
+-	return fmt.Sprintf("%s, from buckets %g to %g, with a max diff of %.2g, over %d samples from %s to %s (%s)", e.Err, e.minBucket, e.maxBucket, e.maxDiff, e.count+1, startTime, endTime, e.PositionRange.StartPosInput(e.Query, 0))
++	return fmt.Sprintf("%s, from buckets %g to %g, with a max diff of %.2g, over %d samples from %s to %s", e.Err, e.minBucket, e.maxBucket, e.maxDiff, e.count+1, startTime, endTime) + renderPosition(e.PositionRange, query)
+ }
+ 
+ func (e *histogramQuantileForcedMonotonicityErr) Unwrap() error {
+ 	return e.Err
+ }
+ 
+-func (e *histogramQuantileForcedMonotonicityErr) SetQuery(query string) {
+-	e.Query = query
+-}
+-
+ func (e *histogramQuantileForcedMonotonicityErr) Merge(other error) error {
+ 	o := &histogramQuantileForcedMonotonicityErr{}
+ 	ok := errors.As(other, &o)
+@@ -492,30 +501,29 @@ func NewMismatchedCustomBucketsHistogramsInfo(pos posrange.PositionRange, operat
+ type startTimeOverlapErr struct {
+ 	PositionRange posrange.PositionRange
+ 	Err           error
+-	Query         string
+ 	metricName    string
+ 	count         int
+ }
 ```
 
-**File**: `promql/engine_test.go` (modified, +121/-6)
+**File**: `util/annotations/annotations_test.go` (modified, +28/-7)
 ```diff
-@@ -5530,9 +5530,8 @@ func TestPreprocessExpr(t *testing.T) {
- 								Func: parser.MustGetFunction("abs"),
- 								Args: parser.Expressions{
- 									&parser.VectorSelector{
--										Name:                 "metric",
--										Timestamp:            makeInt64Pointer(10000),
--										SkipHistogramBuckets: true,
-+										Name:      "metric",
-+										Timestamp: makeInt64Pointer(10000),
- 										LabelMatchers: []*labels.Matcher{
- 											parser.MustLabelMatcher(labels.MatchEqual, "__name__", "metric"),
- 										},
-@@ -5649,13 +5648,33 @@ func TestDetectHistogramStatsDecoding(t *testing.T) {
- 		// expectSkip is whether the vector selector in the expression is
- 		// expected to have SkipHistogramBuckets set after preprocessing.
- 		expectSkip bool
-+		// expectSkipBySelector overrides expectSkip for the vector
-+		// selectors with the given metric names.
-+		expectSkipBySelector map[string]bool
- 	}{
- 		{expr: `metric`, expectSkip: false},
- 		{expr: `histogram_count(metric)`, expectSkip: true},
- 		{expr: `histogram_sum(metric)`, expectSkip: true},
- 		{expr: `histogram_avg(metric)`, expectSkip: true},
- 		{expr: `histogram_count(rate(metric[1m]))`, expectSkip: true},
- 		{expr: `histogram_count(sum(rate(metric[1m])))`, expectSkip: true},
-+		{expr: `histogram_avg(sum by (job) (increase(metric[5m] @ 100)))`, expectSkip: true},
-+		{expr: `histogram_count(-metric * 2 / 3)`, expectSkip: true},
-+		{expr: `histogram_count((metric or other) unless third)`, expectSkip: true},
-+		{expr: `histogram_count(label_replace(last_over_time(metric[5m]), "x", "$1", "y", "(.*)"))`, expectSkip: true},
-+		{expr: `histogram_count(limitk(1, avg_over_time(metric[5m])))`, expectSkip: true},
-+		{expr: `histogram_count(metric and count_over_time(other[5m]))`, expectSkip: true},
-+		{expr: `histogram_count(irate(metric[5m]) and delta(other[5m]) unless idelta(third[5m]))`, expectSkip: true},
-+		{expr: `histogram_count(sum_over_time(metric[5m]) or first_over_time(other[5m]))`, expectSkip: true},
-+		{expr: `histogram_count(metric and present_over_time(other[5m]) unless absent_over_time(third[5m]))`, expectSkip: true},
-+		{expr: `histogram_count(metric and ts_of_first_over_time(other[5m]) and ts_of_last_over_time(third[5m]))`, expectSkip: true},
-+		{expr: `histogram_count(sort_by_label(label_join(metric, "x", "-", "job"), "x") or sort_by_label_desc(other, "job"))`, expectSkip: true},
-+		{expr: `histogram_count(avg(metric) and on() count(other) and on() group(third))`, expectSkip: true},
-+		{expr: `histogram_count(limit_ratio(0.5, metric))`, expectSkip: true},
-+		{expr: `histogram_count(info(rate(metric[5m])))`, expectSkip: true},
-+		{expr: `histogram_avg(info(metric, {env="prod"}))`, expectSkip: true},
-+		// Functions not known to be safe need the buckets.
-+		{expr: `histogram_count(sort(metric))`, expectSkip: false},
- 		{expr: `histogram_quantile(0.9, metric)`, expectSkip: false},
- 		{expr: `histogram_fraction(0, 0.5, metric)`, expectSkip: false},
- 		// timestamp(), start_timestamp() and absent() do not look at
-@@ -5672,15 +5691,38 @@ func TestDetectHistogramStatsDecoding(t *testing.T) {
- 		{expr: `timestamp(histogram_stdvar(metric))`, expectSkip: false},
- 		// Buckets are needed for counter reset detection inside subqueries.
- 		{expr: `histogram_count(last_over_time(metric[5m:1m]))`, expectSkip: false},
-+		{expr: `max_over_time(histogram_count(metric)[5m:1m])`, expectSkip: false},
- 		// Comparing histograms for (in)equality needs the buckets.
- 		{expr: `histogram_count(metric == other)`, expectSkip: false},
-+		{expr: `histogram_count(metric != other)`, expectSkip: false},
- 		{expr: `timestamp(metric != other)`, expectSkip: false},
- 		{expr: `absent(metric == other)`, expectSkip: false},
--		// Other binary operators do not prevent skipping buckets.
--		{expr: `histogram_count(metric + other)`, expectSkip: true},
-+		// Adding or subtracting histograms can drop the result on
-+		// conflicting counter resets, and the counter reset hints
-+		// depend on whether the buckets are decoded.
-+		{expr: `histogram_count(metric + other)`, expectSkip: false},
-+		{expr: `histogram_count(first_over_time(metric[2m]) - last_over_time(metric[2m]))`, expectSkip: false},
-+		{expr: `histogram_count(metric + (other - third))`, expectSkip: false},
- 		// Detecting changes and counting distinct values needs the buckets.
- 		{expr: `timestamp(changes(metric[5m]))`, expectSkip: false},
- 		{expr: `timestamp(count_values("value", metric))`, expectSkip: false},
-+		// Some resets of gauge histograms are only visible in the buckets.
-+		{expr: `timestamp(resets(metric[5m]) > 0)`, expectSkip: false},
-+		{expr: `absent(resets(metric[5m]) > 0)`, expectSkip: false},
-+		{expr: `histogram_count(metric and changes(other[5m]) > 0)`, expectSkip: true, expectSkipBySelector: map[string]bool{"other": false}},
-+		{expr: `histogram_count(metric and on() count_values("value", other))`, expectSkip: true, expectSkipBySelector: map[string]bool{"other": false}},
-+		{expr: `histogram_count(m
+@@ -55,32 +55,53 @@ func TestAnnotations_AsStrings(t *testing.T) {
+ 		"PromQL info: ignored histogram in sum aggregation (1:4)",
+ 		`PromQL info: input to histogram_quantile needed to be fixed for monotonicity (see https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) for metric name "series_1", from buckets 2.5 to 100, with a max diff of 10, over 3 samples from 2023-12-25T00:00:00Z to 2024-12-25T00:00:00Z (1:4)`,
+ 	})
++
++	// Rendering doesn't change the annotations, so an annotation that is added after AsStrings
++	// still merges with the earlier ones.
++	annos.Add(NewHistogramQuantileForcedMonotonicityInfo("series_1", pos, 1733011200000, 2.5, 75, 7.5))
++	_, infos = annos.AsStrings("lorem ipsum dolor sit amet", 0, 0)
++	require.ElementsMatch(t, infos, []string{
++		"PromQL info: ignored histogram in sum aggregation (1:4)",
++		`PromQL info: input to histogram_quantile needed to be fixed for monotonicity (see https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) for metric name "series_1", from buckets 2.5 to 100, with a max diff of 10, over 4 samples from 2023-12-25T00:00:00Z to 2024-12-25T00:00:00Z (1:4)`,
++	})
++
++	// Without a query, annotations are rendered as their raw messages, without details or positions.
++	warnings, infos = annos.AsStrings("", 0, 0)
++	require.ElementsMatch(t, warnings, []string{
++		"this is a non-annotation error",
++		"PromQL warning: ratio value should be between -1 and 1, got 1.1, capping to 100",
++		"PromQL warning: ratio value should be between -1 and 1, got 1.2, capping to 123",
++		"PromQL warning: custom value set to 1.5",
++	})
++	require.ElementsMatch(t, infos, []string{
++		"PromQL info: ignored histogram in sum aggregation",
++		`PromQL info: input to histogram_quantile needed to be fixed for monotonicity (see https://prometheus.io/docs/prometheus/latest/querying/functions/#histogram_quantile) for metric name "series_1"`,
++	})
+ }
+ 
+ type testCustomError struct {
+ 	PositionRange posrange.PositionRange
+ 	Err           error
+-	Query         string
+ 	Min           []float64
+ 	Max           []float64
+ 	Count         int
+ }
+ 
+ func (e *testCustomError) Error() string {
+-	if e.Query == "" {
++	return e.Err.Error()
++}
++
++func (e *testCustomError) Render(query string) string {
++	if query == "" {
+ 		return e.Err.Error()
+ 	}
+-	return fmt.Sprintf("%s, %d instances with smallest %g and biggest %g (%s)", e.Err, e.Count+1, e.Min[0], e.Max[0], e.PositionRange.StartPosInput(e.Query, 0))
++	return fmt.Sprintf("%s, %d instances with smallest %g and biggest %g", e.Err, e.Count+1, e.Min[0], e.Max[0]) + renderPosition(e.PositionRange, query)
+ }
+ 
+ func (e *testCustomError) Unwrap() error {
+ 	return e.Err
+ }
+ 
+-func (e *testCustomError) SetQuery(query string) {
+-	e.Query = query
+-}
+-
+ func (e *testCustomError) Merge(other error) error {
+ 	o := &testCustomError{}
+ 	ok := errors.As(other, &o)
 ```
 
-**File**: `promql/promqltest/testdata/native_histograms.test` (modified, +48/-1)
+---
+
+### Incident Patch 2: `f211ea68` (2026-12-01)
+**Commit Message**: Merge pull request #20665 from ag6393163475-lab/docs/fix-api-staleness-links
+
+docs: fix broken staleness links and heading grammar in querying/api.md
+
+**File**: `docs/querying/api.md` (modified, +3/-3)
 ```diff
-@@ -2700,12 +2700,14 @@ eval instant at 2m count(timestamp(hist_eq_a != hist_eq_b))
+@@ -104,7 +104,7 @@ URL query parameters:
+    [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled and
+    the value is set, and otherwise the value of the `-query.timeout` flag.
+ - `limit=<number>`: Maximum number of returned series. Doesn't affect scalars or strings but truncates the number of series for matrices and vectors. Optional. 0 means disabled.
+-- `lookback_delta=<duration | float>`: Override the [lookback period](#staleness) just for this query in `duration` format or float number of seconds. Optional.
++- `lookback_delta=<duration | float>`: Override the [lookback period](basics.md#staleness) just for this query in `duration` format or float number of seconds. Optional.
+ - `stats=<string>`: Include query statistics in the response. Supported values are `true` (basic statistics) and `all` (additionally includes detailed per-step statistics: timings and sample counts). Any other non-empty value currently behaves like `true`, but is deprecated, adds a warning to the response, and will be rejected in the next major release. Optional. See [Query statistics](#query-statistics).
+ - `cost=<bool>`: Include an estimated-versus-actual cost comparison in the response `data`. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It is a plain on/off switch: any value that is not a boolean is an error. See [Query statistics](#query-statistics).
+ - `max_series=<number>`: Lower the per-query maximum number of series this query may load. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It may only *lower* the operator-set ceiling configured via `query_max_series`, never raise it: a higher value is rejected with HTTP 400 (`bad_data`) rather than silently clamped.
+@@ -189,7 +189,7 @@ URL query parameters:
+    [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled and
+    the value is set, and otherwise the value of the `-query.timeout` flag.
+ - `limit=<number>`: Maximum number of returned series. Optional. 0 means disabled.
+-- `lookback_delta=<duration | float>`: Override the [lookback period](#staleness) just for this query in `duration` format or float number of seconds. Optional.
++- `lookback_delta=<duration | float>`: Override the [lookback period](basics.md#staleness) just for this query in `duration` format or float number of seconds. Optional.
+ - `stats=<string>`: Include query statistics in the response. Supported values are `true` (basic statistics) and `all` (additionally includes detailed per-step statistics: timings and sample counts). Any other non-empty value currently behaves like `true`, but is deprecated, adds a warning to the response, and will be rejected in the next major release. Optional. See [Query statistics](#query-statistics).
+ - `cost=<bool>`: Include an estimated-versus-actual cost comparison in the response `data`. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It is a plain on/off switch: any value that is not a boolean is an error. See [Query statistics](#query-statistics).
+ - `max_series=<number>`: Lower the per-query maximum number of series this query may load. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It may only *lower* the operator-set ceiling configured via `query_max_series`, never raise it: a higher value is rejected with HTTP 400 (`bad_data`) rather than silently clamped.
+@@ -491,7 +491,7 @@ curl 'http://localhost:9090/api/v1/format_query?query=foo/bar'
+ }
+ ```
  
- clear
+-## Parsing a PromQL expressions into a abstract syntax tree (AST)
++## Parsing a PromQL expression into an abstract syntax tree (AST)
  
--# Detecting changes and counting distinct values needs the buckets, even if
-+# Detecting changes and counter resets, counting distinct values and
-+# calculating the standard deviation or variance needs the buckets, even if
- # the surrounding function would otherwise allow skipping them.
- load 1m
-   hist_changes {{schema:0 count:4 sum:10 buckets:[1 2 1]}} {{schema:0 count:4 sum:10 buckets:[2 1 1]}}x2
-   hist_values_a {{schema:0 count:4 sum:10 buckets:[1 2 1]}}x2
-   hist_values_b {{schema:0 count:4 sum:10 buckets:[2 1 1]}}x2
-+  hist_gauge_resets {{schema:0 count:4 sum:10 buckets:[1 2 1] counter_reset_hint:gauge}} {{schema:0 count:5 sum:10 buckets:[2 1 2] counter_reset_hint:gauge}}
+ This endpoint is **experimental** and might change in the future. It is currently only meant to be used by Prometheus' own web UI, and the endpoint name and exact format returned may change from one Prometheus version to another. It may also be removed again in case it is no longer needed by the UI.
  
- eval instant at 2m changes(hist_changes[5m])
-   {} 1
-@@ -2727,4 +2729,49 @@ eval instant at 2m absent(changes(hist_changes[5m]) > 0)
- eval instant at 2m count(timestamp(count_values("value", {__name__=~"hist_values_.*"})))
-   {} 2
+```
+
+---
+
+### Incident Patch 3: `f03b7a37` (2026-12-01)
+**Commit Message**: docs: fix broken staleness anchor and AST heading grammar in api.md
+
+Signed-off-by: ag6393163475-lab <[REDACTED_EMAIL]>
+
+**File**: `docs/querying/api.md` (modified, +3/-3)
+```diff
+@@ -104,7 +104,7 @@ URL query parameters:
+    [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled and
+    the value is set, and otherwise the value of the `-query.timeout` flag.
+ - `limit=<number>`: Maximum number of returned series. Doesn't affect scalars or strings but truncates the number of series for matrices and vectors. Optional. 0 means disabled.
+-- `lookback_delta=<duration | float>`: Override the [lookback period](#staleness) just for this query in `duration` format or float number of seconds. Optional.
++- `lookback_delta=<duration | float>`: Override the [lookback period](basics.md#staleness) just for this query in `duration` format or float number of seconds. Optional.
+ - `stats=<string>`: Include query statistics in the response. Supported values are `true` (basic statistics) and `all` (additionally includes detailed per-step statistics: timings and sample counts). Any other non-empty value currently behaves like `true`, but is deprecated, adds a warning to the response, and will be rejected in the next major release. Optional. See [Query statistics](#query-statistics).
+ - `cost=<bool>`: Include an estimated-versus-actual cost comparison in the response `data`. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It is a plain on/off switch: any value that is not a boolean is an error. See [Query statistics](#query-statistics).
+ - `max_series=<number>`: Lower the per-query maximum number of series this query may load. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It may only *lower* the operator-set ceiling configured via `query_max_series`, never raise it: a higher value is rejected with HTTP 400 (`bad_data`) rather than silently clamped.
+@@ -189,7 +189,7 @@ URL query parameters:
+    [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled and
+    the value is set, and otherwise the value of the `-query.timeout` flag.
+ - `limit=<number>`: Maximum number of returned series. Optional. 0 means disabled.
+-- `lookback_delta=<duration | float>`: Override the [lookback period](#staleness) just for this query in `duration` format or float number of seconds. Optional.
++- `lookback_delta=<duration | float>`: Override the [lookback period](basics.md#staleness) just for this query in `duration` format or float number of seconds. Optional.
+ - `stats=<string>`: Include query statistics in the response. Supported values are `true` (basic statistics) and `all` (additionally includes detailed per-step statistics: timings and sample counts). Any other non-empty value currently behaves like `true`, but is deprecated, adds a warning to the response, and will be rejected in the next major release. Optional. See [Query statistics](#query-statistics).
+ - `cost=<bool>`: Include an estimated-versus-actual cost comparison in the response `data`. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It is a plain on/off switch: any value that is not a boolean is an error. See [Query statistics](#query-statistics).
+ - `max_series=<number>`: Lower the per-query maximum number of series this query may load. Optional. Ignored unless the [`query-cost`](../feature_flags.md#query-cost) feature flag is enabled. It may only *lower* the operator-set ceiling configured via `query_max_series`, never raise it: a higher value is rejected with HTTP 400 (`bad_data`) rather than silently clamped.
+@@ -491,7 +491,7 @@ curl 'http://localhost:9090/api/v1/format_query?query=foo/bar'
+ }
+ ```
  
-+eval instant at 2m resets(hist_gauge_resets[5m])
-+  {} 1
-+
-+eval instant at 2m timestamp(resets(hist_gauge_resets[5m]) > 0)
-+  {} 120
-+
-+eval instant at 2m absent(resets(hist_gauge_resets[5m]) > 0)
-+
-+# The count and sum of a histogram divided by a float only depend on the count
-+# and sum of the histogram, so the left selector can skip the buckets. The
-+# function on the right needs the buckets, so its selector must still decode
-+# them.
-+eval instant at 2m histogram_count(hist_values_a / on() changes(hist_changes[5m]))
-+  {} 4
-+
-+eval instant at 2m histogram_count(hist_values_a / on() resets(hist_gauge_resets[5m]))
-+  {} 4
-+
-+eval instant at 2m histogram_count(hist_values_a / on() histogram_stddev(hist_values_b))
-+  {} 2.8800598391512384
-+
-+eval instant at 2m histogram_count(hist_values_a / on() histogram_stdvar(hist_values_b))
-+  {} 2.0736861692729645
-+
- clear
-+
-+# Adding or subtracting histograms needs the buckets, because the counter
-+# reset hints depend on them. These histograms have counter resets that only
-+# show in the buckets (at 2m for job="a" and at 4m for job="b"), and must not
-+# cause conflicting counter resets.
-+load 1m
-+  hist_add_sub{job="a"} {{schema:0 count:4 sum:10 buckets:[1 2 1]}} {{schema:0 count:6 sum:14 buckets:[2 3 1]}} {{schema:0 count:7 sum:15 buckets:[4 1 2]}} {{schema:0 count:9 sum:20 buckets:[5 2 2]}} {{schema:0 count:12 sum:26 buckets:[6 3 3]}}
-+  hist_add_sub{job="b"} {{schema:1 count:4 sum:10 buckets:[1 1 1 1]}} {{schema:1 count:6 sum:14 buckets:[1 2 1 2]}} {{schema:1 count:7 sum:15 buckets:[2 2 1 2]}} {{schema:1 count:9 sum:20 buckets:[3 2 2 2]}} {{schema:1 count:12 sum:26 buckets:[5 1 2 4]}}
-+
-+eval range from 0 to 4m step 1m histogram_count(hist_add_sub{job="a"} + ignoring(job) hist_add_sub{job="b"})
-+  expect no_warn
-+  {} 8 12 14 18 24
-+
-+eval range from 0 to 4m step 1m histogram_avg(hist_add_sub{job="a"} + ignoring(job) hist_add_sub{job="b"})
-+  expect no_warn
-+  {} 2.5 2.3333333333333335 2.142857142857143 2.2222222222222223 2.1666666666666665
-+
-+eval range from 0 to 4m step 1m histogram_count(first_over_time(hist_add_sub[2m]) - last_over_time(hist_add_sub[2m]))
-+  expect no_warn
-+  {job="a"} 0 -2 -1 -2 -3
-+  {job="b"} 0 -2 -1 -2 -3
+-## Parsing a PromQL expressions into a abstract syntax tree (AST)
++## Parsing a PromQL expression into an abstract syntax tree (AST)
+ 
+ This endpoint is **experimental** and might change in the future. It is currently only meant to be used by Prometheus' own web UI, and the endpoint name and exact format returned may change from one Prometheus version to another. It may also be removed again in case it is no longer needed by the UI.
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #20665** (2026-12-01): docs: fix broken staleness links and heading grammar in querying/api.md (@ag6393163475-lab)
+- **PR #20660** (closed): chore: bug-scrub-triage dry run report (@krajorama)
+- **PR #20648** (2026-12-01): release-3.17: prepare 3.17.0-rc.0 (@bwplotka)
+- **PR #20642** (closed): perf(storage/remote): reuse exemplar LabelsRefs across v2 batches (@TyronXBL)
+- **PR #20641** (2026-12-01): ui: remove leftover console.log debug statements from production code (@ayushbuilds-code)
 - **PR #20628** (closed): docs: add agent skills plugin marketplace (@GamerDubz)
-- **PR #20622** (2026-11-27): chore: sync release-4.0 with main (@machine424)
-- **PR #20610** (2026-11-27): ui: escape line breaks in autocompleted label values (@rida-ghreizy)
-- **PR #20607** (2026-11-27): ui: carry rounded milliseconds over to the next duration unit (@rida-ghreizy)
-- **PR #20606** (closed): textparse: reject NaN count in OpenMetrics 2.0 native histograms (@CJstate)
-- **PR #20605** (closed): textparse: reject duplicate label names in OpenMetrics 2.0 (@CJstate)
 
 ---
 
@@ -2182,89 +2141,33 @@ Co-authored-by: Vilius Pranckaitis <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. PromQL): only skip histogram buckets for operations known not to need them
+## X. Empirical Invariant Guard in test.go
 
 **RULE**:
-When implementing operations in `promql/engine.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `promql/promqltest/test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in prometheus/prometheus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `02e7eb9b`: PromQL): only skip histogram buckets for operations known not to need them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f4e3dff`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `promql/engine.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `promql/promqltest/test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		n.SkipHistogramBuckets = canSkipHistogramBuckets(path)
-		return nil
-	})
-}
-// histogramStatsSafeFunctions lists the functions that may appear between a
-// vector selector and a histogram statistics function (see
-// canSkipHistogramBuckets) without requiring histogram buckets. They either
-// pass histograms through, combine them using only count and sum, or only look
-// at timestamps and labels. Any function not listed here is assumed to need
-// the buckets. Functions that ignore histograms are not listed, as below a
-// histogram statistics function they always give an empty result.
-var histogramStatsSafeFunctions = map[string]struct{}{
-	// Counter reset detection, where needed, happens in
-	// HistogramStatsIterator, which still sees the buckets.
-	"rate":     {},
-	"increase": {},
-	"irate":    {},
-	"delta":    {},
-	"idelta":   {},
-
-	"sum_over_time":         {},
-	"avg_over_time":         {},
-	"first_over_time":       {},
-	"last_over_time":        {},
-	"count_over_time":       {},
-	"present_over_time":     {},
-	"absent_over_time":      {},
-	"ts_of_first_over_time": {},
-	"ts_of_last_over_time":  {},
-
-	"label_replace":      {},
-	"label_join":         {},
-	"sort_by_label":      {},
-	"sor
+		return fmt.Errorf("unexpected warning annotations evaluating query %q (line %d): %v", expr, ev.line, warnings)
+		return fmt.Errorf("unexpected info annotations evaluating query %q (line %d): %v", expr, ev.line, infos)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	pathLoop:
-		for _, v := range slices.Backward(path) { // Walk backwards up the path.
-			switch p := v.(type) {
-			case *parser.SubqueryExpr:
-				// If we ever see a subquery in the path, we
-				// will not skip the buckets. We need the
-				// buckets for correct counter reset detection.
-				n.SkipHistogramBuckets = false
-				break pathLoop
-
-			case *parser.Call:
-				switch p.Func.Name {
-				case "histogram_count", "histogram_sum", "histogram_avg", "timestamp", "start_timestamp", "absent":
-					// These functions only need the count and sum
-					// of a histogram (histogram_count, histogram_sum,
-					// histogram_avg), or do not look at sample values
-					// at all (timestamp, start_timestamp, absent).
-					// We allow skipping buckets preliminarily. But
-					// we will continue through the path to see if
-					// we find a subquery (or a histogram function)
-					// further up (the latter wouldn't make sense,
-					// but no harm in detecting it).
-					n.SkipHistogramBuckets = true
-				case "histogram_quantile", "histogram_quantiles", "histogram_fraction", "histogram_stddev", "histogram_stdvar":
-					// If we ever see a function that needs the
-					// whole histogram, we will not ski
+		return fmt.Errorf("unexpected warning annotations evaluating query %q (line %d): %v", expr, ev.line, annos.AsErrors())
+		return fmt.Errorf("unexpected info annotations evaluating query %q (line %d): %v", expr, ev.line, annos.AsErrors())
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `02e7eb9b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f4e3dff` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

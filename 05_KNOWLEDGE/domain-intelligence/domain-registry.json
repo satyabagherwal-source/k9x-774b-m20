@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T04:02:52.847Z",
+  "last_updated": "2026-12-02T04:15:39.572Z",
   "total_records": 3128,
   "domains": {
     "A": {
@@ -9861,8 +9861,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3b533099a68410afbaed1328bd0517e62cdd965772372b49cb420b191371b7ab",
-      "created_at": "2026-12-02T03:15:47.795Z"
+      "content_hash": "a6e779bd59b024a8794826db1e8b19cfa7650031560a349acfed83bc141c6c71",
+      "created_at": "2026-12-02T04:15:39.572Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11874,8 +11874,8 @@
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "repository": "prometheus/prometheus",
-      "content_hash": "d4a4b8efb9f68fe7d50bd2d864ae2975ddd9579db07a4253002403eae9afd8ec",
-      "created_at": "2026-11-30T19:24:57.605Z"
+      "content_hash": "7418fc0c9f15e6501b78e60ed86d383a9c2cb022c50bfb20854e0e78b766da91",
+      "created_at": "2026-12-02T04:15:33.991Z"
     },
     "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lancedb-lancedb-core-invariants",
@@ -17542,8 +17542,8 @@
       "title": "Research & Knowledge Intelligence: jialinyyzz/humanizer Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jialinyyzz-humanizer-research-knowledge-intelligence-jialinyyzz-humanizer-cor.md",
       "repository": "jialinyyzz/humanizer",
-      "content_hash": "896a188ab83ff04401176ce026ddddc94a995a819aa37eb69cc95fd4b6616a77",
-      "created_at": "2026-11-30T19:15:27.478Z"
+      "content_hash": "d7e98f44d29cc9d5aa5b0c8cda0456a6fc0c7d56be904f6cdecfe49d2a87c093",
+      "created_at": "2026-12-02T04:15:23.123Z"
     },
     "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-astral-sh-ruff-core-invariants",
@@ -17620,8 +17620,8 @@
       "title": "Research & Knowledge Intelligence: hf-jialinyyzz-humanizer-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-jialinyyzz-humanizer-learnings-research-knowledge-intelligence-hf-jialinyyzz-.md",
       "repository": "hf-jialinyyzz-humanizer-learnings",
-      "content_hash": "fdb623a7bdb5dfd50b867d2e027e86fe76f4885fe3acd0bd3a1de78a7eb77a43",
-      "created_at": "2026-11-30T19:15:47.379Z"
+      "content_hash": "176247e13578d03d99e128eb041cfe93a0427ab100005b5a3edb1a2b9c977b45",
+      "created_at": "2026-12-02T04:15:37.414Z"
     },
     "DOM-H-305CEBA3": {
       "record_id": "DOM-H-305CEBA3",
@@ -25191,8 +25191,8 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-learnings-content-information-intelligence-prometheus-prom.md",
       "repository": "prometheus-prometheus-learnings",
-      "content_hash": "2c7b596d7853b8d8443e31fdd1b9847249da5110dd698a18699ec08c98527edb",
-      "created_at": "2026-11-30T19:25:44.262Z"
+      "content_hash": "736b8fe3dbca9419365fb55e838bb32b1d5b0cbc9b222f29e6aeef0deb9ec4db",
+      "created_at": "2026-12-02T04:15:38.514Z"
     },
     "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-stakater-reloader-core-invariants",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T04:02:53.056Z",
+  "last_updated": "2026-12-02T04:15:39.806Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28830,
+  "total_items": 28832,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b533099a68410afbaed1328bd0517e62cdd965772372b49cb420b191371b7ab",
+      "content_hash": "a6e779bd59b024a8794826db1e8b19cfa7650031560a349acfed83bc141c6c71",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T03:15:47.795Z"
+      "persisted_at": "2026-12-02T04:15:39.572Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a357c0e234e6036bb8fbbf33e23f0adabb043d5c45aebd09def11894eb98f6d2",
+      "content_hash": "fd359f64761607fe2c43c87e11588db7b07f7d078981eb22de89cf2eee198b98",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:15:48.092Z"
+      "persisted_at": "2026-12-02T04:15:39.806Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -217718,8 +217718,8 @@
       "slug": "prometheus-prometheus",
       "platform": "github",
       "source_url": "https://github.com/prometheus/prometheus",
-      "source_version": "abe91c0c",
-      "content_hash": "464e9bf12c259849bc8a85b55318d1614a188d5eaaf2b1478f7a0c49152458b2",
+      "source_version": "f211ea68",
+      "content_hash": "cd1d1f6ecb88b0bd76f44a1302d21809101f4d7d559ceb7e0da677d15cf89c72",
       "dossier_path": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/prometheus-prometheus-learnings.md",
       "promoted_rules": [
@@ -217792,6 +217792,11 @@
           "number": 11423,
           "title": "only skip histogram buckets for operations known not to need them",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11696,
+          "title": "Empirical Invariant Guard in test.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217799,7 +217804,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T19:24:56.761Z",
+      "verified_at": "2026-12-02T04:15:33.187Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217841,10 +217846,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-prometheus-prometheus-content-information-intelligence-prometheus-prometheus-cor.md",
       "title": "Content & Information Intelligence: prometheus/prometheus Core Invariants",
       "repository": "prometheus/prometheus",
-      "source_version": "abe91c0c",
-      "content_hash": "d4a4b8efb9f68fe7d50bd2d864ae2975ddd9579db07a4253002403eae9afd8ec",
+      "source_version": "f211ea68",
+      "content_hash": "7418fc0c9f15e6501b78e60ed86d383a9c2cb022c50bfb20854e0e78b766da91",
       "domain_letter": "I",
-      "persisted_at": "2026-11-30T19:24:57.605Z"
+      "persisted_at": "2026-12-02T04:15:33.991Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus",
@@ -217853,10 +217858,10 @@
       "relative_path": "08_VERIFICATION/prometheus-prometheus-verification-protocol-empirical-defect-shield-for-promethe.md",
       "title": "Verification Protocol: Empirical Defect Shield for prometheus/prometheus",
       "repository": "prometheus/prometheus",
-      "source_version": "abe91c0c",
-      "content_hash": "13e1b5075ae4fee470e069cc46a5b54e1f658afbc70caf8eb26b66c85b54f59e",
+      "source_version": "f211ea68",
+      "content_hash": "92eb2d318c3a83534d3de7dd808332ba37e4fd2ef6c1dde74c673510c69b96db",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T19:24:57.837Z"
+      "persisted_at": "2026-12-02T04:15:34.231Z"
     },
     "learn-github-lancedb-lancedb": {
       "learning_id": "learn-github-lancedb-lancedb",
@@ -237395,7 +237400,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/jialinyyzz/humanizer",
       "source_version": "hf-jialinyyzz-humanizer",
-      "content_hash": "e8ef55bc84da0afc583086bd584e63b504f0189e530baf681457f59130433515",
+      "content_hash": "b6c64ed2ff9c2d47bb333055537802e8044bd339688e3ccd9c425797e564f471",
       "dossier_path": "07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md",
       "promoted_rules": [],
@@ -237404,7 +237409,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T19:15:26.865Z",
+      "verified_at": "2026-12-02T04:15:22.553Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237421,9 +237426,9 @@
       "title": "Research & Knowledge Intelligence: jialinyyzz/humanizer Core Invariants",
       "repository": "jialinyyzz/humanizer",
       "source_version": "hf-jialinyyzz-humanizer",
-      "content_hash": "896a188ab83ff04401176ce026ddddc94a995a819aa37eb69cc95fd4b6616a77",
+      "content_hash": "d7e98f44d29cc9d5aa5b0c8cda0456a6fc0c7d56be904f6cdecfe49d2a87c093",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T19:15:27.478Z"
+      "persisted_at": "2026-12-02T04:15:23.123Z"
     },
     "learn-github-astral-sh-ruff": {
       "learning_id": "learn-github-astral-sh-ruff",
@@ -237668,9 +237673,9 @@
       "title": "Research & Knowledge Intelligence: hf-jialinyyzz-humanizer-learnings Core Invariants",
       "repository": "hf-jialinyyzz-humanizer-learnings",
       "source_version": "HEAD",
-      "content_hash": "fdb623a7bdb5dfd50b867d2e027e86fe76f4885fe3acd0bd3a1de78a7eb77a43",
+      "content_hash": "176247e13578d03d99e128eb041cfe93a0427ab100005b5a3edb1a2b9c977b45",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T19:15:47.379Z"
+      "persisted_at": "2026-12-02T04:15:37.414Z"
     },
     "candidate_directive-ios-convert-degradationpreference-between-its-name-and-the-enum": {
       "item_id": "candidate_directive-ios-convert-degradationpreference-between-its-name-and-the-enum",
@@ -266209,9 +266214,9 @@
       "title": "Content & Information Intelligence: prometheus-prometheus-learnings Core Invariants",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "2c7b596d7853b8d8443e31fdd1b9847249da5110dd698a18699ec08c98527edb",
+      "content_hash": "736b8fe3dbca9419365fb55e838bb32b1d5b0cbc9b222f29e6aeef0deb9ec4db",
       "domain_letter": "I",
-      "persisted_at": "2026-11-30T19:25:44.262Z"
+      "persisted_at": "2026-12-02T04:15:38.514Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-prometheus-prometheus-learning",
@@ -266221,9 +266226,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for prometheus-prometheus-learnings",
       "repository": "prometheus-prometheus-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae1d311cbb927417896c62358d8589cdba65731116e2f663d8a78b3da2fc3bd3",
+      "content_hash": "47b597f8868fcefdf020bdf893b065f46e59bde33f4668bcc4a87ef226f743cb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T19:25:44.534Z"
+      "persisted_at": "2026-12-02T04:15:38.734Z"
     },
     "learn-github-stakater-reloader": {
       "learning_id": "learn-github-stakater-reloader",
@@ -365058,13 +365063,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZXS8-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4X8U-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2424c3383e9c10ee9f4eba70af3eb1dbd022de689621ff3f6aa43c5d38033c63",
+      "content_hash": "0b7fd079130569de1c735724152abb23cc8e1b8426202b6ae8ae3e322010f4f6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T03:15:47.534Z"
+      "persisted_at": "2026-12-02T04:15:39.345Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -398078,6 +398083,32 @@
       "content_hash": "de18c603a223b82e26b0707120a7ffc2141e59c6e09dbe8f3525eed8643cb040",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T04:02:52.641Z"
+    },
+    "rule-11696": {
+      "learning_id": "rule-11696",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11696,
+      "title": "Empirical Invariant Guard in test.go",
+      "source_url": "https://github.com/prometheus/prometheus",
+      "source_version": "f211ea68",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T04:15:33.187Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-test-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-test-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4WEZ-empirical-invariant-guard-in-test-go.md",
+      "title": "Empirical Invariant Guard in test.go",
+      "repository": "prometheus-prometheus-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fe83fc9771ef63635c9512a5e2c74dc0b687e6d6e88afe9caf249d8917ec1518",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T04:15:38.270Z"
     }
   },
   "ai-builder-brain": {

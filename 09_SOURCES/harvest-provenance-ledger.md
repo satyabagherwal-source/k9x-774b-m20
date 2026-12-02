@@ -15265,3 +15265,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-mudler-locate-anything-cpp-gguf` | `https://huggingface.co/mudler/locate-anything.cpp-gguf` | `hf-mudler-` | Multi-dimensional audit evidence | 2026-12-02T04:02:30.661Z |
 | `learn-github-k3s-io-k3s` | `https://github.com/k3s-io/k3s` | `7b983f36` | Multi-dimensional audit evidence | 2026-12-02T04:02:40.060Z |
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `30b56aaf` | Multi-dimensional audit evidence | 2026-12-02T04:02:46.324Z |
+| `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-02T04:15:22.867Z |
+| `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `f211ea68` | Multi-dimensional audit evidence | 2026-12-02T04:15:33.469Z |
