@@ -15448,3 +15448,6 @@ Every entry in this ledger must capture:
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `77928381` | Multi-dimensional audit evidence | 2026-12-02T17:14:34.228Z |
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `509885e3` | Multi-dimensional audit evidence | 2026-12-02T17:25:28.170Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `376bf74f` | Multi-dimensional audit evidence | 2026-12-02T17:25:40.020Z |
+| `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `f73445de` | Multi-dimensional audit evidence | 2026-12-02T17:36:37.926Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `ebfd68db` | Multi-dimensional audit evidence | 2026-12-02T17:36:45.372Z |
+| `learn-dom-d-1cb3441d` | `project://jellyfin-swiftfin` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | 2026-12-02T17:37:30.634Z |

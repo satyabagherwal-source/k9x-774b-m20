@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T17:25:43.930Z",
-    "lastVerified": "2026-12-02T17:25:43.930Z",
+    "lastChecked": "2026-12-02T17:36:49.276Z",
+    "lastVerified": "2026-12-02T17:36:49.276Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -283,8 +283,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T16:55:01.208Z",
-    "lastVerified": "2026-12-02T16:55:01.208Z",
+    "lastChecked": "2026-12-02T17:36:42.063Z",
+    "lastVerified": "2026-12-02T17:36:42.063Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1028,22 +1028,21 @@
     "lastVerified": "2026-12-02T06:54:18.617Z"
   },
   "provablehq-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T12:51:38.564Z",
-    "lastVerified": "2026-12-02T12:51:38.564Z",
+    "lastChecked": "2026-12-02T17:36:43.584Z",
+    "lastVerified": "2026-12-02T17:36:43.584Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "06743657c53a4acee5ef5ecadab4cbeb31a42d5c427ef1f97fc5d1d6a834ba6b",
+    "contentHash": "aed196edbf94231e50cbcc28f96d640749cd68148b42e2b3779d995f49fc6548",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "03f9d2a6"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "clockworklabs-spacetimedb": {
     "name": "clockworklabs/SpacetimeDB",
@@ -2109,9 +2108,9 @@
   "sayanarijit-xplr": {
     "name": "xplr",
     "officialUrl": "https://github.com/sayanarijit/xplr",
-    "lastChecked": "2026-12-01T15:22:04.768Z",
+    "lastChecked": "2026-12-02T17:36:27.084Z",
     "revisionIdentifier": "e91f74b1",
-    "lastVerified": "2026-12-01T15:22:04.768Z"
+    "lastVerified": "2026-12-02T17:36:27.084Z"
   },
   "hf-taichuai-zdtaichu5.0-9b": {
     "name": "TaichuAI/ZDTaichu5.0-9B",
@@ -4110,9 +4109,9 @@
   "malisper-pgrust": {
     "name": "pgrust",
     "officialUrl": "https://github.com/malisper/pgrust",
-    "lastChecked": "2026-12-01T21:15:01.003Z",
+    "lastChecked": "2026-12-02T17:36:39.737Z",
     "revisionIdentifier": "df8a9bb4",
-    "lastVerified": "2026-12-01T21:15:01.003Z"
+    "lastVerified": "2026-12-02T17:36:39.737Z"
   },
   "mtkennerly-ludusavi": {
     "name": "ludusavi",
@@ -4554,9 +4553,9 @@
   "saltstack-salt": {
     "name": "salt",
     "officialUrl": "https://github.com/saltstack/salt",
-    "lastChecked": "2026-12-01T22:30:53.417Z",
+    "lastChecked": "2026-12-02T17:36:34.851Z",
     "revisionIdentifier": "6a78a55d",
-    "lastVerified": "2026-12-01T22:30:53.417Z"
+    "lastVerified": "2026-12-02T17:36:34.851Z"
   },
   "tako8ki-gobang": {
     "name": "gobang",
@@ -9005,5 +9004,29 @@
     "lastChecked": "2026-12-02T17:25:27.221Z",
     "revisionIdentifier": "e66db5be",
     "lastVerified": "2026-12-02T17:25:27.221Z"
+  },
+  "janreges-siteone-crawler": {
+    "name": "siteone-crawler",
+    "officialUrl": "https://github.com/janreges/siteone-crawler",
+    "lastChecked": "2026-12-02T17:36:29.546Z",
+    "revisionIdentifier": "f3d967b190",
+    "lastVerified": "2026-12-02T17:36:29.546Z"
+  },
+  "jellyfin-swiftfin": {
+    "name": "jellyfin/Swiftfin",
+    "officialUrl": "https://github.com/jellyfin/Swiftfin",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-02T17:36:36.788Z",
+    "lastVerified": "2026-12-02T17:36:36.788Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-jellyfin-swiftfin",
+    "contentHash": "7a167dc0edb4c0f0133fda8fd6fed47caab68bb90da02f2823467ec9eea53c32",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

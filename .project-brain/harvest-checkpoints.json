@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T17:25:40.032Z",
+  "last_updated": "2026-12-02T17:36:45.385Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "06743657c53a4acee5ef5ecadab4cbeb31a42d5c427ef1f97fc5d1d6a834ba6b",
-      "verified_at": "2026-12-02T07:13:06.541Z",
+      "content_hash": "aed196edbf94231e50cbcc28f96d640749cd68148b42e2b3779d995f49fc6548",
+      "verified_at": "2026-12-02T17:36:45.384Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T07:13:06.541Z"
+      "last_updated": "2026-12-02T17:36:45.384Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -12531,14 +12531,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-jellyfin-swiftfin",
-      "content_hash": "ed0a0d9e6aa3d906b1bd0052d103b5f154124e354fffe51726d6a00bafdf3c3e",
-      "verified_at": "2026-12-01T07:26:13.712Z",
+      "content_hash": "7a167dc0edb4c0f0133fda8fd6fed47caab68bb90da02f2823467ec9eea53c32",
+      "verified_at": "2026-12-02T17:36:37.937Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T07:26:13.712Z"
+      "last_updated": "2026-12-02T17:36:37.937Z"
     },
     "sergdort/ModernCleanArchitectureSwiftUI": {
       "repository": "sergdort/ModernCleanArchitectureSwiftUI",

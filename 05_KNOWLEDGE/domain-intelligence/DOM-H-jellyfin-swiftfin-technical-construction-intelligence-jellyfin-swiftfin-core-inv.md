@@ -4,24 +4,24 @@
 {
   "source_repository": "jellyfin/Swiftfin",
   "source_url": "https://github.com/jellyfin/Swiftfin",
-  "source_version": "a59a363f",
+  "source_version": "f73445de",
   "license": "MPL-2.0",
-  "timestamp": "2026-12-01T07:26:14.055Z",
+  "timestamp": "2026-12-02T17:36:38.311Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-jellyfin-swiftfin",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin) (Revision: `a59a363f`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-12-01T07:26:14.055Z`  
+> **Provenance**: Harvested from [jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin) (Revision: `f73445de`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-02T17:36:38.311Z`  
 > **Learning ID**: `learn-github-jellyfin-swiftfin`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 63%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from jellyfin/Swiftfin:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T07:26:12.098Z  
+> **Harvest Timestamp**: 2026-12-02T17:36:36.788Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Native Jellyfin Client for iOS and tvOS 
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4314 stars
+- **Stars / Engagement**: 4315 stars
 
 ---
 
@@ -671,114 +671,15 @@ extension MediaPlayerQueue {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a59a363f` (2026-12-01)
-**Commit Message**: Translated using Weblate (Danish)
+### Incident Patch 1: `f73445de` (2026-12-01)
+**Commit Message**: Translated using Weblate (Lithuanian)
 
-Currently translated at 98.4% (1024 of 1040 strings)
+Currently translated at 59.5% (619 of 1040 strings)
 
 Translation: Swiftfin/Swiftfin
-Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/da/
+Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/lt/
 
 
-
----
-
-### Incident Patch 2: `435ef3e6` (2026-12-01)
-**Commit Message**: Speak Play button durations in words for VoiceOver (#2485)
-
-**File**: `Shared/Extensions/FormatStyle.swift` (modified, +8/-0)
-```diff
-@@ -38,6 +38,14 @@ extension FormatStyle where Self == Duration.UnitsFormatStyle {
-         )
-     }
- 
-+    static var spokenHourMinute: Duration.UnitsFormatStyle {
-+        Duration.UnitsFormatStyle(
-+            allowedUnits: [.hours, .minutes],
-+            width: .wide,
-+            fractionalPart: .hide(rounded: .towardZero)
-+        )
-+    }
-+
-     static var playbackOffset: Duration.UnitsFormatStyle {
-         Duration.UnitsFormatStyle(
-             allowedUnits: [.seconds],
-```
-
-**File**: `Shared/Extensions/JellyfinAPI/BaseItemDto/BaseItemDto.swift` (modified, +21/-7)
-```diff
-@@ -330,29 +330,31 @@ extension BaseItemDto {
-         return text
-     }
- 
--    var progressLabel: String? {
-+    private var progressInterval: TimeInterval? {
-         if let currentProgram {
--            return currentProgram.progressLabel
-+            return currentProgram.progressInterval
-         }
- 
--        let interval: TimeInterval
--
-         if let playbackPositionTicks = userData?.playbackPositionTicks,
-            let totalTicks = runTimeTicks,
-            playbackPositionTicks != 0,
-            totalTicks != 0 {
--            interval = TimeInterval((totalTicks - playbackPositionTicks) / 10_000_000)
-+            return TimeInterval((totalTicks - playbackPositionTicks) / 10_000_000)
-         } else if isAiring, let startDate {
--            interval = Date.now.timeIntervalSince(startDate)
-+            return Date.now.timeIntervalSince(startDate)
-         } else {
-             return nil
-         }
-+    }
-+
-+    var progressLabel: String? {
-+        guard let progressInterval else { return nil }
- 
-         let formatter = DateComponentsFormatter()
-         formatter.allowedUnits = [.hour, .minute]
-         formatter.unitsStyle = .abbreviated
- 
--        return formatter.string(from: interval)
-+        return formatter.string(from: progressInterval)
-     }
- 
-     var programDuration: TimeInterval? {
-@@ -616,6 +618,18 @@ extension BaseItemDto {
-         return L10n.play
-     }
- 
-+    var playButtonAccessibilityValue: String {
-+        if isUnaired || hasAired || isMissing {
-+            return playButtonLabel
-+        }
-+
-+        if let progressInterval {
-+            return Duration.seconds(progressInterval).formatted(.spokenHourMinute)
-+        }
-+
-+        return playButtonLabel
-+    }
-+
-     /// Label for the parent's type
-     var parentLabel: String? {
-         switch type {
-```
-
-**File**: `Shared/Views/ItemView/Components/PlayButton.swift` (modified, +1/-1)
-```diff
-@@ -73,7 +73,7 @@ struct PlayButton: View {
-         .buttonBorderShape(.capsule)
-         .buttonStyle(BasicHoverButtonStyle())
-         .accessibilityLabel(L10n.play)
--        .accessibilityValue(provider.playbackIntent?.item.playButtonLabel ?? L10n.play)
-+        .accessibilityValue(provider.playbackIntent?.item.playButtonAccessibilityValue ?? L10n.play)
-         .contextMenu {
-             if provider.playbackIntent?.item.userData?.matches([.isResumable]) == true {
-                 Button(L10n.playFromBeginning, systemImage: "gobackward") {
-```
 
 #### Recent Merged Pull Requests:
 - **PR #2485** (2026-12-01): Speak Play button durations in words for VoiceOver (@knottx)
@@ -800,44 +701,6 @@ Translate-URL: https://translate.jellyfin.org/projects/swiftfin/swiftfin/da/
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. Speak Play button durations in words for VoiceOver
-
-**RULE**:
-When implementing operations in `Shared/Extensions/FormatStyle.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in jellyfin/Swiftfin. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `435ef3e6`: Speak Play button durations in words for VoiceOver. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Shared/Extensions/FormatStyle.swift`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```swift
-// Verified production-grade fix pattern:
-    static var spokenHourMinute: Duration.UnitsFormatStyle {
-        Duration.UnitsFormatStyle(
-            allowedUnits: [.hours, .minutes],
-            width: .wide,
-            fractionalPart: .hide(rounded: .towardZero)
-        )
-    }
-
-```
-
-**NEGATIVE CONSTRAINT**:
-```swift
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `435ef3e6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

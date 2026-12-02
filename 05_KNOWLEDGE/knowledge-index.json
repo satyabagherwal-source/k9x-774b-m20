@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T17:25:51.130Z",
+  "last_updated": "2026-12-02T17:37:35.123Z",
   "total_verified_learnings": 9191,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29177,
+  "total_items": 29179,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112821,10 +112821,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "03f9d2a6",
-      "content_hash": "3c7dfc81462dacc120c212444a33a2985dc4a7d9c37f349ac243ef091ca7971b",
+      "source_version": "ebfd68db",
+      "content_hash": "42f27469cdf9ac0c7d6bd7cf494962fc4e4ecf3a27cae40af52187c81d2b6acd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T07:13:07.013Z"
+      "persisted_at": "2026-12-02T17:36:46.097Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
@@ -112833,10 +112833,10 @@
       "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "03f9d2a6",
-      "content_hash": "bb1fcfecfd2cbe45ca9b8325aa73ab23f4793f53e02c4646447ddd68a05ab9c3",
+      "source_version": "ebfd68db",
+      "content_hash": "6431c74e8bee0a1c87e4594064c5b14425dd51cadadc388dcc1b4cf727a96eb2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:13:07.216Z"
+      "persisted_at": "2026-12-02T17:36:46.408Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "557ee8c0d5437c44e7c26b1b05a2ee7b9636ee211eaec27313a76ccf5183342b",
+      "content_hash": "8ea398ef32fa35ea9b05bb67cd90f8fa303c5c9579c355987cd2f8f51e6d9aac",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:14:42.354Z"
+      "persisted_at": "2026-12-02T17:37:34.770Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a05abb88edaefe0206bfac54dc75bf4022d6c9d0ef7f0310835c89722853a68f",
+      "content_hash": "b7943480c9de6e9eb74e50614c617468da2857e984d1f0dfa04836ee1dc860dc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T17:14:42.616Z"
+      "persisted_at": "2026-12-02T17:37:35.123Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114598,9 +114598,9 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f17fbef8e90411e9123eda83cc98071ee2bcbeb6ce0ed2bea0ba90fd44bbd83",
+      "content_hash": "6531d07028fe9a7ae68b902e5053adf4424923ff9446dc1ead62978186cdff60",
       "domain_letter": "G",
-      "persisted_at": "2026-12-02T07:13:12.312Z"
+      "persisted_at": "2026-12-02T17:37:33.037Z"
     },
     "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_": {
       "item_id": "candidate_directive-server-security-check-the-token-on-the-account-confirmation-page-when-confirm_",
@@ -216686,8 +216686,8 @@
       "slug": "provablehq-snarkos",
       "platform": "github",
       "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "03f9d2a6",
-      "content_hash": "06743657c53a4acee5ef5ecadab4cbeb31a42d5c427ef1f97fc5d1d6a834ba6b",
+      "source_version": "ebfd68db",
+      "content_hash": "aed196edbf94231e50cbcc28f96d640749cd68148b42e2b3779d995f49fc6548",
       "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
@@ -216850,6 +216850,11 @@
           "number": 11679,
           "title": "Empirical Invariant Guard in storage.rs",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 11814,
+          "title": "Empirical Invariant Guard in primary.rs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216857,7 +216862,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T07:13:06.283Z",
+      "verified_at": "2026-12-02T17:36:45.000Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -221892,9 +221897,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for provablehq-snarkos-learnings",
       "repository": "provablehq-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "b47ea8bbc5a20d3cc93529be95265726a5adf9f3fdcf632a9cf1be746db24413",
+      "content_hash": "865ab149f11560e817351e5b413805f13fe77d6445342ff4c82d87806b1069b6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:13:12.523Z"
+      "persisted_at": "2026-12-02T17:37:33.389Z"
     },
     "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions": {
       "item_id": "candidate_directive-viz-category-axis-tickvals-are-category-names-not-positions",
@@ -258624,8 +258629,8 @@
       "slug": "jellyfin-swiftfin",
       "platform": "github",
       "source_url": "https://github.com/jellyfin/Swiftfin",
-      "source_version": "a59a363f",
-      "content_hash": "ed0a0d9e6aa3d906b1bd0052d103b5f154124e354fffe51726d6a00bafdf3c3e",
+      "source_version": "f73445de",
+      "content_hash": "7a167dc0edb4c0f0133fda8fd6fed47caab68bb90da02f2823467ec9eea53c32",
       "dossier_path": "07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
       "promoted_rules": [
@@ -258665,7 +258670,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T07:26:13.355Z",
+      "verified_at": "2026-12-02T17:36:37.541Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258707,10 +258712,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-technical-construction-intelligence-jellyfin-swiftfin-core-inv.md",
       "title": "Technical Construction Intelligence: jellyfin/Swiftfin Core Invariants",
       "repository": "jellyfin/Swiftfin",
-      "source_version": "a59a363f",
-      "content_hash": "4c6c5975992e2d7fc851cd1521f5beaf1fa75897caf0605d18ee0713384175c2",
+      "source_version": "f73445de",
+      "content_hash": "ce16bca61ddacfc103734dc7760b2dad2551be0cb4f6e0bc1f58e79134c5d03f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T07:26:14.360Z"
+      "persisted_at": "2026-12-02T17:36:38.313Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin",
@@ -258770,9 +258775,9 @@
       "title": "Technical Construction Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "repository": "jellyfin-swiftfin-learnings",
       "source_version": "HEAD",
-      "content_hash": "a491acd0ced43d46ef5a81e3e220514edb9fda5b4677147c56a2aa7f440edce2",
+      "content_hash": "e55634d099f4ba8efe6de043137041d27fa914bd325646087eac906fc946fee3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T07:26:21.405Z"
+      "persisted_at": "2026-12-02T17:37:31.681Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jellyfin-swiftfin-learnings",
@@ -365618,13 +365623,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YS52-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-S72D-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c115ff52c718f2d78dbadfd157fdaf2b175e895df5e855b13a76cf8a6667b4bd",
+      "content_hash": "73c1b7ec472ccd7446691a84d656460fb8d09085367b57e1d9b8324957c45e5a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T17:14:42.044Z"
+      "persisted_at": "2026-12-02T17:37:34.422Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -403173,6 +403178,32 @@
       "content_hash": "945126dbb590b6b57cd81ceee6f1e7b0d1d9e651058cc9a0842cbda13b23e5f5",
       "domain_letter": "K",
       "persisted_at": "2026-12-02T17:25:49.104Z"
+    },
+    "rule-11814": {
+      "learning_id": "rule-11814",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11814,
+      "title": "Empirical Invariant Guard in primary.rs",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "ebfd68db",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T17:36:45.000Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-primary-rs": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-primary-rs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S5Q4-empirical-invariant-guard-in-primary-rs.md",
+      "title": "Empirical Invariant Guard in primary.rs",
+      "repository": "provablehq-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a45cc5a6e308e6140bff3eb6e45a80840c36da64c380d165c90b58118e8ad204",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T17:37:32.685Z"
     }
   },
   "ai-builder-brain": {

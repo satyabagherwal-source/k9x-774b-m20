@@ -15415,3 +15415,6 @@
 | `CYCLE-20261202-YM3Z` | `2026-12-02T17:14:34.223Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11812` | Yes (`549167c6...`) |
 | `CYCLE-20261202-CMP0` | `2026-12-02T17:25:28.164Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`5d1fbfb2...`) |
 | `CYCLE-20261202-CVU6` | `2026-12-02T17:25:40.014Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11813` | Yes (`c926ef1b...`) |
+| `CYCLE-20261202-QZHC` | `2026-12-02T17:36:37.920Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md` | Yes (`7a167dc0...`) |
+| `CYCLE-20261202-R587` | `2026-12-02T17:36:45.367Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11814` | Yes (`aed196ed...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T17:37:30.634Z` | `jellyfin-swiftfin` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1CB3441D` [Domain D] | Yes (`2a1a455e...`) |

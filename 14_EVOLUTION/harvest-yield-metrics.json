@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T17:25:40.027Z",
-  "total_cycles_completed": 14611,
-  "total_learnings_persisted": 14611,
-  "total_rules_promoted": 12797,
+  "last_updated": "2026-12-02T17:36:45.380Z",
+  "total_cycles_completed": 14613,
+  "total_learnings_persisted": 14613,
+  "total_rules_promoted": 12798,
   "history": [
-    {
-      "timestamp": "2026-12-02T02:56:37.109Z",
-      "repository": "freenet/freenet-core",
-      "learningId": "learn-github-freenet-freenet-core",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T02:56:39.662Z",
-      "repository": "MariaDB/server",
-      "learningId": "learn-github-mariadb-server",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T03:05:53.992Z",
       "repository": "google/gemma-4-31B-it",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T17:25:40.027Z",
       "repository": "pulumi/pulumi",
       "learningId": "learn-github-pulumi-pulumi",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T17:36:37.933Z",
+      "repository": "jellyfin/Swiftfin",
+      "learningId": "learn-github-jellyfin-swiftfin",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T17:36:45.380Z",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "learningId": "learn-github-aleo-labs-protocol-snarkos",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

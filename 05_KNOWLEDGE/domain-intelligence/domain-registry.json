@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T17:25:50.822Z",
-  "total_records": 3170,
+  "last_updated": "2026-12-02T17:37:34.770Z",
+  "total_records": 3171,
   "domains": {
     "A": {
       "total": 30,
@@ -84,7 +84,7 @@
       ]
     },
     "D": {
-      "total": 1161,
+      "total": 1162,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1246,7 +1246,8 @@
         "DOM-D-C2595308",
         "domain_intelligence-research-knowledge-intelligence-hf-caveman-so-caveling-2-mini-learnings-core-inv",
         "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-learnings-core-invaria"
+        "domain_intelligence-research-knowledge-intelligence-risingwavelabs-risingwave-learnings-core-invaria",
+        "DOM-D-1CB3441D"
       ]
     },
     "E": {
@@ -9276,8 +9277,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "3c7dfc81462dacc120c212444a33a2985dc4a7d9c37f349ac243ef091ca7971b",
-      "created_at": "2026-12-02T07:13:07.013Z"
+      "content_hash": "42f27469cdf9ac0c7d6bd7cf494962fc4e4ecf3a27cae40af52187c81d2b6acd",
+      "created_at": "2026-12-02T17:36:46.097Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -9903,8 +9904,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "557ee8c0d5437c44e7c26b1b05a2ee7b9636ee211eaec27313a76ccf5183342b",
-      "created_at": "2026-12-02T17:14:42.354Z"
+      "content_hash": "8ea398ef32fa35ea9b05bb67cd90f8fa303c5c9579c355987cd2f8f51e6d9aac",
+      "created_at": "2026-12-02T17:37:34.770Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -10509,8 +10510,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "8f17fbef8e90411e9123eda83cc98071ee2bcbeb6ce0ed2bea0ba90fd44bbd83",
-      "created_at": "2026-12-02T07:13:12.312Z"
+      "content_hash": "6531d07028fe9a7ae68b902e5053adf4424923ff9446dc1ead62978186cdff60",
+      "created_at": "2026-12-02T17:37:33.037Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -23646,8 +23647,8 @@
       "title": "Technical Construction Intelligence: jellyfin/Swiftfin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-technical-construction-intelligence-jellyfin-swiftfin-core-inv.md",
       "repository": "jellyfin/Swiftfin",
-      "content_hash": "4c6c5975992e2d7fc851cd1521f5beaf1fa75897caf0605d18ee0713384175c2",
-      "created_at": "2026-12-01T07:26:14.360Z"
+      "content_hash": "ce16bca61ddacfc103734dc7760b2dad2551be0cb4f6e0bc1f58e79134c5d03f",
+      "created_at": "2026-12-02T17:36:38.313Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-florence-2-base-learnings-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-florence-2-base-learnings-core-inva",
@@ -23664,8 +23665,8 @@
       "title": "Technical Construction Intelligence: jellyfin-swiftfin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jellyfin-swiftfin-learnings-technical-construction-intelligence-jellyfin-swiftfi.md",
       "repository": "jellyfin-swiftfin-learnings",
-      "content_hash": "a491acd0ced43d46ef5a81e3e220514edb9fda5b4677147c56a2aa7f440edce2",
-      "created_at": "2026-12-01T07:26:21.405Z"
+      "content_hash": "e55634d099f4ba8efe6de043137041d27fa914bd325646087eac906fc946fee3",
+      "created_at": "2026-12-02T17:37:31.681Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ataraxy-labs-sem-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ataraxy-labs-sem-core-invariants",
@@ -54475,6 +54476,48 @@
       "repository": "pulumi-pulumi-learnings",
       "content_hash": "945126dbb590b6b57cd81ceee6f1e7b0d1d9e651058cc9a0842cbda13b23e5f5",
       "created_at": "2026-12-02T17:25:49.104Z"
+    },
+    "DOM-D-1CB3441D": {
+      "record_id": "DOM-D-1CB3441D",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): jellyfin/Swiftfin",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  \n> **Source**: github ([https://github.com/jellyfin/Swiftfin](https://github.com/jellyfin/Swiftfin))  \n> **Source Version**: `f73445de`  \n> **License**: MPL-2.0  \n> **Synthesized By**: zero-clone-structural-synt",
+      "content_hash": "2a1a455ec0b51a01d57ca1cee96730f04001b7089309362ba479406b1aa51515",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  \n> **Source**: github ([https://github.com/jellyfin -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md`  \n> **Source**: github ([https://github.com/jellyfin",
+      "provenance": {
+        "source_uri": "project://jellyfin-swiftfin/jellyfin-swiftfin-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-02T17:36:49.497Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (jellyfin-swiftfin)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of jellyfin-swiftfin"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-02T17:37:30.583Z"
     }
   }
 }

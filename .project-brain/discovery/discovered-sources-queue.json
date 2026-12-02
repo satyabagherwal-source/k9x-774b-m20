@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T17:25:48.189Z",
+  "updated_at": "2026-12-02T17:37:31.175Z",
   "stats": {
-    "total_discovered": 13059,
-    "approved_pending_harvest": 12398,
+    "total_discovered": 13060,
+    "approved_pending_harvest": 12399,
     "harvested_count": 0,
     "rejected_count": 661,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12443,
+      "COMMUNITY_AND_EXPERT": 12444,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 176,
       "ENGINEERING_BLOGS": 7,
@@ -282701,6 +282701,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pulumi-pulumi-learnings.md",
         "fileName": "pulumi-pulumi-learnings.md"
+      }
+    },
+    "SRC-52490A718D48": {
+      "id": "SRC-52490A718D48",
+      "url": "https://translate.jellyfin.org/projects/swiftfin/swiftfin/lt",
+      "title": "https://translate.jellyfin.org/projects/swiftfin/swiftfin/lt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T17:37:31.175Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/jellyfin-swiftfin-learnings.md",
+        "fileName": "jellyfin-swiftfin-learnings.md"
       }
     }
   }
