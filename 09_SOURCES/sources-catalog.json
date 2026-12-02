@@ -1105,8 +1105,8 @@
     "sourceUrl": "https://huggingface.co/sentence-transformers/all-mpnet-base-v2",
     "sourceVersion": "hf-sentence-transformers-all-mpnet-base-v2",
     "license": "Open-Source",
-    "contentHash": "8e9f84cb7e25573659ee62f2c419d84a3c4eb9df613c20a608395484dac30027",
-    "lastHarvestedAt": "2026-11-30T15:53:35.380Z",
+    "contentHash": "7a545c7ddce5ffd6d94d6c572024cf2315c32cdd37807c467825b778171b9158",
+    "lastHarvestedAt": "2026-12-02T00:56:28.093Z",
     "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2"
   },
   "hf-baai-bge-reranker-v2-m3": {
@@ -5223,10 +5223,10 @@
     "repository": "StarRocks/starrocks",
     "platform": "github",
     "sourceUrl": "https://github.com/StarRocks/starrocks",
-    "sourceVersion": "1db6fb2d",
+    "sourceVersion": "f2f07521",
     "license": "Apache-2.0",
-    "contentHash": "08426a26a56cf74fb25ca9291f48cf62ed10b58496c6f64594d336bc4c3b4196",
-    "lastHarvestedAt": "2026-11-30T16:16:26.339Z",
+    "contentHash": "342162f61b51a0c2b03778644a0d6814898909af632807624c0f53f0bed130af",
+    "lastHarvestedAt": "2026-12-02T00:56:44.037Z",
     "learningId": "learn-github-starrocks-starrocks"
   },
   "lobehub-lobe-ui": {
@@ -13898,5 +13898,15 @@
     "contentHash": "a3f7bdd78b37631e64cc7e9985633e126e31fab80e5e2087699f4fabf99900b9",
     "lastHarvestedAt": "2026-12-02T00:25:50.083Z",
     "learningId": "learn-huggingface-ekam-libra-tts"
+  },
+  "hf-oracomputing-inkling-2-mini-ora-gguf": {
+    "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF",
+    "sourceVersion": "hf-oracomputing-inkling-2-mini-ora-gguf",
+    "license": "Open-Source",
+    "contentHash": "b84bd4b3774c1dee06dcf9fbc9dea9725d892d089b908099a8a1b0d7782d28a8",
+    "lastHarvestedAt": "2026-12-02T00:56:25.390Z",
+    "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf"
   }
 }

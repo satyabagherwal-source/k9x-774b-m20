@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T16:16:30.988Z",
+  "timestamp": "2026-12-02T00:57:16.367Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-starrocks-starrocks-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [starrocks-starrocks-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T16:16:30.988Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T00:57:16.367Z`  
 > **Learning ID**: `LEARN-EVO-starrocks-starrocks-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source**: github ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
-> **Source Version**: `1db6fb2d`  
+> **Source Version**: `f2f07521`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T16:16:25.076Z  
+> **Timestamp**: 2026-12-02T00:56:42.788Z  
 > **Learning ID**: `learn-github-starrocks-starrocks`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/starrocks-starrocks-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/StarRocks/starrocks](https://github.com/StarRocks/starrocks))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T16:16:25.070Z  
+> **Harvest Timestamp**: 2026-12-02T00:56:42.783Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The world's fastest open query engine for sub-second analytics both on and off the data lakehouse. With the flexibility to support nearly any scenario, StarRocks provides best-in-class performance for multi-dimensional analytics, real-time analytics, and ad-hoc queries. A Linux Foundation project.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12299 stars
+- **Stars / Engagement**: 12305 stars
 
 ---
 
@@ -1843,835 +1843,599 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1060b369` (2026-11-30)
-**Commit Message**: [BugFix] Fix IO reads stalling on the StarOSWorker shard lock (#84944)
+### Incident Patch 1: `2b2b3ca5` (2026-12-01)
+**Commit Message**: [BugFix] Release the routine load job lock when a transaction state change does not complete (#85169)
 
-Signed-off-by: Kevin Cai <[REDACTED_EMAIL]>
-Co-authored-by: Kevin Cai <[REDACTED_EMAIL]>
+Co-authored-by: mervinsr <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `be/src/compute_env/staros/staros_worker.cpp` (modified, +115/-92)
+**File**: `fe/fe-core/src/main/java/com/starrocks/load/routineload/RoutineLoadJob.java` (modified, +11/-1)
 ```diff
-@@ -18,6 +18,8 @@
- #include <google/protobuf/util/message_differencer.h>
- #include <starlet.h>
+@@ -1148,7 +1148,7 @@ public void beforeCommitted(TransactionState txnState) throws TransactionExcepti
+      */
+     private void executeBeforeCheck(TransactionState txnState, TransactionStatus transactionStatus)
+             throws TransactionException {
+-        // this lock will be released in afterCommitted/afterAborted function if no exception thrown
++        // this lock will be released in afterCommitted, afterAborted or onStateTransformAbandoned if no exception thrown
+         writeLock();
  
-+#include <algorithm>
+         // task already pass the checker
+@@ -1398,6 +1398,16 @@ public void afterAborted(TransactionState txnState, String txnStatusChangeReason
+         }
+     }
+ 
++    // the transaction gave up the change that beforeCommitted or beforeAborted locked the job for, or the job was
++    // stopped and left the callback registry meanwhile, so neither afterCommitted nor afterAborted will run to release
++    // the lock
++    @Override
++    public void onStateTransformAbandoned(TransactionState txnState, TransactionStatus targetStatus) {
++        // this lock is locked in executeBeforeCheck function
++        writeUnlock();
++        LOG.debug("unlock write lock of routine load job after abandoned change to {}: {}", targetStatus, id);
++    }
 +
- #include "base/concurrency/await.h"
- #include "base/container/lru_cache.h"
- #include "base/crypto/sha.h"
-@@ -70,9 +72,7 @@ static size_t fs_cache_capacity(int32_t filesystems) {
- }
+     @Override
+     public void replayOnAborted(TransactionState txnState) {
+         // Attachment may be null if this task is aborted by FE.
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/transaction/DatabaseTransactionMgr.java` (modified, +36/-6)
+```diff
+@@ -509,6 +509,8 @@ public VisibleStateWaiter commitPreparedTransaction(long transactionId) throws S
+             throw new TransactionNotFoundException(transactionId);
+         }
+         lockedState.writeLock();
++        // The callbacks that beforeStateTransform prepared, kept until afterStateTransform is about to run.
++        List<TxnStateChangeCallback> pendingCallbacks = null;
+         try {
+             // A rollback sent together with this commit may have aborted the transaction after the lookup above.
+             // Commit the current state: committing the looked-up PREPARED copy would write COMMITTED over the abort,
+@@ -538,7 +540,7 @@ public VisibleStateWaiter commitPreparedTransaction(long transactionId) throws S
+             }
  
- StarOSWorker::StarOSWorker(TableMetricsManager* table_metrics_mgr)
--        : _mtx(),
--          _cache_mtx(),
--          _shards(),
-+        : _cache_mtx(),
-           _borrowed_cache(new_lru_cache(kBorrowedShardInfoCacheCapacity)),
-           _fs_cache(new_lru_cache(fs_cache_capacity(config::starlet_filesystem_instance_cache_capacity))),
-           _table_metrics_mgr(table_metrics_mgr) {}
-@@ -97,25 +97,42 @@ std::optional<uint64_t> StarOSWorker::get_table_id(const ShardInfo& shard) {
-     return table_id;
- }
+             // before state transform
+-            transactionState.beforeStateTransform(TransactionStatus.COMMITTED);
++            pendingCallbacks = transactionState.beforeStateTransform(TransactionStatus.COMMITTED);
+             // COW
+             TransactionState copiedState = new TransactionState(transactionState);
+             Span unprotectedCommitSpan = TraceManager.startSpan("unprotectedCommitPreparedTransaction", txnSpan);
+@@ -572,8 +574,10 @@ public VisibleStateWaiter commitPreparedTransaction(long transactionId) throws S
+             txnSpan.setAttribute("num_partition", calculateNumPartitions(copiedState));
+             unprotectedCommitSpan.end();
+             // after state transform
++            List<TxnStateChangeCallback> preparedCallbacks = pendingCallbacks;
++            pendingCallbacks = null;
+             try {
+-                copiedState.afterStateTransform(TransactionStatus.COMMITTED, true, null);
++                copiedState.afterStateTransform(preparedCallbacks, TransactionStatus.COMMITTED, null);
+             } catch (Throwable t) {
+                 LOG.warn("transaction after state transform failed: {}", transactionState, t);
+             }
+@@ -590,6 +594,9 @@ public VisibleStateWaiter commitPreparedTransaction(long transactionId) throws S
+             LOG.info("transaction:[{}] successfully committed", copiedState);
+             return waiter;
+         } finally {
++            if (pendingCallbacks != null) {
++                lockedState.abandonStateTransform(pendingCallbacks, TransactionStatus.COMMITTED);
++            }
+             lockedState.writeUnlock();
+         }
+     }
+@@ -707,6 +714,8 @@ public void abortTransaction(long transactionId, boolean abortPrepared, String r
+         final TransactionState lockedState = transactionState;
+         lockedState.writeLock();
+         TransactionState copiedState = null;
++        // The callbacks that beforeStateTransform prepared, kept until afterStateTransform is about to run.
++        List<TxnStateChangeCallback> pendingCallbacks = null;
+         try {
+             // Re-fetch the latest TransactionState under writeLock. Between releasing
+             // readLock above and acquiring writeLock here, a concurrent commit path may
+@@ -729,8 +738,14 @@ public void abortTransaction(long transactionId, boolean abortPrepared, String r
+             }
+             // COW
+             copiedState = new TransactionState(transactionState);
++            // Decide on the copy before calling the callbacks. beforeAborted may keep a resource for afterAborted, as
++            // RoutineLoadJob keeps its write lock, and a transaction that cannot be aborted never gets to afterAborted.
++            if (!checkAbortable(copiedState, abortPrepared)) {
++                return;
++            }
+             // before state transform
+-            copiedState.beforeStateTransform(TransactionStatus.ABORTED);
++            pendingCallbacks = copiedState.beforeStateTransform(TransactionStatus.ABORTED);
++            // Marking the copy ABORTED counts a failed transaction and ends its span, so it waits for the callbacks.
+             boolean txnOperated = unprotectAbortTransaction(copiedState, abortPrepared, reason);
+             if (!txnOperated) {
+                 return;
+@@ -746,12 +761,17 @@ public void abortTransaction(long transactionId, boolean abortPrepared, String r
+                 }
+             });
  
-+void StarOSWorker::update_shard_count(int64_t delta) {
-+    std::lock_guard l(_shard_count_mtx);
-+    const int64_t count = _shard_count.fetch_add(delta, std::memory_order_relaxed) + delta;
-+    StarOSWorkerMetrics::instance()->staros_shard_count.set_value(count);
-+}
-+
- absl::Status StarOSWorker::add_shard(const ShardInfo& shard) {
--    std::unique_lock l(_mtx);
--    auto it = _shards.find(shard.id);
--    if (it != _shards.end() && it->second.shard_info.path_info.has_fs_info() && shard.path_info.has_fs_info() &&
--        it->second.shard_info.path_info.fs_info().version() < shard.path_info.fs_info().version()) {
--        auto st = invalidate_fs(it->second.shard_info);
--        if (!st.ok()) {
--            return st;
--        }
-+    // Copied before taking the lock, so the lock only covers the map update.
-+    ShardInfoDetails details(shard);
-+    absl::Status st;
-+    const bool inserted = _shards.lazy_emplace_l(
-+            shard.id,
-+            [&](ShardInfoDetails& existing) {
-+                const auto& old_info = existing.shard_info;
-+                if (old_info.path_info.has_fs_info() && shard.path_info.has_fs_info() &&
-+                    old_info.path_info.fs_info().version() < shard.path_info.fs_info().version()) {
-+                    st = invalidate_fs(old_info);
-+                    if (!st.ok()) {
-+                        return;
++            List<TxnStateChangeCallback> preparedCallbacks = pendingCallbacks;
++            pendingCallbacks = null;
+             try {
+-                copiedState.afterStateTransform(TransactionStatus.ABORTED, true, reason);
++                copiedState.afterStateTransform(preparedCallbacks, TransactionStatus.ABORTED, reason);
+             } catch (Throwable t) {
+                 LOG.warn("transaction after state transform failed: {}", transactionState, t);
+             }
+         } finally {
++            if (pendingCallbacks != null) {
++                copiedState.abandonStateTransform(pendingCallbacks, TransactionStatus.ABORTED);
++            }
+             lockedState.writeUnlock();
+         }
+ 
+@@ -2271,8 +2291,10 @@ private void processNotFoundTxn(long transactionId, String reason, TxnCommitAtta
+         }
+ 
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/transaction/TransactionState.java` (modified, +127/-26)
+```diff
+@@ -37,6 +37,7 @@
+ import com.google.common.base.Joiner;
+ import com.google.common.base.Preconditions;
+ import com.google.common.base.Strings;
++import com.google.common.base.Throwables;
+ import com.google.common.collect.ImmutableSet;
+ import com.google.common.collect.Lists;
+ import com.google.common.collect.Maps;
+@@ -921,40 +922,117 @@ public void notifyVisible() {
+         }
+     }
+ 
+-    public void beforeStateTransform(TransactionStatus transactionStatus)
++    /**
++     * Calls the before method of each callback of this transaction for the status it is changing to, and returns the
++     * callbacks whose before method returned. A change to COMMITTED or ABORTED ends on these objects, through
++     * {@link #afterStateTransform(List, TransactionStatus, String)} or {@link #abandonStateTransform}, rather than on
++     * what the registry holds by then: a callback can leave the registry while the status changes, as a routine load
++     * job stopped by another thread does. When a before method of such a change throws, the callbacks prepared before
++     * it are told that the change is abandoned.
++     */
++    public List<TxnStateChangeCallback> beforeStateTransform(TransactionStatus transactionStatus)
+             throws TransactionException {
++        List<TxnStateChangeCallback> preparedCallbacks = new ArrayList<>();
++        boolean allPrepared = false;
++        try {
++            for (Long callbackId : getCallbackId()) {
++                TxnStateChangeCallback callback = GlobalStateMgr.getCurrentState().getGlobalTransactionMgr()
++                        .getCallbackFactory().getCallback(callbackId);
++                // before status changed
++                if (callback != null) {
++                    switch (transactionStatus) {
++                        case ABORTED:
++                            callback.beforeAborted(this);
++                            break;
++                        case COMMITTED:
++                            callback.beforeCommitted(this);
++                            break;
++                        case PREPARED:
++                            callback.beforePrepared(this);
++                            break;
++                        default:
++                            break;
++                    }
++                    preparedCallbacks.add(callback);
++                } else if (callbackId > 0) {
++                    if (Objects.requireNonNull(transactionStatus) == TransactionStatus.COMMITTED
++                            && this.sourceType != LoadJobSourceType.BACKEND_STREAMING) {
++                        // BACKEND_STREAMING allows callback to be null
++                        // Maybe listener has been deleted. The txn need to be aborted later.
++                        throw new TransactionException(
++                                "Failed to commit txn when callback " + callbackId + "could not be found");
 +                    }
 +                }
-+                existing = std::move(details);
-+            },
-+            [&](const auto& construct) {
-+                construct(shard.id, std::move(details));
-+                update_shard_count(1);
-+            });
-+    if (!st.ok()) {
-+        return st;
-     }
--    auto ret = _shards.insert_or_assign(shard.id, ShardInfoDetails(shard));
--    StarOSWorkerMetrics::instance()->staros_shard_count.set_value(_shards.size());
--    l.unlock();
-     {
-         // The owner's copy supersedes any borrowed one.
-         std::lock_guard bl(_borrowed_mtx);
-         _borrowed_cache->erase(CacheKey(borrowed_cache_key(shard.id)));
-     }
--    if (ret.second) {
-+    if (inserted) {
-         if (_table_metrics_mgr != nullptr) {
-             if (auto table_id = get_table_id(shard); table_id.has_value()) {
-                 _table_metrics_mgr->register_table(*table_id);
-@@ -147,27 +164,29 @@ absl::Status StarOSWorker::invalidate_fs(const ShardInfo& info) {
- }
- 
- absl::Status StarOSWorker::remove_shard(const ShardId id) {
--    std::unique_lock l(_mtx);
--    auto iter = _shards.find(id);
--    if (iter != _shards.end()) {
--        if (_table_metrics_mgr != nullptr) {
--            if (auto table_id = get_table_id(iter->second.shard_info); table_id.has_value()) {
--                _table_metrics_mgr->unregister_table(*table_id);
-+    std::optional<uint64_t> table_id;
-+    // The table id is read under the same lock as the erase, so it is the removed entry's.
-+    if (!_shards.erase_if_locked(id, [&](const ShardInfoDetails& details) {
-+            if (_table_metrics_mgr != nullptr) {
-+                table_id = get_table_id(details.shard_info);
-             }
--        }
--        _shards.erase(iter);
--        StarOSWorkerMetrics::instance()->staros_shard_count.set_value(_shards.size());
-+            return true;
-+        })) {
-+        return absl::OkStatus();
++            }
++            allPrepared = true;
++        } finally {
++            if (!allPrepared && !preparedCallbacks.isEmpty()
++                    && (transactionStatus == TransactionStatus.COMMITTED
++                    || transactionStatus == TransactionStatus.ABORTED)) {
++                abandonStateTransform(preparedCallbacks, transactionStatus);
++            }
++        }
++        return preparedCallbacks;
 +    }
-+    update_shard_count(-1);
-+    if (table_id.has_value()) {
-+        _table_metrics_mgr->unregister_table(*table_id);
-     }
-     return absl::OkStatus();
- }
- 
- absl::StatusOr<staros::starlet::ShardInfo> StarOSWorker::get_shard_info(ShardId id) const {
--    std::shared_lock l(_mtx);
--    auto it = _shards.find(id);
--    if (it == _shards.end()) {
-+    ShardInfo info;
-+    if (!_shards.if_contains(id, [&](const ShardInfoDetails& details) { info = details.shard_info; })) {
-         return absl::NotFoundError(fmt::format("failed to get shardinfo {}", id));
-     }
--    return it->second.shard_info;
-+    return info;
- }
- 
- absl::StatusOr<staros::starlet::ShardInfo> StarOSWorker::retrieve_shard_info(ShardId id) {
-@@ -195,14 +214,9 @@ static bool same_storage(const staros::starlet::ShardInfo& a, const staros::star
- 
- absl::StatusOr<std::string> StarOSWorker::export_shard_info(Sh
++
++    /**
++     * Ends a change to COMMITTED or ABORTED on the callbacks that {@link #beforeStateTransform} returned for it. A
++     * callback still registered gets its after method. One that left the registry or was replaced in it meanwhile gets
++     * onStateTransformAbandoned instead: its after method would act on an object no longer in use, while what its
++     * before method kept must still be released. A callback that was registered only after beforeStateTransform looked
++     * for it, as a stream load task can be while its transaction is rolled back, gets its after method, as it did
++     * when the callbacks were looked up by id. A failing callback does not keep the later ones from being called; the
++     * first failure is thrown once all of them ran.
++     */
++    public void afterStateTransform(List<TxnStateChangeCallback> callbacks, TransactionStatus transactionStatus,
++                                    String txnStatusChangeReason) throws StarRocksException {
++        TxnStateCallbackFactory registry = GlobalStateMgr.getCurrentState().getGlobalTransactionMgr()
++                .getCallbackFactory();
++        List<TxnStateChangeCallback> notifiedCallbacks = new ArrayList<>();
++        Set<Long> preparedCallbackIds = Sets.newHashSet();
++        for (TxnStateChangeCallback callback : callbacks) {
++            preparedCallbackIds.add(callback.getId());
++            if (registry.getCallback(callback.getId()) == callback) {
++                notifiedCallbacks.add(callback);
++            } else {
++                LOG.info("callback {} left the registry while transaction {} changed to {}",
++                 
 ```
 
-**File**: `be/src/compute_env/staros/staros_worker.h` (modified, +48/-4)
+**File**: `fe/fe-core/src/main/java/com/starrocks/transaction/TxnStateChangeCallback.java` (modified, +12/-0)
 ```diff
-@@ -18,6 +18,7 @@
+@@ -58,6 +58,18 @@ public interface TxnStateChangeCallback {
+      */
+     void beforeAborted(TransactionState txnState) throws TransactionException;
  
- #include <starlet.h>
- 
-+#include <atomic>
- #include <functional>
- #include <memory>
- #include <mutex>
-@@ -31,6 +32,8 @@
- 
- #include "absl/status/status.h"
- #include "absl/status/statusor.h"
-+#include "base/hash/hash.h"
-+#include "base/phmap/phmap.h"
- #include "base/time/time.h"
- #include "fslib/configuration.h"
- #include "fslib/file_system.h"
-@@ -68,6 +71,7 @@ class StarOSWorker : public staros::starlet::Worker {
-     // get shard info directly from local cache, if the shard is assigned to this worker
-     absl::StatusOr<ShardInfo> get_shard_info(ShardId id) const override;
- 
-+    // Walk one submap at a time: a shard added or removed meanwhile may or may not be in the result.
-     std::vector<ShardInfo> shards() const override;
- 
-     std::vector<ShardId> shard_ids() const;
-@@ -113,6 +117,42 @@ class StarOSWorker : public staros::starlet::Worker {
-         ShardInfoDetails(ShardInfo info) : shard_info(std::move(info)) {}
-     };
- 
-+    // The owned shards, sized for 100K to `kMaxExpectedShards` per worker. Each of the 2^kShardMapSubmapBits
-+    // submaps has its own lock, so lookups, walks and rehashes contend only within one submap.
-+    // - Ids are hashed with `StdHash`: phmap here does not mix hashes, and unmixed ids crowd a few submaps.
-+    // - Only the locked API is used. phmap's `erase_if` is not: it steps into the next submap unlocked.
-+    // - `fs_cache_key` is read under the shared lock and changed under the unique one.
-+    static constexpr size_t kMaxExpectedShards = 10'000'000;
-+    static constexpr size_t kShardMapSubmapBits = 10;
-+    // A submap of about 10K shards rehashes in a few ms; one of about 80K stalled lookups for over 20 ms.
-+    static constexpr size_t kMaxShardsPerSubmap = 16 * 1024;
-+    static_assert((kMaxExpectedShards >> kShardMapSubmapBits) <= kMaxShardsPerSubmap,
-+                  "too few submaps for the expected number of shards");
-+    using ShardMapBase =
-+            phmap::parallel_flat_hash_map<ShardId, ShardInfoDetails, StdHash<ShardId>, phmap::EqualTo<ShardId>,
-+                                          phmap::Allocator<std::pair<const ShardId, ShardInfoDetails>>,
-+                                          kShardMapSubmapBits, std::shared_mutex>;
-+    class ShardMap : public ShardMapBase {
-+    public:
-+        // Erases |id| if |pred| accepts its value; the lookup, |pred| and the erase hold one submap lock.
-+        template <class Pred>
-+        bool erase_if_locked(ShardId id, Pred&& pred) {
-+            bool erased = false;
-+            const size_t hashval = this->hash(id);
-+            this->with_submap_m(ShardMapBase::subidx(hashval), [&](auto& set) {
-+                auto it = set.find(id, hashval);
-+                if (it != set.end() && pred(std::as_const(it->second))) {
-+                    set._erase(it);
-+                    erased = true;
-+                }
-+            });
-+            return erased;
-+        }
-+    };
++    /**
++     * this interface is executed instead of afterCommitted or afterAborted after beforeCommitted or beforeAborted
++     * returned, when the transaction gives up the status change, for example because the edit log could not be
++     * written, or when this callback left the registry while the status changed, as a stopped routine load job does.
++     * A callback that keeps a resource from its before method to its after method must release it here.
++     *
++     * @param txnState
++     * @param targetStatus the status the transaction was changing to, COMMITTED or ABORTED
++     */
++    default void onStateTransformAbandoned(TransactionState txnState, TransactionStatus targetStatus) {
++    }
 +
-+    // Adds |delta| to `_shard_count` and publishes the result to `staros_shard_count`.
-+    void update_shard_count(int64_t delta);
-+
-     // A value of `_borrowed_cache`. Never changed once inserted: a change inserts a new value.
-     struct BorrowedShardInfo {
-         ShardInfo shard_info;
-@@ -160,6 +200,8 @@ class StarOSWorker : public staros::starlet::Worker {
-     }
-     std::optional<uint64_t> get_table_id(const ShardInfo& shard_info);
- 
-+    // From a borrowed shard info if one is kept, otherwise from starmgr.
-+    absl::StatusOr<std::shared_ptr<FileSystem>> get_unowned_shard_filesystem(ShardId id, const Configuration& conf);
-     absl::StatusOr<std::shared_ptr<FileSystem>> build_filesystem_on_demand(ShardId id, const Configuration& conf);
-     std::optional<BorrowedShardInfo> get_borrowed_shard_info(ShardId id) const;
-     std::optional<std::shared_ptr<FileSystem>> get_borrowed_shard_filesystem(ShardId id, const Configuration& conf);
-@@ -190,13 +232,15 @@ class StarOSWorker : public staros::starlet::Worker {
-             const std::string& key);
- 
- private:
--    mutable std::shared_mutex _mtx;
-+    ShardMap _shards;
-+    // Owned shard count, as `_shards.size()` reads the submaps unlocked. Increased under the inserting
-+    // submap's lock, so it never drops below the real count; `_shard_count_mtx` keeps the gauge in step.
-+    std::atomic<int64_t> _shard_count{0};
-+    std::mutex _shard_count_mtx;
-     std::shared_mutex _cache_mtx;
--    std::mutex _fs_cache_key_reset_mtx; // Protects fs_cache_key reset operations
--    std::unordered_map<ShardId, ShardInfoDetails> _shards;
-     // Shards this worker does not own, see `borrow_shard_info` and `retrieve_shard_info`. The cache is
-     // thread-safe on its own; `_borrowed_mtx` orders the writes to it against each other and against
--    // `add_shard`. Never taken inside `_mtx`; `keep_borrowed_shard_info` takes `_mtx` inside it.
-+    // `add_shard`. Never taken inside a submap lock; `keep_borrowed_shard_info` takes one inside it.
-     mutable std::mu
+     /**
+      * update globalStateMgr of job which has related txn after transaction has been committed
+      *
 ```
 
-**File**: `be/test/compute_env/staros/staros_worker_test.cpp` (modified, +259/-0)
+**File**: `fe/fe-core/src/test/java/com/starrocks/transaction/DatabaseTransactionMgrTest.java` (modified, +355/-0)
 ```diff
-@@ -28,11 +28,15 @@
- #include <shard.pb.h>
+@@ -105,6 +105,7 @@
+ import org.junit.jupiter.api.Assertions;
+ import org.junit.jupiter.api.BeforeEach;
+ import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.function.Executable;
+ import org.junit.jupiter.params.ParameterizedTest;
+ import org.junit.jupiter.params.provider.ValueSource;
  
- #include <algorithm>
-+#include <atomic>
-+#include <chrono>
- #include <condition_variable>
- #include <functional>
- #include <iterator>
- #include <limits>
- #include <mutex>
-+#include <random>
-+#include <set>
- #include <string>
- #include <thread>
- #include <utility>
-@@ -280,6 +284,38 @@ TEST_F(StarOSWorkerTest, TableMetricsPreserveTableShardReferenceCounts) {
-     EXPECT_EQ(0, sink.count(google::GLOG_WARNING, "tableId"));
- }
+@@ -120,6 +121,7 @@
+ import java.util.concurrent.atomic.AtomicBoolean;
+ import java.util.concurrent.atomic.AtomicInteger;
+ import java.util.concurrent.atomic.AtomicReference;
++import java.util.concurrent.locks.ReentrantReadWriteLock;
  
-+// erase_if_locked erases a shard only when it is present and the predicate accepts it, and the predicate
-+// sees the entry that is erased.
-+TEST_F(StarOSWorkerTest, shard_map_erase_if_locked_erases_the_entry_it_checks) {
-+    StarOSWorker::ShardMap shards;
-+    StarOSWorker::ShardInfo info;
-+    info.id = 7;
-+    info.properties.emplace("tableId", "42");
-+    shards.try_emplace(info.id, info);
-+
-+    int calls = 0;
-+    EXPECT_FALSE(shards.erase_if_locked(8, [&](const auto&) {
-+        calls++;
-+        return true;
-+    }));
-+    EXPECT_EQ(0, calls);
-+    EXPECT_FALSE(shards.erase_if_locked(7, [&](const auto&) {
-+        calls++;
-+        return false;
-+    }));
-+    EXPECT_EQ(1, calls);
-+    EXPECT_TRUE(shards.contains(7));
-+
-+    std::string table_id;
-+    EXPECT_TRUE(shards.erase_if_locked(7, [&](const auto& details) {
-+        table_id = details.shard_info.properties.at("tableId");
-+        return true;
-+    }));
-+    EXPECT_EQ("42", table_id);
-+    EXPECT_FALSE(shards.contains(7));
-+    EXPECT_TRUE(shards.empty());
-+}
-+
- TEST_F(StarOSWorkerTest, test_fs_cache) {
-     staros::starlet::fslib::register_builtin_filesystems();
-     staros::starlet::ShardInfo shard_info;
-@@ -455,6 +491,229 @@ static StarOSWorker::ShardInfo make_s3_shard_info(StarOSWorker::ShardId id, cons
-     return info;
- }
+ import static org.hamcrest.CoreMatchers.containsString;
+ import static org.hamcrest.MatcherAssert.assertThat;
+@@ -130,6 +132,7 @@
+ import static org.junit.jupiter.api.Assertions.assertThrows;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.ArgumentMatchers.any;
++import static org.mockito.Mockito.doAnswer;
+ import static org.mockito.Mockito.doThrow;
+ import static org.mockito.Mockito.spy;
  
-+static std::set<StarOSWorker::ShardId> owned_shard_ids(const StarOSWorker& worker) {
-+    auto ids = worker.shard_ids();
-+    std::set<StarOSWorker::ShardId> id_set(ids.begin(), ids.end());
-+    EXPECT_EQ(ids.size(), id_set.size()) << "a shard id is listed twice";
-+    return id_set;
-+}
+@@ -2248,6 +2251,358 @@ private void assertTxnStaysAborted(DatabaseTransactionMgr dbTxnMgr, long txnId,
+                 "no partition version may be handed to the aborted transaction");
+     }
+ 
++    // StarRocksTest#12762: the commit of a routine load task reached COMMITTED but its reply was lost, so the backend
++    // rolls the transaction back. The refused abort must not keep the job's write lock: the publish of this
++    // transaction and the commit of the job's next task wait for that lock while holding the table lock.
++    @Test
++    public void testRefusedAbortOfCommittedRoutineLoadTxnReleasesJobLock() throws Exception {
++        DatabaseTransactionMgr dbTxnMgr = masterTransMgr.getDatabaseTransactionMgr(GlobalStateMgrTestUtil.testDbId1);
++        KafkaRoutineLoadJob job = addRoutineLoadJob(20100);
++        UUID taskId = UUID.randomUUID();
++        long txnId = beginRoutineLoadTaskTxn(job, taskId);
++        masterTransMgr.commitTransaction(GlobalStateMgrTestUtil.testDbId1, txnId, buildTabletCommitInfoList(),
++                Lists.newArrayList(), routineLoadAttachment(job, taskId));
++        assertEquals(TransactionStatus.COMMITTED, dbTxnMgr.getTransactionState(txnId).getTransactionStatus());
++        assertJobLockFree(job);
 +
-+// Every id pattern a worker may own, dense, strided or near the end of the id space, stays reachable
-+// through a lookup and through each walk over all the owned shards.
-+TEST_F(StarOSWorkerTest, owned_shards_are_reachable_for_every_id_pattern) {
-+    using ShardId = StarOSWorker::ShardId;
-+    StarOSWorker worker;
-+    auto& shard_count_metric = StarOSWorkerMetrics::instance()->staros_shard_count;
-+    std::set<ShardId> expected;
-+    for (ShardId i = 0; i < 1000; i++) {
-+        expected.insert(10000 + i);
-+        expected.insert((i + 1) << 7);
-+        expected.insert((i + 1) << 20);
-+        expected.insert(std::numeric_limits<ShardId>::max() - i);
-+    }
-+    for (auto id : expected) {
-+        StarOSWorker::ShardInfo info;
-+        info.id = id;
-+        info.hash_code = static_cast<int>(id % 1000);
-+        ASSERT_TRUE(worker.add_shard(info).ok());
++        assertThrows(TransactionAlreadyCommitException.class,
++                () -> dbTxnMgr.abortTransaction(txnId, "commit reply lost", null));
++
++        assertJobLockFree(job);
++        assertEquals(TransactionStatus.COMMITTED, dbTxnMgr.getTransactionState(txnId).getTransactionStatus());
++        assertEquals(0L, routineLoadTaskCount(job, "abortedTaskNum"), "no task was aborted");
 +    }
 +
-+    auto expect_owned = [&](const std::set<ShardId>& ids) {
-+        EXPECT_EQ(ids.size(), shard_count_metric.value());
-+        for (auto id : ids) {
-+            auto info = worker.get_shard_info(id);
-+            ASSERT_TRUE(info.ok()) << id;
-+            EXPECT_EQ(id, info->id);
-+            EXPECT_EQ(static_cast<int>(id % 1000), info->hash_code);
-+        }
-+        EXPECT_EQ(ids, owned_shard_ids(worker));
-+        std::set<ShardId> from_infos;
-+        for (const auto& info : worker.shards()) {
-+            from_infos.insert(info.id);
-+        }
-+        EXPECT_EQ(ids, from_infos);
-+        auto worker_info = worker.worker_info();
-+        ASSERT_TRUE(worker_info.ok());
-+        EXPECT_EQ(ids, worker_info->shards);
-+    };
-+    expect_owned(expected);
++    // A rollback from the backend and the timeout checker abort the same transaction. The one that gets the
++    // transaction lock second finds it ABORTED, which is not an error, and must not keep the job's write lock.
++    @Test
++    public void testSecondOfTwoConcurrentRoutineLoadAbortsReleasesJobLock() throws Exception {
++        DatabaseTransactionMgr dbTxnMgr = masterTransMgr.getDatabaseTransactionMgr(GlobalStateMgrTestUtil.testDbId1);
++        KafkaRoutineLoadJob job = addRoutineLoadJob(20101);
++        long txnId = beginRoutineLoadTaskTxn(job, UUID.randomUUID());
 +
-+    std::set<ShardId> removed;
-+    bool remove = false;
-+    for (auto it = expected.begin(); it != expected.end();) {
-+        remove = !remove;
-+        if (remove) {
-+            ASSERT_TRUE(worker.remove_shard(*it).ok());
-+            removed.insert(*it);
-+            it = expected.erase(it);
-+        } else {
-+            ++it;
-+        }
-+    }
-+    expect_owned(expected);
-+    for (auto id : removed) {
-+        EXPECT_TRUE(absl::IsNotFound(worker.get_shard_info(id).status())) << id;
-+    }
-+}
++        Throwable[] errors = raceWithRollback(dbTxnMgr, txnId, () -> {
++            dbTxnMgr.abortTransaction(txnId, "transaction timeout", null);
++            return null;
++        });
 +
-+// The ids a worker owns can share a stride. Such shards must still spread over all the submaps, or
-+// their lookups contend on one lock again and a submap outgrows `kMaxShardsPerSubmap` before the worker
-+// reaches `kMaxExpectedShards`.
-+TEST_F(StarOSWorkerTest, strided_shard_ids_spread_over_the_submaps) {
-+    using ShardId = StarOSWorker::ShardId;
-+    constexpr size_t kSubmaps = size_t{1} << StarOSWorker::kShardMapSubmapBits;
-+    constexpr size_t kShardsPerSubmap = 64;
-+    for (int shift : {0, 7, 20, 32}) {
-+        StarOSWorker worker;
-+        for (ShardId i = 0; i < kSubmaps * kShardsPerSubmap; i++) {
-+            StarOSWorker::ShardInfo info;
-+            info.id = 1 + (i << shift);
-+            ASSERT_TRUE(worker.add_shard(info).ok
++        assertNull(errors[0], "the abort that finds the transaction ABORTED must return normally");
++        assertNull(errors[1], "the first abort must succeed");
++        assertEquals(TransactionStatus.ABORTED, dbTxnMgr.getTransactionState(txnId).getTransactionStatus());
++        assertJobLockFree(job);
++        assertEquals(1L, routineLoadTaskCount(job, "abortedTaskNum"), "only the abort that took effect counts");
++    }
++
++    // An abort with abortPrepared=false leaves a PREPARED transaction alone. Routine load does not take this path
++    // today: its only caller, abortTxnWhenCoordinateBeDown, picks transactions coordinated by a BE, and routine load
++    // transactions are coordinated by the FE. The declined abort must still not keep the job's write lock.
++    @Test
++    public void testDeclinedAbortOfPreparedRoutineLoadTxnReleasesJobLock() throws Exception {
++        DatabaseTransactionMgr dbTxnMgr = masterTransMgr.getDatabaseTransactionMgr(GlobalStateMgrTestUtil.testDbId1);
++        KafkaRoutineLoadJob job = addRoutineLoadJob(20102);
++        UUID taskId = UUID.randomUUID();
++        long txnId = beginRoutineLoadTaskTxn(job, taskId);
++        masterTransMgr.prepareTransaction(GlobalStateMgrTestUtil.testDbId1, txnId, -1, buildTabletCommitInfoList(),
++                Lists.newArrayList(), routineLoadAttachment(job, taskId));
++
++        dbTxnMgr.abortTransaction(txnId, false, "coordinate BE is down", null,
++                Lists.newArrayList(), Lists.newArrayList());
++
++        assertJobLockFree(job);
++        assertEquals(TransactionStatus.PREPARED, dbTxnMgr.getTransac
 ```
 
 ---
 
-### Incident Patch 2: `895ab777` (2026-11-30)
-**Commit Message**: [BugFix] Honor the TimeUnit in Locker try-lock methods (#84970)
+### Incident Patch 2: `8da2b440` (2026-12-01)
+**Commit Message**: [BugFix] Lock and pre-resolve the tables read by a parenthesized query's WITH clause (#85105)
 
 Signed-off-by: trueeyu <[REDACTED_EMAIL]>
 Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/common/util/concurrent/lock/Locker.java` (modified, +16/-3)
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/PlannerMetaLocker.java` (modified, +16/-0)
 ```diff
-@@ -169,13 +169,25 @@ private boolean checkExistenceInLock(Database database, long tableId, LockType l
+@@ -44,6 +44,7 @@
+ import com.starrocks.sql.ast.SelectRelation;
+ import com.starrocks.sql.ast.SetOperationRelation;
+ import com.starrocks.sql.ast.StatementBase;
++import com.starrocks.sql.ast.SubqueryRelation;
+ import com.starrocks.sql.ast.TableRef;
+ import com.starrocks.sql.ast.TableRelation;
+ import com.starrocks.sql.ast.UnionRelation;
+@@ -689,6 +690,21 @@ public Void visitSetOp(SetOperationRelation node, Void context) {
+             return null;
          }
+ 
++        /**
++         * In {@code WITH x AS (...) (SELECT ...)} the parser puts the with clause on the parenthesized query, a
++         * subquery, and the analyzer reads it there as on any query. {@link AstTraverser} walks only the subquery's
++         * query, so walk its CTEs here: their tables are read whether or not the query uses them, and a name the
++         * query reads that they define is a CTE, not a table.
++         */
++        @Override
++        public Void visitSubqueryRelation(SubqueryRelation node, Void context) {
++            withCtes(node.getCteRelations(), node.isHasRecursiveCTE(), () -> {
++                node.getCteRelations().forEach(cte -> visit(cte, context));
++                super.visitSubqueryRelation(node, context);
++            });
++            return null;
++        }
++
+         /**
+          * Run {@code body} in a new with-clause scope, which {@link #visitCTE} fills as the CTEs are walked.
+          * {@code recursive}: whether the clause is WITH RECURSIVE.
+```
+
+**File**: `fe/fe-core/src/main/java/com/starrocks/sql/analyzer/QueryAnalyzer.java` (modified, +15/-0)
+```diff
+@@ -2262,6 +2262,21 @@ public Void visitSetOp(SetOperationRelation node, Void context) {
+             return null;
+         }
+ 
++        /**
++         * In {@code WITH x AS (...) (SELECT ...)} the parser puts the with clause on the parenthesized query, a
++         * subquery, and the analyzer reads it there as on any query. {@link AstTraverser} walks only the subquery's
++         * query, so walk its CTEs here: an external table they read is fetched whether or not the query uses them,
++         * and a name the query reads that they define is a CTE, not a table to look up in the current catalog.
++         */
++        @Override
++        public Void visitSubqueryRelation(SubqueryRelation node, Void context) {
++            inWithClauseOf(node, () -> {
++                node.getCteRelations().forEach(cte -> visit(cte, context));
++                super.visitSubqueryRelation(node, context);
++            });
++            return null;
++        }
++
+         /** Run {@code body} in the scope of the with clause of {@code node}, which {@link #visitCTE} fills. */
+         private void inWithClauseOf(QueryRelation node, Runnable body) {
+             boolean scoped = node.hasWithClause();
+```
+
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/StatementPlannerExternalTablesLockTest.java` (modified, +18/-0)
+```diff
+@@ -384,6 +384,24 @@ public void testSameNameCteDefinitionFromExternalTableNotUnderLock() throws Exce
+                 "with tbl0 as (select * from tbl0) select * from default_catalog.test.t0 join tbl0 on true"));
      }
  
 +    /**
-+     * Convert a (timeout, unit) pair into the millisecond timeout {@link LockManager#lock} expects.
-+     * A positive timeout never rounds down to 0, which {@link LockManager} reads as "wait forever";
-+     * 0 and negative values are passed through unchanged so their existing meaning is kept.
++     * In WITH x AS (...) (SELECT ...) the with clause belongs to the parenthesized query, a subquery, and the
++     * analyzer reads it there. The JDBC table its CTE reads has to be fetched before the lock is taken, and the
++     * query's w is that CTE, not a table to look up in the current catalog.
 +     */
-+    private static long toLockTimeoutMs(long timeout, TimeUnit unit) {
-+        if (timeout <= 0) {
-+            return timeout;
-+        }
-+        return Math.max(1L, unit.toMillis(timeout));
++    @Test
++    public void testWithClauseOfAParenthesizedQueryFromExternalTableNotUnderLock() throws Exception {
++        assertInJdbcDatabase(() -> assertExternalMetadataFetchedBeforeLock(
++                "with w as (select * from tbl0) (select * from default_catalog.test.t0 join w on true)"));
++    }
++
++    /** As above, with a CTE the query does not use: the analyzer still reads its body. */
++    @Test
++    public void testUnusedCteOfAParenthesizedQueryFromExternalTableNotUnderLock() throws Exception {
++        assertInJdbcDatabase(() -> assertExternalMetadataFetchedBeforeLock(
++                "with x as (select * from tbl0) (select * from default_catalog.test.t0)"));
 +    }
 +
      /**
-      * Try to acquire the database lock of the given type through {@link LockManager} within the timeout.
-      */
-     public boolean tryLockDatabase(Long dbId, LockType lockType, long timeout, TimeUnit unit) {
-         Preconditions.checkState(dbId != null);
-         try {
--            lock(dbId, lockType, timeout);
-+            lock(dbId, lockType, toLockTimeoutMs(timeout, unit));
-             return true;
-         } catch (LockTimeoutException e) {
-             return false;
-@@ -288,13 +300,14 @@ public boolean tryLockTablesWithIntensiveDbLock(Long dbId, List<Long> tableList,
-         boolean dbLockHeld = false;
-         List<Long> ridLockedList = new ArrayList<>();
-         boolean success = false;
-+        long timeoutMs = toLockTimeoutMs(timeout, unit);
-         try {
--            this.lock(dbId, intentionType, timeout);
-+            this.lock(dbId, intentionType, timeoutMs);
-             dbLockHeld = true;
- 
-             Collections.sort(tableListClone);
-             for (Long rid : tableListClone) {
--                this.lock(rid, lockType, timeout);
-+                this.lock(rid, lockType, timeoutMs);
-                 ridLockedList.add(rid);
-             }
-             success = true;
+      * In WITH RECURSIVE a CTE is in scope after its anchor, so the self-reference in its recursive member is the
+      * CTE. With a JDBC current database, taking it for a table would send a lookup through the connector for a table
 ```
 
-**File**: `fe/fe-core/src/main/java/com/starrocks/metric/MaterializedViewMetricsEntity.java` (modified, +3/-3)
+**File**: `fe/fe-core/src/test/java/com/starrocks/sql/analyzer/CopyUnsafeTablesCollectorTest.java` (modified, +17/-0)
 ```diff
-@@ -233,7 +233,7 @@ public Long getValue() {
-                 MaterializedView mv = (MaterializedView) table;
-                 Locker locker = new Locker();
-                 if (!locker.tryLockTablesWithIntensiveDbLock(db.getId(), Lists.newArrayList(table.getId()),
--                        LockType.READ, 1, TimeUnit.SECONDS)) {
-+                        LockType.READ, 1, TimeUnit.MILLISECONDS)) {
-                     return 0L;
-                 }
-                 try {
-@@ -261,7 +261,7 @@ public Long getValue() {
-                 MaterializedView mv = (MaterializedView) table;
-                 Locker locker = new Locker();
-                 if (!locker.tryLockTablesWithIntensiveDbLock(db.getId(), Lists.newArrayList(table.getId()),
--                        LockType.READ, 1, TimeUnit.SECONDS)) {
-+                        LockType.READ, 1, TimeUnit.MILLISECONDS)) {
-                     return 0L;
-                 }
-                 try {
-@@ -314,7 +314,7 @@ public Integer getValue() {
+@@ -158,6 +158,23 @@ public void testACteIsNotLockedAsATable() throws Exception {
+                         + "delete from test.tprimary using t1 where tprimary.pk = t1.v1"));
+     }
  
-                 Locker locker = new Locker();
-                 if (!locker.tryLockTablesWithIntensiveDbLock(db.getId(), Lists.newArrayList(table.getId()),
--                        LockType.READ, 1, TimeUnit.SECONDS)) {
-+                        LockType.READ, 1, TimeUnit.MILLISECONDS)) {
-                     return 0;
-                 }
-                 try {
-```
-
-**File**: `fe/fe-core/src/test/java/com/starrocks/common/lock/LockerTryLockTimeUnitTest.java` (added, +146/-0)
-```diff
-@@ -0,0 +1,146 @@
-+// Copyright 2021-present StarRocks, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+package com.starrocks.common.lock;
-+
-+import com.google.common.collect.ImmutableList;
-+import com.starrocks.common.util.concurrent.lock.LockManager;
-+import com.starrocks.common.util.concurrent.lock.LockType;
-+import com.starrocks.common.util.concurrent.lock.Locker;
-+import com.starrocks.server.GlobalStateMgr;
-+import org.junit.jupiter.api.AfterEach;
-+import org.junit.jupiter.api.Assertions;
-+import org.junit.jupiter.api.BeforeEach;
-+import org.junit.jupiter.api.Test;
-+
-+import java.util.concurrent.Callable;
-+import java.util.concurrent.ExecutorService;
-+import java.util.concurrent.Executors;
-+import java.util.concurrent.Future;
-+import java.util.concurrent.TimeUnit;
-+
-+/**
-+ * The try-lock methods of {@link Locker} take a (timeout, unit) pair. The unit used to be dropped and the
-+ * timeout read as milliseconds, so {@code tryLock(..., 1, TimeUnit.SECONDS)} gave up after 1 ms and failed
-+ * whenever any other thread happened to hold a conflicting lock for a moment.
-+ */
-+public class LockerTryLockTimeUnitTest {
-+    private static final long DB_ID = 2_000_001L;
-+    private static final long TABLE_ID = 2_000_002L;
-+
-+    private ExecutorService other;
-+
-+    @BeforeEach
-+    public void setUp() {
-+        GlobalStateMgr.getCurrentState().setLockManager(new LockManager());
-+        // The lock owner is the thread, so the contender must run on another one.
-+        other = Executors.newSingleThreadExecutor(r -> {
-+            Thread t = new Thread(r, "locker-time-unit-contender");
-+            t.setDaemon(true);
-+            return t;
-+        });
-+    }
-+
-+    @AfterEach
-+    public void tearDown() {
-+        other.shutdownNow();
-+        GlobalStateMgr.getCurrentState().setLockManager(new LockManager());
-+    }
-+
++    /**
++     * In WITH x AS (...) (SELECT ...) the with clause belongs to the parenthesized query, a subquery, and the
++     * analyzer reads it there. The tables its CTEs read are locked, used or not, and a name the query reads that a
++     * CTE defines is that CTE: w is no table, and the t0 CTE leaves the table t0 unlocked.
++     */
 +    @Test
-+    public void tryLockTableWaitsForTheGivenSeconds() throws Exception {
-+        Locker holder = new Locker();
-+        holder.lockTablesWithIntensiveDbLock(DB_ID, ImmutableList.of(TABLE_ID), LockType.READ);
-+        try {
-+            long start = System.nanoTime();
-+            boolean locked = runOnOtherThread(() -> {
-+                Locker locker = new Locker();
-+                boolean ok = locker.tryLockTableWithIntensiveDbLock(DB_ID, TABLE_ID, LockType.WRITE,
-+                        1, TimeUnit.SECONDS);
-+                if (ok) {
-+                    locker.unLockTableWithIntensiveDbLock(DB_ID, TABLE_ID, LockType.WRITE);
-+                }
-+                return ok;
-+            });
-+            long elapsedMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);
-+            Assertions.assertFalse(locked, "WRITE must not be granted while READ is held");
-+            Assertions.assertTrue(elapsedMs >= 900, "a 1 second try-lock gave up after " + elapsedMs + " ms");
-+        } finally {
-+            holder.unLockTablesWithIntensiveDbLock(DB_ID, ImmutableList.of(TABLE_ID), LockType.READ);
-+        }
++    public void testWithClauseOfAParenthesizedQueryIsLocked() throws Exception {
++        Assertions.assertEquals(Set.of(tableId("test", "t1")),
++                lockedTableIds("with w as (select v4 from test.t1) (select * from w)"));
++        Assertions.assertEquals(Set.of(tableId("test", "t0"), tableId("test", "t1")),
++                lockedTableIds("with x as (select v4 from test.t1) (select v1 from test.t0)"));
++        Assertions.assertEquals(Set.of(tableId("test", "t1")),
++                lockedTableIds("with t0 as (select v4 as v1 from test.t1) (select v1 from t0)"));
++        Assertions.assertEquals(Set.of(tableId("test", "t1")),
++                lockedTableIds("select * from (with w as (select v4 from test.t1) (select * from w)) s"));
 +    }
 +
-+    @Test
-+    public void tryLockTableIsGrantedWhenTheHolderReleasesWithinTheTimeout() throws Exception {
-+        Locker holder = new Locker();
-+        holder.lockTablesWithIntensiveDbLock(DB_ID, ImmutableList.of(TABLE_ID), LockType.READ);
-+        Future<Boolean> contender;
-+        try {
-+            contender = other.submit(() -> {
-+                Locker locker = new Locker();
-+                boolean ok = locker.tryLockTableWithIntensiveDbLock(DB_ID, TABLE_ID, LockType.WRITE,
-+                        30, TimeUnit.SECONDS);
-+                if (ok) {
-+                    locker.unLockTableWithIntensiveDbLock(DB_ID, TABLE_ID, LockType.WRITE);
-+                }
-+                return ok;
-+            });
-+            // Long enough that a timeout read as 30 ms would already have expired.
-+            Thread.sleep(200);
-+        } finally {
-+            holder.unLockTablesWithIntensiveDbLock(DB_ID, ImmutableList.of(TABLE_ID), LockType.READ);
-+        }
-+        Assertions.assertTrue(contender.get(30, TimeUnit.SECONDS),
-+                "WRITE must be granted once READ is released inside the 30 second timeout");
-+    }
-+
-+    @Test
-+    public void tryLockDatabaseWaitsForTheGivenSeconds() throws Exception {
-+        Locker holder = new Locker();
-+        holder.lockDatabase(DB_ID, LockType.READ);
-+        try {
-+            long start = System.nanoTime();
-+            boolean locked = runOnOtherThread(() -> {
-+          
+     /**
+      * In WITH RECURSIVE a CTE defined by a union is in scope after its anchor, as the analyzer has it: a
+      * self-reference in a recursive member is the CTE, not a table of that name, and stays out of the lock set.
 ```
 
 ---
 
-### Incident Patch 3: `fc61cde5` (2026-11-30)
-**Commit Message**: [BugFix] Do not cache a Parquet offset index whose read failed (#84830)
+### Incident Patch 3: `fbb304c6` (2026-12-01)
+**Commit Message**: [BugFix] Pass starlet_star_cache_skip_fresh_block_checksum_verification to the unified Data Cache instance (#85088)
 
-Co-authored-by: stdpain <[REDACTED_EMAIL]>
-Co-authored-by: Hyper-FF <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+Signed-off-by: Yixin Luo <[REDACTED_EMAIL]>
+Co-authored-by: code-factory <[REDACTED_EMAIL]>
 
-**File**: `be/src/formats/parquet/scalar_column_reader.cpp` (modified, +21/-0)
+**File**: `be/src/cache/datacache.cpp` (modified, +9/-0)
 ```diff
-@@ -106,6 +106,10 @@ void RawColumnReader::collect_column_io_range(std::vector<SharedBufferedInputStr
+@@ -27,6 +27,7 @@
+ #include "cache/mem_space_monitor.h"
+ #include "common/config_cache_fwd.h"
+ #include "common/config_starlet_fwd.h"
++#include "common/config_staros_worker_fwd.h"
+ #include "common/config_storage_fwd.h"
+ #include "common/status.h"
+ #include "fs/fs.h"
+@@ -355,6 +356,14 @@ StatusOr<DiskCacheOptions> DataCache::_init_disk_cache_options() {
+     cache_options.skip_read_factor = config::datacache_skip_read_factor;
+     cache_options.scheduler_threads_per_cpu = config::datacache_scheduler_threads_per_cpu;
+     cache_options.enable_datacache_persistence = config::datacache_persistence_enable;
++#ifdef USE_STAROS
++    // A unified instance is the cache starlet reads through, and starlet only applies this setting to an
++    // instance it creates itself, so pass it here.
++    if (config::datacache_unified_instance_enable) {
++        cache_options.skip_fresh_block_checksum_verification =
++                config::starlet_star_cache_skip_fresh_block_checksum_verification;
++    }
++#endif
+     cache_options.inline_item_count_limit = config::datacache_inline_item_count_limit;
+     cache_options.eviction_policy = config::datacache_eviction_policy;
+     cache_options.lru_shard_evict_fallback_enable = config::datacache_lru_shard_evict_fallback_enable;
+```
+
+**File**: `be/src/cache/disk_cache/local_disk_cache_engine.h` (modified, +2/-0)
+```diff
+@@ -36,6 +36,8 @@ struct DiskCacheOptions {
+     bool enable_checksum = false;
+     bool enable_direct_io = false;
+     bool enable_datacache_persistence = false;
++    // Whether a disk block written by this process skips its first full-block checksum verification.
++    bool skip_fresh_block_checksum_verification = true;
+     size_t max_concurrent_inserts = 0;
+     size_t max_flying_memory_mb = 0;
+     double scheduler_threads_per_cpu = 0;
+```
+
+**File**: `be/src/cache/disk_cache/starcache_engine.cpp` (modified, +1/-0)
+```diff
+@@ -37,6 +37,7 @@ Status StarCacheEngine::init(const DiskCacheOptions& options) {
+     }
+     opt.block_size = options.block_size;
+     opt.enable_disk_checksum = options.enable_checksum;
++    opt.skip_fresh_block_checksum_verification = options.skip_fresh_block_checksum_verification;
+     opt.max_concurrent_writes = options.max_concurrent_inserts;
+     opt.enable_os_page_cache = !options.enable_direct_io;
+     opt.scheduler_thread_ratio_per_cpu = options.scheduler_threads_per_cpu;
+```
+
+**File**: `be/test/cache/disk_cache/starcache_engine_test.cpp` (modified, +51/-0)
+```diff
+@@ -17,7 +17,11 @@
+ #include <gtest/gtest.h>
+ 
+ #include "base/testutil/assert.h"
++#include "base/utility/defer_op.h"
++#include "cache/datacache.h"
+ #include "cache/disk_cache/test_cache_utils.h"
++#include "common/config_cache_fwd.h"
++#include "common/config_staros_worker_fwd.h"
+ #include "fs/fs_util.h"
+ 
+ namespace starrocks {
+@@ -91,4 +95,51 @@ TEST_F(StarCacheEngineTest, adjust_inline_cache_count_limit) {
+         ASSERT_OK(_cache->read(key, 0, val.size(), &buffer, nullptr));
+     }
  }
- 
- void RawColumnReader::select_offset_index(const SparseRange<uint64_t>& range, const uint64_t rg_first_row) {
-+    if (_offset_index_unusable) {
-+        // Read every page through the plain reader, which follows the page headers.
-+        return;
++
++TEST_F(StarCacheEngineTest, pass_skip_fresh_block_checksum_verification) {
++    for (bool skip : {false, true}) {
++        DiskCacheOptions options = TestCacheUtils::create_simple_options(256 * KB, _mem_quota);
++        // A sibling of the fixture's cache directory, which another instance already owns.
++        options.dir_spaces.push_back({.path = _cache_dir + "_skip_fresh", .size = 50 * MB});
++        options.skip_fresh_block_checksum_verification = skip;
++        ASSERT_OK(fs::create_directories(options.dir_spaces[0].path));
++
++        auto cache = std::make_shared<StarCacheEngine>();
++        ASSERT_OK(cache->init(options));
++        EXPECT_EQ(skip, cache->starcache_instance()->options()->skip_fresh_block_checksum_verification);
++        ASSERT_OK(cache->shutdown());
++        ASSERT_OK(fs::remove_all(options.dir_spaces[0].path));
 +    }
-     if (_offset_index_ctx == nullptr) {
-         if (!get_chunk_metadata()->__isset.offset_index_offset) {
-             return;
-@@ -117,6 +121,10 @@ void RawColumnReader::select_offset_index(const SparseRange<uint64_t>& range, co
-     }
-     size_t page_num = _offset_index_ctx->offset_index.page_locations.size();
-     size_t range_size = range.size();
-+    if (page_num == 0 || range_size == 0) {
-+        // Nothing to map the range onto; keep reading every page through the plain reader.
-+        return;
-+    }
- 
-     size_t range_idx = 0;
-     Range<uint64_t> r = range[range_idx++];
-@@ -316,6 +324,19 @@ StatusOr<bool> RawColumnReader::_page_index_zone_map_filter(const std::vector<co
- 
-     const size_t page_num = column_index.min_values.size();
-     const std::vector<bool> null_pages = column_index.null_pages;
-+    // The loops below index all of these by page. A file whose ColumnIndex and OffsetIndex disagree on the
-+    // page count cannot be pruned safely, so read it without page filtering. Neither index can be trusted
-+    // then, so keep the OffsetIndex out of the read path too (see select_offset_index()).
-+    if (offset_index->page_locations.size() != page_num) {
-+        _offset_index_unusable = true;
-+    }
-+    if (page_num == 0 || offset_index->page_locations.size() != page_num || null_pages.size() != page_num ||
-+        column_index.max_values.size() != page_num) {
-+        LOG(INFO) << "Skip page index filtering, inconsistent page index: column index pages " << page_num
-+                  << ", max values " << column_index.max_values.size() << ", null pages " << null_pages.size()
-+                  << ", offset index pages " << offset_index->page_locations.size();
-+        return false;
-+    }
- 
-     MutableColumnPtr min_column = ColumnHelper::create_column(col_type, true);
-     MutableColumnPtr max_column = ColumnHelper::create_column(col_type, true);
-```
-
-**File**: `be/src/formats/parquet/scalar_column_reader.h` (modified, +15/-8)
-```diff
-@@ -90,8 +90,12 @@ class RawColumnReader : public ColumnReader {
- 
-     StatusOr<tparquet::OffsetIndex*> get_offset_index(const uint64_t rg_first_row) override {
-         if (_offset_index_ctx == nullptr) {
--            _offset_index_ctx = std::make_unique<ColumnOffsetIndexCtx>();
--            _offset_index_ctx->rg_first_row = rg_first_row;
-+            // Build the context aside and publish it only after the offset index has been read and parsed.
-+            // Page index filtering is optional, so callers swallow a failure here; a context published
-+            // before a failed read would leave an empty OffsetIndex behind, and the next caller would index
-+            // its page_locations with the page count of the ColumnIndex.
-+            auto ctx = std::make_unique<ColumnOffsetIndexCtx>();
-+            ctx->rg_first_row = rg_first_row;
-             int64_t offset_index_offset = get_chunk_metadata()->offset_index_offset;
-             uint32_t offset_index_length = get_chunk_metadata()->offset_index_length;
-             std::vector<uint8_t> offset_index_data;
-@@ -111,13 +115,12 @@ class RawColumnReader : public ColumnReader {
-                                                 offset_index_data.data(), offset_index_length, &plaintext));
-                 auto plaintext_len = static_cast<uint32_t>(plaintext.size());
-                 RETURN_IF_ERROR(deserialize_thrift_msg(reinterpret_cast<const uint8_t*>(plaintext.data()),
--                                                       &plaintext_len, TProtocolType::COMPACT,
--                                                       &_offset_index_ctx->offset_index));
--                return &_offset_index_ctx->offset_index;
-+                                                       &plaintext_len, TProtocolType::COMPACT, &ctx->offset_index));
-+            } else {
-+                RETURN_IF_ERROR(deserialize_thrift_msg(offset_index_data.data(), &offset_index_length,
-+                                                       TProtocolType::COMPACT, &ctx->offset_index));
-             }
--
--            RETURN_IF_ERROR(deserialize_thrift_msg(offset_index_data.data(), &offset_index_length,
--                                                   TProtocolType::COMPACT, &_offset_index_ctx->offset_index));
-+            _offset_index_ctx = std::move(ctx);
-         }
-         return &_offset_index_ctx->offset_index;
-     }
-@@ -174,6 +177,10 @@ class RawColumnReader : public ColumnReader {
- 
-     const tparquet::ColumnChunk* _chunk_metadata = nullptr;
-     std::unique_ptr<ColumnOffsetIndexCtx> _offset_index_ctx;
-+    // Set when the OffsetIndex disagrees with the ColumnIndex on the page count. Either may be the broken
-+    // one, so the OffsetIndex is not trusted for indexed reading either: StoredColumnReaderWithIndex stops
-+    // after the pages it lists, and a truncated index would drop the remaining pages.
-+    bool _offset_index_unusable = false;
- 
-     // LOGICAL column saved when a PHYSICAL column is swapped into the slot
-     // during read_range().  Restored by _restore_physical_column() or at
-```
-
-**File**: `be/test/formats/CMakeLists.txt` (modified, +1/-0)
-```diff
-@@ -19,6 +19,7 @@ set(FORMAT_CORE_TEST_FILES
-     parquet/geo_annotation_wire_test.cpp
-     parquet/geo_metadata_test.cpp
-     parquet/meta_helper_test.cpp
-+    parquet/page_index_failed_read_test.cpp
-     parquet/parquet_schema_test.cpp
-     parquet/stored_column_reader_test.cpp
-     parquet/parquet_timezone_conversion_test.cpp
-```
-
-**File**: `be/test/formats/parquet/page_index_failed_read_test.cpp` (added, +226/-0)
-```diff
-@@ -0,0 +1,226 @@
-+// Copyright 2021-present StarRocks, Inc. All rights reserved.
-+//
-+// Licensed under the Apache License, Version 2.0 (the "License");
-+// you may not use this file except in compliance with the License.
-+// You may obtain a copy of the License at
-+//
-+//     https://www.apache.org/licenses/LICENSE-2.0
-+//
-+// Unless required by applicable law or agreed to in writing, software
-+// distributed under the License is distributed on an "AS IS" BASIS,
-+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-+// See the License for the specific language governing permissions and
-+// limitations under the License.
-+
-+#include <gtest/gtest.h>
-+
-+#include <cstring>
-+#include <memory>
-+#include <string>
-+#include <vector>
-+
-+#include "base/testutil/assert.h"
-+#include "common/object_pool.h"
-+#include "common/util/thrift_util.h"
-+#include "formats/parquet/metadata.h"
-+#include "formats/parquet/scalar_column_reader.h"
-+#include "formats/parquet/stored_column_reader_with_index.h"
-+#include "fs/fs.h"
-+#include "io/string_input_stream.h"
-+#include "storage_primitive/column_predicate_factory.h"
-+#include "types/type_descriptor.h"
-+
-+namespace starrocks::parquet {
-+namespace {
-+
-+std::string plain_int32(int32_t v) {
-+    std::string s(sizeof(v), '\0');
-+    memcpy(s.data(), &v, sizeof(v));
-+    return s;
 +}
 +
-+template <typename T>
-+std::string serialize_compact(T* obj) {
-+    ThriftSerializer serializer(true, 64);
-+    std::vector<uint8_t> bytes;
-+    EXPECT_TRUE(serializer.serialize(obj, &bytes).ok());
-+    return {bytes.begin(), bytes.end()};
++#ifdef USE_STAROS
++// The unified instance is created by the BE, not by starlet, so it must take starlet's setting from the BE config.
++TEST_F(StarCacheEngineTest, unified_instance_takes_starlet_skip_fresh_block_checksum_verification) {
++    const bool old_unified = config::datacache_unified_instance_enable;
++    const bool old_skip = config::starlet_star_cache_skip_fresh_block_checksum_verification;
++    DeferOp restore([&] {
++        config::datacache_unified_instance_enable = old_unified;
++        config::starlet_star_cache_skip_fresh_block_checksum_verification = old_skip;
++    });
++
++    const std::string root_path = _cache_dir + "_unified";
++    ASSERT_OK(fs::create_directories(root_path));
++    DeferOp remove_root([&] { (void)fs::remove_all(root_path); });
++
++    DataCache datacache;
++    datacache._storage_root_paths = {root_path};
++    config::starlet_star_cache_skip_fresh_block_checksum_verification = false;
++
++    // StarCacheEngine::init hands the option on to starcache, see pass_skip_fresh_block_checksum_verification.
++    config::datacache_unified_instance_enable = true;
++    ASSIGN_OR_ABORT(auto options, datacache._init_disk_cache_options());
++    EXPECT_FALSE(options.skip_fresh_block_checksum_verification);
++
++    // A separate instance only serves the BE's own reads, and starlet configures its own instance.
++    config::datacache_unified_instance_enable = false;
++    ASSIGN_OR_ABORT(options, datacache._init_disk_cache_options());
++    EXPECT_TRUE(options.skip_fresh_block_checksum_verification);
 +}
++#endif
 +
-+// Two pages: [1, 1] for rows [0, 50) and [10, 10] for rows [50, 100).
-+tparquet::ColumnIndex two_page_column_index() {
-+    tparquet::ColumnIndex index;
-+    index.__set_null_pages({false, false});
-+    index.__set_min_values({plain_int32(1), plain_int32(10)});
-+    index.__set_max_values({plain_int32(1), plain_int32(10)});
-+    index.__set_boundary_order(tparquet::BoundaryOrder::UNORDERED);
-+    index.__set_null_counts({0, 0});
-+    return index;
-+}
-+
-+tparquet::OffsetIndex offset_index_of(const std::vector<int64_t>& first_rows) {
-+    tparquet::OffsetIndex index;
-+    std::vector<tparquet::PageLocation> locations;
-+    for (size_t i = 0; i < first_rows.size(); i++) {
-+        tparquet::PageLocation location;
-+        location.__set_offset(4 + 100 * i);
-+        location.__set_compressed_page_size(100);
-+        location.__set_first_row_index(first_rows[i]);
-+        locations.push_back(location);
-+    }
-+    index.__set_page_locations(locations);
-+    return index;
-+}
-+
-+class PageIndexFailedReadTest : public ::testing::Test {
-+protected:
-+    void SetUp() override {
-+        tparquet::SchemaElement root;
-+        root.__set_name("root");
-+        root.__set_num_children(1);
-+        tparquet::SchemaElement col;
-+        col.__set_name("c");
-+        col.__set_type(tparquet::Type::INT32);
-+        col.__set_repetition_type(tparquet::FieldRepetitionType::OPTIONAL);
-+        tparquet::FileMetaData thrift;
-+        thrift.__set_schema({root, col});
-+        ASSERT_TRUE(_metadata.init(thrift, true).ok());
-+        _field = _metadata.schema().get_stored_column_by_field_idx(0);
-+        ASSERT_NE(nullptr, _field);
-+
-+        tparquet::ColumnMetaData column;
-+        column.__set_type(tparquet::Type::INT32);
-+        column.__set_num_values(100);
-+        column.__set_data_page_offset(4);
-+        _chunk.__set_meta_data(column);
-+
-+        _predicate = _pool.add(new_column_eq_predicate_from_datum(get_type_info(TYPE_INT), 1, Datum(int32_t(10))));
-+        ASSERT_NE(nullptr, _predicate);
-+    }
-+
-+    // Lays out the ColumnIndex at offset 0 and the OffsetIndex right after it. With `offset_index` null the
-+    // OffsetIndex points past the end of the file, so reading it fails.
-+    void build_file(tparquet::OffsetIndex* offset_index) {
-+        auto column_index = two_page_column_index();
-+        std::string bytes = serialize_compact(&column_index);
-+        _chunk.__set_column_index_offset(0);
-+        _chunk.__set_column_index_length(static_cast<int32_t>(bytes.size()));
-+        if (offset_index != nullptr) {
-+            std::string offset_bytes = serialize_compact(offset_index);
-+            _chunk.__set_offset_index_offset(static_cast<int64_t>(bytes.size()));
-+            _chunk.__set_offset_index_length(static_cast<int32_t>(offset_bytes.size()));
-+            bytes += offset_bytes;
-+        } else {
-+            _chunk.__set_offset_index_offset(static_cast<int64_t>(bytes.size()) + 4096);
-+            _chunk.__set_offset_index_length(64);
-+        }
-+        _file = std::make_unique<RandomAccessFile>(std::make_shared<io::StringInputStream>(std::move(bytes)),
-+                                                   "page-index.parquet");
-+        _opts.file = _file.get();
-+        _opts.file_meta_data = &_metadata;
-+    }
-+
-+    StatusOr<bool> filter(ScalarColumnReader* reader, SparseRange<uint64_t>* ranges) {
-+        return reader->page_index_
+ } // namespace starrocks
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #85009** (2026-11-30): [Enhancement] Parse datetime strings in the FE the way the BE casts them (backport #84994) (@mergify[bot])
-- **PR #85008** (2026-11-30): [BugFix] Do not answer Iceberg MIN/MAX from file stats when the filter is on a partition transform source column (backport #84993) (@mergify[bot])
-- **PR #85007** (2026-11-30): [BugFix] Do not answer Iceberg MIN/MAX from file stats when the filter is on a partition transform source column (backport #84993) (@mergify[bot])
-- **PR #85006** (2026-11-30): [BugFix] Do not answer Iceberg MIN/MAX from file stats when the filter is on a partition transform source column (backport #84993) (@mergify[bot])
-- **PR #84998** (2026-11-30): [BugFix] Fix IO reads stalling on the StarOSWorker shard lock (backport #84944) (@mergify[bot])
-- **PR #84997** (2026-11-30): [BugFix] Fix IO reads stalling on the StarOSWorker shard lock (backport #84944) (@mergify[bot])
+- **PR #85184** (2026-12-01): [BugFix] Give each concurrent dynamic overwrite of a partition its own temporary partition (backport #85175) (@mergify[bot])
+- **PR #85182** (2026-12-01): [BugFix] Clear a follower session's transaction id when COMMIT or ROLLBACK runs with enable_sql_transaction off (backport #85173) (@mergify[bot])
+- **PR #85180** (2026-12-01): [BugFix] Prune the subfields of a JSON key that holds a '-' (backport #85168) (@mergify[bot])
+- **PR #85179** (2026-12-01): [BugFix] Release the routine load job lock when a transaction state change does not complete (backport #85169) (@mergify[bot])
+- **PR #85178** (2026-12-01): [BugFix] Send each index its own schema key in a lake DELETE (backport #85171) (@mergify[bot])
+- **PR #85175** (2026-12-01): [BugFix] Give each concurrent dynamic overwrite of a partition its own temporary partition (@starrocks-bot[bot])
 
 ---
 
@@ -2691,87 +2455,41 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [BugFix] Fix IO reads stalling on the StarOSWorker shard lock
+## X. [BugFix] Release the routine load job lock when a transaction state change does 
 
 **RULE**:
-When implementing operations in `be/src/compute_env/staros/staros_worker.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `fe/fe-core/src/main/java/com/starrocks/load/routineload/RoutineLoadJob.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in StarRocks/starrocks. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1060b369`: [BugFix] Fix IO reads stalling on the StarOSWorker shard lock. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2b2b3ca5`: [BugFix] Release the routine load job lock when a transaction state change does not complete. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `be/src/compute_env/staros/staros_worker.cpp`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `fe/fe-core/src/main/java/com/starrocks/load/routineload/RoutineLoadJob.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-#include <algorithm>
+        // this lock will be released in afterCommitted, afterAborted or onStateTransformAbandoned if no exception thrown
+    // the transaction gave up the change that beforeCommitted or beforeAborted locked the job for, or the job was
+    // stopped and left the callback registry meanwhile, so neither afterCommitted nor afterAborted will run to release
+    // the lock
+    @Override
+    public void onStateTransformAbandoned(TransactionState txnState, TransactionStatus targetStatus) {
+        // this lock is locked in executeBeforeCheck function
+        writeUnlock();
+        LOG.debug("unlock write lock of routine load job after abandoned change to {}: {}", targetStatus, id);
+    }
 
-        : _cache_mtx(),
-void StarOSWorker::update_shard_count(int64_t delta) {
-    std::lock_guard l(_shard_count_mtx);
-    const int64_t count = _shard_count.fetch_add(delta, std::memory_order_relaxed) + delta;
-    StarOSWorkerMetrics::instance()->staros_shard_count.set_value(count);
-}
-
-    // Copied before taking the lock, so the lock only covers the map update.
-    ShardInfoDetails details(shard);
-    absl::Status st;
-    const bool inserted = _shards.lazy_emplace_l(
-            shard.id,
-            [&](ShardInfoDetails& existing) {
-                const auto& old_info = existing.shard_info;
-                if (old_info.path_info.has_fs_info() && shard.path_info.has_fs_info() &&
-                    old_info.path_info.fs_info().version() < shard.path_info.fs_info().version()) {
-                    st = invalidate_fs(old_info);
-                    if (!st.ok()) {
-                        return;
-                    }
-                }
-                existing = std::move(details);
-            },
-            [&](const auto& construct) {
-                construct(shard.id, std::move(details));
-                update_shard_count(1);
-            });
-    if (!st.o
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-        : _mtx(),
-          _cache_mtx(),
-          _shards(),
-    std::unique_lock l(_mtx);
-    auto it = _shards.find(shard.id);
-    if (it != _shards.end() && it->second.shard_info.path_info.has_fs_info() && shard.path_info.has_fs_info() &&
-        it->second.shard_info.path_info.fs_info().version() < shard.path_info.fs_info().version()) {
-        auto st = invalidate_fs(it->second.shard_info);
-        if (!st.ok()) {
-            return st;
-        }
-    auto ret = _shards.insert_or_assign(shard.id, ShardInfoDetails(shard));
-    StarOSWorkerMetrics::instance()->staros_shard_count.set_value(_shards.size());
-    l.unlock();
-    if (ret.second) {
-    std::unique_lock l(_mtx);
-    auto iter = _shards.find(id);
-    if (iter != _shards.end()) {
-        if (_table_metrics_mgr != nullptr) {
-            if (auto table_id = get_table_id(iter->second.shard_info); table_id.has_value()) {
-                _table_metrics_mgr->unregister_table(*table_id);
-        }
-        _shards.erase(iter);
-        StarOSWorkerMetrics::instance()->staros_shard_count.set_value(_shards.size());
-    std::shared_lock l(_mtx);
-    auto it = _shards.find(id);
-    if (it == _shards.end()) {
-    return it->second.sh
+        // this lock will be released in afterCommitted/afterAborted function if no exception thrown
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1060b369` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2b2b3ca5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

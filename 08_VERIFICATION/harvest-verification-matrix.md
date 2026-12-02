@@ -15177,3 +15177,7 @@
 | `CYCLE-20261202-OP1L` | `2026-12-02T00:47:04.905Z` | `openai/clip-vit-base-patch32` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-clip-vit-base-patch32-learnings.md` | Yes (`b2ff63a4...`) |
 | `CYCLE-20261202-OPUG` | `2026-12-02T00:47:05.944Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11665` | Yes (`18c3bb05...`) |
 | `CYCLE-20261202-OSYZ` | `2026-12-02T00:47:09.995Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11666` | Yes (`6aa0c2a6...`) |
+| `CYCLE-20261202-0PII` | `2026-12-02T00:56:25.386Z` | `oracomputing/Inkling-2-Mini-Ora-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md` | Yes (`b84bd4b3...`) |
+| `CYCLE-20261202-0RLK` | `2026-12-02T00:56:28.088Z` | `sentence-transformers/all-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md` | Yes (`7a545c7d...`) |
+| `CYCLE-20261202-13WG` | `2026-12-02T00:56:44.032Z` | `StarRocks/starrocks` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11667` | Yes (`342162f6...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T00:57:14.581Z` | `hf-oracomputing-inkling-2-mini-ora-gguf` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-0C2C90F0` [Domain D] | Yes (`828db235...`) |

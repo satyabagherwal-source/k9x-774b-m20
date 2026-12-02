@@ -5584,3 +5584,7 @@ https://huggingface.co/google/cellgemma-e4b
 https://github.com/different-ai/openwork
 # [HUGGINGFACE-AI-MODELS] Ekam/Libra-TTS (2749 score) - Verified Hugging Face Model: Ekam/Libra-TTS (103 likes, 1719 downloads)
 https://huggingface.co/Ekam/Libra-TTS
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-02T00:56:18.805Z] ---
+# [HUGGINGFACE-AI-MODELS] oracomputing/Inkling-2-Mini-Ora-GGUF (1040 score) - Verified Hugging Face Model: oracomputing/Inkling-2-Mini-Ora-GGUF (104 likes, 0 
+https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF

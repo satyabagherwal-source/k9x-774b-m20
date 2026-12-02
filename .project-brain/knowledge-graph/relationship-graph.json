@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-02T00:26:45.340Z",
+  "updated_at": "2026-12-02T00:57:14.578Z",
   "statistics": {
-    "total_nodes": 674,
+    "total_nodes": 675,
     "total_edges": 264,
     "domain_distribution": {
-      "D": 394,
+      "D": 395,
       "M": 1,
       "H": 140,
       "J": 23,
@@ -15038,6 +15038,28 @@
       ],
       "created_at": "2026-12-02T00:26:45.339Z",
       "updated_at": "2026-12-02T00:26:45.339Z"
+    },
+    "DOM-D-0C2C90F0": {
+      "id": "DOM-D-0C2C90F0",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): oracomputing/Inkling-2-Mini-Ora-GGUF",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md`  \n> **Source**: huggingface ([ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md`  \n> **Source**: huggingface ([",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-oracomputing-inkling-2-mini-ora-gguf/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-02T00:56:47.575Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-oracomputing-inkling-2-mini-ora-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-02T00:57:14.578Z",
+      "updated_at": "2026-12-02T00:57:14.578Z"
     }
   },
   "edges": [

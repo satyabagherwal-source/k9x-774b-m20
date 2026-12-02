@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-XH0C",
-    "timestamp": "2026-11-30T14:50:22.428Z",
-    "repository": "FermionResearch/Phonon-2",
-    "learningId": "learn-huggingface-fermionresearch-phonon-2",
-    "contentHash": "1b85cffc225faf3075d3c3974e89da5327834fedff76cb30ff222d7bb496d2d0",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-XT4L",
-    "timestamp": "2026-11-30T14:50:38.133Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "0ea2b84d2b9db886d19ecf2a0bc09c4dc0bc84008c41be790cf9fe7e1a9904fb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-8MGS",
-    "timestamp": "2026-11-30T14:59:02.716Z",
-    "repository": "Infatoshi/GLM-5.3-UNCENSORED-EXL3-3.0bpw",
-    "learningId": "learn-huggingface-infatoshi-glm-5-3-uncensored-exl3-3-0bpw",
-    "contentHash": "9bb3465e6b90149945d984e9e3100c314fc4a37ffc8fd2974c2230db34451f49",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-8VHW",
     "timestamp": "2026-11-30T14:59:14.420Z",
     "repository": "gocd/gocd",
@@ -7490,6 +7445,51 @@
     "repository": "citusdata/citus",
     "learningId": "learn-github-citusdata-citus",
     "contentHash": "6aa0c2a6e4adae0c36e93e4992ecc347bdae97d454e6968f9bc8b6cd3798c6b6",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-0PII",
+    "timestamp": "2026-12-02T00:56:25.386Z",
+    "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+    "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
+    "contentHash": "b84bd4b3774c1dee06dcf9fbc9dea9725d892d089b908099a8a1b0d7782d28a8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-0RLK",
+    "timestamp": "2026-12-02T00:56:28.088Z",
+    "repository": "sentence-transformers/all-mpnet-base-v2",
+    "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+    "contentHash": "7a545c7ddce5ffd6d94d6c572024cf2315c32cdd37807c467825b778171b9158",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-13WG",
+    "timestamp": "2026-12-02T00:56:44.032Z",
+    "repository": "StarRocks/starrocks",
+    "learningId": "learn-github-starrocks-starrocks",
+    "contentHash": "342162f61b51a0c2b03778644a0d6814898909af632807624c0f53f0bed130af",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

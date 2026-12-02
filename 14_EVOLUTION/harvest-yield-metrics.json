@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T00:47:10.007Z",
-  "total_cycles_completed": 14381,
-  "total_learnings_persisted": 14381,
-  "total_rules_promoted": 12642,
+  "last_updated": "2026-12-02T00:56:44.042Z",
+  "total_cycles_completed": 14384,
+  "total_learnings_persisted": 14384,
+  "total_rules_promoted": 12643,
   "history": [
-    {
-      "timestamp": "2026-12-01T12:03:57.054Z",
-      "repository": "kube-rs/kube",
-      "learningId": "learn-github-kube-rs-kube",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T12:14:10.422Z",
-      "repository": "deepseek-ai/DeepSeek-R1",
-      "learningId": "learn-huggingface-deepseek-ai-deepseek-r1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T12:14:12.025Z",
-      "repository": "Automattic/harper",
-      "learningId": "learn-github-automattic-harper",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T12:14:19.846Z",
       "repository": "gardener/gardener",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-02T00:47:10.007Z",
       "repository": "citusdata/citus",
       "learningId": "learn-github-citusdata-citus",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T00:56:25.396Z",
+      "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+      "learningId": "learn-huggingface-oracomputing-inkling-2-mini-ora-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T00:56:28.098Z",
+      "repository": "sentence-transformers/all-mpnet-base-v2",
+      "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T00:56:44.042Z",
+      "repository": "StarRocks/starrocks",
+      "learningId": "learn-github-starrocks-starrocks",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T00:47:20.736Z",
-  "total_records": 3121,
+  "last_updated": "2026-12-02T00:57:16.746Z",
+  "total_records": 3124,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1143,
+      "total": 1146,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1225,7 +1225,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-google-cellgemma-e4b-learnings-core-invariant",
         "domain_intelligence-research-knowledge-intelligence-ekam-libra-tts-core-invariants",
         "DOM-D-C90033D3",
-        "domain_intelligence-research-knowledge-intelligence-hf-ekam-libra-tts-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-hf-ekam-libra-tts-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-oracomputing-inkling-2-mini-ora-gguf-core-invari",
+        "DOM-D-0C2C90F0",
+        "domain_intelligence-research-knowledge-intelligence-hf-oracomputing-inkling-2-mini-ora-gguf-learning"
       ]
     },
     "E": {
@@ -15574,8 +15577,8 @@
       "title": "Research & Knowledge Intelligence: sentence-transformers/all-mpnet-base-v2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-mpnet-base-v2-research-knowledge-intelligence-sente.md",
       "repository": "sentence-transformers/all-mpnet-base-v2",
-      "content_hash": "f3e60bf4c286b0b50ed20783e07acc976ba45f6da5d6f9fa09f1c4864cec0c19",
-      "created_at": "2026-11-30T15:53:35.617Z"
+      "content_hash": "6b9e3434363718a636f9585b03ebe50082e3092b7c183d369bfc7ea51478d00f",
+      "created_at": "2026-12-02T00:56:28.341Z"
     },
     "domain_intelligence-technical-construction-intelligence-typedb-typedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-typedb-typedb-core-invariants",
@@ -15634,8 +15637,8 @@
       "title": "Research & Knowledge Intelligence: hf-sentence-transformers-all-mpnet-base-v2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-sentence-transformers-all-mpnet-base-v2-learnings-research-knowledge-intellig.md",
       "repository": "hf-sentence-transformers-all-mpnet-base-v2-learnings",
-      "content_hash": "f64bdb783d86ca53039336d3894668f5b3fd39f4abd66c9a47947821d6360706",
-      "created_at": "2026-11-30T15:53:50.204Z"
+      "content_hash": "63ab53590d9a233cf6d3932f8e19c9a829b9c0f53c0e4809cdd84ce7c2c2a7ad",
+      "created_at": "2026-12-02T00:57:15.459Z"
     },
     "domain_intelligence-technical-construction-intelligence-typedb-typedb-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-typedb-typedb-learnings-core-invariants",
@@ -17682,8 +17685,8 @@
       "title": "Technical Construction Intelligence: StarRocks/starrocks Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-technical-construction-intelligence-starrocks-starrocks-core.md",
       "repository": "StarRocks/starrocks",
-      "content_hash": "0b3bfae38cca330564f911a908f0b9211b285749c0285fb1bc287a7d47e23fb7",
-      "created_at": "2026-11-30T16:16:26.801Z"
+      "content_hash": "81994bcef8b52a48c685ae3352728b5fe9cf6fd59b2bcbe5e7b56225bcacbca7",
+      "created_at": "2026-12-02T00:56:44.502Z"
     },
     "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-autotrust-autotrust-decider-pro-vision-27b-core-",
@@ -17760,8 +17763,8 @@
       "title": "Technical Construction Intelligence: starrocks-starrocks-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-starrocks-starrocks-learnings-technical-construction-intelligence-starrocks-star.md",
       "repository": "starrocks-starrocks-learnings",
-      "content_hash": "877d037cbe2b1619a08d9e2ed03b689949c7709cedb212655b6568040cc66e8d",
-      "created_at": "2026-11-30T16:16:31.348Z"
+      "content_hash": "e1b546d628c0c3f3ca1f94d0904193c189c7f1b6dc3886b97f74718ce8c19e7c",
+      "created_at": "2026-12-02T00:57:16.746Z"
     },
     "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oven-sh-bun-core-invariants",
@@ -53729,6 +53732,66 @@
       "repository": "hf-ekam-libra-tts-learnings",
       "content_hash": "77c1fc84a1f4400ee67f17d47bb0ee82669d4a779aaa5e95014a1c2a87b7c6b0",
       "created_at": "2026-12-02T00:26:45.855Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-oracomputing-inkling-2-mini-ora-gguf-core-invari": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-oracomputing-inkling-2-mini-ora-gguf-core-invari",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: oracomputing/Inkling-2-Mini-Ora-GGUF Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oracomputing-inkling-2-mini-ora-gguf-research-knowledge-intelligence-oracompu.md",
+      "repository": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+      "content_hash": "c4442f8a8fc24723b1b13435129ce85b70dc13720209a13d98af29282df64536",
+      "created_at": "2026-12-02T00:56:25.634Z"
+    },
+    "DOM-D-0C2C90F0": {
+      "record_id": "DOM-D-0C2C90F0",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): oracomputing/Inkling-2-Mini-Ora-GGUF",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF](https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF))  \n> **Source Version**: `hf-oracomput",
+      "content_hash": "828db2356a32ee19ef5b4c119c6a60e00ccf87f0cc5956fbb70f0ff0eac4ad55",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md`  \n> **Source**: huggingface ([ -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md`  \n> **Source**: huggingface ([",
+      "provenance": {
+        "source_uri": "project://hf-oracomputing-inkling-2-mini-ora-gguf/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-02T00:56:47.575Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-oracomputing-inkling-2-mini-ora-gguf)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-oracomputing-inkling-2-mini-ora-gguf"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-02T00:57:14.545Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-oracomputing-inkling-2-mini-ora-gguf-learning": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-oracomputing-inkling-2-mini-ora-gguf-learning",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-oracomputing-inkling-2-mini-ora-gguf-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-oracomputing-inkling-2-mini-ora-gguf-learnings-research-knowledge-intelligenc.md",
+      "repository": "hf-oracomputing-inkling-2-mini-ora-gguf-learnings",
+      "content_hash": "84bdceccc361e88dae429f45b61c5d1c89cddf73add5c46a02bfe6b6689d2a76",
+      "created_at": "2026-12-02T00:57:14.931Z"
     }
   }
 }

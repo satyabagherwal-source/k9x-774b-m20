@@ -15210,3 +15210,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-clip-vit-base-patch32` | `https://huggingface.co/openai/clip-vit-base-patch32` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-02T00:47:04.912Z |
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `c514c101` | Multi-dimensional audit evidence | 2026-12-02T00:47:05.949Z |
 | `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `c6d3c3b5` | Multi-dimensional audit evidence | 2026-12-02T00:47:10.000Z |
+| `learn-huggingface-oracomputing-inkling-2-mini-ora-gguf` | `https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF` | `hf-oracomp` | Multi-dimensional audit evidence | 2026-12-02T00:56:25.390Z |
+| `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-02T00:56:28.093Z |
+| `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `f2f07521` | Multi-dimensional audit evidence | 2026-12-02T00:56:44.037Z |
+| `learn-dom-d-0c2c90f0` | `project://hf-oracomputing-inkling-2-mini-ora-gguf` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-oracomputing-inkling-2-mini-ora-gguf-learnings.md` | 2026-12-02T00:57:14.581Z |

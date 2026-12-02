@@ -22873,5 +22873,17 @@
     "downloads": 1719,
     "qualityScore": 2749,
     "discoveredAt": "2026-12-02T00:23:32.578Z"
+  },
+  {
+    "name": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+    "fullName": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+    "url": "https://huggingface.co/oracomputing/Inkling-2-Mini-Ora-GGUF",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: oracomputing/Inkling-2-Mini-Ora-GGUF (104 likes, 0 downloads)",
+    "likes": 104,
+    "downloads": 0,
+    "qualityScore": 1040,
+    "discoveredAt": "2026-12-02T00:54:10.850Z"
   }
 ]
