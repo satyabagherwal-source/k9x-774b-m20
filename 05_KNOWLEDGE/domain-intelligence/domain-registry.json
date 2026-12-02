@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T04:15:39.572Z",
+  "last_updated": "2026-12-02T04:24:23.376Z",
   "total_records": 3128,
   "domains": {
     "A": {
@@ -9337,10 +9337,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "60b21efbbe383d1bee349b637bbf8006401347db1ded94891071f137b0322616",
-      "created_at": "2026-12-01T13:03:36.533Z"
+      "content_hash": "b206faaaec2d70f1168b1e54ccf479fcfa5eb59aefb4697e0f36caf9cd84b0b1",
+      "created_at": "2026-12-02T04:24:16.360Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -14249,8 +14249,8 @@
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "repository": "domcyrus/rustnet",
-      "content_hash": "61224affc64a967c187939018a801172c590878a263c9dc07c6f23968310026e",
-      "created_at": "2026-11-30T18:37:13.937Z"
+      "content_hash": "dfbe3925217cd1e44df5583973bcc5c6010c2c189e15ed2c632f973ee108e886",
+      "created_at": "2026-12-02T04:24:00.345Z"
     },
     "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aws-amplify-amplify-js-core-invariants",
@@ -14267,8 +14267,8 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-learnings-product-intelligence-domcyrus-rustnet-learnings-core-.md",
       "repository": "domcyrus-rustnet-learnings",
-      "content_hash": "f57bd702c33630090f60f5495b66b5907b0b5a7a6342ed09f3b8d76a77d8fe3e",
-      "created_at": "2026-11-30T18:37:25.052Z"
+      "content_hash": "adff41324591167a102525de2e0a94a85c6ff89276fc89cf847cbce4647ed3cb",
+      "created_at": "2026-12-02T04:24:21.220Z"
     },
     "DOM-D-2D29CC33": {
       "record_id": "DOM-D-2D29CC33",
@@ -16477,8 +16477,8 @@
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "repository": "projectdiscovery/nuclei",
-      "content_hash": "e65565d1857b64f1ac8720284176202b8a4e12e5d705e27c53c809ed0220a393",
-      "created_at": "2026-12-01T23:55:22.071Z"
+      "content_hash": "cc5c8f0d3847b5e21a07cacf50796f8927920a4329d1d62fcf13108807b9b4e7",
+      "created_at": "2026-12-02T04:24:10.214Z"
     },
     "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar": {
       "record_id": "domain_intelligence-architecture-intelligence-agent-of-empires-agent-of-empires-learnings-core-invar",
@@ -17698,8 +17698,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-research-knowledge-intelligence-autotrust-autotrust-deci.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "content_hash": "bf45cfe144cf3c1ecef7ba8530d518f7bf29c845f78f48cc3b23ab243c8ae0c3",
-      "created_at": "2026-11-30T19:24:48.350Z"
+      "content_hash": "75dfc6ec0289ecd313304b9a0ae93201ff5dd650701f23b351e9d0f4ec2f18ec",
+      "created_at": "2026-12-02T04:23:57.699Z"
     },
     "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tokio-rs-tokio-learnings-core-invariants",
@@ -17758,8 +17758,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-27b-vl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-27b-vl-learnings-research-knowledge-intelligence-hf-autotrust-j.md",
       "repository": "hf-autotrust-jev-27b-vl-learnings",
-      "content_hash": "21e4f3efc85b6215ebc642a10d0465d34d4361f7bd1f162d7ed6794e5fd60611",
-      "created_at": "2026-11-30T19:25:43.110Z"
+      "content_hash": "8ed11fa34ac8bb1ede9b2ee11450d86c1960abaaf930c8c8cc97c2b7213b9ee3",
+      "created_at": "2026-12-02T04:24:21.942Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant",
@@ -23472,8 +23472,8 @@
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "repository": "fabio-rovai/open-ontologies",
-      "content_hash": "a7acbd977133c0cf45a1a0451875152434f94cd8542d175c3f4b2742d77c580c",
-      "created_at": "2026-11-23T17:46:21.566Z"
+      "content_hash": "44a7181292e2f20f91ea6ca042500b1c3db8dfe8eac3e18bacd2c3de630dd32b",
+      "created_at": "2026-12-02T04:24:07.838Z"
     },
     "DOM-D-5FCF2E96": {
       "record_id": "DOM-D-5FCF2E96",
@@ -23532,8 +23532,8 @@
       "title": "Architecture Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-learnings-architecture-intelligence-fabio-rovai-open.md",
       "repository": "fabio-rovai-open-ontologies-learnings",
-      "content_hash": "d38da7c1afde01405b5a09af9225120b25275f40bce149110fe8d468fef7f90d",
-      "created_at": "2026-11-23T17:46:32.882Z"
+      "content_hash": "2e61be68ac897f0943f1170b3cc3ed6383b3eb9cc1b8fd1fa107fac67016ab32",
+      "created_at": "2026-12-02T04:24:23.376Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cactus-compute-mirage-core-invariants",

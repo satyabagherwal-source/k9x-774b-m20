@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T04:15:33.478Z",
+  "last_updated": "2026-12-02T04:24:15.771Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "e638e0c6b38af07629c5521197a19aada5164ff3e1d72bd3ee5dd186a2315417",
-      "verified_at": "2026-12-01T23:55:21.415Z",
+      "content_hash": "d1b46c85738fb8914734b40a941ed5f1b904a4c255cc6f976351c3eb433fc071",
+      "verified_at": "2026-12-02T04:24:09.739Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T23:55:21.415Z"
+      "last_updated": "2026-12-02T04:24:09.739Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -9516,14 +9516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tursodatabase-turso",
-      "content_hash": "dce4182e1d6a99ae400604c970c600a6f3bcf01a912d5dd1066d4696f8271294",
-      "verified_at": "2026-12-01T13:03:35.928Z",
+      "content_hash": "01b5cc8b2a5e77d1f30cac595c5bb7a6e1a31c923c048c121aae65708ab7f731",
+      "verified_at": "2026-12-02T04:24:15.770Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:03:35.928Z"
+      "last_updated": "2026-12-02T04:24:15.770Z"
     },
     "carbon-design-system/carbon": {
       "repository": "carbon-design-system/carbon",
@@ -10296,14 +10296,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-domcyrus-rustnet",
-      "content_hash": "7195351004dcecaef29328bfcc7b1e99f8d777b40deb18f74a690f1317931539",
-      "verified_at": "2026-11-30T18:37:13.280Z",
+      "content_hash": "12608d4d81be902542b76e49e58f408c3015ef0e720093b2dc21f5de7ae64cd0",
+      "verified_at": "2026-12-02T04:23:59.851Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T18:37:13.280Z"
+      "last_updated": "2026-12-02T04:23:59.851Z"
     },
     "futurice/pepperoni-app-kit": {
       "repository": "futurice/pepperoni-app-kit",
@@ -17211,14 +17211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fabio-rovai-open-ontologies",
-      "content_hash": "2e71d1a2d3e273170ab08bc9e3a7e6555a6141ef0764813898552721f34e4ad3",
-      "verified_at": "2026-11-24T13:21:08.103Z",
+      "content_hash": "9c70af1509705d34c551ac53f79e700c6c290d7fb42a18b517f38789b5b50d59",
+      "verified_at": "2026-12-02T04:24:07.304Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-24T13:21:08.103Z"
+      "last_updated": "2026-12-02T04:24:07.304Z"
     },
     "LiquidAI/LFM3-VL-2B": {
       "repository": "LiquidAI/LFM3-VL-2B",
@@ -18951,14 +18951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-jev-27b-vl",
-      "content_hash": "bd9416653e603ff68c39f77c4b77b56db9e6d93d057a9024e45dee12e7cc3a75",
-      "verified_at": "2026-11-30T19:24:48.097Z",
+      "content_hash": "4faa5c61874195034ecea32265358b1a1e60eca7f0f0d18ddfeb618d065155b2",
+      "verified_at": "2026-12-02T04:23:57.460Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T19:24:48.097Z"
+      "last_updated": "2026-12-02T04:23:57.460Z"
     },
     "autotrust/AutoTrust-Decider-Pro-35B": {
       "repository": "autotrust/AutoTrust-Decider-Pro-35B",

@@ -4,22 +4,22 @@
 {
   "source_repository": "fabio-rovai/open-ontologies",
   "source_url": "https://github.com/fabio-rovai/open-ontologies",
-  "source_version": "ef583f5e",
+  "source_version": "652a5006",
   "license": "MIT",
-  "timestamp": "2026-11-24T13:21:08.338Z",
+  "timestamp": "2026-12-02T04:24:07.560Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-fabio-rovai-open-ontologies",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `ef583f5e`).  
-> **License**: MIT | **Timestamp**: `2026-11-24T13:21:08.338Z`  
+> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `652a5006`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T04:24:07.560Z`  
 > **Learning ID**: `learn-github-fabio-rovai-open-ontologies`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `fabio-rovai/open-ontologies` (Commit: `ef583f5e`)
+- **Target Repository**: `fabio-rovai/open-ontologies` (Commit: `652a5006`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T13:21:06.748Z  
+> **Harvest Timestamp**: 2026-12-02T04:24:06.090Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Plan, apply and roll back changes to a production ontology, with a blast radius report and a proof an auditor can re-check.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2954 stars
+- **Stars / Engagement**: 3185 stars
 
 ---
 
@@ -1737,11 +1737,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #436** (2026-11-23): **Front-page knowledge-graph figure: labels sit on nodes, arrows and the panel border**
-  *Symptoms*: The front-page figure `docs/assets/knowledge-graph.svg` (and the zh-CN variant) is crowded, and several labels are printed on top of other things drawn:  - The amber `returned unasked · Accent is a Concept, never a class` badge runs through a row of graph nodes. - The 無 glyph lands on the nodes beside `Property`. - `this line is forged` and its red ring sit on nodes. - `exit 1, rdfs11 step refused`, `oo-resolution` and `FusionOfIntegralParts` cross the border of the ontology panel. - `problem.tsv` is crossed by the dotted curves that run back from the provers. - `Activity` covers the node beside it.  Every test passes, because `no_two_labels_sit_on_top_of_each_other` compares labels with labels only. The placement code in `docs/assets/knowledge-graph.py` checks a candidate against `placed` (other labels) and never against node circles, pipeline arrows or the panel edge. Badges rest at opacity 0.4, so whatever is under them shows through.  Expected: no label box intersects a node circle, a pipeline arrow, or the panel border, in either language, and a test fails when one does. 
+- **Issue #448** (2026-12-01): **sh:sparql on a node shape runs $PATH as a free variable matching every predicate**
+  *Symptoms*: A node shape's `sh:sparql` query that uses `$PATH` runs with `PATH` as an ordinary variable, so `$this $PATH ?value` matches every predicate of the focus node.  **Where:** `src/shacl.rs`, the `sh:sparql` pass: `$PATH` is substituted only when the shape has an `sh:path` (`shape_path`), and otherwise the query runs as written.  **Repro (synthetic):** data `ex:a ex:p 20 .` and  ```turtle @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix ex: <http://example.org/> . ex:NS a sh:NodeShape ; sh:targetNode ex:a ;   sh:sparql [ sh:select "SELECT $this ?value WHERE { $this $PATH ?value . FILTER(?value > 10) }" ] . ```  **Observed** (main ef583f5e): `conforms: false` with one violation, reached through whatever predicate matched. pyshacl 0.40.1 refuses the shape with a runtime error. A node shape has no path, so there is nothing to substitute (SHACL-SPARQL 5.3). **Expected:** the constraint is refused and reported in `skipped_constraints` with `conforms: null`, like the other queries the engine cannot evaluate faithfully. Found reviewing #439. 
 
-- **Issue #432** (2026-11-23): **vocab-check accepts a declared class used as a predicate, and a declared property used as rdf:type**
-  *Symptoms*: `vocab-check` checks whether a term is declared in the loaded ontology, but not whether it is used in the role it was declared in. A declared class used as a predicate, or a declared property used as the object of `rdf:type`, passes with `conforms: true`.  Repro (`3fd98f50`):  ``` # ont.ttl @prefix ex: <http://example.org/o/> . @prefix owl: <http://www.w3.org/2002/07/owl#> . ex:Sensor a owl:Class . ex:observes a owl:ObjectProperty .  # data.ttl @prefix ex: <http://example.org/o/> . @prefix d: <http://example.org/d/> . d:s1 a ex:observes . d:s2 ex:Sensor d:x . ```  ``` printf 'load ont.ttl\nvocab-check data.ttl\n' | open-ontologies batch --no-connect ```  Result: `"conforms": true, "hallucinated_terms": []`.  Expected: both terms reported. `ex:observes` is not a class and `ex:Sensor` is not a property, so neither use is declared. Reporting them under a separate field (for example `wrong_role_terms`) would keep the "not declared at all" case distinguishable.  Related asymmetry seen in the same run: a term declared only as an individual (for example `ex:UAV a skos:Concept`) used as `rdf:type` is reported in `hallucinated_terms`, so individuals are already treated as "not a class". Classes used as predicates and properties used as classes should get the same treatment. 
+- **Issue #447** (2026-12-01): **sh:sparql under sh:property is never evaluated and not reported as skipped (conforms: true)**
+  *Symptoms*: An `sh:sparql` constraint on a property shape that is reached through `sh:property` (a blank node, no targets of its own) is never evaluated and never listed in `skipped_constraints`, so validation returns `conforms: true` having run nothing.  **Where:** `src/shacl.rs`, the `sh:sparql` pass (step 5 of `validate_scoped`) iterates `shape_order`, which holds shapes with target declarations only, so a constraint under `sh:property [ ... ]` is not reached.  **Repro (synthetic):**  ```turtle # data @prefix ex: <http://example.org/> . ex:a ex:p 20 . ```  ```turtle # shapes @prefix sh: <http://www.w3.org/ns/shacl#> . @prefix ex: <http://example.org/> . ex:NS a sh:NodeShape ; sh:targetNode ex:a ;   sh:property [ sh:path ex:p ;     sh:sparql [ sh:message "Q nested {?value}" ;                 sh:select "SELECT $this ?value WHERE { $this $PATH ?value . FILTER(?value > 10) }" ] ] . ```  **Observed** (main ef583f5e): `conforms: true`, `violation_count: 0`, no `skipped_constraints`. **Expected:** one violation on `ex:a` with value 20, as pyshacl 0.40.1 reports, or at least the constraint listed as skipped with `conforms: null`. Found reviewing #439, whose `$PATH` support therefore reaches only property shapes that carry their own targets. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1758,994 +1758,558 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `54f53903` (2026-11-24)
-**Commit Message**: Merge main into fix/432-vocab-check-wrong-role
+### Incident Patch 1: `86652856` (2026-11-24)
+**Commit Message**: fix(shacl): keep $PATH substitution out of long strings and comparisons
 
-# Conflicts:
-#	CHANGELOG.md
-#	src/output.rs
-#	src/server.rs
-#	src/vocab_check.rs
+`$PATH` was substituted by scanning the query text, and a character scan
+cannot tell a predicate variable from the same characters inside a string
+literal, an IRI or a comparison. Two false-conformance bugs followed: a SPARQL
+long literal (`"""..."""` or `'''...'''`) was read as an empty short literal
+followed by text, so a `$PATH` inside it was rewritten and could flip a
+FILTER's truth value (a shape that must report one violation returned
+`conforms: true` with none); and `FILTER(0<.5)` made the scanner search for a
+`>` to the end of the query, so every later `$PATH` was skipped and
+`$this $PATH ?value` ran as an ordinary variable, reporting values from
+unrelated predicates. The same scan also lost text after `#` in valid
+numeric-prefixed IRIREFs such as `<.5-foo#frag>` and rewrote `<5+$PATH>`
+inside the IRI, producing a skipped constraint.
 
-**File**: `CHANGELOG.md` (modified, +40/-9)
+`substitute_path` now parses the query with `spargebra` and replaces every
+`TriplePattern` whose predicate is the variable `PATH` with a
+`GraphPattern::Path` carrying the shape's `ShaclPath`, converted structurally
+to a `PropertyPathExpression`. Basic graph patterns conta
+
+**File**: `CHANGELOG.md` (modified, +21/-0)
 ```diff
-@@ -192,15 +192,46 @@ All notable changes to Open Ontologies are documented here.
+@@ -244,6 +244,27 @@ All notable changes to Open Ontologies are documented here.
+   `no_label_sits_on_a_node_an_arrow_or_the_panel_edge` checks both languages
+   (30 violations on the old English figure, 0 now).
  
- ### Fixed
- 
--- **`vocab-check` reports a declared term used in the wrong role** (#432).
--  It checked that each term was declared, not that it was used as what it was
--  declared as, so a class used as a predicate (`d:s2 ex:Sensor d:x`) and a
--  property used as an `rdf:type` object (`d:s1 a ex:observes`) both passed
--  with `conforms: true`. They are now listed under `wrong_role_terms` with the
--  role they were used in and the role they were declared in, and make
--  `conforms` false; `hallucinated_terms` still lists only terms the ontology
--  does not declare at all. A term declared as both a class and a property (OWL
--  2 punning) fits either role. The Python `vocab_check` reports the same field.
-+- **`serve-http --port 0` reports the port it bound, and the HTTP tests no
-+  longer race a sibling test's fork for their port.** The startup line printed
-+  the port asked for, so with `--port 0` it said `:0`. It now prints the port
-+  the OS picked. `api_error_json_test` and `query_human_output_test` reserved a
-+  port by binding and dropping a listener, then polled with a TCP connect. A
-+  sibling test that forked while the reservation was open passed the listening
-+  socket to its child, the poll connected to that copy, and the first request
-+  was refused or reset, or the server could not bind at all. Main failed this
-+  way once on CI (1ba7ecf8) and 42 times in 2,000 runs on Linux. Both tests now
-+  start `serve-http --port 0` through `tests/common::spawn_serve_http`, which
-+  reads the address from the server's own startup line: 2,000 of 2,000 runs
-+  pass.
++- **`$PATH` is substituted through the parsed SPARQL query, not by scanning
++  its text.** A character scan could not tell a `$PATH` in a long string
++  literal or an IRI from one in a predicate position, nor a `<` comparison
++  from the start of an IRIREF. A SPARQL long string (`"""..."""` or
++  `'''...'''`) was read as an empty short literal followed by more text, so a
++  `$PATH` inside it was rewritten and could flip a FILTER's truth value: a
++  shape that must report one violation came back `conforms: true` with none.
++  `FILTER(0<.5)` made the scanner search for a `>` to the end of the query and
++  skip every later `$PATH`, so `$this $PATH ?value` ran as an ordinary
++  variable and reported values from unrelated predicates; a valid IRIREF such
++  as `<.5-foo#frag>` could lose the text after its `#` the same way, and
++  rewriting `<5+$PATH>` inside the IRI turned a constraint into a skipped one.
++  The query is now parsed with `spargebra` and every triple pattern whose
++  predicate is the variable `PATH` becomes a property-path pattern carrying
++  the shape's path. String literals, IRIREFs, comments and comparison
++  operators are left to the grammar, and a query that cannot be parsed is run
++  as written rather than half-rewritten. `PATH` outside a triple pattern's
++  predicate position is left as an ordinary variable, which is all
++  SHACL-SPARQL 5.3 substitutes. All these cases are pinned in
++  `tests/shacl_test.rs`.
 +
-+- **No label on the front-page figure sits on a node, an arrow or the panel
-+  border** (#436). Labels in `docs/assets/knowledge-graph.py` were checked
-+  against other labels only, so the unasked-question badge ran through a row of
-+  classes, the forged-line badge and the 無 glyph sat on nodes, three labels
-+  crossed the ontology panel's border and the provers' dotted curves cut through
-+  `problem.tsv`, while every test passed. Placement now goes through one `fits`
-+  check (labels, node discs, pipeline arrows, the forged and unasked lines, the
-+  panel edge); a badge with no clear candidate searches outward (the two beat badges in
-+  the panel then get a leader back to their line), and the generator refuses to
-+  draw if nothing fits. The canvas is
-+  1200 x 830 (was 1100 x 780) so the panel has room, the forged line is marked
-+  with a capsule instead of a circle that took in its neighbours, and
-+  `no_label_sits_on_a_node_an_arrow_or_the_panel_edge` checks both languages
-+  (30 violations on the old English figure, 0 now).
-+
-+- **`vocab-check` checks that each term is used in the role it is declared in**
-+  (#432). A class used as a predicate, or a property used as the object of
-+  `rdf:type`, passed with `conforms: true` because the check only asked whether
-+  the term was declared at all. Declared terms are now kept per role (typed
-+  classes and subjects of `rdfs:subClassOf`; typed properties and subjects of
-+  `rdfs:domain`, `rdfs:range` and `rdfs:subPropertyOf`), and a declared term used
-+  in the other role is reported under a new `wrong_role_terms` field and fails
-+  the check. Undeclared terms stay in `hallucinated_terms`, so the two cases
-+  remain distinguishable. A term declared in both roles is accepted in both. The
-+  Python `vocab_check` in `open-ontologies-lite` runs the same check and lists
-+  each such term under `wrong_role_terms` with the role it was used in and the
-+  role it was declared in.
- 
- - **`reason --certificate` writes the same `derivations.tsv` on every run over
-   the same store** (#427). The conclusions were always the same set, but the
+ - **The W3C SHACL suite's two columns now agree: every one of the 120 gated
+   cases that passes on `sh:conforms` also passes on its full result tuple.**
+   The gated column compared the expected verdict and the SET of `(focus node,
 ```
 
-**File**: `docs/assets/knowledge-graph.py` (modified, +337/-210)
+**File**: `src/shacl.rs` (modified, +446/-92)
 ```diff
-@@ -94,7 +94,13 @@
- #   + rdf:type                      5
- #   + rdfs:domain, rdfs:range       1, and the file's own header
- LINKING = (SUBCLASS, TYPE, DOMAIN, RANGE)
--W, H = 1100, 780
-+# 1200 x 830, up from 1100 x 780 (#436). At 1100 the pipeline's right-hand
-+# labels ran into the ontology panel and the panel was too short for its 233
-+# terms, so badges had nowhere to land that was not on a node. The extra width
-+# goes to the gap between the pipeline and the panel, the extra height to the
-+# panel; the pipeline itself stays where it was, because hero.js scales it from
-+# these coordinates.
-+W, H = 1200, 830
- SEED = 20260919
- ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
- OO_CERT = os.path.join(ROOT, "lean", ".lake", "build", "bin", "oo-cert")
-@@ -574,7 +580,9 @@ def lay(members):
-     # the rectangle the same way along its longer side, recurse. It fills the
-     # region with no leftover, which is the point — the earlier layout left the
-     # bottom-right of the canvas empty while fragments crowded the middle.
--    OL, OR_, T, B = 470, W - 34, 138, H - 246
-+    # The panel starts at 566 so its border (550) clears the widest label of
-+    # the pipeline, `oo-resolution`, which ends near 533.
-+    OL, OR_, T, B = 566, W - 34, 138, H - 246
+@@ -4,9 +4,15 @@
+ use crate::graph::{GraphStore, ReadScope};
+ use crate::temporal::{ScopeManifest, ScopeRequest};
+ use oxigraph::io::{RdfFormat, RdfParser};
+-use oxigraph::model::{Literal, Term, Variable};
++use oxigraph::model::{Literal, NamedNode, Term, Variable};
+ use oxigraph::sparql::{QueryResults, SparqlEvaluator};
+ use oxigraph::store::Store;
++use spargebra::SparqlParser;
++use spargebra::algebra::{
++    AggregateExpression, Expression, GraphPattern, OrderExpression, PropertyPathExpression,
++};
++use spargebra::term::{NamedNodePattern, TriplePattern};
++use spargebra::Query;
+ use std::collections::{HashMap, HashSet};
+ use std::io::Cursor;
+ use std::sync::Arc;
+@@ -2267,16 +2273,19 @@ impl ShaclValidator {
+                 // legal after those: the grammar allows any number of
+                 // PREFIX and BASE declarations in any order.
+                 // SHACL-SPARQL 5.3: `$PATH` is substituted rather than
+-                // pre-bound, so the text the engine runs is the author's query
+-                // with the shape's path written where `$PATH` stood. Only a
++                // pre-bound, so the query the engine runs is the author's,
++                // with the shape's path in the predicate position where
++                // `$PATH` stood. Only a
+                 // property shape gets the substitution, because only a
+                 // property shape has an `sh:path` to substitute; a node
+                 // shape's query runs as written.
+-                let select_substituted = match shape_path.as_ref() {
+-                    Some(p) => substitute_path(&select_raw, &p.sparql()),
+-                    None => select_raw.clone(),
++                // The shapes graph's prefixes are part of the text handed to
++                // the parser, because the author's SELECT may name them.
++                let select_full = format!("{prefix_block}{select_raw}");
++                let query = match shape_path.as_ref() {
++                    Some(p) => substitute_path(&select_full, p),
++                    None => select_full,
+                 };
+-                let query = format!("{prefix_block}{select_substituted}");
+                 if let Some(construct) = prebinding_violation(&select_raw, "this") {
+                     skipped.push(serde_json::json!({
+                         "shape": strip_angle_brackets(&shape_iri),
+@@ -3809,6 +3818,396 @@ fn prebinding_violation(query: &str, var: &str) -> Option<String> {
+     None
+ }
  
-     def split(items, rect):
-         if len(items) == 1:
-@@ -784,7 +792,10 @@ def off_segment(k, i, j):
-         LEAN: (318, 168),
-         "Isabelle/HOL": (318, 250),
-         "Vampire": (318, 336),
--        FORES: (420, 336),
-+        # 444, not 420: the arrow from Vampire now starts after Vampire's name
-+        # instead of running under it, and needs the length. hero.js pushes
-+        # this node clear of that name on its own, so its layout is unchanged.
-+        FORES: (444, 336),
-         "E": (318, 384),
-         "Z3": (318, 432),
-         "Mace4": (318, 480),
-@@ -926,6 +937,8 @@ def rad(i):
-     order = sorted(range(len(edges)), key=lambda e: (depth[edges[e][0]] + depth[edges[e][1]]) / 2)
- 
-     layers = {"asserted": [], "certified": [], "rejected": []}
-+    # Every pipeline arrow as drawn, tip included, so no label is placed on one.
-+    pipe_segs = []
-     for e in order:
-         i, j, w = edges[e]
-         d = (depth[i] + depth[j]) / 2
-@@ -947,8 +960,14 @@ def rad(i):
-             vx, vy = bx - ax, by - ay
-             L = math.hypot(vx, vy) or 1.0
-             ux_, uy_ = vx / L, vy / L
--            ax, ay = ax + ux_ * (rad(i) + 4.0), ay + uy_ * (rad(i) + 4.0)
-+            lead_ = rad(i) + 4.0
-+            if nodes[i] in PROGRAMS and nodes[j] in PROGRAMS and abs(ay - by) < 0.5:
-+                # A judge feeding the judge beside it: the arrow leaves after the
-+                # first one's name, which is drawn on that side, not under it.
-+                lead_ = rad(i) + 1 + len(nodes[i]) * (10.5 * 0.55) + 8 + 4.0
-+            ax, ay = ax + ux_ * lead_, ay + uy_ * lead_
-             bx, by = bx - ux_ * (rad(j) + 8.5), by - uy_ * (rad(j) + 8.5)
-+            pipe_segs.append(((ax, ay), (bx + ux_ * 7.0, by + uy_ * 7.0)))
-         head = (f'<line x1="{ax:.1f}" y1="{ay:.1f}" x2="{bx:.1f}" y2="{by:.1f}" '
-                 f'stroke="{COLOR[w]}" stroke-width="{WIDTH[w] * (0.7 + 0.8 * d):.2f}" '
-                 f'opacity="{op:.2f}"')
-@@ -1051,67 +1070,164 @@ def rad(i):
-     # is to show who judged what. Ontology classes get a label only if they are
-     # busy and the chip lands clear, the way the component shows one on hover
-     # rather than all at once: a label per node is a grey wall.
--    placed = []
--
--    def chip(i, label, color, size, weight, insist=False):
--        """Place a label, trying a few positions before giving up.
--
--        `insist` is for the verification layer. An ontology class that cannot
--        find room simply goes unlabelled, which is the right trade in a dense
--        graph. A judge that goes unlabelled defeats the purpose of drawing the
--        layer at all, so those get every candidate position and then take the
--        last one regardless. Dropping `Isabelle/HOL` off the picture because a
--        blue dot was in the way is not a tidier drawing, it is a wrong one."""
-+    #
-+    # WHERE A LABEL MAY GO (#436). Every label used to be checked against the
-+    # other labels and against nothing else, and the figure passed every test
-+    # while the amber badge ran through a row of nine classes, the forged-line
-+    # badge sat on more, three labels straddled the panel's border and the
-+    # dotted curves from the provers cut through `problem.tsv`. A badge rests at
-+    # 0.4, so whatever it covers shows through it. Now `fits` refuses a box that
-+    # touches another label, a node, an arrow of the pipeline, the forged line or
-+    # the unasked question, or that crosses the panel's border. Nothing is placed
-+    # blind: a label with no clear candidate searches outward from where it
-+    # belongs, and if that fails too the figure is not drawn.
-+    # `no_label_sits_on_a_node_an_arrow_or_
-```
-
-**File**: `src/main.rs` (modified, +5/-0)
-```diff
-@@ -2739,6 +2739,11 @@ async fn async_main() -> anyhow::Result<()> {
-             let router = router.layer(tower_http::cors::CorsLayer::permissive());
-             let addr = format!("{host}:{port}");
-             let listener = tokio::net::TcpListener::bind(&addr).await?;
-+            // Print the port actually bound, not the one asked for: with
-+            // `--port 0` the OS picks a free port, and this line is the only
-+            // way the caller learns it. The integration tests start servers
-+            // that way (tests/common/mod.rs, `spawn_serve_http`).
-+            let addr = format!("{host}:{}", listener.local_addr()?.port());
-             eprintln!("Open Ontologies MCP server listening on http://{addr}/mcp");
-             if token.is_some() {
-                 eprintln!("  Authentication: bearer token required");
-```
-
-**File**: `src/output.rs` (modified, +31/-9)
-```diff
-@@ -697,17 +697,11 @@ fn render_vocab_check(v: &Value) -> String {
-     let wrong_role = items(v, "wrong_role_terms");
-     if !wrong_role.is_empty() {
-         out.push_str(&format!(
--            "\n{} declared term(s) used in a role the ontology does not give them:",
-+            "\n{} term(s) the ontology declares in the other role \
-+             (a class used as a predicate, or a property used as a type):",
-             wrong_role.len()
-         ));
--        push_lines(&mut out, wrong_role, |x| {
--            format!(
--                "{} used as a {}, declared as a {}",
--                text(&x["term"]),
--                text(&x["used_as"]),
--                text(&x["declared_as"])
--            )
--        });
-+        push_lines(&mut out, wrong_role, text);
-     }
-     out.push_str(&format!(
-         "\nChecked {} predicate(s) and {} type(s) against {} ontology term(s); namespaces policed: {}.",
-@@ -1484,6 +1478,34 @@ mod tests {
-         assert!(render("load", payload).contains("Loaded 3 triple(s)"));
-     }
- 
-+    #[test]
-+    fn vocab_check_lists_wrong_role_terms_apart_from_undeclared_ones() {
-+        let rendered = render(
-+            "vocab-check",
-+            json!({
-+                "conforms": false,
-+                "hallucinated_terms": ["http://example.org/o#Persn"],
-+                "wrong_role_terms": ["http://example.org/o#worksFor"],
-+                "checked_namespaces": ["http://example.org/o#"],
-+                "predicates_checked": 1,
-+                "types_checked": 2,
-+                "ontology_terms": 4
-+            }),
-+        );
-+        assert!(
-+            rendered
-+                .contains("1 term(s) the ontology does not declare:\n  http://example.org/o#Persn"),
-+            "got: {rendered}"
-+        );
-+        assert!(
-+            rendered.contains(
-+                "1 term(s) the ontology declares in the other role \
-+                 (a class used as a predicate, or a property used as a type):\n  http://example.org/o#worksFor"
-+            ),
-+            "got: {rendered}"
-+        );
++/// Convert a SHACL property path into the SPARQL algebra's path expression.
++///
++/// The mapping is structural, not textual: the resolver has already decided
++/// which path each node denotes, and rendering it back to a string only to
++/// have another parser read it again would be a second, weaker reading of the
++/// same thing. Sequence and alternative lists are left-folded in written
++/// order, which preserves the association SPARQL gives those operators.
++fn shacl_path_expression(path: &ShaclPath) -> PropertyPathExpression {
++    fn fold(
++        parts: &[ShaclPath],
++        combine: fn(
++            Box<PropertyPathExpression>,
++            Box<PropertyPathExpression>,
++        ) -> PropertyPathExpression,
++    ) -> PropertyPathExpression {
++        let mut iter = parts.iter();
++        let first = iter
++            .next()
++            .expect("the path resolver rejects an empty sequence or alternative list");
++        let mut acc = shacl_path_expression(first);
++        for part in iter {
++            acc = combine(Box::new(acc), Box::new(shacl_path_expression(part)));
++        }
++        acc
 +    }
 +
-     #[test]
-     fn both_spellings_of_a_batch_command_find_one_renderer() {
-         assert!(renderer_for("vocab_check").is_some());
-```
-
-**File**: `src/server.rs` (modified, +1/-1)
-```diff
-@@ -1554,7 +1554,7 @@ impl OpenOntologiesServer {
-             .unwrap_or_else(Self::err_json)
-     }
- 
--    #[tool(name = "onto_vocab_check", description = "Closed-world vocabulary check on a Turtle DATA graph: verify that every predicate and every rdf:type class used in the data is actually DECLARED in the loaded ontology. Catches hallucinated/undeclared terms — e.g. an LLM emitting `ies:hasDeparturePort` when the ontology only defines `ies:scheduledDeparturePort`. This is the gate open-world SHACL structurally CANNOT provide: SHACL silently ignores predicates it has no shape for, so a graph full of invented terms still reports conforms=true. Only IRIs whose namespace belongs to the ontology (plus any passed in `namespaces`) are policed; standard rdf/rdfs/owl/xsd/sh vocabulary and your instance-data IRIs are never flagged. A declared term used in a role its declaration does not give it (a class as a predicate, a property as an rdf:type object) is reported in wrong_role_terms. Returns {conforms, hallucinated_terms, wrong_role_terms, checked_namespaces}. Companion to `onto_shacl` (open-world structural validation of data) and `onto_shacl_check` (checks proposed SHACL shapes); run this on generated data to catch fabricated vocabulary before it enters the store.")]
-+    #[tool(name = "onto_vocab_check", description = "Closed-world vocabulary check on a Turtle DATA graph: verify that every predicate and every rdf:type class used in the data is actually DECLARED in the loaded ontology, and declared in that role (a class used as a predicate, or a property used as rdf:type, is reported under wrong_role_terms). Catches hallucinated/undeclared terms — e.g. an LLM emitting `ies:hasDeparturePort` when the ontology only defines `ies:scheduledDeparturePort`. This is the gate open-world SHACL structurally CANNOT provide: SHACL silently ignores predicates it has no shape for, so a graph full of invented terms still reports conforms=true. Only IRIs whose namespace belongs to the ontology (plus any passed in `namespaces`) are policed; standard rdf/rdfs/owl/xsd/sh vocabulary and your instance-data IRIs are never flagged. Returns {conforms, hallucinated_terms, checked_namespaces}. Companion to `onto_shacl` (open-world structural validation of data) and `onto_shacl_check` (checks proposed SHACL shapes); run this on generated data to catch fabricated vocabulary before it enters the store.")]
-     async fn onto_vocab_check(&self, Parameters(input): Parameters<OntoVocabCheckInput>) -> String {
-         let data = if input.inline.unwrap_or(false) {
-             input.data.clone()
-```
-
-**File**: `src/vocab_check.rs` (modified, +180/-114)
-```diff
-@@ -12,8 +12,12 @@
- //!
- //! `check_data_vocab` runs the complementary CLOSED-WORLD gate: every predicate
- //! and every `rdf:type` object in the data whose namespace belongs to the ontology
--//! must be *declared* in the ontology. Standard `rdf`/`rdfs`/`owl`/`xsd`/`sh`
--//! vocabulary and the caller's own instance-data IRIs are never policed.
-+//! must be *declared* in the ontology, and declared in the role it is used in: a
-+//! predicate must be declared as a property and an `rdf:type` object as a class.
-+//! An undeclared term is reported in `hallucinated_terms`; a declared term used in
-+//! the other role (a class as a predicate, a property as a type) in
-+//! `wrong_role_terms` (#432). Standard `rdf`/`rdfs`/`owl`/`xsd`/`sh` vocabulary and
-+//! the caller's own instance-data IRIs are never policed.
- //!
- //! This mirrors `shacl::check_shapes` (which checks that proposed SHACL references
- //! real terms) but points the same idea at generated data instead of shapes.
-@@ -35,13 +39,13 @@ const STD_NS: &[&str] = &[
- 
- #[derive(Serialize)]
- pub struct VocabReport {
--    /// True iff an ontology was present AND no hallucinated terms were found.
-+    /// True iff an ontology was present AND no hallucinated or wrong-role terms were found.
-     pub conforms: bool,
-     /// Terms used in the data, in a policed namespace, but not declared in the ontology.
-     pub hallucinated_terms: Vec<String>,
--    /// Declared terms used in a role their declaration does not give them: a class used
--    /// as a predicate, or a property used as the object of `rdf:type` (#432).
--    pub wrong_role_terms: Vec<WrongRole>,
-+    /// Terms the ontology declares, used in the other role: a class used as a
-+    /// predicate, or a property used as the object of `rdf:type` (#432).
-+    pub wrong_role_terms: Vec<String>,
-     /// The namespaces that were policed (ontology's own namespaces + any caller-supplied).
-     pub checked_namespaces: Vec<String>,
-     pub predicates_checked: usize,
-@@ -53,15 +57,6 @@ pub struct VocabReport {
-     pub warning: Option<String>,
- }
- 
--/// A declared term used in a role its declaration does not give it.
--#[derive(Serialize)]
--pub struct WrongRole {
--    pub term: String,
--    /// `property` (used as a predicate) or `class` (used as the object of `rdf:type`).
--    pub used_as: &'static str,
--    pub declared_as: &'static str,
--}
--
- /// Namespace of an IRI: everything up to and including the last `#` or `/`.
- fn ns_of(iri: &str) -> String {
-     match iri.rfind(['#', '/']) {
-@@ -102,25 +97,10 @@ fn select_iris(graph: &Arc<GraphStore>, query: &str, var: &str) -> anyhow::Resul
-     Ok(out)
- }
- 
--const CLASS_OR_PROP_FILTER: &str = r#"FILTER(
--    ?k = <http://www.w3.org/2002/07/owl#Class>
-- || ?k = <http://www.w3.org/2000/01/rdf-schema#Class>
-- || ?k = <http://www.w3.org/2002/07/owl#ObjectProperty>
-- || ?k = <http://www.w3.org/2002/07/owl#DatatypeProperty>
-- || ?k = <http://www.w3.org/2002/07/owl#AnnotationProperty>
-- || ?k = <http://www.w3.org/2002/07/owl#FunctionalProperty>
-- || ?k = <http://www.w3.org/2002/07/owl#InverseFunctionalProperty>
-- || ?k = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>)"#;
--
--// The same declarations as above, split by the role they give a term. A term with
--// declarations of both kinds (OWL 2 punning) fits either role.
- const CLASS_FILTER: &str = r#"FILTER(
-     ?k = <http://www.w3.org/2002/07/owl#Class>
-  || ?k = <http://www.w3.org/2000/01/rdf-schema#Class>)"#;
- 
--const CLASS_AXIOM_FILTER: &str =
--    r#"FILTER(?p = <http://www.w3.org/2000/01/rdf-schema#subClassOf>)"#;
--
- const PROPERTY_FILTER: &str = r#"FILTER(
-     ?k = <http://www.w3.org/2002/07/owl#ObjectProperty>
-  || ?k = <http://www.w3.org/2002/07/owl#DatatypeProperty>
-@@ -129,38 +109,37 @@ const PROPERTY_FILTER: &str = r#"FILTER(
-  || ?k = <http://www.w3.org/2002/07/owl#InverseFunctionalProperty>
-  || ?k = <http://www.w3.org/1999/02/22-rdf-syntax-ns#Property>)"#;
- 
-+/// A subject of `rdfs:subClassOf` is a class.
-+const CLASS_AXIOM_FILTER: &str =
-+    r#"FILTER(?p = <http://www.w3.org/2000/01/rdf-schema#subClassOf>)"#;
-+
-+/// A subject of `rdfs:domain`, `rdfs:range` or `rdfs:subPropertyOf` is a property.
- const PROPERTY_AXIOM_FILTER: &str = r#"FILTER(
-     ?p = <http://www.w3.org/2000/01/rdf-schema#domain>
-  || ?p = <http://www.w3.org/2000/01/rdf-schema#range>
-  || ?p = <http://www.w3.org/2000/01/rdf-schema#subPropertyOf>)"#;
- 
--/// IRIs typed with a kind `kind_filter` accepts, or the subject of an axiom `axiom_filter` accepts.
--fn declared_by(
--    graph: &Arc<GraphStore>,
--    kind_filter: &str,
-+/// Terms the ontology declares in one role: typed with one of `type_filter`'s
-+/// kinds, or the subject of one of `axiom_filter`'s axioms.
-+fn declared(
-+    onto: &Arc<GraphStore>,
-+    type_filter: &str,
-     axiom_filter: &str,
- ) -> anyhow::Result<BTreeSet<String>> {
--    let mut out: BTreeSet<String> = select_iris(
--        graph,
--        &format!("SELECT DISTINCT ?t WHERE {{ ?t a ?k . {kind_filter} }}"),
-+    l
-```
-
-**File**: `tests/api_error_json_test.rs` (modified, +9/-31)
-```diff
-@@ -11,11 +11,14 @@
- //! answered `null` with HTTP 200; the CLI printed the broken text and, for the
- //! commands that set their exit code from the `error` key, exited 0.
- 
-+mod common;
-+
-+use common::HttpServer;
- use serde_json::{Value, json};
- use std::io::{Read, Write};
- use std::net::{SocketAddr, TcpStream};
--use std::process::{Child, Command, Stdio};
--use std::time::{Duration, Instant};
-+use std::process::Command;
-+use std::time::Duration;
- 
- /// A SPARQL query whose parse error quotes `"` and `\` back to the caller.
- const BAD_QUERY: &str = r#"SELECT * WHERE { ?s ?p "\q" }"#;
-@@ -32,41 +35,16 @@ fn oo(dir: &tempfile::TempDir) -> Command {
-     cmd
- }
- 
--struct Server(Child);
--impl Drop for Server {
--    fn drop(&mut self) {
--        let _ = self.0.kill();
--        let _ = self.0.wait();
--    }
--}
--
--fn start_server(dir: &tempfile::TempDir) -> (Server, SocketAddr) {
-+fn start_server(dir: &tempfile::TempDir) -> (HttpServer, SocketAddr) {
-     let config = dir.path().join("config.toml");
-     std::fs::write(&config, "[storage]\nmode = 'memory'\n").unwrap();
--    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
--    let addr = listener.local_addr().unwrap();
--    drop(listener);
-     let mut cmd = oo(dir);
-     cmd.env("OPEN_ONTOLOGIES_STORAGE_MODE", "memory")
-         .arg("serve-http")
-         .arg("--config")
--        .arg(&config)
--        .args(["--host", "127.0.0.1", "--port", &addr.port().to_string()])
--        .stdout(Stdio::null())
--        .stderr(Stdio::null());
--    let mut server = Server(cmd.spawn().unwrap());
--    let deadline = Instant::now() + Duration::from_secs(30);
--    loop {
--        assert!(
--            server.0.try_wait().unwrap().is_none(),
--            "HTTP server exited before binding"
--        );
--        if TcpStream::connect(addr).is_ok() {
--            break;
--        }
--        assert!(Instant::now() < deadline, "HTTP server did not bind");
--        std::thread::sleep(Duration::from_millis(20));
--    }
-+        .arg(&config);
-+    let server = common::spawn_serve_http(cmd);
-+    let addr = server.addr;
-     (server, addr)
- }
- 
-```
-
-**File**: `tests/common/mod.rs` (modified, +95/-0)
-```diff
-@@ -72,3 +72,98 @@ pub fn exec_gate() -> std::sync::MutexGuard<'static, ()> {
-     static GATE: std::sync::Mutex<()> = std::sync::Mutex::new(());
-     GATE.lock().unwrap_or_else(|e| e.into_inner())
- }
-+
-+/// A `serve-http` child a test owns. Dropping it kills and reaps the process.
-+#[allow(dead_code)]
-+pub struct HttpServer {
-+    pub child: std::process::Child,
-+    pub addr: std::net::SocketAddr,
-+}
-+
-+impl Drop for HttpServer {
-+    fn drop(&mut self) {
-+        let _ = self.child.kill();
-+        let _ = self.child.wait();
++    match path {
++        ShaclPath::Predicate(iri) => {
++            PropertyPathExpression::NamedNode(NamedNode::new_unchecked(iri.clone()))
++        }
++        ShaclPath::Inverse(inner) => {
++            PropertyPathExpression::Reverse(Box::new(shacl_path_expression(inner)))
++        }
++        ShaclPath::Sequence(parts) => fold(parts, PropertyPathExpression::Sequence),
++        ShaclPath::Alternative(parts) => fold(parts, PropertyPathExpression::Alternative),
++        ShaclPath::ZeroOrMore(inner) => {
++            PropertyPathExpression::ZeroOrMore(Box::new(shacl_path_expression(inner)))
++        }
++        ShaclPath::OneOrMore(inner) => {
++            PropertyPathExpression::OneOrMore(Box::new(shacl_path_expression(inner)))
++        }
++        ShaclPath::ZeroOrOne(inner) => {
++            PropertyPathExpression::ZeroOrOne(Box::new(shacl_path_expression(inner)))
++        }
 +    }
 +}
 +
-+/// Start `cmd`, an `open-ontologies serve-http` command without `--host` or
-+/// `--port`, on a port the server picks itself, and return once the server
-+/// has said which port it bound.
-+///
-+/// Confirmed from a CI log on 23 November 2026 (main, 1ba7ecf8). Two tests in
-+/// `api_error_json_test` failed together with `ConnectionRefused` on their
-+/// first request, right after the readiness check had connected to the same
-+/// address.
-+///
-+/// The tests used to reserve a port by binding a listener to port 0, dropping
-+/// it, passing the number to `serve-http`, and polling with
-+/// `TcpStream::connect` until a connection succeeded. A successful connect only
-+/// shows that *something* is listening there. If a sibling test forks while
-+/// the reservation listener is open, the child inherits the listening socket
-+/// and keeps it until its own exec. The poll connects to that copy, reports the
-+/// server ready, and the first real request is refused: the copy has closed
-+/// and the server has not bound yet, or could not bind because the copy still
-+/// held the port. It is the fork-inheritance race behind `exec_gate` above,
-+/// reached through a socket instead of a file.
-+///
-+/// Here no test process holds the port at any point, so no child can inherit
-+/// it, and the address comes from the server's own startup line rather than
-+/// from a probe that anything can answer.
-+#[allow(dead_code)]
-+pub fn spawn_serve_http(mut cmd: std::process::Command) -> HttpServer {
-+    use std::io::BufRead;
-+    use std::sync::mpsc::RecvTimeoutError;
-+    use std::time::{Duration, Instant};
-+
-+    const READY: &str = "listening on http://";
-+    cmd.args(["--host", "127.0.0.1", "--port", "0"])
-+        .stdout(std::process::Stdio::null())
-+        .stderr(std::process::Stdio::piped());
-+    let mut child = cmd.spawn().unwrap();
-+    let stderr = child.stderr.take().unwrap();
-+    let mut server = HttpServer {
-+        child,
-+        addr: std::net::SocketAddr::from(([127, 0, 0, 1], 0)),
-+    };
-+    let (tx, rx) = std::sync::mpsc::channel();
-+    std::thread::spawn(move || {
-+        // Ok(address), or Err(everything printed) if stderr closes first.
-+        let mut seen = Vec::new();
-+        let mut tx = Some(tx);
-+        // Keep draining after the address line: a server whose stderr pipe
-+        // fills up blocks, and one whose pipe is closed panics on its next
-+        // log line.
-+        for line in std::io::BufReader::new(stderr).lines() {
-+            let Ok(line) = line else { break };
-+            if let Some(rest) = line.split(READY).nth(1)
-+                && let Some(tx) = tx.take()
-+            {
-+                let _ = tx.send(Ok(rest.trim_end_matches("/mcp").to_string()));
-+            } else if tx.is_some() {
-+                seen.push(line);
-+            }
-+        }
-+        if let Some(tx) = tx {
-+            let _ = tx.send(Err(seen.join("\n")));
-+        }
-+    });
-+    let deadline = Instant::now() + Duration::from_secs(30);
-+    loop {
-+        match rx.recv_timeout(Duration::from_millis(50)) {
-+            Ok(Ok(addr)) => {
-+                server.addr = addr.parse().unwrap_or_else(|e| {
-+                    panic!("serve-http reported an address that does not parse ({e}): {addr}")
-+                });
-+                return server;
-+            }
-+            Ok(Err(stderr)) => panic!("serve-http exited before it bound:\n{stderr}"),
-+            Err(RecvTimeoutError::Disconnected) => panic!("serve-http stderr reader died"),
-+            Err(RecvTimeoutError::Timeout) => {}
-+        }
-+        assert!(
-+            Instant::now() < deadline,
-+            "serve-http did not report a bound address within 30 s"
-+        );
-+    }
-+}
-```
-
----
-
-### Incident Patch 2: `1ef576d1` (2026-11-24)
-**Commit Message**: Merge pull request #433 from AyhamJo7/fix/432-vocab-check-wrong-role
-
-fix(vocab-check): report declared terms used in the wrong role
-
-**File**: `CHANGELOG.md` (modified, +4/-1)
-```diff
-@@ -228,7 +228,10 @@ All notable changes to Open Ontologies are documented here.
-   `rdfs:domain`, `rdfs:range` and `rdfs:subPropertyOf`), and a declared term used
-   in the other role is reported under a new `wrong_role_terms` field and fails
-   the check. Undeclared terms stay in `hallucinated_terms`, so the two cases
--  remain distinguishable. A term declared in both roles is accepted in both.
-+  remain distinguishable. A term declared in both roles is accepted in both. The
-+  Python `vocab_check` in `open-ontologies-lite` runs the same check and lists
-+  each such term under `wrong_role_terms` with the role it was used in and the
-+  role it was declared in.
- 
- - **`reason --certificate` writes the same `derivations.tsv` on every run over
-   the same store** (#427). The conclusions were always the same set, but the
-```
-
-**File**: `python/src/open_ontologies_lite/vocab_check.py` (modified, +47/-1)
-```diff
-@@ -59,6 +59,26 @@
-  || ?p = <{RDFS}subPropertyOf>)"""
- 
- 
-+# Which role a declaration gives a term. A class used as a predicate, or a property
-+# used as the object of `rdf:type`, is declared but not in that role (#432). A term
-+# declared as both (OWL 2 punning) fits either role.
-+_CLASS_KINDS = (f"{OWL}Class", f"{RDFS}Class")
-+_CLASS_AXIOMS = (f"{RDFS}subClassOf",)
-+_PROPERTY_KINDS = (
-+    f"{OWL}ObjectProperty",
-+    f"{OWL}DatatypeProperty",
-+    f"{OWL}AnnotationProperty",
-+    f"{OWL}FunctionalProperty",
-+    f"{OWL}InverseFunctionalProperty",
-+    f"{RDF}Property",
-+)
-+_PROPERTY_AXIOMS = (f"{RDFS}domain", f"{RDFS}range", f"{RDFS}subPropertyOf")
-+
-+
-+def _in(var: str, iris: tuple[str, ...]) -> str:
-+    return "FILTER(" + " || ".join(f"?{var} = <{iri}>" for iri in iris) + ")"
-+
-+
- def _namespace_of(iri: str) -> str:
-     """Everything up to and including the last `#` or `/`."""
-     cut = max(iri.rfind("#"), iri.rfind("/"))
-@@ -108,13 +128,25 @@ def vocab_check(
-         onto_store, f"SELECT DISTINCT ?t WHERE {{ ?t ?p ?o . {_DEFINING_AXIOM} }}", "t"
-     )
- 
-+    classes = _iris(
-+        onto_store, f"SELECT DISTINCT ?t WHERE {{ ?t a ?k . {_in('k', _CLASS_KINDS)} }}", "t"
-+    ) | _iris(
-+        onto_store, f"SELECT DISTINCT ?t WHERE {{ ?t ?p ?o . {_in('p', _CLASS_AXIOMS)} }}", "t"
++/// Whether a triple pattern has the SHACL `PATH` variable as its predicate.
++fn is_path_predicate(triple: &TriplePattern) -> bool {
++    matches!(
++        &triple.predicate,
++        NamedNodePattern::Variable(variable) if variable.as_str() == "PATH"
 +    )
-+    properties = _iris(
-+        onto_store, f"SELECT DISTINCT ?t WHERE {{ ?t a ?k . {_in('k', _PROPERTY_KINDS)} }}", "t"
-+    ) | _iris(
-+        onto_store, f"SELECT DISTINCT ?t WHERE {{ ?t ?p ?o . {_in('p', _PROPERTY_AXIOMS)} }}", "t"
-+    )
-+
-     extra = list(extra_namespaces or [])
- 
-     # A closed-world check with nothing to close over must never silently pass.
-     if not declared and not extra:
-         return {
-             "conforms": False,
-             "undeclared_terms": [],
-+            "wrong_role_terms": [],
-             "checked_namespaces": [],
-             "predicates_checked": 0,
-             "types_checked": 0,
-@@ -138,9 +170,23 @@ def vocab_check(
-         if _namespace_of(iri) in policed and iri not in declared
-     )
- 
-+    wrong_role = sorted(
-+        (
-+            {"term": iri, "used_as": used_as, "declared_as": declared_as}
-+            for used, used_as, fits, declared_as in (
-+                (predicates, "property", properties, "class"),
-+                (types, "class", classes, "property"),
-+            )
-+            for iri in used
-+            if _namespace_of(iri) in policed and iri in declared and iri not in fits
-+        ),
-+        key=lambda entry: (entry["term"], entry["used_as"]),
-+    )
-+
-     return {
--        "conforms": not undeclared,
-+        "conforms": not undeclared and not wrong_role,
-         "undeclared_terms": undeclared,
-+        "wrong_role_terms": wrong_role,
-         "checked_namespaces": sorted(policed),
-         "predicates_checked": len(predicates),
-         "types_checked": len(types),
-```
-
-**File**: `python/tests/test_vocab_check.py` (modified, +52/-0)
-```diff
-@@ -119,3 +119,55 @@ def test_a_term_carrying_only_a_domain_axiom_counts_as_declared():
-     report = vocab_check(ontology, data)
- 
-     assert report["conforms"] is True
-+
-+
-+def test_a_declared_term_in_the_wrong_role_is_flagged():
-+    """#432: a class used as a predicate, or a property used as a type, is declared
-+    but not in the role it is used in."""
-+    data = """
-+    @prefix ex: <http://example.org/onto#> .
-+    <http://example.org/instances/s1> a ex:hasName .
-+    <http://example.org/instances/s2> ex:Person <http://example.org/instances/x> .
-+    """
-+    report = vocab_check(ONTOLOGY, data)
-+
-+    assert report["conforms"] is False
-+    assert report["undeclared_terms"] == []
-+    assert report["wrong_role_terms"] == [
-+        {"term": "http://example.org/onto#Person", "used_as": "property", "declared_as": "class"},
-+        {"term": "http://example.org/onto#hasName", "used_as": "class", "declared_as": "property"},
-+    ]
-+
-+
-+def test_a_punned_term_may_be_used_in_either_role():
-+    ontology = """
-+    @prefix owl: <http://www.w3.org/2002/07/owl#> .
-+    @prefix ex:  <http://example.org/onto#> .
-+    ex:Tag a owl:Class , owl:AnnotationProperty .
-+    """
-+    data = """
-+    @prefix ex: <http://example.org/onto#> .
-+    <http://example.org/instances/a> a ex:Tag ; ex:Tag "x" .
-+    """
-+    report = vocab_check(ontology, data)
-+
-+    assert report["conforms"] is True, report["wrong_role_terms"]
-+
-+
-+def test_a_standard_term_the_ontology_declares_is_not_policed_for_its_role():
-+    """The standard vocabularies stay unpoliced in the role check too, as in the
-+    Rust engine: declaring `skos:Concept` a class does not bring SKOS under the
-+    closed world, so using it as a predicate is not reported."""
-+    ontology = ONTOLOGY + """
-+    @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-+    skos:Concept a owl:Class .
-+    """
-+    data = """
-+    @prefix ex:   <http://example.org/onto#> .
-+    @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-+    <http://example.org/instances/ada> a ex:Person ; skos:Concept "Ada" .
-+    """
-+    report = vocab_check(ontology, data)
-+
-+    assert report["wrong_role_terms"] == []
-+    assert report["conforms"] is True
-```
-
----
-
-### Incident Patch 3: `ec023280` (2026-11-24)
-**Commit Message**: Merge pull request #438 from fabio-rovai/fix/serve-http-test-port-race
-
-The HTTP tests let serve-http pick its own port, so a sibling's fork can no longer answer for it
-
-**File**: `CHANGELOG.md` (modified, +13/-0)
-```diff
-@@ -192,6 +192,19 @@ All notable changes to Open Ontologies are documented here.
- 
- ### Fixed
- 
-+- **`serve-http --port 0` reports the port it bound, and the HTTP tests no
-+  longer race a sibling test's fork for their port.** The startup line printed
-+  the port asked for, so with `--port 0` it said `:0`. It now prints the port
-+  the OS picked. `api_error_json_test` and `query_human_output_test` reserved a
-+  port by binding and dropping a listener, then polled with a TCP connect. A
-+  sibling test that forked while the reservation was open passed the listening
-+  socket to its child, the poll connected to that copy, and the first request
-+  was refused or reset, or the server could not bind at all. Main failed this
-+  way once on CI (1ba7ecf8) and 42 times in 2,000 runs on Linux. Both tests now
-+  start `serve-http --port 0` through `tests/common::spawn_serve_http`, which
-+  reads the address from the server's own startup line: 2,000 of 2,000 runs
-+  pass.
-+
- - **No label on the front-page figure sits on a node, an arrow or the panel
-   border** (#436). Labels in `docs/assets/knowledge-graph.py` were checked
-   against other labels only, so the unasked-question badge ran through a row of
-```
-
-**File**: `src/main.rs` (modified, +5/-0)
-```diff
-@@ -2739,6 +2739,11 @@ async fn async_main() -> anyhow::Result<()> {
-             let router = router.layer(tower_http::cors::CorsLayer::permissive());
-             let addr = format!("{host}:{port}");
-             let listener = tokio::net::TcpListener::bind(&addr).await?;
-+            // Print the port actually bound, not the one asked for: with
-+            // `--port 0` the OS picks a free port, and this line is the only
-+            // way the caller learns it. The integration tests start servers
-+            // that way (tests/common/mod.rs, `spawn_serve_http`).
-+            let addr = format!("{host}:{}", listener.local_addr()?.port());
-             eprintln!("Open Ontologies MCP server listening on http://{addr}/mcp");
-             if token.is_some() {
-                 eprintln!("  Authentication: bearer token required");
-```
-
-**File**: `tests/api_error_json_test.rs` (modified, +9/-31)
-```diff
-@@ -11,11 +11,14 @@
- //! answered `null` with HTTP 200; the CLI printed the broken text and, for the
- //! commands that set their exit code from the `error` key, exited 0.
- 
-+mod common;
-+
-+use common::HttpServer;
- use serde_json::{Value, json};
- use std::io::{Read, Write};
- use std::net::{SocketAddr, TcpStream};
--use std::process::{Child, Command, Stdio};
--use std::time::{Duration, Instant};
-+use std::process::Command;
-+use std::time::Duration;
- 
- /// A SPARQL query whose parse error quotes `"` and `\` back to the caller.
- const BAD_QUERY: &str = r#"SELECT * WHERE { ?s ?p "\q" }"#;
-@@ -32,41 +35,16 @@ fn oo(dir: &tempfile::TempDir) -> Command {
-     cmd
- }
- 
--struct Server(Child);
--impl Drop for Server {
--    fn drop(&mut self) {
--        let _ = self.0.kill();
--        let _ = self.0.wait();
--    }
--}
--
--fn start_server(dir: &tempfile::TempDir) -> (Server, SocketAddr) {
-+fn start_server(dir: &tempfile::TempDir) -> (HttpServer, SocketAddr) {
-     let config = dir.path().join("config.toml");
-     std::fs::write(&config, "[storage]\nmode = 'memory'\n").unwrap();
--    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
--    let addr = listener.local_addr().unwrap();
--    drop(listener);
-     let mut cmd = oo(dir);
-     cmd.env("OPEN_ONTOLOGIES_STORAGE_MODE", "memory")
-         .arg("serve-http")
-         .arg("--config")
--        .arg(&config)
--        .args(["--host", "127.0.0.1", "--port", &addr.port().to_string()])
--        .stdout(Stdio::null())
--        .stderr(Stdio::null());
--    let mut server = Server(cmd.spawn().unwrap());
--    let deadline = Instant::now() + Duration::from_secs(30);
--    loop {
--        assert!(
--            server.0.try_wait().unwrap().is_none(),
--            "HTTP server exited before binding"
--        );
--        if TcpStream::connect(addr).is_ok() {
--            break;
--        }
--        assert!(Instant::now() < deadline, "HTTP server did not bind");
--        std::thread::sleep(Duration::from_millis(20));
--    }
-+        .arg(&config);
-+    let server = common::spawn_serve_http(cmd);
-+    let addr = server.addr;
-     (server, addr)
- }
- 
-```
-
-**File**: `tests/common/mod.rs` (modified, +95/-0)
-```diff
-@@ -72,3 +72,98 @@ pub fn exec_gate() -> std::sync::MutexGuard<'static, ()> {
-     static GATE: std::sync::Mutex<()> = std::sync::Mutex::new(());
-     GATE.lock().unwrap_or_else(|e| e.into_inner())
- }
-+
-+/// A `serve-http` child a test owns. Dropping it kills and reaps the process.
-+#[allow(dead_code)]
-+pub struct HttpServer {
-+    pub child: std::process::Child,
-+    pub addr: std::net::SocketAddr,
 +}
 +
-+impl Drop for HttpServer {
-+    fn drop(&mut self) {
-+        let _ = self.child.kill();
-+        let _ = self.child.wait();
-+    }
-+}
-+
-+/// Start `cmd`, an `open-ontologies serve-http` command without `--host` or
-+/// `--port`, on a port the server picks itself, and return once the server
-+/// has said which port it bound.
-+///
-+/// Confirmed from a CI log on 23 November 2026 (main, 1ba7ecf8). Two tests in
-+/// `api_error_json_test` failed together with `ConnectionRefused` on their
-+/// first request, right after the readiness check had connected to the same
-+/// address.
-+///
-+/// The tests used to reserve a port by binding a listener to port 0, dropping
-+/// it, passing the number to `serve-http`, and polling with
-+/// `TcpStream::connect` until a connection succeeded. A successful connect only
-+/// shows that *something* is listening there. If a sibling test forks while
-+/// the reservation listener is open, the child inherits the listening socket
-+/// and keeps it until its own exec. The poll connects to that copy, reports the
-+/// server ready, and the first real request is refused: the copy has closed
-+/// and the server has not bound yet, or could not bind because the copy still
-+/// held the port. It is the fork-inheritance race behind `exec_gate` above,
-+/// reached through a socket instead of a file.
-+///
-+/// Here no test process holds the port at any point, so no child can inherit
-+/// it, and the address comes from the server's own startup line rather than
-+/// from a probe that anything can answer.
-+#[allow(dead_code)]
-+pub fn spawn_serve_http(mut cmd: std::process::Command) -> HttpServer {
-+    use std::io::BufRead;
-+    use std::sync::mpsc::RecvTimeoutError;
-+    use std::time::{Duration, Instant};
-+
-+    const READY: &str = "listening on http://";
-+    cmd.args(["--host", "127.0.0.1", "--port", "0"])
-+        .stdout(std::process::Stdio::null())
-+        .stderr(std::process::Stdio::piped());
-+    let mut child = cmd.spawn().unwrap();
-+    let stderr = child.stderr.take().unwrap();
-+    let mut server = HttpServer {
-+        child,
-+        addr: std::net::SocketAddr::from(([127, 0, 0, 1], 0)),
-+    };
-+    let (tx, rx) = std::sync::mpsc::channel();
-+    std::thread::spawn(move || {
-+        // Ok(address), or Err(everything printed) if stderr closes first.
-+        let mut seen = Vec::new();
-+        let mut tx = Some(tx);
-+        // Keep draining after the address line: a server whose stderr pipe
-+        // fills up blocks, and one whose pipe is closed panics on its next
-+        // log line.
-+        for line in std::io::BufReader::new(stderr).lines() {
-+            let Ok(line) = line else { break };
-+            if let Some(rest) = line.split(READY).nth(1)
-+                && let Some(tx) = tx.take()
-+            {
-+                let _ = tx.send(Ok(rest.trim_end_matches("/mcp").to_string()));
-+            } else if tx.is_some() {
-+                seen.push(line);
-+            }
-+        }
-+        if let Some(tx) = tx {
-+            let _ = tx.send(Err(seen.join("\n")));
-+        }
-+    });
-+    let deadline = Instant::now() + Duration::from_secs(30);
-+    loop {
-+        match rx.recv_timeout(Duration::from_millis(50)) {
-+            Ok(Ok(addr)) => {
-+                server.addr = addr.parse().unwrap_or_else(|e| {
-+                    panic!("serve-http reported an address that does not parse ({e}): {addr}")
-+                });
-+                return server;
-+            }
-+            Ok(Err(stderr)) => panic!("serve-http exited before it bound:\n{stderr}"),
-+            Err(RecvTimeoutError::Disconnected) => panic!("serve-http stderr reader died"),
-+            Err(RecvTimeoutError::Timeout) => {}
-+        }
-+        assert!(
-+            Instant::now() < deadline,
-+            "serve-http did not report a bound address within 30 s"
-+        );
-+    }
-+}
++/// One triple of a basic graph pattern as a pattern on its own, with a
++/// predicate-position `PATH` turned into the shape's property path.
++fn pattern_for_triple(triple: TriplePattern, path: &PropertyPathExpression) -> Gra
 ```
 
-**File**: `tests/query_human_output_test.rs` (modified, +7/-30)
+**File**: `tests/shacl_test.rs` (modified, +551/-7)
 ```diff
-@@ -3,9 +3,11 @@
+@@ -1539,13 +1539,14 @@ fn test_shacl_path_list_head_with_repeated_form_is_refused() {
  
- //! Native SELECT rows must reach the human renderer on local and proxy paths.
+ // --- SHACL 4.5.3/4.5.4/4.7.1 sh:lessThan, sh:lessThanOrEquals and sh:node ----
+ //
+-// All three are value-node constraints: SHACL pairs each result with the value
+-// node that failed (`sh:value`), and emits one result per (focus node, value
+-// node) pair. The engine's queries bound the value all along and the report
+-// dropped it, so a consumer had to re-query the store for the offending node;
+-// and `sh:lessThan` wrapped an errored comparison so loosely that a pair which
+-// cannot be ordered (a string against an integer) went unreported and the shape
+-// came back clean.
++// All three pair each result with the value node that failed (`sh:value`). A
++// `sh:node` result stays one per (focus node, value node) pair, while
++// `sh:lessThan` and `sh:lessThanOrEquals` report one per failing (value node,
++// comparison value) pair. The engine's queries bound the value all along and
++// the report dropped it, so a consumer had to re-query the store for the
++// offending node; and `sh:lessThan` wrapped an errored comparison so loosely
++// that a pair which cannot be ordered (a string against an integer) went
++// unreported and the shape came back clean.
  
-+mod common;
-+
- use open_ontologies::{graph::GraphStore, output};
- use serde_json::{Value, json};
--use std::process::{Child, Command, Output, Stdio};
-+use std::process::{Command, Output, Stdio};
- use std::time::{Duration, Instant};
- 
- const DATA: &str = r#"
-@@ -209,47 +211,22 @@ fn built_cli_local_select_uses_human_table_and_preserves_json_precedence() {
-     check_cli_queries(&dir, "local", true);
- }
- 
--struct Server(Child);
--impl Drop for Server {
--    fn drop(&mut self) {
--        let _ = self.0.kill();
--        let _ = self.0.wait();
--    }
--}
--
  #[test]
- fn built_cli_proxy_select_uses_real_http_store_and_human_dispatch() {
-     let dir = tempfile::tempdir().unwrap();
-     let config = dir.path().join("config.toml");
-     std::fs::write(&config, "[storage]\nmode = 'memory'\n").unwrap();
--    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
--    let addr = listener.local_addr().unwrap();
--    drop(listener);
-     let mut cmd = oo(&dir);
-     cmd.env("OPEN_ONTOLOGIES_STORAGE_MODE", "memory")
-         .arg("serve-http")
-         .arg("--config")
--        .arg(&config)
--        .args(["--host", "127.0.0.1", "--port", &addr.port().to_string()])
--        .stdout(Stdio::null())
--        .stderr(Stdio::null());
--    let mut server = Server(cmd.spawn().unwrap());
--    let deadline = Instant::now() + Duration::from_secs(10);
--    loop {
--        assert!(
--            server.0.try_wait().unwrap().is_none(),
--            "HTTP server exited before binding"
--        );
--        if std::net::TcpStream::connect(addr).is_ok() {
--            break;
--        }
--        assert!(Instant::now() < deadline, "HTTP server did not bind");
--        std::thread::sleep(Duration::from_millis(20));
--    }
-+        .arg(&config);
-+    let server = common::spawn_serve_http(cmd);
-+    let addr = server.addr;
-     // Advertise this owned, real serve-http child through the public daemon
-     // record. It remains attached to the test so every exit reaps it.
-     let info = open_ontologies::daemon::DaemonInfo {
--        pid: server.0.id(),
-+        pid: server.child.id(),
-         url: format!("http://{addr}"),
-         token: None,
-     };
+ fn test_shacl_node_constraint_reports_the_failing_value_node() {
+@@ -1968,3 +1969,546 @@ fn test_shacl_sparql_dollar_path_substitutes_a_compound_path() {
+     );
+     assert_eq!(violations[0]["value"], "\"wrong\"", "{violations:?}");
+ }
++
++#[test]
++fn test_shacl_sparql_dollar_path_is_not_substituted_inside_a_triple_quoted_literal() {
++    // A SPARQL long string literal opens with three quotes, not with an empty
++    // short literal followed by more text. Read the latter way, the `$PATH`
++    // inside it was substituted, which changed what the FILTER asked and turned
++    // a violation the shape must report into `conforms: true` with none.
++    let store = Arc::new(GraphStore::new());
++    store
++        .load_turtle(
++            r#"
++            @prefix ex: <http://example.org/> .
++            ex:a ex:p 1 .
++            "#,
++            None,
++        )
++        .unwrap();
++    let shapes = r#"
++        @prefix sh: <http://www.w3.org/ns/shacl#> .
++        @prefix ex: <http://example.org/> .
++        ex:S a sh:PropertyShape ;
++            sh:path ex:p ;
++            sh:targetNode ex:a ;
++            sh:sparql [ sh:select """
++                SELECT $this ?value
++                WHERE {
++                    $this $PATH ?value .
++                    FILTER(CONTAINS(\"\"\"a\" $PATH \"b\"\"\", \"$PATH\"))
++                }""" ] .
++    "#;
++    let result = ShaclValidator::validate(&store, shapes).unwrap();
++    let parsed: serde_json::Value = serde_json::from_str(&result).unwrap();
++    assert_eq!(parsed["conforms"], false, "{parsed}");
++    assert_eq!(
++        parsed["violation_count"], 1,
++        "SHACL-SPARQL 5.3 substitutes PATH in the pattern and leaves a long string literal's text alone: {parsed}"
++    );
++    let violations = parsed["violations"].as_array().unwrap();
++    assert_eq!(violations.len(), 1, "{violations:?}");
++    assert_eq!(
++        violations[0]["value"], "\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>",
++        "{violations:?}"
++    );
++}
++
++#[test]
++fn test_shacl_sparql_dollar_path_is_substituted_after_a_less_than_operator() {
++    // `0<.5` is a comparison, not the start of an IRIREF. Read as an IRI, the
++    // scanner looked for a `>` to the end of the query, so the later `$PATH`
++    // was never substituted and the pattern matched EVERY predicate of the
++    // focus node, reporting a value from an unrelated one.
++    let store = Arc::new(GraphStore::new());
++    store
++        .load_turtle(
++            r#"
++            @prefix ex: <http://example.org/> .
++            ex:a ex:p 1 ; ex:q 2 .
++            "#,
++            None,
++        )
++        .unwrap();
++    let shapes = r#"
++        @prefix sh: <http://www.w3.org/ns/shacl#> .
++        @prefix ex: <http://example.org/> .
++        ex:S a sh:PropertyShape ;
++            sh:path ex:p ;
++            sh:targetNode ex:a ;
++            sh:sparql [ sh:select """
++                SELECT $this ?value
++                WHERE { FILTER(0<.5) $this $PATH ?value . }""" ] .
++    "#;
++    let result = ShaclValidator::validate(&store, shapes).unwrap();
++    let parsed: serde_json::Value = serde_json::from_str(&result).unwrap();
++    assert_eq!(parsed["conforms"], false, "{parsed}");
++    assert_eq!(
++        parsed["violation_count"], 1,
++        "SHACL-SPARQL 5.3 substitutes PATH in the pattern, so only ex:p is read: {parsed}"
++    );
++    let violations = parsed["violations"].as_array().unwrap();
++    assert_eq!(
++        violations.len(),
++        1,
++        "the unrelated ex:q value must not be reported: {violations:?}"
++    );
++    assert_eq!(
++        violations[0]["value"], "\"1\"^^<http://www.w3.org/2001/XMLSchema#integer>",
++        "{violations:?}"
++    );
++}
++
++#[test]
++fn t
+```
+
+---
+
+### Incident Patch 2: `617a117a` (2026-12-01)
+**Commit Message**: CI runs the Studio's vitest suite
+
+The studio job type-checked and stopped, so the 102 vitest cases under
+studio/src/**/__tests__ (graph model, live source, legends, replay) ran
+only on a developer's machine and a Studio change could break them while
+CI stayed green. The job now runs npx vitest run after tsc. The job name
+is unchanged, and it is not a required check.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.github/workflows/ci.yml` (modified, +5/-0)
+```diff
+@@ -625,6 +625,11 @@ jobs:
+       - name: Type-check
+         working-directory: studio
+         run: npx tsc --noEmit
++      # The vitest suite (studio/src/**/__tests__) ran only on a developer's
++      # machine, so a Studio change could break it and stay green here.
++      - name: Unit tests
++        working-directory: studio
++        run: npx vitest run
+ 
+   # The Lean certificate layer. `lean/` holds a checker for the reasoner's
+   # derivation certificates with a machine-checked soundness proof. Building
+```
+
+---
+
+### Incident Patch 3: `92c34608` (2026-11-23)
+**Commit Message**: fix(shacl): substitute $PATH in sh:sparql queries per SHACL-SPARQL 5.3
+
+SHACL-SPARQL 5.3 says that, for a property shape, the variable PATH is
+substituted before execution with a SPARQL surface syntax string of the
+shape's `sh:path`. PATH is substituted rather than pre-bound; 5.3.1
+pre-binds `this`, `shapesGraph` and `currentShape` and does not include
+PATH. Neither happened here: only `$this` was replaced, so `$PATH`
+reached Oxigraph as an ordinary SPARQL variable and
+
+    $this $PATH ?value .
+
+matched every predicate of the focus node, `rdf:type` included. The
+constraint then produced results from triples its author never named — a
+fully bound wrong answer, not a refusal.
+
+Add `substitute_path`, a scanner that replaces `$PATH`/`?PATH` outside
+IRIs, comments and ordinary string literals (triple-quoted literals are a
+documented limitation, not handled here), and call it on the query text
+when the shape has an `sh:path`. The parentheses keep a compound path from
+re-associating with the surrounding pattern.
+
+Clears sparql/property/sparql-001 on the full-tuple column of the vendored
+W3C SHACL suite, and moves it from FAIL to PASS on the gated column. Eleven
+gated FAILs remain in that 
+
+**File**: `src/shacl.rs` (modified, +106/-1)
+```diff
+@@ -2223,7 +2223,17 @@ impl ShaclValidator {
+                 // shapes graph declares. An author prologue of its own is
+                 // legal after those: the grammar allows any number of
+                 // PREFIX and BASE declarations in any order.
+-                let query = format!("{prefix_block}{select_raw}");
++                // SHACL-SPARQL 6.3: `$PATH` is substituted rather than
++                // pre-bound, so the text the engine runs is the author's query
++                // with the shape's path written where `$PATH` stood. Only a
++                // property shape gets the substitution, because only a
++                // property shape has an `sh:path` to substitute; a node
++                // shape's query runs as written.
++                let select_substituted = match shape_path.as_ref() {
++                    Some(p) => substitute_path(&select_raw, &p.sparql()),
++                    None => select_raw.clone(),
++                };
++                let query = format!("{prefix_block}{select_substituted}");
+                 if let Some(construct) = prebinding_violation(&select_raw, "this") {
+                     skipped.push(serde_json::json!({
+                         "shape": strip_angle_brackets(&shape_iri),
+@@ -3730,6 +3740,101 @@ fn prebinding_violation(query: &str, var: &str) -> Option<String> {
+     None
+ }
+ 
++/// Replace the variable `PATH` in a SHACL-SPARQL query with the shape's path.
++///
++/// SHACL-SPARQL 6.3: for a SELECT-based validator on a property shape, "prior
++/// to execution substitute the variable PATH where it appears in the predicate
++/// position of a triple pattern with a valid SPARQL surface syntax string of
++/// the SHACL property path specified via sh:path at the property shape."
++/// `$PATH` is the one SHACL variable that is SUBSTITUTED rather than
++/// pre-bound (SHACL-SPARQL 5.1), so there is no term to bind it to and the
++/// query text is what changes.
++///
++/// Left as written, `$PATH` is an ordinary SPARQL variable and `$this $PATH
++/// ?value` is a pattern whose predicate is a variable: it matches EVERY
++/// predicate of the focus node. That is neither a refusal nor an empty result
++/// but a fully bound wrong one, which is why the pre-binding checks cannot
++/// catch it — nothing about the query is malformed.
++///
++/// Two details matter for text surgery. The substitute is parenthesised, so a
++/// sequence or an alternative cannot re-associate with the pattern around it.
++/// And the scan skips string literals, IRIs and comments, the way
++/// [`prebinding_violation`] does: `?PATH` inside a message literal is text,
++/// not a variable, and splicing a path into one would corrupt the message
++/// instead of the pattern.
++fn substitute_path(query: &str, path: &str) -> String {
++    const NAME: [char; 4] = ['P', 'A', 'T', 'H'];
++    let chars: Vec<char> = query.chars().collect();
++    let mut out = String::with_capacity(query.len());
++    let mut i = 0;
++    while i < chars.len() {
++        match chars[i] {
++            quote @ ('"' | '\'') => {
++                out.push(quote);
++                i += 1;
++                while i < chars.len() {
++                    let c = chars[i];
++                    out.push(c);
++                    i += 1;
++                    if c == '\\' {
++                        if let Some(escaped) = chars.get(i) {
++                            out.push(*escaped);
++                            i += 1;
++                        }
++                    } else if c == quote {
++                        break;
++                    }
++                }
++            }
++            // An operator is not the start of an IRI: `FILTER(?x < 5)` must
++            // not swallow the rest of the query looking for a `>`.
++            '<' if chars
++                .get(i + 1)
++                .is_some_and(|n| !n.is_whitespace() && !n.is_ascii_digit() && !matches!(n, '=' | '!' | '<' | '?' | '$' | '-' | '+')) =>
++            {
++                out.push('<');
++                i += 1;
++                while i < chars.len() {
++                    let c = chars[i];
++                    out.push(c);
++                    i += 1;
++                    if c == '>' {
++                        break;
++                    }
++                }
++            }
++            '#' => {
++                out.push('#');
++                i += 1;
++                while i < chars.len() {
++                    let c = chars[i];
++                    out.push(c);
++                    i += 1;
++                    if c == '\n' {
++                        break;
++                    }
++                }
++            }
++            '?' | '$'
++                if chars[i + 1..].starts_with(&NAME)
++                    && chars
++                        .get(i + 1 + NAME.len())
++                        .is_none_or(|n| !(n.is_alphanumeric() || *n == '_')) =>
++            {
++                out.push('(');
++                out.push_str(path);
++                out.push(')');
++                i +
+```
+
+**File**: `tests/shacl_test.rs` (modified, +84/-0)
+```diff
+@@ -1775,3 +1775,87 @@ fn test_shacl_sparql_property_shape_result_path_is_the_shapes_path() {
+         "SHACL 5.3.2: with no ?path binding the shape's sh:path is the result path: {violations:?}"
+     );
+ }
++
++#[test]
++fn test_shacl_sparql_dollar_path_is_substituted_with_the_shapes_path() {
++    // SHACL-SPARQL 6.3: for a SELECT-based validator on a property shape, the
++    // variable PATH is substituted before execution with the shape's sh:path.
++    // Left unsubstituted it is an ordinary SPARQL variable, and
++    // `$this $PATH ?value` then matches EVERY predicate of the focus node —
++    // including rdf:type — so the constraint fires on nodes it must pass.
++    let store = Arc::new(GraphStore::new());
++    store
++        .load_turtle(
++            r#"
++            @prefix ex: <http://example.org/> .
++            ex:InvalidCountry a ex:Country ; ex:germanLabel "Spain"@en .
++            ex:ValidCountry a ex:Country ; ex:germanLabel "Spanien"@de .
++            "#,
++            None,
++        )
++        .unwrap();
++    let shapes = r#"
++        @prefix sh: <http://www.w3.org/ns/shacl#> .
++        @prefix ex: <http://example.org/> .
++        ex:LanguageExamplePropertyShape a sh:PropertyShape ;
++            sh:path ex:germanLabel ;
++            sh:targetClass ex:Country ;
++            sh:sparql [ sh:select """
++                SELECT $this ?value
++                WHERE {
++                    $this $PATH ?value .
++                    FILTER (!isLiteral(?value) || !langMatches(lang(?value), "de"))
++                }""" ] .
++    "#;
++    let result = ShaclValidator::validate(&store, shapes).unwrap();
++    let parsed: serde_json::Value = serde_json::from_str(&result).unwrap();
++    assert_eq!(parsed["conforms"], false, "{parsed}");
++    assert_eq!(
++        parsed["violation_count"], 1,
++        "SHACL-SPARQL 6.3: $PATH must constrain the pattern to ex:germanLabel, so only the English label fails: {parsed}"
++    );
++    let violations = parsed["violations"].as_array().unwrap();
++    assert_eq!(
++        violations[0]["focus_node"], "http://example.org/InvalidCountry",
++        "{violations:?}"
++    );
++    assert_eq!(violations[0]["path"], "http://example.org/germanLabel");
++    assert_eq!(violations[0]["value"], "\"Spain\"@en", "{violations:?}");
++}
++
++#[test]
++fn test_shacl_sparql_dollar_path_substitutes_a_compound_path() {
++    // The substitute is a path expression, not an IRI, so a sequence has to
++    // arrive parenthesised: `$this ex:a/ex:b ?value` would re-associate with
++    // the surrounding pattern instead of standing in for it.
++    let store = Arc::new(GraphStore::new());
++    store
++        .load_turtle(
++            r#"
++            @prefix ex: <http://example.org/> .
++            ex:bad a ex:Thing ; ex:a ex:mid .
++            ex:mid ex:b "wrong" .
++            "#,
++            None,
++        )
++        .unwrap();
++    let shapes = r#"
++        @prefix sh: <http://www.w3.org/ns/shacl#> .
++        @prefix ex: <http://example.org/> .
++        ex:S a sh:PropertyShape ;
++            sh:path ( ex:a ex:b ) ;
++            sh:targetNode ex:bad ;
++            sh:sparql [ sh:select """
++                SELECT $this ?value
++                WHERE { $this $PATH ?value . FILTER (isLiteral(?value)) }""" ] .
++    "#;
++    let result = ShaclValidator::validate(&store, shapes).unwrap();
++    let parsed: serde_json::Value = serde_json::from_str(&result).unwrap();
++    assert_eq!(parsed["violation_count"], 1, "{parsed}");
++    let violations = parsed["violations"].as_array().unwrap();
++    assert_eq!(
++        violations[0]["path"], "(http://example.org/a/http://example.org/b)",
++        "SHACL 5.3.2: the result path is the shape's path: {violations:?}"
++    );
++    assert_eq!(violations[0]["value"], "\"wrong\"", "{violations:?}");
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #449** (2026-12-01): Land #439 and #445; fix #440, #442, #443, #444, #446, #447, #448 (@fabio-rovai)
+- **PR #445** (2026-12-01): fix(benchmark): replace retired Claude model in the OAEI hybrid benchmark (@leninworld)
+- **PR #441** (closed): fix(studio): read rdfs:Class and rdf:Property in the Graph view (@AyhamJo7)
+- **PR #439** (2026-12-01): shacl: make the full result tuple agree with conformance, and substitute $PATH through the parsed query (@MatthewYe)
 - **PR #438** (2026-11-24): The HTTP tests let serve-http pick its own port, so a sibling's fork can no longer answer for it (@fabio-rovai)
 - **PR #437** (2026-11-23): No label on the front-page figure sits on a node, an arrow or the panel border (#436) (@fabio-rovai)
-- **PR #435** (2026-11-24): reason: run oo-refute over the refutation the reasoner writes, and certify only the witnesses the checker can judge (@MatthewYe)
-- **PR #434** (2026-11-23): vocab-check reports a declared term used in the wrong role (#432) (@fabio-rovai)
-- **PR #433** (2026-11-24): fix(vocab-check): report declared terms used in the wrong role (@AyhamJo7)
-- **PR #431** (2026-11-20): README front page shows the dark knowledge-graph figure; the hand-drawn version is linked (@fabio-rovai)
 
 ---
 
@@ -2765,13 +2329,13 @@ The HTTP tests let serve-http pick its own port, so a sibling's fork can no long
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge main into fix/432-vocab-check-wrong-role
+## X. shacl): keep $PATH substitution out of long strings and comparisons
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `54f53903`: Merge main into fix/432-vocab-check-wrong-role. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `86652856`: shacl): keep $PATH substitution out of long strings and comparisons. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -2779,42 +2343,33 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **`serve-http --port 0` reports the port it bound, and the HTTP tests no
-  longer race a sibling test's fork for their port.** The startup line printed
-  the port asked for, so with `--port 0` it said `:0`. It now prints the port
-  the OS picked. `api_error_json_test` and `query_human_output_test` reserved a
-  port by binding and dropping a listener, then polled with a TCP connect. A
-  sibling test that forked while the reservation was open passed the listening
-  socket to its child, the poll connected to that copy, and the first request
-  was refused or reset, or the server could not bind at all. Main failed this
-  way once on CI (1ba7ecf8) and 42 times in 2,000 runs on Linux. Both tests now
-  start `serve-http --port 0` through `tests/common::spawn_serve_http`, which
-  reads the address from the server's own startup line: 2,000 of 2,000 runs
-  pass.
+- **`$PATH` is substituted through the parsed SPARQL query, not by scanning
+  its text.** A character scan could not tell a `$PATH` in a long string
+  literal or an IRI from one in a predicate position, nor a `<` comparison
+  from the start of an IRIREF. A SPARQL long string (`"""..."""` or
+  `'''...'''`) was read as an empty short literal followed by more text, so a
+  `$PATH` inside it was rewritten and could flip a FILTER's truth value: a
+  shape that must report one violation came back `conforms: true` with none.
+  `FILTER(0<.5)` made the scanner search for a `>` to the end of the query and
+  skip every later `$PATH`, so `$this $PATH ?value` ran as an ordinary
+  variable and reported values from unrelated predicates; a valid IRIREF such
+  as `<.5-foo#frag>` could lose the text after its `#` the same way, and
+  rewriting `<5+$PATH>` inside the IRI turned a constraint into a skipped one.
+  The query is now parsed with `spargebra` and every triple pattern whose
+  predicate is the variable `PATH` becomes a property-path pattern carrying
+  the shape's path. String literals, IRIREFs, comments and comparison
+  operators are left to the grammar, and a query that cannot be parsed is run
 
-- **No label on the front-page figure sits on a node, an arrow or the panel
-  border** (#436). Labels in `docs/assets/knowledge-graph.py` were checked
-  against other labels only, so the unasked-question badge ran through a row of
-  classes, the forged-line badge and the 無 glyph sat on nodes, three labels
-  crossed the ontology pan
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- **`vocab-check` reports a declared term used in the wrong role** (#432).
-  It checked that each term was declared, not that it was used as what it was
-  declared as, so a class used as a predicate (`d:s2 ex:Sensor d:x`) and a
-  property used as an `rdf:type` object (`d:s1 a ex:observes`) both passed
-  with `conforms: true`. They are now listed under `wrong_role_terms` with the
-  role they were used in and the role they were declared in, and make
-  `conforms` false; `hallucinated_terms` still lists only terms the ontology
-  does not declare at all. A term declared as both a class and a property (OWL
-  2 punning) fits either role. The Python `vocab_check` reports the same field.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `54f53903` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `86652856` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

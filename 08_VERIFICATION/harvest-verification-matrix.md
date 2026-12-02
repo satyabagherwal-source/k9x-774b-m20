@@ -15234,3 +15234,8 @@
 | `CYCLE-20261202-OCRZ` | `2026-12-02T04:02:46.319Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11695` | Yes (`c5e74f84...`) |
 | `CYCLE-20261202-4KJ1` | `2026-12-02T04:15:22.861Z` | `jialinyyzz/humanizer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-jialinyyzz-humanizer-learnings.md` | Yes (`b6c64ed2...`) |
 | `CYCLE-20261202-4SPK` | `2026-12-02T04:15:33.464Z` | `prometheus/prometheus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11696` | Yes (`cd1d1f6e...`) |
+| `CYCLE-20261202-FLKZ` | `2026-12-02T04:23:57.443Z` | `autotrust/AutoTrust-Decider-Pro-Vision-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md` | Yes (`4faa5c61...`) |
+| `CYCLE-20261202-FNFH` | `2026-12-02T04:23:59.837Z` | `domcyrus/rustnet` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11697` | Yes (`12608d4d...`) |
+| `CYCLE-20261202-FT6I` | `2026-12-02T04:24:07.290Z` | `fabio-rovai/open-ontologies` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11698` | Yes (`9c70af15...`) |
+| `CYCLE-20261202-FV26` | `2026-12-02T04:24:09.726Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11699` | Yes (`d1b46c85...`) |
+| `CYCLE-20261202-FZPQ` | `2026-12-02T04:24:15.758Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11700` | Yes (`01b5cc8b...`) |

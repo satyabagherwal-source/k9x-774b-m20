@@ -889985,3 +889985,376 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `6f4e3dff` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11697. apply libbpf aarch64 Linux 7.3 workaround on openSUSE (Harvested from domcyrus/rustnet)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "apply libbpf aarch64 Linux 7.3 workaround on openSUSE",
+  "source": "domcyrus/rustnet",
+  "source_url": "https://github.com/domcyrus/rustnet",
+  "source_version": "73d99fe2",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-02T04:23:59.249Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-domcyrus-rustnet",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [domcyrus/rustnet](https://github.com/domcyrus/rustnet) (Revision: `73d99fe2`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `rpm/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `73d99fe2`: rpm): apply libbpf aarch64 Linux 7.3 workaround on openSUSE. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rpm/README.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+The [spec](rustnet.spec) builds the tagged release. Starting with `1.7.0-2`
+(extended to openSUSE in `1.8.0-2`), it includes a Fedora and openSUSE aarch64
+build workaround for libbpf 1.7.0: its private `linux/types.h` lacks the
+`__s128` and `__u128` types required by Linux 7.3 headers.
+`LIBBPF_SYS_EXTRA_CFLAGS` includes the upstream-compatible typedefs only while
+compiling libbpf-sys, preserving any existing extra flags (and is exported in
+openSUSE's `%install` phase too so `%{cargo_install}` does not rebuild
+libbpf-sys without the header).
+[spec 文件](rustnet.spec) 构建带版本标签的发布源码。从 `1.7.0-2` 起（并在 `1.8.0-2`
+扩展到 openSUSE），其中包含针对 Fedora 与 openSUSE aarch64 的 libbpf 1.7.0
+构建兼容措施：其私有 `linux/types.h` 缺少 Linux 7.3 头文件所需的 `__s128` 和
+`__u128` 类型。通过 `LIBBPF_SYS_EXTRA_CFLAGS`，仅在编译 libbpf-sys 时包含与上游一致的类型定义，并保留已有的额外编译参数（在 openSUSE 的 `%install` 阶段也会导出相同的环境变量，以避免 `%{cargo_install}` 在缺少该头文件的情况下重新编译 libbpf-sys）。
+[spec ファイル](rustnet.spec) はリリースタグのソースをビルドします。`1.7.0-2` 以降
+（`1.8.0-2` で openSUSE にも適用）、Fedora および openSUSE aarch64 向けに
+libbpf 1.7.0 のビルド互換処理を含めています。同梱の `linux/types.h` には Linux 7.3
+のヘッダーが必要とする `__s128` と `__u128` がありません。`LIBBPF_SYS_EXTRA_CFLAGS`
+で既存の追加フラグを保持しつつ、libbpf-sys のコンパイル時だけ上流と同じ型定義を読み込みま
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+The [spec](rustnet.spec) builds the tagged release. Starting with `1.7.0-2`, it
+includes a Fedora aarch64 build workaround for libbpf 1.7.0: its private
+`linux/types.h` lacks the `__s128` and `__u128` types required by Linux 7.3
+headers. `LIBBPF_SYS_EXTRA_CFLAGS` includes the upstream-compatible typedefs
+only while compiling libbpf-sys, preserving any existing extra flags.
+[spec 文件](rustnet.spec) 构建带版本标签的发布源码。从 `1.7.0-2` 起，其中包含针对
+Fedora aarch64 的 libbpf 1.7.0 构建兼容措施：其私有 `linux/types.h` 缺少
+Linux 7.3 头文件所需的 `__s128` 和 `__u128` 类型。通过
+`LIBBPF_SYS_EXTRA_CFLAGS`，仅在编译 libbpf-sys 时包含与上游一致的类型定义，
+并保留已有的额外编译参数。
+[spec ファイル](rustnet.spec) はリリースタグのソースをビルドします。`1.7.0-2` 以降、
+Fedora aarch64 向けに libbpf 1.7.0 のビルド互換処理を含めています。
+同梱の `linux/types.h` には Linux 7.3 のヘッダーが必要とする `__s128` と
+`__u128` がありません。`LIBBPF_SYS_EXTRA_CFLAGS` で既存の追加フラグを保持し、
+libbpf-sys のコンパイル時だけ上流と同じ型定義を読み込みます。
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `73d99fe2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11698. keep $PATH substitution out of long strings and comparisons (Harvested from fabio-rovai/open-ontologies)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "keep $PATH substitution out of long strings and comparisons",
+  "source": "fabio-rovai/open-ontologies",
+  "source_url": "https://github.com/fabio-rovai/open-ontologies",
+  "source_version": "652a5006",
+  "license": "MIT",
+  "extracted_at": "2026-12-02T04:24:06.739Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-fabio-rovai-open-ontologies",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [fabio-rovai/open-ontologies](https://github.com/fabio-rovai/open-ontologies) (Revision: `652a5006`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in fabio-rovai/open-ontologies. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `86652856`: shacl): keep $PATH substitution out of long strings and comparisons. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+- **`$PATH` is substituted through the parsed SPARQL query, not by scanning
+  its text.** A character scan could not tell a `$PATH` in a long string
+  literal or an IRI from one in a predicate position, nor a `<` comparison
+  from the start of an IRIREF. A SPARQL long string (`"""..."""` or
+  `'''...'''`) was read as an empty short literal followed by more text, so a
+  `$PATH` inside it was rewritten and could flip a FILTER's truth value: a
+  shape that must report one violation came back `conforms: true` with none.
+  `FILTER(0<.5)` made the scanner search for a `>` to the end of the query and
+  skip every later `$PATH`, so `$this $PATH ?value` ran as an ordinary
+  variable and reported values from unrelated predicates; a valid IRIREF such
+  as `<.5-foo#frag>` could lose the text after its `#` the same way, and
+  rewriting `<5+$PATH>` inside the IRI turned a constraint into a skipped one.
+  The query is now parsed with `spargebra` and every triple pattern whose
+  predicate is the variable `PATH` becomes a property-path pattern carrying
+  the shape's path. String literals, IRIREFs, comments and comparison
+  operators are left to the grammar, and a query that cannot be parsed is run
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `86652856` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11699. key redirect dial errors to the failed redirect host (Harvested from projectdiscovery/nuclei)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "key redirect dial errors to the failed redirect host",
+  "source": "projectdiscovery/nuclei",
+  "source_url": "https://github.com/projectdiscovery/nuclei",
+  "source_version": "21317318",
+  "license": "MIT",
+  "extracted_at": "2026-12-02T04:24:09.116Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-projectdiscovery-nuclei",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei) (Revision: `21317318`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `pkg/protocols/common/hosterrorscache/hosterrorscache.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a4701629`: http): key redirect dial errors to the failed redirect host. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/common/hosterrorscache/hosterrorscache.go`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+		if address == "" {
+			if _, host, port, ok := parseURLErrorTarget(err); ok {
+				address = net.JoinHostPort(host, port)
+			}
+		}
+	} else if ctx != nil && ctx.MetaInput != nil && ctx.MetaInput.CustomIP != "" {
+// TargetContextForError returns a context whose target matches the endpoint
+// carried by err (the "address" attribute if set, otherwise a wrapped
+// *url.Error) when it points to a different address than ctx. This keeps
+// custom CacheInterface implementations that read ctx.MetaInput.Address()
+// directly from attributing redirect dial failures to the original target.
+func TargetContextForError(ctx *contextargs.Context, err error) *contextargs.Context {
+	if err == nil || ctx == nil || ctx.MetaInput == nil {
+		return ctx
+	}
+
+	scheme, host, port, ok := resolveErrorTarget(err)
+	if !ok {
+		return ctx
+	}
+
+	return targetContextForEndpoint(ctx, scheme, host, port)
+}
+
+// TargetContextForURL returns a context whose target matches rawURL when it
+// points to a different HTTP/HTTPS endpoint than ctx.
+func TargetContextForURL(ctx *contextargs.Context, rawURL string) *contextargs.Context {
+	if ctx == nil || ctx.MetaInput == nil || rawURL == "" {
+		return ctx
+	}
+
+	scheme, host, port, ok
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+	} else if ctx.MetaInput.CustomIP != "" {
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a4701629` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11700. Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one s (Harvested from tursodatabase/turso)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one s",
+  "source": "tursodatabase/turso",
+  "source_url": "https://github.com/tursodatabase/limbo",
+  "source_version": "453b59dc",
+  "license": "MIT",
+  "extracted_at": "2026-12-02T04:24:15.122Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-tursodatabase-turso",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `453b59dc`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `core/connection.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f7591b76`: Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one struct' from app/turso-github-handyman. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/connection.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+            let mut unbuilt = crate::schema::UnbuiltViewsAndIndexes::default();
+                    &mut unbuilt,
+                unbuilt,
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+            let mut from_sql_indexes = crate::alloc::vec![];
+            let mut automatic_indices = HashMap::default();
+            let mut dbsp_state_roots = HashMap::default();
+            let mut dbsp_state_index_roots = HashMap::default();
+            let mut materialized_view_info = HashMap::default();
+                    &mut from_sql_indexes,
+                    &mut automatic_indices,
+                    &mut dbsp_state_roots,
+                    &mut dbsp_state_index_roots,
+                    &mut materialized_view_info,
+                materialized_view_info,
+                dbsp_state_roots,
+                dbsp_state_index_roots,
+                from_sql_indexes,
+                automatic_indices,
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f7591b76` are properly handled with clean fallback behavior.

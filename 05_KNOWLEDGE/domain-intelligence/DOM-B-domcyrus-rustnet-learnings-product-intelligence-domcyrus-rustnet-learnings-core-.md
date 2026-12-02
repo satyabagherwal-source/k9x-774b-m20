@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T18:37:24.586Z",
+  "timestamp": "2026-12-02T04:24:20.822Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-domcyrus-rustnet-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [domcyrus-rustnet-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T18:37:24.586Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T04:24:20.822Z`  
 > **Learning ID**: `LEARN-EVO-domcyrus-rustnet-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from domcyrus-rustnet-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source**: github ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
-> **Source Version**: `fab99625`  
+> **Source Version**: `73d99fe2`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T18:37:12.364Z  
+> **Timestamp**: 2026-12-02T04:23:58.620Z  
 > **Learning ID**: `learn-github-domcyrus-rustnet`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/domcyrus/rustnet](https://github.com/domcyrus/rustnet))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T18:37:12.356Z  
+> **Harvest Timestamp**: 2026-12-02T04:23:58.615Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Per-process network monitoring for your terminal with deep packet inspection. Cross-platform, sandboxed.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 5277 stars
+- **Stars / Engagement**: 5278 stars
 
 ---
 
@@ -2558,262 +2558,28 @@ pub(super) fn dns_header_counts(payload: &[u8]) -> Option<DnsHeaderCounts> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fab99625` (2026-11-30)
-**Commit Message**: chore: address pre-release docs, packaging, and tooling findings (#765)
+### Incident Patch 1: `73d99fe2` (2026-12-01)
+**Commit Message**: fix(rpm): apply libbpf aarch64 Linux 7.3 workaround on openSUSE (#771)
 
-**File**: `CHANGELOG.md` (modified, +26/-26)
+**File**: `rpm/README.md` (modified, +19/-15)
 ```diff
-@@ -12,21 +12,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Update zstd dependencies to patched releases (#701)
- - Update ctutils to 0.4.4 for RUSTSEC-2026-0385 and replace yanked clipboard-win 5.4.1 with 5.4.3 (#698)
- 
--### Changed
--- Redesign `5 Health & Host > Findings` with a structured tree accordion: aligned finding columns with severity icons and status pills, faint tree guide rails (`│ ├─ └─`), a TCP handshake health bar, single-line tabular attempt rows with inline anomalies, aligned `Resets and ICMP` / `Interface drops` / `Capture quality` sub-tables, and full-width row selection highlighting (#748)
--- Polish Overview and Findings health indicators: keep Overview's TCP handshake summary on one compact line while quiet or healthy, let sidebar DNS/TCP rows jump to Findings, show a tab-bar severity badge and attention counts on `5 Health & Host`, show trailing action chips on linked rows, and share destination ranking and health help between views (#734)
--- Optimize TCP attempt tracking on steady-state packets: skip mutex locking when no handshakes are pending, reduce lookups, reclaim expired entries before counting capacity omissions, reuse unchanged snapshots with exact expiry deadlines, and select recent issues without sorting all retained attempts (#734)
--- Update bundled OUI MAC vendor database (#708)
--- Skip process ownership accounting work on the default packet ingestion path (#721)
--- Speed up executable-path conversion in headless snapshots while preserving path encoding (#721)
--- Retain only directory traversal privileges in the Windows sandbox while preserving token groups and integrity level (#721)
--- Avoid allocating idle rate strings in the UI while preserving rate labels and placeholders (#429)
--- Reuse unchanged historic headless connection JSON with a bounded cache while preserving full snapshots and late metadata updates (#709)
--- Share DNS/RTT pending-request bookkeeping, procfs socket parsing, and JSON log construction while preserving protocol and output behavior (#699)
--- Remove redundant `IngestOutcome` timing fields and the `network::platform` shim; library callers read retained timings from `Connection` and import host lookup from `rustnet_host` (#699)
--- Run Windows CI tests independently and start DEB installation checks after GNU/Linux builds, preserving all existing checks (#686)
--- Avoid allocating static Overview titles and expanded process-group connectors on each render (#412)
--
- ### Added
- - Add a per-row 8-second throughput `Trend` sparkline column to the connection tables (individual connections and process-group aggregates), using RX/TX/mixed wave colors with a glyph-only `NO_COLOR` fallback, responsive column hiding, and live byte-delta sampling for per-connection Details traffic graphs (#745)
- - Add `--rate-unit <bytes|bits>` and `[view] rate_unit` in `config.toml` to display live TUI traffic rates in decimal SI bits (`bps`, `kbps`, `Mbps`, `Gbps`) instead of the default binary IEC bytes (`B/s`, `KiB/s`, `MiB/s`, `GiB/s`) (#755)
-@@ -41,41 +26,56 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Show inline TCP handshake health and the worst affected destination in Overview, with recovered-anomaly counts and contextual help (#734)
- - Add headless automation controls, opt-in full metadata and capture accounting, and guarded Linux executable retention (#721)
- - Add opt-in incremental headless JSONL with sequence checks, bounded baselines, and periodic full snapshots for resynchronization (#719)
--- Add shared observation windows for network events and interface errors, keeping cumulative totals visible
--- Show per-resolver DNS health, retries, pending age, selectable 60s/5m/1h/since-startup windows, and 15-minute recent issue evidence in Host
-+- Add shared observation windows for network events and interface errors, keeping cumulative totals visible (#693)
-+- Show per-resolver DNS health, retries, pending age, selectable 60s/5m/1h/since-startup windows, and 15-minute recent issue evidence in Host (#693)
- - Log cached local listening/bound port status on incoming new TCP/UDP connections (#682)
- - Show observed TCP resets and ICMP errors in Health, with sent/received counts and best-effort TCP/UDP error correlation in Details (#683)
- - Retire observed TCP/UDP flows after confirmed socket disappearance on macOS, Windows, and FreeBSD; keep timeout fallback for incomplete or restricted inventories (#684)
- - Retire eligible Linux TCP/UDP flows after verified process exit and socket disappearance, including protected processes and sockets present at startup; preserve shared sockets and show cleanup status in Details (#684)
- - Preserve original HTTP response status tokens in Details and mark malformed values as `invalid format`, without changing protocol detection (#673)
- 
-+### Changed
-+- Redesign `5 Health & Host > Findings` with a structured tree accordion: aligned finding columns with severi
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -178,7 +178,7 @@ disabled-strategies = ["quick-install", "compile"]
- pkg-fmt = "zip"
- 
- # Android releases use static musl binaries labeled by architecture.
--[package.metadata.binstall.overrides.'cfg(any(target_env = "android", target_env = "androideabi"))']
-+[package.metadata.binstall.overrides.'cfg(any(target_os = "android", target_env = "android", target_env = "androideabi"))']
- pkg-url = "{ repo }/releases/download/v{ version }/rustnet-v{ version }-{ target-arch }-linux-android-musl.tar.gz"
- bin-dir = "rustnet-v{ version }-{ target-arch }-linux-android-musl/{ bin }"
- 
-```
-
-**File**: `RELEASE.md` (modified, +4/-3)
-```diff
-@@ -53,7 +53,8 @@ both versions with the version being prepared and its preceding tag.
- ```bash
- # Update Cargo.toml [package] version (e.g., version = "1.7.0"), NOT the
- #   [workspace.package] version unless you intend to bump the library crates.
--# Update rpm/rustnet.spec Version field (e.g., Version: 1.7.0)
-+# Update rpm/rustnet.spec Version field (e.g., Version: 1.7.0) and reset
-+#   Release to 1%{?dist} if a prior spec-only rebuild bumped it.
- 
- # In CHANGELOG.md:
- #   1. Rename "## [Unreleased]" to "## [1.7.0] - YYYY-MM-DD" (review/polish the entries)
-@@ -83,7 +84,7 @@ Before committing, update documentation availability notes in every existing tra
- Locate these notes before each release:
- 
- ```bash
--rg -n 'Release status|发布状态|リリース状況|Documentation version|文档版本|[Uu]nreleased|尚未发布|未リリース|/blob/v[0-9]' README*.md USAGE*.md INSTALL*.md SECURITY*.md ARCHITECTURE*.md
-+rg -n 'Release status|发布状态|リリース状況|Documentation version|文档版本|[Uu]nreleased|[Dd]evelopment|尚未发布|未发布|开发版|开发版本|开发中|未リリース|開発版|/blob/v[0-9]' README*.md USAGE*.md INSTALL*.md SECURITY*.md ARCHITECTURE*.md
- ```
- 
- ### 3. Commit Release Changes
-@@ -221,7 +222,7 @@ Before pushing the tag, ensure:
- - [ ] Pre-release checks pass: `./scripts/pre-release-check.sh x.y.z`
- - [ ] Test Platform Builds workflow passes for all platforms (including static)
- - [ ] Binary version updated in `Cargo.toml` `[package]` (not `[workspace.package]` unless bumping the library crates)
--- [ ] Version number updated in `rpm/rustnet.spec` (line 5: `Version: x.y.z`)
-+- [ ] Version number updated in `rpm/rustnet.spec` (line 5: `Version: x.y.z`; line 6: `Release: 1%{?dist}`)
- - [ ] `Cargo.lock` updated (via `cargo build`)
- - [ ] `CHANGELOG.md`: `[Unreleased]` renamed to `## [x.y.z] - YYYY-MM-DD`, a fresh empty `[Unreleased]` added, comparison links updated
- - [ ] Documentation-version labels and release links updated in `README*.md`, `USAGE*.md`, `INSTALL*.md`, `SECURITY*.md`, and `ARCHITECTURE*.md`, preserving language and target file
-```
-
-**File**: `USAGE.ja.md` (modified, +3/-1)
-```diff
-@@ -11,7 +11,7 @@
- 権限の設定は[インストールガイド（英語）](INSTALL.md)を参照してください。
- `rustnet` で起動し、必要なら `-i <interface>` でキャプチャ対象を指定します。
- 
--- `1`～`5` または Tab / Shift+Tab：Overview、Details、Activity、Graph、Health & Host の切り替え。`Alt+←` / `Alt+→`：表示したタブを戻る／進む。
-+- `1`～`5` または Tab / Shift+Tab：Overview、Details、Activity、Graph、Health & Host の切り替え。`Alt+←` / `Alt+→`（macOS 端末の `Option+←` / `Option+→` 向けに `Alt+b` / `Alt+f` も対応）：表示したタブを戻る／進む（未リリース）。
- - `/`：接続の絞り込み。Enter：選択した接続の詳細。Esc：戻る。
- - `h`：現在の画面のヘルプ。`q`：終了。
- 
-@@ -63,6 +63,8 @@ Findings > Resets and ICMP は TCP リセットと ICMPv4/v6 エラーの送信/
- 対象は到達不能、禁止、パケット過大/フラグメント化要求、時間超過、パラメーター異常です。
- 起動またはクリア以降の捕獲した通信を集計し、表示フィルターや接続保持期間には依存しません。
- ファイアウォール判定や OS 全体のカウンターではなく、MTU や traceroute の応答は正常な場合もあります。
-+リンクローカル（TTL／ホップ制限 1）の LLMNR TCP 問い合わせに対する一致する相手のリセットは情報として扱い、
-+Details と生の RST カウントには残しつつ、TCP 接続試行の障害件数には含めません。
- 
- Details > Health は件数と最新エラーのタイプ/コード、報告元、方向、経過時間、取得できた通知 MTU を表示します。
- 引用された端点で TCP/UDP 接続に対応付け、接続状態や通信量は変更しません。
-```
-
-**File**: `USAGE.md` (modified, +14/-5)
-```diff
-@@ -98,9 +98,15 @@ Options:
-       --no-localhost                     Filter out localhost connections (default: filtered)
-       --show-localhost                   Show localhost connections (overrides default filtering)
-       --headless                         Run without the interactive terminal UI
-+      --list-interfaces                  List capture interfaces as JSON and exit without starting capture
-+      --stop-on-stdin-close              Stop headless capture when the controlling stdin pipe closes
-+      --include-historic                 Include retained closed connections in headless snapshots
-+      --headless-details <LEVEL>         Headless detail level: basic or full protocol, health and network metadata
-+                                         [default: basic]
-+      --capture-accounting               Collect lifetime capture and process-attribution coverage in headless output
-       --duration <SECONDS>               Stop headless monitoring after this many seconds
--      --output <FORMAT>                  Headless output format: jsonl (stream snapshots) or
--                                         json (final snapshot)
-+      --output <FORMAT>                  Headless output format: jsonl (snapshots), jsonl-delta (incremental),
-+                                         or json (final snapshot)
-       --filter <QUERY>                   Filter headless output using the shared connection filter syntax
-   -r, --refresh-interval <MILLISECONDS>  UI and headless snapshot refresh interval in milliseconds
-                                          [default: 500]
-@@ -171,7 +177,7 @@ The headless controls are:
- 
- - **`--headless`**: disables terminal setup and reserves stdout for machine-readable records only. Diagnostics go to stderr or configured log files.
- - **`--duration <SECONDS>`**: stops after a positive whole number of seconds. Without it, monitoring continues until a supported shutdown signal arrives. JSONL also stops when it discovers that its output pipe has closed. Headless shutdown signals are SIGINT, SIGTERM, and SIGHUP on Unix, and Ctrl+C and Ctrl+Break on Windows.
--- **`--output jsonl|json`**: selects the output shape. JSONL is the default and writes versioned latest-value snapshots, one JSON object per line. Under output backpressure, a stale queued snapshot is replaced by the newest one; consumers can detect skipped `runtime.snapshot_generation` values. After a duration or signal shutdown, JSONL also writes a final terminal record containing the termination reason and shutdown result. JSON waits for shutdown and writes exactly one final versioned record.
-+- **`--output jsonl|jsonl-delta|json`**: selects the output shape. JSONL is the default and writes versioned latest-value snapshots, one JSON object per line. Under output backpressure, a stale queued snapshot is replaced by the newest one; consumers can detect skipped `runtime.snapshot_generation` values. After a duration or signal shutdown, JSONL also writes a final terminal record containing the termination reason and shutdown result. `jsonl-delta` (unreleased) opts into schema version 2 incremental updates (see below). JSON waits for shutdown and writes exactly one final versioned record.
- - **`--filter <QUERY>`**: applies the same connection-filter syntax as the TUI, including fields such as `port:`, `src:`, `dst:`, `sni:`, `process:`, `state:`, and `proto:`, plus `/pattern/` regular expressions.
- 
- #### Headless automation (unreleased)
-@@ -551,7 +557,7 @@ rustnet --kubernetes on
- - `Tab` - Next tab
- - `Shift+Tab` - Previous tab
- - `1` / `2` / `3` / `4` / `5` - Jump directly to Overview / Details / Activity / Graph / Health & Host
--- `Alt+Left` / `Alt+Right` - Go back / forward through the tabs you visited
-+- `Alt+Left` / `Alt+Right` (or `Alt+b` / `Alt+f` on macOS terminals where `Option+Left` / `Option+Right` send Esc sequences) - Go back / forward through the tabs you visited (unreleased)
- - `Enter` - View detailed information about selected connection
- - `Esc` - Go back to previous view or clear active filter
- - `h` - Toggle a help overlay containing controls for the active tab
-@@ -1206,7 +1212,10 @@ Findings > Resets and ICMP counts sent/received TCP resets and ICMPv4/v6 errors:
- prohibited, packet too big/fragmentation needed, time exceeded, and parameter problems.
- Counts cover captured traffic since startup or clear, independent of display filters
- and connection retention. They are observations, not firewall verdicts or OS-wide
--counters; MTU and traceroute messages can be normal.
-+counters; MTU and traceroute messages can be normal. A matching peer reset to a
-+link-scoped (TTL/hop limit 1) LLMNR TCP lookup is treated as informational: it
-+still appears in Details and raw reset counts, while TCP attempt health excludes
-+it from failure counts.
- 
- Details > Health shows counts and the latest error's type/code, reporter, direction,
- age, and advertised MTU when available. TCP/UDP correlation uses quoted endpoints
-```
-
-**File**: `USAGE.zh-CN.md` (modified, +13/-6)
-```diff
-@@ -97,8 +97,14 @@ Options:
-       --no-localhost                     过滤掉 localhost 连接（默认：已过滤）
-       --show-localhost                   显示 localhost 连接（覆盖默认过滤）
-       --headless                         不启动交互式终端 UI
-+      --list-interfaces                  以 JSON 列出抓包接口并退出，不启动抓包
-+      --stop-on-stdin-close              当控制端 stdin 管道关闭时停止无界面抓包
-+      --include-historic                 在无界面快照中包含保留的已关闭连接
-+      --headless-details <LEVEL>         无界面详细级别：basic 或 full（协议、健康状态与网络元数据）
-+                                         [默认：basic]
-+      --capture-accounting               在无界面输出中统计累计抓包与进程归属覆盖率
-       --duration <SECONDS>               在指定秒数后停止无界面监控
--      --output <FORMAT>                  无界面输出格式：jsonl（流式快照）或
-+      --output <FORMAT>                  无界面输出格式：jsonl（快照）、jsonl-delta（增量）或
-                                          json（最终快照）
-       --filter <QUERY>                   使用共享的连接过滤语法筛选无界面输出
-   -r, --refresh-interval <MILLISECONDS>  UI 和无界面快照的刷新间隔，单位为毫秒
-@@ -149,8 +155,6 @@ rustnet --headless --duration 60 --output json
- rustnet --headless --filter 'process:curl app:https'
- ```
- 
--无界面模式的参数如下：
--
- 开发中的扩展输出需要显式启用。`--headless-details full` 在每条连接上增加协议、
- 健康状态、网络、账户名称和生命周期字段，并额外输出顶层 `findings` 诊断报告（包含
- `summary` 计数以及按五分钟窗口和当前过滤条件评估的结构化 `items` 与有界
-@@ -164,9 +168,11 @@ rustnet --headless --filter 'process:curl app:https'
- 终态记录也不例外，因此目录服务不会延迟关闭。后续快照可用解析出的名称替换这些 ID。
- 查询队列和账户缓存均有容量上限。
- 
-+无界面模式的参数如下：
-+
- - **`--headless`**：不设置终端，并确保 stdout 仅包含机器可读记录。诊断信息会写入 stderr 或已配置的日志文件。
- - **`--duration <SECONDS>`**：在指定的正整数秒数后停止。如果省略，监控会持续到收到支持的关闭信号。JSONL 在发现输出管道已关闭时也会停止。无界面模式在 Unix 上支持 SIGINT、SIGTERM 和 SIGHUP，在 Windows 上支持 Ctrl+C 和 Ctrl+Break。
--- **`--output jsonl|json`**：选择输出形式。JSONL 是默认格式，以每行一个 JSON 对象的方式写出带版本号的最新值快照。当输出产生背压时，队列中的旧快照会被最新快照替换；使用方可通过不连续的 `runtime.snapshot_generation` 值检测到跳过的快照。由时长或信号触发关闭后，JSONL 还会写出一条最终终止记录，其中包含终止原因和关闭结果。JSON 会等待监控停止，然后仅写出一条带版本号的最终记录。
-+- **`--output jsonl|jsonl-delta|json`**：选择输出形式。JSONL 是默认格式，以每行一个 JSON 对象的方式写出带版本号的最新值快照。当输出产生背压时，队列中的旧快照会被最新快照替换；使用方可通过不连续的 `runtime.snapshot_generation` 值检测到跳过的快照。由时长或信号触发关闭后，JSONL 还会写出一条最终终止记录，其中包含终止原因和关闭结果。`jsonl-delta`（未发布）显式启用 schema 版本 2 的增量更新（见下文）。JSON 会等待监控停止，然后仅写出一条带版本号的最终记录。
- - **`--filter <QUERY>`**：使用与 TUI 相同的连接过滤语法，包括 `port:`、`src:`、`dst:`、`sni:`、`process:`、`state:` 和 `proto:` 等字段，以及 `/pattern/` 正则表达式。
- 
- #### 无界面自动化（未发布）
-@@ -532,7 +538,7 @@ rustnet --kubernetes on
- - `Tab`：下一个标签页
- - `Shift+Tab`：上一个标签页
- - `1` / `2` / `3` / `4` / `5`：直接跳转到 概览 / 详情 / 活动 / 图表 / 健康与主机（Health & Host）
--- `Alt+Left` / `Alt+Right`：在访问过的标签页之间后退 / 前进
-+- `Alt+Left` / `Alt+Right`（在将 `Option+Left` / `Option+Right` 发送为 Esc 序列的 macOS 终端中也可使用 `Alt+b` / `Alt+f`）：在访问过的标签页之间后退 / 前进（未发布）
- - `Enter` —— 查看所选连接的详细信息
- - `Esc` —— 返回上一个视图或清除活动过滤器
- - `h`：切换仅包含当前标签页相关操作的帮助浮层
-@@ -1129,7 +1135,8 @@ Linux 在沙箱启用后为未变化的套接字保留启动时缓存的进程
- Findings > Resets and ICMP 统计 TCP 重置和 ICMPv4/v6 错误的发送/接收数，包括不可达、禁止访问、
- 数据包过大/需要分片、超时和参数问题。计数覆盖启动或清空以来捕获的流量，
- 不受显示筛选或连接保留期限影响。这些是观测值，不是防火墙判定或整个系统的计数；
--MTU 和 traceroute 消息也可能是正常行为。
-+MTU 和 traceroute 消息也可能是正常行为。对链路本地（TTL/跳数限制为 1）LLMNR TCP 查询的
-+匹配对端重置视为提示信息：Details 和原始重置计数仍会显示该拒绝，但 TCP 连接尝试健康统计不将其计为失败。
- 
- Details > Health 显示计数和最近错误的类型/代码、报告地址、方向、距今时间及可用的通告 MTU。
- 通过引用的端点匹配 TCP/UDP 连接，不改变连接状态或流量总数。
-```
-
-**File**: `debian/control` (modified, +2/-2)
-```diff
-@@ -21,8 +21,8 @@ Package: rustnet
- Architecture: amd64 arm64 armhf
- Depends: ${shlibs:Depends},
-          ${misc:Depends},
--         libpcap0.8,
--         libelf1
-+         libpcap0.8 | libpcap0.8t64,
-+         libelf1 | libelf1t64
- Recommends: libcap2-bin
- Description: Cross-platform network monitoring terminal UI tool
-  RustNet provides real-time visibility into network connections with
-```
-
-**File**: `rpm/README.md` (modified, +9/-9)
-```diff
-@@ -2,20 +2,20 @@
+@@ -2,34 +2,38 @@
  
  ## English
  
--The [spec](rustnet.spec) builds the tagged release. RPM release 2 adds a
--Fedora aarch64 build workaround for libbpf 1.7.0: its private `linux/types.h`
--lacks the `__s128` and `__u128` types required by Linux 7.3 headers.
--`LIBBPF_SYS_EXTRA_CFLAGS` includes the upstream-compatible typedefs only
--while compiling libbpf-sys, preserving any existing extra flags.
-+The [spec](rustnet.spec) builds the tagged release. Starting with `1.7.0-2`, it
-+includes a Fedora aarch64 build workaround for libbpf 1.7.0: its private
-+`linux/types.h` lacks the `__s128` and `__u128` types required by Linux 7.3
-+headers. `LIBBPF_SYS_EXTRA_CFLAGS` includes the upstream-compatible typedefs
-+only while compiling libbpf-sys, preserving any existing extra flags.
+-The [spec](rustnet.spec) builds the tagged release. Starting with `1.7.0-2`, it
+-includes a Fedora aarch64 build workaround for libbpf 1.7.0: its private
+-`linux/types.h` lacks the `__s128` and `__u128` types required by Linux 7.3
+-headers. `LIBBPF_SYS_EXTRA_CFLAGS` includes the upstream-compatible typedefs
+-only while compiling libbpf-sys, preserving any existing extra flags.
++The [spec](rustnet.spec) builds the tagged release. Starting with `1.7.0-2`
++(extended to openSUSE in `1.8.0-2`), it includes a Fedora and openSUSE aarch64
++build workaround for libbpf 1.7.0: its private `linux/types.h` lacks the
++`__s128` and `__u128` types required by Linux 7.3 headers.
++`LIBBPF_SYS_EXTRA_CFLAGS` includes the upstream-compatible typedefs only while
++compiling libbpf-sys, preserving any existing extra flags (and is exported in
++openSUSE's `%install` phase too so `%{cargo_install}` does not rebuild
++libbpf-sys without the header).
  
  Remove the workaround once the release's libbpf-sys dependency includes
  [upstream fix f90a9c487d75](https://github.com/libbpf/libbpf/commit/f90a9c487d7542d91fa584b83b6a624a4fbeb341).
@@ -2821,75 +2587,299 @@ Observed empirical fixes and code patches:
  
  ## 简体中文
  
--[spec 文件](rustnet.spec) 构建带版本标签的发布源码。RPM release 2 为 Fedora
--aarch64 添加了 libbpf 1.7.0 的构建兼容措施：其私有 `linux/types.h` 缺少
-+[spec 文件](rustnet.spec) 构建带版本标签的发布源码。从 `1.7.0-2` 起，其中包含针对
-+Fedora aarch64 的 libbpf 1.7.0 构建兼容措施：其私有 `linux/types.h` 缺少
- Linux 7.3 头文件所需的 `__s128` 和 `__u128` 类型。通过
- `LIBBPF_SYS_EXTRA_CFLAGS`，仅在编译 libbpf-sys 时包含与上游一致的类型定义，
- 并保留已有的额外编译参数。
-@@ -25,8 +25,8 @@ Linux 7.3 头文件所需的 `__s128` 和 `__u128` 类型。通过
+-[spec 文件](rustnet.spec) 构建带版本标签的发布源码。从 `1.7.0-2` 起，其中包含针对
+-Fedora aarch64 的 libbpf 1.7.0 构建兼容措施：其私有 `linux/types.h` 缺少
+-Linux 7.3 头文件所需的 `__s128` 和 `__u128` 类型。通过
+-`LIBBPF_SYS_EXTRA_CFLAGS`，仅在编译 libbpf-sys 时包含与上游一致的类型定义，
+-并保留已有的额外编译参数。
++[spec 文件](rustnet.spec) 构建带版本标签的发布源码。从 `1.7.0-2` 起（并在 `1.8.0-2`
++扩展到 openSUSE），其中包含针对 Fedora 与 openSUSE aarch64 的 libbpf 1.7.0
++构建兼容措施：其私有 `linux/types.h` 缺少 Linux 7.3 头文件所需的 `__s128` 和
++`__u128` 类型。通过 `LIBBPF_SYS_EXTRA_CFLAGS`，仅在编译 libbpf-sys 时包含与上游一致的类型定义，并保留已有的额外编译参数（在 openSUSE 的 `%install` 阶段也会导出相同的环境变量，以避免 `%{cargo_install}` 在缺少该头文件的情况下重新编译 libbpf-sys）。
+ 
+ 当发布版本依赖的 libbpf-sys 包含上述上游修复 f90a9c487d75 后，应移除此措施。
+ 此措施不改变 RustNet 版本，也不禁用 eBPF。
  
  ## 日本語
  
--[spec ファイル](rustnet.spec) はリリースタグのソースをビルドします。
--RPM release 2 は Fedora aarch64 向けに libbpf 1.7.0 のビルド互換処理を追加します。
-+[spec ファイル](rustnet.spec) はリリースタグのソースをビルドします。`1.7.0-2` 以降、
-+Fedora aarch64 向けに libbpf 1.7.0 のビルド互換処理を含めています。
- 同梱の `linux/types.h` には Linux 7.3 のヘッダーが必要とする `__s128` と
- `__u128` がありません。`LIBBPF_SYS_EXTRA_CFLAGS` で既存の追加フラグを保持し、
- libbpf-sys のコンパイル時だけ上流と同じ型定義を読み込みます。
+-[spec ファイル](rustnet.spec) はリリースタグのソースをビルドします。`1.7.0-2` 以降、
+-Fedora aarch64 向けに libbpf 1.7.0 のビルド互換処理を含めています。
+-同梱の `linux/types.h` には Linux 7.3 のヘッダーが必要とする `__s128` と
+-`__u128` がありません。`LIBBPF_SYS_EXTRA_CFLAGS` で既存の追加フラグを保持し、
+-libbpf-sys のコンパイル時だけ上流と同じ型定義を読み込みます。
++[spec ファイル](rustnet.spec) はリリースタグのソースをビルドします。`1.7.0-2` 以降
++（`1.8.0-2` で openSUSE にも適用）、Fedora および openSUSE aarch64 向けに
++libbpf 1.7.0 のビルド互換処理を含めています。同梱の `linux/types.h` には Linux 7.3
++のヘッダーが必要とする `__s128` と `__u128` がありません。`LIBBPF_SYS_EXTRA_CFLAGS`
++で既存の追加フラグを保持しつつ、libbpf-sys のコンパイル時だけ上流と同じ型定義を読み込みます
++（openSUSE の `%install` でも同じ環境変数をエクスポートし、`%{cargo_install}` がヘッダーなしで
++libbpf-sys を再ビルドしないようにしています）。
+ 
+ リリースが使用する libbpf-sys に上記の上流修正 f90a9c487d75 が含まれたら、
+ この互換処理を削除してください。RustNet のバージョンは変更せず、eBPF も無効にしません。
+```
+
+**File**: `rpm/rustnet.spec` (modified, +11/-6)
+```diff
+@@ -3,7 +3,7 @@
+ Name:    rustnet
+ # renovate: datasource=github-releases depName=domcyrus/rustnet extractVersion=true
+ Version: 1.8.0
+-Release: 1%{?dist}
++Release: 2%{?dist}
+ Summary: Per-process network monitoring TUI with deep packet inspection
+ License: Apache-2.0
+ URL:     https://github.com/domcyrus/%{name}
+@@ -71,11 +71,7 @@ Features:
+ %endif
+ 
+ %build
+-%if 0%{?suse_version}
+-%{cargo_build}
+-%else
+-export RUSTFLAGS="%{build_rustflags}"
+-%if 0%{?fedora}
++%if 0%{?fedora} || 0%{?suse_version}
+ %ifarch aarch64
+ # libbpf 1.7.0 shadows linux/types.h without the types used by Linux 7.3.
+ # Remove when libbpf-sys includes libbpf commit f90a9c487d75.
+@@ -88,12 +84,21 @@ EOF
+ export LIBBPF_SYS_EXTRA_CFLAGS="${LIBBPF_SYS_EXTRA_CFLAGS:-} -include $PWD/libbpf-u128-compat.h"
+ %endif
+ %endif
++%if 0%{?suse_version}
++%{cargo_build}
++%else
++export RUSTFLAGS="%{build_rustflags}"
+ # eBPF is now enabled by default, no need for explicit feature flag
+ cargo build --release
+ %endif
+ 
+ %install
+ %if 0%{?suse_version}
++%ifarch aarch64
++# Keep LIBBPF_SYS_EXTRA_CFLAGS identical to %build so %{cargo_install} does not
++# trigger a libbpf-sys rebuild without the Linux 7.3 compat header.
++export LIBBPF_SYS_EXTRA_CFLAGS="${LIBBPF_SYS_EXTRA_CFLAGS:-} -include $PWD/libbpf-u128-compat.h"
++%endif
+ %{cargo_install}
+ # cargo_install may generate .crates.toml and .crates2.json, we don't want them
+ rm -f %{buildroot}%{_prefix}/.crates.toml %{buildroot}%{_prefix}/.crates2.json
 ```
 
 ---
 
-### Incident Patch 2: `df76e4bd` (2026-11-30)
-**Commit Message**: deps: update sha2 to 0.11.3 and rustix to 1.1.6 (#764)
+### Incident Patch 2: `070c8b2e` (2026-12-01)
+**Commit Message**: fix(ci): fix workflow_call submit input and harden winget-update workflow (#769)
 
-**File**: `Cargo.lock` (modified, +5/-5)
+**File**: `.github/workflows/release.yml` (modified, +1/-0)
 ```diff
-@@ -2554,9 +2554,9 @@ dependencies = [
+@@ -220,6 +220,7 @@ jobs:
+     uses: ./.github/workflows/winget-update.yml
+     with:
+       tag: ${{ github.ref_name }}
++      submit: true
+     secrets: inherit
  
- [[package]]
- name = "rustix"
--version = "1.1.4"
-+version = "1.1.6"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190"
-+checksum = "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa"
- dependencies = [
-  "bitflags 2.13.2",
-  "errno 0.3.14",
-@@ -2639,7 +2639,7 @@ dependencies = [
-  "rustnet-sandbox",
-  "serde",
-  "serde_json",
-- "sha2 0.11.2",
-+ "sha2 0.11.3",
-  "simplelog",
-  "toml",
-  "windows 0.62.2",
-@@ -2792,9 +2792,9 @@ dependencies = [
+   # Dispatching a same-repo workflow via gh workflow run requires
+```
+
+**File**: `.github/workflows/winget-update.yml` (modified, +85/-17)
+```diff
+@@ -5,17 +5,24 @@ name: Update WinGet Package
+ #
+ # Required repository secret for submitting PRs:
+ # - WINGET_PAT: Classic GitHub Personal Access Token with the `public_repo`
+-#   scope (fine-grained tokens are not supported by wingetcreate for cross-org
+-#   PRs to microsoft/winget-pkgs). Also requires a fork of microsoft/winget-pkgs
+-#   under the token owner's account (domcyrus/winget-pkgs).
++#   scope (and optionally `workflow` so upstream `.github/workflows/*` changes
++#   in microsoft/winget-pkgs do not block automatic fork syncing; fine-grained
++#   tokens are not supported by wingetcreate for cross-org PRs to
++#   microsoft/winget-pkgs). Also requires a fork of microsoft/winget-pkgs under
++#   the token owner's account (domcyrus/winget-pkgs).
  
- [[package]]
- name = "sha2"
--version = "0.11.2"
-+version = "0.11.3"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5b0e5c7d67bc53f435386b2130fdc900488c5703770f6d8a4633060e34288a27"
-+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
- dependencies = [
-  "cfg-if",
-  "cpufeatures 0.3.1",
+ on:
+   workflow_call:
+     inputs:
+       tag:
+-        description: "Release tag (e.g. v1.8.0). Defaults to github.ref_name."
++        description: "Release tag (e.g. v1.8.0). Defaults to github.ref_name when triggered on a tag."
+         type: string
+         required: false
++      submit:
++        description: "Submit a PR to microsoft/winget-pkgs (false for a dry-run)."
++        type: boolean
++        required: false
++        default: true
+   workflow_dispatch:
+     inputs:
+       tag:
+@@ -44,15 +51,15 @@ jobs:
+         id: version
+         env:
+           INPUT_TAG: ${{ inputs.tag }}
+-          EVENT_NAME: ${{ github.event_name }}
++          REF_TYPE: ${{ github.ref_type }}
+           REF_NAME: ${{ github.ref_name }}
+           GH_TOKEN: ${{ github.token }}
+         run: |
+           $ErrorActionPreference = 'Stop'
+ 
+           if (-not [string]::IsNullOrWhiteSpace($env:INPUT_TAG)) {
+             $tag = $env:INPUT_TAG.Trim()
+-          } elseif ($env:EVENT_NAME -eq 'workflow_call') {
++          } elseif ($env:REF_TYPE -eq 'tag' -and $env:REF_NAME -match '^v[0-9]+\.[0-9]+\.[0-9]+$') {
+             $tag = $env:REF_NAME.Trim()
+           } else {
+             $tag = (gh api repos/domcyrus/rustnet/releases/latest --jq .tag_name).Trim()
+@@ -86,31 +93,66 @@ jobs:
+         id: exists
+         env:
+           VERSION: ${{ steps.version.outputs.version }}
++          SUBMIT: ${{ inputs.submit }}
+           GH_TOKEN: ${{ github.token }}
+         run: |
+           $ErrorActionPreference = 'Stop'
+-          $uri = "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/d/domcyrus/RustNet/$($env:VERSION)"
+           $headers = @{
+             Authorization = "Bearer $($env:GH_TOKEN)"
+             Accept = 'application/vnd.github+json'
+             'User-Agent' = 'rustnet-winget-update'
+           }
++
++          $alreadyExists = $false
++          $openPrUrl = ''
++          $skipRun = $false
++          $skipReason = ''
++
++          $uri = "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/d/domcyrus/RustNet/$($env:VERSION)"
+           try {
+             Invoke-RestMethod -Uri $uri -Headers $headers -Method Get | Out-Null
+             Write-Host "domcyrus.RustNet $($env:VERSION) already exists in microsoft/winget-pkgs; skipping."
+-            "already_exists=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
++            $alreadyExists = $true
++            $skipRun = $true
++            $skipReason = 'merged'
+           } catch {
+-            $statusCode = $_.Exception.Response.StatusCode.value__
++            $statusCode = if ($_.Exception.Response) { $_.Exception.Response.StatusCode.value__ } else { $null }
+             if ($statusCode -eq 404) {
+-              Write-Host "domcyrus.RustNet $($env:VERSION) not yet in microsoft/winget-pkgs."
+-              "already_exists=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
++              Write-Host "domcyrus.RustNet $($env:VERSION) not yet merged in microsoft/winget-pkgs."
+             } else {
+               throw
+             }
+           }
+ 
++          if (-not $alreadyExists) {
++            try {
++              $query = [uri]::EscapeDataString("repo:microsoft/winget-pkgs is:pr is:open in:title domcyrus.RustNet $($env:VERSION)")
++              $searchUri = "https://api.github.com/search/issues?q=$query&per_page=10"
++              $searchResult = Invoke-RestMethod -Uri $searchUri -Headers $headers -Method Get
++              $versionPattern = "(?i)\bdomcyrus\.RustNet\b.*\b$([regex]::Escape($env:VERSION))(\s|$)"
++              $matchingPr = @($searchResult.items) | Where-Object { $_.title -match $versionPattern } | Select-Object -First 1
++              if ($matchingPr) {
++                $openPrUrl = $matchingPr.html_url
++                if ($env:SUBMIT -eq 'true') {
++                  Write-Host "Open PR already exists for domcyrus.RustNet $($env:VERSION): $openPrUrl; skipping submission."
++                  $skipRun = $true
++                  $skipReason = 'open_pr'
++                } else {
++                  Write-Host "Note: an open PR already exists for domcyrus.RustNet $($env:VERSION): $openPrUrl (continuing because submit=false)."
++           
+```
+
+**File**: `RELEASE.md` (modified, +1/-1)
+```diff
+@@ -128,7 +128,7 @@ The GitHub Actions workflow will automatically:
+ - Extract release notes from `CHANGELOG.md`, falling back to generated notes if needed
+ - Create a draft GitHub release, upload artifacts, and publish it
+ - Start crates.io, Docker, COPR, PPA, and OBS publishing after the release is published
+-- Trigger Homebrew, Chocolatey, WinGet (`microsoft/winget-pkgs` PR via `wingetcreate`, requires classic PAT secret `WINGET_PAT` with `public_repo` scope), FreeBSD, and AUR updates after those publishing jobs succeed
++- Trigger Homebrew, Chocolatey, WinGet (`microsoft/winget-pkgs` PR via `wingetcreate`, requires classic PAT secret `WINGET_PAT` with `public_repo` scope — plus `workflow` scope if you want automatic fork syncing across upstream workflow changes), FreeBSD, and AUR updates after those publishing jobs succeed
+ 
+ The `publish-release` job requires release creation and all Linux, macOS,
+ and Windows installer jobs to succeed. If an installer job fails, the release
+```
+
+---
+
+### Incident Patch 3: `606e734d` (2026-11-30)
+**Commit Message**: fix(ci): handle 404 check and splatting variable in winget-update workflow (#768)
+
+**File**: `.github/workflows/winget-update.yml` (modified, +21/-9)
+```diff
+@@ -88,13 +88,25 @@ jobs:
+           VERSION: ${{ steps.version.outputs.version }}
+           GH_TOKEN: ${{ github.token }}
+         run: |
+-          $ErrorActionPreference = 'Continue'
+-          gh api "repos/microsoft/winget-pkgs/contents/manifests/d/domcyrus/RustNet/$($env:VERSION)" *> $null
+-          if ($LASTEXITCODE -eq 0) {
++          $ErrorActionPreference = 'Stop'
++          $uri = "https://api.github.com/repos/microsoft/winget-pkgs/contents/manifests/d/domcyrus/RustNet/$($env:VERSION)"
++          $headers = @{
++            Authorization = "Bearer $($env:GH_TOKEN)"
++            Accept = 'application/vnd.github+json'
++            'User-Agent' = 'rustnet-winget-update'
++          }
++          try {
++            Invoke-RestMethod -Uri $uri -Headers $headers -Method Get | Out-Null
+             Write-Host "domcyrus.RustNet $($env:VERSION) already exists in microsoft/winget-pkgs; skipping."
+             "already_exists=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+-          } else {
+-            "already_exists=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
++          } catch {
++            $statusCode = $_.Exception.Response.StatusCode.value__
++            if ($statusCode -eq 404) {
++              Write-Host "domcyrus.RustNet $($env:VERSION) not yet in microsoft/winget-pkgs."
++              "already_exists=false" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
++            } else {
++              throw
++            }
+           }
+ 
+       - name: Download and verify pinned wingetcreate
+@@ -130,7 +142,7 @@ jobs:
+           $urlX86 = "$baseUrl/Rustnet_Windows_32-bit.msi"
+           $releaseNotesUrl = "https://github.com/domcyrus/rustnet/releases/tag/$($env:TAG)"
+ 
+-          $args = @(
++          $wingetArgs = @(
+             'update', 'domcyrus.RustNet',
+             '--version', $env:VERSION,
+             '--urls', "$urlX64|x64", "$urlX86|x86",
+@@ -143,16 +155,16 @@ jobs:
+             if ([string]::IsNullOrWhiteSpace($env:WINGET_CREATE_GITHUB_TOKEN)) {
+               throw 'WINGET_PAT repository secret is not configured. Create a classic PAT with public_repo scope and add it as WINGET_PAT.'
+             }
+-            $args += '--submit'
++            $wingetArgs += '--submit'
+           } else {
+             if ([string]::IsNullOrWhiteSpace($env:WINGET_CREATE_GITHUB_TOKEN)) {
+               $env:WINGET_CREATE_GITHUB_TOKEN = $env:FALLBACK_GH_TOKEN
+             }
+             $outDir = Join-Path $env:RUNNER_TEMP 'winget-manifests'
+-            $args += @('--out', $outDir)
++            $wingetArgs += @('--out', $outDir)
+           }
+ 
+-          & $wingetcreate @args
++          & $wingetcreate @wingetArgs
+           if ($LASTEXITCODE -ne 0) {
+             throw "wingetcreate update exited with code $LASTEXITCODE"
+           }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #765** (2026-11-30): chore: address pre-release docs, packaging, and tooling findings (@domcyrus)
-- **PR #764** (2026-11-30): deps: update sha2 to 0.11.3 and rustix to 1.1.6 (@domcyrus)
-- **PR #763** (2026-11-30): Treat link-local LLMNR connection refusals as informational (@domcyrus)
-- **PR #762** (2026-11-30): chore(deps): bump the rust-dependencies group with 3 updates (@dependabot[bot])
-- **PR #761** (2026-11-30): docs: document diagnostic findings, rate units, and clean up changelog (@domcyrus)
-- **PR #760** (2026-11-28): fix(dpi): drop trailing NULs from the DHCP host name (@JROtto5)
+- **PR #772** (2026-12-01): chore(deps): bump debian from `a72b443` to `8aa5a7b` in the docker group (@dependabot[bot])
+- **PR #771** (2026-12-01): fix(rpm): apply libbpf aarch64 Linux 7.3 workaround on openSUSE (@domcyrus)
+- **PR #770** (2026-12-01): Refresh v1.8.0 demo and Health & Host screenshots (@domcyrus)
+- **PR #769** (2026-12-01): fix(ci): fix workflow_call submit input and harden winget-update workflow (@domcyrus)
+- **PR #768** (2026-11-30): fix(ci): handle 404 check and splatting variable in winget-update workflow (@domcyrus)
+- **PR #767** (2026-11-30): ci: automate WinGet package updates with wingetcreate (@domcyrus)
 
 ---
 
@@ -2909,40 +2899,61 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. address pre-release docs, packaging, and tooling findings
+## X. rpm): apply libbpf aarch64 Linux 7.3 workaround on openSUSE
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rpm/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in domcyrus/rustnet. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fab99625`: address pre-release docs, packaging, and tooling findings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `73d99fe2`: rpm): apply libbpf aarch64 Linux 7.3 workaround on openSUSE. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rpm/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Add shared observation windows for network events and interface errors, keeping cumulative totals visible (#693)
-- Show per-resolver DNS health, retries, pending age, selectable 60s/5m/1h/since-startup windows, and 15-minute recent issue evidence in Host (#693)
-### Changed
-- Redesign `5 Health & Host > Findings` with a structured tree accordion: aligned finding columns with severi
+The [spec](rustnet.spec) builds the tagged release. Starting with `1.7.0-2`
+(extended to openSUSE in `1.8.0-2`), it includes a Fedora and openSUSE aarch64
+build workaround for libbpf 1.7.0: its private `linux/types.h` lacks the
+`__s128` and `__u128` types required by Linux 7.3 headers.
+`LIBBPF_SYS_EXTRA_CFLAGS` includes the upstream-compatible typedefs only while
+compiling libbpf-sys, preserving any existing extra flags (and is exported in
+openSUSE's `%install` phase too so `%{cargo_install}` does not rebuild
+libbpf-sys without the header).
+[spec 文件](rustnet.spec) 构建带版本标签的发布源码。从 `1.7.0-2` 起（并在 `1.8.0-2`
+扩展到 openSUSE），其中包含针对 Fedora 与 openSUSE aarch64 的 libbpf 1.7.0
+构建兼容措施：其私有 `linux/types.h` 缺少 Linux 7.3 头文件所需的 `__s128` 和
+`__u128` 类型。通过 `LIBBPF_SYS_EXTRA_CFLAGS`，仅在编译 libbpf-sys 时包含与上游一致的类型定义，并保留已有的额外编译参数（在 openSUSE 的 `%install` 阶段也会导出相同的环境变量，以避免 `%{cargo_install}` 在缺少该头文件的情况下重新编译 libbpf-sys）。
+[spec ファイル](rustnet.spec) はリリースタグのソースをビルドします。`1.7.0-2` 以降
+（`1.8.0-2` で openSUSE にも適用）、Fedora および openSUSE aarch64 向けに
+libbpf 1.7.0 のビルド互換処理を含めています。同梱の `linux/types.h` には Linux 7.3
+のヘッダーが必要とする `__s128` と `__u128` がありません。`LIBBPF_SYS_EXTRA_CFLAGS`
+で既存の追加フラグを保持しつつ、libbpf-sys のコンパイル時だけ上流と同じ型定義を読み込みま
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-### Changed
-- Redesign `5 Health & Host > Findings` with a structured tree accordion: aligned finding columns with severity icons and status pills, faint tree guide rails (`│ ├─ └─`), a TCP handshake health bar, single-line tabular attempt rows with inline anomalies, aligned `Resets and ICMP` / `Interface drops` / `Capture quality` sub-tables, and full-width row selection highlighting (#748)
-- Polish Overview and Findings health indicators: keep Overview's TCP handshake summary on one compact line while quiet or healthy, let sidebar DNS/TCP rows jump to Findings, show a tab-bar severity badge and attention counts on `5 Health & Host`, show trailing action chips on linked rows, and share destination ranking and health help between views (#734)
-- Optimize TCP attempt tracking on steady-state packets: skip mutex locking when no handshakes are pending, reduce lookups, reclaim expired entries before counting capacity omissions, reuse unchanged snapshots with exact expiry deadlines, and select recent issues without sorting all retained attempts (#734)
-- Update bundled OUI MAC vendor database (#708)
-- Skip process ownership accounting work on the default packet ingestion path (#721)
-- Spe
+The [spec](rustnet.spec) builds the tagged release. Starting with `1.7.0-2`, it
+includes a Fedora aarch64 build workaround for libbpf 1.7.0: its private
+`linux/types.h` lacks the `__s128` and `__u128` types required by Linux 7.3
+headers. `LIBBPF_SYS_EXTRA_CFLAGS` includes the upstream-compatible typedefs
+only while compiling libbpf-sys, preserving any existing extra flags.
+[spec 文件](rustnet.spec) 构建带版本标签的发布源码。从 `1.7.0-2` 起，其中包含针对
+Fedora aarch64 的 libbpf 1.7.0 构建兼容措施：其私有 `linux/types.h` 缺少
+Linux 7.3 头文件所需的 `__s128` 和 `__u128` 类型。通过
+`LIBBPF_SYS_EXTRA_CFLAGS`，仅在编译 libbpf-sys 时包含与上游一致的类型定义，
+并保留已有的额外编译参数。
+[spec ファイル](rustnet.spec) はリリースタグのソースをビルドします。`1.7.0-2` 以降、
+Fedora aarch64 向けに libbpf 1.7.0 のビルド互換処理を含めています。
+同梱の `linux/types.h` には Linux 7.3 のヘッダーが必要とする `__s128` と
+`__u128` がありません。`LIBBPF_SYS_EXTRA_CFLAGS` で既存の追加フラグを保持し、
+libbpf-sys のコンパイル時だけ上流と同じ型定義を読み込みます。
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fab99625` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `73d99fe2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

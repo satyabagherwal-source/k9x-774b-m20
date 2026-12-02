@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T04:15:39.345Z",
+  "last_updated": "2026-12-02T04:24:23.076Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92511,6 +92511,72 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-4532D2-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-FNMW",
+      "directive_title": "apply libbpf aarch64 Linux 7.3 workaround on openSUSE",
+      "source_repo": "domcyrus/rustnet",
+      "source_commit": "73d99fe2",
+      "staged_file": "11_INBOX/candidate-directives/CD-FNMW-apply-libbpf-aarch64-linux-7-3-workaround-on-opensuse.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-FTDU",
+      "directive_title": "keep $PATH substitution out of long strings and comparisons",
+      "source_repo": "fabio-rovai/open-ontologies",
+      "source_commit": "652a5006",
+      "staged_file": "11_INBOX/candidate-directives/CD-FTDU-keep-path-substitution-out-of-long-strings-and-comparisons.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FV9X",
+      "directive_title": "key redirect dial errors to the failed redirect host",
+      "source_repo": "projectdiscovery/nuclei",
+      "source_commit": "21317318",
+      "staged_file": "11_INBOX/candidate-directives/CD-FV9X-key-redirect-dial-errors-to-the-failed-redirect-host.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-FZYE",
+      "directive_title": "Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one s",
+      "source_repo": "tursodatabase/turso",
+      "source_commit": "453b59dc",
+      "staged_file": "11_INBOX/candidate-directives/CD-FZYE-merge-core-schema-keep-the-unbuilt-views-and-indexes-of-a-schema-load-in-one-s.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-G3Q4",
+      "directive_title": "rpm): apply libbpf aarch64 Linux 7.3 workaround on openSUSE",
+      "source_repo": "domcyrus-rustnet-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G3Q4-rpm-apply-libbpf-aarch64-linux-7-3-workaround-on-opensuse.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-G5CP",
+      "directive_title": "shacl): keep $PATH substitution out of long strings and comparisons",
+      "source_repo": "fabio-rovai-open-ontologies-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G5CP-shacl-keep-path-substitution-out-of-long-strings-and-comparisons.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T04:15:39.806Z",
+  "last_updated": "2026-12-02T04:24:23.577Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28832,
+  "total_items": 28842,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113010,25 +113010,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "afafa879",
-      "content_hash": "60b21efbbe383d1bee349b637bbf8006401347db1ded94891071f137b0322616",
+      "source_version": "453b59dc",
+      "content_hash": "b206faaaec2d70f1168b1e54ccf479fcfa5eb59aefb4697e0f36caf9cd84b0b1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T13:03:36.533Z"
+      "persisted_at": "2026-12-02T04:24:16.360Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "afafa879",
-      "content_hash": "744b849bc7f326d7bdf824df1efcbd47b78251b1b96bc6ed8bb595269daa03bb",
+      "source_version": "453b59dc",
+      "content_hash": "24269555d390e7fd74fd6d1cf4bbe51d52ff13ced6ba9597c977ec4b212f1d01",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:03:36.778Z"
+      "persisted_at": "2026-12-02T04:24:16.588Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -213906,13 +213906,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "4398f639",
-      "content_hash": "c40c2d29adbb34e5fbd35fd4dc03ce4b28f4240cd49204429e4fc6fdc3154c53",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "453b59dc",
+      "content_hash": "01b5cc8b2a5e77d1f30cac595c5bb7a6e1a31c923c048c121aae65708ab7f731",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -214018,6 +214018,11 @@
           "number": 11428,
           "title": "Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 11700,
+          "title": "Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one s",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214025,7 +214030,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:44:53.700Z",
+      "verified_at": "2026-12-02T04:24:15.457Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226720,8 +226725,8 @@
       "slug": "domcyrus-rustnet",
       "platform": "github",
       "source_url": "https://github.com/domcyrus/rustnet",
-      "source_version": "fab99625",
-      "content_hash": "7195351004dcecaef29328bfcc7b1e99f8d777b40deb18f74a690f1317931539",
+      "source_version": "73d99fe2",
+      "content_hash": "12608d4d81be902542b76e49e58f408c3015ef0e720093b2dc21f5de7ae64cd0",
       "dossier_path": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/domcyrus-rustnet-learnings.md",
       "promoted_rules": [
@@ -226779,6 +226784,11 @@
           "number": 11229,
           "title": "drop trailing NULs from the DHCP host name",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11697,
+          "title": "apply libbpf aarch64 Linux 7.3 workaround on openSUSE",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226786,7 +226796,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T18:37:12.748Z",
+      "verified_at": "2026-12-02T04:23:59.584Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226828,10 +226838,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-domcyrus-rustnet-product-intelligence-domcyrus-rustnet-core-invariants.md",
       "title": "Product Intelligence: domcyrus/rustnet Core Invariants",
       "repository": "domcyrus/rustnet",
-      "source_version": "fab99625",
-      "content_hash": "61224affc64a967c187939018a801172c590878a263c9dc07c6f23968310026e",
+      "source_version": "73d99fe2",
+      "content_hash": "dfbe3925217cd1e44df5583973bcc5c6010c2c189e15ed2c632f973ee108e886",
       "domain_letter": "B",
-      "persisted_at": "2026-11-30T18:37:13.937Z"
+      "persisted_at": "2026-12-02T04:24:00.345Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet",
@@ -226840,10 +226850,10 @@
       "relative_path": "08_VERIFICATION/domcyrus-rustnet-verification-protocol-empirical-defect-shield-for-domcyrus-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus/rustnet",
       "repository": "domcyrus/rustnet",
-      "source_version": "fab99625",
-      "content_hash": "3a5410379e8db84984f214b1906e16c22cf98301b54604f7dc2ac950e241710d",
+      "source_version": "73d99fe2",
+      "content_hash": "da93131159797df5c9da21b18b166413cfa62a56874d807de8e92a19c3d14de2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:37:14.243Z"
+      "persisted_at": "2026-12-02T04:24:00.564Z"
     },
     "learn-github-aws-amplify-amplify-js": {
       "learning_id": "learn-github-aws-amplify-amplify-js",
@@ -226956,9 +226966,9 @@
       "title": "Product Intelligence: domcyrus-rustnet-learnings Core Invariants",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "f57bd702c33630090f60f5495b66b5907b0b5a7a6342ed09f3b8d76a77d8fe3e",
+      "content_hash": "adff41324591167a102525de2e0a94a85c6ff89276fc89cf847cbce4647ed3cb",
       "domain_letter": "B",
-      "persisted_at": "2026-11-30T18:37:25.052Z"
+      "persisted_at": "2026-12-02T04:24:21.220Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-domcyrus-rustnet-learnings",
@@ -226968,9 +226978,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for domcyrus-rustnet-learnings",
       "repository": "domcyrus-rustnet-learnings",
       "source_version": "HEAD",
-      "content_hash": "9afbdca0f9cda1070e2c285987682fbfa24a9ddab39744de40bbd15859515369",
+      "content_hash": "ac7513b285a5145a63cf61fbcf3a20927cd0380e693a33a69f274a56fc2ec54f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T18:37:25.301Z"
+      "persisted_at": "2026-12-02T04:24:21.435Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mixtral-8x7b-instruct-v0-1-learning",
@@ -234150,8 +234160,8 @@
       "slug": "projectdiscovery-nuclei",
       "platform": "github",
       "source_url": "https://github.com/projectdiscovery/nuclei",
-      "source_version": "69ff1b78",
-      "content_hash": "e638e0c6b38af07629c5521197a19aada5164ff3e1d72bd3ee5dd186a2315417",
+      "source_version": "21317318",
+      "content_hash": "d1b46c85738fb8914734b40a941ed5f1b904a4c255cc6f976351c3eb433fc071",
       "dossier_path": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md",
       "promoted_rules": [
@@ -234264,6 +234274,11 @@
           "number": 11658,
           "title": "check all inputs in variadic variable validators",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11699,
+          "title": "key redirect dial errors to the failed redirect host",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234271,7 +234286,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T23:55:21.053Z",
+      "verified_at": "2026-12-02T04:24:09.417Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234313,10 +234328,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-projectdiscovery-nuclei-architecture-intelligence-projectdiscovery-nuclei-core-i.md",
       "title": "Architecture Intelligence: projectdiscovery/nuclei Core Invariants",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "69ff1b78",
-      "content_hash": "e65565d1857b64f1ac8720284176202b8a4e12e5d705e27c53c809ed0220a393",
+      "source_version": "21317318",
+      "content_hash": "cc5c8f0d3847b5e21a07cacf50796f8927920a4329d1d62fcf13108807b9b4e7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T23:55:22.071Z"
+      "persisted_at": "2026-12-02T04:24:10.214Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-projectdiscovery-nuclei",
@@ -234325,10 +234340,10 @@
       "relative_path": "08_VERIFICATION/projectdiscovery-nuclei-verification-protocol-empirical-defect-shield-for-projec.md",
       "title": "Verification Protocol: Empirical Defect Shield for projectdiscovery/nuclei",
       "repository": "projectdiscovery/nuclei",
-      "source_version": "69ff1b78",
-      "content_hash": "5c23438522ec55a6b916d951b95192af1427bd98b12b977469ffd2bea3ac684e",
+      "source_version": "21317318",
+      "content_hash": "ad59bfe507331c298f8eeea47a2ee090be5e1a5eb07fc3292bc6b64caa4bdba0",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T23:55:22.365Z"
+      "persisted_at": "2026-12-02T04:24:10.439Z"
     },
     "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog": {
       "item_id": "candidate_directive-tui-flash-deletion-cleanup-notes-instead-of-a-blocking-dialog",
@@ -238011,7 +238026,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/JEV-27B-VL",
       "source_version": "hf-autotrust-jev-27b-vl",
-      "content_hash": "bd9416653e603ff68c39f77c4b77b56db9e6d93d057a9024e45dee12e7cc3a75",
+      "content_hash": "4faa5c61874195034ecea32265358b1a1e60eca7f0f0d18ddfeb618d065155b2",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-jev-27b-vl-learnings.md",
       "promoted_rules": [
@@ -238036,7 +238051,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T19:24:47.771Z",
+      "verified_at": "2026-12-02T04:23:57.156Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238053,9 +238068,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-Vision-27B Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
       "source_version": "hf-autotrust-jev-27b-vl",
-      "content_hash": "bf45cfe144cf3c1ecef7ba8530d518f7bf29c845f78f48cc3b23ab243c8ae0c3",
+      "content_hash": "75dfc6ec0289ecd313304b9a0ae93201ff5dd650701f23b351e9d0f4ec2f18ec",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T19:24:48.350Z"
+      "persisted_at": "2026-12-02T04:23:57.699Z"
     },
     "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job": {
       "item_id": "candidate_directive-ci-remove-atomics-flags-from-wasm32-wasip1-job",
@@ -238101,9 +238116,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-27b-vl-learnings Core Invariants",
       "repository": "hf-autotrust-jev-27b-vl-learnings",
       "source_version": "HEAD",
-      "content_hash": "21e4f3efc85b6215ebc642a10d0465d34d4361f7bd1f162d7ed6794e5fd60611",
+      "content_hash": "8ed11fa34ac8bb1ede9b2ee11450d86c1960abaaf930c8c8cc97c2b7213b9ee3",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T19:25:43.110Z"
+      "persisted_at": "2026-12-02T04:24:21.942Z"
     },
     "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-starrocks-starrocks-learnings-core-invariant",
@@ -257708,8 +257723,8 @@
       "slug": "fabio-rovai-open-ontologies",
       "platform": "github",
       "source_url": "https://github.com/fabio-rovai/open-ontologies",
-      "source_version": "ef583f5e",
-      "content_hash": "2e71d1a2d3e273170ab08bc9e3a7e6555a6141ef0764813898552721f34e4ad3",
+      "source_version": "652a5006",
+      "content_hash": "9c70af1509705d34c551ac53f79e700c6c290d7fb42a18b517f38789b5b50d59",
       "dossier_path": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fabio-rovai-open-ontologies-learnings.md",
       "promoted_rules": [
@@ -257742,6 +257757,11 @@
           "number": 10265,
           "title": "Merge main into fix/432-vocab-check-wrong-role",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11698,
+          "title": "keep $PATH substitution out of long strings and comparisons",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -257749,7 +257769,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T13:21:07.862Z",
+      "verified_at": "2026-12-02T04:24:07.047Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -257791,10 +257811,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-fabio-rovai-open-ontologies-architecture-intelligence-fabio-rovai-open-ontologie.md",
       "title": "Architecture Intelligence: fabio-rovai/open-ontologies Core Invariants",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "1ba7ecf8",
-      "content_hash": "a7acbd977133c0cf45a1a0451875152434f94cd8542d175c3f4b2742d77c580c",
+      "source_version": "652a5006",
+      "content_hash": "44a7181292e2f20f91ea6ca042500b1c3db8dfe8eac3e18bacd2c3de630dd32b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T17:46:21.566Z"
+      "persisted_at": "2026-12-02T04:24:07.838Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies",
@@ -257803,10 +257823,10 @@
       "relative_path": "08_VERIFICATION/fabio-rovai-open-ontologies-verification-protocol-empirical-defect-shield-for-fa.md",
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai/open-ontologies",
       "repository": "fabio-rovai/open-ontologies",
-      "source_version": "ef583f5e",
-      "content_hash": "8031b9429179dfebb44d03adb4f610518c62287f495deb2606890febaf33bf21",
+      "source_version": "652a5006",
+      "content_hash": "e79f1ed1ac6a4f4af0b3bca019f2c036eb04746a125b9f7d06e5a3fea004188c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T13:21:08.723Z"
+      "persisted_at": "2026-12-02T04:24:08.067Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-conwayresearch-underdog-woof-learnings-core-i",
@@ -257828,9 +257848,9 @@
       "title": "Architecture Intelligence: fabio-rovai-open-ontologies-learnings Core Invariants",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "d38da7c1afde01405b5a09af9225120b25275f40bce149110fe8d468fef7f90d",
+      "content_hash": "2e61be68ac897f0943f1170b3cc3ed6383b3eb9cc1b8fd1fa107fac67016ab32",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T17:46:32.882Z"
+      "persisted_at": "2026-12-02T04:24:23.376Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-fabio-rovai-open-ontologies-le",
@@ -257840,9 +257860,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fabio-rovai-open-ontologies-learnings",
       "repository": "fabio-rovai-open-ontologies-learnings",
       "source_version": "HEAD",
-      "content_hash": "3a2a2a149ecf56e5f8a3a8600af3e5dc2c5c31af164ebb8f562570539b265376",
+      "content_hash": "73258ad45f68017bf16be860b417bf06cacb342bf1be356797136f8f20e97899",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T13:21:18.094Z"
+      "persisted_at": "2026-12-02T04:24:23.577Z"
     },
     "learn-huggingface-cactus-compute-mirage": {
       "learning_id": "learn-huggingface-cactus-compute-mirage",
@@ -398109,6 +398129,134 @@
       "content_hash": "fe83fc9771ef63635c9512a5e2c74dc0b687e6d6e88afe9caf249d8917ec1518",
       "domain_letter": "K",
       "persisted_at": "2026-12-02T04:15:38.270Z"
+    },
+    "rule-11697": {
+      "learning_id": "rule-11697",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11697,
+      "title": "apply libbpf aarch64 Linux 7.3 workaround on openSUSE",
+      "source_url": "https://github.com/domcyrus/rustnet",
+      "source_version": "73d99fe2",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T04:23:59.584Z"
+    },
+    "candidate_directive-apply-libbpf-aarch64-linux-7-3-workaround-on-opensuse": {
+      "item_id": "candidate_directive-apply-libbpf-aarch64-linux-7-3-workaround-on-opensuse",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FNMW-apply-libbpf-aarch64-linux-7-3-workaround-on-opensuse.md",
+      "title": "apply libbpf aarch64 Linux 7.3 workaround on openSUSE",
+      "repository": "domcyrus/rustnet",
+      "source_version": "73d99fe2",
+      "content_hash": "26c871bcb7ccead340b70551d32baa757a24d08503d91de9f6973913bc34f360",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-02T04:24:00.112Z"
+    },
+    "rule-11698": {
+      "learning_id": "rule-11698",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11698,
+      "title": "keep $PATH substitution out of long strings and comparisons",
+      "source_url": "https://github.com/fabio-rovai/open-ontologies",
+      "source_version": "652a5006",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T04:24:07.047Z"
+    },
+    "candidate_directive-keep-path-substitution-out-of-long-strings-and-comparisons": {
+      "item_id": "candidate_directive-keep-path-substitution-out-of-long-strings-and-comparisons",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FTDU-keep-path-substitution-out-of-long-strings-and-comparisons.md",
+      "title": "keep $PATH substitution out of long strings and comparisons",
+      "repository": "fabio-rovai/open-ontologies",
+      "source_version": "652a5006",
+      "content_hash": "40f0fa71740425d974e2df0e7503f4550f238f756ecf6901b42edd8038d75fd0",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T04:24:07.560Z"
+    },
+    "rule-11699": {
+      "learning_id": "rule-11699",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11699,
+      "title": "key redirect dial errors to the failed redirect host",
+      "source_url": "https://github.com/projectdiscovery/nuclei",
+      "source_version": "21317318",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T04:24:09.417Z"
+    },
+    "candidate_directive-key-redirect-dial-errors-to-the-failed-redirect-host": {
+      "item_id": "candidate_directive-key-redirect-dial-errors-to-the-failed-redirect-host",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FV9X-key-redirect-dial-errors-to-the-failed-redirect-host.md",
+      "title": "key redirect dial errors to the failed redirect host",
+      "repository": "projectdiscovery/nuclei",
+      "source_version": "21317318",
+      "content_hash": "84da011d6c721b5cb956e37bfe1be497917cf0940fbbfd47eedb599c8d486037",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T04:24:10.012Z"
+    },
+    "rule-11700": {
+      "learning_id": "rule-11700",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11700,
+      "title": "Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one s",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "453b59dc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T04:24:15.457Z"
+    },
+    "candidate_directive-merge-core-schema-keep-the-unbuilt-views-and-indexes-of-a-schema-load-in-one-s": {
+      "item_id": "candidate_directive-merge-core-schema-keep-the-unbuilt-views-and-indexes-of-a-schema-load-in-one-s",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FZYE-merge-core-schema-keep-the-unbuilt-views-and-indexes-of-a-schema-load-in-one-s.md",
+      "title": "Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one s",
+      "repository": "tursodatabase/turso",
+      "source_version": "453b59dc",
+      "content_hash": "e2d80599aa97892eaab53b527f7bc335c4cf9bbbcf186e3474c9cdb966f0266d",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T04:24:16.077Z"
+    },
+    "candidate_directive-rpm-apply-libbpf-aarch64-linux-7-3-workaround-on-opensuse": {
+      "item_id": "candidate_directive-rpm-apply-libbpf-aarch64-linux-7-3-workaround-on-opensuse",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G3Q4-rpm-apply-libbpf-aarch64-linux-7-3-workaround-on-opensuse.md",
+      "title": "rpm): apply libbpf aarch64 Linux 7.3 workaround on openSUSE",
+      "repository": "domcyrus-rustnet-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7709dc1ae8643156bd0d93327a13e0924fb9a59339dfbb85add38566624f517d",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-02T04:24:20.965Z"
+    },
+    "candidate_directive-shacl-keep-path-substitution-out-of-long-strings-and-comparisons": {
+      "item_id": "candidate_directive-shacl-keep-path-substitution-out-of-long-strings-and-comparisons",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G5CP-shacl-keep-path-substitution-out-of-long-strings-and-comparisons.md",
+      "title": "shacl): keep $PATH substitution out of long strings and comparisons",
+      "repository": "fabio-rovai-open-ontologies-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2edada6c82e18c6e0b0f93142ef6312edac2aae8d7ad2dbb8e658eaaeb0b061a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T04:24:23.076Z"
     }
   },
   "ai-builder-brain": {

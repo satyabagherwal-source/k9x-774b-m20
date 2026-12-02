@@ -15267,3 +15267,8 @@ Every entry in this ledger must capture:
 | `learn-github-clickhouse-clickhouse` | `https://github.com/ClickHouse/ClickHouse` | `30b56aaf` | Multi-dimensional audit evidence | 2026-12-02T04:02:46.324Z |
 | `learn-huggingface-jialinyyzz-humanizer` | `https://huggingface.co/jialinyyzz/humanizer` | `hf-jialiny` | Multi-dimensional audit evidence | 2026-12-02T04:15:22.867Z |
 | `learn-github-prometheus-prometheus` | `https://github.com/prometheus/prometheus` | `f211ea68` | Multi-dimensional audit evidence | 2026-12-02T04:15:33.469Z |
+| `learn-huggingface-autotrust-jev-27b-vl` | `https://huggingface.co/autotrust/JEV-27B-VL` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-02T04:23:57.446Z |
+| `learn-github-domcyrus-rustnet` | `https://github.com/domcyrus/rustnet` | `73d99fe2` | Multi-dimensional audit evidence | 2026-12-02T04:23:59.841Z |
+| `learn-github-fabio-rovai-open-ontologies` | `https://github.com/fabio-rovai/open-ontologies` | `652a5006` | Multi-dimensional audit evidence | 2026-12-02T04:24:07.295Z |
+| `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `21317318` | Multi-dimensional audit evidence | 2026-12-02T04:24:09.729Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `453b59dc` | Multi-dimensional audit evidence | 2026-12-02T04:24:15.762Z |

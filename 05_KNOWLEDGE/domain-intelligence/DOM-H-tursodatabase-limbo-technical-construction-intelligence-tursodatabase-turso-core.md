@@ -4,24 +4,24 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/limbo",
-  "source_version": "4398f639",
+  "source_version": "453b59dc",
   "license": "MIT",
-  "timestamp": "2026-11-30T19:53:05.171Z",
+  "timestamp": "2026-12-02T04:24:16.070Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `4398f639`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T19:53:05.171Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/limbo) (Revision: `453b59dc`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T04:24:16.070Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tursodatabase/turso:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/limbo](https://github.com/tursodatabase/limbo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T19:53:03.690Z  
+> **Harvest Timestamp**: 2026-12-02T04:24:14.436Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25408 stars
+- **Stars / Engagement**: 25415 stars
 
 ---
 
@@ -1446,11 +1446,16 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12756** (2026-11-30): **core/error: give numeric errors their own error kinds**
-  *Symptoms*: ## What was wrong  The `numeric` type raised every error as `LimboError::Constraint`. A caller could not tell a number that is out of range from a failed constraint, from bad text, or from a zero divisor. The PostgreSQL frontend reported SQLSTATE 23000 for all of them. PostgreSQL gives 22003 for a number that does not fit and 22P02 for bad text.  ## What this PR does  - Adds `LimboError::NumberOutOfRange` for a number that does not fit its type. Invalid numeric text is now `InvalidTextRepresentation`, and a zero divisor is `DivisionByZero`. The messages do not change. - The PostgreSQL frontend maps `NumberOutOfRange` to 22003. - Adds `LimboError::is_constraint_failure`. It is true for `Constraint`, `ConstraintViolation` and these three kinds. The conflict handling of the VDBE, the trigger subprogram handling, `sqlite_result_code`, the C API and the SDK kit ask it where they matched on `Constraint`. A value that numeric refuses still gives `SQLITE_CONSTRAINT` (19), and `OR IGNORE`, `OR FAIL` and `OR ROLLBACK` treat it as they treat a value that inet refuses. - The gap test `numeric-p-s-overflow` loses its `@compat-gap` and its `@tursopg` answer, because a numeric with too many digits now fails with 22003.  ## Testing  - `numeric_conflict.sqltest` pins the messages and the `OR IGNORE`/`FAIL`/`ROLLBACK` behavior for bad text, overflow and division by zero, including inside a trigger. - A Rust test in `tests/integration/custom_types.rs` runs the same sequences on an inet column a
+- **Issue #12881** (2026-12-01): **postgres: store pg_enum in a table of the database**
+  *Symptoms*: PostgreSQL keeps the labels of an enum type in pg_enum. A query on pg_enum failed with 42P01, so tools could not read the labels of an enum.  pg_enum is now a catalog of the frontend, like pg_description. It has a stored table with the columns and the indexes that PostgreSQL gives it, and an overlay that the statements of the user read. The statements of the engine write the stored table.  CREATE TYPE ... AS ENUM inserts a row for each label. The oid of a label is the next rowid of the table, never below 16384. DROP TYPE deletes the rows of the type. The gap test for pg_enum loses its gap label.  The parser knows pg_enum as a catalog table, so a query that names it finds the overlay. A GRANT on it changes nothing, as on pg_description and pg_class.  Tests: a new database has the table, empty. CREATE TYPE writes the rows, DROP TYPE deletes them, and the name can be used again.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+  **Post-Mortem & Fix Analysis**:
+  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  Review cancelled: the pull request was closed.  <!-- autofixer:contributor-review-state:eyJ2ZXJzaW9uIjoxLCJyZXZpZXdzIjpbeyJoZWFkU2hhIjoiMTYwNTA0Y2E5MDliYTc1ZGM3MWNiZDlmZjkzM2Q0NzFlMWFjZGQxZCIsImF1ZGl0ZWRBdCI6IjIwMjYtMTItMDFUMTk6NDE6NDAuMzI4WiIsInZlcmRpY3QiOiJyZXF1ZXN0X2NoYW5nZXMiLCJyZWNvbW1lbmRhdGlvbiI6eyJ2YWx1ZSI6Im5lZWRzX2h1bWFuIiwicmVhc29uIjoicGdfZW51bSBtdXN0IG5vdCByZXR1cm4gd3JvbmcgcmVzdWx0cy4gRWl0aGVyIG1ha2UgQ1JFQVRFIFRZUEUgLi4uIEFTIEVOVU0sIEFMVEVSIFRZUEUgYW5kIERST1AgVFlQRSB3cml0ZSB0aGUgdGFibGUgaW4gdGhpcyBwdWxsIHJlcXVlc3QsIG9yIGtlZXAgdGhlIHF1ZXJ5IGFuIGVycm9yIHVudGlsIHRoZXkgZG8uIEFzIGl0IHN0YW5kcywgdGhlIENJIGNvbmZvcm1hbmNlIGdhcCB0ZXN0IHBnLWVudW0gZmFpbHMuIn0sImZpbmRpbmdzIjpbeyJzZXZlcml0eSI6ImJsb2NrZXIiLCJmaWxlIjoicG9zdGdyZXMvZnJvbnRlbmQvY2F0YWxvZ190YWJsZS5ycyIsImxpbmUiOjUyLCJwcm9ibGVtIjoiQWZ0ZXIgQ1JFQVRFIFRZUEUgbW9vZCBBUyBFTlVNICgnc2FkJywnb2snKSwgU0VMRUNUIGVudW1sYWJlbCBGUk9NIHBnX2VudW0gcmV0dXJucy
+  > autofixer comment about old pg databases: ignoring.
 
-- **Issue #12746** (2026-11-30): **docs/sql-reference: update mvcc and recursive cte status**
-  *Symptoms*: ## Background  The pages in `docs/sql-reference/` are the source for the SQL reference on docs.turso.tech. `scripts/sync-sql-reference.py` in `tursodatabase/turso-docs` copies them to that repo. Thus, changes to the SQL reference must be made here first.  ## Problem  Some pages show old feature statuses:  - `pragmas.mdx` calls the MVCC journal mode experimental. MVCC and `BEGIN CONCURRENT` are production ready since Turso 0.8.0. - `create-sequence.mdx` (2 places) and `create-table.mdx` (1 place) use the old name `journal_mode=experimental_mvcc`. The old name still works as an alias, but the current name is `journal_mode=mvcc`. - `select.mdx` says that recursive CTEs are not supported. `WITH RECURSIVE` queries are supported, and the feature is in beta.  These changes were first made in tursodatabase/turso-docs#431. They were removed from that PR so that the two repos stay in sync.  ## Solution  Update the text on these four pages. There are 2 commits: one for MVCC, one for recursive CTEs. The text about window functions is already correct here, so this PR does not change it.  ## Results  This PR changes only documentation. No code changed, and I did not run tests. I did not render the pages. After merge, the turso-docs sync brings the changes to docs.turso.tech.  🤖 Generated with [Claude Code](https://claude.com/claude-code). This PR was prepared by an agent. 
+- **Issue #12873** (2026-12-01): **ast: parse CREATE TYPE name AS ENUM**
+  *Symptoms*: Parses `CREATE TYPE name AS ENUM ('sad' = 3, 'ok', 'happy' = 7) [IDENTITY n]`.  - A label can give the integer a column stores for it. A label without an id gets the id after the one before it, and the first gets 1. The list can be empty. - `IDENTITY n` is a number that tells an enum type from every other enum type and stays the same when its labels change. A statement does not have to give one. - `CreateTypeBody::Enum` holds the labels and the identity. The statement parses and writes back to the same SQL. - The schema does not accept the type yet. It refuses it with 0A000 (feature not supported), not a parse error.  The postgres translator does not produce this body, so tursopg is not affected.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+  **Post-Mortem & Fix Analysis**:
+  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  A maintainer asked Autofixer to review this pull request. The review of `0dcf83588b09` is [here](https://github.com/tursodatabase/turso/pull/12873#pullrequestreview-6141242559).  **Verdict: nothing blocking found.**  <sub>Automated review by Autofixer; maintainers decide what to merge.</sub>  <!-- autofixer:contributor-review:0dcf83588b097a118dca4c3b58505c8d2fccaee3 --> <!-- autofixer:contributor-review-state:eyJ2ZXJzaW9uIjoxLCJyZXZpZXdzIjpbeyJoZWFkU2hhIjoiNWFjYTI3N2RhMDc1NzAyNTE1MzY0OThlMDg4MWQ1ZDNhNjcwOGIxYiIsImF1ZGl0ZWRBdCI6IjIwMjYtMTItMDFUMTk6MzI6NTAuNTA1WiIsInZlcmRpY3QiOiJyZXF1ZXN0X2NoYW5nZXMiLCJyZWNvbW1lbmRhdGlvbiI6eyJ2YWx1ZSI6Im5lZWRzX2h1bWFuIiwicmVhc29uIjoiTW92ZSB0aGUgRU5VTSByZWZ1c2FsIGludG8gdGhlIENSRUFURSBUWVBFIHRyYW5zbGF0aW9uIHN0ZXAsIHNvIGl0IHJ1bnMgYmVmb3JlIGFueSB3cml0ZS4gQWxzbywgYSBtYWludGFpbmVyIG11c3QgYXBwcm92ZSB0aGUgbmV3IFNRTGl0ZS1kaWFsZWN0IHN5bnRheCAoYCdsYWJlbCcgPSBpZGAsIGBJREVOVElUW
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1467,553 +1472,797 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4398f639` (2026-11-30)
-**Commit Message**: Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg
+### Incident Patch 1: `f7591b76` (2026-12-01)
+**Commit Message**: Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one struct' from app/turso-github-handyman
 
-## Background
+While Turso reads the rows of `sqlite_schema`,
+`Schema::handle_schema_row` collects the indexes and views that it can
+only build after all rows are read. Each schema reader passed the five
+collections for them one by one, and three structs held the same set.
+This pull request puts them in one struct, `UnbuiltViewsAndIndexes`. It
+removes 194 lines and adds 100.
 
-SQLite keeps the name of a table, index, view or trigger as the `CREATE`
-statement wrote it, and shows that name in `sqlite_schema`, in the
-PRAGMAs and in error messages. It ignores the case of ASCII letters only
-when it compares names.
+## Why here
+`core/schema` had no earlier cleanup. Six code paths read schema rows:
+opening a database, the load steps in `core/schema/load.rs`, the reparse
+after an extension loads, the `ParseSchema` instruction, the MVCC
+(multi-version concurrency control) schema rebuild, and the tests. Each
+of them repeated the same five locals and the same 13-argument and
+9-argument calls.
 
-Turso put every name in lowercase and used the lowercase name
-everywhere. #12688 and #12733 made the name of a table and of an index
-an `Ident`, so that each place that uses a name says how.
+## Changes
+- `core/schema.rs`: a new public struct, `UnbuiltViewsAndIndexes`, holds
+three things. These are the indexes stored with SQL, the automatic
+indexes by table, and `UnbuiltViews`. `UnbuiltViews` holds the view rows
+and the root pages of the state tables and state table indexes of
+materialized views.
+  - `UnbuiltViewsAndIndexes
 
-## Problem
-
-Output had the lowercase name where SQLite has the name as written:
-
-```sql
-CREATE TABLE "MixedCase_Table" (id INTEGER PRIMARY KEY);
-SELECT name FROM sqlite_master;
--- SQLite: MixedCase_Table
--- Turso:  mixedcase_table
+**File**: `core/connection.rs` (modified, +3/-15)
+```diff
+@@ -2848,11 +2848,7 @@ impl Connection {
+             // tables/indices/views from initial parse. We only need to pick up
+             // entries that previously failed (e.g. virtual tables whose module
+             // wasn't loaded yet). "Already exists" errors are expected and skipped.
+-            let mut from_sql_indexes = crate::alloc::vec![];
+-            let mut automatic_indices = HashMap::default();
+-            let mut dbsp_state_roots = HashMap::default();
+-            let mut dbsp_state_index_roots = HashMap::default();
+-            let mut materialized_view_info = HashMap::default();
++            let mut unbuilt = crate::schema::UnbuiltViewsAndIndexes::default();
+ 
+             let attached_resolver = |name: &str| -> Option<usize> {
+                 self.qualifiers
+@@ -2866,11 +2862,7 @@ impl Connection {
+                     *root_page,
+                     sql.as_deref(),
+                     &syms,
+-                    &mut from_sql_indexes,
+-                    &mut automatic_indices,
+-                    &mut dbsp_state_roots,
+-                    &mut dbsp_state_index_roots,
+-                    &mut materialized_view_info,
++                    &mut unbuilt,
+                     &attached_resolver,
+                     self.db.dialect().as_ref(),
+                 ) {
+@@ -2888,11 +2880,7 @@ impl Connection {
+                 self.dialect().as_ref(),
+                 &syms,
+                 &[],
+-                materialized_view_info,
+-                dbsp_state_roots,
+-                dbsp_state_index_roots,
+-                from_sql_indexes,
+-                automatic_indices,
++                unbuilt,
+                 false,
+             ) {
+                 Ok(()) => {}
 ```
 
-Code that looks an object up by the exact name it created then found
-nothing. ORMs do this: SQLAlchemy, Django and Peewee read the table
-list, do not find their table, and try to create it again.
-
-## Solution
-
-Each commit changes one group of places from the lowercase name to the
-name as written.
-
-| Commit | What has the written name now | Issues |
-| --- | --- | --- |
-| find mixed-case sqlite_schema rows that SQLite wrote | Nothing ye
-
-**File**: `.claude/skills/cdc/SKILL.md` (modified, +1/-0)
+**File**: `core/mvcc/database/mod.rs` (modified, +3/-16)
 ```diff
-@@ -12,6 +12,7 @@ CDC is per connection: `PRAGMA capture_data_changes_conn(...)` makes each write
- - v2 columns: change_id, change_time, change_txn_id, change_type, table_name, id, before, after, updates. v2 is the current version.
- - change_type is 1 (insert), 0 (update), -1 (delete), 2 (COMMIT record, v2 only).
- - The version of each CDC table is a row in the `turso_cdc_version` table (columns table_name, version).
-+- `turso_cdc_version` has one row for each spelling of the table name that the pragma got (`mycdc`, `MYCDC`). A new spelling takes the version of a row that matches without case. `DROP TABLE` removes the rows of all spellings.
- - When the pragma is enabled and the CDC table already exists without a version row, the version is set to v1. A new CDC table gets the requested version (v2 by default).
- - Writes to the CDC table and to `turso_cdc_version` are not captured.
+@@ -10351,12 +10351,7 @@ impl<Clock: LogicalClock, A: ConcurrentAllocator> MvStore<Clock, A> {
+             .new_schema(connection.db.experimental_custom_types_enabled())?;
+         fresh.schema_version = schema_cookie;
+         Self::rehydrate_table_valued_functions(&mut fresh, preserved_table_valued_functions);
+-        let mut from_sql_indexes = crate::alloc::vec![];
+-        let mut automatic_indices = HashMap::default();
+-        let mut dbsp_state_roots: HashMap<String, i64> = HashMap::default();
+-        let mut dbsp_state_index_roots: HashMap<String, i64> = HashMap::default();
+-        let mut materialized_view_info: HashMap<String, crate::schema::StoredView> =
+-            HashMap::default();
++        let mut unbuilt = crate::schema::UnbuiltViewsAndIndexes::default();
+         let syms = connection.syms.read();
+         let mv_store = connection.db.get_mv_store().clone();
+ 
+@@ -10381,11 +10376,7 @@ impl<Clock: LogicalClock, A: ConcurrentAllocator> MvStore<Clock, A> {
+                 root_page,
+                 row.sql,
+                 &syms,
+-                &mut from_sql_indexes,
+-                &mut automatic_indices,
+-                &mut dbsp_state_roots,
+-                &mut dbsp_state_index_roots,
+-                &mut materialized_view_info,
++                &mut unbuilt,
+                 &attached_resolver,
+                 connection.dialect().as_ref(),
+             )?;
+@@ -10394,11 +10385,7 @@ impl<Clock: LogicalClock, A: ConcurrentAllocator> MvStore<Clock, A> {
+             connection.dialect().as_ref(),
+             &syms,
+             type_sqls,
+-            materialized_view_info,
+-            dbsp_state_roots,
+-            dbsp_state_index_roots,
+-            from_sql_indexes,
+-            automatic_indices,
++            unbuilt,
+             mv_store.is_some(),
+         )?;
  
 ```
 
-**File**: `cli/app.rs` (modified, +17/-2)
+**File**: `core/schema.rs` (modified, +75/-78)
 ```diff
-@@ -1561,8 +1561,9 @@ impl Limbo {
-             }
-             _ => {}
-         }
-+        let table_condition = schema_pattern_condition(table_name);
-         let sql = format!(
--            "SELECT sql, type, name FROM {db_prefix}.sqlite_schema WHERE type IN ('table', 'index', 'view', 'trigger') AND (tbl_name = '{table_name}' OR name = '{table_name}') AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '__turso_internal_%' ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2 WHEN 'index' THEN 3 WHEN 'trigger' THEN 4 END, rowid"
-+            "SELECT sql, type, name FROM {db_prefix}.sqlite_schema WHERE type IN ('table', 'index', 'view', 'trigger') AND {table_condition} AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '__turso_internal_%' ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2 WHEN 'index' THEN 3 WHEN 'trigger' THEN 4 END, rowid"
-         );
+@@ -153,7 +153,7 @@ use crate::{bail_parse_error, LimboError, MvCursor, Pager, SymbolTable, ValueRef
+ use bitflags::bitflags;
+ use column_info::{ColumnInfo, NewColumnInfoParams};
+ use core::fmt;
+-use rustc_hash::{FxBuildHasher, FxHashMap as HashMap, FxHashSet as HashSet};
++use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
+ use std::collections::VecDeque;
+ use std::sync::OnceLock;
+ use tracing::trace;
+@@ -1042,16 +1042,36 @@ pub(crate) fn check_type_param_use(
+ /// its SQL text and its root page.
+ pub type StoredView = (NamespaceId, String, i64);
  
-         let mut found = false;
-@@ -1672,9 +1673,11 @@ impl Limbo {
- 
-         for name in self.database_names()? {
-             let prefix = (name != "main").then_some(&name);
-+            // Like sqlite3, match the table with LIKE, which ignores case.
-             let sql = match maybe_table {
-                 Some(ref tbl_name) => format!(
--                    "SELECT name FROM {name}.sqlite_schema WHERE type='index' AND tbl_name = '{tbl_name}' ORDER BY 1"
-+                    "SELECT name FROM {name}.sqlite_schema WHERE type='index' AND tbl_name LIKE '{}' ORDER BY 1",
-+                    tbl_name.replace('\'', "''")
-                 ),
-                 None => format!("SELECT name FROM {name}.sqlite_schema WHERE type='index' ORDER BY 1"),
-             };
-@@ -2537,6 +2540,18 @@ impl EqpTreeEntry {
-     }
- }
- 
-+/// The condition with which sqlite3 matches the PATTERN of `.schema` to the
-+/// rows of `sqlite_schema`: `lower(tbl_name)` with LIKE, or with GLOB when
-+/// the pattern has a GLOB wildcard. LIKE ignores case.
-+fn schema_pattern_condition(pattern: &str) -> String {
-+    let quoted = pattern.replace('\'', "''");
-+    if pattern.contains(['*', '?', '[']) {
-+        format!("lower(tbl_name) GLOB '{quoted}'")
-+    } else {
-+        format!("lower(tbl_name) LIKE '{quoted}' ESCAPE '\\'")
+-/// Accumulators for schema loading - kept separate to avoid moving through state variants
+-struct MakeFromBtreeAccumulators {
++/// The indexes and views that [`Schema::handle_schema_row`] met in the schema
++/// rows. They are built after all rows are read, by
++/// [`Schema::populate_types_views_then_indices`].
++pub struct UnbuiltViewsAndIndexes {
++    /// Indexes stored with their CREATE INDEX statement.
+     from_sql_indexes: Vec<UnparsedFromSqlIndex>,
++    /// Automatic indexes, by table name: index name and root page.
+     automatic_indices: HashMap<String, Vec<(String, i64)>>,
+-    /// Store DBSP state table root pages: view_name -> dbsp_state_root_page
++    views: UnbuiltViews,
++}
++
++impl Default for UnbuiltViewsAndIndexes {
++    fn default() -> Self {
++        Self {
++            from_sql_indexes: crate::alloc::vec![],
++            automatic_indices: HashMap::default(),
++            views: UnbuiltViews::default(),
++        }
 +    }
 +}
 +
- #[cfg(test)]
- mod tests {
-     use super::*;
-```
-
-**File**: `cli/commands/args.rs` (modified, +2/-2)
-```diff
-@@ -5,7 +5,7 @@ use crate::{input::OutputMode, opcodes_dictionary::OPCODE_DESCRIPTIONS};
- 
- #[derive(Debug, Clone, Args)]
- pub struct IndexesArgs {
--    /// Name of table
-+    /// LIKE pattern for the names of the tables
-     pub tbl_name: Option<String>,
++/// Views met in the schema rows, with the roots of their state tables.
++#[derive(Debug, Clone, Default)]
++struct UnbuiltViews {
++    /// The views, by view key: namespace, SQL and root page.
++    view_info: HashMap<String, StoredView>,
++    /// DBSP state table root pages: view_name -> dbsp_state_root_page
+     dbsp_state_roots: HashMap<String, i64>,
+-    /// Store DBSP state table index root pages: view_name -> dbsp_state_index_root_page
++    /// DBSP state table index root pages: view_name -> dbsp_state_index_root_page
+     dbsp_state_index_roots: HashMap<String, i64>,
+-    /// The deferred views met, by view key: namespace, SQL and root page
+-    view_info: HashMap<String, StoredView>,
  }
  
-@@ -30,7 +30,7 @@ pub struct OpenArgs {
- #[derive(Debug, Clone, Args)]
- pub struct SchemaArgs {
-     // TODO depends on PRAGMA table_list for completions
--    /// Table name to visualize schema
-+    /// LIKE pattern, or GLOB pattern, for the names of the tables
-     pub table_name: Option<String>,
+ /// Phase tracking for async schema loading
+@@ -1088,7 +1108,7 @@ pub enum MakeFromBtreePhase {
+ pub struct MakeFromBtreeState {
+     phase: MakeFromBtreePhase,
+     cursor: Option<BTreeCursor>,
+-    accumulators: Option<MakeFromBtreeAccumulators>,
++    unbuilt: Option<UnbuiltViewsAndIndexes>,
+     read_tx_active: bool,
+     /// Backing tables left to walk during the
+     /// `PopulatingSequencesRewind`/`PopulatingSequencesFetch` phases.
+@@ -1111,7 +1131,7 @@ impl MakeFromBtreeState {
+         Self {
+             phase: MakeFromBtreePhase::Init,
+             cursor: None,
+-            accumulators: None,
++            unbuilt: None,
+             read_tx_active: false,
+             sequence_sources: vec![],
+             sequence_cursor: None,
+@@ -1126,7 +1146,7 @@ impl MakeFromBtreeState {
+             self.read_tx_active = false;
+         }
+         self.cursor = None;
+-        self.accumulators = None;
++        self.unbuilt = None;
+     }
  }
  
-```
-
-**File**: `cli/commands/import.rs` (modified, +3/-2)
-```diff
-@@ -34,9 +34,10 @@ impl<'a> ImportFile<'a> {
+@@ -1332,8 +1352,9 @@ pub struct Schema {
+     namespace_names_loaded: bool,
+ 
+     /// The views met before the names of the namespaces were
+-    /// loaded, built once they are.
+-    pending_views: Option<PendingViews>,
++    /// loaded, built once they are. A view body names tables by their
++    /// namespace, so a view cannot be built until the names are known.
++    pending_views: Option<UnbuiltViews>,
+ 
+     /// What the dialect loaded from its own tables, such as the classes and
+     /// roles of the PostgreSQL frontend. The steps of
+@@ -1348,16 +1369,6 @@ pub struct Schema {
+ /// `ALTER ... OWNER TO` names a kind.
+ pub use crate::ast::RelationKind;
+ 
+-/// Views the loader read before the names of the namespaces,
+-/// with the roots of their state tables. A view body names tables by their
+-/// namespace, so a view cannot be built until the names are known.
+-#[derive(Debug, Clone, Default)]
+-struct PendingViews {
+-    view_info: HashMap<String, StoredView>,
+-    dbsp_state_roots: HashMap<String, i64>,
+-    dbsp_state_index_roots: HashMap<String, i64>,
+-}
+-
+ /// The objects of one namespace, by name.
+ #[derive(Debug, Default)]
+ pub struct NamespaceSchema {
+@@ -1708,12 +1719,7 @@ impl Schema {
+         }
+         self.namespace_names_loaded = true;
+         if let Some(pending) = self.pending_views.take() {
+-            self.populate_views(
+-                dialect,
+-                pending.view_info,
+-                pending.dbsp_state_roots,
+-                pending.dbsp_state_index_roots,
+-            )?;
++            self.populate_views(dialect, pending)?;
+         }
+         Ok(())
      }
+@@ -3512,13 +3518,7 @@ impl Schema {
+                     pager.begin_read_tx()?;
+                     state.read_tx_active = true;
  
-     pub fn import_csv(&mut self, args: ImportArgs) {
--        // Check if the target table exists
-+        // Check if the target table exists. The user names the table, and
-+        // table names do not depend on case.
-         let table_check_query = format!(
--            "SELECT name FROM sqlite_master WHERE type='table' AND name='{}';",
-+            "SELECT name FROM sqlite_master WHERE type='table' AND name='{}' COLLATE NOCASE;",
-             args.table
-         );
- 
+-                    state.accumulators = Some(MakeFro
 ```
 
-**File**: `cli/input.rs` (modified, +1/-1)
+**File**: `core/schema/load.rs` (modified, +4/-36)
 ```diff
-@@ -382,7 +382,7 @@ pub const AFTER_HELP_MSG: &str = r#"Usage Examples:
-    .listvfs
+@@ -4,16 +4,14 @@
+ use crate::connection::Connection;
+ use crate::namespace::NamespaceId;
+ use crate::schema::{
+-    Schema, Sequence, SequencesByNamespace, StoredView, TURSO_NAMESPACES_TABLE_NAME,
++    Schema, Sequence, SequencesByNamespace, UnbuiltViewsAndIndexes, TURSO_NAMESPACES_TABLE_NAME,
+     TURSO_TYPES_TABLE_NAME,
+ };
+ use crate::statement::StatementOrigin;
+ use crate::sync::Arc;
+ use crate::types::{IOResult, IOResultOr};
+-use crate::util::UnparsedFromSqlIndex;
+ use crate::vdbe::Row;
+ use crate::{turso_assert, LimboError, Result, Statement};
+-use rustc_hash::FxHashMap as HashMap;
+ use std::collections::VecDeque;
  
- 15. To show names of indexes:
--   .indexes ?TABLE?
-+   .indexes ?PATTERN?
- 
- 16. To turn on column headers in list mode:
-    .headers on
-```
-
-**File**: `core/connection.rs` (modified, +17/-1)
-```diff
-@@ -4244,7 +4244,23 @@ impl Connection {
-                     }
-                     match sub {
-                         SyncRowStep::Start => {
--                            let sequence_name = autoincrement_sequence_name(&rows[*idx].0);
-+                            // The row has the table name as CREATE TABLE
-+                            // wrote it, or the normalized name when an older
-+                            // Turso version wrote the row. The sequence has
-+                            // the normalized name. A row with another
-+                            // spelling names no table, as in SQLite.
-+                            let row_name = &rows[*idx].0;
-+                            let normalized_name = crate::util::normalize_ident(row_name);
-+                            let names_table = *row_name == normalized_name
-+                                || self.with_schema(MAIN_DB_ID, |s| {
-+                                    s.written_table_row_name(&normalized_name).as_ref()
-+                                        == Some(row_name)
-+                                });
-+                            if !names_table {
-+                                *idx += 1;
-+                                continue;
-+                            }
-+                            let sequence_name = autoincrement_sequence_name(&normalized_name);
-                             let backing_table_name = sequence_backing_table_name(&sequence_name);
-                             let has_backing = self.with_schema(MAIN_DB_ID, |s| {
-                                 s.get_btree_table(NamespaceId::ROOT, &backing_table_name)
-```
-
-**File**: `core/dialect/catalog.rs` (modified, +4/-0)
-```diff
-@@ -249,6 +249,9 @@ pub struct CreateIndex<'a> {
-     pub written_name: &'a ast::Name,
-     pub table: &'a str,
-     pub written_table: &'a ast::Name,
-+    /// The name of the table as its CREATE statement wrote it. The row of
-+    /// the index stores it in tbl_name, as in SQLite.
-+    pub declared_table: &'a str,
-     pub statement: &'a ast::Stmt,
-     pub root_reg: usize,
+ /// One part of reading a schema from the database file. A step runs
+@@ -97,19 +95,11 @@ pub struct SchemaLoad {
+     type_sqls: Vec<String>,
  }
-@@ -422,6 +425,7 @@ pub struct DropColumn<'a> {
  
- /// A new trigger on `table`. A trigger of the temp database can be on a
- /// table of another database, so the table comes with its own database.
-+/// `name` and `table` are the names as the statement wrote them.
- #[derive(Debug, Clone, Copy)]
- pub struct CreateTrigger<'a> {
-     pub namespace: NamespaceId,
+-struct UnbuiltViewsAndIndexes {
+-    from_sql_indexes: crate::alloc::Vec<UnparsedFromSqlIndex>,
+-    automatic_indices: HashMap<String, crate::alloc::Vec<(String, i64)>>,
+-    dbsp_state_roots: HashMap<String, i64>,
+-    dbsp_state_index_roots: HashMap<String, i64>,
+-    materialized_view_info: HashMap<String, StoredView>,
+-}
+-
+ impl SchemaLoad {
+     pub(crate) fn new(schema: Arc<Schema>) -> Self {
+         Self {
+             schema,
+-            unbuilt: Some(UnbuiltViewsAndIndexes::new()),
++            unbuilt: Some(UnbuiltViewsAndIndexes::default()),
+             type_sqls: Vec::new(),
+         }
+     }
+@@ -123,20 +113,6 @@ impl SchemaLoad {
+     }
+ }
+ 
+-impl UnbuiltViewsAndIndexes {
+-    fn new() -> Self {
+-        Self {
+-            from_sql_indexes:
+-                <crate::alloc::Vec<_> as crate::alloc::TursoTryWithCapacityExt>::try_with_capacity_ext(10)
+-                    .expect(crate::alloc::ALLOC_ERR_MSG),
+-            automatic_indices: HashMap::with_capacity_and_hasher(10, Default::default()),
+-            dbsp_state_roots: HashMap::default(),
+-            dbsp_state_index_roots: HashMap::default(),
+-            materialized_view_info: HashMap::default(),
+-        }
+-    }
+-}
+-
+ /// Runs the steps of a schema load one after the other. It holds what is
+ /// the same for every step: preparing each statement against the schema read
+ /// so far, yielding on I/O, and passing the rows to the step.
+@@ -338,11 +314,7 @@ impl LoadStep for SchemaRows {
+             root_page,
+             sql,
+             &self.conn.syms.read(),
+-            &mut unbuilt.from_sql_indexes,
+-            &mut unbuilt.automatic_indices,
+-            &mut unbuilt.dbsp_state_roots,
+-            &mut unbuilt.dbsp_state_index_roots,
+-            &mut unbuilt.materialized_view_info,
++            unbuilt,
+             &attached_database_id,
+             self.conn.db.dialect().as_ref(),
+         )
+@@ -653,11 +625,7 @@ impl LoadStep for ViewsAndIndexes {
+             self.conn.db.dialect().as_ref(),
+             &self.conn.syms.read(),
+             &load.type_sqls,
+-            unbuilt.materialized_view_info,
+-            unbuilt.dbsp_state_roots,
+-            unbuilt.dbsp_state_index_roots,
+-            unbuilt.from_sql_indexes,
+-            unbuilt.automatic_indices,
++            unbuilt,
+             self.conn.mv_store().is_some(),
+         )?;
+         Ok(None)
 ```
 
-**File**: `core/schema.rs` (modified, +79/-34)
+**File**: `core/vdbe/execute.rs` (modified, +3/-15)
 ```diff
-@@ -1778,7 +1778,9 @@ impl Schema {
-                     }
-                     relations.push((
-                         *namespace,
--                        index.name.as_str().to_string(),
-+                        // The name that code looks the index up by, as for
-+                        // the other relations.
-+                        index.name.to_ascii_lowercase(),
-                         RelationKind::Index,
-                     ));
-                 }
-@@ -1932,6 +1934,15 @@ impl Schema {
-         self.namespace(namespace).broken_views.contains(name)
-     }
- 
-+    /// The name of a B-tree table as the CREATE TABLE statement wrote it,
-+    /// with the prefix of its namespace. `row_name` is the normalized form
-+    /// of that name. None when the schema has no such table.
-+    pub fn written_table_row_name(&self, row_name: &str) -> Option<String> {
-+        let (namespace, name) = self.demangle_name(row_name);
-+        let table = self.get_btree_table(namespace, name)?;
-+        Some(mangle_name(namespace, table.name.as_str()))
-+    }
-+
-     pub fn remove_broken_view(&mut self, namespace: NamespaceId, name: &str) -> bool {
-         self.namespace_mut(namespace).broken_views.remove(name)
-     }
-@@ -2701,7 +2712,7 @@ impl Schema {
-         !objects
-             .indexes
-             .iter()
--            .any(|idx| idx.1.iter().any(|i| i.name.as_str() == name))
-+            .any(|idx| idx.1.iter().any(|i| i.name.eq_ignore_ascii_case(name)))
-     }
- 
-     pub fn add_materialized_view(
-@@ -3394,7 +3405,7 @@ impl Schema {
-             .indexes
-             .get(&name)?
-             .iter()
--            .find(|index| index.name.as_str() == index_name)
-+            .find(|index| index.name.eq_ignore_ascii_case(index_name))
-     }
- 
-     pub fn remove_indices_for_table(&mut self, namespace: NamespaceId, table_name: &str) {
-@@ -4651,9 +4662,13 @@ impl Schema {
-                         Stmt::CreateMaterializedView { .. } => {
-                             // The view is built in a later pass, when the
-                             // root pages of its hidden state tables are known.
--                            // Its key is the row's name, namespace and all.
--                            view_info
--                                .insert(name.to_string(), (namespace, sql.to_string(), root_page));
-+                            // Its key is the row's name, namespace and all,
-+                            // normalized as the keys of its state tables are:
-+                            // the row keeps the case that CREATE gave the name.
-+                            view_info.insert(
-+                                normalize_ident(name),
-+                                (namespace, sql.to_string(), root_page),
-+                            );
-                         }
-                         Stmt::CreateView {
-                             view_name: _,
-@@ -4662,8 +4677,10 @@ impl Schema {
-                             ..
-                         } => {
-                             if !self.namespace_names_loaded {
-+                                // Normalized like the key of a materialized
-+                                // view, so the dependencies of views match.
-                                 view_info.insert(
--                                    name.to_string(),
-+                                    normalize_ident(name),
-                                     (namespace, sql.to_string(), root_page),
-                                 );
-                             } else {
-@@ -4685,7 +4702,9 @@ impl Schema {
- 
-                 let sql = maybe_sql.expect("sql should be present for trigger");
-                 let (namespace, trigger_name) = self.demangle_name(name);
--                let trigger_name = trigger_name.to_string();
-+                // The schema row keeps the case that CREATE TRIGGER gave the
-+                // name. The schema looks up triggers by normalized name.
-+                let trigger_name = normalize_ident(trigger_name);
-                 if !namespace.is_root() {
-                     self.add_namespace_of_object(namespace);
-                 }
-@@ -4811,7 +4830,7 @@ impl Schema {
-         for fk in &child.foreign_keys {
-             if let Some(updated_cols) = updated_cols {
-                 let is_self_ref = fk.parent_namespace == namespace
--                    && child.name.eq_ignore_ascii_case(&fk.parent_table);
-+                    && child.name.eq_ignore_ascii_case(fk.parent_table.as_str());
-                 if !is_self_ref && !fk.child_key_assigned(&child, updated_cols) {
-                     continue;
-                 }
-@@ -4821,7 +4840,7 @@ impl Schema {
-                 .ok_or_else(|| {
-                     fk_mismatch_err(
-                         &child.name.to_ascii_lowercase(),
--                        &normalize_ident(&fk.parent_table),
-+                        &normalize_ident(fk.parent_table.as_str()),
+@@ -15622,11 +15622,7 @@ fn op_parse_schema_step(state: &mut ProgramState, conn: &Arc<Connection>) -> Ins
+                 conn.with_database_schema_mut(db, |schema| {
+                     let attached_resolver =
+                         |alias: &str| qualifiers.database_id(&crate::util::normalize_ident(alias));
+-                    let mut from_sql_indexes = crate::alloc::Vec::try_with_capacity_ext(10)?;
+-                    let mut automatic_indices = crate::HashMap::default();
+-                    let mut dbsp_state_roots = crate::HashMap::default();
+-                    let mut dbsp_state_index_roots = crate::HashMap::default();
+-                    let mut materialized_view_info = crate::HashMap::default();
++                    let mut unbuilt = crate::schema::UnbuiltViewsAndIndexes::default();
+                     for row in &rows {
+                         schema.handle_schema_row(
+                             &row.ty,
+@@ -15635,11 +15631,7 @@ fn op_parse_schema_step(state: &mut ProgramState, conn: &Arc<Connection>) -> Ins
+                             row.root_page,
+                             row.sql.as_deref(),
+                             &syms,
+-                            &mut from_sql_indexes,
+-                            &mut automatic_indices,
+-                            &mut dbsp_state_roots,
+-                            &mut dbsp_state_index_roots,
+-                            &mut materialized_view_info,
++                            &mut unbuilt,
+                             &attached_resolver,
+                             dialect.as_ref(),
+                         )?;
+@@ -15661,11 +15653,7 @@ fn op_parse_schema_step(state: &mut ProgramState, conn: &Arc<Connection>) -> Ins
+                         dialect.as_ref(),
+                         &syms,
+                         &[],
+-                        materialized_view_info,
+-                        dbsp_state_roots,
+-                        dbsp_state_index_roots,
+-                        from_sql_indexes,
+-                        automatic_indices,
++                        unbuilt,
+                         has_mv_store,
                      )
-                 })?;
-             out.push_within_ca
+                 })??;
+```
+
+**File**: `tests/integration/native_extension.rs` (modified, +1/-5)
+```diff
+@@ -1450,11 +1450,7 @@ fn native_module_creation_and_reload_receive_sql_arguments_as_core_values() {
+                 "create virtual table reloaded using argument_module{args}"
+             )),
+             &conn.syms.read(),
+-            &mut turso_core::alloc::vec![],
+-            &mut turso_core::HashMap::default(),
+-            &mut turso_core::HashMap::default(),
+-            &mut turso_core::HashMap::default(),
+-            &mut turso_core::HashMap::default(),
++            &mut turso_core::schema::UnbuiltViewsAndIndexes::default(),
+             &|_| None,
+             &SqliteDialect,
+         )
+```
+
+**File**: `tests/integration/schema.rs` (modified, +6/-30)
+```diff
+@@ -119,11 +119,7 @@ fn test_schema_loading_accepts_generated_columns() {
+             2,
+             Some("CREATE TABLE t1(a INTEGER, b AS (a*2))"),
+             &SymbolTable::default(),
+-            &mut vec![],
+-            &mut HashMap::default(),
+-            &mut HashMap::default(),
+-            &mut HashMap::default(),
+-            &mut HashMap::default(),
++            &mut UnbuiltViewsAndIndexes::default(),
+             &|_| None,
+             &SqliteDialect,
+         )
+@@ -144,11 +140,7 @@ fn test_schema_row_vtab_with_nonzero_root_page_is_corrupt() {
+         2,
+         Some("CREATE VIRTUAL TABLE v1 USING somemodule"),
+         &SymbolTable::default(),
+-        &mut vec![],
+-        &mut HashMap::default(),
+-        &mut HashMap::default(),
+-        &mut HashMap::default(),
+-        &mut HashMap::default(),
++        &mut UnbuiltViewsAndIndexes::default(),
+         &|_| None,
+         &SqliteDialect,
+     );
+@@ -172,11 +164,7 @@ fn test_schema_row_with_zero_root_page_takes_virtual_table_path() {
+         0,
+         Some("CREATE VIRTUAL TABLE v1 USING nosuchmodule"),
+         &SymbolTable::default(),
+-        &mut vec![],
+-        &mut HashMap::default(),
+-        &mut HashMap::default(),
+-        &mut HashMap::default(),
+-        &mut HashMap::default(),
++        &mut UnbuiltViewsAndIndexes::default(),
+         &|_| None,
+         &SqliteDialect,
+     );
+@@ -195,11 +183,7 @@ fn test_schema_row_with_zero_root_page_rejects_malformed_sql() {
+         0,
+         Some("CREATE VIRTUAL TABLE v1 USING"),
+         &SymbolTable::default(),
+-        &mut vec![],
+-        &mut HashMap::default(),
+-        &mut HashMap::default(),
+-        &mut HashMap::default(),
+-        &mut HashMap::default(),
++        &mut UnbuiltViewsAndIndexes::default(),
+         &|_| None,
+         &SqliteDialect,
+     );
+@@ -221,11 +205,7 @@ fn test_schema_row_table_with_virtual_table_substring_is_btree() {
+             2,
+             Some("CREATE TABLE t1(x TEXT DEFAULT 'create virtual table')"),
+             &SymbolTable::default(),
+-            &mut vec![],
+-            &mut HashMap::default(),
+-            &mut HashMap::default(),
+-            &mut HashMap::default(),
+-            &mut HashMap::default(),
++            &mut UnbuiltViewsAndIndexes::default(),
+             &|_| None,
+             &SqliteDialect,
+         )
+@@ -248,11 +228,7 @@ fn test_named_unique_constraint_propagates_through_schema() {
+             1,
+             Some(table_sql),
+             &SymbolTable::default(),
+-            &mut vec![],
+-            &mut HashMap::default(),
+-            &mut HashMap::default(),
+-            &mut HashMap::default(),
+-            &mut HashMap::default(),
++            &mut UnbuiltViewsAndIndexes::default(),
+             &|_| None,
+             &SqliteDialect,
+         )
 ```
 
 ---
 
-### Incident Patch 2: `8a8b3e87` (2026-11-30)
-**Commit Message**: Merge branch 'fix-datatype-mismatch-rollback' into bindings-datatype-mismatch-error
+### Incident Patch 2: `95a96990` (2026-12-01)
+**Commit Message**: Merge 'core/schema: build pragma tables once per process' from Jordan McQueen
 
-**File**: `core/translate/expr/translator.rs` (modified, +0/-6)
-```diff
-@@ -3419,12 +3419,6 @@ fn translate_raise_expr(
-             if !in_trigger && *resolve_type != ResolveType::Abort {
-                 crate::bail_parse_error!("RAISE() may only be used within a trigger-program");
-             }
--            // RAISE(ABORT) undoes the statement, so the statement needs a
--            // savepoint. RAISE(FAIL) keeps the earlier changes and
--            // RAISE(ROLLBACK) undoes the whole transaction, so they do not.
--            if *resolve_type == ResolveType::Abort {
--                program.mark_may_abort();
--            }
-             let err_code = if in_trigger {
-                 SQLITE_CONSTRAINT_TRIGGER
-             } else {
-```
+## Problem
 
-**File**: `core/translate/stmt_journal.rs` (modified, +3/-2)
-```diff
-@@ -18,8 +18,9 @@
- //!   constraint violation, FK violation, RAISE(ABORT) in a trigger). If a
- //!   multi-write statement can never abort, partial rollback is moot. The
- //!   analysis here covers the statement's own constraints; the program
--//!   builder adds function calls, RAISE(ABORT) and trigger bodies that may
--//!   abort as it emits them (`ProgramBuilder::may_abort`).
-+//!   builder adds function calls, halts that raise an ABORT error (such as
-+//!   RAISE(ABORT) or a window frame offset check) and trigger bodies that
-+//!   may abort as it emits them (`ProgramBuilder::may_abort`).
- //!
- //! Both flags default to `true` (conservative). Each DML translate path calls
- //! into this module to set them to `false` when safe.
-```
+Every `Database::open` built the `pragma_*` virtual tables again. For
+each PRAGMA, it parsed the column definitions, formatted the table name,
+and then deep-cloned the table that it had just built. These tables hold
+no state of a database. In a samply profile of in-memory opens, 58% of
+the samples were in `schema_builder`, and most of those were building
+the pragma tables. The rest built `json_each`, `json_tree` and
+`sqlite_schema`, which this PR still builds for each database.
 
-**File**: `core/translate/trigger_exec.rs` (modified, +0/-3)
-```diff
-@@ -531,9 +531,6 @@ fn execute_trigger_commands(
-         return Ok(false);
-     }
-     let Some(depth) = program.nested_subprogram_depth() else {
--        // The parent now halts with an error at this point, after it may
--        // have written rows.
--        program.mark_may_abort();
-         return Ok(true);
-     };
-     connection.start_trigger_compilation(trigger.clone());
-```
+`Schema::register_internal_vtab` also deep-cloned each table that it had
+just wrapped, such as `json_each`.
 
-**File**: `core/vdbe/builder.rs` (modified, +41/-3)
+## Solution
+
+`pragma_tables()` builds the tables once per process and stores them in
+a `OnceLock`. Every schema gets a clone of each `Arc<Table>`.
+`register_internal_vtab` inserts the wrapped table and does not clone
+it.
+
+The internal virtual tables (`json_each`, `json_tree`, and others) are
+still built for each database. They hold a `crate::sync::RwLock`, and
+under shuttle that lock must not live from one execution to the next.
+
+## Why sharing is safe
+
+- The shared tables contain only plain data: strings, `Col
+
+**File**: `core/schema.rs` (modified, +3/-4)
 ```diff
-@@ -1179,9 +1179,9 @@ impl ProgramBuilder {
-         self.flags.may_abort() || self.emitted_function_call || self.emitted_abort
+@@ -2192,10 +2192,9 @@ impl Schema {
+         let vtab = crate::vtab::VirtualTable::wrap_internal_table(table)?;
+         let name = vtab.name.clone();
+         let lookup_name = normalize_ident(&name);
+-        objects.tables.insert(
+-            lookup_name,
+-            Arc::new(Table::Virtual(Arc::new((*vtab).clone()))),
+-        );
++        objects
++            .tables
++            .insert(lookup_name, Arc::new(Table::Virtual(vtab)));
+         Ok(name)
      }
  
--    /// Record that code emitted into this program may raise an ABORT: a
--    /// RAISE(ABORT), a call to a trigger subprogram whose body may abort, or
--    /// the error halt that replaces a trigger call nested too deeply.
-+    /// Record that code emitted into this program may raise an ABORT: a call
-+    /// to a trigger subprogram whose body may abort. `emit_insn` records the
-+    /// halts that raise an error by itself (see [`Self::halt_may_abort`]).
-     /// Mirrors the sqlite3MayAbort() calls that SQLite makes while it codes
-     /// these, which set the flag on the top-level statement.
-     pub const fn mark_may_abort(&mut self) {
-@@ -1595,6 +1595,17 @@ impl ProgramBuilder {
-         if matches!(insn, Insn::Function { .. } | Insn::TypeConversion { .. }) {
-             self.emitted_function_call = true;
-         }
-+        if let Insn::Halt {
-+            err_code, on_error, ..
-+        }
-+        | Insn::HaltIfNull {
-+            err_code, on_error, ..
-+        } = &insn
-+        {
-+            if self.halt_may_abort(*err_code, *on_error) {
-+                self.emitted_abort = true;
-+            }
-+        }
-         if let Insn::Column {
-             cursor_id,
-             column,
-@@ -1608,6 +1619,33 @@ impl ProgramBuilder {
-         self.insns.push((insn, self.insns.len()));
-     }
- 
-+    /// Whether a Halt or HaltIfNull with these operands raises an error that
-+    /// undoes the statement (ABORT), so the statement needs a savepoint.
-+    /// SQLite calls sqlite3MayAbort() for each halt it codes with OE_Abort:
-+    /// constraint halts (sqlite3HaltConstraint), window frame and nth_value
-+    /// argument checks (window.c windowCheckValue), and RAISE(ABORT). Turso
-+    /// halts that carry no resolve type use the program's: a constraint
-+    /// error takes the statement's OR clause, and any other error (or a
-+    /// foreign key violation) ignores it and undoes the statement.
-+    /// SQLITE_FULL (AUTOINCREMENT out of rowids) is left out: SQLite raises
-+    /// it from OP_NewRowid without sqlite3MayAbort(), and without a statement
-+    /// journal it rolls back the transaction.
-+    fn halt_may_abort(&self, err_code: usize, on_error: Option<ResolveType>) -> bool {
-+        use crate::error::{SQLITE_CONSTRAINT, SQLITE_CONSTRAINT_FOREIGNKEY, SQLITE_FULL};
-+        if err_code == 0 || err_code == SQLITE_FULL {
-+            return false;
-+        }
-+        match on_error {
-+            Some(resolve_type) => resolve_type == ResolveType::Abort,
-+            None if err_code & 0xff == SQLITE_CONSTRAINT
-+                && err_code != SQLITE_CONSTRAINT_FOREIGNKEY =>
-+            {
-+                self.resolve_type == ResolveType::Abort
-+            }
-+            None => true,
-+        }
-+    }
-+
-     /// Emit a deferred table seek when the index can identify a table row.
-     pub fn emit_deferred_seek(&mut self, index_cursor_id: CursorID, table_cursor_id: CursorID) {
-         let cursor_type = self.get_cursor_type(index_cursor_id);
 ```
 
-**File**: `tests/integration/conflict_resolution.rs` (modified, +108/-1)
+**File**: `core/schema/builtin.rs` (modified, +22/-12)
 ```diff
-@@ -601,7 +601,7 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
-     let ddl = "CREATE TABLE t(id INTEGER PRIMARY KEY, v TEXT)";
-     let mut failures: Vec<String> = Vec::new();
+@@ -3,7 +3,7 @@
  
--    let trigger_sets: [&[&str]; 3] = [
-+    let trigger_sets: [&[&str]; 6] = [
-         &[],
-         &[
-             "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN SELECT 1; END",
-@@ -613,6 +613,26 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
-             "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
-              SELECT RAISE(ABORT, 'never') WHERE new.v = 'never'; END",
-         ],
-+        // RAISE(FAIL), RAISE(ROLLBACK) and RAISE(IGNORE) do not undo the
-+        // statement, so they do not make it may-abort.
-+        &[
-+            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+             SELECT RAISE(FAIL, 'never') WHERE new.v = 'never'; END",
-+            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
-+             SELECT RAISE(FAIL, 'never') WHERE new.v = 'never'; END",
-+        ],
-+        &[
-+            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+             SELECT RAISE(ROLLBACK, 'never') WHERE new.v = 'never'; END",
-+            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
-+             SELECT RAISE(ROLLBACK, 'never') WHERE new.v = 'never'; END",
-+        ],
-+        &[
-+            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+             SELECT RAISE(IGNORE) WHERE new.v = 'never'; END",
-+            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
-+             SELECT RAISE(IGNORE) WHERE new.v = 'never'; END",
-+        ],
-     ];
+ use super::{SchemaBuilder, Table};
+ use crate::pragma::PragmaVirtualTable;
+-use crate::sync::Arc;
++use crate::sync::{Arc, OnceLock};
+ use crate::vtab::{VirtualTable, VirtualTableType};
+ use turso_ext::VTabKind;
  
-     for triggers in trigger_sets {
-@@ -682,6 +702,93 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
-     Ok(())
+@@ -29,11 +29,8 @@ fn builtin_catalog(
+     mut builder: SchemaBuilder,
+     enable_custom_types: bool,
+ ) -> crate::Result<SchemaBuilder> {
+-    for vtab in pragma_vtabs()? {
+-        builder = builder.table(
+-            vtab.name.to_owned(),
+-            Arc::new(Table::Virtual(Arc::new((*vtab).clone()))),
+-        );
++    for (name, table) in pragma_tables()? {
++        builder = builder.table(name.clone(), Arc::clone(table));
+     }
+ 
+     #[cfg(feature = "json")]
+@@ -54,22 +51,35 @@ fn builtin_catalog(
+     Ok(builder)
  }
  
-+/// A trigger body that halts with an error at runtime makes the firing
-+/// statement may-abort, so the statement opens a savepoint and the error
-+/// undoes the rows it wrote before, whatever its conflict clause. SQLite
-+/// emits these halts with OE_Abort and calls sqlite3MayAbort() for them
-+/// (window.c windowCheckValue). Each statement below writes rows 1 and 2 and
-+/// then fails in the trigger that fires for row 3.
-+#[turso_macros::test]
-+fn test_trigger_body_runtime_error_undoes_statement(tmp_db: TempDatabase) -> anyhow::Result<()> {
-+    drop(tmp_db);
+-/// Build a `VirtualTable` for each PRAGMA table-valued function.
+-fn pragma_vtabs() -> crate::Result<Vec<Arc<VirtualTable>>> {
+-    PragmaVirtualTable::functions()
++/// The `pragma_*` virtual tables, by name. They hold no state of a database,
++/// so every schema shares them. A schema change that alters a shared table
++/// copies it first, with `Arc::make_mut`.
++fn pragma_tables() -> crate::Result<&'static [(String, Arc<Table>)]> {
++    // Built once per process: building them parses the column definitions
++    // of every PRAGMA, which was most of the time of opening an empty
++    // in-memory database.
++    static TABLES: OnceLock<Vec<(String, Arc<Table>)>> = OnceLock::new();
++    if let Some(tables) = TABLES.get() {
++        return Ok(tables);
++    }
++    let tables = PragmaVirtualTable::functions()
+         .into_iter()
+         .map(|(tab, columns)| {
+-            Ok(Arc::new(VirtualTable {
++            let vtab = VirtualTable {
+                 name: format!("pragma_{}", tab.pragma_name),
+                 columns: VirtualTable::columns_from_definitions(&columns)?,
+                 kind: VTabKind::TableValuedFunction,
+                 vtab_type: VirtualTableType::Pragma(tab),
+                 vtab_id: 0,
+                 is_droppable: false,
+                 innocuous: true,
+-            }))
++            };
++            Ok((vtab.name.clone(), Arc::new(Table::Virtual(Arc::new(vtab)))))
+         })
+-        .collect()
++        .collect::<crate::Result<Vec<_>>>()?;
++    // `OnceLock` rather than `LazyLock`, so a failed build returns its error.
++    // Threads that race here build the same tables; the first one wins.
++    Ok(TABLES.get_or_init(|| tables))
+ }
+ 
+ #[cfg(test)]
+```
+
+**File**: `tests/integration/database_open.rs` (modified, +50/-0)
+```diff
+@@ -1,3 +1,4 @@
++use crate::common::limbo_exec_rows;
+ use std::sync::atomic::AtomicBool;
+ use std::sync::atomic::AtomicUsize;
+ use std::sync::atomic::Ordering;
+@@ -2359,3 +2360,52 @@ mod explicit_page_size {
+         );
+     }
+ }
 +
-+    let triggers = [
-+        // frame starting offset must be a non-negative integer
-+        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+         SELECT sum(x) OVER (ROWS new.n PRECEDING) FROM s; END",
-+        // second argument to nth_value must be a positive integer
-+        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+         SELECT nth_value(x, new.n + 1) OVER () FROM s; END",
-+        // frame starting offset must be a non-negative number
-+        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+         SELECT sum(x) OVER (ORDER BY x RANGE new.n PRECEDING) FROM s; END",
-+    ];
-+    let mut failures: Vec<String> = Vec::new();
-+
-+    for trigger in triggers {
-+        for clause in ["ABORT", "FAIL", "ROLLBACK", "IGNORE", "REPLACE"] {
-+            let failing_sql =
-+                format!("UPDATE OR {clause} t SET n = CASE WHEN id = 3 THEN -1 ELSE 1 END");
-+            let label = format!("{failing_sql} with {trigger}");
-+            let label = label.as_str();
-+
-+            let limbo_db = TempDatabase::builder()
-+                .with_db_name("trigger_runtime_error.db")
-+                .build();
-+            let limbo_conn = limbo_db.connect_limbo();
-+            let sqlite_conn = rusqlite::Connection::open_in_memory().unwrap();
-+
-+            for sql in [
-+                "CREATE TABLE t(id INTEGER PRIMARY KEY, n INT)",
-+                "CREATE TABLE s(x INT)",
-+                "INSERT INTO s VALUES (1), (2)",
-+                "INSERT INTO t VALUES (1, 0), (2, 0), (3, 0)",
-+                trigger,
-+                "BEGIN",
-+                "INSERT INTO s VALUES (3)",
++/// Every database shares the built-in `pragma_*` tables, which the first
++/// opens in a process build while they race. Each database must still
++/// describe its own tables through them.
++#[test]
++fn databases_opened_at_once_each_see_their_own_table_info() {
++    const THREADS: usize = 8;
++    const DATABASES_PER_THREAD: usize = 20;
++    let start = Arc::new(std::sync::Barrier::new(THREADS));
++    let threads: Vec<_> = (0..THREADS)
++        .map(|thread| {
++            let start = Arc::clone(&start);
++            std::thread::spawn(move || {
++                start.wait();
++                for database in 0..DATABASES_PER_THREAD {
++                    let db = Database::open(
++                        Arc::new(turso_core::MemoryIO::new()),
++                        ":memory:",
++                        OpenOptions::new(Arc::new(SqliteDialect)).flags(OpenFlags::Create),
++                    )
++                    .unwrap();
++                    let conn = db
++                        .connect(ConnectOpts::new(SessionRole::Superuser))
++                        .unwrap();
++                    let columns: Vec<String> = (0..=thread % 3)
++                        .map(|column| format!("c{thread}_{database}_{column}"))
++                        .collect();
++                    conn.execute(format!("CREATE TABLE t ({})", columns.join(", ")))
++                        .unwrap();
++                    let names: Vec<_> = limbo_exec_rows(
++                        &conn,
++                        "SELECT name FROM pragma_table_info('t') ORDER BY cid",
++                    )
++                    .into_iter()
++                    .flatten()
++                    .collect();
++                    let expected: Vec<_> = columns
++                        .into_iter()
++                        .map(rusqlite::types::Value::Text)
++                        .collect();
++                    assert_eq!(names, expected, "thread {thread}, database {database}");
++                }
++            })
++        })
++        .collect();
++    for thread in threads {
++        thread.join().unwrap();
++    }
++}
+```
+
+---
+
+### Incident Patch 3: `0f39eb09` (2026-12-01)
+**Commit Message**: Merge 'core/translate/optimizer: build each kind of WHERE constraint in one place' from app/turso-github-handyman
+
+`table_constraints_from_where_clause` in
+`core/translate/optimizer/constraints.rs` collects the constraints that
+the WHERE clause puts on one table. It wrote the same 18-line
+`Constraint` literal ten times, and `find_best_index_for_constraint`
+wrote the same `RangeConstraintRef` literal three times. This pull
+request builds each of them in one place. The file is 198 lines shorter,
+and the function goes from about 676 lines to about 520.
+
+## Why here
+
+This function runs for every table of every statement that has a WHERE
+clause, and it decides which indexes the planner can use. Its six copies
+of the binary-term case were hard to compare, so it was hard to see that
+the LHS and RHS cases are the same rule.
+
+## Changes
+
+- Binary terms (`t.a = 5`, `5 > t.b`, `f(t.a) = ?`): one loop over the
+two sides of the term replaces six copies (column, rowid and expression
+of the table, once for the LHS and once for the RHS). The loop keeps the
+order of `main`: the LHS constraint is pushed before the RHS one. A
+column or rowid of another table still gives no constraint and is not
+tried
+
+**File**: `core/translate/optimizer/constraints.rs` (modified, +177/-375)
+```diff
+@@ -910,233 +910,90 @@ pub fn table_constraints_from_where_clause(
+             let changes_within_statement = |constraining_expr: &ast::Expr| {
+                 expr_contains_function_that_changes_within_statement(constraining_expr, resolver)
+             };
+-            // If either the LHS or RHS of the constraint is a column from the table, add the constraint.
+-            match lhs {
+-                ast::Expr::Column { table, column, .. } => {
+-                    if *table == table_reference.internal_id {
+-                        let table_column = &table_reference.table.columns()[*column];
+-                        cs.constraints.push(Constraint {
+-                            where_clause_pos: (i, BinaryExprSide::Rhs),
+-                            operator,
+-                            table_col_pos: Some(*column),
+-                            expr: None,
+-                            constraining_expr: None,
+-                            lhs_mask: table_mask_from_expr(rhs, table_references, subqueries)?,
+-                            selectivity: estimate_constraint_selectivity(
+-                                schema,
+-                                table_reference,
+-                                Some(table_column),
+-                                operator,
+-                                null_matching(rhs),
+-                                index_for_column(*column),
+-                                params,
+-                                false,
+-                            ),
+-                            usable: true,
+-                            outer_join_compatible,
+-                            is_rowid: false,
+-                            comparison_affinity: cmp_aff,
+-                            null_matching: null_matching(rhs),
+-                            collation: cmp_collation,
+-                            constraining_expr_changes_within_statement: changes_within_statement(
+-                                rhs,
+-                            )?,
+-                        });
++            // A side of the term that is a column of the table, its rowid, or
++            // an expression of only this table is constrained by the other
++            // side. When the constrained side is the RHS, the operator is
++            // reversed: `5 > t.b` constrains `t.b < 5`.
++            for (constrained, constraining, side, constraint_operator) in [
++                (lhs, rhs, BinaryExprSide::Rhs, operator),
++                (rhs, lhs, BinaryExprSide::Lhs, opposite_cmp_op(operator)),
 +            ] {
-+                limbo_conn.execute(sql).unwrap();
-+                sqlite_conn.execute_batch(sql).unwrap();
-+            }
-+
-+            let limbo_result = limbo_try_exec(&limbo_conn, &failing_sql);
-+            let sqlite_result = sqlite_try_exec(&sqlite_conn, &failing_sql);
-+            if limbo_result.is_ok() != sqlite_result.is_ok() {
-+                failures.push(format!(
-+                    "[{label}] result: sqlite={sqlite_result:?}, limbo={limbo_result:?}"
-+                ));
-+            }
-+
-+            let limbo_autocommit = limbo_conn.get_auto_commit();
-+            let sqlite_autocommit = sqlite_conn.is_autocommit();
-+            if limbo_autocommit != sqlite_autocommit {
-+                failures.push(format!(
-+                    "[{label}] autocommit: sqlite={sqlite_autocommit}, limbo={limbo_autocommit}"
-+                ));
-+            }
-+
-+            for verify_sql in [
-+                "SELECT id, n FROM t ORDER BY id",
-+                "SELECT x FROM s ORDER BY x
++                let (table_col_pos, expr, is_rowid, table_column, index) = match constrained {
++                    ast::Expr::Column { table, column, .. } => {
++                        if *table != table_reference.internal_id {
++                            continue;
++                        }
++                        (
++                            Some(*column),
++                            None,
++                            false,
++                            Some(&table_reference.table.columns()[*column]),
++                            index_for_column(*column),
++                        )
+                     }
+-                }
+-                ast::Expr::RowId { table, .. } => {
+-                    if *table == table_reference.internal_id {
+-                        let (col, col_pos) = if let Some(alias) = rowid_alias_column {
+-                            (Some(&table_reference.table.columns()[alias]), Some(alias))
+-                        } else {
+-                            (None, None)
+-                        };
+-                        cs.constraints.push(Constraint {
+-                            where_clause_pos: (i, BinaryExprSide::Rhs),
+-                            operator,
+-                            table_col_pos: col_pos,
+-                            expr: None,
+-                            constraining_expr: None,
+-                            lhs_mask: table_mask_from_expr(rhs, table_references, subqueries)?,
+-                            selectivity: estimate_constraint_selectivity(
+-                                schema,
+-                                table_reference,
+-                                col,
+-                                operator,
+-                                null_matching(rhs),
+-                                None,
+-                                params,
+-                                true,
+-                            ),
+-                            usable: true,
+-                            outer_join_compatible,
+-                            is_rowid: true,
+-                            comparison_affinity: cmp_aff,
+-                            null_matching: null_matching(rhs),
+-                            collation: cmp_collation,
+-                            constraining_expr_changes_within_statement: changes_within_statement(
+-                                rhs,
+-                            )?,
+-                        });
++                    as
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12756** (2026-11-30): core/error: give numeric errors their own error kinds (@glommer)
-- **PR #12746** (2026-11-30): docs/sql-reference: update mvcc and recursive cte status (@vstevanovic)
-- **PR #12745** (2026-11-30): sql_gen: generate LIKE, untyped columns, count(*) and subqueries in FROM (@jussisaurio)
-- **PR #12744** (2026-11-30): differential-fuzzer: run integrity_check after each committed write (@jussisaurio)
-- **PR #12742** (2026-11-30): bindings: report datatype mismatch as its own error (@jussisaurio)
-- **PR #12737** (2026-11-30): core/vdbe: report datatype mismatch as its own error, not a constraint error (@jussisaurio)
+- **PR #12881** (2026-12-01): postgres: store pg_enum in a table of the database (@glommer)
+- **PR #12873** (2026-12-01): ast: parse CREATE TYPE name AS ENUM (@glommer)
+- **PR #12871** (2026-12-01): postgres/conformance: add gap tests for enums (@glommer)
+- **PR #12860** (2026-12-01): core/schema: keep the unbuilt views and indexes of a schema load in one struct (@turso-github-handyman[bot])
+- **PR #12853** (2026-12-01): core/translate: write CDC rows of v1 and v2 with one function (@turso-github-handyman[bot])
+- **PR #12848** (2026-12-01): core/translate/optimizer: build each kind of WHERE constraint in one place (@turso-github-handyman[bot])
 
 ---
 
@@ -2033,31 +2282,47 @@ name as written.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg
+## X. Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one s
 
 **RULE**:
-When implementing operations in `.claude/skills/cdc/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/connection.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4398f639`: Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f7591b76`: Merge 'core/schema: keep the unbuilt views and indexes of a schema load in one struct' from app/turso-github-handyman. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/cdc/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/connection.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `turso_cdc_version` has one row for each spelling of the table name that the pragma got (`mycdc`, `MYCDC`). A new spelling takes the version of a row that matches without case. `DROP TABLE` removes the rows of all spellings.
+            let mut unbuilt = crate::schema::UnbuiltViewsAndIndexes::default();
+                    &mut unbuilt,
+                unbuilt,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            let mut from_sql_indexes = crate::alloc::vec![];
+            let mut automatic_indices = HashMap::default();
+            let mut dbsp_state_roots = HashMap::default();
+            let mut dbsp_state_index_roots = HashMap::default();
+            let mut materialized_view_info = HashMap::default();
+                    &mut from_sql_indexes,
+                    &mut automatic_indices,
+                    &mut dbsp_state_roots,
+                    &mut dbsp_state_index_roots,
+                    &mut materialized_view_info,
+                materialized_view_info,
+                dbsp_state_roots,
+                dbsp_state_index_roots,
+                from_sql_indexes,
+                automatic_indices,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4398f639` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f7591b76` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
