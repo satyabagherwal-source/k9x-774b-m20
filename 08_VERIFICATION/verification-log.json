@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-6MI5",
-    "timestamp": "2026-11-30T22:25:23.309Z",
-    "repository": "nerkyor/Qwen3.8-27B-Coder390-EfficientThink-Opus5.5-GPT6Astra-Grok4.7-DSV4Pro-K3-SFT-RLOO-MTP-DFlash2",
-    "learningId": "learn-huggingface-nerkyor-qwen3-8-27b-coder390-efficientthink-opus5-5-gpt6astra-grok4-7-dsv4pro-k3-sft-rloo-mtp-dflash2",
-    "contentHash": "062e26ee8b99dea39897aeb397a0ed4bf8f6698ff28bf2efb0726001f3312f8f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-6O8X",
-    "timestamp": "2026-11-30T22:25:25.569Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "a7bffa47c2ece00d298d4c79b0a3d7c8c155999bd44d96b4582989bca122a030",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-6WO0",
-    "timestamp": "2026-11-30T22:25:36.480Z",
-    "repository": "pingcap/tidb",
-    "learningId": "learn-github-pingcap-tidb",
-    "contentHash": "ac98a5cd07486fd7136e57f7e354ee940344b91138853bce3fe13e30056e1d3e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-6XY2",
-    "timestamp": "2026-11-30T22:25:38.138Z",
-    "repository": "VectifyAI/PageIndex",
-    "learningId": "learn-github-vectifyai-pageindex",
-    "contentHash": "7b3409d8797987422fe8e391c2a77d7c9a6723ef5024f95ededd4be2b43e5726",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-J57P",
     "timestamp": "2026-11-30T22:35:07.429Z",
     "repository": "facebook/sam3",
@@ -7490,6 +7430,66 @@
     "repository": "tursodatabase/turso",
     "learningId": "learn-github-tursodatabase-turso",
     "contentHash": "c60843b186016ebaa6d8c0787f29a82838d507a9db89f2b9ef58be9ebb50141a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-6WIN",
+    "timestamp": "2026-12-02T08:57:07.871Z",
+    "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
+    "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4",
+    "contentHash": "019e348cb4b7b50a0c5cdc57eb45da4744aa292b611008a7d9221bb57fbf8b33",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-6ZZG",
+    "timestamp": "2026-12-02T08:57:12.364Z",
+    "repository": "astral-sh/ruff",
+    "learningId": "learn-github-astral-sh-ruff",
+    "contentHash": "7cefc6675320bdbb2b714483bc2922da43d077084767129e49d9e0fefcd8bccb",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-735S",
+    "timestamp": "2026-12-02T08:57:16.480Z",
+    "repository": "meshtastic/Meshtastic-Android",
+    "learningId": "learn-github-meshtastic-meshtastic-android",
+    "contentHash": "22d905266e00cbe7ccaef5da102566874d289dc6ea87fa3e618be8e227cea39b",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-75C9",
+    "timestamp": "2026-12-02T08:57:19.305Z",
+    "repository": "higress-group/higress",
+    "learningId": "learn-github-higress-group-higress",
+    "contentHash": "6641149379ae913913fda5e4dc1cab95406c89cf9006f715554c759447fe44b5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

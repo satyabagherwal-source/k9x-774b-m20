@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T08:46:08.787Z",
+  "last_updated": "2026-12-02T08:57:26.576Z",
   "directives": [
     {
       "id": "CD-001",
@@ -93513,6 +93513,59 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E3B622-merge-core-vdbe-step-the-statements-of-t.md",
       "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-79EM",
+      "directive_title": "[ty] Fix a panic on nested global and nonlocal writes in classes",
+      "source_repo": "astral-sh-ruff-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-79EM-ty-fix-a-panic-on-nested-global-and-nonlocal-writes-in-classes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-73EQ",
+      "directive_title": "move animations onto Material's motion scheme",
+      "source_repo": "meshtastic/Meshtastic-Android",
+      "source_commit": "511131a1",
+      "staged_file": "11_INBOX/candidate-directives/CD-73EQ-move-animations-onto-material-s-motion-scheme.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-75LV",
+      "directive_title": "marshal log strings directly",
+      "source_repo": "higress-group/higress",
+      "source_commit": "f5432d27",
+      "staged_file": "11_INBOX/candidate-directives/CD-75LV-marshal-log-strings-directly.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-617A38",
+      "directive_title": "[ty] Fix a panic on nested global and nonlocal writes in classes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "astral-sh-ruff",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-617A38--ty-fix-a-panic-on-nested-global-and-non.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-7AY2",
+      "directive_title": "ui): move animations onto Material's motion scheme",
+      "source_repo": "meshtastic-meshtastic-android-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7AY2-ui-move-animations-onto-material-s-motion-scheme.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
     }
   ]
 }

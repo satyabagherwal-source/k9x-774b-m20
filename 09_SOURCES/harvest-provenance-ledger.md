@@ -15341,3 +15341,7 @@ Every entry in this ledger must capture:
 | `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `2a1fed50` | Multi-dimensional audit evidence | 2026-12-02T08:45:50.380Z |
 | `learn-huggingface-openbmb-minicpm-v-4-7-1b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-1B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-02T08:45:54.541Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `a922ec2b` | Multi-dimensional audit evidence | 2026-12-02T08:46:02.440Z |
+| `learn-huggingface-autotrust-jev-35b-nvfp4` | `https://huggingface.co/autotrust/JEV-35B-NVFP4` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-02T08:57:07.876Z |
+| `learn-github-astral-sh-ruff` | `https://github.com/astral-sh/ruff` | `cf416366` | Multi-dimensional audit evidence | 2026-12-02T08:57:12.369Z |
+| `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `511131a1` | Multi-dimensional audit evidence | 2026-12-02T08:57:16.485Z |
+| `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `f5432d27` | Multi-dimensional audit evidence | 2026-12-02T08:57:19.310Z |

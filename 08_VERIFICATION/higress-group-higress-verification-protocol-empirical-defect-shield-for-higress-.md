@@ -4,22 +4,22 @@
 {
   "source_repository": "higress-group/higress",
   "source_url": "https://github.com/higress-group/higress",
-  "source_version": "674d59a4",
+  "source_version": "f5432d27",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T04:36:21.828Z",
+  "timestamp": "2026-12-02T08:57:19.652Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-higress-group-higress",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `674d59a4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T04:36:21.828Z`  
+> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `f5432d27`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T08:57:19.652Z`  
 > **Learning ID**: `learn-github-higress-group-higress`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `higress-group/higress` (Commit: `674d59a4`)
+- **Target Repository**: `higress-group/higress` (Commit: `f5432d27`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T04:36:19.736Z  
+> **Harvest Timestamp**: 2026-12-02T08:57:17.872Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 9882 stars
+- **Stars / Engagement**: 9906 stars
 
 ---
 
@@ -1747,11 +1747,11 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5463** (2026-11-30): **docs(rag): clarify experimental status and deployment isolation**
-  *Symptoms*:   ## I. Summary  Mark the RAG MCP server as experimental and discouraged for production. Document the minimum fixed gateway version, HTTPS with Basic authentication, and access restrictions for both the MCP endpoint and Milvus. The examples use an internal hostname and separate credentials.  ## II. Related issue  [GHSA-wvrm-p9j5-gx8m](https://github.com/higress-group/higress/security/advisories/GHSA-wvrm-p9j5-gx8m) documents the affected deployments and the fix in 2.2.5.  ## III. Change type  - [ ] Bug fix - [ ] Feature or enhancement - [x] Documentation or configuration only - [ ] Refactoring, tests, or maintenance  ## IV. Agent participation and issue-spec gate  See the [agent-assisted contribution policy](https://github.com/higress-group/higress/blob/main/docs/developers/agent-assisted-contributions.md). Materially agent-assisted PRs that miss the gate receive low review priority, and timely maintainer review is not guaranteed; this author declaration is the deterministic prioritization signal. Choose exactly one participation declaration:  - [ ] **No agent participation:** This PR is human-only. - [ ] **Trivial agent-use exception:** Agent use was limited to spelling,       punctuation, whitespace, or formatting with no substantive choice or       behavioral effect; the explanation is below. - [x] **Verified maintainer/administrator exception:** Material agent       participation occurred, and authenticated `gh` verification confirmed       a `role_name` of `maintain` or 
+- **Issue #5474** (2026-12-02): **Design: ai-statistics 按实际工具索引整理日志 || Design: ai-statistics organizes logs according to actual tool index**
+  *Symptoms*: <!-- issue-spec:issue=design change=ai-statistics-sparse-index version=1 -->  - Proposal Issue: 5425 - PR: #5435  这里接着 [Proposal #5425](https://github.com/higress-group/higress/issues/5425) 和 [SPEC-5425001](https://github.com/higress-group/higress/issues/5425#issuecomment-7299217925)，整理现有实现、性能取舍及复核方式。 Proposal 已[获批](https://github.com/higress-group/higress/issues/5425#issuecomment-7281201249)。实现和下述实验均早于本 Design；本次补齐记录，不将其写成事前批准。  ## Current Implementation Locations  插件目录：`plugins/wasm-go/extensions/ai-statistics`。  - `main.go:getToolCallsFromBuffer`：唯一生产行为修改位置，另增加 slices 导入。 - `tool_call_order_test.go`：直接回归和按实际索引命名的 benchmark。  原版基线 `c4c537f37175befc375e65ba059e8df477dc52a4`；11 月 30 日网关受测修复 `50932c40b7b616c3ce464a2e1d53ae41c4b5c449`；当前 `b8f4bcd796df84e8ea419b6a55c9c943198ceacf` 仅增加单条负索引测试，重建 Wasm 与受测模块逐字节相同。  ## Impact Scope  沿用已有工具日志格式、升序约定、负索引忽略和 nil/空值语义，不改变工具解析、参数拼接、统计指标、请求或响应正文，不添加索引上限。 大索引是合成边界输入，本次不声称常见模型已出现普遍故障。  ## Candidate Plans  保留 0..maxIndex 扫描会让一条工具调用也承担千万次 map 查询，并在最大 int 边界有风险。给 index 人为设上限会改变既有输入接受范围。 全部收集索引再排序可以消除空位扫描，但在当前工具链上给常见输入增加一次分配。因此保留常见路径，稀疏输入才分配索引切片并排序。  ## Decisions  1. nil buffer 或空 map 返回 nil。 2. map 只有一项时直接检查索引；非负索引返回该工具，负索引返回非 nil 空切片。 3. 多项先探测 `0..len(map)-1`，最多按实际条目数执行；连续索引直接得到升序结果，只分配结果切片。 4. 有空位时清空已有结果，收集实际非负索引，用 `slices.Sort` 排序再取完整 ToolCall。工作量取决于条目数，稀疏路径为 O(n log n)，不取决于最大索引。 5. 保留 ID、类型、函数名、参数和索引，不修改原 map；还原无关 gofmt 注释变动。  ## Verification Plan  以下给出确定的复核入口。已有结果发生在本 Design 建立前；Design 获批后按授权 TASK 关联记录，必要的增补验证另存结果，不改变旧实验的时间和结论。  ### 直接回归与
 
-- **Issue #5461** (2026-11-29): **chore: release v2.2.7**
-  *Symptoms*: ## Release metadata  - Gateway version: `2.2.7` - Plugin snapshot: `plugins/release/snapshots/2.2.7.json`, raw SHA-256 `84973978932216e970fa654b09ef79fec1e0e5c89f2f99716900c0206061ba74` (52 plugins, merged at `e41d82d23e099b823cbdb4fc041cfc5fe26b5a3f`) - Plugins promoted and verified: [run 46240295022](https://github.com/higress-group/higress/actions/runs/46240295022); nine C++ `2.0.1` plus adopted `latest` - plugin-server: [run 46251320895](https://github.com/higress-group/higress/actions/runs/46251320895), `higress/plugin-server:2.2.7@sha256:2faf37b61cc034b1a22030a7c93c90a96aaacc72112d4f332e6e92af7514f1b8` (amd64 `32fe8573…`, arm64 `16f4d31a…`), plugin-server commit `e3c1b2f5ae155ce76e8f21a4c66a0cfba9b7de66` - Console: [release v2.2.7](https://github.com/higress-group/higress-console/releases/tag/v2.2.7), image `higress/console:2.2.7@sha256:4d271bf3719d81fa627218e66d109a59d521c0818d7b091738818e01882b05bd`, chart `higress/higress-console:2.2.7@sha256:315121973b7e1aa72eb8874ec5fecb9d5f3f2a69e9ef9ab4c66a47b42bcae4a1`, provenance asset sha256 `d03a519cd4b67358713a502ca2be1ed949b244c2bc7dd7d9377a5fc1fca18bf3`  ## Changes  Metadata-only: `VERSION`, `helm/core/Chart.yaml`, `helm/higress/Chart.yaml` (including the `higress-console` dependency) and `helm/higress/Chart.lock` regenerated with `helm dependency update helm/higress`.  ## Upgrade notes  - Default C++ plugins move to `2.0.1`; existing `WasmPlugin` resources pinned to `2.0.0` keep working because plugin-server serves the ol
+- **Issue #5473** (2026-12-02): **Design: log-request-response 字符串日志直接编码与兼容验证 || Design: log-request-response string log direct encoding and compatibility verification**
+  *Symptoms*: <!-- issue-spec:issue=design change=log-request-response-string-encoding version=1 -->  - Proposal Issue: 5418 - PR: #5434  这里把现有 PR 的改法和验证安排整理到一起，接着 [Proposal #5418](https://github.com/higress-group/higress/issues/5418) 和 [SPEC-5418001](https://github.com/higress-group/higress/issues/5418#issuecomment-7299216888) 继续复核。 Proposal 已[获批](https://github.com/higress-group/higress/issues/5418#issuecomment-7281122594)。实现和下述实验均早于本 Design；本次补齐记录，不将其写成事前批准。  ## Current Implementation Locations  插件目录：`plugins/wasm-go/extensions/log-request-response`。  - `main.go:setPropertyWithMarshal`：唯一生产修改位置。 - `property_encoding_test.go`：辅助函数字节回归，以及经过请求回调的 Go/Wasm 双模式回归。  原版基线为 `c4c537f37175befc375e65ba059e8df477dc52a4`，当前修复为 `eed7b42f7cc67986f10a1904669c8dc915fae7c1`。  ## Impact Scope  只简化字符串写入 filter state 前的编码过程。property 名称、日志开关、正文截取、采集时机、SSE 转发及访问日志格式保持原样。 这属于中间处理和分配的优化，不把已有日志声明为功能错误，也不引入新配置。  ## Candidate Plans  可以继续保留临时 map 与 gjson 查询，但这里只有一个字符串需要转义。直接使用 `json.Marshal(value)` 更简单；手写转义容易遗漏无效 UTF-8、HTML 或 Unicode 行分隔符，因此继续交给标准库编码。  ## Decisions  1. 对字符串直接调用 `json.Marshal`，检查错误与长度，再去掉标准 JSON 字符串的外层引号。 2. 将中间字节切片传给原有 `SetProperty`，保留写入失败日志。 3. 各测试 case 使用独立 key。顺序为 `plain` → `empty`：先成功写入普通字符串，再测试空字符串；两个用例使用不同的 key。 4. 空字符串沿用 SDK 对空 property 写入的处理；不人为写入新值，也不据此改变业务响应。 5. 回归期望使用固定转义字节。双模式测试经过真实请求头/正文回调，让编译后的 Wasm 执行插件处理，不能仅在测试闭包中调用原生辅助函数就声称覆盖 guest 代码。  ## Verification Plan  以下给出确定的复核入口。已有结果发生在本 Design 建立前；Design 获批后按授权 TASK 关联这些记录，若维护者要求重跑或相关源码/依赖变化，则重新执行并另存结果。  ### Go 与 Wasm  使用 Go 1.24.4，从上述插件模块运
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1768,151 +1768,303 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `674d59a4` (2026-11-30)
-**Commit Message**: docs(rag): clarify experimental status and deployment isolation (#5463)
+### Incident Patch 1: `f5432d27` (2026-12-02)
+**Commit Message**: perf(log-request-response): marshal log strings directly (#5434)
 
-Signed-off-by: zty98751 <[REDACTED_EMAIL]>
+Signed-off-by: zhihao-yuan <[REDACTED_EMAIL]>
+Co-authored-by: zhihao-yuan <[REDACTED_EMAIL]>
 
-**File**: `plugins/golang-filter/mcp-server/servers/rag/README.md` (modified, +29/-12)
+**File**: `plugins/wasm-go/extensions/log-request-response/main.go` (modified, +5/-21)
 ```diff
-@@ -1,6 +1,13 @@
- # Higress RAG MCP Server
- 
--这是一个 Model Context Protocol (MCP) 服务器，提供知识管理和检索功能。
-+Higress RAG MCP Server 提供知识管理和检索功能。**这是实验性功能，默认关闭，不建议用于生产环境。**
+@@ -223,28 +223,12 @@ func processStreamingBody(
+ // and sets it as a property in the Envoy filter state with the specified key.
+ // This ensures proper escaping of special characters when the value is included in JSON.
+ func setPropertyWithMarshal(key string, value string) {
+-	// Create a helper map to properly escape the string using JSON marshaling
+-	helper := map[string]string{
+-		"placeholder": value,
++	marshalled, err := json.Marshal(value)
++	if err != nil || len(marshalled) < 2 {
++		log.Errorf("failed to marshal json string, err: %v, raw string is: %s", err, value)
++		return
+ 	}
+-
+-	// Marshal the helper map to JSON
+-	marshalledHelper, _ := json.Marshal(helper)
+-
+-	// Extract the properly escaped value using gjson
+-	marshalledRaw := gjson.GetBytes(marshalledHelper, "placeholder").Raw
+-
+-	var marshalledStr string
+-	if len(marshalledRaw) >= 2 {
+-		// Remove the surrounding quotes from the JSON string
+-		marshalledStr = marshalledRaw[1 : len(marshalledRaw)-1]
+-	} else {
+-		log.Errorf("failed to marshal json string, raw string is: %s", value)
+-		marshalledStr = ""
+-	}
+-
+-	// Set the property with the marshaled string
+-	if err := proxywasm.SetProperty([]string{key}, []byte(marshalledStr)); err != nil {
++	if err := proxywasm.SetProperty([]string{key}, marshalled[1:len(marshalled)-1]); err != nil {
+ 		log.Errorf("failed to set %s in filter state, err: %v, raw:\n%s", key, err, value)
+ 	}
+ }
+```
+
+**File**: `plugins/wasm-go/extensions/log-request-response/property_encoding_test.go` (added, +75/-0)
+```diff
+@@ -0,0 +1,75 @@
++// Copyright (c) 2023 Alibaba Group Holding Ltd.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
-+如确需在生产环境启用，请使用 Higress 2.2.5 或更高版本，并落实以下访问限制。
++package main
 +
-+- 通过 HTTPS 提供 MCP 服务并配置 HTTP Basic 认证。用网关访问策略或网络策略将所有 RAG 入口限制为仅对有权读取、写入和删除该知识库的工作负载开放。即使服务只在集群内部可达，也要阻止其他租户访问。
-+- 为 Milvus 启用独立认证，为 RAG 服务分配仅能操作目标集合的账号。将数据库的网络访问限制在 RAG 服务及获准的运维客户端范围内。
++import (
++	"encoding/json"
++	"fmt"
++	"testing"
 +
-+Higress 2.1.8 至 2.2.4 的 RAG 服务缺少内置认证。升级前，如果无法将入口隔离到上述受信工作负载，请停用 RAG 路由。[安全公告 GHSA-wvrm-p9j5-gx8m](https://github.com/higress-group/higress/security/advisories/GHSA-wvrm-p9j5-gx8m)
- 
- ## MCP 工具说明
- 
-@@ -124,11 +131,11 @@ RAG MCP Server 提供 `create-chunks-from-text`、`delete-chunk` 等写入/删
- - **未配置凭证时采用 fail-closed 策略**：该 Server 不会被注册，对应的 MCP 端点不可用，
-   同时网关日志中会输出 `RAG server rejected config: missing username/password` 错误，便于排查。
- 
--客户端调用示例：
-+以下示例使用内部网关域名。将域名和用户名替换为部署值，按 curl 提示输入 MCP 密码。
- 
- ```bash
--curl -u admin:your-password \
--  -X POST 'http://<higress-gateway>/mcp-servers/rag' \
-+curl --user '<MCP 用户名>' \
-+  -X POST 'https://rag.internal.example.com/mcp-servers/rag' \
-   -H 'Content-Type: application/json' \
-   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search-chunks","arguments":{"query":"hello"}}}'
- ```
-@@ -140,6 +147,8 @@ MCP 客户端（如 CherryStudio、Claude Desktop）在配置该 Server 时，
- 
- ### higress-config 配置样例
- 
-+将 `rag.internal.example.com` 替换为内部网关域名，并单独配置访问策略限制调用方。域名匹配规则只决定请求路由。
++	"github.com/higress-group/proxy-wasm-go-sdk/proxywasm/types"
++	"github.com/higress-group/wasm-go/pkg/test"
++	"github.com/stretchr/testify/require"
++)
 +
- ```yaml
- apiVersion: v1
- kind: ConfigMap
-@@ -160,7 +169,7 @@ data:
-       - path_rewrite_prefix: ""
-         upstream_type: ""
-         enable_path_rewrite: false
--        match_rule_domain: "*"
-+        match_rule_domain: "rag.internal.example.com"
-         match_rule_path: "/mcp-servers/rag"
-         match_rule_type: "prefix"
-       servers:
-@@ -169,8 +178,8 @@ data:
-         type: "rag"
-         config:
-           # 必填：访问本 MCP Server 的 HTTP Basic 认证凭证，缺失则该 Server 不会加载
--          username: "admin"
--          password: "your-password"
-+          username: "<MCP 用户名>"
-+          password: "<MCP 密码>"
-           rag:
-             splitter:
-               provider: recursive
-@@ -195,6 +204,8 @@ data:
-             provider: milvus
-             host: localhost
-             port: 19530
-+            username: "<Milvus 用户名>"
-+            password: "<Milvus 密码>"
-             database: default
-             collection: test_rag
-             mapping:
-@@ -312,6 +323,8 @@ func TestRAGClient_Chat(t *testing.T) {
- 
- ## Milvus 安装
- 
-+以下 Docker Compose 和 Attu 示例用于隔离的本地测试环境。启动前请检查 Compose 的端口映射，确保其他主机无法访问测试数据库或管理界面。
++var propertyStringCases = []struct{ name, value, want string }{
++	{"plain", "plain", "plain"},
++	{"empty", "", ""},
++	{"unicode", "引号\"与\\反斜杠\n\r\t", `引号\"与\\反斜杠\n\r\t`},
++	{"html", "<script>&", `\u003cscript\u003e\u0026`},
++	{"control", string([]byte{0, 1, 31, 255}), `\u0000\u0001\u001f\ufffd`},
++	{"line-separators", "\u2028\u2029", `\u2028\u2029`},
++}
 +
- ### Docker 配置
- 配置 Docker Desktop 镜像加速器
- 编辑 daemon.json 配置，加上镜像加速器，例如：
-@@ -349,7 +362,7 @@ Creating milvus-standalone ... done
- Attu 是 Milvus 的可视化管理工具，用于查看和管理 Milvus 中的数据。
- 
- ```
--docker run -p 8000:3000 -e MILVUS_URL=http://<本机 IP>:19530  zilliz/attu:v2.6
-+docker run -p 127.0.0.1:8000:3000 -e MILVUS_URL=http://<本机 IP>:19530  zilliz/attu:v2.6
- Open your browser and navigate to http://localhost:8000
- ```
- 
-@@ -358,6 +371,8 @@ Open your browser and navigate to http://localhost:8000
- 
- ### 1. 基于 langchain + langchain-milvus 代码样例，用于生成测试向量数据库。
- 
-+本例中的本机地址和空 Milvus 令牌仅适用于隔离的测试库。
++func TestPropertyStringEncoding(t *testing.T) {
++	test.RunGoTest(t, func(t *testing.T) {
++		host, _ := test.NewTestHost(json.RawMessage(`{}`))
++		defer host.Reset()
++		for i, tc := range propertyStringCases {
++			key := fmt.Sprintf("encoding-test-%d", i)
++			setPropertyWithMarshal(key, tc.value)
++			got, err := host.GetProperty([]string{key})
++			if tc.value == "" {
++				// A failed empty write must not depend on a previous case's property.
++				require.Error(t, err)
++				continue
++			}
++			require.NoError(t, err)
++			require.Equal(t, tc.want, string(got))
++		}
++	})
++}
 +
- ```python
- #!/usr/bin/env python3
- # -*- coding: utf-8 -*-
-@@ -854,8 +869,8 @@ langchain-milvus>=0.2.2
++func TestRequestBodyStringEncoding(t *testing.T) {
++	for _, tc := range propertyStringCases {
++		t.Run(tc.name, func(t *testing.T) {
++			test.RunTest(t, func(t *testing.T) {
++				host, status := test.NewTestHost(json.RawMessage(`{"request":{"body":{"enabled":true,"maxSize":1048576,"contentTypes":["text/plain"]}}}`))
++				defer host.Reset()
++				require.Equal(t, types.OnPluginStartStatusOK, status)
++				host.CallOnHttpRequestHeaders([][2]string{{":authority", "test.com"}, {":path", "/"}, {":method", "POST"}, {"content-type", "text/plain"}})
++				host.CallOnHttpRequestBody([]byte(tc.value))
++				got, err := host.GetProperty([]string{logKeyRequestBody})
++				if tc.value == "" {
++					require.Error(t, err)
++				} else {
++					require.NoError(t, err)
++					require.Equal(t, tc.want, string(got))
++				}
++				host.CompleteHttp()
++			})
++		})
++	}
++}
+```
+
+---
+
+### Incident Patch 2: `f2cd5169` (2026-12-02)
+**Commit Message**: perf(ai-statistics): sort existing tool call indexes (#5435)
+
+Signed-off-by: zhihao-yuan <[REDACTED_EMAIL]>
+Co-authored-by: zhihao-yuan <[REDACTED_EMAIL]>
+
+**File**: `plugins/wasm-go/extensions/ai-statistics/main.go` (modified, +28/-8)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"regexp"
++	"slices"
+ 	"strconv"
+ 	"strings"
+ 	"time"
+@@ -423,20 +424,39 @@ func getToolCallsFromBuffer(buffer *StreamingToolCallsBuffer) []ToolCall {
+ 		return nil
+ 	}
  
- ```yaml
- # 必填：访问本 MCP Server 的 HTTP Basic 认证凭证，缺失则该 Server 不会加载
--username: "admin"
--password: "your-password"
-+username: "<MCP 用户名>"
-+password: "<MCP 密码>"
+-	// Find max index to create properly sized slice
+-	maxIndex := 0
+-	for idx := range buffer.ToolCalls {
+-		if idx > maxIndex {
+-			maxIndex = idx
++	if len(buffer.ToolCalls) == 1 {
++		for index, tc := range buffer.ToolCalls {
++			if index >= 0 {
++				return []ToolCall{*tc}
++			}
+ 		}
++		return []ToolCall{}
+ 	}
  
- rag:
-   splitter:
-@@ -872,10 +887,12 @@ embedding:
-   model: "text-embedding-v4"
-   dimensions: 1024
- 
--vector_db:
-+vectordb:
-   provider: "milvus"
-   host: "localhost"
-   port: 19530
-+  username: "<Milvus 用户名>"
-+  password: "<Milvus 密码>"
-   database: "default"
-   collection: "langchain_rag"
-   mapping:
-@@ -957,7 +974,7 @@ Higress RAG MCP 插件和 CherryStudio 集成，实现基于 RAG 的智能问答
- 
- **配置步骤**：
- 
--1. 在 CherryStudio 中配置 Higress RAG MCP 插件的 endpoint： `http://<higress-gateway>:<port>/mcp-servers/rag/sse`, 如下图：
-+1. 在 CherryStudio 中将端点设为内部网关的 HTTPS 地址（例如 `https://rag.internal.example.com/mcp-servers/rag/sse`），并填写 MCP 的 Basic Auth 凭证。下图为本地测试示例。
- 
- ![cherrystudio_config](./docs/cherrystudio_config.png)
+ 	result := make([]ToolCall, 0, len(buffer.ToolCalls))
+-	for i := 0; i <= maxIndex; i++ {
+-		if tc, exists := buffer.ToolCalls[i]; exists {
+-			result = append(result, *tc)
++	// Probe only the entry count, never the maximum index. Contiguous indexes
++	// need no sorting or extra allocation.
++	for index := 0; index < len(buffer.ToolCalls); index++ {
++		tc, exists := buffer.ToolCalls[index]
++		if !exists {
++			break
++		}
++		result = append(result, *tc)
++	}
++	if len(result) == len(buffer.ToolCalls) {
++		return result
++	}
++	result = result[:0]
++	indexes := make([]int, 0, len(buffer.ToolCalls))
++	for index := range buffer.ToolCalls {
++		if index >= 0 {
++			indexes = append(indexes, index)
+ 		}
+ 	}
++	slices.Sort(indexes)
++	for _, index := range indexes {
++		result = append(result, *buffer.ToolCalls[index])
++	}
+ 	return result
+ }
  
 ```
 
+**File**: `plugins/wasm-go/extensions/ai-statistics/tool_call_order_test.go` (added, +93/-0)
+```diff
+@@ -0,0 +1,93 @@
++// Copyright (c) 2024 Alibaba Group Holding Ltd.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package main
++
++import (
++	"fmt"
++	"reflect"
++	"testing"
++)
++
++func TestToolCallOrder(t *testing.T) {
++	cases := []struct {
++		name          string
++		indexes, want []int
++	}{
++		{"empty", nil, nil},
++		{"contiguous", []int{0, 1, 2}, []int{0, 1, 2}},
++		{"contiguous_shuffled", []int{2, 0, 1}, []int{0, 1, 2}},
++		{"contiguous_reverse", []int{2, 1, 0}, []int{0, 1, 2}},
++		{"sparse", []int{10000000, 2, 0}, []int{0, 2, 10000000}},
++		{"mixed_negative", []int{2, -1, 0}, []int{0, 2}},
++		{"single_negative", []int{-1}, []int{}},
++		{"negative_only", []int{-1, -2}, []int{}},
++	}
++	if getToolCallsFromBuffer(nil) != nil {
++		t.Fatal("nil buffer changed")
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			buffer := &StreamingToolCallsBuffer{ToolCalls: make(map[int]*ToolCall)}
++			for _, index := range tc.indexes {
++				buffer.ToolCalls[index] = &ToolCall{Index: index, ID: fmt.Sprintf("call-%d", index), Function: ToolCallFunction{Name: "weather", Arguments: `{"city":"Beijing"}`}}
++			}
++			var want []ToolCall
++			if tc.want != nil {
++				want = make([]ToolCall, 0, len(tc.want))
++			}
++			for _, index := range tc.want {
++				want = append(want, ToolCall{Index: index, ID: fmt.Sprintf("call-%d", index), Function: ToolCallFunction{Name: "weather", Arguments: `{"city":"Beijing"}`}})
++			}
++			for attempt := 0; attempt < 20; attempt++ {
++				if got := getToolCallsFromBuffer(buffer); !reflect.DeepEqual(got, want) {
++					t.Fatalf("want %#v, got %#v", want, got)
++				}
++			}
++		})
++	}
++}
++
++var benchmarkToolCalls []ToolCall
++
++func BenchmarkToolCallOrder(b *testing.B) {
++	for _, tc := range []struct {
++		name    string
++		indexes []int
++	}{
++		{"single/index-0", []int{0}}, {"single/index-1", []int{1}},
++		{"single/index-10000000", []int{10000000}},
++		{"multi/indexes-0-1-2", []int{0, 1, 2}},
++		{"multi/indexes-0-2-10000000", []int{0, 2, 10000000}},
++	} {
++		buffer := &StreamingToolCallsBuffer{ToolCalls: make(map[int]*ToolCall)}
++		for _, index := range tc.indexes {
++			buffer.ToolCalls[index] = &ToolCall{Index: index}
++		}
++		b.Run(tc.name, func(b *testing.B) {
++			b.ReportAllocs()
++			for i := 0; i < b.N; i++ {
++				benchmarkToolCalls = getToolCallsFromBuffer(buffer)
++			}
++		})
++	}
++}
++
++func TestToolCallMaxIndex(t *testing.T) {
++	index := int(^uint(0) >> 1)
++	got := getToolCallsFromBuffer(&StreamingToolCallsBuffer{ToolCalls: map[int]*ToolCall{index: {Index: index}}})
++	if len(got) != 1 || got[0].Index != index {
++		t.Fatal(got)
++	}
++}
+```
+
 #### Recent Merged Pull Requests:
+- **PR #5467** (2026-11-30): chore: release v2.2.8 (@johnlanni)
+- **PR #5466** (2026-11-30): chore: prepare plugin snapshot 2.2.8 (@higress-release-automation[bot])
+- **PR #5465** (2026-11-30): fix(wasm-cpp): preserve asserted consumer identity in hmac-auth (@johnlanni)
+- **PR #5464** (2026-11-30): chore: retire cpp-hotfix release write path (@johnlanni)
 - **PR #5463** (2026-11-30): docs(rag): clarify experimental status and deployment isolation (@johnlanni)
 - **PR #5461** (2026-11-29): chore: release v2.2.7 (@johnlanni)
-- **PR #5459** (2026-11-28): ci: count only C++ history entries in nonprod acceptance (@johnlanni)
-- **PR #5458** (2026-11-27): ci: fetch full P_CODE history for reader acceptance (@johnlanni)
-- **PR #5457** (2026-11-27): ci: allow full-snapshot non-production verification to finish (@johnlanni)
-- **PR #5456** (2026-11-28): chore: prepare plugin snapshot 2.2.7 (@higress-release-automation[bot])
 
 ---
 
@@ -1932,70 +2084,55 @@ Signed-off-by: zty98751 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(rag): clarify experimental status and deployment isolation
+## X. log-request-response): marshal log strings directly
 
 **RULE**:
-When implementing operations in `plugins/golang-filter/mcp-server/servers/rag/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/wasm-go/extensions/log-request-response/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `674d59a4`: docs(rag): clarify experimental status and deployment isolation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f5432d27`: log-request-response): marshal log strings directly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/golang-filter/mcp-server/servers/rag/README.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/wasm-go/extensions/log-request-response/main.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-Higress RAG MCP Server 提供知识管理和检索功能。**这是实验性功能，默认关闭，不建议用于生产环境。**
-
-如确需在生产环境启用，请使用 Higress 2.2.5 或更高版本，并落实以下访问限制。
-
-- 通过 HTTPS 提供 MCP 服务并配置 HTTP Basic 认证。用网关访问策略或网络策略将所有 RAG 入口限制为仅对有权读取、写入和删除该知识库的工作负载开放。即使服务只在集群内部可达，也要阻止其他租户访问。
-- 为 Milvus 启用独立认证，为 RAG 服务分配仅能操作目标集合的账号。将数据库的网络访问限制在 RAG 服务及获准的运维客户端范围内。
-
-Higress 2.1.8 至 2.2.4 的 RAG 服务缺少内置认证。升级前，如果无法将入口隔离到上述受信工作负载，请停用 RAG 路由。[安全公告 GHSA-wvrm-p9j5-gx8m](https://github.com/higress-group/higress/security/advisories/GHSA-wvrm-p9j5-gx8m)
-以下示例使用内部网关域名。将域名和用户名替换为部署值，按 curl 提示输入 MCP 密码。
-curl --user '<MCP 用户名>' \
-  -X POST 'https://rag.internal.example.com/mcp-servers/rag' \
-将 `rag.internal.example.com` 替换为内部网关域名，并单独配置访问策略限制调用方。域名匹配规则只决定请求路由。
-
-        match_rule_domain: "rag.internal.example.com"
-          username: "<MCP 用户名>"
-          password: "<MCP 密码>"
-            username: "<Milvus 用户名>"
-            password: "<Milvus 密码>"
-以下 Docker Compose 和 Attu 示例用于隔离的本地测试环境。启动前请检查 Compose 的端口映射，确保其他主机无法访问测试数据库或管理界面。
-
-docker run -p 127.0.0.1:8000:3000 -e MILVUS_URL=http://<本机 IP>:19530  zilliz/attu:v2.6
-本例中的本机地址和空 Milvus 令牌仅适用于隔离的测试库。
-
-username: "<MCP 用户名>"
-password: "<MCP 密码>"
-vectordb:
-  username: "<Milvus 用户名>"
-  password: "<Milvus 密码>"
-1. 在 CherryStudio 
+	marshalled, err := json.Marshal(value)
+	if err != nil || len(marshalled) < 2 {
+		log.Errorf("failed to marshal json string, err: %v, raw string is: %s", err, value)
+		return
+	if err := proxywasm.SetProperty([]string{key}, marshalled[1:len(marshalled)-1]); err != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-这是一个 Model Context Protocol (MCP) 服务器，提供知识管理和检索功能。
-客户端调用示例：
-curl -u admin:your-password \
-  -X POST 'http://<higress-gateway>/mcp-servers/rag' \
-        match_rule_domain: "*"
-          username: "admin"
-          password: "your-password"
-docker run -p 8000:3000 -e MILVUS_URL=http://<本机 IP>:19530  zilliz/attu:v2.6
-username: "admin"
-password: "your-password"
-vector_db:
-1. 在 CherryStudio 中配置 Higress RAG MCP 插件的 endpoint： `http://<higress-gateway>:<port>/mcp-servers/rag/sse`, 如下图：
+	// Create a helper map to properly escape the string using JSON marshaling
+	helper := map[string]string{
+		"placeholder": value,
+
+	// Marshal the helper map to JSON
+	marshalledHelper, _ := json.Marshal(helper)
+
+	// Extract the properly escaped value using gjson
+	marshalledRaw := gjson.GetBytes(marshalledHelper, "placeholder").Raw
+
+	var marshalledStr string
+	if len(marshalledRaw) >= 2 {
+		// Remove the surrounding quotes from the JSON string
+		marshalledStr = marshalledRaw[1 : len(marshalledRaw)-1]
+	} else {
+		log.Errorf("failed to marshal json string, raw string is: %s", value)
+		marshalledStr = ""
+	}
+
+	// Set the property with the marshaled string
+	if err := proxywasm.SetProperty([]string{key}, []byte(marshalledStr)); err != nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `674d59a4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f5432d27` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

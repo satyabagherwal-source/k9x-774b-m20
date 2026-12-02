@@ -4,24 +4,24 @@
 {
   "source_repository": "astral-sh/ruff",
   "source_url": "https://github.com/astral-sh/ruff",
-  "source_version": "1ae938b5",
+  "source_version": "cf416366",
   "license": "MIT",
-  "timestamp": "2026-11-30T23:14:40.441Z",
+  "timestamp": "2026-12-02T08:57:12.685Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-astral-sh-ruff",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `1ae938b5`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T23:14:40.441Z`  
+> **Provenance**: Harvested from [astral-sh/ruff](https://github.com/astral-sh/ruff) (Revision: `cf416366`).  
+> **License**: MIT | **Timestamp**: `2026-12-02T08:57:12.685Z`  
 > **Learning ID**: `learn-github-astral-sh-ruff`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 77%
+- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from astral-sh/ruff:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/astral-sh-ruff-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/astral-sh/ruff](https://github.com/astral-sh/ruff))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T23:14:39.488Z  
+> **Harvest Timestamp**: 2026-12-02T08:57:10.941Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: An extremely fast Python linter and code formatter, written in Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 51613 stars
+- **Stars / Engagement**: 51687 stars
 
 ---
 
@@ -2201,11 +2201,14 @@ impl<'a> Diff<'a> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #31131** (2026-11-30): **[ty] Preserve attrs field converters when a validator is present**
-  *Symptoms*: ## Summary  attrs `field()` is overloaded. There are (valid) `field` calls that can lead to ambiguous overloads. In the example in astral-sh/ty#5134, this is caused by passing in a converter which takes an unspecialized `Attribute` argument (i.e. `Attribute[Unknown]`). With the change here, instead of "giving up", we combine/merge the result of ambiguous `field()` calls by merging their `Field` instances if the agree in metadata (`kw_only`, `init`, `converter`, ...).  I believe I've seen cases of this in other dataclass-transformer libraries as well, which is why I added a test in `dataclass_transform` as well.  Closes astral-sh/ty#5134 
+- **Issue #31211** (2026-12-01): **[ty] Preserve `NewType` when solving `Self` through a protocol**
+  *Symptoms*: Fixes https://github.com/astral-sh/ty/issues/5172.  The fix looked straightforward to me so I went with a patch. Assisted with Opus 5.5.
 
-- **Issue #31130** (2026-11-30): **[`pep8-naming`] Allow trailing underscores in class names (`N801`)**
-  *Symptoms*: ## Summary  Fixes #30230.  `non_camel_case_class_name` in `non_camel_case_class_name.rs` only stripped leading underscores (`trim_start_matches('_')`), so valid PEP 8 class names with trailing underscores like `Fine_` were still flagged.  Changed it to `trim_matches('_')` to strip both leading and trailing underscores, matching upstream `pep8-naming` (while still flagging internal underscores like `Bad_Class_`, lowercase names like `bad_`, and underscore-only names like `_` and `__`). Added test cases to `N801.py` and updated the snapshot.  Ran `cargo test -p ruff_linter`, `cargo clippy`, and `cargo fmt --check` locally.  AI disclosure: Used AI to help check edge cases and upstream behavior; I reviewed the diff and ran the checks myself.
+- **Issue #31205** (2026-12-01): **[ty] Fix a panic on nested global and nonlocal writes in classes**
+  *Symptoms*: ## Summary  ty can panic when a method assigns to a global or nonlocal variable.  ```py x = 0  class C:     def update(self):         global x         x = 1 ```  In #31143, we started removing writes like `x = 1` from the class namespace when we leave the class body. They can affect reads of `x` in the class body, but they don't define `C.x`.  After #31171, we could finish the class's use-def map before removing those writes. We now process nested declarations before finishing the map.  The [memory report](https://github.com/astral-sh/ruff/pull/31205#issuecomment-7319401802) compares against a build that [panics on Prefect and Trio](https://github.com/astral-sh/ruff/pull/31205#issuecomment-7319456178). We still report memory usage after a panic, even though we skipped some files. I checked both projects locally against [the parent of #31171](https://github.com/astral-sh/ruff/commit/481071f9f57999c484d5920b5d6ca8f97b132f20) and got identical diagnostics and exactly the same retained Salsa memory on each. 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- generated-comment typing-conformance --> <!-- report-run:46703126632:1 -->   ## [Typing conformance results](https://github.com/python/typing/blob/d06c5dd6bbae4a39eb7cb0210c5b2099aafd8032/conformance/)  ### No changes detected ✅  <details> <summary>Current numbers</summary>  <br> The percentage of diagnostics emitted that were expected errors held steady at <b>98.60%</b>. The percentage of expected errors that received a diagnostic held steady at <b>98.86%</b>. The number of fully passing files held steady at <b>137/146</b>.  </details>  ---  Results for [d6f8908](https://github.com/astral-sh/ruff/commit/d6f89088e2250ee9f6ed73ab4191d11bb010791f) · [Workflow run](https://github.com/astral-sh/ruff/actions/runs/46703126632/attempts/1) 
+  > <!-- generated-comment memory --> <!-- report-run:46703126624:1 -->  ## Memory usage report  ### Summary  | Project | Old | New | Diff | Outcome | |---------|-----|-----|------|---------| | prefect | 434.71MB | 467.51MB | +7.55% (32.80MB) | ⏫ | | trio | 90.92MB | 93.39MB | +2.71% (2.47MB) | ⏫ | | flake8 | 36.06MB | 36.06MB | - | ✅ | | sphinx | 174.88MB | 174.88MB | - | ✅ |  ### Significant changes  <details> <summary>Click to expand detailed breakdown</summary>  ### prefect  | Name | Old | New | Diff | Outcome | |------|-----|-----|------|---------| | `infer_definition_types` | 30.32MB | 33.50MB | +10.48% (3.18MB) |⏫ | | `parsed_module` | 77.17MB | 79.26MB | +2.70% (2.08MB) |⏫ | | `Definition` | 34.89MB | 36.81MB | +5.49% (1.92MB) |⏫ | | `infer_scope_types_impl` | 17.31MB | 19.19MB | +10.86% (1.88MB) |⏫ | | `semantic_index` | 81.18MB | 82.99MB | +2.23% (1.81MB) |⏫ | | `infer_expression_types_impl` | 18.76MB | 20.45MB | +9.00% (1.69MB) |⏫ | | `TypePair` | 8.18MB | 9.29MB | +13.56% (1.11
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2222,487 +2225,652 @@ impl<'a> Diff<'a> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99ab05df` (2026-11-30)
-**Commit Message**: [ty] Fix stack overflow when checking generic return types with recursive aliases (#30934)
+### Incident Patch 1: `ac6f4ce2` (2026-12-01)
+**Commit Message**: [ty] Fix a panic on nested global and nonlocal writes in classes (#31205)
 
 ## Summary
 
-This smaller example also crashes ty 0.0.110 (Python 3.12+).
+ty can panic when a method assigns to a global or nonlocal variable.
 
-```python
-type A[T] = list[list[T]] | list[A[T]]
+```py
+x = 0
 
-def g[T]() -> A[T]:
-    return []
-
-def f[U]() -> A[U]:
-    return g()
+class C:
+    def update(self):
+        global x
+        x = 1
 ```
 
-At `return g()`, ty uses the expected return type `A[U]` to help infer
-`T`. It first tries to rule out alternatives in the two unions that
-can't overlap. One comparison pairs `list[list[T]]` from `A[T]` with
-`list[A[U]]` from `A[U]`.
+In #31143, we started removing writes like `x = 1` from the class
+namespace when we leave the class body. They can affect reads of `x` in
+the class body, but they don't define `C.x`.
 
-Because `list` is invariant, ty asks whether the element types `list[T]`
-and `A[U]` can be equivalent. Expanding `A[U]` gives `list[list[U]] |
-list[A[U]]`. For both alternatives to fit `list[T]`, the solver requires
-`T` to equal both `list[U]` and `A[U]`.
+After #31171, we could finish the class's use-def map before removing
+those writes. We now process nested declarations before finishing the
+map.
 
-Can those two requirements hold together? To find out, the solver
-compares `list[U]` with `A[U]`. This repeats the previous comparison
-with `U` in place of `T`. From here on, each check starts a new check of
-exactly the same constraints.
-
-```text
-T = list[U]  and  T = A[U]
-U = list[U]  and  U = A[U]
-U = list[U]  and  U = A[U]
-...
-```
-
-The solver only cached completed checks. Since each check waited for the
-next on
-
-**File**: `crates/ty_python_semantic/resources/mdtest/generics/legacy/functions.md` (modified, +23/-0)
+**File**: `crates/ty_python_core/src/builder.rs` (modified, +20/-1)
 ```diff
-@@ -6504,6 +6504,29 @@ def leaf(entry: tuple[V, V]) -> V:
-     return subtree(entry)
- ```
- 
-+## Recursive alias in a generic return union
-+
-+Checking `g(x)` against the caller's return annotation used to
-+[overflow the stack](https://github.com/astral-sh/ty/issues/5114). Passing a string to `g` is valid,
-+but its result need not match the caller's `T | Tree[T]`.
-+
-+```py
-+from typing import TypeVar, Union
-+
-+T = TypeVar("T")
-+Tree = list[Union[list[list[T]], "Tree[T]"]]
-+
-+def g(x: T) -> T | Tree[T]:
-+    return x
-+
-+def good(x: T) -> T | Tree[T]:
-+    return g(x)  # ok
-+
-+def bad(x: T) -> T | Tree[T]:
-+    # error: [invalid-explicit-return]
-+    return g("s")
-+```
-+
- ## Recursive protocol bound with a generic method
- 
- `Node.label` accepts a `str` and returns another `Node` with its label. Matching `Tree.label`
-```
-
-**File**: `crates/ty_python_semantic/resources/mdtest/generics/pep695/functions.md` (modified, +20/-0)
-```diff
-@@ -6758,6 +6758,26 @@ def leaf[V](entry: tuple[V, V]) -> V:
-     return subtree(entry)
- ```
- 
-+## Recursive alias in a generic return union
-+
-+Checking `g(x)` against the caller's return annotation used to
-+[overflow the stack](https://github.com/astral-sh/ty/issues/5114). Passing a string to `g` is valid,
-+but its result need not match the caller's `T | Tree[T]`.
-+
-+```py
-+type Tree[T] = list[list[list[T]] | Tree[T]]
-+
-+def g[T](x: T) -> T | Tree[T]:
-+    return x
-+
-+def good[T](x: T) -> T | Tree[T]:
-+    return g(x)  # ok
-+
-+def bad[T](x: T) -> T | Tree[T]:
-+    # error: [invalid-explicit-return]
-+    return g("s")
-+```
-+
- ## Recursive protocol bound with a generic method
- 
- `Node.label` accepts a `str` and returns another `Node` with its label. Matching `Tree.label`
-```
-
-**File**: `crates/ty_python_semantic/src/types/constraints.rs` (modified, +28/-9)
-```diff
-@@ -1420,10 +1420,14 @@ struct ConstraintSetStorage<'db> {
-     /// Avoid repeatedly walking deep constraint bounds without imposing Salsa-query overhead on
-     /// the many shallow bounds that are cheap to walk once.
-     constraint_bound_depth_cache: FxHashMap<AtomicConstraintId, (u16, u16)>,
--    /// Only caches completed top-level results. Recursive results depend on active path
--    /// assignments and must not use this cache. A BDD's satisfiability does not depend on the
--    /// source order used to traverse it.
--    never_satisfied_cache: FxHashMap<(NodeId, TypeVarSet<'db>), bool>,
-+    /// Only caches completed results for checks starting from an empty path. Recursive
-+    /// steps within a walk depend on active path assignments and must not use this cache.
-+    /// A BDD's satisfiability does not depend on the source order used to traverse it.
-+    ///
-+    /// `None` marks a check in progress so a nested walk can detect a cycle.
-+    never_satisfied_cache: FxHashMap<(NodeId, TypeVarSet<'db>), Option<bool>>,
-+    /// A walk that encountered a provisional result must not cache its own result.
-+    satisfiability_cycles: usize,
- 
-     negate_cache: FxHashMap<NodeId, NodeId>,
-     or_cache: FxHashMap<(NodeId, NodeId), NodeId>,
-@@ -3147,24 +3151,39 @@ impl NodeId {
-         let key = (self, inferable);
-         if polarity == Polarity::Positive {
-             if let Some(result) = storage.never_satisfied_cache.get(&key) {
--                return Ok(*result);
-+                if let Some(result) = result {
-+                    return Ok(*result);
-+                }
-+                // Comparing a candidate's lower and upper bounds can require solving
-+                // this same diagram again. As with recursive type relations, assume
-+                // the repeated obligation holds and keep checking the other bounds.
-+                storage.satisfiability_cycles += 1;
-+                return Ok(false);
+@@ -885,7 +885,7 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
+         let ScopeInfo {
+             file_scope_id: popped_scope_id,
+             narrowing_aliases,
+-            mut nested_global_or_nonlocal_declarations,
++            nested_global_or_nonlocal_declarations,
+             this_scope_global_or_nonlocal_declarations,
+             pending_captures,
+             ..
+@@ -917,11 +917,30 @@ impl<'db, 'ast> SemanticIndexBuilder<'db, 'ast> {
              }
-             if simple_conjunction_is_satisfiable(storage, self, &mut limits)? {
--                storage.never_satisfied_cache.insert(key, false);
-+                storage.never_satisfied_cache.insert(key, Some(false));
-                 return Ok(false);
-             }
-+            storage.never_satisfied_cache.insert(key, None);
          }
  
-+        let cycles = storage.satisfiability_cycles;
-         let orders = storage.calculate_source_orders(source_order);
-         let (mut walker, mut path) =
-             SolutionWalker::for_node(db, env, storage, orders, inferable, limits, self);
-         let result = walker
-             .is_never_satisfied(db, env, storage, &mut path, polarity)
--            .continue_ok()?;
-+            .continue_ok();
-         if polarity == Polarity::Positive {
--            storage.never_satisfied_cache.insert(key, result);
-+            if let Ok(result) = result
-+                && storage.satisfiability_cycles == cycles
-+            {
-+                storage.never_satisfied_cache.insert(key, Some(result));
-+            } else {
-+                storage.never_satisfied_cache.remove(&key);
-+            }
-         }
--        Ok(result)
-+        result
-     }
- 
-     /// Returns the negation of this BDD.
-```
-
----
-
-### Incident Patch 2: `cb17cd8f` (2026-11-30)
-**Commit Message**: [ty] Fix a panic on recursive enum value annotations (#30765)
-
-**File**: `crates/ty_python_semantic/resources/mdtest/enums.md` (modified, +21/-0)
-```diff
-@@ -638,6 +638,27 @@ class Child(Parent):
- reveal_type(Child.A.value)  # revealed: int
- ```
- 
-+### Inherited `_value_` annotation referring to a subclass member
++        // Resolving nested declarations can still remove bindings from the class namespace,
++        // so do it before we finish the use-def map.
++        let nested_declarations = self.finish_nested_declarations(
++            popped_scope_id,
++            nested_global_or_nonlocal_declarations,
++            &this_scope_global_or_nonlocal_declarations,
++        );
 +
-+Regression test for a `too many cycle iterations` panic. ty used to include the inherited `_value_`
-+type in the identity of every `Node` member. Looking up `Node.ROOT` therefore required identifying
-+`Node.LEAF`, whose identity in turn depended on that same type.
-+
-+```py
-+from enum import Enum
-+from typing import Literal
-+
-+class Base(Enum):
-+    _value_: "list[Literal[Node.LEAF]] | None"
-+
-+class Node(Base):
-+    LEAF = None
-+    ROOT = []
-+
-+reveal_type(Node.ROOT)  # revealed: Literal[Node.ROOT]
-+reveal_type(Node.ROOT.value)  # revealed: list[Literal[Node.LEAF]] | None
-+```
-+
- ### Inherited `__init__`
- 
- A custom `__init__` on a parent enum is inherited by subclasses. Member values are validated against
-```
-
-**File**: `crates/ty_python_semantic/src/types/enums.rs` (modified, +78/-57)
-```diff
-@@ -1,15 +1,11 @@
--use std::hash::BuildHasherDefault;
--
--use crate::ProgramEnvironment;
- use compact_str::ToCompactString;
- use ruff_db::parsed::parsed_module;
- use ruff_python_ast::{PythonVersion, helpers::is_sunder, name::Name};
- use rustc_hash::{FxHashMap, FxHashSet};
- use smallvec::SmallVec;
- 
--use crate::FxOrderSet;
- use crate::{
--    Db, FxIndexMap, FxOrderMap,
-+    Db, FxIndexMap, FxOrderSet, ProgramEnvironment,
-     place::{
-         DefinedPlace, Place, PlaceAndQualifiers, place_from_bindings, place_from_declarations,
-     },
-@@ -283,16 +279,20 @@ pub(super) fn class_overrides_enum_attribute<'db>(
-     false
- }
- 
--/// An enum class literal with its canonical members, value types, and aliases.
-+/// An enum class literal with its canonical member names and aliases.
- ///
--/// This keeps the enum-specific information used by enum literals and enum complements alongside
--/// the underlying class literal.
-+/// Enum literals and complements carry the member names so that normalizing unions and
-+/// intersections doesn't require querying enum metadata again. We look up value types on demand
-+/// because they can refer back to this enum. For example, in the `_value_` annotation
-+/// `list[Literal[Node.LEAF]] | None`, the literal `Node.LEAF` carries `Node`'s `EnumClassLiteral`.
-+/// Storing the value type here would give each iteration of the cycle a new `EnumClassLiteral`
-+/// containing the previous one, preventing Salsa from reaching a fixed point.
- #[salsa::interned(debug, heap_size=ruff_memory_usage::heap_size)]
- pub struct EnumClassLiteral<'db> {
-     #[returns(copy)]
-     pub(crate) class_literal: ClassLiteral<'db>,
-     #[returns(ref)]
--    pub(crate) members: FxOrderMap<Name, Type<'db>>,
-+    pub(crate) member_names: FxOrderSet<Name>,
-     #[returns(ref)]
-     pub(crate) aliases: Box<[(Name, Name)]>,
-     /// Whether the canonical member and alias sets are known exactly.
-@@ -322,11 +322,7 @@ fn enum_class_literal<'db>(
- ) -> Option<EnumClassLiteral<'db>> {
-     let env = ProgramEnvironment::from_file(class.program_file(db));
-     let metadata = enum_metadata(db, class)?;
--    let mut members =
--        FxOrderMap::with_capacity_and_hasher(metadata.members.len(), BuildHasherDefault::default());
--    for name in metadata.members.keys() {
--        members.insert(name.clone(), metadata.value_type(db, &env, name)?);
--    }
-+    let member_names: FxOrderSet<Name> = metadata.members.keys().cloned().collect();
-     let mut aliases: Vec<_> = metadata
-         .aliases
-         .iter()
-@@ -344,7 +340,7 @@ fn enum_class_literal<'db>(
-     Some(EnumClassLiteral::new(
-         db,
-         class,
--        members,
-+        member_names,
-         aliases.into_boxed_slice(),
-         metadata.aliases_are_known,
-         members_are_exhaustive,
-@@ -353,34 +349,19 @@ fn enum_class_literal<'db>(
- 
- impl<'db> EnumClassLiteral<'db> {
-     pub(crate) fn member_count(self, db: &'db dyn Db) -> usize {
--        self.members(db).len()
--    }
--
--    pub(crate) fn member_names(self, db: &'db dyn Db) -> impl Iterator<Item = &'db Name> {
--        self.members(db).keys()
-+        self.member_names(db).len()
-     }
- 
--    fn resolve_member_entry(
--        self,
--        db: &'db dyn Db,
--        name: &Name,
--    ) -> Option<(&'db Name, &'db Type<'db>)> {
--        let members = self.members(db);
--        if let Some(member) = members.get_key_value(name) {
-+    pub(crate) fn resolve_member(self, db: &'db dyn Db, name: &Name) -> Option<&'db Name> {
-+        if let Some(member) = self.member_names(db).get(name) {
-             return Some(member);
-         }
- 
-         let aliases = self.aliases(db);
-         let alias_index = aliases
-             .binary_search_by(|(alias, _)| alias.cmp(name))
-             .ok()?;
--        let canonical_name = &aliases[alias_index].1;
--        members.get_key_value(canonical_name)
--    }
--
--    pub(crate) fn resolve_member(self, db: &'db dyn Db, name: &Name) -> Option<&'db Name> {
--        self.resolve_member_entry(db, name)
--            .map(|(member, _)| member)
-+        Some(&aliases[alias_index].1)
-     }
- 
-     pub(crate) fn member_type(
-@@ -410,8 +391,10 @@ impl<'db> EnumClassLiteral<'db> {
-     }
- 
-     pub(crate) fn value_type(self, db: &'db dyn Db, name: &Name) -> Option<Type<'db>> {
--        self.resolve_member_entry(db, name)
--            .map(|(_, value_type)| *value_type)
-+        let name = self.resolve_member(db, name)?;
-+        let class = self.class_literal(db);
-+        let env = ProgramEnvironment::from_file(class.program_file(db));
-+        enum_metadata(db, class)?.value_type(db, &env, name)
-     }
- }
- 
-@@ -742,6 +725,7 @@ impl<'db> EnumComplementType<'db> {
-         (!excluded_names.is_empty()).then(|| {
-             let excluded_names: FxOrderSet<Name> = enum_class_literal
-                 .member_names(db)
-+                .iter()
-                 .filter(|name| excluded_names.contains(*name))
-                 .cloned()
-                 .collect();
-@@ -757,6 +741,7 @@ impl<'
-```
-
-**File**: `crates/ty_python_semantic/src/types/equality/enums.rs` (modified, +4/-3)
-```diff
-@@ -669,7 +669,7 @@ impl<'db> EnumValueSet<'db> {
-             return None;
-         }
-         let (name, promotable) = match &self.members {
--            EnumValueSetMembers::All => (self.enum_class.member_names(db).next()?, true),
-+            EnumValueSetMembers::All => (self.enum_class.member_names(db).first()?, true),
-             EnumValueSetMembers::One { name, promotable } => (*name, *promotable),
-             EnumValueSetMembers::Included(members) => {
-                 let (name, promotable) = members.first()?;
-@@ -678,6 +678,7 @@ impl<'db> EnumValueSet<'db> {
-             EnumValueSetMembers::AllExcept(complement) => (
-                 self.enum_class
-                     .member_names(db)
-+                    .iter()
-                     .find(|name| !complement.excluded_names(db).contains(*name))?,
-                 true,
-             ),
-@@ -1135,9 +1136,9 @@ fn enum_class_key_profile<'db>(
-         operator,
-     );
-     let members: Box<[(Name, Option<LiteralValueTypeKind<'db>>)]> = enum_class
--        .members(db)
-+        .member_names(db)
-         .iter()
--        .map(|(name, _)| {
-+        .map(|name| {
-             (
-                 name.clone(),
-                 semantics.and_then(|semantics| {
-```
-
-**File**: `crates/ty_python_semantic/src/types/set_theoretic/builder.rs` (modified, +2/-0)
-```diff
-@@ -368,6 +368,7 @@ fn normalize_enum_complement_unions<'db>(
-             }
-             for name in enum_class_literal
-                 .member_names(db)
-+                .iter()
-                 .filter(|name| shared_excluded_names.contains(*name))
-             {
-                 builder.add_negative_in_place(Type::enum_literal(EnumLiteralType::new(
-@@ -2306,6 +2307,7 @@ impl<'db> InnerIntersectionBuilder<'db> {
- 
-             if enum_class_literal
-                 .member_names(db)
-+                .iter()
-                 .all(|name| excluded_names.contains(name))
-             {
-                 return true;
-```
-
----
-
-### Incident Patch 3: `1e61549c` (2026-11-30)
-**Commit Message**: [ty] Count the cache slot and indexed AST in parsed module memory usage (#31129)
-
-## Summary
-
-ty's memory report counts the AST and index buffers but misses the
-`IndexedModule` itself, so changes to its layout like #31008 go
-unreported.
-Count the cache slot even when it's empty, and use the shared tracker to
-count the slot and the indexed AST once across clones.
-
-The `ruff_db` tests and Clippy passed.
-
-**File**: `crates/ruff_db/src/parsed.rs` (modified, +15/-15)
-```diff
-@@ -2,7 +2,7 @@ use std::fmt::Formatter;
- use std::sync::Arc;
- 
- use arc_swap::ArcSwapOption;
--use get_size2::GetSize;
-+use get_size2::{GetSize, GetSizeTracker};
- use ruff_python_ast::{
-     AnyRootNodeRef, HasNodeIndex, ModExpression, ModModule, NodeIndex, NodeIndexError,
-     PythonVersion, StringLiteral,
-@@ -114,11 +114,10 @@ pub fn parsed_string_annotation(
- ///
- /// This type manages instances of the module AST. A particular instance of the AST
- /// is represented with the [`ParsedModuleRef`] type.
--#[derive(Clone, get_size2::GetSize)]
-+#[derive(Clone)]
- pub struct ParsedModule {
-     file: File,
-     python_version: PythonVersion,
--    #[get_size(size_fn = arc_swap_size)]
-     inner: Arc<ArcSwapOption<indexed::IndexedModule>>,
- }
- 
-@@ -209,6 +208,19 @@ impl PartialEq for ParsedModule {
- 
- impl Eq for ParsedModule {}
- 
-+impl GetSize for ParsedModule {
-+    fn get_heap_size_with_tracker<T: GetSizeTracker>(&self, mut tracker: T) -> (usize, T) {
-+        if !tracker.track(Arc::as_ptr(&self.inner)) {
-+            return (0, tracker);
-+        }
-+
-+        // The cache slot stays allocated even after the AST is cleared.
-+        let slot_size = size_of_val(&*self.inner);
-+        let (ast_size, tracker) = self.inner.load().get_heap_size_with_tracker(tracker);
-+        (slot_size + ast_size, tracker)
+         // A comprehension that forwards a walrus records its own declaration.
+         // Its parent reads the live binding status after this scope is popped.
+         let has_walrus = popped_scope_kind == ScopeKind::Comprehension
+             && !this_scope_global_or_nonlocal_declarations.is_empty();
+         self.use_def_maps.pop(popped_scope_id, has_walrus);
++        nested_declarations
 +    }
-+}
 +
- /// Cheap cloneable wrapper around an instance of a module AST.
- #[derive(Clone)]
- pub struct ParsedModuleRef {
-@@ -263,18 +275,6 @@ impl Drop for ParsedModuleGuard {
++    /// Resolve nested `nonlocal` declarations and pass the remaining declarations to the parent.
++    fn finish_nested_declarations(
++        &mut self,
++        popped_scope_id: FileScopeId,
++        mut nested_global_or_nonlocal_declarations: NestedGlobalOrNonlocalDeclarations,
++        this_scope_global_or_nonlocal_declarations: &FxHashMap<Name, TextRange>,
++    ) -> NestedGlobalOrNonlocalDeclarations {
++        let popped_scope_kind = self.scopes[popped_scope_id].kind();
+ 
+         // If we've popped the module scope, there is no enclosing scope that needs our nested
+         // bindings. Short-circuit here and return an empty map.
+```
+
+---
+
+### Incident Patch 2: `2d98a75b` (2026-12-01)
+**Commit Message**: [ty] Skip lambda bodies when collecting loop bindings (#31150)
+
+## Summary
+
+ty reports that `reset` conflicts with an instance slot at the `for`
+statement below. It then reports a missing attribute when we assign to
+`Queue().reset`.
+
+```py
+class Queue:
+    __slots__ = ("reset",)
+
+    for _ in (1,):
+        push = lambda: (reset := 1)
+
+Queue().reset = 1  # Valid
+```
+
+When we collect the names a loop can bind, we walk into the lambda body
+and record a binding for `reset` in the class. That suppresses the slot
+descriptor, even though `reset` is local to the lambda.
+
+We now skip the lambda body and visit its parameter defaults. For
+example, in `lambda arg=(value := 1): (result := arg)`, only `value` is
+bound in the enclosing scope.
+
+The bug surfaced while testing #30108, where renaming the lambda could
+change the diagnostic for nested loops.
+
+---------
+
+Co-authored-by: Charlie Marsh <[REDACTED_EMAIL]>
+
+**File**: `crates/ty_python_core/src/builder/loop_bindings_visitor.rs` (modified, +17/-3)
+```diff
+@@ -161,10 +161,22 @@ impl<'ast> Visitor<'ast> for LoopBindingsVisitor {
      }
- }
  
--/// Returns the heap-size of the currently stored `T` in the `ArcSwap`.
--fn arc_swap_size<T>(arc_swap: &Arc<ArcSwapOption<T>>) -> usize
--where
--    T: GetSize,
--{
--    if let Some(value) = &*arc_swap.load() {
--        T::get_heap_size(value)
--    } else {
--        0
--    }
--}
+     fn visit_expr(&mut self, expr: &'ast ast::Expr) {
+-        // the walrus operator
+-        if let ast::Expr::Named(node) = expr {
+-            self.add_place_from_target(&node.target);
++        match expr {
++            ast::Expr::Named(node) => self.add_place_from_target(&node.target),
++            ast::Expr::Lambda(node) => {
++                // A walrus in the body binds a name local to the lambda. Only the parameter
++                // defaults are evaluated in the enclosing scope.
++                if let Some(parameters) = &node.parameters {
++                    self.visit_parameters(parameters);
++                }
++                return;
++            }
++            _ => {}
+         }
++
++        // We can walk comprehensions normally because we only collect walrus targets here.
++        // In `[(last := x) for x in xs]`, `x` stays local to the comprehension and `last` binds
++        // in the enclosing scope. Python rejects this assignment if that scope is a class.
+         walk_expr(self, expr);
+     }
+ 
+@@ -365,6 +377,7 @@ mod tests {
+                 def func_def(): ...
+                 class ClassDef: ...
+                 (walrus_var := 42)
++                lambda arg=(walrus_in_default := 1): (lambda_local := arg)
+                 assign_with_walrus = (walrus_in_assign := 1)
+                 aug_assign_walrus += (walrus_in_aug_assign := 1)
+                 ann_assign_walrus: int = (walrus_in_ann_assign := 1)
+@@ -428,6 +441,7 @@ mod tests {
+                 "func_def",
+                 "ClassDef",
+                 "walrus_var",
++                "walrus_in_default",
+                 "assign_with_walrus",
+                 "walrus_in_assign",
+                 "aug_assign_walrus",
+```
+
+**File**: `crates/ty_python_semantic/resources/mdtest/class/slots.md` (modified, +15/-0)
+```diff
+@@ -1119,6 +1119,21 @@ class Child(Base):
+         self.Inner: type[Base.Inner] = Base.Inner  # error: [missing-slot]
+ ```
+ 
++## A lambda in a class-body loop can use a slot name locally
++
++The assignment expression binds `reset` inside the lambda, so it doesn't conflict with the slot.
++
++```py
++class Queue:
++    __slots__ = ("reset",)
++
++    for _ in (1,):
++        push = lambda: (reset := 1)
++
++reveal_type(Queue.reset)  # revealed: MemberDescriptorType
++Queue().reset = 1
++```
++
+ ## Class attributes cannot have the same name as a slot
+ 
+ Assigning to a slot name in the class body prevents Python from creating the class.
+```
+
+---
+
+### Incident Patch 3: `56ccf269` (2026-12-02)
+**Commit Message**: Fix unpacking operands in Python 3.15 dict comprehensions and generators (#30881)
+
+## Summary
+
+Ruff now accepts `{**x or {} for x in xs}` and `(*x or () for x in xs)`
+in Python 3.15. After `{**` or `(*`, a comprehension clause determines
+whether a full expression is allowed, as in [CPython’s
+grammar](https://github.com/python/cpython/blob/v3.15.2/Grammar/python.gram#L1058-L1072).
+
+Dictionary displays and tuples still require parentheses around boolean
+operands. #30889 fixes parentheses tracking separately.
+
+Fixes #30406. Related to #30418, which covers the dictionary
+comprehension case.
+
+The parser, formatter, and linter tests passed, and I verified the
+unpacking cases against CPython 3.15.2.
+
+**File**: `crates/ruff_python_parser/resources/inline/err/incomplete_attribute_in_dict_unpacking_comprehension_py315.py` (added, +2/-0)
+```diff
+@@ -0,0 +1,2 @@
++# parse_options: {"target-version": "3.15"}
++{**x. for x in xs}
+```
+
+**File**: `crates/ruff_python_parser/resources/inline/err/pep_798_invalid_starred_comprehensions_py315.py` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++# parse_options: {"target-version": "3.15"}
++[*x or () for x in xs]
++{*x or () for x in xs}
+```
+
+**File**: `crates/ruff_python_parser/resources/inline/ok/pep_798_unpacking_comprehensions_py315.py` (modified, +2/-0)
+```diff
+@@ -8,3 +8,5 @@
+ {*x async for x in y}
+ {**x async for x in y}
+ (*x async for x in y)
++{**x or {} for x in xs}
++(*x if x else () async for x in xs)
+```
+
+**File**: `crates/ruff_python_parser/src/parser/expression.rs` (modified, +79/-31)
+```diff
+@@ -424,19 +424,35 @@ impl<'src> Parser<'src> {
+         self.parse_primary_expression(context)
+     }
+ 
++    /// Parses the operand after `{**` or `(*`. A dict comprehension or generator
++    /// allows an `expression`, while a dict display or tuple requires `bitwise_or`.
++    fn parse_initial_unpacking_operand(&mut self) -> ParsedExpr {
++        let operand = self.parse_conditional_expression_or_higher_impl(
++            ExpressionContext::default().with_for_excluded(),
++        );
++        if !matches!(self.current_token_kind(), TokenKind::Async | TokenKind::For) {
++            self.validate_bitwise_or(&operand);
++        }
++        operand
++    }
++
+     /// Parses an expression with a minimum precedence of bitwise `or`.
+     ///
+-    /// This methods actually parses the expression using the `expression` rule
++    /// For error recovery, this method parses the expression using the `expression` rule
+     /// of the [Python grammar] and then validates the parsed expression. In a
+     /// sense, it matches the `bitwise_or` rule of the [Python grammar].
+     ///
+     /// [Python grammar]: https://docs.python.org/3/reference/grammar.html
+-    fn parse_expression_with_bitwise_or_precedence(&mut self) -> ParsedExpr {
+-        let parsed_expr = self.parse_conditional_expression_or_higher();
++    fn parse_bitwise_or(&mut self) -> ParsedExpr {
++        let operand = self.parse_conditional_expression_or_higher();
++        self.validate_bitwise_or(&operand);
++        operand
++    }
+ 
++    fn validate_bitwise_or(&mut self, parsed_expr: &ParsedExpr) {
+         if parsed_expr.is_parenthesized {
+-            // Parentheses resets the precedence, so we don't need to validate it.
+-            return parsed_expr;
++            // Parentheses reset the precedence, so we don't need to validate it.
++            return;
+         }
+ 
+         let expr_name = match parsed_expr.expr {
+@@ -448,15 +464,13 @@ impl<'src> Parser<'src> {
+             }) => "Boolean",
+             Expr::If(_) => "Conditional",
+             Expr::Lambda(_) => "Lambda",
+-            _ => return parsed_expr,
++            _ => return,
+         };
+ 
+         self.add_error(
+             ParseErrorType::OtherError(format!("{expr_name} expression cannot be used here")),
+-            &parsed_expr,
++            parsed_expr,
+         );
 -
- mod indexed {
-     use std::sync::Arc;
+-        parsed_expr
+     }
  
+     /// Parses a name.
+@@ -532,6 +546,10 @@ impl<'src> Parser<'src> {
+         // (item. for item in xs)
+         // [item for item. in xs]
+         // for item. in xs: ...
++
++        // test_err incomplete_attribute_in_dict_unpacking_comprehension_py315
++        // # parse_options: {"target-version": "3.15"}
++        // {**x. for x in xs}
+         if (context.is_for_excluded())
+             && (self.at(TokenKind::For)
+                 || (self.at(TokenKind::Async) && self.peek() == TokenKind::For))
+@@ -2105,6 +2123,13 @@ impl<'src> Parser<'src> {
+         // {*x async for x in y}
+         // {**x async for x in y}
+         // (*x async for x in y)
++        // {**x or {} for x in xs}
++        // (*x if x else () async for x in xs)
++
++        // test_err pep_798_invalid_starred_comprehensions_py315
++        // # parse_options: {"target-version": "3.15"}
++        // [*x or () for x in xs]
++        // {*x or () for x in xs}
+ 
+         // test_err pep_798_unpacking_comprehensions_py314
+         // # parse_options: {"target-version": "3.14"}
+@@ -2144,9 +2169,7 @@ impl<'src> Parser<'src> {
+         let after_brace = self.node_start();
+ 
+         if self.eat(TokenKind::DoubleStar) {
+-            // Handle dictionary unpacking. Here, the grammar is `'**' bitwise_or`
+-            // which requires limiting the expression.
+-            let value = self.parse_expression_with_bitwise_or_precedence();
++            let value = self.parse_initial_unpacking_operand();
+             let unpack_range = TextRange::new(after_brace, value.range().end());
+ 
+             if matches!(self.current_token_kind(), TokenKind::Async | TokenKind::For) {
+@@ -2247,7 +2270,7 @@ impl<'src> Parser<'src> {
+                 let value = if self.at(TokenKind::DoubleStar) {
+                     let unpack_start = self.node_start();
+                     self.bump(TokenKind::DoubleStar);
+-                    let value = self.parse_expression_with_bitwise_or_precedence();
++                    let value = self.parse_bitwise_or();
+                     self.add_error(
+                         ParseErrorType::InvalidStarredExpressionUsage,
+                         TextRange::new(unpack_start, value.range().end()),
+@@ -2307,9 +2330,8 @@ impl<'src> Parser<'src> {
+ 
+         // Use the more general rule of the three to parse the first element
+         // and limit it later.
+-        let mut parsed_expr = self.parse_named_expression_or_higher(
+-            ExpressionContext::yield_or_starred_bitwise_or().with_for_excluded(),
+-        );
++        let mut parsed_expr =
++            self.parse_named_expression_or_higher(ExpressionContext::first_parenthes
+```
+
+**File**: `crates/ruff_python_parser/tests/snapshots/invalid_syntax@incomplete_attribute_in_dict_unpacking_comprehension_py315.py.snap` (added, +79/-0)
+```diff
+@@ -0,0 +1,79 @@
++---
++source: crates/ruff_python_parser/tests/fixtures.rs
++input_file: crates/ruff_python_parser/resources/inline/err/incomplete_attribute_in_dict_unpacking_comprehension_py315.py
++---
++## AST
++
++```
++Module(
++    ModModule {
++        node_index: NodeIndex(None),
++        range: 0..63,
++        body: [
++            Expr(
++                StmtExpr {
++                    node_index: NodeIndex(None),
++                    range: 44..62,
++                    value: DictComp(
++                        ExprDictComp {
++                            node_index: NodeIndex(None),
++                            range: 44..62,
++                            key: None,
++                            value: Attribute(
++                                ExprAttribute {
++                                    node_index: NodeIndex(None),
++                                    range: 47..49,
++                                    value: Name(
++                                        ExprName {
++                                            node_index: NodeIndex(None),
++                                            range: 47..48,
++                                            id: Name("x"),
++                                            ctx: Load,
++                                        },
++                                    ),
++                                    attr: Identifier {
++                                        id: Name(""),
++                                        range: 49..49,
++                                        node_index: NodeIndex(None),
++                                    },
++                                    ctx: Load,
++                                },
++                            ),
++                            generators: [
++                                Comprehension {
++                                    range: 50..61,
++                                    node_index: NodeIndex(None),
++                                    target: Name(
++                                        ExprName {
++                                            node_index: NodeIndex(None),
++                                            range: 54..55,
++                                            id: Name("x"),
++                                            ctx: Store,
++                                        },
++                                    ),
++                                    iter: Name(
++                                        ExprName {
++                                            node_index: NodeIndex(None),
++                                            range: 59..61,
++                                            id: Name("xs"),
++                                            ctx: Load,
++                                        },
++                                    ),
++                                    ifs: [],
++                                    is_async: false,
++                                },
++                            ],
++                        },
++                    ),
++                },
++            ),
++        ],
++    },
++)
++```
++## Errors
++
++  |
++1 | # parse_options: {"target-version": "3.15"}
++2 | {**x. for x in xs}
++  |       ^^^ Syntax Error: Expected an identifier
+```
+
+**File**: `crates/ruff_python_parser/tests/snapshots/invalid_syntax@pep_798_invalid_starred_comprehensions_py315.py.snap` (added, +169/-0)
+```diff
+@@ -0,0 +1,169 @@
++---
++source: crates/ruff_python_parser/tests/fixtures.rs
++input_file: crates/ruff_python_parser/resources/inline/err/pep_798_invalid_starred_comprehensions_py315.py
++---
++## AST
++
++```
++Module(
++    ModModule {
++        node_index: NodeIndex(None),
++        range: 0..90,
++        body: [
++            Expr(
++                StmtExpr {
++                    node_index: NodeIndex(None),
++                    range: 44..66,
++                    value: ListComp(
++                        ExprListComp {
++                            node_index: NodeIndex(None),
++                            range: 44..66,
++                            elt: Starred(
++                                ExprStarred {
++                                    node_index: NodeIndex(None),
++                                    range: 45..53,
++                                    value: BoolOp(
++                                        ExprBoolOp {
++                                            node_index: NodeIndex(None),
++                                            range: 46..53,
++                                            op: Or,
++                                            values: [
++                                                Name(
++                                                    ExprName {
++                                                        node_index: NodeIndex(None),
++                                                        range: 46..47,
++                                                        id: Name("x"),
++                                                        ctx: Load,
++                                                    },
++                                                ),
++                                                Tuple(
++                                                    ExprTuple {
++                                                        node_index: NodeIndex(None),
++                                                        range: 51..53,
++                                                        elts: [],
++                                                        ctx: Load,
++                                                        parenthesized: true,
++                                                    },
++                                                ),
++                                            ],
++                                        },
++                                    ),
++                                    ctx: Load,
++                                },
++                            ),
++                            generators: [
++                                Comprehension {
++                                    range: 54..65,
++                                    node_index: NodeIndex(None),
++                                    target: Name(
++                                        ExprName {
++                                            node_index: NodeIndex(None),
++                                            range: 58..59,
++                                            id: Name("x"),
++                                            ctx: Store,
++                                        },
++                                    ),
++                                    iter: Name(
++                                        ExprName {
++                                            node_index: NodeIndex(None),
++                                            range: 63..65,
++                                            id: Name("xs"),
++                                            ctx: Load,
++                                        },
++                                    ),
++                                    ifs: [],
++                                    is_async: false,
++                                },
++                            ],
++                        },
++                    ),
++                },
++            ),
++            Expr(
++                StmtExpr {
++                    node_index: NodeIndex(None),
++                    range: 67..89,
++                    value: SetComp(
++                        ExprSetComp {
++                            node_index: NodeIndex(None),
++                            range: 67..89,
++                            elt: Starred(
++                                ExprStarred {
++                                    node_index: NodeIndex(None),
++                                    range: 68..76,
++                                    value: BoolOp(
++                                        ExprBoolOp {
++                                            node_index: NodeIndex(None),
++                                            range: 69..76,
++                                            op: Or,
++                                            values: [
++                                                Name(
++                                                    ExprName {
++                                                        node_index: NodeIndex(None),
++                                     
+```
+
+**File**: `crates/ruff_python_parser/tests/snapshots/valid_syntax@pep_798_unpacking_comprehensions_py315.py.snap` (modified, +137/-1)
+```diff
+@@ -8,7 +8,7 @@ input_file: crates/ruff_python_parser/resources/inline/ok/pep_798_unpacking_comp
+ Module(
+     ModModule {
+         node_index: NodeIndex(None),
+-        range: 0..215,
++        range: 0..275,
+         body: [
+             Expr(
+                 StmtExpr {
+@@ -481,6 +481,142 @@ Module(
+                     ),
+                 },
+             ),
++            Expr(
++                StmtExpr {
++                    node_index: NodeIndex(None),
++                    range: 215..238,
++                    value: DictComp(
++                        ExprDictComp {
++                            node_index: NodeIndex(None),
++                            range: 215..238,
++                            key: None,
++                            value: BoolOp(
++                                ExprBoolOp {
++                                    node_index: NodeIndex(None),
++                                    range: 218..225,
++                                    op: Or,
++                                    values: [
++                                        Name(
++                                            ExprName {
++                                                node_index: NodeIndex(None),
++                                                range: 218..219,
++                                                id: Name("x"),
++                                                ctx: Load,
++                                            },
++                                        ),
++                                        Dict(
++                                            ExprDict {
++                                                node_index: NodeIndex(None),
++                                                range: 223..225,
++                                                items: [],
++                                            },
++                                        ),
++                                    ],
++                                },
++                            ),
++                            generators: [
++                                Comprehension {
++                                    range: 226..237,
++                                    node_index: NodeIndex(None),
++                                    target: Name(
++                                        ExprName {
++                                            node_index: NodeIndex(None),
++                                            range: 230..231,
++                                            id: Name("x"),
++                                            ctx: Store,
++                                        },
++                                    ),
++                                    iter: Name(
++                                        ExprName {
++                                            node_index: NodeIndex(None),
++                                            range: 235..237,
++                                            id: Name("xs"),
++                                            ctx: Load,
++                                        },
++                                    ),
++                                    ifs: [],
++                                    is_async: false,
++                                },
++                            ],
++                        },
++                    ),
++                },
++            ),
++            Expr(
++                StmtExpr {
++                    node_index: NodeIndex(None),
++                    range: 239..274,
++                    value: Generator(
++                        ExprGenerator {
++                            node_index: NodeIndex(None),
++                            range: 239..274,
++                            elt: Starred(
++                                ExprStarred {
++                                    node_index: NodeIndex(None),
++                                    range: 240..255,
++                                    value: If(
++                                        ExprIf {
++                                            node_index: NodeIndex(None),
++                                            range: 241..255,
++                                            test: Name(
++                                                ExprName {
++                                                    node_index: NodeIndex(None),
++                                                    range: 246..247,
++                                                    id: Name("x"),
++                                                    ctx: Load,
++                                                },
++                                            ),
++                                            body: Name(
++                                                ExprName {
++                                                    node_index: NodeIndex(None),
++                                                    range: 241..242,
++                                                    id: Name("x"),
++                                                    ctx: Loa
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31180** (closed): [do not merge] Ruff-dev promotion smoke test (@astral-automations-bot[bot])
-- **PR #31177** (2026-11-30): Sync ruff-dev and promote approved pull requests to Ruff (@ewdurbin)
-- **PR #31172** (closed): [ty] Match default directory exclusions by name (@charliermarsh)
-- **PR #31170** (closed): [ty] Share inferred argument types when binding a receiver (@charliermarsh)
-- **PR #31169** (closed): [ty] Allocate one slot for the first call binding error (@charliermarsh)
-- **PR #31167** (closed): [ty] Reserve semantic index tables using the AST scope count (@charliermarsh)
+- **PR #31236** (2026-12-02): Update dependency node to v26.13.0 (@renovate[bot])
+- **PR #31235** (closed): [ty] Defer building parameter unions when filtering overloads (@charliermarsh)
+- **PR #31230** (2026-12-02): [ty] Infer the return type of `struct.unpack_from` from the format string (@carljm)
+- **PR #31229** (2026-12-02): Update pre-commit hook python-jsonschema/check-jsonschema to v0.39.0 (@renovate[bot])
+- **PR #31228** (2026-12-02): Update NPM Development dependencies (@renovate[bot])
+- **PR #31227** (2026-12-02): Update maturin to v1.16.0 (@renovate[bot])
 
 ---
 
@@ -2722,53 +2890,50 @@ The `ruff_db` tests and Clippy passed.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [ty] Fix stack overflow when checking generic return types with recursive aliase
+## X. [ty] Fix a panic on nested global and nonlocal writes in classes
 
 **RULE**:
-When implementing operations in `crates/ty_python_semantic/resources/mdtest/generics/legacy/functions.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/ty_python_core/src/builder.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in astral-sh/ruff. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99ab05df`: [ty] Fix stack overflow when checking generic return types with recursive aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ac6f4ce2`: [ty] Fix a panic on nested global and nonlocal writes in classes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ty_python_semantic/resources/mdtest/generics/legacy/functions.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/ty_python_core/src/builder.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Recursive alias in a generic return union
+            nested_global_or_nonlocal_declarations,
+        // Resolving nested declarations can still remove bindings from the class namespace,
+        // so do it before we finish the use-def map.
+        let nested_declarations = self.finish_nested_declarations(
+            popped_scope_id,
+            nested_global_or_nonlocal_declarations,
+            &this_scope_global_or_nonlocal_declarations,
+        );
 
-Checking `g(x)` against the caller's return annotation used to
-[overflow the stack](https://github.com/astral-sh/ty/issues/5114). Passing a string to `g` is valid,
-but its result need not match the caller's `T | Tree[T]`.
+        nested_declarations
+    }
 
-```py
-from typing import TypeVar, Union
-
-T = TypeVar("T")
-Tree = list[Union[list[list[T]], "Tree[T]"]]
-
-def g(x: T) -> T | Tree[T]:
-    return x
-
-def good(x: T) -> T | Tree[T]:
-    return g(x)  # ok
-
-def bad(x: T) -> T | Tree[T]:
-    # error: [invalid-explicit-return]
-    return g("s")
-```
-
+    /// Resolve nested `nonlocal` declarations and pass the remaining declarations to the parent.
+    fn finish_nested_declarations(
+        &mut self,
+        popped_scope_id: FileScopeId,
+        mut nested_global_or_nonlocal_declarations: NestedGlobalOrNonlocalDeclarations,
+        this_scope_global_or_nonlocal_declarations: &FxHashMap<Name, TextRange>,
+    ) -> NestedGlobalOrNonlocalDeclarations {
+        let popped_scope_kind = self.scopes[popped_scope_id].kind();
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            mut nested_global_or_nonlocal_declarations,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99ab05df` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ac6f4ce2` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

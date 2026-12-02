@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T08:46:02.448Z",
+  "last_updated": "2026-12-02T08:57:19.320Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3441,14 +3441,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-higress-group-higress",
-      "content_hash": "f0ebdf720a8448bbf36ab3ab5680260444db4488db4e2d7c564730d2c4c37ee6",
-      "verified_at": "2026-11-30T23:54:24.855Z",
+      "content_hash": "6641149379ae913913fda5e4dc1cab95406c89cf9006f715554c759447fe44b5",
+      "verified_at": "2026-12-02T08:57:19.319Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:54:24.855Z"
+      "last_updated": "2026-12-02T08:57:19.319Z"
     },
     "openziti/zrok": {
       "repository": "openziti/zrok",
@@ -11481,14 +11481,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-astral-sh-ruff",
-      "content_hash": "1cf56ac4504bac21f4ec24773fc5dfac6eb8aa9a91ac44692dbe128aba68a600",
-      "verified_at": "2026-11-30T23:14:40.184Z",
+      "content_hash": "7cefc6675320bdbb2b714483bc2922da43d077084767129e49d9e0fefcd8bccb",
+      "verified_at": "2026-12-02T08:57:12.378Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:14:40.184Z"
+      "last_updated": "2026-12-02T08:57:12.378Z"
     },
     "touchlab/KaMPKit": {
       "repository": "touchlab/KaMPKit",
@@ -11751,14 +11751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshtastic-meshtastic-android",
-      "content_hash": "d887a9a80142e8493522c4c256455634bbd32c09047d23fb6f81545c181d6441",
-      "verified_at": "2026-11-30T23:54:22.701Z",
+      "content_hash": "22d905266e00cbe7ccaef5da102566874d289dc6ea87fa3e618be8e227cea39b",
+      "verified_at": "2026-12-02T08:57:16.494Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:54:22.701Z"
+      "last_updated": "2026-12-02T08:57:16.494Z"
     },
     "astral-sh/uv": {
       "repository": "astral-sh/uv",
@@ -18996,14 +18996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-autotrust-jev-35b-nvfp4",
-      "content_hash": "088036754682ed67fc9faefd70044c6ae1991f48a24d5dcf2884a5ef47c50cab",
-      "verified_at": "2026-11-30T23:44:40.256Z",
+      "content_hash": "019e348cb4b7b50a0c5cdc57eb45da4744aa292b611008a7d9221bb57fbf8b33",
+      "verified_at": "2026-12-02T08:57:07.885Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:44:40.256Z"
+      "last_updated": "2026-12-02T08:57:07.885Z"
     },
     "Abiray/MiniMax-H3-Image-GGUF": {
       "repository": "Abiray/MiniMax-H3-Image-GGUF",

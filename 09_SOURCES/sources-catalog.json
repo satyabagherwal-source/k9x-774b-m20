@@ -1425,8 +1425,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/JEV-35B-NVFP4",
     "sourceVersion": "hf-autotrust-jev-35b-nvfp4",
     "license": "Open-Source",
-    "contentHash": "088036754682ed67fc9faefd70044c6ae1991f48a24d5dcf2884a5ef47c50cab",
-    "lastHarvestedAt": "2026-11-30T23:44:40.248Z",
+    "contentHash": "019e348cb4b7b50a0c5cdc57eb45da4744aa292b611008a7d9221bb57fbf8b33",
+    "lastHarvestedAt": "2026-12-02T08:57:07.876Z",
     "learningId": "learn-huggingface-autotrust-jev-35b-nvfp4"
   },
   "leonxlnx-taste-skill": {
@@ -2203,10 +2203,10 @@
     "repository": "higress-group/higress",
     "platform": "github",
     "sourceUrl": "https://github.com/higress-group/higress",
-    "sourceVersion": "1fda0ef6",
+    "sourceVersion": "f5432d27",
     "license": "Apache-2.0",
-    "contentHash": "f0ebdf720a8448bbf36ab3ab5680260444db4488db4e2d7c564730d2c4c37ee6",
-    "lastHarvestedAt": "2026-11-30T23:54:24.847Z",
+    "contentHash": "6641149379ae913913fda5e4dc1cab95406c89cf9006f715554c759447fe44b5",
+    "lastHarvestedAt": "2026-12-02T08:57:19.310Z",
     "learningId": "learn-github-higress-group-higress"
   },
   "openziti-zrok": {
@@ -7623,10 +7623,10 @@
     "repository": "astral-sh/ruff",
     "platform": "github",
     "sourceUrl": "https://github.com/astral-sh/ruff",
-    "sourceVersion": "1ae938b5",
+    "sourceVersion": "cf416366",
     "license": "MIT",
-    "contentHash": "1cf56ac4504bac21f4ec24773fc5dfac6eb8aa9a91ac44692dbe128aba68a600",
-    "lastHarvestedAt": "2026-11-30T23:14:40.125Z",
+    "contentHash": "7cefc6675320bdbb2b714483bc2922da43d077084767129e49d9e0fefcd8bccb",
+    "lastHarvestedAt": "2026-12-02T08:57:12.369Z",
     "learningId": "learn-github-astral-sh-ruff"
   },
   "touchlab-kampkit": {
@@ -7813,10 +7813,10 @@
     "repository": "meshtastic/Meshtastic-Android",
     "platform": "github",
     "sourceUrl": "https://github.com/meshtastic/Meshtastic-Android",
-    "sourceVersion": "bed430ec",
+    "sourceVersion": "511131a1",
     "license": "GPL-3.0",
-    "contentHash": "d887a9a80142e8493522c4c256455634bbd32c09047d23fb6f81545c181d6441",
-    "lastHarvestedAt": "2026-11-30T23:54:22.693Z",
+    "contentHash": "22d905266e00cbe7ccaef5da102566874d289dc6ea87fa3e618be8e227cea39b",
+    "lastHarvestedAt": "2026-12-02T08:57:16.485Z",
     "learningId": "learn-github-meshtastic-meshtastic-android"
   },
   "astral-sh-uv": {

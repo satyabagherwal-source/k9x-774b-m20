@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T23:54:33.752Z",
+  "timestamp": "2026-12-02T08:57:26.427Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshtastic-meshtastic-android-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshtastic-meshtastic-android-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T23:54:33.752Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T08:57:26.427Z`  
 > **Learning ID**: `LEARN-EVO-meshtastic-meshtastic-android-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshtastic-meshtastic-android-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source**: github ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
-> **Source Version**: `bed430ec`  
+> **Source Version**: `511131a1`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T23:54:21.490Z  
+> **Timestamp**: 2026-12-02T08:57:15.073Z  
 > **Learning ID**: `learn-github-meshtastic-meshtastic-android`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T23:54:21.485Z  
+> **Harvest Timestamp**: 2026-12-02T08:57:15.067Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Android application for Meshtastic
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1958 stars
+- **Stars / Engagement**: 1962 stars
 
 ---
 
@@ -957,7 +957,7 @@ fun rememberBarcodeScanner(onResult: (String?) -> Unit): BarcodeScanner {
 
     if (showPermissionRecovery) {
         Dialog(onDismissRequest = { showPermissionRecovery = false }) {
-            Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surface) {
+            Surface(shape = MaterialTheme.shapes.large) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     // Heading gives screen readers context for the standalone dialog (unlike the in-sheet Compass
                     // card).
@@ -1093,7 +1093,8 @@ private fun ScannerView(onResult: (String) -> Unit, onCameraReady: (Boolean) -> 
                             analysis.setAnalyzer(cameraExecutor, createBarcodeAnalyzer { currentOnResult(it) })
                         }
 
-                if (bindCameraUseCases(cameraProvider, lifec
+                if (bindCameraUseCases(cameraProvider, lifecycleOwner, preview, imageAnalysis)) {
+     
 ```
 
 ### Core Architecture Module: `core/barcode/src/main/kotlin/org/meshtastic/core/barcode/SingleScanResultGate.kt`
@@ -1389,563 +1390,773 @@ class AndroidBluetoothRepository(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c87a6eb1` (2026-11-30)
-**Commit Message**: fix(settings): report admin outcomes the radio actually returned (#8332)
+### Incident Patch 1: `511131a1` (2026-12-02)
+**Commit Message**: refactor(ui): move animations onto Material's motion scheme (#8372)
 
-**File**: `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModel.kt` (modified, +100/-36)
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/MeshtasticNavigationSuite.kt` (modified, +12/-16)
 ```diff
-@@ -126,6 +126,7 @@ import kotlin.time.Duration.Companion.seconds
+@@ -17,7 +17,6 @@
+ package org.meshtastic.core.ui.component
  
- internal val MANUAL_CHANNEL_WRITE_DELAY: Duration = 1.seconds
- private val REQUEST_TIMEOUT: Duration = 30.seconds
-+private val TIMEOUT_TEXT = UiText.Resource(Res.string.timeout)
- 
- /** One stored key backup offered for restore; [longName] is null when the node DB no longer knows [nodeNum]. */
- data class SecurityKeyBackupOption(
-@@ -303,11 +304,22 @@ open class RadioConfigViewModel(
-     }
- 
-     /** One radio request the visible flow waits on. [route] is the route a read was issued for; writes carry none. */
--    private class PendingRequest(val tag: String, val kind: RequestKind, val route: String) {
-+    private class PendingRequest(
-+        val tag: String,
-+        val kind: RequestKind,
-+        val route: String,
-+        /** Whether the link was up when the request was issued; with it down the app sends nothing. */
-+        val linkUpAtIssue: Boolean,
-+    ) {
-         var job: Job? = null
- 
-         /** The 30 s deadline passed on a single-response remote read whose call is still waiting for its answer. */
-         var late = false
-+
-+        /**
-+         * Answered with a lost link inside a restart window after being issued with the link already down: never sent.
-+         */
-+        var unreachable = false
-     }
- 
-     // Main-dispatcher confined, like the rest of the request state.
-@@ -546,9 +558,10 @@ open class RadioConfigViewModel(
-             val batchJob = checkNotNull(currentCoroutineContext()[Job])
-             synchronized(manualChannelBatchJobsLock) { manualChannelBatchJobs += batchJob }
-             try {
--                // Manual channel saves are an ordered batch: only update canonical local state after every write
--                // request is enqueued. Serialize batches so two ordered write plans cannot interleave on the radio
--                // link, and diff each queued save against the canonical list at the moment it starts.
-+                // Manual channel saves are an ordered batch: each write waits for its acknowledgement, and canonical
-+                // local state updates only once every write is acknowledged. Serialize batches so two ordered write
-+                // plans cannot interleave on the radio link, and diff each queued save against the canonical list at
-+                // the moment it starts.
-                 channelUpdateMutex.withLock {
-                     val current = radioConfigState.value.channelList.ifEmpty { old }
-                     val updatePlan = getManualChannelUpdatePlan(new, current)
-@@ -557,25 +570,35 @@ open class RadioConfigViewModel(
-                     val batch = mutableListOf<PendingRequest>()
- 
-                     try {
--                        applyManualChannelUpdatePlan(
--                            updatePlan = updatePlan,
--                            currentSettings = current,
--                            writeChannel = { channel ->
--                                currentCoroutineContext().ensureActive()
--                                batch +=
--                                    launchRequest(
--                                        "setRemoteChannel",
--                                        RequestKind.BATCH_WRITE,
--                                        { adminController.setRemoteChannel(destNum, channel) },
-+                        val applied =
-+                            applyManualChannelUpdatePlan(
-+                                updatePlan = updatePlan,
-+                                currentSettings = current,
-+                                writeChannel = { channel, acknowledge ->
-+                                    currentCoroutineContext().ensureActive()
-+                                    val request =
-+                                        launchRequest(
-+                                            "setRemoteChannel",
-+                                            RequestKind.BATCH_WRITE,
-+                                            { adminController.setRemoteChannel(destNum, channel) },
-+                                            apply = { _, _ -> acknowledge() },
-+                                        )
-+                                    batch += request
-+                                    // A refusal, dismissal or the deadline cancels this batch; otherwise it has
-+                                    // settled.
-+                                    request.job?.join()
-+                                },
-+                                onInterrupted = { result ->
-+                                    reconcileInterruptedManualChannelUpdate(
-+                                        destNum = destNum,
-+                                        appliedSettings = result.appliedSettings,
-                                     )
--                            },
--                            onInterrupted = { result ->
--                                reconcileInterruptedManualChannelUpdate(
--                                   
-```
-
-**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModelChannelWriteTest.kt` (modified, +239/-6)
-```diff
-@@ -17,21 +17,28 @@
- package org.meshtastic.feature.settings.radio
- 
- import dev.mokkery.answering.calls
-+import dev.mokkery.answering.returns
- import dev.mokkery.everySuspend
- import dev.mokkery.matcher.any
- import dev.mokkery.verify.VerifyMode.Companion.exactly
- import dev.mokkery.verifySuspend
- import kotlinx.coroutines.CompletableDeferred
- import kotlinx.coroutines.ExperimentalCoroutinesApi
- import kotlinx.coroutines.delay
-+import kotlinx.coroutines.flow.first
-+import kotlinx.coroutines.launch
- import kotlinx.coroutines.test.advanceTimeBy
- import kotlinx.coroutines.test.advanceUntilIdle
- import kotlinx.coroutines.test.runCurrent
- import org.meshtastic.core.model.Node
-+import org.meshtastic.core.resources.Res
-+import org.meshtastic.core.resources.UiText
-+import org.meshtastic.core.resources.not_connected
- import org.meshtastic.feature.settings.navigation.ConfigRoute
- import org.meshtastic.proto.Channel
- import org.meshtastic.proto.ChannelSet
- import org.meshtastic.proto.ChannelSettings
-+import org.meshtastic.proto.Config
- import org.meshtastic.proto.Routing
- import org.meshtastic.proto.User
- import org.meshtastic.sdk.AdminResult
-@@ -54,6 +61,7 @@ class RadioConfigViewModelChannelWriteTest : RadioConfigViewModelTestBase() {
- 
-         val old = listOf(ChannelSettings.Builder().also { wb -> wb.name = "Old" }.build())
-         val new = listOf(ChannelSettings.Builder().also { wb -> wb.name = "New" }.build())
-+        everySuspend { adminController.setRemoteChannel(any(), any()) } returns AdminResult.Success(Unit)
- 
-         viewModel.updateChannels(new, old)
- 
-@@ -84,7 +92,7 @@ class RadioConfigViewModelChannelWriteTest : RadioConfigViewModelTestBase() {
-                 writtenIndexes.add(channel.index)
-                 delay(1)
-                 activeWrites--
--                AdminResult.Timeout
-+                AdminResult.Success(Unit)
+ import androidx.compose.animation.AnimatedVisibility
+-import androidx.compose.animation.Crossfade
+ import androidx.compose.animation.fadeIn
+ import androidx.compose.animation.fadeOut
+ import androidx.compose.animation.scaleIn
+@@ -26,8 +25,7 @@ import androidx.compose.foundation.layout.Row
+ import androidx.compose.material3.Badge
+ import androidx.compose.material3.BadgedBox
+ import androidx.compose.material3.Icon
+-import androidx.compose.material3.LocalContentColor
+-import androidx.compose.material3.MaterialTheme.colorScheme
++import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.PlainTooltip
+ import androidx.compose.material3.Text
+ import androidx.compose.material3.TooltipAnchorPosition
+@@ -99,14 +97,12 @@ fun MeshtasticNavigationSuite(
+         layoutType = layoutType,
+         navigationSuiteItems = {
+             visibleDestinations.forEach { destination ->
+-                val isSelected = destination == topLevelDestination
+                 item(
+-                    selected = isSelected,
++                    selected = destination == topLevelDestination,
+                     onClick = { handleNavigation(destination, topLevelDestination, multiBackstack, uiViewModel) },
+                     icon = {
+                         NavigationIconContent(
+                             destination = destination,
+-                            isSelected = isSelected,
+                             connectionState = connectionState,
+                             nodeRestartExpected = nodeRestartExpected,
+                             unreadMessageCount = unreadMessageCount,
+@@ -185,7 +181,6 @@ private fun handleNavigation(
+ @Composable
+ private fun NavigationIconContent(
+     destination: TopLevelDestination,
+-    isSelected: Boolean,
+     connectionState: ConnectionState,
+     unreadMessageCount: Int,
+     selectedDevice: String?,
+@@ -230,21 +225,22 @@ private fun NavigationIconContent(
+                         }
+                         AnimatedVisibility(
+                             visible = unreadMessageCount > 0,
+-                            enter = scaleIn() + fadeIn(),
+-                            exit = scaleOut() + fadeOut(),
++                            enter =
++                            scaleIn(MaterialTheme.motionScheme.fastSpatialSpec()) +
++                                fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
++                            exit =
++                            scaleOut(MaterialTheme.motionScheme.fastSpatialSpec()) +
++                                fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
+                         ) {
+                             Badge { Text(lastNonZeroCount.toString()) }
+                         }
+                     }
+                 },
+             ) {
+-                Crossfade(isSelected, label = "BottomBarIcon") { isSelectedState ->
+-                    Icon(
+-                        imageVector = vectorResource(destination.icon),
+-                        contentDescription = stringResource(destination.label),
+-                        tint = if (isSelectedState) colorScheme.primary else LocalContentColor.current,
+-                    )
+-                }
++                Icon(
++                    imageVector = vectorResource(destination.icon),
++                    contentDescription = stringResource(destination.label),
++                )
              }
- 
-         viewModel.updateChannels(new, old)
-@@ -228,19 +236,239 @@ class RadioConfigViewModelChannelWriteTest : RadioConfigViewModelTestBase() {
-             {
-                 val channel = it.args[1] as Channel
-                 writtenIndexes.add(channel.index)
--                AdminResult.Failed(Routing.Error.NO_CHANNEL)
-+                if (channel.index == 1) AdminResult.Success(Unit) else AdminResult.Failed(Routing.Error.NO_CHANNEL)
-             }
- 
-         viewModel.updateChannels(new, old)
-         advanceUntilIdle()
- 
--        assertEquals(listOf(1), writtenIndexes)
-+        assertEquals(listOf(1, 2), writtenIndexes)
-         assertEquals(partiallyApplied, viewModel.radioConfigState.value.channelList)
-         assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Error)
-         // replaceAllSettings re-keys the conversations itself, so the partial set must still reach it.
-         verifySuspend { repository.replaceAllSettings(partiallyApplied) }
+         }
      }
- 
-+    // Regression: a write counted as applied once it was launched, so a refused write reached the channel list and
-+    // replaceAllSettings as if the node had taken it.
-+    @Test
-+    fun `a refused channel write is not counted as applied`() = runTest {
-+        val node = Node(num = 123, user = User.Builder().also { wb -> wb.id = "!123" }.build())
-+        val old = fourChannelFixture()
-+        val (channelA, _, _, channelD) = old
-+        val writeReply = CompletableDeferred<AdminResult<Unit>>()
-+
-+        val repository =
-+            autofillRadioConfigRepository(channelSet = ChannelSet.Builder().also { wb -> wb.settings = old }.build())
-+        nodeRepository.setNodes(listOf(node))
-+        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 123))
-+        viewModel = createViewModel(radioConfigRepository = repository)
-+        runCurrent()
-+
-+        everySuspend { adminController.setRemoteChannel(any(), any()) } calls { writeReply.await() }
-+
-+        viewModel.updateChannels(listOf(channelA, channelD), old)
-+        runCurrent()
-+        writeReply.complete(AdminResult.Failed(Routing.Error.NO_CHANNEL))
-+        advanceUntilIdle()
-+
-+        assertEquals(old, viewModel.radioConfigState.value.channelList)
-+        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Error)
-+        verifySuspend(exactly(0)) { repository.replaceAllSettings(any()) }
-+    }
-+
-+    @Test
-+    fun `a manual channel write waits for its answer before the next is sent`() = runTest {
-+        val node = Node(num = 123, user = User.Builder().also { wb -> wb.id = "!123" }.build())
-+        nodeRepository.setNodes(listOf(node))
-+        viewModel = createViewModel()
-+        val (channelA, channelB, channelC) = fourChannelFixture()
-+        val writeReplies = mutableListOf<CompletableDeferred<AdminResult<Unit>>>()
-+
-+        everySuspend { adminController.setRemoteChannel(any(), any()) } calls
-+            {
-+                CompletableDeferred<AdminResult<Unit>>().also { reply -> writeReplies += reply }.await()
-+            }
-+
-+        viewModel.updateChannels(listO
 ```
 
-**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModelRequestLifecycleTest.kt` (modified, +86/-0)
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/NodeCardGlow.kt` (modified, +4/-4)
 ```diff
-@@ -246,6 +246,92 @@ class RadioConfigViewModelRequestLifecycleTest : RadioConfigViewModelTestBase()
-         assertEquals(ResponseState.Empty, viewModel.radioConfigState.value.responseState)
-     }
+@@ -35,17 +35,17 @@ private const val GLOW_MAX_ELEVATION_DP = 8
+ /**
+  * A modifier that applies a glow animation to a node card when a packet is received.
+  *
+- * The glow blooms quickly using [MaterialTheme.motionScheme.fastSpatialSpec] and decays slowly using
+- * [MaterialTheme.motionScheme.slowSpatialSpec], creating an M3 Expressive motion effect.
++ * The glow blooms quickly using [MaterialTheme.motionScheme.fastEffectsSpec] and decays slowly using
++ * [MaterialTheme.motionScheme.slowEffectsSpec], effects specs because it animates alpha and does not overshoot.
+  *
+  * @param lastHeard The node's lastHeard timestamp. Changes trigger the glow animation.
+  * @param nodeColor The color used for the glow shadow (typically the node's assigned color).
+  */
+ @Composable
+ fun Modifier.nodeCardGlow(lastHeard: Int, nodeColor: Color): Modifier {
+     val glowAlpha = remember { Animatable(0f) }
+-    val bloomSpec = MaterialTheme.motionScheme.fastSpatialSpec<Float>()
+-    val decaySpec = MaterialTheme.motionScheme.slowSpatialSpec<Float>()
++    val bloomSpec = MaterialTheme.motionScheme.fastEffectsSpec<Float>()
++    val decaySpec = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
+     val cardShape = CardDefaults.shape
  
-+    // Regression: the SDK reports a remote read's retransmit failure at its 150 s deadline; after the app's 30 s
-+    // deadline it was dropped and the screen kept showing a timeout.
-+    @Test
-+    fun `late max retransmit on a remote read replaces its deadline timeout`() = runTest {
-+        val localNode = Node(num = 100, user = User.Builder().also { wb -> wb.id = "!100" }.build())
-+        val remoteNode = Node(num = 456, user = User.Builder().also { wb -> wb.id = "!456" }.build())
-+        val maxRetransmit = UiText.Resource(getStringResFrom(Routing.Error.MAX_RETRANSMIT.value))
-+        val readReply = CompletableDeferred<AdminResult<Config>>()
-+
-+        everySuspend { adminController.getConfig(any(), any()) } calls { readReply.await() }
-+        nodeRepository.setNodes(listOf(localNode, remoteNode))
-+        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 100))
-+        viewModel = createViewModel(destNum = 456)
-+
-+        viewModel.loadConfigRoute(ConfigRoute.DEVICE)
-+        runCurrent()
-+        advanceTimeBy(30_001)
-+        runCurrent()
-+        assertEquals(timeoutError, viewModel.radioConfigState.value.responseState)
-+
-+        readReply.complete(AdminResult.Failed(Routing.Error.MAX_RETRANSMIT))
-+        runCurrent()
-+
-+        assertEquals(ResponseState.Error(maxRetransmit), viewModel.radioConfigState.value.responseState)
-+    }
-+
-+    // Guards that a late refusal replaces only its own deadline timeout, never a retry in flight.
-+    @Test
-+    fun `a late refusal leaves a retry of its route loading`() = runTest {
-+        val localNode = Node(num = 100, user = User.Builder().also { wb -> wb.id = "!100" }.build())
-+        val remoteNode = Node(num = 456, user = User.Builder().also { wb -> wb.id = "!456" }.build())
-+        val readReplies = mutableListOf<CompletableDeferred<AdminResult<Config>>>()
-+
-+        everySuspend { adminController.getConfig(any(), any()) } calls
-+            {
-+                CompletableDeferred<AdminResult<Config>>().also { reply -> readReplies += reply }.await()
-+            }
-+        nodeRepository.setNodes(listOf(localNode, remoteNode))
-+        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 100))
-+        viewModel = createViewModel(destNum = 456)
-+
-+        viewModel.loadConfigRoute(ConfigRoute.DEVICE)
-+        runCurrent()
-+        advanceTimeBy(30_001)
-+        runCurrent()
-+        viewModel.loadConfigRoute(ConfigRoute.DEVICE)
-+        runCurrent()
-+
-+        readReplies[0].complete(AdminResult.Failed(Routing.Error.MAX_RETRANSMIT))
-+        runCurrent()
-+
-+        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Loading)
-+    }
-+
-+    // Guards that a late refusal replaces only the timeout of its own route.
-+    @Test
-+    fun `a late refusal leaves the timeout of another route alone`() = runTest {
-+        val localNode = Node(num = 100, user = User.Builder().also { wb -> wb.id = "!100" }.build())
-+        val remoteNode = Node(num = 456, user = User.Builder().also { wb -> wb.id = "!456" }.build())
-+        val readReplies = mutableListOf<CompletableDeferred<AdminResult<Config>>>()
-+
-+        everySuspend { adminController.getConfig(any(), any()) } calls
-+            {
-+                CompletableDeferred<AdminResult<Config>>().also { reply -> readReplies += reply }.await()
-+            }
-+        nodeRepository.setNodes(listOf(localNode, remoteNode))
-+        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 100))
-+        viewModel = createViewModel(destNum = 456)
-+
-+        viewModel.loadConfigRoute(ConfigRoute.DEVICE)
-+        runCurrent()
-+        advanceTimeBy(30_001)
-+        runCurrent()
-+        viewModel.loadConfigRoute(ConfigRoute.DISPLAY)
-+        runCurrent()
-+        advanceTimeBy(30_001)
-+        runCurrent()
-+        assertEquals(ConfigRoute.DISPLAY.name, viewModel.radioConfigState.value.route)
-+        assertEquals(timeoutError, viewModel.radioConfigState.value.responseState)
-+
-+        readReplies[0].complete(AdminResult.Failed(Routing.Error.MAX_RETRANSMIT))
-+        runCurrent()
-+
-+        assertEquals(timeoutError, viewModel.radioConfigState.value.responseState)
-+    }
-+
-     @Test
-     fun `late owner read is retained when the user route reads only the owner`() = runTest {
-         val localNode = Node(num = 100, user = User.Builder().also { wb -> wb.id = "!100" }.build())
+     // Track previous value to distinguish initial composition from actual changes
 ```
 
-**File**: `feature/settings/src/commonTest/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModelRestartTest.kt` (modified, +128/-0)
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/SliderPreference.kt` (modified, +2/-5)
 ```diff
-@@ -29,6 +29,9 @@ import kotlinx.coroutines.test.advanceUntilIdle
- import kotlinx.coroutines.test.runCurrent
- import org.meshtastic.core.model.DeviceHardware
- import org.meshtastic.core.model.Node
-+import org.meshtastic.core.resources.Res
-+import org.meshtastic.core.resources.UiText
-+import org.meshtastic.core.resources.not_connected
- import org.meshtastic.proto.Config
- import org.meshtastic.proto.DeviceMetadata
- import org.meshtastic.proto.HardwareModel
-@@ -38,6 +41,7 @@ import org.meshtastic.proto.User
- import org.meshtastic.sdk.AdminResult
- import org.meshtastic.sdk.ConnectionState
- import kotlin.test.Test
-+import kotlin.test.assertEquals
- import kotlin.test.assertFalse
- import kotlin.test.assertTrue
+@@ -16,13 +16,12 @@
+  */
+ package org.meshtastic.core.ui.component
  
-@@ -100,6 +104,29 @@ class RadioConfigViewModelRestartTest : RadioConfigViewModelTestBase() {
-         assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Success)
-     }
+-import androidx.compose.animation.core.Spring
+ import androidx.compose.animation.core.animateFloatAsState
+-import androidx.compose.animation.core.spring
+ import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.fillMaxWidth
+ import androidx.compose.foundation.layout.padding
+ import androidx.compose.material3.ListItem
++import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Slider
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+@@ -50,12 +49,10 @@ fun <T> SliderPreference(
+     val valueRange = 0f..(items.size - 1).toFloat()
+     val steps = (items.size - 2).coerceAtLeast(0)
  
-+    // Guards that the unsent-save check does not outrank the DFU rule at the deadline.
-+    @Test
-+    fun `a local DFU request answered with a lost link settles as success at the deadline`() = runTest {
-+        val node = Node(num = 123, user = User.Builder().also { wb -> wb.id = "!123" }.build())
-+        nodeRepository.setNodes(listOf(node))
-+        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 123))
-+        everySuspend { adminController.getDeviceMetadata(any()) } returns
-+            AdminResult.Success(DeviceMetadata.Builder().build())
-+        everySuspend { adminActionsUseCase.rebootToDfu(any()) } returns AdminResult.NodeUnreachable
-+        viewModel = createViewModel()
-+        runCurrent()
-+
-+        viewModel.setResponseStateLoading(AdminRoute.REBOOT_DFU)
-+        runCurrent()
-+        assertTrue(nodeRestartTracker.restartExpected.value)
-+        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Loading)
-+
-+        advanceTimeBy(31_000)
-+        runCurrent()
-+
-+        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Success)
-+    }
-+
-     @Test
-     fun `canRebootToDfu is true only for nRF52 hardware`() = runTest {
-         val node =
-@@ -263,6 +290,107 @@ class RadioConfigViewModelRestartTest : RadioConfigViewModelTestBase() {
-         assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Success)
-     }
+-    // Spring-animated thumb position for expressive feel
+     val animatedValue by
+         animateFloatAsState(
+             targetValue = selectedIndex.coerceIn(valueRange),
+-            animationSpec =
+-            spring(stiffness = Spring.StiffnessMediumLow, dampingRatio = Spring.DampingRatioMediumBouncy),
++            animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
+             label = "sliderSpring",
+         )
  
-+    // Regression: a save the app never sent, because the link was already down, settled as restarting at the deadline
-+    // just because a restart window was open.
-+    @Test
-+    fun `a save never sent while the node is restarting ends in not connected at the deadline`() = runTest {
-+        val node = Node(num = 123, user = User.Builder().also { wb -> wb.id = "!123" }.build())
-+        nodeRepository.setNodes(listOf(node))
-+        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 123))
-+        everySuspend { adminController.setConfig(any(), any()) } returns AdminResult.NodeUnreachable
-+        viewModel = createViewModel()
-+        runCurrent()
-+
-+        // An earlier reboot-applying save opened the window and the node has dropped the link to restart.
-+        nodeRestartTracker.expectRestart()
-+        serviceRepository.setConnectionState(ConnectionState.Disconnected)
-+        runCurrent()
-+
-+        viewModel.setConfig(
-+            Config.Builder()
-+                .also { wb ->
-+                    wb.network = Config.NetworkConfig.Builder().also { wb -> wb.wifi_enabled = true }.build()
-+                }
-+                .build(),
+```
+
+**File**: `feature/connections/src/commonMain/kotlin/org/meshtastic/feature/connections/ui/ConnectionsScreen.kt` (modified, +7/-1)
+```diff
+@@ -17,6 +17,7 @@
+ package org.meshtastic.feature.connections.ui
+ 
+ import androidx.compose.animation.AnimatedContent
++import androidx.compose.animation.SizeTransform
+ import androidx.compose.animation.fadeIn
+ import androidx.compose.animation.fadeOut
+ import androidx.compose.animation.togetherWith
+@@ -557,11 +558,16 @@ fun ConnectionsScreen(
+             // A single Card shell hosts all three states; AnimatedContent animates the size between them and
+             // `heightIn(min = CardMinHeight)` keeps a stable floor. No animateContentSize here: under the two-pane
+             // scaffold's lookahead it stuck the card at an earlier, narrower width.
++            val motionScheme = MaterialTheme.motionScheme
+             Card(modifier = Modifier.fillMaxWidth()) {
+                 AnimatedContent(
+                     targetState = uiState,
+                     label = "connection_state",
+-                    transitionSpec = { fadeIn() togetherWith fadeOut() },
++                    transitionSpec = {
++                        fadeIn(motionScheme.defaultEffectsSpec()) togetherWith
++                            fadeOut(motionScheme.fastEffectsSpec()) using
++                            SizeTransform { _, _ -> motionScheme.defaultSpatialSpec() }
++                    },
+                     modifier = Modifier.fillMaxWidth(),
+                 ) { state ->
+                     Box(
+```
+
+**File**: `feature/docs/src/commonMain/kotlin/org/meshtastic/feature/docs/ui/ChirpyFab.kt` (modified, +3/-16)
+```diff
+@@ -17,27 +17,25 @@
+ package org.meshtastic.feature.docs.ui
+ 
+ import androidx.compose.animation.core.EaseInOutCubic
+-import androidx.compose.animation.core.LinearEasing
+ import androidx.compose.animation.core.RepeatMode
+ import androidx.compose.animation.core.animateFloat
+ import androidx.compose.animation.core.animateFloatAsState
+ import androidx.compose.animation.core.infiniteRepeatable
+ import androidx.compose.animation.core.rememberInfiniteTransition
+-import androidx.compose.animation.core.spring
+ import androidx.compose.animation.core.tween
+ import androidx.compose.foundation.Image
+ import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.size
+ import androidx.compose.material3.CircularProgressIndicator
+ import androidx.compose.material3.FloatingActionButton
+ import androidx.compose.material3.MaterialTheme
++import androidx.compose.material3.ProgressIndicatorDefaults
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.getValue
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.draw.scale
+ import androidx.compose.ui.graphics.StrokeCap
+-import androidx.compose.ui.graphics.graphicsLayer
+ import androidx.compose.ui.unit.dp
+ import org.jetbrains.compose.resources.painterResource
+ import org.jetbrains.compose.resources.stringResource
+@@ -54,7 +52,6 @@ private const val PROGRESS_STROKE_WIDTH = 3
+ private const val PULSE_SCALE_MIN = 0.96f
+ private const val PULSE_SCALE_MAX = 1.04f
+ private const val PULSE_DURATION_MS = 1800
+-private const val SPIN_DURATION_MS = 1200
+ private const val PERCENT_MULTIPLIER = 100
+ 
+ /**
+@@ -107,16 +104,6 @@ private fun AvailableFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
+ 
+ @Composable
+ private fun CheckingFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
+-    val infiniteTransition = rememberInfiniteTransition(label = "chirpySpin")
+-    val rotation by
+-        infiniteTransition.animateFloat(
+-            initialValue = 0f,
+-            targetValue = 360f,
+-            animationSpec =
+-            infiniteRepeatable(animation = tween(durationMillis = SPIN_DURATION_MS, easing = LinearEasing)),
+-            label = "spinRotation",
+-        )
+-
+     FloatingActionButton(
+         onClick = onClick,
+         modifier = modifier,
+@@ -125,7 +112,7 @@ private fun CheckingFab(onClick: () -> Unit, modifier: Modifier = Modifier) {
+     ) {
+         Box(contentAlignment = Alignment.Center) {
+             CircularProgressIndicator(
+-                modifier = Modifier.size(FAB_PROGRESS_SIZE.dp).graphicsLayer { rotationZ = rotation },
++                modifier = Modifier.size(FAB_PROGRESS_SIZE.dp),
+                 strokeWidth = PROGRESS_STROKE_WIDTH.dp,
+                 color = MaterialTheme.colorScheme.tertiary,
+                 strokeCap = StrokeCap.Round,
+@@ -146,7 +133,7 @@ private fun DownloadingFab(readiness: ModelReadiness.Downloading, onClick: () ->
+     val animatedProgress by
+         animateFloatAsState(
+             targetValue = targetProgress,
+-            animationSpec = spring(dampingRatio = 0.8f, stiffness = 200f),
++            animationSpec = ProgressIndicatorDefaults.ProgressAnimationSpec,
+             label = "downloadProgress",
+         )
+ 
+```
+
+**File**: `feature/map/src/commonMain/kotlin/org/meshtastic/feature/map/hud/HudRadar.kt` (modified, +5/-1)
+```diff
+@@ -111,7 +111,11 @@ internal fun NearbyRadar(
+     route: HudRoute? = null,
+     track: HudTrack? = null,
+ ) {
+-    val radarSize by animateDpAsState(if (expanded) ExpandedRadar else CompactRadar)
++    val radarSize by
++        animateDpAsState(
++            if (expanded) ExpandedRadar else CompactRadar,
++            MaterialTheme.motionScheme.defaultSpatialSpec(),
 +        )
-+        runCurrent()
-+        assertTrue(nodeRestartTracker.restartExpected.value)
-+        assertTrue(viewModel.radioConfigState.value.responseState is ResponseState.Loading)
-+
-+        advanceTimeBy(31_000)
-+        runCurrent()
-+
-+        assertEquals(
-+            ResponseState.Error(UiText.Resource(Res.string.not_connected)),
-+            viewModel.radioConfigState.value.responseState,
-+        )
-+    }
-+
-+    @Test
-+    fun `an unsent save stays not connected when the link drops during the restart window`() = runTest {
-+        val node = Node(num = 123, user = User.Builder().also { wb -> wb.id = "!123" }.build())
-+        nodeRepository.setNodes(listOf(node))
-+        nodeRepository.setMyNodeInfo(myNodeInfo(myNodeNum = 123))
-+        everySuspend { adminController.setConfig(any(), any()) } returns AdminResult.NodeUnreachable
-+        viewModel = createViewModel()
-+        runCurrent()
-+
-+        nodeRestartTracker.expectRestart()
-+        serviceRepository.setConnectionState(ConnectionState.Disconnected)
-+        runCurrent()
-+        viewModel.setConfig(
-+            Config.Builder()
-+                .also { wb ->
-+                    wb.network = Config.NetworkConfig.Builder().also { wb -> wb.wifi_enabled = true }.build()
-+                }
-+                .build(),
-+        )
-+        runCurrent()
-+
-+        // The link comes back briefly and drops again before the save's deadline.
-+        serviceRepository.setConnectionState(ConnectionState.Connected
+     val scaleM =
+         remember(nearby, ownAccuracyM) {
+             val farthest = nearby.maxOfOrNull { it.distanceM + it.radiusM } ?: 0.0
+```
+
+**File**: `feature/messaging/src/commonMain/kotlin/org/meshtastic/feature/messaging/component/MessageItem.kt` (modified, +3/-2)
+```diff
+@@ -394,6 +394,7 @@ fun MessageItem(
+     // Drag toward the reading direction, so the gesture reads the same way under RTL.
+     val swipeSign = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
+     val swipeOffset = remember(message.uuid) { Animatable(0f) }
++    val settleSpec = MaterialTheme.motionScheme.defaultSpatialSpec<Float>()
+     var swipeArmed by remember(message.uuid) { mutableStateOf(false) }
+ 
+     Box(modifier = Modifier.fillMaxWidth()) {
+@@ -419,11 +420,11 @@ fun MessageItem(
+                             // would
+                             // cancel the settle coroutine and take the reply with it.
+                             if (reached) onReply()
+-                            coroutineScope.launch { swipeOffset.animateTo(0f) }
++                            coroutineScope.launch { swipeOffset.animateTo(0f, settleSpec) }
+                         },
+                         onDragCancel = {
+                             swipeArmed = false
+-                            coroutineScope.launch { swipeOffset.animateTo(0f) }
++                            coroutineScope.launch { swipeOffset.animateTo(0f, settleSpec) }
+                         },
+                     ) { change, dragAmount ->
+                         // detectHorizontalDragGestures already applies horizontal touch slop, so this tests
+```
+
+**File**: `feature/node/src/commonMain/kotlin/org/meshtastic/feature/node/list/NodeListScreen.kt` (modified, +5/-1)
+```diff
+@@ -367,7 +367,11 @@ fun NodeListScreen(
+             LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+                 stickyHeader {
+                     val animatedAlpha by
+-                        animateFloatAsState(targetValue = if (!isScrollInProgress) 1.0f else 0f, label = "alpha")
++                        animateFloatAsState(
++                            targetValue = if (!isScrollInProgress) 1.0f else 0f,
++                            animationSpec = MaterialTheme.motionScheme.fastEffectsSpec(),
++                            label = "alpha",
++                        )
+                     Column(
+                         modifier =
+                         Modifier.fillMaxWidth()
 ```
 
 ---
 
-### Incident Patch 2: `655eadbd` (2026-11-30)
-**Commit Message**: fix(connections): steer web WebSocket entries to a port that can work (#8326)
+### Incident Patch 2: `181d4048` (2026-12-02)
+**Commit Message**: fix(ui): make each interactive row and card one accessible target (#8370)
 
-**File**: `.skills/compose-ui/strings-index.txt` (modified, +6/-0)
+**File**: `.skills/compose-ui/strings-index.txt` (modified, +3/-0)
 ```diff
-@@ -2434,11 +2434,17 @@ web_serial_unsupported
- web_transports_unsupported
- website
- ### WEBSOCKET ###
-+websocket_browser_insecure_blocked
-+websocket_browser_tls_failed
- websocket_connect_failed
- websocket_handshake_rejected
- websocket_message_too_big
-+websocket_needs_tls_browser
-+websocket_needs_tls_native
- websocket_not_supported
- websocket_port_in_url
-+websocket_raw_tcp_port_browser
-+websocket_raw_tcp_port_native
- websocket_replaced_by_another_client
- websocket_slot_contested
- websocket_tls_failed
+@@ -30,6 +30,7 @@ action_send_reply
+ action_show_message_status
+ action_toggle_translation
+ action_translate_message
++action_view_original_message
+ actions
+ adc_multiplier_override
+ adc_voltage
+@@ -1453,6 +1454,7 @@ mirror_hint_tap_touch
+ mirror_key_down
+ mirror_key_left
+ mirror_key_ok
++mirror_key_ok_long_press
+ mirror_key_right
+ mirror_key_up
+ mirror_keyboard
+@@ -1950,6 +1952,7 @@ remote_shell_reconnect
+ remote_shell_send
+ remote_shell_session_closed
+ remote_shell_session_closed_reason
++remote_shell_show_keyboard
+ remote_shell_status_closed
+ remote_shell_status_closing
+ remote_shell_status_failed
 ```
 
-**File**: `core/data/src/commonMain/kotlin/org/meshtastic/core/data/radio/BaseRadioLinks.kt` (modified, +4/-1)
+**File**: `androidApp/src/google/kotlin/org/meshtastic/app/map/offline/pmtiles/component/OfflineRegionManagerSection.kt` (modified, +23/-4)
 ```diff
-@@ -98,6 +98,9 @@ abstract class BaseRadioLinks(
-     /** Opens a Bluetooth link for a saved address with its interface prefix removed. */
-     protected abstract fun openBle(address: String, scope: CoroutineScope): RadioLink?
+@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.Row
+ import androidx.compose.foundation.layout.fillMaxWidth
+ import androidx.compose.foundation.layout.padding
++import androidx.compose.foundation.selection.toggleable
+ import androidx.compose.material3.Button
+ import androidx.compose.material3.Icon
+ import androidx.compose.material3.IconButton
+@@ -29,9 +30,11 @@ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Switch
+ import androidx.compose.material3.Text
+ import androidx.compose.material3.TextButton
++import androidx.compose.material3.minimumInteractiveComponentSize
+ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.semantics.Role
+ import androidx.compose.ui.unit.dp
+ import com.google.android.gms.maps.model.LatLngBounds
+ import org.jetbrains.compose.resources.stringResource
+@@ -114,12 +117,24 @@ internal fun OfflineRegionManagerSection(
+         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+             Text(text = stringResource(Res.string.map_offline_manager), style = MaterialTheme.typography.titleMedium)
+             if (regions.isNotEmpty()) {
+-                Row(verticalAlignment = Alignment.CenterVertically) {
++                Row(
++                    modifier =
++                    Modifier.toggleable(
++                        value = offlineOverlayEnabled,
++                        role = Role.Switch,
++                        onValueChange = onToggleOfflineOverlay,
++                    ),
++                    verticalAlignment = Alignment.CenterVertically,
++                ) {
+                     Text(
+                         text = stringResource(Res.string.map_offline_show_on_map),
+                         style = MaterialTheme.typography.bodySmall,
+                     )
+-                    Switch(checked = offlineOverlayEnabled, onCheckedChange = onToggleOfflineOverlay)
++                    Switch(
++                        checked = offlineOverlayEnabled,
++                        onCheckedChange = null,
++                        modifier = Modifier.minimumInteractiveComponentSize(),
++                    )
+                 }
+             }
+         }
+@@ -323,13 +338,17 @@ private fun OfflineRegionRow(
  
-+    /** The page a browser build runs in, which shapes WebSocket failure messages; null off the web. */
-+    internal open val browserPage: BrowserPage? = null
-+
-     /** Opens a WebSocket link for a normalized radio URL; one transport keeps the SDK's state across attempts. */
-     protected open fun openWebSocket(url: String, scope: CoroutineScope): RadioLink? {
-         val transport = WebSocketTransport(url)
-@@ -106,7 +109,7 @@ abstract class BaseRadioLinks(
-             ble = false,
-             scope = scope,
-             provider = { _, _ -> transport },
--            failureReason = { webSocketFailureReason(it, url) },
-+            failureReason = { webSocketFailureReason(it, url, browserPage) },
+ @Composable
+ private fun TerrainToggleRow(label: String, checked: Boolean, onCheckedChange: (Boolean) -> Unit) {
+-    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
++    Row(
++        modifier =
++        Modifier.fillMaxWidth().toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
++        verticalAlignment = Alignment.CenterVertically,
++    ) {
+         Text(
+             text = label,
+             style = MaterialTheme.typography.bodySmall,
+             modifier = Modifier.fillMaxWidth(REGION_ROW_TEXT_FRACTION),
          )
-     }
- 
-```
-
-**File**: `core/data/src/commonMain/kotlin/org/meshtastic/core/data/radio/WebSocketFailureReason.kt` (modified, +50/-6)
-```diff
-@@ -17,6 +17,9 @@
- package org.meshtastic.core.data.radio
- 
- import org.meshtastic.core.model.util.WEBSOCKET_API_PATH
-+import org.meshtastic.core.model.util.WebSocketPortProblem
-+import org.meshtastic.core.model.util.isLoopbackWebSocketUrl
-+import org.meshtastic.core.model.util.webSocketPortProblem
- import org.meshtastic.core.repository.TransportDisconnectReason
- import org.meshtastic.sdk.MeshtasticException
- import org.meshtastic.sdk.transport.websocket.WebSocketTransportException
-@@ -28,8 +31,15 @@ private const val HTTP_NOT_FOUND = 404
- // The exception has no field for an untrusted certificate; its message is the only sign.
- private const val TLS_UNTRUSTED = "TLS certificate for"
- 
--/** What a WebSocket failure to reach [url] means to the user, from the close or upgrade the SDK recorded. */
--internal fun webSocketFailureReason(cause: MeshtasticException, url: String): TransportDisconnectReason? {
-+/**
-+ * What a WebSocket failure to reach [url] means to the user, from the close or upgrade the SDK recorded. [browserPage]
-+ * is null off the web and otherwise says whether the page was served over https.
-+ */
-+internal fun webSocketFailureReason(
-+    cause: MeshtasticException,
-+    url: String,
-+    browserPage: BrowserPage? = null,
-+): TransportDisconnectReason? {
-     val failure = cause as? WebSocketTransportException ?: return null
-     return when {
-         failure.slotContested -> TransportDisconnectReason.WebSocketSlotContested
-@@ -43,16 +53,50 @@ internal fun webSocketFailureReason(cause: MeshtasticException, url: String): Tr
- 
-         failure.httpStatus != null -> TransportDisconnectReason.WebSocketHandshakeRejected
- 
--        failure.cause?.message.orEmpty().startsWith(TLS_UNTRUSTED) ||
--            failure.message.orEmpty().startsWith(TLS_UNTRUSTED) -> TransportDisconnectReason.WebSocketTlsFailed
--
-         // A failed connect carries no close code; a drop without a close frame is an ordinary reconnect.
--        failure.closeCode == null && failure.closeReason == null -> TransportDisconnectReason.WebSocketConnectFailed
-+        failure.closeCode == null && failure.closeReason == null ->
-+            connectFailureReason(
-+                url,
-+                browserPage,
-+                tlsUntrusted =
-+                failure.cause?.message.orEmpty().startsWith(TLS_UNTRUSTED) ||
-+                    failure.message.orEmpty().startsWith(TLS_UNTRUSTED),
-+            )
- 
-         else -> null
+-        Switch(checked = checked, onCheckedChange = onCheckedChange)
++        Switch(checked = checked, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
      }
  }
  
-+/** The scheme of the page a browser build runs in. */
-+internal enum class BrowserPage {
-+    Http,
-+    Https,
-+}
-+
-+/**
-+ * Why a connect to [url] failed, when the transport recorded no close or status. [tlsUntrusted] is the SDK's reading of
-+ * the error text as an untrusted certificate. A browser reports every failure as close code 1006 and hides the cause
-+ * from the page, so there the reason comes from the URL and [browserPage] alone and [tlsUntrusted] means nothing.
-+ */
-+internal fun connectFailureReason(
-+    url: String,
-+    browserPage: BrowserPage?,
-+    tlsUntrusted: Boolean = false,
-+): TransportDisconnectReason = when {
-+    browserPage != null && webSocketPortProblem(url) == WebSocketPortProblem.RawTcpApi ->
-+        TransportDisconnectReason.WebSocketRawTcpPort
-+
-+    browserPage != null && url.startsWith("wss://", ignoreCase = true) ->
-+        TransportDisconnectReason.WebSocketBrowserTlsFailed
-+
-+    browserPage == BrowserPage.Https && !isLoopbackWebSocketUrl(url) ->
-+        TransportDisconnectReason.WebSocketBrowserInsecureBlocked
-+
-+    browserPage == null && tlsUntrusted -> TransportDisconnectReason.WebSocketTlsFailed
-+
-+    else -> TransportDisconnectReason.WebSocketConnectFailed
-+}
-+
- private fun String.isFirmwareEndpoint(): Boolean {
-     val path = substringAfter("://").substringBefore('?').substringAfter('/', "")
-     return path.isEmpty() || "/$path" == WEBSOCKET_API_PATH
 ```
 
-**File**: `core/data/src/commonTest/kotlin/org/meshtastic/core/data/radio/ConnectFailureReasonTest.kt` (added, +87/-0)
+**File**: `core/resources/src/commonMain/composeResources/values/strings.xml` (modified, +3/-0)
 ```diff
-@@ -0,0 +1,87 @@
+@@ -51,6 +51,7 @@
+     <string name="action_show_message_status">Show message status</string>
+     <string name="action_toggle_translation">Toggle between original and translated text</string>
+     <string name="action_translate_message">Translate message</string>
++    <string name="action_view_original_message">Go to original message</string>
+     <string name="actions">Actions</string>
+     <string name="adc_multiplier_override">ADC multiplier override</string>
+     <string name="adc_voltage">ADC Voltage</string>
+@@ -1516,6 +1517,7 @@
+     <string name="mirror_key_down">Down</string>
+     <string name="mirror_key_left">Left</string>
+     <string name="mirror_key_ok">OK</string>
++    <string name="mirror_key_ok_long_press">Send long press</string>
+     <string name="mirror_key_right">Right</string>
+     <string name="mirror_key_up">Up</string>
+     <string name="mirror_keyboard">Keyboard</string>
+@@ -2031,6 +2033,7 @@
+     <string name="remote_shell_send">Send</string>
+     <string name="remote_shell_session_closed">Session closed</string>
+     <string name="remote_shell_session_closed_reason">Session closed: %1$s</string>
++    <string name="remote_shell_show_keyboard">Show keyboard</string>
+     <string name="remote_shell_status_closed">Session closed</string>
+     <string name="remote_shell_status_closing">Closing…</string>
+     <string name="remote_shell_status_failed">Session failed</string>
+```
+
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/ChannelItem.kt` (modified, +31/-14)
+```diff
+@@ -17,18 +17,17 @@
+ package org.meshtastic.core.ui.component
+ 
+ import androidx.compose.foundation.BorderStroke
+-import androidx.compose.foundation.clickable
+ import androidx.compose.foundation.layout.Box
+ import androidx.compose.foundation.layout.Column
+ import androidx.compose.foundation.layout.Row
+ import androidx.compose.foundation.layout.RowScope
+ import androidx.compose.foundation.layout.defaultMinSize
+ import androidx.compose.foundation.layout.fillMaxWidth
+ import androidx.compose.foundation.layout.padding
+-import androidx.compose.foundation.selection.toggleable
+ import androidx.compose.material3.AssistChip
+ import androidx.compose.material3.AssistChipDefaults
+ import androidx.compose.material3.Card
++import androidx.compose.material3.CardDefaults
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Surface
+ import androidx.compose.material3.Text
+@@ -40,6 +39,8 @@ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.takeOrElse
+ import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.role
++import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.text.style.TextOverflow
+ import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.unit.dp
+@@ -63,18 +64,9 @@ fun ChannelItem(
+     content: @Composable RowScope.() -> Unit,
+ ) {
+     val fontColor = if (index == 0) MaterialTheme.colorScheme.primary else Color.Unspecified
+-    val rowAction =
+-        if (selection == null) {
+-            Modifier.clickable(enabled = enabled) { onClick() }
+-        } else {
+-            Modifier.toggleable(
+-                value = selection.selected,
+-                enabled = enabled,
+-                role = Role.Checkbox,
+-                onValueChange = selection.onSelectedChange,
+-            )
+-        }
+-    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp).then(rowAction)) {
++    val colors = CardDefaults.cardColors()
++    val cardModifier = Modifier.fillMaxWidth().padding(vertical = 2.dp)
++    val body: @Composable () -> Unit = {
+         Column(modifier = Modifier.padding(vertical = 4.dp, horizontal = 4.dp)) {
+             Row(verticalAlignment = Alignment.CenterVertically) {
+                 if (selection == null) {
+@@ -99,6 +91,31 @@ fun ChannelItem(
+             supportingContent?.let { Box(modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)) { it() } }
+         }
+     }
++    if (selection == null) {
++        Card(
++            onClick = onClick,
++            modifier = cardModifier.semantics { role = Role.Button },
++            enabled = enabled,
++            colors =
++            CardDefaults.cardColors(
++                disabledContainerColor = colors.containerColor,
++                disabledContentColor = colors.contentColor,
++            ),
++        ) {
++            body()
++        }
++    } else {
++        Surface(
++            checked = selection.selected,
++            onCheckedChange = selection.onSelectedChange,
++            modifier = cardModifier.semantics { role = Role.Checkbox },
++            enabled = enabled,
++            shape = CardDefaults.shape,
++            color = colors.containerColor,
++            contentColor = colors.contentColor,
++            content = body,
++        )
++    }
+ }
+ 
+ /**
+```
+
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/DropDownPreference.kt` (modified, +2/-2)
+```diff
+@@ -185,12 +185,12 @@ fun <T> DropDownPreference(
+                 value = currentItem?.label ?: "",
+                 onValueChange = {},
+                 leadingIcon =
+-                currentItem?.icon?.let { { Icon(imageVector = it, contentDescription = currentItem.label) } }
++                currentItem?.icon?.let { { Icon(imageVector = it, contentDescription = null) } }
+                     ?: currentItem?.color?.let {
+                         {
+                             Icon(
+                                 painter = ColorPainter(it),
+-                                contentDescription = currentItem.label,
++                                contentDescription = null,
+                                 tint = Color.Unspecified,
+                             )
+                         }
+```
+
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/EventInfoSheet.kt` (modified, +8/-2)
+```diff
+@@ -37,6 +37,7 @@ import androidx.compose.material3.ModalBottomSheet
+ import androidx.compose.material3.SheetValue
+ import androidx.compose.material3.Switch
+ import androidx.compose.material3.Text
++import androidx.compose.material3.minimumInteractiveComponentSize
+ import androidx.compose.material3.rememberBottomSheetState
+ import androidx.compose.runtime.Composable
+ import androidx.compose.runtime.remember
+@@ -156,7 +157,8 @@ private fun EventThemeToggleRow() {
+     Row(
+         modifier =
+         Modifier.fillMaxWidth()
+-            .toggleable(value = themeToggle.enabled, onValueChange = themeToggle.onChange, role = Role.Switch),
++            .toggleable(value = themeToggle.enabled, onValueChange = themeToggle.onChange, role = Role.Switch)
++            .minimumInteractiveComponentSize(),
+         horizontalArrangement = Arrangement.spacedBy(12.dp),
+         verticalAlignment = Alignment.CenterVertically,
+     ) {
+@@ -224,7 +226,11 @@ private fun InfoRow(icon: ImageVector, text: String, tint: Color) {
+ @Composable
+ private fun LinkRow(label: String, tint: Color, onClick: () -> Unit) {
+     Row(
+-        modifier = Modifier.fillMaxWidth().clickable(onClick = onClick).padding(vertical = 4.dp),
++        modifier =
++        Modifier.fillMaxWidth()
++            .clickable(role = Role.Button, onClick = onClick)
++            .minimumInteractiveComponentSize()
++            .padding(vertical = 4.dp),
+         horizontalArrangement = Arrangement.spacedBy(12.dp),
+         verticalAlignment = Alignment.CenterVertically,
+     ) {
+```
+
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/IconInfo.kt` (modified, +14/-3)
+```diff
+@@ -23,6 +23,7 @@ import androidx.compose.material3.Icon
+ import androidx.compose.material3.MaterialTheme
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
++import androidx.compose.runtime.ReadOnlyComposable
+ import androidx.compose.ui.Alignment
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.graphics.Color
+@@ -37,6 +38,16 @@ import org.meshtastic.core.ui.theme.AppTheme
+ 
+ private const val SIZE_ICON = 14
+ 
++/** Labels and icons beside a value: onSurfaceVariant over onSurface, else [contentColor] itself, never faded. */
++@Composable
++@ReadOnlyComposable
++internal fun secondaryContentColor(contentColor: Color): Color =
++    if (contentColor == MaterialTheme.colorScheme.onSurface) {
++        MaterialTheme.colorScheme.onSurfaceVariant
++    } else {
++        contentColor
++    }
++
+ @Composable
+ fun IconInfo(
+     icon: ImageVector,
+@@ -57,15 +68,15 @@ fun IconInfo(
+             modifier = Modifier.size(SIZE_ICON.dp),
+             imageVector = icon,
+             contentDescription = contentDescription,
+-            tint = contentColor.copy(alpha = 0.65f),
++            tint = secondaryContentColor(contentColor),
+         )
+         if (label != null || text != null) {
+             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                 label?.let {
+                     Text(
+                         text = it,
+                         style = MaterialTheme.typography.labelSmall,
+-                        color = contentColor.copy(alpha = 0.55f),
++                        color = secondaryContentColor(contentColor),
+                         maxLines = 1,
+                         overflow = TextOverflow.Clip,
+                         softWrap = false,
+@@ -75,7 +86,7 @@ fun IconInfo(
+                     Text(
+                         text = it,
+                         style = style,
+-                        color = contentColor.copy(alpha = 0.95f),
++                        color = contentColor,
+                         maxLines = 1,
+                         overflow = TextOverflow.Ellipsis,
+                     )
+```
+
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/ListItem.kt` (modified, +2/-0)
+```diff
+@@ -143,13 +143,15 @@ fun BasicListItem(
+     trailingContent: @Composable (() -> Unit)? = null,
+     onClick: (() -> Unit)? = null,
+     onLongClick: (() -> Unit)? = null,
++    onLongClickLabel: String? = null,
+ ) {
+     if (onClick != null) {
+         ListItem(
+             onClick = onClick,
+             modifier = modifier,
+             enabled = enabled,
+             onLongClick = onLongClick,
++            onLongClickLabel = onLongClickLabel,
+             shapes = ListItemDefaults.shapes(shape = RectangleShape),
+             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+             leadingContent = leadingIcon.icon(leadingIconTint),
+```
+
+---
+
+### Incident Patch 3: `a28ac4ec` (2026-12-02)
+**Commit Message**: fix(ui): give screen readers the names and state of icon buttons, switches and menus (#8363)
+
+**File**: `.skills/compose-ui/strings-index.txt` (modified, +4/-0)
+```diff
+@@ -386,6 +386,7 @@ debug_filter_clear
+ debug_filter_included
+ debug_filter_preset_title
+ debug_filters
++debug_log_settings
+ debug_logcat_empty
+ debug_logcat_refresh
+ debug_logs_export
+@@ -1977,9 +1978,12 @@ request_failed_from
+ request_host_metrics
+ request_local_stats
+ request_metadata
++request_neighbor_info
+ request_pax_metrics
++request_position
+ request_power_metrics
+ request_telemetry
++request_traceroute
+ request_user_info
+ requesting_from
+ requesting_neighbor_info_from
+```
+
+**File**: `core/resources/src/commonMain/composeResources/values/strings.xml` (modified, +4/-0)
+```diff
+@@ -431,6 +431,7 @@
+     <string name="debug_filter_included">Filter included</string>
+     <string name="debug_filter_preset_title">Preset Filters</string>
+     <string name="debug_filters">Filters</string>
++    <string name="debug_log_settings">Log settings</string>
+     <string name="debug_logcat_empty">No app logs to show</string>
+     <string name="debug_logcat_refresh">Refresh</string>
+     <string name="debug_logs_export">Export Logs</string>
+@@ -2061,9 +2062,12 @@
+     <string name="request_host_metrics">Host Metrics</string>
+     <string name="request_local_stats">Local Stats</string>
+     <string name="request_metadata">Metadata</string>
++    <string name="request_neighbor_info">Request Neighbor Info</string>
+     <string name="request_pax_metrics">Pax Metrics</string>
++    <string name="request_position">Request Position</string>
+     <string name="request_power_metrics">Power Metrics</string>
+     <string name="request_telemetry">Request Telemetry</string>
++    <string name="request_traceroute">Request Traceroute</string>
+     <string name="request_user_info">Request User Info</string>
+     <string name="requesting_from">Requesting %1$s from %2$s</string>
+     <string name="requesting_neighbor_info_from">Requesting neighbor info from %1$s. It only answers if its Neighbor Info module is enabled.</string>
+```
+
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/ListItem.kt` (modified, +11/-1)
+```diff
+@@ -34,6 +34,11 @@ import androidx.compose.ui.graphics.RectangleShape
+ import androidx.compose.ui.graphics.vector.ImageVector
+ import androidx.compose.ui.platform.Clipboard
+ import androidx.compose.ui.platform.LocalClipboard
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.role
++import androidx.compose.ui.semantics.semantics
++import androidx.compose.ui.semantics.toggleableState
++import androidx.compose.ui.state.ToggleableState
+ import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.unit.dp
+ import kotlinx.coroutines.launch
+@@ -98,7 +103,12 @@ fun SwitchListItem(
+ ) {
+     BasicListItem(
+         text = text,
+-        modifier = modifier,
++        // The Switch has no handler, so the row's click node carries the switch role and state.
++        modifier =
++        modifier.semantics {
++            role = Role.Switch
++            toggleableState = ToggleableState(checked)
++        },
+         textColor = textColor,
+         enabled = enabled,
+         leadingIcon = leadingIcon,
+```
+
+**File**: `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/SwitchPreference.kt` (modified, +5/-1)
+```diff
+@@ -32,6 +32,9 @@ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Modifier
+ import androidx.compose.ui.graphics.Color
+ import androidx.compose.ui.graphics.RectangleShape
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.role
++import androidx.compose.ui.semantics.semantics
+ import androidx.compose.ui.tooling.preview.Preview
+ import androidx.compose.ui.unit.dp
+ import org.meshtastic.core.ui.theme.AppTheme
+@@ -53,7 +56,8 @@ fun SwitchPreference(
+     ListItem(
+         checked = checked,
+         onCheckedChange = onCheckedChange,
+-        modifier = padding?.let { Modifier.padding(it) } ?: modifier,
++        // Outermost, so it replaces the Checkbox role that the checked ListItem sets.
++        modifier = modifier.semantics { role = Role.Switch }.then(padding?.let { Modifier.padding(it) } ?: Modifier),
+         enabled = enabled,
+         shapes = ListItemDefaults.shapes(shape = RectangleShape),
+         colors = currentColors,
+```
+
+**File**: `core/ui/src/commonTest/kotlin/org/meshtastic/core/ui/component/SwitchRowSemanticsTest.kt` (added, +95/-0)
+```diff
+@@ -0,0 +1,95 @@
 +/*
 + * Copyright (c) 2026 Meshtastic LLC
 + *
@@ -1962,258 +2173,213 @@ Observed empirical fixes and code patches:
 + * You should have received a copy of the GNU General Public License
 + * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 + */
-+package org.meshtastic.core.data.radio
++package org.meshtastic.core.ui.component
 +
-+import org.meshtastic.core.repository.TransportDisconnectReason
++import androidx.compose.foundation.layout.PaddingValues
++import androidx.compose.runtime.getValue
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.runtime.setValue
++import androidx.compose.ui.Modifier
++import androidx.compose.ui.platform.testTag
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.SemanticsProperties
++import androidx.compose.ui.test.ExperimentalTestApi
++import androidx.compose.ui.test.SemanticsMatcher
++import androidx.compose.ui.test.assert
++import androidx.compose.ui.test.assertIsOff
++import androidx.compose.ui.test.assertIsOn
++import androidx.compose.ui.test.onNodeWithTag
++import androidx.compose.ui.test.onNodeWithText
++import androidx.compose.ui.test.v2.runComposeUiTest
++import androidx.compose.ui.unit.dp
++import org.meshtastic.core.ui.theme.AppTheme
 +import kotlin.test.Test
-+import kotlin.test.assertEquals
 +
-+// A browser closes every failed WebSocket connect with 1006 and no reason (Chrome 158, measured against an untrusted
-+// certificate, a plain listener, a raw TCP port and a blocked ws://), and the SDK records it with no close code, so
-+// the URL picks the advice.
-+class ConnectFailureReasonTest {
++private const val ROW_TAG = "switch_row"
 +
-+    @Test
-+    fun `a browser's connect to port 4403 names the raw TCP API`() {
-+        assertEquals(
-+            TransportDisconnectReason.WebSocketRawTcpPort,
-+            connectFailureReason("wss://192.168.178.40:4403/api/v1/ws", BrowserPage.Https),
-+        )
-+        assertEquals(
-+            TransportDisconnectReason.WebSocketConnectFailed,
-+            connectFailureReason("ws://192.168.178.40:4403/api/v1/ws", null),
-+        )
-+    }
++/** Switch rows draw a handler-less Switch, so the row's own click node has to carry the switch semantics. */
++@OptIn(ExperimentalTestApi::class)
++class SwitchRowSemanticsTest {
 +
 +    @Test
-+    fun `a browser's failed wss connect points at the certificate`() {
-+        assertEquals(
-+            TransportDisconnectReason.WebSocketBrowserTlsFailed,
-+            connectFailureReason("wss://192.168.178.40:9443/api/v1/ws", BrowserPage.Https),
-+        )
-+        assertEquals(
-+            TransportDisconnectReason.WebSocketConnectFailed,
-+            connectFailureReason("wss://192.168.178.40:9443/api/v1/ws", null),
-+        )
-+    }
-+
-+    // The SDK reads a browser's wss failure as an untrusted certificate too, and the app's ws:// advice is wrong there.
-+    @Test
-+    fun `the SDK's untrusted certificate reading keeps the ws advice off the web`() {
-+        assertEquals(
-+            TransportDisconnectReason.WebSocketBrowserTlsFailed,
-+            connectFailureReason("wss://192.168.178.40:9443/api/v1/ws", BrowserPage.Https, tlsUntrusted = true),
-+        )
-+        assertEquals(
-+            TransportDisconnectReason.WebSocketTlsFailed,
-+            connectFailureReason("wss://192.168.178.40:9443/api/v1/ws", null, tlsUntrusted = true),
-+        )
-+    }
-+
-+    @Test
-+    fun `a browser's failed ws connect from a secure page to another host names the block`() {
-+        assertEquals(
-+            TransportDisconnectReason.WebSocketBrowserInsecureBlocked,
-+            connectFailureReason("ws://192.168.178.40:9080/api/v1/ws", BrowserPage.Https),
-+        )
-+        assertEquals(
-+            TransportDisconnectReason.WebSocketConnectFailed,
-+            connectFailureReason("ws://127.0.0.1:9080/api/v1/ws", BrowserPage.Https),
-+        )
-+        assertEquals(
-+            TransportDisconnectReason.WebSocketBrowserInsecureBlocked,
-+            connectFailureReason("ws://127.example.com/api/v1/ws", BrowserPage.Https),
-+        )
-+        listOf("ws://localhost:9080", "ws://node.localhost:9080", "ws://[::1]:9080").forEach { url ->
-+            assertEquals(TransportDisconnectReason.WebSocketConnectFailed, connectFailureReason(url, BrowserPage.Https))
++    fun `SwitchPreference keeps the caller's modifier when padding is set`() = runComposeUiTest {
++        setContent {
++            AppTheme {
++                SwitchPreference(
++                    modifier = Modifier.testTag(ROW_TAG),
++                    title = "Uplink enabled",
++                    checked = true,
++                    enabled = true,
++                    onCheckedChange = {},
++                    padding = PaddingValues(0.dp),
++                )
++            }
 +        }
-+        assertEquals(
-+            TransportDisconnectReason.WebSocketConnectFailed,
-+            connectFailureReason("ws://192.168.178.40:9080/api/v1/ws", BrowserPage.Http),
-+        )
++
++        onNodeWithTag(ROW_TAG).assertExists()
++    }
++
++    @Test
++    fun `SwitchPreference announces a switch with its on off state`() = runComposeUiTest {
++        // The checked ListItem it wraps would otherwise announce a checkbox.
++        var checked by mutableStateOf(true)
++        setContent {
++            AppTheme {
++                SwitchPreference(title = "Uplink enabled", checked = checked, enabled = true, onCheckedChange = {})
++            }
++        }
++
++        val row = onNodeWithText("Uplink enabled")
++        row.assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)).assertIsOn()
++
++        checked = false
++        row.assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)).assertIsOff()
++    }
++
++    @Test
++    fun `SwitchListItem exposes switch role and on-off state`() = runComposeUiTest {
++        var checked by mutableStateOf(true)
++        setContent {
++            AppTheme {
++                SwitchListItem(checked = checked, text = "Alerts", onClick = {}, modifier = Modifier.testTag(ROW_TAG))
++            }
++        }
++
++        val row = onNodeWithTag(ROW_TAG)
++        row.assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)).assertIsOn()
++
++        checked = false
++        row.assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch)).assertIsOff()
 +    }
 +}
 ```
 
-**File**: `core/data/src/wasmJsMain/kotlin/org/meshtastic/core/data/radio/WebRadioLinks.kt` (modified, +4/-0)
+**File**: `feature/map/src/commonMain/kotlin/org/meshtastic/feature/map/component/BasemapMenu.kt` (modified, +10/-4)
 ```diff
-@@ -17,6 +17,7 @@
- package org.meshtastic.core.data.radio
+@@ -24,9 +24,10 @@ import androidx.compose.material3.MenuDefaults
+ import androidx.compose.material3.Text
+ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Modifier
+-import org.jetbrains.compose.resources.stringResource
+-import org.meshtastic.core.resources.Res
+-import org.meshtastic.core.resources.selected_map_type
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.role
++import androidx.compose.ui.semantics.selected
++import androidx.compose.ui.semantics.semantics
+ import org.meshtastic.core.ui.icon.Check
+ import org.meshtastic.core.ui.icon.MeshtasticIcons
  
- import kotlinx.atomicfu.atomic
-+import kotlinx.browser.window
- import kotlinx.coroutines.CoroutineScope
- import kotlinx.coroutines.flow.MutableStateFlow
- import kotlinx.coroutines.flow.StateFlow
-@@ -46,6 +47,9 @@ class WebRadioLinks(
- 
-     override val isRawTcpSupported: Boolean = false
- 
-+    override val browserPage: BrowserPage
-+        get() = if (window.location.protocol == "https:") BrowserPage.Https else BrowserPage.Http
-+
-     // No unlock gesture and no demo entry exist on web yet (mirrors desktop): `connections?address=m` is reachable
-     // from any page via the verified app link, so the virtual transports stay inadmissible.
-     override val mockTransportEnabled: StateFlow<Boolean> = MutableStateFlow(false)
+@@ -73,9 +74,14 @@ private fun BasemapMenuItem(choice: BasemapChoice, selected: Boolean, onClick: (
+     DropdownMenuItem(
+         text = { Text(text = choice.label) },
+         onClick = onClick,
++        modifier =
++        Modifier.semantics {
++            role = Role.RadioButton
++            this.selected = selected
++        },
+         trailingIcon =
+         if (selected) {
+-            { Icon(MeshtasticIcons.Check, contentDescription = stringResource(Res.string.selected_map_type)) }
++            { Icon(MeshtasticIcons.Check, contentDescription = null) }
+         } else {
+             null
+         },
 ```
 
-**File**: `core/model/src/commonMain/kotlin/org/meshtastic/core/model/util/WebSocketUrl.kt` (modified, +57/-0)
+**File**: `feature/map/src/commonMain/kotlin/org/meshtastic/feature/map/component/WaypointInfoDialog.kt` (modified, +10/-0)
 ```diff
-@@ -59,3 +59,60 @@ fun normalizeWebSocketUrl(url: String): String? {
-         else -> null
-     }
- }
-+
-+/** Firmware's raw framed TCP API port, which never answers a WebSocket. */
-+const val RAW_TCP_API_PORT = 4403
-+
-+/** Firmware's TLS web server ports: an ESP32's 443 and meshtasticd's default 9443. */
-+val FIRMWARE_TLS_PORTS = setOf(443, 9443)
-+
-+/** An ESP32's plain HTTP web server port. */
-+const val FIRMWARE_PLAIN_PORT = 80
-+
-+private val LOOPBACK_IPV4 = Regex("""127\.\d{1,3}\.\d{1,3}\.\d{1,3}""")
-+
-+/** Why a WebSocket URL's port and scheme can't reach firmware's phone API. */
-+enum class WebSocketPortProblem {
-+    /** The port is [RAW_TCP_API_PORT], which speaks framed protobufs, not HTTP. */
-+    RawTcpApi,
-+
-+    /** `ws://` to a TLS port, whose listener expects a TLS handshake. */
-+    NeedsTls,
-+}
-+
-+/**
-+ * The reason [url] can never reach firmware's WebSocket phone API, or null when its port and scheme fit a firmware
-+ * listener or name one firmware does not know (meshtasticd's plain `HTTPPort` has no default).
+@@ -31,6 +31,11 @@ import androidx.compose.material3.Text
+ import androidx.compose.material3.TextButton
+ import androidx.compose.runtime.Composable
+ import androidx.compose.ui.Modifier
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.role
++import androidx.compose.ui.semantics.semantics
++import androidx.compose.ui.semantics.toggleableState
++import androidx.compose.ui.state.ToggleableState
+ import androidx.compose.ui.unit.dp
+ import org.jetbrains.compose.resources.stringResource
+ import org.meshtastic.core.common.util.MeasurementSystem
+@@ -100,6 +105,11 @@ fun WaypointInfoDialog(
+                 BasicListItem(
+                     text = stringResource(Res.string.geofence_alerts_opt_in),
+                     supportingText = stringResource(Res.string.geofence_alerts_opt_in_desc),
++                    modifier =
++                    Modifier.semantics {
++                        role = Role.Switch
++                        toggleableState = ToggleableState(alertsEnabled)
++                    },
+                     trailingContent = { Switch(checked = alertsEnabled, onCheckedChange = null) },
+                     onClick = { onToggleAlerts(!alertsEnabled) },
+                 )
+```
+
+**File**: `feature/map/src/jvmTest/kotlin/org/meshtastic/feature/map/component/BasemapMenuSemanticsTest.kt` (added, +52/-0)
+```diff
+@@ -0,0 +1,52 @@
++/*
++ * Copyright (c) 2026 Meshtastic LLC
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 + */
-+fun webSocketPortProblem(url: String): WebSocketPortProblem? {
-+    val groups = WEBSOCKET_URL.matchEntire(url.trim())?.groupValues ?: return null
-+    val scheme = groups[SCHEME_GROUP].lowercase()
-+    val port = groups[PORT_GROUP].toIntOrNull() ?: DEFAULT_PORTS.getValue(scheme)
-+    return when {
-+        port == RAW_TCP_API_PORT -> WebSocketPortProblem.RawTcpApi
-+        scheme == "ws" && port in FIRMWARE_TLS_PORTS -> WebSocketPortProblem.NeedsTls
-+        else -> null
-+    }
-+}
++package org.meshtastic.feature.map.component
 +
-+/**
-+ * The `https://host:port` page a browser user opens to accept the radio's self-signed certificate for the `wss://` URL
-+ * [url], or null when [url] is not a `wss://` URL. Chrome then opens WebSockets to that host. An IPv6 zone identifier
-+ * is left off: browsers reject one in a URL.
-+ */
-+fun webSocketCertificatePage(url: String): String? {
-+    val groups =
-+        WEBSOCKET_URL.matchEntire(url.trim())?.groupValues?.takeIf {
-+            it[SCHEME_GROUP].equals("wss", ignoreCase = true)
-+        } ?: return null
-+    val port = groups[PORT_GROUP].takeUnless { it.isEmpty() || it.toInt() == DEFAULT_PORTS.getValue("wss") }
-+    val host =
-+        groups[HOST_GROUP].let { if (it.startsWith("[")) it.substringBefore('%').removeSuffix("]") + "]" else it }
-+    return "https://$host${port?.let { ":$it" }.orEmpty()}"
-+}
++import androidx.compose.ui.semantics.Role
++import androidx.compose.ui.semantics.SemanticsProperties
++import androidx.compose.ui.test.ExperimentalTestApi
++import androidx.compose.ui.test.SemanticsMatcher
++import androidx.compose.ui.test.assert
++import androidx.compose.ui.test.assertIsNotSelected
++import androidx.compose.ui.test.assertIsSelected
++import androidx.compose.ui.test.onNodeWithText
++import androidx.compose.ui.test.v2.runComposeUiTest
++import kotlin.test.Test
 +
-+/** Whether [url]'s host is this machine, which browsers let a secure page reach over `ws://`. */
-+fun isLoopbackWebSocketUrl(url: String): Boolean {
-+    val host = WEBSOCKET_URL.matchEntire(url.trim())?.groupValues?.get(HOST_GROUP)?.lowercase() ?: return false
-+    return host == "localhost" || host.endsWith(".localhost") || LOOPBACK_IPV4.matches(host) || host == "[::1]"
-+}
-```
-
-**File**: `core/model/src/commonTest/kotlin/org/meshtastic/core/model/util/WebSocketUrlTest.kt` (modified, +31/-0)
-```diff
-@@ -102,4 +102,35 @@ class WebSocketUrlTest {
-         listOf("", "ws://", "ws://:80/api/v1/ws", "ws://a b/", "http://host/api/v1/ws", "ws://host/#frag", "host")
-             .forEach { assertNull(normalizeWebSocketUrl(it), "'$it' should be rejected") }
-     }
++@OptIn(ExperimentalTestApi::class)
++class BasemapMenuSemanticsTest {
 +
-+    // Ports from firmware: the API server listens on 4403, meshtasticd's TLS web server on 9443 (bin/config-dist.yaml),
-+    // an ESP32's on 443 with plain HTTP on 80 (src/mesh/http/WebServer.cpp).
-+    @Test
-+    fun `port 4403 is the raw TCP API under either scheme`() {
-+        assertEquals(WebSocketPortProblem.RawTcpApi, webSocketPortProblem("wss://192.168.178.40:4403/api/v1/ws"))
-+        assertEquals(WebSocketPortProblem.RawTcpApi, webSocketPortProblem("ws://192.168.178.40:4403"))
-+    }
++    private val streets = BasemapChoice(id = "streets", label = "Streets")
++    private val satellite = BasemapChoice(id = "satellite", label = "Satellite")
 +
 +    @Test
-+    fun `the scheme must match the listener on firmware's fixed ports`() {
-+        assertEquals(WebSocketPortProblem.NeedsTls, webSocketPortProblem("ws://192.168.178.40:9443/api/v1/ws"))
-+        assertEquals(WebSocketPortProblem.NeedsTls, webSocketPortProblem("ws://node.local:443"))
-+        // meshtasticd may put its TLS Webserver.Port on 80.
-+        assertNull(webSocketPortProblem("wss://node.local:80"))
-+        assertNull(webSocketPortProblem("wss://192.168.178.40:9443/api/v1/ws"))
-+        assertNull(webSocketPortProblem("ws://node.local"))
-+        assertNull(webSocketPortProblem("wss://node.local"))
-+        // meshtasticd's plain HTTPPort has no default, so any other port may be either listener.
-+        assertNull(webSocketPortProblem("wss://192.168.178.40:9080/api/v1/ws"))
-+        assertNull(webSocketPortProblem("ws://192.168.178.40:9080/api/v1/ws"))
++    fun `basemap choices are radio options with only the current one selected`() = runComposeUiTest {
++        setContent {
++            BasemapMenu(
++                expanded = true,
++                onDismissRequest = {},
++                groups = listOf(listOf(streets, satellite)),
++                selectedId = satellite.id,
++                onSelect = {},
++            )
++        }
++
++        val radio = SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)
++        onNodeWithText(satellite.label).assert(radio).assertIsSelected()
++        onNodeWithText(streets.label).assert(radio).assertIsNotSelected()
 +    }
-+
-+    @Test
-+    fun `the certificate page is the wss endpoint's https origin`() {
-+        assertEquals("https://192.168.178.40:9443", webSocketCertificatePage("wss://192.168.178.40:9443/api/v1/ws"))
-+        assertEquals("https://[fd00::1]", webSocketCertificatePage("wss://[fd00::1]:443/api/v1/ws"))
-+        // Browsers reject an IPv6 zone identifier in a page URL.
-+        assertEquals("https://[fe80::1]:9443", webSocketCertificatePage("wss://[fe80::1%en0]:9443/api/v1/ws"))
-+        assertNull(webSocketCertificatePage("ws://192.168.178.40:9080/api/v1/ws"))
-+    }
- }
-```
-
-**File**: `core/repository/src/commonMain/kotlin/org/meshtastic/core/repository/TransportDisconnectReason.kt` (modified, +15/-0)
-```diff
-@@ -24,6 +24,21 @@ enum class TransportDisconnectReason {
-     /** A WebSocket could not be opened: the host refused, timed out or did not resolve. */
-     WebSocketConnectFailed,
- 
-+    /** A browser's WebSocket to port 4403 failed: that is firmware's raw TCP API, which never answers a WebSocket. */
-+    WebSocketRawTcpPort,
-+
-+    /**
-+     * A browser could not open a `wss://` WebSocket. The page can't see why; the radio's untrusted self-signed
-+     * certificate is the usual cause.
-+     */
-+    WebSocketBrowserTlsFailed,
-+
-+    /**
-+     * A browser could not open a `ws://` WebSocket from a secure page to another host, which the browser may block as
-+     * mixed content or hold behind its local network access permission.
-+     */
-+    WebSocketBrowserInsecureBlocked,
-+
-     /** The server answered a WebSocket upgrade with something other than 101, such as a 403 or a 401. */
-     WebSocketHandshakeRejected,
- 
-```
-
----
-
-### Incident Patch 3: `7a7b6cdc` (2026-11-30)
-**Commit Message**: fix(app): close the gap between the keyboard and the message composer (#8320)
-
-**File**: `appShell/src/commonMain/kotlin/org/meshtastic/appshell/MeshtasticMainScreen.kt` (modified, +2/-1)
-```diff
-@@ -86,7 +86,8 @@ fun MeshtasticMainScreen(
-             MeshtasticNavDisplay(
-                 multiBackstack = multiBackstack,
-                 entryProvider = provider,
--                modifier = displayModifier.fillMaxSize(),
-+                // Size first: recalculateWindowInsets in displayModifier needs fixed constraints to see the nav bar.
-+                modifier = Modifier.fillMaxSize().then(displayModifier),
-                 analytics = analytics,
-             )
-         }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8342** (2026-11-30): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
-- **PR #8341** (2026-11-30): chore(deps): update sceneview to v4.78.0 (@renovate[bot])
-- **PR #8337** (2026-11-30): refactor: adopt SDK 0.6.0 profile sections and BLE scan quota (@jamesarich)
-- **PR #8334** (2026-11-30): chore(deps): update io.github.sceneview:arsceneview to v4.77.0 (@renovate[bot])
-- **PR #8333** (2026-11-30): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
-- **PR #8332** (2026-11-30): fix(settings): report admin outcomes the radio actually returned (@jamesarich)
+- **PR #8372** (2026-12-02): refactor(ui): move animations onto Material's motion scheme (@jamesarich)
+- **PR #8370** (2026-12-02): fix(ui): make each interactive row and card one accessible target (@jamesarich)
+- **PR #8369** (2026-12-02): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
+- **PR #8366** (2026-12-02): refactor(ui): use Material's type styles instead of hand-set weights and sizes (@jamesarich)
+- **PR #8365** (2026-12-01): fix(map): convert the cluster count to text instead of asserting a string (@jamesarich)
+- **PR #8364** (2026-12-02): refactor(ui): drop arguments that restate Material's defaults (@jamesarich)
 
 ---
 
@@ -2233,70 +2399,57 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. settings): report admin outcomes the radio actually returned
+## X. ui): move animations onto Material's motion scheme
 
 **RULE**:
-When implementing operations in `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModel.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/MeshtasticNavigationSuite.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c87a6eb1`: settings): report admin outcomes the radio actually returned. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `511131a1`: ui): move animations onto Material's motion scheme. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/settings/src/commonMain/kotlin/org/meshtastic/feature/settings/radio/RadioConfigViewModel.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/ui/src/commonMain/kotlin/org/meshtastic/core/ui/component/MeshtasticNavigationSuite.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-private val TIMEOUT_TEXT = UiText.Resource(Res.string.timeout)
-    private class PendingRequest(
-        val tag: String,
-        val kind: RequestKind,
-        val route: String,
-        /** Whether the link was up when the request was issued; with it down the app sends nothing. */
-        val linkUpAtIssue: Boolean,
-    ) {
-
-        /**
-         * Answered with a lost link inside a restart window after being issued with the link already down: never sent.
-         */
-        var unreachable = false
-                // Manual channel saves are an ordered batch: each write waits for its acknowledgement, and canonical
-                // local state updates only once every write is acknowledged. Serialize batches so two ordered write
-                // plans cannot interleave on the radio link, and diff each queued save against the canonical list at
-                // the moment it starts.
-                        val applied =
-                            applyManualChannelUpdatePlan(
-                                updatePlan = updatePlan,
-                                currentSettings = current,
-                                writeChannel = { channel, acknowledge ->
-                
+import androidx.compose.material3.MaterialTheme
+                    selected = destination == topLevelDestination,
+                            enter =
+                            scaleIn(MaterialTheme.motionScheme.fastSpatialSpec()) +
+                                fadeIn(MaterialTheme.motionScheme.fastEffectsSpec()),
+                            exit =
+                            scaleOut(MaterialTheme.motionScheme.fastSpatialSpec()) +
+                                fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
+                Icon(
+                    imageVector = vectorResource(destination.icon),
+                    contentDescription = stringResource(destination.label),
+                )
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-    private class PendingRequest(val tag: String, val kind: RequestKind, val route: String) {
-                // Manual channel saves are an ordered batch: only update canonical local state after every write
-                // request is enqueued. Serialize batches so two ordered write plans cannot interleave on the radio
-                // link, and diff each queued save against the canonical list at the moment it starts.
-                        applyManualChannelUpdatePlan(
-                            updatePlan = updatePlan,
-                            currentSettings = current,
-                            writeChannel = { channel ->
-                                currentCoroutineContext().ensureActive()
-                                batch +=
-                                    launchRequest(
-                                        "setRemoteChannel",
-                                        RequestKind.BATCH_WRITE,
-                                        { adminController.setRemoteChannel(destNum, channel) },
-                            },
-                            onInterrupted = { result ->
-                                reconcileInterruptedManualChannelUpdate(
-         
+import androidx.compose.animation.Crossfade
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme.colorScheme
+                val isSelected = destination == topLevelDestination
+                    selected = isSelected,
+                            isSelected = isSelected,
+    isSelected: Boolean,
+                            enter = scaleIn() + fadeIn(),
+                            exit = scaleOut() + fadeOut(),
+                Crossfade(isSelected, label = "BottomBarIcon") { isSelectedState ->
+                    Icon(
+                        imageVector = vectorResource(destination.icon),
+                        contentDescription = stringResource(destination.label),
+                        tint = if (isSelectedState) colorScheme.primary else LocalContentColor.current,
+                    )
+                }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c87a6eb1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `511131a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

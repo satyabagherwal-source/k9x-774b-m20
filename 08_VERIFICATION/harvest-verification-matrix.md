@@ -15308,3 +15308,7 @@
 | `CYCLE-20261202-SDRB` | `2026-12-02T08:45:50.375Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11739` | Yes (`68489a21...`) |
 | `CYCLE-20261202-SGYW` | `2026-12-02T08:45:54.536Z` | `openbmb/MiniCPM-V-4.7-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md` | Yes (`b40f6938...`) |
 | `CYCLE-20261202-SN2B` | `2026-12-02T08:46:02.435Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11740` | Yes (`c60843b1...`) |
+| `CYCLE-20261202-6WIN` | `2026-12-02T08:57:07.871Z` | `autotrust/AutoTrust-Decider-Pro-35B-NVFP4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md` | Yes (`019e348c...`) |
+| `CYCLE-20261202-6ZZG` | `2026-12-02T08:57:12.364Z` | `astral-sh/ruff` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11741` | Yes (`7cefc667...`) |
+| `CYCLE-20261202-735S` | `2026-12-02T08:57:16.480Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11742` | Yes (`22d90526...`) |
+| `CYCLE-20261202-75C9` | `2026-12-02T08:57:19.305Z` | `higress-group/higress` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11743` | Yes (`66411493...`) |

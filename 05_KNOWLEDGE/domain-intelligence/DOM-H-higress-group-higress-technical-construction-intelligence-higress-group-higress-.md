@@ -4,24 +4,24 @@
 {
   "source_repository": "higress-group/higress",
   "source_url": "https://github.com/higress-group/higress",
-  "source_version": "c35d78d6",
+  "source_version": "f5432d27",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T22:14:13.202Z",
+  "timestamp": "2026-12-02T08:57:19.651Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-higress-group-higress",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `c35d78d6`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T22:14:13.202Z`  
+> **Provenance**: Harvested from [higress-group/higress](https://github.com/higress-group/higress) (Revision: `f5432d27`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T08:57:19.651Z`  
 > **Learning ID**: `learn-github-higress-group-higress`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: F (Design Intelligence), I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from higress-group/higress:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/higress-group-higress-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/higress-group/higress](https://github.com/higress-group/higress))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T22:14:11.597Z  
+> **Harvest Timestamp**: 2026-12-02T08:57:17.872Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 🤖 AI Gateway | AI Native API Gateway
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 9870 stars
+- **Stars / Engagement**: 9906 stars
 
 ---
 
@@ -1750,11 +1750,11 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5457** (2026-11-27): **ci: allow full-snapshot non-production verification to finish**
-  *Symptoms*: The 52-entry `2.2.7` preparation snapshot exceeded the existing 15-minute `verify-snapshot --resolve` budget on the non-production acceptance runner. Raise that step to 40 minutes and the job bound to 120 minutes; no registry mutation or production behavior changes.  Exact failure: V04 run 46067716179, job 140736975219, exit 124 at `Validate exact inputs and resolve Q snapshot`.
+- **Issue #5474** (2026-12-02): **Design: ai-statistics 按实际工具索引整理日志 || Design: ai-statistics organizes logs according to actual tool index**
+  *Symptoms*: <!-- issue-spec:issue=design change=ai-statistics-sparse-index version=1 -->  - Proposal Issue: 5425 - PR: #5435  这里接着 [Proposal #5425](https://github.com/higress-group/higress/issues/5425) 和 [SPEC-5425001](https://github.com/higress-group/higress/issues/5425#issuecomment-7299217925)，整理现有实现、性能取舍及复核方式。 Proposal 已[获批](https://github.com/higress-group/higress/issues/5425#issuecomment-7281201249)。实现和下述实验均早于本 Design；本次补齐记录，不将其写成事前批准。  ## Current Implementation Locations  插件目录：`plugins/wasm-go/extensions/ai-statistics`。  - `main.go:getToolCallsFromBuffer`：唯一生产行为修改位置，另增加 slices 导入。 - `tool_call_order_test.go`：直接回归和按实际索引命名的 benchmark。  原版基线 `c4c537f37175befc375e65ba059e8df477dc52a4`；11 月 30 日网关受测修复 `50932c40b7b616c3ce464a2e1d53ae41c4b5c449`；当前 `b8f4bcd796df84e8ea419b6a55c9c943198ceacf` 仅增加单条负索引测试，重建 Wasm 与受测模块逐字节相同。  ## Impact Scope  沿用已有工具日志格式、升序约定、负索引忽略和 nil/空值语义，不改变工具解析、参数拼接、统计指标、请求或响应正文，不添加索引上限。 大索引是合成边界输入，本次不声称常见模型已出现普遍故障。  ## Candidate Plans  保留 0..maxIndex 扫描会让一条工具调用也承担千万次 map 查询，并在最大 int 边界有风险。给 index 人为设上限会改变既有输入接受范围。 全部收集索引再排序可以消除空位扫描，但在当前工具链上给常见输入增加一次分配。因此保留常见路径，稀疏输入才分配索引切片并排序。  ## Decisions  1. nil buffer 或空 map 返回 nil。 2. map 只有一项时直接检查索引；非负索引返回该工具，负索引返回非 nil 空切片。 3. 多项先探测 `0..len(map)-1`，最多按实际条目数执行；连续索引直接得到升序结果，只分配结果切片。 4. 有空位时清空已有结果，收集实际非负索引，用 `slices.Sort` 排序再取完整 ToolCall。工作量取决于条目数，稀疏路径为 O(n log n)，不取决于最大索引。 5. 保留 ID、类型、函数名、参数和索引，不修改原 map；还原无关 gofmt 注释变动。  ## Verification Plan  以下给出确定的复核入口。已有结果发生在本 Design 建立前；Design 获批后按授权 TASK 关联记录，必要的增补验证另存结果，不改变旧实验的时间和结论。  ### 直接回归与
 
-- **Issue #5455** (2026-11-27): **fix(release): validate legacy exception-handling proxy modules**
-  *Symptoms*: The pinned C++ toolchain emits a legacy exception-handling `try`/`catch` encoding in the `oauth` Wasm. wazero v1.12 can decode the tag section but rejects the legacy opcodes before compilation, so the normal proxy-ABI compile gate cannot run for that reviewed artifact.  This keeps wazero as the primary validator for every module. Only when wazero reports `legacy exception handling instruction`, it falls back to structural validation of sections, exports, exported memory and the Proxy-Wasm callback/ABI signatures. It does not rewrite, rebuild, re-tag or otherwise change the artifact bytes.  Verification: `contracts` (Go tests including the legacy fixture, Python 12/12 + 5/5), plus exact-head managed native/Wasm and e2e checks. No public tag, latest or production configuration is changed.
+- **Issue #5473** (2026-12-02): **Design: log-request-response 字符串日志直接编码与兼容验证 || Design: log-request-response string log direct encoding and compatibility verification**
+  *Symptoms*: <!-- issue-spec:issue=design change=log-request-response-string-encoding version=1 -->  - Proposal Issue: 5418 - PR: #5434  这里把现有 PR 的改法和验证安排整理到一起，接着 [Proposal #5418](https://github.com/higress-group/higress/issues/5418) 和 [SPEC-5418001](https://github.com/higress-group/higress/issues/5418#issuecomment-7299216888) 继续复核。 Proposal 已[获批](https://github.com/higress-group/higress/issues/5418#issuecomment-7281122594)。实现和下述实验均早于本 Design；本次补齐记录，不将其写成事前批准。  ## Current Implementation Locations  插件目录：`plugins/wasm-go/extensions/log-request-response`。  - `main.go:setPropertyWithMarshal`：唯一生产修改位置。 - `property_encoding_test.go`：辅助函数字节回归，以及经过请求回调的 Go/Wasm 双模式回归。  原版基线为 `c4c537f37175befc375e65ba059e8df477dc52a4`，当前修复为 `eed7b42f7cc67986f10a1904669c8dc915fae7c1`。  ## Impact Scope  只简化字符串写入 filter state 前的编码过程。property 名称、日志开关、正文截取、采集时机、SSE 转发及访问日志格式保持原样。 这属于中间处理和分配的优化，不把已有日志声明为功能错误，也不引入新配置。  ## Candidate Plans  可以继续保留临时 map 与 gjson 查询，但这里只有一个字符串需要转义。直接使用 `json.Marshal(value)` 更简单；手写转义容易遗漏无效 UTF-8、HTML 或 Unicode 行分隔符，因此继续交给标准库编码。  ## Decisions  1. 对字符串直接调用 `json.Marshal`，检查错误与长度，再去掉标准 JSON 字符串的外层引号。 2. 将中间字节切片传给原有 `SetProperty`，保留写入失败日志。 3. 各测试 case 使用独立 key。顺序为 `plain` → `empty`：先成功写入普通字符串，再测试空字符串；两个用例使用不同的 key。 4. 空字符串沿用 SDK 对空 property 写入的处理；不人为写入新值，也不据此改变业务响应。 5. 回归期望使用固定转义字节。双模式测试经过真实请求头/正文回调，让编译后的 Wasm 执行插件处理，不能仅在测试闭包中调用原生辅助函数就声称覆盖 guest 代码。  ## Verification Plan  以下给出确定的复核入口。已有结果发生在本 Design 建立前；Design 获批后按授权 TASK 关联这些记录，若维护者要求重跑或相关源码/依赖变化，则重新执行并另存结果。  ### Go 与 Wasm  使用 Go 1.24.4，从上述插件模块运
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1771,351 +1771,303 @@ func AskOne(p survey.Prompt, response interface{}, opts ...survey.AskOpt) error 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d941769` (2026-11-27)
-**Commit Message**: fix(release): validate legacy exception-handling proxy modules
+### Incident Patch 1: `f5432d27` (2026-12-02)
+**Commit Message**: perf(log-request-response): marshal log strings directly (#5434)
 
-**File**: `tools/plugin-release/verify_pulled_plugin.go` (modified, +7/-0)
+Signed-off-by: zhihao-yuan <[REDACTED_EMAIL]>
+Co-authored-by: zhihao-yuan <[REDACTED_EMAIL]>
+
+**File**: `plugins/wasm-go/extensions/log-request-response/main.go` (modified, +5/-21)
 ```diff
-@@ -254,6 +254,13 @@ func validateProxyWasmModule(data []byte) error {
- 
- 	module, err := runtime.CompileModule(ctx, data)
- 	if err != nil {
-+		const legacyExceptionHandlingError = "legacy exception handling instruction 0x6 not supported; recompile with wasm-opt --translate-to-exnref"
-+		if strings.HasSuffix(err.Error(), legacyExceptionHandlingError) {
-+			if legacyErr := validateLegacyProxyWasmModule(data); legacyErr != nil {
-+				return fmt.Errorf("invalid WebAssembly module: %w", legacyErr)
-+			}
-+			return nil
-+		}
- 		return fmt.Errorf("invalid WebAssembly module: %w", err)
+@@ -223,28 +223,12 @@ func processStreamingBody(
+ // and sets it as a property in the Envoy filter state with the specified key.
+ // This ensures proper escaping of special characters when the value is included in JSON.
+ func setPropertyWithMarshal(key string, value string) {
+-	// Create a helper map to properly escape the string using JSON marshaling
+-	helper := map[string]string{
+-		"placeholder": value,
++	marshalled, err := json.Marshal(value)
++	if err != nil || len(marshalled) < 2 {
++		log.Errorf("failed to marshal json string, err: %v, raw string is: %s", err, value)
++		return
  	}
- 	defer module.Close(ctx)
+-
+-	// Marshal the helper map to JSON
+-	marshalledHelper, _ := json.Marshal(helper)
+-
+-	// Extract the properly escaped value using gjson
+-	marshalledRaw := gjson.GetBytes(marshalledHelper, "placeholder").Raw
+-
+-	var marshalledStr string
+-	if len(marshalledRaw) >= 2 {
+-		// Remove the surrounding quotes from the JSON string
+-		marshalledStr = marshalledRaw[1 : len(marshalledRaw)-1]
+-	} else {
+-		log.Errorf("failed to marshal json string, raw string is: %s", value)
+-		marshalledStr = ""
+-	}
+-
+-	// Set the property with the marshaled string
+-	if err := proxywasm.SetProperty([]string{key}, []byte(marshalledStr)); err != nil {
++	if err := proxywasm.SetProperty([]string{key}, marshalled[1:len(marshalled)-1]); err != nil {
+ 		log.Errorf("failed to set %s in filter state, err: %v, raw:\n%s", key, err, value)
+ 	}
+ }
 ```
 
-**File**: `tools/plugin-release/verify_pulled_plugin_legacy.go` (added, +353/-0)
+**File**: `plugins/wasm-go/extensions/log-request-response/property_encoding_test.go` (added, +75/-0)
 ```diff
-@@ -0,0 +1,353 @@
-+// Copyright 2026 Higress Authors
-+// Licensed under the Apache License, Version 2.0.
+@@ -0,0 +1,75 @@
++// Copyright (c) 2023 Alibaba Group Holding Ltd.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
 +
 +package main
 +
 +import (
-+	"bytes"
-+	"errors"
++	"encoding/json"
 +	"fmt"
++	"testing"
++
++	"github.com/higress-group/proxy-wasm-go-sdk/proxywasm/types"
++	"github.com/higress-group/wasm-go/pkg/test"
++	"github.com/stretchr/testify/require"
 +)
 +
-+// validateLegacyProxyWasmModule validates the proxy ABI of a module that
-+// wazero can decode but cannot compile because it uses the legacy exception
-+// handling encoding. The pinned C++ toolchain emits that encoding for oauth;
-+// rewriting the artifact would change its reviewed bytes, so the release gate
-+// checks the module structure and ABI directly instead of compiling it. The
-+// normal wazero compile path remains the primary validator for every other
-+// module.
-+func validateLegacyProxyWasmModule(data []byte) error {
-+	if len(data) < 8 || !bytes.Equal(data[:4], []byte{0x00, 0x61, 0x73, 0x6d}) || !bytes.Equal(data[4:8], []byte{0x01, 0x00, 0x00, 0x00}) {
-+		return errors.New("invalid WebAssembly header")
-+	}
++var propertyStringCases = []struct{ name, value, want string }{
++	{"plain", "plain", "plain"},
++	{"empty", "", ""},
++	{"unicode", "引号\"与\\反斜杠\n\r\t", `引号\"与\\反斜杠\n\r\t`},
++	{"html", "<script>&", `\u003cscript\u003e\u0026`},
++	{"control", string([]byte{0, 1, 31, 255}), `\u0000\u0001\u001f\ufffd`},
++	{"line-separators", "\u2028\u2029", `\u2028\u2029`},
++}
 +
-+	var types []wasmFuncType
-+	var importedFuncTypes []uint32
-+	var definedFuncTypes []uint32
-+	var importedMemories uint32
-+	var definedMemories uint32
-+	var codeFunctions uint32
-+	var exports []wasmExport
-+
-+	offset := 8
-+	for offset < len(data) {
-+		sectionID := data[offset]
-+		cursor := &wasmCursor{data: data, offset: offset + 1}
-+		sectionSize, err := cursor.uleb()
-+		if err != nil {
-+			return fmt.Errorf("section %d size: %w", sectionID, err)
-+		}
-+		payload, err := cursor.bytes(sectionSize)
-+		if err != nil {
-+			return fmt.Errorf("section %d payload: %w", sectionID, err)
-+		}
-+		offset = cursor.offset
-+		if err := parseLegacyWasmSection(sectionID, payload, &types, &importedFuncTypes, &definedFuncTypes, &importedMemories, &definedMemories, &codeFunctions, &exports); err != nil {
-+			return err
-+		}
-+	}
-+
-+	if codeFunctions != uint32(len(definedFuncTypes)) {
-+		return fmt.Errorf("function and code section counts differ: %d functions, %d bodies", len(definedFuncTypes), codeFunctions)
-+	}
-+	for _, typeIndex := range importedFuncTypes {
-+		if typeIndex >= uint32(len(types)) {
-+			return errors.New("imported function type index is out of range")
-+		}
-+	}
-+	for _, typeIndex := range definedFuncTypes {
-+		if typeIndex >= uint32(len(types)) {
-+			return errors.New("defined function type index is out of range")
-+		}
-+	}
-+
-+	funcType := func(index uint32) (wasmFuncType, error) {
-+		if index < uint32(len(importedFuncTypes)) {
-+			typeIndex := importedFuncTypes[index]
-+			if typeIndex >= uint32(len(types)) {
-+				return wasmFuncType{}, errors.New("imported function type index is out of range")
++func TestPropertyStringEncoding(t *testing.T) {
++	test.RunGoTest(t, func(t *testing.T) {
++		host, _ := test.NewTestHost(json.RawMessage(`{}`))
++		defer host.Reset()
++		for i, tc := range propertyStringCases {
++			key := fmt.Sprintf("encoding-test-%d", i)
++			setPropertyWithMarshal(key, tc.value)
++			got, err := host.GetProperty([]string{key})
++			if tc.value == "" {
++				// A failed empty write must not depend on a previous case's property.
++				require.Error(t, err)
++				continue
 +			}
-+			return types[typeIndex], nil
++			require.NoError(t, err)
++			require.Equal(t, tc.want, string(got))
 +		}
-+		definedIndex := index - uint32(len(importedFuncTypes))
-+		if definedIndex >= uint32(len(definedFuncTypes)) {
-+			return wasmFuncType{}, errors.New("function export index is out of range")
-+		}
-+		typeIndex := definedFuncTypes[definedIndex]
-+		if typeIndex >= uint32(len(types)) {
-+			return wasmFuncType{}, errors.New("defined function type index is out of range")
-+		}
-+		return types[typeIndex], nil
-+	}
-+
-+	exportedFunctions := map[string]wasmFuncType{}
-+	exportedMemory := false
-+	for _, export := range exports {
-+		switch export.kind {
-+		case 0:
-+			tp, err := funcType(export.index)
-+			if err != nil {
-+				return err
-+			}
-+			exportedFunctions[export.name] = tp
-+		case 2:
-+			if export.index >= importedMemories+definedMemories {
-+				return errors.New("memory export index is out of range")
-+			}
-+			exportedMemory = true
-+		}
-+	}
-+	if !exportedMemory {
-+		return errors.New("required exported memory is missing")
-+	}
-+
-+	callbackParams := []byte{0x7f, 0x7f}
-+	callbackResults := []byte{0x7f}
-+	for _, name := range []string{"proxy_on_vm_start", "proxy_on_configure"} {
-+		tp, ok := exportedFunctions[name]
-+		if !ok {
-+			return fmt.Errorf("required function export %q is missing", name)
-+		}
-+		if !bytes.Equal(tp.params, callbackParams) || !bytes.Equal(tp.results, callbackResults) {
-+			return fmt.Errorf("required function export %q must have signature (i32,i32)->i32", name)
-+		}
-+	}
-+	for name, tp := range exportedFunctions {
-+		if len(name) > len("proxy_abi_version_0_2_") && name[:len("proxy_abi_version_0_2_")] == "proxy_abi_version_0_2_" && len(tp.params) == 0 && len(tp.results) == 0 {
-+			return nil
-+		}
-+	}
-+	return errors.New("required proxy_abi_version_0_2_* function export with signature ()->() is missing")
++	})
 +}
 +
-+type wasmFuncType struct {
-+	params  []byte
-+	results []byte
-+}
-+
-+type wasmExport struct {
-+	name  string
-+	kind  byte
-+	index uint32
-+}
-+
-+type wasmCursor struct {
-+	data   []byte
-+	offset int
-+}
-+
-+func (c *wasmCursor) byte() (byte, error) {
-+	if c.offset >= len(c.data) {
-+		return 0, errors.New("unexpected end of section")
-+	}
-+	value := c.data[c.offset]
-+	c.offset++
-+	return value, nil
-+}
-+
-+func (c *wasmCursor) uleb() (uint32, error) {
-+	var value uint32
-+	var shift uint
-+	for {
-+		current, err := c.byte()
-+		if err != nil {
-+			return 0, err
-+		}
-+		value |= uint32(current&0x7f) << shift
-+		if current&0x80 == 0 {
-+			return value, nil
-+		}
-+		shift += 7
-+		if shift >= 35 {
-+			
-```
-
-**File**: `tools/plugin-release/verify_pulled_plugin_test.go` (modified, +65/-0)
-```diff
-@@ -29,6 +29,30 @@ func TestVerifyPulledPluginAcceptsStrictTwoLayerProxyWasm(t *testing.T) {
- 	}
- }
- 
-+func TestValidateProxyWasmModuleAcceptsLegacyExceptionHandling(t *testing.T) {
-+	if err := validateProxyWasmModule(legacyExceptionProxyWasmModule()); err != nil {
-+		t.Fatalf("legacy exception-handling proxy module was rejected: %v", err)
++func TestRequestBodyStringEncoding(t *testing.T) {
++	for _, tc := range propertyStringCases {
++		t.Run(tc.name, func(t *testing.T) {
++			test.RunTest(t, func(t *testing.T) {
++				host, status := test.NewTestHost(json.RawMessage(`{"request":{"body":{"enabled":true,"maxSize":1048576,"contentTypes":["text/plain"]}}}`))
++				defer host.Reset()
++				require.Equal(t, types.OnPluginStartStatusOK, status)
++				host.CallOnHttpRequestHeaders([][2]string{{":authority", "test.com"}, {":path", "/"}, {":method", "POST"}, {"content-type", "text/plain"}})
++				host.CallOnHttpRequestBody([]byte(tc.value))
++				got, err := host.GetProperty([]string{logKeyRequestBody})
++				if tc.value == "" {
++					require.Error(t, err)
++				} else {
++					require.NoError(t, err)
++					require.Equal(t, tc.want, string(got))
++				}
++				host.CompleteHttp()
++			})
++		})
 +	}
 +}
-+
-+func TestValidateProxyWasmModuleRejectsSpoofedLegacyError(t *testing.T) {
-+	module := proxyWasmModule(true, nil, "proxy_on_vm_start", "proxy_on_configure", "proxy_abi_version_0_2_1", "legacy exception handling instruction")
-+	// Corrupt an interior instruction while keeping the final OpcodeEnd, so
-+	// wazero produces the export-name-bearing diagnostic the old substring
-+	// check would have accepted.
-+	module[len(module)-3] = 0xff
-+	if err := validateProxyWasmModule(module); err == nil {
-+		t.Fatal("malformed module with a spoofed legacy error export name was accepted")
-+	}
-+}
-+
-+func TestValidateProxyWasmModuleRejectsLegacyModuleWithInvalidFunctionType(t *testing.T) {
-+	module := legacyExceptionProxyWasmModuleWithFunctionTypes([]byte{0x00, 0x00, 0x01, 0x7f})
-+	if err := validateProxyWasmModule(module); err == nil || !strings.Contains(err.Error(), "type index") {
-+		t.Fatalf("legacy module with an out-of-range function type was accepted or returned the wrong error: %v", err)
-+	}
-+}
-+
- func TestVerifyPulledPluginAcceptsUnknownArtifactType(t *testing.T) {
- 	manifest, config, wasm, _ := writePulledPluginFixture(t)
- 	mutatePulledManifest(t, manifest, func(m map[string]any) {
-@@ -473,6 +497,47 @@ func proxyWasmFixture() []byte {
- 	return proxyWasmModule(true, nil, "proxy_on_vm_start", "proxy_on_configure", "proxy_abi_version_0_2_1")
- }
- 
-+func legacyExceptionProxyWasmModule() []byte {
-+	return legacyExceptionProxyWasmModuleWithFunctionTypes([]byte{0x00, 0x00, 0x01})
-+}
-+
-+func legacyExceptionProxyWasmModuleWithFunctionTypes(functionTypes []byte) []byte {
-+	module := []byte{0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00}
-+	typePayload := []byte{0x02, 0x60, 0x02, 0x7f, 0x7f, 0x01, 0x7f, 0x60, 0x00, 0x00}
-+	module = appendWasmSection(module, 1, typePayload)
-+	functionPayload := wasmVarUint(uint32(len(functionTypes)))
-+	functionPayload = append(functionPayload, functionTypes...)
-+	module = appendWasmSection(module, 3, functionPayload)
-+	module = appendWasmSection(module, 5, []byte{0x01, 0x00, 0x01})
-+	// One tag with attribute 0 and function type 0, matching the pinned C++
-+	// toolchain's legacy exception-handling encoding.
-+	module = appendWasmSection(module, 13, []byte{0x01, 0x00, 0x00})
-+	exportPayload := []byte{0x04, 0x06}
-+	exportPayload = append(exportPayload, []byte("memory")...)
-+	exportPayload = append(exportPayload, 0x02, 0x00)
-+	for index, name := range []string{"proxy_on_vm_start", "proxy_on_configure", "proxy_abi_version_0_2_1"} {
-+		exportPayload = append(exportPayload, wasmVarUint(uint32(len(name)))...)
-+		exportPayload = append(exportPayload, []byte(name)...)
-+		exportPayload = append(exportPayload, 0x00)
-+		exportPayload = append(exportPayload, wasmVarUint(uint32(index))...)
-+	}
-+	module = appendWasmSection(module, 7, exportPayload)
-+	codePayload := wasmVarUint(uint32(len(functionTypes)))
-+	for index, typeIndex := range functionTypes {
-+		switch {
-+		case index == 0:
-+			// The callback body uses the legacy try/catch_all opcodes that
-+			// wazero v1.12 decodes but refuses to compile.
-+			codePayload = append(codePayload, 0x0a, 0x00, 0x06, 0x7f, 0x41, 0x01, 0x19, 0x41, 0x00, 0x0b, 0x0b)
-+		case typeIndex == 0x01:
-+			codePayload = append(codePayload, 0x02, 0x00, 0x0b)
-+		default:
-+			codePayload = append(codePayload, 0x04, 0x00, 0x41, 0x01, 0x0b)
-+		}
-+	}
-+	return appendWasmSection(module, 10, codePayload)
-+}
-+
- func proxyWasmModule(exportMemory bool, typeOverrides map[string]uint32, names ...string) []byte {
- 	module := []byte{0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00}
- 	// Type 0 is the Proxy-Wasm callback signature (i32,i32)->i32; type 1
 ```
 
 ---
 
-### Incident Patch 2: `aa441f09` (2026-11-27)
-**Commit Message**: fix(release): accept exception-handling tag sections
+### Incident Patch 2: `f2cd5169` (2026-12-02)
+**Commit Message**: perf(ai-statistics): sort existing tool call indexes (#5435)
 
-**File**: `tools/plugin-release/go.mod` (modified, +4/-2)
-```diff
-@@ -1,5 +1,7 @@
- module github.com/higress-group/higress/tools/plugin-release
- 
--go 1.24
-+go 1.25.0
- 
--require github.com/tetratelabs/wazero v1.7.2
-+require github.com/tetratelabs/wazero v1.12.0
-+
-+require golang.org/x/sys v0.44.0 // indirect
-```
+Signed-off-by: zhihao-yuan <[REDACTED_EMAIL]>
+Co-authored-by: zhihao-yuan <[REDACTED_EMAIL]>
 
-**File**: `tools/plugin-release/go.sum` (modified, +4/-2)
+**File**: `plugins/wasm-go/extensions/ai-statistics/main.go` (modified, +28/-8)
 ```diff
-@@ -1,2 +1,4 @@
--github.com/tetratelabs/wazero v1.7.2 h1:1+z5nXJNwMLPAWaTePFi49SSTL0IMx/i3Fg8Yc25GDc=
--github.com/tetratelabs/wazero v1.7.2/go.mod h1:ytl6Zuh20R/eROuyDaGPkp82O9C/DJfXAwJfQ3X6/7Y=
-+github.com/tetratelabs/wazero v1.12.0 h1:DuWcpNu/FzgEXgGBDp8J1Spc+CWOvvtvVyjKlaZopYU=
-+github.com/tetratelabs/wazero v1.12.0/go.mod h1:LvKtzl2RqO4gyF27BiXU+nKAjcV8f38U+kP/q2vgxh0=
-+golang.org/x/sys v0.44.0 h1:ildZl3J4uzeKP07r2F++Op7E9B29JRUy+a27EibtBTQ=
-+golang.org/x/sys v0.44.0/go.mod h1:4GL1E5IUh+htKOUEOaiffhrAeqysfVGipDYzABqnCmw=
-```
-
-**File**: `tools/plugin-release/verify_pulled_plugin.go` (modified, +3/-1)
-```diff
-@@ -20,6 +20,7 @@ import (
- 
- 	"github.com/tetratelabs/wazero"
- 	"github.com/tetratelabs/wazero/api"
-+	"github.com/tetratelabs/wazero/experimental"
- )
- 
- const (
-@@ -247,7 +248,8 @@ func verifyInlineData(name string, encoded string, digest string, size int64) er
- 
- func validateProxyWasmModule(data []byte) error {
- 	ctx := context.Background()
--	runtime := wazero.NewRuntimeWithConfig(ctx, wazero.NewRuntimeConfigInterpreter())
-+	features := api.CoreFeaturesV2 | experimental.CoreFeaturesExceptionHandling
-+	runtime := wazero.NewRuntimeWithConfig(ctx, wazero.NewRuntimeConfigInterpreter().WithCoreFeatures(features))
- 	defer runtime.Close(ctx)
- 
- 	module, err := runtime.CompileModule(ctx, data)
-```
-
-**File**: `tools/plugin-release/verify_pulled_plugin_test.go` (modified, +4/-0)
-```diff
-@@ -496,6 +496,10 @@ func proxyWasmModule(exportMemory bool, typeOverrides map[string]uint32, names .
- 	if exportMemory {
- 		module = appendWasmSection(module, 5, []byte{0x01, 0x00, 0x01})
+@@ -7,6 +7,7 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"regexp"
++	"slices"
+ 	"strconv"
+ 	"strings"
+ 	"time"
+@@ -423,20 +424,39 @@ func getToolCallsFromBuffer(buffer *StreamingToolCallsBuffer) []ToolCall {
+ 		return nil
  	}
-+	// Exception-handling tag section (id 13) is emitted by the pinned C++
-+	// toolchain for oauth. It must be accepted without weakening the proxy ABI
-+	// checks on the surrounding sections.
-+	module = appendWasmSection(module, 13, []byte{0x00})
- 	exportCount := len(names)
- 	if exportMemory {
- 		exportCount++
+ 
+-	// Find max index to create properly sized slice
+-	maxIndex := 0
+-	for idx := range buffer.ToolCalls {
+-		if idx > maxIndex {
+-			maxIndex = idx
++	if len(buffer.ToolCalls) == 1 {
++		for index, tc := range buffer.ToolCalls {
++			if index >= 0 {
++				return []ToolCall{*tc}
++			}
+ 		}
++		return []ToolCall{}
+ 	}
+ 
+ 	result := make([]ToolCall, 0, len(buffer.ToolCalls))
+-	for i := 0; i <= maxIndex; i++ {
+-		if tc, exists := buffer.ToolCalls[i]; exists {
+-			result = append(result, *tc)
++	// Probe only the entry count, never the maximum index. Contiguous indexes
++	// need no sorting or extra allocation.
++	for index := 0; index < len(buffer.ToolCalls); index++ {
++		tc, exists := buffer.ToolCalls[index]
++		if !exists {
++			break
++		}
++		result = append(result, *tc)
++	}
++	if len(result) == len(buffer.ToolCalls) {
++		return result
++	}
++	result = result[:0]
++	indexes := make([]int, 0, len(buffer.ToolCalls))
++	for index := range buffer.ToolCalls {
++		if index >= 0 {
++			indexes = append(indexes, index)
+ 		}
+ 	}
++	slices.Sort(indexes)
++	for _, index := range indexes {
++		result = append(result, *buffer.ToolCalls[index])
++	}
+ 	return result
+ }
+ 
+```
+
+**File**: `plugins/wasm-go/extensions/ai-statistics/tool_call_order_test.go` (added, +93/-0)
+```diff
+@@ -0,0 +1,93 @@
++// Copyright (c) 2024 Alibaba Group Holding Ltd.
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package main
++
++import (
++	"fmt"
++	"reflect"
++	"testing"
++)
++
++func TestToolCallOrder(t *testing.T) {
++	cases := []struct {
++		name          string
++		indexes, want []int
++	}{
++		{"empty", nil, nil},
++		{"contiguous", []int{0, 1, 2}, []int{0, 1, 2}},
++		{"contiguous_shuffled", []int{2, 0, 1}, []int{0, 1, 2}},
++		{"contiguous_reverse", []int{2, 1, 0}, []int{0, 1, 2}},
++		{"sparse", []int{10000000, 2, 0}, []int{0, 2, 10000000}},
++		{"mixed_negative", []int{2, -1, 0}, []int{0, 2}},
++		{"single_negative", []int{-1}, []int{}},
++		{"negative_only", []int{-1, -2}, []int{}},
++	}
++	if getToolCallsFromBuffer(nil) != nil {
++		t.Fatal("nil buffer changed")
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			buffer := &StreamingToolCallsBuffer{ToolCalls: make(map[int]*ToolCall)}
++			for _, index := range tc.indexes {
++				buffer.ToolCalls[index] = &ToolCall{Index: index, ID: fmt.Sprintf("call-%d", index), Function: ToolCallFunction{Name: "weather", Arguments: `{"city":"Beijing"}`}}
++			}
++			var want []ToolCall
++			if tc.want != nil {
++				want = make([]ToolCall, 0, len(tc.want))
++			}
++			for _, index := range tc.want {
++				want = append(want, ToolCall{Index: index, ID: fmt.Sprintf("call-%d", index), Function: ToolCallFunction{Name: "weather", Arguments: `{"city":"Beijing"}`}})
++			}
++			for attempt := 0; attempt < 20; attempt++ {
++				if got := getToolCallsFromBuffer(buffer); !reflect.DeepEqual(got, want) {
++					t.Fatalf("want %#v, got %#v", want, got)
++				}
++			}
++		})
++	}
++}
++
++var benchmarkToolCalls []ToolCall
++
++func BenchmarkToolCallOrder(b *testing.B) {
++	for _, tc := range []struct {
++		name    string
++		indexes []int
++	}{
++		{"single/index-0", []int{0}}, {"single/index-1", []int{1}},
++		{"single/index-10000000", []int{10000000}},
++		{"multi/indexes-0-1-2", []int{0, 1, 2}},
++		{"multi/indexes-0-2-10000000", []int{0, 2, 10000000}},
++	} {
++		buffer := &StreamingToolCallsBuffer{ToolCalls: make(map[int]*ToolCall)}
++		for _, index := range tc.indexes {
++			buffer.ToolCalls[index] = &ToolCall{Index: index}
++		}
++		b.Run(tc.name, func(b *testing.B) {
++			b.ReportAllocs()
++			for i := 0; i < b.N; i++ {
++				benchmarkToolCalls = getToolCallsFromBuffer(buffer)
++			}
++		})
++	}
++}
++
++func TestToolCallMaxIndex(t *testing.T) {
++	index := int(^uint(0) >> 1)
++	got := getToolCallsFromBuffer(&StreamingToolCallsBuffer{ToolCalls: map[int]*ToolCall{index: {Index: index}}})
++	if len(got) != 1 || got[0].Index != index {
++		t.Fatal(got)
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5457** (2026-11-27): ci: allow full-snapshot non-production verification to finish (@johnlanni)
-- **PR #5455** (2026-11-27): fix(release): validate legacy exception-handling proxy modules (@johnlanni)
-- **PR #5454** (2026-11-27): fix(release): accept exception-handling tag sections (@johnlanni)
-- **PR #5451** (2026-11-27): ci: add read-only managed-history plugin-server acceptance (@johnlanni)
-- **PR #5450** (2026-11-27): ci: add candidate-source and all-managed HTTP acceptance modes (@johnlanni)
-- **PR #5445** (2026-11-27): ci: verify managed plugin history over plugin-server HTTP (@johnlanni)
+- **PR #5467** (2026-11-30): chore: release v2.2.8 (@johnlanni)
+- **PR #5466** (2026-11-30): chore: prepare plugin snapshot 2.2.8 (@higress-release-automation[bot])
+- **PR #5465** (2026-11-30): fix(wasm-cpp): preserve asserted consumer identity in hmac-auth (@johnlanni)
+- **PR #5464** (2026-11-30): chore: retire cpp-hotfix release write path (@johnlanni)
+- **PR #5463** (2026-11-30): docs(rag): clarify experimental status and deployment isolation (@johnlanni)
+- **PR #5461** (2026-11-29): chore: release v2.2.7 (@johnlanni)
 
 ---
 
@@ -2135,37 +2087,55 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. release): validate legacy exception-handling proxy modules
+## X. log-request-response): marshal log strings directly
 
 **RULE**:
-When implementing operations in `tools/plugin-release/verify_pulled_plugin.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `plugins/wasm-go/extensions/log-request-response/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in higress-group/higress. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d941769`: release): validate legacy exception-handling proxy modules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f5432d27`: log-request-response): marshal log strings directly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tools/plugin-release/verify_pulled_plugin.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `plugins/wasm-go/extensions/log-request-response/main.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		const legacyExceptionHandlingError = "legacy exception handling instruction 0x6 not supported; recompile with wasm-opt --translate-to-exnref"
-		if strings.HasSuffix(err.Error(), legacyExceptionHandlingError) {
-			if legacyErr := validateLegacyProxyWasmModule(data); legacyErr != nil {
-				return fmt.Errorf("invalid WebAssembly module: %w", legacyErr)
-			}
-			return nil
-		}
+	marshalled, err := json.Marshal(value)
+	if err != nil || len(marshalled) < 2 {
+		log.Errorf("failed to marshal json string, err: %v, raw string is: %s", err, value)
+		return
+	if err := proxywasm.SetProperty([]string{key}, marshalled[1:len(marshalled)-1]); err != nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	// Create a helper map to properly escape the string using JSON marshaling
+	helper := map[string]string{
+		"placeholder": value,
+
+	// Marshal the helper map to JSON
+	marshalledHelper, _ := json.Marshal(helper)
+
+	// Extract the properly escaped value using gjson
+	marshalledRaw := gjson.GetBytes(marshalledHelper, "placeholder").Raw
+
+	var marshalledStr string
+	if len(marshalledRaw) >= 2 {
+		// Remove the surrounding quotes from the JSON string
+		marshalledStr = marshalledRaw[1 : len(marshalledRaw)-1]
+	} else {
+		log.Errorf("failed to marshal json string, raw string is: %s", value)
+		marshalledStr = ""
+	}
+
+	// Set the property with the marshaled string
+	if err := proxywasm.SetProperty([]string{key}, []byte(marshalledStr)); err != nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d941769` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f5432d27` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

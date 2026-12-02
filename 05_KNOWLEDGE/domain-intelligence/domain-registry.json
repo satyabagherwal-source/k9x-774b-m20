@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T08:46:09.028Z",
+  "last_updated": "2026-12-02T08:57:26.914Z",
   "total_records": 3144,
   "domains": {
     "A": {
@@ -19881,8 +19881,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B-NVFP4 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-nvfp4-research-knowledge-intelligence-autotrust-autotrust-d.md",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
-      "content_hash": "dfc0a2d58fbacdbf73270b95477f72e81d3c48bedb5fafadaf9bb79653e420d6",
-      "created_at": "2026-11-30T23:44:40.500Z"
+      "content_hash": "158c903ee9056041b118535e262f64afc64b2e6cff9d8875487dde4b5372a0f2",
+      "created_at": "2026-12-02T08:57:08.178Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-core-invariants",
@@ -19941,8 +19941,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-nvfp4-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-jev-35b-nvfp4-learnings-research-knowledge-intelligence-hf-autotrus.md",
       "repository": "hf-autotrust-jev-35b-nvfp4-learnings",
-      "content_hash": "4b20a7c797b6591d6b4436137e04cf497c0835a13505a16d6ce4cbd85e7935f8",
-      "created_at": "2026-11-30T23:44:59.230Z"
+      "content_hash": "50a43f0bb5da0974e501f05d681abc60a87ac875976edde6e289536a977c747e",
+      "created_at": "2026-12-02T08:57:25.725Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants",
@@ -24843,8 +24843,8 @@
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "repository": "astral-sh/ruff",
-      "content_hash": "b0ed14d21c3c57d2d236c633b2ef8f03a063b652580a7ffde732d7f4e634c4c6",
-      "created_at": "2026-11-30T23:14:40.665Z"
+      "content_hash": "b8815bad2db7c1646ffcd304e2f4c40a18682789bd6c23186c02a5759b47c01e",
+      "created_at": "2026-12-02T08:57:13.015Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -24852,8 +24852,8 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-learnings-technical-construction-intelligence-astral-sh-ruff-lear.md",
       "repository": "astral-sh-ruff-learnings",
-      "content_hash": "6b7513a1a6c74cb84c5bd529e0cbf4c42491a5a491e5b5289d22bc8ba3065ec4",
-      "created_at": "2026-11-30T23:14:50.016Z"
+      "content_hash": "a4c36da5e0a529c0a53ffc397c2190ec8a1de95ea8e4ec7e59cade6e4265913f",
+      "created_at": "2026-12-02T08:57:24.845Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-deepseek-v4-1-flash-1017-gguf-core-invar",
@@ -34478,8 +34478,8 @@
       "title": "Quality & Verification Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshtastic-meshtastic-android-quality-verification-intelligence-meshtastic-mesht.md",
       "repository": "meshtastic/Meshtastic-Android",
-      "content_hash": "b633be8430734ff236a0ae51a18b5016259aa71392141646733d899ce5d8b61b",
-      "created_at": "2026-11-30T23:54:23.173Z"
+      "content_hash": "f306890e7fe8cf6957cb24daf5b539372fda05719b89522e4e3a94ef8ea339eb",
+      "created_at": "2026-12-02T08:57:17.100Z"
     },
     "DOM-H-D41DA63C": {
       "record_id": "DOM-H-D41DA63C",
@@ -34529,8 +34529,8 @@
       "title": "Quality & Verification Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshtastic-meshtastic-android-learnings-quality-verification-intelligence-meshta.md",
       "repository": "meshtastic-meshtastic-android-learnings",
-      "content_hash": "52ae0212deb4dbc742ff772e1e7c3798026970d7b7575db229b37c8b2c717829",
-      "created_at": "2026-11-30T23:54:34.079Z"
+      "content_hash": "2c7a86f57a9c7112a6cf0eee87513d1cd1bd83b117bfeb751b288ef7766563ff",
+      "created_at": "2026-12-02T08:57:26.914Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-cor",
@@ -46665,8 +46665,8 @@
       "title": "Technical Construction Intelligence: higress-group/higress Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-higress-group-higress-technical-construction-intelligence-higress-group-higress-.md",
       "repository": "higress-group/higress",
-      "content_hash": "ead150b2062bece947dad907b4accf0859368e7a5a42db28a2dc3c7f244269ad",
-      "created_at": "2026-11-27T22:14:13.433Z"
+      "content_hash": "c099ea3293c8d5bbe134a153c6188782afdee4f0e8c318ad5dd25edfb95f57df",
+      "created_at": "2026-12-02T08:57:19.906Z"
     },
     "domain_intelligence-human-need-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-yugabyte-yugabyte-db-core-invariants",

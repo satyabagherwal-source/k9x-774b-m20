@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T08:46:09.278Z",
+  "last_updated": "2026-12-02T08:57:27.178Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28958,
+  "total_items": 28965,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -226163,8 +226163,8 @@
       "slug": "higress-group-higress",
       "platform": "github",
       "source_url": "https://github.com/higress-group/higress",
-      "source_version": "1fda0ef6",
-      "content_hash": "f0ebdf720a8448bbf36ab3ab5680260444db4488db4e2d7c564730d2c4c37ee6",
+      "source_version": "f5432d27",
+      "content_hash": "6641149379ae913913fda5e4dc1cab95406c89cf9006f715554c759447fe44b5",
       "dossier_path": "07_PROJECT_LEARNING/higress-group-higress-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/higress-group-higress-learnings.md",
       "promoted_rules": [
@@ -226217,6 +226217,11 @@
           "number": 11327,
           "title": "docs(rag): clarify experimental status and deployment isolation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11743,
+          "title": "marshal log strings directly",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226224,7 +226229,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:54:24.561Z",
+      "verified_at": "2026-12-02T08:57:19.009Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226278,10 +226283,10 @@
       "relative_path": "08_VERIFICATION/higress-group-higress-verification-protocol-empirical-defect-shield-for-higress-.md",
       "title": "Verification Protocol: Empirical Defect Shield for higress-group/higress",
       "repository": "higress-group/higress",
-      "source_version": "674d59a4",
-      "content_hash": "ad0cde738ca720f50b91976e38739293f02ca1a6ecf5fe7480b917b3f2c96b06",
+      "source_version": "f5432d27",
+      "content_hash": "c2112acfdca236aa39014e2250b1884ecf816bf6a5a05be62ca7f80ecaf7c8fa",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T04:36:22.475Z"
+      "persisted_at": "2026-12-02T08:57:20.164Z"
     },
     "learn-github-mitmproxy-mitmproxy": {
       "learning_id": "learn-github-mitmproxy-mitmproxy",
@@ -237543,8 +237548,8 @@
       "slug": "astral-sh-ruff",
       "platform": "github",
       "source_url": "https://github.com/astral-sh/ruff",
-      "source_version": "1ae938b5",
-      "content_hash": "1cf56ac4504bac21f4ec24773fc5dfac6eb8aa9a91ac44692dbe128aba68a600",
+      "source_version": "cf416366",
+      "content_hash": "7cefc6675320bdbb2b714483bc2922da43d077084767129e49d9e0fefcd8bccb",
       "dossier_path": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/astral-sh-ruff-learnings.md",
       "promoted_rules": [
@@ -237592,6 +237597,11 @@
           "number": 11259,
           "title": "[ty] Optimize reachability by replacing `.is_equivalent_to(...) || .is_subtype_o",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11741,
+          "title": "[ty] Fix a panic on nested global and nonlocal writes in classes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -237599,7 +237609,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:14:39.857Z",
+      "verified_at": "2026-12-02T08:57:12.066Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237653,10 +237663,10 @@
       "relative_path": "08_VERIFICATION/astral-sh-ruff-verification-protocol-empirical-defect-shield-for-astral-sh-ruff.md",
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh/ruff",
       "repository": "astral-sh/ruff",
-      "source_version": "1ae938b5",
-      "content_hash": "123af6b3fc4b3eb0001920577e8987fc9f750c0dbb69405ecbd01e595ad0804a",
+      "source_version": "cf416366",
+      "content_hash": "347ac3c7d5b6fd4c97d1aa3d04b82491887c36deba2f0f30614ef5304a924a4e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T23:14:40.900Z"
+      "persisted_at": "2026-12-02T08:57:13.324Z"
     },
     "learn-github-react-native-webrtc-react-native-webrtc": {
       "learning_id": "learn-github-react-native-webrtc-react-native-webrtc",
@@ -237766,9 +237776,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for astral-sh-ruff-learnings",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9810671cec25495f9ebbcc88c45f09d4a9d17bbd86f377c470fb95d9121f0d1",
+      "content_hash": "2a13466032b1474f5c4a658d14fae1dd1050c078e7133886c3f92c68e1b60a90",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T23:14:50.233Z"
+      "persisted_at": "2026-12-02T08:57:25.141Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-jialinyyzz-humanizer-learnings-core-invariant",
@@ -246350,7 +246360,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/JEV-35B-NVFP4",
       "source_version": "hf-autotrust-jev-35b-nvfp4",
-      "content_hash": "088036754682ed67fc9faefd70044c6ae1991f48a24d5dcf2884a5ef47c50cab",
+      "content_hash": "019e348cb4b7b50a0c5cdc57eb45da4744aa292b611008a7d9221bb57fbf8b33",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-jev-35b-nvfp4-learnings.md",
       "promoted_rules": [],
@@ -246359,7 +246369,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:44:39.944Z",
+      "verified_at": "2026-12-02T08:57:07.553Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246376,9 +246386,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/AutoTrust-Decider-Pro-35B-NVFP4 Core Invariants",
       "repository": "autotrust/AutoTrust-Decider-Pro-35B-NVFP4",
       "source_version": "hf-autotrust-jev-35b-nvfp4",
-      "content_hash": "dfc0a2d58fbacdbf73270b95477f72e81d3c48bedb5fafadaf9bb79653e420d6",
+      "content_hash": "158c903ee9056041b118535e262f64afc64b2e6cff9d8875487dde4b5372a0f2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T23:44:40.500Z"
+      "persisted_at": "2026-12-02T08:57:08.178Z"
     },
     "learn-github-jetbrains-kotlinconf-app": {
       "learning_id": "learn-github-jetbrains-kotlinconf-app",
@@ -246575,9 +246585,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-jev-35b-nvfp4-learnings Core Invariants",
       "repository": "hf-autotrust-jev-35b-nvfp4-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b20a7c797b6591d6b4436137e04cf497c0835a13505a16d6ce4cbd85e7935f8",
+      "content_hash": "50a43f0bb5da0974e501f05d681abc60a87ac875976edde6e289536a977c747e",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T23:44:59.230Z"
+      "persisted_at": "2026-12-02T08:57:25.725Z"
     },
     "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-jetbrains-kotlinconf-app-learnings-core-invariants",
@@ -252279,8 +252289,8 @@
       "slug": "meshtastic-meshtastic-android",
       "platform": "github",
       "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-      "source_version": "bed430ec",
-      "content_hash": "d887a9a80142e8493522c4c256455634bbd32c09047d23fb6f81545c181d6441",
+      "source_version": "511131a1",
+      "content_hash": "22d905266e00cbe7ccaef5da102566874d289dc6ea87fa3e618be8e227cea39b",
       "dossier_path": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md",
       "promoted_rules": [
@@ -252328,6 +252338,11 @@
           "number": 11464,
           "title": "report admin outcomes the radio actually returned",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11742,
+          "title": "move animations onto Material's motion scheme",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -252335,7 +252350,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:54:22.436Z",
+      "verified_at": "2026-12-02T08:57:16.178Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252441,10 +252456,10 @@
       "relative_path": "08_VERIFICATION/meshtastic-meshtastic-android-verification-protocol-empirical-defect-shield-for-.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshtastic/Meshtastic-Android",
       "repository": "meshtastic/Meshtastic-Android",
-      "source_version": "bed430ec",
-      "content_hash": "afa622164d73449c258028478ad6bced46b5021b99e49f466ec36a7bbbadd680",
+      "source_version": "511131a1",
+      "content_hash": "d3941488174c7b9dc245556718f00d997d14c909eda3eef2f4a0ce901c4d429f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T23:54:23.387Z"
+      "persisted_at": "2026-12-02T08:57:17.404Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-learnings-core": {
       "item_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-learnings-core",
@@ -252466,9 +252481,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshtastic-meshtastic-android-learnings",
       "repository": "meshtastic-meshtastic-android-learnings",
       "source_version": "HEAD",
-      "content_hash": "402a007ce47e39b4e6c3efd654df7b1ec3bd56e23c1917c209bd1dff83dbed92",
+      "content_hash": "8878b27d9ba0953865d71077e637c9077a1649a554c3e2e89705b1e48ee75329",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T23:54:34.282Z"
+      "persisted_at": "2026-12-02T08:57:27.178Z"
     },
     "domain_intelligence-technical-construction-intelligence-lancedb-lancedb-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-lancedb-lancedb-learnings-core-invariants",
@@ -264152,10 +264167,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-astral-sh-ruff-technical-construction-intelligence-astral-sh-ruff-core-invariant.md",
       "title": "Technical Construction Intelligence: astral-sh/ruff Core Invariants",
       "repository": "astral-sh/ruff",
-      "source_version": "1ae938b5",
-      "content_hash": "b0ed14d21c3c57d2d236c633b2ef8f03a063b652580a7ffde732d7f4e634c4c6",
+      "source_version": "cf416366",
+      "content_hash": "b8815bad2db7c1646ffcd304e2f4c40a18682789bd6c23186c02a5759b47c01e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T23:14:40.665Z"
+      "persisted_at": "2026-12-02T08:57:13.015Z"
     },
     "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-astral-sh-ruff-learnings-core-invariants",
@@ -264165,9 +264180,9 @@
       "title": "Technical Construction Intelligence: astral-sh-ruff-learnings Core Invariants",
       "repository": "astral-sh-ruff-learnings",
       "source_version": "HEAD",
-      "content_hash": "6b7513a1a6c74cb84c5bd529e0cbf4c42491a5a491e5b5289d22bc8ba3065ec4",
+      "content_hash": "a4c36da5e0a529c0a53ffc397c2190ec8a1de95ea8e4ec7e59cade6e4265913f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T23:14:50.016Z"
+      "persisted_at": "2026-12-02T08:57:24.845Z"
     },
     "rule-8730": {
       "learning_id": "rule-8730",
@@ -306075,10 +306090,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshtastic-meshtastic-android-quality-verification-intelligence-meshtastic-mesht.md",
       "title": "Quality & Verification Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "repository": "meshtastic/Meshtastic-Android",
-      "source_version": "bed430ec",
-      "content_hash": "b633be8430734ff236a0ae51a18b5016259aa71392141646733d899ce5d8b61b",
+      "source_version": "511131a1",
+      "content_hash": "f306890e7fe8cf6957cb24daf5b539372fda05719b89522e4e3a94ef8ea339eb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T23:54:23.173Z"
+      "persisted_at": "2026-12-02T08:57:17.100Z"
     },
     "rule-9400": {
       "learning_id": "rule-9400",
@@ -306126,9 +306141,9 @@
       "title": "Quality & Verification Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "repository": "meshtastic-meshtastic-android-learnings",
       "source_version": "HEAD",
-      "content_hash": "52ae0212deb4dbc742ff772e1e7c3798026970d7b7575db229b37c8b2c717829",
+      "content_hash": "2c7a86f57a9c7112a6cf0eee87513d1cd1bd83b117bfeb751b288ef7766563ff",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T23:54:34.079Z"
+      "persisted_at": "2026-12-02T08:57:26.914Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-cor": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-cor",
@@ -359378,10 +359393,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-higress-group-higress-technical-construction-intelligence-higress-group-higress-.md",
       "title": "Technical Construction Intelligence: higress-group/higress Core Invariants",
       "repository": "higress-group/higress",
-      "source_version": "c35d78d6",
-      "content_hash": "ead150b2062bece947dad907b4accf0859368e7a5a42db28a2dc3c7f244269ad",
+      "source_version": "f5432d27",
+      "content_hash": "c099ea3293c8d5bbe134a153c6188782afdee4f0e8c318ad5dd25edfb95f57df",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T22:14:13.433Z"
+      "persisted_at": "2026-12-02T08:57:19.906Z"
     },
     "rule-10661": {
       "learning_id": "rule-10661",
@@ -399966,6 +399981,96 @@
       "content_hash": "dd223306dddc5f0980a1c7787a6ab42dd89089702a76eacb1090e9edd6ffe348",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T08:46:06.540Z"
+    },
+    "rule-11741": {
+      "learning_id": "rule-11741",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11741,
+      "title": "[ty] Fix a panic on nested global and nonlocal writes in classes",
+      "source_url": "https://github.com/astral-sh/ruff",
+      "source_version": "cf416366",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T08:57:12.066Z"
+    },
+    "candidate_directive-ty-fix-a-panic-on-nested-global-and-nonlocal-writes-in-classes": {
+      "item_id": "candidate_directive-ty-fix-a-panic-on-nested-global-and-nonlocal-writes-in-classes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-79EM-ty-fix-a-panic-on-nested-global-and-nonlocal-writes-in-classes.md",
+      "title": "[ty] Fix a panic on nested global and nonlocal writes in classes",
+      "repository": "astral-sh-ruff-learnings",
+      "source_version": "HEAD",
+      "content_hash": "88b92e359d4cb7142ea68608b6c861f15345d51c2ddac922533ca688c39ee74d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T08:57:24.581Z"
+    },
+    "rule-11742": {
+      "learning_id": "rule-11742",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11742,
+      "title": "move animations onto Material's motion scheme",
+      "source_url": "https://github.com/meshtastic/Meshtastic-Android",
+      "source_version": "511131a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T08:57:16.178Z"
+    },
+    "candidate_directive-move-animations-onto-material-s-motion-scheme": {
+      "item_id": "candidate_directive-move-animations-onto-material-s-motion-scheme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-73EQ-move-animations-onto-material-s-motion-scheme.md",
+      "title": "move animations onto Material's motion scheme",
+      "repository": "meshtastic/Meshtastic-Android",
+      "source_version": "511131a1",
+      "content_hash": "3d4aafc9fd34216007f1ab296b480f48b2bc923ee3d0387827cd3673a4bd869b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T08:57:16.809Z"
+    },
+    "rule-11743": {
+      "learning_id": "rule-11743",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11743,
+      "title": "marshal log strings directly",
+      "source_url": "https://github.com/higress-group/higress",
+      "source_version": "f5432d27",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T08:57:19.009Z"
+    },
+    "candidate_directive-marshal-log-strings-directly": {
+      "item_id": "candidate_directive-marshal-log-strings-directly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-75LV-marshal-log-strings-directly.md",
+      "title": "marshal log strings directly",
+      "repository": "higress-group/higress",
+      "source_version": "f5432d27",
+      "content_hash": "b38813fdf114e5efd10182073650bbee761664119d5502a85acb58d0d18cc500",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T08:57:19.652Z"
+    },
+    "candidate_directive-ui-move-animations-onto-material-s-motion-scheme": {
+      "item_id": "candidate_directive-ui-move-animations-onto-material-s-motion-scheme",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7AY2-ui-move-animations-onto-material-s-motion-scheme.md",
+      "title": "ui): move animations onto Material's motion scheme",
+      "repository": "meshtastic-meshtastic-android-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a9b636c29a6f406387717feb65fc741b86468a117a87031167318bb01d08b4fa",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T08:57:26.576Z"
     }
   },
   "ai-builder-brain": {
