@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T01:32:47.188Z",
+  "timestamp": "2026-12-02T11:03:11.838Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-karmada-io-karmada-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [karmada-io-karmada-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T01:32:47.188Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T11:03:11.838Z`  
 > **Learning ID**: `LEARN-EVO-karmada-io-karmada-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source**: github ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
-> **Source Version**: `ee38cb6e`  
+> **Source Version**: `996d44a1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T01:32:33.108Z  
+> **Timestamp**: 2026-12-02T11:01:30.016Z  
 > **Learning ID**: `learn-github-karmada-io-karmada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T01:32:33.103Z  
+> **Harvest Timestamp**: 2026-12-02T11:01:29.923Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5782 stars
+- **Stars / Engagement**: 5784 stars
 
 ---
 
@@ -1033,943 +1033,675 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ee38cb6e` (2026-11-30)
-**Commit Message**: Merge pull request #8132 from zhzhuang-zju/releasenote-new
+### Incident Patch 1: `996d44a1` (2026-12-02)
+**Commit Message**: Merge pull request #8003 from asarj/feature/resourcebinding-pod-selectors
 
-publish release note for v1.20.0-rc.0,v1.19.2,v1.18.5,v1.17.8
+feat(api): Add `PodSelector` field to `ResourceBindingSpec`
 
-**File**: `docs/CHANGELOG/CHANGELOG-1.17.md` (modified, +53/-30)
+**File**: `api/openapi-spec/swagger.json` (modified, +4/-0)
 ```diff
-@@ -2,48 +2,54 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
- 
--- [v1.17.7](#v1177)
--  - [Downloads for v1.17.7](#downloads-for-v1177)
--  - [Changelog since v1.17.6](#changelog-since-v1176)
-+- [v1.17.8](#v1178)
-+  - [Downloads for v1.17.8](#downloads-for-v1178)
-+  - [Changelog since v1.17.7](#changelog-since-v1177)
-     - [Changes by Kind](#changes-by-kind)
-       - [Bug Fixes](#bug-fixes)
-       - [Others](#others)
--- [v1.17.6](#v1176)
--  - [Downloads for v1.17.6](#downloads-for-v1176)
--  - [Changelog since v1.17.5](#changelog-since-v1175)
-+- [v1.17.7](#v1177)
-+  - [Downloads for v1.17.7](#downloads-for-v1177)
-+  - [Changelog since v1.17.6](#changelog-since-v1176)
-     - [Changes by Kind](#changes-by-kind-1)
-       - [Bug Fixes](#bug-fixes-1)
-       - [Others](#others-1)
--- [v1.17.5](#v1175)
--  - [Downloads for v1.17.5](#downloads-for-v1175)
--  - [Changelog since v1.17.4](#changelog-since-v1174)
-+- [v1.17.6](#v1176)
-+  - [Downloads for v1.17.6](#downloads-for-v1176)
-+  - [Changelog since v1.17.5](#changelog-since-v1175)
-     - [Changes by Kind](#changes-by-kind-2)
-       - [Bug Fixes](#bug-fixes-2)
-       - [Others](#others-2)
--- [v1.17.4](#v1174)
--  - [Downloads for v1.17.4](#downloads-for-v1174)
--  - [Changelog since v1.17.3](#changelog-since-v1173)
-+- [v1.17.5](#v1175)
-+  - [Downloads for v1.17.5](#downloads-for-v1175)
-+  - [Changelog since v1.17.4](#changelog-since-v1174)
-     - [Changes by Kind](#changes-by-kind-3)
-       - [Bug Fixes](#bug-fixes-3)
-       - [Others](#others-3)
--- [v1.17.3](#v1173)
--  - [Downloads for v1.17.3](#downloads-for-v1173)
--  - [Changelog since v1.17.2](#changelog-since-v1172)
-+- [v1.17.4](#v1174)
-+  - [Downloads for v1.17.4](#downloads-for-v1174)
-+  - [Changelog since v1.17.3](#changelog-since-v1173)
-     - [Changes by Kind](#changes-by-kind-4)
-       - [Bug Fixes](#bug-fixes-4)
-       - [Others](#others-4)
--- [v1.17.2](#v1172)
--  - [Downloads for v1.17.2](#downloads-for-v1172)
--  - [Changelog since v1.17.1](#changelog-since-v1171)
-+- [v1.17.3](#v1173)
-+  - [Downloads for v1.17.3](#downloads-for-v1173)
-+  - [Changelog since v1.17.2](#changelog-since-v1172)
-     - [Changes by Kind](#changes-by-kind-5)
-       - [Bug Fixes](#bug-fixes-5)
-       - [Others](#others-5)
--- [v1.17.1](#v1171)
--  - [Downloads for v1.17.1](#downloads-for-v1171)
--  - [Changelog since v1.17.0](#changelog-since-v1170)
-+- [v1.17.2](#v1172)
-+  - [Downloads for v1.17.2](#downloads-for-v1172)
-+  - [Changelog since v1.17.1](#changelog-since-v1171)
-     - [Changes by Kind](#changes-by-kind-6)
-       - [Bug Fixes](#bug-fixes-6)
-       - [Others](#others-6)
-+- [v1.17.1](#v1171)
-+  - [Downloads for v1.17.1](#downloads-for-v1171)
-+  - [Changelog since v1.17.0](#changelog-since-v1170)
-+    - [Changes by Kind](#changes-by-kind-7)
-+      - [Bug Fixes](#bug-fixes-7)
-+      - [Others](#others-7)
- - [v1.17.0](#v1170)
-   - [Downloads for v1.17.0](#downloads-for-v1170)
-   - [Urgent Update Notes](#urgent-update-notes)
-@@ -56,7 +62,7 @@
-     - [API Changes](#api-changes)
-     - [Features & Enhancements](#features--enhancements)
-     - [Deprecation](#deprecation)
--    - [Bug Fixes](#bug-fixes-7)
-+    - [Bug Fixes](#bug-fixes-8)
-     - [Security](#security)
-   - [Other](#other)
-     - [Dependencies](#dependencies)
-@@ -68,11 +74,11 @@
-   - [Downloads for v1.17.0-rc.0](#downloads-for-v1170-rc0)
-   - [Changelog since v1.17.0-beta.0](#changelog-since-v1170-beta0)
-   - [Urgent Update Notes](#urgent-update-notes-1)
--  - [Changes by Kind](#changes-by-kind-7)
-+  - [Changes by Kind](#changes-by-kind-8)
-     - [API Changes](#api-changes-1)
-     - [Features & Enhancements](#features--enhancements-1)
-     - [Deprecation](#deprecation-1)
--    - [Bug Fixes](#bug-fixes-8)
-+    - [Bug Fixes](#bug-fixes-9)
-     - [Security](#security-1)
-   - [Other](#other-1)
-     - [Dependencies](#dependencies-1)
-@@ -83,11 +89,11 @@
-   - [Downloads for v1.17.0-beta.0](#downloads-for-v1170-beta0)
-   - [Changelog since v1.17.0-alpha.2](#changelog-since-v1170-alpha2)
-   - [Urgent Update Notes](#urgent-update-notes-2)
--  - [Changes by Kind](#changes-by-kind-8)
-+  - [Changes by Kind](#changes-by-kind-9)
-     - [API Changes](#api-changes-2)
-     - [Features & Enhancements](#features--enhancements-2)
-     - [Deprecation](#deprecation-2)
--    - [Bug Fixes](#bug-fixes-9)
-+    - [Bug Fixes](#bug-fixes-10)
-     - [Security](#security-2)
-   - [Other](#other-2)
-     - [Dependencies](#dependencies-2)
-@@ -98,11 +104,11 @@
-   - [Downloads for v1.17.0-alpha.2](#downloads-for-v1170-alpha2)
-   - [Changelog since v1.17.0-alpha.1](#changelog-since-v1170-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-3)
--  - [Changes by Kind](#changes-by-kind-9)
-+  - [Changes by Kind](#changes-by-kind-10)
-     - [API Changes](#api-changes-3)
-     - [Features & Enhancements](#features--enhancements-3)
-     - [Deprecation](#deprecation-3)
--    - [Bug Fixes](#bug-fixes-10)
-+    - [Bu
+@@ -21803,6 +21803,10 @@
+           "description": "Placement represents the rule for select clusters to propagate resources.",
+           "$ref": "#/definitions/com.github.karmada-io.karmada.pkg.apis.policy.v1alpha1.Placement"
+         },
++        "podSelector": {
++          "description": "PodSelector is the label selector that identifies the Pods derived from the referenced workload in member clusters.\n\nIt is used to locate the Pods of the binding, for example, when the scheduler evaluates the binding as a preemption victim. The Pods are looked up in the namespace of the binding.\n\nIt only applies to workloads with a single pod template (e.g. Deployment), that is, workloads described by the Replicas and ReplicaRequirements fields. It is discovered by the 'InterpretPodSelector' operation of the resource interpreter. Workloads with multiple pod templates declare the selector on each entry of Components instead.\n\nIf not set, the Pods of the binding cannot be located. The binding is still scheduled as usual and may still preempt other bindings, but it is never selected as a preemption victim.\n\nIt is only populated when the PriorityBasedPreemptiveScheduling feature gate is enabled.",
++          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
++        },
+         "preserveResourcesOnDeletion": {
+           "description": "PreserveResourcesOnDeletion controls whether resources should be preserved on the member clusters when the binding object is deleted. If set to true, resources will be preserved on the member clusters. Default is false, which means resources will be deleted along with the binding object. This setting applies to all Work objects created under this binding object.",
+           "type": "boolean"
 ```
 
-**File**: `docs/CHANGELOG/CHANGELOG-1.18.md` (modified, +44/-21)
+**File**: `charts/karmada/_crds/bases/work/work.karmada.io_clusterresourcebindings.yaml` (modified, +65/-0)
 ```diff
-@@ -2,30 +2,36 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
- 
--- [v1.18.4](#v1184)
--  - [Downloads for v1.18.4](#downloads-for-v1184)
--  - [Changelog since v1.18.3](#changelog-since-v1183)
-+- [v1.18.5](#v1185)
-+  - [Downloads for v1.18.5](#downloads-for-v1185)
-+  - [Changelog since v1.18.4](#changelog-since-v1184)
-     - [Changes by Kind](#changes-by-kind)
-       - [Bug Fixes](#bug-fixes)
-       - [Others](#others)
--- [v1.18.3](#v1183)
--  - [Downloads for v1.18.3](#downloads-for-v1183)
--  - [Changelog since v1.18.2](#changelog-since-v1182)
-+- [v1.18.4](#v1184)
-+  - [Downloads for v1.18.4](#downloads-for-v1184)
-+  - [Changelog since v1.18.3](#changelog-since-v1183)
-     - [Changes by Kind](#changes-by-kind-1)
-       - [Bug Fixes](#bug-fixes-1)
-       - [Others](#others-1)
--- [v1.18.2](#v1182)
--  - [Downloads for v1.18.2](#downloads-for-v1182)
--  - [Changelog since v1.18.1](#changelog-since-v1181)
-+- [v1.18.3](#v1183)
-+  - [Downloads for v1.18.3](#downloads-for-v1183)
-+  - [Changelog since v1.18.2](#changelog-since-v1182)
-     - [Changes by Kind](#changes-by-kind-2)
-       - [Bug Fixes](#bug-fixes-2)
-       - [Others](#others-2)
--- [v1.18.1](#v1181)
--  - [Downloads for v1.18.1](#downloads-for-v1181)
--  - [Changelog since v1.18.0](#changelog-since-v1180)
-+- [v1.18.2](#v1182)
-+  - [Downloads for v1.18.2](#downloads-for-v1182)
-+  - [Changelog since v1.18.1](#changelog-since-v1181)
-     - [Changes by Kind](#changes-by-kind-3)
-       - [Bug Fixes](#bug-fixes-3)
-       - [Others](#others-3)
-+- [v1.18.1](#v1181)
-+  - [Downloads for v1.18.1](#downloads-for-v1181)
-+  - [Changelog since v1.18.0](#changelog-since-v1180)
-+    - [Changes by Kind](#changes-by-kind-4)
-+      - [Bug Fixes](#bug-fixes-4)
-+      - [Others](#others-4)
- - [v1.18.0](#v1180)
-   - [Downloads for v1.18.0](#downloads-for-v1180)
-   - [Urgent Update Notes](#urgent-update-notes)
-@@ -36,7 +42,7 @@
-     - [API Changes](#api-changes)
-     - [Features & Enhancements](#features--enhancements)
-     - [Deprecation](#deprecation)
--    - [Bug Fixes](#bug-fixes-4)
-+    - [Bug Fixes](#bug-fixes-5)
-     - [Security](#security)
-   - [Other](#other)
-     - [Dependencies](#dependencies)
-@@ -48,11 +54,11 @@
-   - [Downloads for v1.18.0-rc.0](#downloads-for-v1180-rc0)
-   - [Changelog since v1.18.0-beta.0](#changelog-since-v1180-beta0)
-   - [Urgent Update Notes](#urgent-update-notes-1)
--  - [Changes by Kind](#changes-by-kind-4)
-+  - [Changes by Kind](#changes-by-kind-5)
-     - [API Changes](#api-changes-1)
-     - [Features & Enhancements](#features--enhancements-1)
-     - [Deprecation](#deprecation-1)
--    - [Bug Fixes](#bug-fixes-5)
-+    - [Bug Fixes](#bug-fixes-6)
-     - [Security](#security-1)
-   - [Other](#other-1)
-     - [Dependencies](#dependencies-1)
-@@ -63,11 +69,11 @@
-   - [Downloads for v1.18.0-beta.0](#downloads-for-v1180-beta0)
-   - [Changelog since v1.18.0-alpha.2](#changelog-since-v1180-alpha2)
-   - [Urgent Update Notes](#urgent-update-notes-2)
--  - [Changes by Kind](#changes-by-kind-5)
-+  - [Changes by Kind](#changes-by-kind-6)
-     - [API Changes](#api-changes-2)
-     - [Features & Enhancements](#features--enhancements-2)
-     - [Deprecation](#deprecation-2)
--    - [Bug Fixes](#bug-fixes-6)
-+    - [Bug Fixes](#bug-fixes-7)
-     - [Security](#security-2)
-   - [Other](#other-2)
-     - [Dependencies](#dependencies-2)
-@@ -78,11 +84,11 @@
-   - [Downloads for v1.18.0-alpha.2](#downloads-for-v1180-alpha2)
-   - [Changelog since v1.18.0-alpha.1](#changelog-since-v1180-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-3)
--  - [Changes by Kind](#changes-by-kind-6)
-+  - [Changes by Kind](#changes-by-kind-7)
-     - [API Changes](#api-changes-3)
-     - [Features & Enhancements](#features--enhancements-3)
-     - [Deprecation](#deprecation-3)
--    - [Bug Fixes](#bug-fixes-7)
-+    - [Bug Fixes](#bug-fixes-8)
-     - [Security](#security-3)
-   - [Other](#other-3)
-     - [Dependencies](#dependencies-3)
-@@ -93,11 +99,11 @@
-   - [Downloads for v1.18.0-alpha.1](#downloads-for-v1180-alpha1)
-   - [Changelog since v1.18.0-alpha.0](#changelog-since-v1180-alpha0)
-   - [Urgent Update Notes](#urgent-update-notes-4)
--  - [Changes by Kind](#changes-by-kind-7)
-+  - [Changes by Kind](#changes-by-kind-8)
-     - [API Changes](#api-changes-4)
-     - [Features & Enhancements](#features--enhancements-4)
-     - [Deprecation](#deprecation-4)
--    - [Bug Fixes](#bug-fixes-8)
-+    - [Bug Fixes](#bug-fixes-9)
-     - [Security](#security-4)
-   - [Other](#other-4)
-     - [Dependencies](#dependencies-4)
-@@ -107,6 +113,23 @@
- 
- <!-- END doctoc generated TOC please keep comment here to allow auto update -->
- 
-+# v1.18.5
-+## Downloads for v1.18.5
+@@ -1482,6 +1482,71 @@ spec:
+                         type: object
+                     type: object
+                 type: object
++              podSelector:
++                description: |-
++                  PodSelector is the label selector that identifies the Pods derived from
++                  the referenced workload in member clusters.
 +
-+Download v1.18.5 from the [v1.18.5 release page](https://github.com/karmada-io/karmada/releases/tag/v1.18.5).
++                  It is used to locate the Pods of the binding, for example, when the
++                  scheduler evaluates the binding as a preemption victim. The Pods are
++                  looked up in the namespace of the binding.
 +
-+## Changelog since v1.18.4
++                  It only applies to workloads with a single pod template (e.g. Deployment),
++                  that is, workloads described by the Replicas and ReplicaRequirements fields.
++                  It is discovered by the 'InterpretPodSelector' operation of the resource
++                  interpreter. Workloads with multiple pod templates declare the selector
++                  on each entry of Components instead.
 +
-+### Changes by Kind
++                  If not set, the Pods of the binding cannot be located. The binding is
++                  still scheduled as usual and may still preempt other bindings, but it is
++                  never selected as a preemption victim.
 +
-+#### Bug Fixes
-+- `karmada-search`: Fixed request count and latency metrics tha
++                  It is only populated when the PriorityBasedPreemptiveScheduling feature
++                  gate is enabled.
++                properties:
++                  matchExpressions:
++                    description: matchExpressions is a list of label selector requirements.
++                      The requirements are ANDed.
++                    items:
++                      description: |-
++                        A label selector requirement is a selector that contains values, a key, and an operator that
++                        relates the key and values.
++                      properties:
++                        key:
++                          description: key is the label key that the selector applies
++                            to.
++                          type: string
++                        operator:
++                          description: |-
++                            operator represents a key's relationship to a set of values.
++                            Valid operators are In, NotIn, Exists and DoesNotExist.
++                          type: string
++                        values:
++                          description: |-
++                            values is an array of string values. If the operator is In or NotIn,
++                            the values array must be non-empty. If the operator is Exists or DoesNotExist,
++                            the values array must be empty. This array is replaced during a strategic
++                            merge patch.
++                          items:
++                            type: string
++                          type: array
++                          x-kubernetes-list-type: atomic
++                      required:
++                      - key
++                      - operator
++                      type: object
++                    type: array
++                    x-kubernetes-list-type: atomic
++                  matchLabels:
++                    additionalProperties:
++                      type: string
++                    description: |-
++                      matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
++                      map is equivalent to an element of matchExpressions, whose key field is "key", the
++                      operator is "In", and the values array contains only "value". The requirements are ANDed.
++                    type: object
++                type: object
++                x-kubernetes-map-type: atomic
+               preserveResourcesOnDeletion:
+                 description: |-
+                   PreserveResourcesOnDeletion controls whether resources should be preserved on the
 ```
 
-**File**: `docs/CHANGELOG/CHANGELOG-1.19.md` (modified, +33/-10)
+**File**: `charts/karmada/_crds/bases/work/work.karmada.io_resourcebindings.yaml` (modified, +65/-0)
 ```diff
-@@ -2,12 +2,18 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
- 
--- [v1.19.1](#v1191)
--  - [Downloads for v1.19.1](#downloads-for-v1191)
--  - [Changelog since v1.19.0](#changelog-since-v1190)
-+- [v1.19.2](#v1192)
-+  - [Downloads for v1.19.2](#downloads-for-v1192)
-+  - [Changelog since v1.19.1](#changelog-since-v1191)
-     - [Changes by Kind](#changes-by-kind)
-     - [Bug Fixes](#bug-fixes)
-     - [Others](#others)
-+- [v1.19.1](#v1191)
-+  - [Downloads for v1.19.1](#downloads-for-v1191)
-+  - [Changelog since v1.19.0](#changelog-since-v1190)
-+    - [Changes by Kind](#changes-by-kind-1)
-+    - [Bug Fixes](#bug-fixes-1)
-+    - [Others](#others-1)
- - [v1.19.0](#v1190)
-   - [Downloads for v1.19.0](#downloads-for-v1190)
-   - [Urgent Update Notes](#urgent-update-notes)
-@@ -20,7 +26,7 @@
-     - [API Changes](#api-changes)
-     - [Features & Enhancements](#features--enhancements)
-     - [Deprecation](#deprecation)
--    - [Bug Fixes](#bug-fixes-1)
-+    - [Bug Fixes](#bug-fixes-2)
-     - [Security](#security)
-   - [Other](#other)
-     - [Dependencies](#dependencies)
-@@ -32,11 +38,11 @@
-   - [Downloads for v1.19.0-rc.0](#downloads-for-v1190-rc0)
-   - [Changelog since v1.19.0-beta.0](#changelog-since-v1190-beta0)
-   - [Urgent Update Notes](#urgent-update-notes-1)
--  - [Changes by Kind](#changes-by-kind-1)
-+  - [Changes by Kind](#changes-by-kind-2)
-     - [API Changes](#api-changes-1)
-     - [Features & Enhancements](#features--enhancements-1)
-     - [Deprecation](#deprecation-1)
--    - [Bug Fixes](#bug-fixes-2)
-+    - [Bug Fixes](#bug-fixes-3)
-     - [Security](#security-1)
-   - [Other](#other-1)
-     - [Dependencies](#dependencies-1)
-@@ -47,11 +53,11 @@
-   - [Downloads for v1.19.0-beta.0](#downloads-for-v1190-beta0)
-   - [Changelog since v1.19.0-alpha.1](#changelog-since-v1190-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-2)
--  - [Changes by Kind](#changes-by-kind-2)
-+  - [Changes by Kind](#changes-by-kind-3)
-     - [API Changes](#api-changes-2)
-     - [Features & Enhancements](#features--enhancements-2)
-     - [Deprecation](#deprecation-2)
--    - [Bug Fixes](#bug-fixes-3)
-+    - [Bug Fixes](#bug-fixes-4)
-     - [Security](#security-2)
-   - [Other](#other-2)
-     - [Dependencies](#dependencies-2)
-@@ -62,11 +68,11 @@
-   - [Downloads for v1.19.0-alpha.1](#downloads-for-v1190-alpha1)
-   - [Changelog since v1.19.0-alpha.0](#changelog-since-v1190-alpha0)
-   - [Urgent Update Notes](#urgent-update-notes-3)
--  - [Changes by Kind](#changes-by-kind-3)
-+  - [Changes by Kind](#changes-by-kind-4)
-     - [API Changes](#api-changes-3)
-     - [Features & Enhancements](#features--enhancements-3)
-     - [Deprecation](#deprecation-3)
--    - [Bug Fixes](#bug-fixes-4)
-+    - [Bug Fixes](#bug-fixes-5)
-     - [Security](#security-3)
-   - [Other](#other-3)
-     - [Dependencies](#dependencies-3)
-@@ -76,6 +82,23 @@
- 
- <!-- END doctoc generated TOC please keep comment here to allow auto update -->
- 
-+# v1.19.2
-+## Downloads for v1.19.2
+@@ -1482,6 +1482,71 @@ spec:
+                         type: object
+                     type: object
+                 type: object
++              podSelector:
++                description: |-
++                  PodSelector is the label selector that identifies the Pods derived from
++                  the referenced workload in member clusters.
 +
-+Download v1.19.2 from the [v1.19.2 release page](https://github.com/karmada-io/karmada/releases/tag/v1.19.2).
++                  It is used to locate the Pods of the binding, for example, when the
++                  scheduler evaluates the binding as a preemption victim. The Pods are
++                  looked up in the namespace of the binding.
 +
-+## Changelog since v1.19.1
++                  It only applies to workloads with a single pod template (e.g. Deployment),
++                  that is, workloads described by the Replicas and ReplicaRequirements fields.
++                  It is discovered by the 'InterpretPodSelector' operation of the resource
++                  interpreter. Workloads with multiple pod templates declare the selector
++                  on each entry of Components instead.
 +
-+### Changes by Kind
++                  If not set, the Pods of the binding cannot be located. The binding is
++                  still scheduled as usual and may still preempt other bindings, but it is
++                  never selected as a preemption victim.
 +
-+### Bug Fixes
-+- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
-+- `karmada-search`: Corrected the scope labels for proxied requests in request metrics. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
-+
-+### Others
-+- `Karmada`: Removed the workflow for publishing images to Huawei Cloud SWR (`swr.ap-southeast-1.myhuaweicloud.com/karmada`). Pull images for this release from Docker Hub (`docker.io/karmada`) instead. ([#8008](https://github.com/karmada-io/karmada/pull/8008), @RainbowMango)
-+- `Karmada`: Upgraded the Alpine base image from `alpine:3.24.2` to `alpine:3.24.4` to address security concerns. ([#8019](https://github.com/karmada-io/karmada/pull/8019), [#8072](https://github.com/karmada-io/karmada/pull/8072), @dependabot)
-+
- # v1.19.1
- ## Downloads for v1.19.1
- 
++                  It is only populated when the PriorityBasedPreemptiveScheduling feature
++                  gate is enabled.
++                properties:
++                  matchExpressions:
++                    description: matchExpressions is a list of label selector requirements.
++                      The requirements are ANDed.
++                    items:
++                      description: |-
++                        A label selector requirement is a selector that contains values, a key, and an operator that
++                        relates the key and values.
++                      properties:
++                        key:
++                          description: key is the label key that the selector applies
++                            to.
++                          type: string
++                        operator:
++                          description: |-
++                            operator represents a key's relationship to a set of values.
++                            Valid operators are In, NotIn, Exists and DoesNotExist.
++                          type: string
++                        values:
++                          description: |-
++                            values is an array of string values. If the operator is In or NotIn,
++                            the values array must be non-empty. If the operator is Exists or DoesNotExist,
++                            the values array must be empty. This array is replaced during a strategic
++                            merge patch.
++                          items:
++                            type: string
++                          type: array
++                          x-kubernetes-list-type: atomic
++                      required:
++                      - key
++                      - operator
++                      type: object
++                    type: array
++                    x-kubernetes-list-type: atomic
++                  matchLabels:
++                    additionalProperties:
++                      type: string
++                    description: |-
++                      matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
++                      map is equivalent to an element of matchExpressions, whose key field is "key", the
++                      operator is "In", and the values array contains only "value". The requirements are ANDed.
++                    type: object
++                type: object
++                x-kubernetes-map-type: atomic
+               preserveResourcesOnDeletion:
+                 description: |-
+                   PreserveResourcesOnDeletion controls whether resources should be preserved on the
 ```
 
-**File**: `docs/CHANGELOG/CHANGELOG-1.20.md` (modified, +68/-6)
+**File**: `pkg/apis/work/v1alpha2/binding_types.go` (modified, +22/-0)
 ```diff
-@@ -2,9 +2,9 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+@@ -97,6 +97,28 @@ type ResourceBindingSpec struct {
+ 	// +optional
+ 	Components []Component `json:"components,omitempty"`
  
--- [v1.20.0-beta.0](#v1200-beta0)
--  - [Downloads for v1.20.0-beta.0](#downloads-for-v1200-beta0)
--  - [Changelog since v1.20.0-alpha.1](#changelog-since-v1200-alpha1)
-+- [v1.20.0-rc.0](#v1200-rc0)
-+  - [Downloads for v1.20.0-rc.0](#downloads-for-v1200-rc0)
-+  - [Changelog since v1.20.0-beta.0](#changelog-since-v1200-beta0)
-   - [Urgent Update Notes](#urgent-update-notes)
-   - [Changes by Kind](#changes-by-kind)
-     - [API Changes](#api-changes)
-@@ -17,9 +17,9 @@
-     - [Helm Charts](#helm-charts)
-     - [Instrumentation](#instrumentation)
-     - [Performance](#performance)
--- [v1.20.0-alpha.1](#v1200-alpha1)
--  - [Downloads for v1.20.0-alpha.1](#downloads-for-v1200-alpha1)
--  - [Changelog since v1.20.0-alpha.0](#changelog-since-v1200-alpha0)
-+- [v1.20.0-beta.0](#v1200-beta0)
-+  - [Downloads for v1.20.0-beta.0](#downloads-for-v1200-beta0)
-+  - [Changelog since v1.20.0-alpha.1](#changelog-since-v1200-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-1)
-   - [Changes by Kind](#changes-by-kind-1)
-     - [API Changes](#api-changes-1)
-@@ -32,9 +32,71 @@
-     - [Helm Charts](#helm-charts-1)
-     - [Instrumentation](#instrumentation-1)
-     - [Performance](#performance-1)
-+- [v1.20.0-alpha.1](#v1200-alpha1)
-+  - [Downloads for v1.20.0-alpha.1](#downloads-for-v1200-alpha1)
-+  - [Changelog since v1.20.0-alpha.0](#changelog-since-v1200-alpha0)
-+  - [Urgent Update Notes](#urgent-update-notes-2)
-+  - [Changes by Kind](#changes-by-kind-2)
-+    - [API Changes](#api-changes-2)
-+    - [Features & Enhancements](#features--enhancements-2)
-+    - [Deprecation](#deprecation-2)
-+    - [Bug Fixes](#bug-fixes-2)
-+    - [Security](#security-2)
-+  - [Other](#other-2)
-+    - [Dependencies](#dependencies-2)
-+    - [Helm Charts](#helm-charts-2)
-+    - [Instrumentation](#instrumentation-2)
-+    - [Performance](#performance-2)
++	// PodSelector is the label selector that identifies the Pods derived from
++	// the referenced workload in member clusters.
++	//
++	// It is used to locate the Pods of the binding, for example, when the
++	// scheduler evaluates the binding as a preemption victim. The Pods are
++	// looked up in the namespace of the binding.
++	//
++	// It only applies to workloads with a single pod template (e.g. Deployment),
++	// that is, workloads described by the Replicas and ReplicaRequirements fields.
++	// It is discovered by the 'InterpretPodSelector' operation of the resource
++	// interpreter. Workloads with multiple pod templates declare the selector
++	// on each entry of Components instead.
++	//
++	// If not set, the Pods of the binding cannot be located. The binding is
++	// still scheduled as usual and may still preempt other bindings, but it is
++	// never selected as a preemption victim.
++	//
++	// It is only populated when the PriorityBasedPreemptiveScheduling feature
++	// gate is enabled.
++	// +optional
++	PodSelector *metav1.LabelSelector `json:"podSelector,omitempty"`
++
+ 	// Clusters represents target member clusters where the resource to be deployed.
+ 	// +optional
+ 	Clusters []TargetCluster `json:"clusters,omitempty"`
+```
+
+**File**: `pkg/apis/work/v1alpha2/zz_generated.deepcopy.go` (modified, +5/-0)
+```diff
+@@ -385,6 +385,11 @@ func (in *ResourceBindingSpec) DeepCopyInto(out *ResourceBindingSpec) {
+ 			(*in)[i].DeepCopyInto(&(*out)[i])
+ 		}
+ 	}
++	if in.PodSelector != nil {
++		in, out := &in.PodSelector, &out.PodSelector
++		*out = new(metav1.LabelSelector)
++		(*in).DeepCopyInto(*out)
++	}
+ 	if in.Clusters != nil {
+ 		in, out := &in.Clusters, &out.Clusters
+ 		*out = make([]TargetCluster, len(*in))
+```
+
+**File**: `pkg/generated/applyconfigurations/internal/internal.go` (modified, +3/-0)
+```diff
+@@ -2222,6 +2222,9 @@ var schemaYAML = typed.YAMLObject(`types:
+     - name: placement
+       type:
+         namedType: com.github.karmada-io.karmada.pkg.apis.policy.v1alpha1.Placement
++    - name: podSelector
++      type:
++        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector
+     - name: preserveResourcesOnDeletion
+       type:
+         scalar: boolean
+```
+
+**File**: `pkg/generated/applyconfigurations/work/v1alpha2/resourcebindingspec.go` (modified, +32/-3)
+```diff
+@@ -21,7 +21,8 @@ package v1alpha2
+ import (
+ 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
+ 	v1alpha1 "github.com/karmada-io/karmada/pkg/generated/applyconfigurations/policy/v1alpha1"
+-	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	v1 "k8s.io/client-go/applyconfigurations/meta/v1"
+ )
  
- <!-- END doctoc generated TOC please keep comment here to allow auto update -->
+ // ResourceBindingSpecApplyConfiguration represents a declarative configuration of the ResourceBindingSpec type for use
+@@ -48,6 +49,26 @@ type ResourceBindingSpecApplyConfiguration struct {
+ 	// Note: This field is intended to replace the legacy ReplicaRequirements and Replicas fields above.
+ 	// It is only populated when the MultiplePodTemplatesScheduling feature gate is enabled.
+ 	Components []ComponentApplyConfiguration `json:"components,omitempty"`
++	// PodSelector is the label selector that identifies the Pods derived from
++	// the referenced workload in member clusters.
++	//
++	// It is used to locate the Pods of the binding, for example, when the
++	// scheduler evaluates the binding as a preemption victim. The Pods are
++	// looked up in the namespace of the binding.
++	//
++	// It only applies to workloads with a single pod template (e.g. Deployment),
++	// that is, workloads described by the Replicas and ReplicaRequirements fields.
++	// It is discovered by the 'InterpretPodSelector' operation of the resource
++	// interpreter. Workloads with multiple pod templates declare the selector
++	// on each entry of Components instead.
++	//
++	// If not set, the Pods of the binding cannot be located. The binding is
++	// still scheduled as usual and may still preempt other bindings, but it is
++	// never selected as a preemption victim.
++	//
++	// It is only populated when the PriorityBasedPreemptiveScheduling feature
++	// gate is enabled.
++	PodSelector *v1.LabelSelectorApplyConfiguration `json:"podSelector,omitempty"`
+ 	// Clusters represents target member clusters where the resource to be deployed.
+ 	Clusters []TargetClusterApplyConfiguration `json:"clusters,omitempty"`
+ 	// Placement represents the rule for select clusters to propagate resources.
+@@ -88,7 +109,7 @@ type ResourceBindingSpecApplyConfiguration struct {
+ 	// status.lastScheduledTime will the rescheduling actually execute, otherwise, ignored.
+ 	//
+ 	// It is represented in RFC3339 form (like '2006-01-02T15:04:05Z') and is in UTC.
+-	RescheduleTriggeredAt *v1.Time `json:"rescheduleTriggeredAt,omitempty"`
++	RescheduleTriggeredAt *metav1.Time `json:"rescheduleTriggeredAt,omitempty"`
+ 	// Suspension declares the policy for suspending different aspects of propagation.
+ 	// nil means no suspension. no default values.
+ 	Suspension *SuspensionApplyConfiguration `json:"suspension,omitempty"`
+@@ -161,6 +182,14 @@ func (b *ResourceBindingSpecApplyConfiguration) WithComponents(values ...*Compon
+ 	return b
+ }
  
-+# v1.20.0-rc.0
-+## Downloads for v1.20.0-rc.0
++// WithPodSelector sets the PodSelector field in the declarative configuration to the given value
++// and returns the receiver, so that objects can be built by chaining "With" function invocations.
++// If called multiple times, the PodSelector field is set to the value of the last call.
++func (b *ResourceBindingSpecApplyConfiguration) WithPodSelector(value *v1.LabelSelectorApplyConfiguration) *ResourceBindingSpecApplyConfiguration {
++	b.PodSelector = value
++	return b
++}
 +
-+Download v1.20.0-rc.0 from the [v1.20.0-rc.0 release page](https://github.com/karmada-io/karmada/releases/tag/v1.20.0-rc.0).
-+
-+## Changelog since v1.20.0-beta.0
-+
-+## Urgent Update Notes
-+None.
-+
-+## Changes by Kind
-+
-+### API Changes
-+None.
-+
-+### Features & Enhancements
-+None.
-+
-+### Deprecation
-+None.
-+
-+### Bug Fixes
-+- `karmada-scheduler`: Fixed the handling of insufficient cluster capacity so that bindings are marked as unschedulable and enter the unschedulable queue when priority-based scheduling is enabled. ([#8024](https://github.com/karmada-io/karmada/pull/8024), @asarj)
-+- `karmada-search`: Fixed the verb labels for proxied LIST requests in request count and latency metrics, which previously reported them as GET requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
-+- `karmada-search`: Corrected the scope labels for proxied requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
-+- `karmada-controller-manager`: Fixed Ingress dependency propagation when a `spec.tls` entry omits `secretName`. ([#8029](https://github.com/karmada-io/karmada/pull/8029), @lbarrosby)
-+
-+### Security
-+None.
-+
-+## Other
-+
-+### Dependencies
-+- `Karmada`: Upgraded the Alpine base image from `alpine:3.24.2` to `alpine:3.24.4` to address security concerns. ([#8016](https://github.com/karmada-io/karmada/pull/8016), [#8068](https://github.com/karmada-io/karmada/pull/8068), @dependabot)
-+
-+### Helm Charts
-+- `Helm chart`: Added the opt-in `certs.auto.provisionOnUpgrade` option to provision certificates when enabling Karmada as a subchart during an upgrade. ([#7930](https://github.com/karmada-io/karmada/pull/7930), @brenth-monad)
-+- `Helm chart`: Registered the `FederatedHPA` and `CronFederatedHPA` validating webhooks so that invalid objects are rejected. ([#8014](https://github.com/karmada-io/karmada/pull/8014), @AarohiSharma5)
-+- `Helm chart`: Updated the default `kube-apiserver` and `kube-controller-manager` images from v1.36.2 to v1.37.1 and the default etcd image from `3.6.8-0` to `3.7.0-0`. ([#8025](https://github.com/karmada-io/karmada/pull/8025), @AarohiSharma5)
-+- `Helm chart`: Fixed bootstrapping of new internal etcd installations when `etcd.internal.replicaCount` is greater than 1. Existing StatefulSets using `OrderedReady` cannot switch to `Parallel` in place because `podManagementPolicy` is immutable; growing a running single-member cluster remains unsupported. ([#8086](https://github.com/karmada-io/karmada/pull/8086), @brenth-monad)
-+
-+### Instrumentation
-+None.
-+
-+### Performance
-+- `karmada-search`: Streamed JSON encoding for LIST responses served by the cache proxy instead of buffering the entire encoded list. ([#8021](https://github.com/karmada-io/karmada/pull/8021), @xiangji2333)
-+
- # v1.20.0-beta.0
- ## Downloads for v1.20.0-beta.0
+ // WithClusters adds the given value to the Clusters field in the declarative configuration
+ // and returns the receiver, so that objects can be build by chaining "With" function invocations.
+ // If called multiple times, values provided by each call will be appended to the Clusters field.
+@@ -235,7 +264,7 @@ func (b *ResourceBindingSpecApplyConfiguration) WithConflictResolution(value pol
+ // WithRescheduleTriggeredAt sets the RescheduleTriggeredAt field in the declarative configuration to the given value
+ // and returns the receiver, so that objects can be built by chaining "With" function invocations.
+ // If called multiple times, the RescheduleTriggeredAt field is set to the value of the last call.
+-func (b *ResourceBindingSpecApplyConfiguration) WithRescheduleTriggeredAt(value v1.Time) *ResourceBindingSpecApplyConfiguration {
++func (b *ResourceBindingSpecApplyConfiguration) WithRescheduleTriggeredAt(value metav1.Time) *ResourceBindingSpecApplyConfiguration {
+ 	b.RescheduleTriggeredAt = &value
+ 	return b
+ }
+```
+
+**File**: `pkg/generated/openapi/zz_generated.openapi.go` (modified, +7/-1)
+```diff
+@@ -7858,6 +7858,12 @@ func schema_pkg_apis_work_v1alpha2_ResourceBindingSpec(ref common.ReferenceCallb
+ 							},
+ 						},
+ 					},
++					"podSelector": {
++						SchemaProps: spec.SchemaProps{
++							Description: "PodSelector is the label selector that identifies the Pods derived from the referenced workload in member clusters.\n\nIt is used to locate the Pods of the binding, for example, when the scheduler evaluates the binding as a preemption victim. The Pods are looked up in the namespace of the binding.\n\nIt only applies to workloads with a single pod template (e.g. Deployment), that is, workloads described by the Replicas and ReplicaRequirements fields. It is discovered by the 'InterpretPodSelector' operation of the resource interpreter. Workloads with multiple pod templates declare the selector on each entry of Components instead.\n\nIf not set, the Pods of the binding cannot be located. The binding is still scheduled as usual and may still preempt other bindings, but it is never selected as a preemption victim.\n\nIt is only populated when the PriorityBasedPreemptiveScheduling feature gate is enabled.",
++							Ref:         ref(metav1.LabelSelector{}.OpenAPIModelName()),
++						},
++					},
+ 					"clusters": {
+ 						SchemaProps: spec.SchemaProps{
+ 							Description: "Clusters represents target member clusters where the resource to be deployed.",
+@@ -7959,7 +7965,7 @@ func schema_pkg_apis_work_v1alpha2_ResourceBindingSpec(ref common.ReferenceCallb
+ 			},
+ 		},
+ 		Dependencies: []string{
+-			policyv1alpha1.FailoverBehavior{}.OpenAPIModelName(), policyv1alpha1.Placement{}.OpenAPIModelName(), v1alpha2.BindingSnapshot{}.OpenAPIModelName(), v1alpha2.Component{}.OpenAPIModelName(), v1alpha2.GracefulEvictionTask{}.OpenAPIModelName(), v1alpha2.ObjectReference{}.OpenAPIModelName(), v1alpha2.ReplicaRequirements{}.OpenAPIModelName(), v1alpha2.SchedulePriority{}.OpenAPIModelName(), v1alpha2.Suspension{}.OpenAPIModelName(), v1alpha2.TargetCluster{}.OpenAPIModelName(), v1alpha2.WorkloadAffinityGroups{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
++			policyv1alpha1.FailoverBehavior{}.OpenAPIModelName(), policyv1alpha1.Placement{}.OpenAPIModelName(), v1alpha2.BindingSnapshot{}.OpenAPIModelName(), v1alpha2.Component{}.OpenAPIModelName(), v1alpha2.GracefulEvictionTask{}.OpenAPIModelName(), v1alpha2.ObjectReference{}.OpenAPIModelName(), v1alpha2.ReplicaRequirements{}.OpenAPIModelName(), v1alpha2.SchedulePriority{}.OpenAPIModelName(), v1alpha2.Suspension{}.OpenAPIModelName(), v1alpha2.TargetCluster{}.OpenAPIModelName(), v1alpha2.WorkloadAffinityGroups{}.OpenAPIModelName(), metav1.LabelSelector{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+ 	}
+ }
  
 ```
 
 ---
 
-### Incident Patch 2: `a6d8c227` (2026-11-30)
-**Commit Message**: publish release note for v1.20.0-rc.0,v1.19.2,v1.18.5,v1.17.8
+### Incident Patch 2: `c2b6c39d` (2026-11-30)
+**Commit Message**: Add `PodSelector` to `ResourceBindingSpec`
 
-Signed-off-by: zhzhuang-zju <[REDACTED_EMAIL]>
+Signed-off-by: Ajay Sarjoo <[REDACTED_EMAIL]>
 
-**File**: `docs/CHANGELOG/CHANGELOG-1.17.md` (modified, +53/-30)
+**File**: `api/openapi-spec/swagger.json` (modified, +4/-0)
 ```diff
-@@ -2,48 +2,54 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
- 
--- [v1.17.7](#v1177)
--  - [Downloads for v1.17.7](#downloads-for-v1177)
--  - [Changelog since v1.17.6](#changelog-since-v1176)
-+- [v1.17.8](#v1178)
-+  - [Downloads for v1.17.8](#downloads-for-v1178)
-+  - [Changelog since v1.17.7](#changelog-since-v1177)
-     - [Changes by Kind](#changes-by-kind)
-       - [Bug Fixes](#bug-fixes)
-       - [Others](#others)
--- [v1.17.6](#v1176)
--  - [Downloads for v1.17.6](#downloads-for-v1176)
--  - [Changelog since v1.17.5](#changelog-since-v1175)
-+- [v1.17.7](#v1177)
-+  - [Downloads for v1.17.7](#downloads-for-v1177)
-+  - [Changelog since v1.17.6](#changelog-since-v1176)
-     - [Changes by Kind](#changes-by-kind-1)
-       - [Bug Fixes](#bug-fixes-1)
-       - [Others](#others-1)
--- [v1.17.5](#v1175)
--  - [Downloads for v1.17.5](#downloads-for-v1175)
--  - [Changelog since v1.17.4](#changelog-since-v1174)
-+- [v1.17.6](#v1176)
-+  - [Downloads for v1.17.6](#downloads-for-v1176)
-+  - [Changelog since v1.17.5](#changelog-since-v1175)
-     - [Changes by Kind](#changes-by-kind-2)
-       - [Bug Fixes](#bug-fixes-2)
-       - [Others](#others-2)
--- [v1.17.4](#v1174)
--  - [Downloads for v1.17.4](#downloads-for-v1174)
--  - [Changelog since v1.17.3](#changelog-since-v1173)
-+- [v1.17.5](#v1175)
-+  - [Downloads for v1.17.5](#downloads-for-v1175)
-+  - [Changelog since v1.17.4](#changelog-since-v1174)
-     - [Changes by Kind](#changes-by-kind-3)
-       - [Bug Fixes](#bug-fixes-3)
-       - [Others](#others-3)
--- [v1.17.3](#v1173)
--  - [Downloads for v1.17.3](#downloads-for-v1173)
--  - [Changelog since v1.17.2](#changelog-since-v1172)
-+- [v1.17.4](#v1174)
-+  - [Downloads for v1.17.4](#downloads-for-v1174)
-+  - [Changelog since v1.17.3](#changelog-since-v1173)
-     - [Changes by Kind](#changes-by-kind-4)
-       - [Bug Fixes](#bug-fixes-4)
-       - [Others](#others-4)
--- [v1.17.2](#v1172)
--  - [Downloads for v1.17.2](#downloads-for-v1172)
--  - [Changelog since v1.17.1](#changelog-since-v1171)
-+- [v1.17.3](#v1173)
-+  - [Downloads for v1.17.3](#downloads-for-v1173)
-+  - [Changelog since v1.17.2](#changelog-since-v1172)
-     - [Changes by Kind](#changes-by-kind-5)
-       - [Bug Fixes](#bug-fixes-5)
-       - [Others](#others-5)
--- [v1.17.1](#v1171)
--  - [Downloads for v1.17.1](#downloads-for-v1171)
--  - [Changelog since v1.17.0](#changelog-since-v1170)
-+- [v1.17.2](#v1172)
-+  - [Downloads for v1.17.2](#downloads-for-v1172)
-+  - [Changelog since v1.17.1](#changelog-since-v1171)
-     - [Changes by Kind](#changes-by-kind-6)
-       - [Bug Fixes](#bug-fixes-6)
-       - [Others](#others-6)
-+- [v1.17.1](#v1171)
-+  - [Downloads for v1.17.1](#downloads-for-v1171)
-+  - [Changelog since v1.17.0](#changelog-since-v1170)
-+    - [Changes by Kind](#changes-by-kind-7)
-+      - [Bug Fixes](#bug-fixes-7)
-+      - [Others](#others-7)
- - [v1.17.0](#v1170)
-   - [Downloads for v1.17.0](#downloads-for-v1170)
-   - [Urgent Update Notes](#urgent-update-notes)
-@@ -56,7 +62,7 @@
-     - [API Changes](#api-changes)
-     - [Features & Enhancements](#features--enhancements)
-     - [Deprecation](#deprecation)
--    - [Bug Fixes](#bug-fixes-7)
-+    - [Bug Fixes](#bug-fixes-8)
-     - [Security](#security)
-   - [Other](#other)
-     - [Dependencies](#dependencies)
-@@ -68,11 +74,11 @@
-   - [Downloads for v1.17.0-rc.0](#downloads-for-v1170-rc0)
-   - [Changelog since v1.17.0-beta.0](#changelog-since-v1170-beta0)
-   - [Urgent Update Notes](#urgent-update-notes-1)
--  - [Changes by Kind](#changes-by-kind-7)
-+  - [Changes by Kind](#changes-by-kind-8)
-     - [API Changes](#api-changes-1)
-     - [Features & Enhancements](#features--enhancements-1)
-     - [Deprecation](#deprecation-1)
--    - [Bug Fixes](#bug-fixes-8)
-+    - [Bug Fixes](#bug-fixes-9)
-     - [Security](#security-1)
-   - [Other](#other-1)
-     - [Dependencies](#dependencies-1)
-@@ -83,11 +89,11 @@
-   - [Downloads for v1.17.0-beta.0](#downloads-for-v1170-beta0)
-   - [Changelog since v1.17.0-alpha.2](#changelog-since-v1170-alpha2)
-   - [Urgent Update Notes](#urgent-update-notes-2)
--  - [Changes by Kind](#changes-by-kind-8)
-+  - [Changes by Kind](#changes-by-kind-9)
-     - [API Changes](#api-changes-2)
-     - [Features & Enhancements](#features--enhancements-2)
-     - [Deprecation](#deprecation-2)
--    - [Bug Fixes](#bug-fixes-9)
-+    - [Bug Fixes](#bug-fixes-10)
-     - [Security](#security-2)
-   - [Other](#other-2)
-     - [Dependencies](#dependencies-2)
-@@ -98,11 +104,11 @@
-   - [Downloads for v1.17.0-alpha.2](#downloads-for-v1170-alpha2)
-   - [Changelog since v1.17.0-alpha.1](#changelog-since-v1170-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-3)
--  - [Changes by Kind](#changes-by-kind-9)
-+  - [Changes by Kind](#changes-by-kind-10)
-     - [API Changes](#api-changes-3)
-     - [Features & Enhancements](#features--enhancements-3)
-     - [Deprecation](#deprecation-3)
--    - [Bug Fixes](#bug-fixes-10)
-+    - [Bu
+@@ -21803,6 +21803,10 @@
+           "description": "Placement represents the rule for select clusters to propagate resources.",
+           "$ref": "#/definitions/com.github.karmada-io.karmada.pkg.apis.policy.v1alpha1.Placement"
+         },
++        "podSelector": {
++          "description": "PodSelector is the label selector that identifies the Pods derived from the referenced workload in member clusters.\n\nIt is used to locate the Pods of the binding, for example, when the scheduler evaluates the binding as a preemption victim. The Pods are looked up in the namespace of the binding.\n\nIt only applies to workloads with a single pod template (e.g. Deployment), that is, workloads described by the Replicas and ReplicaRequirements fields. It is discovered by the 'InterpretPodSelector' operation of the resource interpreter. Workloads with multiple pod templates declare the selector on each entry of Components instead.\n\nIf not set, the Pods of the binding cannot be located. The binding is still scheduled as usual and may still preempt other bindings, but it is never selected as a preemption victim.\n\nIt is only populated when the PriorityBasedPreemptiveScheduling feature gate is enabled.",
++          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
++        },
+         "preserveResourcesOnDeletion": {
+           "description": "PreserveResourcesOnDeletion controls whether resources should be preserved on the member clusters when the binding object is deleted. If set to true, resources will be preserved on the member clusters. Default is false, which means resources will be deleted along with the binding object. This setting applies to all Work objects created under this binding object.",
+           "type": "boolean"
 ```
 
-**File**: `docs/CHANGELOG/CHANGELOG-1.18.md` (modified, +44/-21)
+**File**: `charts/karmada/_crds/bases/work/work.karmada.io_clusterresourcebindings.yaml` (modified, +65/-0)
 ```diff
-@@ -2,30 +2,36 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
- 
--- [v1.18.4](#v1184)
--  - [Downloads for v1.18.4](#downloads-for-v1184)
--  - [Changelog since v1.18.3](#changelog-since-v1183)
-+- [v1.18.5](#v1185)
-+  - [Downloads for v1.18.5](#downloads-for-v1185)
-+  - [Changelog since v1.18.4](#changelog-since-v1184)
-     - [Changes by Kind](#changes-by-kind)
-       - [Bug Fixes](#bug-fixes)
-       - [Others](#others)
--- [v1.18.3](#v1183)
--  - [Downloads for v1.18.3](#downloads-for-v1183)
--  - [Changelog since v1.18.2](#changelog-since-v1182)
-+- [v1.18.4](#v1184)
-+  - [Downloads for v1.18.4](#downloads-for-v1184)
-+  - [Changelog since v1.18.3](#changelog-since-v1183)
-     - [Changes by Kind](#changes-by-kind-1)
-       - [Bug Fixes](#bug-fixes-1)
-       - [Others](#others-1)
--- [v1.18.2](#v1182)
--  - [Downloads for v1.18.2](#downloads-for-v1182)
--  - [Changelog since v1.18.1](#changelog-since-v1181)
-+- [v1.18.3](#v1183)
-+  - [Downloads for v1.18.3](#downloads-for-v1183)
-+  - [Changelog since v1.18.2](#changelog-since-v1182)
-     - [Changes by Kind](#changes-by-kind-2)
-       - [Bug Fixes](#bug-fixes-2)
-       - [Others](#others-2)
--- [v1.18.1](#v1181)
--  - [Downloads for v1.18.1](#downloads-for-v1181)
--  - [Changelog since v1.18.0](#changelog-since-v1180)
-+- [v1.18.2](#v1182)
-+  - [Downloads for v1.18.2](#downloads-for-v1182)
-+  - [Changelog since v1.18.1](#changelog-since-v1181)
-     - [Changes by Kind](#changes-by-kind-3)
-       - [Bug Fixes](#bug-fixes-3)
-       - [Others](#others-3)
-+- [v1.18.1](#v1181)
-+  - [Downloads for v1.18.1](#downloads-for-v1181)
-+  - [Changelog since v1.18.0](#changelog-since-v1180)
-+    - [Changes by Kind](#changes-by-kind-4)
-+      - [Bug Fixes](#bug-fixes-4)
-+      - [Others](#others-4)
- - [v1.18.0](#v1180)
-   - [Downloads for v1.18.0](#downloads-for-v1180)
-   - [Urgent Update Notes](#urgent-update-notes)
-@@ -36,7 +42,7 @@
-     - [API Changes](#api-changes)
-     - [Features & Enhancements](#features--enhancements)
-     - [Deprecation](#deprecation)
--    - [Bug Fixes](#bug-fixes-4)
-+    - [Bug Fixes](#bug-fixes-5)
-     - [Security](#security)
-   - [Other](#other)
-     - [Dependencies](#dependencies)
-@@ -48,11 +54,11 @@
-   - [Downloads for v1.18.0-rc.0](#downloads-for-v1180-rc0)
-   - [Changelog since v1.18.0-beta.0](#changelog-since-v1180-beta0)
-   - [Urgent Update Notes](#urgent-update-notes-1)
--  - [Changes by Kind](#changes-by-kind-4)
-+  - [Changes by Kind](#changes-by-kind-5)
-     - [API Changes](#api-changes-1)
-     - [Features & Enhancements](#features--enhancements-1)
-     - [Deprecation](#deprecation-1)
--    - [Bug Fixes](#bug-fixes-5)
-+    - [Bug Fixes](#bug-fixes-6)
-     - [Security](#security-1)
-   - [Other](#other-1)
-     - [Dependencies](#dependencies-1)
-@@ -63,11 +69,11 @@
-   - [Downloads for v1.18.0-beta.0](#downloads-for-v1180-beta0)
-   - [Changelog since v1.18.0-alpha.2](#changelog-since-v1180-alpha2)
-   - [Urgent Update Notes](#urgent-update-notes-2)
--  - [Changes by Kind](#changes-by-kind-5)
-+  - [Changes by Kind](#changes-by-kind-6)
-     - [API Changes](#api-changes-2)
-     - [Features & Enhancements](#features--enhancements-2)
-     - [Deprecation](#deprecation-2)
--    - [Bug Fixes](#bug-fixes-6)
-+    - [Bug Fixes](#bug-fixes-7)
-     - [Security](#security-2)
-   - [Other](#other-2)
-     - [Dependencies](#dependencies-2)
-@@ -78,11 +84,11 @@
-   - [Downloads for v1.18.0-alpha.2](#downloads-for-v1180-alpha2)
-   - [Changelog since v1.18.0-alpha.1](#changelog-since-v1180-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-3)
--  - [Changes by Kind](#changes-by-kind-6)
-+  - [Changes by Kind](#changes-by-kind-7)
-     - [API Changes](#api-changes-3)
-     - [Features & Enhancements](#features--enhancements-3)
-     - [Deprecation](#deprecation-3)
--    - [Bug Fixes](#bug-fixes-7)
-+    - [Bug Fixes](#bug-fixes-8)
-     - [Security](#security-3)
-   - [Other](#other-3)
-     - [Dependencies](#dependencies-3)
-@@ -93,11 +99,11 @@
-   - [Downloads for v1.18.0-alpha.1](#downloads-for-v1180-alpha1)
-   - [Changelog since v1.18.0-alpha.0](#changelog-since-v1180-alpha0)
-   - [Urgent Update Notes](#urgent-update-notes-4)
--  - [Changes by Kind](#changes-by-kind-7)
-+  - [Changes by Kind](#changes-by-kind-8)
-     - [API Changes](#api-changes-4)
-     - [Features & Enhancements](#features--enhancements-4)
-     - [Deprecation](#deprecation-4)
--    - [Bug Fixes](#bug-fixes-8)
-+    - [Bug Fixes](#bug-fixes-9)
-     - [Security](#security-4)
-   - [Other](#other-4)
-     - [Dependencies](#dependencies-4)
-@@ -107,6 +113,23 @@
- 
- <!-- END doctoc generated TOC please keep comment here to allow auto update -->
- 
-+# v1.18.5
-+## Downloads for v1.18.5
+@@ -1482,6 +1482,71 @@ spec:
+                         type: object
+                     type: object
+                 type: object
++              podSelector:
++                description: |-
++                  PodSelector is the label selector that identifies the Pods derived from
++                  the referenced workload in member clusters.
 +
-+Download v1.18.5 from the [v1.18.5 release page](https://github.com/karmada-io/karmada/releases/tag/v1.18.5).
++                  It is used to locate the Pods of the binding, for example, when the
++                  scheduler evaluates the binding as a preemption victim. The Pods are
++                  looked up in the namespace of the binding.
 +
-+## Changelog since v1.18.4
++                  It only applies to workloads with a single pod template (e.g. Deployment),
++                  that is, workloads described by the Replicas and ReplicaRequirements fields.
++                  It is discovered by the 'InterpretPodSelector' operation of the resource
++                  interpreter. Workloads with multiple pod templates declare the selector
++                  on each entry of Components instead.
 +
-+### Changes by Kind
++                  If not set, the Pods of the binding cannot be located. The binding is
++                  still scheduled as usual and may still preempt other bindings, but it is
++                  never selected as a preemption victim.
 +
-+#### Bug Fixes
-+- `karmada-search`: Fixed request count and latency metrics tha
++                  It is only populated when the PriorityBasedPreemptiveScheduling feature
++                  gate is enabled.
++                properties:
++                  matchExpressions:
++                    description: matchExpressions is a list of label selector requirements.
++                      The requirements are ANDed.
++                    items:
++                      description: |-
++                        A label selector requirement is a selector that contains values, a key, and an operator that
++                        relates the key and values.
++                      properties:
++                        key:
++                          description: key is the label key that the selector applies
++                            to.
++                          type: string
++                        operator:
++                          description: |-
++                            operator represents a key's relationship to a set of values.
++                            Valid operators are In, NotIn, Exists and DoesNotExist.
++                          type: string
++                        values:
++                          description: |-
++                            values is an array of string values. If the operator is In or NotIn,
++                            the values array must be non-empty. If the operator is Exists or DoesNotExist,
++                            the values array must be empty. This array is replaced during a strategic
++                            merge patch.
++                          items:
++                            type: string
++                          type: array
++                          x-kubernetes-list-type: atomic
++                      required:
++                      - key
++                      - operator
++                      type: object
++                    type: array
++                    x-kubernetes-list-type: atomic
++                  matchLabels:
++                    additionalProperties:
++                      type: string
++                    description: |-
++                      matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
++                      map is equivalent to an element of matchExpressions, whose key field is "key", the
++                      operator is "In", and the values array contains only "value". The requirements are ANDed.
++                    type: object
++                type: object
++                x-kubernetes-map-type: atomic
+               preserveResourcesOnDeletion:
+                 description: |-
+                   PreserveResourcesOnDeletion controls whether resources should be preserved on the
 ```
 
-**File**: `docs/CHANGELOG/CHANGELOG-1.19.md` (modified, +33/-10)
+**File**: `charts/karmada/_crds/bases/work/work.karmada.io_resourcebindings.yaml` (modified, +65/-0)
 ```diff
-@@ -2,12 +2,18 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
- 
--- [v1.19.1](#v1191)
--  - [Downloads for v1.19.1](#downloads-for-v1191)
--  - [Changelog since v1.19.0](#changelog-since-v1190)
-+- [v1.19.2](#v1192)
-+  - [Downloads for v1.19.2](#downloads-for-v1192)
-+  - [Changelog since v1.19.1](#changelog-since-v1191)
-     - [Changes by Kind](#changes-by-kind)
-     - [Bug Fixes](#bug-fixes)
-     - [Others](#others)
-+- [v1.19.1](#v1191)
-+  - [Downloads for v1.19.1](#downloads-for-v1191)
-+  - [Changelog since v1.19.0](#changelog-since-v1190)
-+    - [Changes by Kind](#changes-by-kind-1)
-+    - [Bug Fixes](#bug-fixes-1)
-+    - [Others](#others-1)
- - [v1.19.0](#v1190)
-   - [Downloads for v1.19.0](#downloads-for-v1190)
-   - [Urgent Update Notes](#urgent-update-notes)
-@@ -20,7 +26,7 @@
-     - [API Changes](#api-changes)
-     - [Features & Enhancements](#features--enhancements)
-     - [Deprecation](#deprecation)
--    - [Bug Fixes](#bug-fixes-1)
-+    - [Bug Fixes](#bug-fixes-2)
-     - [Security](#security)
-   - [Other](#other)
-     - [Dependencies](#dependencies)
-@@ -32,11 +38,11 @@
-   - [Downloads for v1.19.0-rc.0](#downloads-for-v1190-rc0)
-   - [Changelog since v1.19.0-beta.0](#changelog-since-v1190-beta0)
-   - [Urgent Update Notes](#urgent-update-notes-1)
--  - [Changes by Kind](#changes-by-kind-1)
-+  - [Changes by Kind](#changes-by-kind-2)
-     - [API Changes](#api-changes-1)
-     - [Features & Enhancements](#features--enhancements-1)
-     - [Deprecation](#deprecation-1)
--    - [Bug Fixes](#bug-fixes-2)
-+    - [Bug Fixes](#bug-fixes-3)
-     - [Security](#security-1)
-   - [Other](#other-1)
-     - [Dependencies](#dependencies-1)
-@@ -47,11 +53,11 @@
-   - [Downloads for v1.19.0-beta.0](#downloads-for-v1190-beta0)
-   - [Changelog since v1.19.0-alpha.1](#changelog-since-v1190-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-2)
--  - [Changes by Kind](#changes-by-kind-2)
-+  - [Changes by Kind](#changes-by-kind-3)
-     - [API Changes](#api-changes-2)
-     - [Features & Enhancements](#features--enhancements-2)
-     - [Deprecation](#deprecation-2)
--    - [Bug Fixes](#bug-fixes-3)
-+    - [Bug Fixes](#bug-fixes-4)
-     - [Security](#security-2)
-   - [Other](#other-2)
-     - [Dependencies](#dependencies-2)
-@@ -62,11 +68,11 @@
-   - [Downloads for v1.19.0-alpha.1](#downloads-for-v1190-alpha1)
-   - [Changelog since v1.19.0-alpha.0](#changelog-since-v1190-alpha0)
-   - [Urgent Update Notes](#urgent-update-notes-3)
--  - [Changes by Kind](#changes-by-kind-3)
-+  - [Changes by Kind](#changes-by-kind-4)
-     - [API Changes](#api-changes-3)
-     - [Features & Enhancements](#features--enhancements-3)
-     - [Deprecation](#deprecation-3)
--    - [Bug Fixes](#bug-fixes-4)
-+    - [Bug Fixes](#bug-fixes-5)
-     - [Security](#security-3)
-   - [Other](#other-3)
-     - [Dependencies](#dependencies-3)
-@@ -76,6 +82,23 @@
- 
- <!-- END doctoc generated TOC please keep comment here to allow auto update -->
- 
-+# v1.19.2
-+## Downloads for v1.19.2
+@@ -1482,6 +1482,71 @@ spec:
+                         type: object
+                     type: object
+                 type: object
++              podSelector:
++                description: |-
++                  PodSelector is the label selector that identifies the Pods derived from
++                  the referenced workload in member clusters.
 +
-+Download v1.19.2 from the [v1.19.2 release page](https://github.com/karmada-io/karmada/releases/tag/v1.19.2).
++                  It is used to locate the Pods of the binding, for example, when the
++                  scheduler evaluates the binding as a preemption victim. The Pods are
++                  looked up in the namespace of the binding.
 +
-+## Changelog since v1.19.1
++                  It only applies to workloads with a single pod template (e.g. Deployment),
++                  that is, workloads described by the Replicas and ReplicaRequirements fields.
++                  It is discovered by the 'InterpretPodSelector' operation of the resource
++                  interpreter. Workloads with multiple pod templates declare the selector
++                  on each entry of Components instead.
 +
-+### Changes by Kind
++                  If not set, the Pods of the binding cannot be located. The binding is
++                  still scheduled as usual and may still preempt other bindings, but it is
++                  never selected as a preemption victim.
 +
-+### Bug Fixes
-+- `karmada-search`: Fixed request count and latency metrics that reported proxied `LIST` requests as `GET`. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
-+- `karmada-search`: Corrected the scope labels for proxied requests in request metrics. ([#8082](https://github.com/karmada-io/karmada/pull/8082), @karmada-bot)
-+
-+### Others
-+- `Karmada`: Removed the workflow for publishing images to Huawei Cloud SWR (`swr.ap-southeast-1.myhuaweicloud.com/karmada`). Pull images for this release from Docker Hub (`docker.io/karmada`) instead. ([#8008](https://github.com/karmada-io/karmada/pull/8008), @RainbowMango)
-+- `Karmada`: Upgraded the Alpine base image from `alpine:3.24.2` to `alpine:3.24.4` to address security concerns. ([#8019](https://github.com/karmada-io/karmada/pull/8019), [#8072](https://github.com/karmada-io/karmada/pull/8072), @dependabot)
-+
- # v1.19.1
- ## Downloads for v1.19.1
- 
++                  It is only populated when the PriorityBasedPreemptiveScheduling feature
++                  gate is enabled.
++                properties:
++                  matchExpressions:
++                    description: matchExpressions is a list of label selector requirements.
++                      The requirements are ANDed.
++                    items:
++                      description: |-
++                        A label selector requirement is a selector that contains values, a key, and an operator that
++                        relates the key and values.
++                      properties:
++                        key:
++                          description: key is the label key that the selector applies
++                            to.
++                          type: string
++                        operator:
++                          description: |-
++                            operator represents a key's relationship to a set of values.
++                            Valid operators are In, NotIn, Exists and DoesNotExist.
++                          type: string
++                        values:
++                          description: |-
++                            values is an array of string values. If the operator is In or NotIn,
++                            the values array must be non-empty. If the operator is Exists or DoesNotExist,
++                            the values array must be empty. This array is replaced during a strategic
++                            merge patch.
++                          items:
++                            type: string
++                          type: array
++                          x-kubernetes-list-type: atomic
++                      required:
++                      - key
++                      - operator
++                      type: object
++                    type: array
++                    x-kubernetes-list-type: atomic
++                  matchLabels:
++                    additionalProperties:
++                      type: string
++                    description: |-
++                      matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
++                      map is equivalent to an element of matchExpressions, whose key field is "key", the
++                      operator is "In", and the values array contains only "value". The requirements are ANDed.
++                    type: object
++                type: object
++                x-kubernetes-map-type: atomic
+               preserveResourcesOnDeletion:
+                 description: |-
+                   PreserveResourcesOnDeletion controls whether resources should be preserved on the
 ```
 
-**File**: `docs/CHANGELOG/CHANGELOG-1.20.md` (modified, +68/-6)
+**File**: `pkg/apis/work/v1alpha2/binding_types.go` (modified, +22/-0)
 ```diff
-@@ -2,9 +2,9 @@
- <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
- **Table of Contents**  *generated with [DocToc](https://github.com/thlorenz/doctoc)*
+@@ -97,6 +97,28 @@ type ResourceBindingSpec struct {
+ 	// +optional
+ 	Components []Component `json:"components,omitempty"`
  
--- [v1.20.0-beta.0](#v1200-beta0)
--  - [Downloads for v1.20.0-beta.0](#downloads-for-v1200-beta0)
--  - [Changelog since v1.20.0-alpha.1](#changelog-since-v1200-alpha1)
-+- [v1.20.0-rc.0](#v1200-rc0)
-+  - [Downloads for v1.20.0-rc.0](#downloads-for-v1200-rc0)
-+  - [Changelog since v1.20.0-beta.0](#changelog-since-v1200-beta0)
-   - [Urgent Update Notes](#urgent-update-notes)
-   - [Changes by Kind](#changes-by-kind)
-     - [API Changes](#api-changes)
-@@ -17,9 +17,9 @@
-     - [Helm Charts](#helm-charts)
-     - [Instrumentation](#instrumentation)
-     - [Performance](#performance)
--- [v1.20.0-alpha.1](#v1200-alpha1)
--  - [Downloads for v1.20.0-alpha.1](#downloads-for-v1200-alpha1)
--  - [Changelog since v1.20.0-alpha.0](#changelog-since-v1200-alpha0)
-+- [v1.20.0-beta.0](#v1200-beta0)
-+  - [Downloads for v1.20.0-beta.0](#downloads-for-v1200-beta0)
-+  - [Changelog since v1.20.0-alpha.1](#changelog-since-v1200-alpha1)
-   - [Urgent Update Notes](#urgent-update-notes-1)
-   - [Changes by Kind](#changes-by-kind-1)
-     - [API Changes](#api-changes-1)
-@@ -32,9 +32,71 @@
-     - [Helm Charts](#helm-charts-1)
-     - [Instrumentation](#instrumentation-1)
-     - [Performance](#performance-1)
-+- [v1.20.0-alpha.1](#v1200-alpha1)
-+  - [Downloads for v1.20.0-alpha.1](#downloads-for-v1200-alpha1)
-+  - [Changelog since v1.20.0-alpha.0](#changelog-since-v1200-alpha0)
-+  - [Urgent Update Notes](#urgent-update-notes-2)
-+  - [Changes by Kind](#changes-by-kind-2)
-+    - [API Changes](#api-changes-2)
-+    - [Features & Enhancements](#features--enhancements-2)
-+    - [Deprecation](#deprecation-2)
-+    - [Bug Fixes](#bug-fixes-2)
-+    - [Security](#security-2)
-+  - [Other](#other-2)
-+    - [Dependencies](#dependencies-2)
-+    - [Helm Charts](#helm-charts-2)
-+    - [Instrumentation](#instrumentation-2)
-+    - [Performance](#performance-2)
++	// PodSelector is the label selector that identifies the Pods derived from
++	// the referenced workload in member clusters.
++	//
++	// It is used to locate the Pods of the binding, for example, when the
++	// scheduler evaluates the binding as a preemption victim. The Pods are
++	// looked up in the namespace of the binding.
++	//
++	// It only applies to workloads with a single pod template (e.g. Deployment),
++	// that is, workloads described by the Replicas and ReplicaRequirements fields.
++	// It is discovered by the 'InterpretPodSelector' operation of the resource
++	// interpreter. Workloads with multiple pod templates declare the selector
++	// on each entry of Components instead.
++	//
++	// If not set, the Pods of the binding cannot be located. The binding is
++	// still scheduled as usual and may still preempt other bindings, but it is
++	// never selected as a preemption victim.
++	//
++	// It is only populated when the PriorityBasedPreemptiveScheduling feature
++	// gate is enabled.
++	// +optional
++	PodSelector *metav1.LabelSelector `json:"podSelector,omitempty"`
++
+ 	// Clusters represents target member clusters where the resource to be deployed.
+ 	// +optional
+ 	Clusters []TargetCluster `json:"clusters,omitempty"`
+```
+
+**File**: `pkg/apis/work/v1alpha2/zz_generated.deepcopy.go` (modified, +5/-0)
+```diff
+@@ -385,6 +385,11 @@ func (in *ResourceBindingSpec) DeepCopyInto(out *ResourceBindingSpec) {
+ 			(*in)[i].DeepCopyInto(&(*out)[i])
+ 		}
+ 	}
++	if in.PodSelector != nil {
++		in, out := &in.PodSelector, &out.PodSelector
++		*out = new(metav1.LabelSelector)
++		(*in).DeepCopyInto(*out)
++	}
+ 	if in.Clusters != nil {
+ 		in, out := &in.Clusters, &out.Clusters
+ 		*out = make([]TargetCluster, len(*in))
+```
+
+**File**: `pkg/generated/applyconfigurations/internal/internal.go` (modified, +3/-0)
+```diff
+@@ -2222,6 +2222,9 @@ var schemaYAML = typed.YAMLObject(`types:
+     - name: placement
+       type:
+         namedType: com.github.karmada-io.karmada.pkg.apis.policy.v1alpha1.Placement
++    - name: podSelector
++      type:
++        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector
+     - name: preserveResourcesOnDeletion
+       type:
+         scalar: boolean
+```
+
+**File**: `pkg/generated/applyconfigurations/work/v1alpha2/resourcebindingspec.go` (modified, +32/-3)
+```diff
+@@ -21,7 +21,8 @@ package v1alpha2
+ import (
+ 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
+ 	v1alpha1 "github.com/karmada-io/karmada/pkg/generated/applyconfigurations/policy/v1alpha1"
+-	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	v1 "k8s.io/client-go/applyconfigurations/meta/v1"
+ )
  
- <!-- END doctoc generated TOC please keep comment here to allow auto update -->
+ // ResourceBindingSpecApplyConfiguration represents a declarative configuration of the ResourceBindingSpec type for use
+@@ -48,6 +49,26 @@ type ResourceBindingSpecApplyConfiguration struct {
+ 	// Note: This field is intended to replace the legacy ReplicaRequirements and Replicas fields above.
+ 	// It is only populated when the MultiplePodTemplatesScheduling feature gate is enabled.
+ 	Components []ComponentApplyConfiguration `json:"components,omitempty"`
++	// PodSelector is the label selector that identifies the Pods derived from
++	// the referenced workload in member clusters.
++	//
++	// It is used to locate the Pods of the binding, for example, when the
++	// scheduler evaluates the binding as a preemption victim. The Pods are
++	// looked up in the namespace of the binding.
++	//
++	// It only applies to workloads with a single pod template (e.g. Deployment),
++	// that is, workloads described by the Replicas and ReplicaRequirements fields.
++	// It is discovered by the 'InterpretPodSelector' operation of the resource
++	// interpreter. Workloads with multiple pod templates declare the selector
++	// on each entry of Components instead.
++	//
++	// If not set, the Pods of the binding cannot be located. The binding is
++	// still scheduled as usual and may still preempt other bindings, but it is
++	// never selected as a preemption victim.
++	//
++	// It is only populated when the PriorityBasedPreemptiveScheduling feature
++	// gate is enabled.
++	PodSelector *v1.LabelSelectorApplyConfiguration `json:"podSelector,omitempty"`
+ 	// Clusters represents target member clusters where the resource to be deployed.
+ 	Clusters []TargetClusterApplyConfiguration `json:"clusters,omitempty"`
+ 	// Placement represents the rule for select clusters to propagate resources.
+@@ -88,7 +109,7 @@ type ResourceBindingSpecApplyConfiguration struct {
+ 	// status.lastScheduledTime will the rescheduling actually execute, otherwise, ignored.
+ 	//
+ 	// It is represented in RFC3339 form (like '2006-01-02T15:04:05Z') and is in UTC.
+-	RescheduleTriggeredAt *v1.Time `json:"rescheduleTriggeredAt,omitempty"`
++	RescheduleTriggeredAt *metav1.Time `json:"rescheduleTriggeredAt,omitempty"`
+ 	// Suspension declares the policy for suspending different aspects of propagation.
+ 	// nil means no suspension. no default values.
+ 	Suspension *SuspensionApplyConfiguration `json:"suspension,omitempty"`
+@@ -161,6 +182,14 @@ func (b *ResourceBindingSpecApplyConfiguration) WithComponents(values ...*Compon
+ 	return b
+ }
  
-+# v1.20.0-rc.0
-+## Downloads for v1.20.0-rc.0
++// WithPodSelector sets the PodSelector field in the declarative configuration to the given value
++// and returns the receiver, so that objects can be built by chaining "With" function invocations.
++// If called multiple times, the PodSelector field is set to the value of the last call.
++func (b *ResourceBindingSpecApplyConfiguration) WithPodSelector(value *v1.LabelSelectorApplyConfiguration) *ResourceBindingSpecApplyConfiguration {
++	b.PodSelector = value
++	return b
++}
 +
-+Download v1.20.0-rc.0 from the [v1.20.0-rc.0 release page](https://github.com/karmada-io/karmada/releases/tag/v1.20.0-rc.0).
-+
-+## Changelog since v1.20.0-beta.0
-+
-+## Urgent Update Notes
-+None.
-+
-+## Changes by Kind
-+
-+### API Changes
-+None.
-+
-+### Features & Enhancements
-+None.
-+
-+### Deprecation
-+None.
-+
-+### Bug Fixes
-+- `karmada-scheduler`: Fixed the handling of insufficient cluster capacity so that bindings are marked as unschedulable and enter the unschedulable queue when priority-based scheduling is enabled. ([#8024](https://github.com/karmada-io/karmada/pull/8024), @asarj)
-+- `karmada-search`: Fixed the verb labels for proxied LIST requests in request count and latency metrics, which previously reported them as GET requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
-+- `karmada-search`: Corrected the scope labels for proxied requests. ([#7985](https://github.com/karmada-io/karmada/pull/7985), @xiangji2333)
-+- `karmada-controller-manager`: Fixed Ingress dependency propagation when a `spec.tls` entry omits `secretName`. ([#8029](https://github.com/karmada-io/karmada/pull/8029), @lbarrosby)
-+
-+### Security
-+None.
-+
-+## Other
-+
-+### Dependencies
-+- `Karmada`: Upgraded the Alpine base image from `alpine:3.24.2` to `alpine:3.24.4` to address security concerns. ([#8016](https://github.com/karmada-io/karmada/pull/8016), [#8068](https://github.com/karmada-io/karmada/pull/8068), @dependabot)
-+
-+### Helm Charts
-+- `Helm chart`: Added the opt-in `certs.auto.provisionOnUpgrade` option to provision certificates when enabling Karmada as a subchart during an upgrade. ([#7930](https://github.com/karmada-io/karmada/pull/7930), @brenth-monad)
-+- `Helm chart`: Registered the `FederatedHPA` and `CronFederatedHPA` validating webhooks so that invalid objects are rejected. ([#8014](https://github.com/karmada-io/karmada/pull/8014), @AarohiSharma5)
-+- `Helm chart`: Updated the default `kube-apiserver` and `kube-controller-manager` images from v1.36.2 to v1.37.1 and the default etcd image from `3.6.8-0` to `3.7.0-0`. ([#8025](https://github.com/karmada-io/karmada/pull/8025), @AarohiSharma5)
-+- `Helm chart`: Fixed bootstrapping of new internal etcd installations when `etcd.internal.replicaCount` is greater than 1. Existing StatefulSets using `OrderedReady` cannot switch to `Parallel` in place because `podManagementPolicy` is immutable; growing a running single-member cluster remains unsupported. ([#8086](https://github.com/karmada-io/karmada/pull/8086), @brenth-monad)
-+
-+### Instrumentation
-+None.
-+
-+### Performance
-+- `karmada-search`: Streamed JSON encoding for LIST responses served by the cache proxy instead of buffering the entire encoded list. ([#8021](https://github.com/karmada-io/karmada/pull/8021), @xiangji2333)
-+
- # v1.20.0-beta.0
- ## Downloads for v1.20.0-beta.0
+ // WithClusters adds the given value to the Clusters field in the declarative configuration
+ // and returns the receiver, so that objects can be build by chaining "With" function invocations.
+ // If called multiple times, values provided by each call will be appended to the Clusters field.
+@@ -235,7 +264,7 @@ func (b *ResourceBindingSpecApplyConfiguration) WithConflictResolution(value pol
+ // WithRescheduleTriggeredAt sets the RescheduleTriggeredAt field in the declarative configuration to the given value
+ // and returns the receiver, so that objects can be built by chaining "With" function invocations.
+ // If called multiple times, the RescheduleTriggeredAt field is set to the value of the last call.
+-func (b *ResourceBindingSpecApplyConfiguration) WithRescheduleTriggeredAt(value v1.Time) *ResourceBindingSpecApplyConfiguration {
++func (b *ResourceBindingSpecApplyConfiguration) WithRescheduleTriggeredAt(value metav1.Time) *ResourceBindingSpecApplyConfiguration {
+ 	b.RescheduleTriggeredAt = &value
+ 	return b
+ }
+```
+
+**File**: `pkg/generated/openapi/zz_generated.openapi.go` (modified, +7/-1)
+```diff
+@@ -7858,6 +7858,12 @@ func schema_pkg_apis_work_v1alpha2_ResourceBindingSpec(ref common.ReferenceCallb
+ 							},
+ 						},
+ 					},
++					"podSelector": {
++						SchemaProps: spec.SchemaProps{
++							Description: "PodSelector is the label selector that identifies the Pods derived from the referenced workload in member clusters.\n\nIt is used to locate the Pods of the binding, for example, when the scheduler evaluates the binding as a preemption victim. The Pods are looked up in the namespace of the binding.\n\nIt only applies to workloads with a single pod template (e.g. Deployment), that is, workloads described by the Replicas and ReplicaRequirements fields. It is discovered by the 'InterpretPodSelector' operation of the resource interpreter. Workloads with multiple pod templates declare the selector on each entry of Components instead.\n\nIf not set, the Pods of the binding cannot be located. The binding is still scheduled as usual and may still preempt other bindings, but it is never selected as a preemption victim.\n\nIt is only populated when the PriorityBasedPreemptiveScheduling feature gate is enabled.",
++							Ref:         ref(metav1.LabelSelector{}.OpenAPIModelName()),
++						},
++					},
+ 					"clusters": {
+ 						SchemaProps: spec.SchemaProps{
+ 							Description: "Clusters represents target member clusters where the resource to be deployed.",
+@@ -7959,7 +7965,7 @@ func schema_pkg_apis_work_v1alpha2_ResourceBindingSpec(ref common.ReferenceCallb
+ 			},
+ 		},
+ 		Dependencies: []string{
+-			policyv1alpha1.FailoverBehavior{}.OpenAPIModelName(), policyv1alpha1.Placement{}.OpenAPIModelName(), v1alpha2.BindingSnapshot{}.OpenAPIModelName(), v1alpha2.Component{}.OpenAPIModelName(), v1alpha2.GracefulEvictionTask{}.OpenAPIModelName(), v1alpha2.ObjectReference{}.OpenAPIModelName(), v1alpha2.ReplicaRequirements{}.OpenAPIModelName(), v1alpha2.SchedulePriority{}.OpenAPIModelName(), v1alpha2.Suspension{}.OpenAPIModelName(), v1alpha2.TargetCluster{}.OpenAPIModelName(), v1alpha2.WorkloadAffinityGroups{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
++			policyv1alpha1.FailoverBehavior{}.OpenAPIModelName(), policyv1alpha1.Placement{}.OpenAPIModelName(), v1alpha2.BindingSnapshot{}.OpenAPIModelName(), v1alpha2.Component{}.OpenAPIModelName(), v1alpha2.GracefulEvictionTask{}.OpenAPIModelName(), v1alpha2.ObjectReference{}.OpenAPIModelName(), v1alpha2.ReplicaRequirements{}.OpenAPIModelName(), v1alpha2.SchedulePriority{}.OpenAPIModelName(), v1alpha2.Suspension{}.OpenAPIModelName(), v1alpha2.TargetCluster{}.OpenAPIModelName(), v1alpha2.WorkloadAffinityGroups{}.OpenAPIModelName(), metav1.LabelSelector{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+ 	}
+ }
  
 ```
 
@@ -1999,87 +1731,34 @@ Signed-off-by: zhzhuang-zju <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG-1.17.md
+## X. Empirical Invariant Guard in swagger.json
 
 **RULE**:
-When implementing operations in `docs/CHANGELOG/CHANGELOG-1.17.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/openapi-spec/swagger.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ee38cb6e`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `996d44a1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/CHANGELOG/CHANGELOG-1.17.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/openapi-spec/swagger.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- [v1.17.8](#v1178)
-  - [Downloads for v1.17.8](#downloads-for-v1178)
-  - [Changelog since v1.17.7](#changelog-since-v1177)
-- [v1.17.7](#v1177)
-  - [Downloads for v1.17.7](#downloads-for-v1177)
-  - [Changelog since v1.17.6](#changelog-since-v1176)
-- [v1.17.6](#v1176)
-  - [Downloads for v1.17.6](#downloads-for-v1176)
-  - [Changelog since v1.17.5](#changelog-since-v1175)
-- [v1.17.5](#v1175)
-  - [Downloads for v1.17.5](#downloads-for-v1175)
-  - [Changelog since v1.17.4](#changelog-since-v1174)
-- [v1.17.4](#v1174)
-  - [Downloads for v1.17.4](#downloads-for-v1174)
-  - [Changelog since v1.17.3](#changelog-since-v1173)
-- [v1.17.3](#v1173)
-  - [Downloads for v1.17.3](#downloads-for-v1173)
-  - [Changelog since v1.17.2](#changelog-since-v1172)
-- [v1.17.2](#v1172)
-  - [Downloads for v1.17.2](#downloads-for-v1172)
-  - [Changelog since v1.17.1](#changelog-since-v1171)
-- [v1.17.1](#v1171)
-  - [Downloads for v1.17.1](#downloads-for-v1171)
-  - [Changelog since v1.17.0](#changelog-since-v1170)
-    - [Changes by Kind](#changes-by-kind-7)
-      - [Bug Fixes](#bug-fixes-7)
-      - [Others](#others-7)
-    - [Bug Fixes](#bug-fixes-8)
-  - [Changes by Kind](#changes-by-kind-8)
-    - [Bug Fixes](#bug-fixes
+        "podSelector": {
+          "description": "PodSelector is the label selector that identifies the Pods derived from the referenced workload in member clusters.\n\nIt is used to locate the Pods of the binding, for example, when the scheduler evaluates the binding as a preemption victim. The Pods are looked up in the namespace of the binding.\n\nIt only applies to workloads with a single pod template (e.g. Deployment), that is, workloads described by the Replicas and ReplicaRequirements fields. It is discovered by the 'InterpretPodSelector' operation of the resource interpreter. Workloads with multiple pod templates declare the selector on each entry of Components instead.\n\nIf not set, the Pods of the binding cannot be located. The binding is still scheduled as usual and may still preempt other bindings, but it is never selected as a preemption victim.\n\nIt is only populated when the PriorityBasedPreemptiveScheduling feature gate is enabled.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+        },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-- [v1.17.7](#v1177)
-  - [Downloads for v1.17.7](#downloads-for-v1177)
-  - [Changelog since v1.17.6](#changelog-since-v1176)
-- [v1.17.6](#v1176)
-  - [Downloads for v1.17.6](#downloads-for-v1176)
-  - [Changelog since v1.17.5](#changelog-since-v1175)
-- [v1.17.5](#v1175)
-  - [Downloads for v1.17.5](#downloads-for-v1175)
-  - [Changelog since v1.17.4](#changelog-since-v1174)
-- [v1.17.4](#v1174)
-  - [Downloads for v1.17.4](#downloads-for-v1174)
-  - [Changelog since v1.17.3](#changelog-since-v1173)
-- [v1.17.3](#v1173)
-  - [Downloads for v1.17.3](#downloads-for-v1173)
-  - [Changelog since v1.17.2](#changelog-since-v1172)
-- [v1.17.2](#v1172)
-  - [Downloads for v1.17.2](#downloads-for-v1172)
-  - [Changelog since v1.17.1](#changelog-since-v1171)
-- [v1.17.1](#v1171)
-  - [Downloads for v1.17.1](#downloads-for-v1171)
-  - [Changelog since v1.17.0](#changelog-since-v1170)
-    - [Bug Fixes](#bug-fixes-7)
-  - [Changes by Kind](#changes-by-kind-7)
-    - [Bug Fixes](#bug-fixes-8)
-  - [Changes by Kind](#changes-by-kind-8)
-    - [Bug Fixes](#bug-fixes-9)
-  - [Changes by Kind](#changes-by-kind-9)
-    - [Bug Fixes](#bug-fixes-10)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ee38cb6e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `996d44a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

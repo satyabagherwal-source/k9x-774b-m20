@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T10:51:56.192Z",
-    "lastVerified": "2026-12-02T10:51:56.192Z",
+    "lastChecked": "2026-12-02T11:03:09.421Z",
+    "lastVerified": "2026-12-02T11:03:09.421Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -272,8 +272,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T10:18:22.893Z",
-    "lastVerified": "2026-12-02T10:18:22.893Z",
+    "lastChecked": "2026-12-02T11:01:31.890Z",
+    "lastVerified": "2026-12-02T11:01:31.890Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -336,9 +336,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-02T05:44:09.325Z",
+    "lastChecked": "2026-12-02T11:01:26.723Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-02T05:44:09.325Z"
+    "lastVerified": "2026-12-02T11:01:26.723Z"
   },
   "run-llama-llama_index": {
     "name": "run-llama/llama_index",
@@ -1959,9 +1959,9 @@
   "oceanbase-oceanbase": {
     "name": "oceanbase",
     "officialUrl": "https://github.com/oceanbase/oceanbase",
-    "lastChecked": "2026-12-01T15:01:21.686Z",
+    "lastChecked": "2026-12-02T11:01:29.219Z",
     "revisionIdentifier": "d375c6d7",
-    "lastVerified": "2026-12-01T15:01:21.686Z"
+    "lastVerified": "2026-12-02T11:01:29.219Z"
   },
   "hf-ashmotv-h3-style-transfer-lora": {
     "name": "Ashmotv/H3-Style-Transfer-LoRA",
@@ -2465,11 +2465,21 @@
     "lastVerified": "2026-12-01T16:29:30.533Z"
   },
   "karmada-io-karmada": {
-    "name": "karmada",
+    "name": "karmada-io/karmada",
     "officialUrl": "https://github.com/karmada-io/karmada",
-    "lastChecked": "2026-12-01T16:29:32.912Z",
-    "revisionIdentifier": "ee38cb6e",
-    "lastVerified": "2026-12-01T16:29:32.912Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-02T11:01:29.923Z",
+    "lastVerified": "2026-12-02T11:01:29.923Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-karmada-io-karmada",
+    "contentHash": "53e6615524d2a8440c39271e172e58c11175c40a8357c7b6c9dd5832fdd8c507",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "giancarloerra-socraticode": {
     "name": "SocratiCode",
@@ -8036,5 +8046,36 @@
     "lastChecked": "2026-12-02T10:51:46.329Z",
     "revisionIdentifier": "c0ff6c65",
     "lastVerified": "2026-12-02T10:51:46.329Z"
+  },
+  "mrjackwills-oxker": {
+    "name": "oxker",
+    "officialUrl": "https://github.com/mrjackwills/oxker",
+    "lastChecked": "2026-12-02T11:01:16.748Z",
+    "revisionIdentifier": "791342c0",
+    "lastVerified": "2026-12-02T11:01:16.748Z"
+  },
+  "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf": {
+    "name": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T11:01:19.227Z",
+    "lastVerified": "2026-12-02T11:01:19.227Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
+    "contentHash": "a2c170beb7b3980d95ecd168a6e71038811db9bcf73fca7bfd0e88d2222030a4",
+    "promotedRulesCount": 2,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "parthjadhav-app-store-screenshots": {
+    "name": "app-store-screenshots",
+    "officialUrl": "https://github.com/ParthJadhav/app-store-screenshots",
+    "lastChecked": "2026-12-02T11:01:21.729Z",
+    "revisionIdentifier": "e889033b",
+    "lastVerified": "2026-12-02T11:01:21.729Z"
   }
 }

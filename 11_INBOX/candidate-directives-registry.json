@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T10:51:59.568Z",
+  "last_updated": "2026-12-02T11:03:13.320Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-MTPM",
+      "id": "CD-P21Z",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-MTPM-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-P21Z-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -93948,6 +93948,57 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-24B370-index-stop-failing-a-file-for-records-th.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-P10X",
+      "directive_title": "Empirical Invariant Guard in swagger.json",
+      "source_repo": "karmada-io-karmada-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-P10X-empirical-invariant-guard-in-swagger-json.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-OZEZ",
+      "directive_title": "Multimodal Projection Decoupling Invariant",
+      "source_repo": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OZEZ-multimodal-projection-decoupling-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-OZF0",
+      "directive_title": "Immutable Chat Template Branching Invariant",
+      "source_repo": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OZF0-immutable-chat-template-branching-invariant.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-8BD6CD",
+      "directive_title": "Empirical Invariant Guard in swagger.json",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "karmada-io-karmada",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8BD6CD-empirical-invariant-guard-in-swagger-jso.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-DD6DA5",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DD6DA5-bump-version-number.md",
       "staged_date": "2026-12-02"
     }
   ]

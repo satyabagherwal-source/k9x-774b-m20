@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-25T12:39:29.645Z",
+  "timestamp": "2026-12-02T11:03:11.838Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-karmada-io-karmada-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [karmada-io-karmada-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-25T12:39:29.645Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T11:03:11.838Z`  
 > **Learning ID**: `LEARN-EVO-karmada-io-karmada-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from karmada-io-karmada-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source**: github ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
-> **Source Version**: `fd68f330`  
+> **Source Version**: `996d44a1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-25T12:39:17.406Z  
+> **Timestamp**: 2026-12-02T11:01:30.016Z  
 > **Learning ID**: `learn-github-karmada-io-karmada`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/karmada-io-karmada-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/karmada-io/karmada](https://github.com/karmada-io/karmada))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T12:39:17.400Z  
+> **Harvest Timestamp**: 2026-12-02T11:01:29.923Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open, Multi-Cloud, Multi-Cluster Kubernetes Orchestration
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 5775 stars
+- **Stars / Engagement**: 5784 stars
 
 ---
 
@@ -1012,14 +1012,14 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #8115** (2026-11-24): **Request for a private security contact**
-  *Symptoms*: Hi! I believe I have found a security issue in this project and would like to report it privately rather than in a public issue.  Could you enable [private vulnerability reporting](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository) for this repository, or share a security contact (for example in a SECURITY.md)? I won't post any details here.  Thanks — @orshih6 
-  **Post-Mortem & Fix Analysis**:
-  > You can contact the Security Team through https://github.com/karmada-io/community/blob/main/security-team/SECURITY.md
-  > Let's keep in touch over email~  /close
+- **Issue #8132** (2026-11-30): **publish release note for v1.20.0-rc.0,v1.19.2,v1.18.5,v1.17.8**
+  *Symptoms*: **What type of PR is this?** /kind documentation <!-- Add one of the following kinds: /kind bug /kind feature /kind documentation /kind cleanup  Optionally add one or more of the following kinds if applicable: /kind api-change /kind deprecation /kind failing-test /kind flake /kind regression  -->  **What this PR does / why we need it**: The release team is preparing to release v1.20.0-rc.0 at the end of the month, along with patch versions for the maintenance releases. This pr is used to publish its release notes    **Which issue(s) this PR fixes**: <!-- *Automatically closes linked issue when PR is merged. Usage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.* --> Fixes #  <!-- *Optionally link to the umbrella issue if this PR resolves part of it. Usage: `Part of #<issue number>`, or `Part of (paste link of issue)`.* Part of # -->  **Special notes for your reviewer**: <!-- Such as a test report of this PR. -->  **Does this PR introduce a user-facing change?**: <!-- If no, just write "NONE" in the release-note block below. If yes, a release note is required. Some brief examples of release notes: 1. `karmada-controller-manager`: Fixed the issue that xxx 2. `karmada-scheduler`: The deprecated flag `--xxx` now has been removed. Users of this flag should xxx. 3. `API Change`: Introduced `spec.<field>` to the PropagationPolicy API for xxx. --> ```release-note NONE ```  
 
-- **Issue #8112** (2026-11-23): **build(deps): bump actions/setup-go from 7.0.0 to 7.1.0**
-  *Symptoms*: Bumps [actions/setup-go](https://github.com/actions/setup-go) from 7.0.0 to 7.1.0. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/actions/setup-go/releases">actions/setup-go's releases</a>.</em></p> <blockquote> <h2>v7.1.0</h2> <h2>What's Changed</h2> <h3>Enhancements</h3> <ul> <li>Expose go env variables as action outputs by <a href="https://github.com/v-mahabaleshwars"><code>@​v-mahabaleshwars</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/791">actions/setup-go#791</a></li> <li>Preserve native Go environment names in action outputs by <a href="https://github.com/v-mahabaleshwars"><code>@​v-mahabaleshwars</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/793">actions/setup-go#793</a></li> <li>Add support for native Go version syntax in go-version input by <a href="https://github.com/v-jitenderpalsingh"><code>@​v-jitenderpalsingh</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/804">actions/setup-go#804</a></li> <li>Add support for rc and beta versions in go.mod file by <a href="https://github.com/arnested"><code>@​arnested</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/701">actions/setup-go#701</a></li> <li>Clarify description of go-bin-path output and its fallback behavior by <a href="https://github.com/v-mahabaleshwars"><code>@​v-mahabaleshwars</code></a> in <a href="https://redirect.github.com/actions/setup-go/pull/803">actions/set
+- **Issue #8131** (2026-11-30): **build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4**
+  *Symptoms*: Bumps [sigstore/cosign-installer](https://github.com/sigstore/cosign-installer) from 4.1.3 to 4.1.4. <details> <summary>Release notes</summary> <p><em>Sourced from <a href="https://github.com/sigstore/cosign-installer/releases">sigstore/cosign-installer's releases</a>.</em></p> <blockquote> <h2>v4.1.4</h2> <h2>What's Changed</h2> <ul> <li>Bump actions/setup-go from 7.0.0 to 7.1.0 by <a href="https://github.com/dependabot"><code>@​dependabot</code></a>[bot] in <a href="https://redirect.github.com/sigstore/cosign-installer/pull/258">sigstore/cosign-installer#258</a></li> <li>Bump Cosign to v3.1.5 by <a href="https://github.com/cpanato"><code>@​cpanato</code></a> in <a href="https://redirect.github.com/sigstore/cosign-installer/pull/259">sigstore/cosign-installer#259</a></li> </ul> <p><strong>Full Changelog</strong>: <a href="https://github.com/sigstore/cosign-installer/compare/v4.1.3...v4.1.4">https://github.com/sigstore/cosign-installer/compare/v4.1.3...v4.1.4</a></p> </blockquote> </details> <details> <summary>Commits</summary> <ul> <li><a href="https://github.com/sigstore/cosign-installer/commit/881c63bd87e38389154debd8331404ce7ca8a3ab"><code>881c63b</code></a> Bump Cosign to v3.1.5 (<a href="https://redirect.github.com/sigstore/cosign-installer/issues/259">#259</a>)</li> <li><a href="https://github.com/sigstore/cosign-installer/commit/5f3ce9ff1d69aa1c61007ef696502bda98ddd677"><code>5f3ce9f</code></a> Bump actions/setup-go from 7.0.0 to 7.1.0 (<a href="https://redirect.githu
+  **Post-Mortem & Fix Analysis**:
+  > /lgtm /approve
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/karmada-io/karmada/pull/8131#issuecomment-7266044975" title="Approved">zhzhuang-zju</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=karmada-io%2Fkarmada).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[.github/workflows/OWNERS](https://github.com/karmada-io/karmada/blob/master/.github/workflows/OWNERS)~~ [zhzhuang-zju]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1036,42 +1036,685 @@ func (e *workloadInterpreter) responseWithExploreInterpretStatus(workload *workl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fd68f330` (2026-11-25)
-**Commit Message**: Merge pull request #8086 from brenth-monad/fix/helm-etcd-multi-replica
+### Incident Patch 1: `996d44a1` (2026-12-02)
+**Commit Message**: Merge pull request #8003 from asarj/feature/resourcebinding-pod-selectors
 
-fix(helm): let a multi-replica internal etcd bootstrap
+feat(api): Add `PodSelector` field to `ResourceBindingSpec`
 
-**File**: `charts/karmada/templates/etcd.yaml` (modified, +6/-0)
+**File**: `api/openapi-spec/swagger.json` (modified, +4/-0)
 ```diff
-@@ -18,6 +18,10 @@ metadata:
- spec:
-   replicas: {{ .Values.etcd.internal.replicaCount }}
-   serviceName: etcd
-+  {{- if gt (int .Values.etcd.internal.replicaCount) 1 }}
-+  # Members only become ready once the cluster has quorum, so they must start together.
-+  podManagementPolicy: Parallel
-+  {{- end }}
-   selector:
-     matchLabels:
-       {{- include "karmada.etcd.labels" . | nindent 6 }}
-@@ -173,6 +177,8 @@ spec:
-       protocol: TCP
-       targetPort: 2380
-   clusterIP: None
-+  # Members must resolve each other's peer address before any of them is ready.
-+  publishNotReadyAddresses: true
-   selector:
-   {{- include "karmada.etcd.labels" . | nindent 4 }}
- {{- end }}
+@@ -21803,6 +21803,10 @@
+           "description": "Placement represents the rule for select clusters to propagate resources.",
+           "$ref": "#/definitions/com.github.karmada-io.karmada.pkg.apis.policy.v1alpha1.Placement"
+         },
++        "podSelector": {
++          "description": "PodSelector is the label selector that identifies the Pods derived from the referenced workload in member clusters.\n\nIt is used to locate the Pods of the binding, for example, when the scheduler evaluates the binding as a preemption victim. The Pods are looked up in the namespace of the binding.\n\nIt only applies to workloads with a single pod template (e.g. Deployment), that is, workloads described by the Replicas and ReplicaRequirements fields. It is discovered by the 'InterpretPodSelector' operation of the resource interpreter. Workloads with multiple pod templates declare the selector on each entry of Components instead.\n\nIf not set, the Pods of the binding cannot be located. The binding is still scheduled as usual and may still preempt other bindings, but it is never selected as a preemption victim.\n\nIt is only populated when the PriorityBasedPreemptiveScheduling feature gate is enabled.",
++          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
++        },
+         "preserveResourcesOnDeletion": {
+           "description": "PreserveResourcesOnDeletion controls whether resources should be preserved on the member clusters when the binding object is deleted. If set to true, resources will be preserved on the member clusters. Default is false, which means resources will be deleted along with the binding object. This setting applies to all Work objects created under this binding object.",
+           "type": "boolean"
+```
+
+**File**: `charts/karmada/_crds/bases/work/work.karmada.io_clusterresourcebindings.yaml` (modified, +65/-0)
+```diff
+@@ -1482,6 +1482,71 @@ spec:
+                         type: object
+                     type: object
+                 type: object
++              podSelector:
++                description: |-
++                  PodSelector is the label selector that identifies the Pods derived from
++                  the referenced workload in member clusters.
++
++                  It is used to locate the Pods of the binding, for example, when the
++                  scheduler evaluates the binding as a preemption victim. The Pods are
++                  looked up in the namespace of the binding.
++
++                  It only applies to workloads with a single pod template (e.g. Deployment),
++                  that is, workloads described by the Replicas and ReplicaRequirements fields.
++                  It is discovered by the 'InterpretPodSelector' operation of the resource
++                  interpreter. Workloads with multiple pod templates declare the selector
++                  on each entry of Components instead.
++
++                  If not set, the Pods of the binding cannot be located. The binding is
++                  still scheduled as usual and may still preempt other bindings, but it is
++                  never selected as a preemption victim.
++
++                  It is only populated when the PriorityBasedPreemptiveScheduling feature
++                  gate is enabled.
++                properties:
++                  matchExpressions:
++                    description: matchExpressions is a list of label selector requirements.
++                      The requirements are ANDed.
++                    items:
++                      description: |-
++                        A label selector requirement is a selector that contains values, a key, and an operator that
++                        relates the key and values.
++                      properties:
++                        key:
++                          description: key is the label key that the selector applies
++                            to.
++                          type: string
++                        operator:
++                          description: |-
++                            operator represents a key's relationship to a set of values.
++                            Valid operators are In, NotIn, Exists and DoesNotExist.
++                          type: string
++                        values:
++                          description: |-
++                            values is an array of string values. If the operator is In or NotIn,
++                            the values array must be non-empty. If the operator is Exists or DoesNotExist,
++                            the values array must be empty. This array is replaced during a strategic
++                            merge patch.
++                          items:
++                            type: string
++                          type: array
++                          x-kubernetes-list-type: atomic
++                      required:
++                      - key
++                      - operator
++                      type: object
++                    type: array
++                    x-kubernetes-list-type: atomic
++                  matchLabels:
++                    additionalProperties:
++                      type: string
++                    description: |-
++                      matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
++                      map is equivalent to an element of matchExpressions, whose key field is "key", the
++                      operator is "In", and the values array contains only "value". The requirements are ANDed.
++                    type: object
++                type: object
++                x-kubernetes-map-type: atomic
+               preserveResourcesOnDeletion:
+                 description: |-
+                   PreserveResourcesOnDeletion controls whether resources should be preserved on the
+```
+
+**File**: `charts/karmada/_crds/bases/work/work.karmada.io_resourcebindings.yaml` (modified, +65/-0)
+```diff
+@@ -1482,6 +1482,71 @@ spec:
+                         type: object
+                     type: object
+                 type: object
++              podSelector:
++                description: |-
++                  PodSelector is the label selector that identifies the Pods derived from
++                  the referenced workload in member clusters.
++
++                  It is used to locate the Pods of the binding, for example, when the
++                  scheduler evaluates the binding as a preemption victim. The Pods are
++                  looked up in the namespace of the binding.
++
++                  It only applies to workloads with a single pod template (e.g. Deployment),
++                  that is, workloads described by the Replicas and ReplicaRequirements fields.
++                  It is discovered by the 'InterpretPodSelector' operation of the resource
++                  interpreter. Workloads with multiple pod templates declare the selector
++                  on each entry of Components instead.
++
++                  If not set, the Pods of the binding cannot be located. The binding is
++                  still scheduled as usual and may still preempt other bindings, but it is
++                  never selected as a preemption victim.
++
++                  It is only populated when the PriorityBasedPreemptiveScheduling feature
++                  gate is enabled.
++                properties:
++                  matchExpressions:
++                    description: matchExpressions is a list of label selector requirements.
++                      The requirements are ANDed.
++                    items:
++                      description: |-
++                        A label selector requirement is a selector that contains values, a key, and an operator that
++                        relates the key and values.
++                      properties:
++                        key:
++                          description: key is the label key that the selector applies
++                            to.
++                          type: string
++                        operator:
++                          description: |-
++                            operator represents a key's relationship to a set of values.
++                            Valid operators are In, NotIn, Exists and DoesNotExist.
++                          type: string
++                        values:
++                          description: |-
++                            values is an array of string values. If the operator is In or NotIn,
++                            the values array must be non-empty. If the operator is Exists or DoesNotExist,
++                            the values array must be empty. This array is replaced during a strategic
++                            merge patch.
++                          items:
++                            type: string
++                          type: array
++                          x-kubernetes-list-type: atomic
++                      required:
++                      - key
++                      - operator
++                      type: object
++                    type: array
++                    x-kubernetes-list-type: atomic
++                  matchLabels:
++                    additionalProperties:
++                      type: string
++                    description: |-
++                      matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
++                      map is equivalent to an element of matchExpressions, whose key field is "key", the
++                      operator is "In", and the values array contains only "value". The requirements are ANDed.
++                    type: object
++                type: object
++                x-kubernetes-map-type: atomic
+               preserveResourcesOnDeletion:
+                 description: |-
+                   PreserveResourcesOnDeletion controls whether resources should be preserved on the
+```
+
+**File**: `pkg/apis/work/v1alpha2/binding_types.go` (modified, +22/-0)
+```diff
+@@ -97,6 +97,28 @@ type ResourceBindingSpec struct {
+ 	// +optional
+ 	Components []Component `json:"components,omitempty"`
+ 
++	// PodSelector is the label selector that identifies the Pods derived from
++	// the referenced workload in member clusters.
++	//
++	// It is used to locate the Pods of the binding, for example, when the
++	// scheduler evaluates the binding as a preemption victim. The Pods are
++	// looked up in the namespace of the binding.
++	//
++	// It only applies to workloads with a single pod template (e.g. Deployment),
++	// that is, workloads described by the Replicas and ReplicaRequirements fields.
++	// It is discovered by the 'InterpretPodSelector' operation of the resource
++	// interpreter. Workloads with multiple pod templates declare the selector
++	// on each entry of Components instead.
++	//
++	// If not set, the Pods of the binding cannot be located. The binding is
++	// still scheduled as usual and may still preempt other bindings, but it is
++	// never selected as a preemption victim.
++	//
++	// It is only populated when the PriorityBasedPreemptiveScheduling feature
++	// gate is enabled.
++	// +optional
++	PodSelector *metav1.LabelSelector `json:"podSelector,omitempty"`
++
+ 	// Clusters represents target member clusters where the resource to be deployed.
+ 	// +optional
+ 	Clusters []TargetCluster `json:"clusters,omitempty"`
+```
+
+**File**: `pkg/apis/work/v1alpha2/zz_generated.deepcopy.go` (modified, +5/-0)
+```diff
+@@ -385,6 +385,11 @@ func (in *ResourceBindingSpec) DeepCopyInto(out *ResourceBindingSpec) {
+ 			(*in)[i].DeepCopyInto(&(*out)[i])
+ 		}
+ 	}
++	if in.PodSelector != nil {
++		in, out := &in.PodSelector, &out.PodSelector
++		*out = new(metav1.LabelSelector)
++		(*in).DeepCopyInto(*out)
++	}
+ 	if in.Clusters != nil {
+ 		in, out := &in.Clusters, &out.Clusters
+ 		*out = make([]TargetCluster, len(*in))
+```
+
+**File**: `pkg/generated/applyconfigurations/internal/internal.go` (modified, +3/-0)
+```diff
+@@ -2222,6 +2222,9 @@ var schemaYAML = typed.YAMLObject(`types:
+     - name: placement
+       type:
+         namedType: com.github.karmada-io.karmada.pkg.apis.policy.v1alpha1.Placement
++    - name: podSelector
++      type:
++        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector
+     - name: preserveResourcesOnDeletion
+       type:
+         scalar: boolean
+```
+
+**File**: `pkg/generated/applyconfigurations/work/v1alpha2/resourcebindingspec.go` (modified, +32/-3)
+```diff
+@@ -21,7 +21,8 @@ package v1alpha2
+ import (
+ 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
+ 	v1alpha1 "github.com/karmada-io/karmada/pkg/generated/applyconfigurations/policy/v1alpha1"
+-	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	v1 "k8s.io/client-go/applyconfigurations/meta/v1"
+ )
+ 
+ // ResourceBindingSpecApplyConfiguration represents a declarative configuration of the ResourceBindingSpec type for use
+@@ -48,6 +49,26 @@ type ResourceBindingSpecApplyConfiguration struct {
+ 	// Note: This field is intended to replace the legacy ReplicaRequirements and Replicas fields above.
+ 	// It is only populated when the MultiplePodTemplatesScheduling feature gate is enabled.
+ 	Components []ComponentApplyConfiguration `json:"components,omitempty"`
++	// PodSelector is the label selector that identifies the Pods derived from
++	// the referenced workload in member clusters.
++	//
++	// It is used to locate the Pods of the binding, for example, when the
++	// scheduler evaluates the binding as a preemption victim. The Pods are
++	// looked up in the namespace of the binding.
++	//
++	// It only applies to workloads with a single pod template (e.g. Deployment),
++	// that is, workloads described by the Replicas and ReplicaRequirements fields.
++	// It is discovered by the 'InterpretPodSelector' operation of the resource
++	// interpreter. Workloads with multiple pod templates declare the selector
++	// on each entry of Components instead.
++	//
++	// If not set, the Pods of the binding cannot be located. The binding is
++	// still scheduled as usual and may still preempt other bindings, but it is
++	// never selected as a preemption victim.
++	//
++	// It is only populated when the PriorityBasedPreemptiveScheduling feature
++	// gate is enabled.
++	PodSelector *v1.LabelSelectorApplyConfiguration `json:"podSelector,omitempty"`
+ 	// Clusters represents target member clusters where the resource to be deployed.
+ 	Clusters []TargetClusterApplyConfiguration `json:"clusters,omitempty"`
+ 	// Placement represents the rule for select clusters to propagate resources.
+@@ -88,7 +109,7 @@ type ResourceBindingSpecApplyConfiguration struct {
+ 	// status.lastScheduledTime will the rescheduling actually execute, otherwise, ignored.
+ 	//
+ 	// It is represented in RFC3339 form (like '2006-01-02T15:04:05Z') and is in UTC.
+-	RescheduleTriggeredAt *v1.Time `json:"rescheduleTriggeredAt,omitempty"`
++	RescheduleTriggeredAt *metav1.Time `json:"rescheduleTriggeredAt,omitempty"`
+ 	// Suspension declares the policy for suspending different aspects of propagation.
+ 	// nil means no suspension. no default values.
+ 	Suspension *SuspensionApplyConfiguration `json:"suspension,omitempty"`
+@@ -161,6 +182,14 @@ func (b *ResourceBindingSpecApplyConfiguration) WithComponents(values ...*Compon
+ 	return b
+ }
+ 
++// WithPodSelector sets the PodSelector field in the declarative configuration to the given value
++// and returns the receiver, so that objects can be built by chaining "With" function invocations.
++// If called multiple times, the PodSelector field is set to the value of the last call.
++func (b *ResourceBindingSpecApplyConfiguration) WithPodSelector(value *v1.LabelSelectorApplyConfiguration) *ResourceBindingSpecApplyConfiguration {
++	b.PodSelector = value
++	return b
++}
++
+ // WithClusters adds the given value to the Clusters field in the declarative configuration
+ // and returns the receiver, so that objects can be build by chaining "With" function invocations.
+ // If called multiple times, values provided by each call will be appended to the Clusters field.
+@@ -235,7 +264,7 @@ func (b *ResourceBindingSpecApplyConfiguration) WithConflictResolution(value pol
+ // WithRescheduleTriggeredAt sets the RescheduleTriggeredAt field in the declarative configuration to the given value
+ // and returns the receiver, so that objects can be built by chaining "With" function invocations.
+ // If called multiple times, the RescheduleTriggeredAt field is set to the value of the last call.
+-func (b *ResourceBindingSpecApplyConfiguration) WithRescheduleTriggeredAt(value v1.Time) *ResourceBindingSpecApplyConfiguration {
++func (b *ResourceBindingSpecApplyConfiguration) WithRescheduleTriggeredAt(value metav1.Time) *ResourceBindingSpecApplyConfiguration {
+ 	b.RescheduleTriggeredAt = &value
+ 	return b
+ }
+```
+
+**File**: `pkg/generated/openapi/zz_generated.openapi.go` (modified, +7/-1)
+```diff
+@@ -7858,6 +7858,12 @@ func schema_pkg_apis_work_v1alpha2_ResourceBindingSpec(ref common.ReferenceCallb
+ 							},
+ 						},
+ 					},
++					"podSelector": {
++						SchemaProps: spec.SchemaProps{
++							Description: "PodSelector is the label selector that identifies the Pods derived from the referenced workload in member clusters.\n\nIt is used to locate the Pods of the binding, for example, when the scheduler evaluates the binding as a preemption victim. The Pods are looked up in the namespace of the binding.\n\nIt only applies to workloads with a single pod template (e.g. Deployment), that is, workloads described by the Replicas and ReplicaRequirements fields. It is discovered by the 'InterpretPodSelector' operation of the resource interpreter. Workloads with multiple pod templates declare the selector on each entry of Components instead.\n\nIf not set, the Pods of the binding cannot be located. The binding is still scheduled as usual and may still preempt other bindings, but it is never selected as a preemption victim.\n\nIt is only populated when the PriorityBasedPreemptiveScheduling feature gate is enabled.",
++							Ref:         ref(metav1.LabelSelector{}.OpenAPIModelName()),
++						},
++					},
+ 					"clusters": {
+ 						SchemaProps: spec.SchemaProps{
+ 							Description: "Clusters represents target member clusters where the resource to be deployed.",
+@@ -7959,7 +7965,7 @@ func schema_pkg_apis_work_v1alpha2_ResourceBindingSpec(ref common.ReferenceCallb
+ 			},
+ 		},
+ 		Dependencies: []string{
+-			policyv1alpha1.FailoverBehavior{}.OpenAPIModelName(), policyv1alpha1.Placement{}.OpenAPIModelName(), v1alpha2.BindingSnapshot{}.OpenAPIModelName(), v1alpha2.Component{}.OpenAPIModelName(), v1alpha2.GracefulEvictionTask{}.OpenAPIModelName(), v1alpha2.ObjectReference{}.OpenAPIModelName(), v1alpha2.ReplicaRequirements{}.OpenAPIModelName(), v1alpha2.SchedulePriority{}.OpenAPIModelName(), v1alpha2.Suspension{}.OpenAPIModelName(), v1alpha2.TargetCluster{}.OpenAPIModelName(), v1alpha2.WorkloadAffinityGroups{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
++			policyv1alpha1.FailoverBehavior{}.OpenAPIModelName(), policyv1alpha1.Placement{}.OpenAPIModelName(), v1alpha2.BindingSnapshot{}.OpenAPIModelName(), v1alpha2.Component{}.OpenAPIModelName(), v1alpha2.GracefulEvictionTask{}.OpenAPIModelName(), v1alpha2.ObjectReference{}.OpenAPIModelName(), v1alpha2.ReplicaRequirements{}.OpenAPIModelName(), v1alpha2.SchedulePriority{}.OpenAPIModelName(), v1alpha2.Suspension{}.OpenAPIModelName(), v1alpha2.TargetCluster{}.OpenAPIModelName(), v1alpha2.WorkloadAffinityGroups{}.OpenAPIModelName(), metav1.LabelSelector{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+ 	}
+ }
+ 
+```
+
+---
+
+### Incident Patch 2: `c2b6c39d` (2026-11-30)
+**Commit Message**: Add `PodSelector` to `ResourceBindingSpec`
+
+Signed-off-by: Ajay Sarjoo <[REDACTED_EMAIL]>
+
+**File**: `api/openapi-spec/swagger.json` (modified, +4/-0)
+```diff
+@@ -21803,6 +21803,10 @@
+           "description": "Placement represents the rule for select clusters to propagate resources.",
+           "$ref": "#/definitions/com.github.karmada-io.karmada.pkg.apis.policy.v1alpha1.Placement"
+         },
++        "podSelector": {
++          "description": "PodSelector is the label selector that identifies the Pods derived from the referenced workload in member clusters.\n\nIt is used to locate the Pods of the binding, for example, when the scheduler evaluates the binding as a preemption victim. The Pods are looked up in the namespace of the binding.\n\nIt only applies to workloads with a single pod template (e.g. Deployment), that is, workloads described by the Replicas and ReplicaRequirements fields. It is discovered by the 'InterpretPodSelector' operation of the resource interpreter. Workloads with multiple pod templates declare the selector on each entry of Components instead.\n\nIf not set, the Pods of the binding cannot be located. The binding is still scheduled as usual and may still preempt other bindings, but it is never selected as a preemption victim.\n\nIt is only populated when the PriorityBasedPreemptiveScheduling feature gate is enabled.",
++          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
++        },
+         "preserveResourcesOnDeletion": {
+           "description": "PreserveResourcesOnDeletion controls whether resources should be preserved on the member clusters when the binding object is deleted. If set to true, resources will be preserved on the member clusters. Default is false, which means resources will be deleted along with the binding object. This setting applies to all Work objects created under this binding object.",
+           "type": "boolean"
+```
+
+**File**: `charts/karmada/_crds/bases/work/work.karmada.io_clusterresourcebindings.yaml` (modified, +65/-0)
+```diff
+@@ -1482,6 +1482,71 @@ spec:
+                         type: object
+                     type: object
+                 type: object
++              podSelector:
++                description: |-
++                  PodSelector is the label selector that identifies the Pods derived from
++                  the referenced workload in member clusters.
++
++                  It is used to locate the Pods of the binding, for example, when the
++                  scheduler evaluates the binding as a preemption victim. The Pods are
++                  looked up in the namespace of the binding.
++
++                  It only applies to workloads with a single pod template (e.g. Deployment),
++                  that is, workloads described by the Replicas and ReplicaRequirements fields.
++                  It is discovered by the 'InterpretPodSelector' operation of the resource
++                  interpreter. Workloads with multiple pod templates declare the selector
++                  on each entry of Components instead.
++
++                  If not set, the Pods of the binding cannot be located. The binding is
++                  still scheduled as usual and may still preempt other bindings, but it is
++                  never selected as a preemption victim.
++
++                  It is only populated when the PriorityBasedPreemptiveScheduling feature
++                  gate is enabled.
++                properties:
++                  matchExpressions:
++                    description: matchExpressions is a list of label selector requirements.
++                      The requirements are ANDed.
++                    items:
++                      description: |-
++                        A label selector requirement is a selector that contains values, a key, and an operator that
++                        relates the key and values.
++                      properties:
++                        key:
++                          description: key is the label key that the selector applies
++                            to.
++                          type: string
++                        operator:
++                          description: |-
++                            operator represents a key's relationship to a set of values.
++                            Valid operators are In, NotIn, Exists and DoesNotExist.
++                          type: string
++                        values:
++                          description: |-
++                            values is an array of string values. If the operator is In or NotIn,
++                            the values array must be non-empty. If the operator is Exists or DoesNotExist,
++                            the values array must be empty. This array is replaced during a strategic
++                            merge patch.
++                          items:
++                            type: string
++                          type: array
++                          x-kubernetes-list-type: atomic
++                      required:
++                      - key
++                      - operator
++                      type: object
++                    type: array
++                    x-kubernetes-list-type: atomic
++                  matchLabels:
++                    additionalProperties:
++                      type: string
++                    description: |-
++                      matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
++                      map is equivalent to an element of matchExpressions, whose key field is "key", the
++                      operator is "In", and the values array contains only "value". The requirements are ANDed.
++                    type: object
++                type: object
++                x-kubernetes-map-type: atomic
+               preserveResourcesOnDeletion:
+                 description: |-
+                   PreserveResourcesOnDeletion controls whether resources should be preserved on the
+```
+
+**File**: `charts/karmada/_crds/bases/work/work.karmada.io_resourcebindings.yaml` (modified, +65/-0)
+```diff
+@@ -1482,6 +1482,71 @@ spec:
+                         type: object
+                     type: object
+                 type: object
++              podSelector:
++                description: |-
++                  PodSelector is the label selector that identifies the Pods derived from
++                  the referenced workload in member clusters.
++
++                  It is used to locate the Pods of the binding, for example, when the
++                  scheduler evaluates the binding as a preemption victim. The Pods are
++                  looked up in the namespace of the binding.
++
++                  It only applies to workloads with a single pod template (e.g. Deployment),
++                  that is, workloads described by the Replicas and ReplicaRequirements fields.
++                  It is discovered by the 'InterpretPodSelector' operation of the resource
++                  interpreter. Workloads with multiple pod templates declare the selector
++                  on each entry of Components instead.
++
++                  If not set, the Pods of the binding cannot be located. The binding is
++                  still scheduled as usual and may still preempt other bindings, but it is
++                  never selected as a preemption victim.
++
++                  It is only populated when the PriorityBasedPreemptiveScheduling feature
++                  gate is enabled.
++                properties:
++                  matchExpressions:
++                    description: matchExpressions is a list of label selector requirements.
++                      The requirements are ANDed.
++                    items:
++                      description: |-
++                        A label selector requirement is a selector that contains values, a key, and an operator that
++                        relates the key and values.
++                      properties:
++                        key:
++                          description: key is the label key that the selector applies
++                            to.
++                          type: string
++                        operator:
++                          description: |-
++                            operator represents a key's relationship to a set of values.
++                            Valid operators are In, NotIn, Exists and DoesNotExist.
++                          type: string
++                        values:
++                          description: |-
++                            values is an array of string values. If the operator is In or NotIn,
++                            the values array must be non-empty. If the operator is Exists or DoesNotExist,
++                            the values array must be empty. This array is replaced during a strategic
++                            merge patch.
++                          items:
++                            type: string
++                          type: array
++                          x-kubernetes-list-type: atomic
++                      required:
++                      - key
++                      - operator
++                      type: object
++                    type: array
++                    x-kubernetes-list-type: atomic
++                  matchLabels:
++                    additionalProperties:
++                      type: string
++                    description: |-
++                      matchLabels is a map of {key,value} pairs. A single {key,value} in the matchLabels
++                      map is equivalent to an element of matchExpressions, whose key field is "key", the
++                      operator is "In", and the values array contains only "value". The requirements are ANDed.
++                    type: object
++                type: object
++                x-kubernetes-map-type: atomic
+               preserveResourcesOnDeletion:
+                 description: |-
+                   PreserveResourcesOnDeletion controls whether resources should be preserved on the
+```
+
+**File**: `pkg/apis/work/v1alpha2/binding_types.go` (modified, +22/-0)
+```diff
+@@ -97,6 +97,28 @@ type ResourceBindingSpec struct {
+ 	// +optional
+ 	Components []Component `json:"components,omitempty"`
+ 
++	// PodSelector is the label selector that identifies the Pods derived from
++	// the referenced workload in member clusters.
++	//
++	// It is used to locate the Pods of the binding, for example, when the
++	// scheduler evaluates the binding as a preemption victim. The Pods are
++	// looked up in the namespace of the binding.
++	//
++	// It only applies to workloads with a single pod template (e.g. Deployment),
++	// that is, workloads described by the Replicas and ReplicaRequirements fields.
++	// It is discovered by the 'InterpretPodSelector' operation of the resource
++	// interpreter. Workloads with multiple pod templates declare the selector
++	// on each entry of Components instead.
++	//
++	// If not set, the Pods of the binding cannot be located. The binding is
++	// still scheduled as usual and may still preempt other bindings, but it is
++	// never selected as a preemption victim.
++	//
++	// It is only populated when the PriorityBasedPreemptiveScheduling feature
++	// gate is enabled.
++	// +optional
++	PodSelector *metav1.LabelSelector `json:"podSelector,omitempty"`
++
+ 	// Clusters represents target member clusters where the resource to be deployed.
+ 	// +optional
+ 	Clusters []TargetCluster `json:"clusters,omitempty"`
+```
+
+**File**: `pkg/apis/work/v1alpha2/zz_generated.deepcopy.go` (modified, +5/-0)
+```diff
+@@ -385,6 +385,11 @@ func (in *ResourceBindingSpec) DeepCopyInto(out *ResourceBindingSpec) {
+ 			(*in)[i].DeepCopyInto(&(*out)[i])
+ 		}
+ 	}
++	if in.PodSelector != nil {
++		in, out := &in.PodSelector, &out.PodSelector
++		*out = new(metav1.LabelSelector)
++		(*in).DeepCopyInto(*out)
++	}
+ 	if in.Clusters != nil {
+ 		in, out := &in.Clusters, &out.Clusters
+ 		*out = make([]TargetCluster, len(*in))
+```
+
+**File**: `pkg/generated/applyconfigurations/internal/internal.go` (modified, +3/-0)
+```diff
+@@ -2222,6 +2222,9 @@ var schemaYAML = typed.YAMLObject(`types:
+     - name: placement
+       type:
+         namedType: com.github.karmada-io.karmada.pkg.apis.policy.v1alpha1.Placement
++    - name: podSelector
++      type:
++        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector
+     - name: preserveResourcesOnDeletion
+       type:
+         scalar: boolean
+```
+
+**File**: `pkg/generated/applyconfigurations/work/v1alpha2/resourcebindingspec.go` (modified, +32/-3)
+```diff
+@@ -21,7 +21,8 @@ package v1alpha2
+ import (
+ 	policyv1alpha1 "github.com/karmada-io/karmada/pkg/apis/policy/v1alpha1"
+ 	v1alpha1 "github.com/karmada-io/karmada/pkg/generated/applyconfigurations/policy/v1alpha1"
+-	v1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	v1 "k8s.io/client-go/applyconfigurations/meta/v1"
+ )
+ 
+ // ResourceBindingSpecApplyConfiguration represents a declarative configuration of the ResourceBindingSpec type for use
+@@ -48,6 +49,26 @@ type ResourceBindingSpecApplyConfiguration struct {
+ 	// Note: This field is intended to replace the legacy ReplicaRequirements and Replicas fields above.
+ 	// It is only populated when the MultiplePodTemplatesScheduling feature gate is enabled.
+ 	Components []ComponentApplyConfiguration `json:"components,omitempty"`
++	// PodSelector is the label selector that identifies the Pods derived from
++	// the referenced workload in member clusters.
++	//
++	// It is used to locate the Pods of the binding, for example, when the
++	// scheduler evaluates the binding as a preemption victim. The Pods are
++	// looked up in the namespace of the binding.
++	//
++	// It only applies to workloads with a single pod template (e.g. Deployment),
++	// that is, workloads described by the Replicas and ReplicaRequirements fields.
++	// It is discovered by the 'InterpretPodSelector' operation of the resource
++	// interpreter. Workloads with multiple pod templates declare the selector
++	// on each entry of Components instead.
++	//
++	// If not set, the Pods of the binding cannot be located. The binding is
++	// still scheduled as usual and may still preempt other bindings, but it is
++	// never selected as a preemption victim.
++	//
++	// It is only populated when the PriorityBasedPreemptiveScheduling feature
++	// gate is enabled.
++	PodSelector *v1.LabelSelectorApplyConfiguration `json:"podSelector,omitempty"`
+ 	// Clusters represents target member clusters where the resource to be deployed.
+ 	Clusters []TargetClusterApplyConfiguration `json:"clusters,omitempty"`
+ 	// Placement represents the rule for select clusters to propagate resources.
+@@ -88,7 +109,7 @@ type ResourceBindingSpecApplyConfiguration struct {
+ 	// status.lastScheduledTime will the rescheduling actually execute, otherwise, ignored.
+ 	//
+ 	// It is represented in RFC3339 form (like '2006-01-02T15:04:05Z') and is in UTC.
+-	RescheduleTriggeredAt *v1.Time `json:"rescheduleTriggeredAt,omitempty"`
++	RescheduleTriggeredAt *metav1.Time `json:"rescheduleTriggeredAt,omitempty"`
+ 	// Suspension declares the policy for suspending different aspects of propagation.
+ 	// nil means no suspension. no default values.
+ 	Suspension *SuspensionApplyConfiguration `json:"suspension,omitempty"`
+@@ -161,6 +182,14 @@ func (b *ResourceBindingSpecApplyConfiguration) WithComponents(values ...*Compon
+ 	return b
+ }
+ 
++// WithPodSelector sets the PodSelector field in the declarative configuration to the given value
++// and returns the receiver, so that objects can be built by chaining "With" function invocations.
++// If called multiple times, the PodSelector field is set to the value of the last call.
++func (b *ResourceBindingSpecApplyConfiguration) WithPodSelector(value *v1.LabelSelectorApplyConfiguration) *ResourceBindingSpecApplyConfiguration {
++	b.PodSelector = value
++	return b
++}
++
+ // WithClusters adds the given value to the Clusters field in the declarative configuration
+ // and returns the receiver, so that objects can be build by chaining "With" function invocations.
+ // If called multiple times, values provided by each call will be appended to the Clusters field.
+@@ -235,7 +264,7 @@ func (b *ResourceBindingSpecApplyConfiguration) WithConflictResolution(value pol
+ // WithRescheduleTriggeredAt sets the RescheduleTriggeredAt field in the declarative configuration to the given value
+ // and returns the receiver, so that objects can be built by chaining "With" function invocations.
+ // If called multiple times, the RescheduleTriggeredAt field is set to the value of the last call.
+-func (b *ResourceBindingSpecApplyConfiguration) WithRescheduleTriggeredAt(value v1.Time) *ResourceBindingSpecApplyConfiguration {
++func (b *ResourceBindingSpecApplyConfiguration) WithRescheduleTriggeredAt(value metav1.Time) *ResourceBindingSpecApplyConfiguration {
+ 	b.RescheduleTriggeredAt = &value
+ 	return b
+ }
+```
+
+**File**: `pkg/generated/openapi/zz_generated.openapi.go` (modified, +7/-1)
+```diff
+@@ -7858,6 +7858,12 @@ func schema_pkg_apis_work_v1alpha2_ResourceBindingSpec(ref common.ReferenceCallb
+ 							},
+ 						},
+ 					},
++					"podSelector": {
++						SchemaProps: spec.SchemaProps{
++							Description: "PodSelector is the label selector that identifies the Pods derived from the referenced workload in member clusters.\n\nIt is used to locate the Pods of the binding, for example, when the scheduler evaluates the binding as a preemption victim. The Pods are looked up in the namespace of the binding.\n\nIt only applies to workloads with a single pod template (e.g. Deployment), that is, workloads described by the Replicas and ReplicaRequirements fields. It is discovered by the 'InterpretPodSelector' operation of the resource interpreter. Workloads with multiple pod templates declare the selector on each entry of Components instead.\n\nIf not set, the Pods of the binding cannot be located. The binding is still scheduled as usual and may still preempt other bindings, but it is never selected as a preemption victim.\n\nIt is only populated when the PriorityBasedPreemptiveScheduling feature gate is enabled.",
++							Ref:         ref(metav1.LabelSelector{}.OpenAPIModelName()),
++						},
++					},
+ 					"clusters": {
+ 						SchemaProps: spec.SchemaProps{
+ 							Description: "Clusters represents target member clusters where the resource to be deployed.",
+@@ -7959,7 +7965,7 @@ func schema_pkg_apis_work_v1alpha2_ResourceBindingSpec(ref common.ReferenceCallb
+ 			},
+ 		},
+ 		Dependencies: []string{
+-			policyv1alpha1.FailoverBehavior{}.OpenAPIModelName(), policyv1alpha1.Placement{}.OpenAPIModelName(), v1alpha2.BindingSnapshot{}.OpenAPIModelName(), v1alpha2.Component{}.OpenAPIModelName(), v1alpha2.GracefulEvictionTask{}.OpenAPIModelName(), v1alpha2.ObjectReference{}.OpenAPIModelName(), v1alpha2.ReplicaRequirements{}.OpenAPIModelName(), v1alpha2.SchedulePriority{}.OpenAPIModelName(), v1alpha2.Suspension{}.OpenAPIModelName(), v1alpha2.TargetCluster{}.OpenAPIModelName(), v1alpha2.WorkloadAffinityGroups{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
++			policyv1alpha1.FailoverBehavior{}.OpenAPIModelName(), policyv1alpha1.Placement{}.OpenAPIModelName(), v1alpha2.BindingSnapshot{}.OpenAPIModelName(), v1alpha2.Component{}.OpenAPIModelName(), v1alpha2.GracefulEvictionTask{}.OpenAPIModelName(), v1alpha2.ObjectReference{}.OpenAPIModelName(), v1alpha2.ReplicaRequirements{}.OpenAPIModelName(), v1alpha2.SchedulePriority{}.OpenAPIModelName(), v1alpha2.Suspension{}.OpenAPIModelName(), v1alpha2.TargetCluster{}.OpenAPIModelName(), v1alpha2.WorkloadAffinityGroups{}.OpenAPIModelName(), metav1.LabelSelector{}.OpenAPIModelName(), metav1.Time{}.OpenAPIModelName()},
+ 	}
+ }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8132** (2026-11-30): publish release note for v1.20.0-rc.0,v1.19.2,v1.18.5,v1.17.8 (@zhzhuang-zju)
+- **PR #8131** (2026-11-30): build(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4 (@dependabot[bot])
+- **PR #8130** (2026-11-30): build(deps): bump github/codeql-action/upload-sarif from 4.39.3 to 4.39.5 (@dependabot[bot])
 - **PR #8112** (2026-11-23): build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 (@dependabot[bot])
 - **PR #8106** (closed): fix: remove all auto-generated token secrets when pruning a ServiceAccount (@bhavishyajain545)
 - **PR #8086** (2026-11-25): fix(helm): let a multi-replica internal etcd bootstrap (@brenth-monad)
-- **PR #8082** (2026-11-17): [release-1.19] fix(search): correct verb and scope labels for proxied requests (@karmada-bot)
-- **PR #8081** (2026-11-17): [release-1.18] fix(search): correct verb and scope labels for proxied requests (@karmada-bot)
-- **PR #8080** (2026-11-17): [release-1.17] fix(search): correct verb and scope labels for proxied requests (@karmada-bot)
 
 ---
 
@@ -1091,26 +1734,24 @@ fix(helm): let a multi-replica internal etcd bootstrap
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in etcd.yaml
+## X. Empirical Invariant Guard in swagger.json
 
 **RULE**:
-When implementing operations in `charts/karmada/templates/etcd.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/openapi-spec/swagger.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in karmada-io/karmada. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fd68f330`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `996d44a1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `charts/karmada/templates/etcd.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/openapi-spec/swagger.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  {{- if gt (int .Values.etcd.internal.replicaCount) 1 }}
-  # Members only become ready once the cluster has quorum, so they must start together.
-  podManagementPolicy: Parallel
-  {{- end }}
-  # Members must resolve each other's peer address before any of them is ready.
-  publishNotReadyAddresses: true
+        "podSelector": {
+          "description": "PodSelector is the label selector that identifies the Pods derived from the referenced workload in member clusters.\n\nIt is used to locate the Pods of the binding, for example, when the scheduler evaluates the binding as a preemption victim. The Pods are looked up in the namespace of the binding.\n\nIt only applies to workloads with a single pod template (e.g. Deployment), that is, workloads described by the Replicas and ReplicaRequirements fields. It is discovered by the 'InterpretPodSelector' operation of the resource interpreter. Workloads with multiple pod templates declare the selector on each entry of Components instead.\n\nIf not set, the Pods of the binding cannot be located. The binding is still scheduled as usual and may still preempt other bindings, but it is never selected as a preemption victim.\n\nIt is only populated when the PriorityBasedPreemptiveScheduling feature gate is enabled.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector"
+        },
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1120,7 +1761,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fd68f330` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `996d44a1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

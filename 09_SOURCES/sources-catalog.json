@@ -1655,8 +1655,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
     "license": "Open-Source",
-    "contentHash": "e3643760a3e73a9bb36af57ac7ed4598c8b506e8a3082427bce4f2c843534959",
-    "lastHarvestedAt": "2026-12-01T01:23:13.046Z",
+    "contentHash": "a2c170beb7b3980d95ecd168a6e71038811db9bcf73fca7bfd0e88d2222030a4",
+    "lastHarvestedAt": "2026-12-02T11:03:05.563Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf"
   },
   "hf-nvidia-qwen3.8-flash-next-fp4-local": {
@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "ee38cb6e",
+    "sourceVersion": "996d44a1",
     "license": "Apache-2.0",
-    "contentHash": "f2427888cccf2e9279f6d6b6bd7765b2779a23fb49f55f913dff9538f5b9a213",
-    "lastHarvestedAt": "2026-12-01T01:32:34.427Z",
+    "contentHash": "53e6615524d2a8440c39271e172e58c11175c40a8357c7b6c9dd5832fdd8c507",
+    "lastHarvestedAt": "2026-12-02T11:01:31.363Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {

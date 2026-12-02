@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T10:51:46.313Z",
+  "last_updated": "2026-12-02T11:03:05.571Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2616,14 +2616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
-      "content_hash": "e3643760a3e73a9bb36af57ac7ed4598c8b506e8a3082427bce4f2c843534959",
-      "verified_at": "2026-12-01T01:23:13.054Z",
+      "content_hash": "a2c170beb7b3980d95ecd168a6e71038811db9bcf73fca7bfd0e88d2222030a4",
+      "verified_at": "2026-12-02T11:03:05.571Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T01:23:13.054Z"
+      "last_updated": "2026-12-02T11:03:05.571Z"
     },
     "nvidia/Qwen3.8-Flash-Next-FP4-Local": {
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
@@ -4341,14 +4341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karmada-io-karmada",
-      "content_hash": "f2427888cccf2e9279f6d6b6bd7765b2779a23fb49f55f913dff9538f5b9a213",
-      "verified_at": "2026-12-01T01:32:34.438Z",
+      "content_hash": "53e6615524d2a8440c39271e172e58c11175c40a8357c7b6c9dd5832fdd8c507",
+      "verified_at": "2026-12-02T11:01:31.372Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T01:32:34.438Z"
+      "last_updated": "2026-12-02T11:01:31.372Z"
     },
     "milvus-io/bootcamp": {
       "repository": "milvus-io/bootcamp",

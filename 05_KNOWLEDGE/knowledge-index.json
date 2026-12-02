@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T10:52:00.222Z",
+  "last_updated": "2026-12-02T11:03:13.750Z",
   "total_verified_learnings": 9186,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29006,
+  "total_items": 29012,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231701,9 +231701,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "4bb8ff77a927dc5c45783935e460ed691469cb52b92fd5679f6f597b4988a52b",
+      "content_hash": "733d047b7e59a550869d7a4f555d8478cc96d5b00f6adb8c44243730e5b21012",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T07:45:32.128Z"
+      "persisted_at": "2026-12-02T11:03:13.543Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231713,9 +231713,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "00914d29b006f4878043a665ead95f372e8c94803851818bc39a5708f73230c8",
+      "content_hash": "f49c197bd6da1be0c617ea97fcee26d9d78d0ad8fb5effb570968657a879271c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:45:32.344Z"
+      "persisted_at": "2026-12-02T11:03:13.750Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -249295,7 +249295,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
-      "content_hash": "e3643760a3e73a9bb36af57ac7ed4598c8b506e8a3082427bce4f2c843534959",
+      "content_hash": "a2c170beb7b3980d95ecd168a6e71038811db9bcf73fca7bfd0e88d2222030a4",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md",
       "promoted_rules": [
@@ -249308,6 +249308,16 @@
           "number": 8577,
           "title": "High-Precision Shared Multi-Modal Projection Weight Isolation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11763,
+          "title": "Multimodal Projection Decoupling Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11764,
+          "title": "Immutable Chat Template Branching Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249315,7 +249325,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T01:23:12.740Z",
+      "verified_at": "2026-12-02T11:03:05.286Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249360,9 +249370,9 @@
       "title": "Technical Construction Intelligence: openbmb/MiniCPM-V-4.7-35B-A3B-gguf Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
-      "content_hash": "7675aa32c31db486a2e022e7db73f4c38b16eadd5768f1143035ce900efc789c",
+      "content_hash": "c6b495ac63645f3738d5a8ebf446d2bb92a3d145945468899410df7f65ea84ab",
       "domain_letter": "H",
-      "persisted_at": "2026-11-15T04:19:24.939Z"
+      "persisted_at": "2026-12-02T11:03:06.062Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-openbmb-minicpm-v-4-7-35b-a3b-gguf": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-openbmb-minicpm-v-4-7-35b-a3b-gguf",
@@ -249372,9 +249382,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
-      "content_hash": "37110cd4dd259600814e34c6cf4d43be18073fea9da60410542c9707cabe3922",
+      "content_hash": "75c9d0f13145736584f451de05bb27f764b36e8e08a59bf3f4f93cfc498aea39",
       "domain_letter": "H",
-      "persisted_at": "2026-11-15T04:19:25.066Z"
+      "persisted_at": "2026-12-02T11:03:06.278Z"
     },
     "agent_contract-agent-contract-openbmb-minicpm-v-4-7-35b-a3b-gguf-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-openbmb-minicpm-v-4-7-35b-a3b-gguf-autonomous-specialist-persona",
@@ -249396,9 +249406,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
       "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
-      "content_hash": "fe181f07778377d6e50a29f8e2f869ba24abd9d4cb96e63eba7f42ec2ee06070",
+      "content_hash": "1317395bed878a1c33c1ab9549ca0770f060fb612240d2a190c64a6ef99f5128",
       "domain_letter": "K",
-      "persisted_at": "2026-11-15T04:19:25.304Z"
+      "persisted_at": "2026-12-02T11:03:06.464Z"
     },
     "candidate_directive-zgx-a-sent-pick-is-cleared-by-what-it-holds-not-by-table-identity": {
       "item_id": "candidate_directive-zgx-a-sent-pick-is-cleared-by-what-it-holds-not-by-table-identity",
@@ -249468,9 +249478,9 @@
       "title": "Technical Construction Intelligence: hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "9aaaeaf1469fe43cb87bb7eb0784d34d610e03819d0c6ab238938f6864e00d76",
+      "content_hash": "31f4c4ac0e6ef073557c1101191f97f4d3d9879a5f3324df32f94fc7c5a2013e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-15T04:19:29.404Z"
+      "persisted_at": "2026-12-02T11:03:10.352Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-openbmb-minicpm-v-4-7-35b-a3b-gg": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hf-openbmb-minicpm-v-4-7-35b-a3b-gg",
@@ -249480,9 +249490,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "422d0bb3b1039f0f9cc4ad13acd1103f44fe60742317d462807bff64e83afa9c",
+      "content_hash": "f2f26250da6cadcfdea361a652a89fadeb93c4ef62b9c525dc10534e64de9c0d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-15T04:19:29.533Z"
+      "persisted_at": "2026-12-02T11:03:10.558Z"
     },
     "agent_contract-agent-contract-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-learnings-autonomous-specia": {
       "item_id": "agent_contract-agent-contract-hf-openbmb-minicpm-v-4-7-35b-a3b-gguf-learnings-autonomous-specia",
@@ -249504,9 +249514,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
       "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "60db8ff456630d3077e6a573ba5cff0a02ef96bd119240898b80c3d3301fdfcd",
+      "content_hash": "d759afcb12e97fb702b22e20c49889c5116e5629118a958a59cf2e54d65ecb8b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-15T04:19:29.771Z"
+      "persisted_at": "2026-12-02T11:03:10.741Z"
     },
     "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local": {
       "learning_id": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
@@ -272622,8 +272632,8 @@
       "slug": "karmada-io-karmada",
       "platform": "github",
       "source_url": "https://github.com/karmada-io/karmada",
-      "source_version": "ee38cb6e",
-      "content_hash": "f2427888cccf2e9279f6d6b6bd7765b2779a23fb49f55f913dff9538f5b9a213",
+      "source_version": "996d44a1",
+      "content_hash": "53e6615524d2a8440c39271e172e58c11175c40a8357c7b6c9dd5832fdd8c507",
       "dossier_path": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/karmada-io-karmada-learnings.md",
       "promoted_rules": [
@@ -272666,6 +272676,11 @@
           "number": 11480,
           "title": "Empirical Invariant Guard in CHANGELOG-1.17.md",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11762,
+          "title": "Empirical Invariant Guard in swagger.json",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -272673,7 +272688,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T01:32:34.146Z",
+      "verified_at": "2026-12-02T11:01:31.081Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -272727,10 +272742,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/karmada-io-karmada-agent-contract-karmada-io-karmada-autonomous-specialist-perso.md",
       "title": "Agent Contract: karmada-io/karmada Autonomous Specialist Persona",
       "repository": "karmada-io/karmada",
-      "source_version": "ee38cb6e",
-      "content_hash": "4473138b8a89b7fc621cff7beaa7a33320636e070da4c32586a647c1e30f1c1c",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-01T01:32:35.129Z"
+      "source_version": "996d44a1",
+      "content_hash": "e8b3b1b6cb0c1115899a8fc67b3482e655955128391dd595d658c39ee8e54bc1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T11:01:32.112Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada",
@@ -272739,10 +272754,10 @@
       "relative_path": "08_VERIFICATION/karmada-io-karmada-verification-protocol-empirical-defect-shield-for-karmada-io-.md",
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io/karmada",
       "repository": "karmada-io/karmada",
-      "source_version": "ee38cb6e",
-      "content_hash": "09d1c700eb758ab78a7ee8d16c4ab6588ef65722c4bb27695718c170a0095502",
+      "source_version": "996d44a1",
+      "content_hash": "1f8ae2f04c1b40a7f6b7f354b13bd139988d8b9655b5434fefdf69e2165f637c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:32:35.315Z"
+      "persisted_at": "2026-12-02T11:01:32.308Z"
     },
     "rule-8831": {
       "learning_id": "rule-8831",
@@ -272790,9 +272805,9 @@
       "title": "Agent Contract: karmada-io-karmada-learnings Autonomous Specialist Persona",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "b9e8ccb7c08a711e91f2e351a9f9a1db0bb78ea86d8821a80282ecdfcebc47a4",
-      "domain_letter": "H",
-      "persisted_at": "2026-12-01T01:32:47.764Z"
+      "content_hash": "dc58e237ce437b61bc9089523454c8239ccfb557f652d4a88dcc0418960ae4e9",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T11:03:12.437Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-karmada-io-karmada-learnings",
@@ -272802,9 +272817,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for karmada-io-karmada-learnings",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "e64adf2b18f5b2ce023f92dc987f297f4fe90283524e3a4a8cc15f7d52f6cf4c",
+      "content_hash": "acc27d3615235cfc8733b6f4e22a9f2b1f401b10280c49815ab0088897742004",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:32:47.949Z"
+      "persisted_at": "2026-12-02T11:03:12.620Z"
     },
     "learn-github-digitalbazaar-pyld": {
       "learning_id": "learn-github-digitalbazaar-pyld",
@@ -299281,10 +299296,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-karmada-io-karmada-architecture-intelligence-karmada-io-karmada-core-invariants.md",
       "title": "Architecture Intelligence: karmada-io/karmada Core Invariants",
       "repository": "karmada-io/karmada",
-      "source_version": "fd68f330",
-      "content_hash": "cb33fb2e5a4883dd1c0c447875f62dc99842252e34c99e4dd698976dc8ddac2f",
+      "source_version": "996d44a1",
+      "content_hash": "317fa3338508942e7ef0057671c4fc608cea5faecad106f03b57a567f42a5275",
       "domain_letter": "G",
-      "persisted_at": "2026-11-25T12:39:19.523Z"
+      "persisted_at": "2026-12-02T11:01:31.886Z"
     },
     "candidate_directive-helm-allow-initial-cert-provisioning-on-upgrade-in-auto-cert-mode": {
       "item_id": "candidate_directive-helm-allow-initial-cert-provisioning-on-upgrade-in-auto-cert-mode",
@@ -299306,9 +299321,9 @@
       "title": "Architecture Intelligence: karmada-io-karmada-learnings Core Invariants",
       "repository": "karmada-io-karmada-learnings",
       "source_version": "HEAD",
-      "content_hash": "957c117eba48bc30fd90681a630f59f94a3b204dab6ac7fbb3b418f79c1f2bf7",
+      "content_hash": "3c05bd758f3f6d1264ab20ec640d03c2469b1e0bce748b6a94e7e3545cd74cf6",
       "domain_letter": "G",
-      "persisted_at": "2026-11-25T12:39:30.058Z"
+      "persisted_at": "2026-12-02T11:03:12.207Z"
     },
     "rule-9249": {
       "learning_id": "rule-9249",
@@ -354425,13 +354440,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-MTPM-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-P21Z-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6af89f5752ed0dbaf55061a7e2582c08ee5ce5218f06d9660d1d07e217992b5",
+      "content_hash": "4e3e874915b1c1b742e26559e04d4503b1f1dc0e7e25c479bb94bea00996cf90",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T07:45:31.883Z"
+      "persisted_at": "2026-12-02T11:03:13.320Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -400675,6 +400690,84 @@
       "content_hash": "f2c8a0676b894df15f093303ad95130100c2b1959c34ac5d2dc105747888055a",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T10:51:57.583Z"
+    },
+    "rule-11762": {
+      "learning_id": "rule-11762",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11762,
+      "title": "Empirical Invariant Guard in swagger.json",
+      "source_url": "https://github.com/karmada-io/karmada",
+      "source_version": "996d44a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T11:01:31.081Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-swagger-json": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-swagger-json",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P10X-empirical-invariant-guard-in-swagger-json.md",
+      "title": "Empirical Invariant Guard in swagger.json",
+      "repository": "karmada-io-karmada-learnings",
+      "source_version": "HEAD",
+      "content_hash": "57066893f3cafac784e116c0e68bf03e0f1a4f80a06e1cd5bee607328b7885e8",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T11:03:11.989Z"
+    },
+    "rule-11763": {
+      "learning_id": "rule-11763",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11763,
+      "title": "Multimodal Projection Decoupling Invariant",
+      "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+      "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T11:03:05.286Z"
+    },
+    "rule-11764": {
+      "learning_id": "rule-11764",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11764,
+      "title": "Immutable Chat Template Branching Invariant",
+      "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+      "source_version": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T11:03:05.286Z"
+    },
+    "candidate_directive-multimodal-projection-decoupling-invariant": {
+      "item_id": "candidate_directive-multimodal-projection-decoupling-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OZEZ-multimodal-projection-decoupling-invariant.md",
+      "title": "Multimodal Projection Decoupling Invariant",
+      "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aabbe41580c8d93baba747087866a1580dc8ef9d9db71f5fbc9506e08e759c26",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T11:03:09.901Z"
+    },
+    "candidate_directive-immutable-chat-template-branching-invariant": {
+      "item_id": "candidate_directive-immutable-chat-template-branching-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OZF0-immutable-chat-template-branching-invariant.md",
+      "title": "Immutable Chat Template Branching Invariant",
+      "repository": "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings",
+      "source_version": "HEAD",
+      "content_hash": "362bd0815d378c7aa8fbd3793bf2921514a2d5c3e6eb79ed506bade241f3e09f",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T11:03:10.120Z"
     }
   },
   "ai-builder-brain": {

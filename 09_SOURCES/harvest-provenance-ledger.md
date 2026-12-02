@@ -15373,3 +15373,5 @@ Every entry in this ledger must capture:
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `c9ef03c6` | Multi-dimensional audit evidence | 2026-12-02T10:39:47.804Z |
 | `learn-huggingface-black-forest-labs-flux-3-image-klein-comfy` | `https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-02T10:51:44.405Z |
 | `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `e8ebe186` | Multi-dimensional audit evidence | 2026-12-02T10:51:46.304Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `996d44a1` | Multi-dimensional audit evidence | 2026-12-02T11:01:31.363Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-02T11:03:05.563Z |
