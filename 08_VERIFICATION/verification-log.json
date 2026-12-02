@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-AWP5",
-    "timestamp": "2026-12-01T05:28:37.385Z",
-    "repository": "modelcontextprotocol/kotlin-sdk",
-    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
-    "contentHash": "5ac1cd43e69f17d96ff4432ae6066f6110f0aaf3dd596e6e1a642cd450771861",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-LO4A",
-    "timestamp": "2026-12-01T05:36:59.482Z",
-    "repository": "ajeetdsouza/zoxide",
-    "learningId": "learn-github-ajeetdsouza-zoxide",
-    "contentHash": "02bde1e6935fb3b50221893fc02d838b760c61767ac2c00d7ac42f62a4f5e468",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-AG3I",
     "timestamp": "2026-12-01T05:56:15.486Z",
     "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
@@ -7490,6 +7460,36 @@
     "repository": "encoredev/encore",
     "learningId": "learn-github-encoredev-encore",
     "contentHash": "36648098cf272797dc52647344f3aa7940a62cd03205e805cb9e46b0fb42eb27",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-87IP",
+    "timestamp": "2026-12-02T18:18:01.105Z",
+    "repository": "zeronsh/zeron",
+    "learningId": "learn-github-zeronsh-zeron",
+    "contentHash": "fe14a4a8db44a3b85422cc01bd5229a014a2d589e359a2411f53ccaacc8341a8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-8C83",
+    "timestamp": "2026-12-02T18:18:07.203Z",
+    "repository": "crossplane/crossplane",
+    "learningId": "learn-github-crossplane-crossplane",
+    "contentHash": "70adef4571837c50ff928f54260bc226885d19852b3890f8fe8adc72f9485d5c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

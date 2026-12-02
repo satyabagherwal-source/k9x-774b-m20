@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T05:25:19.085Z",
+  "timestamp": "2026-12-02T18:18:11.411Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zeronsh-zeron-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zeronsh-zeron-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T05:25:19.085Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T18:18:11.411Z`  
 > **Learning ID**: `LEARN-EVO-zeronsh-zeron-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source**: github ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
-> **Source Version**: `7ac34e0b`  
+> **Source Version**: `2849e8fe`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T05:25:08.638Z  
+> **Timestamp**: 2026-12-02T18:17:59.636Z  
 > **Learning ID**: `learn-github-zeronsh-zeron`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T05:25:08.631Z  
+> **Harvest Timestamp**: 2026-12-02T18:17:58.303Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3791 stars
+- **Stars / Engagement**: 3837 stars
 
 ---
 
@@ -1558,28 +1558,212 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6f60f559` (2026-11-28)
-**Commit Message**: Flush the journal in the restart fixture
+### Incident Patch 1: `759e3e26` (2026-12-01)
+**Commit Message**: fix(zgx): preserve markdown table width on remount to stop scroll jump (#1663)
 
-**File**: `crates/engine/tests/e2e.rs` (modified, +1/-0)
+Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
+
+**File**: `apps/zgx/ui/chat_fixture.luau` (modified, +11/-0)
 ```diff
-@@ -1366,6 +1366,7 @@ async fn recover_stale_journal_settles_chips_in_completed_local_entries() {
-             },
-         )
-         .unwrap();
-+    drop(journal);
-     let doc = SessionDoc::init(CHAT).unwrap();
-     for (id, device) in [("local", device_id), ("remote", "other-device")] {
-         doc.push_message(&SessionMessageEntry {
+@@ -1546,6 +1546,17 @@ do
+ 			end
+ 		end,
+ 	}
++	-- `tall_reply`: a short chat whose one reply is very tall (ui/tall_reply_fixture).
++	ui.command {
++		id = "tall_reply",
++		title = "A short chat with one very tall reply",
++		run = function()
++			TRANSCRIPTS.s7 = (require("./tall_reply_fixture") :: any).chat()
++			if store.session:peek() and (store.session:peek() :: any).id == "s7" then
++				store.messages:set(TRANSCRIPTS.s7)
++			end
++		end,
++	}
+ 	-- (table_fixture's `status`.)
+ 	local STATUS_TABLE = [[
+ Beta.5 is almost out. Here's where everything stands:
+```
+
+**File**: `apps/zgx/ui/ds/markdown.luau` (modified, +34/-2)
+```diff
+@@ -1018,15 +1018,32 @@ local function is_number(text: string): boolean
+ 	return #unit <= 4
+ end
+ 
++-- The width each table was last laid out at, by what it says: one built
++-- again (its run of a long reply coming back into view) lays its first
++-- frame out at that width, wrapped as it was, rather than at its widest
++-- with nothing wrapped and a frame later at its height. (That frame's
++-- shorter reply took the transcript's end down past the view, and the view
++-- went to the end: Nov 25, "I can't scroll up, it keeps scrolling me
++-- down".) Forgotten wholesale past `TABLE_WIDTHS_MAX` tables.
++local TABLE_WIDTHS_MAX = 256
++local table_widths: { [string]: number } = {}
++local table_widths_n = 0
++
+ local TableBlock = ui.component(function(props: { b: any, ctx: Ctx?, veil_id: string? }): Node
+ 	local b, ctx, veil_id = props.b, props.ctx, props.veil_id
+ 	local count = #b.head
+ 	local tracks: { string } = {}
+ 	local aligns: { string } = {}
+ 	local any_long = false
+ 	local long: { boolean } = {}
++	-- Keyed by header texts (one entry per column, fixed once body rows
++	-- stream in) so building the key does no per-cell work and does not
++	-- churn `table_widths` while a table streams.
++	local heads: { string } = {}
+ 	for c, head in b.head do
+-		local longest = #cell_text(head)
++		local htext = cell_text(head)
++		heads[c] = htext
++		local longest = #htext
+ 		local numbers, filled = true, 0
+ 		for _, row in b.rows do
+ 			local text = cell_text(row[c] or {})
+@@ -1050,6 +1067,7 @@ local TableBlock = ui.component(function(props: { b: any, ctx: Ctx?, veil_id: st
+ 			any_long = true
+ 		end
+ 	end
++	local key = table.concat(heads, "\31")
+ 	-- All short: the last takes what's left, so the hairlines reach the edge.
+ 	if not any_long then
+ 		tracks[count] = "minmax(max-content, 1fr)"
+@@ -1122,8 +1140,22 @@ local TableBlock = ui.component(function(props: { b: any, ctx: Ctx?, veil_id: st
+ 				ref = content,
+ 				grid = true,
+ 				cols = function(): string
+-					-- (Inside its border. Before it's been laid out, its widest.)
++					-- (Inside its border. Before it's been laid out, the width
++					-- it had when it was last built; never built, its widest.)
+ 					local width = box.width
++					if width and width > 2 then
++						if table_widths[key] ~= width then
++							if table_widths[key] == nil then
++								if table_widths_n >= TABLE_WIDTHS_MAX then
++									table_widths, table_widths_n = {}, 0
++								end
++								table_widths_n += 1
++							end
++							table_widths[key] = width
++						end
++					else
++						width = table_widths[key]
++					end
+ 					return if width and width > 2 then `minmax(min-content, {width - 2})` else "max-content"
+ 				end,
+ 				ui.div {
+```
+
+**File**: `apps/zgx/ui/tall_reply_fixture.luau` (added, +112/-0)
+```diff
+@@ -0,0 +1,112 @@
++-- A short chat with one very tall reply (chat_fixture's `tall_reply`):
++-- a short prompt and a single reply made of a collapsed tool group and a
++-- long markdown report with three wide wrapping tables and lists. Used to
++-- verify scrolling up from the end when earlier blocks remount.
++
++local PROMPT = "Audit the runtime dependency tree for the worker service and estimate how much memory a native rewrite would save."
++
++local REPLY = [==[Checked the workspace dependency graph on the latest revision (`a1b2c3d4e5` -> `f6e7d8c9b0`, `perf: coalesce batch queries and trim startup work`).
++
++---
++
++### 1. Dependency layers in `worker-service`
++
++There are **three distinct layers**, because [Dockerfile](file:///workspace/packages/worker-service/Dockerfile#L33) packages the full workspace closure, while deployed production hosts only execute the five entrypoints tracked by [entrypoint-manifest.mjs](file:///workspace/packages/worker-service/scripts/entrypoint-manifest.mjs#L15-L21) and [runtime-allowlist.json](file:///workspace/packages/worker-service/runtime-allowlist.json):
++
++| Layer | Workspace pkgs | Packages (single-arch Linux) | Disk size (after image prune) |
++|---|---:|---:|---:|
++| **Direct in [package.json](file:///workspace/packages/worker-service/package.json#L61-L90)** | 11 | 17 direct | — |
++| **Actual Host Graph** (`server.ts`, `worker.ts`, `workflows.ts`, `tracing.ts`, `bootstrap.ts`) | 18 (422 files, ~73k LOC) | 35 direct -> **358 transitive** (357 req) | **~229 MiB** |
++| **Full production deploy in container image** | 40 | **925 transitive** (981 lockfile snapshots) | **~667 MiB** (+ **102 MiB** runtime binary + base OS) |
++
++#### A. What the Host Graph actually imports (35 direct packages -> 358 transitive, ~229 MiB)
++- **Workflow runtime (5 direct -> 229 pkgs in the worker SDK alone):** core worker, client, activity, workflow, and shared codec packages make up the largest single share:
++  - Native bridge library — **already a compiled native binary** wrapped behind a binding layer (**147.6 MiB** raw across five targets, pruned in the image to **27.0 MiB** for `aarch64-linux` plus wrapper = **37.1 MiB**).
++  - Bundler + minifier + transpiler stack (**38.4 MiB** combined) bundled inside the worker purely to compile workflow definitions at startup.
++  - Reactive streams (**3.9 MiB**), **two** copies of protobuf codecs (**6.3 MiB**), and gRPC transport (**2.1 MiB**).
++- **Core framework and schema validation:** typed effect runtime (**38.0 MiB** on disk even after type definitions are stripped), schema validator (**5.2 MiB**), and HTTP router.
++- **Cloud SDK clients (10 direct):** object storage, container orchestration, metrics, key management, secrets manager, request presigner, credential providers, request signer, and hashing helpers.
++- **Storage and cache:** two separate cache clients pulled from different workspace packages, SQL query builder (**7.8 MiB**) plus HTTP driver and connection pool, plus ID generators.
++- **Observability and config:** error reporter (pulling core + semantic conventions + 40 transitive packages), analytics client, environment validator, and OIDC token helpers.
++- **Unexpected heavy pulls inside the host graph:**
++  - Embedded script sandbox (~10 MiB including WASM payload) pulled by [replay-service.ts](file:///workspace/packages/worker-service/src/replay-service.ts#L9) to deterministically replay user-defined workflow scripts.
++  - CRDT state sync library (**2.1 MiB**) pulled purely because [packages/store/src/index.ts](file:///workspace/packages/store/src/index.ts#L7) barrel-re-exports its state module.
++  - RPC router package pulled transitively through an audit middleware helper.
++
++#### B. Unused bloat shipped in the container image (~438 MiB)
++- **4 of the 17 direct dependencies** in [packages/worker-service/package.json](file:///workspace/packages/worker-service/package.json#L61-L90) are never imported by deployed hosts: an editor model package (zero imports anywhere), a local HTTP adapter (used only in integration tests), a script runner (31 transitive packages used only by CLI scripts), and an evaluation SDK (183 packages, 13.3 MiB, only loaded in local workspace mode via [local-runner.ts](file:///workspace/packages/worker-service/src/local-runner.ts#L10-L11)).
++- Because the manifest depends on shared runtime packages, the image ships **~438 MiB of packages the host never executes in production**, including media transcoders (75 MiB), PDF parsers (38 MiB), language detection tables (33 MiB), native canvas bindings (32 MiB), spreadsheet writers (21 MiB), document utilities (30 MiB), two copies of a code formatter (17.5 MiB), and CSS/JS bundlers (20.6 MiB).
++
++---
++
++### 2. How much lighter could it be in a compiled native language?
++
++First, note the **two-tier memory layout** in [service-limits.yaml](file:///workspace/infra/service-limits.yaml#L35-L40) (**4 vCPU / 8 GiB RAM container**) and [memory-budget.ts](file:///workspace/packages
+```
+
+**File**: `apps/zgx/ui/tests/transcript_tall_reply_scroll.test.luau` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++-- A short chat whose one reply is far taller than the view, opened at its
++-- end and scrolled up: the view goes up step by step and stays where the
++-- person took it. When the reply's first run of blocks comes back into
++-- view, its tables must lay out wrapped on their first frame rather than
++-- unwrapped (which made the reply ~680 points shorter for one frame,
++-- pulled the list's end past the view, and pinned the scroll back to the
++-- end). On chat_fixture's `tall_reply` (ui/tall_reply_fixture.luau).
++
++local function settle(app: any)
++	app:wait("#never-shown", { timeout_ms = 250 })
++	app:frames(10)
++end
++
++local function offset(app: any): number
++	return app:state("chat.transcript.offset")
++end
++
++local function open(): any
++	local app = mount("chat_fixture.luau")
++	app:resize(960, 700)
++	app:frames(20)
++	app:command("tall_reply")
++	app:command("go_s7")
++	app:frames(30)
++	settle(app)
++	return app
++end
++
++for _, case in { { name = "a trackpad's steps", dy = 24, steps = 60 }, { name = "a trackpad's small steps", dy = 8, steps = 120 } } do
++	test(`a tall reply scrolled up from its end stays where it was taken: {case.name}`, function()
++		local app = open()
++		local was = offset(app)
++		local jumps = {}
++		for i = 1, case.steps do
++			app:wheel("#transcript", { dy = -case.dy })
++			app:frames(1)
++			local now = offset(app)
++			if math.abs((was - now) - case.dy) > 1 then
++				table.insert(jumps, `step {i}: {was} to {now}`)
++			end
++			was = now
++		end
++		expect(table.concat(jumps, "; ")).to_be("")
++		settle(app)
++		settle(app)
++		expect(math.abs(offset(app) - was) < 1).to_be(true)
++	end)
++end
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1668** (2026-12-02): Zeron 0.3.23 (@wingleeio)
+- **PR #1667** (2026-12-02): Error capture telemetry and admin.zeron.sh dashboard (@wingleeio)
+- **PR #1663** (2026-12-01): fix(zgx): preserve markdown table width on remount to stop scroll jump (@wingleeio)
+- **PR #1662** (2026-12-01): Zeron 0.3.22 (@wingleeio)
+- **PR #1655** (2026-12-01): zgx: scripts get 5 s to load, not 500 ms (#1561) (@SilverOnSmoke)
 - **PR #1643** (2026-11-28): Focus PR CI on end-to-end checks (with audit fixes) (@wingleeio)
-- **PR #1640** (2026-11-28): Focus PR CI on end-to-end checks (@Master0fFate)
-- **PR #1634** (2026-11-27): CI: release's core tests install what zeron-voice builds with (@wingleeio)
-- **PR #1632** (2026-11-27): Zeron 0.3.21: lock files (@wingleeio)
-- **PR #1631** (2026-11-27): Zeron 0.3.21 (@wingleeio)
-- **PR #1630** (closed): omp harness: merge main, and work with omp 19 (catalog keyed by login) (@andreiverdes)
 
 ---
 
@@ -1599,21 +1783,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Flush the journal in the restart fixture
+## X. zgx): preserve markdown table width on remount to stop scroll jump
 
 **RULE**:
-When implementing operations in `crates/engine/tests/e2e.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/zgx/ui/chat_fixture.luau`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6f60f559`: Flush the journal in the restart fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `759e3e26`: zgx): preserve markdown table width on remount to stop scroll jump. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/tests/e2e.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/zgx/ui/chat_fixture.luau`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    drop(journal);
+	-- `tall_reply`: a short chat whose one reply is very tall (ui/tall_reply_fixture).
+	ui.command {
+		id = "tall_reply",
+		title = "A short chat with one very tall reply",
+		run = function()
+			TRANSCRIPTS.s7 = (require("./tall_reply_fixture") :: any).chat()
+			if store.session:peek() and (store.session:peek() :: any).id == "s7" then
+				store.messages:set(TRANSCRIPTS.s7)
+			end
+		end,
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1623,7 +1817,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6f60f559` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `759e3e26` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

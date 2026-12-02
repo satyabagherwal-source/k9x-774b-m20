@@ -3433,10 +3433,10 @@
     "repository": "zeronsh/zeron",
     "platform": "github",
     "sourceUrl": "https://github.com/zeronsh/zeron",
-    "sourceVersion": "7ac34e0b",
+    "sourceVersion": "2849e8fe",
     "license": "MIT",
-    "contentHash": "82e6b81eec5553ad0797bc97185a53efb7827201b49fb90050fbc3e2164a3a1e",
-    "lastHarvestedAt": "2026-11-30T05:25:10.292Z",
+    "contentHash": "fe14a4a8db44a3b85422cc01bd5229a014a2d589e359a2411f53ccaacc8341a8",
+    "lastHarvestedAt": "2026-12-02T18:18:01.109Z",
     "learningId": "learn-github-zeronsh-zeron"
   },
   "welldone-software-why-did-you-render": {
@@ -4963,10 +4963,10 @@
     "repository": "crossplane/crossplane",
     "platform": "github",
     "sourceUrl": "https://github.com/crossplane/crossplane",
-    "sourceVersion": "8fb9c618",
+    "sourceVersion": "e2d23a40",
     "license": "Apache-2.0",
-    "contentHash": "1c48599588c0dfbdbbc8f5e0525b119732e6bc4d75e9971eedb851ce8440bbd1",
-    "lastHarvestedAt": "2026-12-01T23:13:04.491Z",
+    "contentHash": "70adef4571837c50ff928f54260bc226885d19852b3890f8fe8adc72f9485d5c",
+    "lastHarvestedAt": "2026-12-02T18:18:07.208Z",
     "learningId": "learn-github-crossplane-crossplane"
   },
   "apple-foundationdb": {

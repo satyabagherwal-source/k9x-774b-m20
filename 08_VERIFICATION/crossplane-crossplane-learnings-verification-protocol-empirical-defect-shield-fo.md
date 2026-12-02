@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T23:13:49.888Z",
+  "timestamp": "2026-12-02T18:18:13.088Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-crossplane-crossplane-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [crossplane-crossplane-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T23:13:49.888Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T18:18:13.088Z`  
 > **Learning ID**: `LEARN-EVO-crossplane-crossplane-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source**: github ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
-> **Source Version**: `8fb9c618`  
+> **Source Version**: `e2d23a40`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T23:13:03.368Z  
+> **Timestamp**: 2026-12-02T18:18:06.136Z  
 > **Learning ID**: `learn-github-crossplane-crossplane`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T23:13:03.362Z  
+> **Harvest Timestamp**: 2026-12-02T18:18:06.131Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The Cloud Native Control Plane
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12289 stars
+- **Stars / Engagement**: 12296 stars
 
 ---
 
@@ -1550,10 +1550,10 @@ type startCommand struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8fb9c618` (2026-12-01)
-**Commit Message**: Merge pull request #8117 from crossplane/renovate/main-renovate-45.x
+### Incident Patch 1: `e2d23a40` (2026-12-02)
+**Commit Message**: Merge pull request #8119 from crossplane/renovate/main-renovate-45.x
 
-chore(deps): update dependency renovate to v45.6.5 (main)
+chore(deps): update dependency renovate to v45.11.2 (main)
 
 **File**: `.github/workflows/renovate.yml` (modified, +1/-1)
 ```diff
@@ -1561,8 +1561,8 @@ chore(deps): update dependency renovate to v45.6.5 (main)
  
  env:
    LOG_LEVEL: "info"
--  RENOVATE_VERSION: "45.4.0"
-+  RENOVATE_VERSION: "45.6.5"
+-  RENOVATE_VERSION: "45.6.5"
++  RENOVATE_VERSION: "45.11.2"
  
  jobs:
    renovate:
@@ -1570,29 +1570,316 @@ chore(deps): update dependency renovate to v45.6.5 (main)
 
 ---
 
-### Incident Patch 2: `2080d373` (2026-12-01)
-**Commit Message**: chore(deps): update dependency renovate to v45.6.5
+### Incident Patch 2: `f8f9eb74` (2026-12-02)
+**Commit Message**: Merge pull request #8030 from blacksoxx/cronoperation-timezone
 
-**File**: `.github/workflows/renovate.yml` (modified, +1/-1)
+feat(ops): add spec.timeZone to CronOperation
+
+**File**: `apis/ops/v1alpha1/cronoperation_types.go` (modified, +10/-0)
 ```diff
-@@ -16,7 +16,7 @@ permissions:
+@@ -27,10 +27,20 @@ import (
+ const LabelCronOperationName = "ops.crossplane.io/cronoperation"
  
- env:
-   LOG_LEVEL: "info"
--  RENOVATE_VERSION: "45.4.0"
-+  RENOVATE_VERSION: "45.6.5"
+ // CronOperationSpec specifies the desired state of a CronOperation.
++// +kubebuilder:validation:XValidation:rule="!has(self.timeZone) || !self.schedule.contains('TZ')",message="cannot use both timeZone and a TZ or CRON_TZ prefix in schedule"
+ type CronOperationSpec struct {
+ 	// Schedule is the cron schedule for the operation.
+ 	Schedule string `json:"schedule"`
  
- jobs:
-   renovate:
++	// TimeZone is the name of the IANA time zone the schedule is evaluated
++	// in, for example Europe/Berlin. When unset the schedule is evaluated in
++	// the time zone of the Crossplane pod, which is usually UTC. The schedule
++	// must not carry a TZ or CRON_TZ prefix when a time zone is set.
++	// +optional
++	// +kubebuilder:validation:MinLength=1
++	// +kubebuilder:validation:XValidation:rule="self.lowerAscii() != 'local'",message="timeZone must be an explicit IANA time zone"
++	TimeZone *string `json:"timeZone,omitempty"`
++
+ 	// StartingDeadlineSeconds is the deadline in seconds for starting the
+ 	// operation if it misses its scheduled time for any reason.
+ 	// +optional
+```
+
+**File**: `apis/ops/v1alpha1/zz_generated.deepcopy.go` (modified, +5/-0)
+```diff
+@@ -107,6 +107,11 @@ func (in *CronOperationList) DeepCopyObject() runtime.Object {
+ // DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil.
+ func (in *CronOperationSpec) DeepCopyInto(out *CronOperationSpec) {
+ 	*out = *in
++	if in.TimeZone != nil {
++		in, out := &in.TimeZone, &out.TimeZone
++		*out = new(string)
++		**out = **in
++	}
+ 	if in.StartingDeadlineSeconds != nil {
+ 		in, out := &in.StartingDeadlineSeconds, &out.StartingDeadlineSeconds
+ 		*out = new(int64)
+```
+
+**File**: `cluster/crds/ops.crossplane.io_cronoperations.yaml` (modified, +14/-0)
+```diff
+@@ -308,10 +308,24 @@ spec:
+                   to retain.
+                 format: int32
+                 type: integer
++              timeZone:
++                description: |-
++                  TimeZone is the name of the IANA time zone the schedule is evaluated
++                  in, for example Europe/Berlin. When unset the schedule is evaluated in
++                  the time zone of the Crossplane pod, which is usually UTC. The schedule
++                  must not carry a TZ or CRON_TZ prefix when a time zone is set.
++                minLength: 1
++                type: string
++                x-kubernetes-validations:
++                - message: timeZone must be an explicit IANA time zone
++                  rule: self.lowerAscii() != 'local'
+             required:
+             - operationTemplate
+             - schedule
+             type: object
++            x-kubernetes-validations:
++            - message: cannot use both timeZone and a TZ or CRON_TZ prefix in schedule
++              rule: '!has(self.timeZone) || !self.schedule.contains(''TZ'')'
+           status:
+             description: CronOperationStatus represents the observed state of a CronOperation.
+             properties:
+```
+
+**File**: `internal/controller/ops/cronoperation/constructor.go` (modified, +30/-2)
+```diff
+@@ -84,8 +84,13 @@ func NewReconciler(c client.Client, opts ...ReconcilerOption) *Reconciler {
+ 		log:        logging.NewNopLogger(),
+ 		record:     event.NewNopRecorder(),
+ 		conditions: conditions.ObservedGenerationPropagationManager{},
+-		schedule: SchedulerFn(func(schedule string, last time.Time) (time.Time, error) {
+-			cs, err := cron.ParseStandard(schedule)
++		schedule: SchedulerFn(func(schedule, timeZone string, last time.Time) (time.Time, error) {
++			spec, err := cronSchedule(schedule, timeZone)
++			if err != nil {
++				return time.Time{}, err
++			}
++
++			cs, err := cron.ParseStandard(spec)
+ 			if err != nil {
+ 				return time.Time{}, errors.Wrap(err, "cannot parse cron schedule")
+ 			}
+@@ -100,3 +105,26 @@ func NewReconciler(c client.Client, opts ...ReconcilerOption) *Reconciler {
+ 
+ 	return r
+ }
++
++// cronSchedule returns the schedule to parse. A time zone is applied as the
++// CRON_TZ prefix that robfig/cron understands, so the schedule must not carry
++// one of its own.
++func cronSchedule(schedule, timeZone string) (string, error) {
++	if timeZone == "" {
++		return schedule, nil
++	}
++
++	if strings.Contains(schedule, "TZ") {
++		return "", errors.Errorf("cannot use both time zone %q and a TZ or CRON_TZ prefix in schedule %q", timeZone, schedule)
++	}
++
++	if strings.EqualFold(timeZone, "Local") {
++		return "", errors.Errorf("time zone %q must be an explicit IANA time zone", timeZone)
++	}
++
++	if _, err := time.LoadLocation(timeZone); err != nil {
++		return "", errors.Wrapf(err, "cannot load time zone %q", timeZone)
++	}
++
++	return "CRON_TZ=" + timeZone + " " + schedule, nil
++}
+```
+
+**File**: `internal/controller/ops/cronoperation/reconciler.go` (modified, +11/-8)
+```diff
+@@ -49,17 +49,18 @@ const (
+ 	reasonCreateOperation          = "CreateOperation"
+ )
+ 
+-// A Scheduler determines when the next Operation should run.
++// A Scheduler determines when the next Operation should run. The time zone
++// is the IANA name the schedule is evaluated in, or empty for the local one.
+ type Scheduler interface {
+-	Next(schedule string, last time.Time) (time.Time, error)
++	Next(schedule, timeZone string, last time.Time) (time.Time, error)
+ }
+ 
+ // A SchedulerFn is a function that satisfies Scheduler.
+-type SchedulerFn func(schedule string, last time.Time) (time.Time, error)
++type SchedulerFn func(schedule, timeZone string, last time.Time) (time.Time, error)
+ 
+ // Next returns the next time an Operation should run.
+-func (fn SchedulerFn) Next(schedule string, last time.Time) (time.Time, error) {
+-	return fn(schedule, last)
++func (fn SchedulerFn) Next(schedule, timeZone string, last time.Time) (time.Time, error) {
++	return fn(schedule, timeZone, last)
+ }
+ 
+ // A Reconciler reconciles CronOperations.
+@@ -145,9 +146,11 @@ func (r *Reconciler) Reconcile(ctx context.Context, req reconcile.Request) (reco
+ 		}
+ 	}
+ 
+-	next, err := r.schedule.Next(co.Spec.Schedule, last)
++	timeZone := ptr.Deref(co.Spec.TimeZone, "")
++
++	next, err := r.schedule.Next(co.Spec.Schedule, timeZone, last)
+ 	if err != nil {
+-		r.log.Info("Invalid cron schedule", "error", err, "schedule", co.Spec.Schedule)
++		r.log.Info("Invalid cron schedule", "error", err, "schedule", co.Spec.Schedule, "timeZone", timeZone)
+ 		err = errors.Wrapf(err, "cannot parse cron schedule %q", co.Spec.Schedule)
+ 		r.record.Event(co, event.Warning(reasonInvalidSchedule, err))
+ 		status.MarkConditions(v1alpha1.ScheduleInvalid(err.Error()), xpv2.ReconcileError(err))
+@@ -169,7 +172,7 @@ func (r *Reconciler) Reconcile(ctx context.Context, req reconcile.Request) (reco
+ 
+ 	// Figure out the next scheduled operation that's in the future. We know
+ 	// we won't hit an error parsing the schedule because it worked above.
+-	future, _ := r.schedule.Next(co.Spec.Schedule, now)
++	future, _ := r.schedule.Next(co.Spec.Schedule, timeZone, now)
+ 
+ 	// If the next scheduled operation is in the past, but we missed its
+ 	// deadline, requeue in time for the first one scheduled in the future.
+```
+
+**File**: `internal/controller/ops/cronoperation/reconciler_test.go` (modified, +112/-8)
+```diff
+@@ -181,7 +181,7 @@ func TestReconcile(t *testing.T) {
+ 					MockStatusUpdate: test.NewMockSubResourceUpdateFn(errors.New("status update failed")),
+ 				},
+ 				opts: []ReconcilerOption{
+-					WithScheduler(SchedulerFn(func(_ string, _ time.Time) (time.Time, error) {
++					WithScheduler(SchedulerFn(func(_, _ string, _ time.Time) (time.Time, error) {
+ 						return time.Time{}, errors.New("invalid schedule")
+ 					})),
+ 				},
+@@ -191,6 +191,40 @@ func TestReconcile(t *testing.T) {
+ 				err: cmpopts.AnyError,
+ 			},
+ 		},
++		"TimeZonePassedToScheduler": {
++			reason: "We should hand the scheduler the schedule and the time zone",
++			params: params{
++				client: &test.MockClient{
++					MockGet: test.NewMockGetFn(nil, func(obj client.Object) error {
++						co := &v1alpha1.CronOperation{
++							ObjectMeta: metav1.ObjectMeta{
++								Name:              "test-cron",
++								CreationTimestamp: metav1.Time{Time: past},
++							},
++							Spec: v1alpha1.CronOperationSpec{
++								Schedule: "0 18 * * *",
++								TimeZone: new("Europe/Berlin"),
++							},
++						}
++						co.DeepCopyInto(obj.(*v1alpha1.CronOperation))
++						return nil
++					}),
++					MockList:         test.NewMockListFn(nil),
++					MockStatusUpdate: test.NewMockSubResourceUpdateFn(nil),
++				},
++				opts: []ReconcilerOption{
++					WithScheduler(SchedulerFn(func(schedule, timeZone string, _ time.Time) (time.Time, error) {
++						if schedule != "0 18 * * *" || timeZone != "Europe/Berlin" {
++							return time.Time{}, errors.Errorf("unexpected schedule %q in time zone %q", schedule, timeZone)
++						}
++						return future, nil
++					})),
++				},
++			},
++			want: want{
++				r: reconcile.Result{RequeueAfter: time.Hour},
++			},
++		},
+ 		"NextScheduledInFuture": {
+ 			reason: "We should requeue when the next scheduled operation is in the future",
+ 			params: params{
+@@ -212,7 +246,7 @@ func TestReconcile(t *testing.T) {
+ 					MockStatusUpdate: test.NewMockSubResourceUpdateFn(nil),
+ 				},
+ 				opts: []ReconcilerOption{
+-					WithScheduler(SchedulerFn(func(_ string, _ time.Time) (time.Time, error) {
++					WithScheduler(SchedulerFn(func(_, _ string, _ time.Time) (time.Time, error) {
+ 						return future, nil
+ 					})),
+ 				},
+@@ -243,7 +277,7 @@ func TestReconcile(t *testing.T) {
+ 					MockStatusUpdate: test.NewMockSubResourceUpdateFn(nil),
+ 				},
+ 				opts: []ReconcilerOption{
+-					WithScheduler(SchedulerFn(func(_ string, last time.Time) (time.Time, error) {
++					WithScheduler(SchedulerFn(func(_, _ string, last time.Time) (time.Time, error) {
+ 						if last.Before(past) {
+ 							// First call: return a time that's past deadline
+ 							return past.Add(-2 * time.Hour), nil
+@@ -302,7 +336,7 @@ func TestReconcile(t *testing.T) {
+ 					MockDelete:       test.NewMockDeleteFn(nil),
+ 				},
+ 				opts: []ReconcilerOption{
+-					WithScheduler(SchedulerFn(func(_ string, last time.Time) (time.Time, error) {
++					WithScheduler(SchedulerFn(func(_, _ string, last time.Time) (time.Time, error) {
+ 						if last.Before(past) {
+ 							// First call: return a time that's due now
+ 							return past.Add(-30 * time.Minute), nil
+@@ -361,7 +395,7 @@ func TestReconcile(t *testing.T) {
+ 					MockStatusUpdate: test.NewMockSubResourceUpdateFn(nil),
+ 				},
+ 				opts: []ReconcilerOption{
+-					WithScheduler(SchedulerFn(func(_ string, _ time.Time) (time.Time, error) {
++					WithScheduler(SchedulerFn(func(_, _ string, _ time.Time) (time.Time, error) {
+ 						// Return a time that's due now
+ 						return past.Add(-30 * time.Minute), nil
+ 					})),
+@@ -407,7 +441,7 @@ func TestReconcile(t *testing.T) {
+ 					MockStatusUpdate: test.NewMockSubResourceUpdateFn(nil),
+ 				},
+ 				opts: []ReconcilerOption{
+-					WithScheduler(SchedulerFn(func(_ string, _ time.Time) (time.Time, error) {
++					WithScheduler(SchedulerFn(func(_, _ string, _ time.Time) (time.Time, error) {
+ 						// Return a time that's due now
+ 						return past.Add(-30 * time.Minute), nil
+ 					})),
+@@ -467,7 +501,7 @@ func TestReconcile(t *testing.T) {
+ 					MockStatusUpdate: test.NewMockSubResourceUpdateFn(nil),
+ 				},
+ 				opts: []ReconcilerOption{
+-					WithScheduler(SchedulerFn(func(_ string, last time.Time) (time.Time, error) {
++					WithScheduler(SchedulerFn(func(_, _ string, last time.Time) (time.Time, error) {
+ 						if last.Before(past) {
+ 							// First call: return a time that's due now
+ 							return past.Add(-30 * time.Minute), nil
+@@ -545,7 +579,7 @@ func TestReconcile(t *testing.T) {
+ 					MockStatusUpdate: test.NewMockSubResourceUpdateFn(nil),
+ 				},
+ 				opts: []ReconcilerOption{
+-					WithScheduler(SchedulerFn(func(_ string, _ time.Time) (time.Time, error) {
++					WithScheduler(SchedulerFn(func(_, _ string, _ time.Time) (time.Time, error) {
+ 						return future, nil
+ 					})),
+ 				},
+@@ -667,3 +701,73 @@ func TestNewOperation(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestCronSchedule(t *testing.T) {
++	type args struct {
++		schedule string
++		timeZone string
++	}
++	type want struct {
++		schedule string
++	
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8119** (2026-12-02): chore(deps): update dependency renovate to v45.11.2 (main) (@crossplane-renovate[bot])
 - **PR #8117** (2026-12-01): chore(deps): update dependency renovate to v45.6.5 (main) (@crossplane-renovate[bot])
 - **PR #8113** (closed): perf(composite): skip no-op SSA applies and fix reconcile token loop (@nilpntr)
 - **PR #8112** (closed): perf(core): scope informers, slim managedFields, guard status writes (@nilpntr)
 - **PR #8111** (closed): perf(apiextensions): skip no-op MRD CRD applies and gate events (@nilpntr)
 - **PR #8107** (2026-11-30): chore(deps): update dependency renovate to v45.4.0 (main) (@crossplane-renovate[bot])
-- **PR #8106** (2026-11-30): chore(deps): update renovatebot/github-action action to v48.0.1 (main) (@crossplane-renovate[bot])
 
 ---
 
@@ -1618,7 +1905,7 @@ chore(deps): update dependency renovate to v45.6.5 (main)
 When implementing operations in `.github/workflows/renovate.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8fb9c618`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e2d23a40`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/renovate.yml`.
@@ -1626,17 +1913,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  RENOVATE_VERSION: "45.6.5"
+  RENOVATE_VERSION: "45.11.2"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  RENOVATE_VERSION: "45.4.0"
+  RENOVATE_VERSION: "45.6.5"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8fb9c618` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e2d23a40` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

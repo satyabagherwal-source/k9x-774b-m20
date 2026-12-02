@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T18:08:10.982Z",
-  "total_cycles_completed": 14619,
-  "total_learnings_persisted": 14619,
-  "total_rules_promoted": 12804,
+  "last_updated": "2026-12-02T18:18:07.214Z",
+  "total_cycles_completed": 14621,
+  "total_learnings_persisted": 14621,
+  "total_rules_promoted": 12806,
   "history": [
-    {
-      "timestamp": "2026-12-02T03:25:03.690Z",
-      "repository": "linkerd/linkerd2",
-      "learningId": "learn-github-linkerd-linkerd2",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T03:25:09.559Z",
-      "repository": "genkit-ai/genkit",
-      "learningId": "learn-github-genkit-ai-genkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T03:34:40.413Z",
       "repository": "lilylilith/QI_2.1_AnyAngle",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T18:08:10.982Z",
       "repository": "encoredev/encore",
       "learningId": "learn-github-encoredev-encore",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T18:18:01.115Z",
+      "repository": "zeronsh/zeron",
+      "learningId": "learn-github-zeronsh-zeron",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T18:18:07.214Z",
+      "repository": "crossplane/crossplane",
+      "learningId": "learn-github-crossplane-crossplane",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

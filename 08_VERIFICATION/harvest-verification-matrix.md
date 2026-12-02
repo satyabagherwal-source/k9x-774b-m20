@@ -15424,3 +15424,5 @@
 | `CYCLE-20261202-J7CL` | `2026-12-02T17:58:34.485Z` | `infracost/infracost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11817` | Yes (`9c3dd435...`) |
 | `CYCLE-20261202-VD32` | `2026-12-02T18:08:01.790Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11604` | Yes (`b6b9438b...`) |
 | `CYCLE-20261202-VK65` | `2026-12-02T18:08:10.973Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11818` | Yes (`36648098...`) |
+| `CYCLE-20261202-87IP` | `2026-12-02T18:18:01.105Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11819` | Yes (`fe14a4a8...`) |
+| `CYCLE-20261202-8C83` | `2026-12-02T18:18:07.203Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11374` | Yes (`70adef45...`) |

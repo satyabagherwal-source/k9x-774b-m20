@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T18:08:16.751Z",
+  "last_updated": "2026-12-02T18:18:14.601Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-JD1C",
+      "id": "CD-8HXL",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JD1C-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-8HXL-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
@@ -84220,14 +84220,14 @@
       "staged_date": "2026-11-30"
     },
     {
-      "id": "CD-CS0M",
+      "id": "CD-8GVI",
       "directive_title": "Empirical Invariant Guard in renovate.yml",
       "source_repo": "crossplane-crossplane-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-CS0M-empirical-invariant-guard-in-renovate-yml.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-8GVI-empirical-invariant-guard-in-renovate-yml.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-12-01",
+      "date_staged": "2026-12-02",
       "domain_letter": "D"
     },
     {
@@ -95698,6 +95698,46 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-25C53F-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-87RV",
+      "directive_title": "preserve markdown table width on remount to stop scroll jump",
+      "source_repo": "zeronsh/zeron",
+      "source_commit": "2849e8fe",
+      "staged_file": "11_INBOX/candidate-directives/CD-87RV-preserve-markdown-table-width-on-remount-to-stop-scroll-jump.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-8FL5",
+      "directive_title": "zgx): preserve markdown table width on remount to stop scroll jump",
+      "source_repo": "zeronsh-zeron-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8FL5-zgx-preserve-markdown-table-width-on-remount-to-stop-scroll-jump.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-9D2CB9",
+      "directive_title": "Empirical Invariant Guard in renovate.yml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crossplane-crossplane",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9D2CB9-empirical-invariant-guard-in-renovate-ym.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-398D4A",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-398D4A-bump-version-number.md",
       "staged_date": "2026-12-02"
     }
   ]

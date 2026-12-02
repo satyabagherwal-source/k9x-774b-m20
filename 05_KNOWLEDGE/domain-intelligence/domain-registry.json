@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T18:08:18.007Z",
+  "last_updated": "2026-12-02T18:18:14.917Z",
   "total_records": 3171,
   "domains": {
     "A": {
@@ -9154,8 +9154,8 @@
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "repository": "crossplane/crossplane",
-      "content_hash": "69d2df26f00e2c94fcc5aa32b908f214dba5afd5822d52306b6cc5bf6a6664a7",
-      "created_at": "2026-12-01T23:13:05.108Z"
+      "content_hash": "e6555fcdcf1708b1f803b563d973718ca56e99cdcb154c70a31013750c84b210",
+      "created_at": "2026-12-02T18:18:07.803Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants",
@@ -9232,8 +9232,8 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-learnings-content-information-intelligence-crossplane-cros.md",
       "repository": "crossplane-crossplane-learnings",
-      "content_hash": "e81ec34665b811d5fe81c7e40257413c10d525e3880515326d951c15aee647da",
-      "created_at": "2026-12-01T23:13:50.342Z"
+      "content_hash": "2fef780ecc3afdf425a67240f1ddb3ea0c58dc55c596928a1085c923b51bb456",
+      "created_at": "2026-12-02T18:18:13.564Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -12562,8 +12562,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "e6d79a37b5ab25e3a4b2dcc02c310796f6b6f62f7bba3d7ec01ae69e453dac54",
-      "created_at": "2026-12-02T17:58:42.170Z"
+      "content_hash": "333d4a2080a256a5697e22f9a3615f7be7221e7170b64d34ac8b3b221e363753",
+      "created_at": "2026-12-02T18:18:14.917Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -26074,8 +26074,8 @@
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "7e24a20326943b804c9441403e7d2bd5a009a74ff6a24348ff2b32c943fd5a5a",
-      "created_at": "2026-11-30T05:25:11.049Z"
+      "content_hash": "5e2529cc197df8cb5adbcfe7e52599bafe34dbc5082239393c8d249f9678ef77",
+      "created_at": "2026-12-02T18:18:01.724Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants",
@@ -26101,8 +26101,8 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-learnings-technical-construction-intelligence-zeronsh-zeron-learni.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "aedacb2a8a39bd472538b5135823fcb278aa1620f1898b914d99f5774fda126f",
-      "created_at": "2026-11-30T05:25:19.620Z"
+      "content_hash": "d23b5148a7b661c236f8ba26029ceb738adb6e91b0d222bfcb7d3f709aab8916",
+      "created_at": "2026-12-02T18:18:11.822Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",
