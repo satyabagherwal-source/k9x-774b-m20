@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T13:53:38.924Z",
+  "last_updated": "2026-12-02T14:03:18.265Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "68778fc6a4c0e59db7dcc17b04467693c2aebc4cfbe82727a8d1f5cedede6c64",
-      "verified_at": "2026-12-01T18:52:50.014Z",
+      "content_hash": "d6089308b0155fa92205503e816c790187b7bae421f9dbf89d1024a35d757b8d",
+      "verified_at": "2026-12-02T14:03:18.264Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T18:52:50.014Z"
+      "last_updated": "2026-12-02T14:03:18.264Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",

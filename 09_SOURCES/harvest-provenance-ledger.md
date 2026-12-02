@@ -15416,3 +15416,4 @@ Every entry in this ledger must capture:
 | `learn-github-koderover-zadig` | `https://github.com/koderover/zadig` | `e110eab5` | Multi-dimensional audit evidence | 2026-12-02T13:43:56.419Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `02ec33f3` | Multi-dimensional audit evidence | 2026-12-02T13:53:34.532Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `5781b467` | Multi-dimensional audit evidence | 2026-12-02T13:53:38.915Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `f602a968` | Multi-dimensional audit evidence | 2026-12-02T14:03:18.256Z |

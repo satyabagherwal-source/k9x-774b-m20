@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T13:53:45.411Z",
+  "last_updated": "2026-12-02T14:03:24.830Z",
   "total_verified_learnings": 9189,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29085,
+  "total_items": 29088,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "37d82f5c5a0cd40811b24966ae6d7b3df85d1fcf9af2469e9c661b8110dabc5d",
+      "content_hash": "940e60e3fab53aa9b19d95bf4d256a61fc83c7851f361ba0be42e3e446686148",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T13:53:45.197Z"
+      "persisted_at": "2026-12-02T14:03:24.597Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "739023758e89c1fda87dc7620f3a1d07b2922a9f0fd7cf388f52c6869133c975",
+      "content_hash": "5aa614e6089d14bee7ba84b5bc29a1b4ac67d8fdbe214023698d95e82c52f212",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T13:53:45.411Z"
+      "persisted_at": "2026-12-02T14:03:24.830Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -213706,8 +213706,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "673cc496",
-      "content_hash": "68778fc6a4c0e59db7dcc17b04467693c2aebc4cfbe82727a8d1f5cedede6c64",
+      "source_version": "f602a968",
+      "content_hash": "d6089308b0155fa92205503e816c790187b7bae421f9dbf89d1024a35d757b8d",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -213840,6 +213840,11 @@
           "number": 11624,
           "title": "improve GPU memory estimations",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11788,
+          "title": "overflow flag of overflowing scalar add/sub for out-of-range scalars",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213847,7 +213852,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T18:52:49.720Z",
+      "verified_at": "2026-12-02T14:03:17.975Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213889,10 +213894,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "673cc496",
-      "content_hash": "98931a84ab7c6d913f26b6b242e7dcc65730f6d384baece1367b599137eea8b7",
+      "source_version": "f602a968",
+      "content_hash": "a6e1b28b75acc64807a61797ab4670f5cc2093e31d796a3136d2abf094946076",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T18:52:50.504Z"
+      "persisted_at": "2026-12-02T14:03:18.773Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -213901,10 +213906,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "673cc496",
-      "content_hash": "52488206c62759e20520a1452e0e280aa51ca3fdf13f5c55c11751453ecf49ac",
+      "source_version": "f602a968",
+      "content_hash": "7dada5d1979b0557ea8b9fc2949b5ed5a53a0c04eea5215ce7e4ef62298a26af",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T18:52:50.725Z"
+      "persisted_at": "2026-12-02T14:03:18.985Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -220352,9 +220357,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "750fe392b5785845c2c62f8b72661f3913ce40ce145c7760d2b6cff050117f8f",
+      "content_hash": "66446f3bba0ce74e1dfd11c1748c70f3c8957cf9d868ddab006766c15dcf55d8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T13:24:35.422Z"
+      "persisted_at": "2026-12-02T14:03:23.583Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220364,9 +220369,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b98aa0b23d740f430dca881307fac2f2bddedf9ea060b5b7249beea961fe2dbe",
+      "content_hash": "78bda7e8ec44ee0283a5482b8ac5f452bcc7dd5652ac6ed2bcc7b07f87c36db6",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T13:24:35.643Z"
+      "persisted_at": "2026-12-02T14:03:23.784Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -281584,9 +281589,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "debc3e36fc159a97241f0e144ac72af184f1612d084b0f2b4dab6f8463c7b745",
+      "content_hash": "b5f237bfb699863705d4a4bb12887f53141f05f4a8d10448390f365b10da7d50",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T14:06:30.210Z"
+      "persisted_at": "2026-12-02T14:03:22.509Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -281596,9 +281601,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "83b57ba03d5bc4486d71a2504828c02952e8ad2e1f1a1a45c59bd065b37a18ca",
+      "content_hash": "ffb1dcfb792a1162c3671bd38dc46d9fbb673bf0fb65fea703dd1f9fe19cebbb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:06:30.511Z"
+      "persisted_at": "2026-12-02T14:03:22.743Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -354555,13 +354560,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-FVWX-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4R4N-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "674f3d3cd6658277a5358c9f61caf77bfa86063e2a4a66b56f5b2b4ff7d63004",
+      "content_hash": "78024c215b12017977a101d164683bd36e9a9dfed7eb5c1e37fe61be40ffdd5f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T13:44:03.154Z"
+      "persisted_at": "2026-12-02T14:03:23.352Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -365498,13 +365503,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-SCU8-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4RX6-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "766767f5d3bde5ef81f839646a20c2af76db7fdba8ebf03f60b7395e3a30efdb",
+      "content_hash": "cf71f23f8f0efa438af1f9edfc6c537b5dfbaf9b09393ee1524423247463cd8b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T13:53:44.964Z"
+      "persisted_at": "2026-12-02T14:03:24.381Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -401855,6 +401860,44 @@
       "content_hash": "5fd03dae2eff5bd985abdd4d7a13bba0bbe66c8807c8a6fd36a79b36ff089c40",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T13:44:01.916Z"
+    },
+    "rule-11788": {
+      "learning_id": "rule-11788",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11788,
+      "title": "overflow flag of overflowing scalar add/sub for out-of-range scalars",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "f602a968",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T14:03:17.975Z"
+    },
+    "candidate_directive-overflow-flag-of-overflowing-scalar-add-sub-for-out-of-range-scalars": {
+      "item_id": "candidate_directive-overflow-flag-of-overflowing-scalar-add-sub-for-out-of-range-scalars",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4NEL-overflow-flag-of-overflowing-scalar-add-sub-for-out-of-range-scalars.md",
+      "title": "overflow flag of overflowing scalar add/sub for out-of-range scalars",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "f602a968",
+      "content_hash": "1c5b06891a468c45b396c9daf0610f3fb58f104a637018e2897d3ecc206662e8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T14:03:18.529Z"
+    },
+    "candidate_directive-gpu-overflow-flag-of-overflowing-scalar-add-sub-for-out-of-range-scalars": {
+      "item_id": "candidate_directive-gpu-overflow-flag-of-overflowing-scalar-add-sub-for-out-of-range-scalars",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4QAW-gpu-overflow-flag-of-overflowing-scalar-add-sub-for-out-of-range-scalars.md",
+      "title": "gpu): overflow flag of overflowing scalar add/sub for out-of-range scalars",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6d987f1964e4f5fb1e7c378aa71dbfe1b20d07391e0d772ae41b6449d343e14d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T14:03:22.284Z"
     }
   },
   "ai-builder-brain": {

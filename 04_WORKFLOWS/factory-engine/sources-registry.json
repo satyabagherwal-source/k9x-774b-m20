@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T13:53:42.357Z",
-    "lastVerified": "2026-12-02T13:53:42.357Z",
+    "lastChecked": "2026-12-02T14:03:21.685Z",
+    "lastVerified": "2026-12-02T14:03:21.685Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -283,8 +283,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T13:24:30.601Z",
-    "lastVerified": "2026-12-02T13:24:30.601Z",
+    "lastChecked": "2026-12-02T14:03:15.751Z",
+    "lastVerified": "2026-12-02T14:03:15.751Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -371,9 +371,9 @@
   "lapce-lapce": {
     "name": "lapce",
     "officialUrl": "https://github.com/lapce/lapce",
-    "lastChecked": "2026-12-01T11:32:05.234Z",
+    "lastChecked": "2026-12-02T14:03:00.759Z",
     "revisionIdentifier": "fbd06b35",
-    "lastVerified": "2026-12-01T11:32:05.234Z"
+    "lastVerified": "2026-12-02T14:03:00.759Z"
   },
   "hf-cross-encoder-ms-marco-minilm-l6-v2": {
     "name": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -1526,22 +1526,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zama-ai-tfhe-rs": {
-    "name": "tfhe-rs",
+    "name": "zama-ai/tfhe-rs",
     "officialUrl": "https://github.com/zama-ai/tfhe-rs",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T08:45:54.133Z",
-    "lastVerified": "2026-12-02T08:45:54.133Z",
+    "lastChecked": "2026-12-02T14:03:16.788Z",
+    "lastVerified": "2026-12-02T14:03:16.788Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "68778fc6a4c0e59db7dcc17b04467693c2aebc4cfbe82727a8d1f5cedede6c64",
+    "contentHash": "d6089308b0155fa92205503e816c790187b7bae421f9dbf89d1024a35d757b8d",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "673cc496"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "alibaba-zvec": {
     "name": "alibaba/zvec",
@@ -2917,9 +2916,9 @@
   "vearch-vearch": {
     "name": "vearch",
     "officialUrl": "https://github.com/vearch/vearch",
-    "lastChecked": "2026-12-01T17:51:11.682Z",
+    "lastChecked": "2026-12-02T14:03:13.398Z",
     "revisionIdentifier": "bae78b18",
-    "lastVerified": "2026-12-01T17:51:11.682Z"
+    "lastVerified": "2026-12-02T14:03:13.398Z"
   },
   "gitoxidelabs-gitoxide": {
     "name": "gitoxide",
@@ -3401,9 +3400,9 @@
   "alibaba-sentinel-golang": {
     "name": "sentinel-golang",
     "officialUrl": "https://github.com/alibaba/sentinel-golang",
-    "lastChecked": "2026-12-01T19:11:35.562Z",
+    "lastChecked": "2026-12-02T14:03:08.239Z",
     "revisionIdentifier": "f7a7f957",
-    "lastVerified": "2026-12-01T19:11:35.562Z"
+    "lastVerified": "2026-12-02T14:03:08.239Z"
   },
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
@@ -8615,5 +8614,19 @@
     "lastChecked": "2026-12-02T13:53:24.297Z",
     "revisionIdentifier": "39c6fd17",
     "lastVerified": "2026-12-02T13:53:24.297Z"
+  },
+  "serpapi-google-search-results-ruby": {
+    "name": "google-search-results-ruby",
+    "officialUrl": "https://github.com/serpapi/google-search-results-ruby",
+    "lastChecked": "2026-12-02T14:03:03.180Z",
+    "revisionIdentifier": "11326ef3",
+    "lastVerified": "2026-12-02T14:03:03.180Z"
+  },
+  "vanniktech-gradle-maven-publish-plugin": {
+    "name": "gradle-maven-publish-plugin",
+    "officialUrl": "https://github.com/vanniktech/gradle-maven-publish-plugin",
+    "lastChecked": "2026-12-02T14:03:05.887Z",
+    "revisionIdentifier": "5530b6bd",
+    "lastVerified": "2026-12-02T14:03:05.887Z"
   }
 }

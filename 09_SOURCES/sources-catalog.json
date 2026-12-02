@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "673cc496",
+    "sourceVersion": "f602a968",
     "license": "NOASSERTION",
-    "contentHash": "68778fc6a4c0e59db7dcc17b04467693c2aebc4cfbe82727a8d1f5cedede6c64",
-    "lastHarvestedAt": "2026-12-01T18:52:50.006Z",
+    "contentHash": "d6089308b0155fa92205503e816c790187b7bae421f9dbf89d1024a35d757b8d",
+    "lastHarvestedAt": "2026-12-02T14:03:18.256Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {

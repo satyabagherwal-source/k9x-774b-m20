@@ -15383,3 +15383,4 @@
 | `CYCLE-20261202-FQPP` | `2026-12-02T13:43:56.413Z` | `koderover/zadig` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11787` | Yes (`77649902...`) |
 | `CYCLE-20261202-S4SF` | `2026-12-02T13:53:34.527Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11703` | Yes (`18faa4fe...`) |
 | `CYCLE-20261202-S866` | `2026-12-02T13:53:38.910Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8822` | Yes (`200b192a...`) |
+| `CYCLE-20261202-4N6Z` | `2026-12-02T14:03:18.251Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11788` | Yes (`d6089308...`) |
