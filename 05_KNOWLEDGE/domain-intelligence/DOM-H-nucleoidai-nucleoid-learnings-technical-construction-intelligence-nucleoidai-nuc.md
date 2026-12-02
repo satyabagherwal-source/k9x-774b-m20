@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T10:56:40.938Z",
+  "timestamp": "2026-12-02T12:42:09.710Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T10:56:40.938Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T12:42:09.710Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nucleoidai-nucleoid-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `df6c4d34`  
+> **Source Version**: `4fe41338`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T10:56:31.831Z  
+> **Timestamp**: 2026-12-02T12:42:00.733Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T10:56:31.822Z  
+> **Harvest Timestamp**: 2026-12-02T12:42:00.728Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -67,7 +67,9 @@ The following architectural invariants have been empirically discovered and reco
 
 ### Core Architecture Module: `src/lang/ast/generator/statement.rs`
 ```
-use super::{WordValue, enum_source, has_binding_metadata, signature};
+use super::{
+    WordValue, enum_source, function_signature, has_binding_metadata, shows_signature, signature,
+};
 use crate::lang::ast::{ClassDecl, Expr, Function, FunctionBody, Stmt};
 
 /// Renders a run of statements as the body of a block, which is what a block or
@@ -104,14 +106,12 @@ pub fn generate(statement: &Stmt) -> String {
                 || declaration
                     .methods
                     .iter()
-                    .any(|method| has_binding_metadata(&method.parameters)) =>
+                    .any(|method| shows_signature(method)) =>
         {
             class_source(declaration)
         }
         Stmt::Class(declaration) => format!("class {}", declaration.name),
-        Stmt::Function(function) if has_binding_metadata(&function.parameters) => {
-            function_source(function)
-        }
+        Stmt::Function(function) if shows_signature(function) => function_source(function),
         Stmt::Function(function) => match &function.name {
             Some(name) => format!("def {name}"),
             None => "def".to_string(),
@@ -225,8 +225,8 @@ pub(super) fn source_all(statements: &[Stmt]) -> String {
 
 fn function_source(function: &Function) -> String {
     let name = function.name.as_deref().unwrap_or_default();
-    let header = format!("def {name}({})", signature(&function.parameters));
-    match &function.body {
+    let header = format!("def {name}({})", function_signature(function));
+    match function.split().1 {
         FunctionBody::Expression(body) => format!("{header}=>{body}"),
         FunctionBody::Block(body) => format!("{header}:\n{}", indent(&source_all(body))),
     }
@@ -317,7 +317,7 @@ fn source(statement: &Stmt) -> String {
 ### Core Architecture Module: `src/lang/ast/parser/statement.rs`
 ```
 use super::is_assignment::Items;
-use super::{ArgumentContext, MAX_NESTING, Parser, Program, SupposePremise};
+use super::{ArgumentContext, MAX_NESTING, Parser, Program, STATEMENTS_TOO_DEEP, SupposePremise};
 use crate::error::Result;
 use crate::lang::ast::lexer::{Keyword, Token};
 use crate::lang::ast::{Expr, Stmt};
@@ -436,9 +436,9 @@ impl Parser {
         debug_assert_eq!(self.items, Items::Plain);
         self.depth += 1;
 
-        if self.depth > MAX_NESTING {
+        if self.depth > MAX_NESTING || self.origin.exceeds(self.depth) {
             self.depth -= 1;
-            return Err(self.error("Statements are nested too deeply"));
+            return Err(self.error(STATEMENTS_TOO_DEEP));
         }
 
         let depth = self.depth;
@@ -622,8 +622,7 @@ impl Parser {
             return Ok(None);
         }
         let target = match expression {
-            Expr::Assign { target, .. } => Some(target.as_ref().clone()),
-            _ => Non
+            Expr::Assign { target, .. } => Some(targe
 ```
 
 ### Core Architecture Module: `src/state.rs`
@@ -1737,482 +1736,523 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `df6c4d34` (2026-11-30)
-**Commit Message**: Draft NUC 178 Interpolated Lists and Objects as JSON
+### Incident Patch 1: `4fe41338` (2026-12-02)
+**Commit Message**: Use mustache interpolation in ARC dataset
 
-Category: Runtime features, confirmed for a user-requested
-single-proposal /nuc-proposal ("Automatically convert to JSON if object
-used in string interpolatiion like 'Object grid {$Object.grid} contains
-more than one color"). The runtime applicability is a brand-new feature,
-so the token comparison is skipped.
+Update the 9af7a82c dataset's error message for NUC 187 and synchronize the grammar, documentation, and dataset PDF.
 
-Requested change: in NUC 177's f-strings and Kotlin string templates, an
-interpolated list, object or instance renders as compact JSON, as
-JavaScript's JSON.stringify writes it, with Nucleoid's number text. For
-example, f'Object grid {$Object.grid} contains more than one color'
-reads Object grid [[2,2],[2,3]] contains more than one color. Backtick
-template literals keep rendering a list as 2,2,2,3, as the user decided
-("New forms only (Recommended)").
-
-Only values that NUC 177 reserved change: they raise TypeError there. The
-user accepted in advance moving the tests that pin that reserved error to
-the JSON reading ("Accept the break (Recommended)"): 4 assertions in 2
-specification cases, 7 lines in tests/f_strings_and_string_templates.rs
-and 3 synthesized records.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `arc/README.md` (modified, +5/-5)
 ```diff
-@@ -120,6 +120,7 @@ Created: 31-Jul-2026
- | [171](nuc-0171.md) | Reusable Compiled Programs | Accepted |
- | [172](nuc-0172.md) | Predicate Population Removal | Accepted |
- | [173](nuc-0173.md) | Atomic Compiled Program Batches | Draft |
-+| [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Draft |
- 
- ### Utility enhancement
- 
-@@ -409,6 +410,7 @@ Created: 31-Jul-2026
- | [175](nuc-0175.md) | Comma-Free Named Arguments | Standards Track | Syntax enhancement | Accepted |
- | [176](nuc-0176.md) | Counting Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
- | [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Standards Track | Language compatibility | Accepted |
-+| [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Standards Track | Runtime features | Draft |
- 
- ## Copyright
- 
+@@ -2177,13 +2177,13 @@ cells, the filter drops the `0` cells, which fill the parts of the box that the
+ region does not cover, and `distinct()` keeps each color once. A grid with
+ cells of two or more colors runs the body, which throws a message that
+ explains the error and shows the grid,
+-`'Object grid {$Object.grid} contains more than one color'`,
++`'Object grid {{$Object.grid}} contains more than one color'`,
+ and stops the run, so a region that merges two colors never becomes one bar.
+ A grid of `[[2, 2], [2, 3]]` throws
+-`Object grid [[2,2],[2,3]] contains more than one color`. Its braces
+-interpolate the grid as an f-string's do:
+-[NUC 181](../docs/nuc-0181.md) makes the `f` of
+-[NUC 177](../docs/nuc-0177.md)'s f-strings optional, and
++`Object grid [[2,2],[2,3]] contains more than one color`. Its double braces
++interpolate the grid as an f-string's braces do:
++[NUC 187](../docs/nuc-0187.md) reads `{{expression}}` in a quoted string as
++[NUC 177](../docs/nuc-0177.md)'s f-strings read `{expression}`, and
+ [NUC 178](../docs/nuc-0178.md) writes an interpolated list as JSON, so each
+ row keeps its brackets. A template literal or `+` would join every cell with
+ a comma, as `2,2,2,3`, which loses the rows. The message is the dataset's only quote
 ```
 
-**File**: `docs/nuc-0178.md` (added, +121/-0)
+**File**: `arc/arc.ebnf` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,121 @@
-+# NUC 178 -- Interpolated Lists and Objects as JSON
+@@ -42,7 +42,7 @@ primary              ::= quantified
+                        | objectDisplay
+ quantified           ::= ( 'all' | 'any' ) NAME 'in' expression ':' expression
+ arrowFunction        ::= NAME '=>' expression
+-quotedString         ::= "'" STRING_TEXT '{' postfix '}' STRING_TEXT "'"
++quotedString         ::= "'" STRING_TEXT '{{' postfix '}}' STRING_TEXT "'"
+ listDisplay          ::= '[' expression ( ',' expression )+ ']'
+ objectDisplay        ::= '{' objectEntry ( ',' objectEntry )+ '}'
+ objectEntry          ::= ( NAME | INTEGER ) ':' expression
+```
+
+**File**: `arc/docs/ARC-NUC-9af7a82c.md` (modified, +50/-0)
+```diff
+@@ -607,6 +607,47 @@ one-color grid with `0` cells raised none. [`dataset.pdf`](../dataset.pdf)
+ was regenerated; only the message's line changed. No solver run has measured
+ this version, so its difference is unknown, not zero.
+ 
++### Mustache message
 +
++On 2-Dec-2026, at the user's request ("Drop NUC 181 and add mustache like
++'Hi {{name}}', "Hi {{name}}""), the rule writes its message with double
++braces:
++
++```nuc
++if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:
++    throw 'Object grid {{$Object.grid}} contains more than one color'
 +```
-+NUC: 178
-+Title: Interpolated Lists and Objects as JSON
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Runtime features
-+Created: 30-Nov-2026
-+```
 +
-+## Abstract
++The user requested [NUC 187](../../docs/nuc-0187.md), which replaces
++NUC 181: a quoted string reads `{{expression}}` as an f-string reads
++`{expression}` when its double braces hold exactly one expression, and its
++single braces are text again. `/nuc-proposal` decided it, and it was
++Accepted; it was not run against the puzzle. NUC 181 is Superseded. The
++message was the only brace interpolation of any dataset, so no other
++dataset changes.
 +
-+- In the f-strings and Kotlin string templates of
-+  [NUC 177](nuc-0177.md), an interpolated list, object or instance renders
-+  as compact JSON, as JavaScript's `JSON.stringify` writes it:
-+  `f'Object grid {$Object.grid} contains more than one color'` reads
-+  `Object grid [[2,2],[2,3]] contains more than one color`, and
-+  `f"{[1, 'a', [true, null]]}"` reads `[1,"a",[true,null]]`.
-+  - Inside the JSON, numbers use Nucleoid's number text (`2`, not `2.0`),
-+    strings are JSON strings with their quotes and escapes, and `true`,
-+    `false` and `null` read as JSON's. Lists and objects nest, and an
-+    instance renders its properties as an object does.
-+  - Every other value at the top of an interpolation renders as it does
-+    now; a string still interpolates its text without quotes.
-+  - The values JSON cannot hold, such as `undefined`, functions, classes,
-+    dates, regular expressions and non-finite numbers, and values that
-+    contain themselves, follow `JSON.stringify` where it applies; the
-+    proposer settles and documents each one.
-+- Only values that NUC 177 reserved change. There, a list, object or
-+  instance interpolated in the new forms raises `TypeError`, reserved for
-+  this proposal, so no accepted output changes. Backtick template literals
-+  keep rendering a list as `2,2,2,3`, as the user decided.
-+- **Compatibility break accepted in advance.** NUC 177's tests pin the
-+  reserved errors. These pins are:
-+  - 4 assertions in 2 specification cases: "Nucleoid raises TypeError for
-+    lists and objects in f-strings and string templates", and "Nucleoid
-+    rolls back a statement whose interpolation fails", which uses the list
-+    error to make an interpolation fail;
-+  - 7 lines in `tests/f_strings_and_string_templates.rs`: 5 error-table
-+    rows, the CLI's stderr and a check of the error row in `docs/README.md`;
-+  - 3 synthesized records in `dataset/nucleoid.synth.177.jsonl`.
++An implementation with `grid=[[2, 2], [2, 3]]` still stops the run with
++`Object grid [[2,2],[2,3]] contains more than one color`, along with the line
++and column of that implementation.
 +
-+  Each pinned `TypeError` moves to the JSON reading in place and keeps its
-+  case identity. The rollback case and its record fail through another
-+  interpolation instead, such as an undefined name, and this NUC lists every
-+  changed line. That break alone fails no hard criterion; any other break
-+  or test edit still does.
-+- **The user's decisions**, verbatim, on 30-Nov-2026:
-+  - Asked "NUC B makes lists, objects and instances render as compact JSON
-+    when interpolated, like JSON.stringify: [[2,2],[2,3]] and {"a":1},
-+    instead of today's 2,2,2,3 and [object obj:0]. Where should that
-+    apply?", the user answered "New forms only (Recommended)", described as
-+    "Only the forms NUC A adds render JSON (as Python and Kotlin show lists
-+    with brackets); backticks keep JavaScript's 2,2,2,3. Nothing that works
-+    today changes. NUC B is built after NUC A is accepted." NUC A is
-+    NUC 177, and NUC B is this proposal.
-+  - Asked "Which category should NUC B (JSON rendering of interpolated
-+    values) have?", the user answered "Runtime features (Recommended)",
-+    described as "It changes how a value turns into text during execution,
-+    not a helper or a new spelling."
-+  - Asked "The JSON NUC (lists, objects and instances render as JSON in
-+    f-strings and string templates) replaces NUC 177's reserved TypeError,
-+    and NUC 177's tests pin that error. The pins: 4 assertions in 2 spec
-+    cases ("Nucleoid raises TypeError for lists and objects in f-strings and
-+    string templates", and "Nucleoid rolls back a statement whose
-+    interpolation fails", which uses the list error to fail); 7 lines in
-+    tests/f_strings_and_string_templates.rs (5 error-table rows, the CLI's
-+    stderr and a docs error-row check); and 3 synthesized records. Changing
-+    pinned diagnostics needs your advance acceptance, as with NUC 136.
-+    Accept that break?", the user answered "Accept the break
-+    (Recommended)", described as "Each pinned TypeError moves to the JSON
-+    reading in place, keeping its case identity. The rollback case and its
-+    record fail through another interpolation instead, such as an undefined
-+    name. The NUC lists every changed line."
-+- **Runtime applicability: a brand-new feature** (`new_feature`). No
-+  accepted spelling renders a list or an object as JSON: Nucleoid has no
-+  `JSON.stringify`, and a template literal flattens nested lists. This is a
-+  user-requested single-proposal Runtime features NUC, so the token
-+  comparison is skipped (`single_proposal`).
++The quoted string is still the dataset's only quote besides the class
++default `'default'`, and its text still holds spaces and braces that no bare
++word can spell, so again no quote-free NUC was started. In the
++[dataset grammar](../arc.ebnf), `quotedString` reads the grid between `{{`
++and `}}`.
 +
-+## Motivation
++An offline replay compared the accepted runtime of `73877d08`, with the
++double braces, against that of `f69d5cd6`, which holds NUC 181, with the
++single braces. All five pairs gave identical output, and the double braces
++reproduced all 19 stored output states. Both two-color grids raised the
++same message with either: `Object grid [[2,2],[2,3]] ...` with
++`kind=l9100`, and `Object grid [[1,4]] ...` with the default kind. The
++one-color grid with `0` cells raised none. On the new runtime the single
++braces would keep their text, and both two-color grids would throw
++`Object grid {class Object.grid} contains more than one color`. [`dataset.pdf`](../dataset.pdf) was regenerated; only the
++message's line changed. No solver run has measured this version, so its
++difference is unknown, not zero.
 +
-+- The user asked: "Automatically convert to JSON if object used in string
-+  interpolatiion like 'Object grid {$Object.grid} contains more than one
-+  color'".
-+- Messages that show a structured value build it by 
+ ## Runs
+ 
+ | Date | Run | Commit | Exit status | Difference | Seconds |
+@@ -690,3 +731,12 @@ zero.
+     `Object grid {class Object.grid} ...` instead of showing the grid.
+   - Every run's few-shot context now shows a quoted string with a brace
+     interpolation where it showed an f-string.
++- **The mustache message is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether the double braces change this puzzle's
++  result is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187. A
++    binary without it keeps the double braces as text and reads `$Object`
++    as NUC 177's `$name` template, so a two-color grid would throw
++    `Object grid {{class Object.grid}} ...` instead of showing the grid.
++  - Every run's few-shot context now shows a quoted string with a mustache
++    interpolation where it showed single braces.
+```
+
+**File**: `arc/src/dataset/dataset.9af7a82c.json` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ {
+   "class_declaration": "class Object(grid: list, kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.grid is grid\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
+   "declarations": [
+-    "if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:\n    throw 'Object grid {$Object.grid} contains more than one color'",
++    "if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:\n    throw 'Object grid {{$Object.grid}} contains more than one color'",
+     "if $Object.kind is l9100:\n    $Object.width is 1\n    $Object.orientation is 0\n    $Object.height is $Object.volume\n    $Object.x is Object.filter(other => other.kind is l9100 and other.height > $Object.height).length\n    $Object.y is 0"
+   ],
+   "output_canvas": "FIT",
 ```
 
 ---
 
-### Incident Patch 2: `24163a59` (2026-11-30)
-**Commit Message**: NUC 177 Python F-Strings and Kotlin String Templates
+### Incident Patch 2: `73877d08` (2026-12-02)
+**Commit Message**: NUC 187 Mustache String Interpolation
 
 Accepted under the user-requested basis of the automatic acceptance rule,
-as a single-proposal request: every hard criterion passes. The
-independent evaluation's overall policy decision is Rejected, only because
-the core gate flags the ten document cases that the user's accepted break 3
-moves to \$, as it did for NUC 136. Those are the invalid_legacy_case
-issues for spec cases 181, 243, 424, 458, 687, 694, 722, 732 and 848 and
-reference case 49. As a user-requested single proposal in Language
-compatibility, the token comparison was skipped (single_proposal).
+as a single-proposal request: the frozen candidate meets every hard
+criterion. The independent evaluation's overall policy decision is
+Rejected. Its core gate flags only NUC 181's eleven executable sites,
+which the user chose to rewrite for {{ }} ("Rewrite for {{ }}
+(Recommended)"), and its own checks found no change outside the two
+breaks the user accepted. As a user-requested single proposal in Syntax
+enhancement, the token comparison was skipped (single_proposal).
 Usefulness is unscored (missing_rubric), and strategy learning is not
-configured.
+configured. NUC 181 Optional F-String Prefix is now Superseded.
 
-Python f-strings and Kotlin string templates join JavaScript's backtick
-template literals, which keep their behavior:
-- f"Hi {name}" and F'...': {{ and }} are literal braces.
-- "Hi ${name}" and "Hi $name" in ordinary quoted strings: \$ is a literal
-  dollar sign, and a $ before anything else, as in "$5", stays text.
+The user asked: "Drop NUC 181 and add mustache like 'Hi {{name}}',
+"Hi {{name}}"", and accepted both breaks before the allocation ("Accept
+and allocate (Recommended)"). A single- or double-quoted string reads
+{{expression}} as an f-string reads {expression}:
+- With name = "Ada", 'Hi {{name}}' and "Hi {{name}}" read Hi Ada.
+- 'Object grid {{$Object.grid}} contains more than one color' reads
+  Object grid [[2,2],[2,3]] contains more than one color.
+- Double braces are lenient: 
 
-Interpolations stay live, as template interpolations are. A list, object
-or instance raises TypeError in the new forms, reserved for the JSON
-rendering that the user requested nex
-
-**File**: `README.md` (modified, +30/-0)
+**File**: `README.md` (modified, +11/-11)
 ```diff
-@@ -3380,6 +3380,36 @@ fair
-   rule again. See the
-   [root contract](nucleoid.spec.md#counting-quantifiers).
+@@ -3595,29 +3595,29 @@ board.summary
+   as any read of the grid would. See the
+   [root contract](nucleoid.spec.md#interpolated-lists-and-objects-as-json).
  
-+## F-strings and string templates
-+
-+**F-strings and string templates keep a shop's price tags live**
-+
-+```nuc
-+class Item(name, price):
-+    this.name = name
-+    this.price = price
-+currency = "EUR"
-+$Item.tag = f"{$Item.name}: {$Item.price} {currency}"
-+$Item.label = "${$Item.name} costs $currency ${$Item.price}"
-+mug = Item("Mug", 8)
-+assert: mug.tag, "Mug: 8 EUR"
-+mug.price = 9
-+currency = "USD"
-+assert: mug.label, "Mug costs USD 9"
-+mug.tag
-+# return: "Mug: 9 USD"
-+```
-+
-+- [NUC 177](docs/nuc-0177.md) adds Python's f-strings, where `f` before a
-+  quote interpolates each `{expression}`, and Kotlin's string templates,
-+  where a quoted string interpolates `${expression}` and `$name`. Template
-+  literals keep their behavior.
-+- Both class-level rules follow every change: a new price and a new
-+  currency reach the tag and the label of every item. A list or an object
-+  interpolated in the new forms raises a `TypeError`, and `\$` writes a
-+  dollar sign. See the
-+  [root contract](nucleoid.spec.md#f-strings-and-string-templates).
-+
+-## Optional f-string prefix
++## Mustache string interpolation
+ 
+-**Quoted strings interpolate braces without the f prefix**
++**Quoted strings interpolate mustache braces**
+ 
+ ```nuc
+ class Sheet(cells):
+     this.cells = cells
+-$Sheet.message = 'Sheet {$Sheet.cells} has {$Sheet.cells.length} rows'
++$Sheet.message = 'Sheet {{$Sheet.cells}} has {{$Sheet.cells.length}} rows'
+ sheet = Sheet([[1, 2], [3, 4]])
+ assert: sheet.message, "Sheet [[1,2],[3,4]] has 2 rows"
+ sheet.cells.push([5, 6])
+ sheet.message
+ # return: "Sheet [[1,2],[3,4],[5,6]] has 3 rows"
+ ```
+ 
+-- [NUC 181](docs/nuc-0181.md) makes the `f` of an f-string optional: a
+-  quoted string reads a brace group that holds exactly one expression as an
+-  f-string does, so the message needs no prefix and the cells render as
+-  JSON.
+-- Braces that hold no single expression stay text, as in `'{"rows":2}'`,
+-  and a quoted string without a brace interpolation reads as it did, a
+-  `${...}` template included. See the
+-  [root contract](nucleoid.spec.md#optional-f-string-prefix).
++- [NUC 187](docs/nuc-0187.md) reads `{{expression}}` in a quoted string
++  as an f-string reads `{expression}`, the double braces of Mustache,
++  Handlebars and Jinja, so the message needs no prefix and the cells render
++  as JSON.
++- Single braces and double braces that hold no single expression stay
++  text, as in `'{"rows":2}'` and `'{{a b}}'`, and a quoted string without a
++  mustache interpolation reads as it did, a `${...}` template included. See
++  the [root contract](nucleoid.spec.md#mustache-string-interpolation).
+ 
  ## Padding method aliases
  
- **Padding aliases keep a help desk's ticket board aligned**
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +45/-37)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +8/-8)
 ```diff
-@@ -178,7 +178,7 @@
- {"id":"spec-0178","description":"Nucleoid returns the instance itself in instance creation","code":"# There is a Test type,\n# which has a prop as a number\nclass Test(prop: int):\n    this.prop = prop\n\n# There is a Test whose prop is 123\nTest(123)\n\nassert(Test[0].prop, 123)\nassert(Test[0].id != null, true)","return":"{ \"id\": \"[UUID]\", \"prop\": 123 }"}
- {"id":"spec-0179","description":"Nucleoid explains how a value was derived","code":"# a is 1\na = 1\n\n# b is a plus 2\nb = a + 2\n\n# c is b times 2\nc = b * 2\n\nassert((why c).length, 3)\nassert((why c)[0].node, \"c\")\nassert((why c)[0].holds, 6)\nassert((why c)[0].rule, \"c = b*2\")\nassert((why c)[0].state, \"derived\")\nassert((why c)[0].from, [\"b\"])","return":null}
- {"id":"spec-0180","description":"Nucleoid states a fact that follows from nothing else","code":"# a is 1\na = 1\n\n# b is a plus 2\nb = a + 2\n\nassert((why b)[1].node, \"a\")\nassert((why b)[1].state, \"stated\")\nassert((why b)[1].from, [])","return":null}
--{"id":"spec-0181","description":"Nucleoid names the class-level rule a property was derived from","code":"# There is a Human type,\n# which has a name as a string\nclass Human(name: str):\n    this.name = name\n\n# Every human is mortal\n$Human.mortal = true\n\n# Socrates is a Human\nsocrates = Human(\"Socrates\")\n\nassert((why socrates.mortal).length, 1)\nassert((why socrates.mortal)[0].rule, \"$Human.mortal = true\")\nassert((why socrates.mortal)[0].state, \"derived\")","return":null}
-+{"id":"spec-0181","description":"Nucleoid names the class-level rule a property was derived from","code":"# There is a Human type,\n# which has a name as a string\nclass Human(name: str):\n    this.name = name\n\n# Every human is mortal\n$Human.mortal = true\n\n# Socrates is a Human\nsocrates = Human(\"Socrates\")\n\nassert((why socrates.mortal).length, 1)\nassert((why socrates.mortal)[0].rule, \"\\$Human.mortal = true\")\nassert((why socrates.mortal)[0].state, \"derived\")","return":null}
- {"id":"spec-0182","description":"Nucleoid reports what a value affects","code":"# a is 1\na = 1\n\n# b is a plus 2\nb = a + 2\n\n# c is b times 2\nc = b * 2\n\nassert((affects a).length, 2)\nassert((affects a)[0].node, \"b\")\nassert((affects a)[1].node, \"c\")","return":null}
- {"id":"spec-0183","description":"Nucleoid chains reasoning operations","code":"# a is 1\na = 1\n\n# b is a plus 2\nb = a + 2\n\n# c is b times 2\nc = b * 2\n\nassert((c |> why).length, 3)\nassert((a |> affects |> why).length, 3)\nassert((why c).length, (c |> why).length)","return":null}
- {"id":"spec-0184","description":"Nucleoid keeps an explanation up to date","code":"# a is 1\na = 1\n\n# b is a plus 2\nb = a + 2\n\n# c is b times 2\nc = b * 2\n\n# trace is why c\ntrace = why c\n\nassert(trace[0].holds, 6)\n\n# a is 5\na = 5\n\nassert(trace[0].holds, 14)","return":null}
-@@ -240,7 +240,7 @@
- {"id":"spec-0240","description":"Nucleoid keeps class level reasoning properties live","code":"class Reading(level):\n    this.level = level\n\nclass Audit(target):\n    this.target = target\n\nreading = Reading(1)\naudit = Audit(reading)\n\n$Audit.exposure = affects $Audit.target.level\n\nassert(audit.exposure, [])\n\nreading.double = reading.level * 2\n\nassert(audit.exposure.map(step => step.node), [\"reading.double\"])\nassert(audit.exposure[0].holds, 2)\n\nreading.level = 3\n\nassert(audit.exposure[0].holds, 6)\n\nreading.double = 6\n\nassert(audit.exposure, [])","return":null}
- {"id":"spec-0241","description":"Nucleoid enforces live reasoning guards on structural changes","code":"source = 1\nlimit = 1\n\nif (affects source).length > limit:\n    throw \"TOO_MANY_DEPENDENTS\"\n\nfirst = source + 1\n\ntry:\n    second = source + 2\ncatch error:\n    assert(error, \"TOO_MANY_DEPENDENTS\")\n\nassert((affects source).map(step => step.node), [\"first\"])\n\nlimit = 2\nsecond = source + 2\n\nassert((affects source).map(step => step.node), [\"first\", \"second\"])","return":null}
- {"id":"spec-0242","description":"Nucleoid clears and restores a live explanation when its source is deleted","code":"a = 1\ntrace = why a\n\ndelete a\n\nassert(trace, [])\n\na = 2\n\nassert(trace[0].holds, 2)\nassert(trace[0].node, \"a\")\n\n# An ordinary replacement stops observing the former source\ntrace = 99\na = 3\n\nassert(trace, 99)\nassert((affects a), [])","return":null}
--{"id":"spec-0243","description":"Nucleoid preserves queued live reasoning across a caught structural failure","code":"trigger = 0\ninventory = model |> why\n\nif trigger > 0:\n    try:\n        class Temporary\n        throw \"ABORT\"\n    catch error:\n        if error != \"ABORT\":\n            throw error\n\nremaining = trigger + 10\ntrigger = 1\n\nassert(inventory.some(step => step.node == \"$Temporary\"), false)\nassert(inventory.find(step => step.node == \"trigger\").holds, 1)\nassert(inventory.find(step => step.node == \"remaining\").holds, 11)","return":null}
-+{"id":"spec-0243","description":"Nucleoid preserves
+@@ -934,14 +934,14 @@
+ {"id":"spec-0934","description":"Nucleoid keeps JSON interpolations live as lists, objects and populations change","code":"class Box(w):\n    this.w = w\n\nscores = [1, 2]\nlisted = f\"scores {scores}\"\nbox = Box(4)\nshown = \"box $box\"\nboxes = f\"{Box.list()}\"\nscores.push(3)\nassert(listed, \"scores [1,2,3]\")\nbox.w = 5\nbox.h = 1\nassert(shown, 'box {\"id\":\"box\",\"w\":5,\"h\":1}')\ndelete box.h\nassert(shown, 'box {\"id\":\"box\",\"w\":5}')\nother = Box(6)\nassert(boxes, '[{\"id\":\"box\",\"w\":5},{\"id\":\"other\",\"w\":6}]')","return":null}
+ {"id":"spec-0935","description":"Nucleoid leaves the declared property out of an instance's own JSON","code":"class Shape(grid):\n    this.grid = grid\n\n$Shape.message = f'Object grid {$Shape.grid} contains more than one color'\n$Shape.json = f\"{$Shape}\"\nshape = Shape([[2, 2], [2, 3]])\nassert(shape.message, \"Object grid [[2,2],[2,3]] contains more than one color\")\nassert(shape.json, '{\"id\":\"shape\",\"grid\":[[2,2],[2,3]],\"message\":\"Object grid [[2,2],[2,3]] contains more than one color\"}')\nshape.grid = [[4]]\nassert(shape.message, \"Object grid [[4]] contains more than one color\")\nassert(shape.json, '{\"id\":\"shape\",\"grid\":[[4]],\"message\":\"Object grid [[4]] contains more than one color\"}')","return":null}
+ {"id":"spec-0936","description":"Nucleoid raises TypeError for circular structures in JSON interpolations","code":"class Node(name):\n    this.name = name\n\na = Node(\"a\")\nb = Node(\"b\")\na.next = b\nchain = f\"{a}\"\nassert(chain, '{\"id\":\"a\",\"name\":\"a\",\"next\":{\"id\":\"b\",\"name\":\"b\"}}')\n\ntry:\n    b.next = a\ncatch error:\n    assert(error, TypeError(\"Converting circular structure to JSON\"))\n\nassert(b.next, null)\nassert(chain, '{\"id\":\"a\",\"name\":\"a\",\"next\":{\"id\":\"b\",\"name\":\"b\"}}')\nassert(f\"{[b, b]}\", '[{\"id\":\"b\",\"name\":\"b\"},{\"id\":\"b\",\"name\":\"b\"}]')","return":null}
+-{"id":"spec-0937","description":"Nucleoid interpolates braces in quoted strings without the f prefix","code":"name = \"Ada\"\ncount = 2\ngreeting = 'Hi {name}'\nsummary = \"{count * 2} items for {name}\"\nfrozen = 'first {name.value}, now {name}'\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(greeting, f'Hi {name}')\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(frozen, \"first Ada, now Bo\")\nassert('{count > 3 ? \"many\" : \"few\"} items', \"many items\")\nassert('{(name if count > 3 else \"nobody\")} wins', \"Bo wins\")","return":null}
+-{"id":"spec-0938","description":"Nucleoid keeps braces that hold no single expression as text","code":"a = 1\nb = 2\nassert('{\"x\":1}', '\\{\"x\":1\\}')\nassert('{\"a\":{\"b\":1}}', '\\{\"a\":\\{\"b\":1\\}\\}')\nassert('{} and { and }', '\\{\\} and \\{ and \\}')\nassert('{a b} {a:.2f} {a!r} {a=}', '\\{a b\\} \\{a:.2f\\} \\{a!r\\} \\{a=\\}')\nassert('{a if b else 0}', '\\{a if b else 0\\}')\nassert('{{a}}', '\\{\\{a\\}\\}')\nassert('{\"x\":{a}}', '\\{\"x\":1\\}')","return":null}
+-{"id":"spec-0939","description":"Nucleoid reads doubled braces as literal braces once a quoted string interpolates through braces","code":"count = 2\nbraces = '{{literal}} {count}'\nmixed = \"${count} and {{count}} and {count}\"\ndollars = \"${count} and {{count}} and $count\"\nassert(braces, \"\\{literal\\} 2\")\nassert(mixed, \"2 and \\{count\\} and 2\")\nassert(dollars, \"2 and \\{\\{count\\}\\} and 2\")\nassert('{count}}}', \"2\\}\")\nassert('{count}}', \"2\\}\")\ncount = 3\nassert(braces, \"\\{literal\\} 3\")\nassert(mixed, \"3 and \\{count\\} and 3\")\nassert(dollars, \"3 and \\{\\{count\\}\\} and 3\")","return":null}
+-{"id":"spec-0940","description":"Nucleoid reads escapes and dollar templates beside brace interpolations","code":"price = 5\nassert('\\${price}', \"\\$5\")\nassert('\\{price\\}'.length, 7)\nassert('$price{price}', \"55\")\nassert(\"${price} and {price}\", \"5 and 5\")\nassert(`{price}`, \"\\{price\\}\")\nassert(f'{{price}} {price}', \"\\{price\\} 5\")","return":null}
+-{"id":"spec-0941","description":"Nucleoid renders brace interpolations of quoted strings as f-strings in class-level rules","code":"class Object(grid):\n    this.grid = grid\n\n$Object.message = 'Object grid {$Object.grid} contains more than one color'\nshape = Object([[2, 2], [2, 3]])\nassert(shape.message, \"Object grid [[2,2],[2,3]] contains more than one color\")\nshape.grid = [[4]]\nassert(shape.message, \"Object grid [[4]] contains more than one color\")\nassert((why shape.message)[0].rule, `$Object.message = f\"Object grid {$Object.grid} contains more than one color\"`)","return":null}
+-{"id":"spec-0942","description":"Nucleoid rolls back a statement whose brace interpolation fails","code":"total = 1\nlabel = 'total {total}'\n\ntry:\n    total = 2\n    broken = 'missing {missing}'\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\
 ```
 
-**File**: `dataset/nucleoid.synth.177.jsonl` (added, +13/-0)
+**File**: `dataset/nucleoid.synth.181.jsonl` (modified, +13/-13)
 ```diff
-@@ -0,0 +1,13 @@
-+{"id":"synth-177-0001","description":"F-strings interpolate live values with braces","code":"name = \"Ada\"\nscore = 7\nline = f\"{name} scored {score * 10} points\"\nassert(line, \"Ada scored 70 points\")\nscore = 9\nline","return":"\"Ada scored 90 points\""}
-+{"id":"synth-177-0002","description":"Doubled braces write literal braces in an f-string","code":"key = \"id\"\npattern = f\"{{{key}}} stays {{literal}}\"\nassert(pattern.length, 20)\npattern","return":"\"{id} stays {literal}\""}
-+{"id":"synth-177-0003","description":"Quoted strings interpolate dollar names as Kotlin string templates","code":"city = \"Oslo\"\ntemp = -3\nreport = \"$city is ${temp}C\"\nassert(report, \"Oslo is -3C\")\ntemp = 2\nreport","return":"\"Oslo is 2C\""}
-+{"id":"synth-177-0004","description":"A dollar name ends at the first character that cannot continue a name","code":"user = {first: \"Lin\"}\ncount = 4\ntext = \"$count.5 items in ${user.first}'s cart\"\nassert(text.slice(0, 3), \"4.5\")\ntext","return":"\"4.5 items in Lin's cart\""}
-+{"id":"synth-177-0005","description":"An escaped dollar sign and a dollar sign before a digit stay text","code":"amount = 12\nprice = \"\\$$amount, not $5\"\nassert(price.length, 11)\nprice","return":"\"$12, not $5\""}
-+{"id":"synth-177-0006","description":"Class-level rules keep f-strings live for every instance","code":"class Tag(code, qty):\n    this.code = code\n    this.qty = qty\n$Tag.label = f\"[{$Tag.code}] x{$Tag.qty}\"\na = Tag(\"A1\", 2)\nb = Tag(\"B7\", 5)\nassert(a.label, \"[A1] x2\")\na.qty = 3\n[a.label, b.label]","return":"[\"[A1] x3\",\"[B7] x5\"]"}
-+{"id":"synth-177-0007","description":"String templates in class-level rules follow the properties they read","code":"class Pet(name, kind):\n    this.name = name\n    this.kind = kind\n$Pet.intro = \"${$Pet.name} the ${$Pet.kind}\"\nrex = Pet(\"Rex\", \"dog\")\nassert(rex.intro, \"Rex the dog\")\nrex.kind = \"wolf\"\nrex.intro","return":"\"Rex the wolf\""}
-+{"id":"synth-177-0008","description":"A value snapshot inside an f-string keeps the value it read","code":"rate = 5\nquote = f\"was {rate.value}, now {rate}\"\nassert(quote, \"was 5, now 5\")\nrate = 8\nquote","return":"\"was 5, now 8\""}
-+{"id":"synth-177-0009","description":"Interpolating a list in an f-string raises TypeError while a join renders it","code":"tags = [\"red\", \"blue\"]\ntry:\n    f\"tags: {tags}\"\ncatch error:\n    assert(error, TypeError(\"Cannot interpolate a list\"))\nf\"tags: {tags.join(', ')}\"","return":"\"tags: red, blue\""}
-+{"id":"synth-177-0010","description":"An instance interpolated in a string template raises TypeError","code":"class Box\nbox = Box()\nbox.size = 3\ntry:\n    \"box: $box\"\ncatch error:\n    assert(error, TypeError(\"Cannot interpolate an object\"))\n\"box size: ${box.size}\"","return":"\"box size: 3\""}
-+{"id":"synth-177-0011","description":"A failed update through an interpolation rolls back","code":"count = 1\nlabel = f\"count {count}\"\ntry:\n    count = 2\n    broken = \"${[count]}\"\ncatch error:\n    assert(error, TypeError(\"Cannot interpolate a list\"))\n[count, label]","return":"[1,\"count 1\"]"}
-+{"id":"synth-177-0012","description":"Parameter defaults keep the text of a quoted string","code":"def sign(text = \"$none\") => text\nassert(sign(\"ok\"), \"ok\")\n[sign(), f\"{sign()}!\"]","return":"[\"$none\",\"$none!\"]"}
-+{"id":"synth-177-0013","description":"Grouping lets one f-string interpolation hold a conditional","code":"n = 3\nlabel = f\"{(n if n > 2 else 0)} {n > 2 ? 'boxes' : 'box'}\"\nassert(label, \"3 boxes\")\nn = 1\nlabel","return":"\"0 box\""}
+@@ -1,13 +1,13 @@
+-{"id":"synth-181-0001","description":"A quoted string greets a user by name without the f prefix","code":"user = \"Mia\"\ngreeting = 'Welcome back, {user}!'\nassert(greeting, \"Welcome back, Mia!\")\nuser = \"Leo\"\ngreeting","return":"\"Welcome back, Leo!\""}
+-{"id":"synth-181-0002","description":"A double-quoted string computes a line total in its braces","code":"qty = 3\nprice = 4\nline = \"{qty} x {price} = {qty * price}\"\nassert(line, \"3 x 4 = 12\")\nqty = 5\nline","return":"\"5 x 4 = 20\""}
+-{"id":"synth-181-0003","description":"JSON text stays text while a brace group inside it interpolates","code":"id = 7\npayload = '{\"id\":{id}}'\nassert(payload, '\\{\"id\":7\\}')\nassert('{\"id\":1}', '\\{\"id\":1\\}')\nid = 8\npayload.length","return":"8"}
+-{"id":"synth-181-0004","description":"Empty and unbalanced braces stay text in a quoted string","code":"ready = true\nnote = 'set {} and { or } around {ready}'\nassert(note, 'set \\{\\} and \\{ or \\} around true')\nready = false\nnote","return":"\"set {} and { or } around false\""}
+-{"id":"synth-181-0005","description":"Braces around more than one expression stay text beside an interpolation","code":"a = 2\nb = 3\ntext = '{a b} and {a + b}'\nassert(text, '\\{a b\\} and 5')\na = 4\ntext","return":"\"{a b} and 7\""}
+-{"id":"synth-181-0006","description":"Doubled braces become single braces once a quoted string interpolates through braces","code":"level = 3\nbanner = '{{level}} is {level}'\nassert(banner, '\\{level\\} is 3')\nassert('{{level}}', '\\{\\{level\\}\\}')\nlevel = 4\nbanner","return":"\"{level} is 4\""}
+-{"id":"synth-181-0007","description":"An escaped dollar sign before braces prints a price","code":"amount = 12\nprice = '\\${amount}'\nassert(price, \"\\$12\")\namount = 15\nprice","return":"\"$15\""}
+-{"id":"synth-181-0008","description":"A list in a brace interpolation renders as JSON and follows pushes","code":"scores = [3, 5]\nreport = 'scores {scores} from {scores.length} games'\nassert(report, \"scores [3,5] from 2 games\")\nscores.push(8)\nreport","return":"\"scores [3,5,8] from 3 games\""}
+-{"id":"synth-181-0009","description":"A class-level rule builds a message in a plain quoted string","code":"class Tile(colors):\n    this.colors = colors\n$Tile.message = 'Tile colors {$Tile.colors} need review'\ntile = Tile([1, 2])\nassert(tile.message, \"Tile colors [1,2] need review\")\ntile.colors = [4]\ntile.message","return":"\"Tile colors [4] need review\""}
+-{"id":"synth-181-0010","description":"A brace interpolation renders as the f-string rule it reads as","code":"class Badge(name):\n    this.name = name\n$Badge.title = 'Badge {$Badge.name}'\nbadge = Badge(\"gold\")\nassert(badge.title, f'Badge {badge.name}')\nassert((why badge.title)[0].rule, `$Badge.title = f\"Badge {$Badge.name}\"`)\nbadge.title","return":"\"Badge gold\""}
+-{"id":"synth-181-0011","description":"A failing brace interpolation rolls back its statement","code":"count = 1\ntry:\n    count = 2\n    note = 'value {unknown}'\ncatch error:\n    assert(error, ReferenceError(\"unknown is not defined\"))\ncount","return":"1"}
+-{"id":"synth-181-0012","description":"A parameter default keeps its braces as text","code":"def label(text = \"{name}\"):\n    return text\nname = \"Ivy\"\nassert(label(), '\\{name\\}')\nassert(\"{name}\", \"Ivy\")\nlabel(\"plain\")","return":"\"plain\""}
+-{"id":"synth-181-0013","description":"A grouped conditional interpolates while an ungrouped one stays text","code":"stock = 0\nstatus = '{(\"in stock\" if stock > 0 else \"sold out\")} or {stock if stock else 1}'\nassert(status, 'sold out or \\{stock if stock else 1\\}')\nstock = 4\nstatus","return":"\"in stock or {stock if stock else 1}\""}
++{"id":"synth-181-0001","description":"A quoted string greets a user by name through double braces","code":"user = \"Mia\"\ngreeting = 'Welcome back, {{user}}!'\nassert(greeting, \"Welcome back, Mia!\")\nuser = \"Leo\"\ngreeting","return":"\"Welcome back, Leo!\""}
++{"id":"synth-181-0002","description":"A double-quoted string computes a line total in double braces","code":"qty = 3\nprice = 4\nline = \"{{qty}} x {{price}} = {{qty * price}}\"\nassert(line, \"3 x 4 = 12\")\nqty = 5\nline","return":"\"5 x 4 = 20\""}
++{"id":"synth-181-0003","description":"JSON text stays text while a mustache group inside it interpolates","code":"id = 7\npayload = '{\"id\":{{id}}}'\nassert(payload, '\\{\"id\":7\\}')\nassert('{\"id\":1}', '\\{\"id\":1\\}')\nid = 8\npayload.length","return":"8"}
++{"id":"synth-181-0004","description":"Empty and unmatched double braces stay text in a quoted string","code":"ready = true\nnote = 'set {{}} and {{ or }} around {{ready}}'\nassert(note, 'set \\{\\{\\}\\} and \\{\\{ or \\}\\} around true')\nready = false\nnote","return":"\"set {{}} and {{ or }} around false\""}
++{"id":"synth-181-0005","description":"Double braces around more than one expression stay text beside an interpolation","code":"a = 2\nb = 3\ntext = '{{a b}} and {{a + b}}'\nassert(
 ```
 
-**File**: `dataset/nucleoid.synth.21.jsonl` (modified, +1/-1)
+**File**: `docs/README.md` (modified, +31/-28)
 ```diff
-@@ -117,4 +117,4 @@
- {"id":"synth-21-0117","description":"Nucleoid keeps logical flight permissions reactive","code":"depart = false\nclearance = false\ndepart ||= clearance\nassert(depart, false)\nclearance = true\nassert(depart, true)\nclearance = false\nassert(depart, true)\nrequired = true\nrequired &&= depart\nassert(required, true)\ndepart = false\nassert(required, false)","return":null}
- {"id":"synth-21-0118","description":"Nucleoid short circuits logical cargo fallbacks without coercing their values","code":"def fail():\n    throw \"UNREACHABLE\"\nlabel = \"ready\"\nlabel ||= fail()\nassert(label, \"ready\")\nstopped = false\nstopped &&= fail()\nassert(stopped, false)\nallocation = 0\nallocation ||= 7\nassert(allocation, 7)\nallocation &&= 9\nassert(allocation, 9)","return":null}
- {"id":"synth-21-0119","description":"Nucleoid separates stated flight inputs from derived fuel estimates","code":"distance = 100\nfuel = distance * 2\nfacts = fuel |> why |> stated\nconclusions = fuel |> why |> derived\nassert(facts.map(step => step.node), [\"distance\"])\nassert(conclusions.map(step => step.node), [\"fuel\"])\nfuel = 200\nassert(facts.map(step => step.node), [\"fuel\"])\nassert(conclusions, [])\nfuel = distance * 2\ndistance = 150\nassert(facts[0].holds, 150)\nassert(conclusions[0].holds, 300)\nassert(stated fuel, [])\nassert((derived fuel)[0].node, \"fuel\")","return":null}
--{"id":"synth-21-0120","description":"Nucleoid retains a derived aircraft rule with no input edges","code":"class Aircraft\n$Aircraft.active = true\naircraft = Aircraft()\nfacts = aircraft.active |> why |> stated\nconclusions = aircraft.active |> why |> derived\nassert(facts, [])\nassert(conclusions.length, 1)\nassert(conclusions[0].node, \"aircraft.active\")\nassert(conclusions[0].from, [])\nassert(conclusions[0].rule, \"$Aircraft.active = true\")\nassert(conclusions[0].state, \"derived\")\nassert(conclusions[0].holds, true)","return":null}
-+{"id":"synth-21-0120","description":"Nucleoid retains a derived aircraft rule with no input edges","code":"class Aircraft\n$Aircraft.active = true\naircraft = Aircraft()\nfacts = aircraft.active |> why |> stated\nconclusions = aircraft.active |> why |> derived\nassert(facts, [])\nassert(conclusions.length, 1)\nassert(conclusions[0].node, \"aircraft.active\")\nassert(conclusions[0].from, [])\nassert(conclusions[0].rule, \"\\$Aircraft.active = true\")\nassert(conclusions[0].state, \"derived\")\nassert(conclusions[0].holds, true)","return":null}
-```
-
-**File**: `docs/README.md` (modified, +49/-0)
-```diff
-@@ -757,6 +757,9 @@ Full detail: [NUC 2](nuc-0002.md).
- - Numbers, including negatives and fractions.
- - Strings in single quotes, double quotes, or backticks.
- - Template literals interpolate with `${...}` and track their dependencies.
-+- Quoted strings interpolate `${...}` and `$name` too, and `f` or `F` before a
-+  quote makes an f-string; see
-+  [F-strings and string templates](#f-strings-and-string-templates-nuc-177).
+@@ -760,9 +760,9 @@ Full detail: [NUC 2](nuc-0002.md).
+ - Quoted strings interpolate `${...}` and `$name` too, and `f` or `F` before a
+   quote makes an f-string; see
+   [F-strings and string templates](#f-strings-and-string-templates-nuc-177).
+-- A quoted string also reads a brace group that holds exactly one expression
+-  as an f-string does, so the `f` is optional; see
+-  [Optional f-string prefix](#optional-f-string-prefix-nuc-181).
++- A quoted string also reads `{{expression}}` as an f-string reads
++  `{expression}`; see
++  [Mustache string interpolation](#mustache-string-interpolation-nuc-187).
  - `true`, `false`, `null`.
  - Lists in brackets; objects in braces, with quoted or bare keys.
  - Regular expressions between slashes.
-@@ -769,6 +772,44 @@ url = `http://${host}:${port}`
+@@ -849,47 +849,50 @@ summary = "Item: $item"
  
- - After `port = 9090`, `url` is `"http://localhost:9090"`.
+ Full detail: [NUC 178](nuc-0178.md).
  
-+### F-strings and string templates (NUC 177)
-+
-+- Python's f-strings and Kotlin's string templates interpolate beside
-+  template literals, whose behavior is unchanged.
-+- `f` or `F` directly before a single- or double-quoted string makes an
-+  f-string. Each `{expression}` interpolates, `{{` and `}}` are literal
-+  braces, and `$` is text.
-+- A single- or double-quoted string interpolates `${expression}` and
-+  `$name`, the longest run of letters, digits and underscores after the `$`:
-+  `"$a.b"` reads `"${a}.b"`. `\$` is a literal dollar sign, and a `$`
-+  before anything else stays text, as in `"$5"`.
-+- Escapes read as in quoted strings, so `\{` and `\}` are literal braces in
-+  an f-string. An interpolation is parsed as a template interpolation is,
-+  but holds exactly one expression without a top-level assignment: a token
-+  after it, as in `f"{x:.2f}"`, `f"{x!r}"`, `f"{x=}"` or
-+  `f"{a if c else b}"`, raises
-+  `SyntaxError("Unexpected ':' in f-string expression")` and its kin, and
-+  `f"{(a if c else b)}"` groups the conditional. Template literals keep
-+  ignoring those tokens.
-+- Interpolations stay live as template interpolations do, in assignments,
-+  conditions and class-level rules. Values render as in templates, except
-+  that a list raises `TypeError("Cannot interpolate a list")` and an object
-+  or instance raises `TypeError("Cannot interpolate an object")`.
-+- Parameter and enum defaults and object keys keep a quoted string's text:
-+  `{"$a": 1}` has the key `$a`.
-+
-+```
-+first = "Ada"
-+count = 3
-+greeting = f"Hi {first}, you have {count} new messages"
-+note = "$first has ${count * 2} points"
-+```
-+
-+- After `count = 4`, `greeting` is `"Hi Ada, you have 4 new messages"` and
-+  `note` is `"Ada has 8 points"`.
-+
-+Full detail: [NUC 177](nuc-0177.md).
-+
+-### Optional f-string prefix (NUC 181)
++### Mustache string interpolation (NUC 187)
+ 
+-- The `f` of an f-string is optional: a single- or double-quoted string
+-  reads `{expression}` as an f-string does, so `'Hi {name}'` is
++- A single- or double-quoted string reads `{{expression}}`, the double
++  braces of Mustache, Handlebars and Jinja, as an f-string reads
++  `{expression}`: `'Hi {{name}}'` and `"Hi {{ name }}"` are
+   `f'Hi {name}'`. Values render as in f-strings, so a list renders as JSON.
+-- A `{` interpolates only when the text up to its balancing `}` holds
++- A `{{` interpolates only when the text up to its closing `}}` holds
+   exactly one expression where the string stands, read as an f-string's
+-  `{...}` is. Every other brace is text, and none raises an error: JSON
+-  text such as `'{"x":1}'`, an empty `{}`, a lone `{` or `}`, and groups
+-  such as `{a b}`, `{x:.2f}` and `{a if c else b}`.
++  `{...}` is. The closing `}}` is the first `}` that balances nothing,
++  found as an f-string finds it, with a second `}` right after it. Every
++  other brace is text, and none raises an error: single braces, as in
++  `'Hi {name}'`, JSON text such as `'{"x":1}'`, an empty `{{}}`, and groups
++  such as `{{a b}}`, `{{x:.2f}}` and `{{a if c else b}}`.
+ - A group that cannot be read where it stands keeps its text too: inside an
+-  `if`, `'{(every Order)}'` is the text `{(every Order)}`, where its
++  `if`, `'{{(every Order)}}'` is the text `{{(every Order)}}`, where its
+   f-string raises `Use all instead of every inside if`. Each group is
+   decided on its own, so one that keeps its text never changes another.
+-- A group is read only when its `}` lies within 1,000 bytes of its `{`, it
+-  holds at most 32 tokens, and it and the code and interpolations around
+-  its string nest at most 24 levels. A larger group keeps its text; write
+-  `f'...'` for it.
+-- A quoted string without a brace interpolation reads as it did, doubled
+-  braces included: `'{{a}}'` is `"{{a}}"`, and `"${a} {{b}}"` keeps its
+-  `{{b}}`. Once a quoted string interpolates through braces, `{{` and `}}`
+-  are literal braces, as in an f-string.
+-- `\{`, `\}` and `\$` are literal characters. `${expression}` and `$name`
+-  keep their reading and come first at a `$`, so `'\${x}'` is a dollar sign
+-  before an interpolation of `x`.
+-- F-strings, template literals, and parameter and enum defaults and object
+-  keys keep their behavior: `def g(x = "{a}")` defaults to the text `{a}`.
++- A group is read only when its `}}` begins within 1,000 bytes of its
++  `{{`, it holds at most 32 tokens, and it and the code and interpolations
++  around its string nest at most 24 levels. A larger group keeps its text;
++  write `f'...'` for it.
++- A quoted string without a mustache interpolation reads as it did, every
++  brace included, and so does the text between interpolations: single
++  braces and a `{{` or `}}` that opens or closes nothing are text.
++- `\{`, `\}` and `\$` are literal characters, so `'\{{a}}'` is the text
++  `{{a}}`. `${expression}` and `$name` keep their reading and come first at
++  a `$`, so `'\${{x}}'` is a dollar sign before an interpolation of `x`.
++- F-strings, where `{{` and `}}` are literal braces, template literals, and
++  parameter and enum defaults and object keys keep their behavior:
++  `def g(x = "{{a}}")` defaults to the text `{{a}}`.
+ 
+ ```
+ grid = [[2, 2], [2, 3]]
+ name = "pen"
+-message = 'Object grid {grid} contains more than one color'
+-label = '{name}: {grid.length} rows'
++message = 'Object grid {{grid}} contains more than one color'
++label = "{{name}}: {{grid.length}} rows"
+ json = '{"rows":2}'
+ ```
+ 
+ - `message` is `"Object grid [[2,2],[2,3]] contains more than one color"`,
+   `label` is `"pen: 2 rows"` and `json` keeps its text. After
+   `grid.push([3, 3])`, `label` is `"pen: 3 rows"`.
+ 
+-Full detail: [NUC 181](nuc-0181.md).
++Full detail: [NUC 187](nuc-0187.md).
+ 
  ### Object-property shorthand (candidate)
  
- - In this isolated [Draft NUC 17](nuc-0017.md) candidate, an ordinary identifier
-@@ -6617,6 +6658,8 @@ Messages are exact and are part of the observable behaviour of the language.
- | A `repeat` loop whose count converts to more than 100,000, `Infinity` included, raised before the first iteration | `Repeat count is too large` |
- | A range bound `start..<end` or `start..=end` that is defined but not an integer number from `-9007199254740991` to `9007199254740991`, including `null`, a string, a boolean, a list, NaN, an infinity or a fraction | `Range bounds must be integers` |
- | A range of more than 100,000 integers, raised before any item is built | `Range is too large` |
-+| Interpolating a list in an f-string or a quoted string template | `Cannot interpolate a list` |
-+| Interpolating an object, an instance included, in an f-string or a quoted string template | `Cannot interpolate an object` |
- | A repeated constructor binding, including positional plus named | `Duplicate constructor argument '<name>' for <class>` |
- | A positional constructor argument following a label | `Positional constructor argument after named arguments for <class>` |
- | A label targeting a rest formal | `Rest parameter '<name>' cannot be a named constructor argument for <class>` |
-@@ -6636,6 +6679,10 @@ Messages are exact and are part of the observable behaviour of the language.
- | `**` or `**=` where an operand is required | `Unexpected '**'`, `Unexpected '**='` |
- | Deleting something that is not a variable, property or instance, such as the power in `delete p.v ** 2` | `Cannot delete <expression>`, for example `Cannot delete p.v**2` |
- | A block or template that is never closed | `Unterminated block`, `Unterminated template expression` |
-+| An f-string `{` whose interpolation is never closed | `Unterminated f-string expression` |
-+| A single `}` in an f-string | `Single '}' is not allowed in an f-string` |
-+| A token after the expression of an f-string interpolation, such as the `:` of `{x:.2f}` | `Unexpected <what> in f-string expression` |
-+| A token after the expression of a quoted string's `${...}`, such as the `b` of `"${a b}"` | `Unexpected <what> in template expression` |
- | Nesting or a chain past the runtime's limit | `Expressions are nested too deeply`, `Expression has too many operands` |
- | A postfix chain, a compound path or a property selector beyond its limit | `Expression has too many parts` |
- | A destructuring with more than 128 targets | 
+@@ -7098,7 +7101,7 @@ start..<end                            the list of integers from start up to, no
+ start..=end                            the list of integers from start through end; between comparison
 ```
 
-**File**: `docs/examples.md` (modified, +23/-0)
+**File**: `docs/examples.md` (modified, +7/-7)
 ```diff
-@@ -4880,6 +4880,29 @@ fits
-   it again. See [NUC 176](nuc-0176.md) and the
-   [root contract](../nucleoid.spec.md#counting-quantifiers).
+@@ -5058,26 +5058,26 @@ report
+   fruit reach it at once. See [NUC 178](nuc-0178.md) and the
+   [root contract](../nucleoid.spec.md#interpolated-lists-and-objects-as-json).
  
-+## F-strings and string templates
-+
-+**F-strings and string templates keep a weather report live**
-+
-+```nuc
-+city = "Oslo"
-+temp = -3
-+report = f"{city}: {temp} C"
-+alert = "Frost in $city at ${temp} C"
-+assert: report, "Oslo: -3 C"
-+temp = -5
-+assert: alert, "Frost in Oslo at -5 C"
-+report
-+# return: "Oslo: -5 C"
-+```
-+
-+- `report` is an f-string and `alert` a string template: `{temp}` and
-+  `${temp}` interpolate the temperature, and `$city` the name of the city.
-+- Both follow every change of the values they read, as template literals
-+  do: the colder reading reaches the report and the alert at once. See
-+  [NUC 177](nuc-0177.md) and the
-+  [root contract](../nucleoid.spec.md#f-strings-and-string-templates).
-+
+-## Optional f-string prefix
++## Mustache string interpolation
+ 
+-**Brace interpolations keep a parcel label live**
++**Mustache interpolations keep a parcel label live**
+ 
+ ```nuc
+ parcel = "P-7"
+ items = ["pen", "ink"]
+-label = '{parcel}: {items.length} items {items}'
++label = '{{parcel}}: {{items.length}} items {{items}}'
+ assert: label, 'P-7: 2 items ["pen","ink"]'
+ items.push("pad")
+ parcel = "P-8"
+ label
+ # return: "P-8: 3 items [\"pen\",\"ink\",\"pad\"]"
+ ```
+ 
+-- `{items}` renders the list as JSON in a plain quoted string, as it would
+-  in `f'...'`, and `{parcel}` reads the name.
++- `{{items}}` renders the list as JSON in a plain quoted string, as
++  `{items}` would in `f'...'`, and `{{parcel}}` reads the name.
+ - The label follows both names, so a pushed item and a new parcel number
+-  reach it at once. See [NUC 181](nuc-0181.md) and the
+-  [root contract](../nucleoid.spec.md#optional-f-string-prefix).
++  reach it at once. See [NUC 187](nuc-0187.md) and the
++  [root contract](../nucleoid.spec.md#mustache-string-interpolation).
+ 
  ## Padding method aliases
  
- **Padding aliases keep every order's receipt line aligned**
 ```
 
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
+**File**: `docs/nuc-0000.md` (modified, +4/-4)
 ```diff
-@@ -220,7 +220,7 @@ Created: 31-Jul-2026
- | [160](nuc-0160.md) | C# String Trimming Method Alias | Accepted |
- | [163](nuc-0163.md) | C# Ceiling Method Alias | Accepted |
- | [165](nuc-0165.md) | C# Sine Method Alias | Accepted |
--| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Draft |
-+| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Accepted |
+@@ -77,9 +77,9 @@ Created: 31-Jul-2026
+ | [174](nuc-0174.md) | Guarded For Loops | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
+ | [175](nuc-0175.md) | Comma-Free Named Arguments | Accepted |
+ | [180](nuc-0180.md) | Multi-Axis Subscripts | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
+-| [181](nuc-0181.md) | Optional F-String Prefix | Accepted |
++| [181](nuc-0181.md) | Optional F-String Prefix | Superseded: replaced by NUC 187 |
+ | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
+-| [187](nuc-0187.md) | Mustache String Interpolation | Draft |
++| [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
  
- ### Documentation
+ ### Runtime features
  
-@@ -408,7 +408,7 @@ Created: 31-Jul-2026
- | [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
- | [175](nuc-0175.md) | Comma-Free Named Arguments | Standards Track | Syntax enhancement | Accepted |
- | [176](nuc-0176.md) | Counting Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
--| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Standards Track | Language compatibility | Draft |
-+| [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Standards Track | Language compatibility | Accepted |
+@@ -422,13 +422,13 @@ Created: 31-Jul-2026
+ | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Standards Track | Runtime features | Accepted |
+ | [179](nuc-0179.md) | Transitive Property Paths | Standards Track | Reasoning enhancement | Accepted |
+ | [180](nuc-0180.md) | Multi-Axis Subscripts | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
+-| [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Accepted |
++| [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Superseded: replaced by NUC 187 |
+ | [182](nuc-0182.md) | Destructured List Parameters | Standards Track | Syntax enhancement | Accepted |
+ | [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [184](nuc-0184.md) | List and Population Chunks | Standards Track | Utility enhancement | Accepted |
+ | [185](nuc-0185.md) | Execution Step Limits | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
+ | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Accepted |
+-| [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Draft |
++| [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0177.md` (modified, +811/-9)
+**File**: `docs/nuc-0181.md` (modified, +10/-6)
+```diff
+@@ -4,10 +4,11 @@
+ NUC: 181
+ Title: Optional F-String Prefix
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Accepted
++Status: Superseded
+ Type: Standards Track
+ Category: Syntax enhancement
+ Created: 30-Nov-2026
++Superseded-By: 187
+ ```
+ 
+ ## Abstract
+@@ -593,11 +594,14 @@ assert("{name}", "Ada")
+ 
+ ## Reference Implementation
+ 
+-- **State:** Accepted. The candidate was prepared and frozen in an isolated
+-  worktree of the claim `30ad12b01d776d6ff6a29cece983a6104cf11086`, after
+-  the caller's Rust improvement pass, which the improvement-pass bullets
+-  below record. It was evaluated there and integrated onto `main` over
+-  NUC 182 and NUC 183, as [Evaluation](#evaluation) records. It adds two
++- **State:** Superseded by [NUC 187](nuc-0187.md) on 2-Dec-2026, which
++  reads a quoted string's `{{expression}}` instead and keeps its single
++  braces as text. This NUC was Accepted on 1-Dec-2026: the candidate was
++  prepared and frozen in an isolated worktree of the claim
++  `30ad12b01d776d6ff6a29cece983a6104cf11086`, after the caller's Rust
++  improvement pass, which the improvement-pass bullets below record. It
++  was evaluated there and integrated onto `main` over NUC 182 and NUC 183,
++  as [Evaluation](#evaluation) records. It adds two
+   private modules, `src/lang/ast/parser/braces.rs` and
+   `src/lang/ast/lexer/slashes.rs`, and no token kind, syntax tree node,
+   error type, dependency or manifest entry.
+```
+
+**File**: `docs/nuc-0187.md` (modified, +1057/-5)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 177
- Title: Python F-Strings and Kotlin String Templates
+ NUC: 187
+ Title: Mustache String Interpolation
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Language compatibility
- Created: 30-Nov-2026
-@@ -20,7 +20,10 @@ Created: 30-Nov-2026
-     `}}` stand for literal braces, and the rest of the text and its escapes
-     read as in the quoted string. Format specifications such as `{x:.2f}`,
-     conversions such as `{x!r}`, `{x=}`, triple quotes and other prefixes are
--    left for later proposals.
-+    left for later proposals. Until then an interpolation holds exactly one
-+    expression, and a token after it, such as that `:`, `!` or `=`, raises
-+    `SyntaxError`, so a later proposal can give it a meaning without
-+    changing accepted output.
-   - **Kotlin string templates.** Ordinary single- and double-quoted strings
-     interpolate `${expression}`, as in `"Hi ${name}"`, and `$name`, the name
-     that directly follows the `$`, as in `"Hi $name"`. A `$name` ends at the
-@@ -52,9 +55,15 @@ Created: 30-Nov-2026
-      specification cases 181, 243, 424, 458, 687, 694, 722, 732 and 848,
-      reference case 49, the programs in
-      `tests/any_all_class_references.rs` and `tests/universal_claims.rs`
--     (two), and the record `synth-21-0120`. The NUC 51 byte seal
--     fingerprints of the specification and reference are updated, as the
--     user authorized.
-+     (two), and the record `synth-21-0120`. As the user authorized, every
-+     seal over those bytes is refreshed: the NUC 51 specification and
-+     reference fingerprints in `tests/string_iteration.rs`; the specification
-+     and reference raw-byte values of the historical seals in
-+     `tests/comma_free_object_properties.rs`,
-+     `tests/direct_conditional_alternatives.rs`, `tests/flat_map.rs`,
-+     `tests/math_remap.rs` and `tests/replace_all.rs`; and, for
-+     `synth-21-0120`, its shard's entry in `tests/string_iteration.rs` and
-+     the NUC 48 additions' length and signature in `tests/math_remap.rs`.
-   Those breaks alone fail no hard criterion; any other break or test edit
-   still does.
- - **The user's decisions**, verbatim, on 30-Nov-2026:
-@@ -66,6 +75,20 @@ Created: 30-Nov-2026
-     "Update the seal (Recommended)", described as "Change all 13 cases and
-     the synth record to \$, update the NUC 51 spec and reference
-     fingerprints, and list every changed case in the NUC."
-+  - Asked about the seals that the migration changes beyond those: "NUC
-+    177's $ to \$ migration changes bytes that 7 more seal values pin,
-+    beyond the NUC 51 fingerprints you approved. 5 historical seals hash the
-+    raw bytes of spec cases 181 and 243 and reference case 49:
-+    comma_free_object_properties.rs, direct_conditional_alternatives.rs,
-+    flat_map.rs, math_remap.rs and replace_all.rs under tests/. Their 5
-+    tests fail until this is settled. 2 more seals cover synth-21-0120: its
-+    entry in tests/string_iteration.rs, and the NUC 48 additions' length and
-+    hash in tests/math_remap.rs. Where these seals also hash ASTs,
-+    assertions or renderings, those values stay the same. How should NUC 177
-+    handle these 7 seals?" The answer: "Refresh all 7 (Recommended)",
-+    described as "Set the 7 values to the new hashes, migrate synth-21-0120
-+    to \$, and list each old and new value in the NUC. This matches your NUC
-+    51 choice and how NUC 136 updated that seal."
- - This is a user-requested single-proposal Language compatibility NUC, so
-   the token comparison is skipped (`single_proposal`).
+ Category: Syntax enhancement
+ Created: 02-Dec-2026
+@@ -45,6 +45,20 @@ Replaces: 181
+   {{ }} (Recommended)"): each keeps its place and scenario in mustache
+   spelling, with new titles, and the synthesized IDs stay `synth-181-*`.
+   No historical seal covers them.
++  - The tests move to `tests/mustache_interpolation.rs`, which adds one
++    test for the words-pass fix below.
++  - Outside the tests, the differential of every accepted program finds
++    two more readings that change, both within the accepted breaks: the
++    ARC message of puzzle `9af7a82c`, which the user will switch to
++    `{{$Object.grid}}`, and [NUC 177](nuc-0177.md)'s first example, whose
++    `"{literal} 2"` NUC 181 made raise and which reads as documented
++    again.
++- **Two of NUC 181's known issues are fixed for `{{`.** A program that
++  needs the bare-words pass reads every group after a `while` or `repeat`
++  header or a `suppose` premise (F-A), and a debug build reads a long
++  string after a group as far as the pinned revision does (F-B). A
++  receiver dot in a group still reads only when another statement asks
++  for the receivers pass, as NUC 181's F-A records.
+ - This NUC replaces NUC 181, which becomes Superseded.
  
-@@ -89,19 +112,798 @@ Created: 30-Nov-2026
+ ## Motivation
+@@ -69,19 +83,1057 @@ Replaces: 181
  
  ## Rationale
  
 -- Pending: the proposer completes this section.
-+- **Category and mode.** The user asked to "support different types of
-+  string interpolation like in JavaScript, Pyton and Kotlin", so the request
-+  names one concrete feature: a user-requested single-proposal NUC in
-+  Language compatibility, the category the user confirmed. No category was
-+  drawn. NUC 1 skips the token comparison for single proposals
-+  (`single_proposal`), and runtime applicability does not apply to this
-+  category. The allocation commit `495ee8e4` is the accepted revision this
-+  revision pins.
++- **Category and mode.** The user asked for this one change, so it is a
++  user-requested single-proposal NUC in Syntax enhancement, the category
++  the caller confirmed: a source form of the accepted f-string
++  interpolation of [NUC 177](nuc-0177.md), in the place of NUC 181's. No
++  category was drawn. NUC 1 skips the token comparison for single
++  proposals (`single_proposal`), and runtime applicability does not apply
++  to this category. The NUC pins its allocation `d2ec3789`, `Draft NUC 187
++  Mustache String Interpolation`.
 +- **Optional evidence.** No hint was supplied. Advisory usefulness is
 +  unscored (`missing_rubric`), not zero. Strategy learning is
 +  `not_configured`, so this revision is unattributed, with no policy,
 +  selection receipt, trial or reward.
-+- **Two familiar spellings, one node.** Python's `f"...{x}..."` and Kotlin's
-+  `"...${x}..."` and `"...$x..."` mean the same thing, so both build one
-+  syntax-tree node, `Expr::Interpolated`, of the `TemplatePart`s a template
-+  literal holds. As `self` renders `this` and `->` renders `=>`, the node has
-+  one canonical rendering, so equivalent spellings collapse onto one graph
-+  key: `"Hi $name"` and `f"Hi {name}"` render as `f"Hi {name}"`.
-+- **Why the f-string is the canonical rendering.** A plain string renders as
-+  `"text"` without e
++- **Double braces, as template languages write them.** `{{name}}` is how
++  Mustache, Handlebars, Jinja, Liquid, Go templates, Angular and Vue
++  interpolate, so a message's plain `{{name}}` or `{{ name }}` reads here
++  as it does there; their sections, filters and helpers, such as
++  `{{#items}}` or `{{name | upper}}`, hold no single expression and stay
++  text.
++  Single braces are common in ordinary text, JSON and code, and double
++  braces are rare, so a string that holds braces but no `{{` keeps its
++  text without an escape. NUC 181 needed a lenient rule and a doubled-brace
++  exception to keep such strings; this NUC keeps them by construction.
++- **The f-string's reading behind the braces.** A mustache group is found,
++  parsed and evaluated as an f-string's `{...}` is, and builds the same
++  `Expr::Interpolated` node, so `'Hi {{name}}'`, `f'Hi {name}'` and
++  `"Hi ${name}"` are one syntax tree, render as `f"Hi {name}"` and share
++  one graph key. Values render as in f-strings, lists and objects as
++  [NUC 178](nuc-0178.md)'s JSON.
++- **Lenient, as NUC 181 was.** A `{{` that does not hold exactly one
++  expression is text and raises no error, so text such as `'{{"x":1}}'`
++  keeps its braces. The cost the user accepted for NUC 181 remains: a typo
++  such as `'{{a b}}'` silently stays text.
++- **The closing `}}` is the f-string's balancing `}`, then one more `}`.**
++  The user asked for the f-string's rule, under which nested braces
++  balance, so the expression ends at the first `}` that balances nothing,
++  exactly where an f-string's would, and the group closes only when a
++  second `}` follows it at once. This is the simplest rule that keeps every
++  expression an f-string reads: `'{{ {a: 1} }}'` interpolates the object
++  `{a: 1}`, and so `'{{{x}}}'` interpolates the object `{x}`. A `}` left
++  after the closing `}}` is text, and a `{{` whose expression ends at a
++  lone `}`, or never ends, opens nothing.
++- **A `{{` that opens nothing is two characters of text.** Reading goes on
++  after both braces, so the braces of a run pair from the left, as NUC
++  181's `{{` pairs did, and no brace of a failed pair opens a group of its
++  own.
++- **Single braces are text again.** The user asked to drop NUC 181, and the
++  differential under [Preparation checks](#preparation-checks) finds
++  single-brace interpolations only in NUC 181's own cases, records and
++  tests and in the ARC message that the user adopted after NUC 181 and
++  will switch to double braces.
++- **No doubled-brace rule between interpolations.** NUC 181 read `{{` and
++  `}}` as escaped braces because a single `{` opened a group. With `{{` as
++  the opener, the text between interpolations is plain quo
 ```
 
 #### Recent Merged Pull Requests:
@@ -2241,32 +2281,39 @@ rendering that the user requested nex
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 178 Interpolated Lists and Objects as JSON
+## X. Use mustache interpolation in ARC dataset
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `df6c4d34`: Draft NUC 178 Interpolated Lists and Objects as JSON. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4fe41338`: Use mustache interpolation in ARC dataset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Draft |
-| [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Standards Track | Runtime features | Draft |
+`'Object grid {{$Object.grid}} contains more than one color'`,
+`Object grid [[2,2],[2,3]] contains more than one color`. Its double braces
+interpolate the grid as an f-string's braces do:
+[NUC 187](../docs/nuc-0187.md) reads `{{expression}}` in a quoted string as
+[NUC 177](../docs/nuc-0177.md)'s f-strings read `{expression}`, and
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+`'Object grid {$Object.grid} contains more than one color'`,
+`Object grid [[2,2],[2,3]] contains more than one color`. Its braces
+interpolate the grid as an f-string's do:
+[NUC 181](../docs/nuc-0181.md) makes the `f` of
+[NUC 177](../docs/nuc-0177.md)'s f-strings optional, and
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `df6c4d34` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4fe41338` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

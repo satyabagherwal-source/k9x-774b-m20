@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T12:31:05.830Z",
+  "last_updated": "2026-12-02T12:42:02.041Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2781,14 +2781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
-      "content_hash": "684279af3b8785b0c90353fed3ba50698f1e209c11e653ff2f4cbbdbe2f17981",
-      "verified_at": "2026-12-01T02:40:12.860Z",
+      "content_hash": "1b96dd0698fc4b1dbbfe6764c1f59b863ee831aa7614a7ebd251d2558592dce3",
+      "verified_at": "2026-12-02T12:41:48.839Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T02:40:12.860Z"
+      "last_updated": "2026-12-02T12:41:48.839Z"
     },
     "ISTIFANO/seo-auditor": {
       "repository": "ISTIFANO/seo-auditor",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "77198c6c033aebb0d39b659e444c76ce94c5a123712031747f751e4c10ae658f",
-      "verified_at": "2026-12-02T09:28:45.021Z",
+      "content_hash": "48c8a206bedfd4b457fb97b93ea7c86e253cf16bffcd5f991f40f9de9203d2ee",
+      "verified_at": "2026-12-02T12:42:02.041Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-02T09:28:45.021Z"
+      "last_updated": "2026-12-02T12:42:02.041Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -12096,14 +12096,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tableproapp-tablepro",
-      "content_hash": "4bb2344a185e07bb4731e012b5449d5374c8ae776fa7005bae925eb7e7da1ff7",
-      "verified_at": "2026-12-01T02:53:44.231Z",
+      "content_hash": "abbfebc1955bb71b784b3f398a6ca30f789200d99d900292d01117553dce5580",
+      "verified_at": "2026-12-02T12:41:52.259Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T02:53:44.231Z"
+      "last_updated": "2026-12-02T12:41:52.259Z"
     },
     "twostraws/ControlRoom": {
       "repository": "twostraws/ControlRoom",

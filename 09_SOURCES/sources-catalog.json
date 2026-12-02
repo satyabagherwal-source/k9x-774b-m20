@@ -1763,10 +1763,10 @@
     "repository": "MelnixDev/seo-crawl-audit",
     "platform": "github",
     "sourceUrl": "https://github.com/MelnixDev/seo-crawl-audit",
-    "sourceVersion": "15818e3e",
+    "sourceVersion": "25fd1633",
     "license": "MIT",
-    "contentHash": "684279af3b8785b0c90353fed3ba50698f1e209c11e653ff2f4cbbdbe2f17981",
-    "lastHarvestedAt": "2026-12-01T02:40:12.851Z",
+    "contentHash": "1b96dd0698fc4b1dbbfe6764c1f59b863ee831aa7614a7ebd251d2558592dce3",
+    "lastHarvestedAt": "2026-12-02T12:41:48.777Z",
     "learningId": "learn-github-melnixdev-seo-crawl-audit"
   },
   "istifano-seo-auditor": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "f69d5cd6",
+    "sourceVersion": "4fe41338",
     "license": "Apache-2.0",
-    "contentHash": "77198c6c033aebb0d39b659e444c76ce94c5a123712031747f751e4c10ae658f",
-    "lastHarvestedAt": "2026-12-02T09:28:44.970Z",
+    "contentHash": "48c8a206bedfd4b457fb97b93ea7c86e253cf16bffcd5f991f40f9de9203d2ee",
+    "lastHarvestedAt": "2026-12-02T12:42:02.033Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -8043,10 +8043,10 @@
     "repository": "TableProApp/TablePro",
     "platform": "github",
     "sourceUrl": "https://github.com/TableProApp/TablePro",
-    "sourceVersion": "87a3ec41",
+    "sourceVersion": "962bbbca",
     "license": "AGPL-3.0",
-    "contentHash": "4bb2344a185e07bb4731e012b5449d5374c8ae776fa7005bae925eb7e7da1ff7",
-    "lastHarvestedAt": "2026-12-01T02:53:44.220Z",
+    "contentHash": "abbfebc1955bb71b784b3f398a6ca30f789200d99d900292d01117553dce5580",
+    "lastHarvestedAt": "2026-12-02T12:41:52.250Z",
     "learningId": "learn-github-tableproapp-tablepro"
   },
   "twostraws-controlroom": {

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `f69d5cd6`  
+> **Source Version**: `4fe41338`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-02T09:28:44.308Z  
+> **Timestamp**: 2026-12-02T12:42:00.733Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T09:28:44.303Z  
+> **Harvest Timestamp**: 2026-12-02T12:42:00.728Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1708,358 +1708,523 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f69d5cd6` (2026-12-02)
-**Commit Message**: NUC 186 Swift Boundary and Predicate Method Aliases
+### Incident Patch 1: `4fe41338` (2026-12-02)
+**Commit Message**: Use mustache interpolation in ARC dataset
 
-Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes, the independent evaluation's overall
-decision is Accepted, and no policy check failed. This is a Language
-compatibility proposal, so the token comparison was skipped
-(language_compatibility). The new cases have no counterparts, and the
-extra baselines are the empty array. The evaluator's findings are all
-low or informational:
-- one Compatibility sentence is narrower than the Rendering and Errors
-  sections;
-- the list of receivers that keep their error is incomplete;
-- the suite's audit skips cases that declare an alias-named member.
+Update the 9af7a82c dataset's error message for NUC 187 and synchronize the grammar, documentation, and dataset PDF.
 
-What is added: Swift's hasPrefix and hasSuffix are now method aliases
-of startsWith and endsWith on strings, beside NUC 110's Python and
-NUC 132's Rust names. Swift's allSatisfy is a method alias of every on
-lists and class populations.
-
-How an alias behaves: a call of an alias is its original's call, with
-the same arguments, result, reads, live re-derivation and errors. The
-errors of allSatisfy name every, as NUC 134's and NUC 183's list
-aliases do. Matching compares Unicode scalar values, without Swif
-
-**File**: `README.md` (modified, +25/-0)
+**File**: `arc/README.md` (modified, +5/-5)
 ```diff
-@@ -3483,6 +3483,31 @@ rows
-   `TypeError("chunk expects a positive whole number")`. See the
-   [root contract](nucleoid.spec.md#list-and-population-chunks).
+@@ -2177,13 +2177,13 @@ cells, the filter drops the `0` cells, which fill the parts of the box that the
+ region does not cover, and `distinct()` keeps each color once. A grid with
+ cells of two or more colors runs the body, which throws a message that
+ explains the error and shows the grid,
+-`'Object grid {$Object.grid} contains more than one color'`,
++`'Object grid {{$Object.grid}} contains more than one color'`,
+ and stops the run, so a region that merges two colors never becomes one bar.
+ A grid of `[[2, 2], [2, 3]]` throws
+-`Object grid [[2,2],[2,3]] contains more than one color`. Its braces
+-interpolate the grid as an f-string's do:
+-[NUC 181](../docs/nuc-0181.md) makes the `f` of
+-[NUC 177](../docs/nuc-0177.md)'s f-strings optional, and
++`Object grid [[2,2],[2,3]] contains more than one color`. Its double braces
++interpolate the grid as an f-string's braces do:
++[NUC 187](../docs/nuc-0187.md) reads `{{expression}}` in a quoted string as
++[NUC 177](../docs/nuc-0177.md)'s f-strings read `{expression}`, and
+ [NUC 178](../docs/nuc-0178.md) writes an interpolated list as JSON, so each
+ row keeps its brackets. A template literal or `+` would join every cell with
+ a comma, as `2,2,2,3`, which loses the rows. The message is the dataset's only quote
+```
+
+**File**: `arc/arc.ebnf` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ primary              ::= quantified
+                        | objectDisplay
+ quantified           ::= ( 'all' | 'any' ) NAME 'in' expression ':' expression
+ arrowFunction        ::= NAME '=>' expression
+-quotedString         ::= "'" STRING_TEXT '{' postfix '}' STRING_TEXT "'"
++quotedString         ::= "'" STRING_TEXT '{{' postfix '}}' STRING_TEXT "'"
+ listDisplay          ::= '[' expression ( ',' expression )+ ']'
+ objectDisplay        ::= '{' objectEntry ( ',' objectEntry )+ '}'
+ objectEntry          ::= ( NAME | INTEGER ) ':' expression
+```
+
+**File**: `arc/docs/ARC-NUC-9af7a82c.md` (modified, +50/-0)
+```diff
+@@ -607,6 +607,47 @@ one-color grid with `0` cells raised none. [`dataset.pdf`](../dataset.pdf)
+ was regenerated; only the message's line changed. No solver run has measured
+ this version, so its difference is unknown, not zero.
  
-+## Swift boundary and predicate method aliases
++### Mustache message
 +
-+**Swift method names keep a release gate live**
++On 2-Dec-2026, at the user's request ("Drop NUC 181 and add mustache like
++'Hi {{name}}', "Hi {{name}}""), the rule writes its message with double
++braces:
 +
 +```nuc
-+branch = "release/2.4"
-+build = "app-2.4.zip"
-+checks = [{ok: true}, {ok: false}]
-+gate = [branch.hasPrefix("release/"), build.hasSuffix(".zip"), checks.allSatisfy(c -> c.ok)]
-+assert: gate, [true, true, false]
-+checks.pop()
-+gate
-+# return: [true,true,true]
++if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:
++    throw 'Object grid {{$Object.grid}} contains more than one color'
 +```
 +
-+- [NUC 186](docs/nuc-0186.md) adds Swift's `hasPrefix` and `hasSuffix` to
-+  strings, as names of `startsWith` and `endsWith`, and `allSatisfy` to
-+  lists and class populations, as a name of `every`:
-+  `checks.allSatisfy(c -> c.ok)` is exactly `checks.every(c -> c.ok)`, with
-+  the same arguments, result, liveness and errors.
-+- `gate` follows every change: once the failing check is popped, every
-+  check passes. An empty list or class satisfies `allSatisfy`, as it
-+  satisfies `every`. See the
-+  [root contract](nucleoid.spec.md#swift-boundary-and-predicate-method-aliases).
++The user requested [NUC 187](../../docs/nuc-0187.md), which replaces
++NUC 181: a quoted string reads `{{expression}}` as an f-string reads
++`{expression}` when its double braces hold exactly one expression, and its
++single braces are text again. `/nuc-proposal` decided it, and it was
++Accepted; it was not run against the puzzle. NUC 181 is Superseded. The
++message was the only brace interpolation of any dataset, so no other
++dataset changes.
 +
- ## Counting quantifiers
++An implementation with `grid=[[2, 2], [2, 3]]` still stops the run with
++`Object grid [[2,2],[2,3]] contains more than one color`, along with the line
++and column of that implementation.
++
++The quoted string is still the dataset's only quote besides the class
++default `'default'`, and its text still holds spaces and braces that no bare
++word can spell, so again no quote-free NUC was started. In the
++[dataset grammar](../arc.ebnf), `quotedString` reads the grid between `{{`
++and `}}`.
++
++An offline replay compared the accepted runtime of `73877d08`, with the
++double braces, against that of `f69d5cd6`, which holds NUC 181, with the
++single braces. All five pairs gave identical output, and the double braces
++reproduced all 19 stored output states. Both two-color grids raised the
++same message with either: `Object grid [[2,2],[2,3]] ...` with
++`kind=l9100`, and `Object grid [[1,4]] ...` with the default kind. The
++one-color grid with `0` cells raised none. On the new runtime the single
++braces would keep their text, and both two-color grids would throw
++`Object grid {class Object.grid} contains more than one color`. [`dataset.pdf`](../dataset.pdf) was regenerated; only the
++message's line changed. No solver run has measured this version, so its
++difference is unknown, not zero.
++
+ ## Runs
  
- **Counting quantifiers keep every match to two players**
+ | Date | Run | Commit | Exit status | Difference | Seconds |
+@@ -690,3 +731,12 @@ zero.
+     `Object grid {class Object.grid} ...` instead of showing the grid.
+   - Every run's few-shot context now shows a quoted string with a brace
+     interpolation where it showed an f-string.
++- **The mustache message is unmeasured.** No solver run has measured the
++  2-Dec-2026 version, so whether the double braces change this puzzle's
++  result is unknown.
++  - A run needs a runtime from `73877d08` on, which holds NUC 187. A
++    binary without it keeps the double braces as text and reads `$Object`
++    as NUC 177's `$name` template, so a two-color grid would throw
++    `Object grid {{class Object.grid}} ...` instead of showing the grid.
++  - Every run's few-shot context now shows a quoted string with a mustache
++    interpolation where it showed single braces.
 ```
 
-**File**: `dataset/nucleoid.spec.jsonl` (modified, +57/-54)
+**File**: `arc/src/dataset/dataset.9af7a82c.json` (modified, +1/-1)
 ```diff
-@@ -913,57 +913,60 @@
- {"id":"spec-0913","description":"Nucleoid splits a list into chunks of a given size with chunk","code":"cells = [5, 3, 5, 8, 1]\nw = 2\nrows = cells.chunk(w)\nassert: rows, [[5, 3], [5, 8], [1]]\ncells.push(9, 2)\nassert: rows, [[5, 3], [5, 8], [1, 9], [2]]\nw = 3\nrows","return":"[[5,3,5],[8,1,9],[2]]"}
- {"id":"spec-0914","description":"Nucleoid chunks the instances of a class in population order with chunk","code":"class Seat\na = Seat()\nb = Seat()\nc = Seat()\nrows = Seat.chunk(2)\nassert: rows, [[a, b], [c]]\nd = Seat()\ne = Seat()\nassert: rows, [[a, b], [c, d], [e]]","return":null}
- {"id":"spec-0915","description":"Nucleoid applies chunk in a class level rule and rolls back a size that is not a positive whole number","code":"class Grid\n$Grid.rows = $Grid.cells.chunk($Grid.width)\ng = Grid(cells=[2, 0, 2, 2, 0], width=2)\ntry: g.width = 0 catch: assert: g.rows, [[2, 0], [2, 2], [0]]\ng.cells.push(1, 1)\ng.rows","return":"[[2,0],[2,2],[0,1],[1]]"}
--{"id":"spec-0916","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
--{"id":"spec-0917","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
--{"id":"spec-0918","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
--{"id":"spec-0919","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
--{"id":"spec-0920","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0921","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0922","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0923","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
--{"id":"spec-0924","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nassert(frozen, \"10 then 10\")\nbase = 20\nas
+@@ -1,7 +1,7 @@
+ {
+   "class_declaration": "class Object(grid: list, kind: str = 'default', x: int, y: int, width: int, height: int, orientation: int, volume: int, color: int):\n    this.grid is grid\n    this.kind is kind\n    this.x is x\n    this.y is y\n    this.width is width\n    this.height is height\n    this.orientation is orientation\n    this.volume is volume\n    this.color is color",
+   "declarations": [
+-    "if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:\n    throw 'Object grid {$Object.grid} contains more than one color'",
++    "if $Object.grid.flat().filter(cell => cell is not 0).distinct().length > 1:\n    throw 'Object grid {{$Object.grid}} contains more than one color'",
+     "if $Object.kind is l9100:\n    $Object.width is 1\n    $Object.orientation is 0\n    $Object.height is $Object.volume\n    $Object.x is Object.filter(other => other.kind is l9100 and other.height > $Object.height).length\n    $Object.y is 0"
+   ],
+   "output_canvas": "FIT",
 ```
 
-**File**: `dataset/nucleoid.synth.186.jsonl` (added, +12/-0)
+---
+
+### Incident Patch 2: `73877d08` (2026-12-02)
+**Commit Message**: NUC 187 Mustache String Interpolation
+
+Accepted under the user-requested basis of the automatic acceptance rule,
+as a single-proposal request: the frozen candidate meets every hard
+criterion. The independent evaluation's overall policy decision is
+Rejected. Its core gate flags only NUC 181's eleven executable sites,
+which the user chose to rewrite for {{ }} ("Rewrite for {{ }}
+(Recommended)"), and its own checks found no change outside the two
+breaks the user accepted. As a user-requested single proposal in Syntax
+enhancement, the token comparison was skipped (single_proposal).
+Usefulness is unscored (missing_rubric), and strategy learning is not
+configured. NUC 181 Optional F-String Prefix is now Superseded.
+
+The user asked: "Drop NUC 181 and add mustache like 'Hi {{name}}',
+"Hi {{name}}"", and accepted both breaks before the allocation ("Accept
+and allocate (Recommended)"). A single- or double-quoted string reads
+{{expression}} as an f-string reads {expression}:
+- With name = "Ada", 'Hi {{name}}' and "Hi {{name}}" read Hi Ada.
+- 'Object grid {{$Object.grid}} contains more than one color' reads
+  Object grid [[2,2],[2,3]] contains more than one color.
+- Double braces are lenient: 
+
+**File**: `README.md` (modified, +11/-11)
 ```diff
-@@ -0,0 +1,12 @@
-+{"id":"synth-186-0001","description":"hasPrefix tests whether a branch name starts with a release prefix","code":"branch = \"release/2.4\"\nbranch.hasPrefix(\"release/\")","return":"true"}
-+{"id":"synth-186-0002","description":"hasSuffix tests file extensions case-sensitively","code":"files = [\"a.csv\", \"b.CSV\", \"c.txt\"]\nfiles.map(f -> f.hasSuffix(\".csv\"))","return":"[true,false,false]"}
-+{"id":"synth-186-0003","description":"hasPrefix and hasSuffix convert numbers and null to their text","code":"[\"2024-report\".hasPrefix(2024), \"null.txt\".hasPrefix(null), \"v10\".hasSuffix(10)]","return":"[true,true,true]"}
-+{"id":"synth-186-0004","description":"An empty affix matches every string with hasPrefix and hasSuffix, even an empty one","code":"[\"\".hasPrefix(\"\"), \"abc\".hasSuffix(\"\")]","return":"[true,true]"}
-+{"id":"synth-186-0005","description":"A declaration with hasSuffix re-derives when the file name changes","code":"file = \"data.json\"\nreadable = file.hasSuffix(\".json\")\nfile = \"data.yaml\"\nreadable","return":"false"}
-+{"id":"synth-186-0006","description":"allSatisfy holds when every number passes the predicate","code":"[3, 5, 7].allSatisfy(n -> n % 2 == 1)","return":"true"}
-+{"id":"synth-186-0007","description":"allSatisfy is true for an empty list, whatever the predicate","code":"[].allSatisfy(x -> false)","return":"true"}
-+{"id":"synth-186-0008","description":"allSatisfy takes a property selector on a class population","code":"class Task(done): this.done = done\nTask(true)\nTask(false)\nTask.allSatisfy(.done)","return":"false"}
-+{"id":"synth-186-0009","description":"allSatisfy takes an operator section and a lambda","code":"[[2, 3].allSatisfy(> 1), [2, 3].allSatisfy(lambda x: x > 2)]","return":"[true,false]"}
-+{"id":"synth-186-0010","description":"A declaration with allSatisfy follows values pushed to its list","code":"temps = [20, 22]\ncomfy = temps.allSatisfy(t -> t < 25)\ntemps.push(30)\ncomfy","return":"false"}
-+{"id":"synth-186-0011","description":"A class level rule with allSatisfy checks each crate's own lids","code":"class Crate\n$Crate.sealed = $Crate.lids.allSatisfy(l -> l.closed)\nc = Crate(lids=[{closed: true}])\nc.lids.push({closed: false})\nc.sealed","return":"false"}
-+{"id":"synth-186-0012","description":"allSatisfy and hasSuffix check that every upload is an image, and why shows the rule as written","code":"def image(u) => u.hasSuffix(\".png\")\nuploads = [\"a.png\", \"b.png\"]\nok = uploads.allSatisfy(image)\n[ok, (why ok)[0].rule]","return":"[true,\"ok = uploads.allSatisfy(image)\"]"}
+@@ -3595,29 +3595,29 @@ board.summary
+   as any read of the grid would. See the
+   [root contract](nucleoid.spec.md#interpolated-lists-and-objects-as-json).
+ 
+-## Optional f-string prefix
++## Mustache string interpolation
+ 
+-**Quoted strings interpolate braces without the f prefix**
++**Quoted strings interpolate mustache braces**
+ 
+ ```nuc
+ class Sheet(cells):
+     this.cells = cells
+-$Sheet.message = 'Sheet {$Sheet.cells} has {$Sheet.cells.length} rows'
++$Sheet.message = 'Sheet {{$Sheet.cells}} has {{$Sheet.cells.length}} rows'
+ sheet = Sheet([[1, 2], [3, 4]])
+ assert: sheet.message, "Sheet [[1,2],[3,4]] has 2 rows"
+ sheet.cells.push([5, 6])
+ sheet.message
+ # return: "Sheet [[1,2],[3,4],[5,6]] has 3 rows"
+ ```
+ 
+-- [NUC 181](docs/nuc-0181.md) makes the `f` of an f-string optional: a
+-  quoted string reads a brace group that holds exactly one expression as an
+-  f-string does, so the message needs no prefix and the cells render as
+-  JSON.
+-- Braces that hold no single expression stay text, as in `'{"rows":2}'`,
+-  and a quoted string without a brace interpolation reads as it did, a
+-  `${...}` template included. See the
+-  [root contract](nucleoid.spec.md#optional-f-string-prefix).
++- [NUC 187](docs/nuc-0187.md) reads `{{expression}}` in a quoted string
++  as an f-string reads `{expression}`, the double braces of Mustache,
++  Handlebars and Jinja, so the message needs no prefix and the cells render
++  as JSON.
++- Single braces and double braces that hold no single expression stay
++  text, as in `'{"rows":2}'` and `'{{a b}}'`, and a quoted string without a
++  mustache interpolation reads as it did, a `${...}` template included. See
++  the [root contract](nucleoid.spec.md#mustache-string-interpolation).
+ 
+ ## Padding method aliases
+ 
 ```
 
-**File**: `docs/README.md` (modified, +43/-2)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +8/-8)
 ```diff
-@@ -3657,9 +3657,9 @@ assert(copied, -3)
- | `Boolean` | `Boolean(value)` |
- | `Number` | `Number.MAX_INTEGER` |
- | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
--| `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
-+| `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), Swift's `hasPrefix(prefix)` and `hasSuffix(suffix)` ([NUC 186](nuc-0186.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
- | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
--| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), `chunk(size)` ([NUC 184](nuc-0184.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
-+| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `di
+@@ -934,14 +934,14 @@
+ {"id":"spec-0934","description":"Nucleoid keeps JSON interpolations live as lists, objects and populations change","code":"class Box(w):\n    this.w = w\n\nscores = [1, 2]\nlisted = f\"scores {scores}\"\nbox = Box(4)\nshown = \"box $box\"\nboxes = f\"{Box.list()}\"\nscores.push(3)\nassert(listed, \"scores [1,2,3]\")\nbox.w = 5\nbox.h = 1\nassert(shown, 'box {\"id\":\"box\",\"w\":5,\"h\":1}')\ndelete box.h\nassert(shown, 'box {\"id\":\"box\",\"w\":5}')\nother = Box(6)\nassert(boxes, '[{\"id\":\"box\",\"w\":5},{\"id\":\"other\",\"w\":6}]')","return":null}
+ {"id":"spec-0935","description":"Nucleoid leaves the declared property out of an instance's own JSON","code":"class Shape(grid):\n    this.grid = grid\n\n$Shape.message = f'Object grid {$Shape.grid} contains more than one color'\n$Shape.json = f\"{$Shape}\"\nshape = Shape([[2, 2], [2, 3]])\nassert(shape.message, \"Object grid [[2,2],[2,3]] contains more than one color\")\nassert(shape.json, '{\"id\":\"shape\",\"grid\":[[2,2],[2,3]],\"message\":\"Object grid [[2,2],[2,3]] contains more than one color\"}')\nshape.grid = [[4]]\nassert(shape.message, \"Object grid [[4]] contains more than one color\")\nassert(shape.json, '{\"id\":\"shape\",\"grid\":[[4]],\"message\":\"Object grid [[4]] contains more than one color\"}')","return":null}
+ {"id":"spec-0936","description":"Nucleoid raises TypeError for circular structures in JSON interpolations","code":"class Node(name):\n    this.name = name\n\na = Node(\"a\")\nb = Node(\"b\")\na.next = b\nchain = f\"{a}\"\nassert(chain, '{\"id\":\"a\",\"name\":\"a\",\"next\":{\"id\":\"b\",\"name\":\"b\"}}')\n\ntry:\n    b.next = a\ncatch error:\n    assert(error, TypeError(\"Converting circular structure to JSON\"))\n\nassert(b.next, null)\nassert(chain, '{\"id\":\"a\",\"name\":\"a\",\"next\":{\"id\":\"b\",\"name\":\"b\"}}')\nassert(f\"{[b, b]}\", '[{\"id\":\"b\",\"name\":\"b\"},{\"id\":\"b\",\"name\":\"b\"}]')","return":null}
+-{"id":"spec-0937","description":"Nucleoid interpolates braces in quoted strings without the f prefix","code":"name = \"Ada\"\ncount = 2\ngreeting = 'Hi {name}'\nsummary = \"{count * 2} items for {name}\"\nfrozen = 'first {name.value}, now {name}'\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(greeting, f'Hi {name}')\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(frozen, \"first Ada, now Bo\")\nassert('{count > 3 ? \"many\" : \"few\"} items', \"many items\")\nassert('{(name if count > 3 else \"nobody\")} wins', \"Bo wins\")","return":null}
+-{"id":"spec-0938","description":"Nucleoid keeps braces that hold no single expression as text","code":"a = 1\nb = 2\nassert('{\"x\":1}', '\\{\"x\":1\\}')\nassert('{\"a\":{\"b\":1}}', '\\{\"a\":\\{\"b\":1\\}\\}')\nassert('{} and { and }', '\\{\\} and \\{ and \\}')\nassert('{a b} {a:.2f} {a!r} {a=}', '\\{a b\\} \\{a:.2f\\} \\{a!r\\} \\{a=\\}')\nassert('{a if b else 0}', '\\{a if b else 0\\}')\nassert('{{a}}', '\\{\\{a\\}\\}')\nassert('{\"x\":{a}}', '\\{\"x\":1\\}')","return":null}
+-{"id":"spec-0939","description":"Nucleoid reads doubled braces as literal braces once a quoted string interpolates through braces","code":"count = 2\nbraces = '{{literal}} {count}'\nmixed = \"${count} and {{count}} and {count}\"\ndollars = \"${count} and {{count}} and $count\"\nassert(braces, \"\\{literal\\} 2\")\nassert(mixed, \"2 and \\{count\\} and 2\")\nassert(dollars, \"2 and \\{\\{count\\}\\} and 2\")\nassert('{count}}}', \"2\\}\")\nassert('{count}}', \"2\\}\")\ncount = 3\nassert(braces, \"\\{literal\\} 3\")\nassert(mixed, \"3 and \\{count\\} and 3\")\nassert(dollars, \"3 and \\{\\{count\\}\\} and 3\")","return":null}
+-{"id":"spec-0940","description":"Nucleoid reads escapes and dollar templates beside brace interpolations","code":"price = 5\nassert('\\${price}', \"\\$5\")\nassert('\\{price\\}'.length, 7)\nassert('$price{price}', \"55\")\nassert(\"${price} and {price}\", \"5 and 5\")\nassert(`{price}`, \"\\{price\\}\")\nassert(f'{{price}} {price}', \"\\{price\\} 5\")","return":null}
+-{"id":"spec-0941","description":"Nucleoid renders brace interpolations of quoted strings as f-strings in class-level rules","code":"class Object(grid):\n    this.grid = grid\n\n$Object.message = 'Object grid {$Object.grid} contains more than one color'\nshape = Object([[2, 2], [2, 3]])\nassert(shape.message, \"Object grid [[2,2],[2,3]] contains more than one color\")\nshape.grid = [[4]]\nassert(shape.message, \"Object grid [[4]] contains more than one color\")\nassert((why shape.message)[0].rule, `$Object.message = f\"Object grid {$Object.grid} contains more than one color\"`)","return":null}
+-{"id":"spec-0942","description":"Nucleoid rolls back a statement whose brace interpolation fails","code":"total = 1\nlabel = 'total {total}'\n\ntry:\n    total = 2\n    broken = 'missing {missing}'\ncatch error:\n    assert(error, ReferenceError(\"missing is not defined\"))\n\nassert(total, 1)\nassert(label, \"total 1\
 ```
 
-**File**: `docs/examples.md` (modified, +24/-0)
+**File**: `dataset/nucleoid.synth.181.jsonl` (modified, +13/-13)
 ```diff
-@@ -4961,6 +4961,30 @@ mirror
-   [NUC 184](nuc-0184.md) and the
-   [root contract](../nucleoid.spec.md#list-and-population-chunks).
- 
-+## Swift boundary and predicate method aliases
-+
-+**Swift method names keep every order's express and shipping state live**
-+
-+```nuc
-+class Order
-+$Order.express = $Order.code.hasPrefix("EX-")
-+$Order.shipped = $Order.parcels.allSatisfy(p -> p.sent)
-+a = Order(code="EX-7", parcels=[{sent: true}, {sent: false}])
-+b = Order(code="ST-9", parcels=[])
-+assert: [a.express, a.shipped, b.express, b.shipped], [true, false, false, true]
-+a.parcels.pop()
-+[a.shipped, b.shipped]
-+# return: [true,true]
-+```
-+
-+- `hasPrefix` and `allSatisfy` are Swift's names for `startsWith` and
-+  `every`. Each class-level rule reads an order's own code and parcels, so
-+  every order keeps its express flag and its shipping state.
-+- An order without parcels is shipped, since an empty list satisfies
-+  `allSatisfy` as it satisfies `every`. Popping the unsent parcel ships the
-+  first order too. See [NUC 186](nuc-0186.md) and the
-+  [root contract](../nucleoid.spec.md#swift-boundary-and-predicate-method-aliases).
-+
- ## Counting quantifiers
- 
- **Counting quantifiers keep every room within its beds**
+@@ -1,13 +1,13 @@
+-{"id":"synth-181-0001","description":"A quoted string greets a user by name without the f prefix","code":"user = \"Mia\"\ngreeting = 'Welcome back, {user}!'\nassert(greeting, \"Welcome back, Mia!\")\nuser = \"Leo\"\ngreeting","return":"\"Welcome back, Leo!\""}
+-{"id":"synth-181-0002","description":"A double-quoted string computes a line total in its braces","code":"qty = 3\nprice = 4\nline = \"{qty} x {price} = {qty * price}\"\nassert(line, \"3 x 4 = 12\")\nqty = 5\nline","return":"\"5 x 4 = 20\""}
+-{"id":"synth-181-0003","description":"JSON text stays text while a brace group inside it interpolates","code":"id = 7\npayload = '{\"id\":{id}}'\nassert(payload, '\\{\"id\":7\\}')\nassert('{\"id\":1}', '\\{\"id\":1\\}')\nid = 8\npayload.length","return":"8"}
+-{"id":"synth-181-0004","description":"Empty and unbalanced braces stay text in a quoted string","code":"ready = true\nnote = 'set {} and { or } around {ready}'\nassert(note, 'set \\{\\} and \\{ or \\} around true')\nready = false\nnote","return":"\"set {} and { or } around false\""}
+-{"id":"synth-181-0005","description":"Braces around more than one expression stay text beside an interpolation","code":"a = 2\nb = 3\ntext = '{a b} and {a + b}'\nassert(text, '\\{a b\\} and 5')\na = 4\ntext","return":"\"{a b} and 7\""}
+-{"id":"synth-181-0006","description":"Doubled braces become single braces once a quoted string interpolates through braces","code":"level = 3\nbanner = '{{level}} is {level}'\nassert(banner, '\\{level\\} is 3')\nassert('{{level}}', '\\{\\{level\\}\\}')\nlevel = 4\nbanner","return":"\"{level} is 4\""}
+-{"id":"synth-181-0007","description":"An escaped dollar sign before braces prints a price","code":"amount = 12\nprice = '\\${amount}'\nassert(price, \"\\$12\")\namount = 15\nprice","return":"\"$15\""}
+-{"id":"synth-181-0008","description":"A list in a brace interpolation renders as JSON and follows pushes","code":"scores = [3, 5]\nreport = 'scores {scores} from {scores.length} games'\nassert(report, \"scores [3,5] from 2 games\")\nscores.push(8)\nreport","return":"\"scores [3,5,8] from 3 games\""}
+-{"id":"synth-181-0009","description":"A class-level rule builds a message in a plain quoted string","code":"class Tile(colors):\n    this.colors = colors\n$Tile.message = 'Tile colors {$Tile.colors} need review'\ntile = Tile([1, 2])\nassert(tile.message, \"Tile colors [1,2] need review\")\ntile.colors = [4]\ntile.message","return":"\"Tile colors [4] need review\""}
+-{"id":"synth-181-0010","description":"A brace interpolation renders as the f-string rule it reads as","code":"class Badge(name):\n    this.name = name\n$Badge.title = 'Badge {$Badge.name}'\nbadge = Badge(\"gold\")\nassert(badge.title, f'Badge {badge.name}')\nassert((why badge.title)[0].rule, `$Badge.title = f\"Badge {$Badge.name}\"`)\nbadge.title","return":"\"Badge gold\""}
+-{"id":"synth-181-0011","description":"A failing brace interpolation rolls back its statement","code":"count = 1\ntry:\n    count = 2\n    note = 'value {unknown}'\ncatch error:\n    assert(error, ReferenceError(\"unknown is not defined\"))\ncount","return":"1"}
+-{"id":"synth-181-0012","description":"A parameter default keeps its braces as text","code":"def label(text = \"{name}\"):\n    return text\nname = \"Ivy\"\nassert(label(), '\\{name\\}')\nassert(\"{name}\", \"Ivy\")\nlabel(\"plain\")","return":"\"plain\""}
+-{"id":"synth-181-0013","description":"A grouped conditional interpolates while an ungrouped one stays text","code":"stock = 0\nstatus = '{(\"in stock\" if stock > 0 else \"sold out\")} or {stock if stock else 1}'\nassert(status, 'sold out or \\{stock if stock else 1\\}')\nstock = 4\nstatus","return":"\"in stock or {stock if stock else 1}\""}
++{"id":"synth-181-0001","description":"A quoted string greets a user by name through double braces","code":"user = \"Mia\"\ngreeting = 'Welcome back, {{user}}!'\nassert(greeting, \"Welcome back, Mia!\")\nuser = \"Leo\"\ngreeting","return":"\"Welcome back, Leo!\""}
++{"id":"synth-181-0002","description":"A double-quoted string computes a line total in double braces","code":"qty = 3\nprice = 4\nline = \"{{qty}} x {{price}} = {{qty * price}}\"\nassert(line, \"3 x 4 = 12\")\nqty = 5\nline","return":"\"5 x 4 = 20\""}
++{"id":"synth-181-0003","description":"JSON text stays text while a mustache group inside it interpolates","code":"id = 7\npayload = '{\"id\":{{id}}}'\nassert(payload, '\\{\"id\":7\\}')\nassert('{\"id\":1}', '\\{\"id\":1\\}')\nid = 8\npayload.length","return":"8"}
++{"id":"synth-181-0004","description":"Empty and unmatched double braces stay text in a quoted string","code":"ready = true\nnote = 'set {{}} and {{ or }} around {{ready}}'\nassert(note, 'set \\{\\{\\}\\} and \\{\\{ or \\}\\} around true')\nready = false\nnote","return":"\"set {{}} and {{ or }} around false\""}
++{"id":"synth-181-0005","description":"Double braces around more than one expression stay text beside an interpolation","code":"a = 2\nb = 3\ntext = '{{a b}} and {{a + b}}'\nassert(
 ```
 
-**File**: `docs/nuc-0000.md` (modified, +2/-2)
+**File**: `docs/README.md` (modified, +31/-28)
 ```diff
-@@ -230,7 +230,7 @@ Created: 31-Jul-2026
- | [165](nuc-0165.md) | C# Sine Method Alias | Accepted |
- | [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Accepted |
- | [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Accepted |
--| [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Draft |
-+| [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Accepted |
+@@ -760,9 +760,9 @@ Full detail: [NUC 2](nuc-0002.md).
+ - Quoted strings interpolate `${...}` and `$name` too, and `f` or `F` before a
+   quote makes an f-string; see
+   [F-strings and string templates](#f-strings-and-string-templates-nuc-177).
+-- A quoted string also reads a brace group that holds exactly one expression
+-  as an f-string does, so the `f` is optional; see
+-  [Optional f-string prefix](#optional-f-string-prefix-nuc-181).
++- A quoted string also reads `{{expression}}` as an f-string reads
++  `{expression}`; see
++  [Mustache string interpolation](#mustache-string-interpolation-nuc-187).
+ - `true`, `false`, `null`.
+ - Lists in brackets; objects in braces, with quoted or bare keys.
+ - Regular expressions between slashes.
+@@ -849,47 +849,50 @@ summary = "Item: $item"
  
- ### Documentation
+ Full detail: [NUC 178](nuc-0178.md).
  
-@@ -427,7 +427,7 @@ Created: 31-Jul-2026
+-### Optional f-string prefix (NUC 181)
++### Mustache string interpolation (NUC 187)
+ 
+-- The `f` of an f-string is optional: a single- or double-quoted string
+-  reads `{expression}` as an f-string does, so `'Hi {name}'` is
++- A single- or double-quoted string reads `{{expression}}`, the double
++  braces of Mustache, Handlebars and Jinja, as an f-string reads
++  `{expression}`: `'Hi {{name}}'` and `"Hi {{ name }}"` are
+   `f'Hi {name}'`. Values render as in f-strings, so a list renders as JSON.
+-- A `{` interpolates only when the text up to its balancing `}` holds
++- A `{{` interpolates only when the text up to its closing `}}` holds
+   exactly one expression where the string stands, read as an f-string's
+-  `{...}` is. Every other brace is text, and none raises an error: JSON
+-  text such as `'{"x":1}'`, an empty `{}`, a lone `{` or `}`, and groups
+-  such as `{a b}`, `{x:.2f}` and `{a if c else b}`.
++  `{...}` is. The closing `}}` is the first `}` that balances nothing,
++  found as an f-string finds it, with a second `}` right after it. Every
++  other brace is text, and none raises an error: single braces, as in
++  `'Hi {name}'`, JSON text such as `'{"x":1}'`, an empty `{{}}`, and groups
++  such as `{{a b}}`, `{{x:.2f}}` and `{{a if c else b}}`.
+ - A group that cannot be read where it stands keeps its text too: inside an
+-  `if`, `'{(every Order)}'` is the text `{(every Order)}`, where its
++  `if`, `'{{(every Order)}}'` is the text `{{(every Order)}}`, where its
+   f-string raises `Use all instead of every inside if`. Each group is
+   decided on its own, so one that keeps its text never changes another.
+-- A group is read only when its `}` lies within 1,000 bytes of its `{`, it
+-  holds at most 32 tokens, and it and the code and interpolations around
+-  its string nest at most 24 levels. A larger group keeps its text; write
+-  `f'...'` for it.
+-- A quoted string without a brace interpolation reads as it did, doubled
+-  braces included: `'{{a}}'` is `"{{a}}"`, and `"${a} {{b}}"` keeps its
+-  `{{b}}`. Once a quoted string interpolates through braces, `{{` and `}}`
+-  are literal braces, as in an f-string.
+-- `\{`, `\}` and `\$` are literal characters. `${expression}` and `$name`
+-  keep their reading and come first at a `$`, so `'\${x}'` is a dollar sign
+-  before an interpolation of `x`.
+-- F-strings, template literals, and parameter and enum defaults and object
+-  keys keep their behavior: `def g(x = "{a}")` defaults to the text `{a}`.
++- A group is read only when its `}}` begins within 1,000 bytes of its
++  `{{`, it holds at most 32 tokens, and it and the code and interpolations
++  around its string nest at most 24 levels. A larger group keeps its text;
++  write `f'...'` for it.
++- A quoted string without a mustache interpolation reads as it did, every
++  brace included, and so does the text between interpolations: single
++  braces and a `{{` or `}}` that opens or closes nothing are text.
++- `\{`, `\}` and `\$` are literal characters, so `'\{{a}}'` is the text
++  `{{a}}`. `${expression}` and `$name` keep their reading and come first at
++  a `$`, so `'\${{x}}'` is a dollar sign before an interpolation of `x`.
++- F-strings, where `{{` and `}}` are literal braces, template literals, and
++  parameter and enum defaults and object keys keep their behavior:
++  `def g(x = "{{a}}")` defaults to the text `{{a}}`.
+ 
+ ```
+ grid = [[2, 2], [2, 3]]
+ name = "pen"
+-message = 'Object grid {grid} contains more than one color'
+-label = '{name}: {grid.length} rows'
++message = 'Object grid {{grid}} contains more than one color'
++label = "{{name}}: {{grid.length}} rows"
+ json = '{"rows":2}'
+ ```
+ 
+ - `message` is `"Object grid [[2,2],[2,3]] contains more than one color"`,
+   `label` is `"pen: 2 rows"` and `json` keeps its text. After
+   `grid.push([3, 3])`, `label` is `"pen: 3 rows"`.
+ 
+-Full detail: [NUC 181](nuc-0181.md).
++Full detail: [NUC 187](nuc-0187.md).
+ 
+ ### Object-property shorthand (candidate)
+ 
+@@ -7098,7 +7101,7 @@ start..<end                            the list of integers from start up to, no
+ start..=end                            the list of integers from start through end; between comparison
+```
+
+**File**: `docs/examples.md` (modified, +7/-7)
+```diff
+@@ -5058,26 +5058,26 @@ report
+   fruit reach it at once. See [NUC 178](nuc-0178.md) and the
+   [root contract](../nucleoid.spec.md#interpolated-lists-and-objects-as-json).
+ 
+-## Optional f-string prefix
++## Mustache string interpolation
+ 
+-**Brace interpolations keep a parcel label live**
++**Mustache interpolations keep a parcel label live**
+ 
+ ```nuc
+ parcel = "P-7"
+ items = ["pen", "ink"]
+-label = '{parcel}: {items.length} items {items}'
++label = '{{parcel}}: {{items.length}} items {{items}}'
+ assert: label, 'P-7: 2 items ["pen","ink"]'
+ items.push("pad")
+ parcel = "P-8"
+ label
+ # return: "P-8: 3 items [\"pen\",\"ink\",\"pad\"]"
+ ```
+ 
+-- `{items}` renders the list as JSON in a plain quoted string, as it would
+-  in `f'...'`, and `{parcel}` reads the name.
++- `{{items}}` renders the list as JSON in a plain quoted string, as
++  `{items}` would in `f'...'`, and `{{parcel}}` reads the name.
+ - The label follows both names, so a pushed item and a new parcel number
+-  reach it at once. See [NUC 181](nuc-0181.md) and the
+-  [root contract](../nucleoid.spec.md#optional-f-string-prefix).
++  reach it at once. See [NUC 187](nuc-0187.md) and the
++  [root contract](../nucleoid.spec.md#mustache-string-interpolation).
+ 
+ ## Padding method aliases
+ 
+```
+
+**File**: `docs/nuc-0000.md` (modified, +4/-4)
+```diff
+@@ -77,9 +77,9 @@ Created: 31-Jul-2026
+ | [174](nuc-0174.md) | Guarded For Loops | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
+ | [175](nuc-0175.md) | Comma-Free Named Arguments | Accepted |
+ | [180](nuc-0180.md) | Multi-Axis Subscripts | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
+-| [181](nuc-0181.md) | Optional F-String Prefix | Accepted |
++| [181](nuc-0181.md) | Optional F-String Prefix | Superseded: replaced by NUC 187 |
+ | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
+-| [187](nuc-0187.md) | Mustache String Interpolation | Draft |
++| [187](nuc-0187.md) | Mustache String Interpolation | Accepted |
+ 
+ ### Runtime features
+ 
+@@ -422,13 +422,13 @@ Created: 31-Jul-2026
+ | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Standards Track | Runtime features | Accepted |
+ | [179](nuc-0179.md) | Transitive Property Paths | Standards Track | Reasoning enhancement | Accepted |
+ | [180](nuc-0180.md) | Multi-Axis Subscripts | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
+-| [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Accepted |
++| [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Superseded: replaced by NUC 187 |
+ | [182](nuc-0182.md) | Destructured List Parameters | Standards Track | Syntax enhancement | Accepted |
  | [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Standards Track | Language compatibility | Accepted |
  | [184](nuc-0184.md) | List and Population Chunks | Standards Track | Utility enhancement | Accepted |
  | [185](nuc-0185.md) | Execution Step Limits | Standards Track | Runtime features | Automatic-Accepted: independent evaluation rejected it on the comment-free Rust source rule: `src/main.rs` declares the new `--max-steps` option with the new rustdoc comment `/// Fail any run that takes more than N execution steps.`, where `#[arg(long, help = "...")]` gives the same help line without a comment |
--| [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Draft |
-+| [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Accepted |
- | [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Draft |
+ | [186](nuc-0186.md) | Swift Boundary and Predicate Method Aliases | Standards Track | Language compatibility | Accepted |
+-| [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Draft |
++| [187](nuc-0187.md) | Mustache String Interpolation | Standards Track | Syntax enhancement | Accepted |
  
  ## Copyright
+ 
 ```
 
-**File**: `docs/nuc-0186.md` (modified, +826/-24)
+**File**: `docs/nuc-0181.md` (modified, +10/-6)
+```diff
+@@ -4,10 +4,11 @@
+ NUC: 181
+ Title: Optional F-String Prefix
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Accepted
++Status: Superseded
+ Type: Standards Track
+ Category: Syntax enhancement
+ Created: 30-Nov-2026
++Superseded-By: 187
+ ```
+ 
+ ## Abstract
+@@ -593,11 +594,14 @@ assert("{name}", "Ada")
+ 
+ ## Reference Implementation
+ 
+-- **State:** Accepted. The candidate was prepared and frozen in an isolated
+-  worktree of the claim `30ad12b01d776d6ff6a29cece983a6104cf11086`, after
+-  the caller's Rust improvement pass, which the improvement-pass bullets
+-  below record. It was evaluated there and integrated onto `main` over
+-  NUC 182 and NUC 183, as [Evaluation](#evaluation) records. It adds two
++- **State:** Superseded by [NUC 187](nuc-0187.md) on 2-Dec-2026, which
++  reads a quoted string's `{{expression}}` instead and keeps its single
++  braces as text. This NUC was Accepted on 1-Dec-2026: the candidate was
++  prepared and frozen in an isolated worktree of the claim
++  `30ad12b01d776d6ff6a29cece983a6104cf11086`, after the caller's Rust
++  improvement pass, which the improvement-pass bullets below record. It
++  was evaluated there and integrated onto `main` over NUC 182 and NUC 183,
++  as [Evaluation](#evaluation) records. It adds two
+   private modules, `src/lang/ast/parser/braces.rs` and
+   `src/lang/ast/lexer/slashes.rs`, and no token kind, syntax tree node,
+   error type, dependency or manifest entry.
+```
+
+**File**: `docs/nuc-0187.md` (modified, +1057/-5)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 186
- Title: Swift Boundary and Predicate Method Aliases
+ NUC: 187
+ Title: Mustache String Interpolation
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Language compatibility
+ Category: Syntax enhancement
  Created: 02-Dec-2026
-@@ -19,59 +19,861 @@ Created: 02-Dec-2026
-     Rust's `starts_with` and `ends_with` ([NUC 132](nuc-0132.md));
-   - `RECEIVER.allSatisfy(predicate)` on lists and class instance lists, for
-     the accepted `every(predicate)`.
--- Each alias evaluates its receiver and arguments, returns its result and
--  records its live dependencies exactly as its original does, so a
--  declaration or class-level rule holding one re-derives as the original
--  would.
--- At the accepted revision each of these calls raises
--  `TypeError("<receiver>.<name> is not a function")`, so only those calls
--  change. Other receivers, property reads, user-defined methods, static
--  calls and bare words keep their accepted readings.
--- No syntax, keyword, token kind or error message is added, and
--  `docs/nucleoid.ebnf` stays unchanged. These are Swift's names for
--  operations Nucleoid already has, not a claim of full Swift compatibility:
--  the boundary checks compare code points, as `startsWith` and `endsWith`
--  do, without Swift's canonical equivalence.
-+- A call of an alias is the same call of its original: the same arguments,
-+  result, reads, dependencies, liveness and errors. Its errors name the
-+  original, so `xs.allSatisfy(5)` raises
-+  `TypeError("every expects a function")`. A declaration or class-level rule
-+  holding one re-derives as the original would.
-+- Only calls change: at the accepted revision each of these calls raises
-+  `TypeError("<receiver>.hasPrefix is not a function")` or its `hasSuffix`
-+  and `allSatisfy` counterpart.
-+  - Property reads and method values without a call, such as `text.hasPrefix`,
-+    stay undefined, and assignments keep their errors.
-+  - Object properties and instance methods named `hasPrefix`, `hasSuffix` or
-+    `allSatisfy` keep their meaning.
-+  - Receivers whose originals raise keep their errors: lists, populations and
-+    numbers for the boundary checks, strings and numbers for `allSatisfy`.
-+  - No global name or quantifier word is added: a bare word after `is` reads
-+    as its own text, and `allSatisfy v in xs: v > 0` stays a syntax error.
-+- No syntax, keyword, token, error type or message is added, and
-+  `docs/nucleoid.ebnf` is unchanged. Programs that raised `TypeError` now
-+  return values, which goes to the human semantic-versioning review; no
-+  version number changes.
-+- These are Swift's names for operations Nucleoid already has, not a claim
-+  of full Swift compatibility: the boundary checks compare Unicode scalar
-+  values, as `startsWith` and `endsWith` do, without Swift's canonical
-+  equivalence or grapheme clusters, and their arguments convert to text.
- - This continuous Language compatibility proposal adds familiar names, so
-   NUC 1's matrix skips the token comparison for its category.
-+- The authoritative contract is
-+  [Swift boundary and predicate method aliases](../nucleoid.spec.md#swift-boundary-and-predicate-method-aliases).
+@@ -45,6 +45,20 @@ Replaces: 181
+   {{ }} (Recommended)"): each keeps its place and scenario in mustache
+   spelling, with new titles, and the synthesized IDs stay `synth-181-*`.
+   No historical seal covers them.
++  - The tests move to `tests/mustache_interpolation.rs`, which adds one
++    test for the words-pass fix below.
++  - Outside the tests, the differential of every accepted program finds
++    two more readings that change, both within the accepted breaks: the
++    ARC message of puzzle `9af7a82c`, which the user will switch to
++    `{{$Object.grid}}`, and [NUC 177](nuc-0177.md)'s first example, whose
++    `"{literal} 2"` NUC 181 made raise and which reads as documented
++    again.
++- **Two of NUC 181's known issues are fixed for `{{`.** A program that
++  needs the bare-words pass reads every group after a `while` or `repeat`
++  header or a `suppose` premise (F-A), and a debug build reads a long
++  string after a group as far as the pinned revision does (F-B). A
++  receiver dot in a group still reads only when another statement asks
++  for the receivers pass, as NUC 181's F-A records.
+ - This NUC replaces NUC 181, which becomes Superseded.
  
  ## Motivation
+@@ -69,19 +83,1057 @@ Replaces: 181
  
- - Nucleoid aims to read as a superset of the languages LLMs write. Swift
-   programmers, and models that write Swift, check string boundaries with
-   `hasPrefix` and `hasSuffix` and test a whole collection with
--  `allSatisfy`. Today each of those calls raises `TypeError`, and the model
--  has to know Nucleoid's JavaScript spelling instead.
-+  `allSatisfy`. At the accepted revision each of those calls raises
-+  `TypeError`:
-+  - `"swift".hasPrefix("sw")` raises
-+    `TypeError("swift.hasPrefix is not a function")`;
-+  - `[1, 2, 3].allSatisfy(x -> x > 0)` raises
-+    `TypeError("[1,2,3].allSatisfy is not a function")`;
-+  - a class-level rule such as
-+    `$File.table = $File.name.hasSuffix(".csv")` raises
-+    `TypeError("a.csv.hasSuffix is not a function")` when an instance is
-+    created.
-+- The accepted spellings of the same operations keep working:
-+  `startsWith`, `startswith` and `starts_with`; `endsWith`, `endswith` and
-+  `ends_with`; and `every`, with the same arguments. Only the Swift names
-+  fail, on every receiver and in every context where the originals work.
- - Nucleoid already accepts Swift's `uppercased()` and `lowercased()`
-   ([NUC 118](nuc-0118.md)) and `reversed()` ([NUC 131](nuc-0131.md)), and
-   the boundary checks of Python and Rust. Swift's own spellings of the same
-   checks are the remaining gap among them.
- - `allSatisfy` names the universal test that `every` performs. Its natural
-   existential partner, `any(predicate)`, already works on lists and class
-   instance lists as an alias of `some`, while the universal side offers
--  only `every`. Kotlin's and
--  Rust's `all(predicate)` cannot fill that gap: on a class, `Name.all()`
--  already returns the instance list, so that alias would change accepted
--  results.
-+  only `every`. Kotlin's and Rust's `all(predicat
-```
-
-**File**: `nucleoid.spec.md` (modified, +104/-0)
-```diff
-@@ -1010,6 +1010,68 @@ operator-chain diagnostics and source positions are preserved.
-   `tests/rust_string_boundary_aliases.rs` covers the public built-in,
-   evaluation order, receiver isolation and written rendering.
+ ## Rationale
  
-+## Swift boundary and predicate method aliases
-+
-+- [NUC 186](docs/nuc-0186.md) adds Swift's names `hasPrefix` and `hasSuffix`
-+  on strings, as additional names of `startsWith` and `endsWith`, and
-+  `allSatisfy` on lists and class populations, as an additional name of
-+  `every`. No syntax, keyword, global name, error type or message is added.
-+- `TEXT.hasPrefix(...)` is exactly `TEXT.startsWith(...)`, and
-+  `TEXT.hasSuffix(...)` exactly `TEXT.endsWith(...)`, on the receivers of the
-+  originals: strings, however they are reached. Matching follows
-+  [Rust string boundary method aliases](#rust-string-boundary-method-aliases):
-+  the first argument converts to its text, so `"12".hasPrefix(1)` and
-+  `"null.csv".hasPrefix(null)` are `true` and a missing argument tests
-+  `"undefined"`; matching is literal and case-sensitive; an empty affix
-+  matches even an empty string; and further arguments are evaluated and
-+  ignored, not positions, so `"swift".hasPrefix("wi", 1)` is `false`.
-+- `RECEIVER.allSatisfy(...)` is exactly `RECEIVER.every(...)`, on the
-+  receivers of the original: a list, however it is reached, and a class's
-+  instance list in population order, named by the class or by a variable
-+  that holds the class. Its argument is any function value, such as a
-+  lambda, a named function, a property selector or an operator section, and
-+  an empty receiver gives `true`. On a class name it is a population query
-+  even when the class declares an instance method `allSatisfy`, as `every`
-+  is; its instances keep calling that method.
-+- The result, the order of evaluation, the reads, the dependencies of a
-+  declaration or class-level rule, live re-evaluation, rollback, `.value`,
-+  `suppose` and `why` are the original's.
-+- A first argument of `allSatisfy` that is not a function, or none, raises
-+  the original's error, which names the original:
-+  `TypeError("every expects a function")`, even on an empty receiver.
-+  Argument and predicate errors propagate unchanged. The boundary checks
-+  raise nothing of their own.
-+- A call renders as written: after `ok = name.hasSuffix(".csv")`, the rule
-+  that `why` and `affects` show is `ok = name.hasSuffix(".csv")`.
-+- Only calls change. Property reads and method values without a call, such
-+  as `text.hasPrefix` and `f = xs.allSatisfy`, stay undefined, and
-+  `text.hasPrefix = 1` keeps raising
-+  `TypeError("Cannot assign 'hasPrefix' on string")`. Object properties and
-+  instance methods named `hasPrefix`, `hasSuffix` or `allSatisfy` keep their
-+  meaning, and a null or undefined receiver yields undefined without
-+  evaluating the arguments. Every other receiver keeps the error that an
-+  unknown method raises on it: lists, class populations, numbers and
-+  booleans for `hasPrefix` and `hasSuffix`, such as
-+  `TypeError("[1].hasSuffix is not a function")`, and strings, numbers and
-+  booleans for `allSatisfy`, such as
-+  `TypeError("abc.allSatisfy is not a function")`. So do static
-+  `String.hasPrefix(...)`, C#'s `StartsWith` and `EndsWith`, `all(...)` on a
-+  list, and other spellings such as `hasprefix`, `HasPrefix` and
-+  `allsatisfy`. No global name or quantifier word is added, so
-+  `x is allSatisfy` still reads the text `"allSatisfy"`.
-+- Unlike Swift, the boundary checks compare Unicode scalar values, without
-+  Swift's canonical equivalence or grapheme clusters: a composed `"é"` does
-+  not match a decomposed one, and `"e"` is a prefix of a decomposed `"é"`.
-+  Their argument converts to text, where Swift accepts only a string, and
-+  further arguments are evaluated and ignored. The predicate of
-+  `allSatisfy` is an argument in parentheses: Swift's trailing closure
-+  `xs.allSatisfy { $0 > 0 }` is not this form.
-+- The three entries beginning
-+  `Nucleoid tests string boundaries with the Swift names hasPrefix and hasSuffix`
-+  through
-+  `Nucleoid rolls back a failed update through hasPrefix and hasSuffix rules and names every in allSatisfy errors`
-+  specify the executable behavior.
-+
- ## Reactive string padding
- 
- - [NUC 111](docs/nuc-0111.md) adds JavaScript's standard padding methods to
-@@ -31627,6 +31689,48 @@ g.cells.push(1, 1)
- g.rows
- # return: [[2,0],[2,2],[0,1],[1]]
- ---
-+# Nucleoid tests string boundaries with the Swift names hasPrefix and hasSuffix
-+
-+name = "_draft"
-+mark = "_"
-+leading = name.hasPrefix(mark)
-+trailing = name.hasSuffix(mark)
-+assert: [leading, trailing], [true, false]
-+name = "draft_"
-+assert: [leading, trailing], [false, true]
-+assert: ["2nd".hasPrefix(2), "v2".hasSuffix(2)], [true, true]
-+mark = "d"
-+[leading, trailing]
-+# return: [true,false]
-+---
-+# Nucleoid tests lists and class populations with the Swift name allSatisfy
-+
-+scores = [72, 45]
-+passed = scores.allSatisfy(s -> s >= 50)
-+class Task
-
+-- Pending: the proposer completes this section.
++- **Category and mode.** The user asked for this one change, so it is a
++  user-requested single-proposal NUC in Syntax enhancement, the category
++  the caller confirmed: a source form of the accepted f-string
++  interpolation of [NUC 177](nuc-0177.md), in the place of NUC 181's. No
++  category was drawn. NUC 1 skips the token comparison for single
++  proposals (`single_proposal`), and runtime applicability does not apply
++  to this category. The NUC pins its allocation `d2ec3789`, `Draft NUC 187
++  Mustache String Interpolation`.
++- **Optional evidence.** No hint was supplied. Advisory usefulness is
++  unscored (`missing_rubric`), not zero. Strategy learning is
++  `not_configured`, so this revision is unattributed, with no policy,
++  selection receipt, trial or reward.
++- **Double braces, as template languages write them.** `{{name}}` is how
++  Mustache, Handlebars, Jinja, Liquid, Go templates, Angular and Vue
++  interpolate, so a message's plain `{{name}}` or `{{ name }}` reads here
++  as it does there; their sections, filters and helpers, such as
++  `{{#items}}` or `{{name | upper}}`, hold no single expression and stay
++  text.
++  Single braces are common in ordinary text, JSON and code, and double
++  braces are rare, so a string that holds braces but no `{{` keeps its
++  text without an escape. NUC 181 needed a lenient rule and a doubled-brace
++  exception to keep such strings; this NUC keeps them by construction.
++- **The f-string's reading behind the braces.** A mustache group is found,
++  parsed and evaluated as an f-string's `{...}` is, and builds the same
++  `Expr::Interpolated` node, so `'Hi {{name}}'`, `f'Hi {name}'` and
++  `"Hi ${name}"` are one syntax tree, render as `f"Hi {name}"` and share
++  one graph key. Values render as in f-strings, lists and objects as
++  [NUC 178](nuc-0178.md)'s JSON.
++- **Lenient, as NUC 181 was.** A `{{` that does not hold exactly one
++  expression is text and raises no error, so text such as `'{{"x":1}}'`
++  keeps its braces. The cost the user accepted for NUC 181 remains: a typo
++  such as `'{{a b}}'` silently stays text.
++- **The closing `}}` is the f-string's balancing `}`, then one more `}`.**
++  The user asked for the f-string's rule, under which nested braces
++  balance, so the expression ends at the first `}` that balances nothing,
++  exactly where an f-string's would, and the group closes only when a
++  second `}` follows it at once. This is the simplest rule that keeps every
++  expression an f-string reads: `'{{ {a: 1} }}'` interpolates the object
++  `{a: 1}`, and so `'{{{x}}}'` interpolates the object `{x}`. A `}` left
++  after the closing `}}` is text, and a `{{` whose expression ends at a
++  lone `}`, or never ends, opens nothing.
++- **A `{{` that opens nothing is two characters of text.** Reading goes on
++  after both braces, so the braces of a run pair from the left, as NUC
++  181's `{{` pairs did, and no brace of a failed pair opens a group of its
++  own.
++- **Single braces are text again.** The user asked to drop NUC 181, and the
++  differential under [Preparation checks](#preparation-checks) finds
++  single-brace interpolations only in NUC 181's own cases, records and
++  tests and in the ARC message that the user adopted after NUC 181 and
++  will switch to double braces.
++- **No doubled-brace rule between interpolations.** NUC 181 read `{{` and
++  `}}` as escaped braces because a single `{` opened a group. With `{{` as
++  the opener, the text between interpolations is plain quo
 ```
 
 #### Recent Merged Pull Requests:
@@ -2088,52 +2253,36 @@ aliases do. Matching compares Unicode scalar values, without Swif
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 186 Swift Boundary and Predicate Method Aliases
+## X. Use mustache interpolation in ARC dataset
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f69d5cd6`: NUC 186 Swift Boundary and Predicate Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4fe41338`: Use mustache interpolation in ARC dataset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## Swift boundary and predicate method aliases
-
-**Swift method names keep a release gate live**
-
-```nuc
-branch = "release/2.4"
-build = "app-2.4.zip"
-checks = [{ok: true}, {ok: false}]
-gate = [branch.hasPrefix("release/"), build.hasSuffix(".zip"), checks.allSatisfy(c -> c.ok)]
-assert: gate, [true, true, false]
-checks.pop()
-gate
-# return: [true,true,true]
-```
-
-- [NUC 186](docs/nuc-0186.md) adds Swift's `hasPrefix` and `hasSuffix` to
-  strings, as names of `startsWith` and `endsWith`, and `allSatisfy` to
-  lists and class populations, as a name of `every`:
-  `checks.allSatisfy(c -> c.ok)` is exactly `checks.every(c -> c.ok)`, with
-  the same arguments, result, liveness and errors.
-- `gate` follows every change: once the failing check is popped, every
-  check passes. An empty list or class satisfies `allSatisfy`, as it
-  satisfies `every`. See the
-  [root contract](nucleoid.spec.md#swift-boundary-and-predicate-method-aliases).
-
+`'Object grid {{$Object.grid}} contains more than one color'`,
+`Object grid [[2,2],[2,3]] contains more than one color`. Its double braces
+interpolate the grid as an f-string's braces do:
+[NUC 187](../docs/nuc-0187.md) reads `{{expression}}` in a quoted string as
+[NUC 177](../docs/nuc-0177.md)'s f-strings read `{expression}`, and
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+`'Object grid {$Object.grid} contains more than one color'`,
+`Object grid [[2,2],[2,3]] contains more than one color`. Its braces
+interpolate the grid as an f-string's do:
+[NUC 181](../docs/nuc-0181.md) makes the `f` of
+[NUC 177](../docs/nuc-0177.md)'s f-strings optional, and
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f69d5cd6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4fe41338` are properly handled with clean fallback behavior.

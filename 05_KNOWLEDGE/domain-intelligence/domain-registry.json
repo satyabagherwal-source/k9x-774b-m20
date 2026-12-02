@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T12:32:05.369Z",
+  "last_updated": "2026-12-02T12:42:10.076Z",
   "total_records": 3153,
   "domains": {
     "A": {
@@ -16916,8 +16916,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "92e2978f20f52eadda204b5da4bd30d69185e92fe40233963f580accdb61d3d4",
-      "created_at": "2026-12-01T23:35:17.796Z"
+      "content_hash": "7fd94b2be3d952f843d6ae3bbf40a1acdbf1ee7a750bbb7915462cdb2ead1366",
+      "created_at": "2026-12-02T12:42:02.535Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -16976,8 +16976,8 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-learnings-technical-construction-intelligence-nucleoidai-nuc.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "6c7166453850bdffaf46cff7887471d3779b7b4f91667e198e0f34562812a32b",
-      "created_at": "2026-11-30T10:56:41.455Z"
+      "content_hash": "d497d6a436df2a42361c351a23db973471ee0212b11253e6ec38d1f38139c52d",
+      "created_at": "2026-12-02T12:42:10.076Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-paraphrase-multilingual-mp",
@@ -34952,8 +34952,8 @@
       "title": "Search & Distribution Intelligence: MelnixDev/seo-crawl-audit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melnixdev-seo-crawl-audit-search-distribution-intelligence-melnixdev-seo-crawl-a.md",
       "repository": "MelnixDev/seo-crawl-audit",
-      "content_hash": "7dd4f4fe8276be5f738c88a0592e5d990a7ae831b1cbfaa0aee1f50ac4995de6",
-      "created_at": "2026-12-01T02:40:13.410Z"
+      "content_hash": "b81b60f4437974fc47b3d32a4c5d933910eec5fa2405a95309331c306a7daae7",
+      "created_at": "2026-12-02T12:41:49.323Z"
     },
     "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-core-invariants",
@@ -34970,8 +34970,8 @@
       "title": "Search & Distribution Intelligence: melnixdev-seo-crawl-audit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melnixdev-seo-crawl-audit-learnings-search-distribution-intelligence-melnixdev-s.md",
       "repository": "melnixdev-seo-crawl-audit-learnings",
-      "content_hash": "f53954fcc17ff1026d720ac451e2cdf3fe45113ce5f3811e7bfb121383679dd1",
-      "created_at": "2026-12-01T02:40:20.456Z"
+      "content_hash": "d89ec8646da7ca82bf9a03221c3f7d64be418104513dff62a0fa45f53f5458ba",
+      "created_at": "2026-12-02T12:42:07.502Z"
     },
     "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-learnings-core-invariants",
@@ -34988,8 +34988,8 @@
       "title": "Technical Construction Intelligence: TableProApp/TablePro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tableproapp-tablepro-technical-construction-intelligence-tableproapp-tablepro-co.md",
       "repository": "TableProApp/TablePro",
-      "content_hash": "47eacbc788b99d8c144c144b9e82f87b09eea966e8095a28ad309ac55cb86571",
-      "created_at": "2026-12-01T02:53:44.888Z"
+      "content_hash": "10c2c4d6abf9019e8ad6b0cc0a54af426800af2beace35fa7766372be16f5161",
+      "created_at": "2026-12-02T12:41:52.764Z"
     },
     "domain_intelligence-technical-construction-intelligence-rtk-ai-rtk-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-rtk-ai-rtk-core-invariants",
@@ -35049,8 +35049,8 @@
       "title": "Technical Construction Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tableproapp-tablepro-learnings-technical-construction-intelligence-tableproapp-t.md",
       "repository": "tableproapp-tablepro-learnings",
-      "content_hash": "deffa74ebb7f74b64bafacf636aeca7c98ce1767fdbad4098630f31b783ef0f5",
-      "created_at": "2026-12-01T02:53:51.037Z"
+      "content_hash": "039bb4bba976a43ae222e9ef8723699a064e367b1b51313232405cfb57b60795",
+      "created_at": "2026-12-02T12:42:08.542Z"
     },
     "DOM-D-9D38D4A5": {
       "record_id": "DOM-D-9D38D4A5",

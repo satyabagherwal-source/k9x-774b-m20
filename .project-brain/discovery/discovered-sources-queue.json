@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-02T12:32:04.521Z",
+  "updated_at": "2026-12-02T12:42:06.798Z",
   "stats": {
-    "total_discovered": 12936,
-    "approved_pending_harvest": 12280,
+    "total_discovered": 12946,
+    "approved_pending_harvest": 12290,
     "harvested_count": 0,
     "rejected_count": 656,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 12324,
+      "COMMUNITY_AND_EXPERT": 12334,
       "OFFICIAL_DOCUMENTATION": 345,
       "STANDARDS_AND_SPECIFICATIONS": 175,
       "ENGINEERING_BLOGS": 7,
@@ -280030,6 +280030,226 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
         "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-632538290468": {
+      "id": "SRC-632538290468",
+      "url": "https://example.com/article",
+      "title": "https://example.com/article",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:42:05.933Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
+        "fileName": "melnixdev-seo-crawl-audit-learnings.md"
+      }
+    },
+    "SRC-2BB891986022": {
+      "id": "SRC-2BB891986022",
+      "url": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.17.4/seo-crawl-audit-0.17.4-codex-claude-code.zip",
+      "title": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.17.4/seo-crawl-audit-0.17.4-codex-claude-code.zip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:42:06.045Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
+        "fileName": "melnixdev-seo-crawl-audit-learnings.md"
+      }
+    },
+    "SRC-D047E6D752A8": {
+      "id": "SRC-D047E6D752A8",
+      "url": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.17.4/seo-crawl-audit-0.17.4-codex-claude-code.zip.sha256",
+      "title": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.17.4/seo-crawl-audit-0.17.4-codex-claude-code.zip.sha256",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:42:06.138Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
+        "fileName": "melnixdev-seo-crawl-audit-learnings.md"
+      }
+    },
+    "SRC-94C9CC3E3789": {
+      "id": "SRC-94C9CC3E3789",
+      "url": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.17.4/seo-crawl-audit-0.17.4-claude-desktop.mcpb",
+      "title": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.17.4/seo-crawl-audit-0.17.4-claude-desktop.mcpb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:42:06.228Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
+        "fileName": "melnixdev-seo-crawl-audit-learnings.md"
+      }
+    },
+    "SRC-6CEB792A3EA5": {
+      "id": "SRC-6CEB792A3EA5",
+      "url": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.17.4/seo-crawl-audit-0.17.4-claude-desktop.mcpb.sha256",
+      "title": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.17.4/seo-crawl-audit-0.17.4-claude-desktop.mcpb.sha256",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:42:06.316Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
+        "fileName": "melnixdev-seo-crawl-audit-learnings.md"
+      }
+    },
+    "SRC-78B3CEE26313": {
+      "id": "SRC-78B3CEE26313",
+      "url": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.20.0/seo-crawl-audit-0.20.0-codex-claude-code.zip",
+      "title": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.20.0/seo-crawl-audit-0.20.0-codex-claude-code.zip",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:42:06.427Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
+        "fileName": "melnixdev-seo-crawl-audit-learnings.md"
+      }
+    },
+    "SRC-B3FCD8B06F4F": {
+      "id": "SRC-B3FCD8B06F4F",
+      "url": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.20.0/seo-crawl-audit-0.20.0-codex-claude-code.zip.sha256",
+      "title": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.20.0/seo-crawl-audit-0.20.0-codex-claude-code.zip.sha256",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:42:06.512Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
+        "fileName": "melnixdev-seo-crawl-audit-learnings.md"
+      }
+    },
+    "SRC-3D35DCB6178A": {
+      "id": "SRC-3D35DCB6178A",
+      "url": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.20.0/seo-crawl-audit-0.20.0-claude-desktop.mcpb",
+      "title": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.20.0/seo-crawl-audit-0.20.0-claude-desktop.mcpb",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:42:06.600Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
+        "fileName": "melnixdev-seo-crawl-audit-learnings.md"
+      }
+    },
+    "SRC-74DFDF998BED": {
+      "id": "SRC-74DFDF998BED",
+      "url": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.20.0/seo-crawl-audit-0.20.0-claude-desktop.mcpb.sha256",
+      "title": "https://github.com/MelnixDev/seo-crawl-audit/releases/download/v0.20.0/seo-crawl-audit-0.20.0-claude-desktop.mcpb.sha256",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:42:06.685Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
+        "fileName": "melnixdev-seo-crawl-audit-learnings.md"
+      }
+    },
+    "SRC-52FF78B37717": {
+      "id": "SRC-52FF78B37717",
+      "url": "https://github.com/MelnixDev/seo-crawl-audit/blob/v0.20.0/docs/geo.md",
+      "title": "https://github.com/MelnixDev/seo-crawl-audit/blob/v0.20.0/docs/geo.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-02T12:42:06.798Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
+        "fileName": "melnixdev-seo-crawl-audit-learnings.md"
       }
     }
   }

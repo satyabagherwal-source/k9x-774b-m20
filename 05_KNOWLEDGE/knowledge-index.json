@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T12:32:05.600Z",
+  "last_updated": "2026-12-02T12:42:10.276Z",
   "total_verified_learnings": 9188,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29051,
+  "total_items": 29059,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -232856,8 +232856,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "f69d5cd6",
-      "content_hash": "77198c6c033aebb0d39b659e444c76ce94c5a123712031747f751e4c10ae658f",
+      "source_version": "4fe41338",
+      "content_hash": "48c8a206bedfd4b457fb97b93ea7c86e253cf16bffcd5f991f40f9de9203d2ee",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -233330,6 +233330,11 @@
           "number": 11731,
           "title": "Draft NUC 187 Mustache String Interpolation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11779,
+          "title": "Use mustache interpolation in ARC dataset",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233337,7 +233342,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T09:28:44.654Z",
+      "verified_at": "2026-12-02T12:42:01.772Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233391,10 +233396,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "f69d5cd6",
-      "content_hash": "68870e6bb594225e7a7fb6aa615cf147e396931cbd4e9dba84c77148b641d038",
+      "source_version": "4fe41338",
+      "content_hash": "c0eb0b6017efdb25d7e3441f0967ab364c68233c2f3ff6a588de4da24ce4f493",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T09:28:45.722Z"
+      "persisted_at": "2026-12-02T12:42:02.735Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -234664,9 +234669,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d94272ad9c751cc12bcf93fdab4a34ad0401b17223d561ca18f1a395b5d5e90",
+      "content_hash": "a75b373238d64e2cb204cca9a82547ad2b662a747edb2d0227d2a114d1198935",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T07:32:21.944Z"
+      "persisted_at": "2026-12-02T12:42:10.276Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -235205,10 +235210,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "068903cc",
-      "content_hash": "92e2978f20f52eadda204b5da4bd30d69185e92fe40233963f580accdb61d3d4",
+      "source_version": "4fe41338",
+      "content_hash": "7fd94b2be3d952f843d6ae3bbf40a1acdbf1ee7a750bbb7915462cdb2ead1366",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T23:35:17.796Z"
+      "persisted_at": "2026-12-02T12:42:02.535Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -235230,9 +235235,9 @@
       "title": "Technical Construction Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "6c7166453850bdffaf46cff7887471d3779b7b4f91667e198e0f34562812a32b",
+      "content_hash": "d497d6a436df2a42361c351a23db973471ee0212b11253e6ec38d1f38139c52d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T10:56:41.455Z"
+      "persisted_at": "2026-12-02T12:42:10.076Z"
     },
     "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2": {
       "learning_id": "learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2",
@@ -252103,8 +252108,8 @@
       "slug": "melnixdev-seo-crawl-audit",
       "platform": "github",
       "source_url": "https://github.com/MelnixDev/seo-crawl-audit",
-      "source_version": "15818e3e",
-      "content_hash": "684279af3b8785b0c90353fed3ba50698f1e209c11e653ff2f4cbbdbe2f17981",
+      "source_version": "25fd1633",
+      "content_hash": "1b96dd0698fc4b1dbbfe6764c1f59b863ee831aa7614a7ebd251d2558592dce3",
       "dossier_path": "07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
       "promoted_rules": [
@@ -252144,7 +252149,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T02:40:12.554Z",
+      "verified_at": "2026-12-02T12:41:48.516Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -252250,10 +252255,10 @@
       "relative_path": "08_VERIFICATION/melnixdev-seo-crawl-audit-verification-protocol-empirical-defect-shield-for-meln.md",
       "title": "Verification Protocol: Empirical Defect Shield for MelnixDev/seo-crawl-audit",
       "repository": "MelnixDev/seo-crawl-audit",
-      "source_version": "15818e3e",
-      "content_hash": "63588fc022f5ac1723d3a056d568ae53546f578236b565fda16562c50db9bd13",
+      "source_version": "25fd1633",
+      "content_hash": "2177b74cb4a435082395cf8859cbbe08cfa923c9ecd7953e545f3a4e764083a5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:40:13.704Z"
+      "persisted_at": "2026-12-02T12:41:49.549Z"
     },
     "candidate_directive-gix-config-reject-extra-tokens-after-implicit-values": {
       "item_id": "candidate_directive-gix-config-reject-extra-tokens-after-implicit-values",
@@ -252311,9 +252316,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for melnixdev-seo-crawl-audit-learnings",
       "repository": "melnixdev-seo-crawl-audit-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cebe2f76a40755294c8d2eb6dfb69061a7131310ed40fab74105bf57f2fd960",
+      "content_hash": "8ef2b173357e5ad563a7ac13a1f36cc1b472b56b9c5ce0e24c51a83e7d618e7c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:40:20.694Z"
+      "persisted_at": "2026-12-02T12:42:07.716Z"
     },
     "rule-8600": {
       "learning_id": "rule-8600",
@@ -254878,8 +254883,8 @@
       "slug": "tableproapp-tablepro",
       "platform": "github",
       "source_url": "https://github.com/TableProApp/TablePro",
-      "source_version": "87a3ec41",
-      "content_hash": "4bb2344a185e07bb4731e012b5449d5374c8ae776fa7005bae925eb7e7da1ff7",
+      "source_version": "962bbbca",
+      "content_hash": "abbfebc1955bb71b784b3f398a6ca30f789200d99d900292d01117553dce5580",
       "dossier_path": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
       "promoted_rules": [
@@ -254912,6 +254917,11 @@
           "number": 11494,
           "title": "a dismissed step-up notice for a lost reset stays dismissed, and Windows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11778,
+          "title": "a locked device that asks to be approved again reads its session's s",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254919,7 +254929,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T02:53:43.880Z",
+      "verified_at": "2026-12-02T12:41:51.990Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254973,10 +254983,10 @@
       "relative_path": "08_VERIFICATION/tableproapp-tablepro-verification-protocol-empirical-defect-shield-for-tableproa.md",
       "title": "Verification Protocol: Empirical Defect Shield for TableProApp/TablePro",
       "repository": "TableProApp/TablePro",
-      "source_version": "87a3ec41",
-      "content_hash": "0d7ee6c14e5ab4b29317b80ea2ca48ccdd0078950b8cac4b49d24c06d6b91ab9",
+      "source_version": "962bbbca",
+      "content_hash": "31816e0f71928d866ee2d07148bcf47bc6e55b5e08b04464dd057e37d4b0126f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:53:45.190Z"
+      "persisted_at": "2026-12-02T12:41:53.149Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf-lea",
@@ -255022,9 +255032,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tableproapp-tablepro-learnings",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "6bef99fae412f747625bbdd1b8a2bf2941b22a46f2d67dde1755e0adc307cf2c",
+      "content_hash": "d482e9aa6e014d1f086587d2e1421bde4c9bdbee53e48041283766c622a5a27f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:53:51.326Z"
+      "persisted_at": "2026-12-02T12:42:08.943Z"
     },
     "learn-github-jarvis322-macos-sysdata": {
       "learning_id": "learn-github-jarvis322-macos-sysdata",
@@ -307636,9 +307646,9 @@
       "title": "Search & Distribution Intelligence: melnixdev-seo-crawl-audit-learnings Core Invariants",
       "repository": "melnixdev-seo-crawl-audit-learnings",
       "source_version": "HEAD",
-      "content_hash": "f53954fcc17ff1026d720ac451e2cdf3fe45113ce5f3811e7bfb121383679dd1",
+      "content_hash": "d89ec8646da7ca82bf9a03221c3f7d64be418104513dff62a0fa45f53f5458ba",
       "domain_letter": "J",
-      "persisted_at": "2026-12-01T02:40:20.456Z"
+      "persisted_at": "2026-12-02T12:42:07.502Z"
     },
     "candidate_directive-test-add-introspection-benchmarks": {
       "item_id": "candidate_directive-test-add-introspection-benchmarks",
@@ -307723,10 +307733,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tableproapp-tablepro-technical-construction-intelligence-tableproapp-tablepro-co.md",
       "title": "Technical Construction Intelligence: TableProApp/TablePro Core Invariants",
       "repository": "TableProApp/TablePro",
-      "source_version": "87a3ec41",
-      "content_hash": "47eacbc788b99d8c144c144b9e82f87b09eea966e8095a28ad309ac55cb86571",
+      "source_version": "962bbbca",
+      "content_hash": "10c2c4d6abf9019e8ad6b0cc0a54af426800af2beace35fa7766372be16f5161",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T02:53:44.888Z"
+      "persisted_at": "2026-12-02T12:41:52.764Z"
     },
     "rule-9437": {
       "learning_id": "rule-9437",
@@ -307876,9 +307886,9 @@
       "title": "Technical Construction Intelligence: tableproapp-tablepro-learnings Core Invariants",
       "repository": "tableproapp-tablepro-learnings",
       "source_version": "HEAD",
-      "content_hash": "deffa74ebb7f74b64bafacf636aeca7c98ce1767fdbad4098630f31b783ef0f5",
+      "content_hash": "039bb4bba976a43ae222e9ef8723699a064e367b1b51313232405cfb57b60795",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T02:53:51.037Z"
+      "persisted_at": "2026-12-02T12:42:08.542Z"
     },
     "rule-9441": {
       "learning_id": "rule-9441",
@@ -368331,10 +368341,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melnixdev-seo-crawl-audit-search-distribution-intelligence-melnixdev-seo-crawl-a.md",
       "title": "Search & Distribution Intelligence: MelnixDev/seo-crawl-audit Core Invariants",
       "repository": "MelnixDev/seo-crawl-audit",
-      "source_version": "15818e3e",
-      "content_hash": "7dd4f4fe8276be5f738c88a0592e5d990a7ae831b1cbfaa0aee1f50ac4995de6",
+      "source_version": "25fd1633",
+      "content_hash": "b81b60f4437974fc47b3d32a4c5d933910eec5fa2405a95309331c306a7daae7",
       "domain_letter": "J",
-      "persisted_at": "2026-12-01T02:40:13.410Z"
+      "persisted_at": "2026-12-02T12:41:49.323Z"
     },
     "candidate_directive-arrow_up-bump-com-helger-ph-css-from-8-4-0-to-8-4-1": {
       "item_id": "candidate_directive-arrow_up-bump-com-helger-ph-css-from-8-4-0-to-8-4-1",
@@ -401357,6 +401367,106 @@
       "content_hash": "52c3fbbee9d954e8dd9ec8062d03a756db23e65f8dd3b0aa861b6b7315274098",
       "domain_letter": "B",
       "persisted_at": "2026-12-02T12:32:03.724Z"
+    },
+    "candidate_directive-add-geo-readiness-checks-0-20-0": {
+      "item_id": "candidate_directive-add-geo-readiness-checks-0-20-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-88QF-add-geo-readiness-checks-0-20-0.md",
+      "title": "add GEO readiness checks (0.20.0)",
+      "repository": "melnixdev-seo-crawl-audit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf2b23bd2f00f046779e78739b2bef79f72e04516b218d6d56eb7b367a6bcdef",
+      "domain_letter": "J",
+      "persisted_at": "2026-12-02T12:42:07.291Z"
+    },
+    "rule-11778": {
+      "learning_id": "rule-11778",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11778,
+      "title": "a locked device that asks to be approved again reads its session's s",
+      "source_url": "https://github.com/TableProApp/TablePro",
+      "source_version": "962bbbca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T12:41:51.990Z"
+    },
+    "candidate_directive-a-locked-device-that-asks-to-be-approved-again-reads-its-session-s-s": {
+      "item_id": "candidate_directive-a-locked-device-that-asks-to-be-approved-again-reads-its-session-s-s",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7XCD-a-locked-device-that-asks-to-be-approved-again-reads-its-session-s-s.md",
+      "title": "a locked device that asks to be approved again reads its session's s",
+      "repository": "TableProApp/TablePro",
+      "source_version": "962bbbca",
+      "content_hash": "0f776f7d5f9b8f360bed61af6d8a2935694028767096f20008890c0e2072872a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T12:41:52.530Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-tableproapp-tablepro": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-tableproapp-tablepro",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-tableproapp-tablepro-adr-subsystem-boundary-modular-decoupling-in-tableproapp-ta.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in TableProApp/TablePro",
+      "repository": "TableProApp/TablePro",
+      "source_version": "962bbbca",
+      "content_hash": "4a107ea384b1ced8dbc09e9c57830aabfdac16e758bb21044644690d9d372cbd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T12:41:52.967Z"
+    },
+    "rule-11779": {
+      "learning_id": "rule-11779",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11779,
+      "title": "Use mustache interpolation in ARC dataset",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "4fe41338",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T12:42:01.772Z"
+    },
+    "candidate_directive-use-mustache-interpolation-in-arc-dataset": {
+      "item_id": "candidate_directive-use-mustache-interpolation-in-arc-dataset",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8APM-use-mustache-interpolation-in-arc-dataset.md",
+      "title": "Use mustache interpolation in ARC dataset",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "887e16fff5d3af57928f91b0291af563aef384d7eefe8addbfba434f384b17e4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T12:42:09.853Z"
+    },
+    "candidate_directive-core-sync-a-locked-device-that-asks-to-be-approved-again-reads-its-session-s-s": {
+      "item_id": "candidate_directive-core-sync-a-locked-device-that-asks-to-be-approved-again-reads-its-session-s-s",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-89J9-core-sync-a-locked-device-that-asks-to-be-approved-again-reads-its-session-s-s.md",
+      "title": "core-sync): a locked device that asks to be approved again reads its session's s",
+      "repository": "tableproapp-tablepro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6650ec4e964d1f979bb8b54f82b5009c1077bf26ae1b5475a4f0372bd7bd72bc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T12:42:08.329Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-tableproapp-tablepro-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-tableproapp-tablepro-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-tableproapp-tablepro-learnings-adr-subsystem-boundary-modular-decoupling-in-tabl.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in tableproapp-tablepro-learnings",
+      "repository": "tableproapp-tablepro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3d057592f9ba90a5f7791f768ecc25461a470a9e7eb8b74e9036cb5396777280",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T12:42:08.762Z"
     }
   },
   "ai-builder-brain": {

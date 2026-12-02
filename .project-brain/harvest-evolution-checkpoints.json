@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T12:32:05.815Z",
+  "last_updated": "2026-12-02T12:42:10.449Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T03:15:48.355Z",
@@ -773,12 +773,12 @@
       "staged_for_review": 1
     },
     "nucleoidai-nucleoid-learnings.md": {
-      "processed_at": "2026-12-02T07:32:20.789Z",
+      "processed_at": "2026-12-02T12:42:09.157Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
     "tableproapp-tablepro-learnings.md": {
-      "processed_at": "2026-12-01T02:53:49.906Z",
+      "processed_at": "2026-12-02T12:42:07.928Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2928,7 +2928,7 @@
       "staged_for_review": 1
     },
     "melnixdev-seo-crawl-audit-learnings.md": {
-      "processed_at": "2026-12-01T02:40:18.222Z",
+      "processed_at": "2026-12-02T12:42:05.622Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4248,7 +4248,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 6876,
+  "total_dossiers_evaluated": 6879,
   "total_canonical_promoted": 677,
-  "total_staged_for_review": 5126
+  "total_staged_for_review": 5129
 }

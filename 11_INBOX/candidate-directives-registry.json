@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T12:32:05.093Z",
+  "last_updated": "2026-12-02T12:42:09.853Z",
   "directives": [
     {
       "id": "CD-001",
@@ -32621,14 +32621,14 @@
     },
     {
       "id": "CD-89J9",
-      "directive_title": "Dynamic Credential Permission Invalidation For Subordinate Tokens",
-      "source_repo": "mintplex-labs-anything-llm-learnings",
+      "directive_title": "core-sync): a locked device that asks to be approved again reads its session's s",
+      "source_repo": "tableproapp-tablepro-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-89J9-dynamic-credential-permission-invalidation-for-subordinate-tokens.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-89J9-core-sync-a-locked-device-that-asks-to-be-approved-again-reads-its-session-s-s.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-19",
-      "domain_letter": "F"
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
     },
     {
       "id": "CD-REV-B86FDD",
@@ -94260,6 +94260,66 @@
       "source_repo": "rustls-rustls",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-20ABEE-rework-docs-for-codec-reader-types.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-88QF",
+      "directive_title": "add GEO readiness checks (0.20.0)",
+      "source_repo": "melnixdev-seo-crawl-audit-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-88QF-add-geo-readiness-checks-0-20-0.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "J"
+    },
+    {
+      "id": "CD-7XCD",
+      "directive_title": "a locked device that asks to be approved again reads its session's s",
+      "source_repo": "TableProApp/TablePro",
+      "source_commit": "962bbbca",
+      "staged_file": "11_INBOX/candidate-directives/CD-7XCD-a-locked-device-that-asks-to-be-approved-again-reads-its-session-s-s.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-8APM",
+      "directive_title": "Use mustache interpolation in ARC dataset",
+      "source_repo": "nucleoidai-nucleoid-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-8APM-use-mustache-interpolation-in-arc-dataset.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-21D3C2",
+      "directive_title": "add GEO readiness checks (0.20.0)",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "melnixdev-seo-crawl-audit",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-21D3C2-add-geo-readiness-checks-0-20-0-.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-451408",
+      "directive_title": "core-sync): a locked device that asks to be approved again reads its session's s",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "tableproapp-tablepro",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-451408-core-sync-a-locked-device-that-asks-to-b.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-1C694B",
+      "directive_title": "Use mustache interpolation in ARC dataset",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "nucleoidai-nucleoid",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1C694B-use-mustache-interpolation-in-arc-datase.md",
       "staged_date": "2026-12-02"
     }
   ]

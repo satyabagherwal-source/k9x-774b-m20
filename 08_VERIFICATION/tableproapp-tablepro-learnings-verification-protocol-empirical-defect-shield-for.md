@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T02:53:50.535Z",
+  "timestamp": "2026-12-02T12:42:08.184Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tableproapp-tablepro-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tableproapp-tablepro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T02:53:50.535Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T12:42:08.184Z`  
 > **Learning ID**: `LEARN-EVO-tableproapp-tablepro-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source**: github ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
-> **Source Version**: `87a3ec41`  
+> **Source Version**: `962bbbca`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T02:53:42.623Z  
+> **Timestamp**: 2026-12-02T12:41:50.949Z  
 > **Learning ID**: `learn-github-tableproapp-tablepro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T02:53:42.616Z  
+> **Harvest Timestamp**: 2026-12-02T12:41:50.941Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6572 stars
+- **Stars / Engagement**: 6576 stars
 
 ---
 
@@ -1841,1089 +1841,896 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2cb1566b` (2026-11-30)
-**Commit Message**: fix(sync): a dismissed step-up notice for a lost reset stays dismissed, and Windows says to sign out when its lock refuses a reset (#4765)
+### Incident Patch 1: `2a51d3bc` (2026-12-02)
+**Commit Message**: fix(core-sync): a locked device that asks to be approved again reads its session's steps (#4823)
 
-**File**: `apple/changelog.d/4765.fixed.md` (added, +1/-0)
+**File**: `apple/changelog.d/4823.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+The ask to confirm it's you for a key reset a server restore lost came back on every sync after you dismissed it.
++Ask Another Device… no longer waits until the request expires on a Mac a key change left out.
 ```
 
-**File**: `core/crates/sync/src/keys/mod.rs` (modified, +21/-4)
+**File**: `core/crates/sync/src/api/key_flows.rs` (modified, +6/-0)
 ```diff
-@@ -124,6 +124,9 @@ pub struct KeyService {
-     // pushed back for. No row takes a released key device again within an epoch, so every later plan in it leaves them
-     // out whatever a listing says, and planning again ends. Another restore can give a row its key device back.
-     released_key_devices: Mutex<(Option<EpochId>, HashSet<KeyDeviceId>)>,
-+    // Each own reset whose lost proposal asked the person to step up this session: the personal epoch it asked in, and
-+    // whether the person dismissed the notice, which then stays dismissed until another restore (0106).
-+    step_up_asks: Mutex<HashMap<ResetId, reset::StepUpAsk>>,
+@@ -274,6 +274,12 @@ pub trait ApprovalFlows: Send + Sync {
+         let _ = request;
+         unimplemented("keys.resume_approval")
+     }
++
++    // N's own session runs, from its request until its approval merges or the session ends. Its steps and the approval
++    // arrive only in the personal scope, which a locked device reads for nothing else.
++    async fn asks_for_approval(&self) -> Result<bool, SyncError> {
++        Ok(false)
++    }
  }
  
- impl KeyService {
-@@ -151,6 +154,7 @@ impl KeyService {
-             met_rotations: Mutex::new(HashMap::new()),
-             personal_unlisted: AtomicBool::new(false),
-             released_key_devices: Mutex::new((None, HashSet::new())),
-+            step_up_asks: Mutex::new(HashMap::new()),
-         }
-     }
- 
-@@ -328,10 +332,23 @@ impl KeyService {
-     }
- 
-     pub fn dismiss(&self, notice: NoticeId) -> bool {
--        let mut notices = lock(&self.notices);
--        let before = notices.len();
--        notices.retain(|held| held.id != notice);
--        notices.len() != before
-+        // The step-up asks first, as a pass that raises one takes them, so no pass raises it again between the notice
-+        // going and the mark that keeps it dismissed.
-+        let mut asks = lock(&self.step_up_asks);
-+        let dismissed = {
-+            let mut notices = lock(&self.notices);
-+            let at = notices.iter().position(|held| held.id == notice);
-+            at.map(|at| notices.remove(at))
-+        };
-+        let Some(dismissed) = dismissed else {
-+            return false;
-+        };
-+        if let KeyNoticeKind::ResetWaitsForStepUp { reset } = dismissed.kind
-+            && let Some(ask) = asks.get_mut(&reset)
-+        {
-+            ask.dismissed = true;
-+        }
-+        true
-     }
- 
-     // A key object at its id in a scope, as `key_objects` holds it.
+ // K7-2: Rotation, Removing a device, Recovery.
 ```
 
-**File**: `core/crates/sync/src/keys/reset/mod.rs` (modified, +30/-6)
+**File**: `core/crates/sync/src/keys/approval/mod.rs` (modified, +6/-0)
 ```diff
-@@ -21,7 +21,7 @@ use self::record::{HOLD_US, ResetRecord};
- use self::steps::proposal_digest;
- use super::account_genesis::ShownKey;
- use super::approval::{Pushed, pushed};
--use super::{HeldDeviceKeys, KeyService, ResetKeys, create_change};
-+use super::{HeldDeviceKeys, KeyService, ResetKeys, create_change, lock};
- use crate::api::error::SyncError;
- use crate::api::ids::ScopeName;
- use crate::api::key_flows::{
-@@ -31,6 +31,12 @@ use crate::api::key_flows::{
- use crate::api::state::{Row, RowKey, RowRange, StateTxn, Table};
- use crate::api::transport::{DpopKey, RejectedCode, TransportError};
- 
-+// A lost kind 3 proposal's ask for a step-up: the personal epoch it was raised in, and whether the person dismissed it.
-+pub(super) struct StepUpAsk {
-+    pub(super) epoch: Option<crate::api::ids::EpochId>,
-+    pub(super) dismissed: bool,
-+}
+@@ -213,6 +213,12 @@ impl ApprovalFlows for KeyService {
+         }
+         self.drive(&mut record).await
+     }
 +
- // R' as shown, with the two of its 14 groups the person types back before anything is pushed.
- struct ResetDraft {
-     kind: ResetKind,
-@@ -257,7 +263,7 @@ impl ResetFlows for KeyService {
-                             Err(error @ SyncError::Transport(TransportError::StepUpRequired(_)))
-                                 if record.kind == ResetKind::StartEmpty =>
-                             {
--                                self.awaits_step_up(reset)?;
-+                                self.awaits_step_up(reset).await?;
-                                 return Err(error);
-                             }
-                             other => other?,
-@@ -622,17 +628,35 @@ impl KeyService {
-         Ok(())
-     }
++    async fn asks_for_approval(&self) -> Result<bool, SyncError> {
++        let _serial = self.serialized().await;
++        let mut txn = self.begin().await?;
++        self.own_session_runs(txn.as_mut()).await
++    }
+ }
  
--    // Raised once: the notice stays until the person dismisses it or the proposal goes up.
--    fn awaits_step_up(&self, reset: ResetId) -> Result<(), SyncError> {
-+    // Raised once per restore that lost the proposal: the notice stays until the person dismisses it or the proposal
-+    // goes up, and one the person dismissed comes back only when another restore moves the epoch (0106).
-+    async fn awaits_step_up(&self, reset: ResetId) -> Result<(), SyncError> {
-+        let epoch = {
-+            let mut txn = self.begin().await?;
-+            personal_epoch(txn.as_mut()).await?
-+        };
-         let kind = KeyNoticeKind::ResetWaitsForStepUp { reset };
--        if !self.held_notices().iter().any(|notice| notice.kind == kind) {
--            self.raise_notice(kind)?;
-+        // Held while the notice is judged and raised, so a dismissal lands wholly before or after it.
-+        let mut asks = lock(&self.step_up_asks);
-+        if self.held_notices().iter().any(|notice| notice.kind == kind)
-+            || asks.get(&reset).is_some_and(|ask| ask.dismissed && ask.epoch == epoch)
-+        {
-+            return Ok(());
-         }
-+        asks.insert(
-+            reset,
-+            StepUpAsk {
-+                epoch,
-+                dismissed: false,
-+            },
-+        );
-+        self.raise_notice(kind)?;
-         Ok(())
-     }
- 
-     // The proposal went up again, so nothing asks the person to confirm it's them any more.
-     fn step_up_no_longer_awaited(&self, reset: ResetId) {
-+        lock(&self.step_up_asks).remove(&reset);
-         let kind = KeyNoticeKind::ResetWaitsForStepUp { reset };
-         for notice in self.held_notices() {
-             if notice.kind == kind {
+ // A key change set whose push failed this way may have applied, or goes through once tried again, so it is queued for
 ```
 
-**File**: `core/crates/sync/tests/device_flows/reset_kinds.rs` (modified, +51/-2)
+**File**: `core/crates/sync/src/keys/approval/steps.rs` (modified, +10/-0)
 ```diff
-@@ -7,11 +7,11 @@ use tablepro_keys::record_id::KeyRecordId;
- use tablepro_sync::api::error::SyncError;
- use tablepro_sync::api::ids::ScopeName;
- use tablepro_sync::api::key_flows::{
--    AccountFlows, CancelWith, DeviceFlows, KeyState, LockCause, ResetFlows, ResetKind, ResetState,
-+    AccountFlows, CancelWith, DeviceFlows, KeyNoticeKind, KeyState, LockCause, ResetFlows, ResetKind, ResetState,
- };
+@@ -160,6 +160,16 @@ impl KeyService {
+         }))
+     }
+ 
++    // A confirmed N waits for the approval past `expires_at`, since the server may have taken it before then.
++    pub(super) async fn own_session_runs(&self, txn: &mut dyn StateTxn) -> Result<bool, SyncError> {
++        let now = self.now_us();
++        Ok(self.session_records(txn).await?.iter().any(|record| {
++            record.role == Role::NewDevice
++                && record.live()
++                && (record.state == tablepro_keys::sas::SessionState::Confirmed || now < record.expires_at_us)
++        }))
++    }
++
+     pub(super) async fn revoke_owed(&self, txn: &mut dyn StateTxn) -> Result<bool, SyncError> {
+         Ok(self
+             .session_records(txn)
+```
+
+**File**: `core/crates/sync/src/service/mod.rs` (modified, +16/-3)
+```diff
+@@ -184,6 +184,8 @@ struct PassCtx {
+     adopt: Vec<(ScopeName, EpochId, Vec<LineageEpoch>)>,
+     // Nothing personal syncs while the device is locked, and no secret goes up under a stopped or ended key.
+     locked: bool,
++    // A locked device that asks to be approved again pulls the personal scope for its session's steps.
++    asking: bool,
+     approved: bool,
+     // This device's own key state says it holds its keys, whatever the server says: only then is an envelope checked
+     // or sealed.
+@@ -976,6 +978,7 @@ impl ServiceSync {
+             pushed_back: None,
+             adopt: Vec::new(),
+             locked: false,
++            asking: false,
+             approved,
+             keys_ready: false,
+             named,
+@@ -1093,6 +1096,14 @@ impl ServiceSync {
+         self.hooks.refresh(lock, stopped, ended);
+         ctx.locked = self.hooks.locked().is_some();
+         ctx.keys_ready = !ctx.locked && matches!(state, Ok(KeyState::Approved { .. }));
++        ctx.asking = ctx.locked
++            && match self.keys.asks_for_approval().await {
++                Ok(asking) => asking,
++                Err(error) => {
++                    tracing::debug!(code = error.code(), "a locked device's session could not be read");
++                    false
++                }
++            };
+         Ok(())
+     }
+ 
+@@ -1147,16 +1158,18 @@ impl ServiceSync {
+         Ok(())
+     }
+ 
+-    // Personal and history calls need this device's key, and nothing personal syncs on a locked device. The history
+-    // scope takes no call before approval (0051, Whole-request refusals).
++    // Personal and history calls need this device's key, and nothing personal syncs on a locked device. One that asks to
++    // be approved again still pulls the personal scope, since its session's steps and the approval arrive there and
++    // nowhere else (0056, Rotation, A device left out). It opens no record there: each waits, or is read again once it
++    // can. The history scope takes no call before approval (0051, Whole-request refusals).
+     fn reachable(&self, ctx: &PassCtx) -> Vec<ScopeInfo> {
+         let locked = ctx.locked;
+         ctx.body
+             .scopes
+             .iter()
+             .filter(|info| match info.scope {
+                 ScopeName::Team(_) => !self.team_library_off(),
+-                ScopeName::Personal => ctx.keyed && !locked,
++                ScopeName::Personal => ctx.keyed && (!locked || ctx.asking),
+                 ScopeName::History => {
+                     ctx.mode == ServiceMode::Personal && ctx.keyed && !locked && info.approved == Some(true)
+                 }
+```
+
+**File**: `core/crates/sync/src/service/pull/mod.rs` (modified, +13/-3)
+```diff
+@@ -53,6 +53,10 @@ struct Pull {
+     seen: HashSet<(String, String)>,
+     // A locked or unapproved device holds no key to check an envelope with: it keeps each one until it can.
+     can_open: bool,
++    // Such a device reads only the personal scope's key objects, whatever the server serves it: it takes no record, no
++    // refill and no held record again, counts no kind as read and settles no base, store or epoch, so the first pull
++    // once it can open reads the records again (0056, A locked device; 0051, Before approval).
++    keys_only: bool,
+     // The bytes of key objects and envelopes a snapshot keeps until it is caught up.
+     buffered: usize,
+     // The kinds this build reads in the scope, which the row keeps once a snapshot read them all.
+@@ -394,10 +398,11 @@ impl ServiceSync {
+             && waited.get(&scope) != Some(&key_mark(&self.state, scope, can_open, rebuilding).await?);
+         // A build that reads a kind the last pull did not fetches again what it held for it (0054, Rules).
+         // A kind this device turned off is not read, so turning it on reads it again the same way.
++        let keys_only = scope == ScopeName::Personal && !can_open;
+         let mut reading: Vec<KindName> = adapters
+             .iter()
+             .map(|adapter| adapter.kind())
+-            .filter(|kind| categories.syncs(*kind))
++            .filter(|kind| categories.syncs(*kind) && !keys_only)
+             .map(KindName::of)
+             .collect();
+         reading.sort();
+@@ -416,6 +421,7 @@ impl ServiceSync {
+             held_envelopes: Vec::new(),
+             seen: HashSet::new(),
+             can_open,
++            keys_only,
+             buffered: 0,
+             reading,
+             new_waits: false,
+@@ -445,7 +451,7 @@ impl ServiceSync {
+         if stored.as_ref() != Some(&row) {
+             self.commit_page(PageWrites::default(), Some(&row)).await?;
+         }
+-        if !pull.snapshot {
++        if !pull.snapshot && !pull.keys_only {
+             self.retry_held(ctx, &mut pull, &adapters).await?;
+         }
+         let caught_up = self.pull_pages(ctx, &mut pull, &adapters, &mut row).await?;
+@@ -712,6 +718,9 @@ impl ServiceSync {
+         // Sealed personal records in order since the last run of key objects, each judged at its place.
+         let mut sealed: Vec<(PulledRecord, Place)> = Vec::new();
+         for mut record in records {
++            if pull.keys_only && family(pull.scope, &record.kind).is_none() {
++                continue;
++            }
+             pull.seen
+                 .insert((record.kind.as_str().to_owned(), record.record_id.clone()));
+             // A personal record is read only sealed, and only by a pull that can open it (0114). A kind turned off is read
+@@ -1494,7 +1503,7 @@ impl ServiceSync {
+         self.take_sealed(pull, adapters, sealed, &mut writes, &mut opened)
+             .await?;
+         // Before approval a personal pull serves key objects only: it settles no base, store or epoch.
+-        let whole = pull.scope != ScopeName::Personal || info.approved == Some(true);
++        let whole = (pull.scope != ScopeName::Personal || info.approved == Some(true)) && !pull.keys_only;
+         if whole {
+             self.refill_from_floors(pull, adapters, &mut writes).await?;
+         }
+@@ -1600,6 +1609,7 @@ impl ServiceSync {
+             held_envelopes: Vec::new(),
+             seen: HashSet::new(),
+             can_open: self.history_opens_now().await,
++            keys_only: false,
+             buffered: 0,
+             reading: Vec::new(),
+             new_waits: false,
+```
+
+**File**: `core/crates/sync/tests/core_engine/approval.rs` (modified, +57/-1)
+```diff
+@@ -3,7 +3,7 @@
+ // device).
+ 
+ use tablepro_keys::encoding::TeamId;
+-use tablepro_sync::api::key_flows::{ApprovalFlows, KeyState, SessionPhase, TeamFlows};
++use tablepro_sync::api::key_flows::{ApprovalFlows, KeyState, LockCause, SessionPhase, TeamFlows};
  use tablepro_sync::api::scopes::Role;
- use tablepro_sync::api::state::{KeyVersionState, Row, RowKey, StoppedCause};
--use tablepro_sync::api::transport::{RejectedCode, TransportError};
-+use tablepro_sync::api::transport::{RejectedCode, StepUpChallenge, TransportError};
  use tablepro_sync_testing::FakeServer;
  
- use crate::harness::{
-@@ -256,3 +256,52 @@ async fn a_kind_3_proposal_s_own_certificate_served_back_ends_nothing() {
-     assert_eq!(d.pending_reset_state().await, Some(ResetState::Pending));
-     assert!(d.service.reset_keys(proposed.reset).await.unwrap().is_some());
+@@ -80,3 +80,59 @@ async fn an_approval_confirmed_before_it_arrived_is_taken_by_the_pass_after_a_re
+         n.key_state().await
+     );
  }
 +
-+fn step_up_challenge() -> TransportError {
-+    TransportError::StepUpRequired(StepUpChallenge {
-+        acr_values: vec!["urn:tablepro:acr:passkey".to_owned()],
-+        max_age_secs: 300,
-+    })
-+}
-+
-+// A kind 3 proposal a restore lost waits for a step-up, and its notice asks the person once. Dismissed, it stays
-+// dismissed while every later pass meets the same challenge, until another restore loses the proposal again (0106).
++// Replace Recovery Key leaves N out, so N locks and asks again from A. The server no longer approves the key device N
++// holds, so its passes read the personal scope's key objects only: A's `nonce` step, then its approval (0056, Rotation,
++// A device left out; 0051, Before approval).
 +#[tokio::test]
-+async fn a_dismissed_step_up_notice_comes_back_only_after_another_restore() {
++async fn a_device_a_rotation_left_out_asks_again_and_is_approved() {
 +    let server = FakeServer::new();
 +    let account = new_account();
 +    let a = Device::new(&server, account, "dev_a").await;
-+    a.genesis().await;
-+    let d = Device::new(&server, account, "dev_d").await;
-+    d.pull().await;
-+    let backup = server.backup();
-+    let proposed = propose_reset(&d, ResetKind::StartEmpty).await;
-+    server.restore(&backup);
-+    d.pull().await;
-+    let waits = KeyNoticeKind::ResetWaitsForStepUp { reset: proposed.reset };
-+    let asking = |device: &Device| {
-+        device
-+            .service
-+            .held_notices()
-+            .into_iter()
-+            .filter(|notice| notice.kind == waits)
-+            .collect::<Vec<_>>()
-+    };
++    let recovery = a.genesis().await;
++    let n = Device::new(&server, account, "dev_n").await;
++    n.pass().await;
++    let first = n.keys.request_approval().await.unwrap();
++    a.pass().await;
++    a.keys.choose_request(first).await.unwrap();
++    n.pass().await;
++    n.keys.approval_session(first).await.unwrap();
++    a.pass().await;
++    a.keys.approval_session(first).await.unwrap();
++    a.keys.confirm_session(first).await.unwrap();
++    n.pass().await;
++    n.keys.confirm_session(first).await.unwrap();
++    n.approve().await;
++    n.pass().await;
++    a.replace(recovery).await;
++    a.pass().await;
++    server.unapprove(&n.row);
++    n.pass().await;
++    let locked = n.key_state().await;
 +
-+    d.wire.fail_next_push(step_up_challenge());
-+    d.service.resume_reset(proposed.reset).await.unwrap_err();
-+    let asked = asking(&d);
-+    d.service.dismiss_notice(asked[0].id).await.unwrap();
-+    d.wire.fail_next_push(step_up_challenge());
-+    d.service.resume_reset(proposed.reset).await.unwrap_err();
-+    let after_dismissal = asking(&d).len();
-+    server.restore(&backup);
-+    d.pull().await;
-+    d.wire.fail_next_push(step_up_challenge());
-+    d.service.resume_reset(proposed.reset).await.unwrap_err();
-+    let after_another_restore = asking(&d).len();
++    let request = n.keys.request_approval().await.unwrap();
++    a.pass().await;
++    a.keys.choose_request(request).await.unwrap();
++    n.pass().await;
++    let n_words = n.keys.approval_session(request).await.unwrap().phase;
++    a.pass().await;
++    let a_words = a.keys.approval_session(request).await.unwrap().phase;
++    a.keys.confirm_session(request).await.unwrap();
++    n.pass().await;
++    let approved = n.keys.confirm_session(request).await.unwrap().phase;
 +
-+    assert_eq!(asked.len(), 1);
-+    assert_eq!(after_dismissal, 0);
-+    assert_eq!(after_another_restore, 1);
++    assert_eq!(
++        locked,
++        KeyState::Locked {
++            cause: LockCause::LeftOutOfRotation
++        }
++    );
++    assert!(matches!(n_words, SessionPhase::Compare { .. }), "{n_words:?}");
++    assert_eq!(n_words, a_words);
++    assert_eq!(approved, SessionPhase::Approved);
++    assert!(
++        matches!(n.key_state().await, KeyState::Approved { av, .. } if av.get() == 2),
++        "{:?}",
++        n.key_state().await
++    );
 +}
 ```
 
-**File**: `windows/changelog.d/4765.fixed.1.md` (added, +1/-0)
+**File**: `core/crates/sync/tests/engine/harness.rs` (modified, +21/-2)
 ```diff
-@@ -0,0 +1 @@
-+The ask to confirm it's you for a key reset a server restore lost came back on every sync after you dismissed it.
-```
-
-**File**: `windows/changelog.d/4765.fixed.md` (added, +1/-0)
-```diff
-@@ -0,0 +1 @@
-+A key reset this computer's lock refused never said that signing out and in again is the way to reset.
-```
-
-**File**: `windows/src/TablePro.App.Model/ResetKeys.cs` (modified, +3/-0)
-```diff
-@@ -246,6 +246,9 @@ public sealed class ResetProposal(ResetKind kind, Func<Task<IKeyFlows>> flows, S
+@@ -18,8 +18,8 @@ use tablepro_sync::api::error::{AdapterError, StateError, SyncError};
+ use tablepro_sync::api::ids::{ChangeTag, DeviceRowId, IdempotencyKey, KindName, RecordKey, ScopeName};
+ use tablepro_sync::api::key_flows::{
+     AccountDevice, AccountFlows, ApprovalFlows, ApprovalRequest, ArrivalOrder, DeviceFlows, KeyApplied, KeyArrival,
+-    KeyChangeSet, KeyState, OpenedEnvelope, OpenedRecords, PushBackVerdict, RecordBody, RecordIds, RecordToOpen,
+-    RecordToSeal, ResetFlows, RestoreFlows, Roster, SealedOut, StopAction, StopFlows, TeamFlows,
++    KeyChangeSet, KeyState, LockCause, OpenedEnvelope, OpenedRecords, PushBackVerdict, RecordBody, RecordIds,
++    RecordToOpen, RecordToSeal, ResetFlows, RestoreFlows, Roster, SealedOut, StopAction, StopFlows, TeamFlows,
+ };
+ use tablepro_sync::api::scopes::ScopesAnswer;
+ use tablepro_sync::api::state::{
+@@ -568,6 +568,9 @@ pub struct KeyLog {
+     newest: Mutex<BTreeMap<String, u32>>,
+     waiting_for_approval: AtomicBool,
+     rebuilding: AtomicBool,
++    // A lock the flows report, and whether this device's own approval session runs meanwhile.
++    locked: Mutex<Option<LockCause>>,
++    asking: AtomicBool,
+     // The device's key, which the builder sets.
+     proof: Mutex<Option<DpopKey>>,
+     // The key devices the account certifies, as another device's approval or removal leaves them.
+@@ -607,6 +610,12 @@ impl KeyLog {
+         self.waiting_for_approval.store(false, Ordering::SeqCst);
+     }
  
-     public PendingReset? Proposed { get; private set; }
- 
-+    // This computer's lock refused the reset, which a new sign-in clears (core ADR 0106), so the dialog says so.
-+    public bool RefusedForLock => Failure?.Sync is SyncFailure.Locked;
++    // Locked for `cause`, asking to be approved again when `asking`; `None` clears the lock as an approval does.
++    pub fn lock_for(&self, cause: Option<LockCause>, asking: bool) {
++        *lock(&self.locked) = cause;
++        self.asking.store(asking, Ordering::SeqCst);
++    }
 +
-     // The teams a reset would leave with no one to confirm this account again (core ADR 0106).
-     public IReadOnlyList<ResetTeam> TeamsOnlyYouConfirm { get; private set; } = [];
+     // The personal keys this device holds: PK at each version up to the newest, a rotation's version record included.
+     pub fn personal(&self) -> TestPersonalKeys {
+         let applied = lock(&self.newest)
+@@ -634,6 +643,9 @@ impl KeyLog {
+     }
  
-```
-
-**File**: `windows/src/TablePro.App/Strings/en-US/Resources.resw` (modified, +3/-0)
-```diff
-@@ -8007,6 +8007,9 @@ New fingerprint: {2}</value>
-   <data name="KeysResetSignOutFirst" xml:space="preserve">
-     <value>To reset your keys from this computer, sign out, then sign in again.</value>
-   </data>
-+  <data name="KeysResetLockedSignOut" xml:space="preserve">
-+    <value>This computer can't reset your keys while it's locked. Sign out, then sign in again to reset them.</value>
-+  </data>
-   <data name="KeysResetOnlyYouConfirm" xml:space="preserve">
-     <value>You're the only owner or admin of {0}, and others there hold the team key. Make another holder an admin first, so they can confirm you after the reset.</value>
-   </data>
+     fn can_open_records(&self) -> Result<(), SyncError> {
++        if let Some(cause) = *lock(&self.locked) {
++            return Err(SyncError::Locked { cause });
++        }
+         if self.waiting_for_approval.load(Ordering::SeqCst) || self.rebuilding.load(Ordering::SeqCst) {
+             return Err(SyncError::NotAllowed {
+                 what: "open a personal record before holding the personal key",
+@@ -752,6 +764,9 @@ impl KeyLog {
+ #[async_trait]
+ impl AccountFlows for KeyLog {
+     async fn key_state(&self) -> Result<KeyState, SyncError> {
++        if let Some(cause) = *lock(&self.locked) {
++            return Ok(KeyState::Locked { cause });
++        }
+         Ok(if self.waiting_for_approval.load(Ordering::SeqCst) {
+             KeyState::NeedsApproval { request: None }
+         } else {
+@@ -849,6 +864,10 @@ impl ApprovalFlows for KeyLog {
+     async fn approval_requests(&self) -> Result<Vec<ApprovalRequest>, SyncError> {
+         Ok(lock(&self.requests).clone())
+     }
++
++    async fn asks_for_approval(&self) -> Result<bool, SyncError> {
++        Ok(self.asking.load(Ordering::SeqCst))
++    }
+ }
+ 
+ #[async_trait]
 ```
 
 ---
 
-### Incident Patch 2: `2816e637` (2026-11-30)
-**Commit Message**: fix(drivers): a Stop that reaches MySQL or PostgreSQL late never skips or cancels the host's COMMIT or ROLLBACK (#4784)
+### Incident Patch 2: `5a0691f3` (2026-12-01)
+**Commit Message**: feat(core-sync): only a team's changes wait for approval, and rows older builds left settle (#4812)
 
-**File**: `apple/Plugins/MySQLDriverPlugin/MariaDBPluginConnection.swift` (modified, +57/-12)
+**File**: `apple/changelog.d/4812.changed.md` (added, +1/-0)
 ```diff
-@@ -213,6 +213,8 @@ final class MariaDBPluginConnection: @unchecked Sendable {
-     /// next statement to collect. Written from the cancel queue and the statement queue, so it lives
-     /// under the same lock the flavor does.
-     private var _killLatch = MySQLKillLatch()
-+    private var _runsHostCleanup = false
-+    private let pendingKills = DispatchGroup()
- 
-     private func recordKillDelivered(generation: Int) {
-         stateLock.withLock { _killLatch.recordDelivered(generation: generation) }
-@@ -696,13 +698,27 @@ final class MariaDBPluginConnection: @unchecked Sendable {
-     ///
-     /// A kill that ends the session goes out only when the caller says nothing in it would be lost;
-     /// otherwise only the gate is set, and the server runs the statement to its end.
--    func cancelCurrentQuery(mayEndSession: Bool) {
--        guard let generation = cancellationGate.cancel() else { return }
-+    // `beforeEndingSession` runs only when the kill about to go out ends the session. The kill counts as pending from
-+    // the moment the generation is cancelled, so the host's cleanup waits for it to be out first.
-+    func cancelCurrentQuery(mayEndSession: Bool, beforeEndingSession: () -> Void = {}) {
-+        let cancelled: Int? = stateLock.withLock {
-+            guard !_runsHostCleanup, let generation = cancellationGate.cancel() else { return nil }
-+            pendingKills.enter()
-+            return generation
-+        }
-+        guard let generation = cancelled else { return }
- 
-         let target = killTarget
--        guard mayEndSession || !target.endsSession else { return }
--        guard let threadId = connectedThreadId, let statement = target.statement(threadId: threadId) else { return }
-+        guard mayEndSession || !target.endsSession,
-+              let threadId = connectedThreadId,
-+              let statement = target.statement(threadId: threadId)
-+        else {
-+            pendingKills.leave()
-+            return
-+        }
-+        if target.endsSession { beforeEndingSession() }
-         cancelQueue.async { [self] in
-+            defer { pendingKills.leave() }
-             let delivered = deliverKill(statement)
-             if delivered, target.endsSession {
-                 recordSessionEndedByKill(approved: true)
-@@ -1042,14 +1058,16 @@ final class MariaDBPluginConnection: @unchecked Sendable {
-         rowCap: Int? = nil,
-         byteLimit: Int? = nil,
-         ticket: PluginStatementTickets.Ticket? = nil,
--        progress: MySQLStatementProgress? = nil
-+        progress: MySQLStatementProgress? = nil,
-+        isHostCleanup: Bool = false
-     ) async throws -> MariaDBPluginQueryResult {
-         let queryToRun = String(query)
- 
-         return try await pluginDispatchAsync(on: queue) { [self] in
-             guard !isShuttingDown else { throw MariaDBPluginError.notConnected }
-             return try executeQuerySync(
--                queryToRun, rowCap: rowCap, byteLimit: byteLimit, ticket: ticket, progress: progress
-+                queryToRun, rowCap: rowCap, byteLimit: byteLimit, ticket: ticket, progress: progress,
-+                isHostCleanup: isHostCleanup
-             )
-         }
-     }
-@@ -1150,15 +1168,42 @@ final class MariaDBPluginConnection: @unchecked Sendable {
-         rowCap: Int? = nil,
-         byteLimit: Int? = nil,
-         ticket: PluginStatementTickets.Ticket? = nil,
--        progress: MySQLStatementProgress? = nil
-+        progress: MySQLStatementProgress? = nil,
-+        isHostCleanup: Bool = false
-     ) throws -> MariaDBPluginQueryResult {
--        try runStatement(query) {
--            try self.runCancellableStatement(admitting: ticket) { mysql, generation in
--                try self.runTextStatement(
--                    query, rowCap: rowCap, byteLimit: byteLimit, on: mysql, generation: generation, progress: progress
--                )
-+        let run = { (mysql: UnsafeMutablePointer<MYSQL>, generation: Int) in
-+            try self.runTextStatement(
-+                query, rowCap: rowCap, byteLimit: byteLimit, on: mysql, generation: generation, progress: progress
-+            )
-+        }
-+        // A kill a Stop sent for the statement before goes out first, so the latch check in `runStatement` sees it.
-+        if isHostCleanup { pendingKills.wait() }
-+        return try runStatement(query) {
-+            guard isHostCleanup else { return try self.runCancellableStatement(admitting: ticket, run) }
-+            return try self.runHostCleanup(run)
-+        }
-+    }
-+
-+    // The host's cleanup: the COMMIT or ROLLBACK that ends the transaction a Stop left open, and what it marks
-+    // `isHostCleanup`. A Stop meant for the statement before can reach the driver only now, and cancelling the
-+    // `SQL_SELECT_LIMIT` reset ahead of it skipped the statement, so no Stop reaches this one: its generation opens with
-+    // the flag under `stateLock`, where a Stop reads it.
-+    private func runHostCleanup<T>(_ body: (UnsafeMutablePointer<MYSQL>, Int) 
+@@ -0,0 +1 @@
++Changes from your other devices on iCloud and TablePro Sync apply without asking; Team Library changes still ask.
 ```
 
-**File**: `apple/Plugins/MySQLDriverPlugin/MySQLPluginDriver.swift` (modified, +27/-8)
+**File**: `core/crates/ffi/src/sync/secrets_tests.rs` (modified, +9/-24)
 ```diff
-@@ -397,6 +397,19 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
-         _ = try await execute(query: flavor.beginTransactionStatement(mode: mode))
+@@ -370,17 +370,6 @@ impl Mac {
+         self.pass().await;
      }
  
-+    // The host ends the transaction a Stop left open through these, so no Stop reaches them.
-+    func commitTransaction() async throws {
-+        _ = try await retryingAfterStop {
-+            try await self.executeWithReconnect(query: "COMMIT", isRetry: false, isHostCleanup: true)
-+        }
-+    }
-+
-+    func rollbackTransaction() async throws {
-+        _ = try await retryingAfterStop {
-+            try await self.executeWithReconnect(query: "ROLLBACK", isRetry: false, isHostCleanup: true)
-+        }
-+    }
-+
-     /// No round trip: the transaction is the flag the server put in the reply to the last statement,
-     /// and the table lock is what the footprint saw go past. The connection's flags are read before
-     /// the lock is taken, which is the order `endOperation` writes them in.
-@@ -531,10 +544,7 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
-     func cancelQuery() throws {
-         statementTickets.stop {
-             guard let conn = sessionLock.withLock({ mariadbConnection }) else { return }
--            if conn.killTarget.endsSession {
--                noteSessionMayEnd(on: ObjectIdentifier(conn))
--            }
--            conn.cancelCurrentQuery(mayEndSession: true)
-+            conn.cancelCurrentQuery(mayEndSession: true) { noteSessionMayEnd(on: ObjectIdentifier(conn)) }
-         }
+-    // What waits for the person on this Mac, each record approved whole.
+-    async fn approve_all(&self) {
+-        for approval in self.service.approvals().await.unwrap() {
+-            self.service
+-                .decide_record_approval(approval.record, approval.digest, true)
+-                .await
+-                .unwrap();
+-        }
+-        self.pass().await;
+-    }
+-
+     // As a connect that kept the password it logged in with, which writes no record.
+     async fn save_password(&self, connection: &str, password: &str) {
+         let id = Uuid::parse_str(connection).unwrap();
+@@ -465,25 +454,21 @@ async fn a_password_saved_on_one_mac_opens_on_the_next_one_and_never_reaches_the
+     let sealed = stored_envelope(&server, account, &connection).expect("the envelope went up");
+     let second = Mac::open(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5").await;
+     second.approved_by(&first, &server).await;
+-    let before_approval = second.vault_password(&connection).await;
++    let opened = second.vault_password(&connection).await;
+     let held = second.service.held_records().await.unwrap();
+-    second.approve_all().await;
+-    let after_approval = second.vault_password(&connection).await;
+     second.pass().await;
+     let unchanged = stored_envelope(&server, account, &connection);
+ 
+     assert!(!sealed.to_string().contains("hunter2"), "{sealed}");
+     for member in ["suite", "kv", "nonce", "ct"] {
+         assert!(sealed.get(member).is_some(), "{member}: {sealed}");
      }
+-    // A new connection waits for the person, and its password with it.
+-    assert_eq!(before_approval, None);
++    // A new connection lands with its password, with nothing for the person to approve (0114, Approvals).
++    assert_eq!(opened.as_deref(), Some("hunter2"));
+     assert!(
+-        held.iter()
+-            .any(|held| held.record.kind == "secret_envelope" && held.reason == HeldReasonTag::AwaitingApproval),
++        held.iter().all(|held| held.reason != HeldReasonTag::AwaitingApproval),
+         "{held:?}"
+     );
+-    assert_eq!(after_approval.as_deref(), Some("hunter2"));
+     assert_eq!(
+         second.keychain.password(&connection.to_lowercase()).as_deref(),
+         Some("hunter2")
+@@ -505,7 +490,7 @@ async fn a_password_changed_on_either_mac_reaches_the_other_and_a_removed_one_is
+     first.first_upload(&server).await;
+     let second = Mac::open(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5").await;
+     second.approved_by(&first, &server).await;
+-    second.approve_all().await;
++    second.pass().await;
  
-@@ -561,7 +571,8 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
-         rowCap: Int? = nil,
-         byteLimit: Int? = nil,
-         countsAsActivity: Bool = true,
--        ticket: PluginStatementTickets.Ticket? = nil
-+        ticket: PluginStatementTickets.Ticket? = nil,
-+        isHostCleanup: Bool = false
-     ) async throws -> PluginQueryResult {
-         let startTime = Date()
+     second.save_password(&connection, "correct horse").await;
+     second.pass().await;
+@@ -531,7 +516,7 @@ async fn a_new_recovery_key_seals_every_password_again_under_the_new_key_and_bot
+     let recovery = first.first_upload(&server).await;
+     let second = Mac::open(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5").await;
+     second.approved_by(&first, &server).await;
+-    second.approve_all().await;
++    second.pass().await;
+     let before = stored_envelope(&server, account, &connection).unwrap();
  
-@@ -572,7 +583,8 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
+     let draft = first.service.begin_replace_recovery_key(recovery).await.unwrap();
+@@ -900,7 +885,7 @@ async fn a_pulled_profile_deletion_leaves_its_password_for_the_app_to_hand_over(
+     first.first_upload(&server).await;
+     let second = Mac::open(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5").await;
+     second.approved_by(&first, &server).await;
+-    second.approve_all().await;
++    second.pass().await;
+     let landed = (second.profile_password(kept), second.profile_password(deleted));
  
-         do {
-             let result = try await conn.executeQuery(
--                query, rowCap: rowCap, byteLimit: byteLimit, ticket: ticket, progress: progress
-+                query, rowCap: rowCap, byteLimit: byteLimit, ticket: ticket, progress: progress,
-+                isHostCleanup: isHostCleanup
-             )
-             return Self.pluginResult(result, startedAt: startTime)
-         } catch let error as MariaDBPluginError where !isRetry
-@@ -585,7 +597,8 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
-                 rowCap: rowCap,
-                 byteLimit: byteLimit,
-                 countsAsActivity: countsAsActivity,
--                ticket: ticket
-+                ticket: ticket,
-+                isHostCleanup: isHostCleanup
-             )
-         } catch {
-             if let noted {
-@@ -1528,8 +1541,14 @@ extension MySQLPluginDriver {
-         }
-     }
- 
--    // Host cleanup after a Stop comes here too, so only a statement the host marks as the user's takes a ticket.
-+    // Host cleanup after a Stop comes here too, so only a statement the host marks as the user's takes a ticket, and one
-+    // it marks as its cleanup runs where no Stop reaches it.
-     func execute(query: String, context: PluginStatementContext) async throws -> PluginQueryResult {
-+        if context.isHostCleanup {
-+            return try await retryingAfterStop {
-+                try await self.executeWithReconnect(query: query, isRetry: false, isHostCleanup: true)
-+            }
-+        }
-         guard context.isUserStatement else { return try await execute(query: query, context: context, ticket: nil) }
-         return try await statementTickets.ticketed { ticket in
-             try await execute(query: query, context: context, ticket: ticket)
+     first.set_profile_password(kept, None);
+@@ -1097,7 +1082,7 @@ async fn a_pulled_ssh_profile_deletion_hands_its_tunnel_and_secrets_to_a_linked_
+     mac.first_upload(&server).await;
+     let pc = Mac::open_as(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5", Keeper::Core).await;
+     pc.approved_by(&mac, &server).await;
+-    pc.approve_all().await;
++    pc.pass().await;
+     let landed = (
+         pc.profile_secret(profile, "ssh_password"),
+         pc.connection(&connection).await.details.ssh_profile_id,
+@@ -1157,7 +1142,7 @@ async fn a_pulled_credential_profile_deletion_hands_its_user_and_password_to_a_l
+     mac.first_upload(&server).await;
+     let pc = Mac::open_as(&tasks, &server, account, "dev_01k8d6wpggfd68tbhz818p4ww5", Keeper::Core).await;
+     pc.approved_by(&mac, &server).await;
+-    pc.approve_all().await;
++    pc.pass().await;
+     let landed = (
+         pc.profile_secret(deleted, "password"),
+         pc.vault_password(&prompted).await,
 ```
 
-**File**: `apple/Plugins/MySQLDriverTests/MySQLStopBeforeStatementTests.swift` (modified, +53/-0)
+**File**: `core/crates/sync-host/src/engines_tests.rs` (modified, +4/-1)
 ```diff
-@@ -336,4 +336,57 @@ struct MySQLStopBeforeStatementTests {
-         #expect(alone.footprint == MySQLSessionFootprint())
-         #expect(overlapped.footprint.hasLockedTables)
-     }
-+
-+    // The host ends the transaction a Stop left open, or puts the session back, and a Stop meant for the stopped
-+    // statement can reach the driver only then. A capped read left `SQL_SELECT_LIMIT` set, so the cleanup first resets it.
-+    private static func runningHostCleanup(
-+        _ cleanup: @escaping @Sendable (MySQLPluginDriver) async throws -> Void
-+    ) async throws -> (failure: (any Error)?, queries: [String]) {
-+        let trigger = Trigger()
-+        let server = try Self.server(
-+            firingAt: { $0.uppercased().hasPrefix("SET") && $0.uppercased().contains("SQL_SELECT_LIMIT") },
-+            trigger: trigger
-+        )
-+        defer { server.close() }
-+        async let session = server.serveOneSession()
-+        let driver = Self.driver(port: server.port)
-+        try await driver.connect()
-+        _ = try await driver.executeUserQuery(
-+            query: "SELECT id FROM t", rowCap: 5, parameters: nil, context: PluginStatementContext()
-+        )
-+        trigger.arm { try? driver.cancelQuery() }
-+
-+        let failure = await Self.failure { try await cleanup(driver) }
-+        driver.disconnect()
-+
-+        return (failure, await session.queries)
-+    }
-+
-+    @Test("A Stop that reaches the driver while the host's ROLLBACK resets the row cap still sends the ROLLBACK")
-+    func stopDuringHostRollbackStillRollsBack() async throws {
-+        let outcome = try await Self.runningHostCleanup { try await $0.rollbackTransaction() }
-+
-+        #expect(outcome.failure == nil)
-+        #expect(outcome.queries.contains("ROLLBACK"))
-+    }
-+
-+    @Test("A Stop that reaches the driver while the host's COMMIT resets the row cap still sends the COMMIT")
-+    func stopDuringHostCommitStillCommits() async throws {
-+        let outcome = try await Self.runningHostCleanup { try await $0.commitTransaction() }
-+
-+        #expect(outcome.failure == nil)
-+        #expect(outcome.queries.contains("COMMIT"))
-+    }
-+
-+    @Test("A Stop that reaches the driver while a statement the host marks as its cleanup resets the row cap still sends it")
-+    func stopDuringMarkedHostCleanupStillSendsIt() async throws {
-+        var cleanup = PluginStatementContext()
-+        cleanup.isHostCleanup = true
-+        let outcome = try await Self.runningHostCleanup { [cleanup] driver in
-+            _ = try await driver.execute(query: "SET FOREIGN_KEY_CHECKS = 1", context: cleanup)
-+        }
-+
-+        #expect(outcome.failure == nil)
-+        #expect(outcome.queries.contains("SET FOREIGN_KEY_CHECKS = 1"))
-+    }
+@@ -250,5 +250,8 @@ async fn a_start_that_failed_for_a_reason_that_stays_is_not_tried_again() {
+ 
+     assert_eq!(first, Some("sync.signed_out"));
+     assert_eq!(again, Some("sync.signed_out"));
+-    assert!(!slot.waits_for_a_call(), "a wake starts nothing for a failure that stays");
++    assert!(
++        !slot.waits_for_a_call(),
++        "a wake starts nothing for a failure that stays"
++    );
  }
 ```
 
-**File**: `apple/Plugins/PostgreSQLDriverPlugin/LibPQDriverCore.swift` (modified, +17/-3)
+**File**: `core/crates/sync-host/src/service.rs` (modified, +2/-2)
 ```diff
-@@ -334,11 +334,14 @@ final class LibPQDriverCore: @unchecked Sendable {
-     func execute(
-         query: String,
-         probesBeforeBlock: Bool = false,
--        ticket: PluginStatementTickets.Ticket? = nil
-+        ticket: PluginStatementTickets.Ticket? = nil,
-+        isHostCleanup: Bool = false
-     ) async throws -> PluginQueryResult {
-         let pqConn = try connection()
-         let startTime = Date()
--        let result = try await pqConn.executeQuery(query, probesBeforeBlock: probesBeforeBlock, ticket: ticket)
-+        let result = try await pqConn.executeQuery(
-+            query, probesBeforeBlock: probesBeforeBlock, ticket: ticket, isHostCleanup: isHostCleanup
-+        )
-         return PluginQueryResult(
-             columns: result.columns,
-             columnTypeNames: result.columnTypeNames,
-@@ -921,7 +924,9 @@ extension LibPQBackedDriver {
-         }
-         // The catalog entry runs its text as a multi-statement string, so it takes only the app's own SQL.
-         if context.readsCatalog, context.origin == .app { return try await catalogRead(query) }
--        // Host cleanup after a Stop comes here too, so only a statement the host marks as the user's takes a ticket.
-+        // Host cleanup after a Stop comes here too, so only a statement the host marks as the user's takes a ticket, and
-+        // one it marks as its cleanup runs where no Stop reaches it.
-+        if context.isHostCleanup { return try await core.execute(query: query, probesBeforeBlock: true, isHostCleanup: true) }
-         guard context.isUserStatement else { return try await execute(query: query) }
-         return try await core.statementTickets.ticketed { ticket in
-             try await core.execute(query: query, probesBeforeBlock: true, ticket: ticket)
-@@ -1112,6 +1117,15 @@ extension LibPQBackedDriver {
-         _ = try await core.execute(query: postgresBeginTransactionStatement(mode: mode), probesBeforeBlock: true)
+@@ -132,8 +132,8 @@ impl From<SyncStatus> for HostStatus {
      }
+ }
  
-+    // The host ends the transaction a Stop left open through these, so no Stop reaches them.
-+    func commitTransaction() async throws {
-+        _ = try await core.execute(query: "COMMIT", isHostCleanup: true)
-+    }
-+
-+    func rollbackTransaction() async throws {
-+        _ = try await core.execute(query: "ROLLBACK", isHostCleanup: true)
-+    }
-+
-     var serverVersion: String? { core.serverVersion }
-     var hasLostConnection: Bool { core.hasLostConnection }
-     var parameterStyle: ParameterStyle { .dollar }
+-// What the team scopes hold is the person's to see too, and a value waiting there asks for them as a personal one
+-// does, whatever the personal provider is.
++// What the team scopes hold is the person's to see too, and a value waiting there asks for them, whatever the personal
++// provider is.
+ pub(crate) fn with_teams(mut status: HostStatus, teams: Option<&SyncStatus>) -> HostStatus {
+     if let Some(teams) = teams {
+         status.waiting_approvals = status.waiting_approvals.saturating_add(teams.waiting_approvals);
 ```
 
-**File**: `apple/Plugins/PostgreSQLDriverPlugin/LibPQPluginConnection.swift` (modified, +59/-11)
+**File**: `core/crates/sync-host/src/service_tests.rs` (modified, +5/-5)
 ```diff
-@@ -85,6 +85,10 @@ final class LibPQPluginConnection: @unchecked Sendable {
-     private var _interruptsBlockedCallOnDisconnect = false
-     // A copy-in sends its own cancel request (LibPQCopyIn), so none outlives it.
-     private var copyInRunning = false
-+    private var hostCleanupRunning = false
-+    // A cancel `stopRunningQuery()` agreed to, until it is out. The host's cleanup waits for it, so a cancel meant for
-+    // the statement before lands while the session is idle, where the server drops it.
-+    private let pendingStopCancels = DispatchGroup()
-     private var serverMessages: Unmanaged<LibPQServerMessageSink>?
-     private var _standardConformingStrings = true
-     // Queue-confined. Non-nil until every schema/flavor/catalog bootstrap probe has completed.
-@@ -653,15 +657,21 @@ final class LibPQPluginConnection: @unchecked Sendable {
+@@ -26,20 +26,20 @@ fn teams(waiting: u32, conflicts: u32, held: u32) -> SyncStatus {
+     }
+ }
  
-     // PQgetCancel copies what the request needs while the lock is held: disconnect() takes `conn` under that lock
-     // before the PQfinish it queues can free the connection.
--    private func requestServerCancelOnCurrentConnection(evenWhenSuppressed: Bool = false) {
-+    private func requestServerCancelOnCurrentConnection(
-+        evenWhenSuppressed: Bool = false,
-+        whenSent: @escaping @Sendable () -> Void = {}
-+    ) {
-         let request: LibPQCancelRequest? = stateLock.withLock {
-             guard evenWhenSuppressed || !suppressServerSideCancel, let conn, let cancelObject = PQgetCancel(conn) else {
-                 return nil
+-// E2E F14: the status said Up to Date while values waited. What waits in a team counts on a device whose personal data
+-// is on iCloud or nowhere, and any value waiting shows in place of a resting phase.
++// E2E F14: the status said Up to Date while values waited. Only a team's values wait (0114, Approvals): they count on a
++// device whose personal data is on iCloud or nowhere, and show in place of a resting phase.
+ #[test]
+-fn values_waiting_anywhere_show_as_needing_approval_in_place_of_a_resting_phase() {
++fn values_waiting_in_a_team_show_as_needing_approval_in_place_of_a_resting_phase() {
+     let off = with_teams(status(SyncProvider::Off, SyncPhase::Off, 0), Some(&teams(1, 2, 3)));
+-    let icloud = with_teams(status(SyncProvider::ICloud, SyncPhase::Idle, 1), Some(&teams(2, 0, 0)));
++    let icloud = with_teams(status(SyncProvider::ICloud, SyncPhase::Idle, 0), Some(&teams(2, 0, 0)));
+     let nothing = with_teams(status(SyncProvider::Off, SyncPhase::Off, 0), Some(&teams(0, 0, 0)));
+     let syncing = with_teams(status(SyncProvider::TableProSync, SyncPhase::Syncing, 4), None);
+ 
+     assert_eq!(
+         (off.phase, off.waiting_approvals, off.conflicts, off.held),
+         (SyncPhase::NeedsApproval, 1, 2, 3)
+     );
+-    assert_eq!((icloud.phase, icloud.waiting_approvals), (SyncPhase::NeedsApproval, 3));
++    assert_eq!((icloud.phase, icloud.waiting_approvals), (SyncPhase::NeedsApproval, 2));
+     assert_eq!(nothing.phase, SyncPhase::Off);
+     assert_eq!(syncing.phase, SyncPhase::Syncing);
+ }
+```
+
+**File**: `core/crates/sync/src/adapters/approval.rs` (modified, +230/-68)
+```diff
+@@ -1,12 +1,12 @@
+-// The approval queue (0044, Fields a pull applies only with approval; 0054, Rules for both providers; 0061, 2). A pulled
+-// change to an approval-required member never lands in the store: the store keeps the device's value and the pulled one
+-// waits for the person on this device. A rejection keeps the device's value as a local override, which never goes up.
+-// The diff leaves both out, so the device never pushes its old value back over the pulled one. A row holds its member
+-// back only while the store keeps the value the row held back: the person's own later edit goes up as any edit does,
+-// and the write the server takes ends the row (0085). A record new to the device that has a member waiting is held
+-// whole until each one is decided, since a connection with no host is no connection. The check is against what the
+-// store holds, so a value the device applied before it ran the engine counts as approved and the upgrade asks nothing
+-// new.
++// The approval queue (0044, Fields a pull applies only with approval; 0054, Rules for both providers; 0061, 2), in team
++// scopes only (0114, Approvals). A pulled change to an approval-required member never lands in the store: the store
++// keeps the device's value and the pulled one waits for the person on this device. A rejection keeps the device's value
++// as a local override, which never goes up. The diff leaves both out, so the device never pushes its old value back
++// over the pulled one. A row holds its member back only while the store keeps the value the row held back: the person's
++// own later edit goes up as any edit does, and the write the server takes ends the row (0085). A record new to the
++// device that has a member waiting is held whole until each one is decided, since a connection with no host is no
++// connection. The check is against what the store holds, so a value the device applied before it ran the engine counts
++// as approved and the upgrade asks nothing new.
+ 
+ use std::collections::{BTreeMap, BTreeSet};
+ use std::sync::Arc;
+@@ -493,13 +493,34 @@ impl StoreCopy {
+     }
+ }
+ 
+-// The `legacy_mirror` item that holds an iCloud record's copy from before the pull that started its wait, which the
+-// downgrade mirror hands the previous stable while the wait lasts.
+-pub(crate) fn prior_item(key: &RecordKey) -> String {
+-    format!("{PRIOR}{}/{}", key.kind.as_str(), key.record_id)
++// The `legacy_mirror` items a build before 0114 kept of an iCloud record's copy from before the pull that started its
++// wait, which no mirror reads now.
++const PRIOR: &str = "prior/";
++
++// Where the personal rows a build before 0114 left are settled (0114, Approvals).
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum Earlier {
++    // iCloud: what waited and each record held whole land, as Approve does, and a refusal goes, so the value it kept
++    // goes up as the person's edit.
++    Land,
++    // TablePro Sync: a server that could write those values wrote them, so nothing lands. The start-over sends the
++    // device's own.
++    Drop,
++}
++
++// The personal rows a build before 0114 left.
++#[derive(Default)]
++struct Left {
++    rows: BTreeMap<RecordKey, Vec<ApprovalRow>>,
++    held: BTreeMap<RecordKey, HeldRow>,
++    prior: Vec<String>,
+ }
+ 
+-pub(crate) const PRIOR: &str = "prior/";
++impl Left {
++    fn is_empty(&self) -> bool {
++        self.rows.is_empty() && self.held.is_empty() && self.prior.is_empty()
++    }
++}
+ 
+ // The person's side of the queue, over one state file and its stores.
+ pub struct Queue<'a> {
+@@ -749,15 +770,6 @@ impl Queue<'_> {
+                 }
              }
-             return LibPQCancelRequest(cancelObject)
          }
--        guard let request else { return }
--        Self.cancellationQueue.async { request.perform() }
-+        guard let request else { return whenSent() }
-+        Self.cancellationQueue.async {
-+            request.perform()
-+            whenSent()
-+        }
-     }
- 
-     private func requestServerCancel(on connection: OpaquePointer, evenWhenSuppressed: Bool = false) {
-@@ -781,17 +791,48 @@ final class LibPQPluginConnection: @unchecked Sendable {
- 
-     func cancelCurrentQuery() {
-         guard stopRunningQuery() else { return }
--        requestServerCancelOnCurrentConnection()
-+        requestServerCancelForStop()
-     }
- 
-     // The half of a Stop that runs under the driver's ticket lock. Whether a server cancel has to follow, which
-     // `requestServerCancelForStop()` sends once the lock is let go.
-     func stopRunningQuery() -> Bool {
--        cancellationGate.cancel() != nil && !stateLock.withLock({ copyInRunning })
-+        stateLock.withLock {
-+            guard !hostCleanupRunning, cancellationGate.cancel() != nil, !copyInRunning else { return false }
-+            pendingStopCancels.enter()
-+            return true
-+        }
-+    }
-+
-+    // The host's cleanup: the COMMIT or ROLLBACK that ends the transaction a Stop left open, and what it marks
-+    // `isHostCleanup`. A cancel that lands while a COMMIT runs its deferred triggers rolls the whole transaction back
-+    // (measured on PostgreSQL 18.7), and a Stop meant for the statement before can reach the driver only now. So no Stop
-+    // reaches this one: its generation opens with the flag under `stateLock`, where a Stop reads it.
-+    private func beginHostCleanup() -> Int {
-+        stateLock.withLock {
-+            hostCleanupRunning = true
-+            return cancellationGate.beginQuery()
-+        }
-+    }
-+
-+    // Bounded as `sendServerCancelAndWait` is: a cancel connection that never answers must not hold the cleanup, or the
-+    // disconnect queued behind it, for good. Its cancel can then still reach a COMMIT, which the server rolls back.
-+    private func awaitPendingStopCancels() {
-+        let deadline = DispatchTime.now() + .milliseconds(connectTimeout.milliseconds)
-+        while pendingStopCancels.wait(timeout: .now() + .milliseconds(100)) == .timedOut {
-+            guard !isShuttingDown, DispatchTime.now() < deadline else { return }
-+        }
-+    }
-+
-+    private func endHostCleanup(_ generation: Int) {
-+        stateLock.withLock {
-+            cancellationGate.endQuery(generation)
-+            hostCleanupRunning = false
-+        }
-     }
- 
-     func requestServerCancelForStop() {
--        requestServerCancelOnCurrentConnection()
-+        requestServerCancelOnCurrentConnection { [pendingStopCancels] in pendingStopCancels.leave() }
-     }
- 
-     private func beginGeneration() throws -> Int {
-@@ -811,7 +852,8 @@ final class LibPQPluginConnection: @unchecked Sendable {
-     func executeQuery(
-         _ query: String,
-         probesBeforeBlock: Bool = false,
--        ticket: PluginStatementTickets.Ticket? = nil
-+        ticket: PluginStatementTickets.Ticket? = nil,
-+        isHostCleanup: Bool = false
-     ) async throws -> LibPQPluginQueryResult {
-         let queryToRun = String(query)
- 
-@@ -821,7 +863,9 @@ final class LibPQPluginConnection: @unchecked Sendable {
-                 if let deadline = activeConnectDeadline {
-                     return try e
+-        // The wait ends with its last approved member, and the copy from before it with it, so a later wait keeps its
+-        // own.
+-        if rows_of(txn.as_mut(), key)
+-            .await?
+-            .iter()
+-            .all(|row| row.decision == ApprovalDecision::Approved)
+-        {
+-            txn.delete(&RowKey::LegacyMirror(prior_item(key))).await?;
+-        }
+         self.fence.check()?;
+         txn.commit().await?;
+         Ok(())
+@@ -800,20 +812,15 @@ impl Queue<'_> {
+                 .await?;
+         }
+         let mut txn = self.state.begin().await?;
+-        let mut asked = false;
+         for row in rows {
+             let held = pulled_value(get(Some(&fields), &row.field));
+             if row.decision == ApprovalDecision::Approved || held == row.pulled {
+                 txn.delete(&RowKey::Approval(row.key, row.field)).await?;
+             } else {
+-                asked = true;
+                 txn.put(Row::Approval(holding(&row, held))).await?;
+             }
+         }
+         txn.delete(&RowKey::Held(key.clone())).await?;
+-        if !asked {
+-            txn.delete(&RowKey::LegacyMirror(prior_item(key))).await?;
+-        }
+         self.fence.check()?;
+         txn.commit().await?;
+         Ok(())
+@@ -830,7 +837,6 @@ impl Queue<'_> {
+         if awaits(txn.as_mut(), key).await? {
+             txn.delet
 ```
 
-**File**: `apple/Plugins/PostgreSQLDriverTests/LibPQScriptedServer.swift` (modified, +24/-4)
+**File**: `core/crates/sync/src/adapters/fields.rs` (modified, +87/-77)
 ```diff
-@@ -14,7 +14,9 @@ import Foundation
- // requests arrive on connections of their own: each is counted, and a statement waiting for one then fails as a
- // cancelled statement does. A query answered with `copyIn` starts a copy-in: the server keeps every CopyData byte, and
- // answers CopyDone with `COPY <line count>` (or the scripted failure) and CopyFail with 57014, as PostgreSQL does, or
--// takes no data until a cancel request arrives.
-+// takes no data until a cancel request arrives. With `holdsCancelUntil`, the server keeps each cancel request's connection
-+// open until that query arrives on the session or five seconds pass, as libpq's PQcancel waits for the server to
-+// close it, and `events` records the order of each query and each closed cancel.
- final class LibPQScriptedServer: @unchecked Sendable {
-     struct SetupFailure: Error {}
+@@ -1,7 +1,8 @@
+ // Each member of a record by the class that rules it (0044, Fields a pull applies only with approval; 0061): a walk
+ // over a record's wire schema to the members a class decides, named by a JSON Pointer (RFC 6901). An object the schema
+ // describes is walked into, so its own members decide; an entries list is judged by entry, a settings record by
+-// option, and anything else as one value. A member the schema does not name waits for approval.
++// option, and anything else as one value. Only a team's changes wait (0114, Approvals): the personal scope, on TablePro
++// Sync and on iCloud, takes a pulled change on pull. In a team a member the schema does not name waits.
  
-@@ -81,6 +83,9 @@ final class LibPQScriptedServer: @unchecked Sendable {
-     private let onQuery: @Sendable (String) -> Void
-     private let answer: @Sendable (String) -> Answer?
-     private let cancelArrived = DispatchSemaphore(value: 0)
-+    private let holdsCancelUntil: String?
-+    private let heldQueryArrived = DispatchSemaphore(value: 0)
-+    private var happened: [String] = []
-     private let failingStatement: String?
-     private let lock = NSLock()
-     private var received: [String] = []
-@@ -110,6 +115,10 @@ final class LibPQScriptedServer: @unchecked Sendable {
-         lock.withLock { cancels }
+ use std::collections::BTreeSet;
+ 
+@@ -26,12 +27,24 @@ impl Rule {
+     fn of(class: Class, scope: ScopeName) -> Self {
+         match class {
+             Class::Inert => Self::Applies,
+-            Class::Approval(approval) => Self::Waits(approval),
++            Class::Approval(approval) => Self::waits(approval, scope),
+             Class::DeviceOnly | Class::Dropped => Self::Stays,
+             // Which entry a driver keeps on the device is the adapter's to leave out; on the wire each one waits.
+             Class::ByEntry => Rule::of(entry_class(scope.records_scope(), None), scope),
+         }
      }
- 
-+    var events: [String] {
-+        lock.withLock { happened }
++
++    fn waits(approval: Approval, scope: ScopeName) -> Self {
++        match scope {
++            ScopeName::Team(_) => Self::Waits(approval),
++            ScopeName::Personal | ScopeName::History => Self::Applies,
++        }
 +    }
 +
-     var copyData: Data {
-         lock.withLock { copied }
++    // A member no schema or registry names.
++    fn unnamed(scope: ScopeName) -> Self {
++        Self::waits(Approval::Always, scope)
++    }
+ }
+ 
+ #[derive(Debug, Clone, PartialEq, Eq)]
+@@ -40,8 +53,6 @@ pub struct Member {
+     pub rule: Rule,
+ }
+ 
+-const ALWAYS: Rule = Rule::Waits(Approval::Always);
+-
+ // The members of `kind` either copy holds, each once, in a stable order.
+ pub fn members(kind: Kind, scope: ScopeName, a: Option<&Value>, b: Option<&Value>) -> Vec<Member> {
+     let mut out = Vec::new();
+@@ -67,7 +78,10 @@ fn walk_object(
+         let pointer = format!("{prefix}/{}", escape(&name));
+         let (left, right) = (a.and_then(|a| a.get(&name)), b.and_then(|b| b.get(&name)));
+         let Some(field) = fields.iter().find(|field| field.key == name) else {
+-            out.push(Member { pointer, rule: ALWAYS });
++            out.push(Member {
++                pointer,
++                rule: Rule::unnamed(scope),
++            });
+             continue;
+         };
+         let rule = Rule::of(field.class, scope);
+@@ -121,7 +135,7 @@ fn walk_entries(scope: ScopeName, a: Option<&Value>, b: Option<&Value>, prefix:
+ 
+ // A driver's field by the trust the core gives its id (`field_trust`, the Mac's `ConnectionFieldTrust`): a secret or
+ // a value the host sets never comes from a pull, a field for the person's own devices is dropped in a team, and any
+-// other field waits.
++// other field waits in a team.
+ fn entry_rule(scope: ScopeName, id: &str) -> Rule {
+     let trust = field_trust(id).map(|trust| match trust {
+         FieldTrust::Secret => "secret",
+@@ -150,7 +164,7 @@ fn keyed(value: Option<&Value>) -> bool {
+ }
+ 
+ // A settings record's options by the class its platform's registry gives each one in the record's category; an
+-// option or a category nobody has classed waits (0061, 6).
++// option or a category nobody has classed is judged as a member no schema names (0061, 6).
+ #[expect(
+     clippy::too_many_arguments,
+     reason = "both copies of the record and of its options, with where they sit"
+@@ -177,7 +191,7 @@ fn walk_options(
+         Some(Document::List(fields)) if keyed(a) && keyed(b) => walk_list(kind, scope, fields, a, b, prefix, out),
+         _ => out.push(Member {
+             pointer: prefix.to_owned(),
+-            rule: ALWAYS,
++            rule: Rule::unnamed(scope),
+         }),
      }
-@@ -123,12 +132,14 @@ final class LibPQScriptedServer: @unchecked Sendable {
-         status: @escaping @Sendable (_ query: String, _ earlier: [String]) -> UInt8 = { _, _ in LibPQScriptedServer.idle },
-         onQuery: @escaping @Sendable (String) -> Void = { _ in },
-         answer: @escaping @Sendable (String) -> Answer? = { _ in nil },
--        failingStatement: String? = nil
-+        failingStatement: String? = nil,
-+        holdsCancelUntil: String? = nil
-     ) throws {
-         self.status = status
-         self.onQuery = onQuery
-         self.answer = answer
-         self.failingStatement = failingStatement
-+        self.holdsCancelUntil = holdsCancelUntil
-         let socketFD = socket(AF_INET, SOCK_STREAM, 0)
-         guard socketFD >= 0 else { throw SetupFailure() }
-         var option: Int32 = 1
-@@ -237,10 +248,15 @@ final class LibPQScriptedServer: @unchecked Sendable {
+ }
+@@ -378,84 +392,90 @@ mod tests {
+             .map(|member| member.rule)
      }
  
-     private func record(_ query: String) -> [String] {
--        lock.withLock { () -> [String] in
--            defer { received.append(query) }
-+        let earlier = lock.withLock { () -> [String] in
-+            defer {
-+                received.append(query)
-+                happened.append("query \(query)")
-+            }
-             return received
++    const ALWAYS: Rule = Rule::Waits(Approval::Always);
++
+     #[test]
+-    fn nested_members_take_their_own_class() {
++    fn nested_members_take_their_own_class_in_a_team() {
+         let record = json!({
+             "name": "Prod",
+             "host": "db",
+-            "ssh_config": {"host": "bastion", "totp_digits": 6, "future": 1},
+-            "local_only": true,
++            "sshConfig": {"host": "bastion", "totpDigits": 6, "future": 1},
++            "localOnly": true,
++            "future": 1,
+         });
++        let rule = |pointer| rule_of(Kind::LibraryConnection, ScopeName::Team(team()), &record, pointer);
++
++        assert_eq!(rule("/name"), Some(Rule::Applies));
++        assert_eq!(rule("/host"), Some(ALWAYS));
++        assert_eq!(rule("/sshConfig/totpDigits"), Some(Rule::Applies));
++        assert_eq!(rule("/sshConfig/host"), Some(ALWAYS));
++        assert_eq!(rule("/sshConfig/future"), Some(ALWAYS));
++        assert_eq!(rule("/localOnly"), Some(Rule::Stays));
++       
+```
+
+**File**: `core/crates/sync/src/cloudkit/fetch/mod.rs` (modified, +0/-1)
+```diff
+@@ -33,7 +33,6 @@ mod stores;
+ 
+ pub(crate) use copy::{key_of_name as listed_key, wire_fields};
+ pub use rebase::{RebaseFailure, Rebased, ServerChanged};
+-pub(in crate::cloudkit) use settle::{PRIOR, prior_of};
+ pub(in crate::cloudkit) use stores::{carried, stored_id};
+ 
+ use copy::Incoming;
+```
+
+---
+
+### Incident Patch 3: `eb944691` (2026-12-01)
+**Commit Message**: fix(sync): a reopen after a sign-in change gives way to a provider a caller asked for after it (#4799)
+
+**File**: `apple/TablePro/Core/Sync/Coordinator/SyncEngineHost.swift` (modified, +45/-4)
+```diff
+@@ -51,11 +51,15 @@ final class SyncEngineHost {
+     private let open: @MainActor (SyncProviderTag, any SyncListener) async throws -> any SyncEngine
+     private let keepICloudAccount: @MainActor (String?) -> Void
+     private let keepServiceAccount: @MainActor (String?) -> Void
+-    private typealias Opening = (provider: SyncProviderTag, signIn: Int, task: Task<any SyncEngine, any Error>)
++    private typealias Opening = (
++        provider: SyncProviderTag, signIn: Int, index: Int, task: Task<any SyncEngine, any Error>
++    )
+     private var opening: Opening?
+     private var opened: (provider: SyncProviderTag, engine: any SyncEngine)?
+     // Each sign-in, sign-out or switch, so an open that began under the one before is never kept.
+     private var signIn = 0
++    // Each open started, so a reopen tells a caller's newer choice from an open that was out before it.
++    private var opens = 0
+     private var signInObserver: AnyCancellable?
+     // Each closed service's flush of the marks it still held and its close, which a quit waits for.
+     private var retiring: [UUID: Task<Void, Never>] = [:]
+@@ -95,12 +99,47 @@ final class SyncEngineHost {
+             retire(old)
          }
-+        if query == holdsCancelUntil { heldQueryArrived.signal() }
-+        return earlier
+         opened = nil
++        let asked = opens
+         Task { [weak self] in
+-            guard (try? await self?.engine(for: provider)) != nil else { return }
++            guard await self?.reopen(provider, after: asked) == true else { return }
+             self?.reopened.send()
+         }
      }
  
-     // The rows go out before any wait, as a server streams them, so the client can stop and cancel while it waits.
-@@ -318,6 +334,10 @@ final class LibPQScriptedServer: @unchecked Sendable {
-             if let packet = receiveBody(client), packet.count == 12, Self.uint32(packet.prefix(4)) == Self.cancelRequest {
-                 lock.withLock { cancels += 1 }
-                 cancelArrived.signal()
-+                if holdsCancelUntil != nil {
-+                    _ = heldQueryArrived.wait(timeout: .now() + Self.cancelWait)
-+                    lock.withLock { happened.append("cancel closed") }
++    // The provider the closed service served opens again, unless a caller asked for iCloud's or TablePro Sync's after
++    // the change, which is the newer choice: a reopen that waited behind that open never replaces it. A read of the
++    // account's keys or teams asks for any service, and gives way to the reopen as before.
++    private func reopen(_ provider: SyncProviderTag, after asked: Int) async -> Bool {
++        var asked = asked
++        while true {
++            if let opened {
++                if Self.serves(opened.provider, provider) {
++                    return true
 +                }
-             }
-             Darwin.close(client)
++                if opened.provider != .off {
++                    return false
++                }
++            }
++            let current: Opening
++            if let opening {
++                if opening.index > asked, opening.provider != .off, !Self.serves(opening.provider, provider) {
++                    return false
++                }
++                current = opening
++            } else {
++                current = startOpening(provider)
++                asked = current.index
++            }
++            let result = await current.task.result
++            if opening?.task == current.task {
++                opening = nil
++            }
++            if case .failure = result, current.signIn == signIn, Self.serves(current.provider, provider) {
++                return false
++            }
++        }
++    }
++
+     // Once the quit is decided: a service opened now would hold writes no flush waits for.
+     func stopReopening() {
+         signInObserver = nil
+@@ -212,6 +251,8 @@ final class SyncEngineHost {
+             opened = nil
          }
-```
-
-**File**: `apple/Plugins/PostgreSQLDriverTests/LibPQStopWhileQueuedTests.swift` (modified, +88/-0)
-```diff
-@@ -153,4 +153,92 @@ struct LibPQStopWhileQueuedTests {
-         #expect(failure is CancellationError)
-         #expect(!server.queries.contains("SELECT 'stopped'"))
+         let started = signIn
++        opens += 1
++        let index = opens
+         let task = Task { [weak self, open, listener = SyncEngineListener(host: self)] in
+             let engine = try await open(provider, listener)
+             if let self, signIn == started {
+@@ -222,8 +263,8 @@ final class SyncEngineHost {
+             }
+             return engine
+         }
+-        opening = (provider, started, task)
+-        return (provider, started, task)
++        opening = (provider, started, index, task)
++        return (provider, started, index, task)
      }
-+
-+    // A COMMIT runs the transaction's deferred triggers and constraint checks, and a cancel that lands then rolls the
-+    // whole transaction back (measured on PostgreSQL 18.7, apple/scripts/probes/check-stop-during-transaction-end.sh).
-+    // A Stop meant for the stopped statement can reach the driver only while the host runs its cleanup.
-+    private static func runningHostCleanup(
-+        with statement: String,
-+        _ cleanup: @escaping @Sendable (PostgreSQLPluginDriver) async throws -> Void
-+    ) async throws -> (failure: (any Error)?, cancels: Int) {
-+        let trigger = Trigger()
-+        let server = try LibPQScriptedServer(
-+            onQuery: { if $0 == statement { trigger.fire() } },
-+            answer: { $0 == statement ? .init(waitsForCancel: true, completion: statement) : nil }
-+        )
-+        server.start()
-+        let driver = PostgreSQLPluginDriver(config: DriverConnectionConfig(
-+            host: "127.0.0.1", port: server.port, username: "postgres", password: "", database: "postgres"
-+        ))
-+        defer {
-+            driver.disconnect()
-+            server.close()
-+        }
-+        try await driver.connect()
-+        trigger.arm { try? driver.cancelQuery() }
-+
-+        let failure = await Self.failure { try await cleanup(driver) }
-+        return (failure, server.cancelRequests)
-+    }
-+
-+    @Test("A Stop that reaches the driver while the host's COMMIT runs sends the server no cancel")
-+    func stopDuringHostCommitCancelsNothing() async throws {
-+        let outcome = try await Self.runningHostCleanup(with: "COMMIT") { try await $0.commitTransaction() }
-+
-+        #expect(outcome.failure == nil)
-+        #expect(outcome.cancels == 0)
-+    }
-+
-+    @Test("A Stop that reaches the driver while the host's ROLLBACK runs sends the server no cancel")
-+    func stopDuringHostRollbackCancelsNothing() async throws {
-+        let outcome = try await Self.runningHostCleanup(with: "ROLLBACK") { try await $0.rollbackTransaction() }
-+
-+        #expect(outcome.failure == nil)
-+        #expect(outcome.cancels == 0)
-+    }
-+
-+    @Test("A Stop that reaches the driver while a statement the host marks as its cleanup runs sends the server no cancel")
-+    func stopDuringMarkedHostCleanupCancelsNothing() async throws {
-+        var cleanup = PluginStatementContext()
-+        cleanup.isHostCleanup = true
-+        let statement = "ROLLBACK TO SAVEPOINT tp_cleanup"
-+        let outcome = try await Self.runningHostCleanup(with: statement) { [cleanup] driver in
-+            _ = try await driver.execute(query: statement, context: cleanup)
-+        }
-+
-+        #expect(outcome.failure == nil)
-+        #expect(outcome.cancels == 0)
-+    }
-+
-+    // The cancel meant for the stopped statement must be out before the host's COMMIT goes, so it reaches the server
-+    // while the session is idle, where PostgreSQL drops it, and not during the COMMIT.
-+    @Test("The host's COMMIT after a Stop waits until the Stop's cancel is out")
-+    func hostCommitWaitsForTheStopsCancel() async throws {
-+        let trigger = Trigger()
-+        let server = try LibPQScriptedServer(
-+            onQuery: { if $0 == "SELECT 'stopped'" { trigger.fire() } },
-+            answer: { $0 == "SELECT 'stopped'" ? .init(waitsForCancel: true) : nil },
-+            holdsCancelUntil: "COMMIT"
-+        )
-+        server.start()
-+        let driver = PostgreSQLPluginDriver(config: DriverConnectionConfig(
-+            host: "127.0.0.1", port: server.port, username: "postgres", password: "", database: "postgres"
-+        ))
-+        defer {
-+            driver.disconnect()
-+            server.close()
-+        }
-+        try await driver.connect()
-+        trigger.arm { try? driver.cancelQuery() }
-+
-+        let stopped = await Self.failure { _ = try await driver.execute(query: "SELECT 'stopped'") }
-+        let committed = await Self.failure { try await driver.commitTransaction() }
-+
-+        let events = server.events
-+        let cancelOut = try #require(events.firstIndex(of: "cancel closed"))
-+        let commit = try #require(events.firstIndex(of: "query COMMIT"))
-+        #expect(stopped != nil)
-+        #expect(committed == nil)
-+        #expect(cancelOut < commit)
-+    }
- }
+ 
+     private static func serves(_ opened: SyncProviderTag, _ wanted: SyncProviderTag) -> Bool {
 ```
 
-**File**: `apple/changelog.d/4784.fixed.md` (added, +1/-0)
+**File**: `apple/TableProTests/Core/Sync/SyncProviderCoordinatorTests.swift` (modified, +35/-0)
+```diff
+@@ -981,6 +981,41 @@ struct SyncEngineHostTests {
+         #expect(closes == [[1], [1], []])
+     }
+ 
++    @Test("A reopen after a sign-in change gives way to another provider asked for before it ran")
++    func signInReopenKeepsANewerChoice() async throws {
++        let changes = PassthroughSubject<Void, Never>()
++        let opened = OSAllocatedUnfairLock<[(SyncProviderTag, FakeSyncEngine)]>(initialState: [])
++        let host = Self.reopeningHost(signInChanges: changes, opened: opened)
++        _ = try await host.engine(for: .icloud)
++
++        changes.send()
++        let chosen = try await host.engine(for: .tableproSync)
++        // The reopen waited on that open, and resumes on the main actor once it ended: one more turn runs it.
++        await Task {}.value
++        await host.flushRetired()
++
++        #expect(host.openedEngine(for: .tableproSync) === chosen)
++        #expect(opened.withLock { $0.map { $0.0 } } == [.icloud, .tableproSync])
++    }
++
++    @Test("A reopen after a sign-in change still opens iCloud's service past a read of the account's keys")
++    func signInReopenOutlastsAnAccountRead() async throws {
++        let changes = PassthroughSubject<Void, Never>()
++        let opened = OSAllocatedUnfairLock<[(SyncProviderTag, FakeSyncEngine)]>(initialState: [])
++        let reopenings = OSAllocatedUnfairLock(initialState: 0)
++        let host = Self.reopeningHost(signInChanges: changes, opened: opened)
++        let observer = host.reopened.sink { reopenings.withLock { $0 += 1 } }
++        _ = try await host.engine(for: .icloud)
++
++        changes.send()
++        _ = try await host.accountScopesEngine()
++
++        try await waitUntil { reopenings.withLock { $0 } == 1 }
++        #expect(host.openedEngine(for: .icloud) != nil)
++        #expect(opened.withLock { $0.map { $0.0 } } == [.icloud, .off, .icloud])
++        withExtendedLifetime(observer) {}
++    }
++
+     @Test("A sign-in change closes the open service and opens one for the same provider")
+     func signInChangeReopens() async throws {
+         let changes = PassthroughSubject<Void, Never>()
+```
+
+**File**: `apple/changelog.d/4799.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+After Stop on MySQL, MariaDB or PostgreSQL, the open transaction could stay open with its locks, or its COMMIT could roll it back.
-```
-
----
-
-### Incident Patch 3: `f2adcfd1` (2026-11-30)
-**Commit Message**: fix(oracle): follow a listener redirect through the connection's SSH tunnel or SOCKS proxy (#4785)
-
-**File**: `apple/Packages/TableProCore/Tests/TableProPluginKitTests/DriverConnectionConfigOpenForwardTests.swift` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+import Foundation
-+import TableProPluginKit
-+import Testing
-+
-+struct DriverConnectionConfigOpenForwardTests {
-+    @Test("A config the host builds without a forward-capable tunnel offers no forward")
-+    func noForwardByDefault() {
-+        let config = DriverConnectionConfig(
-+            host: "db.example.com",
-+            port: 1_521,
-+            username: "scott",
-+            password: "tiger",
-+            database: "orcl",
-+            refreshPassword: nil
-+        )
-+        #expect(config.openForward == nil)
-+    }
-+
-+    @Test("The host's forward opener reaches the driver as given")
-+    func forwardOpenerReachesTheDriver() async throws {
-+        let config = DriverConnectionConfig(
-+            host: "127.0.0.1",
-+            port: 60_001,
-+            username: "scott",
-+            password: "tiger",
-+            database: "orcl",
-+            openForward: { host, port in
-+                #expect(host == "node2.example.com")
-+                #expect(port == 1_531)
-+                return PluginForwardedEndpoint(host: "127.0.0.1", port: 60_002)
-+            }
-+        )
-+        let open = try #require(config.openForward)
-+
-+        #expect(try await open("node2.example.com", 1_531) == PluginForwardedEndpoint(host: "127.0.0.1", port: 60_002))
-+    }
-+}
-```
-
-**File**: `apple/Packages/TableProOracle/Package.resolved` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@
-       "kind" : "remoteSourceControl",
-       "location" : "https://github.com/TableProApp/oracle-nio",
-       "state" : {
--        "revision" : "628e4d457ff12d9d1c41548b659bd270ded1bc82"
-+        "revision" : "3f594c31b5f936bb8c79994058b8028bf1149284"
-       }
-     },
-     {
-```
-
-**File**: `apple/Packages/TableProOracle/Package.swift` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ let package = Package(
-     dependencies: [
-         .package(
-             url: "https://github.com/TableProApp/oracle-nio",
--            revision: "628e4d457ff12d9d1c41548b659bd270ded1bc82"
-+            revision: "3f594c31b5f936bb8c79994058b8028bf1149284"
-         ),
-         .package(url: "https://github.com/apple/swift-nio.git", from: "2.81.0"),
-         .package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.29.0"),
-```
-
-**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleConnectFailureMapping.swift` (modified, +9/-1)
-```diff
-@@ -100,7 +100,7 @@ enum OracleConnectFailureMapping {
-         }
-         switch redirect.reason {
-         case .notFollowed:
--            // Following is turned off only when the dial is a tunnel's forward.
-+            // Following is turned off only when the dial is a tunnel's forward that carries one address.
-             return .listenerRedirectFailed(.throughTunnel, target: target)
-         case .unreadable:
-             return .listenerRedirectFailed(.unreadable, target: nil)
-@@ -109,6 +109,14 @@ enum OracleConnectFailureMapping {
-         case .tooManyRedirects:
-             return .listenerRedirectFailed(.tooManyRedirects, target: target)
-         case .targetUnreachable:
-+            switch redirect.underlying as? OracleRedirectForwardFailure {
-+            case .targetIsAnAddress:
-+                return .listenerRedirectFailed(.needsHostName, target: target)
-+            case .tunnel(let detail):
-+                return .listenerRedirectFailed(.forwardFailed(detail: detail), target: target)
-+            case nil:
-+                break
-+            }
-             let detail = redirect.underlying.flatMap(OracleTransportFailure.detail)
-             return .listenerRedirectFailed(.unreachable(detail: detail), target: target)
-         case .targetRefused:
-```
-
-**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleConnectionOptions.swift` (modified, +4/-5)
-```diff
-@@ -1,6 +1,6 @@
- import Foundation
- 
--public struct OracleConnectionOptions: Sendable, Equatable {
-+public struct OracleConnectionOptions: Sendable {
-     public enum IdentifierMode: String, Sendable, Equatable, Codable, CaseIterable {
-         case service
-         case sid
-@@ -55,8 +55,7 @@ public struct OracleConnectionOptions: Sendable, Equatable {
-     public var tls: OracleTLSDescription
-     public var networkEncryption: NetworkEncryption
-     public var loginTimeoutSeconds: Double
--    // Off when the dial is a tunnel's forward: the address a listener redirects to is one only the far side reaches.
--    public var followsListenerRedirects: Bool
-+    public var listenerRedirects: OracleListenerRedirects
- 
-     public init(
-         host: String,
-@@ -71,7 +70,7 @@ public struct OracleConnectionOptions: Sendable, Equatable {
-         tls: OracleTLSDescription = OracleTLSDescription(),
-         networkEncryption: NetworkEncryption = .accepted,
-         loginTimeoutSeconds: Double = OracleConnectionOptions.defaultLoginTimeoutSeconds,
--        followsListenerRedirects: Bool = true
-+        listenerRedirects: OracleListenerRedirects = .dialTarget
-     ) {
-         self.host = host
-         self.port = port
-@@ -85,7 +84,7 @@ public struct OracleConnectionOptions: Sendable, Equatable {
-         self.tls = tls
-         self.networkEncryption = networkEncryption
-         self.loginTimeoutSeconds = loginTimeoutSeconds
--        self.followsListenerRedirects = followsListenerRedirects
-+        self.listenerRedirects = listenerRedirects
-     }
- 
-     public var identifier: String {
-```
-
-**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleCoreConnection.swift` (modified, +9/-1)
-```diff
-@@ -157,7 +157,15 @@ public final class OracleCoreConnection: @unchecked Sendable {
-         )
-         configuration.mode = authenticationMode(for: options.role)
-         configuration.nativeNetworkEncryption = encryptionLevel(for: options.networkEncryption)
--        configuration.followsListenerRedirects = options.followsListenerRedirects
-+        switch options.listenerRedirects {
-+        case .dialTarget:
-+            configuration.followsListenerRedirects = true
-+        case .forwardThroughTunnel(let open):
-+            configuration.followsListenerRedirects = true
-+            configuration.redirectDialAddress = OracleRedirectForward.dialAddress(open, tls: options.tls)
-+        case .notFollowed:
-+            configuration.followsListenerRedirects = false
-+        }
-         // The driver owns the channel, so it is the only thing that can end a login the
-         // server has stopped answering, and it names the handshake phase when it does.
-         // The wrapper in connect() stays a grace period behind it as a backstop for a driver
-```
-
-**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleCoreError.swift` (modified, +16/-0)
-```diff
-@@ -20,6 +20,8 @@ public enum OracleRedirectFailure: Sendable, Equatable {
-     case tooManyRedirects
-     case unreachable(detail: String?)
-     case refused(detail: String)
-+    case forwardFailed(detail: String)
-+    case needsHostName
- }
- 
- public enum OracleCoreError: LocalizedError, Sendable, Equatable {
-@@ -149,6 +151,20 @@ public enum OracleCoreError: LocalizedError, Sendable, Equatable {
-                 target,
-                 detail
-             )
-+        case .needsHostName:
-+            return String(
-+                format: String(localized: """
-+                    The Oracle listener redirected the connection to %@, an IP address. Through a tunnel, Verify \
-+                    Identity checks the certificate against a host name. Set SSL Mode to Verify CA for this connection.
-+                    """),
-+                target
-+            )
-+        case .forwardFailed(let detail):
-+            return String(
-+                format: String(localized: "The Oracle listener redirected the connection to %1$@, and the tunnel could not open a forward to it. %2$@"),
-+                target,
-+                detail
-+            )
-         case .unreachable(let detail):
-             guard let detail else {
-                 return String(
-```
-
-**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleListenerRedirects.swift` (added, +49/-0)
-```diff
-@@ -0,0 +1,49 @@
-+import Foundation
-+
-+public enum OracleListenerRedirects: Sendable {
-+    case dialTarget
-+    // The dial is a tunnel's forward, and the target is an address only the tunnel's far side reaches.
-+    case forwardThroughTunnel(@Sendable (_ host: String, _ port: Int) async throws -> (host: String, port: Int))
-+    // The tunnel carries one address only.
-+    case notFollowed
-+}
-+
-+public extension OracleListenerRedirects {
-+    // A tunnel that opens more forwards follows a redirect through one; any other tunnel names the target instead.
-+    static func forDial(
-+        throughTunnel: Bool,
-+        openForward: (@Sendable (_ host: String, _ port: Int) async throws -> (host: String, port: Int))?
-+    ) -> OracleListenerRedirects {
-+        if let openForward {
-+            return .forwardThroughTunnel(openForward)
-+        }
-+        return throughTunnel ? .notFollowed : .dialTarget
-+    }
-+}
-+
-+// Why a hop through the tunnel never dialed, kept apart from a hop that failed after it dialed.
-+public enum OracleRedirectForwardFailure: Error, Sendable, Equatable {
-+    case targetIsAnAddress
-+    case tunnel(detail: String)
-+}
-+
-+enum OracleRedirectForward {
-+    static func dialAddress(
-+        _ open: @escaping @Sendable (_ host: String, _ port: Int) async throws -> (host: String, port: Int),
-+        tls: OracleTLSDescription
-+    ) -> @Sendable (_ host: String, _ port: Int) async throws -> (host: String, port: Int) {
-+        { host, port in
-+            // NIOSSL matches an address only against the peer it dialed, which is the forward on this device.
-+            if tls.mode == .verifyIdentity, OracleTLSMapper.isIPAddress(host) {
-+                throw OracleRedirectForwardFailure.targetIsAnAddress
-+            }
-+            do {
-+                return try await open(host, port)
-+            } catch let cancellation as CancellationError {
-+                throw cancellation
-+            } catch {
-+                throw OracleRedirectForwardFailure.tunnel(detail: error.localizedDescription)
-+            }
-+        }
-+    }
-+}
++After a sign-out and sign-in, choosing TablePro Sync could have the Mac open its iCloud sync again in its place.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4789** (2026-11-30): chore(release): move release/0.89 to main 87a3ec417d for v0.89.0-beta.4 (@datlechin)
-- **PR #4788** (2026-11-30): test(plugins): an in-app statement's context carries the user-statement mark #4778 added (@datlechin)
-- **PR #4787** (2026-11-30): chore(release): move release/0.89 to main 76fe312f8d for v0.89.0-beta.4 (@datlechin)
-- **PR #4786** (2026-11-30): docs(release): the 4784 fragment fits 120 characters (@datlechin)
-- **PR #4785** (2026-11-30): fix(oracle): follow a listener redirect through the connection's SSH tunnel or SOCKS proxy (@datlechin)
-- **PR #4784** (2026-11-30): fix(drivers): a Stop that reaches MySQL or PostgreSQL late never skips or cancels the host's COMMIT or ROLLBACK (@datlechin)
+- **PR #4830** (2026-12-02): docs(ci): xcode-27 is GitHub's standard Xcode 27 image, not a preview (@datlechin)
+- **PR #4829** (2026-12-02): fix(sync): the status names what stays out of sync and a key state that stops personal sync (@datlechin)
+- **PR #4828** (2026-12-02): fix(core-sync): close waits for Team Library's store writes, and Keep Mine checks the policy before a kept password goes back (@datlechin)
+- **PR #4827** (2026-12-02): fix(core-sync): Off and back on the same account no longer asks about another account (@datlechin)
+- **PR #4826** (2026-12-02): docs(core): record keyless image signing and the LicenseSigner role in ADR 0115 (@datlechin)
+- **PR #4825** (2026-12-02): chore(release): move release/0.89 to main fc3b98c241 for v0.89.0-beta.6 (@datlechin)
 
 ---
 
@@ -2943,21 +2750,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. sync): a dismissed step-up notice for a lost reset stays dismissed, and Windows 
+## X. core-sync): a locked device that asks to be approved again reads its session's s
 
 **RULE**:
-When implementing operations in `apple/changelog.d/4765.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apple/changelog.d/4823.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2cb1566b`: sync): a dismissed step-up notice for a lost reset stays dismissed, and Windows says to sign out when its lock refuses a reset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a51d3bc`: core-sync): a locked device that asks to be approved again reads its session's steps. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `apple/changelog.d/4765.fixed.md`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `apple/changelog.d/4823.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-The ask to confirm it's you for a key reset a server restore lost came back on every sync after you dismissed it.
+Ask Another Device… no longer waits until the request expires on a Mac a key change left out.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2967,7 +2774,7 @@ The ask to confirm it's you for a key reset a server restore lost came back on e
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2cb1566b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a51d3bc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

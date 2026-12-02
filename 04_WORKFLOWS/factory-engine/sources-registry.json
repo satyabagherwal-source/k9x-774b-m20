@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T12:31:09.189Z",
-    "lastVerified": "2026-12-02T12:31:09.189Z",
+    "lastChecked": "2026-12-02T12:42:05.431Z",
+    "lastVerified": "2026-12-02T12:42:05.431Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -268,22 +268,21 @@
     "lastVerified": "2026-12-02T06:24:41.137Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T11:55:25.685Z",
-    "lastVerified": "2026-12-02T11:55:25.685Z",
+    "lastChecked": "2026-12-02T12:42:00.728Z",
+    "lastVerified": "2026-12-02T12:42:00.728Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "77198c6c033aebb0d39b659e444c76ce94c5a123712031747f751e4c10ae658f",
-    "promotedRulesCount": 0,
+    "contentHash": "48c8a206bedfd4b457fb97b93ea7c86e253cf16bffcd5f991f40f9de9203d2ee",
+    "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "f69d5cd6"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -947,9 +946,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-02T07:03:35.081Z",
+    "lastChecked": "2026-12-02T12:41:51.349Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-02T07:03:35.081Z"
+    "lastVerified": "2026-12-02T12:41:51.349Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2485,9 +2484,9 @@
   "giancarloerra-socraticode": {
     "name": "SocratiCode",
     "officialUrl": "https://github.com/giancarloerra/SocratiCode",
-    "lastChecked": "2026-12-01T16:29:37.907Z",
+    "lastChecked": "2026-12-02T12:41:53.790Z",
     "revisionIdentifier": "0afa01aa",
-    "lastVerified": "2026-12-01T16:29:37.907Z"
+    "lastVerified": "2026-12-02T12:41:53.790Z"
   },
   "1jehuang-jcode": {
     "name": "1jehuang/jcode",
@@ -2898,9 +2897,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-12-01T17:51:06.696Z",
+    "lastChecked": "2026-12-02T12:41:48.685Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-12-01T17:51:06.696Z"
+    "lastVerified": "2026-12-02T12:41:48.685Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -8372,6 +8371,47 @@
     "contentHash": "1a7b3d3e06c74d72ac508522721c4311a1f8e8f53861ef9a1004000568d842ca",
     "promotedRulesCount": 0,
     "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "xevrion-hatchzip": {
+    "name": "hatchzip",
+    "officialUrl": "https://github.com/xevrion/hatchzip",
+    "lastChecked": "2026-12-02T12:41:41.167Z",
+    "revisionIdentifier": "8562904b",
+    "lastVerified": "2026-12-02T12:41:41.167Z"
+  },
+  "melnixdev-seo-crawl-audit": {
+    "name": "MelnixDev/seo-crawl-audit",
+    "officialUrl": "https://github.com/MelnixDev/seo-crawl-audit",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-02T12:41:48.016Z",
+    "lastVerified": "2026-12-02T12:41:48.016Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-melnixdev-seo-crawl-audit",
+    "contentHash": "1b96dd0698fc4b1dbbfe6764c1f59b863ee831aa7614a7ebd251d2558592dce3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tableproapp-tablepro": {
+    "name": "TableProApp/TablePro",
+    "officialUrl": "https://github.com/TableProApp/TablePro",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-02T12:41:50.941Z",
+    "lastVerified": "2026-12-02T12:41:50.941Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tableproapp-tablepro",
+    "contentHash": "abbfebc1955bb71b784b3f398a6ca30f789200d99d900292d01117553dce5580",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 21,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
