@@ -15426,3 +15426,4 @@
 | `CYCLE-20261202-VK65` | `2026-12-02T18:08:10.973Z` | `encoredev/encore` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11818` | Yes (`36648098...`) |
 | `CYCLE-20261202-87IP` | `2026-12-02T18:18:01.105Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11819` | Yes (`fe14a4a8...`) |
 | `CYCLE-20261202-8C83` | `2026-12-02T18:18:07.203Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11374` | Yes (`70adef45...`) |
+| `CYCLE-20261202-KZEW` | `2026-12-02T18:27:57.128Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11820` | Yes (`46c9610f...`) |

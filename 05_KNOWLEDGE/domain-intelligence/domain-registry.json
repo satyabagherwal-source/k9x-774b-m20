@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T18:18:14.917Z",
+  "last_updated": "2026-12-02T18:28:03.964Z",
   "total_records": 3171,
   "domains": {
     "A": {
@@ -15962,8 +15962,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "dddcd0fd8ef161c1b37f39cf62c0b8fea6edb30732e9b955bc5145ca1bdc0d1c",
-      "created_at": "2026-12-02T17:58:40.842Z"
+      "content_hash": "fd0dd97d465c80c75853fb58e9a97fe834c8ed21ff470027edca29a6c5b91af8",
+      "created_at": "2026-12-02T18:28:03.964Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -18821,8 +18821,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "f67f9227c4edcdeb7bf9e2c023b5d7e370798d7c6701250530cdfc1125234713",
-      "created_at": "2026-12-02T18:08:18.007Z"
+      "content_hash": "bd2234d06ce30246a22c5a3a3aa44f01dc55884f71e36a8fd81226a5b3932751",
+      "created_at": "2026-12-02T18:28:02.984Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -28113,8 +28113,8 @@
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "fbc966fed3dfe74dbe5ce81b451e73f4778d1afc5665255b474c3adde6c6d00c",
-      "created_at": "2026-12-01T23:24:50.457Z"
+      "content_hash": "ea42188b6a41df2ddcf73740aec024e6d9cfcfbe4e82252dfc4032d38449ca31",
+      "created_at": "2026-12-02T18:27:57.602Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -28140,8 +28140,8 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-learnings-architecture-intelligence-meshery-meshery-learnings-co.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "56249c626c8f66c01fc6d9872f9076eb7d3c1bf50f2fd70bb4aa6ee4601911a6",
-      "created_at": "2026-12-01T23:25:39.747Z"
+      "content_hash": "08b1ccacceca5ddb007fe7eed4f667538f967a081a5b605af472cc40bb892f4b",
+      "created_at": "2026-12-02T18:28:01.280Z"
     },
     "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants",

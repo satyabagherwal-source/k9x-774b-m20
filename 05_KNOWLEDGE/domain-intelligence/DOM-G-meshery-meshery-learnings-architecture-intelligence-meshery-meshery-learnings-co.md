@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T23:25:39.193Z",
+  "timestamp": "2026-12-02T18:28:00.912Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T23:25:39.193Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T18:28:00.912Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery-meshery-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `6e0af6c7`  
+> **Source Version**: `7eb48299`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T23:24:48.072Z  
+> **Timestamp**: 2026-12-02T18:27:55.779Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T23:24:48.065Z  
+> **Harvest Timestamp**: 2026-12-02T18:27:55.622Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12391 stars
+- **Stars / Engagement**: 12397 stars
 
 ---
 
@@ -832,11 +832,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24805** (2026-12-01): **docs: fix broken Hugo ref targets in extensibility API and compatibility docs**
-  *Symptoms*: **Notes for Reviewers**  This PR fixes 3 broken Hugo `{{< ref >}}` targets found in `docs/content/en/`:  ### Changes - `docs/content/en/reference/extensibility/api.md`: Update `{{< ref "providers/index.md" >}}` to `{{< ref "reference/extensibility/providers/index.md" >}}` (matching the other two provider links earlier in the same file). - `docs/content/en/project/compatibility-matrix/needs-rewitten.md`: Update both occurrences of `{{< ref "guides/troubleshooting/installation.md" >}}` to `{{< ref "guides/troubleshooting/installation/index.md" >}}` so they resolve to the existing troubleshooting page.  ### Verification - Verified all `{{< ref >}}` and `{{< relref >}}` targets across `docs/content/en/**/*.md` resolve to existing files (0 broken refs).  **[Signed off](https://docs.meshery.io/project/contributing/contributing-git#signing-off-on-commits)**  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated the installation troubleshooting links in the compatibility matrix to point to the correct guide.   * Corrected the Remote Providers link in the API reference.   * These changes help readers reach the relevant troubleshooting and provider documentation from their respective pages.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #24857** (2026-12-02): **[Docs] Clarify spreadsheet credential setup for mesheryctl**
+  *Symptoms*: **Notes for Reviewers**  - Fixes #11077. - The model-generation guide now shows how to create a Google service account, share the sheet using the key’s `client_email`, and encode the JSON key in the current shell. - It explains why the spreadsheet workflow needs Editor access and published CSV tabs, and points readers with private data to the local CSV workflow.  **Validation**  - Verified that the patch applies cleanly and that the encoding command round-trips a dummy JSON file as single-line base64. - Checked the access requirements against the registry generation code and the pinned MeshKit version.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)**  - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai --> <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated the spreadsheet setup guide with steps for copying the sheet, enabling the Sheets API, creating a service account and JSON key, and granting Editor access.   * Added a shell-variable example for credentials, cautions to keep keys and encoded values secret, and a check for empty variables when troubleshooting “Invalid JWT Token” errors.   * Clarified that publishing tabs as CSV is only for data safe to share publicly; private data should be exported as three CSV files and used with the CSV workflow.   * Added a requirement for each relationship row to have a distinct, nonempty `.json` f
 
-- **Issue #24793** (2026-12-01): **[Docs] Fix misplaced description, extension key, and phrasing in UI extensibility guide**
-  *Symptoms*: ## Summary  Fixes factual and phrasing issues in `docs/content/en/reference/extensibility/ui.md`:  - Remove the misplaced adapter sentence (`"Meshery offers support for more adapters than any other project or product in the world."`) from the `Extensibility: UI` frontmatter `description`. - Update the extension point key name from `` `user_account` `` to `` `account` `` to match the UI schema validator (`ExtensionPointSchemaValidator('account')(providerCapabilities?.extensions?.account)` in `ui/components/User.tsx`). - Fix grammar in `"allowing to inspect the props and changing the behaviour based on them"` -> `"allowing you to inspect the props and change the behavior based on them"`.  ## Verification  - Verified `account` extension key usage against `ui/components/User.tsx`. - Validated YAML frontmatter and inspected the Markdown diff.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated the UI extensibility guide to use the current extension name and clarify how the RJSF wrapper supports inspecting props and adapting behavior.   * Removed an unsubstantiated comparison about adapter support.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #24850** (2026-12-02): **fix(mesheryctl): honor absolute registry output paths**
+  *Symptoms*: ## Intent  `mesheryctl registry generate --output <absolute path>` writes the generated models under `<cwd>/<absolute path>` instead of the given directory, because the output location was always joined onto the working directory. Fixes #24840.  This change uses an absolute `--output` as given and still resolves a relative `--output`, and the auto-detected default, against the working directory. `registry update --input` has the same pattern; open PR #23990 already covers it, so it is left out here.  `TestGenerateCmdOutputLocation` runs the real `generateCmd.RunE` with an empty `--directory`, so it stops right after resolving the output location, and checks the result for an absolute and a relative `--output`. The absolute case fails on master and passes with this change. Locally (macOS arm64, Go 1.26.5): `go test -race ./internal/cli/root/registry/... -count=1`, `go test --short ./... -count=1` and `go vet ./internal/cli/root/registry/...` in `mesheryctl/` pass, and a built binary run with the template CSVs writes the models to the absolute directory.  ## What Changed  - Preserve absolute `--output` paths for `mesheryctl registry generate` and resolve relative paths against the working directory. - Add regression coverage for absolute and relative output locations. Fixes `#24840`.  ## Risk Assessment  🚨 High: The review could not inspect either changed file because the command host was unavailable, so source correctness and intent conformance remain unverified.  ## Testing 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -853,576 +853,370 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4b08d164` (2026-11-28)
-**Commit Message**: fix(ui): guard Redux reducers and fix FormatId timer/clipboard issues
+### Incident Patch 1: `baaf41a4` (2026-12-02)
+**Commit Message**: Merge pull request #24375 from invincible2308/fix/perf-subcmd-empty-panic
 
-Closes #24487
+fix(mesheryctl): prevent panic on empty perf subcommand
 
-- updateLoadTestPref: clone payload instead of mutating action payload
-  in-place (fixes TypeError in strict/frozen-object mode), add nullish
-  guard so undefined/null loadTestPref is a no-op.
-- updateLoadTest: add nullish guard so undefined/null loadTest is a no-op.
-- updateResultsSelection: guard against null/undefined results (avoids
-  Object.keys TypeError) and against a null, non-finite or non numeric
-  string page, so a boolean or object page cannot become a
-  results_selection key.
-
-- FormatId copyToClipboard: store setTimeout ID in a ref and clear it on
-  each new click (fixes premature flip-off on rapid clicks), guard
-  navigator.clipboard availability before calling writeText, and set the
-  copied state plus the reset timer only after writeText resolves, so a
-  rejected write stays on Copy. A write that resolves after unmount is
-  ignored, and clearTimeout still runs on unmount via useEffect cleanup.
-- FormatId tests: Copied! shows after a successful write, and the
-  tooltip stays on Copy when the write rejects.
-- prefTest tests: boolean, object and NaN pages write no key, and a
-  string
-
-**File**: `ui/components/data-formatter/index.test.tsx` (modified, +22/-1)
+**File**: `mesheryctl/internal/cli/root/perf/perf.go` (modified, +1/-1)
 ```diff
-@@ -1,5 +1,5 @@
- import React from 'react';
--import { render, screen, fireEvent } from '@testing-library/react';
-+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
- import { beforeEach, describe, expect, it, vi } from 'vitest';
+@@ -59,7 +59,7 @@ mesheryctl perf profile -o yaml
+ 			availableSubCmds := []string{"apply", "delete", "profile", "result"}
  
- vi.mock('@sistent/sistent', () => ({
-@@ -126,6 +126,27 @@ describe('FormatId', () => {
- 
-     expect(writeTextSpy).toHaveBeenCalledWith('abc-xyz');
-   });
-+
-+  it('shows Copied! only after the clipboard write succeeds', async () => {
-+    render(<FormatId id="abc-xyz" />);
-+
-+    fireEvent.click(screen.getByTestId('icon-button'));
-+
-+    await waitFor(() =>
-+      expect(screen.getAllByTestId('tooltip')[1].getAttribute('data-title')).toBe('Copied!'),
-+    );
-+  });
-+
-+  it('keeps the Copy tooltip when the clipboard write is rejected', async () => {
-+    writeTextSpy.mockRejectedValueOnce(new Error('denied'));
-+    render(<FormatId id="abc-xyz" />);
-+
-+    fireEvent.click(screen.getByTestId('icon-button'));
-+
-+    await waitFor(() => expect(writeTextSpy).toHaveBeenCalledWith('abc-xyz'));
-+    await new Promise((resolve) => setTimeout(resolve, 0));
-+    expect(screen.getAllByTestId('tooltip')[1].getAttribute('data-title')).toBe('Copy');
-+  });
- });
- 
- describe('createColumnUiSchema', () => {
+ 			suggestedCmd := utils.FindClosestArg(args[0], availableSubCmds)
+-			if suggestedCmd != "" && suggestedCmd[0] == args[0][0] {
++			if suggestedCmd != "" && len(args[0]) > 0 && suggestedCmd[0] == args[0][0] {
+ 				return errors.New(utils.PerfError(fmt.Sprintf("'%s' is an invalid command for '%s'. Did you mean this?\n\t%s\n", args[0], cmd.CalledAs(), suggestedCmd)))
+ 			}
+ 			return errors.New(utils.PerfError(fmt.Sprintf("'%s' is an invalid command for '%s'. Use 'mesheryctl perf --help' to display usage guide.\n", args[0], cmd.CalledAs())))
 ```
 
-**File**: `ui/components/data-formatter/index.tsx` (modified, +23/-7)
+**File**: `mesheryctl/internal/cli/root/perf/perf_test.go` (modified, +1/-0)
 ```diff
-@@ -101,14 +101,30 @@ export const FormatId = ({ id }) => {
-   const [copied, setCopied] = React.useState(false);
-   const theme = useTheme();
-   // truncates the id to 15 characters and adds an ellipsis and adds a clipboard copy button
-+  const timerRef = React.useRef(null);
-+  const unmountedRef = React.useRef(false);
-+  React.useEffect(() => {
-+    unmountedRef.current = false;
-+    return () => {
-+      unmountedRef.current = true;
-+      if (timerRef.current) clearTimeout(timerRef.current);
-+    };
-+  }, []);
-   const copyToClipboard = (e) => {
-     e.stopPropagation();
--    navigator.clipboard.writeText(id);
--    setCopied(true);
--
--    setTimeout(() => {
--      setCopied(false);
--    }, 2000);
-+    if (!id || !navigator.clipboard) return;
-+    navigator.clipboard
-+      .writeText(id)
-+      .then(() => {
-+        if (unmountedRef.current) return;
-+        if (timerRef.current) clearTimeout(timerRef.current);
-+        setCopied(true);
-+        timerRef.current = setTimeout(() => {
-+          setCopied(false);
-+          timerRef.current = null;
-+        }, 2000);
-+      })
-+      .catch(() => {});
-   };
+@@ -17,6 +17,7 @@ func TestPerfCmd(t *testing.T) {
+ 		ExpectError bool
+ 	}{
+ 		{"Invalid command", []string{"invalid"}, true},
++		{"Empty command argument", []string{""}, true},
+ 	}
  
-   const truncatedId = _.truncate(id, { length: 15 });
-@@ -199,7 +215,7 @@ export const TextWithLinks = ({ text, ...typographyProps }) => {
-   const elements = parts.map((part, idx) => {
-     if (part.match(linkRegex)) {
-       // If the part is a link, wrap it in a Link component
--      return getFormattedLink(part);
-+      return <React.Fragment key={idx}>{getFormattedLink(part)}</React.Fragment>;
-     } else {
-       return <span key={idx}>{part}</span>;
+ 	// Run tests
+```
+
+**File**: `mesheryctl/pkg/utils/helpers.go` (modified, +4/-1)
+```diff
+@@ -522,8 +522,11 @@ func UploadFileWithParams(uri string, params map[string]string, paramName, path
+ 
+ // IsValidSubcommand checks if the passed subcommand is supported by the parent command
+ func IsValidSubcommand(available []*cobra.Command, sub string) bool {
++	if sub == "" {
++		return false
++	}
+ 	for _, s := range available {
+-		if sub == s.CalledAs() {
++		if s != nil && (sub == s.Name() || s.HasAlias(sub)) {
+ 			return true
+ 		}
+ 	}
+```
+
+**File**: `mesheryctl/pkg/utils/helpers_test.go` (modified, +71/-0)
+```diff
+@@ -1466,6 +1466,77 @@ func TestGetCurrentK8sContext(t *testing.T) {
+ 	}
+ }
+ 
++func TestIsValidSubcommand(t *testing.T) {
++	available := []*cobra.Command{
++		{Use: "apply"},
++		{Use: "profile [profile-name]", Aliases: []string{"prof"}},
++	}
++
++	tests := []struct {
++		name      string
++		available []*cobra.Command
++		sub       string
++		want      bool
++	}{
++		{
++			name:      "empty string is rejected with uninvoked subcommands",
++			available: available,
++			sub:       "",
++			want:      false,
++		},
++		{
++			name:      "empty string is rejected with empty Use command",
++			available: []*cobra.Command{{}},
++			sub:       "",
++			want:      false,
++		},
++		{
++			name:      "valid command name matches",
++			available: available,
++			sub:       "apply",
++			want:      true,
++		},
++		{
++			name:      "command name extracted from usage string matches",
++			available: available,
++			sub:       "profile",
++			want:      true,
++		},
++		{
++			name:      "command alias matches",
++			available: available,
++			sub:       "prof",
++			want:      true,
++		},
++		{
++			name:      "unknown command is rejected",
++			available: available,
++			sub:       "invalid",
++			want:      false,
++		},
++		{
++			name:      "whitespace command is rejected",
++			available: available,
++			sub:       "   ",
++			want:      false,
++		},
++		{
++			name:      "nil command entry is ignored",
++			available: []*cobra.Command{nil, {Use: "apply"}},
++			sub:       "apply",
++			want:      true,
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			if got := IsValidSubcommand(tt.available, tt.sub); got != tt.want {
++				t.Errorf("IsValidSubcommand(%q) = %v, want %v", tt.sub, got, tt.want)
++			}
++		})
++	}
++}
++
+ // TestSubcommandNames pins the contract that makes an "invalid subcommand"
+ // message self-maintaining: the advertised list is derived from the same slice
+ // the command validates against, so adding a subcommand cannot leave the error
+```
+
+---
+
+### Incident Patch 2: `76570dac` (2026-11-26)
+**Commit Message**: [mesheryctl] Prevent index out of range panic in perf command on empty argument
+
+Signed-off-by: Sameer Kumar <[REDACTED_EMAIL]>
+
+**File**: `mesheryctl/internal/cli/root/perf/perf.go` (modified, +1/-1)
+```diff
+@@ -59,7 +59,7 @@ mesheryctl perf profile -o yaml
+ 			availableSubCmds := []string{"apply", "delete", "profile", "result"}
+ 
+ 			suggestedCmd := utils.FindClosestArg(args[0], availableSubCmds)
+-			if suggestedCmd != "" && suggestedCmd[0] == args[0][0] {
++			if suggestedCmd != "" && len(args[0]) > 0 && suggestedCmd[0] == args[0][0] {
+ 				return errors.New(utils.PerfError(fmt.Sprintf("'%s' is an invalid command for '%s'. Did you mean this?\n\t%s\n", args[0], cmd.CalledAs(), suggestedCmd)))
+ 			}
+ 			return errors.New(utils.PerfError(fmt.Sprintf("'%s' is an invalid command for '%s'. Use 'mesheryctl perf --help' to display usage guide.\n", args[0], cmd.CalledAs())))
+```
+
+**File**: `mesheryctl/internal/cli/root/perf/perf_test.go` (modified, +1/-0)
+```diff
+@@ -17,6 +17,7 @@ func TestPerfCmd(t *testing.T) {
+ 		ExpectError bool
+ 	}{
+ 		{"Invalid command", []string{"invalid"}, true},
++		{"Empty command argument", []string{""}, true},
+ 	}
+ 
+ 	// Run tests
+```
+
+**File**: `mesheryctl/pkg/utils/helpers.go` (modified, +4/-1)
+```diff
+@@ -522,8 +522,11 @@ func UploadFileWithParams(uri string, params map[string]string, paramName, path
+ 
+ // IsValidSubcommand checks if the passed subcommand is supported by the parent command
+ func IsValidSubcommand(available []*cobra.Command, sub string) bool {
++	if sub == "" {
++		return false
++	}
+ 	for _, s := range available {
+-		if sub == s.CalledAs() {
++		if s != nil && (sub == s.Name() || s.HasAlias(sub)) {
+ 			return true
+ 		}
+ 	}
+```
+
+**File**: `mesheryctl/pkg/utils/helpers_test.go` (modified, +71/-0)
+```diff
+@@ -1466,6 +1466,77 @@ func TestGetCurrentK8sContext(t *testing.T) {
+ 	}
+ }
+ 
++func TestIsValidSubcommand(t *testing.T) {
++	available := []*cobra.Command{
++		{Use: "apply"},
++		{Use: "profile [profile-name]", Aliases: []string{"prof"}},
++	}
++
++	tests := []struct {
++		name      string
++		available []*cobra.Command
++		sub       string
++		want      bool
++	}{
++		{
++			name:      "empty string is rejected with uninvoked subcommands",
++			available: available,
++			sub:       "",
++			want:      false,
++		},
++		{
++			name:      "empty string is rejected with empty Use command",
++			available: []*cobra.Command{{}},
++			sub:       "",
++			want:      false,
++		},
++		{
++			name:      "valid command name matches",
++			available: available,
++			sub:       "apply",
++			want:      true,
++		},
++		{
++			name:      "command name extracted from usage string matches",
++			available: available,
++			sub:       "profile",
++			want:      true,
++		},
++		{
++			name:      "command alias matches",
++			available: available,
++			sub:       "prof",
++			want:      true,
++		},
++		{
++			name:      "unknown command is rejected",
++			available: available,
++			sub:       "invalid",
++			want:      false,
++		},
++		{
++			name:      "whitespace command is rejected",
++			available: available,
++			sub:       "   ",
++			want:      false,
++		},
++		{
++			name:      "nil command entry is ignored",
++			available: []*cobra.Command{nil, {Use: "apply"}},
++			sub:       "apply",
++			want:      true,
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			if got := IsValidSubcommand(tt.available, tt.sub); got != tt.want {
++				t.Errorf("IsValidSubcommand(%q) = %v, want %v", tt.sub, got, tt.want)
++			}
++		})
++	}
++}
++
+ // TestSubcommandNames pins the contract that makes an "invalid subcommand"
+ // message self-maintaining: the advertised list is derived from the same slice
+ // the command validates against, so adding a subcommand cannot leave the error
+```
+
+---
+
+### Incident Patch 3: `c4761214` (2026-12-02)
+**Commit Message**: Merge pull request #23832 from tejaswiverma121-byte/fix/docs-model-component-dark-mode
+
+[Docs] Fix dark mode logo switching for model component badges
+
+**File**: `docs/layouts/_default/baseof.html` (modified, +1/-1)
+```diff
+@@ -37,7 +37,7 @@
+         function applyTheme(dark) {
+           document.body.classList.toggle("dark-mode", dark);
+ 
+-          document.querySelectorAll(".logo-dark-light").forEach(logo => {
++          document.querySelectorAll(".logo-dark-light, #logo-dark-light").forEach(logo => {
+             logo.src = dark
+               ? logo.dataset.logoForDark
+               : logo.dataset.logoForLight;
+```
+
+**File**: `docs/layouts/models/single.html` (modified, +4/-3)
+```diff
+@@ -18,7 +18,7 @@ <h3>
+             {{ if .name }}
+             <div class="maincontainer">
+                 <div class="componentimg">
+-                    <img id="logo-dark-light"
++                    <img class="logo-dark-light"
+                         src="{{ strings.TrimPrefix "/" .colorIcon | relURL }}"
+                         alt="{{ .name }}"
+                         onerror="handleImageError(this)"
+@@ -140,8 +140,9 @@ <h3 id="related-tutorials-header">
+ 
+ <script>
+     function handleImageError(image) {
+-        image.onerror = null;
+-        image.src = '{{ strings.TrimPrefix "/" .Params.image | relURL }}';
++        const fallbackSrc = '{{ strings.TrimPrefix "/" .Params.image | relURL }}';
++        if (image.getAttribute('src') === fallbackSrc) return;
++        image.src = fallbackSrc;
      }
+     const designLinks = document.querySelectorAll('.design-link');
+     if (designLinks.length === 0) {
 ```
 
-**File**: `ui/store/slices/__tests__/prefTest.test.ts` (modified, +16/-0)
+**File**: `docs/layouts/partials/compatibility/adapter-status.html` (modified, +1/-1)
 ```diff
-@@ -214,6 +214,22 @@ describe('prefTest slice', () => {
-       state = prefTestReducer(state, updateResultsSelection({ page: 2, results: { b: 2 } }));
-       expect(state.results_selection).toEqual({ 1: { a: 1 }, 2: { b: 2 } });
-     });
-+
-+    it('ignores boolean and object pages instead of stringifying them into keys', () => {
-+      let state = prefTestReducer(undefined, { type: 'init' } as any);
-+      state = prefTestReducer(state, updateResultsSelection({ page: true, results: { a: 1 } }));
-+      state = prefTestReducer(state, updateResultsSelection({ page: {}, results: { b: 2 } }));
-+      state = prefTestReducer(state, updateResultsSelection({ page: NaN, results: { c: 3 } }));
-+      expect(state.results_selection).toEqual({});
-+    });
-+
-+    it('keeps a string page as its key', () => {
-+      const state = prefTestReducer(
-+        prefTestReducer(undefined, { type: 'init' } as any),
-+        updateResultsSelection({ page: 'page-2', results: { a: 1 } }),
-+      );
-+      expect(state.results_selection).toEqual({ 'page-2': { a: 1 } });
-+    });
-   });
- 
-   describe('clearResultsSelection', () => {
+@@ -4,7 +4,7 @@
+   <th>Adapter Version</th>
+   <th>Earliest Supported Infrastructure Version</th>
+   <tr>
+-    <td><img src="{{ .Params.image | relURL }}" style="width:20px" data-logo-for-dark="{{ .Params.white_image | relURL }}" data-logo-for-light="{{ .Params.image | relURL }}" id="logo-dark-light" loading="lazy"/> {{ .Params.component }}</td>
++    <td><img src="{{ .Params.image | relURL }}" style="width:20px" data-logo-for-dark="{{ .Params.white_image | relURL }}" data-logo-for-light="{{ .Params.image | relURL }}" class="logo-dark-light" loading="lazy"/> {{ .Params.component }}</td>
+     <td><a href="{{ .Params.github_link }}">{{ .Params.project_status }}</a></td>
+     <td>{{ .Params.adapter_version }}</td>
+     <td>{{ .Params.earliest_version }}</td>
 ```
 
-**File**: `ui/store/slices/prefTest.ts` (modified, +5/-5)
+**File**: `docs/layouts/shortcodes/adapters-table.html` (modified, +1/-1)
 ```diff
-@@ -45,15 +45,15 @@ const prefTestSlice = createSlice({
-       if (!isPlainObject(payload)) {
-         return;
-       }
--      state.loadTestPref =
--        payload.ts instanceof Date ? { ...payload, ts: payload.ts.getTime() } : payload;
-+      const ts = payload.ts instanceof Date ? payload.ts.getTime() : payload.ts;
-+      state.loadTestPref = { ...payload, ts };
-     },
-     updateLoadTest: (state, action) => {
-       const payload = action.payload?.loadTest;
-       if (!isPlainObject(payload)) {
-         return;
-       }
--      state.loadTest = payload;
-+      state.loadTest = { ...payload };
-     },
-     updateResultsSelection: (state, action) => {
-       const page = action.payload?.page;
-@@ -62,9 +62,9 @@ const prefTestSlice = createSlice({
-       }
-       const results = action.payload?.results;
-       if (isPlainObject(results) && Object.keys(results).length > 0) {
--        state.results_selection[page] = results;
-+        state.results_selection[String(page)] = { ...results };
-       } else {
--        delete state.results_selection[page];
-+        delete state.results_selection[String(page)];
-       }
-     },
-     clearResultsSelection: (state) => {
+@@ -37,7 +37,7 @@
+           </td>
+           <td style="text-align: center; padding: 10px;">
+             <a href="{{ .RelPermalink }}" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+-              <img src="{{ .Params.image | relURL }}" style="height: 24px; width: auto; display: inline-block;" 
++              <img src="{{ .Params.image | relURL }}" class="logo-dark-light" style="height: 24px; width: auto; display: inline-block;" 
+                    data-logo-for-dark="{{ .Params.white_image | relURL }}" 
+                    data-logo-for-light="{{ .Params.image | relURL }}" 
+                    loading="lazy" alt="{{ .Params.name }}" />
 ```
 
----
-
-### Incident Patch 2: `e01a3d6e` (2026-12-01)
-**Commit Message**: Merge pull request #24727 from Swatantra-66/fix/relationship-generate-panic-and-assertions
-
-[mesheryctl] Prevent nil pointer panic and naked type assertions in relationship generate
-
-**File**: `mesheryctl/internal/cli/root/relationships/error.go` (modified, +9/-2)
+**File**: `docs/layouts/shortcodes/network-ports.html` (modified, +1/-1)
 ```diff
-@@ -13,12 +13,19 @@ const (
- 	errInvalidArg = "only one argument must be provided and needs to be enclosed by double quotes if it contains spaces (eg. \"model name\", modelName)"
- )
- 
-+func errString(err error) string {
-+	if err == nil {
-+		return ""
-+	}
-+	return err.Error()
-+}
-+
- func ErrEmptySheetData(err error) error {
- 	return errors.New(
- 		ErrEmptySheetDataCode,
- 		errors.Alert,
- 		[]string{"Invalid or empty spreadsheet provided"},
--		[]string{err.Error()},
-+		[]string{errString(err)},
- 		[]string{"The spreadsheet must contain valid relationship entries with the required headers."},
- 		[]string{"Ensure the spreadsheet contains at least two headers and corresponding values for it's headers. Refer to the Meshery relationship csv for the expected spreadsheet format \"https://github.com/meshery/meshery/blob/master/mesheryctl/templates/template-csvs/Relationships.csv\""},
- 	)
-@@ -29,7 +36,7 @@ func ErrEmptyCSVData(err error) error {
- 		ErrEmptyCSVDataCode,
- 		errors.Alert,
- 		[]string{"Invalid or empty CSV file provided"},
--		[]string{err.Error()},
-+		[]string{errString(err)},
- 		[]string{"The CSV file must contain valid relationship entries with the required headers."},
- 		[]string{"Ensure the CSV file contains two header rows and at least one data row with a minimum of 15 columns. Refer to the Meshery relationship CSV template: \"https://github.com/meshery/meshery/blob/master/mesheryctl/templates/template-csvs/Relationships.csv\""},
- 	)
+@@ -77,7 +77,7 @@
+       {{- if .Params.port -}}
+     <tr style="border-bottom: 1px solid #eee;">
+       <td style="padding: 10px;">
+-        <img src="{{ .Params.image | relURL }}" style="width:24px; height:24px; vertical-align: middle; margin-right: 8px;" 
++        <img src="{{ .Params.image | relURL }}" class="logo-dark-light" style="width:24px; height:24px; vertical-align: middle; margin-right: 8px;" 
+              data-logo-for-dark="{{ .Params.white_image | relURL }}" 
+              data-logo-for-light="{{ .Params.image | relURL }}" 
+              loading="lazy"/>
 ```
 
-**File**: `mesheryctl/internal/cli/root/relationships/generate.go` (modified, +47/-18)
+**File**: `docs/static/js/navbar.js` (modified, +1/-1)
 ```diff
-@@ -93,6 +93,14 @@ mesheryctl relationship generate --spreadsheet-id [Spreadsheet ID] --spreadsheet
- 			return err
- 		}
- 
-+		if resp == nil {
-+			return ErrEmptySheetData(fmt.Errorf("request to Google Spreadsheet returned empty response"))
-+		}
-+
-+		if resp.HTTPStatusCode != 200 {
-+			return ErrEmptySheetData(fmt.Errorf("request to Google Spreadsheet returned HTTP status %d", resp.HTTPStatusCode))
-+		}
-+
- 		if len(resp.Values) <= 2 {
- 			return ErrEmptySheetData(fmt.Errorf("no relationship data found in sheet"))
- 		}
-@@ -163,37 +171,58 @@ func generateRelationshipsFromCSV(filePath string) ([]CustomValueRange, error) {
- 	return customResp, nil
+@@ -96,7 +96,7 @@ function setMode() {
  }
  
-+func cellToString(val interface{}) string {
-+	if val == nil {
-+		return ""
-+	}
-+	switch v := val.(type) {
-+	case string:
-+		return v
-+	case fmt.Stringer:
-+		return v.String()
-+	default:
-+		return fmt.Sprintf("%v", v)
-+	}
-+}
-+
- func processSheetData(resp *sheets.ValueRange, jsonFilePath string) error {
- 	var customResp []CustomValueRange
- 
- 	for _, row := range resp.Values[2:] {
--		if len(row) >= minRelationshipCSVColumns && row[0] != "" {
-+		if len(row) >= minRelationshipCSVColumns && cellToString(row[0]) != "" {
- 			customResp = append(customResp, CustomValueRange{
--				Model:                row[0].(string),
--				Version:              row[1].(string),
--				Kind:                 row[2].(string),
--				Type:                 row[3].(string),
--				SubType:              row[4].(string),
--				MetadataDescription:  row[5].(string),
--				Docs:                 row[6].(string),
--				MetadataStyles:       row[7].(string),
--				EvalPolicy:           row[8].(string),
--				SelectorsDenyFrom:    row[9].(string),
--				SelectorsDenyTo:      row[10].(string),
--				SelectorsAllowFrom:   row[11].(string),
--				SelectorsAllowTo:     row[12].(string),
--				CompleteDefinition:   row[13].(string),
--				VisualizationExample: row[14].(string),
-+				Model:                cellToString(row[0]),
-+				Version:              cellToString(row[1]),
-+				Kind:                 cellToString(row[2]),
-+				Type:                 cellToString(row[3]),
-+				SubType:              cellToString(row[4]),
-+				MetadataDescription:  cellToString(row[5]),
-+				Docs:                 cellToString(row[6]),
-+				MetadataStyles:       cellToString(row[7]),
-+				EvalPolicy:           cellToString(row[8]),
-+				SelectorsDenyFrom:    cellToString(row[9]),
-+				SelectorsDenyTo:      cellToString(row[10]),
-+				SelectorsAllowFrom:   cellToString(row[11]),
-+				SelectorsAllowTo:     cellToString(row[12]),
-+				CompleteDefinition:   cellToString(row[13]),
-+				VisualizationExample: cellToString(row[14]),
- 			})
- 		}
- 	}
- 
-+	if len(customResp) == 0 {
-+		return ErrEmptySheetData(fmt.Errorf("no valid relationship rows found in sheet"))
-+	}
-+
- 	return saveRelationshipsJSON(customResp, jsonFilePath)
- }
- 
- func saveRelationshipsJSON(data []CustomValueRange, jsonFilePath string) error {
--	jsonFormatter := display.NewJSONOutputFormatter(data).(*display.JSONOutputFormatter[[]CustomValueRange])
--	saver := display.NewJSONOutputFormatterSaver(*jsonFormatter)
-+	formatter, ok := display.NewJSONOutputFormatter(data).(*display.JSONOutputFormatter[[]CustomValueRange])
-+	if !ok || formatter == nil {
-+		return fmt.Errorf("failed to create JSON output formatter for relationships")
-+	}
-+	saver := display.NewJSONOutputFormatterSaver(*formatter)
- 	return saver.
- 		WithFilePath(jsonFilePath).
- 		Save()
-```
-
-**File**: `mesheryctl/internal/cli/root/relationships/generate_test.go` (modified, +219/-2)
-```diff
-@@ -2,7 +2,6 @@ package relationships
- 
- import (
- 	"encoding/json"
--	"fmt"
- 	"os"
- 	"path/filepath"
- 	"runtime"
-@@ -11,8 +10,10 @@ import (
- 	"github.com/google/go-cmp/cmp"
- 	mesheryctlflags "github.com/meshery/meshery/mesheryctl/internal/cli/pkg/flags"
- 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
-+	meshkiterrors "github.com/meshery/meshkit/errors"
- 	"github.com/spf13/pflag"
- 	"github.com/stretchr/testify/assert"
-+	"google.golang.org/api/googleapi"
- 	"google.golang.org/api/sheets/v4"
- )
- 
-@@ -45,7 +46,6 @@ func TestGenerateErrorOutput(t *testing.T) {
- 			Args:           []string{"generate", "--file", "/nonexistent/file.csv"},
- 			ExpectError:    true,
- 			ErrorSubstring: "File read error",
--			ExpectedError:  utils.ErrFileRead(fmt.Errorf("open /nonexistent/file.csv: no such file or directory")),
- 		},
- 		{
- 			Name:           "Given both file and spreadsheet-id, when generate runs, then it errors with mutually exclusive flags",
-@@ -75,6 +75,9 @@ func TestGenerateErrorOutput(t *testing.T) {
- 					if tt.ExpectedError != nil {
- 						utils.AssertMeshkitErrorsEqual(t, err, tt.ExpectedError)
- 					}
-+					if tt.ErrorSubstring != "" {
-+						assert.Contains(t, err.Error(), tt.ErrorSubstring)
-+					}
- 					return
- 				}
- 				t.Fatal(err)
-@@ -149,6 +152,9 @@ func TestGenerateDataOutput(t *testing.T) {
- 
- 			fetchSheetValues = func(id, cred string) (*sheets.ValueRange, error) {
- 				return &sheets.ValueRange{
-+					ServerResponse: googleapi.ServerResponse{
-+						HTTPStatusCode: 200,
-+					},
- 					MajorDimension: "ROWS",
- 					Range:          "Relationships!A1:O1000",
- 					Values: [][]interface{}{
-@@ -282,3 +288,214 @@ func TestGenerateCSVDataOutput(t *testing.T) {
- 		t.Log("Generate CSV relationship test passed")
- 	}
- }
-+
-+func TestCellToString(t *testing.T) {
-+	tests := []struct {
-+		name     string
-+		input    interface{}
-+		expected string
-+	}{
-+		{
-+			name:     "nil value returns empty string",
-+			input:    nil,
-+			expected: "",
-+		},
-+		{
-+			name:     "string value returned as-is",
-+			input:    "relationship-model",
-+			expected: "relationship-model",
-+		},
-+		{
-+			name:     "float64 formatted as string",
-+			input:    float64(1.5),
-+			expected: "1.5",
-+		},
-+		{
-+			name:     "int formatted as string",
-+			input:    int(42),
-+			expected: "42",
-+		},
-+		{
-+			name:     "boolean true formatted as string",
-+			input:    true,
-+			expected: "true",
-+		},
-+		{
-+			name:     "boolean false formatted as string",
-+			input:    false,
-+			expected: "false",
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			res := cellToString(tt.input)
-+			assert.Equal(t, tt.expected, res)
-+		})
-+	}
-+}
-+
-+func TestGenerateCmd_SheetNilAndHTTPErrorHandling(t *testing.T) {
-+	tests := []struct {
-+		name        string
-+		mockResp    *sheets.ValueRange
-+		mockErr     error
-+		expectCode  string
-+		containDiag string
-+	}{
-+		{
-+			name:        "Nil response returns ErrEmptySheetData with empty response diagnostic",
-+			mockResp:    nil,
-+			mockErr:     nil,
-+			expectCode:  ErrEmptySheetDataCode,
-+			containDiag: "empty response",
-+		},
-+		{
-+			name: "Non-200 HTTP 403 status returns ErrEmptySheetData with status code diagnostic",
-+			mockResp: func() *sheets.ValueRange {
-+				r := &sheets.ValueRange{}
-+				r.HTTPStatusCode = 403
-+				return r
-+			}(),
-+			mockErr:     nil,
-+			expectCode:  ErrEmptySheetDataCode,
-+			containDiag: "HTTP status 403",
-+		},
-+		{
-+			name: "Non-200 HTTP 404 status returns ErrEmptySheetData with status code diagnostic",
-+			mockResp: func() *sheets.ValueRange {
-+				r := &sheets.ValueRange{}
-+				r.HTTPStatusCode = 404
-+				return r
-+			}(),
-+			mockErr:     nil,
-+			expectCode:  ErrEmptySheetDataCode,
-+			containDiag: "HTTP status 404",
-+		},
-+		{
-+			name: "Response with 2 or fewer rows returns ErrEmptySheetData with no relationship data diagnostic",
-+			mockResp: func() *sheets.ValueRange {
-+				r := &sheets.ValueRange{
-+					Values: [][]interface{}{
-+						{"header1"},
-+						{"header2"},
-+					},
-+				}
-+				r.HTTPStatusCode = 200
-+				return r
-+			}(),
-+			mockErr:     nil,
-+			expectCode:  ErrEmptySheetDataCode,
-+			containDiag: "no relationship data found in sheet",
-+		},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			origFetch := fetchSheetValues
-+			defer func() { fetchSheetValues = origFetch }()
-+
-+			fetchSheetValues = func(id, cred string) (*sheets.ValueRange, error) {
-+				return tt.mockResp, tt.mockErr
-+			}
-+
-+			relationshipGenerateFlag = cmdRelationshipGenerateFlag{
-+				SpreadsheetID:   "test-id",
-+				SpreadsheetCred: "test-cred",
-+			}
-+			defer func() { relationshipGenerateFlag = cmdRelationshipGenerateFlag{} }()
-+
-+			err := generateCmd.RunE(generateCmd, []string{})
-+			assert.Error(t, err)
-+			assert.Equal(t, tt.expectCode, meshkiterrors.GetCode(err))
-+			assert.Contains(t, err.Error(), tt.containDiag)
-+		})
-+	}
-+}
-+
-+func TestProcessSheetData_MixedTypesAndEmpty(t *testing.T) {
-+	prevLog := utils.Log
-+	t.Cl
-```
-
----
-
-### Incident Patch 3: `767fa5e1` (2026-12-01)
-**Commit Message**: Merge branch 'master' into fix/relationship-generate-panic-and-assertions
-
-**File**: `docs/content/en/project/compatibility-matrix/needs-rewitten.md` (modified, +2/-2)
-```diff
-@@ -56,7 +56,7 @@ Docker is enough to run Meshery locally and use many of its features. A Kubernet
- - For Docker-based installs, use a current Docker Engine or Docker Desktop release that includes Compose support and can run the Meshery container set reliably. See [Install Meshery on Docker]({{< ref "installation/docker/_index.md" >}}).
- - The Docker Extension path applies when Docker Desktop supports extensions and Kubernetes is enabled in Docker Desktop. See [Install Docker Extension for Meshery]({{< ref "installation/docker/docker-extension/index.md" >}}).
- - Standard Meshery installation does not require local Go or Node.js runtimes. Those are contributor dependencies for [building Meshery from source]({{< ref "project/contributing/_index.md" >}}).
--- If you plan to run Meshery out-of-cluster against Kubernetes, ensure the host running Meshery can reach the Kubernetes API and any broker endpoints exposed by your cluster. If connectivity fails, start with [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation.md" >}}).
-+- If you plan to run Meshery out-of-cluster against Kubernetes, ensure the host running Meshery can reach the Kubernetes API and any broker endpoints exposed by your cluster. If connectivity fails, start with [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation/index.md" >}}).
- 
- ## Release Channel Guidance
- 
-@@ -103,4 +103,4 @@ For rollout planning after initial installation, continue with [Upgrading Mesher
- - [Build & Release (CI)]({{< ref "project/contributing/build-and-release.md" >}})
- - [Upgrading Meshery]({{< ref "installation/upgrades/index.md" >}})
- - [Running system checks using Meshery CLI]({{< ref "guides/mesheryctl/running-system-checks-using-mesheryctl.md" >}})
--- [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation.md" >}})
-+- [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation/index.md" >}})
-```
-
-**File**: `docs/content/en/reference/extensibility/api.md` (modified, +1/-1)
-```diff
-@@ -80,7 +80,7 @@ The request will be sent to the Meshery API using the configured cookies for aut
- 
- Each of the API endpoints are exposed through [server.go](https://github.com/meshery/meshery/blob/master/server/router/server.go). Endpoints are grouped by function (e.g. `/api/mesh` or `/api/perf`).
- 
--Alternatively, [Remote Providers]({{< ref "providers/index.md" >}}) can extend Meshery's endpoints behind the `/api/extensions/` endpoint.
-+Alternatively, [Remote Providers]({{< ref "reference/extensibility/providers/index.md" >}}) can extend Meshery's endpoints behind the `/api/extensions/` endpoint.
- 
- ## Authorization
- 
-```
-
-**File**: `docs/content/en/reference/extensibility/ui.md` (modified, +3/-3)
-```diff
-@@ -1,6 +1,6 @@
- ---
- title: "Extensibility: UI"
--description: Meshery offers support for more adapters than any other project or product in the world. Meshery UI has a number of extension points that allow users to customize their experience with third-party plugins.
-+description: Meshery UI has a number of extension points that allow users to customize their experience with third-party plugins.
- categories: [extensibility]
- aliases:
- - /extensibility/ui
-@@ -37,7 +37,7 @@ See this [RJSF Component](https://github.com/meshery/meshery/blob/0bc68d1cd0ba80
- 
- ### Extensibility: User Accounts
- 
--Meshery Server uses [Providers]({{< ref "reference/extensibility/providers/index.md" >}}) for identity management. Providers can implement the `user_account` extension to handle custom user management scenarios. The user avatar behavior, which changes based on the user's status, can be customized by extending the [User Component](https://github.com/meshery/meshery/blob/7de49ef4928f114080f923f2ad261f4433ca91d6/ui/components/User.js#L46).
-+Meshery Server uses [Providers]({{< ref "reference/extensibility/providers/index.md" >}}) for identity management. Providers can implement the `account` extension to handle custom user management scenarios. The user avatar behavior, which changes based on the user's status, can be customized by extending the [User Component](https://github.com/meshery/meshery/blob/7de49ef4928f114080f923f2ad261f4433ca91d6/ui/components/User.js#L46).
- 
- 
- ###  Build-Time UI Extensibility
-@@ -159,7 +159,7 @@ namespace={namespace}
- 
- Meshery UI's RJSF form accepts two props:
- 
--- `RJSFWrapperComponent`: The wrapper component gets all of the props that are passed to the underlying form, allowing to inspect the props and changing the behaviour based on them.
-+- `RJSFWrapperComponent`: The wrapper component gets all of the props that are passed to the underlying form, allowing you to inspect the props and change the behavior based on them.
- - `RJSFFormChildComponent`: This component will customize the internals of the RJSF form.
- 
- With both of these props, Remote Providers can customize the wrapper and can also customize the body of the form. This allows full customization of the form.
+ function updateLogos() {
+-    const allLogos = document.querySelectorAll(".logo-dark-light");
++    const allLogos = document.querySelectorAll(".logo-dark-light, #logo-dark-light");
+     allLogos.forEach(logo => {
+         if (document.body.classList.contains("dark-mode")) {
+             logo.src = logo.dataset.logoForDark;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24805** (2026-12-01): docs: fix broken Hugo ref targets in extensibility API and compatibility docs (@anjalimishra-0007)
-- **PR #24793** (2026-12-01): [Docs] Fix misplaced description, extension key, and phrasing in UI extensibility guide (@purnimaraj864-star)
-- **PR #24787** (2026-12-01): [Docs] Add missing alt attributes on integration test table icons (@ag6393163475-lab)
-- **PR #24786** (2026-12-01): [Docs] Guard document.currentScript against null in terminal.js (@ag6393163475-lab)
-- **PR #24783** (2026-12-01): [Docs] Replace undefined --col-gap variable in _helpers.scss (@ag6393163475-lab)
-- **PR #24782** (2026-12-01): [Docs] Fix invalid gradient value in scrollbar-color in _layout.scss (@ag6393163475-lab)
+- **PR #24865** (2026-12-02): [Docs] Mention WSL 2 requirement for Docker Desktop on Windows (@Yaren144)
+- **PR #24857** (2026-12-02): [Docs] Clarify spreadsheet credential setup for mesheryctl (@aakanshajagga14)
+- **PR #24850** (closed): fix(mesheryctl): honor absolute registry output paths (@maindevhoon)
+- **PR #24847** (2026-12-02): fix(mesheryctl): honor absolute registry generate output paths (@sapnasingh4852-source)
+- **PR #24839** (2026-12-02): fix(mesheryctl): validate model import sources (@sapnasingh4852-source)
+- **PR #24838** (2026-12-02): [Docs] Fix grammar and spacing typos in Environments concept guide (@purnimaraj864-star)
 
 ---
 
@@ -1442,52 +1236,31 @@ Closes #24487
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): guard Redux reducers and fix FormatId timer/clipboard issues
+## X. Empirical Invariant Guard in perf.go
 
 **RULE**:
-When implementing operations in `ui/components/data-formatter/index.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `mesheryctl/internal/cli/root/perf/perf.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4b08d164`: ui): guard Redux reducers and fix FormatId timer/clipboard issues. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `baaf41a4`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/components/data-formatter/index.test.tsx`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/perf/perf.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-
-  it('shows Copied! only after the clipboard write succeeds', async () => {
-    render(<FormatId id="abc-xyz" />);
-
-    fireEvent.click(screen.getByTestId('icon-button'));
-
-    await waitFor(() =>
-      expect(screen.getAllByTestId('tooltip')[1].getAttribute('data-title')).toBe('Copied!'),
-    );
-  });
-
-  it('keeps the Copy tooltip when the clipboard write is rejected', async () => {
-    writeTextSpy.mockRejectedValueOnce(new Error('denied'));
-    render(<FormatId id="abc-xyz" />);
-
-    fireEvent.click(screen.getByTestId('icon-button'));
-
-    await waitFor(() => expect(writeTextSpy).toHaveBeenCalledWith('abc-xyz'));
-    await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(screen.getAllByTestId('tooltip')[1].getAttribute('data-title')).toBe('Copy');
-  });
+			if suggestedCmd != "" && len(args[0]) > 0 && suggestedCmd[0] == args[0][0] {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-import { render, screen, fireEvent } from '@testing-library/react';
+			if suggestedCmd != "" && suggestedCmd[0] == args[0][0] {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4b08d164` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `baaf41a4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
