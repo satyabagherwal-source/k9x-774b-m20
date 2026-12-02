@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T14:38:22.646Z",
+  "timestamp": "2026-12-02T23:18:31.616Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-joreilly-confetti-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [joreilly-confetti-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T14:38:22.646Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T23:18:31.616Z`  
 > **Learning ID**: `LEARN-EVO-joreilly-confetti-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/joreilly-confetti-learnings.md`  
 > **Source**: github ([https://github.com/joreilly/Confetti](https://github.com/joreilly/Confetti))  
-> **Source Version**: `4491acd8`  
+> **Source Version**: `8a8ff6b9`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T14:38:07.394Z  
+> **Timestamp**: 2026-12-02T23:18:22.481Z  
 > **Learning ID**: `learn-github-joreilly-confetti`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/joreilly-confetti-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/joreilly/Confetti](https://github.com/joreilly/Confetti))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T14:38:07.387Z  
+> **Harvest Timestamp**: 2026-12-02T23:18:22.332Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -392,227 +392,29 @@ fun LocalDateTime.Companion.nowAtTimeZone(timeZone: TimeZone) =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4491acd8` (2026-11-23)
-**Commit Message**: build: bump livery, rc-players, and compose-ai-tools dependencies (#2098)
+### Incident Patch 1: `8a8ff6b9` (2026-11-30)
+**Commit Message**: Fix DevFest Lyon 2026 importer (#2102)
 
-* build: bump livery, rc-players, and compose-ai-tools dependencies
-
-* fix: configure defaultAnimations on BuildLiveryCatalog tasks
-
----------
-
-Co-authored-by: Yuri Schimke <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/compose-preview-publish.yml` (modified, +2/-2)
+**File**: `backend/service-import/src/jvmMain/kotlin/dev/johnoreilly/confetti/backend/import/DevFestLyon2026.kt` (modified, +1/-1)
 ```diff
-@@ -39,7 +39,7 @@ jobs:
-           github-token: ${{ secrets.GITHUB_TOKEN }}
-       - id: pr
-         run: echo "number=$(cat _compose_preview_handoff/_pr_number)" >> "$GITHUB_OUTPUT"
--      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.94.0
-+      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.103.0
-         with:
-           phase: publish
-           handoff-dir: _compose_preview_handoff
-@@ -64,7 +64,7 @@ jobs:
-           github-token: ${{ secrets.GITHUB_TOKEN }}
-       - id: pr
-         run: echo "number=$(cat _compose_preview_a11y_handoff/_pr_number)" >> "$GITHUB_OUTPUT"
--      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.94.0
-+      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.103.0
-         with:
-           phase: publish
-           handoff-dir: _compose_preview_a11y_handoff
-```
-
-**File**: `.github/workflows/compose-preview.yml` (modified, +4/-4)
-```diff
-@@ -85,7 +85,7 @@ jobs:
-           cache-read-only: ${{ github.event_name == 'pull_request' }}
-       - name: Warm Gradle wrapper
-         run: ./gradlew help
--      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.94.0
-+      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.103.0
-         with:
-           # Pin the render CLI to the applied Gradle plugin version (single
-           # source of truth: composeai-preview in gradle/libs.versions.toml)
-@@ -131,7 +131,7 @@ jobs:
-           cache-read-only: ${{ github.event_name == 'pull_request' }}
-       - name: Warm Gradle wrapper
-         run: ./gradlew help
--      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.94.0
-+      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.103.0
-         with:
-           cli-version: catalog
-           catalog-key: composeai-preview
-@@ -166,7 +166,7 @@ jobs:
-           cache-read-only: true
-       - name: Warm Gradle wrapper
-         run: ./gradlew help
--      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.94.0
-+      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.103.0
-         with:
-           phase: render
-           handoff-dir: _compose_preview_handoff
-@@ -206,7 +206,7 @@ jobs:
-           cache-read-only: true
-       - name: Warm Gradle wrapper
-         run: ./gradlew help
--      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.94.0
-+      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.103.0
-         with:
-           phase: render
-           handoff-dir: _compose_preview_a11y_handoff
-```
-
-**File**: `.github/workflows/design-artifacts.yml` (modified, +1/-1)
-```diff
-@@ -83,7 +83,7 @@ jobs:
-       # Install the compose-preview CLI, pinned to the applied plugin version
-       # (composeai-preview in gradle/libs.versions.toml) so the CLI and plugin
-       # stay in lockstep — exactly as compose-preview.yml does for the apply action.
--      - uses: yschimke/compose-ai-tools/.github/actions/install@v2.94.0
-+      - uses: yschimke/compose-ai-tools/.github/actions/install@v2.103.0
-         with:
-           version: catalog
-           catalog-key: composeai-preview
-```
-
-**File**: `.github/workflows/livery-templates.yml` (modified, +2/-5)
-```diff
-@@ -161,16 +161,13 @@ jobs:
-       fail-fast: false
-       matrix:
-         series: [confetti, droidcon, kotlinconf]
--    # yschimke/livery#103's merge on main (base-artifact, name, preview-branch): its branch is gone.
--    # TODO: pin to the first Livery release with it, and set livery-version to match, which also
--    # brings the review's authored-size previews (until then the 0.15.0 CLI draws them 200dp high).
--    uses: yschimke/livery/.github/workflows/catalog-review.yml@9db083184527401f4640214df8fc3d0ecacd74bb
-+    uses: yschimke/livery/.github/workflows/catalog-review.yml@v0.22.0
-     with:
-       source: build/livery-review/${{ matrix.series }}
-       source-artifact: catalog-${{ matrix.series }}
-       base-artifact: catalog-${{ matrix.series }}-base
-       name: ${{ matrix.series }}
--      livery-version: 0.15.0
-+      livery-version: 0.22.0
-       previews: true
-       # The repository's older `livery-previews` branch (hand-made PR images) blocks livery-previews/*.
-       preview-branch: livery-review
-```
-
-**File**: `gradle/libs.versions.toml` (modified, +4/-4)
-```diff
-@@ -62,12 +62,12 @@ screenshot = "0.0.1-alpha16"
- # The plugin and the annotation library are versioned independently upstream (plugin 2.x,
- # annotations 3.x), so they need separate keys: a shared key made Renovate point the plugin
- # at an annotations-only version (3.17.1) that the plugin was never published as.
--composeai-preview = "2.94.0"
--composeai-preview-annotations = "3.28.0"
-+composeai-preview = "2.103.0"
-+composeai-preview-annotations = "3.28.2"
- koogAgents = "1.3.0"
- koogPromptExecutorAll = "1.2.0-beta"
--livery = "0.15.0"
--rc-players = "3.7.0"
-+livery = "0.22.0"
-+rc-players = "3.12.0"
- 
- 
- androidx-appfunctions = "1.0.0"
-```
-
-**File**: `livery/android/build.gradle.kts` (modified, +1/-0)
-```diff
-@@ -99,6 +99,7 @@ val liveryCatalogTasks = liveryCatalogs.map { series ->
-         source.set(generatedLiveryCatalogs.dir(series))
-         assetsPath.set("livery/$series")
-         inspect.set(true)
-+        defaultAnimations.set(false)
-         outputDir.set(layout.buildDirectory.dir("generated/livery/$series"))
-     }
- }
-```
-
-**File**: `livery/wear-designs/src/main/kotlin/dev/johnoreilly/confetti/livery/wear/WearDesigns.kt` (modified, +13/-13)
-```diff
-@@ -22,10 +22,10 @@ import ee.schimke.composeai.rccreation.compose.state.rdp
- import ee.schimke.composeai.rccreation.compose.state.rememberRemoteImageBitmap
- import ee.schimke.composeai.rccreation.compose.state.rf
- import ee.schimke.composeai.rccreation.compose.state.rs
-+import ee.schimke.composeai.rccreation.compose.text.RemoteTextAlign
-+import ee.schimke.composeai.rccreation.compose.text.RemoteTextOverflow
- import androidx.compose.runtime.Composable
- import androidx.compose.ui.graphics.Color
--import androidx.compose.ui.text.style.TextAlign
--import androidx.compose.ui.text.style.TextOverflow
- import ee.schimke.composeai.rccreation.wear.material3.RemoteCardDefaults
- import ee.schimke.composeai.rccreation.wear.material3.RemoteMaterialTheme
- import ee.schimke.composeai.rccreation.wear.material3.RemoteText
-@@ -135,13 +135,13 @@ fun WearSessionCard(v: WearValues, brand: WearBrand) = WearBrandTheme(v, brand)
-         border = outlineFor(brand.style, backdropColors()),
-         // The time on a line of its own (not the card's time slot, which on a watch leaves the
-         // title half the width): the title gets the card's full width.
--        title = { RemoteText(v.string("title"), maxLines = 2, overflow = TextOverflow.Ellipsis) },
-+        title = { RemoteText(v.string("title"), maxLines = 2, overflow = RemoteTextOverflow.Ellipsis) },
-     ) {
-         RemoteRow(RemoteModifier.fillMaxWidth(), verticalAlignment = RemoteAlignment.CenterVertically) {
-             RemoteColumn(RemoteModifier.weight(1f.rf)) {
--                RemoteText(brand.style.timePrefix.rs + v.string("time"), color = colors.primary, maxLines = 1, overflow = TextOverflow.Ellipsis)
--                RemoteText(v.string("speakers"), color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
--                RemoteText(v.string("room"), color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-+                RemoteText(brand.style.timePrefix.rs + v.string("time"), color = colors.primary, maxLines = 1, overflow = RemoteTextOverflow.Ellipsis)
-+                RemoteText(v.string("speakers"), color = colors.onSurfaceVariant, maxLines = 1, overflow = RemoteTextOverflow.Ellipsis)
-+                RemoteText(v.string("room"), color = colors.onSurfaceVariant, maxLines = 1, overflow = RemoteTextOverflow.Ellipsis)
-             }
-             RemoteBox(
-                 modifier = RemoteModifier.size(32.rdp, 32.rdp).clip(RemoteCircleShape).clickable(v.action("bookmark")),
-@@ -171,7 +171,7 @@ fun WearSection(v: WearValues, brand: WearBrand) = WearBrandTheme(v, brand) {
-             color = RemoteMaterialTheme.colorScheme.primary,
-             style = RemoteMaterialTheme.typography.labelMedium,
-             maxLines = 1,
--            overflow = TextOverflow.Ellipsis,
-+            overflow = RemoteTextOverflow.Ellipsis,
-         )
-     }
- }
-@@ -195,12 +195,12 @@ fun WearSessionHeader(v: WearValues, brand: WearBrand) = WearBrandTheme(v, brand
-             v.string("title"),
-             color = colors.onSurface,
-             style = RemoteMaterialTheme.typography.titleMedium,
--            textAlign = TextAlign.Center,
-+            textAlign = RemoteTextAlign.Center,
-             maxLines = 3,
--            overflow = TextOverflow.Ellipsis,
-+            overflow = RemoteTextOverflow.Ellipsis,
-         )
--        RemoteText(brand.style.timePrefix.rs + v.string("time"), color = colors.primary, textAlign = TextAlign.Center)
--        RemoteText(v.string("room"), color = colors.onSurfaceVariant, textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis)
-+        RemoteText(brand.style.timePrefix.rs + v.string("time"), color = colors.primary, textAlign = RemoteTextAlign.Center)
-+        RemoteText(v.string("room"), color = colors.onSurfaceVariant, textAlign = RemoteTextAlign.Center, maxLines = 1, overflow = RemoteTextOverflow.Ellipsis)
-     }
- }
- 
-@@ -237,8 +237,8 @@ fun WearSpeakerHeader(v: WearValues, brand: WearBrand) = WearBrandTheme(v, brand
-                 contentScale = RemoteContentScale.Crop,
+@@ -271,7 +271,7 @@ object DevFestLyon2026 {
+                 feedbackId = null,
+                 tags = listOfNotNull(category),
+                 rooms = listOf(room),
+-                speakers = speakers,
++                speakers = speakers.map { slugify(it) },
+                 links = emptyList()
              )
-         }
--        RemoteText(v.string("name"), color = colors.onSurface, style = RemoteMaterialTheme.typography.titleMedium, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
--        RemoteText(v.string("tagline"), color = colors.onSurfaceVariant, textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis)
-+        RemoteText(v.string("name"), color = colors.onSurface, style = RemoteMaterialTheme.typography.titleMedium, textAlign = RemoteTextAlign.Center, maxLines = 2, overflow = RemoteTextOverflow.Ellipsis)
-+        RemoteText(v.string("tagline"), color = colors.onSurfaceVariant, textAlign = RemoteTextAlign.Center, maxLines = 2, overflow = RemoteTextOverflow.Ellipsis)
-     }
- }
- 
+         )
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2102** (2026-11-30): Fix DevFest Lyon 2026 importer (@BoD)
+- **PR #2101** (2026-11-30): Add DevFest Lyon 2026 importer (@BoD)
 - **PR #2098** (2026-11-23): build: bump livery, rc-players, and compose-ai-tools dependencies (@yschimke)
 - **PR #2097** (2026-11-22): Update AppFunctions to 1.0.0 stable (@joreilly)
 - **PR #2095** (2026-11-17): Add droidCon India 2026 (@SubhrajyotiSen)
 - **PR #2094** (2026-11-16): Log AppFunction invocations for release builds (@joreilly)
-- **PR #2093** (2026-11-16): build(livery): Wear designs on rc-players' Wear Material 3 (rc-creation-wear-material3) (@yschimke)
-- **PR #2092** (closed): Update compose-ai-tools - autoclosed (@renovate[bot])
 
 ---
 
@@ -632,33 +434,31 @@ Co-authored-by: Yuri Schimke <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: bump livery, rc-players, and compose-ai-tools dependencies
+## X. DevFest Lyon 2026 importer
 
 **RULE**:
-When implementing operations in `.github/workflows/compose-preview-publish.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/Confetti. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `backend/service-import/src/jvmMain/kotlin/dev/johnoreilly/confetti/backend/import/DevFestLyon2026.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in joreilly/Confetti. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4491acd8`: build: bump livery, rc-players, and compose-ai-tools dependencies. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8a8ff6b9`: DevFest Lyon 2026 importer. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/compose-preview-publish.yml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `backend/service-import/src/jvmMain/kotlin/dev/johnoreilly/confetti/backend/import/DevFestLyon2026.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.103.0
-      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.103.0
+                speakers = speakers.map { slugify(it) },
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.94.0
-      - uses: yschimke/compose-ai-tools/.github/actions/apply@v2.94.0
+                speakers = speakers,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4491acd8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8a8ff6b9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

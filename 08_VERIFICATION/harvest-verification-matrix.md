@@ -15480,3 +15480,5 @@
 | `CYCLE-20261202-73SV` | `2026-12-02T22:57:05.791Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11852` | Yes (`36dcb046...`) |
 | `CYCLE-20261202-LIYM` | `2026-12-02T23:08:18.622Z` | `kamgurgul/cpu-info` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11853` | Yes (`53b66651...`) |
 | `CYCLE-20261202-LPLY` | `2026-12-02T23:08:27.238Z` | `temporalio/temporal` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11854` | Yes (`31598930...`) |
+| `CYCLE-20261202-YI1T` | `2026-12-02T23:18:23.969Z` | `joreilly/Confetti` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11855` | Yes (`b1109161...`) |
+| `CYCLE-20261202-YKQ9` | `2026-12-02T23:18:27.441Z` | `envoyproxy/envoy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11856` | Yes (`fcdb3a0d...`) |

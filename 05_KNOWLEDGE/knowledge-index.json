@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T23:08:35.780Z",
+  "last_updated": "2026-12-02T23:18:35.400Z",
   "total_verified_learnings": 9193,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29298,
+  "total_items": 29303,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -216553,8 +216553,8 @@
       "slug": "envoyproxy-envoy",
       "platform": "github",
       "source_url": "https://github.com/envoyproxy/envoy",
-      "source_version": "2dfd2a37",
-      "content_hash": "cac91749d5c8c122d3278073ab757e728391dbf0377c6a4ee8a1287d1b39fb6d",
+      "source_version": "f36e4cea",
+      "content_hash": "fcdb3a0d9c15ae0582e64d6fd5a5fa108d810517c0d4c857d25cd9561388b5f2",
       "dossier_path": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md",
       "promoted_rules": [
@@ -216642,6 +216642,11 @@
           "number": 11692,
           "title": "mobile/test: Fix a flake of ClientIntegrationTest in teardown",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11856,
+          "title": "fix ConnectivityGrid empty host on synchronous pool failure",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216649,7 +216654,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-02T03:53:05.891Z",
+      "verified_at": "2026-12-02T23:18:27.094Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216691,10 +216696,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-envoyproxy-envoy-technical-construction-intelligence-envoyproxy-envoy-core-invar.md",
       "title": "Technical Construction Intelligence: envoyproxy/envoy Core Invariants",
       "repository": "envoyproxy/envoy",
-      "source_version": "2dfd2a37",
-      "content_hash": "f5ab974ff413ae3053a82396661f267c2ed206e434758191fad24306d1c86c8e",
+      "source_version": "f36e4cea",
+      "content_hash": "bf1d4b826985c8ddafc4723e9bc50fa2b2d413935d354435a4d676b6c1bbe93d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T03:53:06.648Z"
+      "persisted_at": "2026-12-02T23:18:28.042Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy",
@@ -216703,10 +216708,10 @@
       "relative_path": "08_VERIFICATION/envoyproxy-envoy-verification-protocol-empirical-defect-shield-for-envoyproxy-en.md",
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy/envoy",
       "repository": "envoyproxy/envoy",
-      "source_version": "2dfd2a37",
-      "content_hash": "b293e7856fc9032b880f786f6ed844948d7a529a1bed3d7c8c621b7aac5e42be",
+      "source_version": "f36e4cea",
+      "content_hash": "fca88221904c71b04ace54f1eba4ad7a5c12feac076d4b4dbf5455ec89d71400",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:53:06.863Z"
+      "persisted_at": "2026-12-02T23:18:28.323Z"
     },
     "learn-github-aleo-labs-protocol-snarkos": {
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
@@ -217112,9 +217117,9 @@
       "title": "Technical Construction Intelligence: envoyproxy-envoy-learnings Core Invariants",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c03024c23442dbd8f971c9f12e2ef83b8ca6f008f5a1923d8d0439fc32b5aff",
+      "content_hash": "f2c5147390f031f81cc5598b7a940291a50496be94e8bad048f6563221ca5dcf",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T03:53:16.133Z"
+      "persisted_at": "2026-12-02T23:18:33.317Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-envoyproxy-envoy-learnings",
@@ -217124,9 +217129,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for envoyproxy-envoy-learnings",
       "repository": "envoyproxy-envoy-learnings",
       "source_version": "HEAD",
-      "content_hash": "90a382c5d70e2fcc4308ee1e00a241c2cc90ff99020f52df4ea69b543737defe",
+      "content_hash": "f5780fb8b25a9bb7a7e8751ef321b7d3a21944bc9139cadb99713b5356aa11e8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T03:53:16.360Z"
+      "persisted_at": "2026-12-02T23:18:33.595Z"
     },
     "learn-huggingface-google-bert-bert-base-uncased": {
       "learning_id": "learn-huggingface-google-bert-bert-base-uncased",
@@ -242281,9 +242286,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "3fd03c11d2ad64739d5095fe431b12abbed650c3c2e7b546e5f8d289f6b27186",
+      "content_hash": "6bb10596ec3320016a68e663bafe0a638c5629c4957e2c02917597694b911b77",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T21:40:28.820Z"
+      "persisted_at": "2026-12-02T23:18:35.400Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -263995,8 +264000,8 @@
       "slug": "joreilly-confetti",
       "platform": "github",
       "source_url": "https://github.com/joreilly/Confetti",
-      "source_version": "4491acd8",
-      "content_hash": "37cdb031ae10024ce7d6cbee85dc6c3b5c74405b178a16c843f05ff0072e254b",
+      "source_version": "8a8ff6b9",
+      "content_hash": "b11091615d577bfd114dd405733273ca17095dc1dff3e9bf21d17508f2fd1dbe",
       "dossier_path": "07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/joreilly-confetti-learnings.md",
       "promoted_rules": [
@@ -264014,6 +264019,11 @@
           "number": 10052,
           "title": "bump livery, rc-players, and compose-ai-tools dependencies",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11855,
+          "title": "DevFest Lyon 2026 importer",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -264021,7 +264031,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-23T14:38:08.454Z",
+      "verified_at": "2026-12-02T23:18:23.611Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -264075,10 +264085,10 @@
       "relative_path": "08_VERIFICATION/joreilly-confetti-verification-protocol-empirical-defect-shield-for-joreilly-con.md",
       "title": "Verification Protocol: Empirical Defect Shield for joreilly/Confetti",
       "repository": "joreilly/Confetti",
-      "source_version": "4491acd8",
-      "content_hash": "2b1bcd4c460fc261e2e23024dae146bce6b31f99369006ae9805bf6a3311ebee",
+      "source_version": "8a8ff6b9",
+      "content_hash": "36bfcd80be88d682ba230a0dc8e9df8e2c3b236c45d5cefd78515facbee49d2a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T14:38:09.445Z"
+      "persisted_at": "2026-12-02T23:18:24.888Z"
     },
     "rule-8720": {
       "learning_id": "rule-8720",
@@ -264138,9 +264148,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for joreilly-confetti-learnings",
       "repository": "joreilly-confetti-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3881b8334a29a69fd0e8aa99e2f413989ad1924df48cfbdbf9e8b5f9e438d69",
+      "content_hash": "93be663712a260b121115cbb8045ecf995a9487b8cf449390b154f7144284955",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T14:38:23.221Z"
+      "persisted_at": "2026-12-02T23:18:32.316Z"
     },
     "candidate_directive-listpack-update-size-before-shrinking-allocation": {
       "item_id": "candidate_directive-listpack-update-size-before-shrinking-allocation",
@@ -313538,10 +313548,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-joreilly-confetti-architecture-intelligence-joreilly-confetti-core-invariants.md",
       "title": "Architecture Intelligence: joreilly/Confetti Core Invariants",
       "repository": "joreilly/Confetti",
-      "source_version": "4491acd8",
-      "content_hash": "31858dfa5153f4537a95a0eecaedd93d9924718d9ebf12751c2312f10f1ddaac",
+      "source_version": "8a8ff6b9",
+      "content_hash": "17e28f024e8a1bc78749f7bf0a55f957cfceae496286210c9cd34cc3066ad090",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T14:38:09.225Z"
+      "persisted_at": "2026-12-02T23:18:24.640Z"
     },
     "rule-9557": {
       "learning_id": "rule-9557",
@@ -313639,9 +313649,9 @@
       "title": "Architecture Intelligence: joreilly-confetti-learnings Core Invariants",
       "repository": "joreilly-confetti-learnings",
       "source_version": "HEAD",
-      "content_hash": "2d7c2cb995e0ebc1618acc4c49e6db7b8114a836e4b39d5fbf1d4a0c50c055a6",
+      "content_hash": "48d86c5e5408c5def7b82bdce8b841b74c88b98899210c1564271c141c621f1e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T14:38:22.994Z"
+      "persisted_at": "2026-12-02T23:18:32.069Z"
     },
     "candidate_directive-ui-fix-function-signatures-in-the-codemirror-promql-lint-table": {
       "item_id": "candidate_directive-ui-fix-function-signatures-in-the-codemirror-promql-lint-table",
@@ -404965,6 +404975,70 @@
       "content_hash": "c74cee9f099aec8a80e157d7a42679992831ef71cf1c9dfcbe564d8d19d2a934",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T23:08:33.590Z"
+    },
+    "rule-11855": {
+      "learning_id": "rule-11855",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11855,
+      "title": "DevFest Lyon 2026 importer",
+      "source_url": "https://github.com/joreilly/Confetti",
+      "source_version": "8a8ff6b9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T23:18:23.611Z"
+    },
+    "candidate_directive-devfest-lyon-2026-importer": {
+      "item_id": "candidate_directive-devfest-lyon-2026-importer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YO20-devfest-lyon-2026-importer.md",
+      "title": "DevFest Lyon 2026 importer",
+      "repository": "joreilly-confetti-learnings",
+      "source_version": "HEAD",
+      "content_hash": "51df90b6c76e83831d6c0b881ce213c4c592b03a2deb890b90fb39af5d40a0de",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-02T23:18:31.753Z"
+    },
+    "rule-11856": {
+      "learning_id": "rule-11856",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11856,
+      "title": "fix ConnectivityGrid empty host on synchronous pool failure",
+      "source_url": "https://github.com/envoyproxy/envoy",
+      "source_version": "f36e4cea",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T23:18:27.094Z"
+    },
+    "candidate_directive-fix-connectivitygrid-empty-host-on-synchronous-pool-failure": {
+      "item_id": "candidate_directive-fix-connectivitygrid-empty-host-on-synchronous-pool-failure",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YKZI-fix-connectivitygrid-empty-host-on-synchronous-pool-failure.md",
+      "title": "fix ConnectivityGrid empty host on synchronous pool failure",
+      "repository": "envoyproxy/envoy",
+      "source_version": "f36e4cea",
+      "content_hash": "8518a331dcac3f6d11bf30080b08cfe9b191996cc1a3fb2bc8ed528849f5ac5a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T23:18:27.781Z"
+    },
+    "candidate_directive-http-fix-connectivitygrid-empty-host-on-synchronous-pool-failure": {
+      "item_id": "candidate_directive-http-fix-connectivitygrid-empty-host-on-synchronous-pool-failure",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-YP19-http-fix-connectivitygrid-empty-host-on-synchronous-pool-failure.md",
+      "title": "http: fix ConnectivityGrid empty host on synchronous pool failure",
+      "repository": "envoyproxy-envoy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "727cbb0ace295297eeb2e00ccce631fe8ee8741464fa22be90b3bc1a9ac1bf1c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T23:18:33.026Z"
     }
   },
   "ai-builder-brain": {

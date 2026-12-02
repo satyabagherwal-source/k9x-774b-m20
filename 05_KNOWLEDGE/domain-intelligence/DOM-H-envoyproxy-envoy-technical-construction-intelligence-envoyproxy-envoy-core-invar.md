@@ -4,24 +4,24 @@
 {
   "source_repository": "envoyproxy/envoy",
   "source_url": "https://github.com/envoyproxy/envoy",
-  "source_version": "2dfd2a37",
+  "source_version": "f36e4cea",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-02T03:53:06.427Z",
+  "timestamp": "2026-12-02T23:18:27.774Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-envoyproxy-envoy",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `2dfd2a37`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T03:53:06.427Z`  
+> **Provenance**: Harvested from [envoyproxy/envoy](https://github.com/envoyproxy/envoy) (Revision: `f36e4cea`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-02T23:18:27.774Z`  
 > **Learning ID**: `learn-github-envoyproxy-envoy`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from envoyproxy/envoy:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/envoyproxy-envoy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/envoyproxy/envoy](https://github.com/envoyproxy/envoy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-02T03:53:04.870Z  
+> **Harvest Timestamp**: 2026-12-02T23:18:26.012Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Cloud-native high-performance edge/middle/service proxy
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: Cargo.toml, go.mod, README.md
-- **Stars / Engagement**: 29334 stars
+- **Stars / Engagement**: 29342 stars
 
 ---
 
@@ -1059,373 +1059,692 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fc354ae8` (2026-12-01)
-**Commit Message**: mobile/test: Fix a flake of ClientIntegrationTest in teardown (#49746)
+### Incident Patch 1: `5545187a` (2026-12-02)
+**Commit Message**: http: fix ConnectivityGrid empty host on synchronous pool failure (#49468)
 
-Commit Message: mobile/test: Fix a flake of ClientIntegrationTest in
-teardown
+Fix `ConnectivityGrid::newStream()` and missing host attribution in
+`ConnPoolImplBase::newStreamImpl()` when an initial HTTP/3 connection
+attempt fails synchronously (spotted by @paul-r-gall during review of
+#49157).
 
-A callback that is posted to the thread of a fake upstream connection
-(eg `encodeResetStream()`) is counted as pending until it has run. With
-HTTP/1 the reset closes the connection from the callback, so the test
-thread can see the disconnect, and destroy the connection, before the
-callback has completed: `~FakeConnectionBase()` then asserts that
-`pending_cbs_ == 0`.
+When an initial pool attempt in `ConnectivityGrid::newStream()` fails
+inline under the `newStream()` call stack (for example,
+`Http3ConnPoolImpl` returning
+`ConnectionResult::FailedToCreateConnection` when SDS TLS secrets are
+not yet loaded), `WrapperCallbacks::onConnectionAttemptFailed()` can
+start an asynchronous failover attempt on the Happy Eyeballs alternate
+HTTP/3 pool or the HTTP/2 TCP pool and return without notifying the
+caller. Previously, `ConnectivityGrid::newStream()` checked
+`StreamCreationResult::ImmediateResult` from the single pool and
+returned `nullptr` to the caller while `WrapperCallbacks` remained alive
+waiting on the failover attempt. If the downstream stream reset or timed
+out before that failover attempt completed, the caller had no
+`Cancellable*` handle to cancel `WrapperCallbacks`, leaving
+`inner_callbacks_` as a dangling pointer when the failover attempt later
+comple
 
-Wait for the posted callbacks (`waitForNoPost()`) after the disconnect
-and before the connection is destroyed, as
-`HttpIntegrationTest::cleanupUpstreamAndDownstream()` does.
-
-Fixes #49464
-
-Additional Description:
-
-`FakeConnectionBase::close()` returns without doing anything when the
-connection is already disconnected. When it is still connected the close
-is run on the thread of the connection, after the callbacks that were
-posted before it, so the failure needs the callback to have closed the
-connection, and not yet completed, when the test thread gets to
-`TearDown()`.
-
-Reproduced with the deflake workflow for the mobile workspace (#49744):
-1 failure in 1000 runs of `*Re
-
-**File**: `mobile/test/common/integration/client_integration_test.cc` (modified, +6/-0)
+**File**: `source/common/conn_pool/conn_pool_base.cc` (modified, +3/-2)
 ```diff
-@@ -187,6 +187,10 @@ class ClientIntegrationTest : public BaseClientIntegrationTest,
-     if (upstream_connection_) {
-       ASSERT_TRUE(upstream_connection_->close());
-       ASSERT_TRUE(upstream_connection_->waitForDisconnect());
-+      // A callback that was posted to the thread of the connection (eg `encodeResetStream()`)
-+      // can still be running when the disconnect that it caused is seen here. Wait for it to
-+      // complete before the connection is destroyed.
-+      ASSERT_TRUE(upstream_connection_->waitForNoPost());
-       upstream_connection_.reset();
-     }
-     BaseClientIntegrationTest::TearDown();
-@@ -1427,6 +1431,7 @@ TEST_P(ClientIntegrationTest, CancelDuringResponse) {
-   if (getCodecType() == Http::CodecType::HTTP3) {
-     ASSERT_TRUE(upstream_connection_->close());
-     ASSERT_TRUE(upstream_connection_->waitForDisconnect());
-+    ASSERT_TRUE(upstream_connection_->waitForNoPost());
-     upstream_connection_.reset();
-     ASSERT_TRUE(
-         waitForCounter("http3.upstream.tx.quic_connection_close_error_code_QUIC_NO_ERROR", Ge(1)));
-@@ -1896,6 +1901,7 @@ TEST_P(ClientIntegrationTest, HttpsWithEarlyData) {
-   // Close connection to force reconnect and use session ticket
-   ASSERT_TRUE(upstream_connection_->close());
-   ASSERT_TRUE(upstream_connection_->waitForDisconnect());
-+  ASSERT_TRUE(upstream_connection_->waitForNoPost());
-   upstream_connection_.reset();
-   ASSERT_TRUE(waitForCounter("cluster.base.upstream_cx_destroy", Ge(old_upstream_cx_destroy + 1)));
- 
+@@ -448,10 +448,11 @@ ConnectionPool::Cancellable* ConnPoolImplBase::newStreamImpl(AttachContext& cont
+                  result == ConnectionResult::LoadShed),
+             fmt::format("Failed to create expected connection: {}", *this));
+   if (result == ConnectionResult::FailedToCreateConnection) {
+-    // This currently only happens for HTTP/3 if secrets aren't yet loaded.
++    // This can happen when instantiateActiveClient() returns nullptr (e.g. HTTP/3 secrets aren't
++    // yet loaded, or createConnection() fails such as on network namespace bind failures).
+     // Trigger connection failure.
+     pending->cancel(Envoy::ConnectionPool::CancelPolicy::CloseExcess);
+-    onPoolFailure(nullptr, absl::string_view(),
++    onPoolFailure(host_, absl::string_view(),
+                   ConnectionPool::PoolFailureReason::LocalConnectionFailure, context);
+     return nullptr;
+   } else if (result == ConnectionResult::LoadShed) {
 ```
 
----
-
-### Incident Patch 2: `685d26a9` (2026-12-01)
-**Commit Message**: xds: Fix a crash on shutdown with xDS failover (#49741)
-
-`GrpcMuxFailover` established the stream to the failover source from the
-callback of the primary stream that observes its second consecutive
-failure.
-
-When Envoy is shut down with a stream to the primary open, after a
-failure of the primary and before the primary responded, the stream is
-closed as the connection pools of the thread local cluster manager are
-destroyed. That is the second failure, and establishing the failover
-stream (`AsyncStreamImpl::initialize()`) then looks up the thread local
-cluster while it is being destroyed, and crashes.
-
-The failover stream is now established from a timer, as the other
-reconnections are, and not from the callback.
-
-Found while reproducing a flake of `xds_failover_integration_test`
-(#49740), where one run in ~3000 segfaulted in
-`InitialResourceVersionsSentAfterAdsReplacementAndFailure` with
-`EnvoyGrpc`, which ends in this state and races the shutdown of the
-server with the close of its connection:
-
-```
-#1: Envoy::Grpc::AsyncStreamImpl::initialize()
-#2: Envoy::Grpc::AsyncClientImpl::startRaw()
-#4: Envoy::Config::GrpcStream<>::establishNewStream()
-#5: Envoy::Config::GrpcStream<>::onRemot
-
-**File**: `changelogs/current/bug_fixes/xds__failover-crash-on-shutdown.rst` (added, +4/-0)
+**File**: `source/common/http/conn_pool_grid.cc` (modified, +26/-26)
 ```diff
-@@ -0,0 +1,4 @@
-+Fixed a crash on shutdown when xDS failover is configured, and Envoy is shut down with a stream to the
-+primary xDS source open, after a failure to connect to the primary and before the primary responded. The
-+stream to the failover source is no longer established from the callback that observes the failure of
-+the stream to the primary.
-```
-
-**File**: `source/extensions/config_subscription/grpc/grpc_mux_failover.h` (modified, +18/-1)
-```diff
-@@ -77,6 +77,7 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
-                       "experimental and may be modified in future Envoy versions!");
-       // Only create the retry timer if failover is supported.
-       complete_retry_timer_ = dispatcher.createTimer([this]() -> void { retryConnections(); });
-+      failover_connect_timer_ = dispatcher.createTimer([this]() -> void { connectToFailover(); });
-       failover_callbacks_ = std::make_unique<FailoverGrpcStreamCallbacks>(*this);
-       GrpcStreamCreator& failover_stream_creator_ref = failover_stream_creator.value();
-       failover_grpc_stream_ = std::move(failover_stream_creator_ref(failover_callbacks_.get()));
-@@ -93,6 +94,7 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
-     // is already established or in the process of being established.
-     if (complete_retry_timer_) {
-       complete_retry_timer_->disableTimer();
-+      failover_connect_timer_->disableTimer();
-     }
-     // If already connected to one of the source, return.
-     if (connection_state_ == ConnectionState::ConnectedToPrimary ||
-@@ -205,6 +207,12 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
-     primary_grpc_stream_->establishNewStream();
+@@ -68,8 +68,7 @@ ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::~ConnectionAttem
    }
- 
-+  // Connects to the failover, after the primary failed to establish a connection.
-+  void connectToFailover() {
-+    ASSERT(connection_state_ == ConnectionState::ConnectingToFailover);
-+    failover_grpc_stream_->establishNewStream();
-+  }
-+
- private:
-   friend class GrpcMuxFailoverTest;
- 
-@@ -248,7 +256,10 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
-             parent_.grpc_mux_callbacks_.onEstablishmentFailure(parent_.previously_connected_to_ ==
-                                                                ConnectedTo::Failover);
-             parent_.connection_state_ = ConnectionState::ConnectingToFailover;
--            parent_.failover_grpc_stream_->establishNewStream();
-+            // The failover stream is established from a timer, and not from this callback of
-+            // the primary stream: the primary stream can be closed where a stream cannot be
-+            // created, e.g. when its connection is closed as the server shuts down.
-+            parent_.failover_connect_timer_->enableTimer(std::chrono::milliseconds(0));
-             return;
-           }
-         }
-@@ -408,6 +419,7 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
-       primary_grpc_stream_->closeStream();
-     } else if (connectingToOrConnectedToFailover()) {
-       ENVOY_LOG_MISC(debug, "Intentionally closing the failover gRPC stream");
-+      failover_connect_timer_->disableTimer();
-       failover_grpc_stream_->closeStream();
-     }
-   }
-@@ -429,6 +441,11 @@ class GrpcMuxFailover : public GrpcStreamInterface<RequestType, ResponseType>,
-   // initialized when failover is supported.
-   Event::TimerPtr complete_retry_timer_{nullptr};
- 
-+  // A timer that is used to connect to the failover after the primary failed,
-+  // so that it is not done from a callback of the primary stream. Only
-+  // initialized when failover is supported.
-+  Event::TimerPtr failover_connect_timer_{nullptr};
-+
-   enum class ConnectionState {
-     None,
-     ConnectingToPrimary,
-```
-
-**File**: `test/extensions/config_subscription/grpc/grpc_mux_failover_test.cc` (modified, +90/-10)
-```diff
-@@ -145,15 +145,20 @@ class GrpcMuxFailoverTest : public testing::Test {
- 
-   GrpcMuxFailoverTest()
-       // The GrpcMuxFailover test uses a the GrpcMuxFailover with mocked GrpcStream objects.
--      : timer_(new Event::MockTimer()),
-+      : timer_(new Event::MockTimer()), failover_connect_timer_(new Event::MockTimer()),
-         primary_stream_owner_(std::make_unique<MockGrpcStream<RequestType, ResponseType>>()),
-         failover_stream_owner_(std::make_unique<MockGrpcStream<RequestType, ResponseType>>()),
-         primary_stream_(*primary_stream_owner_), failover_stream_(*failover_stream_owner_) {
--    // Overwrite the timer and keep the callback to emulate its invocations later.
--    EXPECT_CALL(dispatcher_, createTimer_(_)).WillOnce([this](Event::TimerCb timer_cb) {
--      timer_cb_ = timer_cb;
--      return timer_;
--    });
-+    // Overwrite the timers and keep the callbacks to emulate their invocations later.
-+    EXPECT_CALL(dispatcher_, createTimer_(_))
-+        .WillOnce([this](Event::TimerCb timer_cb) {
-+          timer_cb_ = timer_cb;
-+          return timer_;
-+        })
-+        .WillOnce([this](Event::TimerCb timer_cb) {
-+          failover_connect_timer_cb_ = timer_cb;
-+          return failover_connect_timer_;
-+        });
-     grpc_mux_failover_ = std::make_unique<GrpcMuxFailover<RequestType, ResponseType>>(
-         /*primary_stream_creator=*/
-         [this](GrpcStreamCallbacks<ResponseType>* callbacks)
-@@ -170,6 +175,20 @@ class GrpcMuxFailoverTest : public testing::Test {
-         /*grpc_mux_callbacks=*/grpc_mux_callbacks_,
-         /*dispatcher=*/dispatcher_);
-     EXPECT_CALL(*timer_, disableTimer()).Times(testing::AnyNumber());
-+    EXPECT_CALL(*failover_connect_timer_, disableTimer()).Times(testing::AnyNumber());
-+  }
-+
-+  // Expects that the failover stream is not established from a callback of the primary stream,
-+  // but that the timer that establishes it is enabled.
-+  void expectFailoverConnectTimerEnabled() {
-+    EXPECT_CALL(failover_stream_, establishNewStream()).Times(0);
-+    EXPECT_CALL(*failover_connect_timer_, enableTimer(std::chrono::milliseconds(0), _));
-+  }
-+
-+  // Emulates the expiration of the timer, that should establish the failover stream.
-+  void connectToFailoverOnTimer() {
-+    EXPECT_CALL(failover_stream_, establishNewStream());
-+    failover_connect_timer_cb_();
-   }
- 
-   // Get to a connecting to primary state.
-@@ -216,8 +235,9 @@ class GrpcMuxFailoverTest : public testing::Test {
-     EXPECT_CALL(primary_stream_, closeStream());
-     EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(false));
-     EXPECT_CALL(primary_stream_, establishNewStream()).Times(0);
--    EXPECT_CALL(failover_stream_, establishNewStream());
-+    expectFailoverConnectTimerEnabled();
-     primary_callbacks_->onEstablishmentFailure(false);
-+    connectToFailoverOnTimer();
-   }
- 
-   // Successfully connect to the failover source.
-@@ -248,6 +268,8 @@ class GrpcMuxFailoverTest : public testing::Test {
-   NiceMock<Event::MockDispatcher> dispatcher_;
-   Event::MockTimer* timer_;
-   Event::TimerCb timer_cb_;
-+  Event::MockTimer* failover_connect_timer_;
-+  Event::TimerCb failover_connect_timer_cb_;
- 
-   std::unique_ptr<MockGrpcStream<RequestType, ResponseType>> primary_stream_owner_;
-   std::unique_ptr<MockGrpcStream<RequestType, ResponseType>> failover_stream_owner_;
-@@ -343,8 +365,9 @@ TEST_F(GrpcMuxFailoverTest, AttemptFailoverAfterPrimaryTwoFailures) {
-   EXPECT_CALL(primary_stream_, closeStream());
-   EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(false));
-   EXPECT_CALL(primary_stream_, establishNewStream()).Times(0);
--  EXPECT_CALL(failover_stream_, establishNewStream());
-+  expectFailoverConnectTimerEnabled();
-   primary_callbacks_->onEstablishmentFailure(false);
-+  connectToFailoverOnTimer();
  }
  
- // Validate that starting from the second failure to reach the primary,
-@@ -365,8 +388,9 @@ TEST_F(GrpcMuxFailoverTest, AlternatingBetweenFailoverAndPrimary) {
-       EXPECT_CALL(primary_stream_, closeStream());
-       EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(false));
-       EXPECT_CALL(primary_stream_, establishNewStream()).Times(0);
--      EXPECT_CALL(failover_stream_, establishNewStream());
-+      expectFailoverConnectTimerEnabled();
-       primary_callbacks_->onEstablishmentFailure(false);
-+      connectToFailoverOnTimer();
-     } else {
-       // Emulate a failover source failure that will result in an attempt to
-       // connect to the primary. It should close the failover stream, and
-@@ -439,8 +463,9 @@ TEST_F(GrpcMuxFailoverTest, AlternatingPrimaryAndFailoverAttemptsAfterFailoverAv
-       // failover.
-       EXPECT_CALL(grpc_mux_callbacks_, onEstablishmentFailure(true));
-       EXPECT_CALL(primary_stream_, establishNewStream()).Times(0);
--      EXPECT_CALL(failover_stream_, establishNewStream());
-+      expectFailoverConnectTimerEnabled();
-       primary_callbacks_->onEstablishmentFailure(true);
-+      connectToFailoverOnTimer();
+-ConnectivityGrid::StreamCreationResult
+-ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::newStream() {
++void ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::newStream() {
+   ASSERT(!parent_.grid_.isPoolHttp3(pool()) || parent_.stream_options_.can_use_http3_);
+   Http::ResponseDecoder& decoder = parent_.decoder_;
+   if (parent_.decoder_handle_ != nullptr) {
+@@ -81,16 +80,15 @@ ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::newStream() {
+       RELEASE_ASSERT(!Runtime::runtimeFeatureEnabled(
+                          "envoy.reloadable_features.abort_when_accessing_dead_decoder"),
+                      error_msg);
+-      return StreamCreationResult::ImmediateResult;
++      return;
      }
    }
  
-@
-```
-
-**File**: `test/extensions/config_subscription/grpc/xds_failover_integration_test.cc` (modified, +28/-0)
-```diff
-@@ -369,6 +369,34 @@ TEST_P(XdsFailoverAdsIntegrationTest, StartupPrimaryNotResponding) {
-   validateAllXdsResponsesAndDataplaneRequest(failover_xds_stream_.get());
+   auto* cancellable = pool().newStream(decoder, *this, parent_.stream_options_);
+   if (cancellable == nullptr) {
+-    return StreamCreationResult::ImmediateResult;
++    return;
+   }
+   cancellable_ = cancellable;
+-  return StreamCreationResult::StreamCreationPending;
  }
  
-+// Validates that Envoy can be shut down while a stream to the primary is open, after a failure
-+// of the primary and before the primary responded. The stream is closed as the server shuts
-+// down, which is the second consecutive failure of the primary, and at that point a stream to
-+// the failover cannot be established.
-+TEST_P(XdsFailoverAdsIntegrationTest, ShutdownWithPrimaryStreamAfterPrimaryFailure) {
-+  // With EnvoyGrpc a stream is established using the thread local cluster, which is being
-+  // destroyed when the stream is closed.
-+  SKIP_IF_GRPC_CLIENT(Grpc::ClientType::GoogleGrpc);
+ void ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::onPoolFailure(
+@@ -100,14 +98,13 @@ void ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::onPoolFailu
+   parent_.onConnectionAttemptFailed(this, reason, transport_failure_reason, host);
+ }
+ 
+-ConnectivityGrid::StreamCreationResult
+-ConnectivityGrid::WrapperCallbacks::attemptSecondHttp3Connection() {
++void ConnectivityGrid::WrapperCallbacks::attemptSecondHttp3Connection() {
+   has_tried_http3_alternate_address_ = true;
+   auto attempt =
+       std::make_unique<ConnectionAttemptCallbacks>(*this, *grid_.getOrCreateHttp3AlternativePool());
+   LinkedList::moveIntoList(std::move(attempt), connection_attempts_);
+   // Kick off a new stream attempt.
+-  return connection_attempts_.front()->newStream();
++  connection_attempts_.front()->newStream();
+ }
+ 
+ bool ConnectivityGrid::WrapperCallbacks::shouldAttemptSecondHttp3Connection() {
+@@ -139,7 +136,7 @@ void ConnectivityGrid::WrapperCallbacks::onConnectionAttemptFailed(
+     return;
+   }
+   ENVOY_LOG(trace, "{} pool failed to create connection to host '{}'.",
+-            describePool(attempt->pool()), host->hostname());
++            describePool(attempt->pool()), host != nullptr ? host->hostname() : "unknown");
+   grid_.dispatcher_.deferredDelete(attempt->removeFromList(connection_attempts_));
+ 
+   if (grid_.isPoolHttp3(attempt->pool())) {
+@@ -166,8 +163,8 @@ void ConnectivityGrid::WrapperCallbacks::onConnectionAttemptFailed(
+     return;
+   }
+ 
+-  // If the next connection attempt does not immediately fail, let it proceed.
+-  if (tryAnotherConnection().has_value()) {
++  // If there is another pool to try, let that attempt proceed and handle completion/failure.
++  if (tryAnotherConnection()) {
+     return;
+   }
+ 
+@@ -208,8 +205,7 @@ void ConnectivityGrid::WrapperCallbacks::deleteThis() {
+   grid_.dispatcher_.deferredDelete(removeFromList(grid_.wrapped_callbacks_));
+ }
+ 
+-ConnectivityGrid::StreamCreationResult
+-ConnectivityGrid::WrapperCallbacks::newStream(ConnectionPool::Instance& pool) {
++void ConnectivityGrid::WrapperCallbacks::newStream(ConnectionPool::Instance& pool) {
+   ENVOY_LOG(trace, "{} pool attempting to create a new stream to host '{}'.", describePool(pool),
+             grid_.origin_.hostname_);
+   if (Runtime::runtimeFeatureEnabled(
+@@ -223,7 +219,7 @@ ConnectivityGrid::WrapperCallbacks::newStream(ConnectionPool::Instance& pool) {
+     next_attempt_timer_->enableTimer(grid_.next_attempt_duration_);
+   }
+   // Note that in the case of immediate attempt/failure, newStream will delete this.
+-  return connection_attempts_.front()->newStream();
++  connection_attempts_.front()->newStream();
+ }
+ 
+ void ConnectivityGrid::WrapperCallbacks::onConnectionAttemptReady(
+@@ -274,7 +270,9 @@ void ConnectivityGrid::WrapperCallbacks::ConnectionAttemptCallbacks::cancel(
+     Envoy::ConnectionPool::CancelPolicy cancel_policy) {
+   auto cancellable = cancellable_;
+   cancellable_ = nullptr; // Prevent repeated cancellations.
+-  cancellable->cancel(cancel_policy);
++  if (cancellable != nullptr) {
++    cancellable->cancel(cancel_policy);
++  }
+ }
+ 
+ void ConnectivityGrid::WrapperCallbacks::cancel(Envoy::ConnectionPool::CancelPolicy cancel_policy) {
+@@ -301,21 +299,21 @@ void ConnectivityGrid::WrapperCallbacks::onNextAttemptTimer() {
+     attemptSecondHttp3Connection();
+   }
+ }
+-std::optional<ConnectivityGrid::StreamCreationResult>
+-ConnectivityGrid::WrapperCallbacks::tryAnotherConnection() {
++bool ConnectivityGrid::WrapperCallbacks::tryAnotherConnection() {
+   if (grid_.destroying_) {
+-    return {};
++    return false;
+   }
+   if (has_attempted_http2_) {
+-    // If there are no other pools to try, return an empty optional.
+-    return {};
++    // If there are no other pools to try, return false.
++    return false;
+   }
+   // Create a new connection attempt for the next pool. If we 
+```
+
+**File**: `source/common/http/conn_pool_grid.h` (modified, +6/-11)
+```diff
+@@ -38,11 +38,6 @@ class ConnectivityGrid : public ConnectionPool::Instance,
+     std::vector<Http::Protocol> protocols_;
+   };
+ 
+-  enum class StreamCreationResult {
+-    ImmediateResult,
+-    StreamCreationPending,
+-  };
+-
+   // This is a class which wraps a caller's connection pool callbacks to
+   // auto-retry pools in the case of connection failure.
+   //
+@@ -70,7 +65,7 @@ class ConnectivityGrid : public ConnectionPool::Instance,
+       ~ConnectionAttemptCallbacks() override;
+       void deleteIsPending() override {}
+ 
+-      StreamCreationResult newStream();
++      void newStream();
+ 
+       // ConnectionPool::Callbacks
+       void onPoolFailure(ConnectionPool::PoolFailureReason reason,
+@@ -98,12 +93,12 @@ class ConnectivityGrid : public ConnectionPool::Instance,
+     void cancel(Envoy::ConnectionPool::CancelPolicy cancel_policy) override;
+ 
+     // Attempt to create a new stream for pool.
+-    StreamCreationResult newStream(ConnectionPool::Instance& pool);
++    void newStream(ConnectionPool::Instance& pool);
+ 
+     // Called on pool failure or timeout to kick off another connection attempt.
+-    // Returns the StreamCreationResult if there is a failover pool and a
+-    // connection has been attempted, an empty optional otherwise.
+-    std::optional<StreamCreationResult> tryAnotherConnection();
++    // Returns true if there is a failover pool and a connection has been
++    // attempted, false otherwise.
++    bool tryAnotherConnection();
+ 
+     // This timer is registered when an initial HTTP/3 attempt is started.
+     // The timeout for TCP failover and HTTP/3 happy eyeballs are the same, so
+@@ -136,7 +131,7 @@ class ConnectivityGrid : public ConnectionPool::Instance,
+     bool shouldAttemptSecondHttp3Connection();
+     // This kicks off an HTTP/3 happy eyeballs attempt, connecting to the second
+     // address in the host's address list.
+-    ConnectivityGrid::StreamCreationResult attemptSecondHttp3Connection();
++    void attemptSecondHttp3Connection();
+ 
+   private:
+     // Removes this from the owning list, deleting it.
+```
+
+**File**: `test/common/http/conn_pool_grid_test.cc` (modified, +233/-4)
+```diff
+@@ -725,12 +725,20 @@ TEST_F(ConnectivityGridTest, ParallelH3NoTcp) {
+ 
+   // Expect both pools to get a new stream attempt.
+   EXPECT_CALL(*grid_->http3Pool(), newStream).WillOnce(Return(&cancel_));
+-  EXPECT_CALL(*grid_->alternate(), newStream).WillOnce(Return(nullptr));
++  EXPECT_CALL(*grid_->alternate(), newStream)
++      .WillOnce(
++          [&](Http::ResponseDecoder&, ConnectionPool::Callbacks& callbacks,
++              const ConnectionPool::Instance::StreamOptions&) -> ConnectionPool::Cancellable* {
++            callbacks.onPoolReady(encoder_, host_, info_, std::nullopt);
++            return nullptr;
++          });
++  EXPECT_CALL(cancel_, cancel(_));
++  EXPECT_CALL(callbacks_.pool_ready_, ready());
+   EXPECT_CALL(*grid_->http2Pool(), newStream).Times(0);
+ 
+-  grid_->newStream(decoder_, callbacks_,
+-                   {/*can_send_early_data=*/false,
+-                    /*can_use_http3_=*/true});
++  EXPECT_EQ(nullptr, grid_->newStream(decoder_, callbacks_,
++                                      {/*can_send_early_data=*/false,
++                                       /*can_use_http3_=*/true}));
+ }
+ 
+ // Test all three connections in parallel, H3 failing and TCP connecting.
+@@ -1921,6 +1929,227 @@ TEST_F(ConnectivityGridTest, DestroyGridWithActiveH2Attempts) {
+   grid.reset();
+ }
+ 
++TEST_F(ConnectivityGridTest, ImmediateH3FailureWithPendingHappyEyeballsCancelAvoidsUaf) {
++  TestScopedRuntime scoped_runtime;
++  scoped_runtime.mergeValues({{"envoy.reloadable_features.http3_happy_eyeballs", "true"}});
++
 +  initialize();
++  grid_->alternate_immediate_ = false;
++  addHttp3AlternateProtocol();
++  grid_->getOrCreateHttp3Pool();
 +
-+  // Expect a connection to the primary. Reject the connection immediately.
-+  primaryConnectionFailure();
-+  ASSERT_TRUE(xds_connection_->waitForDisconnect());
++  EXPECT_CALL(*grid_->http3Pool(), newStream)
++      .WillOnce(
++          [&](Http::ResponseDecoder&, ConnectionPool::Callbacks& callbacks,
++              const ConnectionPool::Instance::StreamOptions&) -> ConnectionPool::Cancellable* {
++            callbacks.onPoolFailure(ConnectionPool::PoolFailureReason::LocalConnectionFailure,
++                                    "h3 immediate failure", host_);
++            return nullptr;
++          });
 +
-+  // The CDS request fails when the primary disconnects. After that fetch the config
-+  // dump to ensure that the retry timer kicks in.
-+  waitForPrimaryXdsRetryTimer();
++  auto caller_callbacks = std::make_unique<NiceMock<ConnPoolCallbacks>>();
++  EXPECT_CALL(caller_callbacks->pool_failure_, ready()).Times(0);
++  EXPECT_CALL(caller_callbacks->pool_ready_, ready()).Times(0);
 +
-+  // Expect another connection attempt to the primary. The stream is not responded to.
-+  createXdsConnection();
-+  ASSERT_TRUE(xds_connection_->waitForNewStream(*dispatcher_, xds_stream_));
++  ConnectionPool::Cancellable* cancel = grid_->newStream(decoder_, *caller_callbacks,
++                                                         {/*can_send_early_data_=*/false,
++                                                          /*can_use_http3_=*/true});
++  ASSERT_NE(cancel, nullptr);
++  EXPECT_NE(grid_->alternate(), nullptr);
++  EXPECT_EQ(grid_->http2Pool(), nullptr);
 +
-+  // Shut the server down with the stream open.
-+  test_server_.reset();
-+  ASSERT_TRUE(xds_connection_->waitForDisconnect());
-+  xds_connection_.reset();
++  // Downstream resets/cancels while the Happy Eyeballs alternate H3 attempt is still pending,
++  // then destroys caller_callbacks.
++  EXPECT_CALL(cancel_, cancel(Envoy::ConnectionPool::CancelPolicy::Default));
++  cancel->cancel(Envoy::ConnectionPool::CancelPolicy::Default);
++  caller_callbacks.reset();
++  grid_.reset();
 +}
 +
- // Validates that when there's a failover defined, and the primary returns a
- // gRPC failure, then Envoy will use the failover, and will receive a valid config.
- TEST_P(XdsFailoverAdsIntegrationTest, StartupPrimaryGrpcFailure) {
++TEST_F(ConnectivityGridTest, ImmediateH3FailureWithPendingHappyEyeballsSucceedsLater) {
++  TestScopedRuntime scoped_runtime;
++  scoped_runtime.mergeValues({{"envoy.reloadable_features.http3_happy_eyeballs", "true"}});
++
++  initialize();
++  grid_->alternate_immediate_ = false;
++  addHttp3AlternateProtocol();
++  grid_->getOrCreateHttp3Pool();
++
++  EXPECT_CALL(*grid_->http3Pool(), newStream)
++      .WillOnce(
++          [&](Http::ResponseDecoder&, ConnectionPool::Callbacks& callbacks,
++              const ConnectionPool::Instance::StreamOptions&) -> ConnectionPool::Cancellable* {
++            callbacks.onPoolFailure(ConnectionPool::PoolFailureReason::LocalConnectionFailure,
++                                    "h3 immediate failure", host_);
++            return nullptr;
++          });
++
++  ConnectionPool::Cancellable* cancel = grid_->newStream(decoder_, callbacks_,
++                                                         {/*can_send_early_data_=*/false,
++                                                          /*can_use_http3_=*/true});
++  ASSERT_NE(cancel, nullptr);
++  ASSERT_NE(grid_->alternate(), nullptr);
++  ASSERT_EQ(grid_->callbackSize(), 1);
++
++  EXPECT_CALL(callbacks_.pool_ready_, ready());
++  grid_->callbacks(0)->onPoolReady(encoder_, host_, info_, std::nullopt);
++}
++
++TEST_F(ConnectivityGridTest, ImmediateH3FailureWithPendingTcpFallbackCancelAvoidsUaf) {
++  TestScopedRuntime scoped_runtime;
++  scoped_runtime.mergeValues({{"envoy.reloadable_features.http3_happy_eyeballs", "false"}});
++
++  initialize();
++  addHttp3AlternateProtocol();
++  grid_->getOrCreateHttp3Pool();
++
++  EXPECT_CALL(*grid_->http3Pool(), newStream)
++      .WillOnce(
++          [&](Http::ResponseDecoder&, ConnectionPool::Callbacks& callbacks,
++              const ConnectionPool::Instance::StreamOptions&) -> ConnectionPool::Cancellable* {
++            callbacks.onPoolFailure(ConnectionPool::PoolFailureReason::LocalConnectionFailure,
++                               
+```
+
+**File**: `test/common/http/http3/conn_pool_test.cc` (modified, +1/-0)
+```diff
+@@ -221,6 +221,7 @@ TEST_F(Http3ConnPoolImplTest, FailWithSecretsBecomeEmpty) {
+                             {/*can_send_early_data_=*/false,
+                              /*can_use_http3_=*/true}),
+             nullptr);
++  EXPECT_EQ(callbacks.host_, host_);
+ }
+ 
+ void Http3ConnPoolImplTest::createNewStream() {
 ```
 
 ---
 
-### Incident Patch 3: `94e7f9b9` (2026-12-01)
-**Commit Message**: ci/rbe: Don't throttle building remote actions (#49739)
+### Incident Patch 2: `bdb6f08a` (2026-12-02)
+**Commit Message**: dfp: coalesce cluster host-set updates once per main loop pass (#49570)
 
-Commit Message: ci/rbe: Don't throttle building remote actions
+**Commit Message:** dfp: coalesce cluster host-set updates once per main
+loop pass
 
-Additional Description:
+**Additional Description:**
 
-Bazel gates building and uploading each remote action on a semaphore
-sized to the number of cores of the client
-(`--experimental_throttle_remote_action_building`, on by default), and
-holds it across the `findMissingBlobs`/upload round trip to the remote.
+The dynamic forward proxy cluster currently calls `updatePriorityState`
+for every DNS host add or remove. Each call rebuilds the cluster's full
+host set and publishes it to every worker, so a cluster that resolves
+many new hostnames at a high rate spends its main thread on O(N)
+rebuilds, one per DNS result.
 
-CI runs remote execution with `--jobs=200` on 4 core runners, so a cold
-build can only dispatch about 10 actions a second, and most of the job
-slots wait for the semaphore rather than for an executor. This turns the
-throttle off for `--config=remote-exec`.
+This queues the added and removed hosts and publishes them once per main
+thread loop pass. `updatePriorityState` rebuilds from `host_map_`, so a
+single call covers every change queued since the last pass. A host added
+and removed within the same pass is published as removed only, so
+workers drain any connection pool they opened to it through the host
+map. Host selection reads `host_map_`, which is still updated
+immediately, so routing is unaffected; membership stats and the workers'
+host set view can lag by at most one loop pass.
 
-Measured on the x64 `release.test_only` job (4 core runner):
+Clusters with outlier detection or health checking keep publishing once
+per DNS result: those attach per-host monitors from the member update
+callback, which has to ru
 
-| | Throttle on | Throttle off |
-|---|---|---|
-| Cold: Bazel wall time | 78.9m | 43.5m |
-| Cold: job time waiting on the semaphore | 288,774s (of 869,038s) | 0s
-|
-| Cold: peak Bazel heap | 3,039MB | 3,052MB |
-| Warm: Bazel elapsed | 413s | 376s |
-| Warm: peak Bazel heap | 2,871MB | 3,010MB |
-
-- Cold, throttle on: the run for #49698 (build image bump),
-[invocation](https://mordenite.cluster.engflow.com/invocation/ab351ef4-d2a9-443e-8b06-8d47beb11793)
-- Cold, throttle off: an
-
-**File**: `ci.bazelrc` (modified, +3/-0)
+**File**: `changelogs/current/minor_behavior_changes/dynamic_forward_proxy__coalesce-host-updates.rst` (added, +13/-0)
 ```diff
-@@ -56,6 +56,9 @@ common:remote-cache --experimental_remote_downloader=grpcs://mordenite.cluster.e
+@@ -0,0 +1,13 @@
++The dynamic forward proxy cluster now publishes host additions and removals from DNS results once
++per main thread event loop pass instead of once per DNS result, so a cluster that resolves many new
++hostnames at a high rate does far fewer full host set rebuilds on the main thread. Host selection
++by the cluster's load balancer reads the cluster's host map, which is still updated immediately.
++Membership stats and the workers' host set view may lag by at most one event loop pass, and
++``membership_change`` and ``cluster_manager.cluster_updated`` count once per publish rather than
++once per DNS result. Connection pools of a removed host are drained when the pending publish runs.
++A drain that reaches a worker before the pending publish, such as Envoy Mobile's on a network
++change, and a strict override host pick miss hosts added since the last publish, and updating or
++removing the cluster cancels the pending publish, so pools to those hosts close only on idle
++timeout. Clusters with outlier detection or health checking keep publishing once per DNS result.
++This behavior can be reverted by setting the runtime guard
++``envoy.reloadable_features.dfp_cluster_coalesce_host_updates`` to ``false``.
+```
+
+**File**: `source/common/runtime/runtime_features.cc` (modified, +1/-0)
+```diff
+@@ -57,6 +57,7 @@ RUNTIME_GUARD(envoy_reloadable_features_conn_pool_grid_early_return_on_teardown)
+ RUNTIME_GUARD(envoy_reloadable_features_connectivity_grid_prevent_double_h2_scheduled);
+ RUNTIME_GUARD(envoy_reloadable_features_decouple_explicit_drain_pools_and_dns_refresh);
+ RUNTIME_GUARD(envoy_reloadable_features_default_client_tls_max_version_is_1_3);
++RUNTIME_GUARD(envoy_reloadable_features_dfp_cluster_coalesce_host_updates);
+ RUNTIME_GUARD(envoy_reloadable_features_direct_local_reply_flush_saved_response_metadata);
+ RUNTIME_GUARD(envoy_reloadable_features_disallow_quic_client_udp_mmsg);
+ RUNTIME_GUARD(envoy_reloadable_features_disallow_redirect_prefix_rewrite_with_path_match_policy);
+```
+
+**File**: `source/extensions/clusters/dynamic_forward_proxy/cluster.cc` (modified, +55/-2)
+```diff
+@@ -346,11 +346,60 @@ absl::Status Cluster::onDnsHostAddOrUpdate(
+   Upstream::HostVector hosts_removed;
+   RETURN_IF_NOT_OK(addOrUpdateHost(host, host_info, hosts_added, hosts_removed));
+   if (!hosts_added.empty() || !hosts_removed.empty()) {
+-    updatePriorityState(hosts_added, hosts_removed);
++    if (coalesceHostUpdates()) {
++      queueHostUpdate(hosts_added, hosts_removed);
++    } else {
++      updatePriorityState(hosts_added, hosts_removed);
++    }
+   }
+   return absl::OkStatus();
+ }
  
- common:remote-exec --remote_executor=grpcs://mordenite.cluster.engflow.com
- common:remote-exec --jobs=200
-+# Bazel limits building and uploading remote actions to one per client core, and holds that
-+# across the round trip to the remote. With few cores and many jobs this starves the executors.
-+common:remote-exec --experimental_throttle_remote_action_building=false
- common:remote-exec --define=engflow_rbe=true
- common:remote-exec --host_platform=@clang_platform
- info:remote-exec --host_platform=@platforms//host
++bool Cluster::coalesceHostUpdates() {
++  // Outlier detection and health checking attach per-host state from the member update callback,
++  // which has to run before the DNS cache wakes the requests waiting on the host. Publishing
++  // immediately also keeps them from seeing a host removed that was never published to them, and
++  // the health checker does not check the session it looks up for a removed host.
++  if (Runtime::runtimeFeatureEnabled(
++          "envoy.reloadable_features.dfp_cluster_coalesce_host_updates") &&
++      outlierDetector() == nullptr && healthChecker() == nullptr) {
++    if (host_update_flush_ == nullptr) {
++      host_update_flush_ =
++          main_thread_dispatcher_.createSchedulableCallback([this]() { flushHostUpdates(); });
++    }
++    return true;
++  }
++  // Keep queueing until the scheduled flush runs, so every publish carries its exact delta.
++  return host_update_flush_ != nullptr && host_update_flush_->enabled();
++}
++
++void Cluster::queueHostUpdate(const Upstream::HostVector& hosts_added,
++                              const Upstream::HostVector& hosts_removed) {
++  ASSERT(main_thread_dispatcher_.isThreadSafe());
++  pending_hosts_added_.insert(hosts_added.begin(), hosts_added.end());
++  for (const auto& host : hosts_removed) {
++    // A host added and removed before the next publish is not added, but is still published as
++    // removed: workers may have opened connection pools to it through the host map.
++    pending_hosts_added_.erase(host);
++    pending_hosts_removed_.push_back(host);
++  }
++  if (!host_update_flush_->enabled()) {
++    host_update_flush_->scheduleCallbackNextIteration();
++  }
++}
++
++void Cluster::flushHostUpdates() {
++  Upstream::HostVector added(pending_hosts_added_.begin(), pending_hosts_added_.end());
++  Upstream::HostVector removed = std::move(pending_hosts_removed_);
++  pending_hosts_added_.clear();
++  pending_hosts_removed_.clear();
++  if (!added.empty() || !removed.empty()) {
++    // updatePriorityState rebuilds the full host set from host_map_, so one call publishes every
++    // change queued since the last pass, as one update per worker.
++    updatePriorityState(added, removed);
++  }
++}
++
+ void Cluster::updatePriorityState(const Upstream::HostVector& hosts_added,
+                                   const Upstream::HostVector& hosts_removed) {
+   Upstream::PriorityStateManager priority_state_manager(*this, local_info_, nullptr);
+@@ -377,7 +426,11 @@ void Cluster::onDnsHostRemove(const std::string& host) {
+     host_map_.erase(host);
+     ENVOY_LOG(debug, "removing dfproxy cluster host '{}'", host);
+   }
+-  updatePriorityState({}, hosts_removed);
++  if (coalesceHostUpdates()) {
++    queueHostUpdate({}, hosts_removed);
++  } else {
++    updatePriorityState({}, hosts_removed);
++  }
+ }
+ 
+ Upstream::HostSelectionResponse
+```
+
+**File**: `source/extensions/clusters/dynamic_forward_proxy/cluster.h` (modified, +14/-0)
+```diff
+@@ -12,6 +12,8 @@
+ #include "source/extensions/common/dynamic_forward_proxy/cluster_store.h"
+ #include "source/extensions/common/dynamic_forward_proxy/dns_cache.h"
+ 
++#include "absl/container/flat_hash_set.h"
++
+ namespace Envoy {
+ namespace Extensions {
+ namespace Clusters {
+@@ -248,6 +250,13 @@ class Cluster : public Upstream::BaseDynamicClusterImpl,
+   void updatePriorityState(const Upstream::HostVector& hosts_added,
+                            const Upstream::HostVector& hosts_removed)
+       ABSL_LOCKS_EXCLUDED(host_map_lock_);
++  // True if host-set changes are queued and published once per main-loop pass instead of once per
++  // DNS result (dfp_cluster_coalesce_host_updates). Never true with outlier detection or health
++  // checking. Creates the flush callback on first use.
++  bool coalesceHostUpdates();
++  void queueHostUpdate(const Upstream::HostVector& hosts_added,
++                       const Upstream::HostVector& hosts_removed);
++  void flushHostUpdates() ABSL_LOCKS_EXCLUDED(host_map_lock_);
+ 
+   const Extensions::Common::DynamicForwardProxy::DnsCacheManagerSharedPtr dns_cache_manager_;
+   const Extensions::Common::DynamicForwardProxy::DnsCacheSharedPtr dns_cache_;
+@@ -269,6 +278,11 @@ class Cluster : public Upstream::BaseDynamicClusterImpl,
+   mutable absl::Mutex host_map_lock_;
+   HostInfoMap host_map_ ABSL_GUARDED_BY(host_map_lock_);
+ 
++  // Main thread only. Created lazily by coalesceHostUpdates().
++  Event::SchedulableCallbackPtr host_update_flush_;
++  absl::flat_hash_set<Upstream::HostSharedPtr> pending_hosts_added_;
++  Upstream::HostVector pending_hosts_removed_;
++
+   mutable absl::Mutex cluster_map_lock_;
+   ClusterInfoMap cluster_map_ ABSL_GUARDED_BY(cluster_map_lock_);
+ 
+```
+
+**File**: `test/extensions/clusters/dynamic_forward_proxy/BUILD` (modified, +2/-0)
+```diff
+@@ -36,6 +36,8 @@ envoy_extension_cc_test(
+         "//test/mocks/server:instance_mocks",
+         "//test/mocks/server:options_mocks",
+         "//test/mocks/ssl:ssl_mocks",
++        "//test/mocks/upstream:health_checker_mocks",
++        "//test/mocks/upstream:host_mocks",
+         "//test/mocks/upstream:load_balancer_context_mock",
+         "//test/mocks/upstream:load_balancer_mocks",
+         "//test/mocks/upstream:priority_set_mocks",
+```
+
+**File**: `test/extensions/clusters/dynamic_forward_proxy/cluster_test.cc` (modified, +201/-1)
+```diff
+@@ -17,6 +17,8 @@
+ #include "test/mocks/server/instance.h"
+ #include "test/mocks/server/options.h"
+ #include "test/mocks/ssl/mocks.h"
++#include "test/mocks/upstream/health_checker.h"
++#include "test/mocks/upstream/host.h"
+ #include "test/mocks/upstream/load_balancer.h"
+ #include "test/mocks/upstream/load_balancer_context.h"
+ #include "test/mocks/upstream/priority_set.h"
+@@ -25,9 +27,11 @@
+ #include "test/test_common/status_utility.h"
+ #include "test/test_common/test_runtime.h"
+ 
++using testing::_;
+ using testing::AtLeast;
+ using testing::DoAll;
+ using testing::InSequence;
++using testing::NiceMock;
+ using testing::Return;
+ using testing::SizeIs;
+ using testing::StrictMock;
+@@ -40,7 +44,13 @@ namespace DynamicForwardProxy {
+ class ClusterTest : public testing::Test,
+                     public Extensions::Common::DynamicForwardProxy::DnsCacheManagerFactory {
+ public:
+-  void initialize(const std::string& yaml_config, bool uses_tls) {
++  void initialize(const std::string& yaml_config, bool uses_tls, bool coalesce = false) {
++    scoped_runtime_.mergeValues({{"envoy.reloadable_features.dfp_cluster_coalesce_host_updates",
++                                  coalesce ? "true" : "false"}});
++    if (coalesce) {
++      host_update_flush_ = new NiceMock<Event::MockSchedulableCallback>(
++          &server_context_.dispatcher_, &host_update_flush_destroyed_);
++    }
+     envoy::config::cluster::v3::Cluster cluster_config =
+         Upstream::parseClusterFromV3Yaml(yaml_config);
+     envoy::extensions::clusters::dynamic_forward_proxy::v3::ClusterConfig config;
+@@ -158,7 +168,10 @@ class ClusterTest : public testing::Test,
+   MOCK_METHOD(void, onMemberUpdateCb,
+               (const Upstream::HostVector& hosts_added, const Upstream::HostVector& hosts_removed));
+ 
++  TestScopedRuntime scoped_runtime_;
+   NiceMock<Server::Configuration::MockServerFactoryContext> server_context_;
++  NiceMock<testing::MockFunction<void()>> host_update_flush_destroyed_;
++  Event::MockSchedulableCallback* host_update_flush_{};
+   Stats::TestUtil::TestStore& stats_store_ = server_context_.store_;
+   Api::ApiPtr api_{Api::createApiForTest(stats_store_)};
+   Ssl::MockContextManager ssl_context_manager_;
+@@ -376,6 +389,193 @@ TEST_F(ClusterTest, BasicFlow) {
+   EXPECT_EQ(nullptr, lb_->chooseHost(setHostAndReturnContext("host1:0")).host);
+ }
+ 
++// With coalescing, several DNS results in one loop pass publish one host-set update.
++TEST_F(ClusterTest, CoalescedAddsPublishOnce) {
++  initialize(default_yaml_config_, false, true);
++  makeTestHost("host1:0", "1.2.3.4");
++  makeTestHost("host2:0", "1.2.3.5");
++  makeTestHost("host3:0", "1.2.3.6");
++
++  EXPECT_CALL(*host_update_flush_, scheduleCallbackNextIteration());
++  EXPECT_CALL(*this, onMemberUpdateCb(_, _)).Times(0);
++  for (const std::string host : {"host1:0", "host2:0", "host3:0"}) {
++    EXPECT_TRUE(update_callbacks_->onDnsHostAddOrUpdate(host, host_map_[host]).ok());
++  }
++  EXPECT_EQ(0UL, cluster_->prioritySet().hostSetsPerPriority()[0]->hosts().size());
++  // Requests already see the new hosts before the publish.
++  EXPECT_CALL(*host_map_["host1:0"], touch());
++  EXPECT_EQ("1.2.3.4:0",
++            lb_->chooseHost(setHostAndReturnContext("host1:0")).host->address()->asString());
++
++  testing::Mock::VerifyAndClearExpectations(this);
++  EXPECT_CALL(*this, onMemberUpdateCb(SizeIs(3), SizeIs(0)));
++  host_update_flush_->invokeCallback();
++  EXPECT_EQ(3UL, cluster_->prioritySet().hostSetsPerPriority()[0]->hosts().size());
++}
++
++// A host added and removed in the same pass is published only as removed, so workers drain any
++// connection pools they opened to it through the host map.
++TEST_F(ClusterTest, CoalescedAddThenRemove) {
++  initialize(default_yaml_config_, false, true);
++  makeTestHost("host1:0", "1.2.3.4");
++
++  EXPECT_CALL(*this, onMemberUpdateCb(_, _)).Times(0);
++  EXPECT_TRUE(update_callbacks_->onDnsHostAddOrUpdate("host1:0", host_map_["host1:0"]).ok());
++  update_callbacks_->onDnsHostRemove("host1:0");
++  testing::Mock::VerifyAndClearExpectations(this);
++
++  EXPECT_CALL(*this, onMemberUpdateCb(SizeIs(0), SizeIs(1)));
++  host_update_flush_->invokeCallback();
++  EXPECT_EQ(0UL, cluster_->prioritySet().hostSetsPerPriority()[0]->hosts().size());
++  EXPECT_EQ(nullptr, lb_->chooseHost(setHostAndReturnContext("host1:0")).host);
++}
++
++// An address change that replaces a published host publishes the old host as removed and the new
++// host as added in one update.
++TEST_F(ClusterTest, CoalescedReplace) {
++  initialize(R"EOF(
++name: name
++connect_timeout: 0.25s
++cluster_type:
++  name: dynamic_forward_proxy
++  typed_config:
++    "@type": type.googleapis.com/envoy.extensions.clusters.dynamic_forward_proxy.v3.ClusterConfig
++    skip_draining_on_resolution: false
++    dns_cache_config:
++      name: foo
++      dns_lookup_family: AUTO
++)EOF",
++             false, true);
++  makeTestHost("host1:0", "1.2.3.4");
++
++  EXPECT_CALL(*this, onMemberUpdateCb(SizeIs(1), SizeIs(0)));
++  EXPECT_TRUE(update_callbacks
+```
+
+---
+
+### Incident Patch 3: `f36e4cea` (2026-12-02)
+**Commit Message**: ci/deflake: Pass `--` before `-l trace` (#49773)
+
+The deflake target passes `--test_arg="-l trace"`, but the log level is
+only
+applied when it follows `--` (see `bazel/README.md`), so deflake runs
+have had
+no trace logs, and a failing run shows only the assertion.
+
+The `--` has to come after `--gtest_filter`: passed before it, through
+the
+`bazel-args` input, the filter is not consumed and the test binary
+rejects it.
+
+Testing: `ProxyFilterIntegrationTest.ReloadClusterAndAttachToCache/IPv6`
+deflaked on RBE with and without the change. Without it the failing run
+has
+no log lines, with it the failing runs carry the full trace.
+
+Risk Level: low (CI only)
+
+Signed-off-by: Ryan Northey <[REDACTED_EMAIL]>
+
+**File**: `ci/do_ci.sh` (modified, +1/-0)
+```diff
+@@ -641,6 +641,7 @@ case $CI_TARGET in
+             "${BAZEL_BUILD_OPTIONS[@]}"
+             --test_arg=--gtest_filter="$ENVOY_DEFLAKE_TEST"
+             --runs_per_test="${ENVOY_DEFLAKE_RUNS}"
++            --test_arg=--
+             --test_arg="-l trace"
+             --cache_test_results=no)
+         if [[ -n "$ENVOY_DEFLAKE_JOBS" ]]; then
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #49773** (2026-12-02): ci/deflake: Pass `--` before `-l trace` (@phlax)
+- **PR #49772** (2026-12-02): repokitteh: Label PRs that target a release branch (@phlax)
+- **PR #49770** (closed): dfp: Drain the pools of unpublished hosts when the cluster is destroyed (@phlax)
 - **PR #49759** (2026-12-01): deps: Bump `bazel-registry` -> 8840d10 (+envoy-examples) (@dependency-envoy[bot])
 - **PR #49749** (2026-12-01): mobile/ci: Remove the release validation workflow (@phlax)
 - **PR #49747** (2026-12-01): deps: Bump `bazel-registry` -> 7795bf6 (+envoy_toolshed) (@dependency-envoy[bot])
-- **PR #49746** (2026-12-01): mobile/test: Fix a flake of ClientIntegrationTest in teardown (@phlax)
-- **PR #49745** (closed): [WIP] TEST ONLY: Pin the registry to envoyproxy/bazel-registry#401 (node extracted in an action) (@phlax)
-- **PR #49743** (closed): [WIP] TEST ONLY: Override envoy_toolshed with envoyproxy/toolshed#5668 (wee8 extracted in an action) (@phlax)
 
 ---
 
@@ -1445,36 +1764,34 @@ Measured on the x64 `release.test_only` job (4 core runner):
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mobile/test: Fix a flake of ClientIntegrationTest in teardown
+## X. http: fix ConnectivityGrid empty host on synchronous pool failure
 
 **RULE**:
-When implementing operations in `mobile/test/common/integration/client_integration_test.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `source/common/conn_pool/conn_pool_base.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in envoyproxy/envoy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fc354ae8`: mobile/test: Fix a flake of ClientIntegrationTest in teardown. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5545187a`: http: fix ConnectivityGrid empty host on synchronous pool failure. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `mobile/test/common/integration/client_integration_test.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `source/common/conn_pool/conn_pool_base.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-      // A callback that was posted to the thread of the connection (eg `encodeResetStream()`)
-      // can still be running when the disconnect that it caused is seen here. Wait for it to
-      // complete before the connection is destroyed.
-      ASSERT_TRUE(upstream_connection_->waitForNoPost());
-    ASSERT_TRUE(upstream_connection_->waitForNoPost());
-  ASSERT_TRUE(upstream_connection_->waitForNoPost());
+    // This can happen when instantiateActiveClient() returns nullptr (e.g. HTTP/3 secrets aren't
+    // yet loaded, or createConnection() fails such as on network namespace bind failures).
+    onPoolFailure(host_, absl::string_view(),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    // This currently only happens for HTTP/3 if secrets aren't yet loaded.
+    onPoolFailure(nullptr, absl::string_view(),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fc354ae8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5545187a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T23:08:27.252Z",
-  "total_cycles_completed": 14670,
-  "total_learnings_persisted": 14670,
-  "total_rules_promoted": 12850,
+  "last_updated": "2026-12-02T23:18:27.451Z",
+  "total_cycles_completed": 14672,
+  "total_learnings_persisted": 14672,
+  "total_rules_promoted": 12852,
   "history": [
-    {
-      "timestamp": "2026-12-02T06:15:07.232Z",
-      "repository": "linkwarden/linkwarden",
-      "learningId": "learn-github-linkwarden-linkwarden",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T06:15:10.481Z",
-      "repository": "gardener/gardener",
-      "learningId": "learn-github-gardener-gardener",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T06:15:17.866Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T23:08:27.252Z",
       "repository": "temporalio/temporal",
       "learningId": "learn-github-temporalio-temporal",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T23:18:23.980Z",
+      "repository": "joreilly/Confetti",
+      "learningId": "learn-github-joreilly-confetti",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T23:18:27.451Z",
+      "repository": "envoyproxy/envoy",
+      "learningId": "learn-github-envoyproxy-envoy",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

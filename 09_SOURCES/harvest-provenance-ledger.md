@@ -15513,3 +15513,5 @@ Every entry in this ledger must capture:
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `b729e4a7` | Multi-dimensional audit evidence | 2026-12-02T22:57:05.796Z |
 | `learn-github-kamgurgul-cpu-info` | `https://github.com/kamgurgul/cpu-info` | `750ff240` | Multi-dimensional audit evidence | 2026-12-02T23:08:18.628Z |
 | `learn-github-temporalio-temporal` | `https://github.com/temporalio/temporal` | `6123f9ee` | Multi-dimensional audit evidence | 2026-12-02T23:08:27.243Z |
+| `learn-github-joreilly-confetti` | `https://github.com/joreilly/Confetti` | `8a8ff6b9` | Multi-dimensional audit evidence | 2026-12-02T23:18:23.974Z |
+| `learn-github-envoyproxy-envoy` | `https://github.com/envoyproxy/envoy` | `f36e4cea` | Multi-dimensional audit evidence | 2026-12-02T23:18:27.445Z |

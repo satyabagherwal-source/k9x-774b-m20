@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T23:08:35.123Z",
+  "last_updated": "2026-12-02T23:18:33.840Z",
   "directives": [
     {
       "id": "CD-001",
@@ -96888,6 +96888,57 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-A81367-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-YO20",
+      "directive_title": "DevFest Lyon 2026 importer",
+      "source_repo": "joreilly-confetti-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YO20-devfest-lyon-2026-importer.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-YKZI",
+      "directive_title": "fix ConnectivityGrid empty host on synchronous pool failure",
+      "source_repo": "envoyproxy/envoy",
+      "source_commit": "f36e4cea",
+      "staged_file": "11_INBOX/candidate-directives/CD-YKZI-fix-connectivitygrid-empty-host-on-synchronous-pool-failure.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-7A3575",
+      "directive_title": "DevFest Lyon 2026 importer",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "joreilly-confetti",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-7A3575-devfest-lyon-2026-importer.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-YP19",
+      "directive_title": "http: fix ConnectivityGrid empty host on synchronous pool failure",
+      "source_repo": "envoyproxy-envoy-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-YP19-http-fix-connectivitygrid-empty-host-on-synchronous-pool-failure.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-9D13B4",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9D13B4-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-02"
     }
   ]
