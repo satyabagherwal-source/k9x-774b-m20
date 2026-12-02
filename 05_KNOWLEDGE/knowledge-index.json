@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T16:14:48.315Z",
+  "last_updated": "2026-12-02T16:25:52.027Z",
   "total_verified_learnings": 9191,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29144,
+  "total_items": 29149,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "65c496d26a8372fc9f2253218e5459bc3c5c29372010f04de977a42701cdf656",
+      "content_hash": "d4f1bb23745825c8c2e3b8ce98392845223a7f74216e9e3f6a013d40e5792b2d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:55:34.734Z"
+      "persisted_at": "2026-12-02T16:25:51.713Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f57184a3794f11bfb409501a07062a5557d23e388318dabb4b071e6fbfa68c3a",
+      "content_hash": "61132a9d4b0b428f6706ce6f301e964cbac792a35e099bf809f2ad5a3267703a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T15:55:35.075Z"
+      "persisted_at": "2026-12-02T16:25:52.027Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -113769,10 +113769,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "repository": "nolabs-ai/nono",
-      "source_version": "4e72d480",
-      "content_hash": "12124e4feaaf59951d3ce38e3aad2ece569394fef651f7aada88bb24180701eb",
+      "source_version": "e2fa405d",
+      "content_hash": "e0719b8e1950dca7175fff699edeedfa2aa8e49f6d843101d2d7415f948fdf48",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T16:29:43.911Z"
+      "persisted_at": "2026-12-02T16:25:41.189Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono",
@@ -113781,10 +113781,10 @@
       "relative_path": "12_DECISIONS/ADR-nolabs-ai-nono-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "4e72d480",
-      "content_hash": "6bdb9598546306c6a96019a50ae2ff594f626cd7a1c585bec964a67f4c96134d",
+      "source_version": "e2fa405d",
+      "content_hash": "ccccbb3bc78f8bf8d8bc7fdd03e7c0a13604a656452f4892bcc6f79ead19c713",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T16:29:44.138Z"
+      "persisted_at": "2026-12-02T16:25:41.514Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono",
@@ -113854,9 +113854,9 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "b331224849ede4f511fe195f14d646bf7efaac0006662f2ded6b1ddf3055c9f4",
+      "content_hash": "97477a4a7892d6aee9a9290ddbe8b0b886396a14c76b9aa0b197c9772a317b56",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T16:29:48.552Z"
+      "persisted_at": "2026-12-02T16:25:48.152Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono-learnings",
@@ -113866,9 +113866,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai-nono-learnings",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1f1272b8e2a53dbbf258fa6cb6937d2f94f42d5787d5f8b301ef6e2c5cf917c",
+      "content_hash": "9f60aa9e01a8b26bd38c7ff3222da756c728149175953213970a8b5d44cf3c50",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T16:29:48.773Z"
+      "persisted_at": "2026-12-02T16:25:48.465Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono-learnings",
@@ -113878,9 +113878,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai-nono-learnings",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd839ee324f357258551871feaab3c9264562cba8fda7a0b3736939c3a14ebbd",
+      "content_hash": "2f8f02766e8f18e36e7e07689c329128b59bb45b1629e4ab90a2da3cd68bbffb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T16:29:48.971Z"
+      "persisted_at": "2026-12-02T16:25:48.750Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "item_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -228525,8 +228525,8 @@
       "slug": "pixeltable-pixeltable",
       "platform": "github",
       "source_url": "https://github.com/pixeltable/pixeltable",
-      "source_version": "b7ab4c84",
-      "content_hash": "2ba6b70630b7f1bbbe3ba0de327db2be9528f656d68b071836073fc41821cef2",
+      "source_version": "385726c1",
+      "content_hash": "7e5a32d393605fdf74e590349e74ff76077e2dc6ae69825fd7018e221057062c",
       "dossier_path": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "promoted_rules": [
@@ -228604,6 +228604,11 @@
           "number": 11635,
           "title": "truncate fractional seconds in Timestamp.second SQL translation",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11806,
+          "title": "preserve the input in rpartition when the separator is absent",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228611,7 +228616,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T20:00:20.753Z",
+      "verified_at": "2026-12-02T16:25:42.204Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228665,10 +228670,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/pixeltable-pixeltable-agent-contract-pixeltable-pixeltable-autonomous-specialist.md",
       "title": "Agent Contract: pixeltable/pixeltable Autonomous Specialist Persona",
       "repository": "pixeltable/pixeltable",
-      "source_version": "b7ab4c84",
-      "content_hash": "d6cc42d2d710908eec44148cf6ac0d930f492eb127868048fbad35831187210e",
+      "source_version": "385726c1",
+      "content_hash": "8640dc83a6b2abc51098e7b5d2d2155d3a4b8f7b9fd0c8f54fe7f2ced9cf0352",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T20:00:21.668Z"
+      "persisted_at": "2026-12-02T16:25:43.620Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable",
@@ -228677,10 +228682,10 @@
       "relative_path": "08_VERIFICATION/pixeltable-pixeltable-verification-protocol-empirical-defect-shield-for-pixeltab.md",
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable/pixeltable",
       "repository": "pixeltable/pixeltable",
-      "source_version": "b7ab4c84",
-      "content_hash": "3c370328831bec5fcdeb43460090b4dee55681faf7a582d366e10702807023b9",
+      "source_version": "385726c1",
+      "content_hash": "f79f1b680db5966418874e88591b82d868dedbb71db5b1bf0f7a582e8979b55a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:00:21.847Z"
+      "persisted_at": "2026-12-02T16:25:43.905Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian",
@@ -228738,9 +228743,9 @@
       "title": "Agent Contract: pixeltable-pixeltable-learnings Autonomous Specialist Persona",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec09c093728bfe42c640c68201fb98ca6024ea0724a182d1d80a8369430cd8f6",
+      "content_hash": "45e689384f996b6646c2ea50ca7028983a51c220146e6daf27342ead1f004549",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T20:00:28.056Z"
+      "persisted_at": "2026-12-02T16:25:50.182Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning",
@@ -228750,9 +228755,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable-pixeltable-learnings",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cb001531dfa0a5e5a27f71c14fab6d57224b2d75bb06c5bc4d0b7cab026246b",
+      "content_hash": "61df519c4982bc8b5c93025e2b76bb0264403847af5c7912f5c4b725b2dd4b85",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:00:28.242Z"
+      "persisted_at": "2026-12-02T16:25:50.486Z"
     },
     "learn-huggingface-fermionresearch-phonon-2": {
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
@@ -245835,8 +245840,8 @@
       "slug": "nolabs-ai-nono",
       "platform": "github",
       "source_url": "https://github.com/nolabs-ai/nono",
-      "source_version": "4e72d480",
-      "content_hash": "dfd4f70e10bf5bc8dea5115ba29606ae4735c6466e633cbac1b065fe8330ea98",
+      "source_version": "e2fa405d",
+      "content_hash": "f455db3491091bb19b91e8230ab65f526f22864f1518d74d1755aa8eaaa073a0",
       "dossier_path": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "promoted_rules": [
@@ -245924,6 +245929,11 @@
           "number": 11609,
           "title": "resolve file-open approvals concurrently on Linux",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11805,
+          "title": "keep a profile's CLAUDE_CONFIG_DIR for Claude Code profiles",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245931,7 +245941,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T16:29:43.116Z",
+      "verified_at": "2026-12-02T16:25:39.997Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256822,10 +256832,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "repository": "pixeltable/pixeltable",
-      "source_version": "b7ab4c84",
-      "content_hash": "dae41d47239e78fbe62a136de80a61044e96ae4fc473d0a34cabb1f0f8d3d7f5",
+      "source_version": "385726c1",
+      "content_hash": "480d5080ddc6c9ef4cc0fdf98c3e4a737fe98f836d10dd84a8aeffbfdfba198e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T20:00:21.475Z"
+      "persisted_at": "2026-12-02T16:25:43.305Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -256835,9 +256845,9 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5ced9269ce74bf2bb36d58d6503f275bd053a242edc30420103569c2884add7",
+      "content_hash": "c0d76e2de02334df2d5de84390ee4eb33a3ac34ebffb4d2f5be1effec748fa08",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T20:00:27.861Z"
+      "persisted_at": "2026-12-02T16:25:49.869Z"
     },
     "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
@@ -365573,13 +365583,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-50UL-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7YTC-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6d6b76a2ecdeaf868b927a76c27294d34111a28d1badb13d72cca3d3cd9665b",
+      "content_hash": "66cc65fe497c839b5c3041bc99f2d311b307e515b05ffcf64f7f6852fe17dad6",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T15:55:34.419Z"
+      "persisted_at": "2026-12-02T16:25:51.367Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -402714,6 +402724,70 @@
       "content_hash": "6dda711bad0271731c8385a6231c6627835cfcc2de7d5669ee5c5e1b9564ce28",
       "domain_letter": "G",
       "persisted_at": "2026-12-02T16:05:09.638Z"
+    },
+    "rule-11805": {
+      "learning_id": "rule-11805",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11805,
+      "title": "keep a profile's CLAUDE_CONFIG_DIR for Claude Code profiles",
+      "source_url": "https://github.com/nolabs-ai/nono",
+      "source_version": "e2fa405d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T16:25:39.997Z"
+    },
+    "candidate_directive-keep-a-profile-s-claude_config_dir-for-claude-code-profiles": {
+      "item_id": "candidate_directive-keep-a-profile-s-claude_config_dir-for-claude-code-profiles",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7QNS-keep-a-profile-s-claude_config_dir-for-claude-code-profiles.md",
+      "title": "keep a profile's CLAUDE_CONFIG_DIR for Claude Code profiles",
+      "repository": "nolabs-ai/nono",
+      "source_version": "e2fa405d",
+      "content_hash": "78aee8257f143bf56ba308f011727dd0bb907a804fd36e65f62b7cdd15e04ce9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T16:25:40.801Z"
+    },
+    "rule-11806": {
+      "learning_id": "rule-11806",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11806,
+      "title": "preserve the input in rpartition when the separator is absent",
+      "source_url": "https://github.com/pixeltable/pixeltable",
+      "source_version": "385726c1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T16:25:42.204Z"
+    },
+    "candidate_directive-preserve-the-input-in-rpartition-when-the-separator-is-absent": {
+      "item_id": "candidate_directive-preserve-the-input-in-rpartition-when-the-separator-is-absent",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7XEZ-preserve-the-input-in-rpartition-when-the-separator-is-absent.md",
+      "title": "preserve the input in rpartition when the separator is absent",
+      "repository": "pixeltable-pixeltable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "68a3c7f9f30a073e0014875bd0f8b736f1c5bb1bd073d24bbb591127652f9fe1",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T16:25:49.547Z"
+    },
+    "candidate_directive-cli-keep-a-profile-s-claude_config_dir-for-claude-code-profiles": {
+      "item_id": "candidate_directive-cli-keep-a-profile-s-claude_config_dir-for-claude-code-profiles",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7W2P-cli-keep-a-profile-s-claude_config_dir-for-claude-code-profiles.md",
+      "title": "cli): keep a profile's CLAUDE_CONFIG_DIR for Claude Code profiles",
+      "repository": "nolabs-ai-nono-learnings",
+      "source_version": "HEAD",
+      "content_hash": "acd2a83a38deda125910e7bd80707cd0851230878f9862aa9ea646182c7a64bc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T16:25:47.818Z"
     }
   },
   "ai-builder-brain": {

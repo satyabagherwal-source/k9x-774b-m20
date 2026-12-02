@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T20:00:27.546Z",
+  "timestamp": "2026-12-02T16:25:49.369Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pixeltable-pixeltable-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pixeltable-pixeltable-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T20:00:27.546Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T16:25:49.369Z`  
 > **Learning ID**: `LEARN-EVO-pixeltable-pixeltable-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pixeltable-pixeltable-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source**: github ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
-> **Source Version**: `b7ab4c84`  
+> **Source Version**: `385726c1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T20:00:19.812Z  
+> **Timestamp**: 2026-12-02T16:25:40.771Z  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T20:00:19.806Z  
+> **Harvest Timestamp**: 2026-12-02T16:25:40.762Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The backend agents build with - Multimodal database, orchestration, and serving in one file
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1668 stars
+- **Stars / Engagement**: 1669 stars
 
 ---
 
@@ -969,7 +969,7 @@ from pixeltable.catalog.model import diff
 from pixeltable.config import Config
 from pixeltable.env import Env
 from pixeltable.func import FunctionRegistry
-from pixeltable.func.symbols import load_error_msg
+from pixeltable.func.symbols import load_error
 from pixeltable.utils.project import in_environment
 from pixeltable_cli.types import CheckReport, RouteSpec, ServiceSpec
 
@@ -1027,7 +1027,7 @@ def load_app_module(file: str, *, subject: str) -> ModuleType:
             excs.ErrorCode.UNSUPPORTED_OPERATION, _prohibited_write_msg(str(path), subject, e)
         ) from e
     except Exception as e:
-        raise excs.RequestError(excs.ErrorCode.INVALID_ARGUMENT, load_error_msg(file, e)) from e
+        raise load_error(file, e) from e
 
 
 def _no_root_msg(path: Path, subject: str, root: Path | None) -> str:
@@ -1171,7 +1171,8 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
             errors.append(f'{fn_path}: cannot be resolved to a known module')
             continue
         file = getattr(resolved, '__file__', None)
-        if file is None o
+        if file is None or not Path(file).resolve().is_relative_to(project_root):
+   
 ```
 
 
@@ -1180,14 +1181,13 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2060** (2026-11-26): **Stop a failed EXPLAIN from aborting the statement's transaction**
-  *Symptoms*: Fixes the ConcurrencyError in the nightly pip-install-tests runs of test_timestamp_arithmetic and test_timestamp_arithmetic_exprs.  Origin of the ConcurrencyError: - With DEBUG logging, which tests always enable, a query runs EXPLAIN on its SELECT before executing it, on the same connection and inside the same transaction. update() and delete() run EXPLAIN at every log level. - The EXPLAIN was compiled with the generic SQL dialect. A fresh `pip install pixeltable` installs SQLAlchemy 2.1, and in the generic dialect 2.1 renders the divisor in add_seconds() as CAST(1000000.0 AS DOUBLE). Postgres has no type "double", so the EXPLAIN failed. - The failed EXPLAIN aborted the transaction. Its error was only logged as a warning, so the statement then ran in the aborted transaction and failed with InFailedSqlTransaction, which convert_sql_exc() reports as ConcurrencyError. - Users of 0.7.26 with SQLAlchemy 2.1 hit this on every update() or delete() with timedelta arithmetic, e.g. `t.update({'dt': t.dt + timedelta(hours=1)})`. A float('inf') literal causes the same failure with any SQLAlchemy version at DEBUG level.  Fix: - EXPLAIN is compiled with the Postgres dialect, so add_seconds() renders DOUBLE PRECISION and the EXPLAIN succeeds. - EXPLAIN runs inside a savepoint: a failed EXPLAIN rolls back to the savepoint, which leaves the transaction usable, and only logs a warning. - EXPLAIN runs only at DEBUG level.  Tests: - A filter on float('inf'): its EXPLAIN still fails, and the quer
-
-- **Issue #2059** (2026-11-25): **Replace the retired Fireworks model gpt-oss-120b with deepseek-v4p1-flash**
-  *Symptoms*: Fireworks removed `accounts/fireworks/models/gpt-oss-120b` from serverless inference (announced in their 2026-10-19 changelog for 2026-11-07). Since then `chat_completions()` with that model returns `404 Model not found, inaccessible, and/or not deployed`, and `TestFireworks::test_fireworks` has failed in the scheduled `pip-install-tests` runs since Nov 23 (for example https://github.com/pixeltable/pixeltable/actions/runs/45533001480).  This switches the test, the `chat_completions()` docstring example and the `working-with-fireworks` notebook to `accounts/fireworks/models/deepseek-v4p1-flash`, a cheap model that is still on serverless.  Validated with a manual `tests` workflow run limited to the affected test and notebook (https://github.com/pixeltable/pixeltable/actions/runs/45664156628): `test_fireworks` and `working-with-fireworks.ipynb` both pass.  Note: `pip-install-tests` takes its tests from the `release` branch, so that job stays red until this reaches `release`.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+- **Issue #2091** (2026-12-02): **automatically label external prs**
+  *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > <a href="https://app.reviewnb.com/pixeltable/pixeltable/pull/2059"><img alt="Review Notebooks" height="32" src="https://raw.githubusercontent.com/ReviewNB/support/master/images/button_review_notebooks.png"></a>  **Notebooks changed:**  - <picture><img alt="" title="Lines added and removed" src="https://raw.githubusercontent.com/ReviewNB/support/master/images/diff-pmn.svg"></picture> [`working-with-fireworks.ipynb`](https://app.reviewnb.com/pixeltable/pixeltable/pull/2059/files/?expand=docs%2Frelease%2Fhowto%2Fproviders%2Fworking-with-fireworks.ipynb) in *`docs/release/howto/providers`*  Review visual diffs and comment on any notebook cell. All comments sync back to this PR.  ---   <i>Powered by <a href='https://www.reviewnb.com/?utm_source=gh'>ReviewNB</a></i>
-  > agents review
+  > muse review
+
+- **Issue #2078** (2026-12-02): **Validate num_frames in frame_iterator()**
+  *Symptoms*: `frame_iterator(video, num_frames=0)` creates the view without complaint and then fails while it is populated with `InternalError: Table operation was aborted with float division by zero` (`self.video_duration / self.num_frames` in `frame_iterator.__init__`). `num_frames=-1` silently extracts every frame of the video:  ```python import pixeltable as pxt from pixeltable.functions.video import frame_iterator  t = pxt.create_table('t', {'video': pxt.Video}) t.insert([{'video': 'tests/data/videos/bangkok_half_res.mp4'}]) pxt.create_view('v0', t, iterator=frame_iterator(t.video, num_frames=0))   # InternalError: ... float division by zero v = pxt.create_view('v1', t, iterator=frame_iterator(t.video, num_frames=-1)) v.count()                                                                  # 462, every frame ```  `fps` already has a positive-number check in `frame_iterator.validate()`; this adds the equivalent for `num_frames` (`INVALID_ARGUMENT`, "`num_frames` must be a positive integer"), so both values are rejected when `frame_iterator(...)` is called. If `num_frames` is bound to a column, a row whose value is 0 or negative now fails the insert with the same error (on main: ZeroDivisionError for 0, every frame for negatives). The `num_frames` entry in the docstring now says it must be positive.  `validate()` also runs when the iterator of an existing view is instantiated. A view that was created with a negative `num_frames` (which extracted every frame) will now fail this check 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1204,203 +1204,69 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b7ab4c84` (2026-12-01)
-**Commit Message**: fix: truncate fractional seconds in Timestamp.second SQL translation (#2056)
+### Incident Patch 1: `7d7144ae` (2026-12-01)
+**Commit Message**: fix: preserve the input in rpartition when the separator is absent (#2057)
 
-`Timestamp.second` is documented as equivalent to `datetime.second` (an
-integer from 0 to 59), but its SQL translation was a bare
-`EXTRACT(SECOND FROM ...)`, which includes the fractional part. As a
-result, `t.where(t.dt.second == 28)` skipped a row stored at
-`00:00:28.5`, although Python evaluation of the same expression gives
-`28`.
+When the separator is absent, `rpartition()` returns the input in the
+first element. Python's `str.rpartition()` returns two empty strings
+followed by the input, so `'abc'.rpartition('/')` corresponds to the
+Pixeltable list `['', '', 'abc']`.
 
-The translation now applies `floor()` before casting to an integer. A
-direct integer cast would round (28.5 or higher could become the next
-second, and 59.5 would become 60). This is the sibling of the
-`microsecond` translation, which handles the same fractional `seconds`
-field.
-
-A regression test in `tests/functions/test_timestamp.py` covers the
-filter and the selected values with rows at 28, 28.5 and 29 seconds. It
-fails without the fix; `tests/functions/test_timestamp.py` passes with
-it, and ruff and mypy are clean on the changed code.
+Return the input in the third element on the missing-separator path. The
+regression test compares the computed column against Python for strings
+with and without the separator. `pytest tests/functions/test_string.py
+-k rpartition` fails on main and passes with the fix.
 
 This change was prepared with the assistance of an AI coding tool.
 
-Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `pixeltable/functions/timestamp.py` (modified, +2/-1)
+**File**: `pixeltable/functions/string.py` (modified, +2/-1)
 ```diff
-@@ -107,7 +107,8 @@ def second(self: datetime.datetime) -> int:
+@@ -631,12 +631,13 @@ def rpartition(self: str, sep: str = ' ') -> tuple[str, str, str]:
+     """
+     This method splits string at the last occurrence of `sep`, and returns a list containing the part before the
+     separator, the separator itself, and the part after the separator.
++    If the separator is not found, return 3 elements containing two empty strings, followed by the string itself.
+     """
+     # the runtime value is a list (json arrays are lists; path expressions index into them); the annotation
+     # carries the fixed three-element schema
+     idx = self.rfind(sep)
+     if idx == -1:
+-        return [self, '', '']  # type: ignore[return-value]
++        return ['', '', self]  # type: ignore[return-value]
+     return [self[:idx], sep, self[idx + builtins.len(sep) :]]  # type: ignore[return-value]
  
- @second.to_sql
- def _(self: sql.ColumnElement) -> sql.ColumnElement:
--    return sql.extract('second', self)
-+    # `second` includes the fractional part; drop it with floor(), because casting to an integer would round
-+    return sql.cast(sql.func.floor(sql.extract('second', self)), sql.Integer)
  
- 
- @pxt.udf(is_property=True)
 ```
 
-**File**: `tests/functions/test_timestamp.py` (modified, +13/-0)
+**File**: `tests/functions/test_string.py` (modified, +3/-5)
 ```diff
-@@ -148,6 +148,19 @@ def test_microsecond(self, uses_db: None) -> None:
-         )
-         assert actual_py == expected, actual_py
+@@ -230,14 +230,12 @@ def test_rpartition(self, uses_db: None) -> None:
+         t = pxt.create_table('test_tbl', {'s': pxt.String | None})
+         validate_update_status(t.insert({'s': s} for s in self.TEST_STRS), expected_rows=len(self.TEST_STRS))
  
-+    def test_second(self, uses_db: None) -> None:
-+        # Regression test: the `second` SQL translation must drop the fractional part (without rounding), so that
-+        # filters match the Python semantics.
-+        from pixeltable.functions.timestamp import second
-+
-+        test_dts = [datetime.fromisoformat(f'2024-01-01T00:00:{sec}-08:00') for sec in ('28', '28.500000', '29')]
-+        t = pxt.create_table('test_tbl', {'dt': pxt.Timestamp | None})
-+        validate_update_status(t.insert({'dt': dt} for dt in test_dts), expected_rows=len(test_dts))
-+
-+        assert t.where(t.dt.second == 28).order_by(t.dt).collect()['dt'] == test_dts[:2]
-+        actual = t.order_by(t.dt).select(out=second(t.dt)).collect()['out']
-+        assert actual == [28, 28, 29], actual
-+
-     def make_arithmetic_table(self) -> tuple[list[dict[str, Any]], pxt.Table]:
-         Env.get().default_time_zone = ZoneInfo('America/Anchorage')
-         t = pxt.create_table(
-```
-
----
-
-### Incident Patch 2: `84437ccb` (2026-12-01)
-**Commit Message**: Evict the cached pinned TableVersion on revert() (#1960)
-
-## Problem
-
-After `t.revert()`, a handle pinned to the reverted version (obtained
-earlier via `pxt.get_table('t:2')`) keeps working: it returns whatever
-rows currently match its frozen `v_min <= 2 AND v_max > 2` filter, and
-after a later insert reuses version number 2 it silently picks up rows
-that did not exist when the handle was obtained. A fresh process reading
-`t:2` in the same window gets `NotFoundError`.
-
-`TableVersion._revert()` deletes the version's catalog record and
-invalidates only the live cache entry `(tbl_id, None)`. The pinned entry
-`(tbl_id, old_version)` stays in `Catalog._tbl_versions`, and
-`TableVersionHandle.get()` serves snapshot versions straight from that
-cache.
-
-## Fix
-
-Also drop the pinned cache entry for the reverted version in
-`_revert()`. The handle then resolves against the store, where the
-version no longer exists, and raises `NotFoundError` (same as a fresh
-process). Views are covered because `_revert()` recurses into mutable
-views.
-
-Addresses part of #1887
-
-## Testing
-
-- Added `TestTable.test_revert_pinned_version`; it fails without the
-change (`DID NOT RAISE NotFoundError`) and passes with i
-
-**File**: `pixeltable/catalog/catalog.py` (modified, +10/-4)
-```diff
-@@ -2550,10 +2550,11 @@ def _get_tbl_version(
-             assert tv.is_initialized, f'{key} not initialized\n{tv.__dict__}\n{self._debug_str()}'
-         return tv
+-        # count() doesn't yet support non-SQL Where clauses
+         status = t.add_computed_column(parts=t.s.rpartition('IBM'))
+         assert status.num_excs == 0
+-        res = t.where(t.s.contains('IBM')).select(t.s, t.parts).collect()
++        res = t.select(t.s, t.parts).collect()
++        assert len(res) == len(self.TEST_STRS)
+         for row in res:
+-            assert len(row['parts']) == 3
+-            assert len(row['parts'][0]) == row['s'].rfind('IBM')
+-            assert row['parts'][1] == 'IBM'
++            assert row['parts'] == list(row['s'].rpartition('IBM'))
  
--    def remove_tbl_version(self, key: TableVersionKey) -> None:
--        assert isinstance(key, TableVersionKey)
--        assert key in self._tbl_versions
--        del self._tbl_versions[key]
-+    def invalidate_version(self, tbl_id: UUID, version: int) -> None:
-+        """Remove the cached TableVersion and Table for the given version of tbl_id, and the live TableVersion."""
-+        self._clear_tv_cache(TableVersionKey(tbl_id, None))
-+        self._clear_tv_cache(TableVersionKey(tbl_id, version))
-+        self._tbls.pop(TableVersionKey(tbl_id, version), None)
- 
-     def get_dir(self, dir_id: UUID) -> Dir | None:
-         """Return the Dir with the given id, or None if it doesn't exist"""
-@@ -2908,6 +2909,11 @@ def load_tbl_md(self, key: TableVersionKey) -> TableVersionMd:
- 
-         row = conn.execute(q).one_or_none()
-         if row is None:
-+            if key.effective_version is not None:
-+                raise excs.NotFoundError(
-+                    excs.ErrorCode.TABLE_NOT_FOUND,
-+                    f'Version {key.effective_version} of table {key.tbl_id} does not exist',
-+                )
-             raise excs.table_was_dropped(key.tbl_id)
-         tbl_record, version_record, schema_version_record = _unpack_row(
-             row, [schema.Table, schema.TableVersion, schema.TableSchemaVersion]
-```
-
-**File**: `pixeltable/catalog/table_version.py` (modified, +1/-2)
-```diff
-@@ -1931,8 +1931,7 @@ def _revert(self) -> None:
-             view.get()._revert()
- 
-         # force reload on next operation
--        self.is_validated = False
--        get_runtime().catalog.remove_tbl_version(self.key)
-+        get_runtime().catalog.invalidate_version(self.id, old_version)
- 
-         # delete newly-added data
-         # Do this at the end, after all DB operations have completed.
-```
-
-**File**: `pixeltable/catalog/table_version_handle.py` (modified, +2/-0)
-```diff
-@@ -67,6 +67,8 @@ def get(self) -> TableVersion:
-             # not yet valid.
-             return cat._get_tbl_version(self.key, validate_initialized=False)
- 
-+        # TODO: a pinned handle must also raise after another process reverts its version,
-+        # or after a later insert reuses the version number
-         if self.effective_version is not None:
-             cached_tv = cat._tbl_versions.get(self.key)
-             if cached_tv is not None:
-```
-
-**File**: `tests/test_table.py` (modified, +22/-0)
-```diff
-@@ -4281,6 +4281,28 @@ def test_revert(self, db_root: DatabaseRoot) -> None:
-             t1.revert()
-         assert 'version 0' in str(excinfo.value)
- 
-+    def test_revert_pinned_version(self, db_root: DatabaseRoot) -> None:
-+        """A handle pinned to a version must not keep serving rows after that version is reverted."""
-+        p = db_root.make_catalog_path
-+        t = pxt.create_table(p('test_revert_pinned'), {'a': pxt.Int})
-+        pxt.create_view(p('test_revert_pinned_view'), t)
-+        t.insert([{'a': 1}])
-+        t.insert([{'a': 2}])
-+        pinned = pxt.get_table(p('test_revert_pinned:2'))
-+        pinned_view = pxt.get_table(p('test_revert_pinned_view:2'))
-+        assert sorted(r['a'] for r in pinned.collect()) == [1, 2]
-+        assert sorted(r['a'] for r in pinned_view.collect()) == [1, 2]
-+
-+        t.revert()
-+        with pxt_raises(pxt.ErrorCode.TABLE_NOT_FOUND, match='Version 2 of table'):
-+            pinned.collect()
-+        with pxt_raises(pxt.ErrorCode.PATH_NOT_FOUND, match='does not exist'):
-+            pxt.get_table(p('test_revert_pinned:2'))
-+        with pxt_raises(pxt.ErrorCode.TABLE_NOT_FOUND, match='Version 2 of table'):
-+            pinned_view.collect()
-+        with pxt_raises(pxt.ErrorCode.PATH_NOT_FOUND, match='does not exist'):
-+            pxt.get_table(p('test_revert_pinned_view:2'))
-+
-     def test_add_column(self, test_tbl: pxt.Table, db_root: DatabaseRoot) -> None:
-         t = test_tbl
-         orig_cols = set(t.columns())
+     def test_wrap(self, uses_db: None) -> None:
+         t = pxt.create_table('test_tbl', {'s': pxt.String | None})
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2091** (2026-12-02): automatically label external prs (@sergey-mkhitaryan)
+- **PR #2078** (2026-12-02): Validate num_frames in frame_iterator() (@sohailshk)
+- **PR #2073** (2026-12-01): Helpful error messages (@mkornacker)
 - **PR #2060** (2026-11-26): Stop a failed EXPLAIN from aborting the statement's transaction (@mkornacker)
 - **PR #2059** (2026-11-25): Replace the retired Fireworks model gpt-oss-120b with deepseek-v4p1-flash (@sergey-mkhitaryan)
-- **PR #2056** (2026-12-01): fix: truncate fractional seconds in Timestamp.second SQL translation (@pcbeingused33)
-- **PR #2054** (closed): Compile EXPLAIN debug statements with the Postgres dialect (SQLAlchemy 2.1) (@claude[bot])
-- **PR #2051** (2026-11-25): [PXT-1604] Show what runs now in pxt usage text output (@sergey-mkhitaryan)
-- **PR #2046** (2026-11-30): [PXT-1481] Parse Bool, Date and Timestamp primary keys in pxt get (@sergey-mkhitaryan)
+- **PR #2057** (2026-12-02): fix: preserve the input in rpartition when the separator is absent (@pcbeingused33)
 
 ---
 
@@ -1420,32 +1286,32 @@ change (`DID NOT RAISE NotFoundError`) and passes with i
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. truncate fractional seconds in Timestamp.second SQL translation
+## X. preserve the input in rpartition when the separator is absent
 
 **RULE**:
-When implementing operations in `pixeltable/functions/timestamp.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixeltable/functions/string.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b7ab4c84`: truncate fractional seconds in Timestamp.second SQL translation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7d7144ae`: preserve the input in rpartition when the separator is absent. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/functions/timestamp.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/functions/string.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    # `second` includes the fractional part; drop it with floor(), because casting to an integer would round
-    return sql.cast(sql.func.floor(sql.extract('second', self)), sql.Integer)
+    If the separator is not found, return 3 elements containing two empty strings, followed by the string itself.
+        return ['', '', self]  # type: ignore[return-value]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    return sql.extract('second', self)
+        return [self, '', '']  # type: ignore[return-value]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b7ab4c84` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7d7144ae` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

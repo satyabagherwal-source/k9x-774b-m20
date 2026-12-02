@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T16:05:02.794Z",
+  "last_updated": "2026-12-02T16:25:42.592Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3666,14 +3666,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nolabs-ai-nono",
-      "content_hash": "dfd4f70e10bf5bc8dea5115ba29606ae4735c6466e633cbac1b065fe8330ea98",
-      "verified_at": "2026-12-01T16:29:43.410Z",
+      "content_hash": "f455db3491091bb19b91e8230ab65f526f22864f1518d74d1755aa8eaaa073a0",
+      "verified_at": "2026-12-02T16:25:40.384Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T16:29:43.410Z"
+      "last_updated": "2026-12-02T16:25:40.384Z"
     },
     "dathere/qsv": {
       "repository": "dathere/qsv",
@@ -5691,14 +5691,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pixeltable-pixeltable",
-      "content_hash": "2ba6b70630b7f1bbbe3ba0de327db2be9528f656d68b071836073fc41821cef2",
-      "verified_at": "2026-12-01T20:00:21.034Z",
+      "content_hash": "7e5a32d393605fdf74e590349e74ff76077e2dc6ae69825fd7018e221057062c",
+      "verified_at": "2026-12-02T16:25:42.591Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T20:00:21.034Z"
+      "last_updated": "2026-12-02T16:25:42.591Z"
     },
     "honojs/hono": {
       "repository": "honojs/hono",

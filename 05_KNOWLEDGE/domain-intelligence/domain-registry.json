@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T16:14:48.087Z",
+  "last_updated": "2026-12-02T16:25:51.713Z",
   "total_records": 3164,
   "domains": {
     "A": {
@@ -9897,8 +9897,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "65c496d26a8372fc9f2253218e5459bc3c5c29372010f04de977a42701cdf656",
-      "created_at": "2026-12-02T15:55:34.734Z"
+      "content_hash": "d4f1bb23745825c8c2e3b8ce98392845223a7f74216e9e3f6a013d40e5792b2d",
+      "created_at": "2026-12-02T16:25:51.713Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -9915,8 +9915,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "12124e4feaaf59951d3ce38e3aad2ece569394fef651f7aada88bb24180701eb",
-      "created_at": "2026-12-01T16:29:43.911Z"
+      "content_hash": "e0719b8e1950dca7175fff699edeedfa2aa8e49f6d843101d2d7415f948fdf48",
+      "created_at": "2026-12-02T16:25:41.189Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -9984,8 +9984,8 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-learnings-architecture-intelligence-nolabs-ai-nono-learnings-core.md",
       "repository": "nolabs-ai-nono-learnings",
-      "content_hash": "b331224849ede4f511fe195f14d646bf7efaac0006662f2ded6b1ddf3055c9f4",
-      "created_at": "2026-12-01T16:29:48.552Z"
+      "content_hash": "97477a4a7892d6aee9a9290ddbe8b0b886396a14c76b9aa0b197c9772a317b56",
+      "created_at": "2026-12-02T16:25:48.152Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -23073,8 +23073,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "dae41d47239e78fbe62a136de80a61044e96ae4fc473d0a34cabb1f0f8d3d7f5",
-      "created_at": "2026-12-01T20:00:21.475Z"
+      "content_hash": "480d5080ddc6c9ef4cc0fdf98c3e4a737fe98f836d10dd84a8aeffbfdfba198e",
+      "created_at": "2026-12-02T16:25:43.305Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -23082,8 +23082,8 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-learnings-content-information-intelligence-pixeltable-pixe.md",
       "repository": "pixeltable-pixeltable-learnings",
-      "content_hash": "f5ced9269ce74bf2bb36d58d6503f275bd053a242edc30420103569c2884add7",
-      "created_at": "2026-12-01T20:00:27.861Z"
+      "content_hash": "c0d76e2de02334df2d5de84390ee4eb33a3ac34ebffb4d2f5be1effec748fa08",
+      "created_at": "2026-12-02T16:25:49.869Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g",

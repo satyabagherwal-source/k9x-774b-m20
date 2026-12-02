@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "4e72d480",
+    "sourceVersion": "e2fa405d",
     "license": "Apache-2.0",
-    "contentHash": "dfd4f70e10bf5bc8dea5115ba29606ae4735c6466e633cbac1b065fe8330ea98",
-    "lastHarvestedAt": "2026-12-01T16:29:43.402Z",
+    "contentHash": "f455db3491091bb19b91e8230ab65f526f22864f1518d74d1755aa8eaaa073a0",
+    "lastHarvestedAt": "2026-12-02T16:25:40.372Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {
@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "b7ab4c84",
+    "sourceVersion": "385726c1",
     "license": "Apache-2.0",
-    "contentHash": "2ba6b70630b7f1bbbe3ba0de327db2be9528f656d68b071836073fc41821cef2",
-    "lastHarvestedAt": "2026-12-01T20:00:21.027Z",
+    "contentHash": "7e5a32d393605fdf74e590349e74ff76077e2dc6ae69825fd7018e221057062c",
+    "lastHarvestedAt": "2026-12-02T16:25:42.579Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261201-J4N5",
-    "timestamp": "2026-12-01T03:43:02.465Z",
-    "repository": "PeerDB-io/peerdb",
-    "learningId": "learn-github-peerdb-io-peerdb",
-    "contentHash": "e1f7149a5d5f894d3cc1271985d56d0d658eefa431381d43592951fcb0d365f4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261201-UQWD",
-    "timestamp": "2026-12-01T03:52:04.525Z",
-    "repository": "garrytan/gstack",
-    "learningId": "learn-github-garrytan-gstack",
-    "contentHash": "e1913cb3cb64a17411cadf48ea5bf190103104439d9b7c5a5bc0e889a1734f56",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261201-6KX4",
     "timestamp": "2026-12-01T04:01:16.649Z",
     "repository": "atilaahmettaner/tradingmcp",
@@ -7490,6 +7460,36 @@
     "repository": "zarf-dev/zarf",
     "learningId": "learn-github-zarf-dev-zarf",
     "contentHash": "a5e51a699ecce8588d2a63c653f5b937961a917c7a90f2237c30ea93235d8f60",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-7QBY",
+    "timestamp": "2026-12-02T16:25:40.366Z",
+    "repository": "nolabs-ai/nono",
+    "learningId": "learn-github-nolabs-ai-nono",
+    "contentHash": "f455db3491091bb19b91e8230ab65f526f22864f1518d74d1755aa8eaaa073a0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261202-7S19",
+    "timestamp": "2026-12-02T16:25:42.573Z",
+    "repository": "pixeltable/pixeltable",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "7e5a32d393605fdf74e590349e74ff76077e2dc6ae69825fd7018e221057062c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T16:05:02.790Z",
-  "total_cycles_completed": 14600,
-  "total_learnings_persisted": 14600,
-  "total_rules_promoted": 12788,
+  "last_updated": "2026-12-02T16:25:42.587Z",
+  "total_cycles_completed": 14602,
+  "total_learnings_persisted": 14602,
+  "total_rules_promoted": 12790,
   "history": [
-    {
-      "timestamp": "2026-12-02T02:19:13.772Z",
-      "repository": "ytsaurus/ytsaurus",
-      "learningId": "learn-github-ytsaurus-ytsaurus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-02T02:28:34.144Z",
-      "repository": "argmaxinc/whisperkit-coreml",
-      "learningId": "learn-huggingface-argmaxinc-whisperkit-coreml",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-02T02:28:36.230Z",
       "repository": "yvgude/lean-ctx",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-02T16:05:02.790Z",
       "repository": "zarf-dev/zarf",
       "learningId": "learn-github-zarf-dev-zarf",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T16:25:40.380Z",
+      "repository": "nolabs-ai/nono",
+      "learningId": "learn-github-nolabs-ai-nono",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-02T16:25:42.587Z",
+      "repository": "pixeltable/pixeltable",
+      "learningId": "learn-github-pixeltable-pixeltable",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
