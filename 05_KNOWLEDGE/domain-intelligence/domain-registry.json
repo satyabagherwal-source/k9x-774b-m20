@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T05:02:41.708Z",
+  "last_updated": "2026-12-02T05:11:23.697Z",
   "total_records": 3132,
   "domains": {
     "A": {
@@ -17927,8 +17927,8 @@
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "repository": "apache/pinot",
-      "content_hash": "5cbad313c32a1d1e460df5b54cbc3f334ff69faa2f41c308145ab79ce105935c",
-      "created_at": "2026-11-28T04:21:14.275Z"
+      "content_hash": "9278c10320ee0a5080ee3e73a08981c1b5ea1b3bc6cc5159426f1ca3c7bd3110",
+      "created_at": "2026-12-02T05:11:17.132Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -18197,8 +18197,8 @@
       "title": "Research & Knowledge Intelligence: autotrust/GLM5.3-Flash-E224-DGX-Spark Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-glm5-3-flash-e224-dgx-spark-research-knowledge-intelligence-autotru.md",
       "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-      "content_hash": "b74b49397562b2e38514a071113773e131898db8fe745f64967949f35b6c64ce",
-      "created_at": "2026-11-30T20:24:33.566Z"
+      "content_hash": "bd4c080a4dae3450a09e7c253a71485c5ba16945411612624f3c3425c3ee7c2a",
+      "created_at": "2026-12-02T05:11:02.141Z"
     },
     "domain_intelligence-architecture-intelligence-meta-folly-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-meta-folly-core-invariants",
@@ -18284,8 +18284,8 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-autotrust-glm5-3-flash-e224-dgx-spark-learnings-research-knowledge-intelligen.md",
       "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
-      "content_hash": "991db604ade403a50115ba044f0071e987a4d7672deacf522acfd62a7259a145",
-      "created_at": "2026-11-30T20:24:45.174Z"
+      "content_hash": "a843cf55b61d8f6ad339756420deb770cdd65006b8af249133a21dd22aba1111",
+      "created_at": "2026-12-02T05:11:22.733Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants",
@@ -24189,8 +24189,8 @@
       "title": "Product Intelligence: crate-ci/typos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-crate-ci-typos-product-intelligence-crate-ci-typos-core-invariants.md",
       "repository": "crate-ci/typos",
-      "content_hash": "1163cab1f15b2682dfad3d8e194973f1ecc742f2e3e83c5f411de2987b83ee00",
-      "created_at": "2026-11-26T05:17:06.483Z"
+      "content_hash": "3c25f1b009bbd5db164de0b63b6a35f17a5b8ce63692be6b653fdadb40944eff",
+      "created_at": "2026-12-02T05:11:04.421Z"
     },
     "domain_intelligence-quality-verification-intelligence-shifthackz-sdai-kmp-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-shifthackz-sdai-kmp-core-invariants",
@@ -24216,8 +24216,8 @@
       "title": "Product Intelligence: crate-ci-typos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-crate-ci-typos-learnings-product-intelligence-crate-ci-typos-learnings-core-inva.md",
       "repository": "crate-ci-typos-learnings",
-      "content_hash": "d0e4ac8f2e6cf638977ecee3c9c85e9532c95a8231b95d5e7b73713dd01bc888",
-      "created_at": "2026-11-26T05:18:56.008Z"
+      "content_hash": "775fe6bb79d8969b3e5f279d1ba0bbb3816e63cc02d25cc7335337affb48581c",
+      "created_at": "2026-12-02T05:11:22.052Z"
     },
     "domain_intelligence-quality-verification-intelligence-shifthackz-stable-diffusion-kmp-learnings-core": {
       "record_id": "domain_intelligence-quality-verification-intelligence-shifthackz-stable-diffusion-kmp-learnings-core",
@@ -28056,8 +28056,8 @@
       "title": "Content & Information Intelligence: apache-pinot-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-learnings-content-information-intelligence-apache-pinot-learnings-c.md",
       "repository": "apache-pinot-learnings",
-      "content_hash": "8b0044d01f4fbeb0a6f25abcb4fcbd448410ad0b9ca607030ea0f8bd3ff4ef14",
-      "created_at": "2026-11-28T04:21:19.965Z"
+      "content_hash": "b7f5589ec4753e68d8e7c9a0b7b4f50ffe0aab73ed3b5eef564e281f87e0fbff",
+      "created_at": "2026-12-02T05:11:23.697Z"
     },
     "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-speridlabs-idol-core-invariants",

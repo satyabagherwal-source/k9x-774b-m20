@@ -15283,3 +15283,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-unsloth-embeddinggemma-2-gguf` | `https://huggingface.co/unsloth/embeddinggemma-2-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-02T05:02:20.549Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `03f9d2a6` | Multi-dimensional audit evidence | 2026-12-02T05:02:32.374Z |
 | `learn-github-volcengine-openviking` | `https://github.com/volcengine/OpenViking` | `2e36ab18` | Multi-dimensional audit evidence | 2026-12-02T05:02:35.694Z |
+| `learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark` | `https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark` | `hf-autotru` | Multi-dimensional audit evidence | 2026-12-02T05:11:01.884Z |
+| `learn-github-crate-ci-typos` | `https://github.com/crate-ci/typos` | `080a4670` | Multi-dimensional audit evidence | 2026-12-02T05:11:03.947Z |
+| `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `2f8fd729` | Multi-dimensional audit evidence | 2026-12-02T05:11:16.657Z |

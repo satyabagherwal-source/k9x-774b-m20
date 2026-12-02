@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T05:02:39.175Z",
-    "lastVerified": "2026-12-02T05:02:39.175Z",
+    "lastChecked": "2026-12-02T05:11:20.109Z",
+    "lastVerified": "2026-12-02T05:11:20.109Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -96,9 +96,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-02T00:47:01.287Z",
+    "lastChecked": "2026-12-02T05:11:08.593Z",
     "revisionIdentifier": "26c04faf",
-    "lastVerified": "2026-12-02T00:47:01.287Z"
+    "lastVerified": "2026-12-02T05:11:08.593Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T04:33:43.534Z",
-    "lastVerified": "2026-12-02T04:33:43.534Z",
+    "lastChecked": "2026-12-02T05:11:13.610Z",
+    "lastVerified": "2026-12-02T05:11:13.610Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -238,9 +238,9 @@
   "actions-actions-runner-controller": {
     "name": "actions-runner-controller",
     "officialUrl": "https://github.com/actions/actions-runner-controller",
-    "lastChecked": "2026-12-01T11:06:55.624Z",
+    "lastChecked": "2026-12-02T05:11:06.209Z",
     "revisionIdentifier": "eca1a62a",
-    "lastVerified": "2026-12-01T11:06:55.624Z"
+    "lastVerified": "2026-12-02T05:11:06.209Z"
   },
   "microsoft-agent-governance-toolkit": {
     "name": "agent-governance-toolkit",
@@ -6728,6 +6728,64 @@
     "contentHash": "3c403c8e064e1674f871738864cfb4ddae51ca1db0497bb0b02891696b638718",
     "promotedRulesCount": 1,
     "recentFixesCount": 9,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "crate-ci-typos": {
+    "name": "crate-ci/typos",
+    "officialUrl": "https://github.com/crate-ci/typos",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-02T05:11:02.778Z",
+    "lastVerified": "2026-12-02T05:11:02.778Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crate-ci-typos",
+    "contentHash": "9cf440300e9af220b415126cb97cc92f1e5bbf269526760300f480d031d3dfdb",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
+    "name": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
+    "officialUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-02T05:11:01.154Z",
+    "lastVerified": "2026-12-02T05:11:01.154Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
+    "contentHash": "59d5240b6303d3bc25561bc394112d498bdffc131c2f04036485872b02100598",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mobilenativefoundation-store": {
+    "name": "Store",
+    "officialUrl": "https://github.com/MobileNativeFoundation/Store",
+    "lastChecked": "2026-12-02T05:11:03.778Z",
+    "revisionIdentifier": "74a5988f",
+    "lastVerified": "2026-12-02T05:11:03.778Z"
+  },
+  "apache-pinot": {
+    "name": "apache/pinot",
+    "officialUrl": "https://github.com/apache/pinot",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-02T05:11:15.387Z",
+    "lastVerified": "2026-12-02T05:11:15.387Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apache-pinot",
+    "contentHash": "47028e317890ca2525a231d6175b4d0b2aa42b9a8b58f8be1d504897a242fbd0",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

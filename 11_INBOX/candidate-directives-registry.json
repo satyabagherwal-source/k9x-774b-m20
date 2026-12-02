@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T05:02:41.476Z",
+  "last_updated": "2026-12-02T05:11:23.470Z",
   "directives": [
     {
       "id": "CD-001",
@@ -92721,6 +92721,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-02",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-4KC6",
+      "directive_title": "Empirical Invariant Guard in .pre-commit-config.yaml",
+      "source_repo": "crate-ci-typos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4KC6-empirical-invariant-guard-in-pre-commit-config-yaml.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-4LL4",
+      "directive_title": "Apply the query log length limit to the query received log line",
+      "source_repo": "apache-pinot-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4LL4-apply-the-query-log-length-limit-to-the-query-received-log-line.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-02",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-B2136E",
+      "directive_title": "Empirical Invariant Guard in .pre-commit-config.yaml",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "crate-ci-typos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B2136E-empirical-invariant-guard-in-pre-commit-.md",
+      "staged_date": "2026-12-02"
+    },
+    {
+      "id": "CD-REV-AD448E",
+      "directive_title": "Apply the query log length limit to the query received log line",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-pinot",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AD448E-apply-the-query-log-length-limit-to-the-.md",
+      "staged_date": "2026-12-02"
     }
   ]
 }

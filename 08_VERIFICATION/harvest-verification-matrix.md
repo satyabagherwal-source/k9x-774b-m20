@@ -15250,3 +15250,6 @@
 | `CYCLE-20261202-SYNZ` | `2026-12-02T05:02:20.543Z` | `unsloth/embeddinggemma-2-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-embeddinggemma-2-gguf-learnings.md` | Yes (`1a3c9b22...`) |
 | `CYCLE-20261202-T7SH` | `2026-12-02T05:02:32.369Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11679` | Yes (`f61fddae...`) |
 | `CYCLE-20261202-TACP` | `2026-12-02T05:02:35.689Z` | `volcengine/OpenViking` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11706` | Yes (`3c403c8e...`) |
+| `CYCLE-20261202-44XK` | `2026-12-02T05:11:01.880Z` | `autotrust/GLM5.3-Flash-E224-DGX-Spark` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md` | Yes (`59d5240b...`) |
+| `CYCLE-20261202-46IV` | `2026-12-02T05:11:03.943Z` | `crate-ci/typos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11707` | Yes (`9cf44030...`) |
+| `CYCLE-20261202-4GBX` | `2026-12-02T05:11:16.653Z` | `apache/pinot` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11708` | Yes (`47028e31...`) |

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-02T05:02:42.159Z",
+  "last_updated": "2026-12-02T05:11:24.124Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-02T03:15:48.355Z",
@@ -808,7 +808,7 @@
       "staged_for_review": 1
     },
     "apache-pinot-learnings.md": {
-      "processed_at": "2026-11-30T20:45:10.627Z",
+      "processed_at": "2026-12-02T05:11:22.958Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1288,9 +1288,9 @@
       "staged_for_review": 1
     },
     "crate-ci-typos-learnings.md": {
-      "processed_at": "2026-11-26T05:18:54.900Z",
-      "promoted_canonical": 1,
-      "staged_for_review": 0
+      "processed_at": "2026-12-02T05:11:20.283Z",
+      "promoted_canonical": 0,
+      "staged_for_review": 1
     },
     "juullabs-kable-learnings.md": {
       "processed_at": "2026-11-28T00:38:31.993Z",
@@ -2688,7 +2688,7 @@
       "staged_for_review": 0
     },
     "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md": {
-      "processed_at": "2026-11-30T20:24:44.904Z",
+      "processed_at": "2026-12-02T05:11:22.469Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -4233,7 +4233,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 6762,
+  "total_dossiers_evaluated": 6765,
   "total_canonical_promoted": 672,
-  "total_staged_for_review": 5048
+  "total_staged_for_review": 5050
 }

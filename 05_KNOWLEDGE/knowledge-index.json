@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T05:02:41.950Z",
+  "last_updated": "2026-12-02T05:11:23.937Z",
   "total_verified_learnings": 9184,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28861,
+  "total_items": 28865,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -238641,8 +238641,8 @@
       "slug": "apache-pinot",
       "platform": "github",
       "source_url": "https://github.com/apache/pinot",
-      "source_version": "ae59fc21",
-      "content_hash": "e11402f53dc57ff109725d9942556a6fd6aec08c2b83929d46674e0ae3cd3cd5",
+      "source_version": "2f8fd729",
+      "content_hash": "47028e317890ca2525a231d6175b4d0b2aa42b9a8b58f8be1d504897a242fbd0",
       "dossier_path": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-pinot-learnings.md",
       "promoted_rules": [
@@ -238710,6 +238710,11 @@
           "number": 11435,
           "title": "Compare rows instead of counts in upsert and dedup tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11708,
+          "title": "Apply the query log length limit to the query received log line",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238717,7 +238722,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T20:45:04.430Z",
+      "verified_at": "2026-12-02T05:11:16.318Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238759,10 +238764,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-apache-pinot-content-information-intelligence-apache-pinot-core-invariants.md",
       "title": "Content & Information Intelligence: apache/pinot Core Invariants",
       "repository": "apache/pinot",
-      "source_version": "5260361d",
-      "content_hash": "5cbad313c32a1d1e460df5b54cbc3f334ff69faa2f41c308145ab79ce105935c",
+      "source_version": "2f8fd729",
+      "content_hash": "9278c10320ee0a5080ee3e73a08981c1b5ea1b3bc6cc5159426f1ca3c7bd3110",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T04:21:14.275Z"
+      "persisted_at": "2026-12-02T05:11:17.132Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot",
@@ -238771,10 +238776,10 @@
       "relative_path": "08_VERIFICATION/apache-pinot-verification-protocol-empirical-defect-shield-for-apache-pinot.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/pinot",
       "repository": "apache/pinot",
-      "source_version": "ae59fc21",
-      "content_hash": "9ca9b42dd39fce390dbcd9ffe023e4857bc03f34488c4fd0c25dd7272936c48b",
+      "source_version": "2f8fd729",
+      "content_hash": "6137050b381a1f9b57a200a65401ddf0bbe4de44d2be96aa4a75848e3e4b52fd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T20:45:05.421Z"
+      "persisted_at": "2026-12-02T05:11:17.350Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-learnings-core-invariants",
@@ -239700,7 +239705,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
       "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
-      "content_hash": "657704435469341e3d9f93c1c062ba72a69778cc99f2e0774ab3ad0de2f73258",
+      "content_hash": "59d5240b6303d3bc25561bc394112d498bdffc131c2f04036485872b02100598",
       "dossier_path": "07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings.md",
       "promoted_rules": [],
@@ -239709,7 +239714,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T20:24:33.024Z",
+      "verified_at": "2026-12-02T05:11:01.588Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -239726,9 +239731,9 @@
       "title": "Research & Knowledge Intelligence: autotrust/GLM5.3-Flash-E224-DGX-Spark Core Invariants",
       "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
       "source_version": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
-      "content_hash": "b74b49397562b2e38514a071113773e131898db8fe745f64967949f35b6c64ce",
+      "content_hash": "bd4c080a4dae3450a09e7c253a71485c5ba16945411612624f3c3425c3ee7c2a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T20:24:33.566Z"
+      "persisted_at": "2026-12-02T05:11:02.141Z"
     },
     "learn-github-meta-folly": {
       "learning_id": "learn-github-meta-folly",
@@ -240131,9 +240136,9 @@
       "title": "Research & Knowledge Intelligence: hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings Core Invariants",
       "repository": "hf-autotrust-glm5.3-flash-e224-dgx-spark-learnings",
       "source_version": "HEAD",
-      "content_hash": "991db604ade403a50115ba044f0071e987a4d7672deacf522acfd62a7259a145",
+      "content_hash": "a843cf55b61d8f6ad339756420deb770cdd65006b8af249133a21dd22aba1111",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T20:24:45.174Z"
+      "persisted_at": "2026-12-02T05:11:22.733Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-learnings-core-invariants",
@@ -260978,14 +260983,19 @@
       "slug": "crate-ci-typos",
       "platform": "github",
       "source_url": "https://github.com/crate-ci/typos",
-      "source_version": "ec1eb601",
-      "content_hash": "15c1cd60e2750e56cf734ca5cf5f704b745d79b1c87ff7e498dc39aa6873af22",
+      "source_version": "080a4670",
+      "content_hash": "9cf440300e9af220b415126cb97cc92f1e5bbf269526760300f480d031d3dfdb",
       "dossier_path": "07_PROJECT_LEARNING/crate-ci-typos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crate-ci-typos-learnings.md",
       "promoted_rules": [
         {
           "number": 8691,
           "title": "Update Rust Stable to v1.100",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11707,
+          "title": "Empirical Invariant Guard in .pre-commit-config.yaml",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -260994,7 +261004,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T05:17:05.875Z",
+      "verified_at": "2026-12-02T05:11:03.701Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261036,10 +261046,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-crate-ci-typos-product-intelligence-crate-ci-typos-core-invariants.md",
       "title": "Product Intelligence: crate-ci/typos Core Invariants",
       "repository": "crate-ci/typos",
-      "source_version": "ec1eb601",
-      "content_hash": "1163cab1f15b2682dfad3d8e194973f1ecc742f2e3e83c5f411de2987b83ee00",
+      "source_version": "080a4670",
+      "content_hash": "3c25f1b009bbd5db164de0b63b6a35f17a5b8ce63692be6b653fdadb40944eff",
       "domain_letter": "B",
-      "persisted_at": "2026-11-26T05:17:06.483Z"
+      "persisted_at": "2026-12-02T05:11:04.421Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crate-ci-typos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crate-ci-typos",
@@ -261048,10 +261058,10 @@
       "relative_path": "08_VERIFICATION/crate-ci-typos-verification-protocol-empirical-defect-shield-for-crate-ci-typos.md",
       "title": "Verification Protocol: Empirical Defect Shield for crate-ci/typos",
       "repository": "crate-ci/typos",
-      "source_version": "e7647d64",
-      "content_hash": "aba120b19b072303515227cf732196a65cb7832b447d21cc19b5f306f3498d9e",
+      "source_version": "080a4670",
+      "content_hash": "46ac2f1b367c62bb86626cfe4bea9d0b260c0823b2b25fb889a3341b544ed879",
       "domain_letter": "K",
-      "persisted_at": "2026-11-16T02:17:21.932Z"
+      "persisted_at": "2026-12-02T05:11:04.627Z"
     },
     "rule-8692": {
       "learning_id": "rule-8692",
@@ -261202,9 +261212,9 @@
       "title": "Product Intelligence: crate-ci-typos-learnings Core Invariants",
       "repository": "crate-ci-typos-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0e4ac8f2e6cf638977ecee3c9c85e9532c95a8231b95d5e7b73713dd01bc888",
+      "content_hash": "775fe6bb79d8969b3e5f279d1ba0bbb3816e63cc02d25cc7335337affb48581c",
       "domain_letter": "B",
-      "persisted_at": "2026-11-26T05:18:56.008Z"
+      "persisted_at": "2026-12-02T05:11:22.052Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-crate-ci-typos-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-crate-ci-typos-learnings",
@@ -261214,9 +261224,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crate-ci-typos-learnings",
       "repository": "crate-ci-typos-learnings",
       "source_version": "HEAD",
-      "content_hash": "807b73687991f62c12e130ae3879d7294f552a19d044ee383d973077bbe09af3",
+      "content_hash": "1e9a83f5f1fed720f1c9a013f9da4a2a47f6e51b2bd934fc9f4e8cdaef302643",
       "domain_letter": "K",
-      "persisted_at": "2026-11-16T02:17:36.843Z"
+      "persisted_at": "2026-12-02T05:11:22.269Z"
     },
     "domain_intelligence-quality-verification-intelligence-shifthackz-stable-diffusion-kmp-learnings-core": {
       "item_id": "domain_intelligence-quality-verification-intelligence-shifthackz-stable-diffusion-kmp-learnings-core",
@@ -280879,9 +280889,9 @@
       "title": "Content & Information Intelligence: apache-pinot-learnings Core Invariants",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b0044d01f4fbeb0a6f25abcb4fcbd448410ad0b9ca607030ea0f8bd3ff4ef14",
+      "content_hash": "b7f5589ec4753e68d8e7c9a0b7b4f50ffe0aab73ed3b5eef564e281f87e0fbff",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T04:21:19.965Z"
+      "persisted_at": "2026-12-02T05:11:23.697Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-pinot-learnings",
@@ -280891,9 +280901,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-pinot-learnings",
       "repository": "apache-pinot-learnings",
       "source_version": "HEAD",
-      "content_hash": "c72270a686bb78f455b14aba73b22e7ccfbab10c72cb18c993497faac3c7081d",
+      "content_hash": "dace3ae2b278951d0366e37d0626eaf2a9658d27f0f15fe87ffdfe3f6df55f44",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T20:45:11.747Z"
+      "persisted_at": "2026-12-02T05:11:23.937Z"
     },
     "learn-huggingface-speridlabs-idol": {
       "learning_id": "learn-huggingface-speridlabs-idol",
@@ -398527,6 +398537,58 @@
       "content_hash": "84136d02b8acc2af26cec5756a24bd82e8d42c2c033039264f01d386dc663ca8",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T05:02:41.476Z"
+    },
+    "rule-11707": {
+      "learning_id": "rule-11707",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11707,
+      "title": "Empirical Invariant Guard in .pre-commit-config.yaml",
+      "source_url": "https://github.com/crate-ci/typos",
+      "source_version": "080a4670",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T05:11:03.701Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-pre-commit-config-yaml": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-pre-commit-config-yaml",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4KC6-empirical-invariant-guard-in-pre-commit-config-yaml.md",
+      "title": "Empirical Invariant Guard in .pre-commit-config.yaml",
+      "repository": "crate-ci-typos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f1dd478215926ae8edf8363718e3e0e71be8dc334906e995155607fcb0751995",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-02T05:11:21.847Z"
+    },
+    "rule-11708": {
+      "learning_id": "rule-11708",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11708,
+      "title": "Apply the query log length limit to the query received log line",
+      "source_url": "https://github.com/apache/pinot",
+      "source_version": "2f8fd729",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T05:11:16.318Z"
+    },
+    "candidate_directive-apply-the-query-log-length-limit-to-the-query-received-log-line": {
+      "item_id": "candidate_directive-apply-the-query-log-length-limit-to-the-query-received-log-line",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4LL4-apply-the-query-log-length-limit-to-the-query-received-log-line.md",
+      "title": "Apply the query log length limit to the query received log line",
+      "repository": "apache-pinot-learnings",
+      "source_version": "HEAD",
+      "content_hash": "954ea2eb89ed7e86f9d3fd893c059556b953aeb19ff25612977c88bceb316ca2",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-02T05:11:23.470Z"
     }
   },
   "ai-builder-brain": {

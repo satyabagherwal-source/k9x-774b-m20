@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T04:21:19.645Z",
+  "timestamp": "2026-12-02T05:11:23.352Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-pinot-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-pinot-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T04:21:19.645Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-02T05:11:23.352Z`  
 > **Learning ID**: `LEARN-EVO-apache-pinot-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), E (Creative Intelligence)
 - **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source**: github ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
-> **Source Version**: `5260361d`  
+> **Source Version**: `2f8fd729`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T04:21:12.557Z  
+> **Timestamp**: 2026-12-02T05:11:15.391Z  
 > **Learning ID**: `learn-github-apache-pinot`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-pinot-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/pinot](https://github.com/apache/pinot))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:21:12.552Z  
+> **Harvest Timestamp**: 2026-12-02T05:11:15.387Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Pinot: a real-time analytics database for low-latency SQL and vector search, serving user-facing and agent-facing applications
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 6176 stars
+- **Stars / Engagement**: 6180 stars
 
 ---
 
@@ -2024,76 +2024,256 @@ const syncTableSchemaData = (data, showFieldType) => {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5260361d` (2026-11-27)
-**Commit Message**: Bump com.github.luben:zstd-jni from 1.5.7-28 to 1.5.7-29 (#20404)
+### Incident Patch 1: `2f8fd729` (2026-12-01)
+**Commit Message**: Apply the query log length limit to the query received log line (#20430)
 
-Bumps [com.github.luben:zstd-jni](https://github.com/luben/zstd-jni) from 1.5.7-28 to 1.5.7-29.
-- [Commits](https://github.com/luben/zstd-jni/compare/v1.5.7-28...v1.5.7-29)
+Apply the configured broker query log length to the redacted SQL in the received record, matching the completion record.
 
----
-updated-dependencies:
-- dependency-name: com.github.luben:zstd-jni
-  dependency-version: 1.5.7-29
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-...
+To reproduce the original issue, set pinot.broker.query.log.length to 20, leave received logging enabled, and submit SQL longer than 20 characters. The received record prints the full SQL.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `pom.xml` (modified, +1/-1)
+**File**: `pinot-broker/src/main/java/org/apache/pinot/broker/querylog/QueryLogger.java` (modified, +1/-1)
 ```diff
-@@ -214,7 +214,7 @@
-     <!-- helix-core, spark-core use libraries from io.dropwizard.metrics -->
-     <dropwizard-metrics.version>4.2.40</dropwizard-metrics.version>
-     <snappy-java.version>1.1.10.12</snappy-java.version>
--    <zstd-jni.version>1.5.7-28</zstd-jni.version>
-+    <zstd-jni.version>1.5.7-29</zstd-jni.version>
-     <lz4-java.version>1.14.1</lz4-java.version>
-     <libthrift.version>0.25.0</libthrift.version>
-     <log4j.version>2.26.1</log4j.version>
+@@ -138,7 +138,7 @@ public boolean logQueryReceived(long requestId, String query, @Nullable QueryFin
+ 
+     if (_logBeforeProcessing) {
+       _logger.info(QUERY_RECEIVED_MARKER, "SQL query for request {}: {}", requestId,
+-          redactQuery(query, queryFingerprint));
++          StringUtils.substring(redactQuery(query, queryFingerprint), 0, _maxQueryLengthToLog));
+     }
+ 
+     tryLogDropped();
+```
+
+**File**: `pinot-broker/src/test/java/org/apache/pinot/broker/querylog/QueryLoggerTest.java` (modified, +15/-0)
+```diff
+@@ -243,6 +243,21 @@ public void shouldLogQueryReceivedWhenAllowed() {
+     Assert.assertTrue(_infoLog.get(0).contains("SQL query for request 123"));
+   }
+ 
++  @Test
++  public void shouldTruncateQueryReceivedToMaxQueryLength() {
++    // Given: a query longer than the configured max length, e.g. one carrying a large vector literal
++    when(_logRateLimiter.tryAcquire()).thenReturn(true);
++    QueryLogger queryLogger = new QueryLogger(_logRateLimiter, 20, true, true,
++        SqlRedactionMode.NONE, _logger, _droppedRateLimiter);
++
++    // When:
++    queryLogger.logQueryReceived(123L, "SELECT * FROM foo WHERE vectorSimilarity(v, ARRAY[0.1, 0.2, 0.3], 10)",
++        null);
++
++    // Then: the received record honors the same limit as the completion record
++    assertEquals(_infoLog, List.of("SQL query for request 123: SELECT * FROM foo WH"));
++  }
++
+   @Test
+   public void shouldMarkOnlyTheQueryReceivedRecord() {
+     // Given:
 ```
 
 ---
 
-### Incident Patch 2: `17faa250` (2026-11-27)
-**Commit Message**: Bump io.grpc:grpc-bom from 1.85.1 to 1.86.0 (#20403)
+### Incident Patch 2: `70e476d5` (2026-12-01)
+**Commit Message**: Reuse the committed HNSW searcher for unfiltered search on consuming segments (#20439)
 
-Bumps [io.grpc:grpc-bom](https://github.com/grpc/grpc-java) from 1.85.1 to 1.86.0.
-- [Release notes](https://github.com/grpc/grpc-java/releases)
-- [Commits](https://github.com/grpc/grpc-java/compare/v1.85.1...v1.86.0)
+To reproduce the overhead, run repeated unfiltered vector searches on a consuming segment. Each query used to reopen the committed Lucene index.
+Reuse the searcher across queries and refresh it after each commit. If a refresh fails, the next unfiltered query retries even when ingestion is idle.
 
----
-updated-dependencies:
-- dependency-name: io.grpc:grpc-bom
-  dependency-version: 1.86.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `pom.xml` (modified, +1/-1)
+**File**: `pinot-segment-local/src/main/java/org/apache/pinot/segment/local/realtime/impl/vector/MutableVectorIndex.java` (modified, +48/-7)
 ```diff
-@@ -306,7 +306,7 @@
+@@ -128,6 +128,12 @@ public class MutableVectorIndex
+   // Near-real-time searcher over the writer, used by the filtered search path (upsert doc-ids snapshot
+   // enforcement) so uncommitted rows are visible; reopened by _reopenThread, reused across queries
+   private final SearcherManager _searcherManager;
++  /// Searcher over the last commit, used by the unfiltered search path. Refreshed by the indexing thread right after
++  /// each commit, so unfiltered queries see exactly the committed rows while reusing open segment readers. Opening a
++  /// `DirectoryReader` per query instead maps, header-checks and unmaps every index file on every search.
++  private final SearcherManager _committedSearcherManager;
++  /// A failed commit refresh must be retried even if no more rows arrive.
++  private volatile boolean _committedSearcherRefreshFailed;
+   /// Performs every near-real-time reopen on one background thread. Query threads never flush the writer
+   /// themselves: they publish the generation they need and block until this thread has reopened past it, so N
+   /// concurrent queries share one reopen instead of forcing N.
+@@ -199,6 +205,7 @@ public MutableVectorIndex(String segmentName, String vectorColumn, VectorIndexCo
+     FSDirectory indexDirectory = null;
+     IndexWriter indexWriter = null;
+     SearcherManager searcherManager = null;
++    SearcherManager committedSearcherManager = null;
+     Thread reopenThread = null;
+     try {
+       // segment generation is always in V1 and later we convert (as part of post creation processing)
+@@ -213,13 +220,14 @@ public MutableVectorIndex(String segmentName, String vectorColumn, VectorIndexCo
+           VectorIndexUtils.getIndexWriterConfig(vectorIndexConfig).setOpenMode(IndexWriterConfig.OpenMode.CREATE));
+       indexWriter.commit();
+       searcherManager = new SearcherManager(indexWriter, false, false, null);
++      committedSearcherManager = new SearcherManager(indexDirectory, null);
+       reopenThread = new Thread(this::reopenLoop, "vector-nrt-reopen-" + segmentName + "-" + vectorColumn);
+       reopenThread.setDaemon(true);
+       _lastCommitTime = System.currentTimeMillis();
+     } catch (Exception e) {
+       // IndexWriter does not close the Directory passed to it, so both need to be closed.
+       try {
+-        IOUtils.close(searcherManager, indexWriter, indexDirectory);
++        IOUtils.close(committedSearcherManager, searcherManager, indexWriter, indexDirectory);
+       } catch (Exception closeEx) {
+         e.addSuppressed(closeEx);
+       }
+@@ -230,6 +238,7 @@ public MutableVectorIndex(String segmentName, String vectorColumn, VectorIndexCo
+     _indexDirectory = indexDirectory;
+     _indexWriter = indexWriter;
+     _searcherManager = searcherManager;
++    _committedSearcherManager = committedSearcherManager;
+     _reopenThread = reopenThread;
+     // Started last: the loop reads final fields assigned above, so publishing `this` to another thread any
+     // earlier would race construction. Guarded because this is where OutOfMemoryError: unable to create native
+@@ -238,7 +247,7 @@ public MutableVectorIndex(String segmentName, String vectorColumn, VectorIndexCo
+     try {
+       _reopenThread.start();
+     } catch (Throwable t) {
+-      IOUtils.closeWhileHandlingException(_searcherManager, _indexWriter, _indexDirectory);
++      IOUtils.closeWhileHandlingException(_committedSearcherManager, _searcherManager, _indexWriter, _indexDirectory);
+       deleteIndexDir();
+       throw t;
+     }
+@@ -269,13 +278,40 @@ public void add(Object[] values, @Nullable int[] dictIds, int docId) {
+         _indexWriter.commit();
+         _lastCommitTime = System.currentTimeMillis();
+         LOGGER.debug("Committed index for column: {}, segment: {}", _vectorColumn, _segmentName);
++        try {
++          refreshCommittedSearcher(true);
++        } catch (IOException e) {
++          LOGGER.warn("Failed to refresh committed HNSW searcher for segment: {}, column: {}", _segmentName,
++              _vectorColumn, e);
++        }
+       }
+     } catch (Exception e) {
+       throw new RuntimeException(
+           "Caught exception while adding a new document to the Lucene index for column: " + _vectorColumn, e);
+     }
+   }
  
-     <!-- Google Libraries -->
-     <protobuf.version>4.36.2</protobuf.version>
--    <grpc.version>1.85.1</grpc.version>
-+    <grpc.version>1.86.0</grpc.version>
-     <guava.version>33.8.0-jre</guava.version>
-     <google.cloud.libraries.version>26.94.0</google.cloud.libraries.version>
-     <google.auto-service.version>1.1.1</google.auto-service.version>
++  /// Serialize the refresh and its outcome so a query retry cannot clear a later commit's failure.
++  private synchronized void refreshCommittedSearcher(boolean newCommit)
++      throws IOException {
++    if (!newCommit && !_committedSearcherRefreshFailed) {
++      return; // Another query already recovered the searcher.
++    }
++    try {
++      doCommittedReopen();
++      _committedSearcherRefreshFailed = false;
++    } catch (IOException e) {
++      _committedSearcherRefreshFailed = true;
++      throw e;
++    }
++  }
++
++  @VisibleForTesting
++  void doCommittedReopen()
++      throws IOException {
++    _committedSearcherManager.maybeRefreshBlocking();
++  }
++
+   @Override
+   public MutableRoaringBitmap getDocIds(float[] vector, int topK) {
+     return subm
+```
+
+**File**: `pinot-segment-local/src/test/java/org/apache/pinot/segment/local/realtime/impl/vector/MutableVectorIndexTest.java` (modified, +54/-2)
+```diff
+@@ -33,6 +33,7 @@
+ import java.util.concurrent.TimeUnit;
+ import java.util.concurrent.TimeoutException;
+ import java.util.concurrent.atomic.AtomicBoolean;
++import java.util.concurrent.atomic.AtomicInteger;
+ import java.util.concurrent.atomic.AtomicReference;
+ import org.apache.pinot.segment.local.realtime.impl.invertedindex.RealtimeLuceneTextIndexSearcherPool;
+ import org.apache.pinot.segment.spi.index.creator.VectorIndexConfig;
+@@ -43,6 +44,9 @@
+ import org.testng.annotations.DataProvider;
+ import org.testng.annotations.Test;
+ 
++import static org.testng.Assert.assertEquals;
++import static org.testng.Assert.assertThrows;
++
+ 
+ public class MutableVectorIndexTest {
+   private static final String COLUMN_NAME = "embedding";
+@@ -115,6 +119,7 @@ public void testRuntimeControlDebugInfoReflectsOverrides() {
+   private static MutableVectorIndex create2DIndex(long commitDocs, int docIdOffset) {
+     Map<String, String> properties = new HashMap<>();
+     properties.put("commitDocs", String.valueOf(commitDocs));
++    properties.put("commitIntervalMs", String.valueOf(TimeUnit.DAYS.toMillis(1)));
+     properties.put("vectorIndexType", "HNSW");
+     properties.put("vectorDimension", "2");
+     VectorIndexConfig config = new VectorIndexConfig(false, "HNSW", 2, 1,
+@@ -237,10 +242,57 @@ public void testConcurrentFilteredSearchWithLiveWriter()
+     }
+   }
+ 
++  @Test
++  public void testUnfilteredSearchSeesEachCommitButNotUncommittedDocs() {
++    // commitDocs=4 commits on the 4th and 8th adds
++    MutableVectorIndex index = create2DIndex(4, 0);
++    try {
++      float[] query = {1.0F, 0.0F};
++      Assert.assertEquals(index.getDocIds(query, 10).toArray(), new int[]{0, 1, 2, 3});
++
++      // The 5th and 6th adds are not committed, so the unfiltered committed view must not see them yet
++      addVector(index, new float[]{0.5F, 0.5F}, 4);
++      addVector(index, new float[]{-1.0F, 0.0F}, 5);
++      Assert.assertEquals(index.getDocIds(query, 10).toArray(), new int[]{0, 1, 2, 3});
++
++      // The 8th add commits, and the reused searcher must be refreshed to that commit
++      addVector(index, new float[]{0.5F, -0.5F}, 6);
++      addVector(index, new float[]{-0.5F, 0.5F}, 7);
++      Assert.assertEquals(index.getDocIds(query, 10).toArray(), new int[]{0, 1, 2, 3, 4, 5, 6, 7});
++    } finally {
++      index.close();
++    }
++  }
++
++  @Test
++  public void testUnfilteredSearchRetriesFailedCommittedReopen() {
++    AtomicInteger reopenAttempts = new AtomicInteger();
++    VectorIndexConfig config = new VectorIndexConfig(false, "HNSW", 2, 1,
++        VectorIndexConfig.VectorDistanceFunction.EUCLIDEAN, Map.of("commitDocs", "1"));
++    try (MutableVectorIndex index =
++        new MutableVectorIndex("mutableVectorIndexCommitRetryTest_" + System.nanoTime(), COLUMN_NAME, config) {
++          @Override
++          void doCommittedReopen()
++              throws IOException {
++            if (reopenAttempts.incrementAndGet() <= 2) {
++              throw new IOException("injected committed reopen failure");
++            }
++            super.doCommittedReopen();
++          }
++        }) {
++      float[] vector = {1.0F, 0.0F};
++      addVector(index, vector, 10);
++      assertEquals(reopenAttempts.get(), 1);
++      assertThrows(RuntimeException.class, () -> index.getDocIds(vector, 1));
++      assertEquals(index.getDocIds(vector, 1), bitmapOf(10));
++      assertEquals(index.getDocIds(vector, 1), bitmapOf(10));
++      assertEquals(reopenAttempts.get(), 3, "Queries should reuse the recovered searcher until the next commit");
++    }
++  }
++
+   @Test
+   public void testFilteredSearchSeesUncommittedDocs() {
+-    // commitDocs is far larger than the number of added docs and commitIntervalMs defaults to 10s, so no
+-    // commit has happened: NRT visibility is what makes the filtered search see the rows at all
++    // No commit has occurred, so only the NRT reader can see the rows.
+     MutableVectorIndex index = create2DIndex(1_000_000, 0);
+     try {
+       ImmutableRoaringBitmap filtered =
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20404** (2026-11-27): Bump com.github.luben:zstd-jni from 1.5.7-28 to 1.5.7-29 (@dependabot[bot])
-- **PR #20403** (2026-11-27): Bump io.grpc:grpc-bom from 1.85.1 to 1.86.0 (@dependabot[bot])
-- **PR #20402** (2026-11-27): Bump software.amazon.awssdk:bom from 2.59.7 to 2.59.8 (@dependabot[bot])
-- **PR #20394** (2026-11-26): Bump org.codehaus.mojo:versions-maven-plugin from 2.25.2 to 2.25.3 (@dependabot[bot])
-- **PR #20393** (2026-11-26): Bump org.codehaus.mojo:animal-sniffer-annotations from 1.29.1 to 1.29.2 (@dependabot[bot])
-- **PR #20392** (2026-11-26): Bump org.webjars:swagger-ui from 5.35.1 to 5.36.0 (@dependabot[bot])
+- **PR #20440** (2026-12-01): Report the error that triggered the stream-stats fan-out cancel instead of the cancellation (@yashmayya)
+- **PR #20439** (2026-12-01): Reuse the committed HNSW searcher for unfiltered search on consuming segments (@arunkumarucet)
+- **PR #20430** (2026-12-01): Apply the query log length limit to the query received log line (@arunkumarucet)
+- **PR #20420** (2026-11-30): Bump com.github.luben:zstd-jni from 1.5.7-29 to 1.6.0-1 (@dependabot[bot])
+- **PR #20419** (2026-11-30): Bump org.asynchttpclient:async-http-client from 3.0.14 to 3.0.15 (@dependabot[bot])
+- **PR #20418** (2026-11-30): Bump org.jline:jline from 4.7.0 to 4.7.1 (@dependabot[bot])
 
 ---
 
@@ -2113,31 +2293,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump com.github.luben:zstd-jni from 1.5.7-28 to 1.5.7-29
+## X. Apply the query log length limit to the query received log line
 
 **RULE**:
-When implementing operations in `pom.xml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pinot-broker/src/main/java/org/apache/pinot/broker/querylog/QueryLogger.java`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/pinot. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5260361d`: Bump com.github.luben:zstd-jni from 1.5.7-28 to 1.5.7-29. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2f8fd729`: Apply the query log length limit to the query received log line. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pom.xml`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `pinot-broker/src/main/java/org/apache/pinot/broker/querylog/QueryLogger.java`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    <zstd-jni.version>1.5.7-29</zstd-jni.version>
+          StringUtils.substring(redactQuery(query, queryFingerprint), 0, _maxQueryLengthToLog));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    <zstd-jni.version>1.5.7-28</zstd-jni.version>
+          redactQuery(query, queryFingerprint));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5260361d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2f8fd729` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

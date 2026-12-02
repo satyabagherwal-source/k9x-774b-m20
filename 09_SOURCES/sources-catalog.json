@@ -175,8 +175,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GLM5.3-Flash-E224-DGX-Spark",
     "sourceVersion": "hf-autotrust-glm5.3-flash-e224-dgx-spark",
     "license": "Open-Source",
-    "contentHash": "657704435469341e3d9f93c1c062ba72a69778cc99f2e0774ab3ad0de2f73258",
-    "lastHarvestedAt": "2026-11-30T20:24:33.314Z",
+    "contentHash": "59d5240b6303d3bc25561bc394112d498bdffc131c2f04036485872b02100598",
+    "lastHarvestedAt": "2026-12-02T05:11:01.884Z",
     "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark"
   },
   "hf-liquidai-d1-3b": {
@@ -7073,10 +7073,10 @@
     "repository": "crate-ci/typos",
     "platform": "github",
     "sourceUrl": "https://github.com/crate-ci/typos",
-    "sourceVersion": "ec1eb601",
+    "sourceVersion": "080a4670",
     "license": "Apache-2.0",
-    "contentHash": "15c1cd60e2750e56cf734ca5cf5f704b745d79b1c87ff7e498dc39aa6873af22",
-    "lastHarvestedAt": "2026-11-26T05:17:06.149Z",
+    "contentHash": "9cf440300e9af220b415126cb97cc92f1e5bbf269526760300f480d031d3dfdb",
+    "lastHarvestedAt": "2026-12-02T05:11:03.947Z",
     "learningId": "learn-github-crate-ci-typos"
   },
   "emberstack-kubernetes-reflector": {
@@ -11963,10 +11963,10 @@
     "repository": "apache/pinot",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/pinot",
-    "sourceVersion": "ae59fc21",
+    "sourceVersion": "2f8fd729",
     "license": "Apache-2.0",
-    "contentHash": "e11402f53dc57ff109725d9942556a6fd6aec08c2b83929d46674e0ae3cd3cd5",
-    "lastHarvestedAt": "2026-11-30T20:45:04.706Z",
+    "contentHash": "47028e317890ca2525a231d6175b4d0b2aa42b9a8b58f8be1d504897a242fbd0",
+    "lastHarvestedAt": "2026-12-02T05:11:16.657Z",
     "learningId": "learn-github-apache-pinot"
   },
   "n1neman-sapper-v2": {
