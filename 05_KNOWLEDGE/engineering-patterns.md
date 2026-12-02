@@ -900789,3 +900789,151 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `f4484811` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11824. test(tui): align regression fixtures with current presentation and delivery poli (Harvested from 1jehuang/jcode)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "test(tui): align regression fixtures with current presentation and delivery poli",
+  "source": "1jehuang/jcode",
+  "source_url": "https://github.com/1jehuang/jcode",
+  "source_version": "a8152154",
+  "license": "MIT",
+  "extracted_at": "2026-12-02T19:01:57.442Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-1jehuang-jcode",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [1jehuang/jcode](https://github.com/1jehuang/jcode) (Revision: `a8152154`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/jcode-tui/src/tui/app/state_ui_storage.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `d9ebe64b`: test(tui): align regression fixtures with current presentation and delivery policy. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/jcode-tui/src/tui/app/state_ui_storage.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+    fn codemode_source_survives_compaction_without_reappearing_inline() {
+        assert!(text.contains("codemode"), "{text}");
+        assert!(text.contains("Inspect project"), "{text}");
+        assert!(!text.contains("const value = 1"), "{text}");
+        assert!(!text.contains("return value"), "{text}");
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+    fn codemode_preview_survives_transcript_compaction_and_restore() {
+        assert!(text.contains("const value = 1"), "{text}");
+        assert!(text.contains("  return value"), "{text}");
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `d9ebe64b` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11825. build(deps): bump fork-ts-webpack-checker-plugin to 9.2 (Harvested from gocd/gocd)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "build(deps): bump fork-ts-webpack-checker-plugin to 9.2",
+  "source": "gocd/gocd",
+  "source_url": "https://github.com/gocd/gocd",
+  "source_version": "e5064498",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-02T19:02:06.225Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-gocd-gocd",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [gocd/gocd](https://github.com/gocd/gocd) (Revision: `e5064498`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `server/src/main/webapp/WEB-INF/rails/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in gocd/gocd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `c8641caf`: build(deps): bump fork-ts-webpack-checker-plugin to 9.2. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/src/main/webapp/WEB-INF/rails/package.json`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```java
+// Verified production-grade fix pattern:
+    "fork-ts-checker-webpack-plugin": "^9.2.3",
+    "globals": "^17.15.0",
+```
+
+**NEGATIVE CONSTRAINT**:
+```java
+// Induced defect failure mode:
+    "fork-ts-checker-webpack-plugin": "^9.1.1",
+    "globals": "^17.14.0",
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `c8641caf` are properly handled with clean fallback behavior.

@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-02T17:37:30.630Z",
+  "updated_at": "2026-12-02T19:02:41.372Z",
   "statistics": {
-    "total_nodes": 683,
+    "total_nodes": 684,
     "total_edges": 266,
     "domain_distribution": {
       "D": 401,
       "M": 1,
       "H": 141,
       "J": 23,
-      "K": 45,
+      "K": 46,
       "L": 10,
       "G": 1,
       "F": 37,
@@ -15238,6 +15238,28 @@
       ],
       "created_at": "2026-12-02T17:37:30.630Z",
       "updated_at": "2026-12-02T17:37:30.630Z"
+    },
+    "DOM-K-9ECC0212": {
+      "id": "DOM-K-9ECC0212",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(tui): align regression fixtures with current presentation and delivery poli",
+      "summary": "Prevents defects observed in production commit `d9ebe64b`: test(tui): align regression fixtures with current presentation and delivery polic -> When implementing operations in `crates/jcode-tui/src/tui/app/state_ui_storage.rs`, engineers MUST enforce rigorous boundary validation, saf",
+      "confidence": 0.64,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://1jehuang-jcode/1jehuang-jcode-learnings.md",
+        "source_version": "a8152154",
+        "observed_at": "2026-12-02T19:01:56.731Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (1jehuang-jcode)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence"
+      ],
+      "created_at": "2026-12-02T19:02:41.372Z",
+      "updated_at": "2026-12-02T19:02:41.372Z"
     }
   },
   "edges": [

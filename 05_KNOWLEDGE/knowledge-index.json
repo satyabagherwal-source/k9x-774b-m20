@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-02T18:52:34.023Z",
+  "last_updated": "2026-12-02T19:02:45.966Z",
   "total_verified_learnings": 9192,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 29211,
+  "total_items": 29215,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113289,10 +113289,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "repository": "gocd/gocd",
-      "source_version": "b307aa69",
-      "content_hash": "cbc573b4810684968e9ff5fff37048841b382e833a3d911a24df9b42da2623ae",
+      "source_version": "e5064498",
+      "content_hash": "c2f1636989a6b18d3a6b2976a895165286b17c1ef969b0d59288525aa120ae3c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T23:55:20.459Z"
+      "persisted_at": "2026-12-02T19:02:07.472Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd",
@@ -113301,10 +113301,10 @@
       "relative_path": "08_VERIFICATION/gocd-gocd-verification-protocol-empirical-defect-shield-for-gocd-gocd.md",
       "title": "Verification Protocol: Empirical Defect Shield for gocd/gocd",
       "repository": "gocd/gocd",
-      "source_version": "ed3bf89b",
-      "content_hash": "8470994e2d4f322083a0ff6aec6bad1a01d27f2c10864c50bd812b3392e16a37",
+      "source_version": "e5064498",
+      "content_hash": "da262db3ca5907660840f153d1413c45b5f138fac2fcbaad8dc9da17a45a5eec",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T08:55:01.441Z"
+      "persisted_at": "2026-12-02T19:02:07.707Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -113362,9 +113362,9 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "253f7646cac3ad0f648b49ae0c1eae9f03375cda6185529e62df58411e2ebd01",
+      "content_hash": "97e7df9e7e6d265d8dc8d465140d231f93bf840ee4ebc26bf98773be6a82dc60",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T23:55:29.597Z"
+      "persisted_at": "2026-12-02T19:02:44.378Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-gocd-gocd-learnings",
@@ -113374,9 +113374,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for gocd-gocd-learnings",
       "repository": "gocd-gocd-learnings",
       "source_version": "HEAD",
-      "content_hash": "1dc490ae2f12f05b8917fc85aa1de5e7024a9e2a78fd611a59c97f276f707098",
+      "content_hash": "43663a154e273e655c2af6a8cfc66f26baae0c1bdd652df743a584326030b071",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T23:55:29.890Z"
+      "persisted_at": "2026-12-02T19:02:44.630Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -231806,9 +231806,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "00dc60746057222085487719c012d6a97b61ad468521565594427b383f775235",
+      "content_hash": "4bc47dfdd624b865fe84a3360761addab23de525385a748673a3d63902a8b039",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T18:42:52.503Z"
+      "persisted_at": "2026-12-02T19:02:45.718Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231818,9 +231818,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b89225feec0546db13ff0571515b23a2cd00542ab7804c765abae72c64befa7",
+      "content_hash": "062ea260a54adad62725ec3994fffca4852f8699002537855532a20f7d01eb8e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-02T18:42:52.751Z"
+      "persisted_at": "2026-12-02T19:02:45.966Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -243990,8 +243990,8 @@
       "slug": "gocd-gocd",
       "platform": "github",
       "source_url": "https://github.com/gocd/gocd",
-      "source_version": "b307aa69",
-      "content_hash": "91226adedd98a5ecf81f32558f3e5bc8d6f8a39f653e2a39eeb3db74e310a453",
+      "source_version": "e5064498",
+      "content_hash": "ed3c419a3cc7eedea1d1276230e4ca5c057593d48167e5a81d346247c1850d43",
       "dossier_path": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/gocd-gocd-learnings.md",
       "promoted_rules": [
@@ -244084,6 +244084,11 @@
           "number": 11657,
           "title": "build(installers): reduce size of installers with-pre-packaged JREs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11825,
+          "title": "build(deps): bump fork-ts-webpack-checker-plugin to 9.2",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244091,7 +244096,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T23:55:19.222Z",
+      "verified_at": "2026-12-02T19:02:06.626Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250120,8 +250125,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "6a130d11",
-      "content_hash": "f3a483abbaa59c0b609cd1a7b84ecfc033c23e95701972d98429cfa86ce018d0",
+      "source_version": "a8152154",
+      "content_hash": "8dc1bcc17f97659396e0553b0c4104426f4eedfae39af08df4250f8bc441003c",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -250189,6 +250194,11 @@
           "number": 11610,
           "title": "update downloads badge",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11824,
+          "title": "test(tui): align regression fixtures with current presentation and delivery poli",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -250196,7 +250206,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T16:39:10.932Z",
+      "verified_at": "2026-12-02T19:01:57.845Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -250250,10 +250260,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "6a130d11",
-      "content_hash": "f7d7e6fb547d12f675dd3af61cdd40b8007892a62c1616e76b7ecc4737f9a397",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-01T16:39:11.941Z"
+      "source_version": "a8152154",
+      "content_hash": "7ac981a98be7f20a1b9d724133b9425abebb3272b637bb87a37943491a63317a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T19:01:58.969Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -250262,10 +250272,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "6a130d11",
-      "content_hash": "f9391529091e1dd2df35558f457538f35807536393bcb49dbfb6ba3c3907e9c0",
+      "source_version": "a8152154",
+      "content_hash": "3bbfd28cd5bfba6701acc1ac12195b7993807a24d04735036fe1c2565b793c76",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T16:39:12.147Z"
+      "persisted_at": "2026-12-02T19:01:59.187Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -250350,9 +250360,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "c4ad1e01ebe0a9cfa6088acb6f8ecf0d5b0c73f90e0a2a0e05b53a62d19ab2b4",
-      "domain_letter": "G",
-      "persisted_at": "2026-12-01T16:39:20.751Z"
+      "content_hash": "2079ed9564e4a3a422406c0d51957da884b10d9d34603316884cbd34e06bce4f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T19:02:42.785Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -250362,9 +250372,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "97feb26a3aeac652e1d82b13eef1349db0be1f3dca84320f75dd1ed2299f60cd",
+      "content_hash": "cb94b93b579eed88d9d999162de7eeb88e9170a56865afff491f161c802cd6a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T16:39:20.936Z"
+      "persisted_at": "2026-12-02T19:02:43.010Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -272575,10 +272585,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "c6280dda",
-      "content_hash": "f26aec05e2c31187e92797a5d6102aada14daf470b6e47b18e2628221526b4c2",
+      "source_version": "a8152154",
+      "content_hash": "dc23b065957a3a08d751ff00dad2acb62f77f0462c63547ac0b56cb36a94eb7e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-17T00:55:57.507Z"
+      "persisted_at": "2026-12-02T19:01:58.726Z"
     },
     "learn-github-rdfjs-n3-js": {
       "learning_id": "learn-github-rdfjs-n3-js",
@@ -272754,9 +272764,9 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "72a8d43fbbe515dade69813f8366a65335b90ca44510f15ca7bf25340ee07763",
+      "content_hash": "b97a044c7943c85a6d49716b3edbbbbeb8127662c293d976a84ab37c532d719b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-17T00:56:37.274Z"
+      "persisted_at": "2026-12-02T19:02:42.534Z"
     },
     "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates": {
       "item_id": "candidate_directive-deps-dev-bump-the-minor-group-with-3-updates",
@@ -354725,13 +354735,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-472M-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TQSF-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "08c4967c856187e7f1a90b435fb1ffb7e1a3a3d72a97f4035f0c618bd1b40c04",
+      "content_hash": "479a2a32883659cf41c10e2e4fb6e6188b632ffb62759f27f6d0cbae4a67ea2c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-02T18:42:53.519Z"
+      "persisted_at": "2026-12-02T19:02:45.471Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -403672,6 +403682,58 @@
       "content_hash": "db9138fee0a5c3abc8d96b7f4ccae7ddd7390def86cb928a23b71df2041eecc9",
       "domain_letter": "H",
       "persisted_at": "2026-12-02T18:52:32.104Z"
+    },
+    "rule-11824": {
+      "learning_id": "rule-11824",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11824,
+      "title": "test(tui): align regression fixtures with current presentation and delivery poli",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "a8152154",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T19:01:57.845Z"
+    },
+    "candidate_directive-test-tui-align-regression-fixtures-with-current-presentation-and-delivery-poli": {
+      "item_id": "candidate_directive-test-tui-align-regression-fixtures-with-current-presentation-and-delivery-poli",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TOBM-test-tui-align-regression-fixtures-with-current-presentation-and-delivery-poli.md",
+      "title": "test(tui): align regression fixtures with current presentation and delivery poli",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6a0fb32c0dd46997d47812c23691452a29ccf8eccf47dc693e1726c32eb817e7",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-02T19:02:42.286Z"
+    },
+    "rule-11825": {
+      "learning_id": "rule-11825",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11825,
+      "title": "build(deps): bump fork-ts-webpack-checker-plugin to 9.2",
+      "source_url": "https://github.com/gocd/gocd",
+      "source_version": "e5064498",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-02T19:02:06.626Z"
+    },
+    "candidate_directive-build-deps-bump-fork-ts-webpack-checker-plugin-to-9-2": {
+      "item_id": "candidate_directive-build-deps-bump-fork-ts-webpack-checker-plugin-to-9-2",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TPQU-build-deps-bump-fork-ts-webpack-checker-plugin-to-9-2.md",
+      "title": "build(deps): bump fork-ts-webpack-checker-plugin to 9.2",
+      "repository": "gocd-gocd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "aefa10e979f5559757f5262882aa6af34e7aaae299be98e11d8535aca64ba78c",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-02T19:02:44.118Z"
     }
   },
   "ai-builder-brain": {

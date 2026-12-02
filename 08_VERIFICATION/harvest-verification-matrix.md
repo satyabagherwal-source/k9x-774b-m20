@@ -15430,3 +15430,6 @@
 | `CYCLE-20261202-40YS` | `2026-12-02T18:42:45.604Z` | `bridgecrewio/checkov` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11821` | Yes (`aa4a8a7d...`) |
 | `CYCLE-20261202-G7QM` | `2026-12-02T18:52:14.254Z` | `microsoft/SkillOpt` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11822` | Yes (`b173cacd...`) |
 | `CYCLE-20261202-GHO3` | `2026-12-02T18:52:27.123Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11823` | Yes (`87982ad7...`) |
+| `CYCLE-20261202-SQ9Q` | `2026-12-02T19:01:58.142Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11824` | Yes (`8dc1bcc1...`) |
+| `CYCLE-20261202-SX1H` | `2026-12-02T19:02:06.917Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11825` | Yes (`ed3c419a...`) |
+| `CYCLE-2026-12-02-PROJ-EVOLVE` | `2026-12-02T19:02:41.375Z` | `1jehuang-jcode` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-9ECC0212` [Domain K] | Yes (`ff1b8edc...`) |

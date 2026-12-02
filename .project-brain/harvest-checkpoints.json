@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-02T18:52:27.137Z",
+  "last_updated": "2026-12-02T19:02:06.933Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "f3a483abbaa59c0b609cd1a7b84ecfc033c23e95701972d98429cfa86ce018d0",
-      "verified_at": "2026-12-01T16:39:11.224Z",
+      "content_hash": "8dc1bcc17f97659396e0553b0c4104426f4eedfae39af08df4250f8bc441003c",
+      "verified_at": "2026-12-02T19:01:58.156Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T16:39:11.224Z"
+      "last_updated": "2026-12-02T19:01:58.156Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",
@@ -7866,14 +7866,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gocd-gocd",
-      "content_hash": "91226adedd98a5ecf81f32558f3e5bc8d6f8a39f653e2a39eeb3db74e310a453",
-      "verified_at": "2026-12-01T23:55:19.591Z",
+      "content_hash": "ed3c419a3cc7eedea1d1276230e4ca5c057593d48167e5a81d346247c1850d43",
+      "verified_at": "2026-12-02T19:02:06.933Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T23:55:19.591Z"
+      "last_updated": "2026-12-02T19:02:06.933Z"
     },
     "citusdata/citus": {
       "repository": "citusdata/citus",

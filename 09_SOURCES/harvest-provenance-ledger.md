@@ -15463,3 +15463,6 @@ Every entry in this ledger must capture:
 | `learn-github-bridgecrewio-checkov` | `https://github.com/bridgecrewio/checkov` | `375ed1dc` | Multi-dimensional audit evidence | 2026-12-02T18:42:45.609Z |
 | `learn-github-microsoft-skillopt` | `https://github.com/microsoft/SkillOpt` | `f8e606bb` | Multi-dimensional audit evidence | 2026-12-02T18:52:14.259Z |
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `f4484811` | Multi-dimensional audit evidence | 2026-12-02T18:52:27.128Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `a8152154` | Multi-dimensional audit evidence | 2026-12-02T19:01:58.147Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `e5064498` | Multi-dimensional audit evidence | 2026-12-02T19:02:06.923Z |
+| `learn-dom-k-9ecc0212` | `project://1jehuang-jcode` | `a8152154` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md` | 2026-12-02T19:02:41.375Z |

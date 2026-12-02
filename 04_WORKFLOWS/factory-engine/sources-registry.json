@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-02T18:52:30.539Z",
-    "lastVerified": "2026-12-02T18:52:30.539Z",
+    "lastChecked": "2026-12-02T19:02:10.437Z",
+    "lastVerified": "2026-12-02T19:02:10.437Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -283,8 +283,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-02T18:18:08.396Z",
-    "lastVerified": "2026-12-02T18:18:08.396Z",
+    "lastChecked": "2026-12-02T19:02:06.348Z",
+    "lastVerified": "2026-12-02T19:02:06.348Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1673,8 +1673,8 @@
     "officialUrl": "https://github.com/sigstore/cosign",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-02T14:14:05.271Z",
-    "lastVerified": "2026-12-02T14:14:05.271Z",
+    "lastChecked": "2026-12-02T19:02:01.503Z",
+    "lastVerified": "2026-12-02T19:02:01.503Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-sigstore-cosign",
@@ -2575,14 +2575,14 @@
     "officialUrl": "https://github.com/1jehuang/jcode",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T16:39:09.856Z",
-    "lastVerified": "2026-12-01T16:39:09.856Z",
+    "lastChecked": "2026-12-02T19:01:56.605Z",
+    "lastVerified": "2026-12-02T19:01:56.605Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "f3a483abbaa59c0b609cd1a7b84ecfc033c23e95701972d98429cfa86ce018d0",
+    "contentHash": "8dc1bcc17f97659396e0553b0c4104426f4eedfae39af08df4250f8bc441003c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 17,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4581,9 +4581,9 @@
   "tako8ki-gobang": {
     "name": "gobang",
     "officialUrl": "https://github.com/TaKO8Ki/gobang",
-    "lastChecked": "2026-12-01T22:30:58.098Z",
+    "lastChecked": "2026-12-02T19:02:03.784Z",
     "revisionIdentifier": "7b1b5f7e",
-    "lastVerified": "2026-12-01T22:30:58.098Z"
+    "lastVerified": "2026-12-02T19:02:03.784Z"
   },
   "gary23w-f-ck_data_brokers": {
     "name": "gary23w/f-ck_data_brokers",
@@ -5056,14 +5056,14 @@
     "officialUrl": "https://github.com/gocd/gocd",
     "sourceType": "github",
     "technology": "Java",
-    "lastChecked": "2026-12-01T23:55:17.922Z",
-    "lastVerified": "2026-12-01T23:55:17.922Z",
+    "lastChecked": "2026-12-02T19:02:05.508Z",
+    "lastVerified": "2026-12-02T19:02:05.508Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-gocd-gocd",
-    "contentHash": "91226adedd98a5ecf81f32558f3e5bc8d6f8a39f653e2a39eeb3db74e310a453",
+    "contentHash": "ed3c419a3cc7eedea1d1276230e4ca5c057593d48167e5a81d346247c1850d43",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 4,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -9184,5 +9184,19 @@
     "lastChecked": "2026-12-02T18:52:16.523Z",
     "revisionIdentifier": "3b2ab842",
     "lastVerified": "2026-12-02T18:52:16.523Z"
+  },
+  "alfa546-crawler": {
+    "name": "Crawler",
+    "officialUrl": "https://github.com/alfa546/Crawler",
+    "lastChecked": "2026-12-02T19:01:53.883Z",
+    "revisionIdentifier": "8d10a017",
+    "lastVerified": "2026-12-02T19:01:53.883Z"
+  },
+  "thebaselab-codeapp": {
+    "name": "codeapp",
+    "officialUrl": "https://github.com/thebaselab/codeapp",
+    "lastChecked": "2026-12-02T19:01:56.646Z",
+    "revisionIdentifier": "ef33ee57",
+    "lastVerified": "2026-12-02T19:01:56.646Z"
   }
 }

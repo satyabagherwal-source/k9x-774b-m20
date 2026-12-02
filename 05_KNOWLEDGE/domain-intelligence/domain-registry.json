@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-02T18:52:34.023Z",
-  "total_records": 3173,
+  "last_updated": "2026-12-02T19:02:45.718Z",
+  "total_records": 3174,
   "domains": {
     "A": {
       "total": 30,
@@ -2971,7 +2971,7 @@
       ]
     },
     "K": {
-      "total": 222,
+      "total": 223,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3194,7 +3194,8 @@
         "domain_intelligence-quality-verification-intelligence-litmuschaos-litmus-core-invariants",
         "domain_intelligence-quality-verification-intelligence-litmuschaos-litmus-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-pulumi-pulumi-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-pulumi-pulumi-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-pulumi-pulumi-learnings-core-invariants",
+        "DOM-K-9ECC0212"
       ]
     },
     "L": {
@@ -9567,8 +9568,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "cbc573b4810684968e9ff5fff37048841b382e833a3d911a24df9b42da2623ae",
-      "created_at": "2026-12-01T23:55:20.459Z"
+      "content_hash": "c2f1636989a6b18d3a6b2976a895165286b17c1ef969b0d59288525aa120ae3c",
+      "created_at": "2026-12-02T19:02:07.472Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -9645,8 +9646,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "253f7646cac3ad0f648b49ae0c1eae9f03375cda6185529e62df58411e2ebd01",
-      "created_at": "2026-12-01T23:55:29.597Z"
+      "content_hash": "97e7df9e7e6d265d8dc8d465140d231f93bf840ee4ebc26bf98773be6a82dc60",
+      "created_at": "2026-12-02T19:02:44.378Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -15964,8 +15965,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "00dc60746057222085487719c012d6a97b61ad468521565594427b383f775235",
-      "created_at": "2026-12-02T18:42:52.503Z"
+      "content_hash": "4bc47dfdd624b865fe84a3360761addab23de525385a748673a3d63902a8b039",
+      "created_at": "2026-12-02T19:02:45.718Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -26184,8 +26185,8 @@
       "title": "Technical Construction Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-technical-construction-intelligence-1jehuang-jcode-core-invariant.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "f26aec05e2c31187e92797a5d6102aada14daf470b6e47b18e2628221526b4c2",
-      "created_at": "2026-11-17T00:55:57.507Z"
+      "content_hash": "dc23b065957a3a08d751ff00dad2acb62f77f0462c63547ac0b56cb36a94eb7e",
+      "created_at": "2026-12-02T19:01:58.726Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-core-invariants",
@@ -26253,8 +26254,8 @@
       "title": "Technical Construction Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-1jehuang-jcode-learnings-technical-construction-intelligence-1jehuang-jcode-lear.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "72a8d43fbbe515dade69813f8366a65335b90ca44510f15ca7bf25340ee07763",
-      "created_at": "2026-11-17T00:56:37.274Z"
+      "content_hash": "b97a044c7943c85a6d49716b3edbbbbeb8127662c293d976a84ab37c532d719b",
+      "created_at": "2026-12-02T19:02:42.534Z"
     },
     "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-rdfjs-n3-js-learnings-core-invariants",
@@ -54538,6 +54539,48 @@
       "repository": "microsoft-skillopt-learnings",
       "content_hash": "50e56a389ba7d510dcdbd0c7d5e980c7108287c53948b5a351689c3d30e7c8be",
       "created_at": "2026-12-02T18:52:31.306Z"
+    },
+    "DOM-K-9ECC0212": {
+      "record_id": "DOM-K-9ECC0212",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "test(tui): align regression fixtures with current presentation and delivery poli",
+      "content": "When implementing operations in `crates/jcode-tui/src/tui/app/state_ui_storage.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in 1jehuang/jcode. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "ff1b8edcc84278e55d26b57893863122d24fd24a28bc9be43fb038c7f42d1f50",
+      "summary": "Prevents defects observed in production commit `d9ebe64b`: test(tui): align regression fixtures with current presentation and delivery polic -> When implementing operations in `crates/jcode-tui/src/tui/app/state_ui_storage.rs`, engineers MUST enforce rigorous boundary validation, saf",
+      "provenance": {
+        "source_uri": "project://1jehuang-jcode/1jehuang-jcode-learnings.md",
+        "source_version": "a8152154",
+        "observed_at": "2026-12-02T19:01:56.731Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (1jehuang-jcode)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of 1jehuang-jcode"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.64,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-02T19:02:41.332Z"
     }
   }
 }

@@ -3613,10 +3613,10 @@
     "repository": "1jehuang/jcode",
     "platform": "github",
     "sourceUrl": "https://github.com/1jehuang/jcode",
-    "sourceVersion": "6a130d11",
+    "sourceVersion": "a8152154",
     "license": "MIT",
-    "contentHash": "f3a483abbaa59c0b609cd1a7b84ecfc033c23e95701972d98429cfa86ce018d0",
-    "lastHarvestedAt": "2026-12-01T16:39:11.216Z",
+    "contentHash": "8dc1bcc17f97659396e0553b0c4104426f4eedfae39af08df4250f8bc441003c",
+    "lastHarvestedAt": "2026-12-02T19:01:58.147Z",
     "learningId": "learn-github-1jehuang-jcode"
   },
   "wix-detox": {
@@ -5163,10 +5163,10 @@
     "repository": "gocd/gocd",
     "platform": "github",
     "sourceUrl": "https://github.com/gocd/gocd",
-    "sourceVersion": "b307aa69",
+    "sourceVersion": "e5064498",
     "license": "Apache-2.0",
-    "contentHash": "91226adedd98a5ecf81f32558f3e5bc8d6f8a39f653e2a39eeb3db74e310a453",
-    "lastHarvestedAt": "2026-12-01T23:55:19.575Z",
+    "contentHash": "ed3c419a3cc7eedea1d1276230e4ca5c057593d48167e5a81d346247c1850d43",
+    "lastHarvestedAt": "2026-12-02T19:02:06.923Z",
     "learningId": "learn-github-gocd-gocd"
   },
   "citusdata-citus": {
